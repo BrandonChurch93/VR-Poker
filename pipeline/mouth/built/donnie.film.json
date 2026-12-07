@@ -745,27 +745,25 @@
   },
   "face jawOpen1": {
    "into": "jawOpen",
-   "points": 1,
-   "farthestMm": 1.1,
+   "points": 3,
+   "farthestMm": 1.6,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
-   "gumFarthestMm": 1.1,
-   "gumPoints": 1
+   "gumFarthestMm": 1.6,
+   "gumPoints": 3
   },
   "face aaWidest": {
    "into": "jawOpen",
-   "points": 6,
-   "farthestMm": 1.85,
+   "points": 2,
+   "farthestMm": 0.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
-   "farthestIs": "a gum",
+   "farthestIs": "the tongue",
    "tongueFarthestMm": 0.85,
-   "tonguePoints": 2,
-   "gumFarthestMm": 1.85,
-   "gumPoints": 4
+   "tonguePoints": 2
   }
  },
  "ringsInOrder": {
@@ -991,7 +989,8 @@
    -2.4,
    0
   ],
-  "lowerFollowsLip": 0.0
+  "lowerFollowsLip": 0.0,
+  "lowerRowUpAtJawOpenMm": 12.0
  },
  "lowerRowGoesWithTheLipMm": {},
  "throughTheFlesh": {

@@ -186,5 +186,7 @@
   0.003
  ],
  "hollowGain": 0.3,
+ "lowerRowUpAtJawOpenMm": 12.0,
+ "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 px (bar 3). The row drops 12 mm less than the jaw at jawOpen 1 (7.2 mm at the peak's 0.60). Trials of 6 mm read -3.0 and -3.5.",
  "teethNodes": "donnie_clay_teeth"
 }
