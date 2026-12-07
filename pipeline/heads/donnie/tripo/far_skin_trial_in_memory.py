@@ -15,7 +15,10 @@ THE TRIAL: his file's shading normals at HIS far px (4 to 8 px out on the lines 
 FILE's rule: the lum the head file's skin would show there if it drew his normals. And the other way round. Each rule is first put on its
 own head's far px (what it says against what the still reads), so its error shows.
 It judges nothing and sets no bar. What it cannot say: which lamp; anything a rule of normals alone cannot hold (a cast shadow, a gloss
-that turns with the place, the two files' own materials: the two rules are set side by side at the same normals so that shows)."""
+that turns with the place, the two files' own materials: the two rules are set side by side at the same normals so that shows).
+--boxes name:x0,y0,x1,y1;... (px of the still, both ends in): the same trial on every px of each box instead of asking where the skin is:
+each head's mean grey lum and mean shading normal on the box, his normals of the box laid in the head file's rule and the other way round,
+and how far the asked normals stand from the fit px used (a box whose normals the fit box does not hold shows there)."""
 import argparse, hashlib, json, os, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -25,7 +28,7 @@ import pale_rim_line_by_line as lbl
 import normals_still_angle as nsa
 ap = argparse.ArgumentParser()
 for k in ('lit', 'grey', 'normals', 'look', 'out'): ap.add_argument('--' + k, required=True)
-ap.add_argument('--tier', default='rough'); ap.add_argument('--name', default='file'); ap.add_argument('--fit-box', default='1100,640,1300,860'); a = ap.parse_args()
+ap.add_argument('--tier', default='rough'); ap.add_argument('--name', default='file'); ap.add_argument('--fit-box', default='1100,640,1300,860'); ap.add_argument('--boxes', default=''); a = ap.parse_args()
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); W = np.array([0.2126, 0.7152, 0.0722]); git = lambda *c: subprocess.check_output(('git',) + c, cwd=HERE).decode().strip()
 f = lambda n, D: os.path.join(D, '%s.%s.x3.rest.rest.png' % (n, a.tier)); rgb = lambda p: np.asarray(Image.open(p).convert('RGB')).astype(np.float64); r2 = lambda v: round(float(v), 2)
 look = json.load(open(a.look)); N = nsa.sphere(400000); tree = cKDTree(nsa.grade(N * 0.5 + 0.5, look)); x0, y0, x1, y1 = [int(v) for v in a.fit_box.split(',')]
@@ -37,7 +40,7 @@ for n in ('his', a.name):
     box = L[y0:y1, x0:x1]; sk = (box[:, :, 0] > 110) & (box[:, :, 0] - box[:, :, 2] > 30) & (box[:, :, 1] > 90); yy, xx = np.nonzero(sk); yy += y0; xx += x0
     d, i = tree.query(imN[yy, xx]); keep = d < 6.0; fitN = N[i][keep]; fitL = G[yy, xx][keep]; d2, i2 = tree.query(imN[far[:, 0], far[:, 1]]); farN = N[i2]
     coef, *_ = np.linalg.lstsq(basis(fitN), fitL, rcond=None); nt = cKDTree(fitN)
-    H[n] = dict(rec=recs[0], fitN=fitN, fitL=fitL, farN=farN, farL=G[far[:, 0], far[:, 1]], coef=coef, nt=nt, lines=len(ls), leftPoly=float(np.sqrt(((basis(fitN) @ coef - fitL) ** 2).mean())), stills=[sha(f(n, D)) for D in (a.lit, a.grey, a.normals)])
+    H[n] = dict(G=G, imN=imN, rec=recs[0], fitN=fitN, fitL=fitL, farN=farN, farL=G[far[:, 0], far[:, 1]], coef=coef, nt=nt, lines=len(ls), leftPoly=float(np.sqrt(((basis(fitN) @ coef - fitL) ** 2).mean())), stills=[sha(f(n, D)) for D in (a.lit, a.grey, a.normals)])
 def rule(h, n):
     dd, ii = H[h]['nt'].query(n, k=40); return dict(near=float(H[h]['fitL'][ii].mean()), nearsMeanDegOff=float(np.degrees(2 * np.arcsin(np.clip(dd / 2, 0, 1))).mean()), poly=float((basis(n) @ H[h]['coef']).mean()))
 def put(h, of):
@@ -52,4 +55,12 @@ t = put(me, hi); o = put(hi, me); gap = H[hi]['farL'].mean() - H[me]['farL'].mea
 doc['trial'] = dict(says='his far normals laid in the head file\'s rule (the head file\'s light and grey skin, his normals)', hisNormalsInTheHeadFilesRule=t, theHeadFilesNormalsInHisRule=o, lumBetweenTheTwoStills_hisLessTheHeadFiles=r2(gap),
                     lumTheNormalsCarry_near=r2(t['near_lum'] - own['near_lum']), lumTheNormalsCarry_poly=r2(t['poly_lum'] - own['poly_lum']), shareOfTheGap_near=round(float((t['near_lum'] - own['near_lum']) / gap), 3), shareOfTheGap_poly=round(float((t['poly_lum'] - own['poly_lum']) / gap), 3),
                     theTwoRulesAtTheSameNormals=dict(atHisFarNormals=dict(hisRule=doc['heads'][hi]['ownRuleOnItsOwnFarPx'], theHeadFilesRule=t), atTheHeadFilesFarNormals=dict(hisRule=o, theHeadFilesRule=own)))
+def r3(v): return [round(float(q), 3) for q in v]
+for b in [q for q in a.boxes.split(';') if q]:
+    nm, xy = b.split(':'); bx0, by0, bx1, by1 = [int(v) for v in xy.split(',')]; yy, xx = np.mgrid[by0:by1 + 1, bx0:bx1 + 1]; yy = yy.ravel(); xx = xx.ravel(); B = {}
+    for n in (hi, me): dq, iq = tree.query(H[n]['imN'][yy, xx]); B[n] = dict(N=N[iq], L=H[n]['G'][yy, xx], left=float(dq.mean()))
+    lay = lambda rule_of, normals_of: {k: r2(v) for k, v in zip(('near_lum', 'nearsMeanDegOff', 'poly_lum'), (lambda r: (r['near'], r['nearsMeanDegOff'], r['poly']))(rule(rule_of, B[normals_of]['N'])))}
+    doc.setdefault('boxes', {})[nm] = dict(box_x0_y0_x1_y1=[bx0, by0, bx1, by1], px=int(len(yy)), heads={n: dict(greyLum_mean=r2(B[n]['L'].mean()), shadingNormal_meanUnit_xyz=r3(mean(B[n]['N'])), leftOverOfTheUndoing_mean=r2(B[n]['left']), ownNormalsInItsOwnRule=lay(n, n)) for n in (hi, me)},
+        degBetweenTheTwoMeans=r2(np.degrees(np.arccos(np.clip(mean(B[me]['N']) @ mean(B[hi]['N']), -1, 1)))), hisNormalsInTheHeadFilesRule=lay(me, hi), theHeadFilesNormalsInHisRule=lay(hi, me))
+    print(nm, json.dumps(doc['boxes'][nm]))
 json.dump(doc, open(a.out, 'w'), indent=1); print(json.dumps(doc['heads'])); print(json.dumps(doc['trial'])); print('deg between', degB)
