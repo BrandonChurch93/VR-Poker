@@ -181,4 +181,31 @@ them; the rest of the px is the view looking down on it.
 P10 is P9 with T12's lift of the lower row and its half turn of the row's normals, and the tongue 3.85 mm down in each
 smile shape (6.0 mm in the laugh, 4.1 mm at the widest speech).
 
+## B2303: the row restated, the outline, the seams (Dec 7)
+
+The row of B2296 (3) as restated in B2303 (1): at the widest speech the two lower middle teeth stand no less than 0.8
+of T12's px by `teethrow.py` (13 and 13 on rough, 24 and 18 on film from the front; 7 and 7, 12 and 10 at the seat).
+MEASURED, P10 on rough (blob 7a4f1b02, pair 9b9243fd7): 13 and 13 from the front, 7 and 7 at the seat; the tongue
+stands 25 and 24 px over the two teeth's tops at the widest speech and 22 and 20 in the laugh from the front (P9: 48
+and 46 in the laugh).
+
+The outline (B2303 (3)): `tstraight.py` reads the tongue's top outline on the part mask and gives the longest piece
+that stays within 1.0 px of a straight line. MEASURED at the laugh from the front: P9 56 px on rough and 57 on film,
+P10 52 on rough. `make_piece.py --tongueRound` gives the tongue's ring 24 points on film and 14 on rough (16 and 10
+without it), at even steps along a half ellipse, with a groove down the middle that fades toward the tip; without the
+option the arrays of piece.film.npz and piece.rough.npz equal the built ones (MEASURED). `pieceRound/` holds the piece
+made with it (film 4,352 triangles, rough 822); `fitsal9p.sh` fits a lot on a named piece and `p11r.sh` runs one.
+P11 is P10 on that piece.
+
+Vince on the pair of 85191cf93 (film blob 94558afb, rough f12b7c71; fitted rough blob 70dbf49c, film 9ccda212).
+The shell's px at the three-quarter views (130 and 100 at the widest speech on rough) lie in dotted lines along joins
+inside the hollow. MEASURED: `seams.py` finds the hollow's 116 triangles closed but for the 32 edges of the lip's loop,
+and every edge of the rows under the dotted px held by two triangles; `shellat.py` and `shellat2.py` carry the probe's
+shell into the picture of the traced still and find the hollow's wall before the shell at each of 144 places in each
+of six px that are drawn green (by 0.00002 to 0.00003 of depth, about 0.4 mm along the view); the green px read g 146
+to 191 and none 200 or more, which is one or two of four samples. The far sheet with the blue body reads 0 px at the
+same four views at the widest speech (one draw). What lets the shell through in the drawn picture is UNKNOWN.
+`killq30.sh` stops queue 30 after its first rough draw. C5.05 on this pair, px under lum 20 in frames 54 to 57 on
+rough: WN 403, 682, 664, 446; WS4 260, 427, 439, 315; WS7 147, 196, 209, 175.
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

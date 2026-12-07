@@ -255,19 +255,49 @@ TONGUE_ST = [(-9.0, -3.2, 9.0, 3.0), (-11.5, -2.6, 15.0, 6.0), (-16.0, -1.6, 20.
              (-36.0, 1.6, 28.0, 12.0), (-43.0, 1.4, 27.5, 12.0), (-50.0, -0.8, 25.0, 11.5), (-56.0, -5.0, 21.0, 10.0), (-60.0, -10.0, 16.0, 8.0)]
 
 
+# TONGUE_RING (B2303 (3): "add points to its ring on film ...; on rough spend the 25 spare on the top of the ring"): off
+# unless `--tongueRound` is given, and without it the piece is built point for point as it was. With it a ring is
+# {tier: (pieces over the top from side to side, points under)}: the top's points stand at even steps along the top's
+# own curve (not at even angles, which leave the top one long piece and crowd the sides), the under side, which no view
+# shows, keeps few; the top is a plain half ellipse (the even-angle ring's powers 0.8 and 0.9 make it a box: level within
+# 0.5 mm over 16 mm of its 28); the groove is a bell TONGUE_GROOVE (mm deep, mm wide) and not the middle point alone,
+# whole as far back as q 0.6 (the stations that stand highest, which the front view shows) and gone at q 0.95.
+TONGUE_RING = None
+TONGUE_ROUND = {"film": (16, 7), "rough": (10, 3)}
+TONGUE_GROOVE = (1.0, 2.5)
+
+
+def tongue_angles(tier, w, th):
+    top, under = TONGUE_RING[tier]
+    a = np.linspace(0.0, math.pi, 721)
+    x = 0.5 * w * np.cos(a); y = 0.5 * th * np.sin(a)
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(x), np.diff(y)))])
+    up = np.interp(np.linspace(0.0, s[-1], top + 1), s, a)
+    up[top // 2] = math.pi / 2  # the middle point stands on the middle line
+    return list(up) + [math.pi + math.pi * (k + 1) / (under + 1) for k in range(under)]
+
+
 def tongue(mesh, tier):
     st = TONGUE_ST if tier == "film" else [TONGUE_ST[i] for i in (0, 2, 4, 6, 9)]
     n = 12  # both tiers: with eight round, rough's top read from the seat as a flat plate with a creased edge (B1567 (5))
+    if TONGUE_RING:
+        n = TONGUE_RING[tier][0] + 1 + TONGUE_RING[tier][1]
     rows = []
     for i, (z, y, w, th) in enumerate(st):
         q = (TONGUE_ST[0][0] - z) / (TONGUE_ST[0][0] - TONGUE_ST[-1][0])
         pts, cols = [], []
+        angs = tongue_angles(tier, w, th) if TONGUE_RING else None
         for k in range(n):
-            ang = 2 * math.pi * k / n  # 0 = the man's left side, pi/2 = top
+            ang = angs[k] if TONGUE_RING else 2 * math.pi * k / n  # 0 = the man's left side, pi/2 = top
             ca, sa = math.cos(ang), math.sin(ang)
             x = 0.5 * w * math.copysign(abs(ca) ** 0.8, ca)
             yy = y + LO_Y0 + 0.5 * th * (math.copysign(abs(sa) ** 0.9, sa) if sa > 0 else 0.55 * sa)
-            if sa > 0.5:
+            if TONGUE_RING:
+                x = 0.5 * w * ca
+                yy = y + LO_Y0 + 0.5 * th * (sa if sa > 0 else 0.55 * sa)
+                if sa > 0:
+                    yy -= TONGUE_GROOVE[0] * math.exp(-(x / TONGUE_GROOVE[1]) ** 2) * (1 - smooth(0.6, 0.95, q))
+            elif sa > 0.5:
                 yy -= 0.7 * math.exp(-(x / 3.0) ** 2) * (1 - q)  # the groove down the middle
             pts.append([x, yy, z + LO["z0"]])
             c = TONGUE + (TONGUE_ROOT - TONGUE) * smooth(0.45, 1.0, q)
@@ -428,7 +458,10 @@ def counts(p):
 
 
 def main():
+    global TONGUE_RING
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    if "--tongueRound" in argv:
+        argv = [x for x in argv if x != "--tongueRound"]; TONGUE_RING = TONGUE_ROUND
     here = os.path.dirname(os.path.abspath(__file__))
     out = argv[0] if argv else os.path.join(here, "built")
     os.makedirs(out, exist_ok=True)
