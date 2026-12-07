@@ -129,6 +129,18 @@ export interface FaceInput {
   laughSound?: LaughSound | null;
   /** Optional manifest `timing.wordlessStart` override (B856 (6)); defaults to registered manifest timing. */
   wordlessStart?: WordlessStart | null;
+  /**
+   * Optional applied yaw/pitch of the drawn head and shoulders (B2125 (3) / B2093 (4)).
+   * When a hold (e.g. glass-up sip easing) turns or eases the head and shoulders after or outside the
+   * reader's own pose, pass the drawn angles here so the eyes aim using what is actually drawn.
+   */
+  appliedLook?: AppliedLook | null;
+}
+
+export interface AppliedLook {
+  headYaw: number;
+  headPitch?: number;
+  shouldersYaw: number;
 }
 
 export type LineState = "none" | "playing" | "no-file" | "over" | "cut";
