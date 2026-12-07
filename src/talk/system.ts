@@ -121,8 +121,11 @@ export const hasLineFile = (world: World, lineId: string): boolean => joins.get(
 // table is calm in a hand where no exchange or story has started. Whoever writes the row of
 // `street.siren_pass` calls these two, in a system that steps after the game:
 //   sirenDue(world)        on the tick its seeded schedule says a siren is due;
-//   sirenStartTick(world)  each tick: on the one tick it equals the world's tick, the siren starts and the
-//                          row is written. The talk's clock stands at the world's tick once the game has stepped.
+//   sirensOf(world)        each tick: on the one tick a siren's `startTick` equals the world's tick, that siren
+//                          starts and the row is written. The talk's clock stands at the world's tick once the
+//                          game has stepped. The room's street (src/scenes/room/street.ts) reads this list and
+//                          not `sirenStartTick`, which is null again when the quiet ends: the street moves the
+//                          sound's place until its file ends, after the quiet.
 // From that tick the men are quiet until the siren's sound ends by the shipped file's own numbers
 // (`soundingSpanOf`, handed in as `soundingSpan`), or until D1.m15 ends if that is later.
 
