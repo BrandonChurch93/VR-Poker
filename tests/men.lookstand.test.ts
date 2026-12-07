@@ -6,6 +6,15 @@
 // 2e4cedee, which is this branch from that merge on. Before that merge they were 38 / 58 / 71, read on a scratch
 // merge of the join's next15 a06ad906 with this branch, and this branch alone read 44 / 64 / 64.
 //
+// PINNED ANEW BY THE LEAD'S B1957 (1) (Dec 6, 2026, 6:23 PM MT): 28 / 37 / 37 on seeds 2 / 3 / 1987 where
+// 27 / 35 / 37 stood. THE CAUSE: from b9cc7e27 the runs of the laugh that the row's beats begin draw their
+// variant from their own stream (`<unit>.laughbeats`) and no longer from the man's `.variant` stream
+// (src/scenes/sal/puppet/system.ts), so the draws of the night after such a run move, and with them the night:
+// MEASURED on b9cc7e27, silent lengths, heads Donnie ef5ea05b / 44f8e93c, Sal 75eb3ce4 / c1b1e482, Vince
+// 2d8722f1 / babffd8c (public/assets/men/<man>-head.<rough|film>.glb): seed 2 last tick 67,059, 2,080 new looks,
+// 305 young, 28 over 0.5 rad (the old rule 28); seed 3 last tick 96,524, 2,977 new looks, 464 young, 37 (the old
+// rule 37); seed 1987 37 as before. The two rule rows are untouched and hold on all three nights.
+//
 // WHAT THIS GUARDS. A man's slice holds four from-points of a look. Three are the faces' (`lookFromEyes`,
 // `lookFromPoint` for the head, `lookFromShoulders`): the faces' head waits 0.1 s and takes 0.5 s. The
 // fourth, `lookFromStand`, is the stand-in's own: its head arrives in 3 to 6 puppet steps (0.2 to 0.4 s).
@@ -137,8 +146,9 @@ const nightOf = (seed: number): Read => {
  * that is later) is the large one: 40 / 58 / 72 became 27 / 35 / 37, new looks 2,186 -> 2,096, 3,122 -> 2,966
  * and 3,643 -> 3,576, and those begun under 0.6 s after the look before 374 -> 308, 545 -> 462 and 615 -> 514.
  * STATED why: a look that is held longer is followed by fewer young looks. The two bars above are as they were.
+ * PINNED A FOURTH TIME (the lead's B1957 (1), Dec 6, 2026): 28 / 37 / 37; the cause is said in the file's head.
  */
-const PINNED: Record<number, number> = { 2: 27, 3: 35, 1987: 37 };
+const PINNED: Record<number, number> = { 2: 28, 3: 37, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
