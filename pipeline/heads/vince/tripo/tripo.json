@@ -480,7 +480,8 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
-  "lidOntoHis": {
+  "lidOntoHisNotRead": {
+   "whyNotRead": "lead's B2710 (2): both blind readers put f1f2fde5's pair nearer his file than this trial's (bae146c9) in six rows of eight, and the trial's in one; the trial is not named and its pair is taken back out of built/. fit_head.py reads the key lidOntoHis alone, so under this name nothing is moved; the numbers stay so that the trial can be drawn again.",
    "withinM": 0.045,
    "aboveM": 0.008,
    "overM": 0.0005,
