@@ -8,6 +8,9 @@ rows.json: a list of rows, each {"says": "...", "box": [x0, y0, x1, y1], "times"
 order]}. Every still has its tool's record beside it (STILL.png.record.json: seat_pair.mjs or ring_still.mjs). Each row's stills are cut
 to the row's box and enlarged by whole px (nearest), so the cells of a row are the same size and stand on one eye line; a 6 px grey line
 parts the cells. No word and no mark is drawn in the picture.
+A row may carry "left": {"still": p, "box": [x0, y0, x1, y1], "says": "..."}: a picture that is NOT in the lot (his file as it came), cut to
+its box, brought to the row's cell size (Lanczos, since its px are not the page's) and set at the left of the row; its file's sha256
+and its own record's words are said in the sheet's record.
 The lot: os.urandom orders the columns once. The sheet's record (SHEET.record.json) says the rows in order (tier, camera, look, box,
 enlargement), the commit every still was drawn in and that no file differed from it, the lights of the scene by tier (one for every
 cell of a tier or it stops), the head files drawn as a SORTED list of sha256 (so the list is no key) and the sha256 of the key file.
@@ -29,6 +32,8 @@ for r in rows:
         lights.setdefault(str(rec.get('tier')) + ', ' + r['says'], set()).add(json.dumps(rec.get('lights') or rec.get('lightsOfTheScene'), sort_keys=True)); shas.add(rec['head']['sha256'])
         im = Image.open(p).convert('RGB').crop((x0, y0, x1, y1)); cells.append(im.resize((im.width * r['times'], im.height * r['times']), Image.NEAREST)); krow.append(dict(still=p, stillSha256=sha(p), headSha256=rec['head']['sha256']))
     cam = rec['camera']; said.append(dict(says=r['says'], tier=rec.get('tier'), camera=cam, box=r['box'], enlargedTimes=r['times'], cellPx=list(cells[0].size))); key.append(krow)
+    if r.get('left'):
+        L = r['left']; li = Image.open(L['still']).convert('RGBA'); bgd = Image.new('RGBA', li.size, (128, 128, 128, 255)); bgd.alpha_composite(li); cells.insert(0, bgd.convert('RGB').crop(tuple(L['box'])).resize(cells[0].size, Image.LANCZOS)); said[-1]['left'] = dict(says=L['says'], still=os.path.basename(L['still']), sha256=sha(L['still']), box=L['box'], broughtToPx=list(cells[0].size))
     w = sum(c.width for c in cells) + 6 * (len(cells) - 1); s = Image.new('RGB', (w, cells[0].height), (128, 128, 128)); x = 0
     for c in cells: s.paste(c, (x, 0)); x += c.width + 6
     strips.append(s)
