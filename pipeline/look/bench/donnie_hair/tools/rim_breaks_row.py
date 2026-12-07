@@ -6,6 +6,8 @@ Lum = 0.299 r + 0.587 g + 0.114 b on the still's own 8-bit values, no smoothing.
 (lum over --lit); on it are told its y, its lit px, the first and last lit px, the RUNS of lit px between them (one run = lit px side by side), and the DARK px
 (lum under --dark) lying between the first and the last lit px (the breaks). The same counts are told for the px rows one above and one below, and summed over
 the three. A whole lit line reads 1 run and 0 dark px; a row of specks reads several runs with dark px between them.
+ADDED (B2487 (3), the row's bar): the same counts for EVERY px row of the box (the box's last line y1 is left out, as ever: lines 555 to 559 are --box x0,555,x1,560) and
+their sum; ROW SS IS MET where no dark px lies between lit px on any line of the box (his file's number, 0).
 """
 import argparse, json, os, hashlib
 import numpy as np
@@ -30,6 +32,13 @@ def main():
                 for q in ('firstLit', 'lastLit'):
                     if q in d: d[q] += x0
                 three[name] = d
+        ev = {}
+        for i in range(L.shape[0]):
+            d = line(L[i], a.lit, a.dark)
+            for q in ('firstLit', 'lastLit'):
+                if q in d: d[q] += x0
+            ev[str(y0 + i)] = d
+        r['everyLine'] = ev; r['SS_darkPxBetweenLitPx_overEveryLineOfTheBox'] = int(sum(v['darkPxBetween'] for v in ev.values())); r['litPx_overEveryLineOfTheBox'] = int(sum(v['litPx'] for v in ev.values())); r['SS_met_noDarkPxBetweenLitPx'] = bool(r['SS_darkPxBetweenLitPx_overEveryLineOfTheBox'] == 0)
         r.update(three); r['overTheThree'] = {q: int(sum(v[q] for v in three.values())) for q in ('litPx', 'runs', 'darkPxBetween')}; out['stills'][n] = r
         print(n, 'y', r['theLinesY'], 'the line', r['theLine'], '| over the three', r['overTheThree'])
     json.dump(out, open(a.json, 'w'), indent=1)
