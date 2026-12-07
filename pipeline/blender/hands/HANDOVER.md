@@ -29,6 +29,10 @@ file; the rulings are named by their numbers in the lead's mail.
   not take the turn away. The files as they stood at pass 53 turn the rib by 33.1 degrees at most on the rough tier.
 - The thin lens is not in it: from the seat it is off (`lensForEyes` in `src/capture/focus.ts`, ruling B2442, 5). A
   still of pass 46's film files with `lens.radiusM` at 0 is the same still, pixel for pixel.
+- The row that holds it: `tests/hands.sleeve-rib-turn.test.ts`, 0 edges of the sleeve turning the rib's line by more
+  than 34 degrees (rough tier v 0.21 to 1; film v 0.29 to 1, the ring that gathers in under the hem left out). It
+  passes on the standing files and fails on pass 46's four files (98, 65, 197 and 110 edges). The 34 is set just over
+  the standing rough files' most (33.1), not taken from an approved picture.
 
 ## Carrying a change into the standing hand files
 
