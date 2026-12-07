@@ -8,7 +8,7 @@
 // HELD HERE, the same twelve closings in a night: with the grip point in the bowl's opening (within IN_BOWL_M of
 // its axis, from its underside to OVER_BOWL_M over its top: the table's own numbers, src/scenes/table/peanut.ts,
 // PEANUT.inBowlM and overBowlM) the hand holds nothing, or the peanut the table makes there, on the closing tick
-// and on each of the HOLD ticks after, never the bowl nor any other thing, and the bowl stays where it stood; with
+// and on each of the HOLD ticks after, never the bowl nor any other thing, and the bowl moves 0.0 mm; with
 // the grip point OUT_M from the axis, over the wall and outside the opening, each closing that took the bowl
 // before this still takes it.
 import { describe, expect, it } from "vitest";
@@ -103,7 +103,8 @@ describe("the standing bowl of peanuts", () => {
         // `peanut.N` from tick 1 of the closing, which is the wanted thing; on a tree without his code they hold nothing.
         if (a.held !== "" && !a.held.startsWith("peanut.")) inside.push(`${mode}, ${name}: ${a.held}`);
         if (a.held.startsWith("peanut.")) peanuts++;
-        if (a.moved > 0.001) inside.push(`${mode}, ${name}: the bowl moved ${(a.moved * 1000).toFixed(1)} mm`);
+        // the bowl moves 0.0 mm (the lead's ruling, Dec 7, 2026, 3:35 PM MT): under 0.05 mm
+        if (a.moved >= 0.00005) inside.push(`${mode}, ${name}: the bowl moved ${(a.moved * 1000).toFixed(1)} mm`);
         const b = closes(mode, q, [0, 0.03, OUT_M]);
         console.log(`[bowl-opening] outside, ${mode}, ${name}: holds ${b.held || "nothing"}${b.heldAt >= 0 ? ` from tick ${b.heldAt} of the closing` : ""}; the clay grip point ${(b.gap * 1000).toFixed(1)} mm from its place at the closing`);
         if (b.held === "peanut_bowl") outside.push(`${mode}, ${name}`);
