@@ -67,7 +67,7 @@ const putPart = (page) => page.evaluate(({ part }) => {
       if (!m || m.__part || !m.isMeshStandardMaterial) continue; m.__part = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
       m.onBeforeCompile = function (sh, r) {
         if (old) old.call(this, sh, r);
-        if (part === "normalsShape") { if (!sh.fragmentShader.includes("#include <dithering_fragment>")) throw new Error("the material has no place for the normals' colours"); sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\\n  gl_FragColor = vec4(normalize(nonPerturbedNormal) * 0.5 + 0.5, 1.0);"); }
+        if (part === "normalsShape") { if (!sh.fragmentShader.includes("#include <dithering_fragment>")) throw new Error("the material has no place for the normals' colours"); sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n  gl_FragColor = vec4(normalize(nonPerturbedNormal) * 0.5 + 0.5, 1.0);"); }
         else if (part === "normals") { if (!sh.fragmentShader.includes("#include <dithering_fragment>")) throw new Error("the material has no place for the normals' colours"); sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n  gl_FragColor = vec4(normalize(normal) * 0.5 + 0.5, 1.0);"); }
         else { if (!sh.fragmentShader.includes(line)) throw new Error("the material's sum of light is not written as three writes it"); sh.fragmentShader = sh.fragmentShader.replace(line, part === "noShine" ? "vec3 outgoingLight = totalDiffuse + totalEmissiveRadiance;" : "vec3 outgoingLight = totalSpecular + totalEmissiveRadiance;"); }
       };
