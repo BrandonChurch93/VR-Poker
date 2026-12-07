@@ -223,3 +223,185 @@ describe("noteTick: the reader that runs in the page, one tick at a time, keepin
     expect(() => noteTick(other, world(2, [], []))).toThrow(/tick/);
   });
 });
+
+// The mouth against the sound over a night (the lead's B2080 (4), B2097 (3)): the page gives a head's shapes only
+// after a frame is drawn, and only the jaw (window.vrPoker.info().mouths), so a small frame is drawn on the even
+// ticks around each row's start and nowhere else. THE JAW'S CHANNEL only (B1981 (5)): with the vowels' shapes
+// the lips can part while this channel is at rest. How a mouth looks: UNKNOWN.
+// @ts-expect-error pipeline/sound/platesound.mjs is plain ESM without a .d.ts file
+import { MOUTH, mouthPlanOf, mouthStartsOf, mouthWants, newMouthNote, noteMouths, worstMouthsOf } from "../pipeline/sound/platesound.mjs";
+
+describe("mouthPlanOf: which ticks to draw for each row", () => {
+  const rows = rowsOf({ tickHz: HZ, plays: [play(0, "E1.01", "Donnie"), play(251, "E1.02", "Sal"), play(360, "Z9.99", "Donnie")], plates: [] }, (id: string) => (id === "Z9.99" ? null : file(id === "E1.01" ? 3.99 : 1.07, 0.03, 0.1, 1, id === "E1.01" ? "Donnie" : "Sal")));
+  const plan = mouthPlanOf(rows);
+  it("begins on the last even tick before the row's sound (the frame before it), never before tick 0, and ends with the row's sound", () => {
+    expect(plan[0]).toMatchObject({ n: 1, id: "E1.01", man: "Donnie", fromTick: 0, toTick: 238 });
+    expect(plan[1]).toMatchObject({ id: "E1.02", man: "Sal", fromTick: 250, toTick: 314 });
+  });
+  it("a row with no file is drawn for a fixed stretch and says so", () => {
+    expect(plan[2]).toMatchObject({ id: "Z9.99", fromTick: 358, toTick: 358 + MOUTH.noFileTicks });
+  });
+  it("a row cut short stops where its sound stops; frames are only on even ticks", () => {
+    const cut = mouthPlanOf(rowsOf({ tickHz: HZ, plays: [play(101, "C1.01", "Sal"), play(160, "C1.02", "Sal")], plates: [] }, () => file(2)));
+    expect(cut[0]).toMatchObject({ fromTick: 100, toTick: 160 });
+    for (const p of cut) expect(p.fromTick % 2 + p.toTick % 2).toBe(0);
+  });
+});
+
+describe("mouthStartsOf: the tick the speaker's jaw first leaves rest against the tick the sound begins", () => {
+  const rows = rowsOf(
+    { tickHz: HZ, plays: [play(251, "E1.02", "Sal"), play(360, "E1.03", "Donnie"), play(545, "E1.04", "Sal"), play(700, "E1.05", "Vince"), play(900, "E1.06", "Sal")], plates: [] },
+    (id: string) => file(1.07, 0.03, 0.04, 0.9, id === "E1.03" ? "Donnie" : id === "E1.05" ? "Vince" : "Sal"),
+  );
+  const f = (tick: number, jaw: Record<string, number>) => ({ tick, jaw });
+  const drawn = [
+    f(250, { Sal: 0, Donnie: 0, Vince: 0.01 }), f(252, { Sal: 0, Donnie: 0, Vince: 0.01 }), f(254, { Sal: 0.019, Donnie: 0, Vince: 0.01 }), f(256, { Sal: 0.1255, Donnie: 0, Vince: 0.01 }),
+    f(358, { Sal: 0, Donnie: 0.3, Vince: 0.01 }), f(360, { Sal: 0, Donnie: 0.3, Vince: 0.01 }), f(362, { Sal: 0, Donnie: 0.31, Vince: 0.01 }),
+    f(544, { Sal: 0 }), f(546, { Sal: 0 }), f(548, { Sal: 0.01 }), f(550, { Sal: 0.0 }),
+    f(698, { Sal: 0, Donnie: 0 }), f(700, { Sal: 0, Donnie: 0 }),
+  ];
+  const starts = mouthStartsOf(rows, drawn);
+  it("the rest band is mouthsound's: 5 of 255 over the man's lowest drawn jaw", () => {
+    expect(MOUTH.restBand).toBeCloseTo(5 / 255, 6);
+    expect(starts[0]).toMatchObject({ id: "E1.02", man: "Sal", soundBeginsTick: 251, jawRest: 0, jawLeavesRestTick: 256, afterSoundBeginsTicks: 5, offRestBeforeTheRow: false, framesRead: 3 });
+    expect(starts[0].afterSoundingTicks).toBe(3.2);
+    expect(starts[0].afterFirstWordTicks).toBe(2.6);
+    expect(starts[0].readFrom).toMatch(/frames/);
+  });
+  it("a jaw already off rest in the frame before the row says so, and its first tick is the row's first frame", () => {
+    expect(starts[1]).toMatchObject({ id: "E1.03", offRestBeforeTheRow: true, jawLeavesRestTick: 360, afterSoundBeginsTicks: 0 });
+  });
+  it("a jaw that never leaves rest in the frames read is not given a tick: it says how far it was read", () => {
+    expect(starts[2]).toMatchObject({ id: "E1.04", jawLeavesRestTick: null, afterSoundBeginsTicks: null, framesRead: 3 });
+    expect(starts[2].unknown).toMatch(/at rest in all 3 frames read, ticks 546 to 550/);
+  });
+  it("a head the tool read no jaw for, and a row with no frame drawn, are UNKNOWN and never 0", () => {
+    expect(starts[3]).toMatchObject({ id: "E1.05", jawLeavesRestTick: null, framesRead: 0 });
+    expect(starts[3].unknown).toMatch(/UNKNOWN: the tool read no jaw for Vince/);
+    expect(starts[4]).toMatchObject({ id: "E1.06", jawLeavesRestTick: null, framesRead: 0 });
+    expect(starts[4].unknown).toMatch(/UNKNOWN: no frame of the row was drawn/);
+  });
+  it("the worst by name: the longest wait first; rows with no tick are not in it", () => {
+    expect(worstMouthsOf(starts, 10).map((r: { id: string }) => r.id)).toEqual(["E1.02", "E1.03"]);
+  });
+});
+
+describe("the page's side of the mouths' read: which ticks get a frame, and when a row needs no more", () => {
+  const plan = [
+    { n: 1, id: "E1.02", man: "Sal", fromTick: 250, toTick: 314 },
+    { n: 2, id: "E1.03", man: "Donnie", fromTick: 258, toTick: 270 },
+  ];
+  const m = (sal: number, donnie: number) => [{ man: "Sal", jawOpen: sal }, { man: "Donnie", jawOpen: donnie }];
+  it("wants a frame only on even ticks inside a row's stretch", () => {
+    const note = newMouthNote(plan, { stopAfterOffRestFrames: 0 });
+    expect([248, 249, 250, 251, 252, 314, 315, 316].map((t) => mouthWants(note, t))).toEqual([false, false, true, false, true, true, false, false]);
+  });
+  it("keeps the tick and every man's jaw of each frame, two rows on one frame once", () => {
+    const note = newMouthNote(plan, { stopAfterOffRestFrames: 0 });
+    for (const t of [250, 252, 258, 260]) if (mouthWants(note, t)) noteMouths(note, t, m(0, 0.1));
+    expect(note.frames).toEqual([250, 252, 258, 260].map((tick) => ({ tick, jaw: { Sal: 0, Donnie: 0.1 } })));
+  });
+  it("with a stop after 2 frames off rest, a row's stretch ends there and the other row's goes on", () => {
+    const note = newMouthNote(plan, { stopAfterOffRestFrames: 2 });
+    const jaws: Record<number, [number, number]> = { 250: [0, 0], 252: [0, 0], 254: [0.2, 0], 256: [0.3, 0], 258: [0.3, 0], 260: [0.3, 0], 262: [0.3, 0.2], 264: [0.3, 0.2], 266: [0.3, 0.2] };
+    const drawn: number[] = [];
+    for (let t = 248; t <= 320; t++) if (mouthWants(note, t)) { drawn.push(t); noteMouths(note, t, m(...(jaws[t] ?? [0, 0]))); }
+    expect(drawn).toEqual([250, 252, 254, 256, 258, 260, 262, 264]);
+    expect(note.stopped).toEqual({ 1: 256, 2: 264 });
+  });
+  it("a frame that holds no jaw for the man does not stop his row", () => {
+    const note = newMouthNote([plan[0]], { stopAfterOffRestFrames: 1 });
+    noteMouths(note, 250, [{ man: "Donnie", jawOpen: 0.4 }]);
+    expect(mouthWants(note, 252)).toBe(true);
+  });
+});
+
+// B2104 (2) and the correction of 9:46 PM MT, Dec 6: a row's sound is what the PAGE plays, and the page plays
+// only what is in the game's list (public/audio/manifest.json). A cut under audio/voice/cuts that is held out of
+// the list (E2.05, B3.05) is not sound in the night: the row has a plate and no sound.
+// @ts-expect-error pipeline/sound/platesound.mjs is plain ESM without a .d.ts file
+import { inTheList } from "../pipeline/sound/platesound.mjs";
+
+describe("B2104: the sound is read through the game's list; a plate against its row's last sounding", () => {
+  it("a row is in the game's list only if the list holds a piece for it", () => {
+    const list = { items: { "E1.02": { kind: "line", pieces: [{ file: "voice/E1.02" }] }, "X1.01": { kind: "line", pieces: [] } } };
+    expect([inTheList(list, "E1.02"), inTheList(list, "X1.01"), inTheList(list, "E2.05"), inTheList(null, "E1.02")]).toEqual([true, false, false, false]);
+  });
+  it("a row that is not in the game's list has a plate and no sound: no sound ticks, and it says so", () => {
+    const state = { tickHz: HZ, plays: [play(100, "E2.05", "Sal"), play(500, "A6.53", "Vince"), play(900, "E1.02", "Sal")], plates: [plate("E2.05", 101, 337), plate("A6.53", 501, 573), plate("E1.02", 903, 965)] };
+    const rows = rowsOf(state, (id: string) => (id === "E2.05" ? { notPlayed: true, speaker: "Sal", cut: true } : id === "A6.53" ? null : file(1.07)));
+    expect(rows[0]).toMatchObject({ id: "E2.05", man: "Sal", plateShowsTick: 101, plateGoesTick: 337, soundEndsTick: null, soundingFromTick: null, firstWordTick: null, lastSoundingTick: null, plateGoesAfterLastSoundingTicks: null });
+    expect(rows[0].noSound).toMatch(/the page plays no file for E2\.05: it is not in the game's list.*a cut of it stands under audio\/voice\/cuts, held out/);
+    expect(rows[1].noSound).toMatch(/the page plays no file for A6\.53: it is not in the game's list.*there is no cut of it/);
+    expect(rows[2].noSound).toBeUndefined();
+    const c = countsOf(rows);
+    expect(c).toMatchObject({ plateAndNoSound: 2, plateAndNoSoundRows: ["E2.05", "A6.53"], soundAndNoPlate: 0 });
+  });
+  it("a row with no sound and no plate is not a sound with no plate", () => {
+    const rows = rowsOf({ tickHz: HZ, plays: [play(100, "A6.53", "Vince")], plates: [] }, () => null);
+    expect(countsOf(rows)).toMatchObject({ soundAndNoPlate: 0, plateAndNoSound: 0, noSoundAndNoPlate: 1 });
+  });
+  it("the tick a row last sounds is its file's last sounding laid on its begin tick, and never past where the row is cut", () => {
+    const rows = rowsOf({ tickHz: HZ, plays: [play(100, "C1.01", "Sal"), play(160, "C1.02", "Sal")], plates: [plate("C1.01", 103, 160), plate("C1.02", 163, 281)] }, () => file(2, 0.03, 0.1, 1.5));
+    expect(rows[0].lastSoundingTick).toBe(160);
+    expect(rows[1].lastSoundingTick).toBe(250);
+    expect(rows[1].plateGoesAfterLastSoundingTicks).toBe(31);
+    expect(rows[1].readFrom.lastSoundingTick).toMatch(/row's file/);
+  });
+  it("a plate that goes before its row's last sounding by more than the give is counted and named; within the give it is not", () => {
+    expect(RULE.tailGiveTicks).toBe(1);
+    const rows = rowsOf(
+      { tickHz: HZ, plays: [play(100, "C1.01", "Sal"), play(400, "C1.02", "Donnie"), play(700, "C1.03", "Vince")], plates: [plate("C1.01", 103, 180), plate("C1.02", 403, 489), plate("C1.03", 703, 821)] },
+      () => file(2, 0.03, 0.1, 1.5),
+    );
+    expect(rows.map((r: { plateGoesAfterLastSoundingTicks: number }) => r.plateGoesAfterLastSoundingTicks)).toEqual([-10, -1, 31]);
+    const c = countsOf(rows);
+    expect(c.plateGoesBeforeItsLastSounding).toBe(1);
+    expect(c.plateGoesBeforeItsLastSoundingRows).toEqual(["C1.01 (10 before)"]);
+    expect(c.plateGoesSoonestAfterItsLastSounding).toMatchObject({ id: "C1.01", ticks: -10 });
+  });
+});
+
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+// @ts-expect-error pipeline/sound/platesound.mjs is plain ESM without a .d.ts file
+import { fileReaderOf } from "../pipeline/sound/platesound.mjs";
+
+describe("B2110: a row's first word is read from the game's list, wherever the list's file for the row lies", () => {
+  /** A wav of 0.5 s, 48 kHz, one channel, 16 bit: a tone from 0.1 s to 0.4 s, silence around it. */
+  const wavOf = () => {
+    const n = 24000;
+    const b = Buffer.alloc(44 + n * 2);
+    b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16);
+    b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(48000, 24); b.writeUInt32LE(96000, 28);
+    b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
+    for (let i = 4800; i < 19200; i++) b.writeInt16LE(Math.round(12000 * Math.sin((2 * Math.PI * 220 * i) / 48000)), 44 + i * 2);
+    return b;
+  };
+  it("a row whose listed file lies in another folder than its .json keeps its first word, and its sound is the listed file's", () => {
+    const dir = mkdtempSync(join(tmpdir(), "platesound-list-"));
+    try {
+      mkdirSync(join(dir, "levelled"));
+      writeFileSync(join(dir, "levelled", "X1.01.wav"), wavOf());
+      writeFileSync(join(dir, "X1.01.json"), JSON.stringify({ speaker: "Sal", wordTimes: [{ w: "Pal.", start: 0.12, end: 0.3 }] }));
+      const list = { items: { "X1.01": { kind: "line", pieces: [{ source: join(dir, "levelled", "X1.01.wav") }], timing: { passed: true, words: [{ w: "Pal.", start: 0.12, end: 0.3 }] } } } };
+      const got = fileReaderOf(dir, list)("X1.01");
+      expect(got.firstWordSeconds).toBe(0.12);
+      expect(got.speaker).toBe("Sal");
+      expect([got.seconds, got.soundingFromSeconds, got.soundingToSeconds]).toEqual([0.5, 0.1, 0.4]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+  it("with no list the first word is the first of wordTimes in the .json beside the file, as before", () => {
+    const dir = mkdtempSync(join(tmpdir(), "platesound-list-"));
+    try {
+      writeFileSync(join(dir, "X1.02.wav"), wavOf());
+      writeFileSync(join(dir, "X1.02.json"), JSON.stringify({ speaker: "Vince", wordTimes: [{ w: "No.", start: 0.11, end: 0.3 }] }));
+      expect(fileReaderOf(dir)("X1.02").firstWordSeconds).toBe(0.11);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
