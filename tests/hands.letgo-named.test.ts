@@ -12,6 +12,7 @@
 // table's row and the rows of tests/hands.mouse-freeplace and tests/hands.mouse-reach-two on a merge. Both flags
 // are on, as the mouse's rows set them; the game's flag stays OFF.
 import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { TablePort } from "../src/hands/port";
 import { BOUND, HOVER, STROKE } from "../src/hands/sources/mouse";
@@ -209,6 +210,124 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
       );
       expect
         .soft(calls.length, "calls of the table's play (restOf, letGoAhead)")
+        .toBe(0);
+    },
+  );
+  it(
+    "the made-up player on seeds 1987, 2, 5 and 9, the bound's flag on, on a table that takes a place: his last stroke asks the table's play nothing, is made at the set speed, and names the thing and its place on the tick he lets it go",
+    { timeout: 300_000 },
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      const hz = config.clock.tickHz;
+      // the night's own port is the table's: it is made to say it takes a place for this row, and put back after
+      const port = tablePort as TablePort;
+      const ownRest = port.restOf;
+      const ownAhead = port.letGoAhead;
+      const ownTakes = port.letGoTakesPlace;
+      const calls: string[] = [];
+      let run = "";
+      const wasBound = BOUND.on;
+      BOUND.on = true;
+      port.letGoTakesPlace = true;
+      if (ownRest)
+        port.restOf = (...a: Parameters<NonNullable<TablePort["restOf"]>>) => {
+          calls.push(`${run}: restOf at tick ${a[0].tick}`);
+          return ownRest(...a);
+        };
+      if (ownAhead)
+        port.letGoAhead = (
+          ...a: Parameters<NonNullable<TablePort["letGoAhead"]>>
+        ) => {
+          calls.push(`${run}: letGoAhead at tick ${a[0].tick}`);
+          return ownAhead(...a);
+        };
+      try {
+        for (const seed of [1987, 2, 5, 9]) {
+          run = `the made-up player, seed ${seed}`;
+          const night = startNight({ preset: "hand.whole", seed });
+          const w = night.engine.world;
+          const last: Record<"left" | "right", number[][]> = {
+            left: [],
+            right: [],
+          };
+          const said: string[] = [];
+          let named = 0;
+          let offSpeed = 0;
+          let stillHeld = 0;
+          let pressSeen = 0;
+          for (let i = 0; i < 9300; i++) {
+            night.engine.step(1);
+            if (w.hands.presses.some((n) => n.startsWith("letgo.to:")))
+              pressSeen++;
+            for (const side of ["left", "right"] as const) {
+              const p = w.hands[side].wrist.p;
+              last[side].push([p[0], p[1], p[2]]);
+              if (last[side].length > 6) last[side].shift();
+              const to = (
+                w.hands.more[side] as {
+                  sentTo?: { id: string; at: [number, number]; tick: number };
+                }
+              ).sentTo;
+              if (!to) continue;
+              named++;
+              if (w.hands[side].holds !== null || to.tick !== w.tick)
+                stillHeld++;
+              const L = last[side];
+              const steps = L.slice(1).map(
+                (q, k) =>
+                  Math.hypot(q[0] - L[k][0], q[1] - L[k][1], q[2] - L[k][2]) *
+                  1000,
+              );
+              if (
+                steps.some((d) => Math.abs(d - (SET_SPEED / hz) * 1000) > 0.01)
+              )
+                offSpeed++;
+              said.push(
+                `tick ${to.tick} ${side} ${to.id} to (${to.at[0].toFixed(4)}, ${to.at[1].toFixed(4)}), the wrist's last 5 steps, mm: ${steps.map((d) => d.toFixed(2)).join(", ")}`,
+              );
+            }
+          }
+          console.log(
+            `${run}: let-goes that name a place: ${named}${named ? `: ${said.join("; ")}` : ""}; of them with a step off the set speed: ${offSpeed}; with the thing still held or another tick named: ${stillHeld}; ticks on which the press was left in world.hands.presses: ${pressSeen}`,
+          );
+          expect
+            .soft(named, `${run}: let-goes that name a place`)
+            .toBeGreaterThan(0);
+          expect
+            .soft(
+              offSpeed,
+              `${run}: named let-goes with a step off the set speed`,
+            )
+            .toBe(0);
+          expect
+            .soft(
+              stillHeld,
+              `${run}: named let-goes with the thing still held or another tick named`,
+            )
+            .toBe(0);
+          expect
+            .soft(
+              pressSeen,
+              `${run}: ticks on which the press is left for other systems`,
+            )
+            .toBe(0);
+        }
+      } finally {
+        BOUND.on = wasBound;
+        if (ownTakes === undefined) delete port.letGoTakesPlace;
+        else port.letGoTakesPlace = ownTakes;
+        if (ownRest) port.restOf = ownRest;
+        if (ownAhead) port.letGoAhead = ownAhead;
+      }
+      console.log(
+        `the made-up player: calls of the table's play inside a tick: ${calls.length}${calls.length ? ` (the first: ${calls[0]})` : ""}`,
+      );
+      expect
+        .soft(
+          calls.length,
+          "the made-up player: calls of the table's play (restOf, letGoAhead)",
+        )
         .toBe(0);
     },
   );
