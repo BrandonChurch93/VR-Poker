@@ -3211,3 +3211,16 @@ All MEASURED unless marked.
 - On 86530d11, unit (27 files): 144 of 144; tsc exit 0.
 - The headset hook: the lead gave the cause's finding to the page's builder (B2930); the ten lays between 0a0ff7ed and 115cd66b were sent to him; none touches the two test files, src/page or src/engine.
 - Refused then laid when their lines came: the second mouth's 3022cca13, the light's 5cfc8e16. Not laid by the lead's word: the hands' head ball bdb61808 (B2924).
+
+### Heartbeat, clock read 4:38:55 PM MT (Dec 7): the side branch at 5417033e; the faces' five commits laid, their rows being read
+
+All MEASURED unless marked.
+
+- next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- Side branch pushed 4:28 PM: 5417033ed3717864b5d2cc434a3c2858ff47b4bf (tree 788ebca589d989624338f5255ff7ec55478c065f) = 86530d11 -> 9f8836b5 the shop's 8e960454 (three marks struck by him) -> e1e82594 the hands' a5aa0d7b -> 5417033e the table's ac1907ff. Marks, both forms: 28 lines in 13 files.
+- On 9f8836b5, unit (7 files, 124 rows): 114 passed + 10 expected failures, 0 failed; tsc exit 0; the shop's pins tool --check exit 0; the record's 15 sha256 rows each equal the file in that tree.
+- On 5417033e, unit (8 files, 114 rows): 104 passed + 10 expected failures, 0 failed; tests/hands.bowl-opening 2 of 2, tests/table.peanut 8 of 8 (the two rows of B2903 (1)); tsc exit 0.
+- The light's 5cfc8e16 was laid by me at 4:15 PM on my machine and taken off again on the lead's word (B2944); never pushed.
+- Laid, not pushed until its rows are read: 8c893532 the faces' ee5bb956 (five commits). Marks: 28 lines in 13 files, the same.
+- The chain on 4d0d1f05, unit: the sound's group 100 files, 1,252 passed, 1 skipped; the hands' group 74 files, 467 of 467; the men's group running.
+- STATED by the third reader on 4d0d1f05, browser group so far: blink-slit film red (9 px against 6), eye-glint rough red, collar B1712 (6) red (240 against 80), collar B1712 (1) passed, the two hook marks, tests/faces.eye-disc-drawn Row B Vince tick 64 red (10.14 and 8.84 px against 7; the faces' 7aff8c2e is its mend).
