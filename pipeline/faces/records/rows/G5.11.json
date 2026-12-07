@@ -485,7 +485,7 @@
  "wordless": [
   {
    "sound": "gasp",
-   "size": 0.75,
+   "size": 0.301,
    "from": 1,
    "to": 32,
    "pulses": 1

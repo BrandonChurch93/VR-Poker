@@ -77,14 +77,14 @@
    "closed": true,
    "teeth": false,
    "start": 1.226,
-   "end": 1.359
+   "end": 1.305
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.359,
+   "start": 1.305,
    "end": 1.429
   },
   {
@@ -198,7 +198,7 @@
  "wordless": [
   {
    "sound": "laugh",
-   "size": 0.75,
+   "size": 0.389,
    "from": 1,
    "to": 56,
    "pulses": 3
