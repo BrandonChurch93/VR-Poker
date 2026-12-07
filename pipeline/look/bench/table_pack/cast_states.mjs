@@ -10,7 +10,7 @@
 // --scan N reads, with no still, every Nth frame of the take: the weights on the man's head and how far his face
 // is turned from the camera, so the frame of a laugh's peak is found by numbers. Each still's state carries the
 // same reading (`pose`).
-//   node <this> [--man vince] [--thing toothpick] [--tier film] [--preset hand.whole] [--frame 960 | --frames 0,480] [--states A,B,C,D,A] [--size 1280x720] [--view room.v1] [--line C6.21] [--seed 1988] [--scan 1 [--scan-to 130]] [--probe "x,y;x,y"] --out file.json
+//   node <this> [--man vince] [--thing toothpick] [--tier film] [--preset hand.whole] [--frame 960 | --frames 0,480] [--states A,B,C,D,A] [--size 1280x720] [--view room.v1] [--line C6.21] [--seed 1988] [--scan 1 [--scan-to 130]] [--probe "x,y;x,y"] [--crop-aim x,y --crop-dir DIR] --out file.json
 import { resolve } from "node:path";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -34,14 +34,22 @@ const seed = Number(a.flag("seed", String(cfg.seed)));
 const scan = Number(a.flag("scan", "0"));
 const scanTo = Number(a.flag("scan-to", "130"));
 // --probe "x,y;x,y": after the frame's first still, what lies under those px (a ray from the still's camera
-// against the man's own meshes, as three's Mesh.raycast reads them with their weights on), so a clump of px is
+// against the man's meshes that are not skinned: his head, eyeballs and the thing in his mouth, as three's
+// Mesh.raycast reads them with their weights on; a skinned part of his body throws and is not read), so a clump of px is
 // placed on his face by numbers and no picture.
 const probe = (a.flag("probe", "") || "").split(";").filter(Boolean).map((q) => q.split(",").map(Number));
+// --crop-aim x,y (with --crop-dir DIR, [--crop-states A,C,A], [--crop-fov 13.3]): after the frame's first still,
+// the same frame from the same place, aimed at what lies under that px, at that upright angle (13.3 degrees is
+// 6x, B1821 (2)), once in each state. The whole stills are written to DIR for a crop to be cut from them; this
+// is the one road by which a picture leaves the tool, and it is taken only on the lead's word (B2375 (3)).
+const cropAim = (a.flag("crop-aim", "") || "").split(",").filter(Boolean).map(Number);
+const crop = cropAim.length === 2 ? { aimPx: cropAim, states: a.flag("crop-states", "A,C,A").split(","), fov: Number(a.flag("crop-fov", "13.3")) } : null;
+const cropDir = crop ? resolve(a.flag("crop-dir", "out/work/cast_crops")) : null;
 const out = resolve(a.flag("out", "out/work/cast_states.json"));
 const { page, close } = await openPage({ width, height, tier, seed, query: line ? { preset, line } : { preset } });
 try {
   const t0 = Date.now();
-  const got = await page.evaluate(async ({ seed, PRESET, view, frames, states, man, thing, line, scan, scanTo, probe }) => {
+  const got = await page.evaluate(async ({ seed, PRESET, view, frames, states, man, thing, line, scan, scanTo, probe, crop }) => {
     const v = window.vrPoker;
     if (v.ready) await v.ready;
     const t = await v.makeTake(line ? { preset: PRESET, seed, captions: false, line } : { preset: PRESET, seed });
@@ -232,7 +240,45 @@ try {
         if (states[i] === "C") { const B = drawn.find((d) => d.key === "B"); if (B) cmp["C against B"] = compare(B.px, S.px); }
         if (i < states.length - 1) S.px = states[i] === "B" ? S.px : null;
       }
+      // The same frame from the same place, aimed at what lies under one px, at another angle, in each state.
+      let cropped = null;
+      if (crop) {
+        const V = () => heads[0].position.clone();
+        const camPos = V().setFromMatrixPosition(camera.matrixWorld);
+        const [x, y] = crop.aimPx;
+        const far = V().set(((x + 0.5) / W) * 2 - 1, 1 - ((y + 0.5) / H) * 2, 0.5).unproject(camera);
+        const caster = { ray: { origin: camPos.clone(), direction: far.sub(camPos).normalize() }, near: 0, far: Infinity, layers: camera.layers, params: {} };
+        const hits = [];
+        // Skinned shapes are left out: their raycast wants a real Ray and this one is a plain pair of vectors.
+        scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh && his(o) && o.visible) o.raycast(caster, hits); });
+        hits.sort((p, q) => p.distance - q.distance);
+        if (!hits.length) return { error: `nothing of ${man} lies under px ${x},${y}` };
+        const at = hits[0].point;
+        const place = [camPos.x, camPos.y, camPos.z], aim = [at.x, at.y, at.z];
+        v.setCamera(place, aim, crop.fov);
+        const got = [];
+        for (const k of crop.states) got.push(await draw(k, frame));
+        v.setCamera(null);
+        const differ = (P, Q) => {
+          let px = 0, largest = 0; const span = [W, H, -1, -1], list = [];
+          for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
+            const i = (yy * W + xx) * 4; const d = Math.max(Math.abs(P.d[i] - Q.d[i]), Math.abs(P.d[i + 1] - Q.d[i + 1]), Math.abs(P.d[i + 2] - Q.d[i + 2]), Math.abs(P.d[i + 3] - Q.d[i + 3]));
+            if (!d) continue;
+            px++; if (d > largest) largest = d;
+            if (xx < span[0]) span[0] = xx; if (yy < span[1]) span[1] = yy; if (xx > span[2]) span[2] = xx; if (yy > span[3]) span[3] = yy;
+            if (list.length < 6000) list.push([xx, yy, d, P.d[i] + P.d[i + 1] + P.d[i + 2] - Q.d[i] - Q.d[i + 1] - Q.d[i + 2]]);
+          }
+          return { px, largestStep: largest, of: W * H, spanPx: px ? span : null, list };
+        };
+        cropped = {
+          place: place.map(r3), aim: aim.map(r3), aimPx: [x, y], hit: hits[0].object.name, fovDegreesUpright: crop.fov,
+          stills: got.map((s) => ({ key: s.key, name: s.name, calls: s.calls, triangles: s.triangles, samples: s.samples, ms: s.ms, sameBytesAsFirst: s.url === got[0].url, url: s.url })),
+          compare: got.slice(1).map((s) => ({ name: `${s.name} against the first`, ...differ(got[0].px, s.px) })),
+        };
+        for (const s of got) s.px = null;
+      }
       byFrame.push({
+        cropped,
         frame, size: [W, H],
         boxes: { eyes: eyeBoxes.map((e) => ({ ...e, areaPx: area(e.box) })), head: { box: headBox, areaPx: area(headBox) } },
         states: drawn.map((s) => ({ name: s.name, calls: s.calls, triangles: s.triangles, samples: s.samples, shadowDraws: s.shadowDraws, pose: s.pose, ms: s.ms, sameBytesAsA: s.sameBytesAsA ?? null })),
@@ -248,9 +294,19 @@ try {
       shapes: watched.map((o) => ({ path: path(o), castShadowAsItIs: was.get(o), userDataCastShadow: o.userData.castShadow ?? "not set" })),
       byFrame,
     };
-  }, { seed, PRESET: preset, view, frames, states, man, thing, line, scan, scanTo, probe });
+  }, { seed, PRESET: preset, view, frames, states, man, thing, line, scan, scanTo, probe, crop });
   if (got.error) throw new Error(got.error);
-  // The pictures are only summed here, never written.
+  // The pictures are only summed here, never written, but for --crop-aim's whole stills (see the top).
+  if (cropDir) {
+    const { mkdirSync } = await import("node:fs");
+    mkdirSync(cropDir, { recursive: true });
+    for (const f of got.byFrame) if (f.cropped) f.cropped.stills.forEach((s, i) => {
+      const png = Buffer.from(s.url.slice(s.url.indexOf(",") + 1), "base64");
+      s.sha256 = createHash("sha256").update(png).digest("hex");
+      if (!s.sameBytesAsFirst || i === 0) { s.file = resolve(cropDir, `whole_${f.frame}_${i}_${s.key}.png`); writeFileSync(s.file, png); }
+      delete s.url;
+    });
+  }
   for (const f of got.byFrame) { f.sha256 = f.urls.map((u) => createHash("sha256").update(Buffer.from(u.slice(u.indexOf(",") + 1), "base64")).digest("hex")); delete f.urls; }
   got.ms = Date.now() - t0;
   got.what = { tier, width, height, preset, view, frames, states, man, thing, line, seed, scan };
