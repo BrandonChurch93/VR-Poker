@@ -97,6 +97,20 @@
  * the page; what the page's bundle makes after the mend is read by the same probe and said in the mend's
  * commit, and is on no row. Headset: UNKNOWN.
  *
+ * THE SEVENTH ROW, the same maker read again after its first mend (cb986b30), which was not enough: the
+ * function lack now asks, farthestCorner (letgo.ts), asks no function for a corner; hyp2 is asked 0 times
+ * where farthestCorner is written. Why: the same probe in the page's built bundle read cb986b30 two ways on
+ * the same code. Sixteen reads of the pass, turn about with other code: on seven of them lack's own frame
+ * made 0.45 to 0.78 MB and the pass 14.65 to 15.99 MB; on nine lack's own frame made 1.72 to 2.02 MB, hyp2
+ * asked from lack 0.97 to 1.43 MB, and the pass 17.24 to 19.07 MB (22b60e6c before it, eight reads: 18.11 to
+ * 20.52 MB, lack's own frame 2.49 to 2.76 MB). On the nine no frame of farthestCorner is seen and hyp2 is
+ * read under lack: the engine had folded farthestCorner into lack and not hyp2 into it, so each corner's
+ * number came back from an asking again (STATED from the frames; which of the engine's makers ran lack is
+ * not read). With hyp2's steps written out where the corners are walked there is no asking a corner whether
+ * the engine folds or not: eight reads, lack's own frame 0.51 to 0.85 MB on all eight. This row counts what
+ * is written, in Node, as the sixth does, and reads no MB. SEEN FAILING (MEASURED, Dec 7, 2026) on cb986b30's
+ * letgo.ts: 6,882 calls of farthestCorner, 64,368 askings of hyp2 written in it. Headset: UNKNOWN.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -157,6 +171,10 @@ const LACK = "lack";
 const IN_LACK: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: LACK, asks: "hyp2" };
 /** Askings of hyp2 written in lack that it may make in a call: a quarter of the 19.6 it made (see the head). */
 const LACK_ASKS_A_CALL = 4.9;
+/** What lack asks for the corner of an outline farthest from a point, letgo.ts. */
+const FAR = "farthestCorner";
+/** What is counted in the seventh: letgo.ts, inside farthestCorner, and where it asks hyp2 by name. */
+const IN_FAR: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: FAR, asks: "hyp2" };
 /** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
@@ -452,6 +470,26 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.asks, `askings of hyp2 written in ${LACK} over ${tally.calls} calls (at most ${LACK_ASKS_A_CALL} a call)`).toBeLessThanOrEqual(LACK_ASKS_A_CALL * tally.calls);
     } finally {
       session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${FAR} asks hyp2 0 times where it is written`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_FAR);
+    try {
+      expect(b.counted, `functions named ${FAR} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      const asked = again();
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls, ${FAR} called ${tally.calls} times; where it is written it asked hyp2 ${tally.asks} times (the bar: 0) and made ${tally.arrays + tally.empty} lists and ${tally.objects} objects. No MB are read by this row (see the head). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${FAR} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.asks, `askings of hyp2 written in ${FAR} over ${tally.calls} calls`).toBe(0);
+      expect(tally.arrays + tally.empty + tally.objects, `lists and objects written in ${FAR}`).toBe(0);
+    } finally {
       b.remove();
     }
   });
