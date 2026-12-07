@@ -11,6 +11,7 @@ import { armAim, SLEEVE } from "../hands/sleeve";
 import { restPose } from "../hands/poses";
 import { watchSeat } from "../hands/watch-seat";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
+type ManPose = ReturnType<typeof manPose>;
 import { pathAt } from "../scenes/table/cards";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
@@ -32,21 +33,60 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
  */
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
+interface HeadBoxOffset {
+  minDx: number; minDy: number; minDz: number;
+  maxDx: number; maxDy: number; maxDz: number;
+}
+
+/**
+ * Exact `headBox` from an already-computed `ManPose` without calling `manPose` a second time.
+ * `headBox(world, man, c)` is a pure translation of `p.head`, so we compute the constant delta once per `(world, man)`.
+ */
+const headBoxFromPose = (
+  cache: WorldUiCache | undefined,
+  world: Readonly<World>,
+  man: ManName,
+  p: ManPose,
+  c: ShowcaseConfig,
+): Box => {
+  if (!cache) return headBox(world, man, c);
+  let off = cache.headBoxOffsets.get(man);
+  if (!off) {
+    const hb = headBox(world, man, c);
+    off = {
+      minDx: hb.min[0] - p.head[0],
+      minDy: hb.min[1] - p.head[1],
+      minDz: hb.min[2] - p.head[2],
+      maxDx: hb.max[0] - p.head[0],
+      maxDy: hb.max[1] - p.head[1],
+      maxDz: hb.max[2] - p.head[2],
+    };
+    cache.headBoxOffsets.set(man, off);
+  }
+  return {
+    min: [p.head[0] + off.minDx, p.head[1] + off.minDy, p.head[2] + off.minDz],
+    max: [p.head[0] + off.maxDx, p.head[1] + off.maxDy, p.head[2] + off.maxDz],
+  };
+};
+
 /** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
 const menFacesAndObstacles = (
   world: Readonly<World>,
   c: ShowcaseConfig,
   precomputedFaces?: Box[],
-): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[] } => {
+  cache?: WorldUiCache,
+): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[]; poses: ManPose[] } => {
   const faces: Box[] = precomputedFaces ? precomputedFaces.slice() : [];
   const menHands: Box[] = [];
   const obstacles: Box[] = [];
   const tableObstacles: Box[] = [];
+  const poses: ManPose[] = [];
   for (let mi = 0; mi < MEN.length; mi++) {
     const man = MEN[mi];
     const p = manPose(world, man, c);
+    poses.push(p);
     if (!precomputedFaces) {
-      const hb = headBox(world, man, c);
+      const hb = headBoxFromPose(cache, world, man, p, c);
       faces.push({
         min: [hb.min[0], hb.min[1] - 0.008, hb.min[2]],
         max: [hb.max[0], hb.max[1] + 0.008, hb.max[2]],
@@ -106,7 +146,7 @@ const menFacesAndObstacles = (
       max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
-  return { faces, menHands, obstacles, tableObstacles };
+  return { faces, menHands, obstacles, tableObstacles, poses };
 };
 
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
@@ -552,12 +592,15 @@ const appendLineLookaheadRange = (
   cardsHandOut: Box[],
   stride = 4,
   menHandsOut?: Box[],
+  cache?: WorldUiCache,
+  poseMemo?: Map<number, ManPose>,
 ): void => {
   const lastHead: (Vec3 | null)[] = [null, null, null];
   const baseHead: (Vec3 | null)[] = [null, null, null];
   const baseHeadBox: (Box | null)[] = [null, null, null];
   const lastHandL: (Vec3 | null)[] = [null, null, null];
   const lastHandR: (Vec3 | null)[] = [null, null, null];
+  const per = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
   const movedEnough = (prev: Vec3 | null, cur: Vec3, threshSq: number): boolean => {
     if (!prev) return true;
     const dx = cur[0] - prev[0];
@@ -568,13 +611,19 @@ const appendLineLookaheadRange = (
   const end = Math.max(fromTick, toTick);
   const sw: { -readonly [K in keyof World]: World[K] } = { ...world };
   const sampleManAt = (mi: number, man: ManName, ft: number) => {
-    sw.tick = ft;
-    const p = manPose(sw, man, c);
+    const stepKey = mi * 1_000_000 + Math.floor(ft / per);
+    let p = poseMemo?.get(stepKey);
+    if (!p) {
+      sw.tick = ft;
+      p = manPose(sw, man, c);
+      poseMemo?.set(stepKey, p);
+    }
     if (movedEnough(lastHead[mi], p.head, 0.015 * 0.015)) {
       lastHead[mi] = p.head;
       if (!baseHeadBox[mi]) {
         baseHead[mi] = p.head;
-        const bb = headBox(sw, man, c);
+        sw.tick = ft;
+        const bb = headBoxFromPose(cache, sw, man, p, c);
         baseHeadBox[mi] = bb;
         facesOut.push(bb);
       } else {
@@ -682,6 +731,7 @@ interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
   softBlocked: Map<string, string>;
   lastSpeakerPlace: Map<ManName, Pick<Placement, "p" | "q" | "atEdge">>;
+  headBoxOffsets: Map<ManName, HeadBoxOffset>;
   preplaced: Map<string, { lineId: string; firstPartTick: number; place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
   preplaceJob: PreplaceJob | null;
   readySlot: Map<ManName, { place: Placement; tick: number; eyeP: Vec3; eyeQ: Quat }>;
@@ -712,6 +762,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       slideTargets: new Map(),
       softBlocked: new Map(),
       lastSpeakerPlace: new Map(),
+      headBoxOffsets: new Map(),
       preplaced: new Map(),
       preplaceJob: null,
       readySlot: new Map(),
@@ -752,6 +803,7 @@ const init = (world: World, ctx: Ctx): void => {
       slideTargets: new Map(),
       softBlocked: new Map(),
       lastSpeakerPlace: new Map(),
+      headBoxOffsets: new Map(),
       preplaced: new Map(),
       preplaceJob: null,
       readySlot: new Map(),
@@ -1070,7 +1122,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
-        const { faces, menHands, obstacles, tableObstacles } = menFacesAndObstacles(drawn, c, precomputedFaces);
+        const { faces, menHands, obstacles, tableObstacles, poses: drawnPoses } = menFacesAndObstacles(drawn, c, precomputedFaces, cache);
+        const per = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
+        const drawnStep = Math.floor((tick + 1) / per);
+        const poseMemo = new Map<number, ManPose>();
+        for (let mi = 0; mi < MEN.length; mi++) poseMemo.set(mi * 1_000_000 + drawnStep, drawnPoses[mi]);
         const softObstacles = restObstacles;
         // B1418 (3): Look ahead 30 ticks for any acting man so a freshly-hung or relocated plate clears
         // incoming head movement and stays put for at least 30 ticks without a short intermediate stop.
@@ -1286,7 +1342,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               const laCardsHand = (d.input.cardsHandObstacles ?? []).slice();
               const span = Math.min(240, Math.max(1, d.effEndTick - tick));
               if (span > 4) {
-                appendLineLookaheadRange(world, tick + 1, tick + span, c, laFaces, laObs, laCardsHand, 4, laMenHands);
+                appendLineLookaheadRange(world, tick + 1, tick + span, c, laFaces, laObs, laCardsHand, 4, laMenHands, cache, poseMemo);
               }
               const lastPlace = old ?? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null;
               found = placeCaption(
@@ -1358,7 +1414,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                         const raObs: Box[] = [];
                         const raMenHands: Box[] = [];
                         const raCardsHand: Box[] = [];
-                        appendLineLookaheadRange(world, tick + 48, tick + span, c, raFaces, raObs, raCardsHand, 64, raMenHands);
+                        appendLineLookaheadRange(world, tick + 48, tick + span, c, raFaces, raObs, raCardsHand, 64, raMenHands, cache, poseMemo);
                         blocked = hitsAny(raFaces) || hitsAny(raMenHands) || hitsAny(raCardsHand);
                       }
                     }
@@ -1499,7 +1555,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     if (job) {
       if (job.sliceIdx < job.sliceRanges.length) {
         const [fromT, toT] = job.sliceRanges[job.sliceIdx];
-        appendLineLookaheadRange(world, fromT, toT, c, job.faces, job.obstacles, job.cardsHandObstacles, 4, job.menHands);
+        appendLineLookaheadRange(world, fromT, toT, c, job.faces, job.obstacles, job.cardsHandObstacles, 4, job.menHands, cache);
         job.sliceIdx++;
       } else {
         if (job.sliceRanges.length === 0) {
@@ -1514,6 +1570,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             job.cardsHandObstacles,
             4,
             job.menHands,
+            cache,
           );
         }
         const eyes = eyesView(inputs.head, c);
@@ -1570,7 +1627,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   if (activeRefusal) {
     const eyes = eyesView(inputs.head, c);
     const drawn = { ...world, tick: tick + 1 };
-    const { faces, menHands } = menFacesAndObstacles(drawn, c);
+    const { faces, menHands } = menFacesAndObstacles(drawn, c, undefined, cache);
     const pHands = playerHandObstacles(world, 0.065, true);
     const cards = playerCardsBox(world);
     const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
