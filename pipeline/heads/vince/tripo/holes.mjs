@@ -302,7 +302,7 @@ try {
             const im = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) im.set(buf.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); for (let i = 3; i < im.length; i += 4) im[i] = 255;
             const cc = document.createElement("canvas"); cc.width = W; cc.height = H; cc.getContext("2d").putImageData(new ImageData(im, W, H), 0, 0); depthUrl = cc.toDataURL("image/png");
             g.scene.background = keptBg; undo.reverse().forEach((f) => f()); bk.dispose();
-            ballsAtPx = balls.map((b) => { if (!b) return null; const v = new T.Vector3(); b.getWorldPosition(v); const zM = -v.clone().applyMatrix4(g.camera.matrixWorldInverse).z; v.project(g.camera); return { x: +((v.x + 1) / 2 * W).toFixed(2), y: +((1 - v.y) / 2 * H).toFixed(2), alongTheLensM: +zM.toFixed(5) }; });
+            ballsAtPx = balls.map((b) => { if (!b) return null; const v = new T.Vector3(); b.getWorldPosition(v); const zM = -v.clone().applyMatrix4(g.camera.matrixWorldInverse).z; v.project(g.camera); const at = (q) => { const u = q.clone(); u.project(g.camera); return [+((u.x + 1) / 2 * W).toFixed(2), +((1 - u.y) / 2 * H).toFixed(2)]; }; const ax = (dx, dy, dz) => at(b.parent.localToWorld(b.position.clone().add(new T.Vector3(dx, dy, dz)))); return { x: +((v.x + 1) / 2 * W).toFixed(2), y: +((1 - v.y) / 2 * H).toFixed(2), alongTheLensM: +zM.toFixed(5), tenMmAlongItsParentsAxesAtPx: { x: ax(0.01, 0, 0), y: ax(0, 0.01, 0), z: ax(0, 0, 0.01) } }; });
           }
           hid.forEach((o) => { o.visible = true; });
           for (const [o, m0] of flats) o.material = m0; for (const o of lightsOff) o.visible = true;

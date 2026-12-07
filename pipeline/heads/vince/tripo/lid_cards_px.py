@@ -3,7 +3,8 @@
 
 Reads the pictures lid_cards_px.sh drew (holes.mjs, face.probeDepth and face.probeEyes) and writes the row of the lids at
 his cards (lead's B1946 (4), B2030 (2)); lid_cards_px.json says what is read and where. The bar is his file as it came,
-at rest, plus the floor; ends 1 where a reading of the pair at the look down stands over it.
+at rest, for the rest line; at the look down each tier is read against its own rest with the lead's gives (B2063 (2), (3)); the lowest
+rows are printed beside his file's and the follow reckoned from the ball's turn, not counted. Ends 1 where a counted reading stands over.
 """
 import glob, json, os, sys
 from collections import deque
@@ -73,38 +74,63 @@ def eye_px(p):                                                         # the far
 
 
 bm = balls("film"); BN = box(bm[1], C["nearBoxFromTheNearBallsMiddlePx"]); BF = box(bm[0], C["farBoxFromTheFarBallsMiddlePx"]); zball = bm[0]["alongTheLensM"] * 1000.0
-# the floor: the rough tier drawn twice on the same tree
-floor = {}
-for f in sorted(glob.glob(os.path.join(folder, "rough", "*.png"))):
-    g = os.path.join(folder, "again", os.path.basename(f)); a = np.asarray(Image.open(f).convert("RGB")).astype(int); b = np.asarray(Image.open(g).convert("RGB")).astype(int)
-    d = np.abs(a - b).max(-1); floor[os.path.basename(f)] = {"pxThatDiffer": int((d > 0).sum()), "largest": int(d.max())}
-floorPx = max(v["pxThatDiffer"] for k, v in floor.items() if ".depth." in k or ".probe." in k)
+# the floor: each tier drawn twice on the same tree (lead's B2030 (1), B2063 (1))
+floor = {}; floorPx = {}
+for tier, twice in (("rough", "again"), ("film", "filmagain")):
+    floor[tier] = {}
+    for f in sorted(glob.glob(os.path.join(folder, tier, "*.png"))):
+        g = os.path.join(folder, twice, os.path.basename(f))
+        if not os.path.exists(g): continue
+        a = np.asarray(Image.open(f).convert("RGB")).astype(int); b = np.asarray(Image.open(g).convert("RGB")).astype(int)
+        d = np.abs(a - b).max(-1); floor[tier][os.path.basename(f)] = {"pxThatDiffer": int((d > 0).sum()), "largest": int(d.max())}
+    floorPx[tier] = max([v["pxThatDiffer"] for k, v in floor[tier].items() if ".depth." in k or ".probe." in k] or [None], key=lambda v: -1 if v is None else v)
+
+
+def follow_rows(ball, w):
+    """the picture's rows the iris's middle goes down when the ball turns down by the look down's weight (lead's B2063, added): the
+    point R before the ball's middle, turned w * lookDownDegAtOne about the ball's parent's x, through the ball's own px axes"""
+    ax = ball.get("tenMmAlongItsParentsAxesAtPx")
+    if not ax: return None
+    a = np.radians(w * C["lookDownDegAtOne"]); R = C["eyeballRadiusM"]; v = np.array([0.0, -R * np.sin(a), R * (np.cos(a) - 1)])
+    return round(float(sum(v[i] * (ax[k][1] - ball["y"]) / 0.01 for i, k in enumerate("xyz"))), 1)
+
+
 zh = depth(os.path.join(folder, "his", "rough.rest.at13p3.depth.png")); LH = lobe(zh, BF, zball)
 his = {"theNearLidsNoseEnd": near(zh, BN), "theFarLidsLobe": lobe_row(LH, BF)}
 rows = {"commit": commit, "changes": int(changes), "drawnOnTheGamesCommit": game, "headMirrored": False, "placeM": C["place"], "aimM": C["aim"], "aimInTheHeadsFrameM": C["aimHead"],
         "uprightDeg": C["uprightDeg"], "px": C["px"], "startTick": None, "blink": False, "theShouldersTurnOfThatTickLaid": False,
         "pair": {"pipeline/heads/vince/tripo/built/vince-head.film.glb": fblob, "pipeline/heads/vince/tripo/built/vince-head.rough.glb": rblob}, "hisFileSha256": hissha,
         "ballsMiddlesAtPxLeftThenRight": bm, "nearBoxPx": BN, "farBoxPx": BF,
-        "theFloor": {"what": "the rough tier drawn twice on this tree by this tool: px that differ, picture by picture", "pictures": floor, "mostInACountingPicture": floorPx},
+        "theFloor": {"what": "each tier drawn twice on this tree by this tool: px that differ, picture by picture (null: that tier was drawn once)", "pictures": floor, "mostInACountingPicture": floorPx},
         "hisFileAtRest": his, "stills": {}}
-print("the floor: most px that differ between two runs in a counting picture: %d (lit pictures: %d)" % (floorPx, max(v["pxThatDiffer"] for k, v in floor.items() if ".lit." in k)))
+for t_ in ("rough", "film"):
+    print("the floor, %s: most px that differ between two runs in a counting picture: %s (lit pictures: %s)" % (t_, floorPx[t_], max([v["pxThatDiffer"] for k, v in floor[t_].items() if ".lit." in k] or [None], key=lambda v: -1 if v is None else v)))
 print("his file at rest: near wall %(tallestUnbrokenRunOfThemPx)d px tall (%(rowsWithSkinOverTheSkinBesideIt)d rows), step median %(stepMmMedian).2f mm, largest %(stepMmLargest).2f mm" % his["theNearLidsNoseEnd"], "| far lobe: lowest row %(lowestRowPx)d, %(px)d px, corner fill %(fillOfTheBoxAtItsLowestOuterCorner).3f" % his["theFarLidsLobe"])
-over = 0; hn, hf = his["theNearLidsNoseEnd"], his["theFarLidsLobe"]
+over = 0; hn, hf = his["theNearLidsNoseEnd"], his["theFarLidsLobe"]; by_name = []
 for tier in ("film", "rough"):
-    for face in C["faces"]:
+    fl = floorPx[tier] or 0; rest = None
+    for face in ["rest"] + [f_ for f_ in C["faces"] if f_ != "rest"]:
         z = depth(os.path.join(folder, tier, "%s.%s.at13p3.depth.png" % (tier, face))); n = near(z, BN); L = lobe(z, BF, zball); f = lobe_row(L, BF, LH)
         f.update(eye_px(os.path.join(folder, tier, "%s.%s.at13p3.probe.png" % (tier, face))))
-        f["lowestRowUnderHisFilesPx"] = f["lowestRowPx"] - hf["lowestRowPx"]
-        met = {"theNearWallNoTallerThanHisFiles": n["tallestUnbrokenRunOfThemPx"] <= hn["tallestUnbrokenRunOfThemPx"] + floorPx,
-               "theNearWallsStepNoLargerThanHisFiles": n["stepMmLargest"] <= hn["stepMmLargest"],
-               "theFarLobesLowestRowNoLowerThanHisFiles": f["lowestRowPx"] <= hf["lowestRowPx"] + floorPx,
-               "theFarLobesCornerNoSquarerThanHisFiles": f["fillOfTheBoxAtItsLowestOuterCorner"] <= hf["fillOfTheBoxAtItsLowestOuterCorner"],
-               "theFarLobeNoPxOutsideHisFiles": f["pxOutsideHisFilesLobe"] <= floorPx}
+        if face == "rest":
+            rest = (n, f); ok = n["tallestUnbrokenRunOfThemPx"] <= hn["tallestUnbrokenRunOfThemPx"] + fl; met = {"atRestTheNearWallNoTallerThanHisFiles": bool(ok)}
+            if not ok: by_name.append("%s at rest: the near wall %d px tall, his file's %d (lead's B2063 (3): its own line, taken after the look down)" % (tier, n["tallestUnbrokenRunOfThemPx"], hn["tallestUnbrokenRunOfThemPx"]))
+            bad = []
+        else:
+            sh = C["faces"][face]["shapes"]; fw = {"far": follow_rows(bm[0], sh.get("eyeLookDownLeft", 0)), "near": follow_rows(bm[1], sh.get("eyeLookDownRight", 0))}
+            f["printedNotCounted"] = {"lowestRowPx": f["lowestRowPx"], "hisFilesLowestRowPx": hf["lowestRowPx"], "theFollowReckonedFromTheBallsTurnRows": fw["far"],
+                                      "lowestRowUnderHisFilesPlusTheFollowPx": None if fw["far"] is None else round(f["lowestRowPx"] - hf["lowestRowPx"] - fw["far"], 1), "pxOutsideHisFilesLobe": f["pxOutsideHisFilesLobe"]}
+            n["printedNotCounted"] = {"lowestSuchRowPx": n["lowestSuchRowPx"], "hisFilesLowestSuchRowPx": hn["lowestSuchRowPx"], "theFollowReckonedFromTheBallsTurnRows": fw["near"],
+                                      "lowestRowUnderHisFilesPlusTheFollowPx": None if fw["near"] is None else round(n["lowestSuchRowPx"] - hn["lowestSuchRowPx"] - fw["near"], 1)}
+            met = {"theNearWallNoTallerThanItsOwnRestsAndTheGive": bool(n["tallestUnbrokenRunOfThemPx"] <= rest[0]["tallestUnbrokenRunOfThemPx"] + C["nearWallOverItsOwnRestPx"] + fl),
+                   "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": bool(n["stepMmLargest"] <= rest[0]["stepMmLargest"] + C["nearStepOverItsOwnRestMm"]),
+                   "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": bool(abs(f["fillOfTheBoxAtItsLowestOuterCorner"] - rest[1]["fillOfTheBoxAtItsLowestOuterCorner"]) <= C["farCornerFillWithinOfItsOwnRest"] + 1e-9)}
+            bad = [k for k, v in met.items() if not v]; over += len(bad)
         rows["stills"]["%s.%s" % (tier, face)] = {"theNearLidsNoseEnd": n, "theFarLidsLobe": f, "met": met}
-        bad = [k for k, v in met.items() if not v]; over += (len(bad) if face != "rest" else 0)
-        print("%s %s: near wall %d px tall (%d rows), step median %.2f mm, largest %.2f mm | far lobe: lowest row %d (%+d under his file's), %d px, %d outside his file's, corner fill %.3f; far ball white %d px, disc %d px%s" % (
-            tier, face, n["tallestUnbrokenRunOfThemPx"], n["rowsWithSkinOverTheSkinBesideIt"], n["stepMmMedian"], n["stepMmLargest"], f["lowestRowPx"], f["lowestRowUnderHisFilesPx"], f["px"], f["pxOutsideHisFilesLobe"], f["fillOfTheBoxAtItsLowestOuterCorner"], f["whitePx"], f["discPx"],
-            ("  NOT MET: " + ", ".join(bad)) if bad else ""))
+        print("%s %s: near wall %d px tall (%d rows), step median %.2f mm, largest %.2f mm, lowest row %s | far lobe: lowest row %d (%+d under his file's), %d px, %d outside his file's, corner fill %.3f; far ball white %d px, disc %d px%s%s" % (
+            tier, face, n["tallestUnbrokenRunOfThemPx"], n["rowsWithSkinOverTheSkinBesideIt"], n["stepMmMedian"], n["stepMmLargest"], n["lowestSuchRowPx"], f["lowestRowPx"], f["lowestRowPx"] - hf["lowestRowPx"], f["px"], f["pxOutsideHisFilesLobe"], f["fillOfTheBoxAtItsLowestOuterCorner"], f["whitePx"], f["discPx"],
+            "" if face == "rest" else " | the follow reckoned: far %s rows, near %s rows" % (fw["far"], fw["near"]), ("  NOT MET: " + ", ".join(bad)) if bad else ""))
+rows["notMetByNameAtRest"] = by_name; print("\n".join(by_name))
 rows["readingsNotMetAtTheLookDown"] = int(over)
 with open(out, "w") as fo:
     json.dump(rows, fo, indent=1); fo.write("\n")
