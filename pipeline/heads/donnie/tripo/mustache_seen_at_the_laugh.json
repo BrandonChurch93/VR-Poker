@@ -288,7 +288,7 @@
    }
   },
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "boxMm": [
     -60.0,
     -170.0,
@@ -428,7 +428,7 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 16302,
+     "places": 16303,
      "mm2": 1018.9,
      "meanColour": [
       84,
@@ -591,7 +591,7 @@
    }
   },
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "boxMm": [
     -52.0,
     -150.0,
@@ -668,5 +668,5 @@
    }
   }
  },
- "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading."
+ "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here."
 }

@@ -1795,7 +1795,7 @@ describe("Donnie's rough head carries the hair's fold's texels step nc1 and diff
   const BEFORE = "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2";
   const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
   it("rough: the draws, the materials' numbers, the nodes and the skins are those of the rough before it; of the pictures the normal one alone differs", () => {
-    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_rows_sha256_205d9630_against_sha256_90406a6d.json`, "utf8"));
+    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_rows_sha256_fa1c1f2c_against_sha256_90406a6d.json`, "utf8"));
     console.log(`donnie tripo head, rough, the step nc1 against sha256 ${r.a.sha256.slice(0, 8)}: read on sha256 ${r.b.sha256.slice(0, 8)} (${r.b.bytes} B); pictures' bytes ${r.pictures.a.map((p) => p.bytes).join(",")} then ${r.pictures.b.map((p) => p.bytes).join(",")}`);
     expect(r.a.sha256).toBe(BEFORE);
     expect(r.b.sha256, "the reading is of this folder's rough file").toBe(own());
@@ -1817,7 +1817,7 @@ describe("Donnie's rough head carries the hair's fold's texels step nc1 and diff
     }
   });
   it("rough: 17 px of the normal picture differ, in one row of it, and no px of another picture", () => {
-    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_pictures_sha256_205d9630_against_sha256_90406a6d.json`, "utf8"));
+    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_pictures_sha256_fa1c1f2c_against_sha256_90406a6d.json`, "utf8"));
     const n = r.pictures[1];
     console.log(`donnie tripo head, rough, the step nc1: ${r.pxThatDifferInAll} px differ in all; picture 1 (${n.b.name}, ${n.b.size.join("x")}) ${n.pxThatDiffer} px, box ${n.box.join(",")}, greatest change ${n.greatestChangeOf255} of 255`);
     expect(r.a.sha256).toBe(BEFORE);

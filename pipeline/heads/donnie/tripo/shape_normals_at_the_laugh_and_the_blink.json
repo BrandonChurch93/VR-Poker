@@ -133,7 +133,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "points": 6664,
    "skinPoints": 4346,
    "skinTriangles": 7241,
@@ -177,22 +177,22 @@
      "allOfTheHead": {
       "pointsTheFaceMoves": 3691,
       "offOver5Deg": 1974,
-      "offOver10Deg": 1425,
-      "offOver20Deg": 768,
-      "offOver30Deg": 427,
+      "offOver10Deg": 1426,
+      "offOver20Deg": 775,
+      "offOver30Deg": 437,
       "largestOffDeg": 152.1,
-      "meanOffDeg": 12.44,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 32684.0
+      "meanOffDeg": 12.48,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 33072.1
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
       "offOver5Deg": 427,
-      "offOver10Deg": 384,
-      "offOver20Deg": 263,
-      "offOver30Deg": 157,
+      "offOver10Deg": 385,
+      "offOver20Deg": 270,
+      "offOver30Deg": 167,
       "largestOffDeg": 120.4,
-      "meanOffDeg": 26.68,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5684.0
+      "meanOffDeg": 27.02,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6072.1
      }
     },
     "blink": {
@@ -235,29 +235,30 @@
       "viseme_aa": false,
       "jawOpen": false
      },
-     "largestTurnOfTheSurfaceDeg": 167.0,
+     "largestTurnOfTheSurfaceDeg": 172.4,
      "allOfTheHead": {
       "pointsTheFaceMoves": 2996,
-      "offOver5Deg": 1504,
-      "offOver10Deg": 1095,
-      "offOver20Deg": 606,
-      "offOver30Deg": 362,
-      "largestOffDeg": 166.2,
-      "meanOffDeg": 14.04,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 52963.4
+      "offOver5Deg": 1506,
+      "offOver10Deg": 1096,
+      "offOver20Deg": 602,
+      "offOver30Deg": 363,
+      "largestOffDeg": 172.1,
+      "meanOffDeg": 13.53,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 53127.9
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
-      "offOver5Deg": 440,
-      "offOver10Deg": 410,
-      "offOver20Deg": 348,
-      "offOver30Deg": 247,
-      "largestOffDeg": 166.2,
-      "meanOffDeg": 48.49,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6868.8
+      "offOver5Deg": 442,
+      "offOver10Deg": 411,
+      "offOver20Deg": 344,
+      "offOver30Deg": 248,
+      "largestOffDeg": 172.1,
+      "meanOffDeg": 45.05,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 7033.3
      }
     }
    }
   }
- }
+ },
+ "readAgainOnTheLandedRough": "B2711 (1): rough read again by reread_composites.py's runs on sha256 fa1c1f2c (the corner rows back, commit 86a104da) against its run on sha256 205d9630; 25 values of rough's entry differ from the reading before; film's entry stands (film sha256 e5d84f06, not changed)."
 }

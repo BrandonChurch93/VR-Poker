@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2711 (1): rough's two stills were drawn again on this same scratch commit with this folder's rough file of commit 86a104daa63137d59b26e2e75aadfe04d1a7f217 (sha256 fa1c1f2c, the corner rows back) handed to ring_still.mjs by --head; film's stills and readings are those of the reading before (film sha256 e5d84f06, not changed).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -37,7 +37,7 @@
  ],
  "tiers": {
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "head": "donnie-head.rough.glb",
    "rest": {
     "still": "rough.rest.png",
@@ -134,7 +134,7 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "eb4b4c3e46980a24a64fc412bdb41eb5308a8108bdd76051b0d7d966b4d8f218",
+    "stillSha256": "bab355f200e13c8a8cf74f5ac39e204dc5c412c8bb2770a0e31bdb24010a9730",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -169,10 +169,10 @@
      "onTheStill": {
       "meanColour": [
        255.0,
-       203.9,
+       204.0,
        182.6
       ],
-      "lum": 213.2,
+      "lum": 213.3,
       "partWhoseRedIs255": 1.0,
       "partWhoseRedIs250OrMore": 1.0,
       "greenOverRed": 0.8
@@ -183,7 +183,7 @@
        106.6,
        107.8
       ],
-      "lum": 128.5,
+      "lum": 128.6,
       "greenOverRed": 0.509
      },
      "leansUpDeg": {
@@ -193,15 +193,15 @@
      }
     },
     "body": {
-     "px": 1371,
+     "px": 1372,
      "onTheStill": {
       "meanColour": [
        241.1,
        158.7,
        128.9
       ],
-      "lum": 174.0,
-      "partWhoseRedIs255": 0.436,
+      "lum": 174.1,
+      "partWhoseRedIs255": 0.437,
       "partWhoseRedIs250OrMore": 0.493,
       "greenOverRed": 0.658
      },
@@ -215,14 +215,14 @@
       "greenOverRed": 0.549
      },
      "leansUpDeg": {
-      "mean": 5.8,
+      "mean": 5.9,
       "least": -32.8,
       "most": 59.3
      }
     },
     "bandOverBody": {
      "lumOnTheStill": 1.225,
-     "lumOfThePaint": 0.922
+     "lumOfThePaint": 0.923
     }
    }
   },

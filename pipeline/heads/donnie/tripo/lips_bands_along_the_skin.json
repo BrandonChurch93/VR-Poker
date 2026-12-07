@@ -1151,7 +1151,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/lip_profile.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "skinTriangles": 7241,
    "mixes": {
     "laughPeak": {
@@ -2154,15 +2154,15 @@
          "heightAsPartOfTheMustachesWidth": 0.0951
         },
         "widestSpeech": {
-         "lengthMm": 15.64,
-         "overRest": 1.294,
+         "lengthMm": 16.8,
+         "overRest": 1.391,
          "yMm": [
           -139.0,
           -151.9
          ],
          "heightMm": 12.89,
          "heightOverRest": 1.211,
-         "leansUpDegMeanByLength": -16.9,
+         "leansUpDegMeanByLength": -4.1,
          "heightAsPartOfTheMustachesWidth": 0.1159
         }
        },
@@ -2294,5 +2294,6 @@
    "+15": 0.0506,
    "-15": 0.0485
   }
- }
+ },
+ "readAgainOnTheLandedRough": "B2711 (1): rough read again by reread_composites.py's runs on sha256 fa1c1f2c (the corner rows back, commit 86a104da) against its run on sha256 205d9630; 3 values of rough's entry differ from the reading before; film's entry stands (film sha256 e5d84f06, not changed)."
 }

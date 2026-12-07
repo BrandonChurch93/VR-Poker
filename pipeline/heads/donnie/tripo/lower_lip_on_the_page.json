@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2711 (1): rough's two stills were drawn again on this same scratch commit with this folder's rough file of commit 86a104daa63137d59b26e2e75aadfe04d1a7f217 (sha256 fa1c1f2c, the corner rows back) handed to ring_still.mjs by --head; film's stills and readings are those of the reading before (film sha256 e5d84f06, not changed).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -1060,7 +1060,7 @@
    }
   },
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.rest.png",
@@ -1372,7 +1372,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.laugh.png",
-    "pictureSha256": "eb4b4c3e46980a24a64fc412bdb41eb5308a8108bdd76051b0d7d966b4d8f218",
+    "pictureSha256": "bab355f200e13c8a8cf74f5ac39e204dc5c412c8bb2770a0e31bdb24010a9730",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 188.7,
     "skinRows": 40,
