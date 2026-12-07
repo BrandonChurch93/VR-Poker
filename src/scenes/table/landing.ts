@@ -192,13 +192,33 @@ export const depthBetween = (a: Poly, b: Poly): number => {
 export const footprintOf = (t: Thing): Poly => {
   const kind = kindOf(t.kind);
   const q = qUnit(t.q);
-  const up = qTurn(q, [0, 1, 0]);
-  if (kind.shape === "disc" && Math.abs(up[1]) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
-  const [w, h, d] = kind.size;
+  // The turn of kinds.ts's qTurn, worked out here number by number in qTurn's own order, so that the outline is
+  // the same to the last bit (tests/table.landing.test.ts) and no list is made but the corners themselves (the
+  // lead's B2278, 5; tests/table.steady-alloc.test.ts, the fourth row). Before, a call made 24 lists for a box:
+  // seven of the two signs, eight corners of the box before the turn, eight after it and the way up, and each
+  // was walked or taken apart by name, which makes more.
+  const x = q[0];
+  const y = q[1];
+  const z = q[2];
+  const qw = q[3];
+  // The way up, turned: qTurn(q, [0, 1, 0])[1].
+  const upX = 2 * (y * 0 - z * 1);
+  const upY = 2 * (z * 0 - x * 0);
+  const upZ = 2 * (x * 1 - y * 0);
+  const up1 = 1 + qw * upY + (z * upX - x * upZ);
+  if (kind.shape === "disc" && Math.abs(up1) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
+  const w = kind.size[0];
+  const h = kind.size[1];
+  const d = kind.size[2];
   const corners: Flat[] = [];
-  for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
-    const c = qTurn(q, [sx * w, sy * h, sz * d]);
-    corners.push([t.p[0] + c[0], t.p[2] + c[2]]);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
+    const v0 = (i === 0 ? -0.5 : 0.5) * w;
+    const v1 = (j === 0 ? -0.5 : 0.5) * h;
+    const v2 = (k === 0 ? -0.5 : 0.5) * d;
+    const tx = 2 * (y * v2 - z * v1);
+    const ty = 2 * (z * v0 - x * v2);
+    const tz = 2 * (x * v1 - y * v0);
+    corners.push([t.p[0] + (v0 + qw * tx + (y * tz - z * ty)), t.p[2] + (v2 + qw * tz + (x * ty - y * tx))]);
   }
   return hullOf(corners);
 };
