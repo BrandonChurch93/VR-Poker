@@ -5,11 +5,13 @@
 // Bars:
 //   1. Opening line slant against inter-eye corner line <= 0.0 deg (+ = slants down toward nose).
 //   2. Opening middle height >= 16.0% and <= 26.0% of eye width (1.3x F1's larger eye 20.2%, B2649 (3)).
-//   3. Brightest px inside the opening >= 220/255 (separate expected-failure row naming the light's builder & B2649 (3)).
+//   3. Brightest px inside the opening >= 220/255 (with readTheList() so Sal looks at You, B2682).
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { readTheList } from '../src/sound/testing/listread.ts';
+import { makeWorldTake, worldTakeText } from '../src/capture/worldtake.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const require = createRequire(path.join(ROOT, 'package.json'));
@@ -18,8 +20,8 @@ const { chromium } = require('playwright');
 const W = 640;
 const H = 480;
 const SEAT_EYE: [number, number, number] = [0, 1.25, 0.898];
-const BOX_R: [number, number, number, number] = [175, 198, 285, 255];
-const BOX_L: [number, number, number, number] = [360, 198, 470, 255];
+const BOX_R: [number, number, number, number] = [175, 148, 285, 208];
+const BOX_L: [number, number, number, number] = [355, 154, 465, 214];
 
 const MAX_NOSEWARD_SLANT_DEG = 0.0;
 const MIN_MID_H_SHARE = 0.16;
@@ -176,7 +178,11 @@ describe('sal laughing eye opening (B2617 (6))', () => {
   let browser: any = null;
   let baseUrl = '';
 
+  let takeText = '';
+
   beforeAll(async () => {
+    await readTheList();
+    takeText = worldTakeText(makeWorldTake({ preset: 'night.first', seed: 1988, line: 'F1.03', captions: false }));
     const port = 4500 + Math.floor(Math.random() * 400);
     baseUrl = `http://127.0.0.1:${port}/`;
     srv = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--bypass-lock'], {
@@ -219,11 +225,10 @@ describe('sal laughing eye opening (B2617 (6))', () => {
       await page.goto(`${baseUrl}?mode=capture&preset=night.first&line=F1.03&seed=1988&tier=${tier}&dart=0&width=64&height=48`, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), null, { timeout: 90_000 });
       await page.evaluate(() => (window as any).vrPoker.ready);
-      const patches = await page.evaluate(async ({ seatEye, w, h, boxR, boxL }) => {
+      const patches = await page.evaluate(async ({ seatEye, w, h, boxR, boxL, takeText: tkText }) => {
         const v = (window as any).vrPoker;
         v.setCaptions(false);
-        const tk = await v.makeTake({ preset: 'night.first', seed: 1988, captions: false, line: 'F1.03' });
-        await v.loadTake(tk.text);
+        await v.loadTake(tkText);
         v.setFormat(64, 48);
         await v.frame(124);
         let root = (window as any).vrPokerWorld?.lights?.group;
@@ -246,7 +251,7 @@ describe('sal laughing eye opening (B2617 (6))', () => {
           eyeR: Array.from(ctx.getImageData(boxR[0], boxR[1], boxR[2] - boxR[0], boxR[3] - boxR[1]).data),
           eyeL: Array.from(ctx.getImageData(boxL[0], boxL[1], boxL[2] - boxL[0], boxL[3] - boxL[1]).data),
         };
-      }, { seatEye: SEAT_EYE, w: W, h: H, boxR: BOX_R, boxL: BOX_L });
+      }, { seatEye: SEAT_EYE, w: W, h: H, boxR: BOX_R, boxL: BOX_L, takeText });
 
       const eR = detectEye(patches.eyeR, BOX_R[2] - BOX_R[0], BOX_R[3] - BOX_R[1], BOX_R[0], BOX_R[1]);
       const eL = detectEye(patches.eyeL, BOX_L[2] - BOX_L[0], BOX_L[3] - BOX_L[1], BOX_L[0], BOX_L[1]);
@@ -279,7 +284,7 @@ describe('sal laughing eye opening (B2617 (6))', () => {
       expect(failures).toEqual([]);
     }, 180_000);
 
-    it.fails(`${tier}: F1.03 f124 laugh glint >= 220/255 (expected failure per B2649 (3), routed to light's builder for src/world/lights.ts pitched-head cornea catchlight)`, async () => {
+    it(`${tier}: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682)`, async () => {
       const { eR, eL } = await measureTier(tier);
       const failures: string[] = [];
       for (const [label, eye] of [['eyeR', eR], ['eyeL', eL]] as const) {
