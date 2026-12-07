@@ -129,10 +129,16 @@ const PIN_WIDTH_RAD = 0.005;
 // lead's B2010 (1)), the bar's line above untouched (0.30 rad; the width 0.005 rad):
 //   seed 1987 Donnie 0.2396 (tick 109,720, idle) -> 0.2246 (tick 19,756, idle, line D1.99).
 // MEASURED on b777b5cc's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 /
-// b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269. Mover: STATED, not halved: it comes with this
-// branch's side of the merge (the 34 commits of agent/rough-bodies that next19 did not hold; next19 alone reads
-// 0.2396 by the joiner's reading above); which of them moves it is UNKNOWN. The other five read inside their pins'
-// width there (Vince 0.2431 / 0.2341 / 0.2400 pinned; Donnie seed 2 0.2342, seed 3 0.2288 against 0.2321).
+// b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269. Mover: MEASURED by halving on
+// b8af1f4f (the lead's B2065 (6), B2092 (4)), silent lengths: hunk 8 of src/scenes/sal/puppet/system.ts against next19's
+// (blob 986522ef against 5e3a942f), the block "ONE LOOK WHILE A MAN'S OWN ROW SOUNDS", its branch
+// `if (saidTo !== null)`: the men's `saidToOf` says whom a man's own row is said to, where next19 held the heads'
+// listener rule. It stands in this form since the merge 2fbdb30f (the men's e099d8e3 and the heads' 07542430 written
+// as one). With that hunk alone as next19 wrote it the night reads 0.2396 at tick 109,720 again. Tried alone and not
+// the mover: the held look's bound, the body's laugh by the row's beats, "himself -> cards" with the coming row,
+// Donnie's drawer (src/scenes/donnie/built/man.ts and played.ts as next19 wrote them). UNKNOWN: whether e099d8e3
+// alone moves it or the writing as one. The other five read inside their pins' width there (Vince 0.2431 / 0.2341 /
+// 0.2400 pinned; Donnie seed 2 0.2342, seed 3 0.2288 against 0.2321).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
   Donnie: { 2: 0.2342, 1987: 0.2246, 3: 0.2321 },
