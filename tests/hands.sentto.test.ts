@@ -85,9 +85,11 @@ describe("a source names the place of a thing let go (the lead's B1909)", () => 
       let held = true;
       const go = (n: number) => {
         for (let i = 0; i < n; i++) {
+          // (the tick the engine steps is the world's tick as the step begins: src/core/engine.ts)
+          const tick = b.world.tick;
           b.step(1);
           const holds = b.world.hands.left.holds;
-          if (held && holds === null) letGoTick = b.world.tick;
+          if (held && holds === null) letGoTick = tick;
           held = holds !== null;
           const to = more().left.sentTo;
           if (to)

@@ -815,8 +815,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * before this on a merge with the table's 40811bae (tests/hands.stroke-calls): the stroke asked the table's play
    * 147 to 234 times a carry, one call of it 7 to 198 ms, the hands' own step 201 to 8167 ms at the worst. So on a
    * table that says it takes a place the stroke's speed is STROKE.setSpeed, it does not rise, and on the tick the
-   * thing is let go the place is named (h.named; `at`, below, hands it on as a press; system.ts writes it into
-   * the hands' slice). A table that does not say so: as before.
+   * thing is let go the place is named (h.named; `input`, below, gives it as HandInput.sentTo, the lead's B1909;
+   * system.ts writes it into the hands' slice). A table that does not say so: as before.
    */
   const takesPlace = (): boolean => port.letGoTakesPlace === true;
   /** The thing in a carrying hand, if it is one the last stroke sends on (the bound's flag on, and a table that can say where it would rest). */
@@ -1748,7 +1748,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const input = (side: HandSide): HandInput => {
     const h = s[side];
     const wrist: Pose = { p: h.p, q: h.q };
-    return { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), holds: h.holds };
+    // (sentTo: the place named for the thing let go this tick, on a table that takes a place; the lead's B1909)
+    return { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), holds: h.holds, ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();
@@ -1774,7 +1775,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           stepOnce(world);
         }
       }
-      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: (["left", "right"] as const).flatMap((side) => (s[side].named ? [`letgo.to:${side}:${s[side].named![0]}:${s[side].named![1]}`] : [])) };
+      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
     load(state: unknown) {
