@@ -630,6 +630,44 @@ describe("Donnie's lids at his laugh's peak from the seat: the lower lid's edge 
 });
 
 /**
+ * B2902 (1), row first: at rest the dark part of each eye is one whole piece, no specks, on both eyes, close and from the seat (a reader
+ * calls rough's discs "pale grey irises with the pupil in dark specks" on a close sheet and from the seat). dark_part_of_each_eye.py
+ * counts, in a still of ring_still.mjs and with pupil_mark.py --whole-ball's counting copy, the ball's px under Lum 60 and their joined
+ * pieces; dark_part_of_each_eye_on_the_page.json holds the readings (from the seat at 26.3 on both drawers, at 17 on ss, at 13.3 on gl).
+ * The bar: 1 piece an eye and 0 px in any other piece. No close still is read yet, and the last row says so until one is. The rows do
+ * not say how the eye looks.
+ */
+describe("Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1))", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/dark_part_of_each_eye_on_the_page.json`, "utf8"));
+  const own = (tier) => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+  for (const tier of ["film", "rough"]) {
+    for (const key of ["rest_26.3_ss", "rest_26.3_gl", "rest_17_ss", "rest_13.3_gl"]) {
+      it(`${tier}, from the seat, ${key.replaceAll("_", " ")}: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file`, () => {
+        const r = page.tiers[tier]?.[key];
+        expect(r, `no reading ${key} of the ${tier} head`).toBeTruthy();
+        const eyes = r.eyesFromThePicturesLeft;
+        console.log(`donnie tripo head, ${tier}, the dark part of each eye, ${key}, read in ${r.checkout.slice(0, 8)}: ${eyes.map((e) => `ball ${e.ballPx} px, disc ${e.discPx}, dark ${e.darkPx} in ${e.pieces} pieces, largest ${e.largestPx}, in other pieces ${e.pxInOtherPieces}, dark beside the ball not the ball's ${e.darkPxBesideTheBallNotTheBalls}, disc not dark ${e.discPxNotDark} (the highlight ${e.ofThemTheHighlight})`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own(tier).slice(0, 8)}`);
+        expect(r.headSha256).toBe(own(tier));
+        expect(eyes.length).toBe(2);
+        for (const e of eyes) {
+          expect(e.pieces).toBe(1);
+          expect(e.pxInOtherPieces).toBe(0);
+        }
+      });
+    }
+    it(`${tier}, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file`, () => {
+      const r = page.tiers[tier]?.rest_close_gl;
+      expect(r, `no close still of the ${tier} head is read yet`).toBeTruthy();
+      expect(r.headSha256).toBe(own(tier));
+      for (const e of r.eyesFromThePicturesLeft) {
+        expect(e.pieces).toBe(1);
+        expect(e.pxInOtherPieces).toBe(0);
+      }
+    });
+  }
+});
+
+/**
  * B1824 (2), the lead's bars with the lens named: from the seat at 26.3 degrees upright (the number 26.3 handed to the page's camera, 3.0
  * times) the lower and the upper lid's edge step under 1.3 px in every column and 0 px of an edge cross the ball, on both tiers at both
  * looks (held on the player; at his cards as the page shows it at frame 33), the page's own eye shapes. And B1824 (1): the shut eye stays

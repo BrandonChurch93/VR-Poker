@@ -1,0 +1,1240 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+ "what": "the dark part of each eye (the ball's px under Lum 60) and its joined pieces, from the seat, the look held on the player, on stills of ring_still.mjs with the head file and with pupil_mark.py --whole-ball's counting copy; the key says the face, the number handed to setCamera and the drawer; no close still is read yet",
+ "tiers": {
+  "rough": {
+   "rest_26.3_ss": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26.rough.png",
+     "sha256": "019239a87e404e273001d722b13540f9952cb4eb934b421b110ee9ca39354ca9"
+    },
+    "marked": {
+     "still": "wb26.rough.png",
+     "sha256": "99e78d59a56ade1003e44bc734c5a6a3fef7828a786b8dec9398eb422a349aa7"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       567,
+       310,
+       601,
+       326
+      ],
+      "ballPx": 397,
+      "discPx": 161,
+      "darkPx": 178,
+      "pieces": 1,
+      "largestPx": 178,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 45,
+      "discPxNotDark": 60,
+      "ofThemTheHighlight": 54,
+      "discNotDarkMeanColour": [
+       141.2,
+       93.7,
+       75.2
+      ]
+     },
+     {
+      "boxPx": [
+       602,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 492,
+      "discPx": 205,
+      "darkPx": 267,
+      "pieces": 1,
+      "largestPx": 267,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 24,
+      "discPxNotDark": 52,
+      "ofThemTheHighlight": 46,
+      "discNotDarkMeanColour": [
+       132.2,
+       86.5,
+       68.7
+      ]
+     }
+    ]
+   },
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "rest_26.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26gl.rough.png",
+     "sha256": "09425304c99452bb6c68062aa9e6658cdeea831ca715631353f3ccb65b9e9dd6"
+    },
+    "marked": {
+     "still": "wb26gl.rough.png",
+     "sha256": "2bdbe2a4c81a9568150f71c3eda56d39b69b5b24c25b96a6bfd35b7c54d4a1e3"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       568,
+       310,
+       601,
+       326
+      ],
+      "ballPx": 396,
+      "discPx": 161,
+      "darkPx": 179,
+      "pieces": 1,
+      "largestPx": 179,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 44,
+      "discPxNotDark": 59,
+      "ofThemTheHighlight": 53,
+      "discNotDarkMeanColour": [
+       143.3,
+       96.2,
+       77.0
+      ]
+     },
+     {
+      "boxPx": [
+       602,
+       309,
+       721,
+       325
+      ],
+      "ballPx": 488,
+      "discPx": 204,
+      "darkPx": 267,
+      "pieces": 1,
+      "largestPx": 267,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 25,
+      "discPxNotDark": 51,
+      "ofThemTheHighlight": 45,
+      "discNotDarkMeanColour": [
+       139.8,
+       94.7,
+       75.7
+      ]
+     }
+    ]
+   },
+   "rest_17_ss": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n17.rough.png",
+     "sha256": "8ba4ad045acdaece41a76ae2b0ccc5787873fbe0e4645a37e2e7d9bf79dd9fb6"
+    },
+    "marked": {
+     "still": "wb17.rough.png",
+     "sha256": "0047cadb89b9aa8ca39e5f13a7f9b0096d8881ebfb79ff86103c31a53d703599"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       526,
+       282,
+       581,
+       308
+      ],
+      "ballPx": 989,
+      "discPx": 403,
+      "darkPx": 452,
+      "pieces": 1,
+      "largestPx": 452,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 93,
+      "discPxNotDark": 140,
+      "ofThemTheHighlight": 134,
+      "discNotDarkMeanColour": [
+       120.2,
+       71.2,
+       55.2
+      ]
+     },
+     {
+      "boxPx": [
+       701,
+       280,
+       768,
+       306
+      ],
+      "ballPx": 1214,
+      "discPx": 495,
+      "darkPx": 670,
+      "pieces": 1,
+      "largestPx": 670,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 54,
+      "discPxNotDark": 106,
+      "ofThemTheHighlight": 100,
+      "discNotDarkMeanColour": [
+       106.3,
+       59.0,
+       44.8
+      ]
+     }
+    ]
+   },
+   "rest_13.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n13gl.rough.png",
+     "sha256": "8d15d4bf77b7f24252f890a467b64e88fecf7793184ccdcc74f9624f5d6f6da6"
+    },
+    "marked": {
+     "still": "wb13gl.rough.png",
+     "sha256": "7389f10b872da802e2142c91e916062f444644e3332fedd5cf6864d9a85962d8"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       494,
+       259,
+       565,
+       294
+      ],
+      "ballPx": 1624,
+      "discPx": 665,
+      "darkPx": 755,
+      "pieces": 1,
+      "largestPx": 755,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 136,
+      "discPxNotDark": 220,
+      "ofThemTheHighlight": 215,
+      "discNotDarkMeanColour": [
+       104.8,
+       54.4,
+       40.8
+      ]
+     },
+     {
+      "boxPx": [
+       719,
+       257,
+       805,
+       291
+      ],
+      "ballPx": 2005,
+      "discPx": 820,
+      "darkPx": 1092,
+      "pieces": 1,
+      "largestPx": 1092,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 94,
+      "discPxNotDark": 182,
+      "ofThemTheHighlight": 177,
+      "discNotDarkMeanColour": [
+       100.4,
+       51.8,
+       38.4
+      ]
+     }
+    ]
+   },
+   "laugh_26.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26.rough.laugh.png",
+     "sha256": "fcbc3847f8aeecc34428df4114fa26f979fe143a9f99f462e3816d2db6cccdd0"
+    },
+    "marked": {
+     "still": "wb26.rough.laugh.png",
+     "sha256": "d0ea7ecdea86a83209bf26fc3cf92042dcde401a6092282b8bcee9aac7e40d4b"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       568,
+       312,
+       600,
+       322
+      ],
+      "ballPx": 214,
+      "discPx": 71,
+      "darkPx": 102,
+      "pieces": 1,
+      "largestPx": 102,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 32,
+      "discPxNotDark": 28,
+      "ofThemTheHighlight": 26,
+      "discNotDarkMeanColour": [
+       131.5,
+       81.0,
+       63.0
+      ]
+     },
+     {
+      "boxPx": [
+       601,
+       311,
+       721,
+       321
+      ],
+      "ballPx": 251,
+      "discPx": 85,
+      "darkPx": 156,
+      "pieces": 3,
+      "largestPx": 154,
+      "pxInOtherPieces": 2,
+      "otherPieces": [
+       {
+        "px": 1,
+        "boxPx": [
+         601,
+         320,
+         601,
+         320
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         714,
+         321,
+         714,
+         321
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 19,
+      "discPxNotDark": 21,
+      "ofThemTheHighlight": 20,
+      "discNotDarkMeanColour": [
+       144.0,
+       99.0,
+       80.0
+      ]
+     }
+    ]
+   },
+   "laugh_13.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n13.rough.laugh.png",
+     "sha256": "64f2ec7059b5f3ae63455f0afbe8b1cbcd2f53ede16bf14b706b7b1fd55ec5c6"
+    },
+    "marked": {
+     "still": "wb13.rough.laugh.png",
+     "sha256": "19ede5f727d803940845ce9c2cb93492f4272f6aeff8cd2f20e6541bf46527b7"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       494,
+       264,
+       562,
+       285
+      ],
+      "ballPx": 888,
+      "discPx": 310,
+      "darkPx": 439,
+      "pieces": 1,
+      "largestPx": 439,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 120,
+      "discPxNotDark": 107,
+      "ofThemTheHighlight": 104,
+      "discNotDarkMeanColour": [
+       107.0,
+       54.7,
+       41.0
+      ]
+     },
+     {
+      "boxPx": [
+       563,
+       261,
+       804,
+       285
+      ],
+      "ballPx": 1066,
+      "discPx": 351,
+      "darkPx": 665,
+      "pieces": 1,
+      "largestPx": 665,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 80,
+      "discPxNotDark": 66,
+      "ofThemTheHighlight": 63,
+      "discNotDarkMeanColour": [
+       100.7,
+       50.0,
+       37.0
+      ]
+     }
+    ]
+   }
+  },
+  "film": {
+   "rest_26.3_ss": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26.film.png",
+     "sha256": "b0b390c3323f6d08dd7a52d071797fe4b79efe1bfbf8113018accbe8beb8a2a5"
+    },
+    "marked": {
+     "still": "wb26.film.png",
+     "sha256": "ea0c07df5f4665cdfbb501fdfd0efe2518b0dd8e58af9b940bb7ff4020c3de57"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       566,
+       310,
+       601,
+       327
+      ],
+      "ballPx": 419,
+      "discPx": 165,
+      "darkPx": 202,
+      "pieces": 1,
+      "largestPx": 202,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 24,
+      "discPxNotDark": 44,
+      "ofThemTheHighlight": 44,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       602,
+       309,
+       722,
+       325
+      ],
+      "ballPx": 510,
+      "discPx": 201,
+      "darkPx": 271,
+      "pieces": 1,
+      "largestPx": 271,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 14,
+      "discPxNotDark": 44,
+      "ofThemTheHighlight": 44,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "rest_26.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26gl.film.png",
+     "sha256": "ca63db77baa9524f7e32f331494390892b639418a2eea779759c5b93e053a8d7"
+    },
+    "marked": {
+     "still": "wb26gl.film.png",
+     "sha256": "00abf75e469800170b8be9d2f9c88b629abb41230a297af5d771f3424897b4e8"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       566,
+       310,
+       601,
+       327
+      ],
+      "ballPx": 419,
+      "discPx": 164,
+      "darkPx": 200,
+      "pieces": 1,
+      "largestPx": 200,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 24,
+      "discPxNotDark": 45,
+      "ofThemTheHighlight": 45,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       602,
+       309,
+       722,
+       325
+      ],
+      "ballPx": 509,
+      "discPx": 200,
+      "darkPx": 270,
+      "pieces": 1,
+      "largestPx": 270,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 14,
+      "discPxNotDark": 44,
+      "ofThemTheHighlight": 44,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "rest_17_ss": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n17.film.png",
+     "sha256": "c22e39d51565e922ceae73a5e5021de337cb49967a2098e131fc84de7dd0b81c"
+    },
+    "marked": {
+     "still": "wb17.film.png",
+     "sha256": "dfb07eb318253a1b9588233b36be53bf9fba8da66ebe55d8c9ad5e23f9de38e0"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       525,
+       281,
+       580,
+       308
+      ],
+      "ballPx": 1045,
+      "discPx": 411,
+      "darkPx": 501,
+      "pieces": 3,
+      "largestPx": 499,
+      "pxInOtherPieces": 2,
+      "otherPieces": [
+       {
+        "px": 1,
+        "boxPx": [
+         544,
+         281,
+         544,
+         281
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         536,
+         285,
+         536,
+         285
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 66,
+      "discPxNotDark": 111,
+      "ofThemTheHighlight": 111,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       581,
+       280,
+       768,
+       306
+      ],
+      "ballPx": 1255,
+      "discPx": 493,
+      "darkPx": 671,
+      "pieces": 1,
+      "largestPx": 671,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 40,
+      "discPxNotDark": 103,
+      "ofThemTheHighlight": 103,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "rest_13.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n13gl.film.png",
+     "sha256": "994b9bc9280c1b9a91c0da26ec4d304d98e5784be3db9e723655fd4f2dce75cb"
+    },
+    "marked": {
+     "still": "wb13gl.film.png",
+     "sha256": "6968376b911d45928d28643deba8d7a88461a7bf42bd486aeb750d28639e44cc"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       492,
+       259,
+       564,
+       294
+      ],
+      "ballPx": 1722,
+      "discPx": 683,
+      "darkPx": 829,
+      "pieces": 4,
+      "largestPx": 826,
+      "pxInOtherPieces": 3,
+      "otherPieces": [
+       {
+        "px": 1,
+        "boxPx": [
+         516,
+         259,
+         516,
+         259
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         512,
+         260,
+         512,
+         260
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         507,
+         264,
+         507,
+         264
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 120,
+      "discPxNotDark": 182,
+      "ofThemTheHighlight": 182,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       565,
+       257,
+       805,
+       291
+      ],
+      "ballPx": 2076,
+      "discPx": 816,
+      "darkPx": 1112,
+      "pieces": 1,
+      "largestPx": 1112,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 64,
+      "discPxNotDark": 164,
+      "ofThemTheHighlight": 164,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "laugh_26.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n26.film.laugh.png",
+     "sha256": "350ca53e28ee0532c78d71768f029cd210923fd5e10312fc646e4716c8eda083"
+    },
+    "marked": {
+     "still": "wb26.film.laugh.png",
+     "sha256": "d9bf9503ef56317be152a555bc73e10e5cbf52ac29bbe533bec661ba35e81e4a"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       567,
+       313,
+       597,
+       322
+      ],
+      "ballPx": 184,
+      "discPx": 54,
+      "darkPx": 85,
+      "pieces": 1,
+      "largestPx": 85,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 23,
+      "discPxNotDark": 22,
+      "ofThemTheHighlight": 22,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       598,
+       311,
+       721,
+       321
+      ],
+      "ballPx": 247,
+      "discPx": 79,
+      "darkPx": 156,
+      "pieces": 2,
+      "largestPx": 154,
+      "pxInOtherPieces": 2,
+      "otherPieces": [
+       {
+        "px": 2,
+        "boxPx": [
+         598,
+         318,
+         599,
+         318
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 21,
+      "discPxNotDark": 16,
+      "ofThemTheHighlight": 16,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "laugh_13.3_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "n13.film.laugh.png",
+     "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+    },
+    "marked": {
+     "still": "wb13.film.laugh.png",
+     "sha256": "7d0da585b3ed687a211d3ee9742278f7f022a35ec9dedc13849c1b08b4834fff"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       494,
+       265,
+       559,
+       285
+      ],
+      "ballPx": 769,
+      "discPx": 234,
+      "darkPx": 371,
+      "pieces": 4,
+      "largestPx": 368,
+      "pxInOtherPieces": 3,
+      "otherPieces": [
+       {
+        "px": 1,
+        "boxPx": [
+         517,
+         265,
+         517,
+         265
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         506,
+         270,
+         506,
+         270
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         504,
+         272,
+         504,
+         272
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 115,
+      "discPxNotDark": 92,
+      "ofThemTheHighlight": 92,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       560,
+       261,
+       804,
+       282
+      ],
+      "ballPx": 1006,
+      "discPx": 304,
+      "darkPx": 628,
+      "pieces": 4,
+      "largestPx": 624,
+      "pxInOtherPieces": 4,
+      "otherPieces": [
+       {
+        "px": 2,
+        "boxPx": [
+         560,
+         277,
+         561,
+         277
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         730,
+         268,
+         730,
+         268
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         563,
+         278,
+         563,
+         278
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 90,
+      "discPxNotDark": 55,
+      "ofThemTheHighlight": 55,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   }
+  }
+ }
+}
