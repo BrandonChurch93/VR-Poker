@@ -2,7 +2,8 @@
 """mustache_on_the_page.py: a READER. The mustache's colour, thickness and ends on one of ring_still.mjs's stills, and on a /tmp copy of
 the approved sheet F3, by one set of measures (numpy, PIL, scipy; held_px_trace.py does the tracing). It changes nothing and judges nothing.
 
-    python3 mustache_on_the_page.py --still S.png --glb HEAD.glb --lips LIPS.json [--dark 90] [--keep K.npz | --kept K.npz] [--out r.json]
+    python3 mustache_on_the_page.py --still S.png --glb HEAD.glb --lips LIPS.json [--dark 90] [--keep K.npz | --kept K.npz]
+                                    [--also name=OTHER.png,name=OTHER2.png] [--out r.json]
     python3 mustache_on_the_page.py --sheet /tmp/COPY_OF_F3.png --box x0,y0,x1,y1 --line-y Y [--pick 0] [--out r.json]
 
 WHICH PX ARE THE MUSTACHE
@@ -16,6 +17,9 @@ WHICH PX ARE THE MUSTACHE
                every px of the mustache's paint whatever the page made of it.)
                --keep writes the traced px (which are the mustache's, and their paint) so that --kept reads them again without tracing;
                a kept file is taken only for the same still, head file, box and --dark.
+               --also: other stills of the SAME view and the same shapes (light_parts_still.mjs's stills with one part of the light or
+               of the skin's material taken away): the mustache's px of --still are read in each, as drawn (theSamePxInOtherStillsOfTheSameView:
+               mean colour, lum, green over red, the lum over the paint's and over --still's). The page's tone curve is not undone.
 THE MOUTH'S LINE: the px row next under the upper lip's lowest row on the middle column (at rest the lips' seam; in the laugh the upper
 lip's lower edge). On a still from LIPS.json; on the sheet handed in (--line-y, from sheet_lip_rows.py).
 SAID
@@ -39,7 +43,7 @@ from PIL import Image
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); LUM = np.array([0.2126, 0.7152, 0.0722])
 ap = argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--glb'); ap.add_argument('--lips'); ap.add_argument('--json'); ap.add_argument('--dark', type=float, default=90.0)
-ap.add_argument('--sheet'); ap.add_argument('--box'); ap.add_argument('--line-y', type=int); ap.add_argument('--pick', type=int, default=0); ap.add_argument('--keep', default=''); ap.add_argument('--kept', default=''); ap.add_argument('--out'); a = ap.parse_args()
+ap.add_argument('--sheet'); ap.add_argument('--box'); ap.add_argument('--line-y', type=int); ap.add_argument('--pick', type=int, default=0); ap.add_argument('--keep', default=''); ap.add_argument('--kept', default=''); ap.add_argument('--also', default=''); ap.add_argument('--out'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 col = lambda v: dict(meanColour=[round(float(c), 1) for c in v], lum=round(float(v @ LUM), 1), greenOverRed=round(float(v[1] / v[0]), 3))
 def measures(m, x0, y0, line):
@@ -94,5 +98,11 @@ else:
     out = dict(tool='pipeline/heads/donnie/tripo/mustache_on_the_page.py', still=os.path.basename(a.still), stillSha256=sha(a.still), head=os.path.basename(a.glb), headSha256=sha(a.glb), lipsFrom=os.path.basename(a.lips),
                tracedBoxPx=[x0, y0, x1, y1], check=check, rule='the head\'s skin whose own paint is under lum %g, the largest joined patch' % a.dark, pxOfThatPaintOutsideThePatch=left, mustacheRestWidthPxByTheFile=W,
                **measures(m, x0, y0, line), onThePage=col(drawn), inTheHeadsOwnPaint=dict(**col(pt), drawnLumOverThePaints=round(float(drawn @ LUM) / float(pt @ LUM), 3)))
+    if a.also:
+        also = {}
+        for item in a.also.split(','):
+            nm, f = item.split('=', 1); o = np.asarray(Image.open(f).convert('RGB')).astype(float); assert o.shape == im.shape, f + ' is of another px size'
+            d2 = o[y0:y1, x0:x1][m].mean(0); also[nm] = dict(still=os.path.basename(f), stillSha256=sha(f), **col(d2), drawnLumOverThePaints=round(float(d2 @ LUM) / float(pt @ LUM), 3), lumOverTheStills=round(float(d2 @ LUM) / float(drawn @ LUM), 3))
+        out['theSamePxInOtherStillsOfTheSameView'] = also
 if a.out: json.dump(out, open(a.out, 'w'), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k not in ('check',)}))
