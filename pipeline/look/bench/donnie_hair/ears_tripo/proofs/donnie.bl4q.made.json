@@ -1,0 +1,37 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py",
+ "head": "/tmp/earp/d3/bl4p.glb",
+ "headSha256": "41cbb2167619832a02a7098228625217e15652f66856631fc18abccbf184872f",
+ "zoneMm": "100,130,35,95,-195,-60",
+ "keep": 0.001,
+ "freeFrom": 0,
+ "keepRate": true,
+ "acrossWeight": 0.25,
+ "slope": "keep",
+ "trial": "/tmp/earp/d3/bl4q.glb",
+ "trialSha256": "8eeecf1f0502ab041396bc5a6828b4954ecdd8e0ebea6ad20c7d55bf02b80e31",
+ "freePoints": 571,
+ "freePlaces": 571,
+ "rowsInTheFit": 1173,
+ "changeOfCount_mm": {
+  "mean": 0.537,
+  "most": 2.457,
+  "pointsOver1mm": 77
+ },
+ "leastCountAfter": 0.0,
+ "turnOfTheFreePointsWayDeg": {
+  "mean": 0.0,
+  "most": 0.0,
+  "over10": 0
+ },
+ "rateAfterOverBefore": {
+  "mean": 1.0,
+  "least": 1.0,
+  "most": 1.0
+ },
+ "leftOfTheFit_fileSlopeAgainstFlatSlopeOfTheNewCountDeg": {
+  "meanByArea": 2.35,
+  "most": 61.49
+ },
+ "aTrialCopy_boundNowhere": true
+}
