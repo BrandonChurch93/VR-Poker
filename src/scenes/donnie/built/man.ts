@@ -17,7 +17,7 @@ import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookPaced, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -265,7 +265,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
-    const off = lookOffAt(sips, now);
+    const off = lookOffAt(sips, now, SIP_RELEASE.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -371,11 +371,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           poseDrawn(cameIn.before);
           root.updateMatrixWorld(true);
           const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
-          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
         }
         poseDrawn(was);
         root.updateMatrixWorld(true);
-        const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, was), paceWas).shoulders.yaw;
+        const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
         pace = { before, band, sip };
@@ -431,7 +431,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               let yaw = face.shoulders.yaw;
               if (!o.face) {
                 root.updateMatrixWorld(true);
-                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d)).shoulders.yaw;
+                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
