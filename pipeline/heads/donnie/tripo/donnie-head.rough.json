@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3530428,
- "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "bytes": 3542804,
+ "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -8122,5 +8122,42 @@
    "nodesEqual": true,
    "skinsEqual": true
   }
+ },
+ "foldTexelsNc1": {
+  "what": "the hair's builder's step nc1 carried into the rough as it is: the texels of the normal picture that lie on the wrong side of the hair's fold (edge 4855-4860, rows 11541 and 11542) are set from their own row, so the fold's two rows do not read each other's lean. By the lead's B2529 (1) (his B2487 (2) and B2501 (1): both readers took nc1 on the hair's sheet n51, STATED by the lead). No point, no triangle, no shape, no other picture and no number of a material is touched.",
+  "tool": "pipeline/look/bench/donnie_hair/tools/fold_texels_step.py and its spec fold_texels_step.donnie.json (sha256 00b375f04c469028be0a009c4333fa6d99f470c227de66ed8ab3947af12d431e), the hair's builder's, at his commit e0fd29386f56 on agent/head-donnie-hair; run by the head's builder on a copy of the rough at /tmp, not kept in this folder",
+  "sha256Before": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "bytesBefore": 3530428,
+  "bytes": 3542804,
+  "theOneLine": "two_heads_differ: 17 px of the normal picture, nothing else",
+  "texelsExpected": 17,
+  "texelsChanged": 17,
+  "texelsSetFromTheirOwnRow": 17,
+  "texelsSetToTheRowsLean": 0,
+  "pxBox_x0_y0_x1_y1": [
+   274,
+   750,
+   297,
+   751
+  ],
+  "theNormalPicture": "donnie_clay_face-normal.rough",
+  "sameBytesAsTheHairsBuildersOwnOut": "his nc1step.glb, sha256 205d9630, 3,542,804 B (STATED by him; the copy he sent reads the same sha256 here, MEASURED)",
+  "againstTheRoughBefore": {
+   "rows": "fold_texels_nc1_rows_sha256_205d9630_against_sha256_90406a6d.json (glb_rows_diff.py): every draw's rows and shapes, the nodes and the skins equal; of the pictures the normal one alone differs, 887,222 B then 899,599 B",
+   "pictures": "fold_texels_nc1_pictures_sha256_205d9630_against_sha256_90406a6d.json (pictures_px_differ.py)",
+   "pxThatDifferInAll": 17,
+   "picturesWithPxThatDiffer": [
+    1
+   ],
+   "box": [
+    274,
+    750,
+    297,
+    751
+   ],
+   "greatestChangeOf255": 246
+  },
+  "notReadYetOnThisFile": "every rough reading of this folder that names a head file's sha256 was read on sha256 90406a6d or an older one; they are read again in the commits that follow"
  }
 }
