@@ -6,7 +6,7 @@ Nobody in the build has heard any of this. Every number below is labelled MEASUR
 
 ## Dec 7, 2026: the street laid on the scratch, and every row that moves with it (the lead's B2342 (3))
 
-Written by the street's builder, Dec 7, 2026, 3:09 AM MT. Everything below this section is of Dec 3 and its numbers are of the tree of that day (join 32); where the two differ, this section is the newer reading. The street is on `agent/room-street-on-next21` at c4161835, which holds the scratch's fa74ecc1. "Before" is fa74ecc1 alone; "now" is c4161835. Each file was read alone (`npx vitest run --project <its project> <file>`), MEASURED unless a word says otherwise.
+Written by the street's builder, Dec 7, 2026, 3:07 AM MT (the first writing said 3:09 AM; the clock read 3:07 AM). Brought up to the tree of 4:50 AM MT in the part "Since the table" at the end of this section; the table and the lines above that part stand as written at 3:07 AM. Everything below this section is of Dec 3 and its numbers are of the tree of that day (join 32); where the two differ, this section is the newer reading. The street is on `agent/room-street-on-next21` at c4161835, which holds the scratch's fa74ecc1. "Before" is fa74ecc1 alone; "now" is c4161835. Each file was read alone (`npx vitest run --project <its project> <file>`), MEASURED unless a word says otherwise.
 
 What changed in the street since Dec 3: it no longer imports the talk. The talk's two calls (`sirenDue`, `sirensOf`) are handed to it (`streetDoor` in `street.ts`) by `makeSystems` in `src/core/systems.ts`. With the import the tree had one ring of 12 files (the sound reads the room's index, the room's index exports the street, the street imported the talk, the talk imports the sound) and 24 of the sound's 78 test files failed. `tests/room.street.joined.test.ts` holds both: a siren due is called in a whole night, and no room file imports the talk or the sound.
 
@@ -49,6 +49,21 @@ With the switch off the three nights are the standing ones to the chain. The gat
 
 So each of the three rows passes as written if its night calls `streetOff(engine.world)` before the first tick, and fails while the paper has no siren. The two roads are the lead's of Dec 2 (6:35 PM MT) as d6013785 on `origin/agent/core-street` took them, not laid here: the night on paper gets the room's sirens (`paperNight`, due from the start of the hands of `sirenHands`), or the test switches the street off. Which one is the lead's word; the joiner writes it.
 
+### Since the table (Dec 7, 2026, 4:50 AM MT; the branch at 9df0aeec, which holds the scratch's b8784816)
+
+The commits after the table, in order: 8264f2ad (the night on paper gets the room's sirens), 3568e3d3 (the merge of the scratch's b8784816; no conflict), 9df0aeec (the pins). MEASURED on 3568e3d3 with the pins of 9df0aeec in the tree, each file alone, unless a word says otherwise.
+
+| File | Where it stands | Read on the merged tree |
+| --- | --- | --- |
+| `tests/engine.test.ts`, `tests/engine.keysnight.test.ts` | Mended in 8264f2ad by the lead's B2382 (2), the first road: the paper is `paperNight(seed)` of `src/capture/testing/papernight.ts` (from d6013785), which tells the talk a siren is due on the tick a hand of `sirenHands` starts. One new row holds the second road as a control: with `streetOff` the engine's night is the plain night on paper, seed 2 to the end, 996 happenings, no siren | 24 passed, 0 failed (180.4 s); 3 passed, 0 failed (30.2 s) |
+| `tests/talk.siren.test.ts` | The talk's builder's 29e18bc5, in the scratch: the street-on nights pinned (67,079 / 96,453 / 113,921 with the three chains above) | 14 passed, 0 failed (247.5 s) |
+| `tests/men.headturn.test.ts` | Pinned in 9df0aeec with the faces' owner's yes (3:15 AM MT): seed 2 Vince 0.2356, seed 2 Donnie 0.2269, seed 1987 Donnie 0.2431. STATED by him: a last pin is due once his 60902dfd and the street are joined | Before the pins the three read 0.2356 / 0.2269 / 0.2431; with them 2 passed, 0 failed, 1 expected failure (146.6 s). Not pins and not touched: seed 3 Donnie reads 0.2271 against 0.2321 (0.0050 off to four places, the width is 0.005; the row passes); seed 3 Vince, the marked reading, 0.2204 at tick 91,608 |
+| `tests/men.lookstand.test.ts` | Pinned in 9df0aeec with the men's builder's yes (4:07 AM MT): 29 / 49 / 33. His caution: read again on the join that holds the faces' 60902dfd | 3 passed, 0 failed (83.4 s); by the old rule 29 / 49 / 33 |
+| `tests/men.rowswhole.test.ts` | Pinned in 9df0aeec with the men's builder's yes: the "street on" column above | 3 passed, 0 failed (130.2 s) |
+| `tests/shop.nomoney.test.ts`, seed 9 | Pinned in 9df0aeec with the shop's builder's yes (3:02 and 3:15 AM MT): line 290, g102 21453 to 21458 | 24 passed, 1 failed (47.3 s) |
+| the same, seed 122 | Open, not a pin: the shop's builder restates the row himself (STATED by him) | the 1 that fails |
+| `tests/livesound.played.test.ts`, `tests/livesound.listread.test.ts`, one literal of `tests/sound.marknumbers.test.ts` | The sound's owner's 9f336b9b (`origin/agent/pipeline-sound-street-lists`), not in the scratch and not on this branch (the lead's B2315) | Not read on the merged tree |
+
 ### Read and not moved by the street
 
 - The room's 19 files: 112 passed, 2 failed, both in `tests/room.views.test.ts`; the same 2 fail on fa74ecc1.
@@ -56,7 +71,9 @@ So each of the three rows passes as written if its night calls `streetOff(engine
 - Of the sound's 78 files, 24 failed with the ring; 22 of them pass again with the counts of fa74ecc1. The other 54 passed with the ring and were not read again after it was opened.
 - The 29 night files: 26 pass (193 rows); the three that fail are in the table. `tests/men.cuts.test.ts`, which Dec 3's table below names, passes today (5 passed).
 - Of the engine's 15 files, 13 pass; read with them and passing: `tests/capture.focus`, `tests/copy.seated`.
-- NOT READ by me: the other units' unit files (the back reader reads the whole unit group on cea01a8e with 9f336b9b merged), and the browser files that import the room other than `tests/engine.headset` and `tests/engine.headsetgrade` (both pass).
+- The 31 browser files that import the room, each alone on my tip (4 on 0eb070e2, 25 on 8264f2ad, `tests/engine.headset` and `tests/engine.headsetgrade` on c4161835): 153 passed, 2 failed. The two are in `tests/scene.sal.collar.browser.test.ts` ("B1712 (1) ...": 7.3584 against 6; "B1712 (6) ...": 235 against 80) and fail on fa74ecc1 with the same values (6 passed, 2 failed there too).
+- The unit group is the back reader's (STATED by him, 3:15 AM MT, on cea01a8e with 9f336b9b merged: 520 files, 4,609 rows, 6 failed, in `tests/engine.test`, `tests/engine.keysnight`, `tests/shop.nomoney` and `tests/table.fansteps`). `tests/table.fansteps` fails without the street too (MEASURED on cea01a8e alone: "largest 7.2 mm at tick 30731"; with the street "largest 5.5 mm at tick 6587"); it is a bar, not a pin, and not the street's.
+- NOT READ by me after the ring was opened: the sound's other 54 files; `tests/sim`, `tests/tools.duck`, `tests/tools.mix`, `tests/tools.places`, `tests/tools.radiosampler`, `tests/world.bench`, `tests/world.flag`.
 
 ## The files
 
