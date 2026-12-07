@@ -246,6 +246,15 @@ describe("B1867 (4): Sal lower-lid rim lightest px on rough <= film + 15 from th
         if (diffL > 15) {
           failures.push(`${pose} eyeL(vR): rough ${rough.eyeL.maxLum.toFixed(1)} > film ${film.eyeL.maxLum.toFixed(1)} + 15 (diff +${diffL.toFixed(1)})`);
         }
+        // B2069 (2): bind blink_half on the low side too (film reading +/- 15, same give as rest).
+        if (pose === "blink_half") {
+          if (diffR < -15) {
+            failures.push(`${pose} eyeR(vL): rough ${rough.eyeR.maxLum.toFixed(1)} < film ${film.eyeR.maxLum.toFixed(1)} - 15 (diff ${diffR.toFixed(1)})`);
+          }
+          if (diffL < -15) {
+            failures.push(`${pose} eyeL(vR): rough ${rough.eyeL.maxLum.toFixed(1)} < film ${film.eyeL.maxLum.toFixed(1)} - 15 (diff ${diffL.toFixed(1)})`);
+          }
+        }
       }
       expect(failures).toEqual([]);
     },

@@ -18,10 +18,10 @@ import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing
 import type { Card, SeatName } from "../src/game/events";
 import {
   FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
-  LET_GO, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
+  LET_GO, groundAt, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 import { hyp2 } from "../src/scenes/table/hyp";
-import { farthestCorner } from "../src/scenes/table/letgo";
+import { cornerBeyond, farthestCorner } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 type Flat = [number, number];
@@ -826,6 +826,117 @@ describe("the stack asked by a man's money is answered the nearest place it may 
     expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
     expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
     expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+  });
+});
+
+// What letGoShortAt gives back reads whether a place is on the felt as hyp2 of the place against the felt's
+// radius, with nothing made, where it asked groundAt before (tests/table.steady-alloc.test.ts, the twelfth
+// row). What is held here is that the two say the same of every place: places drawn over the table and the
+// floor about it, places on the felt's edge to the last bit and one step of a number either side of it, and
+// places with a number without end or not a number at all.
+describe("a place is on the felt by groundAt exactly when it is no farther from the middle than the felt's radius", () => {
+  it("for 200,000 drawn places, the edge itself and the numbers next to it", () => {
+    const random = { seed: 51207, next(): number { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 4294967296; } };
+    const R = TABLE.feltRadius;
+    const step = (v: number, up: boolean): number => {
+      const f = new Float64Array([v]);
+      const u = new BigUint64Array(f.buffer);
+      u[0] = u[0]! + (up === v > 0 ? 1n : -1n);
+      return f[0]!;
+    };
+    let read = 0;
+    let onFelt = 0;
+    let onEdge = 0;
+    const off: string[] = [];
+    const one = (x: number, z: number): void => {
+      const byGround = groundAt(x, z).name === "felt";
+      const byRadius = hyp2(x, z) <= R;
+      read++;
+      if (byGround) onFelt++;
+      if (hyp2(x, z) === R) onEdge++;
+      if (byGround !== byRadius && off.length < 20) off.push(`(${x}, ${z}): groundAt ${byGround}, the radius ${byRadius}`);
+    };
+    for (let i = 0; i < 200_000; i++) {
+      // A third of them in a band 0.1 mm wide about the edge, where the two could part.
+      const far = i % 3 === 0 ? R + (random.next() - 0.5) * 1e-4 : random.next() * R * 1.6;
+      const turn = random.next() * Math.PI * 2;
+      one(far * Math.cos(turn), far * Math.sin(turn));
+    }
+    for (const x of [R, -R, step(R, true), step(R, false), -step(R, true), -step(R, false), 0, -0, Infinity, -Infinity, NaN]) {
+      for (const z of [0, -0, R, -R, step(R, true), step(R, false), 1e-300, -1e-300, Infinity, -Infinity, NaN]) {
+        one(x, z);
+        one(z, x);
+      }
+    }
+    console.log(`MEASURED ${read} places read by groundAt and by hyp2 against the felt's radius: ${off.length} on which the two part; ${onFelt} on the felt, ${onEdge} at the radius to the last bit.`);
+    expect(off, "places on which the two part").toEqual([]);
+    expect(read, "places read").toBe(200_000 + 11 * 11 * 2);
+    expect(onFelt, "places on the felt").toBeGreaterThan(50_000);
+    expect(read - onFelt, "places off it").toBeGreaterThan(50_000);
+    expect(onEdge, "places at the radius to the last bit").toBeGreaterThan(0);
+  });
+});
+
+// What letGoShortAt gives back asked of every place whether a corner of the thing's outline lies past the
+// felt, with a walk by `for ... of` and hyp2 at each corner. cornerBeyond (letgo.ts) answers it with hyp2's
+// steps written in and no walk (tests/table.steady-alloc.test.ts, the thirteenth row). What is held here is
+// that it answers what the walk answered: for drawn outlines of 0 to 24 corners about the felt's edge, with
+// corners at the bound to the last bit and one step of a number either side of it, and with corners without
+// end or not a number at all, in every place of the outline.
+describe("whether a corner of an outline lies past a bound from the middle: cornerBeyond answers what the walk with hyp2 answered", () => {
+  const walk = (poly: readonly (readonly [number, number])[], most: number): boolean => {
+    for (const p of poly) if (hyp2(p[0], p[1]) > most) return true;
+    return false;
+  };
+  it("for 200,000 drawn outlines, and the odd numbers in every place of an outline", () => {
+    const random = { seed: 71207, next(): number { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 4294967296; } };
+    const R = TABLE.feltRadius;
+    const step = (v: number, up: boolean): number => {
+      const f = new Float64Array([v]);
+      const u = new BigUint64Array(f.buffer);
+      u[0] = u[0]! + (up === v > 0 ? 1n : -1n);
+      return f[0]!;
+    };
+    let read = 0;
+    let beyond = 0;
+    const off: string[] = [];
+    const one = (poly: [number, number][], most: number): void => {
+      const a = walk(poly, most);
+      const b = cornerBeyond(poly, most);
+      read++;
+      if (a) beyond++;
+      if (a !== b && off.length < 20) off.push(`${JSON.stringify(poly)} against ${most}: the walk ${a}, cornerBeyond ${b}`);
+    };
+    for (let i = 0; i < 200_000; i++) {
+      const n = Math.floor(random.next() * 25);
+      const most = i % 4 === 0 ? R - random.next() * 0.02 + 1e-6 : R * (0.2 + random.next());
+      const far = most + (random.next() - 0.6) * 0.1;
+      const turn = random.next() * Math.PI * 2;
+      const cx = far * Math.cos(turn);
+      const cz = far * Math.sin(turn);
+      const poly: [number, number][] = [];
+      for (let k = 0; k < n; k++) {
+        const a = (k / Math.max(1, n)) * Math.PI * 2;
+        const r = 0.01 + random.next() * 0.05;
+        poly.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]);
+      }
+      // One in eight has a corner at the bound to the last bit, or one step of a number either side of it.
+      if (n > 0 && i % 8 === 0) poly[Math.floor(random.next() * n)] = [[most, 0], [0, -most], [step(most, true), 0], [0, step(most, false)], [-step(most, true), -0]][i % 5]! as [number, number];
+      one(poly, most);
+    }
+    const odd = [0, -0, R, -R, step(R, true), step(R, false), 1e-300, -1e300, Infinity, -Infinity, NaN];
+    for (const x of odd) for (const z of odd) for (const most of [R, 0, -1, Infinity, -Infinity, NaN, step(R, true), step(R, false)]) {
+      one([[x, z]], most);
+      one([[0.1, 0.1], [x, z]], most);
+      one([[x, z], [0.1, 0.1], [2, 2]], most);
+      one([[NaN, 0], [x, z]], most);
+    }
+    one([], R);
+    console.log(`MEASURED ${read} outlines read by the walk with hyp2 and by cornerBeyond: ${off.length} on which the two part; ${beyond} with a corner past the bound.`);
+    expect(off, "outlines on which the two part").toEqual([]);
+    expect(read, "outlines read").toBe(200_000 + 11 * 11 * 8 * 4 + 1);
+    expect(beyond, "outlines with a corner past the bound").toBeGreaterThan(40_000);
+    expect(read - beyond, "outlines with none").toBeGreaterThan(40_000);
   });
 });
 

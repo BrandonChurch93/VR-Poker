@@ -6,19 +6,20 @@
   ],
   "sha256": {
     "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
-    "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
+    "public/assets/men/sal-head.film.glb": "c9db775fbed042b5660d5965e1a913dbd4c7e7ea9de232deeea2ab518c0e18b5",
     "public/models/hands/left-hand.film.glb": "aec8fd1cebc68f5d06a617e2fdfde6cc7a61d167808946a273849e5d5c074d37",
     "public/models/hands/right-hand.film.glb": "f1c925cdecab1d1681121beede83590f374bd4e00fa70ebd5837503e2fd05c35",
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-    "src/world/lights.ts": "02b89821caea887b69c9085e97d1124d3033129091bc0eff2f50d746efe41e8c",
+    "src/world/lights.ts": "29d897a6b5ffe3e748d8a06a69626013a1b138f2ab4192622c668172d248b5b3",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "6a57d3d8812451aa31779c05dfffd7d72cc9c49a69895d47babf7bb4c95e60bd",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "e8217034bc1908e0782f6919b4370002b15cd91cbc2caebdb0d7cdaff733f1f5",
-    "src/scenes/sal/puppet/system.ts": "728cd54a9a6923fd92db715935d9c913f22473f34b9c576fae612b8b8a19fcb3"
+    "src/scenes/sal/built/man.ts": "3696d60f67618c04a76f9fa0b023c7c971c13a06c3bf87e2e49c41ed1c7f93c2",
+    "src/scenes/sal/puppet/system.ts": "981d5f6802e73a29acf3ccce203f5fb37634895b2591bf32ba1a327cc4063134",
+    "src/capture/focus.ts": "8200c0bed1534ca11d8d44df15cf7fc86947b559a1c23b76dfd688614712d5eb"
   },
   "salBodymask": {
     "preset": "hand.ante",

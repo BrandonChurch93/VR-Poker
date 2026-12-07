@@ -368,8 +368,10 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
     }
   }
 
-  // The lead's B2476 (3), Dec 7, 2026: `befores` holds 16 starts at the most (`BEFORES_MOST`), and the rule
-  // throws rather than let a 17th go silently. This row reads how long the list ever is on the nights the
+  // The lead's B2476 (3), Dec 7, 2026: `befores` holds 16 starts at the most (`BEFORES_MOST`). By his B2622 (1)
+  // the rule no longer throws where a 17th would have to be kept (a player's knocking reached it, and the
+  // game's own step must not throw): it keeps the newest 16 and the oldest goes
+  // (tests/scene.sal.befores-knocks). This row reads how long the list ever is on the nights the
   // rows above walk to their end (seeds 1987, 2 and 3, every man's slice on every puppet step): under 16.
   built("the longest list of befores in the three nights is under the most it may hold (16)", () => {
     const said: string[] = [];
@@ -384,15 +386,17 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
     console.log(`MEASURED befores, the longest list in the three nights, every man, every puppet step: ${said.join("; ")}; the most it may hold ${BEFORES_MOST}`);
   });
 
-  // The same ruling: no start leaves the list silently to keep it under its most. Starts one puppet step
-  // apart, each begun inside the mix of the one before: 16 are kept, a 17th throws.
-  it("the rule keeps 16 starts that fall inside each other's mix, and throws where a 17th would have to be kept", () => {
+  // B2622 (1): starts one puppet step apart, each begun inside the mix of the one before: 16 are kept, and
+  // where a 17th would have to be kept the rule keeps the newest 16 (it threw there till B2622).
+  it("the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17th would have to be kept", () => {
     const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
     const T = 4000;
     const starts = (n: number): { since: number }[] => Array.from({ length: n }, (_, i) => ({ since: T - (i + 1) * k }));
     expect(BEFORES_MOST).toBe(16);
     expect(beforesAfterStart(starts(16), T, k).length).toBe(16);
-    expect(() => beforesAfterStart(starts(17), T, k)).toThrow(/befores/);
+    expect(() => beforesAfterStart(starts(17), T, k)).not.toThrow();
+    expect(beforesAfterStart(starts(17), T, k)).toEqual(starts(17).slice(0, 16));
+    expect(beforesAfterStart(starts(40), T, k)).toEqual(starts(40).slice(0, 16));
     // And a start that had run its 9 steps ends the chain: it is kept, nothing under it is.
     const whole = [{ since: T - 2 * k }, { since: T - (2 + BEFORES_STEPS) * k }, { since: T - 40 * k }];
     expect(beforesAfterStart(whole, T, k)).toEqual(whole.slice(0, 2));
