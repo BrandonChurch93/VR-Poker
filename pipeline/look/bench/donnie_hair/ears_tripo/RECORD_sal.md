@@ -1554,3 +1554,9 @@ Made by `hairline_island.py --rows <the 104> --colour own|his --texelsAMm 1.4 --
 - Against hs5's still in the box 760,460,1120,700 (`proofs/vince.r26.hs5m.against_hs5.json`): 8,979 of 87,001 px differ, 516 by over 8 levels, 103 by over 30.
 - The largest row's share of the colour picture, my reckoning: 0.994 thousandths (row 5044).
 - SEEN by me (`proofs/vince.r26.hs5m.look.jpg`, sha256 54f5212c: his file | hs5 | hs5m, the hairline and the temple; the hairline stands in all six cells): I can tell hs5m from hs5 in no place at this size.
+
+### ROW GD WRITTEN 6:11:44 PM MT, Dec 6, before any read by its reader and before any mend (B1934 (2): a row for the glint at the dent before any mend of it)
+- THE PAIR: Vince's, `pipeline/heads/vince/tripo/built/vince-head.rough.glb`. STATED by Vince's head's builder at 6:08 PM: bound at 03eeadc5 on agent/head-vince with hs5 at 1.36, git blob 39341d87, sha256 1fcf1ac8, 3,534,640 B (my hs5m bytes; MEASURED by me: sha256 1fcf1ac8 is hs5m). 7,984 points of 8,000, 16 spare. The pair before it: git blob 9d975468 at a291090d.
+- The reader: `tools/dent_glint_row.py` (its words at its head). BETWEEN PX: neither dark hair (lum under 40) nor skin (lum over 105 and red over 150). GD1: the largest joined body of between px no more than his file's. GD2: the between px of the box no more than his file's.
+- Box 1010,540,1070,585 at 26.3 degrees upright at rest (camera aimed -0.81, 1.47, -0.02; forward 0.9996, 0.0215, 0.0195; tree 4bd5686b): the dent with the grey patch (B1889 (b); the spot box 1026,556,1052,572 of the saw-edge reading lies inside it).
+- STATED, seen before the row was written: a look of my own in that box (no committed reader) counted 12 between px on his file's still and 74 on hs5m's; the box and the wording were chosen after that look.
