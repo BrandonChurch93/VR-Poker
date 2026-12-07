@@ -38,6 +38,7 @@ const BROWSER_TESTS = [
   "tests/join.heads.test.ts",
   "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
+  "tests/page.b2821.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
@@ -165,7 +166,14 @@ export default defineConfig({
   base: "./",
   publicDir: "public",
   plugins: [facts()],
-  build: { outDir: "dist", emptyOutDir: true, target: "es2022", sourcemap: false, chunkSizeWarningLimit: 4000 },
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+    target: "es2022",
+    sourcemap: false,
+    chunkSizeWarningLimit: 4000,
+    rollupOptions: { output: { inlineDynamicImports: true } },
+  },
   server: { host: "127.0.0.1" },
   // The tests of the build live in tests/ and beside the pipelines; a scratch file under out/ never counts.
   test: {
