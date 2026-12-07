@@ -1,0 +1,24 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/flat_normal_trial.py",
+ "head": "/tmp/earp/d3/nc1step.glb",
+ "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+ "mesh": "head",
+ "material": "donnie_clay_face",
+ "theNormalPicture": "donnie_clay_face-normal.rough",
+ "size": [
+  1024,
+  1024
+ ],
+ "pictureSha256_before": "6779127023e503f199e122d45028e338a8540f30eb3240729c833647410dca4e",
+ "pictureSha256_after": "86993e9276b669289b91c2563b704bd0116c0c59af1949f08c79bfc2e2e8ff9b",
+ "texelsChanged": 547660,
+ "thePicturesNormalsFromFlatDeg": {
+  "mean": 9.99,
+  "most": 89.78,
+  "shareOver10": 0.2645
+ },
+ "trial": "/tmp/earp/d3/nc1flat.glb",
+ "trialSha256": "892d8ab85031ec8fd2a363f3335224b0e045e229c9c322dfbca15ece5a542313",
+ "trialBytes": 2648536,
+ "aTrialCopy_boundNowhere": true
+}

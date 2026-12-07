@@ -1,0 +1,24 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/flat_normal_trial.py",
+ "head": "/tmp/earp/g3/his.inframe.glb",
+ "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+ "mesh": "his",
+ "material": "tripo_material_d80c96f8-d76e-4d0a-90ef-816611d148ee",
+ "theNormalPicture": "5b6fceb5-fbaf-4405-9fa8-248eb41115f8_normal.png",
+ "size": [
+  4096,
+  4096
+ ],
+ "pictureSha256_before": "f2f6457bf60f959265ff873b8a8f039755890dc32eec718531a8f3a8cc5d3d23",
+ "pictureSha256_after": "215bf7286559019ba1b39ddaca48614e65fd22ee9f14e9a1112661428ca74ea6",
+ "texelsChanged": 16777216,
+ "thePicturesNormalsFromFlatDeg": {
+  "mean": 1.05,
+  "most": 73.8,
+  "shareOver10": 0.0124
+ },
+ "trial": "/tmp/earp/d3/hisflat.glb",
+ "trialSha256": "562b289ba5d9c4950d8a19087f65f77ea15cc44344e84e4976e2303f1024f2e9",
+ "trialBytes": 91296764,
+ "aTrialCopy_boundNowhere": true
+}
