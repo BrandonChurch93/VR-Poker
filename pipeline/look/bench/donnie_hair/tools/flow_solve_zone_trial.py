@@ -4,6 +4,11 @@
   python3 -B flow_solve_zone_trial.py --head in.glb --out trial.glb --zone x0,x1,y0,y1,z0,z1 --json out.json [--keep 0.001] [--freeFrom N] [--mesh head] [--hair 6]
 
 --freeFrom N (added for bl4bn): only the points numbered N and over are free, so on a split kind the OLD points keep their count and slope and only the new ones are solved.
+--keepRate (added for bl4d): the file's slope `_FLOWG` in this zone has a smaller rate than the counts themselves rise by (the solve of bl4bs and bl4bn came out
+at 1.43 times the rate), so a fit to the slope's way AND rate fights the held counts at the zone's border. With --keepRate each row wants the WAY of the file's
+slope at the rate the row's own present counts rise by.
+--slope fit|turn|keep (added for bl4d, e, f): fit = step 2 as written below; turn = a free point's slope takes the fitted way in its own normal's plane and keeps
+its own rate and its own part along the normal; keep = step 2 is left out, only the count moves.
 
 WHY: flow_forecast_refit.py holds each point's slope (but for its part along the normal) and moves the count; on the corner's rows that leaves the break of the
 drawn way as large as it was, also on smaller rows (bl1, bl2). Here the slope is not held.
@@ -26,7 +31,7 @@ import ear_glbio as g
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--out', required=True); ap.add_argument('--zone', required=True); ap.add_argument('--json', required=True)
-    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--freeFrom', type=int, default=0, help='only points numbered this or over are free (the new points of a split kind; the old points keep count and slope)'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--freeFrom', type=int, default=0, help='only points numbered this or over are free (the new points of a split kind; the old points keep count and slope)'); ap.add_argument('--keepRate', action='store_true', help='each row wants the way of the file but its own present rate'); ap.add_argument('--slope', default='fit', choices=['fit', 'turn', 'keep']); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; z = [float(v) / 1000 for v in a.zone.split(',')]
     P = g.acc(J, B, at['POSITION']).astype(np.float64); N = g.acc(J, B, at['NORMAL']).astype(np.float64); part = np.round(g.acc(J, B, at['_PART']).ravel()); T = g.acc(J, B, pr['indices']).reshape(-1, 3).astype(np.int64)
     c = g.acc(J, B, at['_FLOW']).astype(np.float64).ravel(); G = g.acc(J, B, at['_FLOWG']).astype(np.float64); Th = T[(part[T] == a.hair).all(1)]
@@ -36,6 +41,7 @@ def main():
     e1 = P[rows[:, 1]] - P[rows[:, 0]]; e2 = P[rows[:, 2]] - P[rows[:, 0]]; fn = np.cross(e1, e2); A2 = np.linalg.norm(fn, axis=1); fn = fn / A2[:, None]; area = A2 / 2
     gw = np.stack([np.cross(fn, P[rows[:, (k + 2) % 3]] - P[rows[:, (k + 1) % 3]]) / A2[:, None] for k in range(3)], 1)          # the slope of each point's weight over the row, [rows, 3 points, xyz]
     Gm = G[rows].mean(1); want = Gm - (Gm * fn).sum(1)[:, None] * fn; w = np.sqrt(area / area.mean())
+    if a.keepRate: now = (c[rows][:, :, None] * gw).sum(1); want = want / np.maximum(np.linalg.norm(want, axis=1, keepdims=True), 1e-20) * np.linalg.norm(now, axis=1, keepdims=True)
     ri, ci, vv = [], [], []; rhs = np.zeros(len(rows) * 3 + len(fp))
     for r in range(len(rows)):
         for k in range(3):
@@ -59,12 +65,16 @@ def main():
         rs = sorted(set(rs)); L = np.zeros((3, 3)); b = np.zeros(3)
         for r in rs: Pr = np.eye(3) - np.outer(fn[r], fn[r]); L += area[r] * Pr; b += area[r] * flat[r]
         L += 1e-6 * np.trace(L) / 3 * np.eye(3); Gp = np.linalg.solve(L, b)
-        for v in np.nonzero((pid == p) & freeplace)[0]: G2[v] = Gp
+        for v in np.nonzero((pid == p) & freeplace)[0]:
+            if a.slope == 'fit': G2[v] = Gp
+            elif a.slope == 'turn':
+                n = N[v]; old = G[v]; ot = old - (old @ n) * n; nt = Gp - (Gp @ n) * n
+                G2[v] = (old @ n) * n + nt / max(np.linalg.norm(nt), 1e-20) * np.linalg.norm(ot)
     ang = lambda u, v: np.degrees(np.arccos(np.clip(np.abs((u * v).sum(1)) / np.maximum(np.linalg.norm(u, axis=1) * np.linalg.norm(v, axis=1), 1e-12), 0, 1)))
     fv = np.nonzero(freeplace)[0]; w0 = np.cross(N[fv], G[fv]); w1 = np.cross(N[fv], G2[fv]); tn = lambda X, n: X - (X * n).sum(1)[:, None] * n; r0 = np.linalg.norm(tn(G[fv], N[fv]), axis=1); r1 = np.linalg.norm(tn(G2[fv], N[fv]), axis=1)
     left = ang(want, flat); turn = ang(w0, w1); dc = np.abs(c2[fv] - c[fv]) * 1000
     g.put(J, B, at['_FLOW'], c2.astype(np.float32).reshape(-1, 1)); g.put(J, B, at['_FLOWG'], G2.astype(np.float32)); g.save(a.out, J, B)
-    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py', 'head': a.head, 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'zoneMm': a.zone, 'keep': a.keep,
+    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py', 'head': a.head, 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'zoneMm': a.zone, 'keep': a.keep, 'freeFrom': a.freeFrom, 'keepRate': bool(a.keepRate), 'slope': a.slope,
            'trial': a.out, 'trialSha256': hashlib.sha256(open(a.out, 'rb').read()).hexdigest(), 'freePoints': int(freeplace.sum()), 'freePlaces': int(len(fp)), 'rowsInTheFit': int(len(rows)),
            'changeOfCount_mm': {'mean': round(float(dc.mean()), 3), 'most': round(float(dc.max()), 3), 'pointsOver1mm': int((dc > 1).sum())}, 'leastCountAfter': round(float(c2[hp].min()), 5),
            'turnOfTheFreePointsWayDeg': {'mean': round(float(turn.mean()), 2), 'most': round(float(turn.max()), 2), 'over10': int((turn > 10).sum())},
