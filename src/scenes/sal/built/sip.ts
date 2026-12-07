@@ -113,7 +113,15 @@ export interface SipRig {
   /** B1162 (5)(a): shifts Sal's left hand to a clean outer-wall grip on sip clips (0 points > 2 mm inside glass). */
   applySipGrip(name: string, step: number): void;
   /** B1162 (5)(a) & B1288 (4): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. Returns true if moved. */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean): boolean;
+  /**
+   * `towardGrip`: true (or 1) for a sip's own pose, whose hand is on its way to the glass: it is cleared
+   * toward the grip. False (or 0) for every other pose: it is cleared to his lap side or over the rim. A
+   * number between is the share of a mix that a cut sip's reaching pose still holds: the push is along the
+   * two directions mixed by it and by his hand's place beside the glass, so the guard does not change its
+   * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
+   * wrist, tests/scene.sal.walkhome-cutters).
+   */
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   /**
    * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
@@ -861,6 +869,7 @@ export const makeSipRig = (
       root.updateMatrixWorld(true);
     },
     clearStandingGlass(world, towardGrip = false) {
+      const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
       if (!list) return false;
@@ -1044,7 +1053,7 @@ export const makeSipRig = (
       let pushDirY: number;
       let pushDirZ: number;
       let stage2Pole = 0;
-      if (towardGrip) {
+      if (gripShare >= 1) {
         const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
         const bx = gripDirX * u;
         const by = 0.85 * (1 - u);
@@ -1053,6 +1062,37 @@ export const makeSipRig = (
         pushDirX = bx / bn;
         pushDirY = by / bn;
         pushDirZ = bz / bn;
+      } else if (gripShare > 0) {
+        // Between the two: each direction as it is alone, mixed, and the elbow's lift with it. The sip's side
+        // counts by the share and by how far his hand still is on the grip's side of the glass (`u`), so the
+        // push turns where the mix carries his hand past the glass and lies along its travel (held on the
+        // sip's side by the share alone, the wrist made up 24.6 mm of push in the step it left the glass).
+        const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
+        const gx0 = gripDirX * u;
+        const gy0 = 0.85 * (1 - u);
+        const gz0 = gripDirZ * u + -0.53 * (1 - u);
+        const gn = Math.hypot(gx0, gy0, gz0) || 1;
+        const uReach = Math.max(0, Math.min(1, (nearDz + 0.12) / 0.14));
+        const px0 = -Math.SQRT1_2 * (1 - uReach);
+        const py0 = uReach;
+        const pz0 = -Math.SQRT1_2 * (1 - uReach);
+        const pn = Math.hypot(px0, py0, pz0) || 1;
+        const gm = gripShare * u;
+        const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
+        const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
+        const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
+        const bn = Math.hypot(bx, by, bz);
+        if (bn > 1e-3) {
+          pushDirX = bx / bn;
+          pushDirY = by / bn;
+          pushDirZ = bz / bn;
+        } else {
+          // The two cancel: straight up, over the rim.
+          pushDirX = 0;
+          pushDirY = 1;
+          pushDirZ = 0;
+        }
+        stage2Pole = 0.65 * uReach * (1 - gm);
       } else {
         // Continuously blend from (-SQRT1_2, 0, -SQRT1_2) on Sal's lap side to (+Y) over the glass rim
         // on forward reaches toward the pot/deck, with gentle elbow lift so forearm_L + cuff arc cleanly over.

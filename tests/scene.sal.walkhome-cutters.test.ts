@@ -33,6 +33,9 @@
 //     B2231 (3), Dec 7, 2026: with row 7's third mend (the glass guard lets go over the mix's steps) the counts
 //     read 0, 0, 0, 0, 0, 0 and 2 where 6, 4, 6, 5, 6, 4 and 2 stood: six rows run plain, the seventh cutter's
 //     stays NOT MET at 2 (the worst sal.action.sip.1 cut at step 8, hand_L 81.9 mm on the step of the cut).
+//     B2362 (2), Dec 7, 2026: the seventh cutter's row runs plain too, the bar the same as the other six
+//     (it read 2: sal.action.sip.1 cut at step 8, hand_L 83.1 mm, and sal.action.sip.3 cut at step 8, hand_L
+//     67.0 mm, both on the step of the cut, where the glass's guard changed its side of the glass in one step).
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -67,7 +70,7 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // B2185 (2): the same deal of the draw with his look on Vince from before the sip (`lookPoint` as the night
   // wrote it; the other six look nowhere): seed 1987, tick 77,284, sip.3 cut at its step 11, hand_L 60.8 mm on
   // the cutter's step 6 where the cutter alone draws 0.6 mm. Without the look that step draws 49.1 mm.
-  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 2, look: [-0.8591, 1.341, -0.0018] },
+  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0, look: [-0.8591, 1.341, -0.0018] },
 ];
 
 interface Over {
