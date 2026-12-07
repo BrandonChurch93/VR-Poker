@@ -49,6 +49,11 @@ export interface HeadNumbers {
   eyeTurnDegrees: { in: number; out: number; up: number; down: number };
   /** The value of eyeBlinkLeft and eyeBlinkRight at which the lids meet. */
   blinkShutAt: { left: number; right: number };
+  /**
+   * Each eyeball's own angle against the head's forward with no look laid, degrees (yaw to his left and pitch
+   * down are positive): src/faces/heads.own.json. Left out when the balls stand on the head's forward.
+   */
+  eyeOwnDegrees?: { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } };
 }
 
 /** A marked stretch of a line (pipeline/faces/FORMAT.md, section 4). Frames, both ends counted. */
@@ -153,6 +158,12 @@ export interface Face {
   /** Every shape name of the man, 0 up to faces.checks.maxShapeValue. */
   shapes: Record<string, number>;
   eyes: { left: Turn; right: Turn };
+  /**
+   * Radians: each eyeball's own angle with no look laid, which the aim takes off so that the ball's forward (not
+   * the head's) is what `eyes` turns. There only when a look is laid and the head carries the angles
+   * (`HeadNumbers.eyeOwnDegrees`); `applyFace` reads it. `eyes` and the eyeLook shapes do not change by it.
+   */
+  eyesOwn?: { left: Turn; right: Turn };
   /** Radians from the trunk's own facing: what the scene turns the head by. Roll to his left shoulder is positive. */
   head: { yaw: number; pitch: number; roll: number };
   /** Radians: the share of a big look that the shoulders take. */
