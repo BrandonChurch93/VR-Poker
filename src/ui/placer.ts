@@ -494,12 +494,48 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
   return true;
 };
 
-/** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? */
+/** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? (allocation-free) */
 export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
-  const pts = cornersOfPlacement(placed);
-  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return false;
-  const rect = rectOfPoints(view, pts);
-  return rect !== null && inside(rect, viewRect(view));
+  // Turn [1, 0, 0] and [0, 1, 0] by placed.q without allocating
+  const pqx = placed.q[0], pqy = placed.q[1], pqz = placed.q[2], pqw = placed.q[3];
+  const rx = 1 - 2 * (pqy * pqy + pqz * pqz);
+  const ry = 2 * (pqx * pqy + pqw * pqz);
+  const rz = 2 * (pqx * pqz - pqw * pqy);
+  const ux = 2 * (pqx * pqy - pqw * pqz);
+  const uy = 1 - 2 * (pqx * pqx + pqz * pqz);
+  const uz = 2 * (pqy * pqz + pqw * pqx);
+  const hw = placed.widthM * 0.5;
+  const hh = placed.heightM * 0.5;
+  const hwx = rx * hw, hwy = ry * hw, hwz = rz * hw;
+  const hhx = ux * hh, hhy = uy * hh, hhz = uz * hh;
+
+  // Rotation matrix for back(view.q)
+  const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
+  const xx = qx * qx, yy = qy * qy, zz = qz * qz;
+  const xy = qx * qy, xz = qx * qz, yz = qy * qz;
+  const wx = qw * qx, wy = qw * qy, wz = qw * qz;
+  const r00 = 1 - 2 * (yy + zz), r01 = 2 * (xy - wz), r02 = 2 * (xz + wy);
+  const r10 = 2 * (xy + wz), r11 = 1 - 2 * (xx + zz), r12 = 2 * (yz - wx);
+  const r20 = 2 * (xz - wy), r21 = 2 * (yz + wx), r22 = 1 - 2 * (xx + yy);
+
+  const ex = view.eye[0], ey = view.eye[1], ez = view.eye[2];
+  const px0 = placed.p[0] - ex, py0 = placed.p[1] - ey, pz0 = placed.p[2] - ez;
+  const tx = Math.tan(rad(view.fovXDegrees) / 2);
+  const ty = Math.tan(rad(view.fovYDegrees) / 2);
+
+  for (let i = 0; i < 4; i++) {
+    const sw = (i & 1) === 0 ? 1 : -1;
+    const sh = (i & 2) === 0 ? 1 : -1;
+    const dx = px0 + sw * hwx + sh * hhx;
+    const dy = py0 + sw * hwy + sh * hhy;
+    const dz = pz0 + sw * hwz + sh * hhz;
+    const sz = -(r20 * dx + r21 * dy + r22 * dz);
+    if (sz <= NEAR) return false;
+    const sx = (r00 * dx + r01 * dy + r02 * dz) / sz;
+    const sy = (r10 * dx + r11 * dy + r12 * dz) / sz;
+    if (sx < -tx || sx > tx || sy < -ty || sy > ty) return false;
+  }
+  return true;
 };
 
 /**
@@ -1409,6 +1445,30 @@ export const seatView = (eye: Vec3, q: Quat, c: ShowcaseConfig = config): SeatVi
   const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
   return { eye, q, fovXDegrees: fovX, fovYDegrees: fovY };
 };
+const _defaultRoomQ: Quat = (() => {
+  const v1 = gameViews["room.v1"];
+  const facing = unit(sub(v1.from, v1.aim));
+  const right = unit(cross([0, 1, 0], facing));
+  return quatOfAxes(right, cross(facing, right), facing);
+})();
+const _scratchEyesView: SeatView = { eye: [0, 0, 0], q: _defaultRoomQ, fovXDegrees: 0, fovYDegrees: 0 };
+
+/**
+ * Allocation-free `eyesView` writing into a reusable `SeatView` (default: module scratch).
+ * Callers that only inspect the view synchronously within the same tick avoid per-tick object/array churn.
+ */
+export const eyesViewInto = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config, out: SeatView = _scratchEyesView): SeatView => {
+  const aspect = c.formats.preview.width / c.formats.preview.height;
+  const fovY = eyesFovDegrees(c, aspect);
+  const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
+  const turned = head.q[0] !== 0 || head.q[1] !== 0 || head.q[2] !== 0;
+  out.eye = head.p;
+  out.q = turned ? head.q : _defaultRoomQ;
+  out.fovXDegrees = fovX;
+  out.fovYDegrees = fovY;
+  return out;
+};
+
 /**
  * The same for the head of the world at a tick, as the capture draws it (src/capture/gamescene.ts, aim): a
  * head that is not turned (no headset, no script) looks the way of room.v1, the view straight ahead from the seat.
@@ -1416,10 +1476,7 @@ export const seatView = (eye: Vec3, q: Quat, c: ShowcaseConfig = config): SeatVi
 export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config): SeatView => {
   const turned = head.q[0] !== 0 || head.q[1] !== 0 || head.q[2] !== 0;
   if (turned) return seatView(head.p, head.q, c);
-  const v1 = gameViews["room.v1"];
-  const facing = unit(sub(v1.from, v1.aim));
-  const right = unit(cross([0, 1, 0], facing));
-  return seatView(head.p, quatOfAxes(right, cross(facing, right), facing), c);
+  return seatView(head.p, _defaultRoomQ, c);
 };
 
 /** The turn of a card at p that faces the eyes and stands level with upHint (camera up or room up). */
