@@ -313,6 +313,18 @@ export interface ManState {
    */
   befores: Before[];
   /**
+   * As `befores`, kept longer: every start whose `since` is less than 43 puppet steps (`BEFORES_LONG_STEPS`: the
+   * 34 steps the built men's pace of the look's turn of the shoulders lasts after a change of action,
+   * src/scenes/men/drawn.ts `shouldersBandAt`, and the 9 of `befores`) before `actionSince`, and the one before
+   * those, where the chain ends. `befores` is its head, entry for entry. For a drawer that reads how a step of
+   * the action BEFORE this one was drawn while that action's own pace was still on: every start `befores` held
+   * when that action began is in this list on every such cut, and the drawer keeps no history of its own (the
+   * lead's B2549 (3), Dec 7, 2026).
+   * `befores` and its 9 steps are as they were: what reads `befores` reads the same list. Written with `before`,
+   * on the same starts; empty until his first start. The stand-in does not read it.
+   */
+  beforesLong: Before[];
+  /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
    * row `idlePick % rows` from `actionSince`. The stand-in does not read it.
@@ -909,6 +921,7 @@ const stillMan = (): ManState => ({
   lineSinceAtStart: 0,
   before: null,
   befores: [],
+  beforesLong: [],
   idlePick: 0,
   cards: "none",
   lineUntil: 0,

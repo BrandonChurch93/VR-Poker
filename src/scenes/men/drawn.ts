@@ -197,8 +197,10 @@ const homeOf = (row: Readonly<SipRow>, step: number, start: Readonly<StartOf>): 
   start.action === "idle" ? wayToRestOf(row, step) : wayHomeOf(row, step);
 
 /** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
-const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>) => {
-  const history: readonly Readonly<StartOf>[] = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
+  // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
+  const list = long && s.beforesLong && s.beforesLong.length > 0 ? s.beforesLong : s.befores;
+  const history: readonly Readonly<StartOf>[] = list && list.length > 0 ? list : s.before ? [s.before] : [];
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
     const plain = plainAt(book, start, t, k, names, until);
     const elapsed = Math.floor((t - start.since) / k);
@@ -652,15 +654,18 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
  * by the cut (from its step 34 nothing is paced and nothing of it is read). One level and no deeper: the pace the
  * action before that one may have had is not read.
  *
- * WHERE THE SLICE'S CHAIN ENDS, AN ASSUMPTION AND A TRIAL (the lead's B2549 (2), (3)): the puppet keeps in `befores`
- * the starts under 9 puppet steps before the action's and the one before those (src/core/world.ts), and the pace
- * lasts 34 steps, so on a cut at steps 9 to 33 of the action before the slice does not hold the start it was
- * entered from. There the pose is TAKEN AS HIS HOME POSE and `known` is false. True where he sat at rest before
- * the action before; not true where that action was itself entered from another over 9 steps earlier. The count
- * of the three nights is in tests/men.pacebefore.test.ts.
+ * WHERE THE SLICE'S CHAIN ENDS (the lead's B2549 (3)): `befores` holds the starts under 9 puppet steps before the
+ * action's and the one before those, and the pace lasts 34 steps, so on a cut at steps 9 to 33 of the action before
+ * `befores` does not hold the start that action was entered from. MEASURED on three nights (tests/men.pacebefore's
+ * head): that start was not his rest on 477 to 3,045 paced steps a night, so the pose is not taken as his home pose.
+ * It is read from `beforesLong` (src/core/world.ts), the same list kept 34 and 9 steps back, which holds on every
+ * cut out of a paced action every start `befores` held when that action began (34 alone held the start it was
+ * entered from and not what he was still going over from on that step: MEASURED, Donnie, seed 1987, tick 40,228,
+ * the one pose of 1,631 compared that differed). `known` is false only where the slice holds no start before that action (his
+ * first of the night, or a slice made by hand with no `beforesLong`): there the pose is his home pose at rest.
  */
 export const enteredBeforeAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => {
-  const { history, at } = goingOver(book, s, k, names);
+  const { history, at } = goingOver(book, s, k, names, true);
   const prev = history[0];
   if (!prev) return null;
   const band = shouldersBandAt(Math.floor((s.actionSince - 1 - prev.since) / k) + 1);
