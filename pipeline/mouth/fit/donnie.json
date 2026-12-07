@@ -99,6 +99,16 @@
   "dropNodes": [
    "mouth"
   ],
+  "neckByHeight": {
+   "read": "npx tsx pipeline/mouth/seat_parts.tool.ts --tier rough --faces laugh --neck, and the same with --down 30, on the faces' tip ed73ee2a4 with the bodies of that tree (rough body sha256 914fca24...): the neck's front in the head's frame at the frame's own 24.56 degrees down and at 30; the forward one of the two at each place",
+   "xMm": [0, 10, 20, 30, 40, 50],
+   "yMm": [-140, -130, -120, -110, -100, -90, -80, -70, -60],
+   "zMm": [[2.6, 0.6, -1.4, -9.4, -13.1, -26.5], [-2.3, -9.3, -11.4, -14.4, -18.2, -31.5], [-12.3, -14.3, -16.4, -24.4, -28.2, -38.9], [-18.9, -21.1, -24.2, -26.5, -30.5, -43.8], [-20.7, -23.5, -26.6, -28.6, -34.2, -46.0], [-23.5, -25.5, -28.7, -31.9, -38.9, -48.6], [-25.5, -28.2, -31.6, -33.7, -41.8, -51.7], [-27.9, -30.0, -33.4, -35.6, -44.1, -53.6], [-29.7, -33.7, -37.0, -39.2, -46.3, -55.4]],
+   "marginMm": 3.0,
+   "jawReach": 0.65,
+   "jawBeside": 0.11,
+   "dropShare": 0.35
+  },
   "steepRays": true,
   "origin": [
    0.0,

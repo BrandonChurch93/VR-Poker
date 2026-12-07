@@ -193,7 +193,7 @@ type Mouth = { name: string; mouth: Record<string, number>; chinDropMm: number }
 /** The mouths the game draws: see the head of this file. Each with where it was read and its chin drop (mm). Beside
  *  them, for the guard: how many files and frames were read, the farthest chin drop of any frame (every frame, not
  *  only the distinct mouths), and the farthest of his laugh's ticks. */
-const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: number; farthestFrameMm: number; farthestLaughMm: number } => {
+const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: number; farthestFrameMm: number; farthestFrameAt: string; farthestLaughMm: number; farthestLaughAt: string } => {
   const pos = head.geometry.attributes.position!;
   const dict = head.morphTargetDictionary ?? {};
   const steps = head.geometry.morphAttributes.position ?? [];
@@ -227,6 +227,7 @@ const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: nu
   let files = 0;
   let frames = 0;
   let farthestFrameMm = -Infinity;
+  let farthestFrameAt = "none";
   for (const f of readdirSync("public/faces").filter((x) => x.endsWith(".json") && x !== "index.json").sort()) {
     const perf = readPerformance(JSON.parse(readFileSync(`public/faces/${f}`, "utf8")), () => {});
     if (!perf || perf.man !== "Donnie") continue;
@@ -240,7 +241,8 @@ const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: nu
       if (!seen.has(key)) seen.set(key, { name: `${f} frame ${i}`, mouth, chinDropMm: dropOf(mouth) });
       // the guard's own reading: the frame's shapes as faceAt gives them, unrounded and with none left out
       frames++;
-      farthestFrameMm = Math.max(farthestFrameMm, dropOf(face.shapes as Record<string, number>));
+      const mm = dropOf(face.shapes as Record<string, number>);
+      if (mm > farthestFrameMm) { farthestFrameMm = mm; farthestFrameAt = `${f} frame ${i}`; }
     }
   }
   const all = [...seen.values()];
@@ -257,18 +259,20 @@ const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: nu
   // every tick of his laugh lays hold x a and pulse x b on his face, a and b from 0 to 1 (src/faces/live.ts); the
   // chin's drop is a straight sum of the shapes, so its farthest is at one of the four corners, summed with no cap
   let farthestLaughMm = -Infinity;
+  let farthestLaughAt = "none";
   for (const a of [0, 1]) for (const b of [0, 1]) {
     const at: Record<string, number> = {};
     for (const [k, v] of Object.entries(mix.hold)) at[k] = (at[k] ?? 0) + a * (v ?? 0);
     for (const [k, v] of Object.entries(mix.pulse)) at[k] = (at[k] ?? 0) + b * (v ?? 0);
-    farthestLaughMm = Math.max(farthestLaughMm, dropOf(at));
+    const mm = dropOf(at);
+    if (mm > farthestLaughMm) { farthestLaughMm = mm; farthestLaughAt = `the tick of hold ${a} and pulse ${b}`; }
   }
   // the laugh's peak as the lead's B2307 (4) / B2312 (5b) will make it (jawOpen 0.60 with mouthUpperUp 0.25, where
   // the faces' tip ed73ee2a4 holds 0.50 and 0): counted before it lands, so that the mouth's piece is fitted to it
   const laughToCome: Record<string, number> = { ...laugh, jawOpen: Math.max(laugh.jawOpen ?? 0, 0.6), mouthUpperUpLeft: Math.max(laugh.mouthUpperUpLeft ?? 0, 0.25), mouthUpperUpRight: Math.max(laugh.mouthUpperUpRight ?? 0, 0.25) };
   return Object.assign(
     [...kept, { name: "the laugh's peak", mouth: laugh, chinDropMm: dropOf(laugh) }, { name: "the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))", mouth: laughToCome, chinDropMm: dropOf(laughToCome) }],
-    { files, frames, farthestFrameMm, farthestLaughMm },
+    { files, frames, farthestFrameMm, farthestFrameAt, farthestLaughMm, farthestLaughAt },
   );
 };
 
@@ -279,6 +283,8 @@ describe("Donnie's neck is not seen in his open mouth from the seat, at the mout
       expect(count.head).not.toBeNull();
       const mouths = theGamesMouths(count.head!);
       const widestCaseMm = Math.max(...mouths.map((m) => m.chinDropMm));
+      // B2334 (2): the largest chin drop on this tier and where it comes from, so that a moved mix shows in the log
+      console.log(`Donnie ${set}: largest chin drop of a spoken frame ${mouths.farthestFrameMm.toFixed(2)} mm at ${mouths.farthestFrameAt} (of ${mouths.files} files, ${mouths.frames} frames); of his laugh ${mouths.farthestLaughMm.toFixed(2)} mm at ${mouths.farthestLaughAt}; the widest case counted ${widestCaseMm.toFixed(2)} mm (${mouths.find((m) => m.chinDropMm === widestCaseMm)?.name})`);
       // the reading is not of an empty folder
       expect(mouths.files).toBeGreaterThan(100);
       expect(mouths.frames).toBeGreaterThan(10_000);

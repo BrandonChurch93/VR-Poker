@@ -843,6 +843,73 @@ def main():
     if rk:
         new_shapes = order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck)
         X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
+    # neckByHeight (off unless a fit names it, and a fit without it is left byte for byte as it was). `neck.frontMm`
+    # is one line from side to side, the same at every height. A neck that runs up inside the head leans forward as
+    # it goes down (Donnie's rough, in the head's frame with the head 30 degrees down, at x 0: z -23.5 mm at y -90,
+    # -19.3 at -110, -12.3 at -120, -2.3 at -130), and the jaw carries the hollow's floor and the foot of its back
+    # wall straight down into it: at the laugh's peak with jawOpen 0.60 the neck stood in front of the hollow's own
+    # sheet (tests/scene.donnie.mouth-neck.test.ts, 8 px on f0e420ad7). `neckByHeight` {"xMm": [...], "yMm": [...],
+    # "zMm": [[...]] (the neck's front, a row for each height), "marginMm", "jawReach"} holds the hollow's own points
+    # (part 5; no tooth, gum or tongue moves) `marginMm` in front of that front: at rest by a move forward, and in
+    # every shape that drops a point by a step forward in proportion to the drop (z step = g x drop), g the least
+    # that keeps the point in front all the way down to the farthest it is carried: `jawReach` of jawOpen's drop, or
+    # one other shape whole with `jawBeside` of jawOpen's. What of the row or the tongue goes behind the hollow's
+    # sheet there is drawn behind it and not seen.
+    nb = fit.get("neckByHeight")
+    if nb:
+        ty = np.array(nb["yMm"], float); tx = np.array(nb["xMm"], float); tz = np.array(nb["zMm"], float)
+        o_ = np.argsort(ty); ty = ty[o_]; tz = tz[o_]
+        def front_mm(x_mm, y_mm):
+            x_ = np.clip(np.abs(x_mm), tx[0], tx[-1]); y_ = np.clip(y_mm, ty[0], ty[-1])
+            i_ = np.clip(np.searchsorted(ty, y_) - 1, 0, len(ty) - 2); j_ = np.clip(np.searchsorted(tx, x_) - 1, 0, len(tx) - 2)
+            fy = (y_ - ty[i_]) / (ty[i_ + 1] - ty[i_]); fx = (x_ - tx[j_]) / (tx[j_ + 1] - tx[j_])
+            return (1 - fy) * ((1 - fx) * tz[i_, j_] + fx * tz[i_, j_ + 1]) + fy * ((1 - fx) * tz[i_ + 1, j_] + fx * tz[i_ + 1, j_ + 1])
+        m_mm = float(nb.get("marginMm", 3.0)); reach = float(nb.get("jawReach", 0.65)); beside = float(nb.get("jawBeside", 0.11))
+        rows_h = n_old + np.nonzero(pp == 5)[0]
+        new_shapes = [np.array(sh, dtype=float) for sh in new_shapes]
+        R0 = newP[rows_h].astype(float) * 1000.0
+        need0 = front_mm(R0[:, 0], R0[:, 1]) + m_mm
+        short = need0 - R0[:, 2]
+        moved_rest = short > 1e-6
+        R0[moved_rest, 2] = need0[moved_rest]
+        newP[rows_h[moved_rest], 2] = (R0[moved_rest, 2] * 0.001).astype(newP.dtype)
+        ij = names.index("jawOpen")
+        def lean_of():
+            drop_ = np.stack([np.maximum(0.0, -sh[rows_h, 1]) * 1000.0 for sh in new_shapes])      # shape by point, mm
+            other = np.delete(drop_, ij, axis=0).max(0) if len(names) > 1 else np.zeros(len(rows_h))
+            far = np.maximum(reach * drop_[ij], other + beside * drop_[ij])
+            g = np.zeros(len(rows_h))
+            for k_ in range(1, 41):
+                d_ = far * k_ / 40.0
+                ok_ = d_ > 0.25
+                sec = np.where(ok_, (front_mm(R0[:, 0], R0[:, 1] - d_) + m_mm - R0[:, 2]) / np.maximum(d_, 1e-9), 0.0)
+                g = np.maximum(g, sec)
+            return drop_, g
+        drop, g_ = lean_of()
+        # `dropShare`: a point that would have to lean is first carried down by this share of its drop only, in every
+        # shape (the foot of the back wall does not follow the jaw the whole way down into the neck, where the lean
+        # would carry it out through the skin under the chin: MEASURED on a trial with the whole drop, 167 px of the
+        # hollow drawn over the chin's skin and 84 over the body at the widest spoken mouth); then the lean is found
+        # again for the shorter drop.
+        share = float(nb.get("dropShare", 1.0)); held = g_ > 1e-9
+        if share < 1.0 and held.any():
+            for i in range(len(names)):
+                dy_ = new_shapes[i][rows_h, 1]
+                cut_ = held & (dy_ < 0)
+                new_shapes[i][rows_h[cut_], 1] = dy_[cut_] * share
+            drop, g_ = lean_of()
+        leaned = 0; far_mm = 0.0
+        for i in range(len(names)):
+            want = g_ * drop[i] * 0.001
+            up = (g_ > 1e-9) & (drop[i] > 0.05) & (want > new_shapes[i][rows_h, 2] + 1e-7)
+            if up.any():
+                far_mm = max(far_mm, float((want[up] - new_shapes[i][rows_h[up], 2]).max()) * 1000.0)
+                new_shapes[i][rows_h[up], 2] = want[up]; leaned += int(up.sum())
+        report["neckByHeight"] = {"marginMm": m_mm, "jawReach": reach, "jawBeside": beside, "dropShare": share, "pointsHeldToTheShare": int(held.sum()), "hollowPoints": int(len(rows_h)),
+                                  "movedForwardAtRest": int(moved_rest.sum()), "farthestAtRestMm": round(float(max(0.0, short.max())), 2),
+                                  "pointsThatLean": int((g_ > 1e-9).sum()), "greatestLeanMmForwardPerMmDown": round(float(g_.max()), 3),
+                                  "stepsChanged": leaned, "greatestChangeOfAStepMm": round(far_mm, 2)}
+        X = newP[n_old:n_old + n_new].astype(float)
     # wallsIn (B1773 (3); off unless a fit names it, and a fit without it is left byte for byte as it was). A wall
     # of the hollow that lies along the line from the seat is drawn by the game's 4 samples a pixel as single
     # samples in front of the skin: a dotted line on the cheek, though the wall is wholly inside the head (Sal's
