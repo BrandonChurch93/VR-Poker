@@ -27,6 +27,7 @@ import { BOUND, HOVER } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { cardsAt } from "../src/scenes/table/cards";
 import { ROWS } from "../src/scenes/table/layout";
+import * as tableQueries from "../src/scenes/table/queries";
 import { readTheList } from "../src/sound/testing/listread";
 import { LONG, bench, hz, ownThings } from "./hands.mouse-reach.bench";
 
@@ -184,6 +185,8 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         let insideMost = insideAtUp.mm;
         let insideWhat = insideAtUp.what;
         let deeperTicks = 0;
+        // the place the hands' slice names on the tick of a let-go by the stroke (more[side].sentTo; B1908, 2)
+        let named: { id: string; at: [number, number] } | null = null;
         const every = new Map(
           tablePort
             .all(b.world)
@@ -192,6 +195,13 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         );
         for (let i = 0; i < 200; i++) {
           b.step(1);
+          const sentTo = (
+            b.world.hands.more.left as {
+              sentTo?: { id: string; at: [number, number] } | null;
+            }
+          ).sentTo;
+          if (sentTo && named === null)
+            named = { id: sentTo.id, at: [sentTo.at[0], sentTo.at[1]] };
           const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
           const inside = deepIn();
           if (inside.mm > 0) insideTicks++;
@@ -208,10 +218,39 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         }
         expect(b.holder(id), `${say}: let go`).toBeNull();
         expect(rest, `${say}: it came to lie still`).not.toBeNull();
-        expect(
-          asked.length,
-          `${say}: the hand asked the table's free place`,
-        ).toBeGreaterThan(0);
+        // WHO ASKS (the lead's B1950, 1: "the hand names the pointer's place bare and makes no freePlace call; the
+        // table's let-go finds the free place"; B1979, 2: "a laying inside the bound keeps asking the table once on
+        // its tick"). On a table whose let-go takes the place the hand names, a thing that went by the stroke was
+        // asked for by nobody inside the tick: the hand named a place, and the answer this row reads is the bench's
+        // own asking of the table on that tick (tests/hands.mouse-reach.bench.ts, readNamed: the table's letGoPlace
+        // where it has one, and then no call of the port's freePlace is the bench's). Every other thing is laid by
+        // the hand, which asks the table as before. A thing let go in neither way (thrown, no place named and no
+        // place asked) meets neither and fails here.
+        const sentBare = tablePort.letGoTakesPlace === true && named !== null;
+        const benchAsks =
+          sentBare &&
+          typeof (tableQueries as { letGoPlace?: unknown }).letGoPlace !==
+            "function"
+            ? 1
+            : 0;
+        const handAsked = asked.length - benchAsks;
+        if (sentBare) {
+          expect(
+            handAsked,
+            `${say}: sent by the stroke with a place named: calls of the table's free place from the hand (B1950, 1)`,
+          ).toBe(0);
+          expect(named!.id, `${say}: the thing named`).toBe(id);
+          const gave = b.answer(id);
+          expect(
+            gave,
+            `${say}: the table's answer for the place named`,
+          ).not.toBeNull();
+          asked.push({ id, at: named!.at, gave: gave! });
+        } else
+          expect(
+            handAsked,
+            `${say}: the hand asked the table's free place`,
+          ).toBeGreaterThan(0);
         const last = asked[asked.length - 1];
         expect(last.id, `${say}: asked for the thing it holds`).toBe(id);
         const askedOff = Math.hypot(last.at[0] - px, last.at[1] - pz) * 1000;
@@ -266,14 +305,15 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         // rule that sends a thing home and the row prints it"; the table's 40811bae: data.letGoRule, kept from the
         // tick a way takes the thing until its next let-go). Read 200 ticks after the button's up; "none" on a
         // table that does not say, or where no way took it.
-        const ruleRead = b.world.things.list.find((t) => t.id === id)?.data.letGoRule;
+        const ruleRead = b.world.things.list.find((t) => t.id === id)?.data
+          .letGoRule;
         const rule = typeof ruleRead === "string" ? ruleRead : "none";
         const big = b.bigStep();
         console.log(
           `${say}: the table's rule that sent it on by a way: ${rule}`,
         );
         console.log(
-          `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing at the button's up ${insideAtUp.mm.toFixed(2)} mm ${insideAtUp.what}, then on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}, deeper than the tick before on ${deeperTicks} ticks; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
+          `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): ${sentBare ? `sent by the stroke, the pointer's place named bare, the hand asked ${handAsked} times, the table asked by the bench at the place named` : `laid, the hand asked ${handAsked} times, the last`} ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing at the button's up ${insideAtUp.mm.toFixed(2)} mm ${insideAtUp.what}, then on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}, deeper than the tick before on ${deeperTicks} ticks; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
         );
         // (each row's bars are read softly, so every row is played and printed and each bar not met is said)
         // A CHEAPER ASK ON THE HANDS' SIDE, MEASURED Dec 6, 2026 on a merge with the table's 0e33b7f5 and NOT KEPT: the

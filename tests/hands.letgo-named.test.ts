@@ -3,9 +3,15 @@
 // stroke at a set speed and asks nothing of the table inside a tick").
 //
 // The seam, agreed with the table's builder (5:11 PM MT, Dec 6): on the tick a hand lets a thing go by the last
-// stroke, world.hands.more[side].sentTo = { id, at: [x, z], tick } (src/hands/state.ts), `at` the answer the table's
-// freePlace gave at the button's up; absent on every other tick and on every let-go that is not a stroke. A table
-// that takes a place says so by LET_GO_TAKES_PLACE (src/scenes/table), which the port carries as letGoTakesPlace.
+// stroke, world.hands.more[side].sentTo = { id, at: [x, z], tick } (src/hands/state.ts); absent on every other tick
+// and on every let-go that is not a stroke. A table that takes a place says so by LET_GO_TAKES_PLACE
+// (src/scenes/table), which the port carries as letGoTakesPlace.
+//
+// `at` IS THE POINTER'S PLACE, BARE (the lead's B1950, 1: "the hand names the pointer's place bare and makes no
+// freePlace call; the table's let-go finds the free place"). It was the answer the table's freePlace gave at the
+// button's up; that one call took 2.54 to 3.50 ms inside the tick (bar 2.0). So this row reads the place named
+// against the pointer's own place, counts the hand's calls of the port's freePlace (bar 0) and prints the table's
+// answer for the place named, which the bench asks for itself (tests/hands.mouse-reach.bench.ts, readNamed).
 //
 // This row reads the hands' side alone, on any tree: the port here is the real table's with letGoTakesPlace said
 // true, so on a tree whose table does not yet take a place the thing still falls as before; where it rests is the
@@ -17,6 +23,7 @@ import { config } from "../src/core/config";
 import type { TablePort } from "../src/hands/port";
 import { BOUND, HOVER, STROKE } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
+import * as tableQueries from "../src/scenes/table/queries";
 import { readTheList } from "../src/sound/testing/listread";
 import { bench, ownThings } from "./hands.mouse-reach.bench";
 
@@ -31,7 +38,7 @@ const ROWS: [string, number, number][] = [
 
 describe("the let-go with a named place, the hands' side (the lead's B1908, 2)", () => {
   it(
-    "a stack and the keys sent past the bound on a table that takes a place: the stroke is made at the set speed, the table's play is asked nothing, and on the tick of the let-go the hands' slice names the thing and the table's answer; a thing laid within the reach names no place",
+    "a stack and the keys sent past the bound on a table that takes a place: the stroke is made at the set speed, the table's play is asked nothing, and on the tick of the let-go the hands' slice names the thing and the pointer's place bare, with no call of the table's free place from the hand (B1950, 1); a thing laid within the reach names no place",
     { timeout: 300_000 },
     async () => {
       const read = await readTheList();
@@ -45,9 +52,24 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
       const hz = config.clock.tickHz;
       const calls: string[] = [];
       let run = "";
+      /** Calls of the port's freePlace in the run (the hand's, and the bench's own where the table has no letGoPlace). */
+      let freeCalls = 0;
+      const benchAsksThePort =
+        typeof (tableQueries as { letGoPlace?: unknown }).letGoPlace !==
+        "function";
       const naming: TablePort = {
         ...tablePort,
         letGoTakesPlace: true,
+        ...(tablePort.freePlace
+          ? {
+              freePlace: (
+                ...a: Parameters<NonNullable<TablePort["freePlace"]>>
+              ) => {
+                freeCalls++;
+                return tablePort.freePlace!(...a);
+              },
+            }
+          : {}),
         ...(tablePort.restOf
           ? {
               restOf: (...a: Parameters<NonNullable<TablePort["restOf"]>>) => {
@@ -81,6 +103,7 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
           ).sentTo;
         for (const [what, px, pz] of ROWS) {
           run = `${what} sent to (${px}, ${pz})`;
+          freeCalls = 0;
           const b = bench("left", naming);
           const id =
             what === "keys"
@@ -152,15 +175,23 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
           // (a tree whose table has no freePlace gives no answer: the place named is then the pointer's own)
           if (tablePort.freePlace)
             expect.soft(ans, `${run}: the table gave an answer`).not.toBeNull();
-          const want = ans ?? [px, pz];
           if (named[0])
             expect
               .soft(
-                Math.hypot(named[0].at[0] - want[0], named[0].at[1] - want[1]) *
-                  1000,
-                `${run}: the place named, off ${ans ? "the table's answer" : "the pointer's place (this table gives no answer)"}, mm`,
+                Math.hypot(named[0].at[0] - px, named[0].at[1] - pz) * 1000,
+                `${run}: the place named, off the pointer's place, mm`,
               )
               .toBeLessThanOrEqual(0.001);
+          const handCalls = freeCalls - (benchAsksThePort ? named.length : 0);
+          console.log(
+            `${run}: calls of the port's freePlace from the hand ${handCalls}; the table's answer lies ${ans ? (Math.hypot(ans[0] - px, ans[1] - pz) * 1000).toFixed(1) : "?"} mm from the place named`,
+          );
+          expect
+            .soft(
+              handCalls,
+              `${run}: calls of the port's freePlace from the hand (B1950, 1)`,
+            )
+            .toBe(0);
           expect
             .soft(
               strayTicks,
