@@ -1,0 +1,165 @@
+{
+ "what": "lead's B2324 (2), (3): at his cards rough's drawn row reads 8.5 px against 7, and the cause named is that the rough file's left eyeball's painted disc sits 3.58 degrees further right than film's. This row reads it on the files. Each tier, each eye: the ball's own picture on the ball's own points (placesASide places a side on every triangle, the picture between its four texels); the painted disc's rim is the dark places (under the middle between the picture's dark and its light) that have a light place within rimWithinDeg; the circle of the ball through them is laid rimRounds times, places off it by more than rimOffMostDeg going out each time; its axis is the painted disc's middle from the ball's middle. The axis is turned by the ball's own rest turn in the file (the node's rotation) into the head's frame: yaw is to his left, pitch is up, degrees. Bound: rough's yaw less film's, each eye, within yawWithinDeg. The pitch's difference and the disc's half angle are read with no bar.",
+ "commit": "97033c7ceb2340c9367a47e574d33d5c1f10a56a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "files": {
+  "film": {
+   "blob": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+   "sha256": "83bc1db7703f7eeafa4c9f8e514bdeca47ef5ac8819dcb7875ccc61b638c066b",
+   "bytes": 9990032
+  },
+  "rough": {
+   "blob": "698bcd8c3a407065a70fa3d908d2f5cb967aa785",
+   "sha256": "2dfae899e3b46d5e549b79f3475ab625e5d579930c0c10151fd456c85531a995",
+   "bytes": 3540216
+  }
+ },
+ "bar": {
+  "yawWithinDeg": 1.0
+ },
+ "barNote": "lead's B2324 (3): the painted disc's yaw on rough within 1.0 degree of film's, each eye",
+ "rows": {
+  "left": {
+   "film": {
+    "picturePx": [
+     768,
+     384
+    ],
+    "ballsPoints": 417,
+    "ballsTriangles": 736,
+    "placesRead": 15456,
+    "rimPlaces": 91,
+    "rimPlacesBeforeAnyWentOut": 91,
+    "restTurnXYZW": [
+     -0.123833,
+     0.051078,
+     0.001262,
+     0.990987
+    ],
+    "theBallsOwnForwardInTheHeadDeg": {
+     "yawToHisLeft": 5.98,
+     "pitchUp": 14.22
+    },
+    "paintedDiscsMiddleOnTheBallDeg": {
+     "yawToHisLeft": 0.59,
+     "pitchUp": -0.01
+    },
+    "paintedDiscsMiddleInTheHeadDeg": {
+     "yawToHisLeft": 6.58,
+     "pitchUp": 14.2
+    },
+    "paintedDiscsMiddleOffTheBallsOwnForwardDeg": 0.59,
+    "paintedDiscsHalfAngleDeg": 23.13
+   },
+   "rough": {
+    "picturePx": [
+     512,
+     256
+    ],
+    "ballsPoints": 241,
+    "ballsTriangles": 408,
+    "placesRead": 8568,
+    "rimPlaces": 66,
+    "rimPlacesBeforeAnyWentOut": 66,
+    "restTurnXYZW": [
+     -0.123749,
+     0.052221,
+     0.001114,
+     0.990938
+    ],
+    "theBallsOwnForwardInTheHeadDeg": {
+     "yawToHisLeft": 6.11,
+     "pitchUp": 14.2
+    },
+    "paintedDiscsMiddleOnTheBallDeg": {
+     "yawToHisLeft": 0.46,
+     "pitchUp": -0.01
+    },
+    "paintedDiscsMiddleInTheHeadDeg": {
+     "yawToHisLeft": 6.59,
+     "pitchUp": 14.19
+    },
+    "paintedDiscsMiddleOffTheBallsOwnForwardDeg": 0.46,
+    "paintedDiscsHalfAngleDeg": 23.09
+   },
+   "roughLessFilm": {
+    "yawToHisLeftDeg": 0.01,
+    "pitchUpDeg": -0.01,
+    "barYawWithinDeg": 1.0,
+    "met": true
+   }
+  },
+  "right": {
+   "film": {
+    "picturePx": [
+     768,
+     384
+    ],
+    "ballsPoints": 417,
+    "ballsTriangles": 736,
+    "placesRead": 15456,
+    "rimPlaces": 73,
+    "rimPlacesBeforeAnyWentOut": 73,
+    "restTurnXYZW": [
+     -0.117285,
+     -0.046665,
+     0.001748,
+     0.992
+    ],
+    "theBallsOwnForwardInTheHeadDeg": {
+     "yawToHisLeft": -5.49,
+     "pitchUp": 13.45
+    },
+    "paintedDiscsMiddleOnTheBallDeg": {
+     "yawToHisLeft": 1.37,
+     "pitchUp": -0.01
+    },
+    "paintedDiscsMiddleInTheHeadDeg": {
+     "yawToHisLeft": -4.08,
+     "pitchUp": 13.45
+    },
+    "paintedDiscsMiddleOffTheBallsOwnForwardDeg": 1.37,
+    "paintedDiscsHalfAngleDeg": 21.6
+   },
+   "rough": {
+    "picturePx": [
+     512,
+     256
+    ],
+    "ballsPoints": 241,
+    "ballsTriangles": 408,
+    "placesRead": 8568,
+    "rimPlaces": 47,
+    "rimPlacesBeforeAnyWentOut": 47,
+    "restTurnXYZW": [
+     -0.117184,
+     -0.047169,
+     0.001811,
+     0.991988
+    ],
+    "theBallsOwnForwardInTheHeadDeg": {
+     "yawToHisLeft": -5.55,
+     "pitchUp": 13.43
+    },
+    "paintedDiscsMiddleOnTheBallDeg": {
+     "yawToHisLeft": 1.42,
+     "pitchUp": 0.01
+    },
+    "paintedDiscsMiddleInTheHeadDeg": {
+     "yawToHisLeft": -4.09,
+     "pitchUp": 13.46
+    },
+    "paintedDiscsMiddleOffTheBallsOwnForwardDeg": 1.42,
+    "paintedDiscsHalfAngleDeg": 21.57
+   },
+   "roughLessFilm": {
+    "yawToHisLeftDeg": -0.01,
+    "pitchUpDeg": 0.01,
+    "barYawWithinDeg": 1.0,
+    "met": true
+   }
+  }
+ },
+ "notMet": []
+}

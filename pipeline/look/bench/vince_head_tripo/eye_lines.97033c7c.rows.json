@@ -1,0 +1,465 @@
+{
+ "what": "each eyeball's painted disc against its own line, as the game turns the balls (lead's B2209 (4)). THE DISC'S MIDDLE: in the ball's own axes, by the rule of Donnie's head's builder's eye_forward_read.py (its 'black'): 36 places a triangle of the ball, each place's colour the ball's picture there (nearest texel) times COLOR_0 where the ball has one; the places of luminance under blackUnder in the front half of the ball (own z over 0); their mean by area, from the ball's own middle, made one long. THE LINE: from the ball's middle in the room to the point the faces' reader says he looks at. READ in a worktree of the game at the heads' merge by eye_lines.ts with the game's own code: his body's file and the pair's head joined as tests/scene.men.heads.test.ts joins them, drawAt at every puppet step of ticks 600 to 834, the look written by hand into his slice since tick 0, the eyes' darts stopped by the first tell of faces.live.stillTells; the ticks at which the reader glances away are left out. TWO LOOKS: 'You' (the point is the seat's eyes) and 'cards' (the point is the men's system's own lookPointOf('cards') in an empty world: his cards on the felt, not the fan in his hand). THE ROW: the largest angle between the disc and its line over those ticks, each look, each eye, each tier. THE BAR: barDeg, the lead's. Beside it, not under the bar: the angle parted into to his left and down in the axes of the ball's parent; the same for the ball with its rest turn taken off (what scene.men.heads's failing row reads) and for the ball's own +z; the disc's direction at rest in the head file's own axes; and, when a copy of the face finder's own face model is handed in, where the 468 found places of his face say his face's forward stands against the file's +z (the same on the old head's places as a yardstick).",
+ "readAtCommit": "97033c7ceb2340c9367a47e574d33d5c1f10a56a",
+ "changesInTheTree": 0,
+ "headMirrored": false,
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785"
+ },
+ "gameCommit": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "gameCommitIs": "the worktree's own HEAD",
+ "stillTell": "vince_toothpick_stops",
+ "nodesThatCarryATurn": {
+  "film": [
+   "eyeball_L",
+   "eyeball_R"
+  ],
+  "rough": [
+   "eyeball_L",
+   "eyeball_R"
+  ]
+ },
+ "atRest": {
+  "film": {
+   "left": {
+    "places": 8800,
+    "areaMm2": 394.08,
+    "inTheBallsOwnAxes": [
+     -0.02077,
+     0.00099,
+     0.99978
+    ],
+    "discFromTheBallsOwnPlusZDeg": 1.19,
+    "ballsNodeCarriesATurn": true,
+    "discAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": 4.75,
+     "upDeg": 14.28,
+     "fromPlusZDeg": 15.03
+    },
+    "ballsOwnPlusZAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": 5.98,
+     "upDeg": 14.22,
+     "fromPlusZDeg": 15.4
+    }
+   },
+   "right": {
+    "places": 8357,
+    "areaMm2": 332.17,
+    "inTheBallsOwnAxes": [
+     -0.0091,
+     0.0018,
+     0.99996
+    ],
+    "discFromTheBallsOwnPlusZDeg": 0.53,
+    "ballsNodeCarriesATurn": true,
+    "discAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": -6.02,
+     "upDeg": 13.54,
+     "fromPlusZDeg": 14.8
+    },
+    "ballsOwnPlusZAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": -5.49,
+     "upDeg": 13.45,
+     "fromPlusZDeg": 14.5
+    }
+   }
+  },
+  "rough": {
+   "left": {
+    "places": 3226,
+    "areaMm2": 387.71,
+    "inTheBallsOwnAxes": [
+     -0.02534,
+     0.0023,
+     0.99968
+    ],
+    "discFromTheBallsOwnPlusZDeg": 1.46,
+    "ballsNodeCarriesATurn": true,
+    "discAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": 4.61,
+     "upDeg": 14.35,
+     "fromPlusZDeg": 15.06
+    },
+    "ballsOwnPlusZAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": 6.11,
+     "upDeg": 14.2,
+     "fromPlusZDeg": 15.44
+    }
+   },
+   "right": {
+    "places": 3021,
+    "areaMm2": 327.67,
+    "inTheBallsOwnAxes": [
+     -0.00691,
+     0.00342,
+     0.99997
+    ],
+    "discFromTheBallsOwnPlusZDeg": 0.44,
+    "ballsNodeCarriesATurn": true,
+    "discAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": -5.96,
+     "upDeg": 13.62,
+     "fromPlusZDeg": 14.85
+    },
+    "ballsOwnPlusZAtRestInTheHeadFilesAxes": {
+     "toHisLeftDeg": -5.55,
+     "upDeg": 13.43,
+     "fromPlusZDeg": 14.51
+    }
+   }
+  }
+ },
+ "rows": {
+  "film": {
+   "You": {
+    "point": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "ticksRead": 34,
+    "ticksLeftOutGlancingAway": 6,
+    "everyTickHeld": true,
+    "eyeShapesAtTheFirstTick": {
+     "eyeBlinkLeft": 0.0529,
+     "eyeLookDownLeft": 0.0886,
+     "eyeLookInLeft": 0.212,
+     "eyeSquintLeft": 0.15,
+     "eyeBlinkRight": 0.0529,
+     "eyeLookDownRight": 0.0886,
+     "eyeLookOutRight": 0.0389,
+     "eyeSquintRight": 0.15
+    },
+    "left": {
+     "discOffItsLineDeg": {
+      "least": 15.59,
+      "median": 15.71,
+      "most": 15.95
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": 6.75,
+     "discOverTheLineDegMedian": 14.2,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 16.21,
+      "toHisLeft": 7.95,
+      "over": 14.14
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 2.08,
+      "most": 2.09,
+      "toHisLeft": 2.08,
+      "over": -0.1
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": -8.435,
+      "downDeg": 4.773
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": -6.359,
+      "pitchDownDeg": 4.605
+     }
+    },
+    "right": {
+     "discOffItsLineDeg": {
+      "least": 13.84,
+      "median": 13.97,
+      "most": 14.22
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": -3.86,
+     "discOverTheLineDegMedian": 13.43,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 13.74,
+      "toHisLeft": -3.33,
+      "over": 13.33
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 2.07,
+      "most": 2.08,
+      "toHisLeft": 2.07,
+      "over": -0.14
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": -3.315,
+      "downDeg": 4.734
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": -1.244,
+      "pitchDownDeg": 4.605
+     }
+    }
+   },
+   "cards": {
+    "point": [
+     -0.26,
+     0.75,
+     -0.11
+    ],
+    "ticksRead": 40,
+    "ticksLeftOutGlancingAway": 0,
+    "everyTickHeld": true,
+    "eyeShapesAtTheFirstTick": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookOutLeft": 0.2653,
+     "eyeSquintLeft": 0.15,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.5804,
+     "eyeSquintRight": 0.15
+    },
+    "left": {
+     "discOffItsLineDeg": {
+      "least": 19.97,
+      "median": 20.14,
+      "most": 20.36
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": 8.42,
+     "discOverTheLineDegMedian": 18.5,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 20.59,
+      "toHisLeft": 9.63,
+      "over": 18.48
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 5.36,
+      "most": 5.55,
+      "toHisLeft": 3.76,
+      "over": 4.14
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": 4.72,
+      "downDeg": 27.784
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": 8.488,
+      "pitchDownDeg": 23.4
+     }
+    },
+    "right": {
+     "discOffItsLineDeg": {
+      "least": 16.96,
+      "median": 17.14,
+      "most": 17.37
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": -2.52,
+     "discOverTheLineDegMedian": 16.97,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 16.96,
+      "toHisLeft": -1.99,
+      "over": 16.85
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 4.53,
+      "most": 4.73,
+      "toHisLeft": 3.42,
+      "over": 3.3
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": 13.957,
+      "downDeg": 26.946
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": 17.411,
+      "pitchDownDeg": 23.4
+     }
+    }
+   }
+  },
+  "rough": {
+   "You": {
+    "point": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "ticksRead": 34,
+    "ticksLeftOutGlancingAway": 6,
+    "everyTickHeld": true,
+    "eyeShapesAtTheFirstTick": {
+     "eyeBlinkLeft": 0.0529,
+     "eyeLookDownLeft": 0.0886,
+     "eyeLookInLeft": 0.212,
+     "eyeSquintLeft": 0.15,
+     "eyeBlinkRight": 0.0529,
+     "eyeLookDownRight": 0.0886,
+     "eyeLookOutRight": 0.0389,
+     "eyeSquintRight": 0.15
+    },
+    "left": {
+     "discOffItsLineDeg": {
+      "least": 15.59,
+      "median": 15.71,
+      "most": 15.95
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": 6.61,
+     "discOverTheLineDegMedian": 14.27,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 16.27,
+      "toHisLeft": 8.09,
+      "over": 14.13
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 2.08,
+      "most": 2.09,
+      "toHisLeft": 2.08,
+      "over": -0.1
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": -8.435,
+      "downDeg": 4.773
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": -6.359,
+      "pitchDownDeg": 4.605
+     }
+    },
+    "right": {
+     "discOffItsLineDeg": {
+      "least": 13.9,
+      "median": 14.03,
+      "most": 14.29
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": -3.79,
+     "discOverTheLineDegMedian": 13.51,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 13.74,
+      "toHisLeft": -3.39,
+      "over": 13.32
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 2.07,
+      "most": 2.08,
+      "toHisLeft": 2.07,
+      "over": -0.14
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": -3.315,
+      "downDeg": 4.734
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": -1.244,
+      "pitchDownDeg": 4.605
+     }
+    }
+   },
+   "cards": {
+    "point": [
+     -0.26,
+     0.75,
+     -0.11
+    ],
+    "ticksRead": 40,
+    "ticksLeftOutGlancingAway": 0,
+    "everyTickHeld": true,
+    "eyeShapesAtTheFirstTick": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookOutLeft": 0.2653,
+     "eyeSquintLeft": 0.15,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.5804,
+     "eyeSquintRight": 0.15
+    },
+    "left": {
+     "discOffItsLineDeg": {
+      "least": 19.98,
+      "median": 20.14,
+      "most": 20.37
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": 8.29,
+     "discOverTheLineDegMedian": 18.56,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 20.64,
+      "toHisLeft": 9.76,
+      "over": 18.47
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 5.36,
+      "most": 5.55,
+      "toHisLeft": 3.76,
+      "over": 4.14
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": 4.72,
+      "downDeg": 27.784
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": 8.488,
+      "pitchDownDeg": 23.4
+     }
+    },
+    "right": {
+     "discOffItsLineDeg": {
+      "least": 17.03,
+      "median": 17.2,
+      "most": 17.44
+     },
+     "barDeg": 1.0,
+     "met": false,
+     "discToHisLeftOfTheLineDegMedian": -2.45,
+     "discOverTheLineDegMedian": 17.05,
+     "ballsOwnPlusZOffTheLineDeg": {
+      "median": 16.95,
+      "toHisLeft": -2.05,
+      "over": 16.84
+     },
+     "restTurnTakenOffOffTheLineDeg": {
+      "median": 4.53,
+      "most": 4.73,
+      "toHisLeft": 3.42,
+      "over": 3.3
+     },
+     "theLineInTheParentsAxesAtTheFirstTick": {
+      "toHisLeftDeg": 13.957,
+      "downDeg": 26.946
+     },
+     "theReadersTurnAtTheFirstTick": {
+      "yawToHisLeftDeg": 17.411,
+      "pitchDownDeg": 23.4
+     }
+    }
+   }
+  }
+ },
+ "headsForward": {
+  "faceModelSha256": "8bac80443397e113f41a8b565ea72c59390bc031d9defab289dba7bc0c54e618",
+  "rule": "the turn (with one scale) that lays the model's 468 places best on the found places; the model's +z turned by it",
+  "his face": {
+   "places": 464,
+   "forwardToHisLeftOfPlusZDeg": -1.53,
+   "forwardUnderPlusZDeg": 0.22,
+   "leftAxisOverPlusXDeg": 0.33,
+   "fitRestRmsMm": 14.59
+  },
+  "the old head's face (yardstick)": {
+   "places": 468,
+   "forwardToHisLeftOfPlusZDeg": -0.81,
+   "forwardUnderPlusZDeg": -0.75,
+   "leftAxisOverPlusXDeg": -0.21,
+   "fitRestRmsMm": 13.42
+  }
+ },
+ "barDeg": 1.0,
+ "notMet": [
+  "film, look You, left eye: the disc 15.95 degrees off its line (6.75 to his left, 14.20 over), bar 1.0",
+  "film, look You, right eye: the disc 14.22 degrees off its line (-3.86 to his left, 13.43 over), bar 1.0",
+  "film, look cards, left eye: the disc 20.36 degrees off its line (8.42 to his left, 18.50 over), bar 1.0",
+  "film, look cards, right eye: the disc 17.37 degrees off its line (-2.52 to his left, 16.97 over), bar 1.0",
+  "rough, look You, left eye: the disc 15.95 degrees off its line (6.61 to his left, 14.27 over), bar 1.0",
+  "rough, look You, right eye: the disc 14.29 degrees off its line (-3.79 to his left, 13.51 over), bar 1.0",
+  "rough, look cards, left eye: the disc 20.37 degrees off its line (8.29 to his left, 18.56 over), bar 1.0",
+  "rough, look cards, right eye: the disc 17.44 degrees off its line (-2.45 to his left, 17.05 over), bar 1.0"
+ ],
+ "met": false
+}

@@ -482,7 +482,7 @@
    "written": {
     "file": "vince-head.film.glb",
     "bytes": 9990032,
-    "sha256": "4f01d0ae3520ed65108b04d999da488a116a5d1550c3e95a618c2456ae8e231b",
+    "sha256": "83bc1db7703f7eeafa4c9f8e514bdeca47ef5ac8819dcb7875ccc61b638c066b",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -524,10 +524,10 @@
      },
      "ringsRadiusMm": {
       "eyeball_L": [
-       26.58,
-       26.14,
-       25.61,
-       25.24,
+       27.67,
+       27.23,
+       26.7,
+       26.33,
        28.0,
        28.0,
        28.0,
@@ -539,10 +539,10 @@
        28.0
       ],
       "eyeball_R": [
-       26.57,
-       26.16,
-       25.75,
-       25.04,
+       27.51,
+       27.1,
+       26.69,
+       25.98,
        28.0,
        28.0,
        28.0,
@@ -606,9 +606,9 @@
        ],
        "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
        "restTurnXYZW": [
-        -0.123831,
-        0.05108,
-        0.001261,
+        -0.123833,
+        0.051078,
+        0.001262,
         0.990987
        ],
        "restTurnXYZWOnTheWallsAxis": [
@@ -617,7 +617,7 @@
         0.0,
         0.990434
        ],
-       "noPointMovedInTheHeadAtRestByOverM": 3.0357660829594124e-17
+       "noPointMovedInTheHeadAtRestByOverM": 9.237402509576498e-17
       },
       "eyeball_R": {
        "darkMiddleOffTheWallsAxisDeg": 1.72,
@@ -627,8 +627,8 @@
        ],
        "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
        "restTurnXYZW": [
-        -0.117284,
-        -0.046669,
+        -0.117285,
+        -0.046665,
         0.001748,
         0.992
        ],
@@ -638,7 +638,7 @@
         0.0,
         0.992622
        ],
-       "noPointMovedInTheHeadAtRestByOverM": 3.903127820947816e-17
+       "noPointMovedInTheHeadAtRestByOverM": 2.42861286636753e-17
       }
      }
     },
@@ -3106,8 +3106,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3523352,
-    "sha256": "0653fcb1e10476b76d683d428f742c784c69c899621809ecc646e207000087ef",
+    "bytes": 3523356,
+    "sha256": "342d75e9fadccc73158f2cc22c61ea6151958b18e7e221002f329e48cb30196c",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -3143,8 +3143,8 @@
      },
      "ringsRadiusMm": {
       "eyeball_L": [
-       26.14,
-       25.24,
+       27.23,
+       26.33,
        28.0,
        28.0,
        28.0,
@@ -3155,8 +3155,8 @@
        28.0
       ],
       "eyeball_R": [
-       26.16,
-       25.04,
+       27.1,
+       25.98,
        28.0,
        28.0,
        28.0,
@@ -3215,13 +3215,13 @@
        "darkMiddleOffTheWallsAxisDeg": 1.03,
        "ofThatToHisLeftAndUpDeg": [
         -1.03,
-        0.0
+        0.01
        ],
        "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
        "restTurnXYZW": [
-        -0.123746,
-        0.052226,
-        0.001113,
+        -0.123749,
+        0.052221,
+        0.001114,
         0.990938
        ],
        "restTurnXYZWOnTheWallsAxis": [
@@ -3230,7 +3230,7 @@
         0.0,
         0.990434
        ],
-       "noPointMovedInTheHeadAtRestByOverM": 8.803721640582296e-17
+       "noPointMovedInTheHeadAtRestByOverM": 1.4311468676808659e-16
       },
       "eyeball_R": {
        "darkMiddleOffTheWallsAxisDeg": 1.78,
@@ -3240,9 +3240,9 @@
        ],
        "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
        "restTurnXYZW": [
-        -0.117181,
-        -0.047177,
-        0.001812,
+        -0.117184,
+        -0.047169,
+        0.001811,
         0.991988
        ],
        "restTurnXYZWOnTheWallsAxis": [
@@ -3251,7 +3251,7 @@
         0.0,
         0.992622
        ],
-       "noPointMovedInTheHeadAtRestByOverM": 4.597017211338539e-17
+       "noPointMovedInTheHeadAtRestByOverM": 4.163336342344337e-17
       }
      }
     },
