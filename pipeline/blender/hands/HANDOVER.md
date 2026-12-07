@@ -72,3 +72,10 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   shade), 33 x 22 to 23 px (H5 51 x 22). OPEN: a dark mark about 4 px across on the disc's top on all four hands,
   not there on the trial before; the file's button is closed, no triangle against its points' normals
   (/tmp probe); the cause is not found yet. The proud row reads 2.83, 3.15, 2.08, 2.51 mm (bar 2 mm).
+- Pass 53 (the button), Dec 7: code 8b1a6bfa, merged on the join's ff5c27d6 as db7c3142 (agent/hands-on-next21-w),
+  proofs in pipeline/look/bench/hands_pass53/. The dark mark on the first trial's top was the builder's own: the
+  button's rings were set by their place in bm.verts, and bmesh.ops.create_cone (cap_ends, no cap_tris) frees two
+  places that the next two new points fill. add_ellipsoid_bm now gives back its rings, top and foot.
+  A probe that finds such a fault off a file: a point of the top whose normal lies under 0.9 along the button's axis.
+  STILL DIFFERS from H5: the button's length from the seat (32 to 33 px against 51), the share of px darker than
+  0.75 of the median (0.09 to 0.11 against 0.02), no bright rim line (H5: 0.08 of px lighter than 1.25, ours 0.00).
