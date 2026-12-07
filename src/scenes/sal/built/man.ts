@@ -73,6 +73,16 @@ export const builtPuffAt = (now: Readonly<Now>): number => {
  * idle.breathM), read from there, so the two men breathe by one number until the kit names one.
  */
 export const BREATH_M = SAL.idle.breathM;
+/**
+ * How far his chest's rise by his breath may stand from where it stood on his body's last step and the left hand's
+ * calls still be made on the step's breath, metres (the men's builder's, Dec 7, 2026). 1 mm is the margin
+ * `clearStandingGlass` keeps over the glass's own surface (src/scenes/sal/built/sip.ts, `safeR`), and the lift's
+ * clearance keeps 2 mm over the table's top: a hand solved clear and then carried by no more of his breath than
+ * this stays out of both. MEASURED: his breath moves his chest up to 0.19 mm a tick (three ticks between two steps),
+ * a laugh's first step 3.4 mm in one tick. At 0.5 mm the bound was crossed by his plain breath on the third tick
+ * after a step and the hold stepped 28.0 mm there (seed 2, tick 42,171; tests/men.salholdstands).
+ */
+export const STEP_BREATH_RIDE_M = 0.001;
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
 
@@ -1320,10 +1330,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // vertices, and `clearStandingGlass` is a search in stages that a chest 0.1 mm higher ends on another stage
     // of. MEASURED on 5609903a, seed 2: his left hold went 28.0 and 28.1 mm on ticks 53,625 and 53,627 (a sip
     // cut by line A3.07) and 28.0 mm on tick 42,171 (no sip) from the same pose, his shoulders standing. On those
-    // ticks the calls are made with this face's shapes, shoulders and breath on him; the live face is put back
-    // after them (tests/men.salholdstands). Null on his body's steps, in a play and with his face in its steps.
+    // ticks the calls are made with this face's shapes and breath on him; the live face is put back after them
+    // (tests/men.salholdstands). Null on his body's steps, in a play and with his face in its steps.
+    // His shoulders' YAW in those calls is the live one, not the step's (Dec 7, 2026; Sal's scene's second
+    // builder's note on cb91bd57): with the step's yaw his arm rode up to three ticks of the look's turn after the
+    // clearing was solved, MEASURED seed 2 / 1987 / 3: 95 / 168 / 136 ticks with his left hand over 2 mm inside
+    // his standing glass, 5.03 mm at the most (tests/men.salglassbetween). What is laid back after the calls is
+    // then his breath alone, and no more of it than STEP_BREATH_RIDE_M: where his live breath stands further from
+    // the step's than that (a laugh's first step: MEASURED seed 3, tick 81,513, his chest 3.4 mm lower one tick
+    // after his step and his left hand 2.21 mm inside the glass with it), the calls take the live breath.
+    // THE KNOWN REST (Sal's scene's second builder, 5:11 AM MT, Dec 7): the breath's choice is a step, not a
+    // blend. On a tick the live breath is taken the calls are made again on a chest that moves on each tick, which
+    // is what cb91bd57 took away; tests/men.salholdstands on three seeds is the only guard of it (3.9 mm at the
+    // most there).
     let stepFace: Face | null = null;
-    let stepHeld = false;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
@@ -1451,7 +1471,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               head: head.numbers,
             }),
           );
-          stepHeld = heldForSip;
         }
       }
     }
@@ -1548,13 +1567,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
     if (stepRead && stepFace) {
-      // The left hand's calls below read the face of his body's last step: its shapes on his head, its yaw and its breath on his chest.
+      // The left hand's calls below read the face of his body's last step: its shapes on his head and its breath on
+      // his chest. The yaw on his chest is the live one, so the clearings are solved where his chest turns to.
       _chestLiveQ.copy(chest.quaternion);
       _chestLiveP.copy(chest.position);
       chest.quaternion.copy(_chestPoseQ);
       chest.position.copy(_chestPoseP);
-      yawOnTop(chest, stepHeld ? face.shoulders.yaw : stepFace.shoulders.yaw * shoulderLook);
-      riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look);
+      yawOnTop(chest, face.shoulders.yaw);
+      const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
+      const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
+      riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
       applyFace(head, stepFace);
     }
     if (servePlan) {

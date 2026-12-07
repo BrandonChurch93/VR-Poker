@@ -247,7 +247,7 @@ With the key true:
   The scene's table has neither `drawPieces` nor `drawnByPlace` today, so nothing moves. `useRowTable` is for a test or a trial alone. The test: `tests/men.rowseconds.test.ts`.
 - The test: `tests/men.rowswhole.test.ts`. Key false: the three standing nights, to the tick and the chained sha256. Key true: every ordered row whole, no order dropped, the player's step never held, no step held longer than the row it waited behind.
 
-## O. The row a man's face plays (Dec 7, 2026, 2:28 AM MT; the lead's rulings B2279 (2) and B2353 (6))
+## P. The row a man's face plays (Dec 7, 2026, 2:28 AM MT; the lead's rulings B2279 (2) and B2353 (6))
 
 A man's step takes a line up for his body on his own puppet step alone. His face takes it up on the tick his step first reads the play in the world's talk, 1 to 3 ticks before that puppet step.
 
