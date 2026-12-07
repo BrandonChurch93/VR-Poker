@@ -35,7 +35,22 @@
  * reading of the three sums of before is the same to the last bit after as before; the word is another.
  * SEEN FAILING on the sums (30cfd86e's letgo.ts with the one line that hands stampOf out): every such move
  * found gave the same word.
+ *
+ * WHICH READING THE BAR STANDS ON (the lead's B2570 (2), Dec 7, 2026: "a way of reading that holds beside other
+ * work with the same bar"; B2659 (2): "yes"; B2320 (3): "say in that row which reading the bar stands on and
+ * why"). The bar of 2.0 ms stands on each tick's ms by the clock on the wall LESS WHAT THIS THREAD STOOD
+ * WAITING FOR A PROCESSOR inside the tick (Linux: /proc/thread-self/schedstat, its second number, read before
+ * and after the tick), the least of three reads' worst ticks as before. Why: the row is to say what the
+ * table's step costs. Beside other work a tick is put off the processor for a while and the clock on the wall
+ * counts that while as the tick's; the machine says how long the thread stood so, and that is not the step's
+ * work. What stays in the reading: everything the step does on this thread, its collections among them, and
+ * any slowing by other work that is not waiting. The waiting is taken off only as far as it cannot have fallen
+ * outside the tick: the two readings of it stand just outside the tick's two clock readings, and the time
+ * between each pair is not taken off. Where the machine does not say the waiting, none is taken off and the
+ * reading is the clock's. Both readings and the waiting are printed for every read. The bar is not moved.
+ * Headset: UNKNOWN (what a headset's processor makes a tick wait is not read here).
  */
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -55,6 +70,29 @@ const ASKED: [number, number][] = [[0.44, 0], [0.3, -0.33]];
 const STROKE = { ticks: 5, stepM: 2.0 / 60, overM: 0.03 };
 /** The keys' own home (layout.ts). */
 const HOME: [number, number] = [-0.39, 0.2];
+
+/** The machine's word on this thread's waiting, kept open; -1 where it has none. Read into the same bytes each time: nothing is made on a tick for it. */
+let waitFile = -2;
+const waitBytes = Buffer.alloc(96);
+/** The ms this thread has stood waiting for a processor since it began; -1 where the machine does not say. */
+const waitedMs = (): number => {
+  if (waitFile === -2) {
+    try {
+      waitFile = fs.openSync("/proc/thread-self/schedstat", "r");
+    } catch {
+      waitFile = -1;
+    }
+  }
+  if (waitFile < 0) return -1;
+  const n = fs.readSync(waitFile, waitBytes, 0, waitBytes.length, 0);
+  // Three numbers with a blank between: the second is the ns waited.
+  let i = 0;
+  while (i < n && waitBytes[i] !== 32) i++;
+  let ns = 0;
+  let digits = 0;
+  for (i++; i < n && waitBytes[i]! >= 48 && waitBytes[i]! <= 57; i++, digits++) ns = ns * 10 + (waitBytes[i]! - 48);
+  return digits > 0 ? ns / 1e6 : -1;
+};
 
 const work = (n: number) => {
   let x = 0;
@@ -113,6 +151,10 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
   const more = n.world.hands.more.right as unknown as { sentTo?: unknown };
   more.sentTo = { id: "keys", at: [named[0], named[1]], tick: n.tick() };
   const ms: number[] = [];
+  /** Each tick's waiting that cannot have fallen outside it, and the tick's ms less that. */
+  const waits: number[] = [];
+  const less: number[] = [];
+  let readable = true;
   const ctl: number[] = [];
   let rested = -1;
   let refusedAt = -1;
@@ -125,17 +167,28 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
       expect(sendRefusedHome(n.things, "keys"), "the keys are marked as refused").toEqual(["keys"]);
       refusedAt = k;
     }
+    const a0 = performance.now();
+    const w0 = waitedMs();
     const t0 = performance.now();
     n.step();
-    ms.push(performance.now() - t0);
+    const t1 = performance.now();
+    const w1 = waitedMs();
+    const a1 = performance.now();
+    ms.push(t1 - t0);
+    if (w0 < 0 || w1 < 0) readable = false;
+    const waited = w0 < 0 || w1 < 0 ? 0 : Math.min(t1 - t0, Math.max(0, w1 - w0 - (t0 - a0) - (a1 - t1)));
+    waits.push(waited);
+    less.push(t1 - t0 - waited);
     if (refusedAt >= 0 && leftAt < 0 && t.data.path === true) leftAt = k;
     const c0 = performance.now();
     work(12000);
     ctl.push(performance.now() - c0);
   }
   const worst = Math.max(...ms);
+  const lessWorst = Math.max(...less);
   const sorted = [...ctl].sort((a, b) => a - b);
   return {
+    off: { worst: lessWorst, worstTick: less.indexOf(lessWorst), waited: waits.reduce((a, b) => a + b, 0), inWorst: waits[ms.indexOf(worst)]!, readable },
     worst, worstTick: ms.indexOf(worst), over: ms.map((m, k) => `${k}: ${m.toFixed(2)}`).filter((_, k) => ms[k] > TICK_MS), rested, refusedAt, leftAt,
     ends: [t.p[0], t.p[2]], where: t.where, named,
     ctl: { mid: sorted[sorted.length >> 1], worst: sorted[sorted.length - 1], over: ctl.filter((m) => m > TICK_MS).length },
@@ -143,7 +196,7 @@ const oneRead = (seed: number, asked: [number, number]): Read => {
 };
 
 describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972, 4)", () => {
-  it("no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, on four seeds and two places; the keys lie at their home at the end", { timeout: 120_000 }, () => {
+  it("no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end", { timeout: 120_000 }, () => {
     for (let i = 0; i < 300; i++) work(12000);
     const lines: string[] = [];
     const leasts: { said: string; ms: number }[] = [];
@@ -151,16 +204,18 @@ describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972,
     for (const seed of SEEDS) for (const asked of ASKED) {
       const reads: Read[] = [];
       for (let k = 0; k < READS; k++) reads.push(oneRead(seed, asked));
-      const least = Math.min(...reads.map((r) => r.worst));
+      // The bar stands on the ticks with the waiting taken off (see the head); the clock's own least is printed beside it.
+      const byClock = Math.min(...reads.map((r) => r.worst));
+      const least = Math.min(...reads.map((r) => r.off!.worst));
       const said = `seed ${seed}, the keys named (${reads[0].named[0].toFixed(3)}, ${reads[0].named[1].toFixed(3)}) for (${asked[0]}, ${asked[1]})`;
       leasts.push({ said, ms: least });
       for (const r of reads) if (r.where !== "table" || Math.hypot(r.ends[0] - HOME[0], r.ends[1] - HOME[1]) > 1e-3) notHome.push(`${said}: at (${r.ends[0].toFixed(4)}, ${r.ends[1].toFixed(4)}), ${r.where}`);
-      lines.push(`${said}: at rest ${reads[0].rested} ticks after the button-up, refused at ${reads[0].refusedAt}, on their way home from ${reads[0].leftAt}; the worst tick of each read ${reads.map((r) => `${r.worst.toFixed(2)} ms (tick ${r.worstTick})`).join(", ")}; the least ${least.toFixed(2)} ms; ticks over 2.0 ms in each read: ${reads.map((r) => `[${r.over.join(", ")}]`).join(" ")}; the control's middle, worst and count over 2.0 ms: ${reads.map((r) => `${r.ctl.mid.toFixed(2)}, ${r.ctl.worst.toFixed(2)}, ${r.ctl.over}`).join("; ")}`);
+      lines.push(`${said}: at rest ${reads[0].rested} ticks after the button-up, refused at ${reads[0].refusedAt}, on their way home from ${reads[0].leftAt}; the worst tick of each read ${reads.map((r) => `${r.worst.toFixed(2)} ms (tick ${r.worstTick})`).join(", ")}; the least ${byClock.toFixed(2)} ms; with the processor's waiting taken off ${reads.map((r) => `${r.off!.worst.toFixed(2)} ms (tick ${r.off!.worstTick}; ${r.off!.inWorst.toFixed(2)} ms waited inside the clock's worst tick, ${r.off!.waited.toFixed(2)} in the read's ticks)`).join(", ")}; the least of these, which the bar stands on, ${least.toFixed(2)} ms${reads.every((r) => r.off!.readable) ? "" : " (the machine does not say the waiting: the clock's)"}; ticks over 2.0 ms by the clock in each read: ${reads.map((r) => `[${r.over.join(", ")}]`).join(" ")}; the control's middle, worst and count over 2.0 ms: ${reads.map((r) => `${r.ctl.mid.toFixed(2)}, ${r.ctl.worst.toFixed(2)}, ${r.ctl.over}`).join("; ")}`);
     }
     const worst = leasts.reduce((a, b) => (b.ms > a.ms ? b : a));
-    console.log(`MEASURED the refused keys' way home, the table's step on each of ${TICKS} ticks from the button-up (this machine; Headset: UNKNOWN):\n${lines.join("\n")}\nthe worst of the leasts: ${worst.ms.toFixed(2)} ms (${worst.said})`);
+    console.log(`MEASURED the refused keys' way home, the table's step on each of ${TICKS} ticks from the button-up (this machine; Headset: UNKNOWN):\n${lines.join("\n")}\nthe worst of the leasts with the waiting taken off: ${worst.ms.toFixed(2)} ms (${worst.said})`);
     expect(notHome, "the keys lie at their home at the end of every read").toEqual([]);
-    expect(leasts.filter((l) => l.ms > TICK_MS).map((l) => `${l.said}: ${l.ms.toFixed(2)} ms`), `no run's least worst tick is over ${TICK_MS} ms`).toEqual([]);
+    expect(leasts.filter((l) => l.ms > TICK_MS).map((l) => `${l.said}: ${l.ms.toFixed(2)} ms`), `no run's least worst tick, the processor's waiting taken off, is over ${TICK_MS} ms`).toEqual([]);
   });
 
   it("every read says its ticks with the processor's waiting taken off: no worse than by the clock on the wall, the waiting no less than 0 (B2659, 2)", () => {
