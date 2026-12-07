@@ -33,6 +33,19 @@ file; the rulings are named by their numbers in the lead's mail.
   than 34 degrees (rough tier v 0.21 to 1; film v 0.29 to 1, the ring that gathers in under the hem left out). It
   passes on the standing files and fails on pass 46's four files (98, 65, 197 and 110 edges). The 34 is set just over
   the standing rough files' most (33.1), not taken from an approved picture.
+- The folds go into the sleeve's normal picture as slopes, the mesh untouched (ruling B2694, 1; this departs from
+  B2366, 4 by the lead's word). What the trial of Dec 7, 2026 found on the way (files patched in /tmp, stills from the
+  seat on the merge's tree):
+  - The picture's bytes are the limit, not the look. The weave packs because a row comes back 4 rows on, 115 texels
+    aside; any slope laid over it breaks that, level walls as much as rounded ones. MEASURED on the film's picture
+    (346,416 bytes, bar 1,100,000): creases over 0.33 to 0.37 of the picture give 1,224,358 to 1,300,959 bytes, about
+    27,000 bytes for each hundredth of the picture that is creased; the rough tier's sheet (371,177, bar 700,000)
+    about 7,400. So the creased share stays under a quarter of the picture.
+  - Creases 3 to 8 mm wide at 1.5 mm deep (slopes up to 0.8) show from the seat as thin lines and do not change the
+    count of hollows (film 4 and 2 against 4 and 3 standing): the forearm in view is about 290 by 100 px and seen
+    along its length, so a crease across it is a few px wide.
+  - Occlusion alone (the roughness sheet's red channel at 0.4 in the creases, `occlusionTexture` set): the sleeves'
+    mean falls by 1.2 and 1.9 lum on film and the count stands. It lands only after a blind read (ruling B2694, 2).
 
 ## Carrying a change into the standing hand files
 
