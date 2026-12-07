@@ -1,6 +1,8 @@
-// B2611/B2617 (3): Sal brow skin-px holes & lower-edge bites in close 13.3 deg and seat 70 deg.
-// Bar (close 13.3 deg): skin px inside filled brow outline <= 4.10% of that brow's px
+// B2611/B2617 (3) / B2763 (4): Sal brow skin-px holes & lower-edge bites in close 13.3 deg and seat 70 deg.
+// Bar (close 13.3 deg): skin px inside filled brow outline <= 4.10% of that brow's px (unchanged).
 //   (1.25x F1 copy's worse brow: 146 / 4,452 = 3.28%), each brow, each tier, both frames (F1.03 f124, D2.10 f70).
+// B2763 (4) / B2767 (1): On ff5c27d6 (-2.0 deg head-pitch cap), f103 brows sit at y=89..189; close13.f103 boxes
+//   [y=80..190] include forehead skin above y=89 for topRef and stop above the upper-lid crease (4.10% bar unchanged).
 // Guard (seat 70 deg): <= 7 px per brow (850cc105e passes the seat guard too).
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -20,7 +22,7 @@ const SEAT_GUARD_MAX_PX = 7;
 type Box = [number, number, number, number];
 const BOXES: Record<'close13' | 'seat70', Record<'f103' | 'd210', { salR: Box; salL: Box }>> = {
   close13: {
-    f103: { salR: [140, 130, 275, 200], salL: [365, 118, 500, 196] },
+    f103: { salR: [140, 80, 275, 190], salL: [365, 80, 500, 190] },
     d210: { salR: [145, 100, 275, 172], salL: [365, 100, 495, 172] },
   },
   seat70: {
