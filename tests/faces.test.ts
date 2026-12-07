@@ -89,19 +89,17 @@ describe("stepping without losing the words", () => {
         const bySteps = new Map<number, number[]>();
         for (let tick = start; tick < start + p.frames; tick++) {
           const face = faceAt({ man: "Sal", world, tick, config, performance: p, body: { smile: 1 } });
-          // Before the first line of the step grid at or after the start, the line is not on the face yet.
-          if (tick < Math.ceil(start / TICKS_PER_STEP) * TICKS_PER_STEP) {
-            if (face.line.state !== "none") throw new Error(`${p.id}: tick ${tick} changed the face inside a step`);
-            continue;
-          }
+          // B2125 (4): While speaking, the 15 Hz grid starts at the line's own first tick (start),
+          // so the line plays from tick === start and holds each step for TICKS_PER_STEP ticks.
           if (face.line.state !== "playing") throw new Error(`${p.id}: tick ${tick} is ${face.line.state}`);
           for (const name of names) {
             const want = curveAt(p, name, face.line.frame) ?? 0;
             if (Math.abs(face.shapes[name]! - want) > 1e-9) throw new Error(`${p.id} tick ${tick}: ${name} is ${face.shapes[name]}, the file's frame ${face.line.frame} has ${want}`);
           }
-          const list = bySteps.get(face.step) ?? [];
+          const lineStep = Math.floor((tick - start) / TICKS_PER_STEP);
+          const list = bySteps.get(lineStep) ?? [];
           list.push(face.line.frame);
-          bySteps.set(face.step, list);
+          bySteps.set(lineStep, list);
         }
         const used = new Set<number>();
         for (const m of p.marks) {

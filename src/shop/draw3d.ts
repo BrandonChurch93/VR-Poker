@@ -63,6 +63,50 @@ export {
  * level: none where it lies on the felt, none with the lamp out. Raised from 0.16 until the film tier's unlit tab
  * read 4.5 by its core in the eyes' own still: 4.35 at 0.16, 4.57 at 0.18, 4.77 at 0.20 (tests/shop.paper).
  */
+/**
+ * THE THUMB'S SHADE ON THE HELD CARD (the lead's B2014, 3 and B2068, 3): a soft shade on the card's ground beside
+ * the thumb of the hand that holds it, made in the card's own material and there only while the card is in the
+ * grip. Metres on the printed face, x from the card's left edge, y up from its foot, for the left hand (mirrored
+ * across the card for the right). The thumb is a round-ended bar from `a` to `b`, `radiusM` thick (read from the
+ * drawn skin's outline in the rough read-lens still; the hands' builder's joints put it at the same place across
+ * within 1 mm).
+ *
+ * IT HAS A DIRECTION. The shade is the bar moved `throwM` across the face, away from the lamp, `strength` inside
+ * it and falling to nothing `softM` outside it. Where the lamp stands, seen from the held card: `lampDeg` to the
+ * right of straight up the page (11.9 degrees for the left hand, and 16.0 degrees behind the face's own plane;
+ * MEASURED from the room's lamp at rest, its bulb at 0, 1.61, 0, and the card's pose in the preset shop.card.held
+ * 120 ticks after the grip; held in tests/shop.thumbshade.test.ts). So the shade lies down the page and a little
+ * to the left of the thumb, as the dark under a tile's picture does, and none of it past the thumb's tip.
+ * `strength` 0 turns it off; VITE_SHOP_THUMB_SHADE=0 at the build draws the still without it, for a proof's pair.
+ */
+export const CARD_THUMB_SHADE = {
+  strength: Number((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SHOP_THUMB_SHADE ?? 0.25),
+  softM: 0.008,
+  a: [0.0604, -0.012] as const,
+  b: [0.0612, 0.0118] as const,
+  radiusM: 0.0105,
+  lampDeg: 11.9,
+  throwM: 0.02,
+};
+/** How far, and which way across the face (x to the right, y up the page), the shade is thrown: away from the lamp. Left hand. */
+export const cardThumbShadeThrow = (): [number, number] => {
+  const a = (CARD_THUMB_SHADE.lampDeg * Math.PI) / 180;
+  return [-Math.sin(a) * CARD_THUMB_SHADE.throwM, -Math.cos(a) * CARD_THUMB_SHADE.throwM];
+};
+/**
+ * The shade at a point of the printed face, 0 (none) to `strength`: the material's own sum, step for step, for a
+ * row to read (the left hand's; metres from the card's left edge and up from its foot).
+ */
+export const cardThumbShadeAt = (x: number, y: number, shade: { strength: number; softM: number; a: readonly [number, number]; b: readonly [number, number]; radiusM: number } = CARD_THUMB_SHADE, thrown: readonly [number, number] = cardThumbShadeThrow()): number => {
+  const px = x - thrown[0] - shade.a[0];
+  const py = y - thrown[1] - shade.a[1];
+  const bx = shade.b[0] - shade.a[0];
+  const by = shade.b[1] - shade.a[1];
+  const h = Math.min(1, Math.max(0, (px * bx + py * by) / (bx * bx + by * by)));
+  const d = Math.hypot(px - bx * h, py - by * h) - shade.radiusM;
+  const t = Math.min(1, Math.max(0, d / shade.softM));
+  return shade.strength * (1 - t * t * (3 - 2 * t));
+};
 export const CARD_OWN_LIGHT = 0.18;
 /** The heights over the felt, in metres, between which the own light comes up: none at the first, whole at the second. */
 export const CARD_OWN_LIGHT_LIFT = [0.03, 0.2] as const;
@@ -240,6 +284,58 @@ export const raycastHouseCard = (
 export const GRID_PRICE_FONT_RATIO = 0.0315;
 
 /**
+ * The two figures of a sale tile (the struck old price and the pen's new one beside it), as a multiple of the
+ * size of a price that stands alone in the grid (the lead's B2147, 5, Dec 6, 2026). Two readers of the card as it
+ * lies on the table, seen from the seat at 25 px a degree, did not read the first figure of the beer's tile nor
+ * see a strike: the digits stood 4 to 5 px high there with strokes of 1 px. It is the most the narrowest sale
+ * tile (the tab of seven, four to a row) holds at its own width. A price that stands alone keeps
+ * GRID_PRICE_FONT_RATIO (B1871).
+ */
+export const GRID_SALE_FIGURES = 1.4;
+
+/** The pen's new price, as a multiple of the type of the figure it stands beside (the struck old price). */
+export const PEN_OF_TYPE = 1.04;
+
+/**
+ * The pen's 1 and 0 stood upright (the lead's B2343, 4 and B2354, 3, Dec 7, 2026: the hand-written figures need a
+ * close look, the 1 and the 0 among them; Permanent Marker stays, B1871). The face's own 0 is a loop whose long
+ * axis leans 22.1 degrees to the right and its 1 a stem that leans 7.0 (MEASURED on the file's glyphs drawn
+ * 1,000 px high). Each of the two is drawn alone on a canvas sheared along the type's line, about the line the
+ * word is drawn by, so that its long axis stands upright: the number is how far the canvas is moved across for
+ * each 1 up. The figure keeps its place in the word (the face's own advance) and its size; no other figure and no
+ * other word is sheared.
+ */
+export const PEN_UPRIGHT: Readonly<Record<string, number>> = { "0": 0.164, "1": 0.114 };
+
+/**
+ * Shear the canvas along x about the row `y`: a point `d` over that row moves `k * d` to the left, one under it
+ * to the right. Made of a move, two turns and a stretch (the shear's own parts), which every canvas has.
+ */
+const shearAbout = (ctx: CanvasRenderingContext2D, k: number, y: number): void => {
+  const s = (k + Math.hypot(k, 2)) / 2;
+  const a = Math.atan2(2, k) / 2;
+  ctx.translate(0, y);
+  ctx.rotate(a);
+  ctx.scale(s, 1 / s);
+  ctx.rotate(a - Math.PI / 2);
+};
+
+/**
+ * The pen's stroke through its dollar sign, as parts of the pen's type's size (the lead's B2256, 2, Dec 7, 2026: a
+ * fresh reader of the card from the seat called the hand-written dollar sign a squiggle). Permanent Marker's own
+ * sign is an S with a stub over its head and nothing under its foot, and the neck between its two bows is 0.09
+ * of the type's size wide: on the still from the seat, 8 px high, the neck stood at 0.38 of the paper's light or
+ * lighter between bows at 0.16 or darker.
+ * The stroke is upright, through the neck of the S (`at`, from the sign's left), `width` wide (the stem of the
+ * pen's 1 is 0.137), from `over` above the middle the figure is drawn by to `under` below it: the sign's head
+ * stands 0.32 over that middle and its foot 0.44 under it in the browser's own drawing of the face. It stands
+ * 0.16 over the head and ends at the foot (0.03 past it): on a sale tile of the grid the pen's figure stands
+ * 0.13 of its size over the tile's edge, where the tile's own line is drawn, and a stroke that went 0.08 under
+ * the foot ran into that line on the still from the seat. Its end stays a tenth of the size clear of the edge.
+ */
+export const PEN_DOLLAR_STROKE = { at: 0.36, width: 0.11, over: 0.48, under: 0.47 } as const;
+
+/**
  * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
  * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
  * smaller than they are, and the lead's bar from it (B1820, 3) is a capital 12 px high and strokes of 3 px at
@@ -261,6 +357,9 @@ export const TILE_PRINT = {
   pictureTop: 0.009,
   /** The picture's box ends this far over the price's middle, of W (the dollar sign's upper half and a gap). */
   pictureOverPrice: 0.018,
+  /** On a sale tile, whose figures are GRID_SALE_FIGURES of a plain price's: the same two, for the larger type. */
+  salePriceUp: 0.039,
+  salePictureOverPrice: 0.0265,
   /** The badge's height, of W; its inset from the tile's side, of W; the gap between two badges, of W. */
   badgeH: 0.0275,
   badgeInsetX: 0.008,
@@ -278,9 +377,11 @@ export const tilePicture = (
   rect: { x: number; y: number; w: number; h: number },
   canvasW: number,
   canvasH: number,
+  sale = false,
 ): { cx: number; cy: number; size: number } => {
   const top = rect.y + canvasH * TILE_PRINT.pictureTop;
-  const bottom = rect.y + rect.h - canvasH * TILE_PRINT.priceUp - canvasW * TILE_PRINT.pictureOverPrice;
+  // On a sale tile the larger figures stand higher and the picture ends higher over them.
+  const bottom = rect.y + rect.h - canvasH * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp) - canvasW * (sale ? TILE_PRINT.salePictureOverPrice : TILE_PRINT.pictureOverPrice);
   const size = Math.min(Math.max(1, bottom - top) / (PICTURE_REACH.over + PICTURE_REACH.under), rect.w * 0.9);
   return { cx: rect.x + rect.w / 2, cy: top + size * PICTURE_REACH.over, size };
 };
@@ -341,6 +442,27 @@ const DIGIT_REACH = { head: 0.385, foot: 0.25 } as const;
  * part of the struck type's size (a digit's stroke is 0.135 of it in the type the proof machine draws).
  */
 export const STRIKE = { width: 0.067 } as const;
+
+/**
+ * The pen's strike on a sale tile of the grid (the lead's B2190, 1, Dec 6, 2026, which lifts B1845, 4 for the sale
+ * tiles alone): in the pen's colour, `width` of the struck type's size thick, drawn beneath the figure's ink, its
+ * ends standing `past` of the type's size beyond the figure on both sides. It is one straight line that rises from
+ * left to right: `from` and `to` are its height at the figure's left and right edges, as parts of the digits'
+ * height over their foot.
+ *
+ * It ran nearly level under the digits' middle (0.41 to 0.55), on the 8's waist. A fresh reader of the stills from
+ * the seat could not tell the struck 8 from a struck 0: a bar across a 0's middle is an 8's waist (the lead's
+ * B2256, 2). So it runs nearly level about two thirds of the digits' height (B2256, 3), from 0.66 at the figure's
+ * left to 0.74 at its right: at the 8's middle the band stands above the waist's ink (0.443 to 0.579 of the 8's
+ * height) and the opening under the waist is whole. It lies across the 8's upper opening, which a band 0.20 of
+ * the 8's height cannot stand clear of together with the waist (the rows are tests/shop.print's). Run slanted
+ * from 0.2 to 0.97 of the digits' height it clears the waist as well. On the rough still from the seat, where
+ * the 8 is six px high, neither line leaves the upper opening a px of paper (0.02 of the paper's light at its
+ * lightest px with each, 0.92 with the line on the waist); which of the two a fresh reader names as 8 is not
+ * known here.
+ * The struck price of the opened tile keeps STRIKE.
+ */
+export const SALE_STRIKE = { width: 0.13, past: 0.18, from: 0.66, to: 0.74 } as const;
 
 /**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
@@ -450,6 +572,9 @@ export const computeHeldCardPose = (
 };
 
 // Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
+/** Whether Sal has put a thing's price up: its tile is a sale tile, with the struck old price and the pen's new one. */
+export const isRepriced = (itemId: string): boolean => Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId);
+
 const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
   whiskey_bottle: 15,
   beer: 8,
@@ -1109,6 +1234,47 @@ export const formatShopDollars = (amount: number): string => {
 };
 
 /**
+ * The nought of a typed price that stands alone (the lead's B2256, 3; Dec 7, 2026). The outline that gives the
+ * figures their weight is left off the nought, whose inside it would close (B1820, 4a: 3 px open or more in the
+ * hand), so its sides were the face's own, 0.094 of the type's size beside a 1 whose stem with its outline is
+ * 0.159: from the seat a fresh reader found every nought thinner and paler than the two signs before it and the
+ * price open to be taken for one dollar. So each nought is drawn once more on its own, over the face's: `wide`
+ * times as wide about its own middle, with an outline of `outline` of the type's size before the widening. Its
+ * sides are then (0.094 + 0.036) x 1.224 = 0.159 of the type's size, the 1's stem, and its inside
+ * (0.196 - 0.036) x 1.224 = 0.196, what the face's own nought has. It is 0.514 of the type's size across in a
+ * room of 0.54, and 0.036 higher than the face's (the other figures' outline makes them 0.065 higher).
+ */
+export const TYPED_NOUGHT = { wide: 1.224, outline: 0.036 } as const;
+const drawTypedNoughts = (
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  fontPx: number,
+  align: CanvasTextAlign,
+  maxWidth?: number,
+): void => {
+  if (!text.includes("0")) return;
+  const whole = ctx.measureText(text).width;
+  const pressed = maxWidth !== undefined && maxWidth > 0 && whole > maxWidth ? maxWidth / whole : 1;
+  const left = align === "right" || align === "end" ? x - whole * pressed : align === "center" ? x - (whole * pressed) / 2 : x;
+  for (let k = 0; k < text.length; k++) {
+    if (text[k] !== "0") continue;
+    // The face gives every character half its size; the room between characters follows each.
+    const middle = left + (ctx.measureText(text.slice(0, k)).width + fontPx * 0.25) * pressed;
+    const wide = TYPED_NOUGHT.wide * pressed;
+    ctx.save();
+    (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
+    ctx.textAlign = "center";
+    ctx.lineWidth = fontPx * TYPED_NOUGHT.outline;
+    ctx.scale(wide, 1);
+    ctx.strokeText("0", middle / wide, y);
+    ctx.fillText("0", middle / wide, y);
+    ctx.restore();
+  }
+};
+
+/**
  * A thing's price. Where Sal has put a price up, the typewriter's old price stands struck beside the pen's new one.
  *
  * The struck price after the fresh readings of Dec 6, 2026 (fr1 guessed four struck digits of the grid; fr2 could
@@ -1128,6 +1294,7 @@ const drawPrice = (
   align: CanvasTextAlign = "right",
   maxWidth?: number,
   struckOfPrice = 0.88,
+  saleTile = false,
 ): void => {
   const oldP =
     typeof itemId === "string" && Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId)
@@ -1139,7 +1306,7 @@ const drawPrice = (
     const newText = formatShopDollars(price);
     const oldText = formatShopDollars(oldP);
     let effFontPx = fontPx;
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+    ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
     spaceType(ctx);
     let newW = ctx.measureText(newText).width;
     ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
@@ -1150,7 +1317,7 @@ const drawPrice = (
     if (maxWidth !== undefined && maxWidth > 0 && totalW > maxWidth) {
       const scale = maxWidth / totalW;
       effFontPx = Math.max(8, effFontPx * scale);
-      ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+      ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
       spaceType(ctx);
       newW = ctx.measureText(newText).width;
       ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
@@ -1164,6 +1331,24 @@ const drawPrice = (
     const newX = align === "right" ? x : x + oldW + gap;
 
     ctx.textAlign = align === "right" ? "right" : "left";
+    const oldLeft = align === "right" ? oldX - oldW : oldX;
+    const digits = ctx.measureText(oldText.slice(1));
+    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
+    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
+    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
+    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
+    if (saleTile) {
+      // The pen's strike on a sale tile (B2190, 1): beneath the figure's ink, its ends past the figure.
+      const yAt = (part: number): number => foot + (head - foot) * part;
+      const rise = (yAt(SALE_STRIKE.to) - yAt(SALE_STRIKE.from)) / oldW;
+      const past = struckPx * SALE_STRIKE.past;
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * SALE_STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft - past, yAt(SALE_STRIKE.from) - rise * past);
+      ctx.lineTo(oldLeft + oldW + past, yAt(SALE_STRIKE.to) + rise * past);
+      ctx.stroke();
+    }
     ctx.fillStyle = PALETTE.ink;
     ctx.strokeStyle = PALETTE.ink;
     ctx.lineWidth = Math.max(0.7, struckPx * (0.025 + TYPEWRITER_WEIGHT));
@@ -1171,28 +1356,50 @@ const drawPrice = (
     ctx.strokeText(oldText, oldX, y);
     ctx.fillText(oldText, oldX, y);
 
-    // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
-    const oldLeft = align === "right" ? oldX - oldW : oldX;
-    const digits = ctx.measureText(oldText.slice(1));
-    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
-    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
-    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
-    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
-    ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = struckPx * STRIKE.width;
-    ctx.beginPath();
-    ctx.moveTo(oldLeft, foot);
-    ctx.lineTo(oldLeft + oldW, head);
-    ctx.stroke();
+    if (!saleTile) {
+      // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft, foot);
+      ctx.lineTo(oldLeft + oldW, head);
+      ctx.stroke();
+    }
 
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+    ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
 
     spaceType(ctx);
     ctx.fillStyle = PALETTE.penBlue;
     // The pen's figures are drawn as the pen's face has them, with no outline: its 1's stem is 0.155 of its size
     // and its other strokes are wider, and an outline would close its nought (B1845, 6: 3 px open or more).
     ctx.textAlign = align === "right" ? "right" : "left";
-    ctx.fillText(newText, newX, y - effFontPx * 0.03);
+    const penPx = Math.round(effFontPx * PEN_OF_TYPE);
+    const penY = y - effFontPx * 0.03;
+    const penLeft = align === "right" ? newX - newW : newX;
+    // The word is drawn from its left in runs: a 1 or a 0 alone on a sheared canvas (PEN_UPRIGHT), what stands
+    // between them as the face has it. Each run stands where the face's advances put it.
+    ctx.textAlign = "left";
+    for (let k = 0, from = 0; k <= newText.length; k++) {
+      const lean = k < newText.length ? PEN_UPRIGHT[newText[k]] : 0;
+      if (lean === undefined) continue;
+      if (k > from) ctx.fillText(newText.slice(from, k), penLeft + ctx.measureText(newText.slice(0, from)).width, penY);
+      from = k + 1;
+      if (k === newText.length) break;
+      ctx.save();
+      shearAbout(ctx, lean, penY);
+      ctx.fillText(newText[k], penLeft + ctx.measureText(newText.slice(0, k)).width, 0);
+      ctx.restore();
+    }
+    // The pen's stroke through its dollar sign (PEN_DOLLAR_STROKE).
+    const barX = penLeft + penPx * PEN_DOLLAR_STROKE.at;
+    const barHalf = (penPx * PEN_DOLLAR_STROKE.width) / 2;
+    ctx.beginPath();
+    ctx.moveTo(barX - barHalf, penY - penPx * PEN_DOLLAR_STROKE.over);
+    ctx.lineTo(barX + barHalf, penY - penPx * PEN_DOLLAR_STROKE.over);
+    ctx.lineTo(barX + barHalf, penY + penPx * PEN_DOLLAR_STROKE.under);
+    ctx.lineTo(barX - barHalf, penY + penPx * PEN_DOLLAR_STROKE.under);
+    ctx.closePath();
+    ctx.fill();
   } else {
     const newText = formatShopDollars(price);
     ctx.font = `bold ${fontPx}px ${TYPEWRITER}`;
@@ -1204,7 +1411,7 @@ const drawPrice = (
     ctx.textAlign = align;
     // The outline that gives the figures their weight is left off the nought, whose inside it would close (the
     // typewriter's face gives every character the same room, so a space stands in for it): the bar asks for an
-    // inside 3 px open (B1820, 4a).
+    // inside 3 px open (B1820, 4a). The nought gets its weight from its own drawing (TYPED_NOUGHT).
     const outlined = newText.replace(/0/g, " ");
     if (maxWidth !== undefined && maxWidth > 0) {
       ctx.strokeText(outlined, x, y, maxWidth);
@@ -1213,6 +1420,7 @@ const drawPrice = (
       ctx.strokeText(outlined, x, y);
       ctx.fillText(newText, x, y);
     }
+    drawTypedNoughts(ctx, newText, x, y, fontPx, align, maxWidth);
   }
   ctx.restore();
 };
@@ -1608,7 +1816,8 @@ export const renderHouseCardCanvas = (
       ctx.stroke();
     }
 
-    const picture = tilePicture(rect, w, h);
+    const sale = isRepriced(tile.id);
+    const picture = tilePicture(rect, w, h, sale);
     ctx.save();
     if (!affordable) ctx.globalAlpha = 0.45;
     drawItemIcon(ctx, tile.id, picture.cx, picture.cy, picture.size);
@@ -1659,7 +1868,7 @@ export const renderHouseCardCanvas = (
       );
     }
 
-    const priceY = y + cellH - h * TILE_PRINT.priceUp;
+    const priceY = y + cellH - h * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp);
 
     const priceInsetX = w * 0.015;
     drawPrice(
@@ -1668,10 +1877,11 @@ export const renderHouseCardCanvas = (
       tile.price,
       x + cellW - priceInsetX,
       priceY,
-      Math.round(w * GRID_PRICE_FONT_RATIO),
+      Math.round(w * GRID_PRICE_FONT_RATIO * (sale ? GRID_SALE_FIGURES : 1)),
       "right",
       Math.max(1, cellW - priceInsetX * 2),
       1,
+      sale,
     );
   }
 };
@@ -1855,6 +2065,38 @@ export const buildShopScene = (
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
+  // The thumb's shade (B2068, 3), in the card's own material: three uniforms, no texture read, no draw call.
+  const cardShade = {
+    uShopThumbSeg: { value: new THREE.Vector4(CARD_THUMB_SHADE.a[0], CARD_THUMB_SHADE.a[1], CARD_THUMB_SHADE.b[0], CARD_THUMB_SHADE.b[1]) },
+    uShopThumb: { value: new THREE.Vector3(CARD_THUMB_SHADE.radiusM, CARD_THUMB_SHADE.softM, 0) },
+    uShopThrow: { value: new THREE.Vector2(...cardThumbShadeThrow()) },
+  };
+  if (tex && CARD_THUMB_SHADE.strength > 0) {
+    cardFaceMat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, cardShade);
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform vec4 uShopThumbSeg;\nuniform vec3 uShopThumb;\nuniform vec2 uShopThrow;",
+        )
+        .replace(
+          "#include <map_fragment>",
+          `#include <map_fragment>
+  float shopShade = 1.0;
+  if (uShopThumb.z > 0.0) {
+    vec2 q = vec2(vMapUv.x * ${CARD_WIDTH_M.toFixed(4)}, vMapUv.y * ${CARD_HEIGHT_M.toFixed(4)}) - uShopThrow;
+    vec2 pa = q - uShopThumbSeg.xy;
+    vec2 ba = uShopThumbSeg.zw - uShopThumbSeg.xy;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    float d = length(pa - ba * h) - uShopThumb.x;
+    shopShade = 1.0 - uShopThumb.z * (1.0 - smoothstep(0.0, uShopThumb.y, d));
+    diffuseColor.rgb *= shopShade;
+  }`,
+        )
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n  totalEmissiveRadiance *= shopShade;");
+    };
+    cardFaceMat.customProgramCacheKey = () => "shop.card.thumb-shade";
+  }
 
   // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
   // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
@@ -2025,12 +2267,50 @@ export const buildShopScene = (
   // NO MONEY and TABLE'S FULL stand for seconds only, many seconds after a press, and no short take reaches them
   // (src/shop/plate.ts). It changes no world and play never calls it.
   let plateForStill: ShopPlate | null = null;
+  /** What the card's canvas was last drawn from: kept for the tool's `canvas`, read by nothing else. */
+  let lastCardDraw: { state: HouseCardState; dollars: number; ownedCounts: Partial<Record<ShopItemId, number>>; plate: ShopPlate | undefined } | null = null;
   const toolHandle = {
     plateForStill: (plate: ShopPlate | null) => {
       plateForStill = plate && typeof plate.word === "string" ? { word: plate.word, orders: Number.isFinite(plate.orders) ? plate.orders : 0 } : null;
       lastKey = "";
     },
     info: () => ({ models: thingModels.size, feltY: TABLE.feltY }),
+    /**
+     * The card's own canvas as this browser drew it last, for a row to count ink on (tests/shop.canvas.browser.test.ts):
+     * its size and its pixels (RGBA, row by row, base64), and the same drawing made once more on a canvas of the
+     * same size whose context keeps each word asked of it (the word, where, its type, and where each of its
+     * characters begins across the canvas by the browser's own measure). Null until the card has been drawn. Play
+     * never calls it.
+     */
+    canvas: () => {
+      if (!canvas || !lastCardDraw || typeof document === "undefined") return null;
+      const pixelsOf = (c: HTMLCanvasElement): string => {
+        const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+        let s = "";
+        for (let i = 0; i < d.length; i += 0x8000) s += String.fromCharCode(...d.subarray(i, i + 0x8000));
+        return btoa(s);
+      };
+      const again = document.createElement("canvas");
+      again.width = canvas.width;
+      again.height = canvas.height;
+      const ctx = again.getContext("2d")!;
+      const words: Array<{ how: "fill" | "stroke"; text: string; x: number; y: number; font: string; align: string; baseline: string; lineWidth: number; most: number | null; moved: boolean; edges: number[] }> = [];
+      const keep = (how: "fill" | "stroke") => {
+        const real = (how === "fill" ? ctx.fillText : ctx.strokeText).bind(ctx);
+        return (text: string, x: number, y: number, most?: number): void => {
+          const t = ctx.getTransform();
+          const edges: number[] = [];
+          for (let i = 0; i <= text.length; i++) edges.push(ctx.measureText(text.slice(0, i)).width);
+          words.push({ how, text, x: t.a * x + t.c * y + t.e, y: t.b * x + t.d * y + t.f, font: ctx.font, align: ctx.textAlign, baseline: ctx.textBaseline, lineWidth: ctx.lineWidth, most: most ?? null, moved: !(t.a === 1 && t.b === 0 && t.c === 0 && t.d === 1), edges });
+          if (most === undefined) real(text, x, y);
+          else real(text, x, y, most);
+        };
+      };
+      ctx.fillText = keep("fill");
+      ctx.strokeText = keep("stroke");
+      renderHouseCardCanvas(again, lastCardDraw.state, lastCardDraw.dollars, cfg, { ownedCounts: lastCardDraw.ownedCounts, plate: lastCardDraw.plate });
+      return { width: canvas.width, height: canvas.height, rgba: pixelsOf(canvas), again: pixelsOf(again), words, drew: { view: lastCardDraw.state.view, category: lastCardDraw.state.category, selectedItemId: lastCardDraw.state.selectedItemId, dollars: lastCardDraw.dollars } };
+    },
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
     /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
@@ -2355,6 +2635,7 @@ export const buildShopScene = (
       if (key !== lastKey && shopFacesIn()) {
         if (canvas && canvas.getContext?.("2d")) {
           renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
+          lastCardDraw = { state: { ...state }, dollars, ownedCounts: { ...ownedCounts }, plate };
           if (tex) tex.needsUpdate = true;
           redrawCount += 1;
         }
@@ -2445,6 +2726,15 @@ export const buildShopScene = (
       }
       cardMesh.updateMatrixWorld(true);
       cardFaceMat.emissiveIntensity = cardOwnLight(cardMesh.position.y - TABLE.feltY, world.room.lamp.level);
+      {
+        // The thumb's shade is there only while a hand has the card in its grip; mirrored across the card for the right.
+        const right = inTheGrip && hc.heldBy === "right";
+        const mx = (x: number): number => (right ? CARD_WIDTH_M - x : x);
+        const thrown = cardThumbShadeThrow();
+        cardShade.uShopThumbSeg.value.set(mx(CARD_THUMB_SHADE.a[0]), CARD_THUMB_SHADE.a[1], mx(CARD_THUMB_SHADE.b[0]), CARD_THUMB_SHADE.b[1]);
+        cardShade.uShopThrow.value.set(right ? -thrown[0] : thrown[0], thrown[1]);
+        cardShade.uShopThumb.value.z = inTheGrip ? CARD_THUMB_SHADE.strength : 0;
+      }
     },
     dispose(): void {
       if (disposed) return;

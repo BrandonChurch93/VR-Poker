@@ -8,15 +8,33 @@
 //     of u, 0.025 wide (from the card's left edge), the lowest and the highest v (up from its lower edge) of the
 //     skin. Every skin-coloured pixel joined to the hand was sent along its ray from the eyes to the card's face.
 //     Both pictures: the rough tier, 1280 by 720, from the eyes through a 30 degree lens aimed at the card,
-//     0.53 mm of the card to a pixel at its lower edge. Read twice: with the card at [0.055, 0.29] (scratch merge
-//     ec81406e) and, after the lead's B1749 moved the card and not the hand, at [0.010, 0.29] (scratch 326d96f2).
+//     0.53 mm of the card to a pixel at its lower edge. Read four times: with the card at [0.055, 0.29] (scratch
+//     merge ec81406e); after the lead's B1749 moved the card and not the hand, at [0.010, 0.29] (scratch 326d96f2);
+//     at [0.000, 0.281], the table's three places (its 051005be; the lead's B1897, B1899, B1931 (2), B2025 (5)),
+//     on the scratch merge 0198ec0d (0.54 mm to a pixel there); and at [0.005, 0.286], the table's second pair,
+//     the house card and the ashtray (its 6a92fe0b; the lead's B2256 (1), B2289 (2) and (5), B2293 (1)), on the
+//     scratch merge 0c06a604 (the join's next21 44612915, the table's 6a92fe0b, the shop's 86582550; 0.53 mm to
+//     a pixel). The third reading took the card's face 0.9 mm too high (0.7422 m for 0.7413); the fourth takes
+//     it where it is, and the third's distances read so are given in square brackets after its own.
 //       still hand: take hand.before-draw, seed 1987, frame 33 (tick 66). At [0.055, 0.29] skin on 2,422 of the
 //         card's 44,281 pixels, none in a box, the nearest box 3.3 mm off (the first tab's sixth tile). At
-//         [0.010, 0.29] no skin on the card's 44,601 pixels; the nearest box 14.6 mm from the right hand.
+//         [0.010, 0.29] no skin on the card's 44,601 pixels; the nearest box 14.6 mm from the right hand. At
+//         [0.000, 0.281] no skin of either hand on the card's 43,290 pixels; the nearest box 27.5 mm from the right
+//         hand (the first tab's sixth tile), 28.5 mm from the left [26.9 and 28.1]. At [0.005, 0.286] no skin
+//         of either hand on the card's 44,037 pixels; the nearest box 19.8 mm from the right hand (the same
+//         tile), 28.0 mm from the left (the first tab's fourth tile).
 //       hands' rest: take shop.card.in-hand, frame 347 (tick 694), the card laid down shut. At [0.055, 0.29] skin
 //         on 5,044 of 44,281; 1,287 of the 3,093 pixels of the first tab's sixth tile were skin, the skin reaching
 //         41.0 mm into it from its right side. At [0.010, 0.29] skin on 482 of 44,601, all right of u 0.90, none
-//         in a box; the nearest box 3.2 mm off (the same tile); the left hand 22.8 mm from its nearest box.
+//         in a box; the nearest box 3.2 mm off (the same tile); the left hand 22.8 mm from its nearest box. At
+//         [0.000, 0.281] no skin of either hand on the card's 43,290 pixels; the nearest box 15.8 mm from the right
+//         hand (the same tile) and 15.8 mm from the left [15.3 and 15.4] (the card lay midway between the
+//         hands). At [0.005, 0.286] the right hand's skin lies over the card's right edge: 11 of the card's
+//         44,037 pixels, a knuckle of the first finger, u 0.993 to 1 and v 0.267 to 0.296 (1.4 mm in from the
+//         edge at most), none in a box; the nearest box 9.2 mm off (the same tile). Ten more pixels of the
+//         mask, one row along the card's lower edge from u 0.965 to 0.991 (v 0.004), are the card's own side
+//         where the thumb's picture meets it; they are kept in the strips. The left hand: none on the card,
+//         19.4 mm from its nearest box (the first tab's fourth tile).
 //   by the bones: the hands' own 25 joints (src/hands/skeleton.ts jointsOf) joined by their bones, each a ball of
 //     the hands' own radii, thrown along the rays from the eyes onto the card's face. This follows the hand where
 //     the strips cannot. The skin lies outside those balls: by 11.1 mm at most on the rest's picture, 13.3 mm on
@@ -31,7 +49,7 @@ import { restPose } from "../src/hands/poses";
 import { HAND, JOINT, JOINT_NAMES, jointPlace, jointsOf } from "../src/hands/skeleton";
 import { getHouseCardLayout, type UvBox } from "../src/shop/card";
 import { SHOP_CATEGORIES } from "../src/shop/catalog";
-import { GRID_PRICE_FONT_RATIO } from "../src/shop/draw3d";
+import { GRID_PRICE_FONT_RATIO, GRID_SALE_FIGURES, isRepriced, PEN_OF_TYPE } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import { CARD_HEIGHT_M, CARD_THICKNESS_M, CARD_WIDTH_M, cardLocal, cardPoseOfWorld, openCardFeltPose, quatOfEulerXYZ, type CardPose } from "../src/shop/touch";
 
@@ -41,8 +59,17 @@ const SKIN_M = 0.014;
 type Strip = readonly [u0: number, u1: number, vLow: number, vHigh: number];
 /** The still right hand's skin on the lying card (MEASURED, above): none of it over the card where the card now lies. */
 const STILL_RIGHT_SKIN: readonly Strip[] = [];
-/** The right hand's skin at the hands' rest on the lying card (MEASURED, above): over the right margin and the lower right corner. */
-const REST_RIGHT_SKIN: readonly Strip[] = [[0.9, 0.925, 0.003, 0.01], [0.925, 0.95, 0.003, 0.036], [0.95, 0.975, 0.002, 0.292], [0.975, 1, 0.109, 0.393]];
+/**
+ * The right hand's skin at the hands' rest on the lying card (MEASURED, above), where the card now lies,
+ * [0.005, 0.286]: over the card's right edge, 21 pixels of the mask in two strips (the knuckle, and one row along
+ * the lower edge). At [0.000, 0.281] none of it lay over the card. At [0.010, 0.29] it lay over the right margin
+ * and the lower right corner, in the strips [0.9, 0.925, 0.003, 0.01], [0.925, 0.95, 0.003, 0.036],
+ * [0.95, 0.975, 0.002, 0.292], [0.975, 1, 0.109, 0.393].
+ */
+const REST_RIGHT_SKIN: readonly Strip[] = [
+  [0.95, 0.975, 0.004, 0.004],
+  [0.975, 1, 0.004, 0.296],
+];
 const underSkin = (box: UvBox, skin: readonly Strip[]): boolean => skin.some(([u0, u1, vLow, vHigh]) => box[2] > u0 && box[0] < u1 && box[3] > vLow && box[1] < vHigh);
 const EYES: Vec3 = stillInputs(0, config).head.p as Vec3;
 
@@ -105,10 +132,10 @@ const underHand = (box: UvBox, discs: readonly Disc[]): { mm: number; bone: stri
 };
 
 /** Every box of the shut card's face, tab by tab: the three tags and the tab's tiles. Laid down, the card shows a grid (putDownHouseCard). */
-const boxesOf = (category: (typeof SHOP_CATEGORIES)[number]): { name: string; uv: UvBox }[] => {
+const boxesOf = (category: (typeof SHOP_CATEGORIES)[number]): { name: string; uv: UvBox; tileId?: string }[] => {
   const state: HouseCardState = { ...createHouseCardState(config), open: false, category, view: "grid", selectedItemId: null, hoveredItemId: null };
   const layout = getHouseCardLayout(state, config);
-  return [...layout.tabs.map((t, n) => ({ name: `${category}: tag ${n + 1}`, uv: t.uv })), ...layout.tiles.map((t, n) => ({ name: `${category}: tile ${n + 1} ${t.id}`, uv: t.uv }))];
+  return [...layout.tabs.map((t, n) => ({ name: `${category}: tag ${n + 1}`, uv: t.uv })), ...layout.tiles.map((t, n) => ({ name: `${category}: tile ${n + 1} ${t.id}`, uv: t.uv, tileId: t.id }))];
 };
 /** The boxes under the hand by its bones, the skin's width added to every ball. */
 const hiddenBy = (pose: CardPose, side: HandSide, hand: HandAt, skinM: number): string[] => {
@@ -121,8 +148,18 @@ const restOf = (side: HandSide): HandAt => { const r = restPose(side, config); r
 
 /** The tags' type, of the card's width (src/shop/draw3d.ts draws them `bold ${Math.round(w * 0.034)}px 'Courier New'`; tests/shop.card-layout reads that number off the drawn tags). */
 const TAG_TYPE_OF_WIDTH = 0.034;
-/** A struck price, of a price's type (tests/shop.card-layout reads it off the drawn prices). */
-const STRUCK_OF_PRICE = 0.88;
+/**
+ * The figures a tile of the grid carries, each with its type as a part of the card's width, by the drawer's own
+ * numbers (src/shop/draw3d.ts): a tile whose price Sal has put up carries the struck old price at GRID_SALE_FIGURES
+ * of a plain price's type and the pen's new price at PEN_OF_TYPE of that; every other tile carries its price alone at
+ * GRID_PRICE_FONT_RATIO. tests/shop.card-layout reads these sizes off the drawn figures of every tile, and that no
+ * tile's width presses one smaller. Until Dec 7, 2026 this file took a struck price at 0.88 of a price's type on
+ * every tile, a number of its own that no tile of the grid carries (the lead's B2235, 2).
+ */
+const figuresOf = (tileId: string): { what: string; typeOfWidth: number }[] =>
+  isRepriced(tileId)
+    ? [{ what: "struck price", typeOfWidth: GRID_PRICE_FONT_RATIO * GRID_SALE_FIGURES }, { what: "pen's price", typeOfWidth: GRID_PRICE_FONT_RATIO * GRID_SALE_FIGURES * PEN_OF_TYPE }]
+    : [{ what: "price", typeOfWidth: GRID_PRICE_FONT_RATIO }];
 /**
  * Pixels of a reading-test frame to a radian of view. The kit's reading test (kit/07-QUALITY-BAR.md, Reading) is read
  * on stills from the seat drawn at `captions.readingPixelsPerDegree` pixels per degree (25: what Meta states for the
@@ -147,13 +184,13 @@ const seenPx = (pose: CardPose, uv: UvBox, typeOfWidth: number): { across: numbe
   }
   return { across, up };
 };
-/** Every print of the shut card's three tabs: the tags, each tile's price, and a struck price on the tiles that hold one size less. */
+/** Every print of the shut card's three tabs: the tags, and each tile's figures at the sizes the drawer gives that tile. */
 const printsOf = (pose: CardPose): { name: string; across: number; up: number }[] =>
   SHOP_CATEGORIES.flatMap((category) =>
     boxesOf(category).flatMap((b) =>
-      b.name.includes(": tag ")
+      b.tileId === undefined
         ? [{ name: b.name, ...seenPx(pose, b.uv, TAG_TYPE_OF_WIDTH) }]
-        : [{ name: `${b.name}, price`, ...seenPx(pose, b.uv, GRID_PRICE_FONT_RATIO) }, { name: `${b.name}, struck price`, ...seenPx(pose, b.uv, GRID_PRICE_FONT_RATIO * STRUCK_OF_PRICE) }],
+        : figuresOf(b.tileId).map((f) => ({ name: `${b.name}, ${f.what}`, ...seenPx(pose, b.uv, f.typeOfWidth) })),
     ),
   );
 
@@ -170,7 +207,7 @@ const lyingCard = (): { pose: CardPose; world: World } => {
 describe("the house card under the resting hands, from the seat (B1722, 3)", () => {
   it("the places the skin was read at stand: the card lies shut where the table lays it and shows a grid of 27 boxes over the three tabs, the eyes, the still hand and the hands' rest are where they were", () => {
     const { pose, world } = lyingCard();
-    expect([pose.p[0], pose.p[2]]).toEqual([0.01, 0.29]);
+    expect([pose.p[0], pose.p[2]]).toEqual([0.005, 0.286]);
     expect(pose.q).toEqual([0, 0, 0, 1]);
     expect(SHOP_CATEGORIES.map((c) => boxesOf(c).length)).toEqual([9, 8, 10]);
     expect(EYES.map((v) => +v.toFixed(6))).toEqual([0, 1.2, 0.9]);
@@ -212,14 +249,28 @@ describe("the house card under the resting hands, from the seat (B1722, 3)", () 
   // The measure is the kit's reading test: pixels of a still from the seat at `captions.readingPixelsPerDegree`
   // (25) pixels per degree. No bar has been set for the buy card where it lies; this row says what the print is
   // there and holds the move to it. It reads the type's size as drawn (the font's em), which is more than a
-  // capital's height. A struck price is taken on every tile, as the smallest print a tile can carry. For scale: a
-  // caption's text is `captions.textHeightDegrees` (1.4) degrees high, 35 of these pixels.
+  // capital's height. Each tile's figures are taken at the sizes the drawer gives that tile (`figuresOf`). For
+  // scale: a caption's text is `captions.textHeightDegrees` (1.4) degrees high, 35 of these pixels.
+  //
+  // THE PLACE THIS ROW HOLDS THE CARD TO is [0.005, 0.286], where the table's second pair lays it (its 6a92fe0b).
+  // Set again by the lead's B2256 (1), Dec 7, 2026 ("the places' pins and the print row's reference from his
+  // commit, then the row") and B2293 (4) ("your print row is read at (0.005, 0.286) and at no other place").
+  // Both limits stand (B2147, 5 and B2235, 2). So today the row reads nothing lost, and it holds the card's next
+  // move to 1 in 1,000 of the least print and 1 in 100 of each.
+  //
+  // Before, it held the card to [0.055, 0.29] and was NOT MET for two places: at [0.000, 0.281] (the table's
+  // 051005be) the move took 1.96 in 100 across of one print (the beer's tile) and 2.40 in 100 up of another, and
+  // the least print up the card went from 6.25 px to 6.13; at [0.005, 0.286] against [0.055, 0.29] the beer's
+  // print lost 1.33 in 100 across (MEASURED on the scratch merge 0c06a604). What a print loses by a move is the
+  // same for every size of type in its box, so the sizes the row takes did not turn it.
   it("the lying card's print from the seat, in pixels of a reading-test frame (25 to a degree): the least print of the card is within 1 in 1,000 of what it was where the card lay before the move, and no print lost more than 1 in 100", () => {
     const { pose } = lyingCard();
-    const before: CardPose = { ...pose, p: [0.055, pose.p[1], 0.29] };
+    const before: CardPose = { ...pose, p: [0.005, pose.p[1], 0.286] };
     const now = printsOf(pose);
     const was = printsOf(before);
-    expect(now.length).toBe(9 + 6 * 2 + 5 * 2 + 7 * 2);
+    // nine tags; of the eighteen tiles, ten carry a price alone and eight a struck price and the pen's
+    expect(now.length).toBe(9 + 10 + 8 * 2);
+    expect(now.filter((p) => p.name.endsWith(", struck price")).length).toBe(8);
     const least = (list: typeof now, key: "across" | "up") => list.reduce((a, b) => (b[key] < a[key] ? b : a));
     for (const key of ["across", "up"] as const) {
       expect(least(now, key)[key], `the least print ${key} the card`).toBeGreaterThanOrEqual(least(was, key)[key] * 0.999);
@@ -227,11 +278,12 @@ describe("the house card under the resting hands, from the seat (B1722, 3)", () 
       expect(lost.share, `${lost.name}: the share of its size ${key} the card lost by the move`).toBeLessThanOrEqual(0.01);
     }
     // MEASURED here (arithmetic on the card's place and the type as drawn; no picture): the least type on the card
-    // is a struck price's, 9.39 px across and 5.50 px up (0.38 and 0.22 of a degree); a tag's type 6.51 px up, a
-    // price's 6.25 px up. Before the move 9.23 and 5.50. The buy card is read in the hand (there, 0.484 m from the
-    // eyes and facing them, a tag's type is 19.1 px, a price's 17.7, a struck price's 15.6: a probe, Dec 6).
-    expect([least(now, "across").across.toFixed(2), least(now, "up").up.toFixed(2)]).toEqual(["9.39", "5.50"]);
-    expect([least(was, "across").across.toFixed(2), least(was, "up").up.toFixed(2)]).toEqual(["9.23", "5.50"]);
+    // is a plain price's, 10.64 px across and 6.20 px up (0.43 and 0.25 of a degree); a tag's type 6.46 px up.
+    // The place the row holds the card to is the place it lies at, so the two pins are one pair. At [0.000, 0.281]
+    // the pair was 10.60 and 6.13, at [0.055, 0.29] 10.49 and 6.25. With a struck price at 0.88 of a price on
+    // every tile, as this row took it until Dec 7, 2026, those were 9.39 and 5.50, 9.23 and 5.50.
+    expect([least(now, "across").across.toFixed(2), least(now, "up").up.toFixed(2)]).toEqual(["10.64", "6.20"]);
+    expect([least(was, "across").across.toFixed(2), least(was, "up").up.toFixed(2)]).toEqual(["10.64", "6.20"]);
     const said = (list: typeof now) => (["across", "up"] as const).map((key) => { const p = least(list, key); return `${key} ${p[key].toFixed(2)} px (${p.name})`; }).join("; ");
     const lostMost = (key: "across" | "up") => now.map((p, i) => ({ name: p.name, share: 1 - p[key] / was[i][key] })).reduce((a, b) => (b.share > a.share ? b : a));
     console.log(`MEASURED the lying card's print from the seat (type size as drawn, px of a reading-test frame at ${config.captions.readingPixelsPerDegree} to a degree): least where it lies ${said(now)}; least where it lay before ${said(was)}; the most one print lost: across ${(lostMost("across").share * 100).toFixed(2)} in 100 (${lostMost("across").name}), up ${(lostMost("up").share * 100).toFixed(2)} in 100 (${lostMost("up").name}); a tag's type least ${Math.min(...now.filter((p) => p.name.includes(": tag ")).map((p) => p.up)).toFixed(2)} px up, a price's ${Math.min(...now.filter((p) => p.name.endsWith(", price")).map((p) => p.up)).toFixed(2)} px up`);
@@ -253,12 +305,12 @@ describe("the house card under the resting hands, from the seat (B1722, 3)", () 
     const least = (list: typeof held, key: "across" | "up", what: string) => list.filter((p) => (what === "tag" ? p.name.includes(": tag ") : p.name.endsWith(what))).reduce((a, b) => (b[key] < a[key] ? b : a))[key];
     const all = (list: typeof held, key: "across" | "up") => list.reduce((a, b) => (b[key] < a[key] ? b : a))[key];
     for (const key of ["across", "up"] as const) expect(all(held, key), `the least print ${key} the held card`).toBeGreaterThan(all(lying, key));
-    const read = (["tag", ", price", ", struck price"] as const).map((what) => [least(held, "across", what).toFixed(1), least(held, "up", what).toFixed(1)]);
-    console.log(`MEASURED the held card's print from the eyes (type size as drawn, px at ${config.captions.readingPixelsPerDegree} to a degree; the card ${from.toFixed(4)} m from the eyes, the eyes at [${eye.map((v) => v.toFixed(3)).join(", ")}] in the card's frame): a tag's type across ${read[0][0]}, up ${read[0][1]}; a price's ${read[1][0]}, ${read[1][1]}; a struck price's ${read[2][0]}, ${read[2][1]}. A caption's text is ${(config.captions.textHeightDegrees * config.captions.readingPixelsPerDegree).toFixed(0)}.`);
+    const read = (["tag", ", price", ", struck price", ", pen's price"] as const).map((what) => [least(held, "across", what).toFixed(1), least(held, "up", what).toFixed(1)]);
+    console.log(`MEASURED the held card's print from the eyes (type size as drawn, px at ${config.captions.readingPixelsPerDegree} to a degree; the card ${from.toFixed(4)} m from the eyes, the eyes at [${eye.map((v) => v.toFixed(3)).join(", ")}] in the card's frame): a tag's type across ${read[0][0]}, up ${read[0][1]}; a price's ${read[1][0]}, ${read[1][1]}; a struck price's ${read[2][0]}, ${read[2][1]}; the pen's price's ${read[3][0]}, ${read[3][1]}. A caption's text is ${(config.captions.textHeightDegrees * config.captions.readingPixelsPerDegree).toFixed(0)}.`);
     // MEASURED (arithmetic on the card's place in the hold and the type as drawn; least over each box's corners):
-    // a tag's type 18.7 px across and 18.9 up, a price's 17.1 and 17.1, a struck price's 15.0 and 15.1. Read from a
-    // still's pixels at this size (shop_pass62, tab 1): a tag's capital 12 px high, a plain price's digit 14, a
-    // struck price's digit 11.
-    expect(read).toEqual([["18.7", "18.9"], ["17.1", "17.1"], ["15.0", "15.1"]]);
+    // a tag's type 18.7 px across and 18.9 up, a price's 17.1 and 17.1, a struck price's 23.9 and 24.0 and the
+    // pen's price's 24.9 and 24.9 on the eight tiles that carry the two (15.0 and 15.1 for a struck price when
+    // this file took it at 0.88 of a price on every tile, until Dec 7, 2026).
+    expect(read).toEqual([["18.7", "18.9"], ["17.1", "17.1"], ["23.9", "24.0"], ["24.9", "24.9"]]);
   });
 });

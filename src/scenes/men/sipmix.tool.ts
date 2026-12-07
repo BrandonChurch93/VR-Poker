@@ -16,6 +16,8 @@
 // `drawAt` takes what it poses from (a man joined here has no reach of his own: no push is read).
 // Counted: the glass hand's points (fingers, thumb and palm) inside his standing glass's own surface, as the page draws
 // the glass (glassnight.tool.ts's reading): the deepest in mm, and the points more than 2 mm inside, wall and hollow apart.
+// The look's point is handed over as sipyaw.tool.ts hands it (the lead's B1598 (3)): through the men's `heldLookPoint`
+// where the tree has src/scenes/men/lookbound.ts, raw where it has not; the first line for each man says which.
 // It writes nothing. The bar is tests/men.sipmixglass.test.ts's: 0 mm.
 import { fileURLToPath } from "node:url";
 
@@ -33,7 +35,7 @@ export interface MixRow {
   /** One line for each sip and cut that reads over 0 mm: the deepest of its nine shares. */
   each: string[];
 }
-export interface MixRead { who: string; tier: string; bodies: string; cuts: number; rows: MixRow[] }
+export interface MixRead { who: string; tier: string; bodies: string; handed: string; cuts: number; rows: MixRow[] }
 
 /** The turns asked of the look's shoulders, degrees. */
 export const TURNS = [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20] as const;
@@ -51,6 +53,11 @@ export const readSipMix = async (tier: string, who: string, dir?: string): Promi
   const { readTheList } = await import(`${T}/sound/testing/listread`);
   const { headOf } = await import(`${T}/faces/head`);
   const { kindOf } = await import(`${T}/scenes/table/kinds`);
+  // the men's bound on a look's point, where this tree has it (sipyaw.tool.ts's own handing)
+  const bound: any = await import(`${T}/scenes/men/lookbound`).catch(() => null);
+  const { seatedHead } = await import(`${T}/scenes/sal/puppet/rest`);
+  const { frameOf } = await import(`${T}/scenes/sal/puppet/pose`);
+  const handed = bound?.heldLookPoint ? "handed through heldLookPoint, as the puppet hands it" : "written raw (this tree has no src/scenes/men/lookbound.ts)";
   const k = config.clock.tickHz / config.clock.puppetStepHz;
   const IN_MM = 2;
   await readTheList();
@@ -181,7 +188,7 @@ export const readSipMix = async (tier: string, who: string, dir?: string): Promi
   const asWas = { lookPoint: s.lookPoint, lookFromPoint: s.lookFromPoint, lookFromEyes: s.lookFromEyes, lookFromShoulders: s.lookFromShoulders, lookSince: s.lookSince };
   restAt(T0);
   const rp = man.root.getWorldPosition(new THREE.Vector3());
-  const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const p = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
+  const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const raw = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; const p = bound?.heldLookPoint ? bound.heldLookPoint(raw, seatedHead(who, config), frameOf(who, config).f, null) : raw; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
   const scan: { deg: number; yaw: number }[] = [];
   for (let deg = -180; deg < 180; deg += 1) { lookAt(deg); restAt(T0); scan.push({ deg, yaw: yawNow() }); }
   const { BLEND_STEPS } = await import(`${T}/scenes/men/drawn`);
@@ -233,7 +240,7 @@ export const readSipMix = async (tier: string, who: string, dir?: string): Promi
     rows.push(out);
   }
   Object.assign(s, asWas);
-  return { who, tier, bodies, cuts, rows };
+  return { who, tier, bodies, handed, cuts, rows };
 };
 
 const main = async () => {
@@ -244,6 +251,7 @@ const main = async () => {
   for (const tier of arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) {
     for (const who of arg("--man") ? [arg("--man") as string] : ["Vince", "Donnie"]) {
       const r = await readSipMix(tier, who, arg("--dir"));
+      console.log(`${r.who} ${r.tier}: the look's point ${r.handed}`);
       console.log(`==== ${r.bodies}: ${r.who} ${r.tier}: ${r.cuts} cuts (each sip after each of its first 4 drawn steps, at ${r.rows.length} turns), every drawn step of the way to rest, a going-over at every 0.1 of its mix`);
       for (const row of r.rows) {
         console.log(`${r.who} ${r.tier} yaw ${row.yaw.toFixed(1)} (look ${row.deg} degrees round): ${row.reads} reads (${row.mixed} of them shares of a going-over); the hand's deepest point inside his standing glass ${row.mm.toFixed(1)} mm${row.where ? ` (${row.where})` : ""}; points more than 2 mm inside: wall ${row.wall}, hollow ${row.hollow}; nearest ${row.nearest.toFixed(1)} mm outside the wall`);

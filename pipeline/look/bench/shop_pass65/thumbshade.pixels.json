@@ -1,0 +1,315 @@
+{
+ "what": "the thumb's shade on the held card (B2068, 3): one frame drawn twice from one commit, with the shade and without (VITE_SHOP_THUMB_SHADE=0 in the tool's environment), on each tier; every number below is read from the PNG named beside it",
+ "commit": "223877c8ef6430797a3278f9411772d88b25f27d",
+ "folders": {
+  "p": "with the shade (the build as committed)",
+  "q": "without the shade (VITE_SHOP_THUMB_SHADE=0 in the environment of capture.mjs; same commit, 0 changes)"
+ },
+ "lamp": "the room's bulb at (0, 1.61, 0); seen from the held card it stands 11.9 degrees to the right of straight up the page and 16.0 degrees behind the face's plane: the lamp's side of the thumb is the picture's right and past its tip, the side away is the picture's left",
+ "tools": {
+  "thumbshade": "tools/thumbshade.py WITHOUT WITH X0 Y0 X1 Y1 LEVEL",
+  "inkOnPaper": "tools/inkpaper.py (the core is the darkest quarter of the ink; all-ink is every px under half the paper)",
+  "sheet": "tools/sheet.py"
+ },
+ "bars": {
+  "reach": "on the lamp's side and past the tip at most half the reach on the side away",
+  "border": "the border line beside the thumb 3.0 to 1 or more",
+  "print": "the core's 4.5 to 1 on the tile's price and the unlit tab's word (B1917, 1); the all-ink numbers are said beside it and are not the bar"
+ },
+ "rough": {
+  "file": "card.tab1.buy-it-again.read.rough.png (read lens, 25 px a degree)",
+  "band": [
+   440,
+   440,
+   700,
+   541
+  ],
+  "level3": {
+   "band": [
+    440,
+    440,
+    700,
+    541
+   ],
+   "level": 3,
+   "paperRows": 6,
+   "thumbTipRow": 477,
+   "thumbEdges": [
+    507,
+    567
+   ],
+   "reachPx": {
+    "left": 21,
+    "right": 6,
+    "pastTheTip": 0
+   },
+   "shadedPx": 288,
+   "mostLevels": 22,
+   "border": {
+    "left": {
+     "with": 3.99,
+     "without": 4.05,
+     "row": 531
+    },
+    "right": {
+     "with": 4.05,
+     "without": 4.05,
+     "row": 531
+    }
+   }
+  },
+  "level1": {
+   "band": [
+    440,
+    440,
+    700,
+    541
+   ],
+   "level": 1,
+   "paperRows": 6,
+   "thumbTipRow": 477,
+   "thumbEdges": [
+    507,
+    567
+   ],
+   "reachPx": {
+    "left": 25,
+    "right": 10,
+    "pastTheTip": 0
+   },
+   "shadedPx": 447,
+   "mostLevels": 22,
+   "border": {
+    "left": {
+     "with": 3.99,
+     "without": 4.05,
+     "row": 531
+    },
+    "right": {
+     "with": 4.05,
+     "without": 4.05,
+     "row": 531
+    }
+   }
+  },
+  "print": {
+   "with": {
+    "tab": {
+     "core": 4.77,
+     "allInk": 3.1,
+     "paper": [
+      152,
+      113,
+      72
+     ],
+     "crop": [
+      574,
+      206,
+      600,
+      236
+     ]
+    },
+    "tile": {
+     "core": 5.44,
+     "allInk": 3.4,
+     "paper": [
+      161,
+      123,
+      82
+     ],
+     "crop": [
+      505,
+      314,
+      545,
+      340
+     ]
+    }
+   },
+   "without": {
+    "tab": {
+     "core": 4.77,
+     "allInk": 3.1,
+     "paper": [
+      152,
+      113,
+      72
+     ],
+     "crop": [
+      574,
+      206,
+      600,
+      236
+     ]
+    },
+    "tile": {
+     "core": 5.44,
+     "allInk": 3.4,
+     "paper": [
+      161,
+      123,
+      82
+     ],
+     "crop": [
+      505,
+      314,
+      545,
+      340
+     ]
+    }
+   }
+  }
+ },
+ "film": {
+  "file": "card.tab1.buy-it-again.film.cut.png (the eyes' own still, 2720 by 1530, cut at [1130, 612, 1590, 912]; coordinates below are the cut's)",
+  "band": [
+   95,
+   223,
+   215,
+   287
+  ],
+  "level3": {
+   "band": [
+    95,
+    223,
+    215,
+    287
+   ],
+   "level": 3,
+   "paperRows": 6,
+   "thumbTipRow": 242,
+   "thumbEdges": [
+    129,
+    174
+   ],
+   "reachPx": {
+    "left": 14,
+    "right": 0,
+    "pastTheTip": 0
+   },
+   "shadedPx": 95,
+   "mostLevels": 17,
+   "border": {
+    "left": {
+     "with": 3.49,
+     "without": 3.55,
+     "row": 283
+    },
+    "right": {
+     "with": 3.56,
+     "without": 3.56,
+     "row": 283
+    }
+   }
+  },
+  "level1": {
+   "band": [
+    95,
+    223,
+    215,
+    287
+   ],
+   "level": 1,
+   "paperRows": 6,
+   "thumbTipRow": 242,
+   "thumbEdges": [
+    129,
+    174
+   ],
+   "reachPx": {
+    "left": 17,
+    "right": 5,
+    "pastTheTip": 0
+   },
+   "shadedPx": 172,
+   "mostLevels": 17,
+   "border": {
+    "left": {
+     "with": 3.49,
+     "without": 3.55,
+     "row": 283
+    },
+    "right": {
+     "with": 3.56,
+     "without": 3.56,
+     "row": 283
+    }
+   }
+  },
+  "print": {
+   "with": {
+    "tab": {
+     "core": 4.56,
+     "allInk": 3.05,
+     "paper": [
+      152,
+      113,
+      72
+     ],
+     "crop": [
+      168,
+      34,
+      274,
+      55
+     ]
+    },
+    "tile": {
+     "core": 5.21,
+     "allInk": 3.24,
+     "paper": [
+      161,
+      123,
+      82
+     ],
+     "crop": [
+      122,
+      115,
+      150,
+      134
+     ]
+    }
+   },
+   "without": {
+    "tab": {
+     "core": 4.56,
+     "allInk": 3.05,
+     "paper": [
+      152,
+      113,
+      72
+     ],
+     "crop": [
+      168,
+      34,
+      274,
+      55
+     ]
+    },
+    "tile": {
+     "core": 5.21,
+     "allInk": 3.24,
+     "paper": [
+      161,
+      123,
+      82
+     ],
+     "crop": [
+      122,
+      115,
+      150,
+      134
+     ]
+    }
+   }
+  }
+ },
+ "notCommitted": {
+  "p": {
+   "wholeFilmStillSha256": "1213db2a28d7fa6474aba1a2d1ed63b249c921e106a32dbb25d487ff5153e3a0",
+   "wholeSeatStillPngSha256": "b1f46eb970c70c2a0ac43d96a6a2ea0f52db5760dd20de5618a51e71e45efa28"
+  },
+  "q": {
+   "wholeFilmStillSha256": "0c8e3a9365cac970b4ce3e14110dcaac29ae8f75387f3814207f37bc0691bde8",
+   "wholeSeatStillPngSha256": "affba5ec534a0ef711b3446348fe1bfabd8a1600a2b77d05e4569b565cfceeb8"
+  }
+ }
+}

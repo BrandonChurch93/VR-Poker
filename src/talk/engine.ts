@@ -184,6 +184,15 @@ export interface Talk {
   tell(h: Happening): Said[];
   /** Step the talk to a tick with nothing new. Answers with what started since the last call. */
   step(tick: number): Said[];
+  /**
+   * The rows that started on this tick as not loaded are asked of the sound once more; a row whose sound is in
+   * now gets its file's length and is no longer marked `notLoaded` (the lead's B2286 (3)). For the night's
+   * first step alone: the game tells the talk of the night's start while the night is made, so the night's first
+   * row starts before the first tick is stepped, and on the page before any file can be in. A row is read again
+   * once; calling this again on the same tick does nothing. It moves no clock, draws nothing and starts nothing.
+   * Where no `lineReady` was given (a capture) it does nothing. Answers with the rows that were found in.
+   */
+  readAgain(): string[];
   /** The plain hook for the night: step to the tick, take in what happened on it, answer with the lines. */
   hook(tick: number, happenings?: readonly Happening[]): Said[];
   /** May this seat act now? A man does not move while he is saying a line, and the game's own calls are said first. */
@@ -280,6 +289,12 @@ export const createTalk = (options: TalkOptions): Talk => {
   let lastLine: string | null = null;
   let lastStart: { tick: number; cause: number; play: Play | null } | null = null;
   let quietFrom = 0;
+  /**
+   * The rows that started on this tick from the first one that started as not loaded, in their order, each with
+   * what its start wrote from its length (readAgain(), below). `silent` is true on a row started as not loaded;
+   * the rows after it are kept for the quiet's count alone. Emptied when the tick moves on.
+   */
+  let silentNow: { v: Voice; said: Said; silent: boolean; end: number; quietBefore: number; ante: boolean }[] = [];
   let lastFillerMan: Man | null = null;
   let armed = new Map<string, number>(); // name -> the last hand it holds for
   let n: Record<string, number> = {};
@@ -314,6 +329,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   let keysIn = false;
 
   const resetNight = () => {
+    silentNow = [];
     saidTonight = new Set();
     reserved = new Set();
     saidAt = new Map();
@@ -644,6 +660,12 @@ export const createTalk = (options: TalkOptions): Talk => {
       setOffTick: play.raised,
       lands: item.entry.lands,
       act: [item.entry.act, item.entry.detail].filter((s, i, both) => s && both.indexOf(s) === i).join(": "),
+      // B2047 (5): what has the floor of a story's entry is marked when a condition of the story is not true on
+      // the tick it begins, for the checker. What starts under another entry's line is inside that entry and is
+      // not asked (B1966, point 4). Nothing is written when all are true.
+      ...(play.kind === "story" && what !== "stop" && item.entry.lands !== "under the line" && !needsTrue(play.moment.needs)
+        ? { needsUntrue: play.moment.needs.filter((name) => !needsTrue([name])) }
+        : {}),
     });
 
   const afterSaid = (play: Play, item: Planned) => {
@@ -674,10 +696,13 @@ export const createTalk = (options: TalkOptions): Talk => {
     speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
     emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
     out[out.length - 1].speaker = row.speaker as Man;
+    /** True where this row's end sets the ante nudges' clock (below). */
+    const ante = !antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01");
     if (!loaded) {
       out[out.length - 1].notLoaded = true;
       note(item.moment.id, `${item.lineId} is said silent with its caption: its sound is not loaded and the moment has no other line that is`);
     }
+    if (!loaded || silentNow.length) silentNow.push({ v: speaking[speaking.length - 1], said: out[out.length - 1], silent: !loaded, end, quietBefore: quietFrom, ante });
     reserved.delete(item.lineId);
     saidTonight.add(item.lineId);
     saidAt.set(item.lineId, now);
@@ -704,7 +729,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     }
     // The ante nudges count from the end of Sal's ante call. On the first hand of the first night the
     // call is E1.23 and E2.01 follows it and tells the player how to pay: they count from the end of E2.01.
-    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01")) armAnteNudges(end - now);
+    if (ante) armAnteNudges(end - now);
     afterSaid(play, item);
     // A line of another play has the floor now: an exchange that had started is cut and dropped for
     // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
@@ -786,8 +811,60 @@ export const createTalk = (options: TalkOptions): Talk => {
       asked: true,
       ...(loaded ? {} : { notLoaded: true as const }),
     });
+    if (!loaded || silentNow.length) silentNow.push({ v: speaking[speaking.length - 1], said: out[out.length - 1], silent: !loaded, end, quietBefore: quietFrom, ante: false });
     lastStart = { tick: now, cause: a.cause, play: null };
     quietFrom = Math.max(quietFrom, end);
+  };
+  // ---- the night's first row, read once more (the lead's B2286 (3)) ------------------------------
+  // The game tells the talk of the night's start while the night is made, so the night's first row starts
+  // before the first tick is stepped. On the page the night is made before any file can be in, and "Sit down"
+  // waits for the first files: by the first tick the row's sound is in, and the reading made at the making
+  // would leave the night's first line silent on every night. So the talk's system asks this once, on the
+  // night's first step, before anything else is asked of the talk on that tick.
+  //
+  // What a start writes from the row's length is written again from the file's length, and nothing else:
+  // the row's own end, the end on the row handed out (not yet taken into the world), the end its play counts
+  // its next entry from, the tick a sound under the line is due on, the tick the quiet is counted from, and
+  // the ante nudges' clock. The night is then the night whose files were in from the making
+  // (tests/talk.startreading.test.ts holds that word for word).
+  const readAgain = (): string[] => {
+    const read: string[] = [];
+    if (!options.lineReady) return read;
+    // The quiet's start as the starts of this tick left it, counted again below with the new ends.
+    const quietOf = (endOf: (s: (typeof silentNow)[number]) => number) => silentNow.reduce((q, s) => Math.max(q, endOf(s)), silentNow[0]?.quietBefore ?? quietFrom);
+    const quietWas = quietOf((s) => s.end);
+    const newEnd = new Map<Voice, number>();
+    for (const s of silentNow) {
+      const { v, said } = s;
+      if (!s.silent) continue;
+      // Not a row that was stopped or has ended since, and only on the tick it started on.
+      if (v.cut || v.start !== now || !speaking.includes(v) || said.endTick !== v.end) continue;
+      if (!ready(v.lineId)) continue;
+      const old = v.end;
+      const end = v.start + lengthTicks(v.lineId, false);
+      v.end = end;
+      said.endTick = end;
+      delete said.notLoaded;
+      if (!v.under && v.play.lastEnd === old) v.play.lastEnd = end;
+      // A sound under this line was set to come at a share of the line's length (tryStart()).
+      const underOld = v.start + Math.round((old - v.start) * TUNING.underLineAt);
+      for (const u of unders) if (u.play === v.play && u.at === underOld) u.at = v.start + Math.round((end - v.start) * TUNING.underLineAt);
+      newEnd.set(v, end);
+      // The ante nudges count from the row's end: each timer that still waits is set again, in its place.
+      if (s.ante)
+        G.anteNudgeSeconds.forEach((seconds, i) => {
+          const t = timers.find((x) => x.key === `ante.${i}`);
+          if (t) t.at = now + ticks(seconds + (end - now) / hz);
+        });
+      note(v.play.moment.id, `${v.lineId} was read once more on the night's first step: its sound is in now, and it is said with its file's length (${end - v.start} ticks, not the silent ${old - v.start})`);
+      read.push(v.lineId);
+    }
+    // The quiet is counted from the last end among this tick's starts and what stood before them: counted again
+    // with the new ends, where nothing but those starts has set it since.
+    if (read.length && quietFrom === quietWas) quietFrom = quietOf((s) => newEnd.get(s.v) ?? s.end);
+    // Once only: nothing is read a third time.
+    silentNow = [];
+    return read;
   };
   const sayLine = (lineId: string, tick = now): { ok: boolean; said: Said[] } => {
     const row = LINE.get(lineId);
@@ -1411,6 +1488,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   const advance = (to: number) => {
     while (now < to) {
       now++;
+      if (silentNow.length) silentNow = [];
       tickWork();
     }
   };
@@ -1469,6 +1547,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       return taken;
     },
     sayLine,
+    readAgain,
     get tick() {
       return now;
     },

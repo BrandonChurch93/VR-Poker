@@ -11,7 +11,10 @@ import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE } from "../../../talk/data";
-import { hasLineFile, sayLine } from "../../../talk/system";
+import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
+import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
+import { heldLookPoint } from "../../men/lookbound";
+import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
@@ -125,6 +128,12 @@ const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s
 
 /** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
 export const lookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
+  const raw = rawLookPointOf(target, ch, s, world, ctx);
+  // A point more than 90 degrees round from his front at rest is held at his bound (src/scenes/men/lookbound.ts).
+  if (!isFiniteV3(raw) || !isMan(ch.name)) return raw;
+  return tidy3(heldLookPoint(raw, seatedHead(ch.name, ctx.config), frameOf(ch.name, ctx.config).f, s.lookPoint));
+};
+const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world: Readonly<World>, ctx: Pick<Ctx, "config">): Vec3 => {
   const c = ctx.config;
   const fr = frameOf(ch.name, c);
   const sz = sizesOf(ch, c);
@@ -335,13 +344,37 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookVariant = v;
   };
 
+  // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts; the lead's B1560 (4), B1566 (3)). A laugh row
+  // he asks of the talk on this step is kept here for the one start that follows it: where the row's beats
+  // are in the table, the asking does not begin the body's laugh, its first beat does (the step below).
+  let askedRow: string | null = null;
+  const sayLine = (world: World, lineId: string): boolean => {
+    const said = sayToTalk(world, lineId);
+    askedRow = said ? lineId : null;
+    return said;
+  };
+
+  /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
+  let byBeats = false;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    if (rawName === "laugh") {
+      // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
+      const row = askedRow ?? s.lineId;
+      const sinceRow = askedRow !== null ? 0 : T - s.lineSince;
+      askedRow = null;
+      if (row !== null && laughWaits(row, sinceRow)) return;
+    }
     const name = hasAction(rawName) ? rawName : "idle";
     const def = safeActionOf(name);
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
-    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // A start over an action that began on this very tick: that one was never drawn, so what this start says of
+    // the cut is what that start said (as `before` stays the one before it, below). MEASURED on the join's tree
+    // with the laugh by beats, silent lengths, seed 1987 tick 13648: Sal's laugh of 13608 is ended with its row,
+    // his rest begins, and a puff he picks on the same step wrote `cut` false over the cut of the laugh.
+    const sameTick = s.before !== null && s.actionSince === T;
+    const cut = sameTick ? s.cut : cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
     // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
     // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
     // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
@@ -363,7 +396,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.carried = carried;
     // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
     // was in from this and `actionSince`, and keeps no history of its own (B237).
-    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cutOf = sameTick ? s.cutOf : cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
     s.cut = cut;
     // The cut sip, named until its walk home is over (B2108): written only for a man whose character asks for
     // it (`homing` of src/scenes/sal/puppet/character.ts), and only once a sip of his has been cut, so every
@@ -403,7 +436,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lineSinceAtStart = s.lineSince;
     let v = 0;
     if (def.variants > 1) {
-      v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
+      // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
+      // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
+      // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips
+      // after tick 45,000 took variants 3, 3, 2, 3, 2, 2, 3 where the night without them takes 1, 1, 2, 1, 3, 1, 2.
+      v = ctx.random.stream(byBeats ? `${ch.unit}.laughbeats` : `${ch.unit}.variant`).int(def.variants);
       if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
     // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
@@ -536,6 +573,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
     // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
     if (world.shop.temper) s.temper = world.shop.temper[me];
+    // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
+    noteTalk(world);
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
@@ -713,6 +752,32 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
     // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
     if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
+    // THE BODY'S LAUGH BY THE ROW'S BEATS (src/scenes/men/laughs.ts): while a row of the table sounds and no
+    // action of the game holds him (and Sal serves nothing), his laugh begins by its first beat, runs of the
+    // clip follow one another while a beat is still to come, and it is over by its last beat; where the row
+    // ends or is cut under a laugh, the laugh ends with it.
+    {
+      const span = laughSpanOf(s.lineId);
+      const laughing = s.action === "laugh" && T < s.actionUntil;
+      // (While a look at his cards waits for them he is busy for the game, below: no action of his own begins
+      // under that wait. On the join's tree a laugh kept for later is asked for there, MEASURED seed 2 tick 4068,
+      // Donnie, D1.r02; the laugh is then laid over his rest, src/scenes/men/laughover.ts.)
+      const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
+      if (span !== null && !held) {
+        const step = laughStepOf(span, T - s.lineSince, laughing);
+        if (step === "start") {
+          byBeats = true;
+          try {
+            start(s, "laugh", [], T, world, ctx, k);
+          } finally {
+            byBeats = false;
+          }
+        }
+        else if (step === "stop") start(s, "idle", [], T, world, ctx, k);
+      } else if (s.lineId === null && wasSaying !== null && laughing && laughSpanOf(wasSaying) !== null) {
+        start(s, "idle", [], T, world, ctx, k);
+      }
+    }
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
@@ -734,56 +799,63 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    // B1580 (5): Whenever a spoken line of his own is on (or about to start its letters) and he is not acting,
-    // the look holds the line's listener ("You" when none is named), from at least 10 ticks before the first
-    // letter (with head-turn lead so the head is already up by the first letter) to the last letter.
+    // ONE LOOK WHILE A MAN'S OWN ROW SOUNDS (the lead's B1694 (4), Dec 6, 2026: the men's e099d8e3 and the
+    // heads' 07542430 written as one).
+    //   WHOM: the men's `saidToOf` (src/scenes/men/saidto.ts; B1512 (3), B1520 (2), B1524 (2), (3)), one answer
+    //     for the three men: the seat, a man, or the table (he looks from one to another, `tableLookOf`).
+    //     Null (a row said to himself, a row not in the script): the puppet's old rule below.
+    //   WHEN: the heads' span (B1580 (5)): from the head's lead (10 ticks at least) before the row's first
+    //     letter to its last letter. So the look begins before the row does, while it is still coming, and a
+    //     row said to the table counts its round from the span's first tick. A row with no letters' times
+    //     (the sounds and the cues, a line without them) has the row's own ticks for its span.
+    //   OUTSIDE THE SPAN, while the row sounds (a laugh before the first letter's lead, the ticks after the
+    //     last letter): the men's rule as it was: the one it is said to to the row's last tick, the table's
+    //     round counted from the row's first tick until the span begins.
+    //   UNDER AN ACTION: one of his own that has a look keeps it; under one that takes the hands and not the
+    //     head he glances at that one and goes back (`glanceOf`).
     const ownLineLead = Math.max(10, ticksOf(ctx.config.faces.live.headDelaySeconds + ctx.config.faces.live.headSeconds, ctx));
-    const ownLineTarget = (): { target: string; until: number } | null => {
-      if (acting) return null;
-      const listenerOf = (lineId: string): string => {
-        const to = (LINE.get(lineId) as unknown as { to?: string } | undefined)?.to;
-        return to === "you" ? "You" : to && isMan(to) && to !== me ? to : "You";
-      };
-      const letterSpanOf = (lineId: string, startTick: number, endTick: number): { first: number; last: number } | null => {
-        const row = LINE.get(lineId);
-        if (!row || row.kind !== "line") return null;
-        const wt = wordTimesOf(lineId);
-        if (wt && wt.length > 0) {
-          return {
-            first: startTick + Math.round(wt[0].start * second),
-            last: startTick + Math.round(wt[wt.length - 1].end * second),
-          };
-        }
-        return { first: startTick, last: endTick };
-      };
-      if (s.lineId !== null) {
-        const span = letterSpanOf(s.lineId, s.lineSince, s.lineUntil);
-        if (span && T <= span.last && (T >= span.first - ownLineLead || s.lineId !== wasSaying)) {
-          return { target: listenerOf(s.lineId), until: Math.max(span.last, T + k) };
-        }
-      }
-      const nextMine = world.talk.coming.find((l) => l.speaker === me && l.cutTick === null);
-      if (nextMine) {
-        const span = letterSpanOf(nextMine.lineId, nextMine.startTick, nextMine.endTick);
-        if (span && T >= span.first - ownLineLead && T <= span.last) {
-          return { target: listenerOf(nextMine.lineId), until: Math.max(span.last, T + k) };
-        }
-      }
-      return null;
+    /** The span of a row begun on `startTick`: the tick the look begins on and the row's last letter's tick. */
+    const spanOf = (lineId: string, startTick: number, endTick: number): { from: number; last: number } => {
+      const row = LINE.get(lineId);
+      const wt = row && row.kind === "line" ? wordTimesOf(lineId) : null;
+      if (wt && wt.length > 0) return { from: startTick + Math.round(wt[0].start * second) - ownLineLead, last: startTick + Math.round(wt[wt.length - 1].end * second) };
+      return { from: startTick, last: endTick };
     };
-    const ownLineLook = ownLineTarget();
-    if (ownLineLook) {
-      if (s.lookAt !== ownLineLook.target) {
-        look(s, ownLineLook.target, T, Math.max(ticksOf(1.2 * ch.tempo, ctx), ownLineLook.until - T), world, ctx, k);
-      } else if (s.lookUntil < ownLineLook.until) {
-        s.lookUntil = ownLineLook.until;
+    const saidTo = s.lineId !== null ? saidToOf(world, me, s.lineId, s.lineSince) : null;
+    // The next row of his that is coming, where none of his sounds: its span may have begun.
+    const coming = s.lineId === null && !acting ? world.talk.coming.find((l) => l.speaker === me && l.cutTick === null) : undefined;
+    const comingSpan = coming ? spanOf(coming.lineId, coming.startTick, coming.endTick) : null;
+    const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
+    if (saidTo !== null) {
+      const own = safeActionOf(s.action).look;
+      if (acting && HANDS_ACTIONS.includes(s.action)) {
+        const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
+        if (glance === "glance") look(s, saidTo, T, GLANCE_TICKS, world, ctx, k);
+        else if (glance === "back" && own) {
+          const target = own === "arg0" ? String(s.args.find((a) => typeof a === "string") ?? "pot") : own;
+          look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
+        }
+      } else if (!(acting && own)) {
+        const span = spanOf(s.lineId!, s.lineSince, s.lineUntil);
+        // The table's round: from the span's first tick once the span has begun, from the row's first tick before it.
+        const since = T >= span.from ? span.from : s.lineSince;
+        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - since, s.lineUntil - since) : saidTo;
+        // The look at his own line is never shorter than a look that nothing else asks for (the faces' owner's line,
+        // carried into this hunk by the lead's B1775 (3)): 1.2 s by his tempo, or to the row's end where that is later.
+        if (s.lookAt !== one) look(s, one, T, Math.max(ticksOf(1.2 * ch.tempo, ctx), s.lineUntil - T), world, ctx, k);
+        else if (s.lookUntil < s.lineUntil) s.lookUntil = s.lineUntil;
       }
+    } else if (coming && comingSpan && comingTo !== null) {
+      // The row has not begun and its span has: the look goes where the row's first tick will have it.
+      const one = comingTo === "table" ? tableLookOf(world, me, coming.startTick, T - comingSpan.from, coming.endTick - comingSpan.from) : comingTo;
+      if (s.lookAt !== one) look(s, one, T, Math.max(k, coming.endTick - T), world, ctx, k);
+      else if (s.lookUntil < coming.endTick) s.lookUntil = coming.endTick;
     } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
-      // Non-spoken line (sound/cue) starting: look at named listener if any.
+      // A row the men's rule leaves alone: one said to himself (C11.05, G5.13: the script's own `to`; his cards), a row not in the script.
       const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
-      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : null;
+      const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
       if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);
     } else if (T >= s.lookUntil && !acting) {
       // Nothing asks for his eyes: the speaker, the player when his hands are at work, his cards on his turn, the pot, another man.

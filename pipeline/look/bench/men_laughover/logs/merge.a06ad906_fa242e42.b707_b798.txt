@@ -1,0 +1,130 @@
+
+ RUN  v4.1.12 /tmp/gen/ptree
+
+stdout | tests/scene.sal.b798-holdsteps.test.ts > B798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick > film and rough: every tick of sip, look-at-his-cards, and show-his-cards has hold step <= 60 mm and duration growth <= 0.30 s
+MEASURED B798 [film sal.action.sip.1]: steps=63 dur=4.200s (+0.200s), maxL=46.7mm@s32, maxR=59.2mm@s1
+MEASURED B798 [film sal.action.sip.2]: steps=75 dur=5.000s (+0.200s), maxL=58.8mm@s34, maxR=56.5mm@s53
+MEASURED B798 [film sal.action.sip.3]: steps=58 dur=3.867s (+1.067s), maxL=33.1mm@s16, maxR=59.7mm@s57
+MEASURED B798 [film sal.action.look-at-his-cards.1]: steps=53 dur=3.533s (+0.000s), maxL=42.9mm@s49, maxR=5.5mm@s5
+MEASURED B798 [film sal.action.look-at-his-cards.2]: steps=40 dur=2.667s (+0.000s), maxL=31.4mm@s2, maxR=35.7mm@s2
+MEASURED B798 [film sal.action.look-at-his-cards.3]: steps=53 dur=3.533s (+0.200s), maxL=41.9mm@s25, maxR=7.0mm@s4
+MEASURED B798 [film sal.action.show-his-cards.1]: steps=45 dur=3.000s (+0.000s), maxL=42.8mm@s8, maxR=20.8mm@s24
+MEASURED B798 [rough sal.action.sip.1]: steps=63 dur=4.200s (+0.200s), maxL=46.9mm@s32, maxR=59.2mm@s1
+MEASURED B798 [rough sal.action.sip.2]: steps=75 dur=5.000s (+0.200s), maxL=58.9mm@s34, maxR=56.5mm@s53
+MEASURED B798 [rough sal.action.sip.3]: steps=58 dur=3.867s (+1.067s), maxL=33.3mm@s16, maxR=59.7mm@s57
+MEASURED B798 [rough sal.action.look-at-his-cards.1]: steps=53 dur=3.533s (+0.000s), maxL=42.9mm@s49, maxR=5.5mm@s5
+MEASURED B798 [rough sal.action.look-at-his-cards.2]: steps=40 dur=2.667s (+0.000s), maxL=31.4mm@s2, maxR=35.7mm@s2
+MEASURED B798 [rough sal.action.look-at-his-cards.3]: steps=53 dur=3.533s (+0.200s), maxL=41.9mm@s25, maxR=7.0mm@s4
+MEASURED B798 [rough sal.action.show-his-cards.1]: steps=45 dur=3.000s (+0.000s), maxL=42.8mm@s8, maxR=20.8mm@s24
+
+stdout | tests/scene.sal.b798-holdsteps.test.ts > B798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick > hand.whole seed 2 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+MEASURED B798 hand.whole seed 2 (list-read): checkedTicks=341, over60=1, max=64.0mm (sip#0 R@6688)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.2666 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=63 boundary=6 cut=24) cum(hold=63 boundary=6 cut=24)
+
+stdout | tests/scene.sal.b798-holdsteps.test.ts > B798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick > hand.whole seed 5 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+MEASURED B798 hand.whole seed 5 (list-read): checkedTicks=310, over60=0, max=59.3mm (sip#2 R@7104)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.2500 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=32 boundary=2 cut=0) cum(hold=95 boundary=8 cut=24)
+
+stdout | tests/scene.sal.b798-holdsteps.test.ts > B798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick > hand.whole seed 9 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+MEASURED B798 hand.whole seed 9 (list-read): checkedTicks=282, over60=0, max=58.5mm (sip#2 R@4300)
+
+ ❯  unit  tests/scene.sal.b798-holdsteps.test.ts (4 tests | 1 failed) 27072ms
+     ✓ film and rough: every tick of sip, look-at-his-cards, and show-his-cards has hold step <= 60 mm and duration growth <= 0.30 s 139ms
+     × hand.whole seed 2 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards 9861ms
+     ✓ hand.whole seed 5 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards  8345ms
+     ✓ hand.whole seed 9 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards  8022ms
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.2576 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=56 boundary=4 cut=26) cum(hold=151 boundary=12 cut=50)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.2496 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=3 boundary=3 cut=1) cum(hold=154 boundary=15 cut=51)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 90000..end (endTick=113924, over=true): maxHeadRad=0.2726 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=134 boundary=10 cut=22) cum(hold=288 boundary=25 cut=73)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.2469 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=28 boundary=2 cut=11) cum(hold=28 boundary=2 cut=11)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.2265 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=62 boundary=4 cut=8) cum(hold=90 boundary=6 cut=19)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 45000..end (endTick=67060, over=true): maxHeadRad=0.2063 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=21 boundary=4 cut=9) cum(hold=111 boundary=10 cut=28)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1981 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=11) cum(hold=25 boundary=2 cut=11)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.2459 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=25 boundary=2 cut=11)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.2496 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=30 boundary=2 cut=0) cum(hold=55 boundary=4 cut=11)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.2348 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=92 boundary=10 cut=8) cum(hold=147 boundary=14 cut=19)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 90000..end (endTick=96524, over=true): maxHeadRad=0.2499 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=15 boundary=3 cut=7) cum(hold=162 boundary=17 cut=26)
+
+ ❯  unit  tests/scene.sal.b707-sip-look.test.ts (14 tests | 1 failed) 112523ms
+     ✓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target 214ms
+     ✓ seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  10001ms
+     ✓ seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8790ms
+     ✓ seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  11226ms
+     ✓ seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  9223ms
+     ✓ seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  11030ms
+     ✓ seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8201ms
+     ✓ seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8055ms
+     ✓ seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8026ms
+     ✓ seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8073ms
+     ✓ seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  7952ms
+     ✓ seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8944ms
+     ✓ seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  8710ms
+     × seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad 2673ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+AssertionError: seed 3 whole-night cut-sip samples >= 27: expected 26 to be greater than or equal to 27
+ ❯ tests/scene.sal.b707-sip-look.test.ts:337:94
+    335|               `seed ${seed} whole-night boundary samples >= ${floor.bo…
+    336|             ).toBeGreaterThanOrEqual(floor.boundary);
+    337|             expect(run.totalCut, `seed ${seed} whole-night cut-sip sam…
+       |                                                                                              ^
+    338|               floor.cut,
+    339|             );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/scene.sal.b798-holdsteps.test.ts > B798 (3) & B815: Sal sip, look-at-his-cards, show-his-cards hold steps <= 60 mm/tick > hand.whole seed 2 (list-read, rough): 0 hold steps > 60 mm/tick during sip, look at his cards, or show his cards
+AssertionError: expected [ 'tick 6688 sip#0 R=64.0mm' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tick 6688 sip#0 R=64.0mm",
++ ]
+
+ ❯ tests/scene.sal.b798-holdsteps.test.ts:165:24
+    163|         );
+    164|         expect(checkedTicks, `seed ${seed} saw no sip/look/show ticks`…
+    165|         expect(over60).toEqual([]);
+       |                        ^
+    166|       });
+    167|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 16 passed (18)
+   Start at  18:12:40
+   Duration  114.76s (transform 3.20s, setup 0ms, import 4.09s, tests 139.60s, environment 0ms)
+
+EXIT 1 Sun Dec  6 11:14:34 MST 2026

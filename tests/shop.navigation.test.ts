@@ -59,6 +59,7 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
     restore: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
+    scale: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),
     moveTo: vi.fn(),

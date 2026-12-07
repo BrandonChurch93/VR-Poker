@@ -9,7 +9,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
-import { GO_WAY_KEYS, HAND, REST_AHEAD, TABLE, dealHands, deckCards, halfOf, kindOf, release, restOfLetGo, stepFreeThings, system } from "../src/scenes/table";
+import { GO_WAY_KEYS, HAND, REST_AHEAD, TABLE, dealHands, deckCards, halfOf, kindOf, layAt, release, restOfLetGo, stepFreeThings, system } from "../src/scenes/table";
 
 const clock = clockNumbers(config);
 const SEAT_NAMES: SeatName[] = ["Vince", "Sal", "Donnie", "You"];
@@ -50,7 +50,9 @@ const THINGS = ["keys", "roll.You.0", "house_card", "stack.You.0"];
 /** Where the grip is when he lets go, [x, z]. */
 const PLACES: { at: [number, number]; what: string }[] = [
   { at: [0.27, 0.215], what: "beside the bottle" },
-  { at: [-0.15, 0.188], what: "over the ashtray" },
+  // The ashtray's place: (-0.152, 0.182) by the lead's B2219 and B2240; it was (-0.163, 0.184) by B1897 (3) and
+  // (-0.150, 0.188) before that.
+  { at: [-0.152, 0.182], what: "over the ashtray" },
   { at: [0, 0.02], what: "over the pot" },
   { at: [-0.12, -0.22], what: "over the far half of the felt" },
   { at: [0.1, 0.36], what: "over the felt by his row and the house card" },
@@ -127,6 +129,17 @@ describe("restOfLetGo: where a thing let go would come to rest, played ahead on 
     const things = n.world.things;
     const keys = things.list.find((g) => g.id === "keys")!;
     const ashtray = things.list.find((g) => g.kind === "ashtray")!;
+    // The row is of one let-go as it was MEASURED, at (-0.0671, 0.774, 0.1675) with the ashtray at
+    // (-0.150, 0.188), the house card at (0.010, 0.29) and the ranking card at (0, 0.170). The three lie
+    // elsewhere now (the lead's B1897, B1899, B1931, B2219 and B2240: (-0.152, 0.182), (0.005, 0.286), (0, 0.161)), and
+    // whether these keys fly turns on a millimetre of the ashtray's place (MEASURED with the let-go place kept
+    // the same way from the ashtray: sent home with it at (-0.162, 0.184), flown with it at (-0.163, 0.184)).
+    // So the three are laid here where they lay when the row was measured.
+    layAt(things, ashtray, -0.15, 0.188, ashtray.q);
+    const house = things.list.find((g) => g.id === "house_card")!;
+    layAt(things, house, 0.01, 0.29, house.q);
+    const ranking = things.list.find((g) => g.id === "ranking_card")!;
+    layAt(things, ranking, 0, 0.17, ranking.q);
     const from: Vec3 = [-0.0671, 0.774, 0.1675];
     const far = Math.hypot(0 - from[0], 0.06 - from[2]);
     const v: Vec3 = [((0 - from[0]) / far) * 4.5, 0, ((0.06 - from[2]) / far) * 4.5];

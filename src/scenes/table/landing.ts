@@ -25,6 +25,7 @@ import { hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { config } from "../../core/config";
 import { PATH, pathAt } from "./cards";
 import { CRATE, LINE, ROWS, SEATS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
+import { hyp2, hyp3 } from "./hyp";
 
 export const LANDING = {
   /**
@@ -85,31 +86,93 @@ export const LANDING = {
 type Poly = Flat[];
 
 const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-/** The outline around a set of points seen from above, counter-clockwise. */
-export const hullOf = (points: Flat[]): Poly => {
-  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (p.length < 3) return p;
-  const lower: Flat[] = [];
-  for (const q of p) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
-    lower.push(q);
+/**
+ * The two lists hullOf works in, kept from call to call (plain lists, no map: B1768, 1): the points in order,
+ * and the outline as it is walked. Neither is given out; what hullOf gives is a list of its own each time. A
+ * place in them past the last call's count still names a point of an earlier call.
+ */
+const HULL_ORDER: Flat[] = [];
+const HULL_WALK: Flat[] = [];
+/**
+ * The outline around a set of points seen from above, counter-clockwise.
+ *
+ * The steps are those of the lines that stood here before (the points copied and sorted by x, then by z; the
+ * lower half walked, then the upper; the two joined without their last points), done without the lists those
+ * lines made on every call: a copy, the engine's sort with its own work, two halves grown push by push, the
+ * join. The order is the one the engine's sort gives: a point goes behind every point that does not come after
+ * it, so points that are equal stay in the order they were handed in. The two halves are walked in one list;
+ * the upper half begins on the lower half's last point and may not eat into the lower half (`least`). MEASURED
+ * (tests/table.landing.test.ts): 20,000 drawn sets of 0 to 128 points, the same points in the same order as
+ * the lines before. Sets with a NaN are not read.
+ */
+export const hullOf = (points: Flat[], into?: Flat[]): Poly => {
+  const n = points.length;
+  const p = HULL_ORDER;
+  for (let i = 0; i < n; i++) {
+    const q = points[i];
+    let lo = 0;
+    let hi = i;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      const m = p[mid];
+      if ((m[0] - q[0] || m[1] - q[1]) > 0) hi = mid;
+      else lo = mid + 1;
+    }
+    for (let j = i; j > lo; j--) p[j] = p[j - 1];
+    p[lo] = q;
   }
-  const upper: Flat[] = [];
-  for (let i = p.length - 1; i >= 0; i--) {
+  if (n < 3) {
+    if (!into) return p.slice(0, n);
+    into.length = n;
+    for (let i = 0; i < n; i++) into[i] = p[i];
+    return into;
+  }
+  const h = HULL_WALK;
+  let k = 0;
+  for (let i = 0; i < n; i++) {
     const q = p[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
-    upper.push(q);
+    while (k >= 2 && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
   }
-  lower.pop();
-  upper.pop();
-  return lower.concat(upper);
+  const least = k + 1;
+  for (let i = n - 2; i >= 0; i--) {
+    const q = p[i];
+    while (k >= least && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
+  }
+  if (!into) return h.slice(0, k - 1);
+  into.length = k - 1;
+  for (let i = 0; i < k - 1; i++) into[i] = h[i];
+  return into;
+};
+/**
+ * LISTS A CALLER KEEPS FOR ONE OUTLINE AT A TIME. footprintOf asked through footprintInto with these writes the outline's numbers into
+ * `pts` and gives back `out`, and makes no list; the next asking with the same lists writes over the outline
+ * given before. So they are for an outline that is read and dropped before the next is asked (the laid thing
+ * at each place the ring search reads, letgo.ts), never for one that is kept. No map (B1768, 1).
+ */
+export interface KeptFoot { pts: Flat[]; box: Flat[]; out: Flat[] }
+export const keptFoot = (): KeptFoot => {
+  const pts = Array.from({ length: Math.max(8, LANDING.roundSides) }, (): Flat => [0, 0]);
+  return { pts, box: pts.slice(0, 8), out: [] };
 };
 /** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
 const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
 const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.sin((i / LANDING.roundSides) * Math.PI * 2));
-const roundPoly = (x: number, z: number, r: number): Poly => {
+const roundPoly = (x: number, z: number, r: number, kept: KeptFoot | undefined): Poly => {
   const n = LANDING.roundSides;
   const out = r / Math.cos(Math.PI / n); // drawn around the circle, so it never under-covers
+  if (kept) {
+    const poly = kept.out;
+    poly.length = n;
+    for (let i = 0; i < n; i++) {
+      const p = kept.pts[i]!;
+      p[0] = x + out * ROUND_COS[i]!;
+      p[1] = z + out * ROUND_SIN[i]!;
+      poly[i] = p;
+    }
+    return poly;
+  }
   const poly: Poly = new Array<Flat>(n);
   for (let i = 0; i < n; i++) poly[i] = [x + out * ROUND_COS[i]!, z + out * ROUND_SIN[i]!];
   return poly;
@@ -121,13 +184,6 @@ const boxPoly = (x: number, z: number, w: number, d: number, yaw: number): Poly 
   return ([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as Flat[]).map(([a, b]): Flat => [x + a * c + b * s, z - a * s + b * c]);
 };
 
-const segDist = (p: Flat, a: Flat, b: Flat): number => {
-  const dx = b[0] - a[0];
-  const dz = b[1] - a[1];
-  const len2 = dx * dx + dz * dz;
-  const t = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
-  return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t);
-};
 const inside = (p: Flat, poly: Poly): boolean => {
   let sign = 0;
   for (let i = 0; i < poly.length; i++) {
@@ -138,7 +194,24 @@ const inside = (p: Flat, poly: Poly): boolean => {
   }
   return true;
 };
-/** The gap between two outlines seen from above; 0 when they touch or overlap. */
+/**
+ * The gap between two outlines seen from above; 0 when they touch or overlap.
+ *
+ * The least way from a corner of one to an edge of the other is worked out where the edges are walked: the
+ * steps of the function that stood here for it (segDist: the corner's nearest point on the edge, then
+ * hyp.ts's hyp2 of the way to it), written out twice, so that no function is asked for a pair of edges
+ * (tests/table.steady-alloc.test.ts, the tenth row). With the function asked, a pass of the warm calls made
+ * again read two ways on the same code. MEASURED, Dec 7, 2026: in Node (that file's third row run alone, 13
+ * reads each, turn about) the pass made 11.57 to 13.12 MB on ten and 18.23 to 20.95 MB on three; with the
+ * steps here 11.34 to 12.10 MB on all thirteen. On the page's built bundle (a probe; not in the repo;
+ * headless Chrome for Testing 159.0.8154.6) the function's own frame read 2.15 and 2.25 MB on 2 of 114
+ * reads and 0.00 MB on the 112; with the steps here, 0 of 90 reads. Neither count proves the second way
+ * gone; what is held is that the function is asked no more. The page's own set-up is not lowered by it (five
+ * reads each, turn about: 49.70 to 55.35 MB under the warm pass before, 51.85 to 56.67 MB after): on code
+ * the engine has not yet made fast, what the function made is made by gapBetween instead. That the gaps
+ * are the same to the last bit is held by tests/table.landing.test.ts against the steps as they stood.
+ * Headset: UNKNOWN.
+ */
 export const gapBetween = (a: Poly, b: Poly): number => {
   if (a.length === 0 || b.length === 0) return Infinity;
   if (inside(a[0], b) || inside(b[0], a)) return 0;
@@ -152,9 +225,55 @@ export const gapBetween = (a: Poly, b: Poly): number => {
       const b0 = b[j];
       const b1 = b[(j + 1) % b.length];
       if (cross(a0, a1, b0) * cross(a0, a1, b1) < 0 && cross(b0, b1, a0) * cross(b0, b1, a1) < 0) return 0;
-      const d = segDist(a0, b0, b1);
+      // The way from a0 to the edge b0-b1.
+      let d = 0;
+      {
+        const dx = b1[0] - b0[0];
+        const dz = b1[1] - b0[1];
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? Math.max(0, Math.min(1, ((a0[0] - b0[0]) * dx + (a0[1] - b0[1]) * dz) / len2)) : 0;
+        const u = a0[0] - b0[0] - dx * t;
+        const v = a0[1] - b0[1] - dz * t;
+        const x = u < 0 ? -u : u;
+        const y = v < 0 ? -v : v;
+        if (x === Infinity) d = x;
+        else if (y === Infinity) d = y;
+        else if (x !== x) d = x;
+        else if (y !== y) d = y;
+        else {
+          const max = x > y ? x : y;
+          if (max !== 0) {
+            const n0 = x / max;
+            const n1 = y / max;
+            d = Math.sqrt(n0 * n0 + n1 * n1) * max;
+          }
+        }
+      }
       if (d < least) least = d;
-      const e = segDist(b0, a0, a1);
+      // The way from b0 to the edge a0-a1.
+      let e = 0;
+      {
+        const dx = a1[0] - a0[0];
+        const dz = a1[1] - a0[1];
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? Math.max(0, Math.min(1, ((b0[0] - a0[0]) * dx + (b0[1] - a0[1]) * dz) / len2)) : 0;
+        const u = b0[0] - a0[0] - dx * t;
+        const v = b0[1] - a0[1] - dz * t;
+        const x = u < 0 ? -u : u;
+        const y = v < 0 ? -v : v;
+        if (x === Infinity) e = x;
+        else if (y === Infinity) e = y;
+        else if (x !== x) e = x;
+        else if (y !== y) e = y;
+        else {
+          const max = x > y ? x : y;
+          if (max !== 0) {
+            const n0 = x / max;
+            const n1 = y / max;
+            e = Math.sqrt(n0 * n0 + n1 * n1) * max;
+          }
+        }
+      }
       if (e < least) least = e;
     }
   }
@@ -172,7 +291,7 @@ export const depthBetween = (a: Poly, b: Poly): number => {
     for (let i = 0; i < poly.length; i++) {
       const p = poly[i];
       const q = poly[(i + 1) % poly.length];
-      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const len = hyp2(q[0] - p[0], q[1] - p[1]);
       if (!(len > 0)) continue;
       const nx = (q[1] - p[1]) / len;
       const nz = -(q[0] - p[0]) / len;
@@ -187,19 +306,61 @@ export const depthBetween = (a: Poly, b: Poly): number => {
   return Number.isFinite(least) ? least : 0;
 };
 
-/** A thing's outline seen from above, as it lies or stands now. */
+/** The lists the next asking of footprintOf writes into; set by footprintInto alone and taken at once. */
+let footKept: KeptFoot | undefined;
+/**
+ * A thing's outline seen from above, as it lies or stands now. A list of its own each time, but when asked
+ * through footprintInto below: then it is written into the caller's kept lists and no list is made. The
+ * numbers are the same either way (tests/table.landing.test.ts). The kept lists are not a second thing
+ * handed in, so that a walk that hands a place in a list as a second thing (`.map`) cannot hand it lists to
+ * write into; they are taken and forgotten on the first line, before anything can fail.
+ */
 export const footprintOf = (t: Thing): Poly => {
+  const kept = footKept;
+  footKept = undefined;
   const kind = kindOf(t.kind);
   const q = qUnit(t.q);
-  const up = qTurn(q, [0, 1, 0]);
-  if (kind.shape === "disc" && Math.abs(up[1]) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
-  const [w, h, d] = kind.size;
-  const corners: Flat[] = [];
-  for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
-    const c = qTurn(q, [sx * w, sy * h, sz * d]);
-    corners.push([t.p[0] + c[0], t.p[2] + c[2]]);
+  // The turn of kinds.ts's qTurn, worked out here number by number in qTurn's own order, so that the outline is
+  // the same to the last bit (tests/table.landing.test.ts) and no list is made but the corners themselves (the
+  // lead's B2278, 5; tests/table.steady-alloc.test.ts, the fourth row). Before, a call made 24 lists for a box:
+  // seven of the two signs, eight corners of the box before the turn, eight after it and the way up, and each
+  // was walked or taken apart by name, which makes more.
+  const x = q[0];
+  const y = q[1];
+  const z = q[2];
+  const qw = q[3];
+  // The way up, turned: qTurn(q, [0, 1, 0])[1].
+  const upX = 2 * (y * 0 - z * 1);
+  const upY = 2 * (z * 0 - x * 0);
+  const upZ = 2 * (x * 1 - y * 0);
+  const up1 = 1 + qw * upY + (z * upX - x * upZ);
+  if (kind.shape === "disc" && Math.abs(up1) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2, kept);
+  const w = kind.size[0];
+  const h = kind.size[1];
+  const d = kind.size[2];
+  const corners: Flat[] = kept ? kept.box : [];
+  let n = 0;
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
+    const v0 = (i === 0 ? -0.5 : 0.5) * w;
+    const v1 = (j === 0 ? -0.5 : 0.5) * h;
+    const v2 = (k === 0 ? -0.5 : 0.5) * d;
+    const tx = 2 * (y * v2 - z * v1);
+    const ty = 2 * (z * v0 - x * v2);
+    const tz = 2 * (x * v1 - y * v0);
+    const cx = t.p[0] + (v0 + qw * tx + (y * tz - z * ty));
+    const cz = t.p[2] + (v2 + qw * tz + (x * ty - y * tx));
+    if (kept) {
+      const c = corners[n++]!;
+      c[0] = cx;
+      c[1] = cz;
+    } else corners.push([cx, cz]);
   }
-  return hullOf(corners);
+  return hullOf(corners, kept?.out);
+};
+/** The same outline written into `kept` (see KeptFoot): no list is made; the next asking with `kept` writes over it. */
+export const footprintInto = (t: Thing, kept: KeptFoot): Poly => {
+  footKept = kept;
+  return footprintOf(t);
 };
 
 export interface Blocker {
@@ -215,7 +376,7 @@ const blocker = (what: string, poly: Poly): Blocker => {
   for (const p of poly) { sx += p[0]; sz += p[1]; }
   const c: Flat = [sx / poly.length, sz / poly.length];
   let r = -Infinity;
-  for (const p of poly) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  for (const p of poly) r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
   return { what, poly, c, r };
 };
 /**
@@ -229,11 +390,11 @@ interface FixedPlace { what: string; poly: Poly; c: Flat; r: number; round: bool
 let fixedPlaces: FixedPlace[] | null = null;
 const fixedPlacesOf = (): FixedPlace[] => {
   if (fixedPlaces) return fixedPlaces;
-  const out: FixedPlace[] = [{ what: "the pot's disc", poly: roundPoly(0, 0, LINE.potDiscRadius), c: [0, 0], r: LINE.potDiscRadius, round: true, yaw: 0, w: 0, d: 0 }];
+  const out: FixedPlace[] = [{ what: "the pot's disc", poly: roundPoly(0, 0, LINE.potDiscRadius, undefined), c: [0, 0], r: LINE.potDiscRadius, round: true, yaw: 0, w: 0, d: 0 }];
   const card = kindOf("card").size;
   for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) {
     const at = rowPlace(seat, slot);
-    out.push({ what: `${seat}'s card place ${slot}`, poly: boxPoly(at[0], at[1], card[0], card[2], ROWS[seat].yaw), c: [at[0], at[1]], r: Math.hypot(card[0], card[2]) / 2, round: false, yaw: ROWS[seat].yaw, w: card[0], d: card[2] });
+    out.push({ what: `${seat}'s card place ${slot}`, poly: boxPoly(at[0], at[1], card[0], card[2], ROWS[seat].yaw), c: [at[0], at[1]], r: hyp2(card[0], card[2]) / 2, round: false, yaw: ROWS[seat].yaw, w: card[0], d: card[2] });
   }
   fixedPlaces = out;
   return out;
@@ -243,12 +404,12 @@ const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
   const places = fixedPlacesOf();
   for (let n = 0; n < places.length; n++) {
     const f = places[n];
-    if (Math.hypot(t.p[0] - f.c[0], t.p[2] - f.c[1]) > f.r) continue;
+    if (hyp2(t.p[0] - f.c[0], t.p[2] - f.c[1]) > f.r) continue;
     // The thing's outline is made once for all the places and for the caller (B1768, 2), not once for each.
     const poly = outline ?? (outline = footprintOf(t));
     let inside = true;
     if (f.round) {
-      for (const q of poly) if (Math.hypot(q[0] - f.c[0], q[1] - f.c[1]) > f.r + 1e-9) { inside = false; break; }
+      for (const q of poly) if (hyp2(q[0] - f.c[0], q[1] - f.c[1]) > f.r + 1e-9) { inside = false; break; }
     } else {
       const c = Math.cos(f.yaw);
       const sn = Math.sin(f.yaw);
@@ -297,7 +458,7 @@ export const keptOutlineOf = (t: Thing): KeptOutline => {
   const outline = footprintOf(t);
   const c: Flat = [t.p[0], t.p[2]];
   let r = -Infinity;
-  for (const p of outline) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  for (const p of outline) r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
   const made: KeptOutline = { kind: t.kind, id: t.id, x: t.p[0], z: t.p[2], q0: t.q[0], q1: t.q[1], q2: t.q[2], q3: t.q[3], epoch: KEPT_OUTLINES.epoch, fixed: fixedPlaceOf(t, outline), b: blocker(t.id, outline), stand: { what: t.id, poly: outline, c, r } };
   keptOutlines.set(t, made);
   if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, made, false);
@@ -317,7 +478,7 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
     if (!t || !hasKind(t.kind) || except.has(t.id)) continue;
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
-    if (Math.hypot(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
+    if (hyp2(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
     let b: Blocker;
     if (counted === t) {
       // As it lies: its outline, its circle and the place it lies in are kept while it lies so (keptOutlineOf).
@@ -329,7 +490,7 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
       if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
       b = blocker(t.id, outline);
     }
-    const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && Math.hypot(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
+    const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && hyp2(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
     if (pile) {
       pile.points.push(...b.poly);
       pile.many = true;
@@ -362,12 +523,12 @@ const leastGap = (poly: Poly, blockers: readonly Blocker[], stopAt: number, atMo
   cx /= poly.length;
   cz /= poly.length;
   let r = 0;
-  for (const p of poly) r = Math.max(r, Math.hypot(p[0] - cx, p[1] - cz));
+  for (const p of poly) r = Math.max(r, hyp2(p[0] - cx, p[1] - cz));
   // The blockers whose circles are nearer than the gap known, nearest circle first: the first measured is
   // most often the nearest, and the rest are then skipped by their circles.
   const near: { b: Blocker; from: number }[] = [];
   for (const b of blockers) {
-    const from = Math.hypot(cx - b.c[0], cz - b.c[1]) - r - b.r;
+    const from = hyp2(cx - b.c[0], cz - b.c[1]) - r - b.r;
     if (from < atMost) near.push({ b, from });
   }
   near.sort((a, b) => a.from - b.from);
@@ -384,9 +545,9 @@ const leastGap = (poly: Poly, blockers: readonly Blocker[], stopAt: number, atMo
 
 /** The outline of a kind standing at a place in a turn, seen from above. */
 export const shapeAt = (kind: Kind, x: number, z: number, yaw: number): Poly =>
-  kind.shape === "disc" ? roundPoly(x, z, kind.size[0] / 2) : boxPoly(x, z, kind.size[0], kind.size[2], yaw);
+  kind.shape === "disc" ? roundPoly(x, z, kind.size[0] / 2, undefined) : boxPoly(x, z, kind.size[0], kind.size[2], yaw);
 /** The radius of the circle a kind sweeps as it slides, whatever its turn. */
-const sweepOf = (kind: Kind): number => (kind.shape === "disc" ? kind.size[0] / 2 : Math.hypot(kind.size[0], kind.size[2]) / 2);
+const sweepOf = (kind: Kind): number => (kind.shape === "disc" ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2);
 
 export interface Landing {
   on: "felt" | "floor";
@@ -495,7 +656,7 @@ export interface Carry {
 }
 /** Where a thing carried from `from` to rest at `at` comes down: config.table.serve.comeDownShortM short of the place, on the line from where it leaves the carrier. */
 export const comeDownOf = (from: Vec3, at: Flat): Flat => {
-  const far = Math.hypot(at[0] - from[0], at[1] - from[2]);
+  const far = hyp2(at[0] - from[0], at[1] - from[2]);
   const slide = Math.min(config.table.serve.comeDownShortM, far * 0.4);
   return far > 1e-9 ? [at[0] - ((at[0] - from[0]) / far) * slide, at[1] - ((at[1] - from[2]) / far) * slide] : at;
 };
@@ -510,7 +671,7 @@ const plainArc = (far: number): number => PATH.arcPerMetre * far + 0.02;
  */
 const liftOf = (l: Landing, carry: Carry): number => {
   const from = carry.from(l.at);
-  return l.arc - plainArc(Math.hypot(l.down[0] - from[0], l.down[1] - from[2]));
+  return l.arc - plainArc(hyp2(l.down[0] - from[0], l.down[1] - from[2]));
 };
 
 /**
@@ -606,7 +767,7 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
         let within = true;
         for (const p of poly) {
           if (!insideReach(p)) { within = false; break; }
-          edge = Math.min(edge, TABLE.feltRadius - Math.hypot(p[0], p[1]));
+          edge = Math.min(edge, TABLE.feltRadius - hyp2(p[0], p[1]));
         }
         if (!within || edge <= floor) continue;
         const rest = leastGap(poly, restBlockers, floor, t.most);
@@ -652,7 +813,7 @@ const overStretch = (a: Poly, b: Poly, ux: number, uz: number, clear: number): [
     for (let i = 0; i < poly.length; i++) {
       const p = poly[i];
       const q = poly[(i + 1) % poly.length];
-      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const len = hyp2(q[0] - p[0], q[1] - p[1]);
       if (len < 1e-12) continue;
       const nx = (q[1] - p[1]) / len;
       const nz = -(q[0] - p[0]) / len;
@@ -689,7 +850,7 @@ const overStretch = (a: Poly, b: Poly, ux: number, uz: number, clear: number): [
 export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Flat, except: ReadonlySet<string> = new Set(), yaw?: number): number => {
   const half = kind.size[1] / 2;
   const sweep = sweepOf(kind);
-  const far = Math.hypot(down[0] - from[0], down[1] - from[2]);
+  const far = hyp2(down[0] - from[0], down[1] - from[2]);
   const endY = TABLE.feltY + half;
   const plain = plainArc(far);
   let arc = plain;
@@ -697,13 +858,13 @@ export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Fl
   if (far < 1e-9) return arc;
   const ux = (down[0] - from[0]) / far;
   const uz = (down[1] - from[2]) / far;
-  const own = yaw === undefined ? roundPoly(from[0], from[2], sweep) : shapeAt(kind, from[0], from[2], yaw);
+  const own = yaw === undefined ? roundPoly(from[0], from[2], sweep, undefined) : shapeAt(kind, from[0], from[2], yaw);
   for (const thing of list) {
     if (!thing || !hasKind(thing.kind) || except.has(thing.id) || thing.heldBy !== null || (thing.where !== "table" && thing.where !== "air")) continue;
     const t = asCounted(list, thing);
     const k = kindOf(t.kind);
     const upright = Math.abs(qTurn(qUnit(t.q), [0, 1, 0])[1]) > 0.99;
-    const r = upright ? (k.shape === "disc" ? k.size[0] / 2 : Math.hypot(k.size[0], k.size[2]) / 2) : Math.hypot(k.size[0], k.size[1], k.size[2]) / 2;
+    const r = upright ? (k.shape === "disc" ? k.size[0] / 2 : hyp2(k.size[0], k.size[2]) / 2) : hyp3(k.size[0], k.size[1], k.size[2]) / 2;
     const off = Math.abs((t.p[0] - from[0]) * -uz + (t.p[2] - from[2]) * ux);
     if (off > sweep + r + LANDING.clearM) continue;
     const other = footprintOf(t);
@@ -750,7 +911,7 @@ const aroundKind = (name: string): number => {
   let r = aroundOf.get(name);
   if (r === undefined) {
     const size = kindOf(name).size;
-    r = Math.hypot(size[0], size[1], size[2]) / 2;
+    r = hyp3(size[0], size[1], size[2]) / 2;
     aroundOf.set(name, r);
   }
   return r;
@@ -774,7 +935,7 @@ export const firstClear = (list: readonly Thing[], kind: Kind, places: readonly 
     if (!thing || !hasKind(thing.kind)) continue;
     if (thing.where === "away" || thing.where === "man" || thing.where === "hand" || thing.where === "floor" || thing.heldBy !== null) continue;
     const t = asCounted(list, thing);
-    if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[2]) || Math.hypot(t.p[0], t.p[2]) > TABLE.radius + 0.2) continue;
+    if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[2]) || hyp2(t.p[0], t.p[2]) > TABLE.radius + 0.2) continue;
     things.push({ t, x: t.p[0], z: t.p[2], r: aroundKind(t.kind), poly: null });
   }
   const least = LANDING.clearLeastM - 1e-12;
@@ -790,11 +951,11 @@ export const firstClear = (list: readonly Thing[], kind: Kind, places: readonly 
     cx /= swept.length;
     cz /= swept.length;
     let r = 0;
-    for (const p of swept) r = Math.max(r, Math.hypot(p[0] - cx, p[1] - cz));
+    for (const p of swept) r = Math.max(r, hyp2(p[0] - cx, p[1] - cz));
     let gap = place.room;
     let nearest = "the felt's edge, a fixed place or a resting hand";
     for (const b of things) {
-      if (Math.hypot(b.x - cx, b.z - cz) - r - b.r >= gap) continue;
+      if (hyp2(b.x - cx, b.z - cz) - r - b.r >= gap) continue;
       if (!b.poly) b.poly = footprintOf(b.t);
       const g = gapBetween(swept, b.poly);
       if (g < gap) { gap = g; nearest = b.t.id; }
@@ -816,7 +977,7 @@ export const firstClear = (list: readonly Thing[], kind: Kind, places: readonly 
 export const roomAt = (list: readonly Thing[], kind: Kind, at: Flat, yaw: number, from: Vec3): number => {
   const poly = shapeAt(kind, at[0], at[1], yaw);
   let room = Infinity;
-  for (const p of poly) room = Math.min(room, insideReach(p) ? TABLE.feltRadius - Math.hypot(p[0], p[1]) : 0);
+  for (const p of poly) room = Math.min(room, insideReach(p) ? TABLE.feltRadius - hyp2(p[0], p[1]) : 0);
   const down = comeDownOf(from, at);
   const swept = hullOf([...shapeAt(kind, down[0], down[1], yaw), ...poly]);
   for (const b of blockersOf(list, true)) {
@@ -865,7 +1026,7 @@ export const comesOutAt = (kind: Kind, place: Flat): Flat => {
   let s = 1;
   for (let n = 0; n <= 200; n++) {
     const t = 1 - n / 200;
-    if (Math.hypot(from[0] + dx * t, from[1] + dz * t) < edge) break;
+    if (hyp2(from[0] + dx * t, from[1] + dz * t) < edge) break;
     s = t;
   }
   return [from[0] + dx * s, from[1] + dz * s];
@@ -898,7 +1059,7 @@ const floorNames = ["the chair", "the side table", "the crate"];
 const rectGap = (a: Rect, b: Rect): number => {
   const dx = Math.max(b.x0 - a.x1, a.x0 - b.x1);
   const dz = Math.max(b.z0 - a.z1, a.z0 - b.z1);
-  return dx > 0 && dz > 0 ? Math.hypot(dx, dz) : Math.max(dx, dz);
+  return dx > 0 && dz > 0 ? hyp2(dx, dz) : Math.max(dx, dz);
 };
 /** Does a box of the half sizes `hx`, `hz`, slid with its middle from `a` to `b`, come nearer than `clear` to the box `r`? Exact: the middle's line against the box grown by the half sizes. */
 const wayMeets = (a: Flat, b: Flat, hx: number, hz: number, r: Rect, clear: number): boolean => {
@@ -929,7 +1090,7 @@ const nodesOfFloor = (): readonly Flat[] => {
   const nx = Math.floor((FLOOR.x1 - FLOOR.x0) / FLOOR.gridM + 1e-9);
   const nz = Math.floor((FLOOR.z1 - FLOOR.z0) / FLOOR.gridM + 1e-9);
   for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) nodes.push([Math.round((FLOOR.x0 + i * FLOOR.gridM) * 1000) / 1000, Math.round((FLOOR.z0 + j * FLOOR.gridM) * 1000) / 1000]);
-  const far = (p: Flat) => Math.hypot(p[0] - LANDING.floorAt[0], p[1] - LANDING.floorAt[1]);
+  const far = (p: Flat) => hyp2(p[0] - LANDING.floorAt[0], p[1] - LANDING.floorAt[1]);
   nodes.sort((a, b) => far(a) - far(b) || a[0] - b[0] || a[1] - b[1]);
   floorNodes = [[LANDING.floorAt[0], LANDING.floorAt[1]], ...nodes];
   return floorNodes;
@@ -976,7 +1137,7 @@ export const floorLanding = (kind: Kind, list: readonly Thing[] = []): Landing =
       const rect: Rect = { x0: at[0] - hx, x1: at[0] + hx, z0: at[1] - hz, z1: at[1] + hz };
       if (rect.x0 < FLOOR.x0 || rect.x1 > FLOOR.x1 || rect.z0 < FLOOR.z0 || rect.z1 > FLOOR.z1) continue;
       // Not under the table's top: the box's nearest point to the middle of the room is outside it.
-      if (Math.hypot(Math.max(rect.x0, 0, -rect.x1), Math.max(rect.z0, 0, -rect.z1)) < TABLE.radius + LANDING.clearM) continue;
+      if (hyp2(Math.max(rect.x0, 0, -rect.x1), Math.max(rect.z0, 0, -rect.z1)) < TABLE.radius + LANDING.clearM) continue;
       if (floorSolids.some((b) => rectGap(rect, b) < LANDING.clearM) || lying.some((b) => rectGap(rect, b.rect) < LANDING.clearM)) continue;
       if (!rest) rest = { at, yaw, rect };
       // Where it comes out: the last point of the line from Sal to the place that is `edge` from the table's middle.

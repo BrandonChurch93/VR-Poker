@@ -8,18 +8,23 @@
 //     to lie over or under a thing slides out; the thing at rest is not moved.
 // Every outline here is the layout test's own (landing.ts, footprintOf and gapBetween): each thing as it lies.
 // Nothing is drawn. The numbers the cases print are read from the run (MEASURED), in Node, not in a headset.
+//
+// THE PLACE (the lead's B1897, 2 and B1899, 2, Dec 6, 2026): "the ranking card's middle to z 0.161, the house
+// card to (0.000, z) with the least z from 0.281 up that keeps 5.0 mm between them". HOME below is that place;
+// it was (0, 0.17). Every case here that is laid "from its place" moves with it; no bar's number is changed.
+// The cases that were measured with the house card at (0.010, 0.29) and the ashtray at (-0.150, 0.188) lay
+// both there themselves and say so.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type ThingsSlice } from "../src/core/world";
 import {
   HOME_WAY, LANDING, LET_GO, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, clearOfCard, deepInCard, footprintOf, gapBetween, grabbable, halfOf, hasKind, hold, layAt, makeThing, qAxis, qLying, qMul,
-  release, shapeAt, isPastLineOf, kindOf, system, thingById, wake, yawOf,
-} from "../src/scenes/table";
+  release, shapeAt, isPastLineOf, kindOf, system, thingById, wake, yawOf } from "../src/scenes/table";
 import type { SeatName } from "../src/game/events";
 
 const clock = clockNumbers();
-const HOME: [number, number] = [0, 0.17];
+const HOME: [number, number] = [0, 0.161];
 const deg = (d: number) => (d * Math.PI) / 180;
 
 const makeWorld = () => {
@@ -105,7 +110,7 @@ const topUnder = (things: ThingsSlice, but: Thing, outline: ReturnType<typeof fo
 const heldToRead: Quat = qMul(qLying(0, true), qAxis([1, 0, 0], deg(50)));
 
 describe("the ranking card let go near its place lies at its place (queries.ts, B1235 1)", () => {
-  it("is laid at (0, 0.170) turned 90 degrees, 5.0 mm or more from every thing, from every gentle let-go nearer than 0.15 m", () => {
+  it("is laid at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing, from every gentle let-go nearer than 0.15 m", () => {
     const made = makeWorld();
     const { things } = made;
     const card = thingById(things, "ranking_card")!;
@@ -218,13 +223,34 @@ describe("the ranking card let go near its place lies at its place (queries.ts, 
     expect(card.asleep).toBe(true);
     expect("homeN" in card.data).toBe(false);
     // Thrown so that it would leave the felt (2.5 m/s toward the rail between Sal and Donnie; before B1295, 3 it
-    // flew there as any thing): it is not asleep and not on the near-place rule's way home, and it is no free
-    // thing: it goes a let-go's computed way (letgo.ts) and comes to rest on the felt.
+    // flew there as any thing). The let-go tries the hand's speed and then smaller shares of it (letgo.ts,
+    // LET_GO.shares) and lets the first fall that keeps it on the felt and off what stands.
+    // With the card's place at (0, 0.170) no share of this throw was let fall, and the card went a let-go's
+    // computed way. With its place at (0, 0.161) (the lead's B1899, 2), 9 mm nearer the pot, MEASURED: 0.45 of
+    // the throw is let fall (it leaves at (0.540, 0.675, -0.720) m/s) and the card comes to lie on the felt at
+    // (0.1732, -0.0070). So the row reads both: this throw, slowed and let fall; and a throw of which no share
+    // is let fall, which goes the computed way.
     letGo(things, card, HOME[0] + 0.05, HOME[1], 0.1, heldToRead);
     made.step();
     expect(hold(things, card.id, "right", { p: [card.p[0], card.p[1], card.p[2]], q: heldToRead })).toBe(true);
     release(things, card.id, [1.2, 1.5, -1.6]);
+    expect([card.data.path, "homeN" in card.data, "goN" in card.data, card.asleep], "slowed and let fall").toEqual([false, false, false, false]);
+    expect(Math.hypot(card.v[0], card.v[1], card.v[2]), "the speed it leaves with, m/s (the throw's 2.5)").toBeLessThan(2.5 * 0.5);
+    const itsFall = untilAtRest(made, card);
+    expect(itsFall.stepMm).toBeLessThanOrEqual(60);
+    expect(card.asleep).toBe(true);
+    expect("homeN" in card.data || "goN" in card.data).toBe(false);
+    expect(Math.hypot(card.p[0], card.p[2])).toBeLessThan(TABLE.feltRadius);
+    // Thrown at 2.1 m/s toward the player's right, at the whiskey and his glass: MEASURED no share is let fall
+    // (the last, with no speed: "its outline would come within 2 mm of dice.0, which stands"). It is not asleep
+    // and not on the near-place rule's way home, and it is no free thing: it goes a let-go's computed way
+    // (letgo.ts) and comes to rest on the felt.
+    letGo(things, card, HOME[0] + 0.05, HOME[1], 0.1, heldToRead);
+    made.step();
+    expect(hold(things, card.id, "right", { p: [card.p[0], card.p[1], card.p[2]], q: heldToRead })).toBe(true);
+    release(things, card.id, [1.5, 1.5, 0]);
     expect([card.data.path, "homeN" in card.data, "goN" in card.data, card.asleep]).toEqual([true, false, true, false]);
+    expect(String(card.data.letGoRule), "why no fall was let").toContain("no fall is let");
     const itsWay = untilAtRest(made, card);
     expect(itsWay.stepMm).toBeLessThanOrEqual(60);
     expect(card.asleep).toBe(true);
@@ -576,8 +602,7 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
     return Math.hypot(from[0] + head[0] * far, from[1] + head[1] * far) + wide(o) > TABLE.feltRadius ? "the felt's edge" : "";
   };
   /** The first place of the thing `o`, from `from` along `head`, where its outline is `clearMm` from both cards'; by 0.25 mm steps, then halved. */
-  const placeAlong = (o: Thing, cards: Flat[][], from: Flat, head: Flat, clearMm: number): Flat => {
-    const own = footprintOf(o);
+  const placeAlong = (o: Thing, cards: Flat[][], from: Flat, head: Flat, clearMm: number, own: Flat[] = footprintOf(o)): Flat => {
     const gapAt = (m: number): number => gapTo(own.map((p): Flat => [p[0] - o.p[0] + from[0] + head[0] * m, p[1] - o.p[2] + from[1] + head[1] * m]), cards) * 1000;
     let hi = 0;
     while (gapAt(hi) < clearMm && hi < 0.6) hi += 0.00025;
@@ -588,6 +613,25 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
       else lo = mid;
     }
     return [from[0] + head[0] * hi, from[1] + head[1] * hi];
+  };
+  /**
+   * The lead's B1931 (3), Dec 6, 2026: "A thing that would come to rest on a card is laid back along its heading
+   * at the first place 5.0 mm clear of both cards ... The code stays. Reason: 12.7 mm further back is a smaller
+   * move before the player's eyes than 105 mm across the card. The row is restated so: its own arithmetic steps
+   * back along the heading and finds that place without asking the code; the row prints, for each of the seven
+   * kinds and each speed, how far the place lies past the first card-clear place".
+   * MEASURED on the case that stopped the row (a roll shoved 35 degrees aslant at 3 m/s with the cards at
+   * (0, 0.161) and (0.000, 0.281)): the roll strikes the player's glass, falls on its side and comes back at
+   * the card. The rule reads a thing on its side as wide: 16 sides around the circle of half its diagonal
+   * (things.ts, outlineAt), whichever way it is turned, and lays it where that circle is 5.0 mm clear; its
+   * outline as it lies (landing.ts, footprintOf) is then 16.08 mm clear, 12.7 mm past the first place where
+   * that outline is 5.0 mm clear. No standing thing is in it (the glass lies 100.8 mm from the roll at rest).
+   * This row's arithmetic for a thing on its side: that circle, made here.
+   */
+  const wideOf = (o: Thing): Flat[] => {
+    const [w, h, d] = kindOf(o.kind).size;
+    const r = (Math.hypot(w, h, d) / 2) * ROUND_OUT;
+    return Array.from({ length: 16 }, (_, i): Flat => [o.p[0] + r * Math.cos((i * Math.PI) / 8), o.p[2] + r * Math.sin((i * Math.PI) / 8)]);
   };
   /**
    * One shove in two worlds that are the same but for the ranking card and the house card, stepped together
@@ -641,6 +685,8 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
     let goneBack = 0;
     let turned = 0;
     let onCard = 0;
+    // How far past the first place where its outline as it lies is 5.0 mm clear of both cards a thing that went back lies, the most (B1931, 3).
+    let pastMm = 0;
     for (const [o, n] of pairs) {
       if (o.where !== "table" || n.where !== "table") continue;
       const mm = Math.hypot(o.p[0] - n.p[0], o.p[2] - n.p[2]) * 1000;
@@ -659,6 +705,9 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
         // `free` reads what stands ahead roughly and wide (aheadOf): where it says free the way is free.
         const free = (to: Flat, way: Flat) => isPastLineOf(seat, to) === side && aheadOf(A.things, o, from, way, Math.hypot(to[0] - from[0], to[1] - from[1])) === "";
         const at = (to: Flat) => isPastLineOf(seat, to) === side && Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000 <= 0.05;
+        // A thing on its side: the first place back along its heading where the circle the rule reads it by
+        // is 5.0 mm clear of both cards (B1931, 3).
+        const backWide = o.data.tip === true && !kindOf(o.kind).flat ? placeAlong(o, polys, from, [-head[0], -head[1]], OFF_THE_CARD.headClearM * 1000, wideOf(o)) : back;
         // Of the two that keep its side, the nearer to its place with no card (the lead's B1480, 2).
         const farOf = (to: Flat) => Math.hypot(to[0] - from[0], to[1] - from[1]);
         if (at(on)) {
@@ -667,6 +716,14 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
         } else if (at(back)) {
           goneBack++;
           expect(farOf(back) <= farOf(on) + 1e-6 || !free(on, head), `${label}: ${o.id} went back along its heading ${(farOf(back) * 1000).toFixed(1)} mm; on along it a free place on its side lies nearer, ${(farOf(on) * 1000).toFixed(1)} mm`).toBe(true);
+        } else if (at(backWide)) {
+          // On its side, back along its heading: where the circle the rule reads it by is 5.0 mm clear, past
+          // the first place where its outline as it lies is (B1931, 3: "12.7 mm further back is a smaller
+          // move before the player's eyes than 105 mm across the card").
+          goneBack++;
+          pastMm = Math.max(pastMm, Math.hypot(backWide[0] - back[0], backWide[1] - back[1]) * 1000);
+          expect(gapMm, `${label}: ${o.id}, on its side, back along its heading: its outline's gap to the nearer card, mm`).toBeGreaterThanOrEqual(OFF_THE_CARD.headClearM * 1000 - 1e-3);
+          expect(farOf(backWide) <= farOf(on) + 1e-6 || !free(on, head), `${label}: ${o.id} went back along its heading ${(farOf(backWide) * 1000).toFixed(1)} mm; on along it a free place on its side lies nearer, ${(farOf(on) * 1000).toFixed(1)} mm`).toBe(true);
         } else {
           // Neither keeps its side or is free: the nearest free place on its side, with the rest gap.
           turned++;
@@ -679,7 +736,7 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
       }
     }
     expect(onCard, `${label}: things at rest over a card`).toBe(0);
-    return { apartMm, wentOn, goneBack, turned, sinkMm, jumpMm, ticks, wentMm: Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) * 1000 };
+    return { apartMm, wentOn, goneBack, turned, sinkMm, jumpMm, ticks, pastMm, wentMm: Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) * 1000 };
   };
 
   it("the things that lie beside the card, shoved at it as they lie: the ashtray and a die", () => {
@@ -705,6 +762,12 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
     let goneBack = 0;
     let rodeOver = 0;
     const worst = { apartMm: 0, sinkMm: 0, jumpMm: 0, what: "" };
+    // For each kind and speed: how far past the first place where its outline as it lies is 5.0 mm clear of
+    // both cards a thing laid back along its heading lies, the most over the six shoves (B1931, 3: "the row
+    // prints, for each of the seven kinds and each speed, how far the place lies past the first card-clear
+    // place").
+    const past = new Map<string, number>();
+    const worstPast = { mm: 0, what: "" };
     for (const [kind, q] of kinds) {
       for (const dx of [-0.04, 0, 0.04]) {
         for (const slant of [0, 35]) {
@@ -714,7 +777,7 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
             const read = two((made) => {
               const { things } = made;
               const t = makeThing(things, kind, [0, 0, 0], { id: `${kind}.shoved` });
-              // The card's far side (toward the pot) is its side at z = 0.17 - 0.0525; the thing's own reach is read from its outline.
+              // The card's far side (toward the pot) is its side at z = 0.161 - 0.0525; the thing's own reach is read from its outline.
               layAt(things, t, HOME[0] + dx, 0, q);
               const reach = Math.max(...footprintOf(t).map((p) => p[1] - t.p[2]));
               layAt(things, t, HOME[0] + dx, HOME[1] - kindOf("ranking_card").size[0] / 2 - reach - 0.05, q);
@@ -725,6 +788,8 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
             wentOn += read.wentOn;
             turned += read.turned;
             goneBack += read.goneBack;
+            past.set(`${kind} at ${speed} m/s`, Math.max(past.get(`${kind} at ${speed} m/s`) ?? 0, read.pastMm));
+            if (read.pastMm > worstPast.mm) { worstPast.mm = read.pastMm; worstPast.what = label; }
             if (read.jumpMm > 0.5) rodeOver++;
             if (read.apartMm > worst.apartMm) { worst.apartMm = read.apartMm; worst.what = label; }
             worst.sinkMm = Math.max(worst.sinkMm, read.sinkMm);
@@ -735,6 +800,9 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
       }
     }
     expect(cases).toBe(kinds.length * 3 * 2 * SPEEDS.length);
+    console.log(`MEASURED a thing laid back along its heading: how far it lies past the first place where its outline as it lies is 5.0 mm clear of both cards, mm, the most over the six shoves of each kind and speed (0.0: none lay past it): ${[...past].map(([k, mm]) => `${k} ${mm.toFixed(1)}`).join("; ")}. The worst: ${worstPast.mm.toFixed(1)} mm (${worstPast.what || "none"})`);
+    // The lead's B1931 (3): "If any case lies more than 30 mm past, stop and send it to me instead of committing."
+    expect(worstPast.mm, `the farthest past the first card-clear place (${worstPast.what})`).toBeLessThanOrEqual(30);
     expect(rodeOver, "shoves in which a thing rode over the card").toBeGreaterThan(cases / 3);
     console.log(`MEASURED ${cases} shoves at the ranking card from the free felt, each against the same shove with no card: in ${rodeOver} a thing rode over the card; ${wentOn} thing(s) would have ended on a card's place: ${wentOn - goneBack - turned} went on along their heading to ${OFF_THE_CARD.headClearM * 1000} mm clear of both cards, ${goneBack} back along it (on would not keep their side of the line, or a thing stands there), ${turned} turned from it (the nearest free way on their side, ${CLEAR_MM} mm or more clear); every other thing lies within ${worst.apartMm.toFixed(3)} mm of its place with no card (${worst.what}); the most under the card's top ${worst.sinkMm.toFixed(3)} mm, the most raised ${worst.jumpMm.toFixed(2)} mm`);
   });
@@ -809,6 +877,9 @@ describe("a round thing off the card's corner is read by its circle (things.ts, 
     const ashtray = thingById(made.things, "ashtray")!;
     house.p[0] = 0.01;
     house.p[2] = 0.29;
+    // The ashtray where it lay when this was measured (its place is now (-0.152, 0.182), B2219 and B2240).
+    ashtray.p[0] = -0.15;
+    ashtray.p[2] = 0.188;
     return { made, house, ashtray };
   };
   it("the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it", () => {

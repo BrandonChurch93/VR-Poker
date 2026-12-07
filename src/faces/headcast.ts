@@ -1,35 +1,40 @@
 // On the rough tier a man's head and his two eyeballs draw nothing into the lamp's shadow picture (the lead's
-// rulings B1045 (2), B1067 (2) and B1078 (1), Dec 5, 2026; B1765 (1), Dec 6, 2026: they stay out for now, and
-// this file says what that saves and what it loses). Written by the table's packer, who counted the frame.
+// rulings B1045 (2), B1067 (2) and B1078 (1), Dec 5, 2026; B1765 (1), B1969 and B2032 (1), Dec 6, 2026: they
+// stay out, and this file says what that saves and what it loses). Written by the table's packer, who counted
+// the frame.
 //
-// The numbers below are MEASURED on the rough tier of a06ad906 (Brandon's heads, the heads' merge 20), hand.whole
-// from the seat (room.v1) at 1280 by 720, the heads and eyeballs out of the pass against in, in the same page,
-// on 190 of the 343 frames that every 10th frame gives (0 to 980, 1710 to 2610); 153 are not read yet.
+// MEASURED on the rough tier of 81685149 (the join's scratch after batch (a): Brandon's heads with the faces'
+// merges 29 to 31), hand.whole from the seat (room.v1) at 1280 by 720, every tenth frame 0 to 3420, the five
+// shapes that would cast (Sal's head and his two eyeballs, Vince's head, Donnie's head) out of the pass
+// against in, both drawn in one page:
 //
-// What it saves: 1 draw and 11,646 triangles a frame in the lamp's pass (Sal's head, in it on every frame read);
-// 2 draws and 24,292 triangles at frame 2220; 3 draws and 12,566 triangles at frame 970.
+// What it saves: 1 draw and 12,366 triangles a frame in the lamp's pass at 342 of the 343 frames; 2 draws and
+// 25,012 triangles at frame 2220.
 //
-// What it loses: Sal's own head's shadow on his face, his hands and his body's front while he leans over the
-// table, frames 921 to 979 of hand.whole (920 and 980 are the same bytes both ways; the frames between the tens
-// are not read). The pixels that differ of 921,600, and the largest step of 255 on a channel: frame 930 106 and
-// 6; 940 131 and 7; 950 398 and 12; 960 678 and 13; 970 505 and 18. And on two fingers of his right hand at
-// frame 2280: 12 px, 11. At each of the six, Sal's head alone moves them: his eyeballs, Vince's head and
-// Donnie's head change no pixel. The other 184 frames read are the same bytes both ways. The loss is pinned by
-// a row of tests/table.far.browser.test.ts (B1765 (2), B1943 (2)), so that it cannot grow unseen.
+// What it loses: nothing that was seen. 343 of 343 frames are the same bytes both ways. A control on the same
+// tree with the same tool: Sal's cigar's two shapes out of the pass at frame 260 change 423 pixels (largest
+// step 26 of 255), so the pass is live and the switch works. Not read: the frames between the tens, another
+// take, another seat.
 //
-// The same eight frames on other trees, MEASURED by that row (the 343 frames are read on none of them):
-// main's tip aa7af350 as a06ad906 above. 83d52402 (batch (a)): 930 106 and 7; 940 132 and 8; 950 409 and 12;
-// 960 678 and 14; 970 504 and 19; 2280 12 and 11. 81685149 (the scratch after (a), the faces' merges 29 to 31
-// in it): all eight the same bytes both ways, with 1 draw more in the pass at each. What moved them between
-// the trees is not traced, and whether another frame of 81685149 shows a loss is not read.
+// It was not always so, and a head's pose can bring it back. On a06ad906 (the heads' merge 20; main's tip
+// aa7af350 reads the same) 316 of the 343 frames were read and 10 differed: Sal's own head's shadow on his
+// face, his hands and his body's front while he leans over the table. The pixels that differ of 921,600 and
+// the largest step of 255 on a channel: frame 930 106 and 6; 940 131 and 7; 950 398 and 12; 960 678 and 13;
+// 970 505 and 18; 1040 8 and 11; 1110 6 and 16; 1120 195 and 13; 2280 12 and 11; 3160 54 and 5. On 83d52402
+// (batch (a)) frame 970 read 504 and 19. What changed between those trees and 81685149 is not traced.
+// So the twelve frames 920 to 980, 1040, 1110, 1120, 2280 and 3160 are pinned at the same bytes by three rows
+// of tests/table.far.browser.test.ts (B1765 (2), B2032 (2), (3), B2095 (2)): if a head's pose brings the loss back, a row
+// goes red and the lead rules again. On ac150967 (next19, merged under this commit) the twelve read the same
+// bytes; its other 331 frames are not read.
 //
-// Before, on the heads of the join 62613079 (not Brandon's), the same reading gave the same bytes on all 343
+// Before Brandon's heads, on the heads of the join 62613079, the same reading gave the same bytes on all 343
 // frames; that is why the heads went out (the lamp hangs over the table's middle and the men sit round it).
 // The readings and their tools: pipeline/look/bench/table_pack/B1067.md on agent/table-pack.
 //
 // What stays: the thing a head's file carries for the mouth (Sal's `cigar`, Vince's `toothpick`) and Donnie's
-// `mouth` keep what their file and their loader say. Sal's cigar must cast: MEASURED on the join 62613079,
-// hand.whole frame 260, with the cigar out too, 406 pixels of 1280 by 720 change (largest step 88 of 255).
+// `mouth` keep what their file and their loader say. Sal's cigar must cast: see the control above (and on the
+// join 62613079, hand.whole frame 260, 406 pixels of 1280 by 720 changed with the cigar out too, largest step
+// 88 of 255).
 //
 // How: the mark the men's loaders already read. Each of src/scenes/<man>/built/load.ts sets
 // `mesh.castShadow = mesh.userData.castShadow !== false`; this sets `userData.castShadow = false` (and

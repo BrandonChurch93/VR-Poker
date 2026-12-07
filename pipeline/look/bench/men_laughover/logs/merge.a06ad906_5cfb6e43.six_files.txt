@@ -1,0 +1,185 @@
+START Sun Dec  6 11:14:57 MST 2026
+
+ RUN  v4.1.12 /tmp/gen/m15c
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (night.first, seed 2, ticks at 60 a second): deal_started 4066, deal_done 4067, the deal waits in the world from tick null to null, Sal's deal 4068 to 4356, first card leaves 4098, last card lands 4368, looks Sal 4368 to 4448, Vince 4356 to 4436, Donnie 4332 to 4420, fifth cards land Donnie 4330, You 4351, Vince 4355, Sal 4368, round opened 4456, first turn Donnie 4456; farthest a card was from his hand on its first tick away 0.0324 m.
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (review.hand, seed 27, ticks at 60 a second): deal_started 9569, deal_done 9570, the deal waits in the world from tick 9572 to 9572, Sal's deal 9572 to 9860, first card leaves 9602, last card lands 9872, looks Sal 9872 to 9952, Vince 9860 to 9940, Donnie 9836 to 9936, fifth cards land Donnie 9834, You 9855, Vince 9859, Sal 9872, round opened 9959, first turn Donnie 9959; farthest a card was from his hand on its first tick away 0.0324 m.
+
+ ✓  unit  tests/hands.playthrough.test.ts (6 tests) 83150ms
+     ✓ drives createEngine/makeSystems through 3 consecutive hands via mouseHands with all poker actions, house card, watch tap, fast chip toss, zero stuck grabs, and zero felt/rail clipping  25195ms
+     ✓ registers 100% of desktop Space and KeyK knocks regardless of pointer aim (across table, corners, rails) with zero clipping  966ms
+     ✓ drives createEngine/makeSystems through 2 consecutive hands via WebXR trackedHand (25-joint arrays), including house_card tap, wrist watch tap, zero stuck grabs, and zero clipping  12704ms
+     ✓ stakes the car keys by mouse hands, with either hand: with Sal's offer standing, the keys taken up and laid past the line are stake_keys, once, and the game takes them  4659ms
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  353ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  39266ms
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the built files are on this machine: every test below runs on them
+MEASURED on /tmp/gen/m15c/public/assets/men/sal-body.film.glb and /tmp/gen/m15c/public/assets/men/sal-head.film.glb
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the five names of the contract are found on the joined man, in the film files and in the rough ones, and his head hangs on the mount
+MEASURED film: the five names found once each; 143 performances; 51 bones; 68 face shapes
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the five names of the contract are found on the joined man, in the film files and in the rough ones, and his head hangs on the mount
+MEASURED rough: the five names found once each; 143 performances; 51 bones; 68 face shapes
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the pose is the same, number for number, on every tick between two puppet steps, through a night of the men
+MEASURED 14400 ticks drawn, 3585 changes of pose, every one on a tick that 4 divides (puppet step 15 a second, face step 15 a second = 4 ticks)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the same seed and the same ticks give the same bone numbers: one sha256 over every bone of every tick, twice
+MEASURED sha256 over 51 bones x 7 numbers x 14400 ticks, seed 1987: 5e8b448a8ab5a1bdaf20a07cbabbecc98b8d683921d2193793b5942a48ccfbf5 and 5e8b448a8ab5a1bdaf20a07cbabbecc98b8d683921d2193793b5942a48ccfbf5
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > on every frame the action writes first, then faceAt, applyFace, applyBody, the shoulders and the breath; the cigar moves only before the action
+MEASURED 14400 frames in the order action, faceAt, applyFace, applyBody, shoulders, breath; the cigar changed place 4 times
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > applyBody's turn of the head lies on top of the action's pose: it is not written over, and the action's own pose of every other bone is not changed by it
+MEASURED a head turn of 0.3 rad asked: the bone head's heading moved 0.3000 rad; bones whose numbers changed: neck, head
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > no build-up: five frames of one tick give the same numbers, and so does the tick drawn after other ticks and after another night's frame
+MEASURED 11 ticks drawn five times each, with other ticks drawn in between: 0 differ
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the breath and the shoulders lie on top with no build-up: the chest rises by face.breath and turns by face.shoulders.yaw, the same on the fifth frame as on the first
+MEASURED a full breath in (chest 1, depth 1) lifts the chest 7.00 mm (BREATH_M 0.007); a shoulder turn of 20 degrees moves the right hand's hold 139.62 mm and turns the head 19.69 degrees; the five frames: 1 and 1 different numbers
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > a line that is cut leaves the face at rest within one step: the row's own last frame is on the head's skin at the next step, at every start
+MEASURED D1.79 cut at its widest jaw (frame 49 of 209, jawOpen 0.290; on the skin 0.110) at 4 starts: at the next face step the skin's jawOpen is the last frame's 0.000; 0 faults
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): after mountHead on the joined man the head file's +z is the man's forward
+MEASURED at the body's rest pose, seated in the room: the head file's +z is 0.000001 degrees off the man's forward; its +y is 1.000000 of the room's up; the point between his eyes is 125.43 mm ahead of the middle of the head's skin, along his forward. At the home pose (idle 1, step 0) the head file's +z is 10.00 degrees off his forward (the pose's own lean).
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): the cigar does not jump at moveOwnThing, into the hand; what it moves from frame to frame at the two changes is stated
+MEASURED sal.action.idle-at-the-table.2 (R hand, out at step 6, back at step 50): the cigar's tip moves 0.00 mm at moveOwnThing into the hand, in one pose; 0.00 mm at moveOwnThing back to the mouth, in the pose of step 50. From frame to frame with a still face: 0.00 mm from step 5 to 6, 0.00 mm from step 49 to 50; the most between two other steps is 308.21 mm (into step 47). In the night, with the live face: tick 3532 to R: 0.00 mm; tick 3708 to head: 2.60 mm; tick 5396 to R: 0.00 mm; tick 5480 to head: 1.36 mm
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm
+MEASURED the look held still (stillSteps 1, easeSteps 6): sal.action.idle-at-the-table.2 (out at step 6, back at step 50), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 5 to 6 (a still face: 0.00 mm) and 0.00 mm from step 49 to 50 (a still face: 0.00 mm, the hand's own travel in the file); at step 28 the weight is 1.000 and the head's heading is 65.30 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.1 (out at step 12, back at step 46), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 11 to 12 (a still face: 0.00 mm) and 0.00 mm from step 45 to 46 (a still face: 0.00 mm, the hand's own travel in the file); at step 29 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.2 (out at step 14, back at step 59), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 13 to 14 (a still face: 0.00 mm) and 0.00 mm from step 58 to 59 (a still face: 0.00 mm, the hand's own travel in the file); at step 37 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.3 (out at step 13, back at step 45), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 12 to 13 (a still face: 0.00 mm) and 0.00 mm from step 44 to 45 (a still face: 0.00 mm, the hand's own travel in the file); at step 29 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED: where the built man's head and mouth are against the places the puppet writes into world.men.Sal
+MEASURED tick 600 (idle): the point between the built eyes is at -0.001, 1.281, -0.608; the mount at -0.001, 1.282, -0.618; the puppet's head -0.043, 1.291, -0.880, its mouth -0.040, 1.229, -0.756; from the puppet's head to the built eyes 276.06 mm
+
+ ✓  unit  tests/scene.sal.joined.test.ts (14 tests) 18885ms
+     ✓ no build-up: five frames of one tick give the same numbers, and so does the tick drawn after other ticks and after another night's frame  1274ms
+     ✓ MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): after mountHead on the joined man the head file's +z is the man's forward  316ms
+     ✓ MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): the cigar does not jump at moveOwnThing, into the hand; what it moves from frame to frame at the two changes is stated  438ms
+     ✓ the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm  416ms
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.10 under shuffle: the body's laugh whole from tick 17 to 116 of the row (beats 18 to 105, last letter 194); laid over on 136 ticks, the game's action on 208; the hands' bones (32) at most 0.482 mm from the action alone; the head at most 92.7 mm from it; on 4 ticks an arm did not reach under the whole size and less was laid, at the least 0.59 of the rule's size
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)
+The looks, MEASURED (night.first, seed 1987): 23 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 42481).
+The looks, MEASURED (night.first, seed 2): 12 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 9853).
+The looks, MEASURED (night.first, seed 3): 18 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 4485).
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under shuffle: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 100 ticks, the game's action on 144; the hands' bones (32) at most 0.374 mm from the action alone; the head at most 84.9 mm from it; on 12 ticks an arm did not reach under the whole size and less was laid, at the least 0.72 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under deal: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 100 ticks, the game's action on 144; the hands' bones (32) at most 0.330 mm from the action alone; the head at most 84.9 mm from it; on 16 ticks an arm did not reach under the whole size and less was laid, at the least 0.19 of the rule's size
+
+ ✓  unit  tests/table.dealjoin.test.ts (5 tests) 111275ms
+     ✓ night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  3057ms
+     ✓ review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  6692ms
+     ✓ no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)  97597ms
+     ✓ the same night twice gives the same deal, tick for tick  2706ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  1220ms
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.78 under look at his cards: the body's laugh whole from tick 5 to 48 of the row (beats 5 to 37, last letter 100); laid over on 80 ticks, the game's action on 112; the hands' bones (32) at most 0.000 mm from the action alone; the head at most 45.1 mm from it; on 0 ticks an arm did not reach under the whole size and less was laid, at the least 1.00 of the rule's size
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince rough vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.03: the action laugh's last tick 520 of the row, the last beat 513, the sound's end 533; the rule falls from tick 521 to 0 on tick 533 over 3 puppet steps (sizes 1.00 0.67 0.33); drawn laid over from tick 521 (sizes 1.00 0.67 0.33); the head's way from the action alone, mm: 0.4 28.9 13.4; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 28.8 on the falling steps, 13.8 after the end (the first step after it 13.8)
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince film vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+MEASURED Vince rough vince.action.sip.1 (head 4f85a9f90bb6): lips' step 23; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest -0.5 mm; build frame, m: lips [-0.0117,-0.2101,1.2269], rim's lowest [-0.0119,-0.2101,1.2269], move [0.0002,0,0]
+MEASURED Vince rough vince.action.sip.2 (head 4f85a9f90bb6): lips' step 23; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest -0.5 mm; build frame, m: lips [-0.0117,-0.2101,1.2269], rim's lowest [-0.0119,-0.2101,1.2269], move [0.0002,0,0]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+MEASURED Vince film vince.action.sip.1 (head 51a5f218f7f6): lips' step 23; the rim's lowest point 0.2 mm from the lips' point, its nearest 0.2 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0127,-0.2113,1.228], rim's lowest [-0.0129,-0.2113,1.228], move [0.0002,0,0]
+MEASURED Vince film vince.action.sip.2 (head 51a5f218f7f6): lips' step 23; the rim's lowest point 0.2 mm from the lips' point, its nearest 0.2 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0127,-0.2113,1.228], rim's lowest [-0.0129,-0.2113,1.228], move [0.0002,0,0]
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.04: the action laugh's last tick 184 of the row, the last beat 178, the sound's end 213; the rule falls from tick 185 to 0 on tick 213 over 7 puppet steps (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); drawn laid over from tick 185 (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); the head's way from the action alone, mm: 32.6 25.3 21.1 13.3 10.1 6.7 3.3; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 31.9 on the falling steps, 9.2 after the end (the first step after it 9.2)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.32: the action laugh's last tick 344 of the row, the last beat 339, the sound's end 389; the rule falls from tick 345 to 0 on tick 389 over 11 puppet steps (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); drawn laid over from tick 345 (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); the head's way from the action alone, mm: 7.0 18.8 27.2 28.9 22.3 15.9 6.6 1.7 6.4 7.0 4.0; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 22.7 while his action is the laugh, 19.2 on the falling steps, 4.1 after the end (the first step after it 4.1)
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.1 mm at step 16, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.1 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 24; rim to lips 0.1 mm at step 18, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.1 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.1 mm at step 14, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 24; rim to lips 0.1 mm at step 17, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.38 Sal (rough), the laugh sal.act.D2.38.1 cut for idle on its step 8 (the laugh 4192 to 4288, the line 4187 to 4334), 27.5 puppet steps before the line's end: the head's largest turn in one puppet step 0.0893 rad with the laugh laid over, 0.0469 rad with the action alone; laid on 17 steps; by step from the cut: +0: 0.0193 (alone 0.0035, size 1.00); +4: 0.0702 (alone 0.0086, size 1.00); +8: 0.0172 (alone 0.0138, size 1.00); +12: 0.0163 (alone 0.0174, size 1.00); +16: 0.0893 (alone 0.0190, size 1.00); +20: 0.0143 (alone 0.0186, size 1.00); +24: 0.0158 (alone 0.0163, size 1.00); +28: 0.0666 (alone 0.0124, size 1.00); +32: 0.0047 (alone 0.0076, size 0.90); +36: 0.0104 (alone 0.0025, size 0.80); +40: 0.0406 (alone 0.0003, size 0.70); +44: 0.0231 (alone 0.0003, size 0.60); +48: 0.0192 (alone 0.0003, size 0.50); +52: 0.0493 (alone 0.0003, size 0.40); +56: 0.0100 (alone 0.0003, size 0.30); +60: 0.0358 (alone 0.0469, size 0.20); +64: 0.0146 (alone 0.0102, size 0.10); +68: 0.0559 (alone 0.0370, size 0.00); +72: 0.0043 (alone 0.0043, size 0.00); +76: 0.0046 (alone 0.0046, size 0.00); +80: 0.0003 (alone 0.0003, size 0.00); +84: 0.0003 (alone 0.0003, size 0.00); +88: 0.0003 (alone 0.0003, size 0.00); +92: 0.0469 (alone 0.0469, size 0.00); +96: 0.0102 (alone 0.0102, size 0.00); +100: 0.0370 (alone 0.0370, size 0.00); +104: 0.0043 (alone 0.0043, size 0.00); +108: 0.0046 (alone 0.0046, size 0.00); +112: 0.0003 (alone 0.0003, size 0.00); +116: 0.0003 (alone 0.0003, size 0.00); +120: 0.0003 (alone 0.0003, size 0.00)
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie rough donnie.action.sip.1 (head b6b751c7929d): lips' step 15; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0015,-0.1587,1.194], rim's lowest [0.0016,-0.1587,1.194], move [-0.0001,0,0]
+MEASURED Donnie rough donnie.action.sip.2 (head b6b751c7929d): lips' step 14; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0015,-0.1587,1.194], rim's lowest [0.0016,-0.1587,1.194], move [-0.0001,0,0]
+MEASURED Donnie rough donnie.action.sip.3 (head b6b751c7929d): lips' step 20; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0015,-0.1587,1.194], rim's lowest [0.0016,-0.1587,1.194], move [-0.0001,0,0]
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.78 Donnie (rough), the laugh donnie.act.D2.78.1 cut for idle on its step 5 (the laugh 4192 to 4304, the line 4187 to 4304), 23 puppet steps before the line's end: the head's largest turn in one puppet step 0.0884 rad with the laugh laid over, 0.0605 rad with the action alone; laid on 15 steps; by step from the cut: +0: 0.0884 (alone 0.0605, size 1.00); +4: 0.0346 (alone 0.0356, size 1.00); +8: 0.0318 (alone 0.0130, size 1.00); +12: 0.0518 (alone 0.0115, size 1.00); +16: 0.0431 (alone 0.0133, size 1.00); +20: 0.0275 (alone 0.0084, size 1.00); +24: 0.0274 (alone 0.0067, size 0.90); +28: 0.0482 (alone 0.0051, size 0.80); +32: 0.0451 (alone 0.0037, size 0.70); +36: 0.0266 (alone 0.0024, size 0.60); +40: 0.0367 (alone 0.0380, size 0.50); +44: 0.0300 (alone 0.0121, size 0.40); +48: 0.0232 (alone 0.0414, size 0.30); +52: 0.0076 (alone 0.0164, size 0.20); +56: 0.0139 (alone 0.0077, size 0.10); +60: 0.0038 (alone 0.0000, size 0.00); +64: 0.0000 (alone 0.0000, size 0.00); +68: 0.0000 (alone 0.0000, size 0.00); +72: 0.0000 (alone 0.0000, size 0.00); +76: 0.0000 (alone 0.0000, size 0.00); +80: 0.0000 (alone 0.0000, size 0.00); +84: 0.0000 (alone 0.0000, size 0.00); +88: 0.0000 (alone 0.0000, size 0.00); +92: 0.0000 (alone 0.0000, size 0.00); +96: 0.0000 (alone 0.0000, size 0.00); +100: 0.0000 (alone 0.0000, size 0.00)
+
+ ✓  unit  tests/men.laughover.test.ts (9 tests) 15179ms
+     ✓ D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  2872ms
+     ✓ D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  1893ms
+     ✓ D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried  1531ms
+     ✓ D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried  1573ms
+     ✓ F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  1468ms
+     ✓ F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  1506ms
+     ✓ F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  1328ms
+     ✓ D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  1267ms
+     ✓ D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  1173ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie film donnie.action.sip.1 (head e8d939c511e9): lips' step 15; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0012,-0.1586,1.1942], rim's lowest [0.0013,-0.1586,1.1943], move [-0.0001,0,-0.0001]
+MEASURED Donnie film donnie.action.sip.2 (head e8d939c511e9): lips' step 14; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0012,-0.1586,1.1942], rim's lowest [0.0013,-0.1586,1.1943], move [-0.0001,0,-0.0001]
+MEASURED Donnie film donnie.action.sip.3 (head e8d939c511e9): lips' step 17; the rim's lowest point 0.1 mm from the lips' point, its nearest 0.1 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0012,-0.1586,1.1942], rim's lowest [0.0013,-0.1586,1.1943], move [-0.0001,0,-0.0001]
+
+stdout | tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)
+MEASURED 400 triangles: 170 stand in the glass; the search under the least of 1,326 sampled points by at the most 0.1359 mm
+
+stdout | tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > the way home is one drawn step for each step between grab and back of his longest row, and one more
+MEASURED Sal: the longest way home 45 drawn steps, 180 ticks
+MEASURED Vince: the longest way home 28 drawn steps, 112 ticks
+MEASURED Donnie: the longest way home 26 drawn steps, 104 ticks
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Vince: "fold" variant 0 (vince.action.fold.1, 17 steps) lays the fan down at its step 9; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Donnie: "fold" variant 0 (donnie.action.fold.1, 21 steps) lays the fan down at its step 6; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+ ✓  unit  tests/scene.men.holds.test.ts (14 tests) 7145ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  1899ms
+     ✓ Vince: lips.measured.json is what is read from his head and body files now  833ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  2666ms
+     ✓ Donnie: lips.measured.json is what is read from his head and body files now  1229ms
+ ✓  unit  tests/shop.economy-stress.test.ts (12 tests) 129895ms
+     ✓ the live session, night 1 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 1 night played  17599ms
+     ✓ the live session, night 2 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 2 nights played  14491ms
+     ✓ the live session, night 3 of 3: 7 or more hands with mid-hand deferred buys, the 3D prop checks and the teardown, and the memory saved with 3 nights played  13529ms
+     ✓ preserves exact bankroll conservation, GPU hygiene, and nightOver input blocking across 3 nights & 24 hands in a persistent shopSystem  343ms
+     ✓ the first of the two runs, night 1 of 3: 7 or more hands  15411ms
+     ✓ the first of the two runs, night 2 of 3: 7 or more hands  13385ms
+     ✓ plays the first of two independent 3-night, 21+ hand runs of the same event stream  13492ms
+     ✓ the second of the two runs, night 1 of 3: the same night as the first run's, deeply equal  14867ms
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  13285ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  13378ms
+
+ Test Files  6 passed (6)
+      Tests  60 passed (60)
+   Start at  18:14:58
+   Duration  132.25s (transform 4.56s, setup 0ms, import 7.81s, tests 365.53s, environment 1ms)
+
+EXIT 0 Sun Dec  6 11:17:10 MST 2026

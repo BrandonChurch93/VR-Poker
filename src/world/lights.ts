@@ -89,7 +89,7 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
     downCap: 0.42,
     pitchFade: 0.85,
     crownSoftCap: 0,
-    mouthBox: [0.0, -0.102, 0.055, 0.058, 0.032, 0.075],
+    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
   },
   donnie: {
     grade: [1.92, 2.48, 2.28],
@@ -102,7 +102,7 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
     downCap: 0.55,
     pitchFade: 0.85,
     crownSoftCap: 0,
-    mouthBox: [0.0, -0.082, 0.045, 0.056, 0.028, 0.070],
+    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
   },
 };
 
@@ -220,6 +220,8 @@ export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0
  * Lifts Donnie's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
+/** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4)). */
+export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.76, 0.56, 0.40];
 export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
@@ -258,6 +260,7 @@ export const injectEyePointShader = (
   scleraFill: readonly [number, number, number] | null = null,
   scleraTarget: readonly [number, number, number] | null = null,
   scleraPull = false,
+  donnieShade: readonly [number, number] | null = null,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -277,22 +280,45 @@ export const injectEyePointShader = (
   ];
   if (scleraFill || scleraTarget) parsDecls.push("uniform float uEyeLamp;");
   const scleraLines = scleraTarget
-    ? [
-        "  if ( uEyeLamp > 0.0 ) {",
-        "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
-        "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
-        scleraPull
-          ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
-          : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
-        scleraPull
-          ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
-          : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
-        scleraPull
-          ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
-          : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
-        "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
-        "  }",
-      ]
+    ? donnieShade
+      ? [
+          "  if ( uEyeLamp > 0.0 ) {",
+          // B2262 (5): floor 0.22..0.34 zeroes the 12 pupil-rim vertices (G=0.195) while covering all sclera (G>=0.315).
+          "    float wSclera = smoothstep( 0.22, 0.34, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );",
+          "    vec3 wRefV = ( viewMatrix * vec4( 0.857, 1.2909, 0.0, 1.0 ) ).xyz;",
+          "    vec3 wUpV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );",
+          "    vec3 wSideV = normalize( ( viewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz );",
+          "    float wRelY = dot( ( -vViewPosition ) - wRefV, wUpV );",
+          "    vec3 wEyeCenterV = ( modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 ) ).xyz;",
+          "    float wSideZ = dot( wEyeCenterV - wRefV, wSideV );",
+          // B2301 (2)-(3): S2 (lidFloor, sideFloor) monotonic upper-lid overhang shade (darkest at lid edge, rising downward).
+          `    float wLidShade = mix( 1.25, ${donnieShade[0].toFixed(4)}, smoothstep( -0.0010, 0.0036, wRelY ) );`,
+          `    float wSideShade = mix( ${donnieShade[1].toFixed(4)}, 1.0, smoothstep( -0.025, 0.025, -wSideZ ) );`,
+          "    vec3 wTarget = vec3( " +
+            `${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) * ( wLidShade * wSideShade );`,
+          "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;",
+          "    vec3 wFill = ( wTarget - wBase ) * 0.96;",
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
+      : [
+          "  if ( uEyeLamp > 0.0 ) {",
+          "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          scleraPull
+            ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
+            : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+          scleraPull
+            ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
+            : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
+          scleraPull
+            ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
+            : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
     : scleraFill
       ? [
           "  if ( uEyeLamp > 0.0 ) {",
@@ -405,12 +431,16 @@ export const tagBuiltEyes = (
         ? VINCE_EYE_SCLERA_TARGET
         : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
           ? SAL_EYE_SCLERA_TARGET
-          : null;
+          : underDonnie && mat.name === "donnie_clay_eye"
+            ? DONNIE_EYE_SCLERA_TARGET
+            : null;
     const scleraPull = underVince && mat.name === "clay_eye";
+    const donnieShade: readonly [number, number] | null =
+      underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}` : ""}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -419,7 +449,15 @@ export const tagBuiltEyes = (
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
       shader.uniforms.uEyeSpecKnee = uniforms.uEyeSpecKnee ?? { value: EYE_SPEC_KNEE };
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget, scleraPull);
+      shader.fragmentShader = injectEyePointShader(
+        shader.fragmentShader,
+        cfg,
+        bias,
+        scleraFill,
+        scleraTarget,
+        scleraPull,
+        donnieShade,
+      );
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;
@@ -506,10 +544,16 @@ export const HAND_SKIN_NAMES: ReadonlySet<string> = new Set([
   "right_hand_clay",
 ]);
 
-/** B1332 (2): Unified player-hand skin lift & de-orange grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+/** B1332 (2) / B2089 (3): Unified player-hand skin grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
 export const PLAYER_HAND_SKIN_GRADE = {
-  desat: 0.34,
-  scale: [2.15, 2.25, 2.38] as readonly [number, number, number],
+  desat: 0.18,
+  scale: [0.62, 0.63, 0.68] as readonly [number, number, number],
+} as const;
+
+/** B2089 (3) / B2154 (1): Unified player-hand denim cuff & sleeve grade (identical on `rough` `_part == 1` and `film` denim cuff/sleeve meshes). */
+export const PLAYER_HAND_CUFF_GRADE = {
+  desat: 0.28,
+  scale: [0.68, 0.73, 0.77] as readonly [number, number, number],
 } as const;
 
 /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
@@ -799,6 +843,10 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const hsDesat = PLAYER_HAND_SKIN_GRADE.desat;
           const skinLiftGlsl = `float sY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sY), ${hsDesat.toFixed(4)}) * vec3(${hsR.toFixed(4)}, ${hsG.toFixed(4)}, ${hsB.toFixed(4)});`;
+          const [hcR, hcG, hcB] = PLAYER_HAND_CUFF_GRADE.scale;
+          const hcDesat = PLAYER_HAND_CUFF_GRADE.desat;
+          const cuffLiftGlsl = `float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), ${hcDesat.toFixed(4)}) * vec3(${hcR.toFixed(4)}, ${hcG.toFixed(4)}, ${hcB.toFixed(4)});`;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
@@ -825,8 +873,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   if (vHandPart < 0.5) {
     ${skinLiftGlsl}
   } else if (vHandPart > 0.5 && vHandPart < 1.5) {
-    float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+    ${cuffLiftGlsl}
   }
 }`,
               );
@@ -855,8 +902,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 "#include <map_fragment>",
                 "world.lights:handCuffMap",
                 `if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
-  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+  ${cuffLiftGlsl}
 }`,
               );
               fs = injectBlockOnce(

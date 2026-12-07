@@ -329,7 +329,7 @@ const server = await createServer({
         srv.middlewares.use((req, res, next) => {
           if (req.url === "/__portrait_studio.html") {
             res.setHeader("Content-Type", "text/html");
-            res.end(`<!doctype html><html><body style="margin:0;background:#4e3c2e;"><canvas id="c" width="512" height="512"></canvas><script type="module" src="/__portrait_studio.js"></script></body></html>`);
+            res.end(`<!doctype html><html><head><link rel="icon" href="data:,"></head><body style="margin:0;background:#4e3c2e;"><canvas id="c" width="512" height="512"></canvas><script type="module" src="/__portrait_studio.js"></script></body></html>`);
             return;
           }
           next();

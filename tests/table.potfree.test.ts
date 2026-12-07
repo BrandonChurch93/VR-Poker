@@ -125,6 +125,41 @@ describe("the heap's places are free of what lies in the player's ring (the lead
     to.forEach((at, k) => to.slice(k + 1).forEach((other, j) => expect(Math.hypot(other[0] - at[0], other[1] - at[1]), `${sent[k]!.id} and ${sent[k + 1 + j]!.id} sent to one place`).toBeGreaterThan(1e-4)));
   });
 
+  // The keys staked lie in the heap's middle as the pot's (index.ts, keys_staked: toPot). They are no money, so
+  // they are read as what the heap did not lay, and their outline bars most of the heap's places. When none of
+  // the places read is free the n-th was taken whatever lay there, a card too: MEASURED on night.first, seed 5,
+  // with the ranking card's middle at z 0.161: Sal's call, the 11th piece, went to (-0.0130, 0.0583) and lay at
+  // rest on the ranking card, its underside 0.80 mm over the felt (tests/table.rideover, ticks 47913 to 47917).
+  it("with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks", () => {
+    const n = setUp(7);
+    n.step(5);
+    const keys = n.things.list.find((t) => t.id === "keys")!;
+    keys.p = [0, groundAt(0, 0).y + halfOf(keys), 0];
+    keys.v = [0, 0, 0];
+    keys.w = [0, 0, 0];
+    keys.where = "table";
+    keys.heldBy = null;
+    keys.owner = null;
+    keys.data.spot = "pot";
+    n.step(30);
+    expect(Math.hypot(keys.p[0], keys.p[2]), "the keys lie in the heap's middle, metres").toBeLessThan(0.005);
+    const near: string[] = [];
+    let least = Infinity;
+    let sentAll = 0;
+    for (let round = 0; round < 3; round++) {
+      const { sent, to } = push(n);
+      sentAll += sent.length;
+      sent.forEach((t, k) => {
+        const gap = fromTheCards(n.things, t, { at: to[k]!, yaw: 2 * Math.atan2(t.q[1], t.q[3]) });
+        least = Math.min(least, gap);
+        if (gap < REST_CLEAR_M - 1e-9) near.push(`${t.id} sent to (${to[k]![0].toFixed(4)}, ${to[k]![1].toFixed(4)}), ${mm(gap)} mm from a card`);
+      });
+    }
+    console.log(`[potfree] the keys staked in the middle, ${sentAll} stacks pushed by the men: ${near.length} sent nearer than 3 mm to one of the two cards${near.length ? " (" + near.join("; ") + ")" : ""}; the least gap ${mm(least)} mm`);
+    expect(sentAll).toBe(45);
+    expect(near, "pieces sent nearer than 3 mm to a card").toEqual([]);
+  });
+
   for (const [x, z] of [[0, 0.09], [0.11, 0.045]] as const)
     for (const taken of [false, true])
     it(`no man's stack comes to lie into a stack of the player's that lies in the ring at (${x}, ${z})${taken ? " and is the pot's where it lies" : ""}`, () => {

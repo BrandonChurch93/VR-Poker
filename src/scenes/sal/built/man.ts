@@ -15,9 +15,10 @@ import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
-import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
 import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
+import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
@@ -28,6 +29,9 @@ import { makeSipRig, SIP_LIPS_WINDOWS, sipLipsWeight } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+import { onHoldsWay, shouldersYawAt, withShouldersHeld } from "../../men/lookhold";
+import { ACT_OF_LINE } from "./played";
 
 /**
  * Puppet steps over which a transition from `world.men.Sal.before` (mid-clip interrupt or clip-to-clip handoff)
@@ -206,6 +210,8 @@ export interface DrawOptions {
   play?: { name: string; step: number };
   /** For a bench and the tests: this face in place of faceAt's. */
   face?: Face;
+  /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
+  laughOver?: false;
 }
 export interface Shown {
   now: Now;
@@ -339,15 +345,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   mountHead(body, head);
   // VR frustum-culling safety: skinned meshes deform far outside bind-pose bounds (e.g. sal_ring, hands, jacket)
   // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
+  // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
+  // yield smoothly under his jaw when his head pitches down or his jaw opens (strictly 0 mm at rest).
+  const collarYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
+    const dict = mesh.morphTargetDictionary;
+    if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
+      collarYieldMeshes.push({ mesh, index: dict.collarYield });
+      mesh.morphTargetInfluences[dict.collarYield] = 0;
+    }
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
       mesh.frustumCulled = false;
     } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
       mesh.geometry.computeBoundingSphere();
     }
   });
+  const _cyHeadQ = new THREE.Quaternion();
+  const _cyChestQ = new THREE.Quaternion();
+  const _cyFwd = new THREE.Vector3();
   // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
   const embers: { mat: THREE.MeshStandardMaterial; baseColor: THREE.Color; baseIntensity: number }[] = [];
   if (head.own) {
@@ -1096,6 +1113,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           lineUntil: m.lineUntil - shift,
           startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
         };
+  // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
+  const LAUGH_CLIPS = "sal.action.laugh.";
+  const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
+  const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
+  let laughOverBody: LaughOverBody | null | undefined;
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -1709,8 +1731,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
-      if (eyeL && eyeR) _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
-      else head.root.getWorldPosition(_v);
+      let eyeHalfM: number | undefined;
+      if (eyeL && eyeR) {
+        _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
+        eyeHalfM = _a.distanceTo(_b) / 2;
+      } else head.root.getWorldPosition(_v);
       body.head.getWorldQuaternion(_now);
       root.getWorldQuaternion(_man);
       // the action's own turn of the head, in the room: where the bone stands now over where it stands at rest
@@ -1721,7 +1746,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const puff = Math.max(told.puff, builtPuffAt(now));
       const performance = options.lines?.get(s.lineId) ?? null;
       const lastPerformance = options.lines?.get(s.lastLineId) ?? null;
-      const seat = { eyes: [_v.x, _v.y, _v.z] as [number, number, number], forward: [forward.x, forward.y, forward.z] as [number, number, number], up: [up.x, up.y, up.z] as [number, number, number] };
+      const seat: Seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z], eyeHalfM };
       const bodyTold = {
         puff,
         smile: told.smile,
@@ -1783,6 +1808,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           head: { ...face.head, yaw: easedYaw },
           eyes: { left: shiftEye(face.eyes.left, true), right: shiftEye(face.eyes.right, false) },
         };
+      }
+      // B1694 (2): while the sip's hold is on its way (its first step to the step before `grab`) a look does
+      // not begin to turn his shoulders: they stay where the look had them on the sip's first tick, and the
+      // eyes carry what they do not turn (src/scenes/men/lookhold.ts). The head is not touched.
+      if (!play && now === rawNow && rawNow.as === "PLAYS" && s.action === "sip") {
+        const wayRow = clips.get(rawNow.name)?.steps === SIP_GLASS_WINDOWS[rawNow.name]?.steps ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
+        if (onHoldsWay(rawNow.step, wayRow)) {
+          const first = Math.max(0, faceTick - Math.max(0, safeTick - s.actionSince));
+          // read from his seat at rest (his eyes' rest point, the way his root faces), so the action's own
+          // turn of the head does not move the held yaw from step to step
+          const ahead = _a.set(0, 0, 1).applyQuaternion(_man);
+          const top = _b.set(0, 1, 0).applyQuaternion(_man);
+          const atRest: Seat = { eyes: seatedHead("Sal", c), forward: [ahead.x, ahead.y, ahead.z], up: [top.x, top.y, top.z] };
+          face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, atRest, head.numbers), head.numbers, c);
+        }
       }
     }
     face = sanitizeFace(face);
@@ -1883,6 +1923,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("serve");
     }
     root.updateMatrixWorld(true);
+    // Refine eye vergence to the post-applyBody eye-to-target 3D distance so Sal's two gaze lines
+    // converge at his cards (or any near lookPoint) after neck/head pitch moves the eyes forward (B2031 (5)).
+    if (!o.face && s.lookPoint && head.eyes.left && head.eyes.right && face.eyes.right.yaw > face.eyes.left.yaw) {
+      const eL = head.eyes.left;
+      const eR = head.eyes.right;
+      _v.copy(eL.getWorldPosition(_a)).add(eR.getWorldPosition(_b)).multiplyScalar(0.5);
+      const half = _a.distanceTo(_b) / 2;
+      const dist3d = Math.hypot(s.lookPoint[0] - _v.x, s.lookPoint[1] - _v.y, s.lookPoint[2] - _v.z);
+      if (dist3d > 1e-6 && half > 1e-6) {
+        const eyMid = 0.5 * (face.eyes.left.yaw + face.eyes.right.yaw);
+        const epL = face.eyes.left.pitch;
+        const epR = face.eyes.right.pitch;
+        const r = dist3d * Math.cos(0.5 * (epL + epR));
+        const px = r * Math.sin(eyMid);
+        const pz = r * Math.cos(eyMid);
+        const rawL = Math.atan2(px - half, pz);
+        const rawR = Math.atan2(px + half, pz);
+        const lim = head.numbers.eyeTurnDegrees;
+        const use = c.faces.live.eyeUse;
+        const rad = Math.PI / 180;
+        const clampYaw = (yaw: number, left: boolean) => {
+          const top = ((left ? yaw > 0 : yaw < 0) ? lim.out : lim.in) * rad * use;
+          return Math.max(-top, Math.min(top, yaw));
+        };
+        let yL = clampYaw(rawL, true);
+        let yR = clampYaw(rawR, false);
+        const dL = yL - rawL;
+        const dR = yR - rawR;
+        if (Math.abs(dR) > 1e-6 && Math.abs(dL) <= 1e-6) yL = clampYaw(rawL + dR, true);
+        else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) yR = clampYaw(rawR + dL, false);
+        face = {
+          ...face,
+          eyes: { left: { yaw: yL, pitch: epL }, right: { yaw: yR, pitch: epR } },
+        };
+        const euler = new THREE.Euler(epL, yL, 0, "YXZ");
+        eL.quaternion.setFromEuler(euler).multiply(head.eyeRest.left);
+        euler.set(epR, yR, 0, "YXZ");
+        eR.quaternion.setFromEuler(euler).multiply(head.eyeRest.right);
+        eL.updateMatrixWorld(true);
+        eR.updateMatrixWorld(true);
+      }
+    }
     if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now, quietShapes)) {
       order.push("sip");
     }
@@ -1944,6 +2026,42 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       liftBlendClearance("R");
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
+    // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
+    // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns
+    // and both arms are solved back to where the hands stand. `order` is left as it was (tests/scene.sal.joined reads it whole); the size laid is in `noteLaid`.
+    {
+      let laidSize = 0;
+      // The clip: the one the laugh he was in played (`beforeNowAt`'s own rule: the line's act where it began with its line), else the puppet's laugh.
+      const whole =
+        !play && o.laughOver !== false
+          ? laidOverOf(
+              s,
+              safeTick,
+              k,
+              (v, was) =>
+                (was && was.line != null && was.lineSince !== undefined
+                  ? actFor({ action: was.action, actionSince: was.since, lineId: was.line, lineSince: was.lineSince, lastLineId: was.line }, k, names)
+                  : null) ?? playedFor("laugh", v, names).name,
+            )
+          : null;
+      // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
+      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
+      if (laid) {
+        // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
+        const carried: { name: string; step: number; share: number }[] = [];
+        if (blendBase && blendChain.length > 0) {
+          let left = 1;
+          for (const seg of blendChain) {
+            if (isLaughClip(seg.pose.name)) carried.push({ name: seg.pose.name, step: seg.pose.step, share: left * seg.weight });
+            left *= 1 - seg.weight;
+          }
+          if (isLaughClip(blendBase.name)) carried.push({ name: blendBase.name, step: blendBase.step, share: left });
+        }
+        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+        laidSize = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+      }
+      noteLaid(root, laidSize);
+    }
     if (cigarGlide && own && own.heldBy === null) {
       _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
       _m1.decompose(_p0, _q0, _s0);
@@ -1955,6 +2073,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _m2.copy(own.home.matrixWorld).invert().multiply(_m1);
       _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
       own.node.updateMatrixWorld(true);
+    }
+    // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
+    // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
+    if (collarYieldMeshes.length > 0) {
+      body.head.getWorldQuaternion(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
+      const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      chest.getWorldQuaternion(_cyChestQ);
+      _cyChestQ.invert().multiply(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyChestQ);
+      const relPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      const relT = Math.max(0, Math.min(1, relPitchDeg / 4.5));
+      const worldT = Math.max(0, Math.min(1, (worldPitchDeg - 12) / 12));
+      const pitchT = Math.min(relT, worldT);
+      const pitchW = pitchT * pitchT * (3 - 2 * pitchT);
+      const jawOpen = Math.max(0, face.shapes.jawOpen ?? 0);
+      const jawGateT = Math.max(0, Math.min(1, (worldPitchDeg - 8) / 8));
+      const jawGate = jawGateT * jawGateT * (3 - 2 * jawGateT);
+      const jawW = Math.min(1, jawOpen / 0.55) * jawGate;
+      const yieldW = Math.max(0, Math.min(1, Math.max(pitchW, jawW)));
+      for (let i = 0; i < collarYieldMeshes.length; i++) {
+        const entry = collarYieldMeshes[i]!;
+        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };

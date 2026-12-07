@@ -15,6 +15,9 @@ const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const OPEN_VOWELS = ["viseme_aa", "viseme_E", "viseme_I", "viseme_O", "viseme_U"];
+// B2062 (4): Narrow vowels (viseme_I ~11 mm, viseme_U ~14 mm, viseme_E ~19 mm) open the lips far less
+// than wide vowels (viseme_aa/viseme_O ~28-37 mm), so they only partially cover loudness-driven jawOpen.
+const VOWEL_JAW_COVER = { viseme_aa: 1, viseme_O: 1, viseme_E: 0.55, viseme_U: 0.35, viseme_I: 0.25 };
 const SMALL_WORDS = new Set("a an the of to and in on at it is i'm i you he she we they for but or so as be was are that this with my your his its me him".split(" "));
 const isMouthShape = (n) => n.startsWith("viseme_") || n.startsWith("jaw") || n.startsWith("mouth") || n === "tongueOut";
 const isLowerFace = (n) => isMouthShape(n) || n.startsWith("cheek") || n.startsWith("nose");
@@ -200,7 +203,24 @@ export function perform(inp) {
     const jaw = curve(add, "jawOpen");
     // it fills in where the speech shapes open the mouth little, and adds nothing on top of a full
     // open vowel, so the mouth never opens past the head's widest speech shape
-    for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f]; jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
+    for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f] * (VOWEL_JAW_COVER[n] ?? 1); jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
+    // B2365 (2): On a voiced word-initial breath (HH) over the word-start loudness floor,
+    // part the jaw slightly from the first frame over the floor.
+    if (voice) {
+      for (let i = 0; i < spans.length; i++) {
+        const s = spans[i], before = spans[i - 1];
+        if (s.kind !== "aspirate") continue;
+        if (before && s.start - before.end < 0.22) continue;
+        const fStart = Math.max(1, frameOf(s.start));
+        const fEnd = Math.min(last - 1, frameOf(s.end));
+        for (let f = fStart; f <= fEnd; f++) {
+          if (loud[f] > 0) {
+            const targetJaw = (0.03 + 0.08 * loud[f]) / Math.max(0.5, edge[f]);
+            if (jaw[f] < targetJaw) jaw[f] = targetJaw;
+          }
+        }
+      }
+    }
   }
 
   // 4. the rest face and the mood

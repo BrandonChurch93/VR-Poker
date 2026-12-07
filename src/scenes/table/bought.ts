@@ -34,6 +34,7 @@ import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
+import { hyp2, hyp3 } from "./hyp";
 
 export const SERVE = {
   /**
@@ -91,7 +92,7 @@ export const servePalm = (kind: Kind, side: 1 | -1, down: Flat, yaw = 0): { at: 
   let x: number;
   let z: number;
   if (kind.shape === "disc") {
-    const off = Math.hypot(dx, dz);
+    const off = hyp2(dx, dz);
     const k = off > w / 2 ? w / 2 / off : 1;
     x = down[0] + dx * k;
     z = down[1] + dz * k;
@@ -104,7 +105,7 @@ export const servePalm = (kind: Kind, side: 1 | -1, down: Flat, yaw = 0): { at: 
     x = down[0] + lx * c + lz * s;
     z = down[1] - lx * s + lz * c;
   }
-  return { at: [x, y, z], far: Math.hypot(x - sh[0], y - sh[1], z - sh[2]), middle: Math.hypot(dx, TABLE.feltY + h / 2 - sh[1], dz) };
+  return { at: [x, y, z], far: hyp3(x - sh[0], y - sh[1], z - sh[2]), middle: hyp3(dx, TABLE.feltY + h / 2 - sh[1], dz) };
 };
 
 /** Sal as the carrier of a thing of this kind (landing.ts, `Carry`). */
@@ -122,7 +123,7 @@ export const serveCarry = (kind: Kind): Carry => ({
  */
 export const serveStart = (kind: Kind, side: 1 | -1 = 1): Vec3 => {
   const sal = SEATS.Sal;
-  const far = Math.hypot(sal.at[0], sal.at[1]);
+  const far = hyp2(sal.at[0], sal.at[1]);
   const out: Flat = [sal.at[0] / far, sal.at[1] / far];
   // Sal faces the middle of the table (+z); seen from above with x to the player's right, his left is +x.
   const a = (SERVE.roundTheRailDegrees * Math.PI) / 180;
@@ -191,7 +192,7 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   const yaw = Math.atan2(-ahead[2], ahead[0]);
   // Off its end: level, toward the player (who sits at +z); an axis that stands upright gives no end, so straight toward the player.
   let off: Vec3 = [along[0], 0, along[2]];
-  const flatLength = Math.hypot(off[0], off[2]);
+  const flatLength = hyp2(off[0], off[2]);
   off = flatLength > 0.3 ? [off[0] / flatLength, 0, off[2] / flatLength] : [0, 0, 1];
   if (off[2] < 0) off = [-off[0], 0, -off[2]];
   const out: Thing[] = [];
@@ -326,8 +327,8 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     } else {
       // By the floor: unseen under the table, then out from under its edge and on to its place.
       const out = comesOutAt(kind, landing.at);
-      const far = Math.hypot(landing.at[0] - SEATS.Sal.at[0], landing.at[1] - SEATS.Sal.at[1]);
-      const seen = Math.hypot(landing.at[0] - out[0], landing.at[1] - out[1]);
+      const far = hyp2(landing.at[0] - SEATS.Sal.at[0], landing.at[1] - SEATS.Sal.at[1]);
+      const seen = hyp2(landing.at[0] - out[0], landing.at[1] - out[1]);
       // The whole shove slows evenly, so the last `seen` of its length takes sqrt(seen / far) of its time.
       const seenTicks = Math.min(total - 1, Math.max(1, Math.round(total * Math.sqrt(far > 1e-9 ? seen / far : 1))));
       const t = makeThing(things, row.kind, [out[0], 0, out[1]], { id, q, owner: "You", where: "away", data });

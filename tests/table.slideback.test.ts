@@ -22,7 +22,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, footprintOf, gapBetween, halfOf, hasKind, hold, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
+  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, WAY_TALLY, footprintOf, gapBetween, halfOf, hasKind, hold, kindOf, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
   type SlideBack,
 } from "../src/scenes/table";
 
@@ -369,6 +369,31 @@ describe("the slide played backward: a thing of the player's comes back over the
     console.log(`MEASURED over a wall of dice: ${readOver.ticks} ticks, least gap ${mm(readOver.gap)} mm (${readOver.gapTo}), longest step ${readOver.stepMm.toFixed(1)} mm`);
   });
 
+  it("asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4)", () => {
+    // The lead's B2029 (4), Dec 6, 2026: "The way's search, found or not (worst 27.38 ms): NOT MET by name ... the
+    // bar: 0 of the 242 askings over 2.0 ms on the 13 row files, with the same ways." MEASURED on b6586141 by a
+    // probe, by phase: this asking is the worst of the 242 (30.80 ms the first time in a file, 28.49 ms of it in
+    // the search); every cell of the grid and every sample of a leg was held against the circle of every thing
+    // that stands. Here the count of it, which no machine's speed moves: the wall's 35 dice stand, and no point
+    // more than 0.1 m from the wall can be reached by any of them.
+    const walled = makeWorld(true);
+    const s = hisStack(walled.things, "stack.You.far", [0.02, -0.05], 0);
+    let n = 0;
+    for (let x = -0.51; x <= 0.511; x += 0.03) lay(walled.things, "die", `die.wall.${n++}`, [x, 0.2]);
+    for (let i = 0; i < 20; i++) walled.step();
+    const standing = walled.things.list.filter((g) => g.where === "table" && g.heldBy === null && !kindOf(g.kind).flat).length;
+    WAY_TALLY.points = 0;
+    WAY_TALLY.held = 0;
+    const over = slideBack(walled.things, s, [0.02, 0.4], true)!;
+    const points = WAY_TALLY.points;
+    const held = WAY_TALLY.held;
+    expect(over.lifted, "no way round: the lifted way, as before").toBe(true);
+    console.log(`MEASURED a way asked round a wall of ${n} dice, none found: ${points} points held against what stands (cells of the grid and samples of legs), ${held} times a thing was held against a point, ${(held / points).toFixed(2)} a point; ${standing} things stand that are not flat`);
+    expect(points, "the search asked points").toBeGreaterThan(1000);
+    expect(standing, "the wall stands").toBeGreaterThanOrEqual(n);
+    expect(held / points, "things held against a point, on average, against a fifth of what stands").toBeLessThan(standing / 5);
+  });
+
   it("a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before", () => {
     // A glass between AND a glass on the place asked for: stopped short of the first, on the felt.
     const made = makeWorld(true);
@@ -518,7 +543,11 @@ describe("the slide played backward: a thing of the player's comes back over the
   });
 
   it("on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)", () => {
-    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.07], [0.2, 0.08]];
+    // The sixth start was (-0.17, 0.07): with the ashtray at (-0.163, 0.184) (the lead's B1897, 3 and B1931, 2)
+    // a card and the keys laid there lie with their outlines over the ashtray's (gap 0.00 mm) and are no case.
+    // It is laid 10 mm farther from the ashtray: MEASURED there the card is 9.15 mm clear and the keys 8.98 mm.
+    // The ashtray lies at (-0.152, 0.182) since the lead's B2219 and B2240, farther from this start; the start is kept.
+    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.06], [0.2, 0.08]];
     const waits: Flat[] = [[-0.06, 0.42], [0, 0.42], [0.1, 0.42]];
     const lines: string[] = [];
     for (const kind of ["stack", "card", "keys"] as const) {

@@ -20,6 +20,8 @@ import {
   FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
   LET_GO, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
+import { hyp2 } from "../src/scenes/table/hyp";
+import { farthestCorner } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 type Flat = [number, number];
@@ -56,6 +58,12 @@ const LOW = ["ranking_card", "house_card"];
 const barring = (things: ThingsSlice): Thing[] => [...standing(things), ...things.list.filter((t) => LOW.includes(t.kind) && t.where === "table" && t.heldBy === null)];
 /** The stacks and the piles: flat things whose tops are LET_GO.pileM or more over the felt. They bar a laid thing that is not flat (B1849, 2). */
 const piles = (things: ThingsSlice): Thing[] => things.list.filter((t) => hasKind(t.kind) && kindOf(t.kind).flat && !LOW.includes(t.kind) && t.where === "table" && t.heldBy === null && t.p[1] + halfOf(t) - TABLE.feltY >= LET_GO.pileM);
+/**
+ * The other men's piles: money that lies as a pile before a seat that is not the thing's own. They bar a laid thing
+ * that lies flat (the lead's B1951, 4: "a stack named among a man's money does not come down inside a pile; the
+ * let-go's answer counts the men's piles as taken"; B2061, Dec 6, 2026: "freePlaceNear takes the same keep-out").
+ */
+const menPilesFor = (things: ThingsSlice, t: Thing): Thing[] => piles(things).filter((g) => g.owner !== null && g.owner !== (t.owner ?? "You") && g.data.spot === "pile");
 const placesOf = (list: readonly Thing[]): Map<string, Vec3> => new Map(list.map((t) => [t.id, [...t.p] as Vec3]));
 /** How far the one of `list` that moved the most has moved since `before`, in mm, and which. */
 const mostMoved = (list: readonly Thing[], before: Map<string, Vec3>): { mm: number; id: string } => {
@@ -74,11 +82,12 @@ const gapAt = (things: ThingsSlice, t: Thing, at: Flat, others: Flat[][] = barri
 };
 /**
  * The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point (the fan's row is kept free: B1603, 4).
+ * For a thing that lies flat, free is off the other men's piles too (B1951, 4; B2061).
  * `also`, for one of the five let-go things: the let-go's own reading of the thing as it would lie (B1658, 1).
  */
 const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat, also?: (there: Thing) => boolean): number => {
   const reach = Math.hypot(...kindOf(t.kind).size) / 2 + 0.25;
-  const others = barring(things).filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
+  const others = [...barring(things), ...(kindOf(t.kind).flat ? menPilesFor(things, t) : [])].filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
   others.push(fanRowOutline());
   let least = 0.25;
   for (let h = 0; h < 360; h++) {
@@ -312,7 +321,9 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     console.log(`the house card at its place is ${atHome.toFixed(2)} mm from the row; moved ${first} mm toward the player (${gapThen.toFixed(2)} mm from the row) the fan asked for its row's middle is answered another place`);
     expect(first, "it bars the row once it is nearer than 5 mm").toBeGreaterThan(0);
     expect(gapThen).toBeLessThan(LAY_CLEAR_M * 1000);
-    expect(gapThen + 1).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000);
+    // With the house card at (0.000, 0.281) (the lead's B1899, 2) the millimetre before reads 4.9999999999999485
+    // + ... = 5 less the arithmetic's last bits: the file's own 1e-6 mm is allowed here as in the line below.
+    expect(gapThen + 1).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
     // The house card itself, asked for the row's middle, is answered outside the row (it is not the fan).
     house.p = home;
     const a = freePlaceNear(things, house.id, mid)!;
@@ -358,13 +369,27 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     expect(lies).toBeLessThanOrEqual(1);
     expect(corner).toBeLessThanOrEqual(TABLE.feltRadius);
   });
-  it("the house card and the ranking card, 5.000 mm apart at their places, asked over their own places are answered their own places (a tie is not under the bar)", () => {
+  // The layout had the two cards of words 5.000 mm apart until the lead's B2219 and B2240 (Dec 7, 2026) took the
+  // house card from (0.000, 0.281) to (0.005, 0.286), 10.00 mm from the ranking card, for the ashtray's room. The
+  // tie is still the case this row and the two after it hold, so they lay the ranking card and its home 5.000 mm
+  // from the house card where it lies now, toward it (the ranking card at (0, 0.166); nothing else is within 5 mm
+  // of it there).
+  const cardsATieApart = (list: readonly Thing[]): void => {
+    const house = list.find((t) => t.kind === "house_card")!;
+    const ranking = list.find((t) => t.kind === "ranking_card")!;
+    const far = gapBetween(footprintOf(house), footprintOf(ranking)) - LAY_CLEAR_M;
+    ranking.p = [ranking.p[0], ranking.p[1], ranking.p[2] + far];
+    ranking.data.homeX = ranking.p[0];
+    ranking.data.homeZ = ranking.p[2];
+  };
+  it("the house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar)", () => {
     const n = makeWorld(1987);
+    cardsATieApart(n.things.list);
     const house = n.things.list.find((t) => t.kind === "house_card")!;
     const ranking = n.things.list.find((t) => t.kind === "ranking_card")!;
     const apart = gapBetween(footprintOf(house), footprintOf(ranking)) * 1000;
-    console.log(`the house card and the ranking card lie ${apart.toFixed(6)} mm apart at their places`);
-    expect(Math.abs(apart - LAY_CLEAR_M * 1000), "the layout's gap is the bar's number").toBeLessThan(1e-6);
+    console.log(`the house card at its place and the ranking card laid at (${ranking.p[0].toFixed(3)}, ${ranking.p[2].toFixed(3)}) lie ${apart.toFixed(6)} mm apart`);
+    expect(Math.abs(apart - LAY_CLEAR_M * 1000), "the gap is the bar's number").toBeLessThan(1e-6);
     for (const t of [house, ranking]) {
       const at: Flat = [t.p[0], t.p[2]];
       expect(freePlaceNear(n.things, t.id, at), `${t.id} over its own place`).toEqual(at);
@@ -372,8 +397,12 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
   });
   // The lead's B1630 (5), Dec 6, 2026: "a thing's own home is free for itself. Asked over its own place a thing
   // is answered its own place, 0 mm off, while each neighbour within 5 mm stands at its own home too; the 5 mm
-  // count against a thing that is away from its home." The layout has the roll and the ashtray 4.29 mm apart and
-  // the two cards of words 5.00 mm apart.
+  // count against a thing that is away from its home." The layout had the roll and the ashtray 4.29 mm apart and
+  // had the two cards of words 5.00 mm apart. The lead's B1897 (3) and B1931 (2) took the ashtray to (-0.163, 0.184),
+  // 5.68 mm from the roll, and B2219 and B2240 to (-0.152, 0.182), 9.79 mm from it: for the first two rows the
+  // ashtray and its home are laid 4.29 mm from the roll, along the line of the two middles, as the layout had
+  // them. For the last two the ranking card and its home are laid 5.00 mm from the house card, as far apart as the
+  // layout had them (see `cardsATieApart`).
   for (const [who, neighbour] of [["roll.You.0", "ashtray"], ["ashtray", "roll.You.0"], ["house_card", "ranking_card"], ["ranking_card", "house_card"]] as const) {
     it(`${who} asked over its own place is answered its own place, 0 mm off, while ${neighbour} stands at its own home; with ${neighbour} 1 mm off its home toward it, the 5 mm count`, () => {
       const find = (n: ReturnType<typeof makeWorld>, name: string): Thing => n.things.list.find((g) => g.id === name || g.kind === name)!;
@@ -382,6 +411,16 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       const g = find(n, neighbour);
       expect(t, who).toBeTruthy();
       expect(g, neighbour).toBeTruthy();
+      if (who === "house_card" || neighbour === "house_card") cardsATieApart(n.things.list);
+      if (who === "ashtray" || neighbour === "ashtray") {
+        const ash = find(n, "ashtray");
+        const roll = find(n, "roll.You.0");
+        const far = gapBetween(footprintOf(ash), footprintOf(roll)) - 0.00429;
+        const line = Math.hypot(roll.p[0] - ash.p[0], roll.p[2] - ash.p[2]);
+        ash.p = [ash.p[0] + ((roll.p[0] - ash.p[0]) / line) * far, ash.p[1], ash.p[2] + ((roll.p[2] - ash.p[2]) / line) * far];
+        ash.data.homeX = ash.p[0];
+        ash.data.homeZ = ash.p[2];
+      }
       const at: Flat = [t.p[0], t.p[2]];
       const apart = gapBetween(footprintOf(t), footprintOf(g)) * 1000;
       const answer = freePlaceNear(n.things, t.id, at)!;
@@ -652,46 +691,57 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // lead's B1849, 2, Dec 6, 2026): the keys, the roll, the ashtray and the bottle asked (0.44, 0) and the bottle
   // asked (-0.09, 0.34), each with no margin, had been answered places over a man's stacks or the player's own.
   // Before and after are in that commit's message.
-  const BEFORE: [string, Flat, number, Flat][] = [
+  // 27 were read again on the commit that lays the ranking card at (0, 0.161), the house card at (0.000, 0.281) and
+  // the ashtray at (-0.163, 0.184) (the lead's B1897, B1899 and B1931, Dec 6, 2026): the answers about the three
+  // move with them. Before and after are in that commit's message.
+  // 14 were read again on the commit that lays the ashtray at (-0.152, 0.182) and the house card at (0.005, 0.286)
+  // (the lead's B2219 and B2240, Dec 7, 2026): 12 asked (-0.09, 0.34) or (0, 0.17), by the two, and the house card's
+  // own two. Before and after are in that commit's message.
+    const BEFORE: [string, Flat, number, Flat][] = [
     ["keys", [0.44, 0], 0, [0.3111032802226158, -0.11388430809655269]],
     ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
     ["keys", [-0.09, 0.34], 0, [-0.2749116220892351, 0.20491228029044245]],
-    ["keys", [-0.09, 0.34], 0.01, [-0.10499148795045171, 0.06540893079156501]],
-    ["keys", [0, 0.17], 0, [-0.010473405903434136, 0.06652871041307196]],
-    ["keys", [0, 0.17], 0.01, [-0.011717521103193858, 0.05660379327686388]],
+    ["keys", [-0.09, 0.34], 0.01, [0.1659364920893878, 0.24791030450164991]],
+    ["keys", [0, 0.17], 0, [-0.011480158169167967, 0.05758467200416617]],
+    ["keys", [0, 0.17], 0.01, [-0.011729591836217454, 0.04756055915124506]],
     ["roll.You.0", [0.44, 0], 0, [0.4672489074422174, 0.06447865571803955]],
     ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
-    ["roll.You.0", [-0.09, 0.34], 0, [-0.12953761817438925, 0.3291475003295919]],
-    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.13891778641654753, 0.3196026920377948]],
-    ["roll.You.0", [0, 0.17], 0, [-0.012193976578140645, 0.07881169518402172]],
-    ["roll.You.0", [0, 0.17], 0.01, [-0.012714551260706287, 0.06879555253725811]],
+    ["roll.You.0", [-0.09, 0.34], 0, [-0.1337827486841698, 0.32960428368707434]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.1440727743641218, 0.3190206036176735]],
+    ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
+    ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
     ["glass.You", [0.44, 0], 0, [0.4395003272864306, 0.18099931029476152]],
     ["glass.You", [0.44, 0], 0.01, [0.245730624644187, 0.04313246803583457]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
     ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
     ["glass.You", [-0.09, 0.34], 0, [-0.2667036496553462, 0.21062913698022753]],
-    ["glass.You", [-0.09, 0.34], 0.01, [0.16488481157836835, 0.3070950941855208]],
-    ["glass.You", [0, 0.17], 0, [0.14681157358953334, 0.20076299498041544]],
-    ["glass.You", [0, 0.17], 0.01, [0.16190131117453146, 0.20666013420553137]],
-    ["stack", [0.44, 0], 0, [0.44074938941720143, 0.058995240617370076]],
+    ["glass.You", [-0.09, 0.34], 0.01, [0.1598441050662004, 0.307107399560547]],
+    ["glass.You", [0, 0.17], 0, [0.14455465069042306, 0.20174827497313513]],
+    ["glass.You", [0, 0.17], 0.01, [0.1575646831721853, 0.20764798290544792]],
+    // Two of the 64 are read again on the commit by which freePlaceNear takes the let-go's keep-out (B2061): a stack
+    // is read against the other men's piles. Asked (0.44, 0), by Donnie's money: was (0.44074938941720143,
+    // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
+    // one below, 183.0 mm from the asked place. Asked (0.3, 0.2): was (0.29078421805071725, 0.11550106886437389),
+    // 85.0 mm from the asked place; now 87.0 mm. The other 62 are as they were.
+    ["stack", [0.44, 0], 0, [0.2873912303900762, -0.10099288805725501]],
     ["stack", [0.44, 0], 0.01, [0.27580401052689296, -0.11065115020164672]],
-    ["stack", [0.3, 0.2], 0, [0.29078421805071725, 0.11550106886437389]],
+    ["stack", [0.3, 0.2], 0, [0.27897434359127504, 0.11557890208850484]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
     ["stack", [-0.09, 0.34], 0, [-0.25186595350757957, 0.3663706862838671]],
-    ["stack", [-0.09, 0.34], 0.01, [-0.1127158770201292, 0.07095727303789373]],
-    ["stack", [0, 0.17], 0, [-1.6349034768617175e-17, 0.08099999999999995]],
-    ["stack", [0, 0.17], 0.01, [-0.013691957581810361, 0.07094178329094593]],
+    ["stack", [-0.09, 0.34], 0.01, [-0.11345898839263038, 0.06198799331037064]],
+    ["stack", [0, 0.17], 0, [-1.8002307947466105e-17, 0.07199999999999994]],
+    ["stack", [0, 0.17], 0.01, [-0.014702191231954582, 0.06199608538122772]],
     ["house_card", [0.44, 0], 0, [0.3110728260925677, -0.2552915663084913]],
     ["house_card", [0.44, 0], 0.01, [0.2683623754322273, -0.25333086237711433]],
-    ["house_card", [0.3, 0.2], 0, [0.09293550957358987, 0.2954373973055175]],
+    ["house_card", [0.3, 0.2], 0, [0.09314556622899664, 0.28852255774251934]],
     ["house_card", [0.3, 0.2], 0.01, [0.2608007222618305, -0.2533083019588392]],
-    ["house_card", [-0.09, 0.34], 0, [0.00710270844671565, 0.3000492301411831]],
+    ["house_card", [-0.09, 0.34], 0, [0.0017297794977462616, 0.3001798097280429]],
     ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
-    ["house_card", [0, 0.17], 0, [0.01, 0.29]],
+    ["house_card", [0, 0.17], 0, [0.005, 0.286]],
     ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
     ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
     ["ranking_card", [0.44, 0], 0.01, [0.23281562280794962, 0.07399076866435618]],
@@ -699,24 +749,24 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ranking_card", [0.3, 0.2], 0.01, [0.21442419592698742, 0.09818751669241446]],
     ["ranking_card", [-0.09, 0.34], 0, [0.20380784302198376, 0.20342419182457866]],
     ["ranking_card", [-0.09, 0.34], 0.01, [0.21410618476528506, 0.09903645838529321]],
-    ["ranking_card", [0, 0.17], 0, [0, 0.17]],
+    ["ranking_card", [0, 0.17], 0, [0, 0.161]],
     ["ranking_card", [0, 0.17], 0.01, [0.2138948395346734, 0.10018597833933075]],
     ["ashtray", [0.44, 0], 0, [0.28323472683457585, -0.13364373958165793]],
     ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
     ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
-    ["ashtray", [-0.09, 0.34], 0, [-0.14980515386904358, 0.18729327594797912]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.1547151029375013, 0.18604885368472035]],
     ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
-    ["ashtray", [0, 0.17], 0, [-0.005742698284865937, 0.04212888748271165]],
-    ["ashtray", [0, 0.17], 0.01, [-0.005991753422961371, 0.03213013784398544]],
+    ["ashtray", [0, 0.17], 0, [-0.005746953411148756, 0.033120591298434865]],
+    ["ashtray", [0, 0.17], 0.01, [-0.00599592215105305, 0.023122333496346237]],
     ["whiskey_bottle", [0.44, 0], 0, [0.31055866238088903, -0.11477778580969131]],
     ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
     ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
     ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
-    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.26901222370743394, 0.20870406037001873]],
-    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.16715872142980562, 0.2544991696380221]],
-    ["whiskey_bottle", [0, 0.17], 0, [-0.01097548864310361, 0.06557520098633123]],
-    ["whiskey_bottle", [0, 0.17], 0.01, [-0.011225348902311359, 0.05554917413132664]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.2705282030657068, 0.20908564670798313]],
+    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.1619746994616912, 0.2612297592285609]],
+    ["whiskey_bottle", [0, 0.17], 0, [-0.010723374875132882, 0.05650546607308621]],
+    ["whiskey_bottle", [0, 0.17], 0.01, [-0.01196772619339994, 0.04657887729501149]],
   ];
   it(`${BEFORE.length} calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m`, () => {
     let most = 0;
@@ -736,5 +786,106 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
       expect(off, `${what} asked (${at[0]}, ${at[1]}) with ${room}: (${now[0]}, ${now[1]}) against (${was[0]}, ${was[1]})`).toBeLessThanOrEqual(1e-12);
     }
     console.log(`the call's answers against the pinned ones, ${BEFORE.length} calls, MEASURED: the most any differs is ${(most * 1000).toExponential(2)} mm; ${rings} rings gone out over in all, ${read} places read`);
+  });
+});
+
+/**
+ * THE PIN BY DONNIE'S MONEY IS THE NEAREST PLACE (the lead's B2100, 2, Dec 6, 2026: "show that 183.0 mm is the
+ * nearest place a stack may lie, by the test's own rays or by your 10 mm grid (the nearest free place of the grid
+ * against the answer, within one step of the grid). If a nearer free place exists, that is a failed row").
+ * Free here is the test's own reading: 5 mm clear of what stands, of the two cards of words, of the other men's
+ * piles and of the fan's row, the whole outline on the felt.
+ */
+describe("the stack asked by a man's money is answered the nearest place it may lie (B2100, 2)", () => {
+  it("seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 10 mm grid", () => {
+    const n = makeWorld(2, true);
+    const stack = moneyOf(n.things, "You").filter((t) => t.kind === "stack")[0]!;
+    takeUp(n, stack.id, [0.1, 0.25]);
+    const at: Flat = [0.44, 0];
+    const answer = freePlaceNear(n.things, stack.id, at)!;
+    expect(answer, "an answer").not.toBeNull();
+    const far = Math.hypot(answer[0] - at[0], answer[1] - at[1]) * 1000;
+    const rays = nearestByRays(n.things, stack, at);
+    const others = [...barring(n.things), ...menPilesFor(n.things, stack)].filter((g) => g !== stack).map((g) => footprintOf(g));
+    others.push(fanRowOutline());
+    const gap = gapAt(n.things, stack, answer, others);
+    let grid = Infinity;
+    let gridAt: Flat = [NaN, NaN];
+    for (let i = -52; i <= 52; i++)
+      for (let j = -52; j <= 52; j++) {
+        const p: Flat = [i / 100, j / 100];
+        const d = Math.hypot(p[0] - at[0], p[1] - at[1]);
+        if (d >= grid) continue;
+        const poly = footprintOf({ ...stack, p: [p[0], stack.p[1], p[1]], q: qLying(yawOf(stack.q)) });
+        if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
+        if (gapAt(n.things, stack, p, others) >= LAY_CLEAR_M * 1000) { grid = d; gridAt = p; }
+      }
+    console.log(`MEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far.toFixed(1)} mm from the asked place, ${gap.toFixed(2)} mm clear; the nearest free place by rays ${rays.toFixed(1)} mm; the nearest free place of a 10 mm grid (${gridAt[0]}, ${gridAt[1]}), ${(grid * 1000).toFixed(1)} mm`);
+    expect(far, "the answer is not the asked place").toBeGreaterThan(0);
+    expect(gap, "the answer is 5 mm clear of what stands, the two cards, the other men's piles and the fan's row").toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
+    expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
+    expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
+    expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+  });
+});
+
+describe("how far a laid thing's outline reaches and how far it lies out over the felt's edge: the numbers the ring search read before, to the last bit", () => {
+  /** What lack had written out for every laid thing at every place (letgo.ts before farthestCorner): both numbers in one walk of the corners. */
+  const before = (poly: readonly Flat[], c: Flat, within: number): [number, number] => {
+    let r = 0;
+    let out = 0;
+    for (const p of poly) {
+      r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
+      out = Math.max(out, hyp2(p[0], p[1]) - within);
+    }
+    return [r, out];
+  };
+  it("200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places", () => {
+    const random = createRandom(20261207).stream("outlines");
+    const odd = [NaN, Infinity, -Infinity, 0, -0, 1e-320, 1e300, -1e300];
+    let read = 0;
+    let off = 0;
+    let oddRead = 0;
+    let outside = 0;
+    let first = "";
+    const one = (poly: Flat[], c: Flat, within: number, what: string) => {
+      const [r, out] = before(poly, c, within);
+      const r2 = farthestCorner(poly, c[0], c[1]);
+      // lack's own line for the length out over the edge, as it is written there; that lack answers as it did is held by the 56 calls above.
+      const out2 = poly.length === 0 ? 0 : Math.max(0, farthestCorner(poly, 0, 0) - within);
+      read++;
+      if (out > 0) outside++;
+      if (!Object.is(r, r2) || !Object.is(out, out2)) {
+        off++;
+        if (!first) first = `${what}: reach ${r} against ${r2}, out ${out} against ${out2}`;
+      }
+    };
+    for (let i = 0; i < 200_000; i++) {
+      const n = Math.floor(random.next() * 13);
+      const poly: Flat[] = [];
+      const cx = (random.next() - 0.5) * 1.2;
+      const cz = (random.next() - 0.5) * 1.2;
+      for (let k = 0; k < n; k++) poly.push([cx + (random.next() - 0.5) * 0.3, cz + (random.next() - 0.5) * 0.3]);
+      const isOdd = i % 10 === 0 && n > 0;
+      if (isOdd) {
+        poly[Math.floor(random.next() * n)]![Math.floor(random.next() * 2)] = odd[Math.floor(random.next() * odd.length)]!;
+        oddRead++;
+      }
+      const within = i % 7 === 0 ? -random.next() : TABLE.feltRadius - random.next() * 0.02;
+      one(poly, [cx, cz], within, `drawn ${i}`);
+    }
+    const n = makeWorld(2, true);
+    let things = 0;
+    for (const t of n.things.list) {
+      const poly = footprintOf(t) as Flat[];
+      one(poly, [t.p[0], t.p[2]], TABLE.feltRadius - LET_GO.edgeM, `the thing ${t.id}`);
+      one(poly, [t.p[0], t.p[2]], TABLE.feltRadius, `the thing ${t.id}, asked`);
+      things++;
+    }
+    console.log(`MEASURED ${read} outlines read both ways (200,000 drawn, ${oddRead} of them with an odd corner; ${things} things of seed 2 after the deal, twice each): ${off} with a number off by any bit; ${outside} lay out over the edge.${first ? ` The first: ${first}.` : ""}`);
+    expect(things, "things read").toBeGreaterThan(20);
+    expect(outside, "outlines out over the edge among those read").toBeGreaterThan(1000);
+    expect(read - outside, "outlines inside the edge among those read").toBeGreaterThan(1000);
+    expect(off, `outlines with a number off by any bit${first ? ` (the first: ${first})` : ""}`).toBe(0);
   });
 });
