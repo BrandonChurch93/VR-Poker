@@ -222,6 +222,8 @@ export const realTablePort = (): TablePort => {
         }
       : {}),
     // the table's free place, asked of the table itself (a table without the call: left out, the hand lays the thing where the pointer stands)
+    // the table's let-go takes a named place (the lead's B1908, 2), where the table in this tree says so
+    ...((table as unknown as { LET_GO_TAKES_PLACE?: boolean }).LET_GO_TAKES_PLACE === true ? { letGoTakesPlace: true } : {}),
     ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
     rowOfFan: (world) => {
       const held = heldFan(world);

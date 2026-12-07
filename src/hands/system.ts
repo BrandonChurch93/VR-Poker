@@ -210,6 +210,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     return g;
   };
 
+  /** The press by which a source names the place of a thing let go this tick, and the places so named this tick, by side (the system's step, below). */
+  const LET_GO_TO = "letgo.to:";
+  let namedNow: Partial<Record<HandSide, [number, number]>> = {};
   const releaseHold = (st: HandState, m: HandMore, tick: number) => {
     m.lastHeld = st.holds;
     m.letGoAt = tick;
@@ -349,7 +352,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
       else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
     }
-    if (letGo) releaseHold(st, m, tick);
+    if (letGo) {
+      releaseHold(st, m, tick);
+      // the place the source names for the thing let go this tick (the lead's B1908, 2; state.ts, sentTo)
+      const named = namedNow[side];
+      if (named && m.lastHeld !== null) m.sentTo = { id: m.lastHeld, at: [named[0], named[1]], tick };
+    }
     if (st.holds === null && !letGo) {
       const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && !striking && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
@@ -714,7 +722,20 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       more.knocks = [];
       more.knockMoves = [];
       world.hands.cardsTapped = null;
-      world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
+      // THE PLACE A SOURCE NAMES FOR A THING LET GO THIS TICK (the lead's B1908, 2): the press "letgo.to:<side>:<x>:<z>"
+      // is the hands' own word from the source to this step; it is taken off the list, so no other system sees it,
+      // and the place is written into the hands' slice on the tick that hand lets go (stepHand, below). A place
+      // named the tick before is taken off first.
+      namedNow = {};
+      for (const side of HAND_SIDES) if (more[side].sentTo !== undefined) delete more[side].sentTo;
+      const pressed = Array.isArray(inputs.presses) ? inputs.presses : [];
+      for (const name of pressed) {
+        if (typeof name !== "string" || !name.startsWith(LET_GO_TO)) continue;
+        const [sideName, x, z] = name.slice(LET_GO_TO.length).split(":");
+        const at: [number, number] = [Number(x), Number(z)];
+        if ((sideName === "left" || sideName === "right") && Number.isFinite(at[0]) && Number.isFinite(at[1]) && Math.abs(at[0]) < 10 && Math.abs(at[1]) < 10) namedNow[sideName] = at;
+      }
+      world.hands.presses = pressed.filter((name) => typeof name === "string" && !name.startsWith("move:") && !name.startsWith(LET_GO_TO));
       const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
         ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }
         : { p: [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };

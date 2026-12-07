@@ -140,4 +140,12 @@ export interface TablePort {
    * thing where the pointer stands, as before.
    */
   freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
+  /**
+   * THE TABLE'S LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; the table's LET_GO_TAKES_PLACE): true where the
+   * table reads world.hands.more[side].sentTo (state.ts) on the tick a hand lets a thing go and brings the thing to
+   * that place on a way of its own. The last stroke is then made at one set speed and asks the table's play
+   * (restOf, letGoAhead) nothing. Absent on a table that does not: the stroke reads its speed from the table's play,
+   * as before.
+   */
+  letGoTakesPlace?: boolean;
 }

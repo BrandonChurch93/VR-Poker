@@ -79,6 +79,8 @@ interface Hand extends HandPose {
   stroke: { step: Vec3; left: number } | null;
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
   sendTo: Vec3 | null;
+  /** The place [x, z] the hand names for the thing it let go by the stroke THIS tick, on a table that takes a place (the lead's B1908, 2); null on every other tick. */
+  named: [number, number] | null;
   /** How far the place the stroke lets go from is turned about the shoulder's upright off the line straight out, degrees (STROKE_TURNS_DEG). */
   sendTurn: number;
   /** The stroke's speed as last read for this hand's waiting place, m/s (null: not read yet): the stroke's length when a turn of its line is looked for. */
@@ -201,7 +203,8 @@ const BACK_INSIDE_M = 0.002;
 // of 2.2 m/s, this tree's table, seed 2: a stack sent to (0, -0.44) was let go 546 mm from it and went 295 mm, and
 // the keys 575 mm from it went 455 mm. The speed is still the least by which the table's own play (TablePort.restOf:
 // its fall, its slide and the felt's drag) brings the thing to the place; its most is now 3.25 m/s (54.17 mm a tick).
-export const STROKE = { ticks: 4, mostSpeed: 3.25, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2, 2.5, 2.75, 3, 3.25] };
+// (setSpeed: the stroke's one speed on a table whose let-go takes a named place, the lead's B1908, 2: 33.3 mm a tick, under the reach's largest step)
+export const STROKE = { ticks: 4, mostSpeed: 3.25, setSpeed: 2.0, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2, 2.5, 2.75, 3, 3.25] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -256,7 +259,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -805,9 +808,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
   const comesBack = (world: Readonly<World>, shape: ThingShape): boolean =>
     shape.where === "table" && STROKE_BACK.kinds.includes(shape.kind) && port.playersLying?.(world, shape.id) === true;
+  /**
+   * THE TABLE TAKES THE PLACE THE HAND NAMES (the lead's B1908, 2: "the table's let-go takes the place the hand names
+   * (the free-place answer already given) and brings the thing there on a computed way, as it already does for a
+   * thing's home; the hand makes its stroke at a set speed and asks nothing of the table inside a tick"). MEASURED
+   * before this on a merge with the table's 40811bae (tests/hands.stroke-calls): the stroke asked the table's play
+   * 147 to 234 times a carry, one call of it 7 to 198 ms, the hands' own step 201 to 8167 ms at the worst. So on a
+   * table that says it takes a place the stroke's speed is STROKE.setSpeed, it does not rise, and on the tick the
+   * thing is let go the place is named (h.named; `at`, below, hands it on as a press; system.ts writes it into
+   * the hands' slice). A table that does not say so: as before.
+   */
+  const takesPlace = (): boolean => port.letGoTakesPlace === true;
   /** The thing in a carrying hand, if it is one the last stroke sends on (the bound's flag on, and a table that can say where it would rest). */
   const strokes = (world: Readonly<World>, h: Hand): ThingShape | null => {
-    if (!HOVER.onArm || !BOUND.on || !port.restOf || h.mode !== "carry") return null;
+    if (!HOVER.onArm || !BOUND.on || (!port.restOf && !takesPlace()) || h.mode !== "carry") return null;
     const shape = held(world, h);
     return shape && goesByStroke(shape) && (TURNS[h.turn] === "down" || TURNS[h.turn] === "up") ? shape : null;
   };
@@ -998,6 +1012,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.curl = CURLS.open;
     h.follow = ticks(FOLLOW_S);
     h.stroke = null;
+    // the place the hand names for the thing it lets go this tick (takesPlace, above)
+    h.named = takesPlace() && h.sendTo ? [h.sendTo[0], h.sendTo[2]] : null;
     h.sendTo = null;
     h.sendTurn = 0;
     h.sendAbout = null;
@@ -1494,8 +1510,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // home at (-0.39, 0.2), the ashtray in the line, the waiting place went between (-0.272, 0.345) and
         // (-0.037, 0.633) every few ticks and the stroke was not made in 102 ticks.)
         const De = Math.hypot(a[0] - atEdge[0], a[2] - atEdge[2]);
-        const along: Vec3 = port.letGoAhead && De > 1e-6 ? [(a[0] - atEdge[0]) / De, 0, (a[2] - atEdge[2]) / De] : u;
-        const about = port.letGoAhead ? strokeSpeedAbout(world, h, sent.id, atEdge, along, De, true) : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
+        const along: Vec3 = (port.letGoAhead || takesPlace()) && De > 1e-6 ? [(a[0] - atEdge[0]) / De, 0, (a[2] - atEdge[2]) / De] : u;
+        const about = takesPlace() ? STROKE.setSpeed : port.letGoAhead ? strokeSpeedAbout(world, h, sent.id, atEdge, along, De, true) : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
         h.sendAbout = about;
         const needs = ((STROKE.ticks + 1) * about) / hz;
         // the place to wait: back along the line from the bound until the stroke has its room there (the line
@@ -1572,7 +1588,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const stood = dist(next, h.p) < 1e-4;
       if (dist(h.p, wait.at) < STROKE.nearM || stood) {
         const room = roomTo(side, h.p, wait.u);
-        let full = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
+        let full = takesPlace() ? STROKE.setSpeed : strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
         // what lies low is ridden over (STROKE_RISES_M, above)
         let rise = 0;
         // (AND WHAT THE THING WOULD BE PUT ASIDE BY, the lead's B1455, 2: MEASURED before this, on this tree's table,
@@ -1581,7 +1597,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // line beside their own and lay 42.5 mm from the place, and the ashtray was moved 5.6 mm. The table's
         // play says where the thing would lie: farther than STROKE_OFF_M from the place, across the felt, the
         // stroke rises as for a let-go that does not fly.)
-        if (!strokeFlies(world, wait.id, wait.from, wait.u, full, 0) || offPlace(world, wait.id, wait.from, wait.u, wait.D, full, 0) > STROKE_OFF_M) {
+        if (!takesPlace() && (!strokeFlies(world, wait.id, wait.from, wait.u, full, 0) || offPlace(world, wait.id, wait.from, wait.u, wait.D, full, 0) > STROKE_OFF_M)) {
           for (const up of STROKE_RISES_M) {
             const v = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D, up);
             if (!strokeFlies(world, wait.id, wait.from, wait.u, v, up) || offPlace(world, wait.id, wait.from, wait.u, wait.D, v, up) > STROKE_OFF_M) continue;
@@ -1713,6 +1729,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (every thing's shape is read once in the step: everything, above)
     stepping = true;
     shapesNow = null;
+    // (a place named for a let-go is the one tick's)
+    s.left.named = null;
+    s.right.named = null;
     try {
       clearStaleHold(world, "left");
       clearStaleHold(world, "right");
@@ -1755,7 +1774,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           stepOnce(world);
         }
       }
-      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: (["left", "right"] as const).flatMap((side) => (s[side].named ? [`letgo.to:${side}:${s[side].named![0]}:${s[side].named![1]}`] : [])) };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
     load(state: unknown) {

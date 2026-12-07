@@ -30,6 +30,13 @@ export interface HandMore {
    * way ends, and where it then lies [x, z]. The hold is not given before that tick. Absent before any.
    */
   slide?: { id: string; until: number; ends: [number, number]; arrives: boolean };
+  /**
+   * THE PLACE THE HAND NAMES FOR THE THING IT LETS GO (the lead's B1908, 2): the thing's id, the place across the
+   * felt [x, z] (the answer the table's free place gave when the button came up over a place past the bound) and the
+   * tick of the let-go. Here on that one tick only, for a thing let go by the last stroke on a table that takes a
+   * place (port.letGoTakesPlace); the table reads it at the release. Absent on every other tick and let-go.
+   */
+  sentTo?: { id: string; at: [number, number]; tick: number };
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */

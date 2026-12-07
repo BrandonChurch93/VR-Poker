@@ -124,7 +124,7 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
                 console.log(
                   `${run}: let go at tick ${tick}; the wrist's last ${strokeSteps.length} steps, mm: ${strokeSteps.map((d) => d.toFixed(2)).join(", ")} (a step at the set speed: ${want.toFixed(2)})`,
                 );
-                for (const d of strokeSteps.slice(-STROKE.ticks))
+                for (const d of strokeSteps)
                   expect
                     .soft(
                       Math.abs(d - want),
@@ -148,13 +148,16 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
             .soft(named.length, `${run}: let-goes that name a place`)
             .toBe(1);
           expect.soft(named[0]?.id, `${run}: the thing named`).toBe(id);
-          expect.soft(ans, `${run}: the table gave an answer`).not.toBeNull();
-          if (named[0] && ans)
+          // (a tree whose table has no freePlace gives no answer: the place named is then the pointer's own)
+          if (tablePort.freePlace)
+            expect.soft(ans, `${run}: the table gave an answer`).not.toBeNull();
+          const want = ans ?? [px, pz];
+          if (named[0])
             expect
               .soft(
-                Math.hypot(named[0].at[0] - ans[0], named[0].at[1] - ans[1]) *
+                Math.hypot(named[0].at[0] - want[0], named[0].at[1] - want[1]) *
                   1000,
-                `${run}: the place named, off the table's answer, mm`,
+                `${run}: the place named, off ${ans ? "the table's answer" : "the pointer's place (this table gives no answer)"}, mm`,
               )
               .toBeLessThanOrEqual(0.001);
           expect
