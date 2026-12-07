@@ -1,0 +1,182 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/temple_row.py",
+ "box": [
+  1040,
+  490,
+  1120,
+  610
+ ],
+ "darkUnderLum": 40,
+ "skinPx": "lum over 105 and red over 150",
+ "nearLevels": 2.0,
+ "fill": false,
+ "runPx": 5,
+ "plate": {
+  "still": "nohead.rough.x3.rest.rest.png",
+  "stillSha256": "8aca6dec547a6fcae1ecef01ab4e46c186ed8cf99a65302cd138e4ae7ae0733c",
+  "head": null,
+  "headSha256": null,
+  "pxWhereItKnowsTheBackground": 9600
+ },
+ "stills": {
+  "hs5": {
+   "still": "hs5.rough.x3.rest.rest.png",
+   "stillSha256": "bd98b27fadffdfe3528dfa23659c420bb318cfd2218c1de438c423c060a34f8d",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3227,
+   "darkHairPx": 3662,
+   "skinPx": 2618,
+   "stripPx": 93,
+   "stripPxInUprightRuns": 29,
+   "longestUprightRunPx": 7,
+   "stripPx_leftHalf_rightHalf": [
+    55,
+    38
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    35,
+    58
+   ],
+   "stripPx_meanColour": [
+    85.1,
+    46.5,
+    41.2
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1123,
+   "head": "hs5.glb",
+   "headSha256": "de257aa129034bbe56e428ef791d9712b58e55b369583a8aa197afa71951313b",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 30,
+    "ofThemDark": 764,
+    "ofThemSkin": 0,
+    "stripPxNotOnThem": 63
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 93,
+    "his": 139,
+    "met": true
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 29,
+    "his": 43,
+    "met": true
+   },
+   "met": true
+  },
+  "hs4": {
+   "still": "hs4.rough.x3.rest.rest.png",
+   "stillSha256": "9dc397c259a8e5ff41b6b644d7670dc567e97b3e06485d53cae1ecfc44854fcf",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3226,
+   "darkHairPx": 3383,
+   "skinPx": 2714,
+   "stripPx": 277,
+   "stripPxInUprightRuns": 198,
+   "longestUprightRunPx": 21,
+   "stripPx_leftHalf_rightHalf": [
+    105,
+    172
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    132,
+    145
+   ],
+   "stripPx_meanColour": [
+    104.9,
+    51.5,
+    43.8
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1135,
+   "head": "hs4.glb",
+   "headSha256": "e20022f23c9a9ab9b2a1e0701dff7fbab74b59a212d0458b873c73b9a9e73851",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 198,
+    "ofThemDark": 503,
+    "ofThemSkin": 93,
+    "stripPxNotOnThem": 79
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 277,
+    "his": 139,
+    "met": false
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 198,
+    "his": 43,
+    "met": false
+   },
+   "met": false
+  }
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ],
+  "fovDeg": 26.3,
+  "pxOfTheBox": 9600,
+  "backgroundPx": 3423,
+  "darkHairPx": 3363,
+  "skinPx": 2675,
+  "stripPx": 139,
+  "stripPxInUprightRuns": 43,
+  "longestUprightRunPx": 7,
+  "stripPx_leftHalf_rightHalf": [
+   109,
+   30
+  ],
+  "stripPx_upperHalf_lowerHalf": [
+   48,
+   91
+  ],
+  "stripPx_meanColour": [
+   117.6,
+   55.8,
+   38.7
+  ],
+  "darkPxApartFromTheLargestDarkBody": 1108
+ }
+}

@@ -1,0 +1,2237 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/saw_edge_rows.py",
+ "box": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "rowsFile": "vince.hairline.rows39.json",
+ "runPx": 3,
+ "jumpPx": 2,
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "jumps": [
+   {
+    "columns": [
+     820,
+     821
+    ],
+    "tops": [
+     540,
+     518
+    ]
+   },
+   {
+    "columns": [
+     833,
+     834
+    ],
+    "tops": [
+     521,
+     553
+    ]
+   },
+   {
+    "columns": [
+     1063,
+     1064
+    ],
+    "tops": [
+     570,
+     568
+    ]
+   }
+  ]
+ },
+ "stills": {
+  "hs4": {
+   "still": "hs4.rough.x3.rest.rest.png",
+   "stillSha256": "9dc397c259a8e5ff41b6b644d7670dc567e97b3e06485d53cae1ecfc44854fcf",
+   "head": "hs4.glb",
+   "headSha256": "e20022f23c9a9ab9b2a1e0701dff7fbab74b59a212d0458b873c73b9a9e73851",
+   "rowsLargestGapMm": 0.0,
+   "jumps": [
+    {
+     "columns": [
+      838,
+      839
+     ],
+     "tops": [
+      522,
+      548
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5068,
+       "a row of the island"
+      ],
+      [
+       1861,
+       "a hair-and-skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5068,
+       "a row of the island"
+      ],
+      [
+       1861,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      992,
+      993
+     ],
+     "tops": [
+      543,
+      545
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      994,
+      995
+     ],
+     "tops": [
+      544,
+      546
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1012,
+      1013
+     ],
+     "tops": [
+      552,
+      554
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       5785,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       1688,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1017,
+      1018
+     ],
+     "tops": [
+      557,
+      559
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4989,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4989,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1037,
+      1038
+     ],
+     "tops": [
+      571,
+      566
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4255,
+       "a skin row"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1039,
+      1040
+     ],
+     "tops": [
+      567,
+      572
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       4291,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1055,
+      1056
+     ],
+     "tops": [
+      572,
+      570
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4279,
+       "a skin row"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4279,
+       "a skin row"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1056,
+      1057
+     ],
+     "tops": [
+      570,
+      572
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ]
+    }
+   ],
+   "jumpsCount": 9,
+   "thePxJustAboveTheTops_byKindOfRow": {
+    "a row of the island": 12,
+    "a hair-and-skin row": 1,
+    "a skin row": 5
+   },
+   "jumpsWithBothSidesOnTheIsland": 5,
+   "jumpsWithASideOffTheIsland": 4,
+   "spot": {
+    "box": [
+     1026,
+     556,
+     1052,
+     572
+    ],
+    "pxNeitherDarkNorSkin": 64,
+    "byKindOfRow": {
+     "a row of the island": 64
+    },
+    "rows": [
+     4982,
+     4983,
+     5763,
+     5764,
+     5768
+    ],
+    "meanColourInTheStill": [
+     93.2,
+     57.1,
+     52.0
+    ],
+    "theTexelsUnderThem_meanColour": [
+     46.6,
+     27.7,
+     37.7
+    ],
+    "theTexelsUnderThem_darkUnderLum40": 55,
+    "theTexelsUnderThem_lumOver40": 9,
+    "theTexelsUnderThem_skin": 0
+   }
+  },
+  "hs5": {
+   "still": "hs5.rough.x3.rest.rest.png",
+   "stillSha256": "bd98b27fadffdfe3528dfa23659c420bb318cfd2218c1de438c423c060a34f8d",
+   "head": "hs5.glb",
+   "headSha256": "de257aa129034bbe56e428ef791d9712b58e55b369583a8aa197afa71951313b",
+   "rowsLargestGapMm": 0.0,
+   "jumps": [
+    {
+     "columns": [
+      838,
+      839
+     ],
+     "tops": [
+      522,
+      548
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5068,
+       "a row of the island"
+      ],
+      [
+       1861,
+       "a hair-and-skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5068,
+       "a row of the island"
+      ],
+      [
+       1861,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      992,
+      993
+     ],
+     "tops": [
+      543,
+      545
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      994,
+      995
+     ],
+     "tops": [
+      544,
+      546
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1012,
+      1013
+     ],
+     "tops": [
+      552,
+      554
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       5785,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       1688,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1017,
+      1018
+     ],
+     "tops": [
+      557,
+      559
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4989,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4989,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1037,
+      1038
+     ],
+     "tops": [
+      571,
+      566
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4255,
+       "a skin row"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1038,
+      1039
+     ],
+     "tops": [
+      566,
+      571
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1055,
+      1056
+     ],
+     "tops": [
+      572,
+      570
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4279,
+       "a skin row"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4279,
+       "a skin row"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1056,
+      1057
+     ],
+     "tops": [
+      570,
+      572
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ]
+    }
+   ],
+   "jumpsCount": 9,
+   "thePxJustAboveTheTops_byKindOfRow": {
+    "a row of the island": 12,
+    "a hair-and-skin row": 1,
+    "a skin row": 5
+   },
+   "jumpsWithBothSidesOnTheIsland": 5,
+   "jumpsWithASideOffTheIsland": 4,
+   "spot": {
+    "box": [
+     1026,
+     556,
+     1052,
+     572
+    ],
+    "pxNeitherDarkNorSkin": 60,
+    "byKindOfRow": {
+     "a row of the island": 60
+    },
+    "rows": [
+     4982,
+     4983,
+     5763,
+     5764,
+     5768
+    ],
+    "meanColourInTheStill": [
+     95.3,
+     59.5,
+     54.3
+    ],
+    "theTexelsUnderThem_meanColour": [
+     47.7,
+     30.9,
+     40.5
+    ],
+    "theTexelsUnderThem_darkUnderLum40": 46,
+    "theTexelsUnderThem_lumOver40": 14,
+    "theTexelsUnderThem_skin": 0
+   }
+  },
+  "pair": {
+   "still": "a291.rough.x3.rest.rest.png",
+   "stillSha256": "223b748ad82fc6b270527c1a493abcf12d5f4b9471cd4afbd1c573f4a702172c",
+   "head": "vince-head.rough.a291090d.glb",
+   "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+   "rowsLargestGapMm": 0.0,
+   "jumps": [
+    {
+     "columns": [
+      916,
+      917
+     ],
+     "tops": [
+      529,
+      526
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4296,
+       "a hair-and-skin row"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      917,
+      918
+     ],
+     "tops": [
+      526,
+      523
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      918,
+      919
+     ],
+     "tops": [
+      523,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       4296,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      919,
+      920
+     ],
+     "tops": [
+      530,
+      527
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4296,
+       "a hair-and-skin row"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      920,
+      921
+     ],
+     "tops": [
+      527,
+      525
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5022,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      921,
+      922
+     ],
+     "tops": [
+      525,
+      531
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5022,
+       "a row of the island"
+      ],
+      [
+       4296,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      922,
+      923
+     ],
+     "tops": [
+      531,
+      528
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4296,
+       "a hair-and-skin row"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      923,
+      924
+     ],
+     "tops": [
+      528,
+      532
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       4296,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      926,
+      927
+     ],
+     "tops": [
+      532,
+      527
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4296,
+       "a hair-and-skin row"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      927,
+      928
+     ],
+     "tops": [
+      527,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      928,
+      929
+     ],
+     "tops": [
+      530,
+      533
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      930,
+      931
+     ],
+     "tops": [
+      532,
+      528
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      931,
+      932
+     ],
+     "tops": [
+      528,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      932,
+      933
+     ],
+     "tops": [
+      530,
+      532
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      933,
+      934
+     ],
+     "tops": [
+      532,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      934,
+      935
+     ],
+     "tops": [
+      530,
+      527
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      935,
+      936
+     ],
+     "tops": [
+      527,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      936,
+      937
+     ],
+     "tops": [
+      530,
+      533
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      937,
+      938
+     ],
+     "tops": [
+      533,
+      529
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      938,
+      939
+     ],
+     "tops": [
+      529,
+      527
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      939,
+      940
+     ],
+     "tops": [
+      527,
+      531
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      940,
+      941
+     ],
+     "tops": [
+      531,
+      533
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      941,
+      942
+     ],
+     "tops": [
+      533,
+      531
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      942,
+      943
+     ],
+     "tops": [
+      531,
+      528
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      943,
+      944
+     ],
+     "tops": [
+      528,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      944,
+      945
+     ],
+     "tops": [
+      530,
+      532
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      945,
+      946
+     ],
+     "tops": [
+      532,
+      528
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5860,
+       "a row of the island"
+      ],
+      [
+       5860,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      947,
+      948
+     ],
+     "tops": [
+      527,
+      532
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       5817,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       5817,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      948,
+      949
+     ],
+     "tops": [
+      532,
+      534
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       5817,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       4312,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      949,
+      950
+     ],
+     "tops": [
+      534,
+      530
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       5817,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4312,
+       "a hair-and-skin row"
+      ],
+      [
+       5817,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      950,
+      951
+     ],
+     "tops": [
+      530,
+      534
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       4312,
+       "a hair-and-skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5817,
+       "a row of the island"
+      ],
+      [
+       4312,
+       "a hair-and-skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      992,
+      993
+     ],
+     "tops": [
+      543,
+      545
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      994,
+      995
+     ],
+     "tops": [
+      544,
+      546
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4268,
+       "a skin row"
+      ],
+      [
+       4268,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1009,
+      1010
+     ],
+     "tops": [
+      549,
+      551
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       5785,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5785,
+       "a row of the island"
+      ],
+      [
+       4269,
+       "a skin row"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1015,
+      1016
+     ],
+     "tops": [
+      553,
+      555
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5786,
+       "a row of the island"
+      ],
+      [
+       4989,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5786,
+       "a row of the island"
+      ],
+      [
+       4989,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1020,
+      1021
+     ],
+     "tops": [
+      557,
+      555
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1021,
+      1022
+     ],
+     "tops": [
+      555,
+      557
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1026,
+      1027
+     ],
+     "tops": [
+      558,
+      561
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1027,
+      1028
+     ],
+     "tops": [
+      561,
+      559
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1028,
+      1029
+     ],
+     "tops": [
+      559,
+      557
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1029,
+      1030
+     ],
+     "tops": [
+      557,
+      559
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4982,
+       "a row of the island"
+      ],
+      [
+       4982,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1036,
+      1037
+     ],
+     "tops": [
+      560,
+      558
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5764,
+       "a row of the island"
+      ],
+      [
+       5764,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5764,
+       "a row of the island"
+      ],
+      [
+       5764,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1038,
+      1039
+     ],
+     "tops": [
+      559,
+      562
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5764,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5764,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1040,
+      1041
+     ],
+     "tops": [
+      561,
+      563
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1042,
+      1043
+     ],
+     "tops": [
+      562,
+      564
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1044,
+      1045
+     ],
+     "tops": [
+      563,
+      566
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5763,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1045,
+      1046
+     ],
+     "tops": [
+      566,
+      563
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5768,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5763,
+       "a row of the island"
+      ],
+      [
+       5768,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1049,
+      1050
+     ],
+     "tops": [
+      564,
+      566
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4983,
+       "a row of the island"
+      ],
+      [
+       4983,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4983,
+       "a row of the island"
+      ],
+      [
+       4983,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1056,
+      1057
+     ],
+     "tops": [
+      568,
+      570
+     ],
+     "rowJustAboveEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       4984,
+       "a row of the island"
+      ],
+      [
+       4984,
+       "a row of the island"
+      ]
+     ]
+    },
+    {
+     "columns": [
+      1068,
+      1069
+     ],
+     "tops": [
+      568,
+      570
+     ],
+     "rowJustAboveEachTop": [
+      [
+       5766,
+       "a row of the island"
+      ],
+      [
+       5766,
+       "a row of the island"
+      ]
+     ],
+     "rowAtEachTop": [
+      [
+       5766,
+       "a row of the island"
+      ],
+      [
+       5766,
+       "a row of the island"
+      ]
+     ]
+    }
+   ],
+   "jumpsCount": 50,
+   "thePxJustAboveTheTops_byKindOfRow": {
+    "a row of the island": 95,
+    "a hair-and-skin row": 1,
+    "a skin row": 4
+   },
+   "jumpsWithBothSidesOnTheIsland": 47,
+   "jumpsWithASideOffTheIsland": 3,
+   "spot": {
+    "box": [
+     1026,
+     556,
+     1052,
+     572
+    ],
+    "pxNeitherDarkNorSkin": 129,
+    "byKindOfRow": {
+     "a row of the island": 129
+    },
+    "rows": [
+     4982,
+     4983,
+     5763,
+     5764,
+     5768
+    ],
+    "meanColourInTheStill": [
+     118.8,
+     53.9,
+     45.1
+    ],
+    "theTexelsUnderThem_meanColour": [
+     108.0,
+     63.4,
+     64.4
+    ],
+    "theTexelsUnderThem_darkUnderLum40": 34,
+    "theTexelsUnderThem_lumOver40": 95,
+    "theTexelsUnderThem_skin": 25
+   }
+  }
+ }
+}
