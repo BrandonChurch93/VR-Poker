@@ -1,0 +1,82 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_flow_trial.py",
+ "head": "n3p10.glb",
+ "headSha256": "d01017d02815f2a6ff8ef62d96e437d7dbe28f52f88006d3e9ec63c7cf84f753",
+ "headBytes": 4306044,
+ "points": 6664,
+ "hairPoints": 1586,
+ "hairPlaces": 1387,
+ "hairRows": 2728,
+ "joinedPiecesOfHair": 1,
+ "directionFrom": "picture",
+ "his": {
+  "points": 39435,
+  "from": "the head's own 1024 normal picture, 15 places on each of 2629 hair rows",
+  "thePictureTurnsTheNormalDeg_mean_p95": [
+   17.03,
+   43.79
+  ]
+ },
+ "radiusMm": 8.0,
+ "hisPointsReadAtAPlace_least_middle_most": [
+  0,
+  35,
+  455
+ ],
+ "placesWithNoDirectionOfTheirOwn": 172,
+ "sureness_p10_middle_p90": [
+  0.0,
+  0.909,
+  0.982
+ ],
+ "edgesBetweenPlaces": 3963,
+ "edgesWhoseDirectionsDisagreeAfterTheSetting": 116,
+ "c_mm_least_most": [
+  0.0,
+  411.7
+ ],
+ "gradC_onTheHairRows_byArea": {
+  "p5_p25_middle_p75_p95": [
+   0.185,
+   0.464,
+   0.683,
+   0.928,
+   1.568
+  ],
+  "shareWithin_0.8_1.25": 0.311,
+  "shareWithin_0.5_2": 0.71,
+  "shareUnder_0.5_theLinesSpread": 0.283,
+  "shareOver_2_theLinesCrowd": 0.008
+ },
+ "pointsWrittenTwice": 0,
+ "rowBytes_asWritten_float32OnAllPoints": 26656,
+ "rowBytes_reckoned_sparseOnTheHairAlone_uint16IndexAndFloat32": 9516,
+ "tile": {
+  "widthMm": 32.0,
+  "texels": 256,
+  "texelsAMmAcross": 8.0,
+  "strands": 11,
+  "strandWidthsMm": [
+   3.15,
+   3.93,
+   2.07,
+   2.85,
+   2.45,
+   2.31,
+   2.55,
+   2.96,
+   3.1,
+   3.46,
+   3.16
+  ],
+  "seed": 1,
+  "maxSlope": 1.4,
+  "bytes_asOneRowOf8BitSlopes": 256,
+  "widthsReadFromHisFile": null
+ },
+ "leanRow": null,
+ "out": "tl11.glb",
+ "outSha256": "5c8c5b90e3ffa229d59e7327dfce35246e39e88e1a3c2afea964ba220336ca7f",
+ "outBytes": 4332888,
+ "bytesMore": 26844
+}
