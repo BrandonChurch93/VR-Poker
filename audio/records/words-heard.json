@@ -79445,6 +79445,118 @@
    "model": "medium.en",
    "when": "Dec 7, 2026, 10:56 AM MT",
    "file": "out/work/sound/rest-cuts/D3.23.take1/D3.23.wav"
+  },
+  "cb7cf5b2ce343bcfa82ccedd3b3a04ba416dc15d54dae597889e2ea8a826a53d:small.en": {
+   "text": "Pal, you listening? This is the good part!",
+   "words": [
+    {
+     "w": "Pal,",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.285
+    },
+    {
+     "w": "you",
+     "start": 0.64,
+     "end": 0.72,
+     "p": 0.93
+    },
+    {
+     "w": "listening?",
+     "start": 0.72,
+     "end": 1.02,
+     "p": 0.935
+    },
+    {
+     "w": "This",
+     "start": 1.5,
+     "end": 1.62,
+     "p": 0.979
+    },
+    {
+     "w": "is",
+     "start": 1.62,
+     "end": 1.76,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 1.76,
+     "end": 1.92,
+     "p": 0.995
+    },
+    {
+     "w": "good",
+     "start": 1.92,
+     "end": 2.14,
+     "p": 0.949
+    },
+    {
+     "w": "part!",
+     "start": 2.14,
+     "end": 2.54,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 11:10 AM MT",
+   "file": "audio/voice/source/D3.23.take1.remake.wav"
+  },
+  "028b97928ddd94456c0869671964dde2ac18b5b2c99faba2a8c9b6fd78e5f275:small.en": {
+   "text": "Pal, you listening? This is the good part!",
+   "words": [
+    {
+     "w": "Pal,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.398
+    },
+    {
+     "w": "you",
+     "start": 0.58,
+     "end": 0.66,
+     "p": 0.928
+    },
+    {
+     "w": "listening?",
+     "start": 0.66,
+     "end": 0.94,
+     "p": 0.925
+    },
+    {
+     "w": "This",
+     "start": 1.44,
+     "end": 1.56,
+     "p": 0.975
+    },
+    {
+     "w": "is",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.995
+    },
+    {
+     "w": "the",
+     "start": 1.68,
+     "end": 1.84,
+     "p": 0.995
+    },
+    {
+     "w": "good",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.954
+    },
+    {
+     "w": "part!",
+     "start": 2.06,
+     "end": 2.46,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 11:10 AM MT",
+   "file": "out/work/sound/rest-cuts/D3.23.take1.remake/D3.23.wav"
   }
  },
  "rows": {
@@ -110592,20 +110704,20 @@
   "D3.23": {
    "id": "D3.23",
    "piece": "rest9",
-   "take": "D3.23.take1",
+   "take": "D3.23.take1.remake",
    "kind": "line",
    "alone": true,
    "spoken": "Pal, you listening? This is the good part.",
    "cut": {
-    "file": "audio/voice/source/D3.23.take1.wav",
+    "file": "audio/voice/source/D3.23.take1.remake.wav",
     "start": 0.07,
-    "end": 2.73
+    "end": 2.84
    },
-   "sha256": "4de8a7933fd7e687",
+   "sha256": "028b97928ddd9445",
    "first": {
     "model": "small.en",
-    "heard": "Kyle, you listening? This is the good part!",
-    "pass": false,
+    "heard": "Pal, you listening? This is the good part!",
+    "pass": true,
     "want": [
      "pal",
      "you",
@@ -110617,30 +110729,6 @@
      "part"
     ],
     "got": [
-     "kyle",
-     "you",
-     "listening",
-     "this",
-     "is",
-     "the",
-     "good",
-     "part"
-    ],
-    "missing": [
-     "pal"
-    ],
-    "twice": [],
-    "neighbour": [],
-    "other": [
-     "kyle"
-    ],
-    "syllablesLeftOut": []
-   },
-   "second": {
-    "model": "medium.en",
-    "heard": "Cal, you listening? This is the good part!",
-    "pass": false,
-    "want": [
      "pal",
      "you",
      "listening",
@@ -110650,33 +110738,20 @@
      "good",
      "part"
     ],
-    "got": [
-     "cal",
-     "you",
-     "listening",
-     "this",
-     "is",
-     "the",
-     "good",
-     "part"
-    ],
-    "missing": [
-     "pal"
-    ],
+    "missing": [],
     "twice": [],
     "neighbour": [],
-    "other": [
-     "cal"
-    ],
+    "other": [],
     "syllablesLeftOut": []
    },
-   "verdict": "the two hearings differ from the row and from each other: not a failed take, no remake unattended",
-   "pass": null,
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
    "fault": false,
    "remake": false,
-   "listenFirst": true,
-   "by": "both hearings",
-   "when": "Dec 7, 2026, 10:56 AM MT"
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 7, 2026, 11:10 AM MT"
   }
  }
 }

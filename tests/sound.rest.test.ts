@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, REST_TAKES, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -375,6 +375,55 @@ describe("the job's guard", () => {
       expect(rest9Guard([], three[0], three, 10, { ...on, third: "x" }).ok).toBe(false);
       expect(rest9Guard([], three[0], three, 10, { ...on, retry: "x" }).why).toContain("goes to the lead");
       expect(rest9Guard([], { ...three[0], held: ["a hold"] }, three, 10, on).why).toContain("is held");
+    });
+    // The lead's mail B2655 (1), Dec 7, 2026, 11:02 AM MT, on D3.23 (its take passed the measure, was held out of the
+    // game's list at ship for its words, and the hearings wrote "Kyle" and "Cal" for "Pal"): "held out at ship
+    // together with a hearing that wrote a word other than the row's counts as a miss for the guard. Open the guard
+    // for exactly that case ... then ONE take again ... If it is held out again: no third take; both takes kept".
+    it("a unit held out at ship with a hearing that wrote a word other than the row's counts as a miss: one take again, no third (B2655 (1))", () => {
+      const H = R.heldOut;
+      expect(H.rule).toContain("B2655 (1)");
+      expect(H.more).toBe(1);
+      const g1 = rest9Guard([], three[0], three, 10, on);
+      const passed = bought([], "A1.02", 10, 10, tail("A1.02.take1", true), g1.note);
+      // Passed and not held out so: closed, as before.
+      expect(rest9Guard(passed, three[0], three, 10, { ...on, more: "x" }).why).toContain("only after a miss");
+      // Another unit is held out so: closed.
+      expect(rest9Guard(passed, three[0], three, 10, { ...on, more: "x", heldOut: ["A1.01"] }).ok).toBe(false);
+      const g2 = rest9Guard(passed, three[0], three, 10, { ...on, more: "held out at ship, a hearing wrote Kyle for Pal", heldOut: ["A1.02"] });
+      expect(g2.ok).toBe(true);
+      expect(g2.note).toMatch(/^remake of take 1 of 1: held out at ship, a hearing wrote Kyle for Pal; /);
+      expect(g2.note).toContain("B2655 (1)");
+      expect(g2.note).toContain("B2638");
+      expect(g2.note).not.toMatch(/checks passed|check not passed/);
+      expect(g2.stem).toBe("A1.02.take1.remake");
+      // Its one take again is in the ledger: no third, whether it passed, missed or is held out again.
+      for (const ok of [true, false]) {
+        const again = bought(passed, "A1.02", 10, 10, tail("A1.02.take1.remake", ok), g2.note);
+        const no = rest9Guard(again, three[0], three, 10, { ...on, more: "x", heldOut: ["A1.02"] });
+        expect(no.ok, String(ok)).toBe(false);
+        expect(no.why, String(ok)).toContain("no third take");
+        expect(no.why, String(ok)).toContain("B2655 (1)");
+      }
+      // The hard stop holds for it as for every call.
+      const dear = bought([], "A1.02", 26395, 26395, tail("A1.02.take1", true), g1.note);
+      expect(rest9Guard(dear, three[0], three, 10, { ...on, more: "x", heldOut: ["A1.02"] }).why).toContain("past 26400");
+    });
+    it("held out with another word heard is read from the game's list and the hearings' record, row by row (B2655 (1))", () => {
+      const notShipped = [{ row: "D3.23", heldForItsWords: true }, { row: "C11.13", heldForItsWords: true }, { row: "hand", why: "its checks" }];
+      const heard = {
+        "D3.23": { first: { model: "small.en", pass: false, other: ["kyle"] }, second: { model: "medium.en", pass: false, other: ["cal"] } },
+        "C11.13": { first: { model: "small.en", pass: true, other: [] }, second: null },
+        "G2.02": { first: { model: "small.en", pass: false, other: ["x"] }, second: null },
+      };
+      // Held out and a hearing wrote another word: the case.
+      expect(heldWithOtherWord(["D3.23"], notShipped, heard)).toEqual([{ id: "D3.23", other: ["small.en: kyle", "medium.en: cal"] }]);
+      // Held out and every hearing wrote the row's words (C11.13): not the case.
+      expect(heldWithOtherWord(["C11.13"], notShipped, heard)).toEqual([]);
+      // Another word heard and not held out: not the case. No record: not the case.
+      expect(heldWithOtherWord(["G2.02"], notShipped, heard)).toEqual([]);
+      expect(heldWithOtherWord(["D3.23"], notShipped, {})).toEqual([]);
+      expect(heldWithOtherWord(["D3.23"], [], heard)).toEqual([]);
     });
     it("a unit that stood as not met (two takes on an older ruling) has its one take of B2638 as the row's third take, under its own file", () => {
       const old = bought(bought([], "A1.02", 10, 10, tail("A1.02.take1", false)), "A1.02", 10, 10, tail("A1.02.take1.remake", false), `remake of take 1 of 1: words; ${REST9.reason}`);

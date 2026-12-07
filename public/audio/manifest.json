@@ -19160,6 +19160,79 @@
     ]
    }
   },
+  "C11.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C11.13",
+     "seconds": 4.08,
+     "loop": null,
+     "lufs": -17.2,
+     "peakDb": -1,
+     "index": 0,
+     "id": "C11.13",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/C11.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 3.96
+    },
+    "firstWordAfterSound": 0.44,
+    "words": [
+     {
+      "w": "Okay,",
+      "start": 0.47,
+      "end": 0.82
+     },
+     {
+      "w": "okay!",
+      "start": 1.08,
+      "end": 1.24
+     },
+     {
+      "w": "I",
+      "start": 1.7,
+      "end": 1.84
+     },
+     {
+      "w": "got",
+      "start": 1.84,
+      "end": 2.02
+     },
+     {
+      "w": "nothing!",
+      "start": 2.02,
+      "end": 2.44
+     },
+     {
+      "w": "Stop",
+      "start": 2.86,
+      "end": 3
+     },
+     {
+      "w": "looking",
+      "start": 3,
+      "end": 3.34
+     },
+     {
+      "w": "at",
+      "start": 3.34,
+      "end": 3.62
+     },
+     {
+      "w": "me!",
+      "start": 3.62,
+      "end": 3.86
+     }
+    ]
+   }
+  },
   "C11.14": {
    "kind": "line",
    "pieces": [
@@ -27482,6 +27555,74 @@
       "w": "doesn't.",
       "start": 1.554,
       "end": 2.018
+     }
+    ]
+   }
+  },
+  "D3.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D3.23",
+     "seconds": 2.77,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "D3.23",
+     "take": 1,
+     "source": "audio/voice/cuts/D3.23.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 2.65
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Pal,",
+      "start": 0.03,
+      "end": 0.28
+     },
+     {
+      "w": "you",
+      "start": 0.58,
+      "end": 0.66
+     },
+     {
+      "w": "listening?",
+      "start": 0.66,
+      "end": 0.94
+     },
+     {
+      "w": "This",
+      "start": 1.44,
+      "end": 1.56
+     },
+     {
+      "w": "is",
+      "start": 1.56,
+      "end": 1.68
+     },
+     {
+      "w": "the",
+      "start": 1.68,
+      "end": 1.84
+     },
+     {
+      "w": "good",
+      "start": 1.84,
+      "end": 2.06
+     },
+     {
+      "w": "part.",
+      "start": 2.06,
+      "end": 2.46
      }
     ]
    }
@@ -37716,18 +37857,6 @@
    "take": 1,
    "heldForItsWords": true,
    "why": "the line `H1.10` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
-  },
-  {
-   "row": "C11.13",
-   "take": 1,
-   "heldForItsWords": true,
-   "why": "the line `C11.13` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
-  },
-  {
-   "row": "D3.23",
-   "take": 1,
-   "heldForItsWords": true,
-   "why": "the line `D3.23` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -40787,6 +40916,16 @@
    ]
   },
   {
+   "row": "C11.13",
+   "id": "C11.13",
+   "piece": "C11.13",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
+    "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.47 s, the file sounds from 0.03 s, 0.44 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "C14.02",
    "id": "C14.02",
    "piece": "head",
@@ -41271,6 +41410,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Where\" starts at 0.181 s, the file sounds from 0 s, 0.181 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D3.23",
+   "id": "D3.23",
+   "piece": "D3.23",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"Pal,\" (score 0.012, at 0.06 to 0.241 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -91455,6 +91603,161 @@
     }
    },
    {
+    "id": "C11.13",
+    "piece": "C11.13",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/C11.13.wav",
+    "gainDb": -0.7,
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -0.6,
+      "mp3": -1.2
+     },
+     "turnedDownDb": 0.5,
+     "after": {
+      "opus": -1,
+      "mp3": -1.5
+     },
+     "steps": 1,
+     "held": true
+    },
+    "seconds": 4.08,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.96
+     },
+     "firstWordAfterSound": 0.44,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT",
+      "afterSilence": {
+       "rule": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end",
+       "words": [
+        {
+         "w": "Okay,",
+         "from": 0,
+         "to": 0.47,
+         "silence": 0.16
+        }
+       ]
+      }
+     },
+     "movedBy": {
+      "start": {
+       "w": "looking",
+       "by": 0.16,
+       "timing": 3.16,
+       "tool": 3
+      },
+      "end": {
+       "w": "okay!",
+       "by": 0.32,
+       "timing": 1.56,
+       "tool": 1.24
+      }
+     },
+     "words": [
+      {
+       "w": "Okay,",
+       "start": 0.47,
+       "end": 0.82
+      },
+      {
+       "w": "okay!",
+       "start": 1.08,
+       "end": 1.24
+      },
+      {
+       "w": "I",
+       "start": 1.7,
+       "end": 1.84
+      },
+      {
+       "w": "got",
+       "start": 1.84,
+       "end": 2.02
+      },
+      {
+       "w": "nothing!",
+       "start": 2.02,
+       "end": 2.44
+      },
+      {
+       "w": "Stop",
+       "start": 2.86,
+       "end": 3
+      },
+      {
+       "w": "looking",
+       "start": 3,
+       "end": 3.34
+      },
+      {
+       "w": "at",
+       "start": 3.34,
+       "end": 3.62
+      },
+      {
+       "w": "me!",
+       "start": 3.62,
+       "end": 3.86
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C11.13.ogg",
+      "bytes": 38620,
+      "sha256": "d2f7814a1ec0cea6",
+      "seconds": 4.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 195840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.080 s on disk against 4.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/opus/voice/C11.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C11.13.mp3",
+      "bytes": 33044,
+      "sha256": "729540d2a34cb650",
+      "seconds": 4.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 195840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.080 s on disk against 4.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/C11.13.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
+     "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.47 s, the file sounds from 0.03 s, 0.44 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
     "id": "C11.14",
     "piece": "C11.14",
     "speaker": "Donnie",
@@ -107258,6 +107561,130 @@
     },
     "listenFirst": [
      "a voice row held by its peak (Decision B50): the file that ships measures -20.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D3.23",
+    "piece": "D3.23",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D3.23.wav",
+    "gainDb": 0,
+    "seconds": 2.77,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"Pal,\" (score 0.012, at 0.06 to 0.241 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.65
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "part.",
+       "by": 0.31,
+       "timing": 2.37,
+       "tool": 2.06
+      },
+      "end": {
+       "w": "listening?",
+       "by": 0.11,
+       "timing": 1.05,
+       "tool": 0.94
+      }
+     },
+     "words": [
+      {
+       "w": "Pal,",
+       "start": 0.03,
+       "end": 0.28
+      },
+      {
+       "w": "you",
+       "start": 0.58,
+       "end": 0.66
+      },
+      {
+       "w": "listening?",
+       "start": 0.66,
+       "end": 0.94
+      },
+      {
+       "w": "This",
+       "start": 1.44,
+       "end": 1.56
+      },
+      {
+       "w": "is",
+       "start": 1.56,
+       "end": 1.68
+      },
+      {
+       "w": "the",
+       "start": 1.68,
+       "end": 1.84
+      },
+      {
+       "w": "good",
+       "start": 1.84,
+       "end": 2.06
+      },
+      {
+       "w": "part.",
+       "start": 2.06,
+       "end": 2.46
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D3.23.ogg",
+      "bytes": 25766,
+      "sha256": "23c0bf81f4821ba5",
+      "seconds": 2.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.770 s on disk against 2.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/D3.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D3.23.mp3",
+      "bytes": 22676,
+      "sha256": "710e5bd871f2e3e0",
+      "seconds": 2.77,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.770 s on disk against 2.770 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/mp3/voice/D3.23.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"Pal,\" (score 0.012, at 0.06 to 0.241 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
@@ -125735,18 +126162,6 @@
     "take": 1,
     "heldForItsWords": true,
     "why": "the line `H1.10` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
-   },
-   {
-    "row": "C11.13",
-    "take": 1,
-    "heldForItsWords": true,
-    "why": "the line `C11.13` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
-   },
-   {
-    "row": "D3.23",
-    "take": 1,
-    "heldForItsWords": true,
-    "why": "the line `D3.23` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
    }
   ]
  }

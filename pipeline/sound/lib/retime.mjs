@@ -100,14 +100,20 @@ export const SECOND_WAY = {
   moreWordsThan: 3,
   rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
   named: {
-    rows: ["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157"],
+    // C11.13 (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): "both hearings wrote the row's words, so the
+    // sound says the row; only the last word's place is missing ... No credits for it. By my word it takes road (b):
+    // a named row, placed at no credits, and by my word it goes on the listen-first list."
+    rows: ["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157", "C11.13"],
     rule: "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT",
-    rules: { "D1.13": "the lead's ruling B1315 (5), Dec 5, 2026, 10:18 PM MT", "A3.16": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT", "D1.157": "the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT" },
+    rules: { "D1.13": "the lead's ruling B1315 (5), Dec 5, 2026, 10:18 PM MT", "A3.16": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT", "D1.157": "the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT", "C11.13": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT" },
     // The lead's ruling B1368 (1) and (3): for the rows he named there, and for no other, a hearing's word that
     // holds a measured silence longer than the tolerance starts at that silence's end (see afterSilence). It is a
     // list because the same step on every row would place B3.05, whose "stung." holds a silence INSIDE the word
     // (a hiss before it, the lead's rulings B1200 and B1214: the row stays held). Only the lead adds to it.
-    afterSilence: { rows: ["A3.16", "D1.157"], rule: "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end" },
+    // C11.13: the lead named it to be placed at no credits (B2655 (2)); the hearing's first word holds a measured
+    // silence of 0.16 s (the file sounds before the word), so the step of B1368 (1) is what places it. That it is
+    // this step and not the aligner's times as they stand is the sound owner's choice, told to the lead with both.
+    afterSilence: { rows: ["A3.16", "D1.157", "C11.13"], rule: "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end", rules: { "C11.13": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end" } },
     // What stays UNKNOWN of a named row, in the lead's own words, written into the row's record.
     unknown: { "A3.16": "the lead's ruling B1368 (1): where the last word starts stays UNKNOWN between the tools (1.14 s by the hearing, 1.23 s by the service; the aligner's 1.489 s has a score of 0 and is not used). One hearing and not two is taken for this row, since the service's start of the middle word lies on the same side of the silence" },
   },
@@ -121,6 +127,8 @@ export const namedRuleOf = (id) => SECOND_WAY.named.rules[id] ?? SECOND_WAY.name
 
 /** Is this row one whose hearing's word may start after a silence it holds (B1368 (1), (3))? Pure. */
 export const startsAfterSilence = (id) => SECOND_WAY.named.afterSilence.rows.includes(id);
+/** The rule written beside a row whose word was moved to its silence's end: the mail that named the row for it. Pure. */
+export const afterSilenceRuleOf = (id) => SECOND_WAY.named.afterSilence.rules?.[id] ?? SECOND_WAY.named.afterSilence.rule;
 
 /** What the lead ruled stays UNKNOWN of a named row, or null. Pure. */
 export const unknownOf = (id) => SECOND_WAY.named.unknown[id] ?? null;

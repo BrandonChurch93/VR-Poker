@@ -81,6 +81,13 @@ export const REST9 = {
       ["G2.02", "G5.16", "C11.13", "D3.23"],
       ["D3.24", "G3.04", "C6.09", "H2.04", "C1.03", "H2.05", "H2.07", "H2.08", "H2.01", "H2.06", "G5.15", "H2.02", "H2.03", "rest.D1.m15"],
     ],
+    // The lead's mail B2655 (1), Dec 7, 2026, 11:02 AM MT, on D3.23: "held out at ship together with a hearing that
+    // wrote a word other than the row's counts as a miss for the guard. Open the guard for exactly that case, its
+    // test first and seen failing; then ONE take again of D3.23 (28 planned), measured and shipped as any take. If
+    // the new take enters the list, done. If it is held out again: no third take; both takes kept; send me both
+    // takes' numbers and I rule". `more`: the takes such a unit may have after the one that was held out. Which
+    // units are so is read by the caller from the game's list and the hearings' record (heldWithOtherWord).
+    heldOut: { rule: "the lead's mail B2655 (1), Dec 7, 2026, 11:02 AM MT", more: 1 },
   },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
@@ -472,6 +479,19 @@ export const secondNowOrder = (units) => [
 ];
 
 /**
+ * The rows of a unit that are held out of the game's list at ship for their words AND for which a hearing wrote a
+ * word other than the row's (the lead's mail B2655 (1)). `ids`: the unit's rows; `notShipped`: the list's
+ * `notShipped`; `heard`: the rows of audio/records/words-heard.json by id, each with its `first` and `second`
+ * hearing ({ model, pass, other }). Returns [{ id, other }], `other` naming each such word with its model. Pure.
+ */
+export const heldWithOtherWord = (ids, notShipped, heard) =>
+  ids.flatMap((id) => {
+    if (!(notShipped ?? []).some((x) => x.row === id && x.heldForItsWords === true)) return [];
+    const row = (heard ?? {})[id];
+    const other = [row?.first, row?.second].filter((h) => h && h.pass === false && (h.other ?? []).length).flatMap((h) => h.other.map((w) => `${h.model}: ${w}`));
+    return other.length ? [{ id, other }] : [];
+  });
+/**
  * The job's guard. `unit`: the unit asked for; `units`: the order as it stands now; `rows`: the ledger; `planned`:
  * this call's planned credits. Refuses: a unit that is held; a unit whose take is already in the ledger (one take
  * of every line before any second take); a unit that is not the next one of the order that fits; a call that would
@@ -481,7 +501,7 @@ export const secondNowOrder = (units) => [
  * The note of a second take begins as the note of every remake does ("remake of take 1 of 1"), so that the rules
  * that read the ledger (lib/plan.mjs, `unitState`, `keptTake`) know it.
  */
-export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1, lead = false, leadOrder = [...REST9.b2143.order.flat(), ...REST9.b2267.order], cut = REST9.b2267, b2638 = false, more = null, rule = REST9.b2638 } = {}) => {
+export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1, lead = false, leadOrder = [...REST9.b2143.order.flat(), ...REST9.b2267.order], cut = REST9.b2267, b2638 = false, more = null, rule = REST9.b2638, heldOut = [] } = {}) => {
   const charged = rest9Charged(rows);
   // The lead's ruling B2638: one take of each unit of his list, in his order; a take that missed is made again with
   // its reason, at most `rule.more` times; no call past his hard stop, by what the ledger charged; and a take again
@@ -508,12 +528,17 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry = 
     const T = REST_TAKES[n - 1];
     if (more) {
       if (!mine638.length) return no(`${unit.key} has no take of ${R.tag} to make again.`);
-      if (mine638.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: a take is made again only after a miss.`);
+      // B2655 (1): a unit whose take passed the measure and is held out at ship, with a hearing that wrote a word
+      // other than the row's, counts as a miss, for one take again and no third.
+      const H = R.heldOut ?? REST9.b2638.heldOut;
+      const held = heldOut.includes(unit.key) && says(mine638[0]) === "passed";
+      if (held && mine638.length > H.more) return no(`${unit.key} has had its take of ${R.tag} and its one take again after it was held out at ship: no third take, both takes are kept and their numbers go to the lead (${H.rule}).`);
+      if (!held && mine638.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: a take is made again only after a miss.`);
       if (says(mine638[mine638.length - 1]) === "not measured") return no(`${unit.key}: its last take is not measured yet (scene --rest ${unit.key} --measure).`);
       if (mine638.length > R.more || !T) return no(`${unit.key} has had its take of ${R.tag} and ${R.more} more: it comes to the lead with its numbers (${R.rule}).`);
       const owed = units.filter((x) => order.includes(x.key) && x.key !== unit.key && !rows.some((r) => is638(r) && r.row_id === x.key)).reduce((t, x) => t + x.credits, 0);
       if (total + planned + owed > R.budget) return no(`${unit.key}'s take again is planned at ${planned} credits and the ledger stands at ${total}: with the ${owed} credits of first takes still owed to the units of the lead's list that have none, that is ${total + planned + owed}, past ${R.budget}. Stop and mail the lead (${R.rule}).`);
-      return { ok: true, charged, sum: charged + planned, n, stem: T.stem(unit.key), note: `${T.says}: ${String(more).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}; ${REST9.reason}: take ${mine638.length + 1} of at most ${R.more + 1} of the unit on ${R.tag} (4), the unit as sent the first time, no setting, under the hard stop at ${R.budget} (${R.rule})` };
+      return { ok: true, charged, sum: charged + planned, n, stem: T.stem(unit.key), note: `${T.says}: ${String(more).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}; ${REST9.reason}: take ${mine638.length + 1} of at most ${held ? H.more + 1 : R.more + 1} of the unit on ${R.tag} (4)${held ? `, its take held out at ship with a hearing that wrote a word other than the row's (${H.rule})` : ""}, the unit as sent the first time, no setting, under the hard stop at ${R.budget} (${R.rule})` };
     }
     if (mine638.length) return no(`${unit.key} has its take of ${R.tag} in the ledger: a take again is asked for with --more "<the check missed>".`);
     const nextKey = order.find((k) => !rows.some((r) => is638(r) && r.row_id === k));

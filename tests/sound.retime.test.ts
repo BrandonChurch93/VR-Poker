@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, RULED_PLACED, RULED_TAKES, FIRST_TAKES, missedOnWords, shipsByFirstTake, shipsByRuledTake, placedByRuling, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, afterSilenceRuleOf, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, RULED_PLACED, RULED_TAKES, FIRST_TAKES, missedOnWords, shipsByFirstTake, shipsByRuledTake, placedByRuling, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut, soundOfFile } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -362,8 +362,11 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(other.state).toBe(STATE.untimed);
   });
 
-  it("the named rows are the seven the hearing placed on Dec 5, 2026, and the two of B1368 (Dec 6, 2026), and no other; D1.13, A3.16 and D1.157 carry their own mails", () => {
-    expect(SECOND_WAY.named.rows).toEqual(["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157"]);
+  it("the named rows are the seven the hearing placed on Dec 5, 2026, the two of B1368 (Dec 6, 2026) and C11.13 of B2655 (2) (Dec 7, 2026), and no other; D1.13, A3.16, D1.157 and C11.13 carry their own mails", () => {
+    expect(SECOND_WAY.named.rows).toEqual(["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157", "C11.13"]);
+    expect(namedRuleOf("C11.13")).toContain("B2655 (2)");
+    expect(namedForSecondWay("C11.13")).toBe(true);
+    expect(namedForSecondWay("D3.23")).toBe(false);
     expect(SECOND_WAY.named.rule).toContain("B1301 (2)");
     expect(namedRuleOf("A9.11")).toBe(SECOND_WAY.named.rule);
     expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
@@ -439,8 +442,12 @@ describe("the second way: a hearing's word times place the words the tool could 
       expect(twice.moved.map((m: { to: number }) => m.to)).toEqual([0.89]);
     });
 
-    it("the rows are the lead's two, A3.16 and D1.157, and no other: B3.05, whose word holds its silence inside itself, stays held (B1214)", () => {
-      expect(SECOND_WAY.named.afterSilence.rows).toEqual(["A3.16", "D1.157"]);
+    it("the rows are the lead's two, A3.16 and D1.157, and C11.13, which he named to be placed at no credits (B2655 (2)), and no other: B3.05, whose word holds its silence inside itself, stays held (B1214)", () => {
+      expect(SECOND_WAY.named.afterSilence.rows).toEqual(["A3.16", "D1.157", "C11.13"]);
+      expect(afterSilenceRuleOf("A3.16")).toBe(SECOND_WAY.named.afterSilence.rule);
+      expect(afterSilenceRuleOf("C11.13")).toContain("B2655 (2)");
+      expect(afterSilenceRuleOf("C11.13")).toContain("B1368 (1)");
+      expect(startsAfterSilence("C11.13")).toBe(true);
       expect(SECOND_WAY.named.afterSilence.rule).toContain("B1368 (1)");
       expect(startsAfterSilence("A3.16")).toBe(true);
       expect(startsAfterSilence("D1.157")).toBe(true);

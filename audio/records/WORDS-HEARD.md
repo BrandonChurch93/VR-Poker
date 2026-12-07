@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 35 not failed and named to listen to first.
+Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -27,7 +27,7 @@ Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1
 | `B9.06` | rest9 | Lou's in Florida now. | Lose in Florida now. | Lose in Florida now. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (35)
+## Not failed, to listen to first, with what was heard (34)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,6 @@ Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1
 | `B9.05` | rest9 | Lou used to do that. | Lowe used to do that. | Lo used to do that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `C9.04` | rest9 | I quit. | I quit. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
-| `D3.23` | rest9 | Pal, you listening? This is the good part. | Kyle, you listening? This is the good part! | Cal, you listening? This is the good part! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
@@ -76,7 +75,7 @@ Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (576)
+## Passed (577)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -555,6 +554,7 @@ Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1
 | `D3.04` | rest9 | Where was I? | Where was I? | not needed | passed |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D3.10` | rest9 | Kid, finish the story. | Kid, finish the story. | not needed | passed |
+| `D3.23` | rest9 | Pal, you listening? This is the good part. | Pal, you listening? This is the good part! | not needed | passed |
 | `D4.02` | rest9 | He sends a postcard. Well, he sent one. | He sends a postcard. Well, he sent one. | not needed | passed |
 | `D4.03` | rest9 | He didn't get a vote. | He didn't get a vote. | not needed | passed |
 | `D4.05` | rest9 | I heard he doesn't even like Florida. | I heard he doesn't even like Florida. | not needed | passed |

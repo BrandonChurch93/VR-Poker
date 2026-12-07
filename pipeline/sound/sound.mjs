@@ -56,7 +56,7 @@ import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyllables, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
-import { REST9, REST_TAKES, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
+import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
 import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
@@ -1405,6 +1405,14 @@ const cmdScene = () => {
   // line alone by its row's id, or one exchange as a scene by `rest.<moment>`. The unit is not a piece of the review
   // set; its rows and its place in the order come from pipeline/sound/restplan.mjs, read again at every call.
   const restAsk = flag("rest");
+  // The lead's mail B2655 (1): the units with a row held out of the game's list at ship for its words AND a hearing
+  // that wrote a word other than the row's; read from the list's `notShipped` and the hearings' record, no call.
+  const heldOutUnits = (units) => {
+    const file = path.join(root, "public/audio/manifest.json");
+    const notShipped = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")).notShipped ?? []) : [];
+    const heard = readHeard().rows ?? {};
+    return (units ?? []).filter((x) => heldWithOtherWord(x.ids ?? [], notShipped, heard).length).map((x) => x.key);
+  };
   let restUnit = null;
   let restUnits_ = null;
   let piece;
@@ -1503,7 +1511,7 @@ const cmdScene = () => {
     const ledger = readLedger(P.ledger);
     const price = voicePrice(ledger);
     const planned = Math.ceil(characters * price);
-    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null });
+    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
     const may = mayBuy(ledger, planned, E.cap);
     console.log(`The lines without a voice, one unit on paper (${REST9.reason}). No call is made by this command.`);
     console.log(`  the unit ${key}: ${restUnit.how === "line" ? "one line alone" : `one scene of ${sceneRows.length} rows (the exchange ${restUnit.moment})`}; kept from it: ${restUnit.keep.join(" ")}${restUnit.keep.length < restUnit.ids.length ? `; sent so that the men answer each other, and not kept (each has its voice): ${restUnit.ids.filter((id) => !restUnit.keep.includes(id)).join(" ")}` : ""}`);
@@ -1588,7 +1596,7 @@ const cmdScene = () => {
     // (elevenlabs.order ends at "Review stop 2"; the brief opens the rest of the script by plays in a night).
     if (flag("second") === true || retry === true) fail('A second take and a retry need their reason: --second "<the check missed>", --retry "<what failed>". Nothing was bought.', 7);
     if (flag("more") === true) fail('A take again of B2638 needs its reason: --more "<the check missed>". Nothing was bought.', 7);
-    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null });
+    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
     if (!g.ok) fail(`Not bought: ${g.why} Nothing was bought.`, 7);
     why = g.note;
     restStem = g.stem ?? null;
@@ -1654,7 +1662,7 @@ const cmdScene = () => {
     }
     if (noteSum && !noteSum.ok) fail(`Not bought: ${noteSum.why}.`, 4);
     if (restUnit) {
-      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null });
+      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
       if (!g.ok) fail(`Not bought: ${g.why}`, 4);
       console.log(flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
     }

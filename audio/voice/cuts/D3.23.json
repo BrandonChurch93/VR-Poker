@@ -5,21 +5,328 @@
  "piece": "D3.23",
  "of": "rest9",
  "made": "one line alone",
- "take": "D3.23.take1",
+ "take": "D3.23.take1.remake",
  "model": "eleven_v4",
  "voice_id": "WnFy9dfFzwMz87nythQR",
  "text_sent": "[hurt, then upbeat] Pal, you listening? This is the good part.",
  "scene": {
-  "file": "audio/voice/source/D3.23.take1.wav",
+  "file": "audio/voice/source/D3.23.take1.remake.wav",
   "start": 0.07,
-  "end": 2.73
+  "end": 2.84
  },
- "seconds": 2.66,
+ "seconds": 2.77,
  "words": {
   "start": 0.01,
-  "end": 2.73
+  "end": 2.81
  },
  "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "P",
+   "start": 0.03,
+   "end": 0.093
+  },
+  {
+   "c": "a",
+   "start": 0.093,
+   "end": 0.187
+  },
+  {
+   "c": "l",
+   "start": 0.187,
+   "end": 0.28
+  },
+  {
+   "c": ",",
+   "start": 0.28,
+   "end": 0.28
+  },
+  {
+   "c": " ",
+   "start": 0.28,
+   "end": 0.58
+  },
+  {
+   "c": "y",
+   "start": 0.58,
+   "end": 0.607
+  },
+  {
+   "c": "o",
+   "start": 0.607,
+   "end": 0.633
+  },
+  {
+   "c": "u",
+   "start": 0.633,
+   "end": 0.66
+  },
+  {
+   "c": " ",
+   "start": 0.66,
+   "end": 0.66
+  },
+  {
+   "c": "l",
+   "start": 0.66,
+   "end": 0.691
+  },
+  {
+   "c": "i",
+   "start": 0.691,
+   "end": 0.722
+  },
+  {
+   "c": "s",
+   "start": 0.722,
+   "end": 0.753
+  },
+  {
+   "c": "t",
+   "start": 0.753,
+   "end": 0.784
+  },
+  {
+   "c": "e",
+   "start": 0.784,
+   "end": 0.816
+  },
+  {
+   "c": "n",
+   "start": 0.816,
+   "end": 0.847
+  },
+  {
+   "c": "i",
+   "start": 0.847,
+   "end": 0.878
+  },
+  {
+   "c": "n",
+   "start": 0.878,
+   "end": 0.909
+  },
+  {
+   "c": "g",
+   "start": 0.909,
+   "end": 0.94
+  },
+  {
+   "c": "?",
+   "start": 0.94,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 1.44
+  },
+  {
+   "c": "T",
+   "start": 1.44,
+   "end": 1.47
+  },
+  {
+   "c": "h",
+   "start": 1.47,
+   "end": 1.5
+  },
+  {
+   "c": "i",
+   "start": 1.5,
+   "end": 1.53
+  },
+  {
+   "c": "s",
+   "start": 1.53,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.56
+  },
+  {
+   "c": "i",
+   "start": 1.56,
+   "end": 1.62
+  },
+  {
+   "c": "s",
+   "start": 1.62,
+   "end": 1.68
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.68
+  },
+  {
+   "c": "t",
+   "start": 1.68,
+   "end": 1.733
+  },
+  {
+   "c": "h",
+   "start": 1.733,
+   "end": 1.787
+  },
+  {
+   "c": "e",
+   "start": 1.787,
+   "end": 1.84
+  },
+  {
+   "c": " ",
+   "start": 1.84,
+   "end": 1.84
+  },
+  {
+   "c": "g",
+   "start": 1.84,
+   "end": 1.895
+  },
+  {
+   "c": "o",
+   "start": 1.895,
+   "end": 1.95
+  },
+  {
+   "c": "o",
+   "start": 1.95,
+   "end": 2.005
+  },
+  {
+   "c": "d",
+   "start": 2.005,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.06
+  },
+  {
+   "c": "p",
+   "start": 2.06,
+   "end": 2.16
+  },
+  {
+   "c": "a",
+   "start": 2.16,
+   "end": 2.26
+  },
+  {
+   "c": "r",
+   "start": 2.26,
+   "end": 2.36
+  },
+  {
+   "c": "t",
+   "start": 2.36,
+   "end": 2.46
+  },
+  {
+   "c": ".",
+   "start": 2.46,
+   "end": 2.46
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal,",
+   "start": 0.03,
+   "end": 0.28
+  },
+  {
+   "w": "you",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "w": "listening?",
+   "start": 0.66,
+   "end": 0.94
+  },
+  {
+   "w": "This",
+   "start": 1.44,
+   "end": 1.56
+  },
+  {
+   "w": "is",
+   "start": 1.56,
+   "end": 1.68
+  },
+  {
+   "w": "the",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "w": "good",
+   "start": 1.84,
+   "end": 2.06
+  },
+  {
+   "w": "part.",
+   "start": 2.06,
+   "end": 2.46
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"Pal,\" (score 0.012, at 0.06 to 0.241 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "028b97928ddd9445",
+  "sound": {
+   "from": 0.03,
+   "to": 2.65
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "part.",
+    "by": 0.31,
+    "timing": 2.37,
+    "tool": 2.06
+   },
+   "end": {
+    "w": "listening?",
+    "by": 0.11,
+    "timing": 1.05,
+    "tool": 0.94
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Pal,",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
   {
    "c": " ",
    "start": 0.003,
@@ -163,136 +470,77 @@
   {
    "c": " ",
    "start": 1.69,
-   "end": 1.73
+   "end": 1.77
   },
   {
    "c": "t",
-   "start": 1.73,
-   "end": 1.743
+   "start": 1.77,
+   "end": 1.797
   },
   {
    "c": "h",
-   "start": 1.743,
-   "end": 1.757
+   "start": 1.797,
+   "end": 1.823
   },
   {
    "c": "e",
-   "start": 1.757,
-   "end": 1.77
-  },
-  {
-   "c": " ",
-   "start": 1.77,
+   "start": 1.823,
    "end": 1.85
   },
   {
-   "c": "g",
+   "c": " ",
    "start": 1.85,
-   "end": 1.91
+   "end": 1.93
+  },
+  {
+   "c": "g",
+   "start": 1.93,
+   "end": 1.99
   },
   {
    "c": "o",
-   "start": 1.91,
-   "end": 1.97
+   "start": 1.99,
+   "end": 2.05
   },
   {
    "c": "o",
-   "start": 1.97,
-   "end": 2.03
+   "start": 2.05,
+   "end": 2.11
   },
   {
    "c": "d",
-   "start": 2.03,
-   "end": 2.09
+   "start": 2.11,
+   "end": 2.17
   },
   {
    "c": " ",
-   "start": 2.09,
-   "end": 2.29
+   "start": 2.17,
+   "end": 2.37
   },
   {
    "c": "p",
-   "start": 2.29,
-   "end": 2.34
+   "start": 2.37,
+   "end": 2.42
   },
   {
    "c": "a",
-   "start": 2.34,
-   "end": 2.39
+   "start": 2.42,
+   "end": 2.47
   },
   {
    "c": "r",
-   "start": 2.39,
-   "end": 2.44
+   "start": 2.47,
+   "end": 2.52
   },
   {
    "c": "t",
-   "start": 2.44,
-   "end": 2.49
+   "start": 2.52,
+   "end": 2.57
   },
   {
    "c": ".",
-   "start": 2.49,
-   "end": 2.73
+   "start": 2.57,
+   "end": 2.81
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
- "wordTimes": [
-  {
-   "w": "Pal,",
-   "start": 0.01,
-   "end": 0.33
-  },
-  {
-   "w": "you",
-   "start": 0.57,
-   "end": 0.65
-  },
-  {
-   "w": "listening?",
-   "start": 0.85,
-   "end": 1.05
-  },
-  {
-   "w": "This",
-   "start": 1.45,
-   "end": 1.53
-  },
-  {
-   "w": "is",
-   "start": 1.61,
-   "end": 1.69
-  },
-  {
-   "w": "the",
-   "start": 1.73,
-   "end": 1.77
-  },
-  {
-   "w": "good",
-   "start": 1.85,
-   "end": 2.09
-  },
-  {
-   "w": "part.",
-   "start": 2.29,
-   "end": 2.49
-  }
- ],
- "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"Pal,\" (score 0.093, at 0.04 to 0.242 s): its own score for the word is under 0.1",
-  "rule": "kit/addenda/009, section 4 (M23)",
-  "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
-  "cut": "4de8a7933fd7e687",
-  "sound": {
-   "from": 0.03,
-   "to": 2.54
-  },
-  "firstWordAfterSound": -0.02
- }
+ ]
 }

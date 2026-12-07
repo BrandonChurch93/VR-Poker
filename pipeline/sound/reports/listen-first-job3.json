@@ -1,6 +1,6 @@
 {
-  "rows": 299,
-  "withFile": 532,
+  "rows": 301,
+  "withFile": 534,
   "first": [
     {
       "id": "B5.02",
@@ -1943,6 +1943,19 @@
       ]
     },
     {
+      "id": "C11.13",
+      "speaker": "Donnie",
+      "spoken": "Okay, okay! I got nothing! Stop looking at me!",
+      "files": [
+        "public/audio/opus/voice/C11.13.ogg",
+        "public/audio/mp3/voice/C11.13.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
+        "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.47 s, the file sounds from 0.03 s, 0.44 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "C14.07",
       "speaker": "Vince",
       "spoken": "The jacket. No.",
@@ -2549,6 +2562,18 @@
       ],
       "reasons": [
         "a voice row held by its peak (Decision B50): the file that ships measures -20.2 LUFS with its loudest sample at -1 dB. To reach mix.voiceLufs (-19) it would be turned up 1.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 0 dB. It plays 1.2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D3.23",
+      "speaker": "Donnie",
+      "spoken": "Pal, you listening? This is the good part.",
+      "files": [
+        "public/audio/opus/voice/D3.23.ogg",
+        "public/audio/mp3/voice/D3.23.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"Pal,\" (score 0.012, at 0.06 to 0.241 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
