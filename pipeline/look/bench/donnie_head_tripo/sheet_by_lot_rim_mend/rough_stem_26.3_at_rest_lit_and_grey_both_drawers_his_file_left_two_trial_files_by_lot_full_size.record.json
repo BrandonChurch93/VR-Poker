@@ -1,0 +1,215 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lot_sheet.py",
+ "says": "the hair's foot at the head's left stem: his file at the left, then two rough trial files in an order drawn by lot",
+ "notForReaders": false,
+ "sheet": "rough_stem_26.3_at_rest_lit_and_grey_both_drawers_his_file_left_two_trial_files_by_lot_full_size.png",
+ "sha256": "8952148c7b682d58bd221ff7b4a5292be482efcf86d844b1d13ba7e50be98855",
+ "px": [
+  792,
+  898
+ ],
+ "columns": 2,
+ "columnsOrder": "drawn by lot once, the same in every row; the key is not in the repo",
+ "rowsTopToBottom": [
+  {
+   "says": "rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, llvmpipe, as the page lights it",
+   "tier": "rough",
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 26.3,
+    "headsRiseDrawnAsTheCameraLoweredM": 0,
+    "headsStepToTheCamerasRightDrawnAsTheCameraMovedLeftM": 0
+   },
+   "box": [
+    1090,
+    620,
+    1350,
+    840
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    260,
+    220
+   ],
+   "left": {
+    "says": "Brandon's file laid in the head's frame, drawn by the same tool in the same frame (not in the lot)",
+    "still": "his.rough.x3.rest.rest.png",
+    "sha256": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
+    "box": [
+     1090,
+     620,
+     1350,
+     840
+    ],
+    "broughtToPx": [
+     260,
+     220
+    ]
+   }
+  },
+  {
+   "says": "rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, llvmpipe, painted one grey (the hair's builder's --paint grey)",
+   "tier": "rough",
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 26.3,
+    "headsRiseDrawnAsTheCameraLoweredM": 0,
+    "headsStepToTheCamerasRightDrawnAsTheCameraMovedLeftM": 0
+   },
+   "box": [
+    1090,
+    620,
+    1350,
+    840
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    260,
+    220
+   ],
+   "left": {
+    "says": "Brandon's file laid in the head's frame, drawn by the same tool in the same frame (not in the lot)",
+    "still": "his.rough.x3.rest.rest.png",
+    "sha256": "7ba84dd548d126a368827ce57acd4f6df127a3a96b30c914d9b5c741a6b5222e",
+    "box": [
+     1090,
+     620,
+     1350,
+     840
+    ],
+    "broughtToPx": [
+     260,
+     220
+    ]
+   }
+  },
+  {
+   "says": "rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, swiftshader, as the page lights it",
+   "tier": "rough",
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 26.3,
+    "headsRiseDrawnAsTheCameraLoweredM": 0,
+    "headsStepToTheCamerasRightDrawnAsTheCameraMovedLeftM": 0
+   },
+   "box": [
+    1090,
+    620,
+    1350,
+    840
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    260,
+    220
+   ],
+   "left": {
+    "says": "Brandon's file laid in the head's frame, drawn by the same tool in the same frame (not in the lot)",
+    "still": "his.rough.x3.rest.rest.png",
+    "sha256": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+    "box": [
+     1090,
+     620,
+     1350,
+     840
+    ],
+    "broughtToPx": [
+     260,
+     220
+    ]
+   }
+  },
+  {
+   "says": "rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, swiftshader, painted one grey (the hair's builder's --paint grey)",
+   "tier": "rough",
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 26.3,
+    "headsRiseDrawnAsTheCameraLoweredM": 0,
+    "headsStepToTheCamerasRightDrawnAsTheCameraMovedLeftM": 0
+   },
+   "box": [
+    1090,
+    620,
+    1350,
+    840
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    260,
+    220
+   ],
+   "left": {
+    "says": "Brandon's file laid in the head's frame, drawn by the same tool in the same frame (not in the lot)",
+    "still": "his.rough.x3.rest.rest.png",
+    "sha256": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7",
+    "box": [
+     1090,
+     620,
+     1350,
+     840
+    ],
+    "broughtToPx": [
+     260,
+     220
+    ]
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "lightsByRow": {
+  "rough, rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, llvmpipe, as the page lights it": null,
+  "rough, rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, llvmpipe, painted one grey (the hair's builder's --paint grey)": null,
+  "rough, rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, swiftshader, as the page lights it": null,
+  "rough, rough, the hair's builder's camera (place 0,1.25,0.898, aim 0.698,1.32,0.041), 26.3, at rest, swiftshader, painted one grey (the hair's builder's --paint grey)": null
+ },
+ "lightsSay": "each row is one frame of the page and its cells stand in one light; the film tier's lamp sways, so its place differs from one row's frame to the next and is written row by row",
+ "headFilesDrawnSortedSha256": [
+  "7185b3f47e5e0d9c1dda3fd3a57d423e05947b19e520ad40cf86bf6877431adb",
+  "82e846315ce972b194fe02e8e14bba4ad52032053ff1793fdb5919ca971724ed"
+ ],
+ "keySha256": "2a0a16c773fc8404f62ffa253dbd3c5bd0936fe2ed6f295e9e69372337ba0f04"
+}
