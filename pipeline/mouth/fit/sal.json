@@ -162,7 +162,9 @@
     ],
     "parts": {
       "5": 1.0,
-      "4": 0.5
+      "4": 0.5,
+      "2": 0.5,
+      "3": 1.0
     }
   },
   "hollowGain": 1.6,
@@ -254,5 +256,41 @@
       ]
     ]
   },
-  "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px."
+  "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px.",
+  "trial": "P12T3H (B2434 (3)): P12's piece (make_piece.py --tongueRound --tongueGroove) with P12T3's tongue (oneLight parts 3 at 1.0; tongueDown back 0.35, front 0.5) and P12H's hollow (hollowShade top 0.08, bottom 1.42 from -90 to -76 mm). Each half was read by both readers on sheet t44.",
+  "lowerRowUpMm": {
+    "viseme_aa": 3.0
+  },
+  "tongueStepIn": {
+    "mouthSmileLeft": [
+      0,
+      -3.85,
+      0
+    ],
+    "mouthSmileRight": [
+      0,
+      -3.85,
+      0
+    ]
+  },
+  "tongueDown": {
+    "rough": {
+      "back": 0.35,
+      "front": 0.5
+    },
+    "film": {
+      "back": 0.35,
+      "front": 0.5
+    }
+  },
+  "hollowShade": {
+    "top": 0.08,
+    "bottom": 1.42,
+    "fromMm": -90,
+    "toMm": -76
+  },
+  "pieceOptions": [
+    "--tongueRound",
+    "--tongueGroove"
+  ]
 }

@@ -498,3 +498,51 @@ neck; the box's lower edge there is the piece's own lowest point, not the lips')
 the head, off the piece) 29 in three stills of the left three-quarter view, at x 184 to 186, y 274 to 283. By the
 letter of B2139 (4) the bar is NOT MET on that one still; said to the lead. P12, P12H and P12T3 have the same
 positions on both tiers (greatest difference 0.0, MEASURED), so the draw holds for the three. Film: drawing.
+
+## B2434 (3): the kind with P12T3's tongue and P12H's hollow (P12T3H), landed for Sal
+
+Sheet t44 (lot 2) was answered by both readers: P12T3 nearest F1's copy in the tongue in all eight pairs, P12H nearest
+it in the hollow in all eight pairs, no kind holding both. P12T3H is P12T3 with P12H's `hollowShade` and nothing else
+(`sal.P12T3H.json`; one change against P12T3). The row, a half for each, at the laugh (`chain9.sh`: `tt.sh`, then
+`hshare.py` and `rootrow.py`):
+
+| kind, tier | tongue's top less the hollow behind it, front / seat (bar 15 or less) | lightest inner p99 (bar under 45) | columns with a step of 20 (bar 0) | hollow's share under lum 12, front / seat |
+| --- | --- | --- | --- | --- |
+| P12 rough | +98.4 / +103.2 | 156.8 / 160.5 | 137 of 137 / 70 of 70 | 0.1 / 0.0 percent |
+| P12H rough | (P12's tongue) | | | 38.9 / 22.0 percent |
+| P12T3 rough | +0.2 / +1.0 | 27.9 / 29.5 | 0 / 0 | 0.1 / 0.0 percent |
+| P12T3H rough (blob 627d6884) | +1.4 / +2.5 | 27.9 / 29.5 | 0 / 0 | 38.9 / 22.0 percent |
+| P12T3 film | +2.0 / +2.6 | 30.1 / 31.4 | 0 / 0 | 3.1 / 0.4 percent |
+| P12T3H film (blob e35c97f0) | +3.8 / +4.6 | 30.1 / 31.4 | 0 / 0 | 48.8 / 32.2 percent |
+
+The readers of t44 read 26 to 49 percent on P12H and 2 to 8 percent on the other two (66 on the copy of F1); the
+tongue's place on P12T3 a climb of 3 to 16 over the dark behind it (20 to 27 on the copy). The tongue's climb grows
+by 1.2 to 2.0 lum with the shade because the hollow behind it is darker, not because the tongue is lighter (its
+inner p99 is the same to 0.1). The hollow's older row (B2347) at the laugh from the front: rough spread 14.2, thirds
+7.0 / 12.2 / 19.0, mean 15.8 (NOT MET by 0.8 on the mean); film spread 15.2, thirds 5.8 / 12.5 / 19.3, mean 12.9
+(MET). Through the flesh: 0 points over 13 faces on both tiers. Triangles of the piece: rough 897 (cap 900), film
+4,471 (cap 6,000). No film still of P12H's mask was drawn, so P12H's film share is not in the table.
+
+Landed: `fit/sal.json` is P12T3H's recipe with `pieceOptions` `--tongueRound --tongueGroove`; `build.sh` reads
+`pieceOptions`, makes that man's piece into its temp folder and hands it to the fit with `--piece`, so
+`built/piece.*.npz` (the piece with no option, read by the other men's fits) stays as it was (sha256 the same before
+and after, MEASURED). `pipeline/mouth/build.sh sal 402ebbc50` gives the two blobs of the trial (film e35c97f0, rough
+627d6884), byte for byte.
+
+The pair it lands on. At 4:35 AM Sal's head's builder named abe087ed5 on agent/sal-k4-on-85489fb5e (film blob
+28d6c4d5 as in 402ebbc50; rough blob 2544d540). `pipeline/mouth/build.sh sal abe087ed5` gives film e35c97f0 (the
+same file as on 402ebbc50) and rough 80ab6563. Against the rough fitted on 402ebbc50 (`cmp.py`-style read): 6,535
+points and 11,731 triangles the same, rest positions 0.0 mm apart, `_PART`, normals, uv and colours 0 differing;
+only `eyeBlinkLeft` and `eyeBlinkRight` differ (1,040 point-shapes, to 3.4 mm). The rough rows above were drawn on
+402ebbc50's pair; no rough still was drawn again on abe087ed5's.
+
+Bar 7 (`gate_sal_abe.sh` on merge 31's tree b09bcdfe5, `gate_land.sh` on this branch's own tree; `gatecmp.py` sets
+two runs side by side). On merge 31's tree, tsc 0 errors; the faces' tests, the mouth-drawn test and Sal's scene
+tests (61 files, 304 tests): with the pair fitted on abe087ed5 7 failed, 292 passed, 5 expected to fail; with the
+unfitted pair of abe087ed5 (the control) the same 7 failed with the same numbers, all on Sal's rough eyes
+(faces.laugh-shapes 2, faces.laugh-squeeze 1, faces.lid-rule 2, faces.smile-scowl 2; the right eye's lid ratio 0.778
+against 0.736 and the like). So the piece adds 0 failed tests there and bar 7 is NOT MET on that tree by the head's
+own rows. On this branch's own tree (c5512ea09, 240 files of src and tests behind the pair's tree) with the pair
+fitted on 402ebbc50: tsc 0 errors; 3 failed of 255 (faces.laugh-shapes, Sal rough laugh L 1.1538 against 1.15;
+faces.smile-scowl, Donnie's scowl; scene.sal.places, head.centre 1.2205 against 1.1887); no control was run there.
+The pair's own tree could not be laid out on this machine (5,401 MB against 1,886 MB free).

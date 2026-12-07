@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "7e9b950c4522c2936fc1bfbca58f420a9df080fa7c6240758217d3754a449249",
- "inFromCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "inSha256": "ad6dc88f32dc9a66834f4c3e59bda82496e3e9a18c478f6520d55504525d1cd9",
+ "inFromCommit": "abe087ed5",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -51,131 +51,140 @@
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 385,
+    "columnsWithASlit": 475,
     "slitMm": {
-     "median": 1.04,
-     "largest": 2.09
+     "median": 1.42,
+     "largest": 4.75
     },
-    "skinPointsMoved": 197,
+    "skinPointsMoved": 205,
     "largestMoveMm": 1.339
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.19
+     "median": 3.13,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 0.978
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 3.04,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.329
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 2.94,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.441
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 2.94,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.441
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 2.94,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.441
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 2.94,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.441
    },
    {
     "read": "the skin alone, level from the front, 10.5 px a millimetre",
     "columnsRead": 791,
-    "columnsWithASlit": 19,
+    "columnsWithASlit": 127,
     "slitMm": {
-     "median": 0.09,
-     "largest": 0.09
+     "median": 2.94,
+     "largest": 4.75
     },
-    "skinPointsMoved": 11,
-    "largestMoveMm": 0.329
+    "skinPointsMoved": 29,
+    "largestMoveMm": 1.441
    }
   ],
-  "skinPointsMoved": 197,
+  "skinPointsMoved": 211,
   "largestMoveMm": 1.0,
   "mostAllowedMm": 1.0,
   "movedOverOneMillimetre": 0,
   "movedOverOneMillimetreAndSeenAtRestInTheFourViews": 0,
   "largestMoveOfAPointSeenAtRestMm": 1.0,
   "largestMoveOfAPointNotSeenAtRestMm": 1.0,
-  "movedOverHalfAMillimetre": 102,
+  "movedOverHalfAMillimetre": 120,
   "columnsWithASlitLeft": null,
   "heldOffForJawEdges": {
    "barMm": 3.0,
-   "rounds": 2,
+   "rounds": 3,
    "points": [
     {
-     "point": 2971,
+     "point": 2882,
      "restMm": [
-      22.19,
-      -81.05,
-      47.27
+      25.51,
+      -83.55,
+      45.7
      ],
-     "closingHeldOffMm": 0.691
+     "closingHeldOffMm": 1.0
     },
     {
-     "point": 3088,
+     "point": 3093,
      "restMm": [
-      30.0,
-      -84.01,
-      44.97
+      25.74,
+      -83.3,
+      46.99
      ],
-     "closingHeldOffMm": 0.289
+     "closingHeldOffMm": 1.0
     },
     {
-     "point": 3091,
+     "point": 3098,
      "restMm": [
-      30.77,
-      -83.45,
-      43.06
+      24.5,
+      -83.47,
+      48.99
      ],
-     "closingHeldOffMm": 0.486
+     "closingHeldOffMm": 1.0
+    },
+    {
+     "point": 3099,
+     "restMm": [
+      22.63,
+      -82.31,
+      47.94
+     ],
+     "closingHeldOffMm": 0.595
     }
    ],
    "where": "longer",
@@ -186,12 +195,12 @@
     "zOver": 25.0
    },
    "skinEdgesOverTheBarLeft": 0,
-   "skinEdgesOverTheBarOfAnotherLengthThanHis": 134,
+   "skinEdgesOverTheBarOfAnotherLengthThanHis": 151,
    "skinEdges": 16713,
-   "hisEdgesOverTheBar": 483
+   "hisEdgesOverTheBar": 485
   },
   "givenBackAtJawOpen": 0.43,
-  "jawOpenDeltaRowsTouched": 194,
+  "jawOpenDeltaRowsTouched": 207,
   "largestAddedOpeningAtJawOpen0749Mm": 0.742
  },
  "jawSharesSeen": {
@@ -200,7 +209,7 @@
    0.999
   ],
   "eyeSquintRight": [
-   -0.0005,
+   -0.0003,
    0.999
   ],
   "mouthClose": [
@@ -490,27 +499,27 @@
  "roomMade": {
   "rest": {
    "into": "the piece's place at rest",
-   "points": 29,
+   "points": 27,
    "farthestMm": 7.35,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "tongueFarthestMm": 6.1,
-   "tonguePoints": 7,
+   "tonguePoints": 5,
    "gumFarthestMm": 7.35,
    "gumPoints": 22
   },
   "jawOpen": {
    "into": "jawOpen",
-   "points": 8,
+   "points": 5,
    "farthestMm": 3.6,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "the tongue",
    "tongueFarthestMm": 3.6,
-   "tonguePoints": 8
+   "tonguePoints": 5
   },
   "mouthPucker": {
    "into": "mouthPucker",
@@ -522,6 +531,28 @@
     "lower x -16.3 z +26.7": 1.1
    },
    "farthestIs": "a lower tooth"
+  },
+  "mouthSmileLeft": {
+   "into": "mouthSmileLeft",
+   "points": 8,
+   "farthestMm": 7.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 7.35,
+   "tonguePoints": 8
+  },
+  "mouthSmileRight": {
+   "into": "mouthSmileRight",
+   "points": 8,
+   "farthestMm": 7.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 7.35,
+   "tonguePoints": 8
   },
   "mouthPressRight": {
    "into": "mouthPressRight",
@@ -558,55 +589,66 @@
   },
   "viseme_RR": {
    "into": "viseme_RR",
-   "points": 8,
+   "points": 6,
    "farthestMm": 1.35,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "the tongue",
    "tongueFarthestMm": 1.35,
-   "tonguePoints": 7,
+   "tonguePoints": 5,
    "gumFarthestMm": 1.1,
    "gumPoints": 1
   },
   "viseme_aa": {
    "into": "viseme_aa",
-   "points": 8,
+   "points": 6,
    "farthestMm": 2.1,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "the tongue",
    "tongueFarthestMm": 2.1,
-   "tonguePoints": 7,
+   "tonguePoints": 5,
    "gumFarthestMm": 0.85,
    "gumPoints": 1
   },
   "viseme_O": {
    "into": "viseme_O",
-   "points": 8,
+   "points": 6,
    "farthestMm": 2.1,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "tongueFarthestMm": 2.1,
-   "tonguePoints": 7,
+   "tonguePoints": 5,
    "gumFarthestMm": 2.1,
    "gumPoints": 1
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 8,
+   "points": 6,
    "farthestMm": 2.1,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
-   "tongueFarthestMm": 0.85,
-   "tonguePoints": 7,
+   "tongueFarthestMm": 1.1,
+   "tonguePoints": 5,
    "gumFarthestMm": 2.1,
    "gumPoints": 1
+  },
+  "mouthSmile both": {
+   "into": "mouthSmileLeft",
+   "points": 12,
+   "farthestMm": 7.1,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 7.1,
+   "tonguePoints": 12
   },
   "mouthDimple both": {
    "into": "mouthDimpleRight",
@@ -621,16 +663,49 @@
    "gumFarthestMm": 0.85,
    "gumPoints": 3
   },
-  "face aaWidest": {
-   "into": "viseme_aa",
+  "face laugh": {
+   "into": "mouthSmileLeft",
    "points": 3,
+   "farthestMm": 1.1,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 1.1,
+   "tonguePoints": 3
+  },
+  "face laughBuilder": {
+   "into": "mouthSmileLeft",
+   "points": 10,
    "farthestMm": 1.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "the tongue",
    "tongueFarthestMm": 1.85,
-   "tonguePoints": 2,
+   "tonguePoints": 10
+  },
+  "face jawOpen1": {
+   "into": "jawOpen",
+   "points": 2,
+   "farthestMm": 1.1,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 1.1,
+   "tonguePoints": 2
+  },
+  "face aaWidest": {
+   "into": "viseme_aa",
+   "points": 4,
+   "farthestMm": 1.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 1.35,
+   "tonguePoints": 3,
    "gumFarthestMm": 0.85,
    "gumPoints": 1
   }
@@ -661,7 +736,7 @@
    "turnTo": 0.66,
    "mm": -6.0,
    "points": [
-    6439
+    6449
    ]
   }
  ],
@@ -674,24 +749,33 @@
    "turnTo": 0.45,
    "yToMm": -60,
    "points": [
-    6434,
-    6435,
-    6436
+    6444,
+    6445,
+    6446
    ],
    "farthestMm": 16.4
   }
  ],
  "leaveOut": {
   "named": 5,
-  "leftOut": 5,
+  "leftOut": 3,
   "rows": [
    11380,
    11429,
-   11434,
-   11482,
-   11483
+   11434
   ],
-  "notFound": []
+  "notFound": [
+   [
+    430,
+    431,
+    443
+   ],
+   [
+    430,
+    442,
+    443
+   ]
+  ]
  },
  "oneLight": {
   "toward": [
@@ -701,9 +785,11 @@
   ],
   "parts": {
    "5": 1.0,
-   "4": 0.5
+   "4": 0.5,
+   "2": 0.5,
+   "3": 1.0
   },
-  "pointsTurned": 147
+  "pointsTurned": 373
  },
  "texel": {
   "hint": [
@@ -711,23 +797,23 @@
    0.4881
   ],
   "hintSrgb": [
-   251,
-   245,
+   252,
+   244,
    233
   ],
   "hintNormalBend": 0.0,
   "normalBend": 0.0,
   "uv": [
-   0.45,
-   0.4881
+   0.4475,
+   0.4781
   ],
   "srgb": [
-   251,
+   249,
    245,
    233
   ],
   "linear": [
-   0.9647,
+   0.9473,
    0.9131,
    0.8148
   ]
@@ -736,19 +822,19 @@
   "share": 1.0,
   "points": 66,
   "meanLinear": [
-   0.5238,
-   0.213,
-   0.1714
+   0.5208,
+   0.2129,
+   0.1709
   ],
   "darkestLinear": [
-   0.3613,
-   0.107,
-   0.0844
+   0.3419,
+   0.1022,
+   0.0782
   ],
   "palestLinear": [
-   0.5711,
-   0.2502,
-   0.2016
+   0.5647,
+   0.2462,
+   0.1981
   ]
  },
  "hollowGain": 1.6,
@@ -759,6 +845,20 @@
    0.015
   ],
   "pointsRaised": 15
+ },
+ "hollowShade": {
+  "top": 0.08,
+  "bottom": 1.42,
+  "fromMm": -90.0,
+  "toMm": -76.0,
+  "points": 43
+ },
+ "tongueDown": {
+  "back": 0.35,
+  "front": 0.5,
+  "fromMm": -44.5,
+  "toMm": 24.3,
+  "points": 72
  },
  "colourOverOneBefore": {
   "points": 24,
@@ -771,11 +871,23 @@
  ],
  "teethLight": 1.0,
  "teethLift": 2.5,
+ "tongueStepIn": {
+  "mouthSmileLeft": [
+   0,
+   -3.85,
+   0
+  ],
+  "mouthSmileRight": [
+   0,
+   -3.85,
+   0
+  ]
+ },
  "colourOverOne": 0,
  "mouthNode": {
   "atMm": [
    -3.09,
-   -81.18,
+   -81.14,
    58.05
   ],
   "stillFace": {
@@ -788,16 +900,16 @@
   "lowerPoints": 190
  },
  "after": {
-  "triangles": 11709,
-  "points": 6525,
-  "bytes": 2840564,
-  "pieceTriangles": 875,
-  "piecePoints": 583,
+  "triangles": 11731,
+  "points": 6535,
+  "bytes": 3271664,
+  "pieceTriangles": 897,
+  "piecePoints": 593,
   "bandTriangles": 78,
   "byPart": {
    "1": 230,
    "2": 230,
-   "3": 118,
+   "3": 140,
    "4": 149,
    "5": 148
   }
@@ -820,7 +932,10 @@
    "viseme_aa": 1.0
   },
   "lowerFollowsLipBack": 0.35,
-  "lowerRowUpAtJawOpenMm": 3.0
+  "lowerRowUpAtJawOpenMm": 3.0,
+  "lowerRowUpMm": {
+   "viseme_aa": 3.0
+  }
  },
  "lowerRowGoesWithTheLipMm": {
   "viseme_aa": [
