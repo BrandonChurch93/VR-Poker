@@ -1,0 +1,50 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_along_smooth_trial.py",
+ "head": "donnie-head.rough.landed.glb",
+ "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+ "headBytes": 3530536,
+ "rowsJson": "donnie.fh33.made.json",
+ "rows": 41,
+ "normalPicture": {
+  "name": "donnie_clay_face-normal.rough",
+  "size": [
+   1024,
+   1024
+  ]
+ },
+ "way": "flow",
+ "alongBell_texels": 8.0,
+ "broadBell_texels": null,
+ "rowsWithNoWay": 1,
+ "texelsUnderTheRows": 1651,
+ "texelsSet": 1651,
+ "texelBox_x0_y0_x1_y1": [
+  295,
+  702,
+  361,
+  746
+ ],
+ "turned_deg_mean_middle_most": [
+  16.24,
+  13.43,
+  72.1
+ ],
+ "shareOfStepsOffTheHair": 0.2192,
+ "stepAlongOverStepAcross_meanAlong_meanAcross": {
+  "before": [
+   0.4381,
+   0.14223,
+   0.32462
+  ],
+  "after": [
+   0.2597,
+   0.05203,
+   0.20036
+  ]
+ },
+ "aTrialCopy_boundNowhere": true,
+ "out": "sa8f.glb",
+ "outSha256": "81a5cd670ce88913c89aac3caaffa812dcac0218c291b21a67c90aade54c1c4c",
+ "outBytes": 3541988,
+ "theNormalPictureIsNowPng": true
+}
