@@ -5,11 +5,11 @@
  "readings": {
   "rough": {
    "first": {
-    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
     "checkout": {
-     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
-      "75eaf0d881e49173de93a9a003b10c55776f139f"
+      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
      ],
      "changedFiles": 0
     },
@@ -26,11 +26,11 @@
      "h": 140
     },
     "eyeShapesThePageHadSet": {
-     "eyeBlinkLeft": 0.0199,
-     "eyeLookDownLeft": 0.0666,
+     "eyeBlinkLeft": 0.0209,
+     "eyeLookDownLeft": 0.0655,
      "eyeLookInLeft": 0.9,
-     "eyeBlinkRight": 0.0199,
-     "eyeLookDownRight": 0.0666,
+     "eyeBlinkRight": 0.0209,
+     "eyeLookDownRight": 0.0655,
      "eyeLookOutRight": 0.7067
     },
     "drawer": {
@@ -40,48 +40,48 @@
     },
     "draws": [
      {
-      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
-      "counted": 43,
+      "a4Sha256": "80735c747fc38041438e6c1fe53e3e5a5958fa3307c409376075ace4d9a07913",
+      "counted": 35,
       "countedThatTouchNoPxOfABall": [
        [
         450,
         345
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 42,
+      "countedOnTheOpeningsOwnEdge": 34,
       "openingsWholeEdgePx": {
-       "eyeball_L": 215,
-       "eyeball_R": 108
+       "eyeball_L": 201,
+       "eyeball_R": 107
       }
      },
      {
-      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
-      "counted": 43,
+      "a4Sha256": "80735c747fc38041438e6c1fe53e3e5a5958fa3307c409376075ace4d9a07913",
+      "counted": 35,
       "countedThatTouchNoPxOfABall": [
        [
         450,
         345
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 42,
+      "countedOnTheOpeningsOwnEdge": 34,
       "openingsWholeEdgePx": {
-       "eyeball_L": 215,
-       "eyeball_R": 108
+       "eyeball_L": 201,
+       "eyeball_R": 107
       }
      },
      {
-      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
-      "counted": 43,
+      "a4Sha256": "80735c747fc38041438e6c1fe53e3e5a5958fa3307c409376075ace4d9a07913",
+      "counted": 35,
       "countedThatTouchNoPxOfABall": [
        [
         450,
         345
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 42,
+      "countedOnTheOpeningsOwnEdge": 34,
       "openingsWholeEdgePx": {
-       "eyeball_L": 215,
-       "eyeball_R": 108
+       "eyeball_L": 201,
+       "eyeball_R": 107
       }
      }
     ],
@@ -94,11 +94,11 @@
     "count": 1
    },
    "cards": {
-    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
     "checkout": {
-     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
-      "75eaf0d881e49173de93a9a003b10c55776f139f"
+      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
      ],
      "changedFiles": 0
     },
@@ -106,7 +106,7 @@
      "fovDeg": 13.3
     },
     "seed": 2,
-    "tick": 4555,
+    "tick": 4545,
     "action": "look at his cards",
     "cut": {
      "x": 520,
@@ -122,132 +122,147 @@
     },
     "draws": [
      {
-      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
-      "counted": 36,
+      "a4Sha256": "772c02abb08dd4540f8f96521e00f0057b61a3fdb5d036f180b007871967ba9c",
+      "counted": 29,
       "countedThatTouchNoPxOfABall": [
        [
-        631,
-        475
+        588,
+        456
        ],
        [
-        742,
-        428
+        737,
+        479
        ],
        [
-        745,
-        436
-       ],
-       [
-        746,
+        827,
         439
        ],
        [
-        820,
-        468
+        828,
+        445
+       ],
+       [
+        828,
+        446
+       ],
+       [
+        829,
+        451
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 23,
       "openingsWholeEdgePx": {
-       "eyeball_L": 196,
-       "eyeball_R": 106
+       "eyeball_L": 195,
+       "eyeball_R": 110
       }
      },
      {
-      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
-      "counted": 36,
+      "a4Sha256": "772c02abb08dd4540f8f96521e00f0057b61a3fdb5d036f180b007871967ba9c",
+      "counted": 29,
       "countedThatTouchNoPxOfABall": [
        [
-        631,
-        475
+        588,
+        456
        ],
        [
-        742,
-        428
+        737,
+        479
        ],
        [
-        745,
-        436
-       ],
-       [
-        746,
+        827,
         439
        ],
        [
-        820,
-        468
+        828,
+        445
+       ],
+       [
+        828,
+        446
+       ],
+       [
+        829,
+        451
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 23,
       "openingsWholeEdgePx": {
-       "eyeball_L": 196,
-       "eyeball_R": 106
+       "eyeball_L": 195,
+       "eyeball_R": 110
       }
      },
      {
-      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
-      "counted": 36,
+      "a4Sha256": "772c02abb08dd4540f8f96521e00f0057b61a3fdb5d036f180b007871967ba9c",
+      "counted": 29,
       "countedThatTouchNoPxOfABall": [
        [
-        631,
-        475
+        588,
+        456
        ],
        [
-        742,
-        428
+        737,
+        479
        ],
        [
-        745,
-        436
-       ],
-       [
-        746,
+        827,
         439
        ],
        [
-        820,
-        468
+        828,
+        445
+       ],
+       [
+        828,
+        446
+       ],
+       [
+        829,
+        451
        ]
       ],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 23,
       "openingsWholeEdgePx": {
-       "eyeball_L": 196,
-       "eyeball_R": 106
+       "eyeball_L": 195,
+       "eyeball_R": 110
       }
      }
     ],
     "touchNoneInTwoDrawsOfThree": [
      [
-      631,
-      475
+      588,
+      456
      ],
      [
-      742,
-      428
+      737,
+      479
      ],
      [
-      745,
-      436
-     ],
-     [
-      746,
+      827,
       439
      ],
      [
-      820,
-      468
+      828,
+      445
+     ],
+     [
+      828,
+      446
+     ],
+     [
+      829,
+      451
      ]
     ],
-    "count": 5
+    "count": 6
    }
   },
   "film": {
    "first": {
-    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
      ],
      "changedFiles": 0
     },
@@ -258,18 +273,18 @@
     "tick": 1905,
     "action": "idle",
     "cut": {
-     "x": 283,
-     "y": 294,
+     "x": 281,
+     "y": 295,
      "w": 340,
      "h": 140
     },
     "eyeShapesThePageHadSet": {
-     "eyeBlinkLeft": 0.0172,
-     "eyeLookDownLeft": 0.0575,
+     "eyeBlinkLeft": 0.0209,
+     "eyeLookDownLeft": 0.0655,
      "eyeLookInLeft": 0.9,
-     "eyeBlinkRight": 0.0172,
-     "eyeLookDownRight": 0.0575,
-     "eyeLookOutRight": 0.9
+     "eyeBlinkRight": 0.0209,
+     "eyeLookDownRight": 0.0655,
+     "eyeLookOutRight": 0.7067
     },
     "drawer": {
      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -278,32 +293,32 @@
     },
     "draws": [
      {
-      "a4Sha256": "e523f56eb5a2a4f880e0f36809a34dd97165b2ddcff11bd557a8377f963d53d0",
+      "a4Sha256": "d181f2ad20ec6a8d86bc3d1ea6eaddf9b8df9f73e46354e54a29e02206fc5332",
       "counted": 0,
       "countedThatTouchNoPxOfABall": [],
       "countedOnTheOpeningsOwnEdge": 0,
       "openingsWholeEdgePx": {
-       "eyeball_L": 210,
+       "eyeball_L": 209,
        "eyeball_R": 111
       }
      },
      {
-      "a4Sha256": "e523f56eb5a2a4f880e0f36809a34dd97165b2ddcff11bd557a8377f963d53d0",
+      "a4Sha256": "d181f2ad20ec6a8d86bc3d1ea6eaddf9b8df9f73e46354e54a29e02206fc5332",
       "counted": 0,
       "countedThatTouchNoPxOfABall": [],
       "countedOnTheOpeningsOwnEdge": 0,
       "openingsWholeEdgePx": {
-       "eyeball_L": 210,
+       "eyeball_L": 209,
        "eyeball_R": 111
       }
      },
      {
-      "a4Sha256": "e523f56eb5a2a4f880e0f36809a34dd97165b2ddcff11bd557a8377f963d53d0",
+      "a4Sha256": "d181f2ad20ec6a8d86bc3d1ea6eaddf9b8df9f73e46354e54a29e02206fc5332",
       "counted": 0,
       "countedThatTouchNoPxOfABall": [],
       "countedOnTheOpeningsOwnEdge": 0,
       "openingsWholeEdgePx": {
-       "eyeball_L": 210,
+       "eyeball_L": 209,
        "eyeball_R": 111
       }
      }
@@ -312,12 +327,11 @@
     "count": 0
    },
    "cards": {
-    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
      ],
      "changedFiles": 0
     },
@@ -325,7 +339,7 @@
      "fovDeg": 13.3
     },
     "seed": 2,
-    "tick": 4555,
+    "tick": 4545,
     "action": "look at his cards",
     "cut": {
      "x": 520,
@@ -341,39 +355,22 @@
     },
     "draws": [
      {
-      "a4Sha256": "1e6ecedd7a0cced9a62053b6954a6b1928e7171315a08db4422f220327ce01d9",
+      "a4Sha256": "d99eedb4f4952a770b2279458615ad39594328ab0d9703c95eb7ccddfd551969",
       "counted": 0,
       "countedThatTouchNoPxOfABall": [],
       "countedOnTheOpeningsOwnEdge": 0,
       "openingsWholeEdgePx": {
-       "eyeball_L": 209,
-       "eyeball_R": 109
-      }
-     },
-     {
-      "a4Sha256": "1e6ecedd7a0cced9a62053b6954a6b1928e7171315a08db4422f220327ce01d9",
-      "counted": 0,
-      "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 0,
-      "openingsWholeEdgePx": {
-       "eyeball_L": 209,
-       "eyeball_R": 109
-      }
-     },
-     {
-      "a4Sha256": "1e6ecedd7a0cced9a62053b6954a6b1928e7171315a08db4422f220327ce01d9",
-      "counted": 0,
-      "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 0,
-      "openingsWholeEdgePx": {
-       "eyeball_L": 209,
-       "eyeball_R": 109
+       "eyeball_L": 200,
+       "eyeball_R": 108
       }
      }
     ],
-    "touchNoneInTwoDrawsOfThree": [],
-    "count": 0
+    "touchNoneInTwoDrawsOfThree": null,
+    "count": null
    }
   }
+ },
+ "readAgain": {
+  "says": "B2711 (1): rough's two readings were drawn again on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --head on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (0 files differ), three draws each, and laid over rough's entry alone. Film's entry is read again as well on the film file of this folder (sha256 e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f) on the same scratch checkout: the first frames in three draws; the look at his cards in ONE draw so far (its second and third draws were stopped for B2711 (1) and are still to be drawn), so that row has no number yet. Film before, on sha256 657a61c8: first 0, cards 0. Before, on sha256 70f50376 and the page of f0953755: first 1 px, cards 5 px (tick 4555); now first 1 px, cards 6 px (tick 4545). The page's checkout differs between the two readings, so the cards' change is not shown to be the head file's."
  }
 }
