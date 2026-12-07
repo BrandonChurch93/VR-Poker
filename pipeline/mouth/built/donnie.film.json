@@ -3,7 +3,7 @@
  "tier": "film",
  "in": "donnie-head.film.glb",
  "inSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
- "inFromCommit": "3a673d3413984d5027d6873017c9549dc2d66947",
+ "inFromCommit": "3304148b57c0cf70b13e25ef9ce30968404528e8",
  "liningByRows": {
   "rows": [
    [
@@ -732,6 +732,28 @@
    "gumFarthestMm": 2.35,
    "gumPoints": 9
   },
+  "mouthLowerDownLeft": {
+   "into": "mouthLowerDownLeft",
+   "points": 21,
+   "farthestMm": 3.6,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 3.6,
+   "gumPoints": 21
+  },
+  "mouthLowerDownRight": {
+   "into": "mouthLowerDownRight",
+   "points": 20,
+   "farthestMm": 3.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 3.35,
+   "gumPoints": 20
+  },
   "noseSneerRight": {
    "into": "noseSneerRight",
    "points": 1,
@@ -756,14 +778,14 @@
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 4,
+   "points": 3,
    "farthestMm": 0.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 0.85,
-   "gumPoints": 4
+   "gumPoints": 3
   },
   "mouthSmile both": {
    "into": "mouthSmileLeft",
@@ -775,6 +797,17 @@
    "farthestIs": "a gum",
    "gumFarthestMm": 1.1,
    "gumPoints": 1
+  },
+  "mouthLowerDown both": {
+   "into": "mouthLowerDownRight",
+   "points": 56,
+   "farthestMm": 5.1,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 5.1,
+   "gumPoints": 56
   },
   "mouthDimple both": {
    "into": "mouthDimpleLeft",
@@ -932,6 +965,16 @@
   },
   "pointsTurned": 565
  },
+ "normalsUp": {
+  "1": {
+   "degrees": 40.0,
+   "points": 804
+  },
+  "2": {
+   "degrees": 20.0,
+   "points": 804
+  }
+ },
  "texel": {
   "hint": [
    0.365,
@@ -977,7 +1020,22 @@
   1.2424
  ],
  "teethLight": 1.0,
- "teethLift": 1.0,
+ "teethLift": {
+  "1": 2.5,
+  "2": 4.0
+ },
+ "tongueStepIn": {
+  "mouthLowerDownLeft": [
+   0,
+   1.8,
+   0.5
+  ],
+  "mouthLowerDownRight": [
+   0,
+   1.8,
+   0.5
+  ]
+ },
  "colourOverOne": 0,
  "mouthNode": {
   "atMm": [
@@ -992,7 +1050,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7715604,
+  "bytes": 7746048,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,
@@ -1019,13 +1077,31 @@
   ],
   "upperShiftMm": [
    0,
-   -2.4,
+   -0.5,
    0
   ],
   "lowerFollowsLip": 0.0,
   "lowerRowUpAtJawOpenMm": 12.0
  },
  "lowerRowGoesWithTheLipMm": {},
+ "lowerRowBowsWithTheLipMm": {
+  "mouthLowerDownLeft": {
+   "share": 1.45,
+   "lessTheEnds": true,
+   "lowerTeethStepMm": {
+    "most": -5.49,
+    "least": -4.67
+   }
+  },
+  "mouthLowerDownRight": {
+   "share": 1.45,
+   "lessTheEnds": true,
+   "lowerTeethStepMm": {
+    "most": -5.59,
+    "least": -4.75
+   }
+  }
+ },
  "throughTheFlesh": {
   "rest": {
    "points": 0

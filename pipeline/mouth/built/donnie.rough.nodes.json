@@ -10,16 +10,16 @@
  "teeth_upper": {
   "triangles": 230,
   "points": 154,
-  "shapes": 3,
+  "shapes": 0,
   "trianglesLeftInTheHeadWithOnlySomeOfTheirPointsMarked": 0
  },
  "teeth_lower": {
   "triangles": 230,
   "points": 154,
-  "shapes": 14,
+  "shapes": 16,
   "trianglesLeftInTheHeadWithOnlySomeOfTheirPointsMarked": 0
  },
- "bytesBefore": 3339668,
- "bytesAfter": 3341872,
+ "bytesBefore": 3464432,
+ "bytesAfter": 3465960,
  "drawsAdded": 2
 }

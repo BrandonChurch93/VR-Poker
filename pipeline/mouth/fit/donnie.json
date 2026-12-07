@@ -114,7 +114,8 @@
    0.0,
    -0.0903,
    0.0255
-  ]
+  ],
+  "makeRoom": false
  },
  "liningNote": "Donnie's head marks no parts on its skin; its builder's rows by kind (pipeline/heads/donnie/tripo/donnie-head.<tier>.json, marks) are: film own 0, lining0 18675, laid 18945, lining 19251 to the end; rough own 0, lining0 7519, laid 7549, lining 7632, bag 8721, hair 9163. lining0, lining and bag go, inside the mouth's box; the laid rows (the lips' own skin) stay. His teeth, gums and tongue are draws of their own and go whole. Read on the pair of agent/head-donnie 4331d1cb0c770b43b005d264ec2e3d753bfcba96 (rough sha256 62dd2623..., film 1c5b7af0...).",
  "keepInHead": true,
@@ -157,7 +158,7 @@
  "tuckTries": 6,
  "upperShiftMm": [
   0,
-  -2.4,
+  -0.5,
   0
  ],
  "giveBackClosingAtJawOpen": 0.5,
@@ -192,5 +193,41 @@
  "hollowGain": 0.3,
  "lowerRowUpAtJawOpenMm": 12.0,
  "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 px (bar 3). The row drops 12 mm less than the jaw at jawOpen 1 (7.2 mm at the peak's 0.60). Trials of 6 mm read -3.0 and -3.5.",
- "teethNodes": "donnie_clay_teeth"
+ "teethNodes": "donnie_clay_teeth",
+ "normalsUp": {
+  "rough": {
+   "1": 35,
+   "2": 14.5
+  },
+  "film": {
+   "1": 40,
+   "2": 20
+  }
+ },
+ "teethLift": {
+  "1": 2.5,
+  "2": 4
+ },
+ "lowerRowBowsWithLipIn": {
+  "mouthLowerDownLeft": 1.45,
+  "mouthLowerDownRight": 1.45
+ },
+ "lowerRowBowLessTheEnds": true,
+ "tongueStepIn": {
+  "mouthLowerDownLeft": [
+   0,
+   1.8,
+   0.5
+  ],
+  "mouthLowerDownRight": [
+   0,
+   1.8,
+   0.5
+  ]
+ },
+ "lowerRowBowEase": 1,
+ "lowerRowBowFlatSide": {
+  "x": 0,
+  "share": 0.85
+ }
 }

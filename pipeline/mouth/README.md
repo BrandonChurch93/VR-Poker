@@ -80,6 +80,31 @@ the readers' answers; no bar moves before the readers.
 
 ## What the committed fit holds
 
-`pipeline/mouth/fit/donnie.json` names none of the bow knobs. The pair it builds from the head pair of
-3a673d341 is the one landed at 4f416593e (MEASURED: film sha256 e70918780ea4..., 7,689,264 B; rough
-8ee54a9a74dc..., 3,341,872 B; `sha256sum` after a build by this tool at 592f622ba).
+STATED by the lead (B2580 (2)): on the line's heads (Donnie's pair of 3304148b, brought in by the merge
+b74669470 of the join's tip 2e3f4fe7c) the trial n85's fit lands, since it fails the fewest of the rows
+there; the rows it fails stay failing by name, and no row is marked or moved.
+
+`pipeline/mouth/fit/donnie.json` now names the bow on both sides (`lowerRowBowsWithLipIn` 1.45,
+`lowerRowBowLessTheEnds`, `lowerRowBowEase` 1, `lowerRowBowFlatSide` x 0 share 0.85), `tongueStepIn`,
+`normalsUp`, `teethLift`, the upper row's shift of -0.5 mm and, on rough, `makeRoom` false.
+
+MEASURED (`pipeline/mouth/build.sh donnie 3304148b57c0cf70b13e25ef9ce30968404528e8`, then `sha256sum`,
+run twice): film c4916407f905..., 7,717,048 B; rough 823fe2e03572..., 3,465,960 B.
+
+MEASURED (`bash /tmp/don/gate_donnie.sh` in a tree at b74669470 with this commit's seven files laid in:
+`npx tsc --noEmit`, then `npx vitest run --project unit tests/faces.*.test.ts
+tests/talk.mouth-drawn.test.ts tests/scene.donnie.*.test.ts tests/scene.men.*.test.ts`): tsc exit 0;
+270 tests, 8 failed. Of the 27 rows of the six files above, 23 pass and 4 fail. NOT MET, by name:
+
+- `scene.donnie.mouth-rows`, "his lower row's centre stands within 3 px of his upper row's": -11.5 px
+  on film, -14.0 px on rough.
+- `scene.donnie.mouth-inside`, "the paint of the first 4 px rows of his upper teeth under his lip is no
+  more than 0.68 of the paint at the row's middle": 0.935 on film, 0.935 on rough.
+- `scene.men.holds`, Donnie's `holds.measured.json` and `lips.measured.json`: both fail on
+  "Donnie rough"; the records are the joiner's to write; whether they pass on the join's own tip is
+  UNKNOWN (not run here).
+- `faces.sal-whole-blink`, film and rough (3.12 mm and 4.00 mm against 0.5): STATED by the lead
+  (B2580 (5)) to be named beforehand by the joiner on that tip and Sal's head's.
+
+The pair landed before, at 4f416593e, was built on the head pair of 3a673d341 (film e70918780ea4...,
+7,689,264 B; rough 8ee54a9a74dc..., 3,341,872 B) and is no longer in the tree.

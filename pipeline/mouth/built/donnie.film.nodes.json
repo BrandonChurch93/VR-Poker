@@ -16,10 +16,10 @@
  "teeth_lower": {
   "triangles": 1452,
   "points": 804,
-  "shapes": 17,
+  "shapes": 19,
   "trianglesLeftInTheHeadWithOnlySomeOfTheirPointsMarked": 0
  },
- "bytesBefore": 7715604,
- "bytesAfter": 7689264,
+ "bytesBefore": 7746048,
+ "bytesAfter": 7717048,
  "drawsAdded": 2
 }
