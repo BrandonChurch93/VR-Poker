@@ -69,10 +69,24 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
         targets.push(glideT);
       }
       else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach, vowel: s });
-    } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s, wordFinal: !(next && next.word === s.word) });
+    } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s, sounds: [s], wordInitial: !(prev && prev.word === s.word), wordFinal: !(next && next.word === s.word) });
     else if (s.teeth) targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: 1, hold: s });
     else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: s.stutter ? 0.9 : 0.85 });
   });
+  // Two adjacent bilabial closures with no open sound or pause between them (e.g. "from me", "company")
+  // are taken as ONE closure before loudness alignment so they do not stretch shut across both vowels.
+  for (let i = targets.length - 1; i > 0; i--) {
+    const prev = targets[i - 1], cur = targets[i];
+    if (prev.hold?.closed && cur.hold?.closed) {
+      prev.hold = { ...prev.hold, end: cur.hold.end };
+      prev.sounds = [...(prev.sounds ?? [prev.hold]), ...(cur.sounds ?? [cur.hold])];
+      prev.t = 0.5 * (prev.hold.start + cur.hold.end);
+      prev.adjacentPair = true;
+      prev.wordInitial = false;
+      prev.wordFinal = false;
+      targets.splice(i, 1);
+    }
+  }
   // On voiced lines, align each bilabial closure (B/P/M) to the quietest one-step window near it so
   // viseme_PP closes in the pre-burst silence or dip rather than clamping the loud vowel peak shut.
   if (loud) {
@@ -82,8 +96,22 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
       const s = target.hold;
       const want = per;
       const origFirst = Math.max(per, Math.min(latestFirst, frameOf(target.t) - Math.floor((want - 1) / 2)));
-      const lo = target.wordFinal ? origFirst : Math.max(per, Math.round((s.start - 0.1) * hz));
-      const hi = target.wordFinal ? Math.min(latestFirst, Math.round((s.end + 0.06) * hz)) : Math.min(latestFirst, origFirst);
+      let lo, hi;
+      if (target.adjacentPair) {
+        lo = Math.max(per, Math.min(origFirst, Math.round((s.start - 0.04) * hz)));
+        hi = Math.min(latestFirst, Math.max(origFirst, Math.round((s.end + 0.04) * hz) - want + 1));
+      } else if (target.wordFinal) {
+        lo = origFirst;
+        hi = Math.min(latestFirst, Math.round((s.end + 0.06) * hz));
+      } else if (target.wordInitial) {
+        lo = Math.max(per, Math.round((s.start - 0.1) * hz));
+        hi = Math.min(latestFirst, origFirst);
+      } else {
+        // Word-medial closure: search both before and slightly after its span so it settles in the
+        // quietest dip rather than clamping either neighbouring vowel shut.
+        lo = Math.max(per, Math.round((s.start - 0.1) * hz));
+        hi = Math.min(latestFirst, Math.max(origFirst, Math.round((s.end + 0.04) * hz) - want + 1));
+      }
       let bestFirst = origFirst, bestScore = Infinity;
       for (let f = lo; f <= hi; f++) {
         let sum = 0;
@@ -158,7 +186,7 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
     const latest = last - per - 1;
     if (first < per) { lastFrame += per - first; first = per; }
     if (lastFrame > latest) { first -= lastFrame - latest; lastFrame = latest; }
-    holds.push({ kind: s.closed ? "closed" : "teeth", first: Math.max(1, first), last: lastFrame, best: Math.max(first, Math.min(lastFrame, centre)), sounds: [s] });
+    holds.push({ kind: s.closed ? "closed" : "teeth", first: Math.max(1, first), last: lastFrame, best: Math.max(first, Math.min(lastFrame, centre)), sounds: target.sounds ?? [s] });
   }
   // two closures in a row with no open sound between them are one closure ("mp" in "company")
   const merged = [];

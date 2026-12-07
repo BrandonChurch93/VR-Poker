@@ -552,11 +552,37 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   const ey = gy - head.yaw - shoulders.yaw + dart.yaw;
   const ep = gp - head.pitch + dart.pitch;
   // Each eye aims at the point itself, so the two turn in toward a near thing.
+  // Use the 3D distance projected into the eye's pitched XZ plane and each eye's +/-half offset
+  // so the two gaze lines converge at the target's true distance even on steep downward looks (B2031 (5)).
   const half = seat.eyeHalfM ?? 0.04;
-  const far = Math.hypot(g1.x, g1.z);
-  const toe = far > 1e-6 ? Math.atan2(half, far) : 0;
+  const dist3d = Math.hypot(
+    m.lookPoint[0] - seat.eyes[0],
+    m.lookPoint[1] - seat.eyes[1],
+    m.lookPoint[2] - seat.eyes[2],
+  );
+  const clampedEp = clamp(ep, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse);
+  let yawL = ey;
+  let yawR = ey;
+  if (dist3d > 1e-6) {
+    const r = dist3d * Math.cos(clampedEp);
+    const px = r * Math.sin(ey);
+    const pz = r * Math.cos(ey);
+    yawL = Math.atan2(px - half, pz);
+    yawR = Math.atan2(px + half, pz);
+  }
+  let left = eyeOf(yawL, ep, true);
+  let right = eyeOf(yawR, ep, false);
+  // If one eye clamps at its yaw limit, shift the other eye by the same clamp delta so the
+  // two gaze lines preserve their vergence angle and still meet at the target's distance (B2031 (5)).
+  const dL = left.yaw - yawL;
+  const dR = right.yaw - yawR;
+  if (Math.abs(dR) > 1e-6 && Math.abs(dL) <= 1e-6) {
+    left = eyeOf(yawL + dR, ep, true);
+  } else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) {
+    right = eyeOf(yawR + dL, ep, false);
+  }
   return {
-    eyes: { left: eyeOf(ey - toe, ep, true), right: eyeOf(ey + toe, ep, false) },
+    eyes: { left, right },
     head,
     shoulders,
     point: [m.lookPoint[0], m.lookPoint[1], m.lookPoint[2]],

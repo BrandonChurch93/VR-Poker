@@ -1154,8 +1154,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
-      if (eyeL && eyeR) _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
-      else head.root.getWorldPosition(_v);
+      let eyeHalfM: number | undefined;
+      if (eyeL && eyeR) {
+        _v.copy(eyeL.getWorldPosition(_a)).add(eyeR.getWorldPosition(_b)).multiplyScalar(0.5);
+        eyeHalfM = _a.distanceTo(_b) / 2;
+      } else head.root.getWorldPosition(_v);
       body.head.getWorldQuaternion(_now);
       root.getWorldQuaternion(_man);
       // the action's own turn of the head, in the room: where the bone stands now over where it stands at rest
@@ -1171,7 +1174,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         config: c,
         performance: options.lines?.get(s.lineId) ?? null,
         lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
+        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z], eyeHalfM },
         body: {
           puff,
           smile: told.smile,
@@ -1305,6 +1308,48 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("serve");
     }
     root.updateMatrixWorld(true);
+    // Refine eye vergence to the post-applyBody eye-to-target 3D distance so Sal's two gaze lines
+    // converge at his cards (or any near lookPoint) after neck/head pitch moves the eyes forward (B2031 (5)).
+    if (!o.face && s.lookPoint && head.eyes.left && head.eyes.right && face.eyes.right.yaw > face.eyes.left.yaw) {
+      const eL = head.eyes.left;
+      const eR = head.eyes.right;
+      _v.copy(eL.getWorldPosition(_a)).add(eR.getWorldPosition(_b)).multiplyScalar(0.5);
+      const half = _a.distanceTo(_b) / 2;
+      const dist3d = Math.hypot(s.lookPoint[0] - _v.x, s.lookPoint[1] - _v.y, s.lookPoint[2] - _v.z);
+      if (dist3d > 1e-6 && half > 1e-6) {
+        const eyMid = 0.5 * (face.eyes.left.yaw + face.eyes.right.yaw);
+        const epL = face.eyes.left.pitch;
+        const epR = face.eyes.right.pitch;
+        const r = dist3d * Math.cos(0.5 * (epL + epR));
+        const px = r * Math.sin(eyMid);
+        const pz = r * Math.cos(eyMid);
+        const rawL = Math.atan2(px - half, pz);
+        const rawR = Math.atan2(px + half, pz);
+        const lim = head.numbers.eyeTurnDegrees;
+        const use = c.faces.live.eyeUse;
+        const rad = Math.PI / 180;
+        const clampYaw = (yaw: number, left: boolean) => {
+          const top = ((left ? yaw > 0 : yaw < 0) ? lim.out : lim.in) * rad * use;
+          return Math.max(-top, Math.min(top, yaw));
+        };
+        let yL = clampYaw(rawL, true);
+        let yR = clampYaw(rawR, false);
+        const dL = yL - rawL;
+        const dR = yR - rawR;
+        if (Math.abs(dR) > 1e-6 && Math.abs(dL) <= 1e-6) yL = clampYaw(rawL + dR, true);
+        else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) yR = clampYaw(rawR + dL, false);
+        face = {
+          ...face,
+          eyes: { left: { yaw: yL, pitch: epL }, right: { yaw: yR, pitch: epR } },
+        };
+        const euler = new THREE.Euler(epL, yL, 0, "YXZ");
+        eL.quaternion.setFromEuler(euler).multiply(head.eyeRest.left);
+        euler.set(epR, yR, 0, "YXZ");
+        eR.quaternion.setFromEuler(euler).multiply(head.eyeRest.right);
+        eL.updateMatrixWorld(true);
+        eR.updateMatrixWorld(true);
+      }
+    }
     if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now)) {
       order.push("sip");
     }
