@@ -305,6 +305,7 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
     for (const what of WHAT) it(`seed ${seed}, ${what}: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at ${NEAR_ASKED.length} places`, () => {
       const lines: string[] = [];
       const farther: string[] = [];
+      const noneFound: string[] = [];
       const count = { asked: 0 };
       let most = { m: -Infinity, said: "" };
       for (const named of NEAR_ASKED) {
@@ -318,9 +319,14 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
         lines.push(line);
         if (farM > most.m) most = { m: farM, said: line };
         if (farM > nearM + NEAR.moreM) farther.push(line);
+        if (!near) noneFound.push(line);
       }
       console.log(`MEASURED seed ${seed}, the let-go's answer beside the nearest free place of a 5 mm grid (${count.asked} places of the grid asked):\n${lines.join("\n")}\nthe answer farthest from its named place: ${most.said}`);
       expect(farther, "answers more than 10 mm farther from the named place than the grid's nearest free place").toEqual([]);
+      // The count counts (B2029, 5): the row's own search reads "free" by the same call, so a fault that pushes
+      // every answer of the call off its place left the grid with no free place at all, and nothing to be
+      // farther than. Seen so on a made fault (every answer 15 mm outward, not committed): 12 of 12 rows passed.
+      expect(noneFound, "places where the grid finds no free place within 10 mm past the answer").toEqual([]);
     });
   }
   it("the count counts: the keys let go with no place named have their fall played ahead inside the tick", () => {
