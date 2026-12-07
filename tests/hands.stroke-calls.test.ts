@@ -9,6 +9,12 @@
 // ticks more; the made-up player plays hand.whole on seeds 1987, 2, 5 and 9. Every call counted here is made
 // inside a step (nothing else runs between the steps). Each tick of the mouse's runs is timed about its step.
 // The time is this machine's, with whatever ran beside it: the count is the bar that does not move with load.
+//
+// EVERY CALL OF THE PORT INSIDE A TICK (the lead's B1768, 2: "The bar of 2.0 ms binds every call made inside a
+// tick."): every function of the table's port is timed about each outermost call in the mouse's runs, and the
+// worst single call of each name is printed and held to the same 2.0 ms. Printed beside them, for the reader: the
+// worst of 30 whole ticks of the same night before anything is taken (the tick timed here is the whole world's
+// step, the table's and the game's with the hands'), so it can be seen how much of a tick is not the stroke's.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -56,6 +62,39 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
           calls.push({ run, tick: a[0].tick, what: "letGoAhead" });
           return ownAhead(...a);
         };
+      // every function of the port, timed about its outermost call
+      const all = tablePort as unknown as Record<string, unknown>;
+      const ownAll: Record<string, unknown> = {};
+      const worstCall = new Map<
+        string,
+        { ms: number; run: string; n: number }
+      >();
+      let depth = 0;
+      for (const name of Object.keys(all)) {
+        const f = all[name];
+        if (typeof f !== "function") continue;
+        ownAll[name] = f;
+        all[name] = (...a: unknown[]) => {
+          const t0 = performance.now();
+          depth++;
+          try {
+            return (f as (...x: unknown[]) => unknown)(...a);
+          } finally {
+            depth--;
+            if (depth === 0 && run.startsWith("the mouse")) {
+              const ms = performance.now() - t0;
+              const row = worstCall.get(name) ?? { ms: 0, run, n: 0 };
+              row.n++;
+              if (ms > row.ms) {
+                row.ms = ms;
+                row.run = run;
+              }
+              worstCall.set(name, row);
+            }
+          }
+        };
+      }
+      const plain: string[] = [];
       const was = HOVER.onArm;
       const wasBound = BOUND.on;
       HOVER.onArm = true;
@@ -65,8 +104,16 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
       try {
         const feltY = config.seat.tableHeightM;
         for (const [what, px, pz] of ROWS) {
-          run = `the mouse, ${what} to (${px}, ${pz})`;
+          run = "";
           const b = bench("left");
+          let plainMs = 0;
+          for (let i = 0; i < 30; i++) {
+            const t0 = performance.now();
+            b.step(1);
+            plainMs = Math.max(plainMs, performance.now() - t0);
+          }
+          run = `the mouse, ${what} to (${px}, ${pz})`;
+          plain.push(`${run}: ${plainMs.toFixed(2)}`);
           const id =
             what === "keys"
               ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
@@ -104,6 +151,7 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
         BOUND.on = wasBound;
         if (ownRest) port.restOf = ownRest;
         if (ownAhead) port.letGoAhead = ownAhead;
+        for (const name of Object.keys(ownAll)) all[name] = ownAll[name];
       }
       const by = new Map<string, { run: string; tick: number; n: number }>();
       const runs = new Map<string, { rest: number; ahead: number }>();
@@ -130,12 +178,31 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
       console.log(
         `[stroke-calls] the worst tick of each of the mouse's runs, ms: ${slow.map((s) => `${s.run}: ${s.ms.toFixed(2)} at tick ${s.tick}, ${s.over} ticks over ${TICK_MS}`).join("; ")}`,
       );
+      console.log(
+        `[stroke-calls] the worst of 30 whole ticks before anything is taken, ms: ${plain.join("; ")}`,
+      );
+      const callLines = [...worstCall]
+        .sort((a, b) => b[1].ms - a[1].ms)
+        .map(
+          ([name, r]) =>
+            `${name}: ${r.ms.toFixed(2)} ms (${r.run}; ${r.n} calls)`,
+        );
+      console.log(
+        `[stroke-calls] the worst single call of each of the port's functions inside a tick of the mouse's runs: ${callLines.join("; ")}`,
+      );
       expect
         .soft(
           lines,
           "runs in which a tick calls the table's play of a thing let go",
         )
         .toEqual([]);
+      for (const [name, r] of worstCall)
+        expect
+          .soft(
+            r.ms,
+            `the port's ${name}: its worst single call inside a tick, ms (${r.run})`,
+          )
+          .toBeLessThanOrEqual(TICK_MS);
       for (const s of slow)
         expect
           .soft(s.ms, `${s.run}: the worst tick, ms (tick ${s.tick})`)
