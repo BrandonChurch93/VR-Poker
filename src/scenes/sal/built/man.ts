@@ -1439,46 +1439,46 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           for (const arm of reachArms) reachWrist(arm, arm.at);
         }
       };
-      // The guards let go over steps, not in one (B2220 (4)). Where the way between two poses carries his hand
-      // through the standing glass, the guard of the glass moves the wrist on a few steps of the mix and lets
-      // it go on the next. So the same mix is read once more at its half, with the guard, and what the guard
-      // moves each wrist there is laid on beforehand by the bell of the newest pose's share (4 w (1 - w):
-      // nothing at either end, all of it at the half). The guard then runs as before on what is left. Read
-      // from the state and the tick alone; kept by no draw.
-      const letGo = !cutSipEase;
-      if (letGo) {
-        mixPoses(true);
-        root.updateMatrixWorld(true);
-        for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
-        outOfGlass(now);
-        root.updateMatrixWorld(true);
-        for (const arm of reachArms) if (arm.hand) arm.shed.subVectors(arm.hand.getWorldPosition(_v), arm.shed);
-      }
-      mixPoses(false);
-      if (letGo) {
-        const w0 = blendChain[0]!.weight;
-        const bell = 4 * w0 * (1 - w0);
-        root.updateMatrixWorld(true);
-        for (const arm of reachArms) {
-          if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
-          reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, bell));
-        }
-      }
-      const blendRestW = now.name.includes(".idle-at-the-table.") ? (blendChain[0]?.weight ?? 1) : restRightNow;
       // His money is cleared as far as the poses that clear it share the mix. A pose in which his hand was at
       // his money (the guard off, as that pose was drawn) keeps its own share out, so the guard comes on with
       // the mix and not in one step (after "pull in the pot" it stood on in full at a share of 0.022).
-      let stackShare = 1;
-      if (
+      const moneyOffAtBase =
         !touchesMoney &&
         (blendBaseAction === "push a bet" || blendBaseAction === "pull in the pot" || blendBaseAction === "lose") &&
-        restRightWeightAt(blendBase.name, blendBase.step) <= 0
-      ) {
+        restRightWeightAt(base.name, base.step) <= 0;
+      const stackShareAt = (half: boolean): number => {
+        if (!moneyOffAtBase) return 1;
         let baseShare = 1;
-        for (const seg of blendChain) baseShare *= 1 - seg.weight;
-        stackShare = 1 - baseShare;
+        for (let bi = 0; bi < blendChain.length; bi++) baseShare *= 1 - (half && bi === 0 ? 0.5 : blendChain[bi]!.weight);
+        return 1 - baseShare;
+      };
+      const idleNow = now.name.includes(".idle-at-the-table.");
+      // The guards let go over steps, not in one (B2220 (4)). Where the way between two poses dips his fingers
+      // under the felt or carries his hand through the standing glass, the lift out of the felt and the guard
+      // of the glass move the wrist on a few steps of the mix and let it go on the next (80.6, 42.5 and 7.1 mm
+      // of dip on three steps after a fold). So the same mix is read once more at its half, with both guards,
+      // and what they move each wrist there is laid on beforehand by the bell of the newest pose's share
+      // (4 w (1 - w): nothing at either end, all of it at the half). The guards then run as before on what is
+      // left. Read from the state and the tick alone; kept by no draw. Inside a sip's walk home the newest pose
+      // of the chain is read the same way, so that an action ending into the idle there is drawn as it is
+      // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
+      mixPoses(true);
+      root.updateMatrixWorld(true);
+      for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
+      liftBlendClearance(undefined, salStacksTopY, idleNow ? 0.5 : restRightNow, stackShareAt(true));
+      outOfGlass(now);
+      root.updateMatrixWorld(true);
+      for (const arm of reachArms) if (arm.hand) arm.shed.subVectors(arm.hand.getWorldPosition(_v), arm.shed);
+      mixPoses(false);
+      const w0 = blendChain[0]!.weight;
+      const bell = 4 * w0 * (1 - w0);
+      root.updateMatrixWorld(true);
+      for (const arm of reachArms) {
+        if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
+        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, bell));
       }
-      liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShare);
+      const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
+      liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShareAt(false));
     } else {
       pose(now.name, now.step);
       if (salStacksTopY > 0) {
