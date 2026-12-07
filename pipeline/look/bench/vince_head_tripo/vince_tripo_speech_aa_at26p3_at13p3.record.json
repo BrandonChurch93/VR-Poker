@@ -1,0 +1,111 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_speech_aa_at26p3_at13p3.jpg",
+ "commit": "340e2039ea10b81216d0f0320b187c2ae6c94ca5",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": {
+  "1": {
+   "tier": "film",
+   "uprightDeg": 26.3,
+   "pair": "the pair of 03eeadc502891ec1c8fa7b4725d158b099d6a418"
+  },
+  "2": {
+   "tier": "film",
+   "uprightDeg": 26.3,
+   "pair": "the pair built from 340e2039ea10b81216d0f0320b187c2ae6c94ca5"
+  },
+  "3": {
+   "tier": "film",
+   "uprightDeg": 13.3,
+   "pair": "the pair of 03eeadc502891ec1c8fa7b4725d158b099d6a418"
+  },
+  "4": {
+   "tier": "film",
+   "uprightDeg": 13.3,
+   "pair": "the pair built from 340e2039ea10b81216d0f0320b187c2ae6c94ca5"
+  },
+  "5": {
+   "tier": "rough",
+   "uprightDeg": 26.3,
+   "pair": "the pair of 03eeadc502891ec1c8fa7b4725d158b099d6a418"
+  },
+  "6": {
+   "tier": "rough",
+   "uprightDeg": 26.3,
+   "pair": "the pair built from 340e2039ea10b81216d0f0320b187c2ae6c94ca5"
+  },
+  "7": {
+   "tier": "rough",
+   "uprightDeg": 13.3,
+   "pair": "the pair of 03eeadc502891ec1c8fa7b4725d158b099d6a418"
+  },
+  "8": {
+   "tier": "rough",
+   "uprightDeg": 13.3,
+   "pair": "the pair built from 340e2039ea10b81216d0f0320b187c2ae6c94ca5"
+  }
+ },
+ "thePairNow": {
+  "film": {
+   "sha256": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1"
+  },
+  "rough": {
+   "sha256": "58bf73b17f19b71a2cf17e8dcf56e59c0e620151b7df35d7baa85f4705718aff"
+  }
+ },
+ "thePairBefore": {
+  "film": {
+   "sha256": "932f9443783b37251024a1a2443d0574398ba7b8bd565f4d71ab2531d9f8eda1"
+  },
+  "rough": {
+   "sha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605"
+  }
+ },
+ "face": {
+  "name": "speech's widest shape",
+  "shapes": {
+   "viseme_aa": 1.0
+  },
+  "gameTurn": {
+   "yawDeg": -30,
+   "pitchDeg": 0,
+   "neckShare": 0.4
+  },
+  "noTickRuns": true,
+  "blinkStandsInIt": false
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "at26p3": {
+   "aimM": [
+    -0.83,
+    1.285,
+    0.0
+   ],
+   "uprightDeg": 26.3
+  },
+  "at13p3": {
+   "aimInHeadM": [
+    0.0,
+    -0.105,
+    0.05
+   ],
+   "follows": true,
+   "uprightDeg": 13.3
+  },
+  "pxOfACell": 720
+ },
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "game": {
+  "scratchWorktreeCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ]
+ }
+}
