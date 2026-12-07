@@ -145,3 +145,15 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   (v 0.196) 34 to 35; their neighbours 1 to 2 and -2. In work, uncommitted: hem_flat.py (sets those two rings'
   normals to their flat neighbours', in place, same length) and tests/hands.cuff-hem-flat.test.ts. They land only
   if the stills from the seat move toward the bars.
+- The hem's bars are the copy's by the same tool at the same scale (ruling B2755, 4). The scale: the sleeve's
+  width at the hem, the chord between the hem's two ends, read by eye on 4x crops: H5 292 px, ours 183 px (right)
+  and 190 px (left, to the frame's foot); 0.64. H5 brought to 0.64 (Lanczos) reads: lowest 32 on the middle of
+  the run (18 at its darkest tenth), 5.5 px wide square across, the fall into the groove from the cuff 1.4 px, the
+  rise onto the sleeve 4.9 px, its button 34 px long. Ours at pass 53: lowest 59, 65 (film), 29, 52 (rough);
+  width 6.5, 6.5, 6.0, 4.0; fall 4.0, 5.2, 4.2, 2.5; rise 2.1, 2.1, 3.3, 2.0; button 32 to 33 px.
+  So at one scale the groove is no darker and no wider than the copy's in the tool's numbers; what differs is the
+  shape: ours falls slowly into it and rises fast (a roll), the copy's falls at once and rises slowly (a flat lip
+  with a soft shade on the sleeve). And at that scale our button is as long as the copy's.
+- Order from the lead (B2755): the green's sign is its own pass BEFORE the hem. In work, uncommitted at 12:46 PM:
+  pipeline/blender/hands/normal_picture.py (the writer's maths, build_hands.py calls it), tests/hands.normal-sign.test.ts
+  (in vite.config.ts's browser list). The hem's two files wait in /tmp (hem_flat.py, tests/hands.cuff-hem-flat.test.ts).
