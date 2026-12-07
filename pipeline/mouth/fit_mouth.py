@@ -590,6 +590,19 @@ def main():
         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
         V[upper_rows, 0] *= float(ur.get("x", 1.0))
         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
+        # rootsByTier {tier: {"fromMm": y, "k": k}}: on that tier the row's heights over y (the piece's own millimetres
+        # above the biting edge, before the scale) grow k times instead of `y` times, so that the roots stand nearer
+        # the lip's edge. For a tier whose row has no points between its teeth's middle and their roots (rough: none
+        # between 6 and 9 mm): teethTopShade darkens points, and what the lip's edge shows there is the straight fall
+        # from the last pale point to the first dark one (B2872 (1)). A fit without the knob, or a tier it does not
+        # name, is left byte for byte as it was.
+        rb = (ur.get("rootsByTier") or {}).get(a.tier)
+        if rb:
+            ky = float(ur.get("y", 1.0)); f0 = float(rb["fromMm"]); up0 = float(ur.get("upMm", 0.0))
+            y_now = V[upper_rows, 1] - sh[1] - up0; over = y_now > f0 * ky
+            y_now[over] = f0 * ky + (y_now[over] / ky - f0) * float(rb["k"])
+            V[upper_rows, 1] = y_now + sh[1] + up0
+            report["upperRowRoots"] = {"tier": a.tier, **rb, "pointsOver": int(over.sum()), "ofTheRowAndItsGum": int(upper_rows.sum())}
         V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
         report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
@@ -1337,7 +1350,19 @@ def main():
             new_attrs[k] = np.concatenate([arr[used_rows], np.tile(uv, (n_add, 1))])
         elif k == "COLOR_0":
             c = np.ones((n_add, arr.shape[1])); c[:, :3] = pc
-            new_attrs[k] = np.concatenate([arr[used_rows], c])
+            kept = arr[used_rows]
+            # oldInsideColourOff {"under": u}: skin points (mark 0) that the cut of the old inside leaves in the head and
+            # that still carry that inside's near-black colour (every channel under u) take the skin's plain colour, 1.
+            # Donnie's rough head keeps 5 such points at his left corner, where they drew a black wedge of 104 px inside
+            # the open mouth at the seat's laugh (B2823 (3)). A fit without the knob is left as it was.
+            oc = fit.get("oldInsideColourOff")
+            if oc:
+                kept = np.array(kept, float)
+                dark = (np.round(new_part[:len(used_rows)]) == 0) & (kept[:, :3].max(1) < float(oc["under"]))
+                report["oldInsideColourOff"] = {"under": float(oc["under"]), "points": [int(i) for i in np.nonzero(dark)[0]],
+                                                "theirColoursWere": [[round(float(x), 3) for x in kept[i, :3]] for i in np.nonzero(dark)[0]]}
+                kept[dark, :3] = 1.0
+            new_attrs[k] = np.concatenate([kept, c])
         else:
             new_attrs[k] = np.concatenate([arr[used_rows], np.tile(arr[like], (n_add, 1))])
 

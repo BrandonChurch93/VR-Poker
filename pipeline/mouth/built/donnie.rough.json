@@ -288,8 +288,21 @@
  "tongueWide": {
   "x": 1.5
  },
+ "upperRowRoots": {
+  "tier": "rough",
+  "fromMm": 3.0,
+  "k": 0.8,
+  "pointsOver": 116,
+  "ofTheRowAndItsGum": 206
+ },
  "upperRow": {
-  "y": 1.4
+  "y": 1.4,
+  "rootsByTier": {
+   "rough": {
+    "fromMm": 3.0,
+    "k": 0.8
+   }
+  }
  },
  "neck": {
   "archFrom": -10.0,
@@ -615,6 +628,43 @@
   ]
  },
  "colourOverOne": 0,
+ "oldInsideColourOff": {
+  "under": 0.05,
+  "points": [
+   2867,
+   2868,
+   2869,
+   6362,
+   6396
+  ],
+  "theirColoursWere": [
+   [
+    0.014,
+    0.014,
+    0.015
+   ],
+   [
+    0.011,
+    0.015,
+    0.016
+   ],
+   [
+    0.012,
+    0.017,
+    0.017
+   ],
+   [
+    0.015,
+    0.021,
+    0.021
+   ],
+   [
+    0.016,
+    0.024,
+    0.024
+   ]
+  ]
+ },
  "mouthNode": {
   "atMm": [
    -0.99,
@@ -628,7 +678,7 @@
  "after": {
   "triangles": 12300,
   "points": 7080,
-  "bytes": 3467148,
+  "bytes": 3467136,
   "pieceTriangles": 851,
   "piecePoints": 552,
   "bandTriangles": 49,

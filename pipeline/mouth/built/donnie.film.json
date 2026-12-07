@@ -420,7 +420,13 @@
   "x": 1.5
  },
  "upperRow": {
-  "y": 1.4
+  "y": 1.4,
+  "rootsByTier": {
+   "rough": {
+    "fromMm": 3.0,
+    "k": 0.8
+   }
+  }
  },
  "neck": {
   "archFrom": -10.0,
@@ -1152,10 +1158,10 @@
   "2": 4.0
  },
  "teethTopShade": {
-  "from": 5.5,
-  "to": 9.0,
+  "from": 3.93,
+  "to": 6.43,
   "gain": 0.3,
-  "upperTeethPointsShaded": 346,
+  "upperTeethPointsShaded": 396,
   "ofUpperTeethPoints": 804
  },
  "tongueShade": {
@@ -1192,6 +1198,11 @@
   ]
  },
  "colourOverOne": 0,
+ "oldInsideColourOff": {
+  "under": 0.05,
+  "points": [],
+  "theirColoursWere": []
+ },
  "mouthNode": {
   "atMm": [
    -1.38,

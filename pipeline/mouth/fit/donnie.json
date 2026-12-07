@@ -215,8 +215,8 @@
  },
  "teethTopShade": {
   "film": {
-   "from": 5.5,
-   "to": 9.0,
+   "from": 3.93,
+   "to": 6.43,
    "gain": 0.3
   },
   "rough": {
@@ -247,7 +247,7 @@
   "x": 0,
   "share": 0.85
  },
- "kindNote": "B2823 (2), B2847 (1), lead, Dec 7, 2026: the kind carried as uw5, which no reader has seen (the readers saw its neighbours tx5, the row not widened, and uw1, 1.35, on s53 and s54): hollowFloor by tier, tongueWide, tongueShade, tongueTint, tongueEdge, upperRow, upperRowWideIn 1.19.",
+ "kindNote": "B2847 (3), B2872 (1) and (4), lead, Dec 7, 2026: the kind uw5 of 2fd851bbc with five changes, each for a row that is red on that commit. On rough alone: oldInsideColourOff (the 5 skin points of near black at his left corner, B2823 (3)); upperRowWideIn 1.06 at his left and 1.15 at his right (rough's skin closes the corner at his left 8 columns farther in than film's; 1.19 at both sides left 0.05 of the opening dark at that side against the bar's 0.09, and 1.07 with 1.19 set the upper row's middle 3.3 px from the lower row's against the bar's 3); upperRow.rootsByTier (rough's row has no points between 6 and 9 mm above the biting edge, so the shade under the lip is the straight fall from the last pale point to the roots, and with the row 1.4 times as tall the lip's edge stood 0.78 of the row's middle at any value of teethTopShade; with the roots growing 0.8 times it reads 0.61). On film alone: teethTopShade's two heights divided by upperRow's 1.4 (the heights are the piece's own, read before the scale; 0.866 became 0.515). No reader has seen this kind.",
  "tongueWide": {
   "x": 1.5
  },
@@ -266,10 +266,25 @@
   "gain": 1.0
  },
  "upperRow": {
-  "y": 1.4
+  "y": 1.4,
+  "rootsByTier": {
+   "rough": {
+    "fromMm": 3.0,
+    "k": 0.8
+   }
+  }
  },
  "upperRowWideIn": {
-  "mouthSmileLeft": 1.19,
-  "mouthSmileRight": 1.19
+  "film": {
+   "mouthSmileLeft": 1.19,
+   "mouthSmileRight": 1.19
+  },
+  "rough": {
+   "mouthSmileLeft": 1.06,
+   "mouthSmileRight": 1.15
+  }
+ },
+ "oldInsideColourOff": {
+  "under": 0.05
  }
 }

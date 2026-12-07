@@ -223,3 +223,54 @@ They carry no expected-failure mark: the lead's word of 2:35 PM MT was given for
 NOT MET besides, by name: the dark band between the upper lip and the teeth (median 6 px rough, 4
 film; the copy 0); four dark slits between rough's end teeth; the end teeth as tall as the middle ones
 (the copy's end eighth 0.51 and 0.64 of its middle's height); the tongue (B2790 (2)(c)).
+
+## The rows that were red on 2fd851bbc (B2847 (3), B2872 (1) and (4), lead, Dec 7, 2026)
+
+Rows first: all of these fail on 2fd851bbc. Three in `tests/scene.donnie.mouth-reach.test.ts` ran there
+as expected failures by the lead's word; three older ones were red with no mark.
+
+Traced one knob at a time (the kind of 2fd851bbc with one knob taken out, the two older files' rows):
+
+| taken out | top 4 px rows, film | top 4 px rows, rough | lower row over upper, rough |
+| --- | --- | --- | --- |
+| nothing | 0.866 | 0.779 | 0.515 (69 of 134 columns) |
+| `upperRow` | 0.555 | 0.636 | 0.515 |
+| `upperRowWideIn` | 0.867 | 0.779 | 0.605 (69 of 114) |
+| `tongueEdge` | 0.866 | 0.779 | 0.515 |
+
+So the top rows answer to `upperRow` and the lower row's share to `upperRowWideIn`.
+
+- Top rows, film: `teethTopShade`'s heights are the piece's own, read before `upperRow`'s scale, so with the
+  row 1.4 times as tall the lip's edge stood below the shade. The fit divides the two heights by 1.4
+  (5.5 and 9.0 become 3.93 and 6.43): 0.515 (bar 0.68 at most; the copy 0.54).
+- Top rows, rough: the shade does not reach them at any value (four trials of `from` and `to` down to 1.0
+  and 6.0: 0.783 to 0.786). Rough's upper row has points at 0 to 3 mm above the biting edge (90), at 5 to
+  6 mm (10) and from 9 mm up (54); the lip's edge shows the straight fall between the last pale points and
+  the roots, and the roots stood 1.4 times as far off. New knob `upperRow.rootsByTier` {tier: {fromMm, k}}:
+  on that tier the heights over `fromMm` grow k times instead of `y` times. Rough, 3.0 and 0.8: 0.605
+  (k 1.0: 0.684, still red). A fit that does not name it, or a tier it does not name, is byte for byte
+  as it was.
+- Lower row over upper, rough, and rough's right side: `upperRowWideIn` by tier, rough 1.06 at his left
+  and 1.15 at his right (film 1.19 at both). Trials on rough: 1.07 and 1.19 met the reach rows and set
+  the upper row's middle 3.3 px from the lower row's (bar 3); 1.09 and 1.19 left 0.080 dark at the
+  picture's right from the seat (bar 0.09); 1.07 and 1.15 left 0.086. With 1.06 and 1.15: reach 0.767 from
+  the seat (dark 0.135 at the picture's left, 0.098 right), 0.754 from the face (0.135, 0.111); lower over
+  upper 0.552; the rows' middles 2.4 px apart; steps 14 to 220 of F1.33 124 to 125 px, largest change 1.
+  The copy of F3's laughing mouth, read again on a /tmp copy: lower row over upper 0.71 (83 of 117 px,
+  teeth by green >= 0.74 red, red 95 to 250, blue >= 0.45 red) and 0.73 (72 of 99 px by a stricter rule);
+  the bar 0.52 stands.
+- The black corner on rough: new knob `oldInsideColourOff` {under}: skin points left by the cut of the
+  head's old inside with every channel of COLOR_0 under `under` are set to 1. Donnie's fit names 0.05:
+  5 points (2867, 2868, 2869, 6362, 6396); 139 px in the cell become 0. Film has no such point and its
+  bytes do not answer to the knob.
+
+MEASURED (`pipeline/mouth/build.sh donnie 3304148b57c0cf70b13e25ef9ce30968404528e8`): film
+db9ba1f1825a..., 7,731,296 B; rough df17e536cded..., 3,469,396 B. With the tool as it stands here and the
+fit of 2fd851bbc the build gives 2fd851bbc's two files again (7b568c6ac155..., c884412afb39...).
+
+The head pair is still that of 3304148b. The head's builder names a newer pair (rough b4aebe5a, sha256
+22389dbb; film to come); the fit and the open-mouth reads on it are owed (B2872 (3)).
+
+NOT MET, by name: no upper teeth are seen at the widest speech shape on either tier (the lead's look at
+s56, 3:00 PM MT); the dark band between the upper lip and the teeth; the slits between rough's end teeth;
+the end teeth as tall as the middle ones; the tongue. No reader has seen this kind.
