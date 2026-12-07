@@ -15,7 +15,8 @@ WHAT A PX IS
   "a skin row from under the skin at rest, no skin close behind"
                                            a row of the head's draw that owns texels (it is drawn in the skin's paint) and lies under the skin at
                                            rest (covered from this camera at its four places), with no skin within the cover's --near mm behind
-                                           it here; each such px carries how many mm under the skin its row lies at rest (B2512 (3))
+                                           it here; each such px carries how many mm under the skin its row lies at rest, at the deepest of the
+                                           row's four places (B2512 (3))
   "the head's own lining"                  a row of the head's draw that owns no texels (mouth_dark.py's and the linings' rows: the head file's
                                            own dark behind the lips, not the mouth's piece), whichever way it faces
   "the skin's back"                        a row of the skin that owns texels, seen from behind
@@ -27,8 +28,8 @@ draw is the mouth's opening itself; the others stand beside it.
 --map M.png writes the box at its full size, one flat colour a kind, no words: skin 200,200,200; a skin row from under the skin 110,110,230; lining 60,60,160; pair 220,40,40; under-row
 240,160,0; the skin's back 160,0,160; another draw 0,150,60; no triangle 0,0,0.
 The px of the kind "a skin row from under the skin at rest, no skin close behind" stand with the skin when the pieces are joined (as they
-did before that kind was named) and are told on their own, by how many mm under the skin their row lies at rest (0 to 2, 2 to 5, 5 to 10,
-10 to 20, 20 and more): px, lit px, near-black px, the lit ones' box, mean colour and rows.
+did before that kind was named) and are told on their own, by how many mm under the skin their row lies at rest at the deepest of its
+four places (0 to 2, 2 to 5, 5 to 10, 10 to 20, 20 and more): px, lit px, near-black px, the lit ones' box, mean colour and rows.
 Also counted by lum: near black (lum under --near-black, 30) and lit (lum of --lit, 60, or more), and of the lit those on rows that own texels.
 SAID for each kind: px, how many are black (R + G + B under --black), dark (under --dark), pale (over --pale), the mean colour, the rows
 with the most px, and where the head's paint is known the mean of the drawn lum over the paint's. Then the lists of the black px and the
@@ -50,7 +51,7 @@ for q in box:
     k = 'no triangle' if not t else 'another draw: ' + t['draw'] if t['draw'] != 'head' else "a pair's row" if q in pair else 'a row that lies under the skin at rest' if q in under else SKIN_UNDER if q in ins else "the head's own lining" if t['triangleRow'] >= own else "the skin's back" if t['faces'] != 'front' else 'the skin'
     pc = t.get('coloursOfTheHeadsOwnPictureThere') if t else None
     kinds[k].append(dict(at=list(q), colour=[int(v) for v in c], sum=int(c.sum()), lum=float(c @ LUM), ownsTexels=bool(t and t['draw'] == 'head' and t['triangleRow'] < own), row=t['triangleRow'] if t else None, draw=t['draw'] if t else None,
-                         overPaint=round(float(c @ LUM) / max(1e-6, float(np.array(pc[:3], float) @ LUM)), 3) if pc else None, skinBehindMm=under[q].get('skinBehindMm') if q in under else None, mmUnderTheSkinAtRest=ins[q]['mmUnderTheSkinAtRest'] if q in ins else None))
+                         overPaint=round(float(c @ LUM) / max(1e-6, float(np.array(pc[:3], float) @ LUM)), 3) if pc else None, skinBehindMm=under[q].get('skinBehindMm') if q in under else None, mmUnderTheSkinAtRest=ins[q]['mmUnderTheSkinAtRestAtItsDeepestPlace'] if q in ins else None))
 def tell(v):
     cs = np.array([p['colour'] for p in v], float); op = [p['overPaint'] for p in v if p['overPaint'] is not None]
     return dict(px=len(v), black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v), lumUnderNearBlack=sum(p['lum'] < a.near_black for p in v), lumOfLitOrMore=sum(p['lum'] >= a.lit for p in v),

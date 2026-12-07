@@ -25,8 +25,8 @@ same head file at that mix; counted are the px that the page draws from a row of
 any row of the draw, pair or not: the px drawn from a row that lies under the skin at rest (its four places covered, as above) where on
 the px's own line a triangle of the skin (owns texels, no pair's, its front to the camera) stands within --near mm behind it.
 Beside them (B2512 (3)): the px drawn from a row that lies under the skin at rest where no such skin stands within --near mm behind it:
-thoseInsidePx, each with its row, whether the row owns texels, and how many mm under the skin the row lies at rest (the least of its
-four places' ways to the skin in front of it, along the line to the viewer).
+thoseInsidePx, each with its row, whether the row owns texels, and how many mm under the skin the row lies at rest (the least and the
+most of its four places' ways to the skin in front of it, along the line to the viewer).
 WHAT IT DOES NOT SAY: what the page shows outside the traced box or from another camera, and how a face looks.
 """
 import argparse, hashlib, json, os, sys
@@ -85,11 +85,11 @@ if a.page_trace:
         dr = p.get('drawnByThatRule') or {}
         if dr.get('draw') != 'head': continue
         r = dr['triangleRow']
-        if r not in under: f0 = front(P, (r, r)); under[r] = min(x[0] for x in f0) if all(f0) else None
+        if r not in under: f0 = front(P, (r, r)); under[r] = (min(x[0] for x in f0), max(x[0] for x in f0)) if all(f0) else None
         if under[r] is None: continue
         bh = [b for b in (p.get('behindIt') or []) if b.get('draw') == 'head' and b.get('faces') == 'front' and b['triangleRow'] < own and not inpair[b['triangleRow']] and b['mmBehindTheNearest'] <= a.near]
         if bh: over.append(dict(at=p['at'], colour=p['colour'], row=r, ofAPair=bool(inpair[r]), ownsTexels=bool(r < own), skinBehindRow=bh[0]['triangleRow'], skinBehindMm=bh[0]['mmBehindTheNearest']))
-        else: inside.append(dict(at=p['at'], row=r, ofAPair=bool(inpair[r]), ownsTexels=bool(r < own), mmUnderTheSkinAtRest=round(under[r], 2)))
+        else: inside.append(dict(at=p['at'], row=r, ofAPair=bool(inpair[r]), ownsTexels=bool(r < own), mmUnderTheSkinAtRest=round(under[r][0], 2), mmUnderTheSkinAtRestAtItsDeepestPlace=round(under[r][1], 2)))
     out['mixes'][a.page_trace_mix]['onThePage'] = dict(pxDrawnOverTheSkinByARowThatLiesUnderItAtRest=len(over), thosePx=over, thoseRows=sorted({o['row'] for o in over}),by='pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there', still=tr['still'], camera=tr['camera'], shapesLaid=tr['shapesLaid'],
         boxTracedPx=[min(xs), min(ys), max(xs), max(ys)], pxTraced=len(tr['px']), pxDrawnByARowOfThosePairs=len(got), they=got,
         pxDrawnByARowThatLiesUnderTheSkinAtRestWithNoSkinCloseBehind=len(inside), thoseInsidePx=inside)
