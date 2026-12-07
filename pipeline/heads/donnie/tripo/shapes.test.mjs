@@ -1680,3 +1680,54 @@ describe("Donnie's mouth corners on the page: no row of the head file is drawn o
     });
   }
 });
+
+/**
+ * B2512 (3), rows first: the black slit and the skin-coloured floor of Donnie's mouth at the page's widest speech (the lead's sheet h50,
+ * row 3: 362 px under lum 30 by his count on film), read as well at jawOpen 1, on both tiers and both drawers, from the same readings
+ * as the row above (box_px_what.py; the look held on the player, from the seat with 26.3 handed to the page's camera).
+ * The slit: the px of lum under 30 in the pieces that stand beside the mouth's opening (rows of the head file that are not its skin's
+ * front, joined; the opening itself is the largest piece that holds the lining or another draw and is not counted, the dark of an open
+ * mouth being no fault of itself). This builder's own bar: 0 on each drawer.
+ * The floor: the lit px (lum 60 or more) drawn from a row of the head's draw that owns texels (so it is drawn in the skin's paint), lies
+ * 10 mm or more under the skin at rest (at the deepest of its four places), has no skin close behind it at the mix and is joined to the
+ * mouth's opening: the head file's own rows deep behind the lips, seen through the open mouth in skin colour where the mouth's inside
+ * should stand. This builder's own bar: 0 on each drawer. The rows that lie less than 10 mm under the skin at rest (the lips' inner
+ * faces, the corner's skin) are printed and not counted; the skin that slides out from behind a fold elsewhere in the box (the far
+ * cheek and jaw) is not joined to the opening and not counted. The lip's inner face over the upper teeth is B2512 (6)'s, after this.
+ * What the rows cannot say: how the mouth looks, what another camera or mix shows, or which light makes a px dark.
+ */
+describe("Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3))", () => {
+  const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"]];
+  const read = (tier, tag, mix, drawer) => {
+    const r = JSON.parse(readFileSync(`${DIR}/box_px_what_${tier}_${tag}_${drawer}.json`, "utf8"));
+    expect(r.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+    expect(r.mix).toBe(mix);
+    expect(r.rules.nearBlackIsLumUnder).toBe(30);
+    expect(r.rules.litIsLumOfAtLeast).toBe(60);
+    return r;
+  };
+  for (const tier of ["film", "rough"]) for (const [tag, mix, says] of POSES) {
+    it(`${tier}, ${says}, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file`, () => {
+      const got = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = read(tier, tag, mix, drawer);
+        const opening = r.pieces.find((p) => p.pxByKind["the head's own lining"] || Object.keys(p.pxByKind).some((k) => k.startsWith("another draw")));
+        const beside = r.pieces.filter((p) => p !== opening && !Object.keys(p.pxByKind).every((k) => k.startsWith("another draw")));
+        got[drawer] = beside.reduce((s, p) => s + p.lumUnderNearBlack, 0);
+        console.log(`donnie tripo head, ${tier}, ${says}, drawer ${drawer}, box ${r.box}: ${got[drawer]} px of lum under 30 in ${beside.length} pieces beside the opening (bar 0): ${beside.filter((p) => p.lumUnderNearBlack).map((p) => `box ${p.box} ${p.lumUnderNearBlack} of ${p.px} px ${JSON.stringify(p.lumUnderNearBlackByKind)}`).join("; ")}; in the opening (box ${opening?.box}, not counted) ${opening?.lumUnderNearBlack} of ${opening?.px}`);
+      }
+      expect(got.gl).toBe(0);
+      expect(got.ss).toBe(0);
+    });
+    it(`${tier}, ${says}, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file`, () => {
+      const got = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = read(tier, tag, mix, drawer), d = r.skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest;
+        got[drawer] = d["10 to 20"].lit + d["20 to 1000"].lit;
+        console.log(`donnie tripo head, ${tier}, ${says}, drawer ${drawer}, box ${r.box}: ${got[drawer]} lit px (lum 60 or more) joined to the opening from skin rows 10 mm or more under the skin at rest (bar 0): ${["10 to 20", "20 to 1000"].filter((k) => d[k].lit).map((k) => `${k} mm: ${d[k].lit} lit of ${d[k].px} px, box ${d[k].boxOfTheLit}, mean colour ${d[k].meanColourOfTheLit}, rows ${JSON.stringify(d[k].litRowsWithTheMostPx)}`).join("; ")}; nearer the skin, not counted: ${["0 to 2", "2 to 5", "5 to 10"].map((k) => `${k} mm ${d[k].lit} lit of ${d[k].px}`).join(", ")}`);
+      }
+      expect(got.gl).toBe(0);
+      expect(got.ss).toBe(0);
+    });
+  }
+});

@@ -30,6 +30,8 @@ draw is the mouth's opening itself; the others stand beside it.
 The px of the kind "a skin row from under the skin at rest, no skin close behind" stand with the skin when the pieces are joined (as they
 did before that kind was named) and are told on their own, by how many mm under the skin their row lies at rest at the deepest of its
 four places (0 to 2, 2 to 5, 5 to 10, 10 to 20, 20 and more): px, lit px, near-black px, the lit ones' box, mean colour and rows.
+The same is told once more for those of them that are joined to the mouth's opening (through px that are not the skin's front, with
+themselves counted): the ones seen in or at the open mouth, without the skin that slides out from behind a fold elsewhere in the box.
 Also counted by lum: near black (lum under --near-black, 30) and lit (lum of --lit, 60, or more), and of the lit those on rows that own texels.
 SAID for each kind: px, how many are black (R + G + B under --black), dark (under --dark), pale (over --pale), the mean colour, the rows
 with the most px, and where the head's paint is known the mean of the drawn lum over the paint's. Then the lists of the black px and the
@@ -64,7 +66,7 @@ out = dict(tool='pipeline/heads/donnie/tripo/box_px_what.py', still=dict(file=os
            blackPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.black).most_common()), darkPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.dark).most_common()),
            trianglesThatOwnTexels=own, pxNotTheSkinsFront=lst(lambda p: p['what'] not in ('the skin', 'no triangle', "the head's own lining", SKIN_UNDER) and not p['what'].startswith('another draw')))
 su = kinds.get(SKIN_UNDER, []); DEEP = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 1000)]
-def deep(lo, hi):
+def deep(lo, hi, su=su):
     v = [p for p in su if lo <= p['mmUnderTheSkinAtRest'] < hi]; lit = [p for p in v if p['lum'] >= a.lit]
     return dict(px=len(v), lit=len(lit), nearBlack=sum(p['lum'] < a.near_black for p in v), boxOfTheLit=[min(p['at'][0] for p in lit), min(p['at'][1] for p in lit), max(p['at'][0] for p in lit) + 1, max(p['at'][1] for p in lit) + 1] if lit else None,
                 meanColourOfTheLit=[round(float(c), 1) for c in np.array([p['colour'] for p in lit], float).mean(0)] if lit else None,
@@ -88,6 +90,16 @@ for i in range(1, n + 1):
                        rowsWithTheMostPx={k: dict(collections.Counter(str(p['row']) for p in v if p['what'] == k).most_common(6)) for k in sorted({p['what'] for p in v})},
                        touchesNoTriangle=bool((ndimage.binary_dilation(lab == i, structure=np.ones((3, 3), int)) & none).any())))
 pieces.sort(key=lambda p: -p['px']); out['pieces'] = pieces
+# the skin rows from under the skin that are joined to the mouth's opening (through px that are not the skin's front, themselves counted)
+opening = next((p for p in pieces if p['pxByKind'].get("the head's own lining") or any(k.startswith('another draw') for k in p['pxByKind'])), None)
+grid2 = grid.copy()
+for p in su: grid2[p['at'][1] - y0, p['at'][0] - x0] = True
+lab2, n2 = ndimage.label(grid2, structure=np.ones((3, 3), int)); joined = []
+if opening:
+    bx = opening['box']; inside = lab[bx[1] - y0:bx[3] - y0, bx[0] - x0:bx[2] - x0]; ids = np.bincount(inside[inside > 0]); oid = int(ids.argmax()); ys, xs = np.nonzero(lab == oid); assert len(ys) == opening['px']
+    comp = int(lab2[ys[0], xs[0]]); joined = [p for p in su if lab2[p['at'][1] - y0, p['at'][0] - x0] == comp]
+out['theOpening'] = dict(box=opening['box'], px=opening['px']) if opening else None
+out['skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest'] = {f'{lo} to {hi}': deep(lo, hi, joined) for lo, hi in DEEP}
 if a.map:
     col = {'the skin': (200, 200, 200), SKIN_UNDER: (110, 110, 230), "the head's own lining": (60, 60, 160), "a pair's row": (220, 40, 40), 'a row that lies under the skin at rest': (240, 160, 0), "the skin's back": (160, 0, 160), 'no triangle': (0, 0, 0)}
     m = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
