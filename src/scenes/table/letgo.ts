@@ -44,9 +44,9 @@ import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
-import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
+import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -732,7 +732,7 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
   const st: Standing[] = !falls
     ? []
     : ready
-      ? ready.standing.flatMap((b, i) => (ready.from[i]! >= 0 && !isFlat(ready.every[ready.from[i]!]!.g) ? [{ id: b.what, x: b.c[0], z: b.c[1], r: b.r, top: Infinity, poly: b.poly }] : []))
+      ? ready.standing.flatMap((b, i) => (ready.from[i]! >= 0 && !isFlat(ready.every[ready.from[i]!]!) ? [{ id: b.what, x: b.c[0], z: b.c[1], r: b.r, top: Infinity, poly: b.poly }] : []))
       : standingOf(list, t);
   /** The laid thing's reach: the same at every place of one call (it is laid turned the same). */
   let reach = -1;
@@ -889,10 +889,30 @@ export interface ReadAgainst {
   standing: Blocker[];
   /** For each of `standing`: which of `every` it is, or -1 for an outline kept free. */
   from: number[];
-  every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[];
+  /** Each thing on the table that is read: the thing itself. Its kind is read off it where it is asked (kindOf). */
+  every: Thing[];
+  /** For each of `every`: its reach, half the length of its kind's box from corner to corner. */
+  reach: Float64Array;
   /** Which of `every` are low (the two cards of words). */
   low: number[];
 }
+/**
+ * A kind's reach, half the length of its box from corner to corner, kept by the kind's list of sizes itself.
+ * It was worked out anew for every thing on the table in every call of standingFor: three sizes read, a root
+ * and a halving, each of which makes a number on the heap where the engine has not made the code fast
+ * (MEASURED, V8's sampling: of the samples in standingFor's own frame 138 to 146 of about 180 were single
+ * numbers of 16 bytes). The number kept is the one that was worked out, to the last bit. No file writes into
+ * a kind's sizes; a kind given another list of sizes gets its own number.
+ */
+const REACHES = new Map<readonly number[], number>();
+const reachOfKind = (kind: Kind): number => {
+  let r = REACHES.get(kind.size);
+  if (r === undefined) {
+    r = hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2;
+    REACHES.set(kind.size, r);
+  }
+  return r;
+};
 export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number, pilesStand: boolean | ((g: Thing) => boolean) = false): ReadAgainst => {
   const standing: Blocker[] = [];
   const from: number[] = [];
@@ -901,25 +921,42 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
     standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => hyp2(p[0] - c[0], p[1] - c[1]))) });
     from.push(-1);
   }
-  const every: ReadAgainst["every"] = [];
+  // The things read and their reaches: two lists made once at the length of what is read and written from
+  // their start. No object is made for a thing (it made one for each thing on the table in every call: MEASURED
+  // 138.0 objects and 292.8 pushes a call, tests/table.steady-alloc, the fourteenth row). The reach is the same
+  // number as before, to the last bit. The things read are counted first: made at the whole list's length the
+  // two lists were 4,112 bytes each in every call (MEASURED, V8's sampling, 146 of the frame's samples), most
+  // of it for things that are not on the table.
+  let read = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (g && hasKind(g.kind) && !except.has(g.id) && g.where === "table" && g.heldBy === null) read++;
+  }
+  const every: Thing[] = new Array<Thing>(read);
+  const reach = new Float64Array(read);
+  let n = 0;
   const low: number[] = [];
-  for (const g of list) {
+  // The list is walked by its index: a walk with `for ... of` makes an object at every step where the engine
+  // has not made the code fast (the thirteenth row found the same in letGoShortAt).
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
     if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
-    const kind = kindOf(g.kind);
-    every.push({ g, kind, r: hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2 });
-    if (isLow(g.kind)) low.push(every.length - 1);
+    every[n] = g;
+    reach[n] = reachOfKind(kindOf(g.kind));
+    n++;
+    if (isLow(g.kind)) low.push(n - 1);
     // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
     // And with no room asked for, a pile bars a thing that is not flat (`pilesStand`; the lead's B1849, 2: "the
     // no-margin call reads stacks and piles as standing for a thing that is not flat, so every place it answers
     // is a place the let-go takes"): the keys were answered a place inside the outline of a man's stacks, which
     // no slide reaches. `pilesStand` given as a rule: the piles it names bar, the others do not (queries.ts,
     // letGoPlace: a lying thing let go with a named place is read against the men's piles; B1951, 4).
-    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
+    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundYAt(g.p[0], g.p[2]) < LET_GO.pileM)) continue;
     // Its outline as it lies, kept while it lies so (landing.ts, keptOutlineOf; B1881, 1).
     standing.push(keptOutlineOf(g).stand);
-    from.push(every.length - 1);
+    from.push(n - 1);
   }
-  return { standing, from, every, low };
+  return { standing, from, every, reach, low };
 };
 /**
  * THE RING SEARCH'S LISTS, KEPT FROM CALL TO CALL (the lead's B2278, 5, Dec 7, 2026: "the warm pass,
@@ -941,9 +978,9 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   const one = opts.one === true;
   const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
   const lay = LAY_CLEAR_M + room;
-  const { standing, from, every, low } = opts.ready ?? standingFor(list, except, keptFree, room);
+  const { standing, from, every, reach, low } = opts.ready ?? standingFor(list, except, keptFree, room);
   /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
-  const atHome: boolean[] = atItsHome ? every.map((e) => atItsHome(e.g)) : [];
+  const atHome: boolean[] = atItsHome ? every.map((g) => atItsHome(g)) : [];
   const away: Blocker[] = [];
   const homed: Blocker[] = [];
   if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
@@ -982,16 +1019,15 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
       if (isLow(t.kind)) {
         for (let i = 0; i < every.length; i++) {
-          const e = every[i]!;
-          if (hyp2(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
-          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, atHome[i] === true));
+          const g = every[i]!;
+          if (hyp2(g.p[0] - c[0], g.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
+          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === true));
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
         for (const i of low) {
-          const l = every[i]!;
-          const card = l.g;
-          if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
+          const card = every[i]!;
+          if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
           const clear = clearOf(asked, atHome[i] === true);
           const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
           if (deep === 0) continue;

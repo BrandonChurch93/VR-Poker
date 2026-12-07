@@ -137,8 +137,8 @@ export const groundAt = (x: number, z: number): Ground => {
   if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
   return { y: 0, name: "floor" };
 };
-/** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move. */
-const groundYAt = (x: number, z: number): number => {
+/** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move, and for letgo.ts's standingFor, which asks for every flat thing on the table. */
+export const groundYAt = (x: number, z: number): number => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return TABLE.feltY;
   if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
