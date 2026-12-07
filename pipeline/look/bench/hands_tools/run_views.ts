@@ -89,6 +89,13 @@ interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: 
 const FAN_FACES = a.flag("faces", "1") === "0" ? [] : [51, 46, 44, 21, 48];
 interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
+/**
+ * THE LENS AT k TIMES (the lead's B1821, 2: "The seat's lens is 70 degrees upright at 1x. 3x is 26.3 degrees upright
+ * and 6x is 13.3 degrees upright ... nothing else may be named 3x or 6x"): the angle whose half's tangent is the
+ * lens's own divided by k, degrees upright. Before this the frames named x3 here were drawn at the angle divided
+ * by 3: 23.33 degrees for the lens of 70.
+ */
+const times = (fov: number, k: number): number => (2 * Math.atan(Math.tan((fov * Math.PI) / 360) / k) * 180) / Math.PI;
 interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string; marks?: Record<string, Vec3> }
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
@@ -412,7 +419,7 @@ const stretchShot = (side: HandSide, kind: "fan" | "glass" | "chip"): Shot => {
       things: [{ shape: "disc", size: [0.039, 0.0034, 0.039], colour: 0xa8322c, pose: composePose({ p: h.p, q: h.q }, as.thingInHand), kind: "chip" }],
     };
   }
-  return { name: `stretch_${kind}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: ${kind === "fan" ? "the fan of five held up to look" : kind === "glass" ? "a glass wrapped, carried over the felt" : "a chip pinched, carried over the felt"}; the player's own eyes, 3x, aimed at the knuckles` };
+  return { name: `stretch_${kind}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: times(GAME_CAM.fov, 3) }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: ${kind === "fan" ? "the fan of five held up to look" : kind === "glass" ? "a glass wrapped, carried over the felt" : "a chip pinched, carried over the felt"}; the player's own eyes, 3x, aimed at the knuckles` };
 };
 const STRETCH: Shot[] = (["fan", "glass", "chip"] as const).flatMap((kind) => (["left", "right"] as HandSide[]).map((side) => stretchShot(side, kind)));
 
@@ -427,7 +434,7 @@ const houseShot = (side: HandSide, how: "look" | "carry"): Shot => {
   const shape = shapeOfKind("house_card");
   const h = how === "look" ? lookPose(side, cfg, gripFor(side, shape), GAME_CAM.place, "house_card") : carryPose(side, cfg, shape, [s * 0.16, TABLE.feltY + 0.14, 0.42]);
   const made = holding(side, { p: h.p, q: h.q }, "house_card");
-  return { name: `house_${how}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: the house card ${how === "look" ? "held up to look" : "carried over the felt"}, from the player's eyes at 3x` };
+  return { name: `house_${how}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: times(GAME_CAM.fov, 3) }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: the house card ${how === "look" ? "held up to look" : "carried over the felt"}, from the player's eyes at 3x` };
 };
 const HOUSE: Shot[] = (["look", "carry"] as const).flatMap((how) => (["left", "right"] as HandSide[]).map((side) => houseShot(side, how)));
 
@@ -448,23 +455,23 @@ const SHOTS: Shot[] = [
   zoom("x3_cuff_button", h4, 1490, 1010),
   ...gripFrames(),
   { name: "seat", page: "seat", cam: SEAT_CAM, hands: seat.hands, things: seat.things },
-  { name: "seat_x3_right", page: "seat", cam: { place: SEAT_CAM.place, aim: seat.rightKnuckles, fov: SEAT_CAM.fov / 3 }, hands: seat.hands, things: seat.things, note: "3x, aimed at the right hand's knuckles" },
+  { name: "seat_x3_right", page: "seat", cam: { place: SEAT_CAM.place, aim: seat.rightKnuckles, fov: times(SEAT_CAM.fov, 3) }, hands: seat.hands, things: seat.things, note: "3x, aimed at the right hand's knuckles" },
   { name: "fan", page: "seat", cam: SEAT_CAM, hands: fanShot.hands, things: fanShot.things },
-  { name: "fan_close", page: "seat", cam: { place: SEAT_CAM.place, aim: fanShot.centre, fov: SEAT_CAM.fov / 3 }, hands: fanShot.hands, things: fanShot.things, note: "3x, aimed at the middle card" },
+  { name: "fan_close", page: "seat", cam: { place: SEAT_CAM.place, aim: fanShot.centre, fov: times(SEAT_CAM.fov, 3) }, hands: fanShot.hands, things: fanShot.things, note: "3x, aimed at the middle card" },
   { name: "near_glass", page: "seat", cam: SEAT_CAM, hands: nearG.hands, things: nearG.things, note: `the glass held ${NEAR_M} m from the eye` },
-  { name: "close_glass", page: "seat", cam: { place: SEAT_CAM.place, aim: nearG.centre, fov: SEAT_CAM.fov / 3 }, hands: nearG.hands, things: nearG.things, note: "3x, aimed at the held glass" },
+  { name: "close_glass", page: "seat", cam: { place: SEAT_CAM.place, aim: nearG.centre, fov: times(SEAT_CAM.fov, 3) }, hands: nearG.hands, things: nearG.things, note: "3x, aimed at the held glass" },
   { name: "near_open", page: "seat", cam: SEAT_CAM, hands: nearO.hands, things: nearO.things, note: `the open hand, palm to the eye, ${NEAR_M} m from it` },
   { name: "near_raised", page: "seat", cam: SEAT_CAM, hands: nearR.hands, things: nearR.things, note: `both forearms level, ${NEAR_M} m from the eye` },
-  { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
-  { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: SEAT_CAM.fov / 3 }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
+  { name: "close_sleeve_left", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.leftSleeve, fov: times(SEAT_CAM.fov, 3) }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the left sleeve" },
+  { name: "close_sleeve_right", page: "seat", cam: { place: SEAT_CAM.place, aim: nearR.rightSleeve, fov: times(SEAT_CAM.fov, 3) }, hands: nearR.hands, things: nearR.things, note: "3x, aimed at the top edge of the right sleeve" },
   { name: "end_rest", page: "seat", cam: GAME_CAM, hands: packR.hands, things: [], note: "both hands where the game rests them; the player's own view" },
   { name: "end_rest_wide", page: "seat", cam: { ...GAME_CAM, fov: WIDE_FOV }, hands: packR.hands, things: [], note: `both hands where the game rests them; the player's own view opened to ${WIDE_FOV} degrees, so what lies under the page's frame shows (the page's frame is the middle ${(Math.tan((GAME_CAM.fov * Math.PI) / 360) / Math.tan((WIDE_FOV * Math.PI) / 360)).toFixed(4)} of this one, both ways)` },
   { name: "end_knock", page: "seat", cam: GAME_CAM, ...farK, note: "the right fist down at the farthest knock; the player's own view" },
   { name: "end_pot", page: "seat", cam: GAME_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the player's own view" },
   { name: "end_watch", page: "seat", cam: GAME_CAM, hands: watchU.hands, things: [], note: "the left wrist raised to read the watch; the player's own view" },
-  { name: "end_watch_x3", page: "seat", cam: { place: GAME_CAM.place, aim: watchU.wrist, fov: GAME_CAM.fov / 3 }, hands: watchU.hands, things: [], note: "3x, aimed at the left wrist" },
+  { name: "end_watch_x3", page: "seat", cam: { place: GAME_CAM.place, aim: watchU.wrist, fov: times(GAME_CAM.fov, 3) }, hands: watchU.hands, things: [], note: "3x, aimed at the left wrist" },
   { name: "end_rank", page: "seat", cam: GAME_CAM, hands: rankU.hands, things: rankU.things, note: "the ranking card held up to read in the right hand; the player's own view" },
-  { name: "end_rank_x3", page: "seat", cam: { place: GAME_CAM.place, aim: rankU.card, fov: GAME_CAM.fov / 3 }, hands: rankU.hands, things: rankU.things, note: "3x, aimed at the ranking card's middle" },
+  { name: "end_rank_x3", page: "seat", cam: { place: GAME_CAM.place, aim: rankU.card, fov: times(GAME_CAM.fov, 3) }, hands: rankU.hands, things: rankU.things, note: "3x, aimed at the ranking card's middle" },
   { name: "end_low_knock", page: "seat", cam: SEAT_CAM, ...farK, note: "the right fist down at the farthest knock; the bench's lower view" },
   { name: "end_low_pot", page: "seat", cam: SEAT_CAM, hands: armO.hands, things: [], note: "the right hand carrying a chip over the pot; the bench's lower view" },
   { name: "end_arm_out", page: "seat", cam: { place: SEAT_CAM.place, aim: armO.forearm, fov: 100 }, hands: armO.hands, things: [], note: "the right arm stretched out over the pot; from the eye's place, looking down at the forearm 0.3 m up from the wrist, 100 degrees high" },
