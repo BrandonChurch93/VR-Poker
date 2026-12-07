@@ -416,7 +416,18 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
     if (atHome) return atHome;
   }
   const q = qLying(yawOf(t.q));
-  const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
+  // The thing as it would lie at a place: made once for this call and written at each place the search reads.
+  // The search reads it at a place and drops it before it asks for the next (letgo.ts, freeBesideStanding,
+  // `lack`), and nothing keeps it. It was made anew for every place: a list of one, a copy of the thing, a place
+  // and a copy of its data (MEASURED, tests/table.steady-alloc, the sixteenth row: 3,440 calls in the pass,
+  // 2.0 objects and 2.0 lists each).
+  const there: Thing = { ...t, p: [0, t.p[1], 0], q, data: { ...t.data, tip: false } };
+  const laidThere: Thing[] = [there];
+  const laid = (mid: Flat): Thing[] => {
+    there.p[0] = mid[0];
+    there.p[2] = mid[1];
+    return laidThere;
+  };
   const home = homeOf(things, t);
   /** Its own home, when that is free for it (B1630, 5), else null. */
   const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready: readyAtHome() }) : null);
