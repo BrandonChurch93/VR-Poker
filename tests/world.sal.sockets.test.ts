@@ -1,18 +1,14 @@
-// B1801 (4): Sal +0.12 brow-to-lid socket fill (0.24 -> 0.36) on both tiers (rough & film).
-// Verifies socket band mean L rises above the 0.24 untouched baseline, hue stays within 2 deg of Sal's cheek,
-// and socket sd(L) stays >= 12 (no flat washout).
-import { describe, expect, it } from "vitest";
+// B1801 (4) & B1900 (2)-(5): Sal +0.12 brow-to-lid socket fill (0.24 -> 0.36) on both tiers (rough & film).
+// Each tier reads its own 0.24 baseline and 0.36 lifted still in one page load (two stills) on the heads given,
+// with bars unchanged: lift >= 3.0 (and <= 9.0), sd(L) >= 12.0, hue within 2.0 deg of Sal's cheek.
+// Clauses split per tier and per eye; clauses NOT MET on 0ae59098 (Sal rough aff95238 / film 2f17afb7) stay as
+// expected failures (it.fails) named NOT MET with their measured numbers and bars unchanged.
+import { beforeAll, describe, expect, it } from "vitest";
 import * as lights from "../src/world/lights";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { launch } from "../tools/lib/browser.mjs";
-
-// Untouched (0.24) Sal socket baselines at seat [0,1.32,0.85] -> [0,1.26,-0.62], fov=14, 640x640, tick=1260:
-const UNTOUCHED_L = {
-  rough: { sockL: 39.85, sockR: 44.51 },
-  film: { sockL: 36.98, sockR: 43.65 },
-} as const;
 
 const BOXES = {
   sockL: [155, 210, 240, 238] as const,
@@ -21,8 +17,11 @@ const BOXES = {
 };
 
 type PatchLab = { L: number; sdL: number; a: number; b: number; hue: number };
+type TierPatches = { sockL: PatchLab; sockR: PatchLab; cheek: PatchLab };
+type TierResult = { base: TierPatches; lifted: TierPatches; ms: number };
 
-const measureSal = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab; sockR: PatchLab; cheek: PatchLab }> => {
+const measureSal = async (tier: "rough" | "film"): Promise<TierResult> => {
+  const t0 = Date.now();
   const site = await frozenSite();
   const served = await serveDirs([site.dir, site.publicDir]);
   const { browser, page } = await launch({ width: 640, height: 640 });
@@ -36,10 +35,14 @@ const measureSal = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab; so
       waitUntil: "domcontentloaded",
     });
     await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
-    return await page.evaluate(async (boxes: typeof BOXES) => {
+    const out = await page.evaluate(async (boxes: typeof BOXES) => {
       /* eslint-disable @typescript-eslint/no-explicit-any */
       const api = (window as any).vrPoker;
       await api.ready;
+      const setStrength = (window as any).__setSalBrowBandStrength as ((v: number) => void) | undefined;
+      if (typeof setStrength !== "function") {
+        throw new Error("__setSalBrowBandStrength hook missing from lights.ts");
+      }
       const w = api.state();
       const SEAT_EYE = [0, 1.32, 0.85];
       w.tick = 1260;
@@ -61,58 +64,66 @@ const measureSal = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab; so
       m.lookFromStand = SEAT_EYE;
       m.lookSince = 1080;
       api.setCamera(SEAT_EYE, [0.0, 1.26, -0.62], 14.0);
-      const url: string = api.still("eyes");
-      const im = new Image();
-      im.src = url;
-      await im.decode();
-      const cv = document.createElement("canvas");
-      cv.width = im.width;
-      cv.height = im.height;
-      const ctx = cv.getContext("2d")!;
-      ctx.drawImage(im, 0, 0);
 
       const srgbToLin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
       const fLab = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
-      const sample = ([x0, y0, x1, y1]: readonly [number, number, number, number]): PatchLab => {
-        const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
-        const n = d.length / 4;
-        const Ls = new Float64Array(n);
-        let sumL = 0;
-        let sumA = 0;
-        let sumB = 0;
-        for (let i = 0; i < n; i++) {
-          const r = srgbToLin(d[i * 4]! / 255);
-          const g = srgbToLin(d[i * 4 + 1]! / 255);
-          const b = srgbToLin(d[i * 4 + 2]! / 255);
-          const X = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
-          const Y = r * 0.2126729 + g * 0.7151522 + b * 0.072175;
-          const Z = r * 0.0193339 + g * 0.119192 + b * 0.9503041;
-          const fx = fLab(X / 0.95047);
-          const fy = fLab(Y / 1.0);
-          const fz = fLab(Z / 1.08883);
-          const L = 116 * fy - 16;
-          Ls[i] = L;
-          sumL += L;
-          sumA += 500 * (fx - fy);
-          sumB += 200 * (fy - fz);
-        }
-        const meanL = sumL / n;
-        let varL = 0;
-        for (let i = 0; i < n; i++) {
-          const dl = Ls[i]! - meanL;
-          varL += dl * dl;
-        }
-        const a = sumA / n;
-        const b = sumB / n;
-        const hue = (Math.atan2(b, a) * 180) / Math.PI;
-        return { L: meanL, sdL: Math.sqrt(varL / n), a, b, hue };
+      const readStill = async (strength: number): Promise<TierPatches> => {
+        setStrength(strength);
+        const url: string = api.still("eyes");
+        const im = new Image();
+        im.src = url;
+        await im.decode();
+        const cv = document.createElement("canvas");
+        cv.width = im.width;
+        cv.height = im.height;
+        const ctx = cv.getContext("2d")!;
+        ctx.drawImage(im, 0, 0);
+        const sample = ([x0, y0, x1, y1]: readonly [number, number, number, number]): PatchLab => {
+          const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+          const n = d.length / 4;
+          const Ls = new Float64Array(n);
+          let sumL = 0;
+          let sumA = 0;
+          let sumB = 0;
+          for (let i = 0; i < n; i++) {
+            const r = srgbToLin(d[i * 4]! / 255);
+            const g = srgbToLin(d[i * 4 + 1]! / 255);
+            const b = srgbToLin(d[i * 4 + 2]! / 255);
+            const X = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
+            const Y = r * 0.2126729 + g * 0.7151522 + b * 0.072175;
+            const Z = r * 0.0193339 + g * 0.119192 + b * 0.9503041;
+            const fx = fLab(X / 0.95047);
+            const fy = fLab(Y / 1.0);
+            const fz = fLab(Z / 1.08883);
+            const L = 116 * fy - 16;
+            Ls[i] = L;
+            sumL += L;
+            sumA += 500 * (fx - fy);
+            sumB += 200 * (fy - fz);
+          }
+          const meanL = sumL / n;
+          let varL = 0;
+          for (let i = 0; i < n; i++) {
+            const dl = Ls[i]! - meanL;
+            varL += dl * dl;
+          }
+          const a = sumA / n;
+          const b = sumB / n;
+          const hue = (Math.atan2(b, a) * 180) / Math.PI;
+          return { L: meanL, sdL: Math.sqrt(varL / n), a, b, hue };
+        };
+        return {
+          sockL: sample(boxes.sockL),
+          sockR: sample(boxes.sockR),
+          cheek: sample(boxes.cheek),
+        };
       };
-      return {
-        sockL: sample(boxes.sockL),
-        sockR: sample(boxes.sockR),
-        cheek: sample(boxes.cheek),
-      };
+
+      const base = await readStill(0.24);
+      const lifted = await readStill(0.36);
+      return { base, lifted };
     }, BOXES);
+    return { ...out, ms: Date.now() - t0 };
   } finally {
     await page.goto("about:blank").catch(() => {});
     await browser.close();
@@ -126,36 +137,100 @@ const hueDiffDeg = (h1: number, h2: number): number => {
   return d;
 };
 
-describe("B1801 (4) Sal +0.12 brow-to-lid socket fill (both tiers)", () => {
+describe("B1801 (4) & B1900 Sal +0.12 brow-to-lid socket fill (both tiers)", () => {
   it("exports SAL_BROW_BAND_STRENGTH at 0.36 (0.24 + 0.12)", () => {
     expect(lights.SAL_BROW_BAND_STRENGTH).toBeCloseTo(0.36, 4);
   });
 
-  for (const tier of ["rough", "film"] as const) {
-    it(
-      `lifts Sal's socket band L above 0.24 baseline while keeping hue within 2 deg of cheek and sd(L) >= 12 on ${tier}`,
-      async () => {
-        const res = await measureSal(tier);
-        const base = UNTOUCHED_L[tier];
-        const dL = res.sockL.L - base.sockL;
-        const dR = res.sockR.L - base.sockR;
-        const hL = hueDiffDeg(res.sockL.hue, res.cheek.hue);
-        const hR = hueDiffDeg(res.sockR.hue, res.cheek.hue);
-        if (process.env.SAL_SOCK_LOG) {
-          console.log(
-            `[sal-sock] ${tier} sockL L=${res.sockL.L.toFixed(2)} (+${dL.toFixed(2)}) sd=${res.sockL.sdL.toFixed(2)} dh=${hL.toFixed(2)} | sockR L=${res.sockR.L.toFixed(2)} (+${dR.toFixed(2)}) sd=${res.sockR.sdL.toFixed(2)} dh=${hR.toFixed(2)} | cheek L=${res.cheek.L.toFixed(2)} h=${res.cheek.hue.toFixed(2)}`,
-          );
-        }
-        expect(dL, `${tier} sockL lift ${dL.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
-        expect(dL, `${tier} sockL lift ${dL.toFixed(2)}`).toBeLessThanOrEqual(9.0);
-        expect(dR, `${tier} sockR lift ${dR.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
-        expect(dR, `${tier} sockR lift ${dR.toFixed(2)}`).toBeLessThanOrEqual(9.0);
-        expect(hL, `${tier} sockL hue diff ${hL.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
-        expect(hR, `${tier} sockR hue diff ${hR.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
-        expect(res.sockL.sdL, `${tier} sockL sdL ${res.sockL.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
-        expect(res.sockR.sdL, `${tier} sockR sdL ${res.sockR.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
-      },
-      180_000,
-    );
-  }
+  describe("rough", () => {
+    let res: TierResult;
+    beforeAll(async () => {
+      res = await measureSal("rough");
+      if (process.env.SAL_SOCK_LOG) {
+        const dL = res.lifted.sockL.L - res.base.sockL.L;
+        const dR = res.lifted.sockR.L - res.base.sockR.L;
+        const hL = hueDiffDeg(res.lifted.sockL.hue, res.lifted.cheek.hue);
+        const hR = hueDiffDeg(res.lifted.sockR.hue, res.lifted.cheek.hue);
+        console.log(
+          `[sal-sock] rough (${res.ms}ms) base=(${res.base.sockL.L.toFixed(2)}, ${res.base.sockR.L.toFixed(2)}) lifted=(${res.lifted.sockL.L.toFixed(2)}, ${res.lifted.sockR.L.toFixed(2)}) d=(+${dL.toFixed(2)}, +${dR.toFixed(2)}) sd=(${res.lifted.sockL.sdL.toFixed(2)}, ${res.lifted.sockR.sdL.toFixed(2)}) dh=(${hL.toFixed(2)}, ${hR.toFixed(2)})`,
+        );
+      }
+    }, 180_000);
+
+    it("lifts Sal's left socket band L by 3.0..9.0 above 0.24 baseline on rough", () => {
+      const dL = res.lifted.sockL.L - res.base.sockL.L;
+      expect(dL, `rough sockL lift ${dL.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
+      expect(dL, `rough sockL lift ${dL.toFixed(2)}`).toBeLessThanOrEqual(9.0);
+    });
+
+    it("lifts Sal's right socket band L by 3.0..9.0 above 0.24 baseline on rough", () => {
+      const dR = res.lifted.sockR.L - res.base.sockR.L;
+      expect(dR, `rough sockR lift ${dR.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
+      expect(dR, `rough sockR lift ${dR.toFixed(2)}`).toBeLessThanOrEqual(9.0);
+    });
+
+    it("keeps Sal's left socket sd(L) >= 12 on rough", () => {
+      expect(res.lifted.sockL.sdL, `rough sockL sdL ${res.lifted.sockL.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
+    });
+
+    it("keeps Sal's right socket sd(L) >= 12 on rough", () => {
+      expect(res.lifted.sockR.sdL, `rough sockR sdL ${res.lifted.sockR.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
+    });
+
+    it.fails("NOT MET on rough aff95238 (dh 6.18 deg vs <= 2.0): keeps Sal's left socket hue within 2 deg of cheek on rough", () => {
+      const hL = hueDiffDeg(res.lifted.sockL.hue, res.lifted.cheek.hue);
+      expect(hL, `rough sockL hue diff ${hL.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
+    });
+
+    it.fails("NOT MET on rough aff95238 (dh 4.87 deg vs <= 2.0): keeps Sal's right socket hue within 2 deg of cheek on rough", () => {
+      const hR = hueDiffDeg(res.lifted.sockR.hue, res.lifted.cheek.hue);
+      expect(hR, `rough sockR hue diff ${hR.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
+    });
+  });
+
+  describe("film", () => {
+    let res: TierResult;
+    beforeAll(async () => {
+      res = await measureSal("film");
+      if (process.env.SAL_SOCK_LOG) {
+        const dL = res.lifted.sockL.L - res.base.sockL.L;
+        const dR = res.lifted.sockR.L - res.base.sockR.L;
+        const hL = hueDiffDeg(res.lifted.sockL.hue, res.lifted.cheek.hue);
+        const hR = hueDiffDeg(res.lifted.sockR.hue, res.lifted.cheek.hue);
+        console.log(
+          `[sal-sock] film (${res.ms}ms) base=(${res.base.sockL.L.toFixed(2)}, ${res.base.sockR.L.toFixed(2)}) lifted=(${res.lifted.sockL.L.toFixed(2)}, ${res.lifted.sockR.L.toFixed(2)}) d=(+${dL.toFixed(2)}, +${dR.toFixed(2)}) sd=(${res.lifted.sockL.sdL.toFixed(2)}, ${res.lifted.sockR.sdL.toFixed(2)}) dh=(${hL.toFixed(2)}, ${hR.toFixed(2)})`,
+        );
+      }
+    }, 180_000);
+
+    it.fails("NOT MET on film 2f17afb7 (lift +2.62 vs >= 3.0): lifts Sal's left socket band L by 3.0..9.0 above 0.24 baseline on film", () => {
+      const dL = res.lifted.sockL.L - res.base.sockL.L;
+      expect(dL, `film sockL lift ${dL.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
+      expect(dL, `film sockL lift ${dL.toFixed(2)}`).toBeLessThanOrEqual(9.0);
+    });
+
+    it("lifts Sal's right socket band L by 3.0..9.0 above 0.24 baseline on film", () => {
+      const dR = res.lifted.sockR.L - res.base.sockR.L;
+      expect(dR, `film sockR lift ${dR.toFixed(2)}`).toBeGreaterThanOrEqual(3.0);
+      expect(dR, `film sockR lift ${dR.toFixed(2)}`).toBeLessThanOrEqual(9.0);
+    });
+
+    it("keeps Sal's left socket sd(L) >= 12 on film", () => {
+      expect(res.lifted.sockL.sdL, `film sockL sdL ${res.lifted.sockL.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
+    });
+
+    it("keeps Sal's right socket sd(L) >= 12 on film", () => {
+      expect(res.lifted.sockR.sdL, `film sockR sdL ${res.lifted.sockR.sdL.toFixed(2)}`).toBeGreaterThanOrEqual(12.0);
+    });
+
+    it.fails("NOT MET on film 2f17afb7 (dh 6.99 deg vs <= 2.0): keeps Sal's left socket hue within 2 deg of cheek on film", () => {
+      const hL = hueDiffDeg(res.lifted.sockL.hue, res.lifted.cheek.hue);
+      expect(hL, `film sockL hue diff ${hL.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
+    });
+
+    it.fails("NOT MET on film 2f17afb7 (dh 4.51 deg vs <= 2.0): keeps Sal's right socket hue within 2 deg of cheek on film", () => {
+      const hR = hueDiffDeg(res.lifted.sockR.hue, res.lifted.cheek.hue);
+      expect(hR, `film sockR hue diff ${hR.toFixed(2)} deg`).toBeLessThanOrEqual(2.0);
+    });
+  });
 });

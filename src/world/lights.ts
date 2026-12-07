@@ -558,6 +558,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let headFeltScanCalls = 0;
   const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
   const uSalRimColor = { value: new THREE.Vector3(0, 0, 0) };
+  const uSalBrowBandStrength = { value: SAL_BROW_BAND_STRENGTH };
+  if (typeof window !== "undefined") {
+    (window as unknown as { __setSalBrowBandStrength?: (v: number) => void }).__setSalBrowBandStrength = (v: number) => {
+      uSalBrowBandStrength.value = v;
+    };
+  }
   const trialQuery = typeof location === "undefined" ? null : new URLSearchParams(location.search);
   const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0";
   const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
@@ -930,6 +936,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
             if (salRimOn) shader.uniforms.uSalRimColor = uSalRimColor;
+            if (manKey === "sal") shader.uniforms.uSalBrowBandStrength = uSalBrowBandStrength;
             if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
             if (donnieHairMaskOn) shader.uniforms.uDonnieHairGain = uDonnieHairGain;
             const headVDecls = [
@@ -958,7 +965,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               : "";
             const salBrowSnippet =
               manKey === "sal"
-                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.06, 0.14, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${SAL_BROW_BAND_STRENGTH.toFixed(3)}) * sbMask;\n  }`
+                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float sbWarm = smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * smoothstep(0.06, 0.14, sbL);\n    float sbMask = sbY * sbZ * sbX * sbWarm * hfShadow;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * uSalBrowBandStrength) * sbMask;\n  }`
                 : "";
             const [vtr, vtg, vtb] = VINCE_BROW_BAND_TINT;
             const vinceBrowSnippet =
@@ -976,6 +983,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             const headFDecls = [
               "uniform vec3 uHeadFeltLamp;",
               ...(salRimOn ? ["uniform vec3 uSalRimColor;"] : []),
+              ...(manKey === "sal" ? ["uniform float uSalBrowBandStrength;"] : []),
               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
               ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
               "varying vec3 vHeadFeltWorldPos;",
