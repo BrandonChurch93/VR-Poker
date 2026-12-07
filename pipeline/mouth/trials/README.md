@@ -546,3 +546,26 @@ own rows. On this branch's own tree (c5512ea09, 240 files of src and tests behin
 fitted on 402ebbc50: tsc 0 errors; 3 failed of 255 (faces.laugh-shapes, Sal rough laugh L 1.1538 against 1.15;
 faces.smile-scowl, Donnie's scowl; scene.sal.places, head.centre 1.2205 against 1.1887); no control was run there.
 The pair's own tree could not be laid out on this machine (5,401 MB against 1,886 MB free).
+
+## B2438 (1): bar 1's box is cut at the lips
+
+`farcount.py` drew the body's box round the piece's whole picture, whose lower edge is the piece's own lowest point
+behind the chin; in the left three-quarter still of the widest speech (rough) 813 px of the body beside the neck fell
+in it, under the chin and outside the lips. The box is now the bounding box of the opening between the lips (every px
+of the piece's picture that no front of the skin covers, specks under 4 px left out), grown by 4 px: the game's
+smoothing mixes the lip's edge over up to 2 px a side, the trace's px middles stand up to 1 px off the still's, and 4
+px is the grow the piece's picture already carries in the same tool. The bar is 0 px, unchanged. The older count is
+still printed (`bodyBlueInThePiecesBox`), beside the new one (`bodyBlueInTheOpeningsBox`).
+
+Read again from the 16 rough stills and traces that stood (`sfre.sh`, no draw; Sal's pair of 402ebbc50, P12T3 rough,
+blob ceaa4828): the left three-quarter still of the widest speech gives 813 px by the older box and 0 px by the box
+at the lips (28,055 px of opening, box x 0 to 291, y 617 to 775); the other 15 stills 0 px by both. Far sheet over
+the piece 0 px in all 16; the shell's 29 px as before.
+
+SEEN in those stills, and it limits what the two three-quarter views say for Sal: at the seat's distance, 40 degrees
+to either side of his facing, a neighbour's head stands between the eye and Sal. In the left view it covers the right
+half of the still and the opening's box runs to the still's left edge (x 0); in the right view it covers nearly the
+whole still, the opening's box runs to the right edge (x 1079), and at rest 0 px of the opening show. So bar 1 was
+read there on a part of the mouth only. `proof.mjs` has `left34Near` and `right34Near` (from 0.6 m, the same size in
+the picture) for a man with a thing of the room in the far view's line; Sal's three-quarter stills are to be drawn
+with those.
