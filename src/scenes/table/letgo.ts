@@ -45,7 +45,7 @@ import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, keptOutlineOf, type Blocker } from "./landing";
+import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
 import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
@@ -888,6 +888,8 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
  */
 const RING = { discX: [] as number[], discZ: [] as number[], discR: [] as number[], discFar: [] as number[], discTurn: [] as number[], near: [] as number[], arcTurn: [] as number[], arcOpen: [] as number[] };
 let ringDepth = 0;
+/** The laid thing's outline at the place being read (see `ownFoot`); made when first asked for, so that the order the files are read in does not matter. */
+let laidFoot: KeptFoot | null = null;
 export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
   const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
   const one = opts.one === true;
@@ -901,12 +903,16 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
   /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
   const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
+  // The laid thing's outline at a place is read and dropped before the next place is read, so it is written
+  // into kept lists (landing.ts, KeptFoot) and no list is made for it. A call made while another call is
+  // reading a place (`ringDepth` over 0; none is known) makes its own lists, as before.
+  const ownFoot = ringDepth === 0 ? (laidFoot ??= keptFoot()) : undefined;
   /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
   const lack = (x: number, z: number, asked: boolean): number => {
     const laid = laidAt([x, z], asked);
     if (!laid) return SHORT_UNREAD;
     for (const t of laid) {
-      const poly = footprintOf(t);
+      const poly = ownFoot ? footprintInto(t, ownFoot) : footprintOf(t);
       const kind = kindOf(t.kind);
       const c: Flat = [t.p[0], t.p[2]];
       // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
@@ -952,7 +958,10 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     return 0;
   };
   if (!Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
-  if (lack(at[0], at[1], true) === 0) return [at[0], at[1]];
+  ringDepth++;
+  const lacksAsked = lack(at[0], at[1], true);
+  ringDepth--;
+  if (lacksAsked === 0) return [at[0], at[1]];
   if (askedOnly) return null;
   const ring = 0.001;
   const half = Math.ceil(TABLE.feltRadius / ring) + 1;

@@ -7,18 +7,18 @@
   "sha256": {
     "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
     "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
-    "public/models/hands/left-hand.film.glb": "167cfa5305501677d77d3083e97ec586709e59a52815d63ec8ed0ccf6be6264a",
-    "public/models/hands/right-hand.film.glb": "aa2072243551113df2d288d080e6cd68eb839c1a91ed08dce67c9c6cddf0e092",
+    "public/models/hands/left-hand.film.glb": "aec8fd1cebc68f5d06a617e2fdfde6cc7a61d167808946a273849e5d5c074d37",
+    "public/models/hands/right-hand.film.glb": "f1c925cdecab1d1681121beede83590f374bd4e00fa70ebd5837503e2fd05c35",
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
     "src/world/lights.ts": "02b89821caea887b69c9085e97d1124d3033129091bc0eff2f50d746efe41e8c",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
-    "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
+    "src/world/materials.ts": "6a57d3d8812451aa31779c05dfffd7d72cc9c49a69895d47babf7bb4c95e60bd",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "2840597a95df413a44b0012edc08cc07937fd0873a35b482d6831b0aa24dff69",
-    "src/scenes/sal/puppet/system.ts": "43da8435833574006fddb4a8273af585700fef0675a74b9f7cbf9d6d2b3f5e29"
+    "src/scenes/sal/built/man.ts": "e8217034bc1908e0782f6919b4370002b15cd91cbc2caebdb0d7cdaff733f1f5",
+    "src/scenes/sal/puppet/system.ts": "728cd54a9a6923fd92db715935d9c913f22473f34b9c576fae612b8b8a19fcb3"
   },
   "salBodymask": {
     "preset": "hand.ante",
@@ -72,7 +72,7 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8313,
+        "pixels": 8315,
         "median": [
           218,
           159,
@@ -88,7 +88,7 @@
         "lumaSpread": 118
       },
       "right_hand": {
-        "pixels": 7547,
+        "pixels": 7549,
         "median": [
           211,
           150,
@@ -104,7 +104,7 @@
         "lumaSpread": 106
       },
       "cuffs": {
-        "pixels": 10515,
+        "pixels": 10678,
         "median": [
           87,
           94,
@@ -115,9 +115,9 @@
         "luma5_50_95": [
           61,
           93,
-          122
+          120
         ],
-        "lumaSpread": 60
+        "lumaSpread": 58
       }
     }
   }

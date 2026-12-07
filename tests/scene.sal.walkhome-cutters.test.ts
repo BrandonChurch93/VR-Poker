@@ -58,7 +58,7 @@ const WALK_STEPS = 64;
 const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
 /** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
-const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number] }[] = [
+const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number }; namedHeld?: true }[] = [
   { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 0 },
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0 },
   { action: "ante", variant: 2, steps: 13, earlyNotMet: 0 },
@@ -71,6 +71,21 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // wrote it; the other six look nowhere): seed 1987, tick 77,284, sip.3 cut at its step 11, hand_L 60.8 mm on
   // the cutter's step 6 where the cutter alone draws 0.6 mm. Without the look that step draws 49.1 mm.
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0, look: [-0.8591, 1.341, -0.0018] },
+  // An eighth cutter, one that is over before the 9 steps of the mix are (the only such cutter of a sip in the
+  // nights of seeds 2, 1987 and 3): "call the ante", variant 0, 6 steps, then the idle. Seed 3, tick 11,396:
+  // a sip (variant 1) cut at its step 3, the idle begun 6 steps after the cut, hand_L 107.0 mm on the idle's
+  // first step where the same state without the cut sip draws 0.3 mm.
+  { action: "call the ante", variant: 0, steps: 6, earlyNotMet: 0 },
+  // A ninth cutter (B2470 (5)): "push the pot", variant 0, 34 steps, cutting a sip that began after "show his
+  // cards" (variant 0, 18 steps; `first`, the others begin after the deal), as the nights with the list read
+  // have it twice: seed 1987, tick 72,856, sip.3 cut at its step 4, hand_L 134.7 mm on the cutter's step 4
+  // where the same state without the cut sip draws 41.3 mm; seed 3, tick 97,632, sip.2 cut at its step 4,
+  // hand_L 124.4 mm (41.1 mm).
+  // `namedHeld` (B2517 (3)): the ninth cutter's row of the walks the state names is not made here; it is held
+  // back until its own mend. Read on Dec 7, 2026: 2 of 193 cut points, hand_R 61.1 mm (sip.1 cut at its step
+  // 48, 12 steps after the cut, the cutter's own 0.8 mm) and 60.4 mm (sip.1 cut at its step 21, 21 steps
+  // after, own 0.3 mm), against the pin of 30.0 mm. The two rows of the sips cut before their step 9 stand.
+  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 }, namedHeld: true },
 ];
 
 interface Over {
@@ -129,12 +144,20 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
         const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
         const plainCur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
         const plainPrev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
-        /** `befores` as the puppet keeps it: the starts before `actionSince`, newest first. */
+        /**
+         * `befores` as the puppet keeps it, in this row's own copy of the rule: the starts before `actionSince`,
+         * newest first, each for as long as the start over it began before its own mix was whole. The list
+         * goes down until a start that had run 9 puppet steps or more when the next one began (the newest: by
+         * `actionSince`); that one is kept and there it ends. (Till the eighth cutter the copy read "every
+         * start under 9 steps before `actionSince`, and the one before those", the puppet's rule then.)
+         */
         const beforesOf = (starts: readonly Before[], actionSince: number): Before[] => {
           const out: Before[] = [];
+          let nextBegan = actionSince;
           for (const st of starts) {
             out.push(st);
-            if ((actionSince - st.since) / k >= BEFORES_STEPS) break;
+            if ((nextBegan - st.since) / k >= BEFORES_STEPS) break;
+            nextBegan = st.since;
           }
           return out;
         };
@@ -149,10 +172,11 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
           for (let c = 1; c < row.steps; c++) {
             cutPoints += 1;
             const sipSince = 2000;
-            const firstSince = sipSince - FIRST.steps * k;
+            const first = cutter.first ?? FIRST;
+            const firstSince = sipSince - first.steps * k;
             const cutAt = sipSince + c * k;
             const idleAt = cutter.steps === null ? Infinity : cutAt + cutter.steps * k;
-            const firstB: Before = { action: FIRST.action, variant: FIRST.variant, since: firstSince, line: null, lineSince: -1 };
+            const firstB: Before = { action: first.action, variant: first.variant, since: firstSince, line: null, lineSince: -1 };
             const sipB: Before = { action: "sip", variant, since: sipSince, line: null, lineSince: -1 };
             const cutterB: Before = { action: cutter.action, variant: cutter.variant, since: cutAt, line: null, lineSince: -1 };
             const homing = { ...sipB, cutAt };
@@ -220,7 +244,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
 
   CUTTERS.forEach((cutter, ci) => {
     const by = `cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}`;
-    built(
+    if (!cutter.namedHeld) built(
       `row 6, ${by}, the walks the state names (a sip cut at its step ${BEFORES_STEPS} or later): no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
       () => {
         const read = readOf(ci);

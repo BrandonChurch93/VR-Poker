@@ -171,6 +171,38 @@ export const IDLE_PICKS = 720720;
  */
 export const BEFORES_STEPS = 9;
 
+/**
+ * The most starts `befores` holds. The rule below never lets a start go silently to stay under it: it throws
+ * where a 17th would have to be kept (tests/scene.sal.b707-sip-look reads the longest list of the nights).
+ */
+export const BEFORES_MOST = 16;
+/**
+ * `befores` after a start at tick `T`: `starts` is the start that has just ended and the list as it stood,
+ * newest first. A start is kept for as long as the start over it began before its own mix was whole: the
+ * list goes down until a start that had run BEFORES_STEPS puppet steps or more when the next one began (for
+ * the newest: by `T`), which is kept, and there the chain ends.
+ *
+ * It was "every start under BEFORES_STEPS before `T`, and the one before those". That let a start go while
+ * the drawer still mixed it in: a sip that cut a deal, cut at its step 3 by "call the ante" (6 steps), and
+ * the idle after that began 9 steps after the sip's start, so the deal left the list with a share of the
+ * mix still its own, and Sal's left wrist went 106.9 mm on the idle's first step
+ * (tests/scene.sal.walkhome-cutters, the eighth cutter). Every list the old rule wrote is the head of the
+ * list this one writes; this one is longer only where three starts fall inside each other's 9 steps.
+ */
+export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number): B[] => {
+  const list: B[] = [];
+  let above = T;
+  for (const b of starts) {
+    if (list.length >= BEFORES_MOST) {
+      throw new Error(`befores: ${BEFORES_MOST} starts are kept at tick ${T} and the rule keeps one more (since ${b.since}); none is dropped silently`);
+    }
+    list.push(b);
+    if (above - b.since >= BEFORES_STEPS * k) break;
+    above = b.since;
+  }
+  return list;
+};
+
 /** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
 export const idlePickAfter = (before: number, drawn: number): number => {
   let pick = drawn;
@@ -392,15 +424,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (s.before === null || s.actionSince !== T) {
       s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
-      // every start that began less than BEFORES_STEPS puppet steps before this tick, and the one before
-      // those, where the chain ends. A drawer that eases out of a row finds the rows it was still easing
-      // out of in it.
-      const list = [];
-      for (const b of [s.before, ...s.befores]) {
-        list.push(b);
-        if (T - b.since >= BEFORES_STEPS * k) break;
-      }
-      s.befores = list;
+      // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
+      // above). A drawer that eases out of a row finds the rows it was still easing out of in it.
+      s.befores = beforesAfterStart([s.before, ...s.befores], T, k);
     }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
     s.lineAtStart = s.lineId ?? s.lastLineId ?? null;

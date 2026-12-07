@@ -301,3 +301,88 @@ describe("the sleeve's normal picture holds no ripple that nobody sees", () => {
     });
   }
 });
+
+// The sleeve's cloth holds no spots (ruling B2366, 3 and 4: "dark mottle 5 to 30 px across under the seam in every row,
+// read as stains or a print. The copy has none"). What is read: the same colour sheets above the cuff's band, the luma
+// between a blur of 3 texels of the film's sheet (which takes the ribs out) and one of 15 (which takes the broad light
+// and dark out), over the wider blur: its standard deviation, and the share of the texels that stand 0.05 or more
+// under. The rough tier's tile is half the film's sheet across, so its blurs are half as wide.
+const spotsOf = (
+  p: Picture,
+  x0: number,
+  y0: number,
+  w: number,
+  h: number,
+  texel: number,
+): { mottle: number; dark: number } => {
+  const luma = new Float64Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = ((y0 + y) * p.width + x0 + x) * 3;
+      luma[y * w + x] =
+        0.2126 * p.rgb[i] + 0.7152 * p.rgb[i + 1] + 0.0722 * p.rgb[i + 2];
+    }
+  const near = blur(luma, w, h, 3 * texel);
+  const wide = blur(luma, w, h, 15 * texel);
+  const k = Math.ceil(45 * texel);
+  let n = 0;
+  let sum = 0;
+  let squares = 0;
+  let dark = 0;
+  for (let y = k; y < h - k; y++)
+    for (let x = k; x < w - k; x++) {
+      const v =
+        (near[y * w + x] - wide[y * w + x]) / Math.max(1, wide[y * w + x]);
+      n++;
+      sum += v;
+      squares += v * v;
+      if (v <= -0.05) dark++;
+    }
+  return {
+    mottle: Math.sqrt(squares / n - (sum / n) ** 2),
+    dark: dark / n,
+  };
+};
+
+// MEASURED on the sheets (Dec 7, 2026). With each stretch of a rib taking its paleness from a noise field, whose
+// neighbours agree: film 0.0395 and 11.51 %, rough 0.0430 and 13.51 %; from the seat the left and right forearms' luma
+// between blurs of 2 and 6 px stood at 0.047 and 0.047 of the local luma. With each float its own and every three in a
+// row holding a low, a middle and a high one (float_paleness in pipeline/blender/hands/build_hands.py): film 0.0197
+// and 0.66 %, rough 0.0239 and 2.14 %.
+const SPOTS_MOST = {
+  film: { mottle: 0.023, dark: 0.015 },
+  rough: { mottle: 0.027, dark: 0.03 },
+};
+
+describe("the sleeve's cloth holds no spots", () => {
+  for (const side of ["left", "right"] as const) {
+    it(`${side}: between the ribs and the broad light and dark the colour sheet lies even, on film and on the rough tier`, () => {
+      const film = pictureOf(`${side}-hand.film.glb`, "denim_color");
+      const a = spotsOf(
+        film,
+        0,
+        0,
+        film.width,
+        Math.floor(film.height * 0.74),
+        film.width / 1024,
+      );
+      const rough = pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
+      const { x, fromFoot, size } = ROUGH_DENIM;
+      const b = spotsOf(
+        rough,
+        x,
+        rough.height - fromFoot,
+        size,
+        Math.floor(size * 0.74),
+        size / 1024,
+      );
+      console.log(
+        `${side}: film mottle ${a.mottle.toFixed(4)}, dark ${(100 * a.dark).toFixed(2)} %; rough mottle ${b.mottle.toFixed(4)}, dark ${(100 * b.dark).toFixed(2)} %`,
+      );
+      expect(a.mottle).toBeLessThanOrEqual(SPOTS_MOST.film.mottle);
+      expect(a.dark).toBeLessThanOrEqual(SPOTS_MOST.film.dark);
+      expect(b.mottle).toBeLessThanOrEqual(SPOTS_MOST.rough.mottle);
+      expect(b.dark).toBeLessThanOrEqual(SPOTS_MOST.rough.dark);
+    });
+  }
+});
