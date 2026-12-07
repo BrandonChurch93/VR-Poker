@@ -1,0 +1,53 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  1200,
+  690,
+  1270,
+  770
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "slopeOf": "his.rough.x3.rest.rest.png",
+   "slopeOfSha256": "7d4fdb9603eaf5d31f40cfb01ecf490115c7aaca622b90d4c6787d6d2f0eb4e6",
+   "slopeOfFolder": "g63p_normals",
+   "hairPx": 3343,
+   "alongShare": 0.0858,
+   "hairPxWhereTheWayIsPlain": 3343,
+   "alongShare_whereTheWayIsPlain": 0.0858,
+   "fineOneWayness_weighedMean": 0.9455,
+   "meanSlopeStrength": 9.176
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "slopeOf": "landed.rough.x3.rest.rest.png",
+   "slopeOfSha256": "ab3b5539baeb2667f24ca1ab612a7bfd3264f6299caf8f5a54a2c72c853be70d",
+   "slopeOfFolder": "g63p_normals",
+   "hairPx": 3677,
+   "alongShare": 0.1422,
+   "hairPxWhereTheWayIsPlain": 3457,
+   "alongShare_whereTheWayIsPlain": 0.1347,
+   "fineOneWayness_weighedMean": 0.7949,
+   "meanSlopeStrength": 9.012
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "slopeOf": "sa4fhr97.rough.x3.rest.rest.png",
+   "slopeOfSha256": "65dcde04e0fabe026a3adaad38f89817d8818969dc8af9ca618941e78bcc1438",
+   "slopeOfFolder": "g63p_normals",
+   "hairPx": 3677,
+   "alongShare": 0.1322,
+   "hairPxWhereTheWayIsPlain": 3464,
+   "alongShare_whereTheWayIsPlain": 0.1102,
+   "fineOneWayness_weighedMean": 0.881,
+   "meanSlopeStrength": 8.447
+  }
+ }
+}
