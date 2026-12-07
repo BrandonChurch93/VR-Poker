@@ -335,7 +335,11 @@ describe("a peanut is a thing (B2817, 3)", () => {
             const want: Vec3 = [start[0], start[1] + 0.3 * Math.max(0, 1 - tick / 25), start[2]];
             wristL = [wristL[0] + want[0] - gp[0], wristL[1] + want[1] - gp[1], wristL[2] + want[2] - gp[2]];
           } else if (tick >= 35 && tick < 95) wristL = [wristL[0] + (0.3 - start[0]) / 60, wristL[1] + 0.2 / 60, wristL[2] + (0.7 - start[2]) / 60];
-          inputs.hands.left = { tracked: true, wrist: { p: wristL, q: idq }, pinch: tick >= 30 ? 1 : 0, curl: [0, 0, 0, 0, 0], joints: null };
+          // The left hand takes the bowl BY NAME (a source that names the thing, as a scripted hand does): since
+          // the hands' bowl rule (9e9a24b9, the lead's B2860) a hand that names nothing and closes in the standing
+          // bowl's opening takes no bowl, it gets a peanut; this row's left hand closed there to take the bowl
+          // before the rule and so does not close unnamed any more.
+          inputs.hands.left = { tracked: true, wrist: { p: wristL, q: idq }, pinch: tick >= 30 ? 1 : 0, curl: [0, 0, 0, 0, 0], joints: null, ...(tick >= 30 ? { holds: bowl.id } : {}) };
         }
         if (tick >= 100 && tick < 145) {
           const gp = gripPointOf({ p: wristR, q });
@@ -367,12 +371,18 @@ describe("a peanut is a thing (B2817, 3)", () => {
         expect(r.kind, `${mode}, ${name}: what the right hand took`).toBe("peanut");
         expect(r.heldAt, `${mode}, ${name}: the tick the right hand had it`).toBe(151);
         both++;
-        // The bowl standing, no other hand on it: what the hands' unit takes is its own rule. Printed, no bar.
+        // The bowl standing, no other hand on it (the hands' bowl rule 9e9a24b9, the lead's B2860: a hand that
+        // closes with its grip point in the standing bowl's opening takes no thing on that tick): the table makes
+        // the peanut on the closing tick and the hand has it a tick later; the bowl is in no hand.
         const alone = run(mode, q, false);
+        expect(alone.made, `${mode}, ${name}, the bowl standing: peanuts made`).toBe(1);
+        expect(alone.madeAt, `${mode}, ${name}, the bowl standing: the tick it was made`).toBe(150);
+        expect(alone.kind, `${mode}, ${name}, the bowl standing: what the right hand took`).toBe("peanut");
+        expect(alone.heldAt, `${mode}, ${name}, the bowl standing: the tick the right hand had it`).toBe(151);
         tookStanding[`${alone.kind}, ${alone.made} made`] = (tookStanding[`${alone.kind}, ${alone.made} made`] ?? 0) + 1;
         standing++;
       }
     }
-    console.log(`MEASURED with the hands' unit stepped: the bowl in the left hand, ${both} of ${both} closings of the right hand in it (a pinch and a fist at six turns) made one peanut on the closing tick and had it in the right hand a tick later. The bowl standing with no hand on it, ${standing} closings (no bar): ${JSON.stringify(tookStanding)}.`);
+    console.log(`MEASURED with the hands' unit stepped: the bowl in the left hand, ${both} of ${both} closings of the right hand in it (a pinch and a fist at six turns) made one peanut on the closing tick and had it in the right hand a tick later. The bowl standing with no hand on it, ${standing} closings, each one peanut made on the closing tick and in the right hand a tick later: ${JSON.stringify(tookStanding)}.`);
   });
 });
