@@ -987,7 +987,7 @@ def main():
         newF = newF[~hit]
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
-    # oneLight: the game casts no shadow inside a mouth and lights each wall of the hollow by the way it faces: the
+    # oneLight: on rough on rough the game casts no shadow inside a mouth (on film the heads cast: headcast.ts) and lights each wall of the hollow by the way it faces: the
     # roof and the upper gum, which face down, stand black, and a cheek's wall that faces the room stands lit red.
     # With `oneLight` the normals of the named parts (default the hollow, 5) are turned by `share` toward one
     # direction (`toward`, the head's frame; default up and to the front), so that the hollow takes one light all
@@ -1073,7 +1073,7 @@ def main():
     pp_all = np.concatenate([pp, np.full(L, 5)]); tooth = np.isin(pp_all, (1, 2))
     # ledgeShade: where the hollow narrows fast behind the lips (a neck block draws it in) its wall stands as a ledge
     # that faces the front, and the room's light falls on it as on the lips: lit red panels with straight edges inside
-    # the corners of the open mouth. No light gets in there, and the game casts no shadow inside a mouth, so the shadow
+    # the corners of the open mouth. No light gets in there, and on rough the game casts no shadow inside a mouth, so the shadow
     # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
     # faces the front, from nothing at `from` to `gain` at `to` (the normal's z in the head's frame, at rest).
     if "ledgeShade" in fit:
@@ -1110,7 +1110,7 @@ def main():
     # hollowShade {"top": g, "bottom": g} (B2296 (4): "the hollow is one flat black-red with no back, roof or throat"): the
     # hollow's own colours (not the lip loop's copies) times a number that runs from `bottom` at the hollow's low end to
     # `top` at its high end (the points' height at rest, between the 5th and the 95th centile of the hollow's own
-    # points). The game casts no shadow inside a mouth, so the shade under the upper teeth is drawn in colour, after the
+    # points). On rough the game casts no shadow inside a mouth, so the shade under the upper teeth is drawn in colour, after the
     # floor so that the top may stand under it. MEASURED on a copy of F1's laugh: the top third of the hollow reads 7.1,
     # the bottom third 14.9 (plum.py's lum); on P10's film laugh from the front 12.7 to 13.7 and 15.9 to 16.2.
     if "hollowShade" in fit:
@@ -1125,6 +1125,26 @@ def main():
         hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
         pc[own5] *= hs_g[own5][:, None]
         report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
+    # tongueDown {"back": g, "front": g} (B2396 (2), (3): both readers on sheet j34: "a lit salmon tongue with a hard edge
+    # stands 14 to 31 px above the lower teeth against a flat dark hollow, where the copy of F1 shows no tongue shape at
+    # all, only a soft dark hollow"): the tongue's own colours times a number that runs from `front` at the tongue's tip
+    # to `back` at its root (the points' depth at rest, between the 5th and the 95th centile of the tongue's own points;
+    # `fromMm` and `toMm` lay the run by hand, back end first). A dict by tier gives each tier its own pair. MEASURED on
+    # Vince's rough laugh: the tongue's still colour is its own times 3.2 to 5.2 (linear) where the teeth's is times 1.1
+    # to 1.65, since nine tenths of its seen px face up to the bench's lamp; on rough the game casts no shadow in a mouth, so the
+    # shade the lips and the upper row would lay on it is drawn in colour.
+    # Not `tongueShade` below (that one darkens toward the root alone and leaves the tip as it is); this one is laid first.
+    if "tongueDown" in fit:
+        ts = fit["tongueDown"]; ts = ts.get(a.tier, ts) if isinstance(ts.get(a.tier), dict) else ts
+        own3 = np.concatenate([pp == 3, np.zeros(L, bool)]); zall = newP[n_old:n_old + n_new + L, 2].astype(float)
+        assert own3.any(), "tongueDown: the piece has no tongue"
+        z0, z1 = np.percentile(zall[own3], [5, 95])
+        if "fromMm" in ts: z0 = float(ts["fromMm"]) / 1000
+        if "toMm" in ts: z1 = float(ts["toMm"]) / 1000
+        ts_t = np.clip((zall - z0) / max(z1 - z0, 1e-9), 0, 1); ts_t = ts_t * ts_t * (3 - 2 * ts_t)
+        ts_g = float(ts["back"]) + (float(ts["front"]) - float(ts["back"])) * ts_t
+        pc[own3] *= ts_g[own3][:, None]
+        report["tongueDown"] = {"back": float(ts["back"]), "front": float(ts["front"]), "fromMm": round(float(z0) * 1000, 1), "toMm": round(float(z1) * 1000, 1), "points": int(own3.sum())}
     report["colourOverOneBefore"] = {"points": int((pc > 1.0).any(1).sum()), "greatest": round(float(pc.max()), 4)}
     if tooth.any():
         top = pc[tooth].max(0); down = np.maximum(top, 1.0)
