@@ -1,0 +1,178 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hem_wall_lay_trial.py",
+ "head": "/tmp/earp/d3/nc1step.glb",
+ "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+ "out": "/tmp/earp/d3/hw1c.glb",
+ "outSha256": "a7bae9a1bfa3221121069073804f52e6e4d1adc26ea6e3aa8844ba9e4dc59214",
+ "foldToDeg": 45.0,
+ "maxMoveMm": 1.5,
+ "points": 6664,
+ "rows": 11891,
+ "hemRowsOfTheHair": 118,
+ "farPoints": [
+  {
+   "farPoint": 4973,
+   "mate": 4778,
+   "matesNeighboursAlongTheHem": [
+    4737,
+    4801
+   ],
+   "armAcrossTheEdgeMm": 1.581,
+   "armAlongTheEdgeMm": -0.145,
+   "angleFromTheSheetCarriedOnDeg_before": 93.7,
+   "after": 45.0,
+   "cutByTheMostMove": false,
+   "moveMm": 1.303,
+   "pointsAtItsPlaceMovedWithIt": []
+  },
+  {
+   "farPoint": 4974,
+   "mate": 4801,
+   "matesNeighboursAlongTheHem": [
+    4778,
+    4820
+   ],
+   "armAcrossTheEdgeMm": 1.584,
+   "armAlongTheEdgeMm": -0.109,
+   "angleFromTheSheetCarriedOnDeg_before": 91.8,
+   "after": 45.0,
+   "cutByTheMostMove": false,
+   "moveMm": 1.259,
+   "pointsAtItsPlaceMovedWithIt": []
+  },
+  {
+   "farPoint": 4975,
+   "mate": 4817,
+   "matesNeighboursAlongTheHem": [
+    4820,
+    4842
+   ],
+   "armAcrossTheEdgeMm": 1.58,
+   "armAlongTheEdgeMm": 0.161,
+   "angleFromTheSheetCarriedOnDeg_before": 99.8,
+   "after": 45.0,
+   "cutByTheMostMove": false,
+   "moveMm": 1.455,
+   "pointsAtItsPlaceMovedWithIt": [
+    6463
+   ]
+  },
+  {
+   "farPoint": 4976,
+   "mate": 4820,
+   "matesNeighboursAlongTheHem": [
+    4801,
+    4817
+   ],
+   "armAcrossTheEdgeMm": 1.584,
+   "armAlongTheEdgeMm": -0.116,
+   "angleFromTheSheetCarriedOnDeg_before": 92.6,
+   "after": 45.0,
+   "cutByTheMostMove": false,
+   "moveMm": 1.279,
+   "pointsAtItsPlaceMovedWithIt": [
+    6472
+   ]
+  },
+  {
+   "farPoint": 4977,
+   "mate": 4842,
+   "matesNeighboursAlongTheHem": [
+    4817,
+    4823,
+    4856
+   ],
+   "armAcrossTheEdgeMm": 2.07,
+   "armAlongTheEdgeMm": 0.98,
+   "angleFromTheSheetCarriedOnDeg_before": -138.6,
+   "after": -96.2,
+   "cutByTheMostMove": true,
+   "moveMm": 1.498,
+   "pointsAtItsPlaceMovedWithIt": []
+  }
+ ],
+ "pointsMoved_readBackFromTheWrittenFile": 7,
+ "largestMoveMm_readBack": 1.499,
+ "movedPoints": [
+  4973,
+  4974,
+  4975,
+  4976,
+  4977,
+  6463,
+  6472
+ ],
+ "hemEdgesOfTheMates": [
+  {
+   "edge": [
+    4737,
+    4778
+   ],
+   "sheetRow": 11356,
+   "hemRow": 11641,
+   "foldDeg_before": 83.3,
+   "after": 83.3
+  },
+  {
+   "edge": [
+    4778,
+    4801
+   ],
+   "sheetRow": 11396,
+   "hemRow": 11655,
+   "foldDeg_before": 93.7,
+   "after": 45.5
+  },
+  {
+   "edge": [
+    4801,
+    4820
+   ],
+   "sheetRow": 11438,
+   "hemRow": 11642,
+   "foldDeg_before": 72.0,
+   "after": 25.4
+  },
+  {
+   "edge": [
+    4817,
+    4820
+   ],
+   "sheetRow": 11351,
+   "hemRow": 11670,
+   "foldDeg_before": 78.6,
+   "after": 48.0
+  },
+  {
+   "edge": [
+    4817,
+    4842
+   ],
+   "sheetRow": 11447,
+   "hemRow": 11643,
+   "foldDeg_before": 94.8,
+   "after": 43.4
+  },
+  {
+   "edge": [
+    4823,
+    4842
+   ],
+   "sheetRow": 11489,
+   "hemRow": 11490,
+   "foldDeg_before": 72.0,
+   "after": 72.0
+  },
+  {
+   "edge": [
+    4842,
+    4856
+   ],
+   "sheetRow": 11530,
+   "hemRow": 11490,
+   "foldDeg_before": 89.7,
+   "after": 89.7
+  }
+ ],
+ "untouched": "stored normals, counts, colours, texel places, rows, shapes, the three pictures"
+}
