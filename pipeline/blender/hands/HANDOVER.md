@@ -28,3 +28,13 @@ The files in `public/models/hands` are not fresh builds: the intake's two steps 
 head of `swap_cloth.py`). A change of the cloth's mesh goes in by `swap_cloth.py --old <build by the script as it
 stood> --new <build by the script as it is>`; a change of sheets only by `swap_sheets.py`.
 `pipeline/look/bench/hands_tools/glb_diff.py` tells what differs between two hand files before a swap.
+
+## The twill's count across the cuff (pass 51, in work Dec 7, 2026, 8:34 AM MT)
+
+MEASURED on a /tmp copy of H5's right cuff with `pipeline/look/bench/hands_tools/rib_count.py` (box x 2025 to 2100,
+y 1290 to 1420): 23.6 ribs from the wrist's edge to the hem's edge (163 px), 23.9 on a line as long laid round the
+arm. Ours stood at 24.1 and 18.6 (94 ribs round the sheet, 134 along it; on the cuff the sheet's u is 241.3 mm and
+the cuff's 47.7 mm are 0.1977 of it). The mend is 120 ribs round. Two things found on the way, both MEASURED:
+with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB on film, and on the rough tier's
+512 texel tile a rib of about 4 texels read at one place a texel brings bands back (the sheet's mottle 0.024 to
+0.042 against the bar 0.027), so the rough tier's weave is read at more than one place in a texel.
