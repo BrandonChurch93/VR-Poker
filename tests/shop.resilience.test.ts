@@ -50,7 +50,9 @@ import {
 import {
   buildHouseCardRenderKey,
   buildShopScene,
+  CARD_HEIGHT_M,
   CARD_THICKNESS_M,
+  CARD_WIDTH_M,
   computeHeldCardPose,
   OPEN_CARD_FELT_POSE,
   raycastHouseCard,
@@ -266,9 +268,9 @@ const makeRayToCardUv = (
   v: number,
 ): THREE.Raycaster => {
   cardMesh.updateMatrixWorld(true);
-  const geom = cardMesh.geometry as THREE.BoxGeometry;
-  const w = geom.parameters.width;
-  const d = geom.parameters.depth;
+  // The card's rectangle, by its own numbers: the plate is no box since its corners are round (B1978, 3).
+  const w = CARD_WIDTH_M;
+  const d = CARD_HEIGHT_M;
   const localHit = new THREE.Vector3(
     (u - 0.5) * w,
     CARD_THICKNESS_M * 0.5,
