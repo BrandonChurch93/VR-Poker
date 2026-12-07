@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/skin_rows_dark_texels.py",
+ "head": "donnie-head.rough.landed.glb",
+ "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+ "headBytes": 3530536,
+ "rows": [
+  3050
+ ],
+ "rowsPoints": {
+  "3050": [
+   1458,
+   1457,
+   1597
+  ]
+ },
+ "colourPicture": {
+  "name": "donnie_clay_face-colour.rough",
+  "size": [
+   1024,
+   1024
+  ]
+ },
+ "darkLumaUnder": 150,
+ "texelsOfTheRows": 443,
+ "texelsDark": 193,
+ "darkTexelsBox_x0_y0_x1_y1": [
+  775,
+  313,
+  783,
+  346
+ ],
+ "theirMeanRgbWas": [
+  84.9,
+  48.9,
+  53.6
+ ],
+ "setToRgb": [
+  222,
+  145,
+  137
+ ],
+ "out": "tx1.glb",
+ "outSha256": "92815a8720954b05af27dcd9780841d11ef25584940feb3bf7279a751a470ddd",
+ "outBytes": 3552328,
+ "theColourPictureIsNowPng": true,
+ "aTrialCopy_boundNowhere": true
+}
