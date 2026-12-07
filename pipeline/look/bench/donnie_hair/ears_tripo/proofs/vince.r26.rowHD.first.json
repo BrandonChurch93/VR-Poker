@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_row.py",
+ "box": [
+  900,
+  480,
+  1085,
+  620
+ ],
+ "darkLumUnder": 40,
+ "skinLumOver": 105,
+ "skinRedOver": 150,
+ "longestRunCounted": 12,
+ "metBetweenTimesHis": [
+  0.85,
+  1.25
+ ],
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "halfDarkPx": 109,
+  "runs": 77,
+  "longestRun": 11,
+  "meanRun": 1.42,
+  "columnsWithARun": 77,
+  "columns": 185
+ },
+ "stills": {
+  "hs6": {
+   "still": "hs6.rough.x3.rest.rest.png",
+   "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+   "halfDarkPx": 75,
+   "runs": 54,
+   "longestRun": 8,
+   "meanRun": 1.39,
+   "columnsWithARun": 54,
+   "columns": 185,
+   "ofHis": 0.688,
+   "met": false
+  },
+  "pair": {
+   "still": "hs5m.rough.x3.rest.rest.png",
+   "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "halfDarkPx": 89,
+   "runs": 62,
+   "longestRun": 8,
+   "meanRun": 1.44,
+   "columnsWithARun": 62,
+   "columns": 185,
+   "ofHis": 0.817,
+   "met": false
+  },
+  "hs8": {
+   "still": "hs8.rough.x3.rest.rest.png",
+   "stillSha256": "2210371aeb2a9f09d9cc479beddd8b254756d33913174908c288ff9ec2aae8ec",
+   "halfDarkPx": 71,
+   "runs": 44,
+   "longestRun": 8,
+   "meanRun": 1.61,
+   "columnsWithARun": 44,
+   "columns": 185,
+   "ofHis": 0.651,
+   "met": false
+  },
+  "hs9": {
+   "still": "hs9.rough.x3.rest.rest.png",
+   "stillSha256": "7ff451e6742ff55e1120a506501a809da1db407628d109f8dcf712df390d1656",
+   "halfDarkPx": 64,
+   "runs": 39,
+   "longestRun": 8,
+   "meanRun": 1.64,
+   "columnsWithARun": 39,
+   "columns": 185,
+   "ofHis": 0.587,
+   "met": false
+  }
+ }
+}
