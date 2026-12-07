@@ -1,0 +1,451 @@
+{
+ "what": "the front hairline on the rough head (lead's B2063 (5), B2091 (2), (3), B2101 (4)). Four stills a head, Vince at the page's rest, Brandon's file drawn the same way in the head file's frame: x3 and x1 are the hair's builder's game_three_views.mjs (the seat's place 0,1.25,0.898; x3 26.3 degrees upright aimed at -0.81,1.47,-0.02; x1 70 degrees upright aimed at 0,1.25,-0.88; 1920 by 1080 px; --on-top, view rest:0:0); bt26 and bt70 are holes.mjs with the game's bone turn (gameTurn yawDeg -30, pitchDeg 0, neckShare 0.4; place 0,1.2,0.9; aim -0.83,1.285,0.0; 26.3 and 70 degrees upright; 1920 px; lit only; --ride file). ROW GD (B2091 (2)): the hair's builder's rule GD by his own reader dent_glint_row.py in his boxes; in each view the between px of the box and the largest body of between px are each at most Brandon's file's own count in the same box of the same view plus GD.addPx. ROW MO2 (B2101 (4)): reader mo2's crumb rule in mo2's boxes on cells cut and saved as sheet x5's were; in each of x5's four rows the head's count is at most his file's count on sheet x5 itself plus MO2.addPx. The edge's distance from his file's edge is read and told and is no bar (B2101 (4)). hairline_px.sh draws and hairline_px.py reads.",
+ "drawnFromCommit": "4df66b46fadbdef3a32b08a652d3cb8a7d605722",
+ "changesInTheTree": 0,
+ "gameTreesCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
+ "headMirrored": false,
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "heads": {
+  "pair": {
+   "blob": "b6eff9da7c433a524c3689bfe965b9bcdbf64a4a",
+   "sha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44"
+  },
+  "hs5": {
+   "blob": "39341d87d477a275f8c00ba17024626f0213aaf3",
+   "sha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605"
+  },
+  "trial": {
+   "blob": "1488d799ef53f62d08775a15091d2f59a6b49efb",
+   "sha256": "7e435a83c7c1d30ffd5e0fcd3fbd728a9007f93e3d62b38a8bd4c84d8f5b3771"
+  }
+ },
+ "stills": {
+  "his": {
+   "x3": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+   "x1": "1a7392e5910693f57af7c7d0a6f01fad98a6f57fa1fc2156b61c00d281d18d74",
+   "bt26": "79dc320a63f2198c3be8fe1f15ff1526a9eba26e9751d4cbdc5171d64a37753b",
+   "bt70": "558a1ed1dca4ff7d61d30e89d49b2ca86c8f0e0ba785af3f7928ff5b6260a3bb"
+  },
+  "pair": {
+   "x3": "71abae332e6680eaac761c043eebbd95dd6775773f7a3fcd978a4c72cc192672",
+   "x1": "e2580fd53bd5d9ef401cd022c2e350ae6059292fa440b2b768055ca2e56b63d3",
+   "bt26": "cb7ed19a9709e3b20c04ac243bc87e6a4bcc9102141077f314bf973a5507eee8",
+   "bt70": "aa9981e18ecddf1e5f37b1f417080b7c12f4d640465d7fe5062771adee7662e8"
+  },
+  "hs5": {
+   "x3": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "x1": "7ca4244bc8da288503b8b8d58d62dbe5c2d84c1cdc99eede874a6d48417e167a",
+   "bt26": "11c2cea44a05337d446fa10c946d609710626de5c9873ebdcfd1b6647bd05ce4",
+   "bt70": "fef82f1aa3d8c58ce5eb1c91bbc260052e998254f41f3e09897d277ab7dca372"
+  },
+  "trial": {
+   "x3": "ce446afa6101b3fdc3c0a188d68786ccc54fe856596c0095e092e0358fd653bb",
+   "x1": "e5204b2852ac98055be1c431bf114c23c2af510cdccdfe8a632c259cfe8424e2",
+   "bt26": "f7817209661acac122cfbf57fa83b948c7fbe8d0cb5bc48f772456c7429b9074",
+   "bt70": "09829fe12c4ce11734d7271fd40b3cff76026bc632f84b3f96e2941482e1c775"
+  }
+ },
+ "GD": {
+  "x3": {
+   "box": [
+    1010,
+    540,
+    1070,
+    585
+   ],
+   "hisFile": {
+    "betweenPx": 12,
+    "largestBodyPx": 3
+   },
+   "bar": {
+    "betweenPx": 13,
+    "largestBodyPx": 4
+   },
+   "hisFileAsTheHairsBuilderStated": "12 between px, largest body 3 (lead's B2091 (2); the hair's builder at 9:05 PM MT)",
+   "heads": {
+    "pair": {
+     "betweenPx": 17,
+     "largestBodyPx": 4,
+     "bodies": 13,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": true
+     }
+    },
+    "hs5": {
+     "betweenPx": 74,
+     "largestBodyPx": 62,
+     "bodies": 7,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "trial": {
+     "betweenPx": 39,
+     "largestBodyPx": 14,
+     "bodies": 7,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  },
+  "x1": {
+   "box": [
+    309,
+    359,
+    343,
+    384
+   ],
+   "hisFile": {
+    "betweenPx": 3,
+    "largestBodyPx": 1
+   },
+   "bar": {
+    "betweenPx": 4,
+    "largestBodyPx": 2
+   },
+   "hisFileAsTheHairsBuilderStated": "3 between px, largest body 1",
+   "heads": {
+    "pair": {
+     "betweenPx": 10,
+     "largestBodyPx": 3,
+     "bodies": 8,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "hs5": {
+     "betweenPx": 20,
+     "largestBodyPx": 7,
+     "bodies": 4,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "trial": {
+     "betweenPx": 17,
+     "largestBodyPx": 6,
+     "bodies": 5,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  },
+  "bt26": {
+   "box": [
+    940,
+    345,
+    1010,
+    385
+   ],
+   "hisFile": {
+    "betweenPx": 59,
+    "largestBodyPx": 19
+   },
+   "bar": {
+    "betweenPx": 60,
+    "largestBodyPx": 20
+   },
+   "hisFileAsTheHairsBuilderStated": "59 between px, largest body 19 (through the hair's builder's hook)",
+   "heads": {
+    "pair": {
+     "betweenPx": 17,
+     "largestBodyPx": 9,
+     "bodies": 3,
+     "met": {
+      "betweenPx": true,
+      "largestBodyPx": true
+     }
+    },
+    "hs5": {
+     "betweenPx": 328,
+     "largestBodyPx": 292,
+     "bodies": 2,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "trial": {
+     "betweenPx": 131,
+     "largestBodyPx": 60,
+     "bodies": 4,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  },
+  "bt70": {
+   "box": [
+    952,
+    753,
+    978,
+    770
+   ],
+   "hisFile": {
+    "betweenPx": 6,
+    "largestBodyPx": 3
+   },
+   "bar": {
+    "betweenPx": 7,
+    "largestBodyPx": 4
+   },
+   "hisFileAsTheHairsBuilderStated": "6 between px, largest body 3 (through the hair's builder's hook)",
+   "heads": {
+    "pair": {
+     "betweenPx": 7,
+     "largestBodyPx": 6,
+     "bodies": 2,
+     "met": {
+      "betweenPx": true,
+      "largestBodyPx": false
+     }
+    },
+    "hs5": {
+     "betweenPx": 35,
+     "largestBodyPx": 28,
+     "bodies": 5,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    },
+    "trial": {
+     "betweenPx": 25,
+     "largestBodyPx": 10,
+     "bodies": 4,
+     "met": {
+      "betweenPx": false,
+      "largestBodyPx": false
+     }
+    }
+   }
+  }
+ },
+ "MO2": {
+  "1": {
+   "view": "x3",
+   "boxInCell": [
+    89,
+    70,
+    207,
+    135
+   ],
+   "hisFileOnX5": 1,
+   "bar": 4,
+   "hisFileOnTheSheetMadeHere": 1,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "pair": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.7,
+     "edgesLargestDistancePx_noBar": 6,
+     "columnsWithoutHair": 0
+    },
+    "hs5": {
+     "crumbPx": 8,
+     "met": false,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 5.08,
+     "edgesLargestDistancePx_noBar": 9,
+     "columnsWithoutHair": 0
+    },
+    "trial": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.97,
+     "edgesLargestDistancePx_noBar": 7,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "2": {
+   "view": "x1",
+   "boxInCell": [
+    46,
+    52,
+    112,
+    95
+   ],
+   "hisFileOnX5": 0,
+   "bar": 3,
+   "hisFileOnTheSheetMadeHere": 0,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "pair": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.79,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "hs5": {
+     "crumbPx": 4,
+     "met": false,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.33,
+     "edgesLargestDistancePx_noBar": 4,
+     "columnsWithoutHair": 0
+    },
+    "trial": {
+     "crumbPx": 0,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.42,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "3": {
+   "view": "bt26",
+   "boxInCell": [
+    0,
+    55,
+    228,
+    132
+   ],
+   "hisFileOnX5": 14,
+   "bar": 17,
+   "hisFileOnTheSheetMadeHere": 14,
+   "hisFileOnTheStillBeforeTheJpeg": 14,
+   "heads": {
+    "pair": {
+     "crumbPx": 7,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 4,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.83,
+     "edgesLargestDistancePx_noBar": 10,
+     "columnsWithoutHair": 0
+    },
+    "hs5": {
+     "crumbPx": 76,
+     "met": false,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 74,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 6.39,
+     "edgesLargestDistancePx_noBar": 16,
+     "columnsWithoutHair": 0
+    },
+    "trial": {
+     "crumbPx": 4,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 3.78,
+     "edgesLargestDistancePx_noBar": 10,
+     "columnsWithoutHair": 0
+    }
+   }
+  },
+  "4": {
+   "view": "bt70",
+   "boxInCell": [
+    49,
+    44,
+    123,
+    82
+   ],
+   "hisFileOnX5": 0,
+   "bar": 3,
+   "hisFileOnTheSheetMadeHere": 1,
+   "hisFileOnTheStillBeforeTheJpeg": 0,
+   "heads": {
+    "pair": {
+     "crumbPx": 1,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 0.97,
+     "edgesLargestDistancePx_noBar": 3,
+     "columnsWithoutHair": 0
+    },
+    "hs5": {
+     "crumbPx": 10,
+     "met": false,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 4,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 2.18,
+     "edgesLargestDistancePx_noBar": 5,
+     "columnsWithoutHair": 0
+    },
+    "trial": {
+     "crumbPx": 1,
+     "met": true,
+     "crumbPxOnTheStillBeforeTheJpeg_noBar": 0,
+     "edgesMeanDistanceFromHisFilesPx_noBar": 1.28,
+     "edgesLargestDistancePx_noBar": 4,
+     "columnsWithoutHair": 0
+    }
+   }
+  }
+ },
+ "notMet": [
+  "GD x3 pair: betweenPx 17 over 13 (his file 12 plus 1)",
+  "GD x3 hs5: betweenPx 74 over 13 (his file 12 plus 1)",
+  "GD x3 hs5: largestBodyPx 62 over 4 (his file 3 plus 1)",
+  "GD x3 trial: betweenPx 39 over 13 (his file 12 plus 1)",
+  "GD x3 trial: largestBodyPx 14 over 4 (his file 3 plus 1)",
+  "GD x1 pair: betweenPx 10 over 4 (his file 3 plus 1)",
+  "GD x1 pair: largestBodyPx 3 over 2 (his file 1 plus 1)",
+  "GD x1 hs5: betweenPx 20 over 4 (his file 3 plus 1)",
+  "GD x1 hs5: largestBodyPx 7 over 2 (his file 1 plus 1)",
+  "GD x1 trial: betweenPx 17 over 4 (his file 3 plus 1)",
+  "GD x1 trial: largestBodyPx 6 over 2 (his file 1 plus 1)",
+  "GD bt26 hs5: betweenPx 328 over 60 (his file 59 plus 1)",
+  "GD bt26 hs5: largestBodyPx 292 over 20 (his file 19 plus 1)",
+  "GD bt26 trial: betweenPx 131 over 60 (his file 59 plus 1)",
+  "GD bt26 trial: largestBodyPx 60 over 20 (his file 19 plus 1)",
+  "GD bt70 pair: largestBodyPx 6 over 4 (his file 3 plus 1)",
+  "GD bt70 hs5: betweenPx 35 over 7 (his file 6 plus 1)",
+  "GD bt70 hs5: largestBodyPx 28 over 4 (his file 3 plus 1)",
+  "GD bt70 trial: betweenPx 25 over 7 (his file 6 plus 1)",
+  "GD bt70 trial: largestBodyPx 10 over 4 (his file 3 plus 1)",
+  "MO2 row 1 (x3) hs5: 8 crumb px over 4 (his file on x5 1 plus 3)",
+  "MO2 row 2 (x1) hs5: 4 crumb px over 3 (his file on x5 0 plus 3)",
+  "MO2 row 3 (bt26) hs5: 76 crumb px over 17 (his file on x5 14 plus 3)",
+  "MO2 row 4 (bt70) hs5: 10 crumb px over 3 (his file on x5 0 plus 3)"
+ ],
+ "boneTurnCheck": {
+  "counts": {
+   "bt26": {
+    "betweenPx": {
+     "here": 328,
+     "theHooks": 328
+    },
+    "largestBodyPx": {
+     "here": 292,
+     "theHooks": 292
+    }
+   },
+   "bt70": {
+    "betweenPx": {
+     "here": 35,
+     "theHooks": 35
+    },
+    "largestBodyPx": {
+     "here": 28,
+     "theHooks": 28
+    }
+   }
+  },
+  "largestDifferencePx": 0,
+  "withinPx": 2,
+  "met": true
+ },
+ "met": false
+}
