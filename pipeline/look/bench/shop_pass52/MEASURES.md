@@ -3098,3 +3098,27 @@ Heads: the still of today's line is the one from u5 93f473b6 (cea01a8e + b0694b3
   and the openings' row and stays off the waist; the choice among today's line, the heads' line and a thinner
   line is the lead's. Nothing in the drawer is changed.
 - Free: 1416 MB.
+
+## 4:28 AM MT, Dec 7 — B2437: today's line stays for now; a sheet by lot of three lines went to the lead
+
+Heads: three clean scratches, each the join's cea01a8e + one shop commit, 0 changes: be57f689 (+ 3291f400),
+b916f8d7 (+ the trial 13b2e515), 63ec26e3 (+ the trial c019cb51). The trials are not on the branch.
+
+- STATED by the lead (B2437, 4:23 AM): 97598bf8 and 3291f400 taken; the strike stays as drawn for now and the
+  8's upper opening stays a named expected failure, as written; 0.13 of the type does not come down before the
+  sheet is answered; p1 was the rough still that went to the reader of B2343, with the line as drawn then.
+- p1: MEASURED, SALE_STRIKE last changed in 86582550 (pushed 1:42 AM); the row's measure on that commit's drawer,
+  in a copy, reads the same five (0.1420, 0.1456, 0.1334, 0.1354, 0.1321). The rough still pushed for a reader
+  after it was shop_pass68's (21df49a1). UNKNOWN to me: that it is the file the lead handed the reader.
+- The joiner (4:22 AM) took d5a9a65f, b0694b34, 97598bf8 and held 3291f400 for the lead's word on its new
+  expected-failure mark; B2437 (2) quoted to him 4:25 AM.
+- One sheet by lot (B2437, 3) went to the lead with its key in the mail, 4:28 AM MT: the lying card under three
+  lines, each from the seat (the seat's own still, 70 degrees) and at the read view (25 px a degree), rough tier,
+  cuts px for px; the only print on it the rows' numbers. The key is not written here. No sheet and no still of a
+  trial is in the repo.
+- MEASURED on the six stills: the read-view still of today's line is byte for byte the 3:49 AM still (sha256
+  37176bec…). The lying card shows its first tab: two struck prices ($15, $8); the other six are not on the sheet.
+  The beer's struck 8 at the read view, lightest px inside each opening as a part of the paper (upper, lower):
+  today's 0.03, 0.86; along the heads 0.89, 0.86; slanted 0.03, 0.86. From the seat the card is 176 px wide.
+- UNKNOWN: what the two readers name; the headset.
+- Free: 1404 MB.
