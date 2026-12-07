@@ -11,6 +11,9 @@ colour, --half of it at the line falling to none at m mm (with --flat, --half of
 --rimMm m [--half 0.5] (B2091 (4), a rim along more columns): the rows' texels within m mm of the hair's EDGE (a side of a named row that a row not named with a skin point holds too,
 points at one place joined; and a side no other row holds whose middle has a texel of an all-skin row within --edgeToSkinMm, 2 mm) are mixed with the colour of the
 nearest texel of an all-skin row, --half at the edge falling to none at m mm; with --flat, --half of it everywhere inside m mm.
+--lineMm m [--half 0.5] (B2102 (4), the line's rows outside the 48): the LIGHT texels under --rows (mean of r, g, b at --darkMean or over) whose place on the head is within
+m mm of the place of a DARK texel under any row of the head are mixed with that dark texel's colour, --half at the line falling to none at m mm (with --flat, --half everywhere
+inside m mm). Only texels within m mm of the line under --rows are written.
 """
 import sys, os, io, json, argparse, hashlib
 import numpy as np
@@ -21,7 +24,7 @@ import ear_glbio as g
 from hairline_island import raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--sigma', type=float, default=1.0); ap.add_argument('--reach', type=int, default=2); ap.add_argument('--darkMean', type=float, default=70); ap.add_argument('--pad', type=int, default=2); ap.add_argument('--toSkinMm', type=float, default=0.0); ap.add_argument('--half', type=float, default=0.5); ap.add_argument('--rimMm', type=float, default=0.0); ap.add_argument('--flat', action='store_true'); ap.add_argument('--edgeToSkinMm', type=float, default=2.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--lineMm', type=float, default=0); ap.add_argument('--sigma', type=float, default=1.0); ap.add_argument('--reach', type=int, default=2); ap.add_argument('--darkMean', type=float, default=70); ap.add_argument('--pad', type=int, default=2); ap.add_argument('--toSkinMm', type=float, default=0.0); ap.add_argument('--half', type=float, default=0.5); ap.add_argument('--rimMm', type=float, default=0.0); ap.add_argument('--flat', action='store_true'); ap.add_argument('--edgeToSkinMm', type=float, default=2.0); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); M = g.read_mesh(J, B, 'head'); T = M['T']; UV = M['UV']; V = J['bufferViews']; Pm = M['P'] * 1000; part = M['part'].ravel()
     raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in V]
     mat = J['materials'][pr['material']]; ci = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; im0 = Image.open(io.BytesIO(raws[J['images'][ci]['bufferView']])); col = np.asarray(im0.convert('RGB')).copy(); S = col.shape[0]; was = col.copy(); jpg = J['images'][ci]['mimeType'] == 'image/jpeg'
@@ -33,7 +36,12 @@ def main():
     st = np.ones((2 * a.reach + 1, 2 * a.reach + 1), bool); band = inrows & ((hair & nd.binary_dilation(skin, st)) | (skin & nd.binary_dilation(hair, st)))
     wgt = nd.gaussian_filter(inrows.astype(float), a.sigma); new = np.stack([nd.gaussian_filter(was[..., c].astype(float) * inrows, a.sigma) / np.maximum(wgt, 1e-9) for c in range(3)], -1)
     rim = None
-    if a.rimMm > 0:   # --rimMm m: the rows' texels within m mm (on the head) of the hair's OPEN EDGE (a side of a named row that no other row of the head holds, points at one place joined) are mixed with the colour of the nearest texel of an all-skin row: --half of it at the edge, none of it from m on
+    if a.lineMm > 0:
+        from scipy.spatial import cKDTree
+        dk = (own >= 0) & (was.astype(float).mean(-1) < a.darkMean); tr = cKDTree(place[dk]); ys_, xs_ = np.where(skin); d, nn = tr.query(place[ys_, xs_]); wm = ((d < a.lineMm).astype(float) if a.flat else np.clip(1 - d / a.lineMm, 0, 1))[:, None] * a.half
+        col[ys_, xs_] = np.round(np.clip(was[ys_, xs_] * (1 - wm) + was[dk][nn] * wm, 0, 255)).astype(np.uint8); band = np.zeros_like(inrows); band[ys_, xs_] = wm[:, 0] > 0
+        rim = {'lineMm': a.lineMm, 'half': a.half, 'flat': bool(a.flat), 'lightTexelsUnderTheRows': int(len(ys_)), 'ofThemWithin_lineMm': int((d < a.lineMm).sum()), 'mmToTheLine_least_middle_most': [round(float(x), 2) for x in (d.min(), np.median(d), d.max())]}
+    elif a.rimMm > 0:   # --rimMm m: the rows' texels within m mm (on the head) of the hair's OPEN EDGE (a side of a named row that no other row of the head holds, points at one place joined) are mixed with the colour of the nearest texel of an all-skin row: --half of it at the edge, none of it from m on
         from scipy.spatial import cKDTree
         grp = cKDTree(Pm).query_ball_point(Pm, 0.01); canon = np.array([min(q) for q in grp]); Tc = canon[T]; cnt = {}
         for t in Tc:
