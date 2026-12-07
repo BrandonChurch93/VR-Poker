@@ -747,3 +747,13 @@ Units whose first take and its one take again both missed a machine check (`pipe
         - `C5.06` Donnie, the script "The jacket! Did it get the jacket? We're good, we're good."; small.en heard "The jacket! Did we get the jacket? We're good. We're good."; medium.en heard "The jacket! Did we get the jacket? We're good. We're good."
     - the take again, bought Dec 7, 2026, 2:22:53 AM MT: `audio/voice/source/C5.06.take1.remake.wav`
         - `C5.06` Donnie, the script "The jacket! Did it get the jacket? We're good, we're good."; small.en heard "The jacket! Did we get the jacket? We're good, we're good."; medium.en heard "The jacket! Did we get the jacket? We're good. We're good."
+
+## Held out of the game's list for its words: the kept take passed its machine checks
+
+Units whose kept take passed the machine checks and whose row is held out of the game's list because the tool could not place its words (the lead's ruling B544 (5)); named here by the lead (`pipeline/sound/rest/listen-heldout.json`). Nothing of them ships and no third take is made; no bar is lowered and no script is changed to fit a take. The words heard are STATED by a tool (`small.en` and `medium.en`), read from the unit's own record; the word times' state is the forced aligner's, read from the cut's own data. Whether the voice says the words heard or the hearing writes them so is UNKNOWN: nobody in the build can hear.
+
+- `H1.10` (`H1.10`); the lead's mail B2359 (2), Dec 7, 2026, 2:51 AM MT; its record `audio/records/talk.H1.10.md`
+    - `H1.10` Sal, the script "Kid, get me a towel... a clean one... forget it."; the cut kept `audio/voice/cuts/H1.10.wav`, of the take `H1.10.take1.remake`; not in the game's list; its word times: not timed: the tool could not place the words: the tool is not sure of "it." (score 0.001, at 5.45 to 5.49 s): its own score for the word is under 0.1
+    - the first take, bought Dec 7, 2026, 2:23:23 AM MT: `audio/voice/source/H1.10.take1.wav`; the scene as heard "Kid, give me a towel. A clean one. Forget it."
+        - `H1.10`, the script "Kid, get me a towel... a clean one... forget it."; small.en heard "Kid, give me a towel. A clean one. Forget it."; medium.en heard "Kid, give me a towel. A clean one. Forget it."
+    - the take again, bought Dec 7, 2026, 2:23:55 AM MT: `audio/voice/source/H1.10.take1.remake.wav`; the scene as heard "Kid, get me a towel, a clean one. Forget it."

@@ -164,6 +164,61 @@ export function notMetUnits(base = root) {
     return { unit: u.unit, rows: u.rows, by: u.by, record: recordFile, takes };
   });
 }
+/**
+ * Units whose kept take passed the machine checks and whose row is held out of the game's list for its words (the
+ * lead's ruling B544 (5)), on this list by the lead's word (pipeline/sound/rest/listen-heldout.json; the lead's mail
+ * B2359 (2), Dec 7, 2026: "It goes on the listen-first list beside the two units not met, with the words heard beside
+ * the script's."). The words heard are read from the unit's own record, the word times' state from the cut's own data.
+ */
+export const HELD_OUT = "pipeline/sound/rest/listen-heldout.json";
+export function heldOutUnits(base = root) {
+  const file = path.join(base, HELD_OUT);
+  if (!fs.existsSync(file)) return [];
+  const lines = new Map(JSON.parse(fs.readFileSync(path.join(base, "script/lines.json"), "utf8")).map((l) => [l.id, l]));
+  const items = JSON.parse(fs.readFileSync(path.join(base, "public/audio/manifest.json"), "utf8")).items ?? {};
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return JSON.parse(fs.readFileSync(file, "utf8")).units.map((u) => {
+    const recordFile = `audio/records/talk.${u.unit}.md`;
+    const record = fs.existsSync(path.join(base, recordFile)) ? fs.readFileSync(path.join(base, recordFile), "utf8") : "";
+    const takes = record.split(/^(?=## Take )/m).filter((part) => part.startsWith("## Take ")).map((part) => {
+      const wav = (part.match(/^- Scene kept: `([^`]+\.wav)`/m) ?? [])[1] ?? "";
+      const bought = (part.match(/^## Take [^\n]*?\(bought ([^;)]+)/) ?? [])[1] ?? "";
+      const sceneHeard = (part.match(/The scene as heard \(STATED by a tool\): "([^"]*)"/) ?? [])[1] ?? "";
+      const heard = [];
+      for (const id of u.rows) {
+        const m = part.match(new RegExp(`${esc(id)}: the row "([^"]*)"; small\\.en heard "([^"]*)"; medium\\.en heard "([^"]*)"`));
+        if (m) heard.push({ id, script: m[1], small: m[2], medium: m[3] });
+      }
+      return { file: wav, onDisk: wav !== "" && fs.existsSync(path.join(base, wav)), bought, sceneHeard, heard };
+    });
+    const rows = u.rows.map((id) => {
+      const dataFile = path.join(base, "audio/voice/cuts", `${id}.json`);
+      const cut = fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, "utf8")) : null;
+      const wav = `audio/voice/cuts/${id}.wav`;
+      return { id, speaker: lines.get(id)?.speaker ?? "", script: lines.get(id)?.spoken ?? "", cut: wav, cutOnDisk: fs.existsSync(path.join(base, wav)), take: cut?.take ?? "", inTheList: items[id] !== undefined, timing: cut?.timing ? { passed: cut.timing.passed === true, state: cut.timing.state ?? "", why: cut.timing.why ?? "" } : null };
+    });
+    return { unit: u.unit, rows, by: u.by, record: recordFile, takes };
+  });
+}
+/** The lines of the report for the units held out for their words. */
+export const heldOutLines = (units) =>
+  !units.length
+    ? []
+    : [
+        "## Held out of the game's list for its words: the kept take passed its machine checks",
+        "",
+        `Units whose kept take passed the machine checks and whose row is held out of the game's list because the tool could not place its words (the lead's ruling B544 (5)); named here by the lead (\`${HELD_OUT}\`). Nothing of them ships and no third take is made; no bar is lowered and no script is changed to fit a take. The words heard are STATED by a tool (\`small.en\` and \`medium.en\`), read from the unit's own record; the word times' state is the forced aligner's, read from the cut's own data. Whether the voice says the words heard or the hearing writes them so is UNKNOWN: nobody in the build can hear.`,
+        "",
+        ...units.flatMap((u) => [
+          `- \`${u.unit}\` (${u.rows.map((r) => `\`${r.id}\``).join(", ")}); ${u.by}; its record \`${u.record}\``,
+          ...u.rows.map((r) => `    - \`${r.id}\` ${r.speaker}, the script "${r.script}"; the cut kept \`${r.cut}\`${r.cutOnDisk ? "" : " (NOT ON DISK)"}, of the take \`${r.take}\`; ${r.inTheList ? "IN THE GAME'S LIST" : "not in the game's list"}; its word times: ${r.timing ? `${r.timing.passed ? "passed" : r.timing.state}${r.timing.why ? `: ${r.timing.why}` : ""}` : "no data"}`),
+          ...u.takes.flatMap((t, i) => [
+            `    - ${i === 0 ? "the first take" : "the take again"}, bought ${t.bought}: \`${t.file}\`${t.onDisk ? "" : " (NOT ON DISK)"}; the scene as heard "${t.sceneHeard}"`,
+            ...t.heard.map((h) => `        - \`${h.id}\`, the script "${h.script}"; small.en heard "${h.small}"; medium.en heard "${h.medium}"`),
+          ]),
+        ]),
+        "",
+      ];
 /** The lines of the report for the units not met. */
 export const notMetLines = (units) =>
   !units.length
@@ -216,6 +271,7 @@ export function listenFirstJob3(base = root) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { rows, withFile, also } = listenFirstJob3();
   const notMet = notMetUnits();
+  const heldOut = heldOutUnits();
   // The reading of each wordless start that is asked about first: from the cut's own samples and its record.
   const readings = {};
   for (const a of ASK_FIRST.rows.filter((x) => x.wordlessStart)) {
@@ -247,11 +303,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     "",
     ...(also.length ? ["## Named by the lead, not of Job 3", "", `Rows made before Job 3 that the lead put on this list by name (\`${ALSO}\`).`, "", ...also.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")}); ${r.by}`, ...r.reasons.map((w) => `    - ${w}`)]), ""] : []),
     ...notMetLines(notMet),
+    ...heldOutLines(heldOut),
   ].join("\n");
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also, notMet }, null, 2) + "\n");
-    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}${notMet.length ? `, and ${notMet.length} units not met after the take again` : ""}.`);
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also, notMet, heldOut }, null, 2) + "\n");
+    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}${notMet.length ? `, and ${notMet.length} units not met after the take again` : ""}${heldOut.length ? `, and ${heldOut.length} held out for their words` : ""}.`);
   } else console.log(out);
 }

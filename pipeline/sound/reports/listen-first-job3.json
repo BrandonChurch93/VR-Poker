@@ -3792,5 +3792,51 @@
         }
       ]
     }
+  ],
+  "heldOut": [
+    {
+      "unit": "H1.10",
+      "rows": [
+        {
+          "id": "H1.10",
+          "speaker": "Sal",
+          "script": "Kid, get me a towel... a clean one... forget it.",
+          "cut": "audio/voice/cuts/H1.10.wav",
+          "cutOnDisk": true,
+          "take": "H1.10.take1.remake",
+          "inTheList": false,
+          "timing": {
+            "passed": false,
+            "state": "not timed: the tool could not place the words",
+            "why": "the tool is not sure of \"it.\" (score 0.001, at 5.45 to 5.49 s): its own score for the word is under 0.1"
+          }
+        }
+      ],
+      "by": "the lead's mail B2359 (2), Dec 7, 2026, 2:51 AM MT",
+      "record": "audio/records/talk.H1.10.md",
+      "takes": [
+        {
+          "file": "audio/voice/source/H1.10.take1.wav",
+          "onDisk": true,
+          "bought": "Dec 7, 2026, 2:23:23 AM MT",
+          "sceneHeard": "Kid, give me a towel. A clean one. Forget it.",
+          "heard": [
+            {
+              "id": "H1.10",
+              "script": "Kid, get me a towel... a clean one... forget it.",
+              "small": "Kid, give me a towel. A clean one. Forget it.",
+              "medium": "Kid, give me a towel. A clean one. Forget it."
+            }
+          ]
+        },
+        {
+          "file": "audio/voice/source/H1.10.take1.remake.wav",
+          "onDisk": true,
+          "bought": "Dec 7, 2026, 2:23:55 AM MT",
+          "sceneHeard": "Kid, get me a towel, a clean one. Forget it.",
+          "heard": []
+        }
+      ]
+    }
   ]
 }
