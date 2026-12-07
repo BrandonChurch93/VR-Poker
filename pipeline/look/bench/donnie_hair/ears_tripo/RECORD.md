@@ -2073,3 +2073,7 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - BY B2196 (2): bl4r is farther than the landed file on BLn, on row SS and on SB1 (each: both miss, the kind farther). It is NOT a kind for the readers and is bound nowhere.
 - UNKNOWN: why BLn rose (the counts moved up to 3.0 mm with the rate left nearly free, or his surface's own relief taken by the new points); why row SS's dark px rose (the seam's edge is now in pieces).
 - NAMED before it is read: the way of bl4r on ITS OWN still (`px_flow_way.py --head /tmp/earp/d3/bl4r.glb --still bl4r.rough.x3.rest.rest.png --box 1280,560,1350,598` to `proofs/donnie.BL.way.bl4r.json`), which `back_lines_bar.py` asks for (it stopped on the way reckoned on the landed still), then `proofs/donnie.BL.bar.bl4r.json`.
+
+### ROW BL ON ITS BARS, bl4r on its own still; written 6:40:17 AM MT
+- MEASURED (`proofs/donnie.BL.bar.bl4r.json`; the way of bl4r read on its own still 885ce9df, `proofs/donnie.BL.way.bl4r.json`: its rows and edges equal those reckoned on the landed still's record): landed 9.29 NOT MET / 20.0 NOT MET / 31.3 NOT MET; bl4r 10.64 NOT MET / 11.6 MET / 88.8 NOT MET (14.6 with rows fitted whole). ROW BL NOT MET on both.
+- 1.4 G free.
