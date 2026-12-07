@@ -19,10 +19,16 @@ const SEEDS = [2, 3, 1987] as const;
 /** Milliseconds a test of whole nights may take. */
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+// SEED 3 WRITTEN ANEW (Dec 6, 2026, 6:49 PM MT; the lead's B1966, points 3 and 5): chain 27a62477907df844, last
+// tick 96,388 became e29b0a4233f47c91, 96,413. The cause is the talk's c051e3fde: a story's needs are asked again
+// each time an entry is about to begin, and the story waits between entries while one is untrue. On seed 3 Donnie's
+// story D2.m02 no longer goes on with D2.34 at tick 73,441 while Donnie is bluffing (need donnie_not_bluffing); it
+// goes on at 74,635, and the night runs 25 ticks longer. No line is added or lost. Seeds 2 and 1987 do not move.
+// MEASURED on the merge of agent/talk with the join's tip ac1509673.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "27a62477907df844", lastTick: 96388 },
+  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
 };
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {
