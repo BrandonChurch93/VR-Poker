@@ -86,7 +86,7 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
     feltHi: 0.52,
     shadowHi: 0.36,
     shadowLo: 0.02,
-    downCap: 0.42,
+    downCap: 0.0,
     pitchFade: 0.85,
     crownSoftCap: 0,
     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
