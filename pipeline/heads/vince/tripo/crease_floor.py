@@ -18,7 +18,8 @@ crease by (that file's functions are run from its text up to its rows, as lid_do
   the walls: a point within wallPx of the line that stands wallLeastM to wallReachM from his surface as the lens sees it
   goes straight back, or forward, onto it in its own px;
   put back: a point whose move leaves a triangle facing against his surface that did not face against it before goes
-  back where it was (of such a triangle's points the one that moved farthest, round after round).
+  back where it was (of such a triangle's points the one that moved farthest, round after round);
+  slide(): a point of a triangle that the step leaves turning over in a look is slid along his surface (its own words).
 
 Every move is toward his surface (B1185). No point is added and none taken away, no shape's move changes, a point on
 his painted lid line stays where it is (B1456). moves() gives the net's places after the step and what it did."""
@@ -156,6 +157,48 @@ def moves(Y, tri, part, balls, src, CF, stay=None):
                 "skinTrianglesUnder0_05Mm2": {"before": int((np.linalg.norm(n0, axis=1)[skin_t] / 2 * 1e6 < 0.05).sum()), "after": int((np.linalg.norm(n1, axis=1)[skin_t] / 2 * 1e6 < 0.05).sum())}})
     Q = Q[inv]
     return Q, rec
+
+
+def slide(Q, Y, tk, weld, balls, turned, src, CF):
+    """Q with the points of the triangles that turn over in a look after the step slid along his surface, and the record.
+    A triangle the step laid flat (a riser of the ledge, pressed onto the floor) turns over when a look moves its points;
+    put back, it stands as the ledge again. So of such a triangle's moved points the one that moved farthest takes, through
+    the lens it was laid by, the place of his surface at the nearest px (within slideWithinPx) at which no triangle on it
+    turns over in a look that did not before the step and none on it is smaller than slideLeastMm2. Still a move onto his
+    surface (B1185). turned(Z, triangles): look_side_turned.py's rule; weld: the points that stand at one place."""
+    A = _steps(src); px_of = A["px_of"]; R = int(CF["slideWithinPx"]); cr = lambda Z, t: np.cross(Z[t[:, 1]] - Z[t[:, 0]], Z[t[:, 2]] - Z[t[:, 0]])
+    offs = sorted([(dx, dy) for dx in range(-R, R + 1) for dy in range(-R, R + 1) if 0 < dx * dx + dy * dy <= R * R], key=lambda o: (o[0] ** 2 + o[1] ** 2, o))
+    Q = Q.copy(); base = turned(Y, tk); HS = {}; slid = []; stuck = 0; rounds = 0
+    for rounds in range(int(CF["slideRounds"])):
+        bad = tk[turned(Q, tk) & ~base]; mv = np.linalg.norm(Q - Y, axis=1); n = 0; stuck = 0
+        for t in bad:
+            if not turned(Q, t[None])[0]:
+                continue
+            done = False
+            for i in t[np.argsort(-mv[t], kind="stable")]:
+                if done or mv[i] < 1e-9:
+                    continue
+                grp = np.nonzero(weld == weld[i])[0]; ts = tk[np.isin(tk, grp).any(1)]; b0 = turned(Y, ts); side = int(np.argmin([np.linalg.norm(Q[i] - np.asarray(c, float)) for c in balls])); keep = Q[grp].copy()
+                for tick in CF["ticks"]:
+                    if done:
+                        break
+                    lens = A["DS"]["lenses"][str(tick)]; key = (side, str(tick))
+                    if key not in HS:
+                        HS[key] = his_crease(np.asarray(balls[side], float), lens, A, CF)
+                    hs = HS[key]; box = hs["box"]; w = box[2] - box[0]; hh = box[3] - box[1]; x, y, _ = px_of(Q[i][None], lens); xi = int(np.floor(x[0])) - box[0]; yi = int(round(y[0] - box[1]))
+                    for dx, dy in offs:
+                        xx, yy = xi + dx, yi + dy
+                        if not (0 <= xx < w and 0 <= yy < hh) or not hs["skinpx"][yy, xx] or not np.isfinite(hs["H3"][yy, xx]).all():
+                            continue
+                        Q[grp] = hs["H3"][yy, xx]
+                        if not (turned(Q, ts) & ~b0).any() and float(np.linalg.norm(cr(Q, ts), axis=1).min()) / 2 * 1e6 >= CF["slideLeastMm2"]:
+                            done = True; n += 1; slid.append({"px": [dx, dy], "mm": round(float(np.linalg.norm(Q[i] - keep[0])) * 1e3, 2), "lens": lens["look"]}); break
+                        Q[grp] = keep
+            if not done:
+                stuck += 1
+        if not n:
+            break
+    return Q, {"pointsSlid": len(slid), "slides": slid, "rounds": int(rounds), "trianglesNoSlideMended": int(stuck), "turnedInALookAfter": int((turned(Q, tk) & ~base).sum())}
 
 
 if __name__ == "__main__":                                              # read alone on a pair: python3 -B crease_floor.py <folder with a pair> <Brandon's file> [<npz to keep the places in>]

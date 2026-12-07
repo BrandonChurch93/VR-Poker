@@ -1517,7 +1517,8 @@ def lay(Hd, name):
     # creaseFloor (lead's B2710 (3), B2752 (5), B2800): the skin over the upper lids onto the floor of his crease and its
     # walls; crease_floor.py says how. Worked out here, after every shape is laid, and made once the net is unwrapped,
     # where lidOntoHis's was and for the same reason. A point whose move turns a triangle of the skin over in eyeLookIn
-    # or eyeLookOut (look_side_turned.py's rule) is put back; a point on his painted lid line is left (B1456).
+    # or eyeLookOut (look_side_turned.py's rule) is slid along his surface (crease_floor.slide), and put back only if no
+    # slide mends it; a point on his painted lid line is left (B1456).
     CFK = K.get("creaseFloor")
     if CFK:
         assert not LO, "lidOntoHis and creaseFloor both move the upper lid's skin: one of them"
@@ -1528,14 +1529,16 @@ def lay(Hd, name):
                 f_ = np.zeros((len(P), 3)); f_[ix2_] = nd2_; looks_.append((balls_new[0 if n_.endswith("Left") else 1], f_))
         cr_ = lambda Q_, t_: np.cross(Q_[t_[:, 1]] - Q_[t_[:, 0]], Q_[t_[:, 2]] - Q_[t_[:, 0]])
 
-        def turned_in_a_look(Q_):
-            n0_ = cr_(Q_, tk_); bad_ = np.zeros(len(tk_), dtype=bool)
+        def turned_in_a_look(Q_, t_=None):
+            t_ = tk_ if t_ is None else t_; n0_ = cr_(Q_, t_); bad_ = np.zeros(len(t_), dtype=bool)
             for c, f_ in looks_:
-                tm_ = Q_[tk_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
+                tm_ = Q_[t_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
                 for w_ in LS_["weights"]:
-                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, tk_)).sum(1) < 0)
+                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, t_)).sum(1) < 0)
             return bad_
         base_ = turned_in_a_look(Y); moved_ = np.linalg.norm(Yn_ - Y, axis=1) > 1e-9; n_moved_ = int(moved_.sum()); first_ = int((turned_in_a_look(Yn_) & ~base_).sum()); rounds_ = 0
+        if CFK.get("slideWithinPx"):                                   # slid along his surface before any is put back: a put back point stands as the ledge again
+            Yn_, cf_["slidForATriangleTurnedInALook"] = crease_floor.slide(Yn_, Y, tk_, winv, balls_new, turned_in_a_look, SRC, CFK)
         for rounds_ in range(CFK["lookPutBackRounds"]):
             pts_ = np.unique(tk_[turned_in_a_look(Yn_) & ~base_].ravel())
             kn_ = np.zeros(nW, dtype=bool); kn_[winv[pts_]] = True; m = kn_[winv] & moved_
