@@ -3185,3 +3185,16 @@ All MEASURED unless marked.
 - On b9939e9f nothing is read by me yet: tsc, the made files, the record, then the chain (the pins' files first).
 - STATED by the faces' owner on 474cb154: tests/faces.store row 1 red (404 on /packs/manifest.json, the page's c92f1893), tests/faces.laugh-squeeze and tests/faces.smile-scowl red with Sal's new head; two of his marks now pass (faces.sal-laugh-iris, faces.sal-laugh-eye-arch).
 - STATED by the back reader on 5b720bc2, unit whole: 569 files, 563 passed, 3 failed, 3 skipped; 4,991 rows, 23 failed (shop.nomoney 21, shop.cap 1 on time, ui.portraits 1).
+
+### Heartbeat, clock read 3:48:49 PM MT (Dec 7): the side branch at b27bceff; one mark of the shop's passes; the chain begun again
+
+All MEASURED unless marked.
+
+- next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- Side branch agent/whole-game-inhand: b27bceff8b49c001f7e45b4a1a49dc600a4c4ad5 (tree edc20e80ab5786bbc7d83d46dcca55ae866517b9), pushed 3:48 PM. Over b9939e9f: a96316f6 the page's 46841d68; 86174f07 the record (src/world/lights.ts dfb545bd -> 7079ef9f, no number moved); 0cdf22ab the hands' b520059b; 0ba25f66 the table's b7ba2bbe; f68faa80 the light's 4945fbc0; b27bceff the light's 2657dcb6. Marks, both forms: 28 lines in 13 files.
+- On b9939e9f, unit, `npx vitest run --project unit tests/hands.bowl-opening tests/table.peanut` (2 files, 9 rows): 7 passed, 2 failed (the hands' bowl rule met the table's peanuts). Named by the lead (B2903); the hands' b520059b and the table's b7ba2bbe are their owners' commits for them, not yet read by me on the tip.
+- On 86174f07, unit, `npx vitest run --project unit tests/shop.by-hands tests/shop.nomoney tests/men.pacebefore tests/men.salholdstands` (5 files, 113 rows): 100 passed, 12 expected failures, 1 failed: tests/shop.by-hands "beer, poured on him: hands.drink.vince", "Expect test to fail" (a mark that now passes; the shop's builder strikes it, B2915). tests/shop.nomoney 32 of 32, nomoney-settle 7 of 7, men.pacebefore 13 of 13, men.salholdstands 3 of 3. The shop's pins tool --check rc 0. tsc exit 0.
+- Made files on b9939e9f by command: no tracked file moved (the heading time of audio/records/PHASE5-GATE.md put back).
+- The headset hook: the one describe alone fails on 0d0d8acf ("Hook timed out in 10000ms"), passed on 0a0ff7ed and 198a61fb. The lay is not found yet. The third reader STATES the same hook error on 115cd66b in tests/engine.headset.test.ts:523 and tests/join.shaderconsole.test.ts:210.
+- Refused (B446): the table's 023d6dbf (then named again as b7ba2bbe with the line, laid); the second mouth's 3022cca13 (the three whole-night files not in its line).
+- The chain began again 3:48 PM on b27bceff: the record first.
