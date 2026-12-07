@@ -482,7 +482,7 @@
    "written": {
     "file": "vince-head.film.glb",
     "bytes": 9981512,
-    "sha256": "ecaf8c4eff746adeff2c7abb65ec3f90aee7795caf929ca47282ad1441062277",
+    "sha256": "59a6e8b4e5ca66fc1cd99b9c21f0bdd4f5a0a59f9878c2cbc66737a5d80d7f39",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -1734,6 +1734,44 @@
       "pointsOverHalfAMm": 245,
       "mostTakenOutMm": 4.06,
       "pointsNotOfTheSkinLeftAsTheyCame": 0
+     }
+    },
+    "lookSideUnturn": {
+     "eyeLookInLeft": {
+      "trianglesRead": 3887,
+      "turnedOverBefore": 13,
+      "turnedOverAfter": 0,
+      "rounds": 10,
+      "pointsMoved": 79,
+      "mostMm": 1.22,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookOutLeft": {
+      "trianglesRead": 3887,
+      "turnedOverBefore": 10,
+      "turnedOverAfter": 0,
+      "rounds": 21,
+      "pointsMoved": 81,
+      "mostMm": 1.16,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookInRight": {
+      "trianglesRead": 3762,
+      "turnedOverBefore": 9,
+      "turnedOverAfter": 0,
+      "rounds": 6,
+      "pointsMoved": 41,
+      "mostMm": 0.85,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookOutRight": {
+      "trianglesRead": 3762,
+      "turnedOverBefore": 8,
+      "turnedOverAfter": 0,
+      "rounds": 5,
+      "pointsMoved": 28,
+      "mostMm": 1.56,
+      "ofThoseNotSkin": 0
      }
     },
     "smileArc": {
@@ -3989,6 +4027,44 @@
       "pointsOverHalfAMm": 46,
       "mostTakenOutMm": 3.94,
       "pointsNotOfTheSkinLeftAsTheyCame": 0
+     }
+    },
+    "lookSideUnturn": {
+     "eyeLookInLeft": {
+      "trianglesRead": 760,
+      "turnedOverBefore": 0,
+      "turnedOverAfter": 0,
+      "rounds": 0,
+      "pointsMoved": 0,
+      "mostMm": 0.0,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookOutLeft": {
+      "trianglesRead": 760,
+      "turnedOverBefore": 0,
+      "turnedOverAfter": 0,
+      "rounds": 0,
+      "pointsMoved": 0,
+      "mostMm": 0.0,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookInRight": {
+      "trianglesRead": 705,
+      "turnedOverBefore": 0,
+      "turnedOverAfter": 0,
+      "rounds": 0,
+      "pointsMoved": 0,
+      "mostMm": 0.0,
+      "ofThoseNotSkin": 0
+     },
+     "eyeLookOutRight": {
+      "trianglesRead": 705,
+      "turnedOverBefore": 0,
+      "turnedOverAfter": 0,
+      "rounds": 0,
+      "pointsMoved": 0,
+      "mostMm": 0.0,
+      "ofThoseNotSkin": 0
      }
     },
     "smileArc": {
