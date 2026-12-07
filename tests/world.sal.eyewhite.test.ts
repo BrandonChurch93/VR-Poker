@@ -37,13 +37,13 @@ describe("B1404 (3) / B2737 Sal eye sclera fill (both tiers)", () => {
   it("injects uEyeLamp neutral sclera fill with specular catchlight hold (wSpecHold), lamp gate, and no flat orange target (w64 4/4)", () => {
     expect(SAL_EYE_SCLERA_TARGET).toBeNull();
     expect(SAL_EYE_SCLERA_FILL_ROUGH).toEqual([0.54, 0.54, 0.48]);
-    // B2857 / B2882: film fill lowered at the same w64 neutral ratio (1 : 1 : 0.89) so film sclera matches rough within +/-15 on scene.sal.lid-rim.browser.test.ts
-    expect(SAL_EYE_SCLERA_FILL_FILM).toEqual([0.28, 0.28, 0.25]);
+    // B2857 / B2882 / B2893: film fill tuned to warm-tungsten [0.32, 0.27, 0.16] so both scene.sal.lid-rim (<= +/-15) and scene.sal.blink-slit (w=0.50 half-blink) pass with zero baseline moves.
+    expect(SAL_EYE_SCLERA_FILL_FILM).toEqual([0.32, 0.27, 0.16]);
     const cfg = { cornea: 0.42, roughness: 0.052, strength: 22, salBias: [0.18, -0.17] as const };
     const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0.18, -0.17], SAL_EYE_SCLERA_FILL_ROUGH, SAL_EYE_SCLERA_TARGET);
     const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0.18, -0.17], SAL_EYE_SCLERA_FILL_FILM, SAL_EYE_SCLERA_TARGET);
     expect(roughShader).toContain("vec3( 0.5400, 0.5400, 0.4800 )");
-    expect(filmShader).toContain("vec3( 0.2800, 0.2800, 0.2500 )");
+    expect(filmShader).toContain("vec3( 0.3200, 0.2700, 0.1600 )");
     for (const src of [roughShader, filmShader]) {
       expect(src).toContain("uniform float uEyeLamp;");
       expect(src).toContain("if ( uEyeLamp > 0.0 )");

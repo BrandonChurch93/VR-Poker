@@ -274,7 +274,7 @@ export const checkVinceEyeWhiteFloors = (m: {
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
-export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.28, 0.28, 0.25];
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.32, 0.27, 0.16];
 /** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
 export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 
