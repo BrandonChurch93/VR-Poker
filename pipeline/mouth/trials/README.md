@@ -75,4 +75,19 @@ back shade on rough. `tlum.py` now reads only px near the tongue's middle (it ha
 gives the px 2 px inside the tongue's edge beside the whole. `q5.sh` to `q8.sh` are the queues as run; `frows.py`
 prints vface.sh's rows short; `c505.sh` and `c505row.py` draw and read C5.05's row.
 
+Dec 7 2026, B2215 (3), (4) and B2008 (4). Three knobs in `fit_mouth.py`, each off unless a fit names it (MEASURED with
+all three off: Vince's WN rough comes out with its bytes again, sha256 0bda7f1d...; the later `sideY`/`shoulderY` lines
+stand inside tongueSpread's own block): `tongueFlat` (the tongue's stored colours taken a share of the way to one
+colour), `tongueGroove` (the top middle point of each ring lowered, its colour times a gain), `tongueSpread` (the
+tongue's back rings spread to the cheeks' walls). Sal: T7 (oneLight on the tongue at 0.5) reads lum 103 to 130 on the
+tongue and is dropped; T6 (at 1.0) reads its stored colours alone, 29 at the back to 47 at the front; T8 = T6 +
+tongueFlat + tongueGroove; T9 = T8 with the colour times 0.9 and the tongue stepped down and back at viseme_aa.
+`trow3.py` reads B2215 (3)'s two floors, `tgap.py` whether the lower row stands between the tongue and the lip
+(seen NOT MET on T3, T6, T8 and on ddf252b93's rough: 0 of 143 to 164 columns at the widest speech, front), `plum.py`
+every part's px and lum. By `trow3.py` at my views ddf252b93's rough stands 35 to 48 lum under the lip: the lip floor
+is not seen failing on it here (the readers' 9 levels are of their sheet, which I do not hold). Vince: WS = WN +
+tongueSpread; C5.05's row (px under lum 20, frames 54 to 57) 271, 505, 486, 338 against WN's 361, 633, 616, 438 and
+merge 31's own head's 115, 264, 270, 170: NOT MET. WS2 holds the flank up and lightens the root. `q11b.sh`, `q12.sh`,
+`q8c.sh` are the queues as run (the inputs /tmp/vin29 are merge 31's own two heads, sha256 96aeaba8... and 932f9443...).
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

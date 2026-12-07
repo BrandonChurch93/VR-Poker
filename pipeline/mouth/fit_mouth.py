@@ -568,6 +568,62 @@ def main():
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
         V[upper_rows] += np.array(fit["upperShiftMm"], float)
+    # tongueSpread (B2008 (4), Vince's C5.05; off unless a fit names it, and a fit without it is left byte for byte as it
+    # was). The piece's tongue is a tube 27 mm wide that stands free in the hollow: from the seat the hollow shows black
+    # between its side and the cheek. `tongueSpread` {"fromZ": z, "fullZ": z, "wall": [[z, half width], ...],
+    # "shoulderIn": mm, "shoulderDrop": mm, "sideDown": mm} (the piece's own millimetres) moves each ring of the tongue,
+    # by nothing at `fromZ` and whole at `fullZ` and behind: the two side points go out to the wall's half width at the
+    # ring's z and down `sideDown` under the ring's middle; the two points between side and top (the shoulders) go to
+    # `shoulderIn` inside the wall and `shoulderDrop` under the ring's top; the points of the under side go out by the
+    # same share and lie under the sides. The three top points, the tip and the root's middle stay. No point is added.
+    tsp = fit.get("tongueSpread")
+    if tsp:
+        tsp = tsp.get(a.tier, tsp) if isinstance(tsp.get(a.tier), dict) else tsp
+        q_z_own = piece["v"].astype(float)[:, 2]; q_wl = np.array(tsp["wall"], float); q_wl = q_wl[np.argsort(q_wl[:, 0])]
+        q_moved, q_rings_said = 0, []
+        for q_zr in np.unique(q_z_own[pp == 3]):
+            q_ring = np.nonzero((pp == 3) & (q_z_own == q_zr))[0]
+            if len(q_ring) < 8:
+                continue                                      # the tip's and the root's middle points
+            q_g_ = float(np.clip((float(tsp["fromZ"]) - q_zr) / (float(tsp["fromZ"]) - float(tsp["fullZ"])), 0.0, 1.0)); q_g_ = q_g_ * q_g_ * (3 - 2 * q_g_)
+            if q_g_ <= 0:
+                continue
+            q_half = float(np.abs(V[q_ring, 0]).max()); q_side = np.abs(V[q_ring, 0]) > q_half - 1e-6
+            q_y_mid = float(V[q_ring[q_side], 1].mean()); q_y_top = float(V[q_ring, 1].max()); q_wall = float(np.interp(q_zr, q_wl[:, 0], q_wl[:, 1]))
+            q_rel = (V[q_ring, 1] - q_y_mid) / max(q_y_top - q_y_mid, 1e-9)                # 0 at the sides, 1 at the top, under 0 on the under side
+            q_sg = np.sign(V[q_ring, 0]); q_tgt = V[q_ring].copy()
+            q_sh = (~q_side) & (q_rel > 0.05) & (q_rel < 0.75)                            # the shoulders
+            q_und = (~q_side) & (q_rel <= 0.05)                                        # the under side
+            # `sideY` and `shoulderY` [[z, y], ...] (optional): the sides' and the shoulders' height by the ring's z, in place of the two drops
+            q_sy = float(np.interp(q_zr, *np.array(sorted(tsp["sideY"])).T)) if "sideY" in tsp else q_y_mid - float(tsp["sideDown"])
+            q_hy = float(np.interp(q_zr, *np.array(sorted(tsp["shoulderY"])).T)) if "shoulderY" in tsp else q_y_top - float(tsp["shoulderDrop"])
+            q_tgt[q_side, 0] = q_sg[q_side] * q_wall; q_tgt[q_side, 1] = q_sy
+            q_tgt[q_sh, 0] = q_sg[q_sh] * (q_wall - float(tsp["shoulderIn"])); q_tgt[q_sh, 1] = q_hy
+            q_tgt[q_und, 0] = V[q_ring[q_und], 0] * (q_wall / q_half); q_tgt[q_und, 1] = np.minimum(V[q_ring[q_und], 1], q_sy) - 0.5
+            V[q_ring] += q_g_ * (q_tgt - V[q_ring]); q_moved += int(q_side.sum() + q_sh.sum() + q_und.sum())
+            q_rings_said.append({"z": round(float(q_zr), 1), "share": round(q_g_, 3), "halfWidthBefore": round(q_half, 1), "wall": round(q_wall, 1), "sides": int(q_side.sum()), "shoulders": int(q_sh.sum()), "under": int(q_und.sum())})
+        report["tongueSpread"] = {**{k: tsp[k] for k in ("fromZ", "fullZ", "wall", "shoulderIn", "shoulderDrop", "sideDown", "sideY", "shoulderY") if k in tsp}, "pointsMoved": q_moved, "rings": q_rings_said}
+    # tongueGroove (B2215 (2), (4): "a level straight top ... no groove"; off unless a fit names it, and a fit without it
+    # is left byte for byte as it was). `tongueGroove` {"mm": m, "fromZ": z, "toZ": z, "gain": g} (the piece's own
+    # millimetres) lowers the top middle point of each ring of the tongue by `mm`, whole between `fromZ` and `toZ` and
+    # by nothing 6 mm outside them, so that the top's outline dips in the middle and stands in two rises; `gain`
+    # (default 1) is the times of the lowered points' colours, by the same share. No point is added.
+    tgr = fit.get("tongueGroove"); groove_share = np.zeros(len(V))
+    if tgr:
+        tgr = tgr.get(a.tier, tgr) if isinstance(tgr.get(a.tier), dict) else tgr
+        q_z_own = piece["v"].astype(float)[:, 2]; q_z_hi, q_z_lo = max(float(tgr["fromZ"]), float(tgr["toZ"])), min(float(tgr["fromZ"]), float(tgr["toZ"]))
+        q_said_g = []
+        for q_zr in np.unique(q_z_own[pp == 3]):
+            q_ring = np.nonzero((pp == 3) & (q_z_own == q_zr))[0]
+            if len(q_ring) < 8:
+                continue
+            q_top = q_ring[np.argmax(V[q_ring, 1])]
+            if abs(V[q_top, 0]) > 1e-6:
+                continue
+            q_g_ = float(np.clip(min(q_z_hi + 6.0 - q_zr, q_zr - (q_z_lo - 6.0)) / 6.0, 0.0, 1.0))
+            if q_g_ > 0:
+                V[q_top, 1] -= float(tgr["mm"]) * q_g_; groove_share[q_top] = q_g_; q_said_g.append({"z": round(float(q_zr), 1), "share": round(q_g_, 3)})
+        report["tongueGroove"] = {**{k: tgr[k] for k in ("mm", "fromZ", "toZ", "gain") if k in tgr}, "pointsLowered": q_said_g}
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
     # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
@@ -619,6 +675,10 @@ def main():
             # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
             # whose skin drops further than the lip's crest does): the row's tops stand over the lip in the open laugh
             dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"]) * 0.001, 0.0])
+        if nm in fit.get("lowerRowUpMm", {}):
+            # lowerRowUpMm {"<shape>": mm} (B2215 (2): the tongue meets the lip with no teeth between at the widest speech; off
+            # unless named): the same lift as lowerRowUpAtJawOpenMm, for any named shape at its weight 1
+            dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpMm"][nm]) * 0.001, 0.0])
         if nm in slide:
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
@@ -1078,6 +1138,25 @@ def main():
         else:
             pc[tg] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
         report["tongueShade"] = {**{k: ts[k] for k in ("from", "to", "gain", "tint") if k in ts}, "tonguePointsShaded": int((tg & (t_ > 0)).sum())}
+    # tongueFlat (B2215 (3), (4); off unless a fit names it): with `oneLight` on the tongue its px are its stored
+    # colours and nothing else, and the piece's own colours run from 0.36 on a front ring's top to 0.03 on the root
+    # (Sal's T6, rough: the tongue's rows 29 lum at the back to 47 at the front in one still). `tongueFlat` {"colour":
+    # [r, g, b], "share": s} takes every point of the tongue `share` of the way to one colour (linear, as stored);
+    # tongueShade and tongueGroove's gain are laid over it after.
+    tfl = fit.get("tongueFlat")
+    if tfl:
+        tfl = tfl.get(a.tier, tfl) if isinstance(tfl.get(a.tier), dict) else tfl
+        tg = pp_all == 3; sh_ = float(tfl["share"]); assert 0.0 <= sh_ <= 1.0
+        was = pc[tg, :3].copy(); pc[tg, :3] = (1 - sh_) * was + sh_ * np.array(tfl["colour"], float)[None, :]
+        if ts:
+            if "tint" in ts:
+                pc[tg, :3] *= 1.0 - (1.0 - gv)[None, :] * t_[tg, None]
+            else:
+                pc[tg, :3] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
+        report["tongueFlat"] = {"colour": tfl["colour"], "share": sh_, "tongueShadeLaidOverAgain": bool(ts), "redBefore": [round(float(was[:, 0].min()), 4), round(float(was[:, 0].max()), 4)], "redAfter": [round(float(pc[tg, 0].min()), 4), round(float(pc[tg, 0].max()), 4)]}
+    if tgr and "gain" in tgr:
+        gs_ = np.concatenate([groove_share, np.zeros(len(pc) - len(groove_share))])
+        pc[:, :3] *= (1.0 - (1.0 - float(tgr["gain"])) * gs_)[:, None]
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
     pc = np.clip(pc, 0.0, 1.0)
