@@ -1342,3 +1342,47 @@ describe("Donnie's upper lip is lit beside the mouth's middle on the page (B2312
     }
   }
 });
+
+/**
+ * B2319 (3), row first on the lid's trial: the far eye's dark at the steep side view (the look at his cards as the page lays it at
+ * frame 33, 26.3 degrees upright from the seat, film). Both readers took the named file's cell there, since the trial's showed pale
+ * and red-brown specks in the far eye's dark and fewer dark px. The lead's two bars, read by far_eye_dark.py on three draws a drawer
+ * (B2033 (2): a px holds in two draws of three; B2072 (6a): both drawers are read and printed): the head file's dark px (lum under 40,
+ * joined by their sides to the box's darkest px) no fewer than the count of the file named at B2319 (film sha256 657a61c8), and no px
+ * over lum 100 set inside the dark (a px not of the dark with the dark on three or four of its sides).
+ * The first cell asks it of the head file as it stands, whose reading must be of this very file. The second asks it of the trial that
+ * is not landed, while the json holds one: that cell fails until the trial's specks are mended, and a trial does not land while it fails.
+ * The row says nothing of how the eye looks.
+ */
+describe("Donnie's far eye's dark at the look at his cards from the seat at 26.3 degrees (B2319 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/far_eye_dark_at_the_cards_look_26_3.json`, "utf8"));
+  const drawers = ["swiftshader", "llvmpipe"];
+  const says = (p) => `dark px ${p.darkPx} (draws ${p.darkPxInEachDraw.join(", ")}), px set inside the dark ${p.pxSetInsideTheDarkHeld.length}${p.pxSetInsideTheDarkHeld.map((q) => ` [${q.px}] lum ${q.lumInEachDrawThatHasIt.join("/")}`).join("")}, of them over lum 100: ${p.pxOverLum100SetInsideTheDarkHeld.length}`;
+  it("film: the dark px are no fewer than the file's named at B2319 and no px over lum 100 is set inside the dark, on both drawers, read on this head file", () => {
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+    for (const d of drawers) {
+      const base = doc.drawers[d].named;
+      const p = [doc.drawers[d].landed, base].find((q) => q && q.headSha256 === own);
+      console.log(`donnie tripo head, film, the far eye's dark at the cards look, 26.3 degrees, ${d}, page ${base.pageCommit.slice(0, 8)}: the file named at B2319 (sha256 ${base.headSha256.slice(0, 8)}) ${says(base)}; this head file ${p ? says(p) : "is not read"}`);
+      expect(p, "the reading is not of this head file").toBeTruthy();
+      expect(p.draws.length).toBe(3);
+      expect(p.darkPx).toBeGreaterThanOrEqual(base.darkPx);
+      expect(p.pxOverLum100SetInsideTheDarkHeld.length).toBe(0);
+    }
+  });
+  it("film, the lid's trial that is not landed: the same two bars on both drawers", () => {
+    for (const d of drawers) {
+      const base = doc.drawers[d].named;
+      const p = doc.drawers[d].trialNotLanded;
+      console.log(`donnie tripo head, film, the far eye's dark at the cards look, 26.3 degrees, ${d}: ${p ? `the trial that is not landed (sha256 ${p.headSha256.slice(0, 8)}) ${says(p)}; the file named at B2319 dark px ${base.darkPx}` : "no trial stands unlanded"}`);
+    }
+    for (const d of drawers) {
+      const base = doc.drawers[d].named;
+      const p = doc.drawers[d].trialNotLanded;
+      if (!p) continue;
+      expect(p.draws.length).toBe(3);
+      expect(p.darkPx).toBeGreaterThanOrEqual(base.darkPx);
+      expect(p.pxOverLum100SetInsideTheDarkHeld.length).toBe(0);
+    }
+  });
+});

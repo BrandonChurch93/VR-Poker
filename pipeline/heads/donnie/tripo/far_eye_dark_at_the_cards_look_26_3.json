@@ -1,0 +1,354 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/far_eye_dark.py",
+ "says": "The far eye's dark at the steep side view of B2319 (3): the look at his cards as the page lays it at frame 33, 26.3 degrees upright from the seat, film. The dark = px of lum under 40 joined by their sides to the box's darkest px; set inside = a px not of the dark with the dark on three or four of its sides; held = so in two draws of three; the dark's count is the middle draw's. The bars are the lead's and stand in shapes.test.mjs.",
+ "box": [
+  496,
+  381,
+  512,
+  396
+ ],
+ "drawers": {
+  "swiftshader": {
+   "named": {
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageParents": [
+     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+    ],
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesTheStillWasDrawnWith": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.3442,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3899
+    },
+    "draws": [
+     {
+      "still": "/tmp/fe/s/ss.1/named.film.rest.png",
+      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     },
+     {
+      "still": "/tmp/fe/s/ss.2/named.film.rest.png",
+      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     },
+     {
+      "still": "/tmp/fe/s/ss.3/named.film.rest.png",
+      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     }
+    ],
+    "darkPxInEachDraw": [
+     93,
+     93,
+     93
+    ],
+    "darkPx": 93,
+    "pxSetInsideTheDarkHeld": [],
+    "pxOverLum100SetInsideTheDarkHeld": []
+   },
+   "trialNotLanded": {
+    "headSha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageParents": [
+     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+    ],
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesTheStillWasDrawnWith": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.3442,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3899
+    },
+    "draws": [
+     {
+      "still": "/tmp/fe/s/ss.1/trial.film.rest.png",
+      "stillSha256": "6884aca018a4676c5e99fd30881b85c23f1eeb346fb36b81721b2dc5aedde400",
+      "darkPx": 91,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 70.8,
+        "colour": [
+         113,
+         61,
+         44
+        ],
+        "darkSides": 3
+       }
+      ]
+     },
+     {
+      "still": "/tmp/fe/s/ss.2/trial.film.rest.png",
+      "stillSha256": "6884aca018a4676c5e99fd30881b85c23f1eeb346fb36b81721b2dc5aedde400",
+      "darkPx": 91,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 70.8,
+        "colour": [
+         113,
+         61,
+         44
+        ],
+        "darkSides": 3
+       }
+      ]
+     },
+     {
+      "still": "/tmp/fe/s/ss.3/trial.film.rest.png",
+      "stillSha256": "6884aca018a4676c5e99fd30881b85c23f1eeb346fb36b81721b2dc5aedde400",
+      "darkPx": 91,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 70.8,
+        "colour": [
+         113,
+         61,
+         44
+        ],
+        "darkSides": 3
+       }
+      ]
+     }
+    ],
+    "darkPxInEachDraw": [
+     91,
+     91,
+     91
+    ],
+    "darkPx": 91,
+    "pxSetInsideTheDarkHeld": [
+     {
+      "px": [
+       508,
+       390
+      ],
+      "lumInEachDrawThatHasIt": [
+       70.8,
+       70.8,
+       70.8
+      ],
+      "draws": 3
+     }
+    ],
+    "pxOverLum100SetInsideTheDarkHeld": []
+   }
+  },
+  "llvmpipe": {
+   "named": {
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageParents": [
+     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+    ],
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesTheStillWasDrawnWith": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.3442,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3899
+    },
+    "draws": [
+     {
+      "still": "/tmp/fe/s/gl.1/named.film.rest.png",
+      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     },
+     {
+      "still": "/tmp/fe/s/gl.2/named.film.rest.png",
+      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     },
+     {
+      "still": "/tmp/fe/s/gl.3/named.film.rest.png",
+      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
+      "darkPx": 93,
+      "setInsideTheDark": []
+     }
+    ],
+    "darkPxInEachDraw": [
+     93,
+     93,
+     93
+    ],
+    "darkPx": 93,
+    "pxSetInsideTheDarkHeld": [],
+    "pxOverLum100SetInsideTheDarkHeld": []
+   },
+   "trialNotLanded": {
+    "headSha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageParents": [
+     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+    ],
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesTheStillWasDrawnWith": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.3442,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3899
+    },
+    "draws": [
+     {
+      "still": "/tmp/fe/s/gl.1/trial.film.rest.png",
+      "stillSha256": "a6e50b60a92b7c0f2306506be6203b39faa08cbc406183f3ee6b2459c54b7475",
+      "darkPx": 92,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 74.5,
+        "colour": [
+         116,
+         65,
+         47
+        ],
+        "darkSides": 3
+       }
+      ]
+     },
+     {
+      "still": "/tmp/fe/s/gl.2/trial.film.rest.png",
+      "stillSha256": "a6e50b60a92b7c0f2306506be6203b39faa08cbc406183f3ee6b2459c54b7475",
+      "darkPx": 92,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 74.5,
+        "colour": [
+         116,
+         65,
+         47
+        ],
+        "darkSides": 3
+       }
+      ]
+     },
+     {
+      "still": "/tmp/fe/s/gl.3/trial.film.rest.png",
+      "stillSha256": "a6e50b60a92b7c0f2306506be6203b39faa08cbc406183f3ee6b2459c54b7475",
+      "darkPx": 92,
+      "setInsideTheDark": [
+       {
+        "px": [
+         508,
+         390
+        ],
+        "lum": 74.5,
+        "colour": [
+         116,
+         65,
+         47
+        ],
+        "darkSides": 3
+       }
+      ]
+     }
+    ],
+    "darkPxInEachDraw": [
+     92,
+     92,
+     92
+    ],
+    "darkPx": 92,
+    "pxSetInsideTheDarkHeld": [
+     {
+      "px": [
+       508,
+       390
+      ],
+      "lumInEachDrawThatHasIt": [
+       74.5,
+       74.5,
+       74.5
+      ],
+      "draws": 3
+     }
+    ],
+    "pxOverLum100SetInsideTheDarkHeld": []
+   }
+  }
+ }
+}
