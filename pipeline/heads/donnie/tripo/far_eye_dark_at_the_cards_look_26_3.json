@@ -11,9 +11,9 @@
   "swiftshader": {
    "named": {
     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
-    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pageParents": [
-     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0,
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -33,44 +33,44 @@
     "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
     "eyeShapesTheStillWasDrawnWith": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.3442,
+     "eyeLookInLeft": 0.1737,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.3899
+     "eyeLookInRight": 0.2189
     },
     "draws": [
      {
-      "still": "/tmp/fe/s/ss.1/named.film.rest.png",
-      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.ss.1/named.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
+      "darkPx": 92,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/ss.2/named.film.rest.png",
-      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.ss.2/named.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
+      "darkPx": 92,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/ss.3/named.film.rest.png",
-      "stillSha256": "883ef47fa2288d5bd31ee441a6585038d7b5d724fccc58d91e993db12638ed47",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.ss.3/named.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
+      "darkPx": 92,
       "setInsideTheDark": []
      }
     ],
     "darkPxInEachDraw": [
-     93,
-     93,
-     93
+     92,
+     92,
+     92
     ],
-    "darkPx": 93,
+    "darkPx": 92,
     "pxSetInsideTheDarkHeld": [],
     "pxOverLum100SetInsideTheDarkHeld": []
    },
-   "trialNotLanded": {
-    "headSha256": "b306c5bf43922cb33b363ac12af8dc33efc85c24d663415051e136224cafd587",
-    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+   "landed": {
+    "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+    "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pageParents": [
-     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0,
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -90,26 +90,26 @@
     "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
     "eyeShapesTheStillWasDrawnWith": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.3442,
+     "eyeLookInLeft": 0.1737,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.3899
+     "eyeLookInRight": 0.2189
     },
     "draws": [
      {
-      "still": "/tmp/fe/s/ssw.1/w2.film.rest.png",
-      "stillSha256": "1b8d5c022438228f1000737d63ba4b7ccf3d155507e6ae49b940765349c6fae5",
+      "still": "/tmp/rr/r/fe.ss.1/file.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
       "darkPx": 92,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/ssw.2/w2.film.rest.png",
-      "stillSha256": "1b8d5c022438228f1000737d63ba4b7ccf3d155507e6ae49b940765349c6fae5",
+      "still": "/tmp/rr/r/fe.ss.2/file.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
       "darkPx": 92,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/ssw.3/w2.film.rest.png",
-      "stillSha256": "1b8d5c022438228f1000737d63ba4b7ccf3d155507e6ae49b940765349c6fae5",
+      "still": "/tmp/rr/r/fe.ss.3/file.film.rest.png",
+      "stillSha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1",
       "darkPx": 92,
       "setInsideTheDark": []
      }
@@ -127,9 +127,9 @@
   "llvmpipe": {
    "named": {
     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
-    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+    "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pageParents": [
-     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0,
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -149,44 +149,44 @@
     "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
     "eyeShapesTheStillWasDrawnWith": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.3442,
+     "eyeLookInLeft": 0.1737,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.3899
+     "eyeLookInRight": 0.2189
     },
     "draws": [
      {
-      "still": "/tmp/fe/s/gl.1/named.film.rest.png",
-      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.1/named.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/gl.2/named.film.rest.png",
-      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.2/named.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/gl.3/named.film.rest.png",
-      "stillSha256": "887bc22f17a32d29c0d00715ffb95ccd67c8a2dee41a32b889468951b97e1837",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.3/named.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      }
     ],
     "darkPxInEachDraw": [
-     93,
-     93,
-     93
+     91,
+     91,
+     91
     ],
-    "darkPx": 93,
+    "darkPx": 91,
     "pxSetInsideTheDarkHeld": [],
     "pxOverLum100SetInsideTheDarkHeld": []
    },
-   "trialNotLanded": {
-    "headSha256": "b306c5bf43922cb33b363ac12af8dc33efc85c24d663415051e136224cafd587",
-    "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+   "landed": {
+    "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+    "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pageParents": [
-     "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0,
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -206,39 +206,151 @@
     "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
     "eyeShapesTheStillWasDrawnWith": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.3442,
+     "eyeLookInLeft": 0.1737,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.3899
+     "eyeLookInRight": 0.2189
     },
     "draws": [
      {
-      "still": "/tmp/fe/s/glw.1/w2.film.rest.png",
-      "stillSha256": "243f095ba21cbd6c6358d130f2c55f52b11d01fb6d750f2a6bee5a06c26f11b3",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.1/file.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/glw.2/w2.film.rest.png",
-      "stillSha256": "243f095ba21cbd6c6358d130f2c55f52b11d01fb6d750f2a6bee5a06c26f11b3",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.2/file.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      },
      {
-      "still": "/tmp/fe/s/glw.3/w2.film.rest.png",
-      "stillSha256": "243f095ba21cbd6c6358d130f2c55f52b11d01fb6d750f2a6bee5a06c26f11b3",
-      "darkPx": 93,
+      "still": "/tmp/rr/r/fe.gl.3/file.film.rest.png",
+      "stillSha256": "cf9152cf128b7b2fec6b16ac66188e836a393adce5848f4680e5699bc2a276b5",
+      "darkPx": 91,
       "setInsideTheDark": []
      }
     ],
     "darkPxInEachDraw": [
-     93,
-     93,
-     93
+     91,
+     91,
+     91
     ],
-    "darkPx": 93,
+    "darkPx": 91,
     "pxSetInsideTheDarkHeld": [],
     "pxOverLum100SetInsideTheDarkHeld": []
    }
   }
+ },
+ "readAgain": {
+  "why": "B2529 (1) / B2571 (1): the pair landed at 6b59d664 (film sha256 e5d84f06) is read on the scratch page b08c7556 (the joiner's 2e3f4fe7 with the two head files; never pushed), three draws a drawer, the file named at B2319 (sha256 657a61c8) drawn beside it on the same page.",
+  "before": {
+   "swiftshader": {
+    "named": {
+     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+     "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "darkPx": 93,
+     "darkPxInEachDraw": [
+      93,
+      93,
+      93
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    },
+    "trialNotLanded": {
+     "headSha256": "b306c5bf43922cb33b363ac12af8dc33efc85c24d663415051e136224cafd587",
+     "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "darkPx": 92,
+     "darkPxInEachDraw": [
+      92,
+      92,
+      92
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    }
+   },
+   "llvmpipe": {
+    "named": {
+     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+     "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "darkPx": 93,
+     "darkPxInEachDraw": [
+      93,
+      93,
+      93
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    },
+    "trialNotLanded": {
+     "headSha256": "b306c5bf43922cb33b363ac12af8dc33efc85c24d663415051e136224cafd587",
+     "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "darkPx": 93,
+     "darkPxInEachDraw": [
+      93,
+      93,
+      93
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    }
+   }
+  },
+  "now": {
+   "swiftshader": {
+    "named": {
+     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+     "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "darkPx": 92,
+     "darkPxInEachDraw": [
+      92,
+      92,
+      92
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    },
+    "landed": {
+     "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+     "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "darkPx": 92,
+     "darkPxInEachDraw": [
+      92,
+      92,
+      92
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    }
+   },
+   "llvmpipe": {
+    "named": {
+     "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+     "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "darkPx": 91,
+     "darkPxInEachDraw": [
+      91,
+      91,
+      91
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    },
+    "landed": {
+     "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+     "pageCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "darkPx": 91,
+     "darkPxInEachDraw": [
+      91,
+      91,
+      91
+     ],
+     "pxSetInsideTheDarkHeld": [],
+     "pxOverLum100SetInsideTheDarkHeld": []
+    }
+   }
+  },
+  "theTrialThatIsNotLanded": "The reading before held the lid's trial copy sha256 b306c5bf under trialNotLanded (swiftshader dark 92 against the named file's 93 on page 338e7b93: its cell of shapes.test.mjs failed). That copy is no longer on the builder's disk and is not drawn on this page, so this json holds no trialNotLanded part and the row prints 'no trial stands unlanded'. That is not a mend of the trial: its reading before stands above under 'before', it is not landed, and a lid trial is read here on this page before it is named to anyone."
  }
 }
