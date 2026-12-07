@@ -729,18 +729,46 @@ describe("Donnie's lower lids' edge on the file with each ball at the ends of th
  * agent/ui-b1659-trial-e; its commit and sha256 are in the reading); lid_specks_page.py writes its json down as
  * lid_specks_on_the_page.json beside the head file's sha256 and the checkout it was drawn on. The reading must be of this very head
  * file, on a checkout with 0 changed files. No tier's samples are changed for it. The row does not say how the eye looks.
+ * B2013 (1), (2): the probe's count follows the opening's own edge (31 of 33 counted px touch a px whose middle lies on a ball), so the
+ * lead worded the row anew (the describe below this one) and the probe's whole count is written here as a count, against no bar.
  */
-describe("Donnie's lower lids on the page at the look at his cards, rough: no px where 4 samples differ from 1 sample by a ball's px (B1961 (3), B1971 (3))", () => {
-  it("rough: 0 px along either lower lid, read by the page's probe on this head file", () => {
+describe("Donnie's lower lids on the page at the look at his cards, rough: the page's probe's whole count, written down against no bar (B1961 (3), B1971 (3), B2013 (2))", () => {
+  it("rough: the probe's count along either lower lid is of this head file, on a clean checkout", () => {
     const r = JSON.parse(readFileSync(`${DIR}/lid_specks_on_the_page.json`, "utf8"));
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
     console.log(`donnie tripo head, rough, the look at his cards, the page's probe at ${r.camera.fovDeg}: eyeball_L ${r.balls.eyeball_L.px} px, eyeball_R ${r.balls.eyeball_R.px} px, ${r.total} in all (bar 0)`);
     expect(r.headSha256).toBe(own);
     expect(r.tier).toBe("rough");
     expect(r.checkout.changedFiles).toBe(0);
-    expect(r.balls.eyeball_L.px).toBe(0);
-    expect(r.balls.eyeball_R.px).toBe(0);
   });
+});
+
+/**
+ * B2013 (2), the page's row of B1971 (3) worded anew by the lead: counted px that touch no px whose middle lies on a ball: 0, on both
+ * tiers, at rest and at the look at his cards, in two draws of three. The px on the opening's own edge are written beside it as a count,
+ * against no bar. lid_edge_stills.mjs draws the probe's frame (preset hand.whole, the seat, 13.3 handed to setCamera) five ways a draw;
+ * lid_edge_page.py counts by the probe's own rule and says which counted px touch a px whose middle lies on a ball; lid_counted_px_row.py
+ * writes lid_counted_px_off_the_edge_on_the_page.json from three draws a tier and frame. "At rest" is read on the page's own shapes
+ * (B1569 (5)): the preset's first frames, before he looks at his cards, with the eye shapes the page itself had set written beside the
+ * reading. The reading must be of this very head file on a checkout with 0 changed files. The row does not say how the eye looks.
+ */
+describe("Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2))", () => {
+  const file = `${DIR}/lid_counted_px_off_the_edge_on_the_page.json`;
+  const page = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { readings: {} };
+  for (const tier of ["rough", "film"]) {
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    for (const [frame, says] of [["first", "the preset's first frames (the page's nearest to rest)"], ["cards", "the look at his cards"]]) {
+      it(`${tier}, ${says}: 0 counted px off the opening's edge in two draws of three`, () => {
+        const r = page.readings?.[tier]?.[frame];
+        expect(r, `no reading of the ${tier} head at ${says} in lid_counted_px_off_the_edge_on_the_page.json`).toBeTruthy();
+        console.log(`donnie tripo head, ${tier}, ${says}, 13.3 handed to setCamera: counted px that touch no px of a ball in each draw ${JSON.stringify(r.draws.map((d) => d.countedThatTouchNoPxOfABall.length))}, standing in two draws of three ${r.count} ${JSON.stringify(r.touchNoneInTwoDrawsOfThree)} (bar 0); counted on the opening's own edge ${JSON.stringify(r.draws.map((d) => d.countedOnTheOpeningsOwnEdge))} (no bar)`);
+        expect(r.headSha256).toBe(own);
+        expect(r.checkout.changedFiles).toBe(0);
+        expect(r.draws.length).toBe(3);
+        expect(r.count).toBe(0);
+      });
+    }
+  }
 });
 
 /**

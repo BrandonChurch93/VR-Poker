@@ -1,0 +1,168 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_counted_px_row.py",
+ "reader": "pipeline/heads/donnie/tripo/lid_edge_page.py",
+ "stills": "pipeline/heads/donnie/tripo/lid_edge_stills.mjs",
+ "readings": {
+  "rough": {
+   "first": {
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "checkout": {
+     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "parents": [
+      "165cafa098757cda647e010bc67fd7e0b19f48c9",
+      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+     ],
+     "changedFiles": 0
+    },
+    "camera": {
+     "fovDeg": 13.3
+    },
+    "seed": 2,
+    "tick": 1905,
+    "action": "idle",
+    "cut": {
+     "x": 283,
+     "y": 294,
+     "w": 340,
+     "h": 140
+    },
+    "eyeShapesThePageHadSet": {
+     "eyeBlinkLeft": 0.0172,
+     "eyeLookDownLeft": 0.0575,
+     "eyeLookInLeft": 0.9,
+     "eyeBlinkRight": 0.0172,
+     "eyeLookDownRight": 0.0575,
+     "eyeLookOutRight": 0.9
+    },
+    "draws": [
+     {
+      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
+      "counted": 35,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 35,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 208,
+       "eyeball_R": 106
+      }
+     },
+     {
+      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
+      "counted": 35,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 35,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 208,
+       "eyeball_R": 106
+      }
+     },
+     {
+      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
+      "counted": 35,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 35,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 208,
+       "eyeball_R": 106
+      }
+     }
+    ],
+    "touchNoneInTwoDrawsOfThree": [],
+    "count": 0
+   },
+   "cards": {
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "checkout": {
+     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "parents": [
+      "165cafa098757cda647e010bc67fd7e0b19f48c9",
+      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+     ],
+     "changedFiles": 0
+    },
+    "camera": {
+     "fovDeg": 13.3
+    },
+    "seed": 2,
+    "tick": 4555,
+    "action": "look at his cards",
+    "cut": {
+     "x": 520,
+     "y": 380,
+     "w": 340,
+     "h": 140
+    },
+    "eyeShapesThePageHadSet": null,
+    "draws": [
+     {
+      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
+      "counted": 33,
+      "countedThatTouchNoPxOfABall": [
+       [
+        632,
+        476
+       ],
+       [
+        784,
+        474
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 31,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 196,
+       "eyeball_R": 108
+      }
+     },
+     {
+      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
+      "counted": 33,
+      "countedThatTouchNoPxOfABall": [
+       [
+        632,
+        476
+       ],
+       [
+        784,
+        474
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 31,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 196,
+       "eyeball_R": 108
+      }
+     },
+     {
+      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
+      "counted": 33,
+      "countedThatTouchNoPxOfABall": [
+       [
+        632,
+        476
+       ],
+       [
+        784,
+        474
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 31,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 196,
+       "eyeball_R": 108
+      }
+     }
+    ],
+    "touchNoneInTwoDrawsOfThree": [
+     [
+      632,
+      476
+     ],
+     [
+      784,
+      474
+     ]
+    ],
+    "count": 2
+   }
+  }
+ }
+}
