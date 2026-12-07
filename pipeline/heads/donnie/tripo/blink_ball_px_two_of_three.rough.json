@@ -1,0 +1,120 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/blink_two_of_three.py",
+ "tier": "rough",
+ "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+ "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+ "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+ "camera": {
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3,
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ]
+ },
+ "counted": "px where the marked copy's still stands over 40 from the head file's still in a channel, that do so in two or more of the three draws (B1988 (4))",
+ "draws": [
+  {
+   "named": {
+    "still": "blink26.rough/named.rough.blink.png",
+    "sha256": "049b4f6282229b8e247c3147dd4b87ccf7ad4c6fe61a7f5f775be58edca8be34"
+   },
+   "marked": {
+    "still": "blink26.rough/wb.rough.blink.png",
+    "sha256": "28a0436587f31833f7f81fcc41f99921d0ea1362864f7576a6b25e7caf7046fc"
+   },
+   "pxInEachBox": [
+    1,
+    0
+   ],
+   "pxInTheWholePicture": 5
+  },
+  {
+   "named": {
+    "still": "blink26b.rough/named.rough.blink.png",
+    "sha256": "049b4f6282229b8e247c3147dd4b87ccf7ad4c6fe61a7f5f775be58edca8be34"
+   },
+   "marked": {
+    "still": "blink26b.rough/wb.rough.blink.png",
+    "sha256": "28a0436587f31833f7f81fcc41f99921d0ea1362864f7576a6b25e7caf7046fc"
+   },
+   "pxInEachBox": [
+    1,
+    0
+   ],
+   "pxInTheWholePicture": 5
+  },
+  {
+   "named": {
+    "still": "blink26c.rough/named.rough.blink.png",
+    "sha256": "049b4f6282229b8e247c3147dd4b87ccf7ad4c6fe61a7f5f775be58edca8be34"
+   },
+   "marked": {
+    "still": "blink26c.rough/wb.rough.blink.png",
+    "sha256": "28a0436587f31833f7f81fcc41f99921d0ea1362864f7576a6b25e7caf7046fc"
+   },
+   "pxInEachBox": [
+    1,
+    0
+   ],
+   "pxInTheWholePicture": 5
+  }
+ ],
+ "eyesFromThePicturesLeft": [
+  {
+   "boxPx": [
+    483,
+    367,
+    520,
+    404
+   ],
+   "ballPxShowingInTwoDrawsOfThree": 1,
+   "at": [
+    [
+     493,
+     377
+    ]
+   ]
+  },
+  {
+   "boxPx": [
+    556,
+    369,
+    608,
+    405
+   ],
+   "ballPxShowingInTwoDrawsOfThree": 0,
+   "at": []
+  }
+ ],
+ "pxInTheWholePictureInTwoDrawsOfThree": {
+  "px": 5,
+  "at": [
+   [
+    604,
+    347
+   ],
+   [
+    608,
+    350
+   ],
+   [
+    568,
+    361
+   ],
+   [
+    566,
+    366
+   ],
+   [
+    493,
+    377
+   ]
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_aim.py",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f"
+ },
+ "barDeg": 1.0,
+ "onTheFile": {
+  "eyeball_L": {
+   "points": 434,
+   "pupilPoints": 49,
+   "ballsMiddleInTheHeadsFrameMm": [
+    42.79,
+    1.57,
+    -19.08
+   ],
+   "forwardInTheHeadsFrame": [
+    0.10572,
+    -0.00401,
+    0.99439
+   ],
+   "toHisLeftDeg": 6.07,
+   "downDeg": 0.23,
+   "angleToTheHeadsForwardDeg": 6.07
+  },
+  "eyeball_R": {
+   "points": 434,
+   "pupilPoints": 49,
+   "ballsMiddleInTheHeadsFrameMm": [
+    -44.09,
+    0.09,
+    -19.32
+   ],
+   "forwardInTheHeadsFrame": [
+    -0.07374,
+    0.02289,
+    0.99701
+   ],
+   "toHisLeftDeg": -4.23,
+   "downDeg": -1.31,
+   "angleToTheHeadsForwardDeg": 4.43
+  },
+  "theTwoForwardsApartDeg": 10.41,
+  "theirMiddleToHisLeftDeg": 0.92
+ },
+ "onThePage": {
+  "record": "n26gl.film.png.record.json",
+  "stillSha256": "ca63db77baa9524f7e32f331494390892b639418a2eea779759c5b93e053a8d7",
+  "checkout": {
+   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "parents": [
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "tier": "film",
+  "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+  "lookHeldOnM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "eyes": {
+   "eyeball_L": {
+    "ballsMiddleInTheRoomM": [
+     0.82731,
+     1.29314,
+     0.0692
+    ],
+    "hangsOn": "donnie_head",
+    "forwardInTheRoom": [
+     -0.63451,
+     -0.05148,
+     0.7712
+    ],
+    "lineToTheSeatInTheRoom": [
+     -0.70599,
+     -0.03681,
+     0.70726
+    ],
+    "angleToTheLineToTheSeatDeg": 5.56,
+    "forwardStandsToHisLeftOfTheLineDeg": 5.5,
+    "forwardStandsBelowTheLineDeg": 0.83,
+    "inTheHeadsFrame": {
+     "forwardToHisLeftDeg": 19.89,
+     "forwardDownDeg": 3.18,
+     "lineToTheSeatToHisLeftDeg": 14.39,
+     "lineToTheSeatDownDeg": 2.34
+    },
+    "theTurnThePageHadSetDeg": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 13.81
+    },
+    "theFilesOwnForwardAtNoTurn": 6.07,
+    "theHeadsForwardToTheLineToTheSeatDeg": 14.57,
+    "theForwardsLinePassesTheLooksPlaceByMm": 113.6,
+    "seatM": 1.172
+   },
+   "eyeball_R": {
+    "ballsMiddleInTheRoomM": [
+     0.78319,
+     1.29166,
+     -0.00565
+    ],
+    "hangsOn": "donnie_head",
+    "forwardInTheRoom": [
+     -0.71552,
+     -0.02462,
+     0.69816
+    ],
+    "lineToTheSeatInTheRoom": [
+     -0.65455,
+     -0.03481,
+     0.75522
+    ],
+    "angleToTheLineToTheSeatDeg": 4.82,
+    "forwardStandsToHisLeftOfTheLineDeg": -4.79,
+    "forwardStandsBelowTheLineDeg": -0.58,
+    "inTheHeadsFrame": {
+     "forwardToHisLeftDeg": 13.63,
+     "forwardDownDeg": 1.64,
+     "lineToTheSeatToHisLeftDeg": 18.42,
+     "lineToTheSeatDownDeg": 2.22
+    },
+    "theTurnThePageHadSetDeg": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 17.86
+    },
+    "theFilesOwnForwardAtNoTurn": -4.23,
+    "theHeadsForwardToTheLineToTheSeatDeg": 18.55,
+    "theForwardsLinePassesTheLooksPlaceByMm": 100.6,
+    "seatM": 1.197
+   }
+  }
+ },
+ "readAgain": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files). That page holds the faces' 62d49426a, which took the aim patch of 75eaf0d8 off (B2295); the reading before this one (rough sha256 70f50376, film sha256 657a61c8, on 75eaf0d8 with the patch) stood at 0.99 and 1.06 degrees."
+}
