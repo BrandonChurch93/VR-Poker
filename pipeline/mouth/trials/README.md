@@ -748,3 +748,35 @@ edge where rough's climbs (VT7: 2 to 43 on film, 9 to 24 on rough).
 
 Sheets by lot for the readers (`vlsheet.py`, outside the tree, the keys to the lead alone): vl (VT3n, VT4), vl2 (VT3n,
 VT8). `chainsb1.sh <lot>`: Sal's bar 1 on a lot fitted over the pair of 231c197cb.
+
+## VT9, VT10 and Sal's bar 1 on L4 (Dec 7, 9:50 to 10:10 AM)
+
+VT9 = VT8 with one change on rough alone, `lowerRowUpMm` -0.35 mm in each smile shape (rough blob a64c83cb; film is
+VT8's, blob aefff408). MEASURED, cells as above: row A 0.54 / 0.63 / 0.43 / 0.57; row B 0.36 / 0.27 / 0.23 / 0.18;
+row C 0.57 / 0.46 / 0.58 / 0.46; row D 1.25 / 1.22 / 1.24 / 1.31 with 0 columns over; SHARE 0.43 / 0.35 / 0.41 / 0.36.
+Rough meets rows A to D in both views. NOT MET: film's row A in the room (0.43), film's row B on the bench (0.18).
+Film's tongue top (z -24 to -18 mm) stores a colour of 0.06 and under while the still reads lum over 40 there: the
+shading (`tongueDown`) moves rough's place by lum and not film's. `vince.VT10.json` = VT9 with film's tongue step
+-5.0 mm in each smile shape, not yet read.
+
+Sal's views. MEASURED from the trace of the front view: Sal's upper teeth's middle stands at [-0.0003, 1.1795,
+-0.6449] in the room, 0.214 m toward the table from the point `proof.mjs` aims its views at (MEN.mouth). So the far
+three-quarter views (a neighbour's head in their line) and `left34Near`, `right34Near` (the eye 54 degrees to his
+side, his mouth cut at the picture's edge) read part of his mouth only. `proof.mjs` and `trace30n.mjs` have two views
+laid by his own face, `faceLeft34Near` and `faceRight34Near`: 40 degrees to each side of his face, 0.6 m from the aim
+given with `--faceAim`, the same size in the picture as the far views; `viewang.py` reads them +40.0 and -40.2 degrees
+round his up axis, 0.600 m from his upper teeth, 0 of the piece's 593 points outside the picture. They are not 3x and
+not 6x. `sface2.sh`, `chainsb2.sh <lot>` draw bar 1 with them (one draw a tier: seat, front, the two near views).
+
+Bar 1 on L4, rough (/tmp/sal231f/L4/sal-head.rough.glb blob a6e7b384 over the pair of 231c197cb; the body painted is
+merge 31's), 16 stills, rest, smile, laugh, widest speech: far sheet over the piece 0 px in all 16; the painted body
+in the box of the opening 0 px in all 16; the shell's px (far sheet inside the head, off the piece) 102 in the eight
+near stills (3 to 22 a still, at the brow's height), 0 at the seat and the front. SEEN in the near stills at the
+laugh and the widest speech: the lower row shows as a short group of teeth at the middle of the lower lip, no teeth
+toward the corners; jagged red edges stand along the upper lip's inner edge and at the corners.
+
+`redrow.py <plain> <mask> <box>` (B2566 (6)): px of the piece's gum and of its lit lining in the mouth's box, by the
+part mask. At the laugh, 13.3 degrees upright (rough room / rough bench / film room / film bench): GUM, VT3n 89 / 121 /
+31 / 102, VT9 295 / 121 / 31 / 102; LINING LIT, VT3n 132 / 259 / 187 / 161, VT9 144 / 279 / 205 / 202. By the mask the
+red strip over the upper row's left end and the red wedge under the lower row's middle on film in the room are the
+head's own skin (grey in the mask), not the piece.

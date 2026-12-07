@@ -98,6 +98,11 @@ const CAMS = {
 const FACE_TURN = Number(flag("faceTurn", "0")), FACE_AIM = flag("faceAim") ? flag("faceAim").split(",").map(Number) : MEN.mouth;
 const fromFace = (deg) => { const d = turned(MEN.facing, FACE_TURN + deg); return [FACE_AIM[0] + d[0] * dSeat, FACE_AIM[1], FACE_AIM[2] + d[2] * dSeat]; };
 Object.assign(CAMS, { faceFront: { from: fromFace(0), aim: FACE_AIM, fov: zoom(6) }, faceLeft34: { from: fromFace(40), aim: FACE_AIM, fov: zoom(6) }, faceRight34: { from: fromFace(-40), aim: FACE_AIM, fov: zoom(6) } });
+// faceLeft34Near, faceRight34Near: the same two three-quarter views from 0.6 m, the same size in the picture, for a man with a neighbour's head in the far views' line
+// whose mouth does not stand at MEN.mouth (Sal: his upper teeth's middle stands 0.214 m toward the table from it, so left34Near and right34Near cut his mouth at the
+// picture's edge and stand 54 degrees to the side). Not 6x: the eye is 0.6 m from the aim.
+const fromFaceNear = (deg) => { const d = turned(MEN.facing, FACE_TURN + deg); return [FACE_AIM[0] + d[0] * 0.6, FACE_AIM[1], FACE_AIM[2] + d[2] * 0.6]; };
+Object.assign(CAMS, { faceLeft34Near: { from: fromFaceNear(40), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) }, faceRight34Near: { from: fromFaceNear(-40), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) } });
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 for (const tier of TIERS) {

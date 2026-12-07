@@ -1,0 +1,262 @@
+{
+ "man": "Vince",
+ "scale": 1.84,
+ "origin": [
+  -0.001,
+  -0.1108,
+  0.0506
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
+ "lowerFollowsLip": 0.0,
+ "seat": {
+  "yawDegrees": -46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Vince's mouth [-0.859,1.23,0]; he faces +x, so the eye is 46 degrees to his right"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.5,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  },
+  "smile": {
+   "mouthSmileLeft": 0.65,
+   "mouthSmileRight": 0.65,
+   "cheekSquintLeft": 0.42,
+   "cheekSquintRight": 0.42,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2,
+   "browOuterUpLeft": 0.1,
+   "browOuterUpRight": 0.1,
+   "browInnerUp": 0.08
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  },
+  "laughGame": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.324,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  },
+  "scowl": {
+   "browDownLeft": 1.0,
+   "browDownRight": 1.0,
+   "mouthFrownLeft": 1.0,
+   "mouthFrownRight": 1.0,
+   "mouthShrugLower": 0.8,
+   "mouthShrugUpper": 0.3,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "eyeSquintLeft": 0.1,
+   "eyeSquintRight": 0.1,
+   "noseSneerLeft": 0.6,
+   "noseSneerRight": 0.6,
+   "eyeWideLeft": 0.35,
+   "eyeWideRight": 0.35
+  }
+ },
+ "keepInHead": true,
+ "giveBackClosingAtJawOpen": 0.5,
+ "film": {
+  "teethLight": 1.0,
+  "lowerRowUpAtJawOpenMm": -13.5,
+  "lowerBackSink": {
+   "fromZ": -8,
+   "toZ": -20,
+   "mm": 6
+  },
+  "tongueStepIn": {
+   "mouthSmileLeft": [
+    0,
+    -5.0,
+    0
+   ],
+   "mouthSmileRight": [
+    0,
+    -5.0,
+    0
+   ]
+  }
+ },
+ "rough": {
+  "teethLight": 1.0,
+  "lowerBackSink": {
+   "fromZ": -8,
+   "toZ": -20,
+   "mm": 6
+  },
+  "lowerRootsCutToMm": -7.0,
+  "lowerRowUpAtJawOpenMm": -14.5,
+  "lowerRowUpMm": {
+   "mouthSmileLeft": -0.35,
+   "mouthSmileRight": -0.35
+  }
+ },
+ "rings": {
+  "cornerTurns": 0.1,
+  "backMm": 2.0,
+  "inMm": 0.5,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "widen": true,
+  "shutWhereNoRoom": true
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   -0.4,
+   1.0
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5,
+   "3": 0.75
+  },
+  "towardByPart": {
+   "3": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "hollowGain": 1.6,
+ "hollowFloor": [
+  0.07,
+  0.0175,
+  0.015
+ ],
+ "facesFrom": {
+  "laugh": "src/faces/live.ts LAUGH_MIX_BY_MAN.Vince hold + pulse at merge 25 (219d1e6a), with jawOpen 0.50 as the readers' cells of C6.21 at ticks 80 and 92 have it (B1653); laughGame is the same with the mix's own jawOpen 0.324",
+  "scowl": "pipeline/heads/vince/presets.json `scowl` as merge 31 (b09bcdfe5) holds it: one of the faces tests/faces.head.vince.test.ts counts points through the flesh on. Without it in this list the room-making never saw the mix, and one point of an upper tooth (man's left, x +20.5, y -89.6, z +43.7 mm in the scowl) lay 0.82 mm in the flesh on rough."
+ },
+ "gumDepth": {
+  "lower": 0.55
+ },
+ "teethBackShade": {
+  "from": -10,
+  "to": -28,
+  "gain": 0.6,
+  "lower": 0.4
+ },
+ "archBackNarrow": {
+  "from": -6,
+  "to": -30,
+  "by": 0.16
+ },
+ "trial": "VT10 (B2586 (3), row A on film): VT9 with one change on film alone: the tongue's step in each smile shape -3.5 to -5.0 mm (10 mm at the laugh in place of 7). VT9 read row A on film in the game's room 0.43 (by mask 0.39) against 0.50 to 0.80; between VT6 (-5.5) and VT7 (-3.5) film's row A moved 0.16 in the room for 4 mm. Film's tongue top stores a colour of 0.06 and under, and the still shows lum over 40 there, so the shading does not move film's place by lum as it does rough's. Rough is VT9's, byte for byte expected.",
+ "normalsUp": {
+  "1": 40
+ },
+ "wallsIn": {
+  "rough": [
+   {
+    "rings": [
+     2
+    ],
+    "turnFrom": 0.5,
+    "turnTo": 0.571,
+    "mm": 4,
+    "shape": "viseme_aa"
+   }
+  ]
+ },
+ "neck": {
+  "read": "pipeline/mouth/neck_front.py --low -200 --high -120 on merge 31's vince-body.rough.glb (draw vince_body, sha256 5d3d070e...) and vince-body.film.glb (sha256 7beabd7b...), mount vince_head_mount; the forward one of the two at each step (the rough one at every step; film reads -56.6, -57.7, -59.6, -63.7, -70.4, -80.7); the neck's top stands at y -120.0 mm",
+  "frontMm": [
+   [
+    0,
+    -37.8
+   ],
+   [
+    10,
+    -37.8
+   ],
+   [
+    20,
+    -39.2
+   ],
+   [
+    30,
+    -43.4
+   ],
+   [
+    40,
+    -47.5
+   ],
+   [
+    50,
+    -53.2
+   ]
+  ],
+  "marginMm": 3.0,
+  "bandMm": 6.0,
+  "archFrom": -10.0,
+  "archScale": 1.0
+ },
+ "normalsUpNote": "B1738 (3), B1773 (4). A turn of the light on the row, not of the teeth: the upper row's normals are turned 40 degrees toward up about the ear-to-ear axis; no point of a tooth moves and no stored colour changes (the two rows' stored colours differ by 2 levels; the dark was in the light). MEASURED on scratch stills of the game over merge 25, C6.21, seat at 3x, head 69630091, rows masked by paint: the lower row's mean lightness less the upper row's, ticks 80 / 92: before the turn rough +58.4 / +56.2 and film (trial D) +59.4 / +55.8; with it rough +6.9 / +6.3 and film -15.2 / -16.1. F2's laughing face (a copy, its pale px read): 9.0. Bar, two-sided: 24.0 each way.",
+ "archBackNarrowNote": "Trial E (B1752 (1)): the room-making's farthest tooth with it: film 1.6 mm (aaWidest), rough 2.35 mm (viseme_O, viseme_U) against 3.0; without it (trial D) 5.6 and 3.85.",
+ "tongueTurnNote": "B2413 (1): the tongue's normals are turned toward the back of the mouth (oneLight parts 3 at a share of 0.75, towardByPart 3: [0, 0, -1]); no colour is touched. Row: the tongue's mean lum over the upper row's at the laugh, 13.3 degrees upright: game's room rough 0.43, film 0.43; bench rough 0.38, film 0.40; the copy of F2 0.42 (trials/README.md).",
+ "lowerRowUpAtJawOpenMm": -12.0,
+ "tongueStepIn": {
+  "mouthSmileLeft": [
+   0,
+   -3.5,
+   0
+  ],
+  "mouthSmileRight": [
+   0,
+   -3.5,
+   0
+  ]
+ },
+ "tongueDown": {
+  "back": 0.1,
+  "front": 1.4,
+  "fromMm": -33,
+  "toMm": 16
+ }
+}
