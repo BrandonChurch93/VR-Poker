@@ -64,6 +64,14 @@ The commits after the table, in order: 8264f2ad (the night on paper gets the roo
 | the same, seed 122 | Open, not a pin: the shop's builder restates the row himself (STATED by him) | the 1 that fails |
 | `tests/livesound.played.test.ts`, `tests/livesound.listread.test.ts`, one literal of `tests/sound.marknumbers.test.ts` | The sound's owner's 9f336b9b (`origin/agent/pipeline-sound-street-lists`), not in the scratch and not on this branch (the lead's B2315) | Not read on the merged tree |
 
+### The street's sound files on the real page (Dec 7, 2026, 5:25 AM MT)
+
+MEASURED on 84dc281b with two files of my own in `tests/`, run and deleted, not kept. Nothing was played and nobody listened.
+
+- The loader's plan (`loadRank` of `src/sound/loader.ts` over `public/audio/manifest.json`): 871 files in the queue, 599 of them in the button's share. `street.car_pass` stands at places 507 and 508, `street.horn_far` at 509, `street.siren_pass` at 510, all in the button's share, rank 3. `bed.street` stands at place 6, rank 0.
+- The real page in the sandbox's headless browser (`?seed=2`, the vite server, `#sit` pressed, seated at 79 s): it asked for `street.car_pass.1.ogg` at 996 s after the page was opened, `street.car_pass.2.ogg` at 999 s, `street.horn_far.ogg` at 1,002 s and `street.siren_pass.ogg` at 1,009 s, each answered with status 200; `bed.street.ogg` came before the button, status 200. 546 audio requests by then, none with a status other than 200. The counts by the minute rose by 16 to 24 files a minute after the seat.
+- UNKNOWN: how soon the four files come on a player's machine. In this sandbox they came 16 minutes and more after the page was opened; a street sound due before its file has come is not played (the loader's rule 4, STATED from its head comment, not measured here).
+
 ### Read and not moved by the street
 
 - The room's 19 files: 112 passed, 2 failed, both in `tests/room.views.test.ts`; the same 2 fail on fa74ecc1.
@@ -73,7 +81,7 @@ The commits after the table, in order: 8264f2ad (the night on paper gets the roo
 - Of the engine's 15 files, 13 pass; read with them and passing: `tests/capture.focus`, `tests/copy.seated`.
 - The 31 browser files that import the room, each alone on my tip (4 on 0eb070e2, 25 on 8264f2ad, `tests/engine.headset` and `tests/engine.headsetgrade` on c4161835): 153 passed, 2 failed. The two are in `tests/scene.sal.collar.browser.test.ts` ("B1712 (1) ...": 7.3584 against 6; "B1712 (6) ...": 235 against 80) and fail on fa74ecc1 with the same values (6 passed, 2 failed there too).
 - The unit group is the back reader's (STATED by him, 3:15 AM MT, on cea01a8e with 9f336b9b merged: 520 files, 4,609 rows, 6 failed, in `tests/engine.test`, `tests/engine.keysnight`, `tests/shop.nomoney` and `tests/table.fansteps`). `tests/table.fansteps` fails without the street too (MEASURED on cea01a8e alone: "largest 7.2 mm at tick 30731"; with the street "largest 5.5 mm at tick 6587"); it is a bar, not a pin, and not the street's.
-- NOT READ by me after the ring was opened: the sound's other 54 files; `tests/sim`, `tests/tools.duck`, `tests/tools.mix`, `tests/tools.places`, `tests/tools.radiosampler`, `tests/world.bench`, `tests/world.flag`.
+- Read on the merged tree after the pins, each alone: the sound's other 54 files, 648 passed, 0 failed (648 on c4161835 too); `tests/sim`, `tests/tools.duck`, `tests/tools.mix`, `tests/tools.places`, `tests/tools.radiosampler`, `tests/world.bench`, `tests/world.flag`: 7 files, 56 passed, 0 failed.
 
 ## The files
 
