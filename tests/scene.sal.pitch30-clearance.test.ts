@@ -12,7 +12,8 @@ import { headOf } from "../src/faces/head";
 import type { Performance } from "../src/faces/types";
 import { joinSal, seatSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, builtPaths, parseGlb } from "../src/scenes/sal/built/testing";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { VIEW_FROM_SEAT } from "../src/scenes/table/layout";
 import { resolve } from "node:path";
 
 // What `npm run sal:roughcloth` (tools/sal_rough_cloth.mjs) wrote down of the rough body file: the one UV all
@@ -535,6 +536,329 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           expect(worst[group.kind]!.mm, `${tier} ${group.kind} jaw/chin -> vest (${worst[group.kind]!.at})`).toBeGreaterThanOrEqual(0);
         }
       }, 90_000);
+    }
+  },
+);
+
+// B2171 (2): the wider row of the jaw against the vest. The row of B2086 (3) reads the laugh with the jaw at 0.55 and
+// his cards with the look held on them for long; it does not read the jaw between (his own laugh sounds, F1.02 and
+// F1.03, peak at 0.451) nor the head on its way down. This row reads, with the same jaw and vest triangles and the
+// same depth of a crossing as that row:
+//   - the three laugh performances, every floor(steps / 8)th step, with the jaw at 0, 0.15, 0.30, 0.45 and 0.55
+//     (at 0 no line is spoken; else a line whose jawOpen curve is that number throughout, as that row's);
+//   - the three looks at his cards, the same steps, with the look held for long on a point of the line from the
+//     player's eye (VIEW_FROM_SEAT.from) to the cards' point, at 0.40, 0.45 ... 0.95 of the way; a pose is read when
+//     the head's world pitch stands from 12 to 24 deg.
+// Bars: 0 poses with a crossing on both tiers; no pose deeper than on 08a9b498 (a pose crossing here and not there
+// is deeper); and (B2184 (2)) 0 poses in which the rim has moved 1 mm or more while the jaw stood 15 mm clear or more
+// of the vest with no shape on it. The table JAW_VEST_08A9B498 holds the poses that crossed on 08a9b498's two body files and their depth,
+// written by this row itself run on those files with SAL_JAW_VEST_TABLE=<file> (it then writes and does not judge).
+const JAW_VEST_08A9B498: Record<string, Record<string, number>> = JSON.parse(
+  readFileSync(resolve(process.cwd(), "tests/scene.sal.jaw-vest.08a9b498.json"), "utf8"),
+) as Record<string, Record<string, number>>;
+const anyCrossing = (aTris: Tri[], bTris: Tri[]): boolean => {
+  for (const a of aTris) for (const b of bTris) if (trisIntersect(a, b)) return true;
+  return false;
+};
+describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
+  "B2171 (2): Sal's jaw and chin stay out of the vest through the laugh at every jaw opening and on the look's way down to his cards",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: 0 poses with a crossing of jaw and vest, and no pose deeper than on 08a9b498`, async () => {
+        const JAWS = [0, 0.15, 0.3, 0.45, 0.55];
+        const perfOf = (jaw: number): Performance => ({
+          v: 1, id: `TEST.JAW.${Math.round(jaw * 100)}`, man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600,
+          timing: { from: "test", checked: true },
+          curves: { jawOpen: Math.round(jaw * 255) },
+          marks: [], accents: [], mood: [], words: [], looks: [],
+          steps: { hz: 15, per: 4, picks: [] },
+        });
+        const perfs = new Map(JAWS.filter((j) => j > 0).map((j) => [`TEST.JAW.${Math.round(j * 100)}`, perfOf(j)]));
+        const paths = builtPaths(tier);
+        const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+        const man = joinSal({
+          config,
+          body: bodyGlb.scene,
+          animations: bodyGlb.animations,
+          head: headOf("Sal", tier, headGlb.scene),
+          lines: { get: (id) => (id ? perfs.get(id) ?? null : null) },
+        });
+        seatSal(man, config);
+        const hm = man.root.getObjectByName("sal_head_mount")!;
+        let headMesh: THREE.Mesh | null = null;
+        hm.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === "head") headMesh = m;
+        });
+        expect(headMesh).not.toBeNull();
+        const hPos = headMesh!.geometry.getAttribute("position");
+        const jawIdx = headMesh!.morphTargetDictionary!["jawOpen"]!;
+        const jawAttr = headMesh!.geometry.morphAttributes.position![jawIdx]!;
+        const isJawVert = new Uint8Array(hPos.count);
+        for (let i = 0; i < hPos.count; i++) {
+          const y = hPos.getY(i), z = hPos.getZ(i);
+          const d = Math.hypot(jawAttr.getX(i), jawAttr.getY(i), jawAttr.getZ(i));
+          if (d > 0.008 && y >= -0.145 && y <= -0.055 && z >= -0.035) isJawVert[i] = 1;
+        }
+        let vestMesh: THREE.Mesh | null = null;
+        man.root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === (tier === "film" ? "sal_waistcoat" : "sal_body")) vestMesh = m;
+        });
+        expect(vestMesh, `${tier}: the mesh that holds the vest`).not.toBeNull();
+        const vMesh = vestMesh!;
+        const col = tier === "rough" ? vMesh.geometry.getAttribute("color") : null;
+        const vestColoured = (i: number): boolean => col!.getX(i) < 0.2 && col!.getZ(i) > col!.getX(i) && col!.getZ(i) > 0.1;
+        const EYE = VIEW_FROM_SEAT.from;
+        const q = new THREE.Quaternion();
+        const fwd = new THREE.Vector3();
+
+        const table: Record<string, number> = {};
+        const old = JAW_VEST_08A9B498[tier] ?? {};
+        const said: string[] = [];
+        let crossingAll = 0, deeperAll = 0;
+        const firstBad: string[] = [];
+        const shapes = vestShapesOf(man.root);
+        let moved = 0, noNeed = 0, movedClearest = -Infinity, movedClearestAt = "";
+        const firstNoNeed: string[] = [];
+        const readPose = (key: string, pitchDeg: number, bucket: { poses: number; crossing: number; deeper: number; worst: number; at: string }): void => {
+          const jawTris = buildTris(bakeWorldVerts(headMesh!), headMesh!, (a, b, c) => !!(isJawVert[a] && isJawVert[b] && isJawVert[c]));
+          const ofVest = (a: number, b: number, c: number, _mx: number, my: number): boolean => my >= 0.75 && (tier === "film" || (vestColoured(a) && vestColoured(b) && vestColoured(c)));
+          const vestTris = buildTris(bakeWorldVerts(vMesh), vMesh, ofVest);
+          expect(vestTris.length, `${tier}: the vest's triangles read`).toBeGreaterThan(100);
+          bucket.poses++;
+          // B2184 (2): where the rim has moved 1 mm or more, how clear the jaw stood of the vest with no shape at all.
+          const moveMm = vestMoveMm(shapes);
+          if (moveMm >= 1) {
+            const kept = shapes.map((s) => s.mesh.morphTargetInfluences![s.index] ?? 0);
+            for (const s of shapes) s.mesh.morphTargetInfluences![s.index] = 0;
+            const bare = buildTris(bakeWorldVerts(vMesh), vMesh, ofVest);
+            shapes.forEach((s, i) => { s.mesh.morphTargetInfluences![s.index] = kept[i]!; });
+            const clearMm = anyCrossing(jawTris, bare) ? -1 : exactSignedDistMm(jawTris, bare).signedMm;
+            moved++;
+            if (clearMm > movedClearest) { movedClearest = clearMm; movedClearestAt = `${key} moved ${moveMm.toFixed(2)}mm`; }
+            if (clearMm >= 15) {
+              noNeed++;
+              if (firstNoNeed.length < 6) firstNoNeed.push(`${key} clear ${clearMm.toFixed(2)}mm moved ${moveMm.toFixed(2)}mm`);
+            }
+          }
+          if (!anyCrossing(jawTris, vestTris)) return;
+          const r = exactSignedDistMm(jawTris, vestTris);
+          table[key] = Math.round(r.signedMm * 100) / 100;
+          bucket.crossing++;
+          const was = old[key];
+          const deeper = was === undefined || r.signedMm < was - 0.005;
+          if (deeper) bucket.deeper++;
+          if (firstBad.length < 6) firstBad.push(`${key} p=${pitchDeg.toFixed(1)}° ${r.signedMm.toFixed(2)}mm (08a9b498: ${was === undefined ? "no crossing" : `${was.toFixed(2)}mm`})`);
+          if (r.signedMm < bucket.worst) { bucket.worst = r.signedMm; bucket.at = key; }
+        };
+        const pitchNow = (): number => {
+          hm.getWorldQuaternion(q);
+          fwd.set(0, 0, 1).applyQuaternion(q);
+          return (Math.atan2(-fwd.y, Math.hypot(fwd.x, fwd.z)) * 180) / Math.PI;
+        };
+
+        // The laugh at each jaw opening.
+        for (const jaw of JAWS) {
+          const bucket = { poses: 0, crossing: 0, deeper: 0, worst: Infinity, at: "" };
+          for (let vIdx = 0; vIdx < 3; vIdx++) {
+            const clipName = `sal.action.laugh.${vIdx + 1}`;
+            const clip = man.clips.get(clipName)!;
+            const world = emptyWorld(config, 1988);
+            world.men.Sal.action = "laugh";
+            world.men.Sal.variant = vIdx;
+            world.men.Sal.actionSince = 0;
+            world.men.Sal.actionUntil = clip.steps * 4 + 10;
+            world.men.Sal.lookPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromEyes = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromShoulders = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromStand = CARDS_LOOK_POINT;
+            world.men.Sal.lookSince = -120;
+            if (jaw > 0) {
+              world.men.Sal.lineId = `TEST.JAW.${Math.round(jaw * 100)}`;
+              world.men.Sal.lineSince = 0;
+              world.men.Sal.lineUntil = clip.steps * 4 + 10;
+            }
+            const stepInc = Math.max(1, Math.floor(clip.steps / 8));
+            for (let s = 0; s < clip.steps; s += stepInc) {
+              man.drawAt(world, s * 4, { play: { name: clipName, step: s } });
+              if (jaw > 0 && headMesh!.morphTargetInfluences) {
+                headMesh!.morphTargetInfluences[jawIdx] = Math.max(headMesh!.morphTargetInfluences[jawIdx] ?? 0, jaw);
+              }
+              man.root.updateMatrixWorld(true);
+              readPose(`laugh.${vIdx + 1}|jaw${jaw.toFixed(2)}|s${s}`, pitchNow(), bucket);
+            }
+          }
+          crossingAll += bucket.crossing; deeperAll += bucket.deeper;
+          said.push(`laugh jaw ${jaw.toFixed(2)}: poses ${bucket.poses}, crossing ${bucket.crossing}, deeper than 08a9b498 ${bucket.deeper}${bucket.crossing ? `, worst ${bucket.worst.toFixed(2)}mm at ${bucket.at}` : ""}`);
+        }
+
+        // The look's way down to his cards: world pitch from 12 to 24 deg.
+        {
+          const bucket = { poses: 0, crossing: 0, deeper: 0, worst: Infinity, at: "" };
+          let pMin = Infinity, pMax = -Infinity;
+          for (let k = 0; k < 12; k++) {
+            const way = 0.4 + 0.05 * k;
+            const at: [number, number, number] = [
+              EYE[0] + (CARDS_LOOK_POINT[0] - EYE[0]) * way,
+              EYE[1] + (CARDS_LOOK_POINT[1] - EYE[1]) * way,
+              EYE[2] + (CARDS_LOOK_POINT[2] - EYE[2]) * way,
+            ];
+            for (let vIdx = 0; vIdx < 3; vIdx++) {
+              const clipName = `sal.action.look-at-his-cards.${vIdx + 1}`;
+              const clip = man.clips.get(clipName)!;
+              const world = emptyWorld(config, 1988);
+              world.men.Sal.action = "look at his cards";
+              world.men.Sal.variant = vIdx;
+              world.men.Sal.actionSince = 0;
+              world.men.Sal.actionUntil = clip.steps * 4 + 10;
+              world.men.Sal.lookPoint = at;
+              world.men.Sal.lookFromPoint = at;
+              world.men.Sal.lookFromEyes = at;
+              world.men.Sal.lookFromShoulders = at;
+              world.men.Sal.lookFromStand = at;
+              world.men.Sal.lookSince = -120;
+              const stepInc = Math.max(1, Math.floor(clip.steps / 8));
+              for (let s = 0; s < clip.steps; s += stepInc) {
+                man.drawAt(world, s * 4, { play: { name: clipName, step: s } });
+                man.root.updateMatrixWorld(true);
+                const pitchDeg = pitchNow();
+                if (pitchDeg < 12 || pitchDeg > 24) continue;
+                pMin = Math.min(pMin, pitchDeg); pMax = Math.max(pMax, pitchDeg);
+                readPose(`cards.${vIdx + 1}|way${way.toFixed(2)}|s${s}`, pitchDeg, bucket);
+              }
+            }
+          }
+          expect(bucket.poses, `${tier}: poses read on the look's way down (world pitch 12 to 24 deg)`).toBeGreaterThanOrEqual(40);
+          crossingAll += bucket.crossing; deeperAll += bucket.deeper;
+          said.push(`way down (pitch ${pMin.toFixed(1)} to ${pMax.toFixed(1)}°): poses ${bucket.poses}, crossing ${bucket.crossing}, deeper than 08a9b498 ${bucket.deeper}${bucket.crossing ? `, worst ${bucket.worst.toFixed(2)}mm at ${bucket.at}` : ""}`);
+        }
+        console.log(`MEASURED B2171(2) ${tier}: ${said.join("; ")}`);
+        console.log(`MEASURED B2184(2) ${tier}: poses where the rim moved 1 mm or more ${moved}; of those, with the jaw 15 mm clear or more of the vest unmoved ${noNeed}; the clearest pose in which it moved ${moved ? `${movedClearest.toFixed(2)}mm (${movedClearestAt})` : "none"}`);
+        const tableFile = process.env.SAL_JAW_VEST_TABLE;
+        if (tableFile) {
+          const all = existsSync(tableFile) ? (JSON.parse(readFileSync(tableFile, "utf8")) as Record<string, Record<string, number>>) : {};
+          all[tier] = table;
+          writeFileSync(tableFile, `${JSON.stringify(all, null, 1)}\n`);
+          return;
+        }
+        expect(noNeed, `${tier}: poses where the rim moved 1 mm or more with the jaw 15 mm clear or more (first: ${firstNoNeed.join("; ")})`).toBe(0);
+        expect(deeperAll, `${tier}: poses deeper than on 08a9b498 (first: ${firstBad.join("; ")})`).toBe(0);
+        expect(crossingAll, `${tier}: poses with a crossing of jaw and vest (first: ${firstBad.join("; ")})`).toBe(0);
+      }, 120_000);
+    }
+  },
+);
+
+// The vest's shapes on a man: every shape whose name begins `vestYield` (one on 5c05c3b7, one a side since), with
+// the longest move it gives any point. The rim's move in a pose is the shape's weight times that.
+function vestShapesOf(root: THREE.Object3D): { mesh: THREE.Mesh; index: number; name: string; longestMm: number }[] {
+  const shapes: { mesh: THREE.Mesh; index: number; name: string; longestMm: number }[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.morphTargetDictionary) return;
+    for (const [name, at] of Object.entries(m.morphTargetDictionary)) {
+      if (!name.startsWith("vestYield") || !m.geometry.morphAttributes.position?.[at]) continue;
+      const d = m.geometry.morphAttributes.position[at]!;
+      let longest = 0;
+      for (let i = 0; i < d.count; i++) longest = Math.max(longest, Math.hypot(d.getX(i), d.getY(i), d.getZ(i)));
+      shapes.push({ mesh: m, index: at, name, longestMm: longest * 1000 });
+    }
+  });
+  return shapes;
+}
+const vestMoveMm = (shapes: { mesh: THREE.Mesh; index: number; longestMm: number }[]): number => {
+  let mm = 0;
+  for (const s of shapes) mm = Math.max(mm, (s.mesh.morphTargetInfluences![s.index] ?? 0) * s.longestMm);
+  return mm;
+};
+
+// B2171 (3): the move without need. With him at rest and looking at the player the vest stands 18 mm or more clear
+// of the jaw at every jaw opening with no shape at all (MEASURED, the lab of B2171's mail), so the vest's rim has no
+// cause to move while he speaks. Read: no action, the look held for long on the player's eye (VIEW_FROM_SEAT.from);
+//   - a line whose jawOpen curve is one number throughout, 0 to 1 in steps of 0.05, at ticks 0, 150, 300, 450;
+//   - each line of his in public/faces whose jawOpen curve peaks at 0.6 or over (10 lines, 0.60 to 0.75, on this
+//     branch's tree; 6 lines, 0.64 to 0.75, on the join's 013c84c5), the file itself given to the man, at the tick
+//     of its peak frame.
+// What is read: on each mesh, for each shape whose name begins `vestYield`, the shape's weight times the longest move the shape gives any
+// of its points. Bar: under 1 mm in every pose, on both tiers.
+describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
+  "B2171 (3): the vest's rim moves under 1 mm while Sal speaks at rest, looking at the player",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: vestYield moves no point 1 mm or more at any jaw opening, nor at the peaks of his widest lines`, async () => {
+        const facesDir = resolve(process.cwd(), "public/faces");
+        const index = JSON.parse(readFileSync(resolve(facesDir, "index.json"), "utf8")) as { rows: Record<string, { man: string }> };
+        const wide: { id: string; perf: Performance; frame: number; peak: number }[] = [];
+        for (const id of Object.keys(index.rows)) {
+          if (index.rows[id]!.man !== "Sal") continue;
+          const file = resolve(facesDir, `${id}.json`);
+          if (!existsSync(file)) continue;
+          const perf = JSON.parse(readFileSync(file, "utf8")) as Performance;
+          const curve = (perf.curves as Record<string, string | number>).jawOpen;
+          if (typeof curve !== "string") continue;
+          const bytes = Buffer.from(curve, "base64");
+          let peak = 0, frame = 0;
+          for (let f = 0; f < bytes.length; f++) if (bytes[f]! > peak) { peak = bytes[f]!; frame = f; }
+          if (peak / 255 >= 0.6) wide.push({ id, perf, frame, peak: peak / 255 });
+        }
+        expect(wide.length, "his lines whose jaw peaks at 0.6 or over").toBeGreaterThanOrEqual(6);
+        const perfs = new Map<string, Performance>(wide.map((w) => [w.id, w.perf]));
+        const flat: number[] = [];
+        for (let k = 0; k <= 20; k++) {
+          const jaw = k * 0.05;
+          flat.push(jaw);
+          perfs.set(`TEST.FLAT.${k}`, {
+            v: 1, id: `TEST.FLAT.${k}`, man: "Sal", kind: "line", silent: true, seconds: 10, hz: 60, frames: 600,
+            timing: { from: "test", checked: true },
+            curves: { jawOpen: Math.round(jaw * 255) },
+            marks: [], accents: [], mood: [], words: [], looks: [],
+            steps: { hz: 15, per: 4, picks: [] },
+          });
+        }
+        const paths = builtPaths(tier);
+        const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+        const man = joinSal({
+          config,
+          body: bodyGlb.scene,
+          animations: bodyGlb.animations,
+          head: headOf("Sal", tier, headGlb.scene),
+          lines: { get: (id) => (id ? perfs.get(id) ?? null : null) },
+        });
+        seatSal(man, config);
+        const shapes = vestShapesOf(man.root);
+        expect(shapes.length, `${tier}: meshes that carry vestYield`).toBeGreaterThan(0);
+        const EYE = VIEW_FROM_SEAT.from;
+        let worst = 0, worstAt = "", poses = 0, over = 0, widestJaw = 0;
+        const read = (id: string | null, tick: number, lineSince: number, tag: string): void => {
+          const world = emptyWorld(config, 1988);
+          world.tick = tick;
+          world.men.Sal.lookPoint = [EYE[0], EYE[1], EYE[2]];
+          world.men.Sal.lookFromPoint = [EYE[0], EYE[1], EYE[2]];
+          world.men.Sal.lookSince = -120;
+          if (id) {
+            world.men.Sal.lineId = id;
+            world.men.Sal.lineSince = lineSince;
+            world.men.Sal.lineUntil = lineSince + 4000;
+          }
+          const got = man.drawAt(world, tick, {}) as unknown as { face: { shapes: Record<string, number> } };
+          const jawOpen = got.face.shapes.jawOpen ?? 0;
+          widestJaw = Math.max(widestJaw, jawOpen);
+          const mm = vestMoveMm(shapes);
+          poses++;
+          if (mm >= 1) over++;
+          if (mm > worst) { worst = mm; worstAt = `${tag} (jawOpen drawn ${jawOpen.toFixed(3)})`; }
+        };
+        for (let k = 0; k < flat.length; k++) for (const tick of [0, 150, 300, 450]) read(flat[k]! > 0 ? `TEST.FLAT.${k}` : null, tick, 0, `flat jaw ${flat[k]!.toFixed(2)} tick ${tick}`);
+        for (const w of wide) {
+          const tick = Math.round((w.frame * config.clock.tickHz) / w.perf.hz);
+          read(w.id, tick, 0, `${w.id} frame ${w.frame} (peak ${w.peak.toFixed(3)})`);
+        }
+        console.log(`MEASURED B2171(3) ${tier}: poses ${poses} (flat ${flat.length * 4}, lines ${wide.length}: ${wide.map((w) => `${w.id}@${w.frame}=${w.peak.toFixed(3)}`).join(" ")}); widest jawOpen drawn ${widestJaw.toFixed(3)}; poses with the rim moved 1 mm or more ${over}; greatest move ${worst.toFixed(2)}mm at ${worstAt}; the shape's longest move ${shapes.map((s) => `${s.mesh.name} ${s.name} ${s.longestMm.toFixed(2)}mm`).join(", ")}`);
+        expect(widestJaw, `${tier}: the jaw did open in the poses read`).toBeGreaterThan(0.6);
+        expect(worst, `${tier}: the rim's greatest move at rest (${worstAt})`).toBeLessThan(1);
+      }, 60_000);
     }
   },
 );

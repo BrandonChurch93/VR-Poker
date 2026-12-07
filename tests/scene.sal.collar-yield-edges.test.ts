@@ -105,7 +105,7 @@ describe("B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full wei
   }
 });
 
-// B2086 (3) / B2116 (1): the same bar for the second shape, `vestYield` (the vest's upper rim beside the neck, baked
+// B2086 (3) / B2116 (1): the same bar for the vest's shapes, `vestYieldL` and `vestYieldR` (the vest's upper rim beside the neck, baked
 // by scripts/add-sal-collar-yield.mts): at full weight no triangle edge of the vest that the shape moves is longer
 // than 1.5 times its length at rest, on both tiers. Read twice: the shape alone (the laugh, head level, where the
 // collar's shape is at 0), and with every other shape of the same mesh at full weight as well (his cards, where both
@@ -122,11 +122,15 @@ describe("B2086 (3): Sal vestYield edge-length ratio stays <= 1.5x at full weigh
         if (!mesh.isMesh) return;
         const dict = mesh.morphTargetDictionary;
         const morphs = mesh.geometry?.morphAttributes.position;
-        if (!dict || dict["vestYield"] === undefined || !morphs || !morphs[dict["vestYield"]]) return;
+        // B2171: the shape is two, one a side (`vestYieldL`, `vestYieldR`); each is read as the shape, the other
+        // side's among "the mesh's other shapes".
+        for (const name of ["vestYieldL", "vestYieldR"]) {
+        const shapeAt = dict?.[name];
+        if (shapeAt === undefined || !morphs || !morphs[shapeAt]) continue;
         foundTarget++;
         const pos = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
-        const vest = morphs[dict["vestYield"]] as THREE.BufferAttribute;
-        const others = morphs.filter((_m, k) => k !== dict["vestYield"]) as THREE.BufferAttribute[];
+        const vest = morphs[shapeAt] as THREE.BufferAttribute;
+        const others = morphs.filter((_m, k) => k !== shapeAt) as THREE.BufferAttribute[];
         const index = mesh.geometry.getIndex();
         const triCount = index ? Math.floor(index.count / 3) : Math.floor(pos.count / 3);
         const seen = new Set<string>();
@@ -159,11 +163,12 @@ describe("B2086 (3): Sal vestYield edge-length ratio stays <= 1.5x at full weigh
           checkEdge(i1, i2);
           checkEdge(i2, i0);
         }
+        }
       });
       console.log(
         `MEASURED B2086(3) ${tier} vestYield edges: targets=${foundTarget} edges read=${read.alone.edges} greatest move=${maxMoveMm.toFixed(2)}mm; alone worst ${read.alone.ratio.toFixed(3)}x ${read.alone.at}; with the mesh's other shapes worst ${read.together.ratio.toFixed(3)}x ${read.together.at}`,
       );
-      expect(foundTarget, `${tier} must have the vestYield morph target`).toBeGreaterThan(0);
+      expect(foundTarget, `${tier} must have the vestYieldL and vestYieldR morph targets`).toBeGreaterThanOrEqual(2);
       expect(read.alone.edges, `${tier} must have edges the vestYield shape moves`).toBeGreaterThan(0);
       expect(read.alone.ratio, `${tier} vestYield alone, worst edge ${read.alone.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
       expect(read.together.ratio, `${tier} vestYield with the mesh's other shapes, worst edge ${read.together.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
