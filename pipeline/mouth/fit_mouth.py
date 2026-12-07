@@ -621,6 +621,25 @@ def main():
             tips.append(k); Qc[k] = 0.5 * (Q[a_].astype(float) + Q[b_].astype(float))
             for i in range(len(names)):
                 Dc[i][k] = 0.5 * (np.asarray(shapes[i][loop_rows[a_]], float) + np.asarray(shapes[i][loop_rows[b_]], float))
+    # zigsShut (off unless a fit names it; a fit without it is left byte for byte as it was): {"turns": [[from, to]]}.
+    # Where the lip's edge steps back in depth between two neighbouring points, the band's triangle on that edge is
+    # seen on edge from the seat (Sal's 17e026e3, row 11669: 88.9 to 89.8 degrees from flat-on, 70 px long, 0.07 px
+    # wide, and the rough tier's 4 samples a px take it in single samples through the skin: 3 px). The copies of the
+    # loop's points that stand between `from` and `to` round the mouth are drawn together at their middle, at rest
+    # and in every shape, and the band's triangle between them (no area left) is not written. The skin is not touched.
+    zs = fit.get("zigsShut")
+    zs = zs.get(a.tier, zs) if isinstance(zs, dict) and isinstance(zs.get(a.tier), dict) else zs
+    shut_groups = []
+    if zs:
+        for u, w_ in zs.get("turns", []):
+            grp = [k for k in range(L) if float(u) - 1e-6 <= turn[k] <= float(w_) + 1e-6]
+            if len(grp) >= 2:
+                apart = round(float(max(np.linalg.norm(Qc[i_] - Qc[j_]) for i_ in grp for j_ in grp)) * 1000, 2)
+                Qc[grp] = Qc[grp].mean(0)
+                for i in range(len(names)):
+                    Dc[i][grp] = Dc[i][grp].mean(0)
+                shut_groups.append(grp)
+                report.setdefault("zigsShut", []).append({"turns": [float(u), float(w_)], "loopPoints": [int(k) for k in grp], "headRows": [int(loop_rows[k]) for k in grp], "stoodApartMm": apart})
     report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
                                          "lengthMm": [round(float(np.linalg.norm(Q[k].astype(float) - Qc[k])) * 1000, 2) for k in tips]}
     loop_new = np.arange(n_new, n_new + L)                      # copies of the loop's points, in the hollow's colour
@@ -723,6 +742,12 @@ def main():
         else:
             band.append((loop_new[la], kb, ka)); k += 1
     band = np.array(band, dtype=np.int64)
+    if shut_groups:                                              # zigsShut: the triangles left with no area
+        gone = np.zeros(len(band), bool)
+        for grp in shut_groups:
+            gone |= np.isin(band, loop_new[grp]).sum(1) >= 2
+        band = band[~gone]
+        report["zigsShut"][0]["bandTrianglesNotWritten"] = int(gone.sum())
     # the skin's own edge runs one way; the band must run the other way along it
     first_edge_with_skin = (loop_rows.index(loop_rows[lo[0]]) + 1) % L == lo[1] if L > 1 else True
     # lo runs with rising turn; loop_rows runs as the skin's triangles do. If both run the same way, flip the band.
@@ -777,6 +802,8 @@ def main():
     # `mm` toward the hollow's middle at rest (a negative `mm` away from it); their steps in every shape are kept. No
     # tooth, gum or tongue moves. MEASURED on Sal's rough (trial stills, the piece painted against unpainted): the dots
     # stand where the triangle faces the eye at a grazing angle (2 cm higher: 8 px) and are gone where it faces away.
+    if os.environ.get("MOUTH_RINGS_OUT"):                      # for a tracing tool only: each point of the piece with its ring and its place round the mouth
+        np.savez(os.environ["MOUTH_RINGS_OUT"], n_old=n_old, ring=ring, pturn=pturn, part=pp, loop=n_old + n_new + np.arange(L), loop_turn=turn)
     wi = fit.get("wallsIn")
     wi = (wi.get(a.tier, []) if isinstance(wi, dict) else wi) if wi else None
     if wi:
@@ -843,6 +870,27 @@ def main():
             report["texel"] = {"note": f"no colour picture read ({e}); point colours are written as they are"}
     gain = fit.get("colourGain", 1.0)
     pc = np.concatenate([piece["col"].astype(float), np.tile(np.array(fit.get("lipEdgeColour", [0.22, 0.045, 0.04])), (L, 1))]) * gain / texel
+    # lipEdgeOwn (off unless a fit names it; B1808 (5)): the piece's copies of the lip loop's points take the lip's own
+    # colour, each the head's colour picture at its skin point's uv times that point's colour, in place of the one dark
+    # red of lipEdgeColour. Where the band's edge stands a part of a px outside the skin's edge it is then drawn in the
+    # colour of the lip beside it. `share` (default 1) mixes it with lipEdgeColour; no channel passes 1.
+    leo = fit.get("lipEdgeOwn")
+    leo = leo.get(a.tier, leo) if isinstance(leo, dict) and isinstance(leo.get(a.tier), (dict, bool, int, float)) else leo
+    if leo:
+        from PIL import Image
+        share = float(leo.get("share", 1.0)) if isinstance(leo, dict) else 1.0
+        mat = g["materials"][draw["prim"]["material"]]
+        al = np.asarray(Image.open(io.BytesIO(glbio.image_bytes(g, bin_, g["textures"][mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]))).convert("RGB"))
+        uvl = np.asarray(A["TEXCOORD_0"][loop_rows], float)
+        yy = np.clip((uvl[:, 1] * al.shape[0]).astype(int), 0, al.shape[0] - 1); xx = np.clip((uvl[:, 0] * al.shape[1]).astype(int), 0, al.shape[1] - 1)
+        own = srgb_to_linear(al[yy, xx])
+        if "COLOR_0" in A:
+            own = own * np.asarray(A["COLOR_0"][loop_rows], float)[:, :3]
+        own = own * np.array((mat["pbrMetallicRoughness"].get("baseColorFactor") or [1, 1, 1, 1])[:3], float)
+        was = pc[n_new:n_new + L].copy()
+        pc[n_new:n_new + L] = np.minimum((1 - share) * was + share * own / texel, 1.0)
+        report["lipEdgeOwn"] = {"share": share, "points": int(L), "meanLinear": [round(float(x), 4) for x in own.mean(0)],
+                                "darkestLinear": [round(float(x), 4) for x in own.min(0)], "palestLinear": [round(float(x), 4) for x in own.max(0)]}
     # A point's colour is never over 1 (tests/scene.sal.pbr-and-budget.test.ts; a colour over 1 cannot be written in the
     # head's whole-number colours). The teeth stand on the head's palest texel and cannot be paler than it: each channel
     # of the teeth is brought down by one number so that their palest point is 1 and their shading is kept. Paler teeth
