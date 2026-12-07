@@ -24,7 +24,7 @@ def band(tier, fov, box):
         gy = np.nonzero(green[y0:y1, x])[0]; ty = np.nonzero(tint[y0:y1, x])[0]
         if len(gy) and len(ty) and ty.max() > gy.max(): A[y0 + gy.max() + 1:y0 + ty.max() + 1, x] = skin[y0 + gy.max() + 1:y0 + ty.max() + 1, x]
     lit = A & (lum > K['lumOver'])
-    u = [430, 410, 790, 640] if fov == '13.3' else [int(round(W / 2 + (v - (W, H)[i % 2] / 2) * k)) for i, v in enumerate([430, 410, 790, 640])]
+    u = [430, 410, 790, 640] if fov == '13.3' else [int(round((W, H)[i % 2] / 2 + (v - (W, H)[i % 2] / 2) * k)) for i, v in enumerate([430, 410, 790, 640])]
     BL = np.zeros(lum.shape, bool); BL[u[1]:u[3], u[0]:u[2]] = tint[u[1]:u[3], u[0]:u[2]]; red = (r - g > 110) & (r - b > 110)
     SEEN[(tier, fov)] = {'boxPx': u, 'pxWithBlueInThem': int(BL.sum()), 'ofThemLitOverLum': int((BL & (lum > K['lumOver'])).sum()), 'upperRowPx': int(red[u[1]:u[3], u[0]:u[2]].sum()), 'lowerRowPx': int(green[u[1]:u[3], u[0]:u[2]].sum())}
     return {'boxPx': box, 'skinPx': int(A.sum()), 'litOverLum': int(lit.sum()), 'barPx': 0, 'met': bool(int(lit.sum()) == 0), 'theirLumMost': round(float(lum[lit].max()), 1) if lit.any() else None, 'lowerRowPxInTheBox': int(green[y0:y1, x0:x1].sum())}
