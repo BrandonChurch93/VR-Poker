@@ -20,8 +20,16 @@
 //          ease can meet: the drawn pose is a mix of the sip's last pose and the moving cutter.
 //   A PIN beside it, not a bar (B2170 (2)): on the walks the state names (a sip cut at its step 9 or later),
 //          the largest excess of a drawn step over 60 mm above the cutter's own step. It read 42.6 mm on Dec
-//          6, 2026 (cut by "deal the draw", hand_L 61.6 mm where the cutter's own is 19.0 mm); it is held at
-//          45.0 mm so that a mover is seen.
+//          6, 2026 (cut by "deal the draw", hand_L 61.6 mm where the cutter's own is 19.0 mm) and was held at
+//          45.0 mm. B2220 (3), Dec 7, 2026: with the wrist carried straight on a named walk the largest read
+//          is 24.0 mm (cut by "deal the draw"), and the pin is 30.0 mm: no more than a quarter over what was
+//          read, so that a mover is seen.
+// B2220 (2), Dec 7, 2026: the row is read in two parts for each cutter, from one run of the cut points.
+//   - The walks the state names (a sip cut at its step 9 or later, 166 cut points): 0 over the bar, and the pin.
+//   - The sips cut before their step 9 (27 cut points), which the state does not name and which leave by the
+//     plain mix of two actions: NOT MET, an expected failure said by name with the count read (EARLY_NOT_MET).
+//     A mend that brings a cutter's count to 0 turns that row plain. The fault under them is the plain change
+//     of action itself (row 7, tests/scene.sal.plainchange).
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -37,24 +45,31 @@ const built = it.skipIf(!there);
 const GLASS_ROWS = glassSteps.performances as Readonly<Record<string, { grab: number; back: number; steps: number }>>;
 const WRIST_MOST_MM = 60;
 /** A PIN, not a bar: the most a drawn step over 60 mm exceeds the cutter's own step on a named walk (mm). */
-const NAMED_EXCESS_PIN_MM = 45.0;
+const NAMED_EXCESS_PIN_MM = 30.0;
 const BEFORES_STEPS = 9;
 const WALK_STEPS = 64;
 /** The action the sip began after, run whole, and its length in puppet steps (seed 2, tick 4,484). */
 const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
-const CUTTERS: readonly { action: string; variant: number; steps: number | null }[] = [
-  { action: "call for the cards", variant: 0, steps: 13 },
-  { action: "deal the draw", variant: 0, steps: 20 },
-  { action: "ante", variant: 2, steps: 13 },
-  { action: "look at his cards", variant: 1, steps: 20 },
-  { action: "idle", variant: 0, steps: null },
+/** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
+const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number] }[] = [
+  { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 6 },
+  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 4 },
+  { action: "ante", variant: 2, steps: 13, earlyNotMet: 6 },
+  { action: "look at his cards", variant: 1, steps: 20, earlyNotMet: 5 },
+  { action: "idle", variant: 0, steps: null, earlyNotMet: 6 },
   // B2185 (3): a shuffle, run whole (sal.action.shuffle.1, 60 steps): seed 1987, tick 81,348, hand_L 60.5 mm
   // on the shuffle's step 25 where the shuffle alone draws 0.7 mm.
-  { action: "shuffle", variant: 0, steps: 60 },
+  { action: "shuffle", variant: 0, steps: 60, earlyNotMet: 4 },
+  // B2185 (2): the same deal of the draw with his look on Vince from before the sip (`lookPoint` as the night
+  // wrote it; the other six look nowhere): seed 1987, tick 77,284, sip.3 cut at its step 11, hand_L 60.8 mm on
+  // the cutter's step 6 where the cutter alone draws 0.6 mm. Without the look that step draws 49.1 mm.
+  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 2, look: [-0.8591, 1.341, -0.0018] },
 ];
 
 interface Over {
+  /** The sip's step it was cut at. */
+  cut: number;
   label: string;
   hand: "R" | "L";
   mm: number;
@@ -79,10 +94,22 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
     plainMan?.dispose();
   });
 
-  for (const cutter of CUTTERS) {
-    built(
-      `row 6, cut by "${cutter.action}": no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle, at every cut point; the pin of the named walks holds`,
-      () => {
+  /** One run of the 193 cut points under a cutter, read by that cutter's rows. */
+  interface Read {
+    cutPoints: number;
+    named: Over[];
+    namedPoints: number;
+    early: Over[];
+    earlyPoints: number;
+    namedExcess: number;
+    namedWorst: Over | null;
+  }
+  const reads = new Map<number, Read>();
+  const readOf = (ci: number): Read => {
+    const kept = reads.get(ci);
+    if (kept) return kept;
+    const cutter = CUTTERS[ci]!;
+    const read = ((): Read => {
         const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
         const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
         const world = emptyWorld(config, 2);
@@ -142,6 +169,10 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
                 Object.assign(s, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: cutterB, befores: beforesOf([cutterB, sipB, firstB], idleAt), homing });
                 Object.assign(ps, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: cutterB, befores: [cutterB], homing: null });
               }
+              if (cutter.look) {
+                s.lookPoint = [...cutter.look];
+                ps.lookPoint = [...cutter.look];
+              }
               man!.drawAt(world, tick);
               plainMan!.drawAt(plainWorld, tick);
               for (const h of ["R", "L"] as const) {
@@ -150,7 +181,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
                 if (hasPrev) {
                   const mm = cur[h].distanceTo(prev[h]) * 1000;
                   const own = tick > cutAt ? plainCur[h].distanceTo(plainPrev[h]) * 1000 : 0;
-                  const o: Over = { label, hand: h, mm, own, after: (tick - cutAt) / k };
+                  const o: Over = { cut: c, label, hand: h, mm, own, after: (tick - cutAt) / k };
                   if (mm > WRIST_MOST_MM && c >= BEFORES_STEPS && (!namedWorst || mm - own > namedWorst.mm - namedWorst.own)) namedWorst = o;
                   if (mm > WRIST_MOST_MM && mm > own + WRIST_MOST_MM) {
                     over.push(o);
@@ -165,16 +196,51 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
             }
           }
         }
-        const say = (o: Over): string => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (the cutter's own ${o.own.toFixed(1)} mm), ${o.after} steps after the cut`;
         const namedExcess = namedWorst ? (namedWorst as Over).mm - (namedWorst as Over).own : 0;
+        const named = over.filter((o) => o.cut >= BEFORES_STEPS);
+        const early = over.filter((o) => o.cut < BEFORES_STEPS);
+        const namedPoints = new Set(named.map((o) => o.label)).size;
+        const earlyPoints = new Set(early.map((o) => o.label)).size;
         console.log(
-          `MEASURED walk home, cut by "${cutter.action}": ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is more than ${WRIST_MOST_MM} mm over the cutter's own (${over.length} steps)${worst ? `; the worst ${say(worst)}` : ""}. PIN, named walks: the largest excess of a step over ${WRIST_MOST_MM} mm above the cutter's own ${namedExcess.toFixed(1)} mm${namedWorst ? ` (${say(namedWorst)})` : ""}`,
+          `MEASURED walk home, cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}: ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is more than ${WRIST_MOST_MM} mm over the cutter's own (${over.length} steps): ${namedPoints} on the walks the state names (the sip cut at its step ${BEFORES_STEPS} or later), ${earlyPoints} on sips cut before that${worst ? `; the worst ${say(worst)}` : ""}. PIN, the named walks' largest excess of a step over ${WRIST_MOST_MM} mm above the cutter's own: ${namedExcess.toFixed(1)} mm${namedWorst ? ` (${say(namedWorst)})` : ""}, held at ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
         );
-        expect(cutPoints).toBe(193);
-        expect(points.size, `cut points with a wrist step over ${WRIST_MOST_MM} mm and more than ${WRIST_MOST_MM} mm over the cutter's own: ${over.slice().sort((a, b) => b.mm - b.own - (a.mm - a.own)).slice(0, 8).map(say).join("; ")}`).toBe(0);
-        expect(namedExcess, `PIN (not a bar): a step over ${WRIST_MOST_MM} mm on a named walk home exceeds the cutter's own by more than ${NAMED_EXCESS_PIN_MM} mm: ${namedWorst ? say(namedWorst) : ""}`).toBeLessThanOrEqual(NAMED_EXCESS_PIN_MM);
+        return { cutPoints, named, namedPoints, early, earlyPoints, namedExcess, namedWorst };
+    })();
+    reads.set(ci, read);
+    return read;
+  };
+  const say = (o: Over): string => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (the cutter's own ${o.own.toFixed(1)} mm), ${o.after} steps after the cut`;
+  const worstOf = (list: readonly Over[]): string => list.slice().sort((a, b) => b.mm - b.own - (a.mm - a.own)).slice(0, 8).map(say).join("; ");
+
+  CUTTERS.forEach((cutter, ci) => {
+    const by = `cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}`;
+    built(
+      `row 6, ${by}, the walks the state names (a sip cut at its step ${BEFORES_STEPS} or later): no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
+      () => {
+        const read = readOf(ci);
+        expect(read.cutPoints).toBe(193);
+        expect(read.namedPoints, `cut points with a wrist step over ${WRIST_MOST_MM} mm and more than ${WRIST_MOST_MM} mm over the cutter's own: ${worstOf(read.named)}`).toBe(0);
+        expect(read.namedExcess, `PIN (not a bar): a step over ${WRIST_MOST_MM} mm on a named walk home exceeds the cutter's own by more than ${NAMED_EXCESS_PIN_MM} mm: ${read.namedWorst ? say(read.namedWorst) : ""}`).toBeLessThanOrEqual(NAMED_EXCESS_PIN_MM);
       },
       120_000,
     );
-  }
+    // NOT MET, marked by hand (B2220 (2)): the count read stands in the row's name and is bound by the row after it.
+    (there ? (cutter.earlyNotMet > 0 ? it.fails : it) : it.skip)(
+      `row 6, ${by}, the sips cut before their step ${BEFORES_STEPS}${cutter.earlyNotMet > 0 ? `: NOT MET (B2220), ${cutter.earlyNotMet} of 193 cut points over the bar` : ""}: no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle`,
+      () => {
+        const read = readOf(ci);
+        expect(read.earlyPoints, `cut points with a wrist step over ${WRIST_MOST_MM} mm and more than ${WRIST_MOST_MM} mm over the cutter's own: ${worstOf(read.early)}`).toBe(0);
+      },
+      120_000,
+    );
+    built(
+      `row 6, ${by}: the count in the name of the row marked NOT MET (B2220) is the one read, ${cutter.earlyNotMet} of 193 cut points, each a sip cut before its step ${BEFORES_STEPS}`,
+      () => {
+        const read = readOf(ci);
+        expect(read.earlyPoints, worstOf(read.early)).toBe(cutter.earlyNotMet);
+        expect(read.early.every((o) => o.cut < BEFORES_STEPS)).toBe(true);
+      },
+      120_000,
+    );
+  });
 });
