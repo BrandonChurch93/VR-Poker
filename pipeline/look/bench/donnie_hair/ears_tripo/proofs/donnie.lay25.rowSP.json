@@ -1,0 +1,125 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_lighter_px.py",
+ "box_x0_y0_x1_y1": [
+  1215,
+  755,
+  1265,
+  780
+ ],
+ "stepLum": 40,
+ "row": "SP: lighter px no more than 10",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce"
+ },
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "lighterPx": 26,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1251,
+    770
+   ],
+   "lighterMeanRgb": [
+    67.5,
+    40.2,
+    40.3
+   ],
+   "darkerPx": 188,
+   "SP_met": false
+  },
+  "tb1S": {
+   "still": "tb1S.rough.x3.rest.rest.png",
+   "stillSha256": "6b67dc596f36bdea5f64dec77b0e27e17f2ec52e3951503cfc2338ed0eba9f74",
+   "lighterPx": 11,
+   "lighterSpan_x0_y0_x1_y1": [
+    1222,
+    756,
+    1246,
+    770
+   ],
+   "lighterMeanRgb": [
+    66.7,
+    38.9,
+    37.7
+   ],
+   "darkerPx": 189,
+   "SP_met": false
+  },
+  "fg2": {
+   "still": "fg2.rough.x3.rest.rest.png",
+   "stillSha256": "ee7adbc563bf54058c4ceb7bae0279d6b895f7c64d40bac1b935250899c9ac17",
+   "lighterPx": 3,
+   "lighterSpan_x0_y0_x1_y1": [
+    1221,
+    757,
+    1237,
+    770
+   ],
+   "lighterMeanRgb": [
+    80.3,
+    45.0,
+    38.0
+   ],
+   "darkerPx": 190,
+   "SP_met": true
+  },
+  "fg2b": {
+   "still": "fg2b.rough.x3.rest.rest.png",
+   "stillSha256": "32f7bce990d340b8c301b78580c44c03adc7114532f07180ade01ea206c4eb41",
+   "lighterPx": 12,
+   "lighterSpan_x0_y0_x1_y1": [
+    1221,
+    756,
+    1247,
+    770
+   ],
+   "lighterMeanRgb": [
+    65.8,
+    39.2,
+    37.3
+   ],
+   "darkerPx": 190,
+   "SP_met": false
+  },
+  "fg3": {
+   "still": "fg3.rough.x3.rest.rest.png",
+   "stillSha256": "b7d6a68246a61c4808a810057cae394d2df53b71425c7bdf4a298755c45b174e",
+   "lighterPx": 2,
+   "lighterSpan_x0_y0_x1_y1": [
+    1225,
+    755,
+    1237,
+    770
+   ],
+   "lighterMeanRgb": [
+    87.0,
+    45.0,
+    36.5
+   ],
+   "darkerPx": 185,
+   "SP_met": true
+  },
+  "fg3b": {
+   "still": "fg3b.rough.x3.rest.rest.png",
+   "stillSha256": "3473bc8ea563364a1e32f2462c9c8cae9b3b1ace4dda60505f28afc2e3243c5a",
+   "lighterPx": 20,
+   "lighterSpan_x0_y0_x1_y1": [
+    1221,
+    755,
+    1249,
+    770
+   ],
+   "lighterMeanRgb": [
+    66.5,
+    38.5,
+    38.2
+   ],
+   "darkerPx": 185,
+   "SP_met": false
+  }
+ }
+}
