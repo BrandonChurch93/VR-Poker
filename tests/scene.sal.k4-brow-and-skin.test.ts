@@ -171,4 +171,46 @@ print(json.dumps({
     expect(r.film.L, `film L eye-rim max step ${r.film.L.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
     expect(r.film.R, `film R eye-rim max step ${r.film.R.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
   });
+
+  it("k4 item 4: rough cheek normal map has 0 sharp upright bake streaks (|dx_R| > 40) and 0 spikes (dev > 60)", () => {
+    const py = `
+import json, struct, io, sys
+import numpy as np
+from PIL import Image
+
+data = open(sys.argv[1], "rb").read()
+jlen = struct.unpack_from("<I", data, 12)[0]
+g = json.loads(data[20:20+jlen])
+b = data[20+jlen+8:]
+mat = [m for m in g["materials"] if m.get("name","").startswith("clay_head")][0]
+img_idx = g["textures"][mat["normalTexture"]["index"]]["source"]
+bv = g["bufferViews"][g["images"][img_idx]["bufferView"]]
+nm = np.asarray(Image.open(io.BytesIO(b[bv.get("byteOffset",0):bv.get("byteOffset",0)+bv["byteLength"]])).convert("RGB"), dtype=np.float32)
+
+out = {}
+for name, (u0, u1, v0, v1) in [("left", (63, 91, 161, 306)), ("right", (100, 130, 163, 306))]:
+    sub = nm[v0:v1, u0:u1]
+    dx = np.abs(sub[:, 2:, 0] - sub[:, :-2, 0])
+    dev = np.linalg.norm(sub - np.array([128.0, 128.0, 255.0]), axis=2)
+    out[name] = {
+        "dxOver40": int((dx > 40.0).sum()),
+        "maxDx": float(dx.max()),
+        "devOver60": int((dev > 60.0).sum()),
+        "maxDev": float(dev.max()),
+    }
+print(json.dumps(out))
+`;
+    const roughPath = path.join(ROOT, "public/assets/men/sal-head.rough.glb");
+    const r = JSON.parse(execFileSync("python3", ["-c", py, roughPath], { encoding: "utf8" }).trim()) as {
+      left: { dxOver40: number; maxDx: number; devOver60: number; maxDev: number };
+      right: { dxOver40: number; maxDx: number; devOver60: number; maxDev: number };
+    };
+    console.log(
+      `MEASURED k4 item 4 (rough cheek normal upright streaks): left(dx>40=${r.left.dxOver40}, maxDx=${r.left.maxDx.toFixed(1)}, dev>60=${r.left.devOver60}, maxDev=${r.left.maxDev.toFixed(1)}) right(dx>40=${r.right.dxOver40}, maxDx=${r.right.maxDx.toFixed(1)}, dev>60=${r.right.devOver60}, maxDev=${r.right.maxDev.toFixed(1)})`,
+    );
+    expect(r.left.dxOver40, "rough viewer-left cheek normal |dx_R|>40 px").toBe(0);
+    expect(r.right.dxOver40, "rough viewer-right cheek normal |dx_R|>40 px").toBe(0);
+    expect(r.left.devOver60, "rough viewer-left cheek normal dev>60 px").toBe(0);
+    expect(r.right.devOver60, "rough viewer-right cheek normal dev>60 px").toBe(0);
+  });
 });
