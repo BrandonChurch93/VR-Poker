@@ -425,9 +425,10 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
 // the digit's middle column, as parts of the digit's height over its foot). What they cannot say: what the
 // room's renderer makes of it. That is read on the stills from the seat, by pixels and by a fresh eye.
 //
-// The line: run from the digits' foot at the figure's left to their head at its right, as B1845 (4) had it, a
-// band 0.13 of the type thick lies across the 8's upper opening (0.20 of its height left clear in "$8"). So it runs nearly
-// level under the digits' middle, rising from left to right, where the 8's waist and the 3's bar are ink.
+// The line (B2256, 3): it ran nearly level on the 8's waist (0.41 to 0.55 of the digits' height), where a fresh
+// reader could not tell the struck 8 from a struck 0. It runs nearly level about two thirds of the digits'
+// height, from 0.66 at the figure's left to 0.74 at its right: at the 8's middle the band stands above the waist's ink and the lower opening is
+// whole. A band 0.13 of the type thick is 0.20 of the 8's height; the upper opening (0.288 of it) is crossed.
 const OPENINGS: Record<string, { high: number; closed: [number, number][] }> = {
   "8": { high: 0.653, closed: [[0.136, 0.443], [0.579, 0.867]] },
   "4": { high: 0.644, closed: [[0.325, 0.856]] },
@@ -447,7 +448,7 @@ const seenOn = (eye: Vec3, x: number, y: number, w: number, h: number): { across
   const d2 = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
   return { across: (CARD_WIDTH_M * Math.hypot(r[1], r[2]) / d2) * PX_PER_TAN, up: (CARD_WIDTH_M * Math.hypot(r[0], r[1]) / d2) * PX_PER_TAN };
 };
-interface SaleStrike { where: string; id: string; text: string; lines: number; style: string; beneath: boolean; widthOfType: number; thickSeen: number; pastSeen: [number, number]; rises: boolean; insideTile: boolean; clearOfPen: number; kept: { digit: string; opening: [number, number]; share: number }[] }
+interface SaleStrike { where: string; id: string; text: string; lines: number; style: string; beneath: boolean; widthOfType: number; thickSeen: number; pastSeen: [number, number]; rises: boolean; insideTile: boolean; clearOfPen: number; kept: { digit: string; opening: [number, number]; share: number }[]; waists: { digit: string; clear: number; seen: number }[] }
 const saleStrikes = (): SaleStrike[] => {
   const eye = lyingEye();
   const out: SaleStrike[] = [];
@@ -472,7 +473,7 @@ const saleStrikes = (): SaleStrike[] => {
         const pennedLeft = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * penned.px : penned.x;
         const lines = k.rules.filter((r) => r.style === CARD_PALETTE.penBlue && inTile((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2));
         const line = lines[0];
-        if (!line) { out.push({ where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: 0, style: "", beneath: false, widthOfType: 0, thickSeen: 0, pastSeen: [0, 0], rises: false, insideTile: false, clearOfPen: 0, kept: [] }); continue; }
+        if (!line) { out.push({ where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: 0, style: "", beneath: false, widthOfType: 0, thickSeen: 0, pastSeen: [0, 0], rises: false, insideTile: false, clearOfPen: 0, kept: [], waists: [] }); continue; }
         const [x0, y0, x1, y1] = line.x0 <= line.x1 ? [line.x0, line.y0, line.x1, line.y1] : [line.x1, line.y1, line.x0, line.y0];
         const yAt = (x: number): number => y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
         const foot = typed.y + ((t.ascent - t.descent) / 2) * em;
@@ -480,6 +481,7 @@ const saleStrikes = (): SaleStrike[] => {
         // The band's thickness up the card: the line's width, over the cosine of its slope.
         const thick = line.width * Math.hypot(1, (y1 - y0) / (x1 - x0));
         const kept: SaleStrike["kept"] = [];
+        const waists: SaleStrike["waists"] = [];
         [...typed.text].forEach((digit, i) => {
           const o = OPENINGS[digit];
           if (!o) return;
@@ -490,12 +492,18 @@ const saleStrikes = (): SaleStrike[] => {
             const lost = Math.max(0, Math.min(opening[1], at + half) - Math.max(opening[0], at - half));
             kept.push({ digit, opening, share: 1 - lost / (opening[1] - opening[0]) });
           }
+          // The waist: the ink between two closed openings, one over the other. How far the band stands from it,
+          // as a part of the digit's height (under 0: the band lies on it), and in px from the seat.
+          for (let n = 0; n + 1 < o.closed.length; n++) {
+            const clear = Math.max(at - half - o.closed[n + 1][0], o.closed[n][1] - (at + half));
+            waists.push({ digit, clear, seen: ((clear * o.high * em) / w) * seen.up });
+          }
         });
         out.push({
           where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: lines.length, style: line.style, beneath: line.n < typed.n,
           widthOfType: line.width / em, thickSeen: (thick / w) * seen.up, pastSeen: [((left - x0) / w) * seen.across, ((x1 - right) / w) * seen.across],
           rises: y0 > y1 && yAt(left) < foot && yAt(right) > foot - t.digit * em,
-          insideTile: inTile(x0, y0 + line.width / 2) && inTile(x1, y1 - line.width / 2), clearOfPen: ((pennedLeft - x1) / w) * seen.across, kept,
+          insideTile: inTile(x0, y0 + line.width / 2) && inTile(x1, y1 - line.width / 2), clearOfPen: ((pennedLeft - x1) / w) * seen.across, kept, waists,
         });
       }
     }
@@ -529,13 +537,30 @@ describe("the strike on a sale tile of the grid, from the seat, on the card wher
     console.log(`MEASURED the strike on the sale tiles of the lying card from the seat (px at ${config.captions.readingPixelsPerDegree} to a degree, by the measure; the least of the sixteen): thick ${least((x) => x.thickSeen).toFixed(2)}; its ends past the figure ${least((x) => x.pastSeen[0]).toFixed(2)} at the left and ${least((x) => x.pastSeen[1]).toFixed(2)} at the right; from the right end to the pen's figure ${least((x) => x.clearOfPen).toFixed(2)}`);
   });
 
-  it("every closed opening of a struck digit keeps more than half of its height clear of the strike's band: the 8's two openings each 0.85 or more, the 4's one 0.6 or more", () => {
+  it("the strike's band does not lie on the waist of a struck 8: at the 8's middle it stands clear of the waist's ink, and the opening under the waist is whole (B2256, 3)", () => {
+    const all = strikes.flatMap((x) => x.waists.map((o) => ({ ...o, of: said(x), under: x.kept.filter((k) => k.digit === o.digit)[0] })));
+    expect(all.filter((o) => o.digit === "8").length).toBe(2);
+    for (const o of all) {
+      expect(o.clear, `${o.of}: from the strike's band to the ${o.digit}'s waist, of the ${o.digit}'s height`).toBeGreaterThan(0);
+      expect(o.under.share, `${o.of}: the ${o.digit}'s opening ${o.under.opening.join(" to ")} under its waist kept clear`).toBe(1);
+    }
+    console.log(`MEASURED the waist of the struck 8 against the strike's band (by the measure; the band's nearer edge to the waist's ink at the 8's middle, of the 8's height, and in px from the seat): ${all.map((o) => `${o.of}: ${o.clear.toFixed(3)}, ${o.seen.toFixed(2)} px`).join("; ")}`);
+  });
+
+  it("the closed openings of a struck digit against the strike's band, at the digit's middle: the 8's lower opening is whole and the 4's one keeps more than half of its height (0.6 or more, as it did); the 8's upper opening is the one the band crosses, and what it keeps is told (B2256, 3)", () => {
     const all = strikes.flatMap((x) => x.kept.map((o) => ({ ...o, of: said(x) })));
     expect(all.filter((o) => o.digit === "8").length).toBe(2 * 2);
     expect(all.filter((o) => o.digit === "4").length).toBe(2 * 1);
+    // Set again by the lead's B2256 (3) (it read: each opening more than half, the 8's two 0.85 or more, the 4's
+    // 0.6 or more, with the band on the 8's waist). The band now stands off the waist. It is 0.20 of the 8's
+    // height and the 8's upper opening 0.288 of it, so the band cannot stand clear of both: the upper opening has
+    // no bar here, its share is told. The 8's lower opening is whole (it was 0.85 or more); the 4's bar stands.
+    const crossed = (o: { digit: string; opening: [number, number] }): boolean => o.digit === "8" && o.opening[0] === OPENINGS["8"].closed[1][0];
+    expect(all.filter(crossed).length).toBe(2);
     for (const o of all) {
+      if (crossed(o)) continue;
       expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThan(0.5);
-      expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 0.85 : 0.6);
+      expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 1 : 0.6);
     }
     console.log(`MEASURED the closed openings of the struck digits against the strike's band (the share of each opening's height left clear, by the measure): ${[...new Set(all.map((o) => `${o.digit} ${o.opening.join(" to ")}: ${o.share.toFixed(2)}`))].join("; ")}`);
   });

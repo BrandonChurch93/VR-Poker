@@ -409,11 +409,21 @@ export const STRIKE = { width: 0.067 } as const;
  * tiles alone): in the pen's colour, `width` of the struck type's size thick, drawn beneath the figure's ink, its
  * ends standing `past` of the type's size beyond the figure on both sides. It is one straight line that rises from
  * left to right: `from` and `to` are its height at the figure's left and right edges, as parts of the digits'
- * height over their foot. It runs nearly level under the digits' middle, where the 8's waist and the 3's bar are
- * ink: run from the digits' foot to their head, a line this thick lies across the 8's upper opening (the rows are
- * tests/shop.print's). The struck price of the opened tile keeps STRIKE.
+ * height over their foot.
+ *
+ * It ran nearly level under the digits' middle (0.41 to 0.55), on the 8's waist. A fresh reader of the stills from
+ * the seat could not tell the struck 8 from a struck 0: a bar across a 0's middle is an 8's waist (the lead's
+ * B2256, 2). So it runs nearly level about two thirds of the digits' height (B2256, 3), from 0.66 at the figure's
+ * left to 0.74 at its right: at the 8's middle the band stands above the waist's ink (0.443 to 0.579 of the 8's
+ * height) and the opening under the waist is whole. It lies across the 8's upper opening, which a band 0.20 of
+ * the 8's height cannot stand clear of together with the waist (the rows are tests/shop.print's). Run slanted
+ * from 0.2 to 0.97 of the digits' height it clears the waist as well. On the rough still from the seat, where
+ * the 8 is six px high, neither line leaves the upper opening a px of paper (0.02 of the paper's light at its
+ * lightest px with each, 0.92 with the line on the waist); which of the two a fresh reader names as 8 is not
+ * known here.
+ * The struck price of the opened tile keeps STRIKE.
  */
-export const SALE_STRIKE = { width: 0.13, past: 0.18, from: 0.41, to: 0.55 } as const;
+export const SALE_STRIKE = { width: 0.13, past: 0.18, from: 0.66, to: 0.74 } as const;
 
 /**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.

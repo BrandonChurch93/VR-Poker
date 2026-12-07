@@ -623,9 +623,10 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             //
             // On a sale tile of the grid B1845 (4) is lifted (the lead's B2190, 1, Dec 6, 2026): the line is 0.13
             // of the type thick, beneath the figure's ink, and its ends stand past the figure on both sides: here
-            // 0.18 of the type's size. It rises from 0.41 of the digits' height at the figure's left edge to 0.55
-            // at its right, under the digits' middle (tests/shop.print: why, and what it is from the seat). The
-            // numbers are written out here. STRIKE, the opened tile's, keeps its bound.
+            // 0.18 of the type's size. It rises from 0.66 of the digits' height at the figure's left edge to 0.74
+            // at its right (set again by the lead's B2256, 3: it rose from 0.41 to 0.55, on the 8's waist, where
+            // a fresh reader could not tell the struck 8 from a struck 0; tests/shop.print: why, and what it is
+            // from the seat). The numbers are written out here. STRIKE, the opened tile's, keeps its bound.
             const penLines = cap.strokeSegments.filter(
               (sg) => sg.strokeStyle === "#041038" && sg.x0 >= rect.x && sg.x1 <= rect.x + rect.w && sg.y0 >= rect.y && sg.y0 <= rect.y + rect.h,
             );
@@ -635,11 +636,11 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
               const foot = struck.y + struck.fontPx * 0.25;
               const head = struck.y - struck.fontPx * 0.385;
               const past = struck.fontPx * 0.18;
-              const rise = ((head - foot) * (0.55 - 0.41)) / (struck.right - struck.left);
+              const rise = ((head - foot) * (0.74 - 0.66)) / (struck.right - struck.left);
               expect(penLines[0].x0, `${res.label} ${tile.id} the strike begins 0.18 of the type before the figure's left`).toBeCloseTo(struck.left - past, 6);
               expect(penLines[0].x1, `${res.label} ${tile.id} the strike ends 0.18 of the type after the figure's right`).toBeCloseTo(struck.right + past, 6);
-              expect(penLines[0].y0, `${res.label} ${tile.id} the strike's height where it begins`).toBeCloseTo(foot + (head - foot) * 0.41 - rise * past, 6);
-              expect(penLines[0].y1, `${res.label} ${tile.id} the strike's height where it ends`).toBeCloseTo(foot + (head - foot) * 0.55 + rise * past, 6);
+              expect(penLines[0].y0, `${res.label} ${tile.id} the strike's height where it begins`).toBeCloseTo(foot + (head - foot) * 0.66 - rise * past, 6);
+              expect(penLines[0].y1, `${res.label} ${tile.id} the strike's height where it ends`).toBeCloseTo(foot + (head - foot) * 0.74 + rise * past, 6);
               expect(SALE_STRIKE.width, "the sale tile's strike's width, of the struck type's size").toBe(0.13);
               expect(STRIKE.width, "the opened tile's strike's width, of the struck type's size").toBeLessThanOrEqual(0.135 / 2);
             }
