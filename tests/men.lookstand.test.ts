@@ -158,7 +158,12 @@ const PINNED: Record<number, number> = {
   // 96,388 where 96,524 stood).
   2: 37,
   // 30 -> 29. 29 -> 32 (see above).
-  3: 32,
+  // 32 -> 35. Counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's B2087 (3)), the same command
+  // (the test's own MEASURED line: 35 by the old rule too, headPointNow 0; last tick 96,413 where 96,388 stood;
+  // seeds 2 and 1987 read their pins 37 and 48 on last ticks 67,059 and 113,921). Mover: the talk's 26f44378 (the
+  // join's merge a7c24d7b), which moves seed 3's played night: MEASURED by the joiner by halving, 23e7abd1 (before
+  // that merge) reads 32 with last tick 96,388; a7c24d7b and 47464872 (the talk's 7f67aa38) read 35 with 96,413.
+  3: 35,
   // 34 -> 35. Counted again by the joiner on the next batch's last tree 6d0ad7bc (B1334 (2)), same command:
   // 2 and 3 stand at 15 and 29, 1987 reads 33 (each count equals the old rule's count, headPointNow 0). Which
   // commit of that batch moved it was not read; the batch holds neither the men's cb95bda2 nor the heads'

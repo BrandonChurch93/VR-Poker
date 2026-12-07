@@ -125,8 +125,17 @@ const PIN_WIDTH_RAD = 0.005;
 // halving, the file alone each time: f69fedc0 (before merge 31) reads 0.2425 at tick 44,756; 42f57091 (merge 31)
 // reads 0.2342 at tick 44,752; the faces' mend 097850ad (the cap eased from 48 to 68 degrees) leaves it at 0.2342
 // (f93c361c). The other five read their pins there (Vince 0.2437 / 0.2331 / 0.2400, Donnie 0.2396 / 0.2321).
+// One pin counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's B2087 (3)), the bar's line above
+// untouched (0.30 rad; the width 0.005 rad):
+//   seed 3 Vince 0.2400 (tick 92,852, idle) -> 0.2220 (tick 48,624, idle, line A13.06).
+// Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's played night (it ends on tick 96,413
+// where 96,388 stood; STATED by the talk's builder: the night differs from tick 73,441 on), so the idle turn at
+// 92,852 is no longer played and the largest left is the one at 48,624. MEASURED by the joiner by halving, this
+// file beside tests/men.lookstand, tests/scene.sal.b707-sip-look and tests/shop.nomoney each time: 23e7abd1 (before
+// that merge) reads 0.2400 at tick 92,852; a7c24d7b reads 0.2220 at tick 48,624; 47464872 (the talk's 7f67aa38)
+// the same. The other five read their pins there (Vince 0.2437 / 0.2331, Donnie 0.2342 / 0.2396 / 0.2321).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
+  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.222 },
   Donnie: { 2: 0.2342, 1987: 0.2396, 3: 0.2321 },
 };
 
