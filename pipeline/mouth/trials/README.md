@@ -826,3 +826,24 @@ reads 0 px at rest and was not seen failing: the bright pieces at rest are the h
 
 B2666 (4), Sal's upper row against his upper lip (`upgeo.py`, read from the file, no draw; `nolips.py`, `sal124.sh`
 for the stills at F1.03 tick 124). See the mail of the day for the numbers.
+
+B2666 (4), the stills (`sal25.sh`, `uprow.py`; proof.mjs views `faceFrontNear`, `faceFrontHighNear`, flag `--faceHigh`).
+MEASURED Dec 7 on L4 (rough blob a6e7b384, film c01636f2, over Sal's pair 231c197cb), the fit's laugh with jawOpen
+0.4435 baked, 0.379 mm a px. Level: the row hangs 8.3 mm (rough) and 6.4 mm (film) under the lip's edge, the same at
+mouthUpperUp 0.1183 and 0.5. The eye 25 degrees above (a head pitched 25 degrees down): 0 px of the row seen on both
+tiers at both weights; with the lips' skin left out a sliver 1.5 mm (rough) and 1.9 mm (film) tall comes into view and
+the lip's edge stands 3.0 and 3.4 mm under the tips there. The file read of `upgeo.py` for 25 degrees (0.2 to 0.3 mm
+showing) is withdrawn; the cause of the 3 mm between them was not found.
+
+B2715, Sal's upper row at the peak of each laughing row with a sound on the join (`salpeaks.ts` run with tsx from the
+tree: the tick at which the jaw's drive of the game's own laughSoundAt is highest; `salrows.sh`, `uprow1.py`). Six of
+the ten rows of SAL_LAUGH_POOL_IDS have a sound file (F1.03 tick 136, F1.04 56, D1.r01 14, D1.r03 10, B2.r01 32,
+G5.r01 26); F1.01, F1.02, F1.05 and D2.r02 have none. MEASURED on L4, the game's page over merge 31, view front 13.3
+degrees, 0.333 mm a px, SEEN by column over the whole row: rough 10.5, 12.3, 10.7, 9.7, 13.0, 10.7 mm; film 9.7, 11.3,
+9.7, 9.0, 12.0, 9.7 mm (the rows in the order above). The lowest is film D1.r03 at 9.0 mm.
+
+B2676 (1), Vince's opening (`vopen.py`, `islands.py`; rough room / rough bench / film room / film bench). MEASURED:
+VT10 OPENING OVER UPPER 2.30 / 2.36 / 2.71 / 2.66; VT12 (the floor lifted 1.0 mm) 2.21 / 2.26 / 2.58 / 2.47; VT13 (VT12
+with the upper row lowered, film 1.9 mm, rough 0.9 mm by the file) 1.90 / 1.98 / 1.97 / 1.93 with LOWER OVER UPPER
+0.58 / 0.49 / 0.59 / 0.45. The gum through the skin under the lower lip on rough: VT10 332 / 601 px, VT12 and VT13
+605 / 1,109 px. VT14 (the floor lifted once more) is the next trial.

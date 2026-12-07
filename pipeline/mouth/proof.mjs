@@ -103,6 +103,13 @@ Object.assign(CAMS, { faceFront: { from: fromFace(0), aim: FACE_AIM, fov: zoom(6
 // picture's edge and stand 54 degrees to the side). Not 6x: the eye is 0.6 m from the aim.
 const fromFaceNear = (deg) => { const d = turned(MEN.facing, FACE_TURN + deg); return [FACE_AIM[0] + d[0] * 0.6, FACE_AIM[1], FACE_AIM[2] + d[2] * 0.6]; };
 Object.assign(CAMS, { faceLeft34Near: { from: fromFaceNear(40), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) }, faceRight34Near: { from: fromFaceNear(-40), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) } });
+// faceFrontHigh (B2666 (4)): faceFront with the eye lifted --faceHigh <deg> (default 25) about the aim, the same distance from it: what a level eye sees of a
+// head pitched that far down. The size in the picture is faceFront's.
+const FACE_HIGH = (Number(flag("faceHigh", "25")) * Math.PI) / 180;
+// faceFrontNear, faceFrontHighNear: the level view and the lifted one from 0.6 m, the same size in the picture (from the seat's distance the lifted eye stands
+// 1.92 m up and things hung over the table stand in its line). Not 6x: the eye is 0.6 m from the aim.
+{ const d = turned(MEN.facing, FACE_TURN); const at = (r, h) => [FACE_AIM[0] + d[0] * r * Math.cos(h), FACE_AIM[1] + r * Math.sin(h), FACE_AIM[2] + d[2] * r * Math.cos(h)];
+  Object.assign(CAMS, { faceFrontHigh: { from: at(dSeat, FACE_HIGH), aim: FACE_AIM, fov: zoom(6) }, faceFrontNear: { from: at(0.6, 0), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) }, faceFrontHighNear: { from: at(0.6, FACE_HIGH), aim: FACE_AIM, fov: zoom((6 * 0.6) / dSeat) } }); }
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 for (const tier of TIERS) {
