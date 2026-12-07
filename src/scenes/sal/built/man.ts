@@ -1499,12 +1499,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       now.step > sipRowNow.grab &&
       now.step < sipRowNow.back &&
       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
-    if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
+    const clearsGlassNow = !servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back));
+    let glassOnceMore = false;
+    if (clearsGlassNow) {
       const towardGrip = !!sipRowNow;
       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
         wristGuard.apply();
         sipRig.clearStandingGlass(safeWorld, towardGrip);
         liftBlendClearance("L");
+        glassOnceMore = true;
       }
     }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
@@ -1512,7 +1515,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       wristGuard.apply();
       sipRig.clearRightStandingProps(safeWorld);
       liftBlendClearance("R");
+      glassOnceMore = clearsGlassNow;
     }
+    // B2461: what follows the glass's clearing can carry the left hand back at the glass, MEASURED by
+    // tests/scene.sal.hand-glass.test.ts on b8784816: the lift off the felt (sal.action.push-the-pot.1 step 2:
+    // hand_L 4.8 mm up and 3.3 mm toward the glass, a point 2.56 mm inside it) and the wrists' guard called for
+    // the right hand's things (sal.action.pull-in-the-pot.1 step 14: the left wrist turned, a point 2.39 mm
+    // under the glass's rim). So where either was done the glass is cleared once more, after both.
+    if (glassOnceMore) sipRig.clearStandingGlass(safeWorld, !!sipRowNow);
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
     // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns
