@@ -13,7 +13,7 @@ import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
+import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
@@ -364,7 +364,8 @@ export const system: System = {
       },
       perStep,
     );
-    stepFreeThings(things, clock, safeTick);
+    // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
+    stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
