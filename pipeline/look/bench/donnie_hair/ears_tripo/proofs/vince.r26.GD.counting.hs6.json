@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/counting_copy_px.py",
+ "box": [
+  1010,
+  540,
+  1070,
+  585
+ ],
+ "body": null,
+ "base": {
+  "still": "hs6.rough.x3.rest.rest.png",
+  "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+  "head": {
+   "file": "/tmp/vh/c/hs6.glb",
+   "sha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+   "bytes": 3534928
+  },
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    -0.81,
+    1.47,
+    -0.02
+   ],
+   "fovDeg": 26.3
+  },
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ]
+ },
+ "copy": {
+  "still": "hs6g.rough.x3.rest.rest.png",
+  "stillSha256": "61614135f0b438acce2751d77836973cd9d426cd89985e57d1195825ef87d709",
+  "head": {
+   "file": "/tmp/vh/c/hs6g.glb",
+   "sha256": "76dd2a4ae8420a687d48fc972c7963bb3242b0204fd6bd87dc122746da618ae9",
+   "bytes": 4129628
+  },
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    -0.81,
+    1.47,
+    -0.02
+   ],
+   "fovDeg": 26.3
+  },
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ]
+ },
+ "lumpPx": 17,
+ "lumpPxPaintedInTheCopy": 7,
+ "paintedPxOfTheBox": 721,
+ "paintedPxBox": [
+  1010,
+  540,
+  1064,
+  574
+ ],
+ "pxThatDifferByMoreThan8AndAreNotPainted": 206,
+ "lumpPxThatDifferByMoreThan8": 17,
+ "lumpPxWhoseGreenIsTheLargestChannelInTheCopy": 16,
+ "lumpPxWhoseGreenIsTheLargestChannelInTheBase": 0,
+ "lumpPxNotPainted_meanColourInTheCopy": [
+  146.7,
+  172.5,
+  74.4
+ ]
+}

@@ -26,11 +26,12 @@ def main():
         sizes = nd.sum(btw, lab, range(1, n + 1)).astype(int) if n else np.array([], int); big = int(sizes.argmax()) + 1 if n else 0; bodies = []
         for k, sl in enumerate(nd.find_objects(lab)):
             if sizes[k] >= 4: m = lab[sl] == k + 1; bodies.append({'px': int(sizes[k]), 'box': [x0 + sl[1].start, y0 + sl[0].start, x0 + sl[1].stop, y0 + sl[0].stop], 'meanColour': [round(float(c), 1) for c in im[sl][m].mean(0)]})
+        every = sorted([[int(sizes[k]), x0 + sl[1].start, y0 + sl[0].start, x0 + sl[1].stop, y0 + sl[0].stop] for k, sl in enumerate(nd.find_objects(lab))], key=lambda q: q[1])   # added for B1977 (6): every body, left to right: px, x0, y0, x1, y1
         bodies.sort(key=lambda b: -b['px']); holes = 0
         if n: filled = nd.binary_fill_holes(lab == big); holes = int((filled & skin).sum())
         rec = png + '.record.json'; r = json.load(open(rec)) if os.path.exists(rec) else {}
         e = {'still': os.path.basename(png), 'stillSha256': hashlib.sha256(open(png, 'rb').read()).hexdigest(), 'head': {q: r['head'][q] for q in ('file', 'sha256', 'bytes') if q in r.get('head', {})}, 'camera': r.get('camera'), 'view': r.get('view'), 'forward': r.get('asDrawn', {}).get('headsForwardInTheRoom'), 'checkout': r.get('checkout'),
-             'betweenPx': int(btw.sum()), 'bodies': int(n), 'largestBodyPx': int(sizes.max()) if n else 0, 'skinPxClosedInByTheLargestBody': holes, 'bodiesOf4PxOrMore': bodies, 'darkPx': int(dark.sum()), 'skinPx': int(skin.sum())}
+             'betweenPx': int(btw.sum()), 'bodies': int(n), 'largestBodyPx': int(sizes.max()) if n else 0, 'skinPxClosedInByTheLargestBody': holes, 'bodiesOf4PxOrMore': bodies, 'everyBody_px_x0_y0_x1_y1': every, 'betweenPxSpan_x': [min(q[1] for q in every), max(q[3] for q in every)] if every else None, 'darkPx': int(dark.sum()), 'skinPx': int(skin.sum())}
         return e, im, btw, (lab == big) if n else np.zeros_like(btw)
     his, him, hb, hl = read(a.his); out = {'tool': 'pipeline/look/bench/donnie_hair/tools/dent_glint_row.py', 'box': box, 'darkLumUnder': a.dark, 'skinLumOver': a.skinLum, 'skinRedOver': a.skinRed, 'his': his, 'stills': {}}; cells = [('his file', him, hb, hl)]
     for s in a.stills.split(','):

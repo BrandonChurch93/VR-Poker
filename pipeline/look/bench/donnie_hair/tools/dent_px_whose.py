@@ -2,7 +2,7 @@
 which three-point row and which texels of the colour, normal and roughness pictures they belong to; and a COUNTING COPY with those rows' colour texels painted.
 A reading and a trial copy; nothing is bound.
 
-  python3 -B dent_px_whose.py --head head.glb --still still.png --box x0,y0,x1,y1 --json out.json [--body x0,y0,x1,y1] [--paint out.glb] [--paintColour 0,255,0]
+  python3 -B dent_px_whose.py --head head.glb --still still.png --box x0,y0,x1,y1 --json out.json [--body x0,y0,x1,y1] [--pxNpy marks.npy] [--paint out.glb] [--paintColour 0,255,0]
         [--mesh head] [--hair 6] [--skin 0] [--dark 40] [--skinLum 105] [--skinRed 150] [--least 2]
 
 The px are laid on the head's rows by tools/still_rows.py (`stand`, `raster`: the still's own record; the nearest front-facing row of the --mesh draw at each px).
@@ -22,10 +22,11 @@ import ear_glbio as g
 from still_rows import stand, raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal')
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--pxNpy'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal')
     ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--skin', type=int, default=0); ap.add_argument('--dark', type=float, default=40); ap.add_argument('--skinLum', type=float, default=105); ap.add_argument('--skinRed', type=float, default=150); ap.add_argument('--least', type=int, default=2)
     a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; x0, y0, x1, y1 = box; J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; part = M['part'].ravel(); rec = json.load(open(a.still + '.record.json'))
     S = stand(M, rec); ids = raster(S, T, box); im = np.asarray(Image.open(a.still).convert('RGB')).astype(float)[y0:y1, x0:x1]; Y = im @ [0.299, 0.587, 0.114]; skin = (Y > a.skinLum) & (im[..., 0] > a.skinRed); btw = ~skin & (Y >= a.dark)
+    if a.pxNpy: btw = np.load(a.pxNpy).astype(bool); assert btw.shape == Y.shape, 'the px picture is not the box'   # --pxNpy: the px asked are given (a row's own marks of this box, e.g. tools/skin_streak_row.py --maskOut), not the between px
     if a.body:
         bx = [int(v) for v in a.body.split(',')]; keep = np.zeros_like(btw); keep[max(0, bx[1] - y0):bx[3] - y0, max(0, bx[0] - x0):bx[2] - x0] = True; btw &= keep
     mat = J['materials'][pr['material']]; pbr = mat['pbrMetallicRoughness']; Vw = J['bufferViews']; raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in Vw]

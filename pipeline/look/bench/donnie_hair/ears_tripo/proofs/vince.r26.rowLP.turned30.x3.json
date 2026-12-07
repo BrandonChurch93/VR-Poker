@@ -1,0 +1,288 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_lighter_row.py",
+ "box": [
+  994,
+  540,
+  1054,
+  585
+ ],
+ "skinLumOver": 105,
+ "skinRedOver": 150,
+ "redMinusBlueAtLeast": 30,
+ "nearPx": 8,
+ "his": {
+  "still": "his.rough.x3.rest.turned.png",
+  "stillSha256": "6c74dd9dccabd0116b690a3b18ce87bd594e4d32b9eb90c7070a0da42cf5e33f",
+  "head": {
+   "file": "/tmp/vh/his.inframe.glb",
+   "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+   "bytes": 105838012
+  },
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    -0.81,
+    1.47,
+    -0.02
+   ],
+   "fovDeg": 26.3
+  },
+  "view": {
+   "name": "turned",
+   "yaw": -30,
+   "pitch": 0
+  },
+  "forward": [
+   0.855,
+   0.0191,
+   0.5183
+  ],
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "pxNotSkinAndLighterThanTheSkinBeside": 7,
+  "bodies": [
+   {
+    "px": 6,
+    "box": [
+     1004,
+     573,
+     1009,
+     575
+    ],
+    "lightestLum": 241.6,
+    "meanColour": [
+     255.0,
+     235.0,
+     227.3
+    ]
+   },
+   {
+    "px": 1,
+    "box": [
+     1010,
+     573,
+     1011,
+     574
+    ],
+    "lightestLum": 240.1,
+    "meanColour": [
+     255.0,
+     235.0,
+     227.0
+    ]
+   }
+  ],
+  "lightestLumOfThem": 241.6,
+  "pxNotSkinAndLighterThanTheSkinBesideLess20": 7,
+  "skinPx": 1114,
+  "middleLumOfTheBoxSkin": 217.2,
+  "shareOfGDsSkinPxStruckByChroma": 0.0062
+ },
+ "stills": {
+  "hs5m": {
+   "still": "hs5m.rough.x3.rest.turned.png",
+   "stillSha256": "7582679a1b57a54a70dedf5648df937d7e758736138cd18ba8f5222d0f534c11",
+   "head": {
+    "file": "/tmp/vh/c/hs5m.glb",
+    "sha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+    "bytes": 3534640
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "turned",
+    "yaw": -30,
+    "pitch": 0
+   },
+   "forward": [
+    0.855,
+    0.0191,
+    0.5183
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "pxNotSkinAndLighterThanTheSkinBeside": 3,
+   "bodies": [
+    {
+     "px": 3,
+     "box": [
+      994,
+      575,
+      997,
+      576
+     ],
+     "lightestLum": 238.9,
+     "meanColour": [
+      255.0,
+      233.0,
+      226.7
+     ]
+    }
+   ],
+   "lightestLumOfThem": 238.9,
+   "pxNotSkinAndLighterThanTheSkinBesideLess20": 3,
+   "skinPx": 965,
+   "middleLumOfTheBoxSkin": 214.7,
+   "shareOfGDsSkinPxStruckByChroma": 0.0031,
+   "LP": {
+    "asks": "px of the box that are not skin and lighter than the skin beside them: 0",
+    "this": 3,
+    "his": 7,
+    "met": false
+   }
+  },
+  "hs6": {
+   "still": "hs6.rough.x3.rest.turned.png",
+   "stillSha256": "5f1448c765b8df671b2b9b9a8ec16a8ac3a7c1776ecd421f3900c25ce62767cd",
+   "head": {
+    "file": "/tmp/vh/c/hs6.glb",
+    "sha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+    "bytes": 3534928
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "turned",
+    "yaw": -30,
+    "pitch": 0
+   },
+   "forward": [
+    0.855,
+    0.0191,
+    0.5183
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "pxNotSkinAndLighterThanTheSkinBeside": 3,
+   "bodies": [
+    {
+     "px": 3,
+     "box": [
+      994,
+      575,
+      997,
+      576
+     ],
+     "lightestLum": 238.9,
+     "meanColour": [
+      255.0,
+      233.0,
+      226.7
+     ]
+    }
+   ],
+   "lightestLumOfThem": 238.9,
+   "pxNotSkinAndLighterThanTheSkinBesideLess20": 3,
+   "skinPx": 1125,
+   "middleLumOfTheBoxSkin": 218.1,
+   "shareOfGDsSkinPxStruckByChroma": 0.0027,
+   "LP": {
+    "asks": "px of the box that are not skin and lighter than the skin beside them: 0",
+    "this": 3,
+    "his": 7,
+    "met": false
+   }
+  },
+  "hs5fn": {
+   "still": "hs5fn.rough.x3.rest.turned.png",
+   "stillSha256": "dbd12edf6e77ff5e659a6a1c6668cf971432a60dffbd0f6539a58d7e3687f92d",
+   "head": {
+    "file": "/tmp/vh/c/hs5fn.glb",
+    "sha256": "037a98af199b3881557bd6f36887a517cd1ba83848b25af5fc31ae8048c96028",
+    "bytes": 3548764
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "turned",
+    "yaw": -30,
+    "pitch": 0
+   },
+   "forward": [
+    0.855,
+    0.0191,
+    0.5183
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "pxNotSkinAndLighterThanTheSkinBeside": 3,
+   "bodies": [
+    {
+     "px": 3,
+     "box": [
+      994,
+      575,
+      997,
+      576
+     ],
+     "lightestLum": 238.9,
+     "meanColour": [
+      255.0,
+      233.0,
+      226.7
+     ]
+    }
+   ],
+   "lightestLumOfThem": 238.9,
+   "pxNotSkinAndLighterThanTheSkinBesideLess20": 3,
+   "skinPx": 898,
+   "middleLumOfTheBoxSkin": 215.7,
+   "shareOfGDsSkinPxStruckByChroma": 0.0033,
+   "LP": {
+    "asks": "px of the box that are not skin and lighter than the skin beside them: 0",
+    "this": 3,
+    "his": 7,
+    "met": false
+   }
+  }
+ }
+}

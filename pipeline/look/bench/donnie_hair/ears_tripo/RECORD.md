@@ -795,3 +795,4 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
   - the roll's mean grey with the shine out and with the plain light out, trial minus his file, by `tools/seat_hair_light.py` as row A reads it.
   - SAID BEFORE: the two parts need not sum to the whole (the tone curve is not straight); the sum is told beside.
 - The reader for the angle: `tools/normals_still_angle.py`, committed before its numbers.
+- FOUND AT THE FIRST LOOK (6:56:54 PM MT), before any number: the normals' stills are not n * 0.5 + 0.5 as written above: the page's Sampler lays its grade on every frame (ACES curve at exposure 1, gain 1.13, 0.93, 0.93, sRGB). `tools/normals_still_angle.py` undoes it by the nearest of 400,000 unit normals sent through the same grade and tells the distance left over as its check. The stills were drawn at the tool's blob of commit 3cffe2e1 (the noPlain run after a comment in the tool was changed; no code line).
