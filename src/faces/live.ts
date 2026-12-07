@@ -464,8 +464,20 @@ const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
 };
 
 /**
- * B2177 (1): Head ease duration for a look from `from` to `to`. Never shorter than `L.headSeconds`;
- * lengthens linearly with the look's angular turn above HEAD_TURN_EASE_REF_DEG.
+ * B2062 (3) / B2232 (1): Proximity weight [0..1] to the player's seat band ([0, 1.20..1.32, 0.90]),
+ * covering both lookPointOf("You") = [0, 1.20, 0.90] and the seated camera [0, 1.32, 0.90] at 1.0.
+ */
+const seatProxOf = (p: Vec3): number => {
+  const dy = Math.max(0, 1.20 - p[1], p[1] - SEAT_EYE_POINT[1]);
+  const d = Math.hypot(p[0] - SEAT_EYE_POINT[0], dy, p[2] - SEAT_EYE_POINT[2]);
+  const t = clamp(1 - d / HELD_SEAT_PROX_RADIUS_M, 0, 1);
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * B2177 (1) / B2232 (1): Head ease duration for a look from `from` to `to`. Never shorter than `L.headSeconds`;
+ * lengthens linearly with the look's angular turn above HEAD_TURN_EASE_REF_DEG, plus the extra head yaw
+ * added by the held seat-cap (c43292ee0) when either end lies in the player's seat band.
  */
 const headSecondsForLook = (man: ManName, from: Vec3, to: Vec3, c: ShowcaseConfig): number => {
   const L = liveOf(c);
@@ -476,7 +488,8 @@ const headSecondsForLook = (man: ManName, from: Vec3, to: Vec3, c: ShowcaseConfi
   const lb = Math.hypot(bx, by, bz);
   if (la < 1e-6 || lb < 1e-6) return L.headSeconds;
   const turnRad = Math.acos(clamp((ax * bx + ay * by + az * bz) / (la * lb), -1, 1));
-  return L.headSeconds * Math.max(1, turnRad / (HEAD_TURN_EASE_REF_DEG * RAD));
+  const seatExtraRad = Math.max(seatProxOf(from), seatProxOf(to)) * (20 * RAD);
+  return L.headSeconds * Math.max(1, (turnRad + seatExtraRad) / (HEAD_TURN_EASE_REF_DEG * RAD));
 };
 
 /** How far each part is on its way at a tick: the eyes lead, the head follows, the shoulders last. Each 0 to 1. */
@@ -543,11 +556,7 @@ export const lookAtTick = (
   const half = seat.eyeHalfM ?? 0.04;
   const headYawLim = L.headMaxDegrees.yaw * RAD;
   const shYawLim = L.shoulderMaxDegrees * RAD;
-  const seatProx = (p: Vec3): number => {
-    const d = Math.hypot(p[0] - SEAT_EYE_POINT[0], p[1] - SEAT_EYE_POINT[1], p[2] - SEAT_EYE_POINT[2]);
-    const t = clamp(1 - d / HELD_SEAT_PROX_RADIUS_M, 0, 1);
-    return t * t * (3 - 2 * t);
-  };
+  const seatProx = seatProxOf;
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(shYawLim, over * L.shoulderShare) : 0;
@@ -680,14 +689,17 @@ export const lookAtTick = (
     m.lookPoint[2] - seat.eyes[2],
   );
   const clampedEp = clamp(ep, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse);
-  // B2062 (3): Keep eye dart inside the held-seat cap while looking at "You" (not glancing away).
+  // B2062 (3) / B2232 (1): Keep eye dart inside the held-seat cap while looking at "You" (not glancing away),
+  // clamping only dartYaw (never stealing from the gaze line eyAfter when dart is 0 or mid-turn).
   let dartYaw = dart.yaw;
-  if (!applied && m.lookAt === "You" && !away && headProx > 0) {
+  if (!applied && m.lookAt === "You" && !away && headProx > 0 && dartYaw !== 0) {
     const rPlane = dist3d > 1e-6 ? dist3d * Math.cos(clampedEp) : 0;
     const vergeMargin = rPlane > 1e-6 ? Math.atan2(half, rPlane) : 0;
     const maxCenter = Math.max(0, HELD_SEAT_EYE_YAW_CAP_DEG * RAD - vergeMargin);
     const eyAfter = gy - head.yaw - shoulders.yaw;
-    const clampedWithDart = clamp(eyAfter + dartYaw, -maxCenter, maxCenter);
+    const lo = Math.min(-maxCenter, eyAfter);
+    const hi = Math.max(maxCenter, eyAfter);
+    const clampedWithDart = clamp(eyAfter + dartYaw, lo, hi);
     dartYaw = lerp(dartYaw, clampedWithDart - eyAfter, headProx);
   }
   const ey = gy - head.yaw - shoulders.yaw + dartYaw;
