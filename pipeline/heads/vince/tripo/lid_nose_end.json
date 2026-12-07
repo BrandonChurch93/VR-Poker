@@ -1,0 +1,37 @@
+{
+ "what": "the near upper lid's reach at the nose end at his cards (lead's B2172 (4)). His near eye at his cards is his right. THE LID'S BODY: the points of the skin (_PART 0) that eyeBlinkRight at 1 carries down by lidBodyBlinkDownM or more, on the nose's side of the right ball's middle and within withinM of it. THE LENS'S RIGHT: the picture's left-to-right axis of the faces' owner's view of Vince at his cards, in the head file's own axes; toward the nose is to the right in that view. It is taken from the px of 10 mm along the right ball's parent's axes that holes.mjs wrote for that view (lensRightFrom). THE NOSE CORNER: the place along the lens's right where the lid's body ends at rest (its furthest point that way). THE REACH: at each face of faces, how far past the nose corner the lid's body's furthest point stands along the lens's right, in mm. THE BAR: each tier's and each face's reach is no shorter than the same reading on the pair of barIsThePairOf (bar holds those readings, by this tool). Read from the head files alone.",
+ "lensRightInTheHeadsFrame": [
+  0.5988,
+  0.3626,
+  0.7141
+ ],
+ "lensRightFrom": "pipeline/look/bench/vince_head_tripo/lid_cards_px.0657378d.rows.json, ballsMiddlesAtPxLeftThenRight[1].tenMmAlongItsParentsAxesAtPx: the x of each of the three axes' px less the ball's own x 573.92 (45.19, 27.36, 53.89 px for 10 mm), made one long",
+ "standsForBothAngles": "the stills at 26.3 and at 13.3 degrees upright stand at one place (0, 1.32, 0.9) and look at one point (the 26.3 still at the room's point where the 13.3 still's aim in the head stands at this turn of the head), so the lens's right is one axis for both and a length in mm along it is one number for both; what differs between them is the px to the mm",
+ "lidBodyBlinkDownM": 0.005,
+ "withinM": 0.045,
+ "faces": {
+  "d018": {
+   "eyeLookDownLeft": 0.18,
+   "eyeLookDownRight": 0.18,
+   "eyeLookOutLeft": 0.2187,
+   "eyeLookInRight": 0.9
+  },
+  "d045": {
+   "eyeLookDownLeft": 0.45,
+   "eyeLookDownRight": 0.45,
+   "eyeLookOutLeft": 0.2187,
+   "eyeLookInRight": 0.9
+  }
+ },
+ "barIsThePairOf": "559f87b5bb19e9beea082e1a5a58fbafa5e013e4",
+ "bar": {
+  "film": {
+   "d018": 1.82,
+   "d045": 1.24
+  },
+  "rough": {
+   "d018": 2.79,
+   "d045": 2.19
+  }
+ }
+}
