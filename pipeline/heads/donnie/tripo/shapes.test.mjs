@@ -1769,7 +1769,7 @@ describe("Donnie's open mouth on the page: no skin is drawn inside the mouth's o
  */
 describe("Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2))", () => {
   for (const tier of ["rough"]) {
-    it(`${tier}, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with black on two opposite sides in two draws of three, read on this head file`, () => {
+    it(`${tier}, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with black on two opposite sides in two draws of three that the HEAD FILE draws, read on this head file (the px the mouth's own draw shows, or that stand beside it, are said and are the second mouth's builder's row, B2757 (2))`, () => {
       const got = {};
       for (const drawer of ["gl", "ss"]) {
         const r = JSON.parse(readFileSync(`${DIR}/lit_px_in_the_black_${tier}_laugh_${drawer}.json`, "utf8"));
@@ -1782,8 +1782,20 @@ describe("Donnie's laugh on the page: no lit px hangs in the black of the open m
         got[drawer] = r.pxInAtLeastTwoDrawsOfThree;
         console.log(`donnie tripo head, ${tier}, the laugh, drawer ${drawer}, box ${r.box}: ${r.pxInAtLeastTwoDrawsOfThree} lit px in the black in two draws of three (bar 0), per draw ${r.draws.map((d) => d.counted)}, in one draw only ${r.pxInOneDrawOnly}; groups: ${r.groups.map((g) => `box ${g.box} ${g.px} px`).join("; ")}`);
       }
-      expect(got.gl).toBe(0);
-      expect(got.ss).toBe(0);
+      // B2757 (2): the row is split by owner (lit_px_by_owner.py: a ray through each held px and its 8 neighbours). The head file's px carry this row's bar.
+      const mine = {};
+      for (const drawer of ["gl", "ss"]) {
+        const o = JSON.parse(readFileSync(`${DIR}/lit_px_in_the_black_by_owner_${tier}_laugh_${drawer}.json`, "utf8"));
+        expect(o.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+        expect(o.reading.sha256, "the owners are read on the reading above").toBe(createHash("sha256").update(readFileSync(`${DIR}/lit_px_in_the_black_${tier}_laugh_${drawer}.json`)).digest("hex"));
+        expect(o.drawer).toBe(drawer);
+        expect(o.pxHeldInTwoDrawsOfThree).toBe(got[drawer]);
+        expect(o.theHeadFiles + o.theMouthsOwnDraw + o.besideTheMouthsDraw + o.metNoTriangle).toBe(got[drawer]);
+        mine[drawer] = o.theHeadFiles + o.metNoTriangle;
+        console.log(`donnie tripo head, ${tier}, the laugh, drawer ${drawer}: of ${got[drawer]} lit px in the black the head file draws ${o.theHeadFiles} (bar 0; at ${o.px.filter((q) => q.owner === "head").map((q) => `${q.at} row ${q.triangleRow}`).join("; ")}), the mouth's own draw ${o.theMouthsOwnDraw}, beside the mouth's draw ${o.besideTheMouthsDraw} (the mouth's rows ${o.rowsOfTheMouthsDraw}; not this row's), met no triangle ${o.metNoTriangle}`);
+      }
+      expect(mine.gl).toBe(0);
+      expect(mine.ss).toBe(0);
     });
   }
 });
