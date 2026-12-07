@@ -107,6 +107,19 @@ const getDecoder = (): GlDecoder | null => {
   return sharedDecoder;
 };
 
+const releaseDecoder = (): void => {
+  if (!sharedDecoder) return;
+  const { gl, tex, fbo, canvas } = sharedDecoder;
+  sharedDecoder = null;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+  gl.deleteTexture(tex);
+  gl.deleteFramebuffer(fbo);
+  canvas.width = 1;
+  canvas.height = 1;
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+};
+
 export const decodeWebpRgba = async (blob: Blob, width: number, height: number): Promise<Uint8Array> => {
   const dec = getDecoder();
   if (!dec) throw new Error("WebGL2 unavailable for lossless WebP decode");
@@ -198,7 +211,11 @@ export const preloadBakedPictures = async (tier: BakedTier, baseUrl = "./baked")
     );
   }
 
-  await Promise.all(tasks);
+  try {
+    await Promise.all(tasks);
+  } finally {
+    releaseDecoder();
+  }
   syncWindowStats();
 };
 
