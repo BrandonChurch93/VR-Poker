@@ -1,6 +1,6 @@
 {
- "note": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the 39 hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. texelsAMm is 1.36 and not his 1.4: at 1.4 one of the 39 rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers 0.993 and his row HS is met as well; at 1.3 his row HS is not met.",
- "hisCommit": "e84de7f7afd49d14df6922dfc9ff82e8ec6e9b91",
+ "note": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the 39 hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs4 (lead's B1916 (1), (5)): --hairNotSkin with the fade of 4 mm at the island's border, the normal faded to the facing outside the border. hisCommit is the one the hair's builder names for it (his mail of 5:37 PM MT, Dec 6): there the fade refuses a mix of two colours that comes out skin colour, one colour texel other than at 628292cf554741f6eadf4fc155edc039b1e1d7e4, the commit the lead's B1916 (5) names (MEASURED there on the same file: sha256 39336a5c, 3,530,420 B). texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the 39 rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers 0.993 and his row HS is met as well; at 1.3 his row HS is not met.",
+ "hisCommit": "aee8aadc6ddcfcba43df0f22c72f1909b18f3be2",
  "hisBranch": "agent/head-donnie-hair",
  "under": "pipeline/look/bench/donnie_hair",
  "load": "tripo/tripo_load.py",
@@ -10,7 +10,20 @@
  "frames": "tripo/hair.on_head.frames.json",
  "kinds": "tripo/vince.kinds.tri.npz",
  "key": "vince.rough",
- "flags": ["--hairNotSkin"],
+ "flags": [
+  "--hairNotSkin",
+  "--fadeMm",
+  "4",
+  "--fadeNormalTo",
+  "outside"
+ ],
  "texelsAMm": "1.36",
- "proof": {"aimHeadM": [0.0017, 0.125, -0.007], "pxOfACell": 960}
+ "proof": {
+  "aimHeadM": [
+   0.0017,
+   0.125,
+   -0.007
+  ],
+  "pxOfACell": 960
+ }
 }
