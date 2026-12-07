@@ -333,7 +333,9 @@ export interface ManState {
    * As `befores`, kept longer: every start whose `since` is less than 43 puppet steps (`BEFORES_LONG_STEPS`: the
    * 34 steps the built men's pace of the look's turn of the shoulders lasts after a change of action,
    * src/scenes/men/drawn.ts `shouldersBandAt`, and the 9 of `befores`) before `actionSince`, and the one before
-   * those, where the chain ends. `befores` is its head, entry for entry. For a drawer that reads how a step of
+   * those, where the chain ends; and on past that one for as long as `befores` goes (a chain of starts each
+   * under 9 steps after the one under it that reaches back past the 43, a player's knocking: the lead's B2650
+   * (2), tests/men.beforeshead), so it is never the shorter of the two. `befores` is its head, entry for entry. For a drawer that reads how a step of
    * the action BEFORE this one was drawn while that action's own pace was still on: every start `befores` held
    * when that action began is in this list on every such cut, and the drawer keeps no history of its own (the
    * lead's B2549 (3), Dec 7, 2026).
