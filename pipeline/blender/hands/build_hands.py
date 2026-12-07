@@ -383,6 +383,22 @@ BROAD_THREAD = 0.035
 # (WEAVE_SUB, below): the mean of two places took its fine weave from 0.346 to 0.310 (bar 0.33 to 0.38), so its thread
 # is narrower, harder at its edge and paler as well: 0.347, the mean light within 0.2 of where it stood.
 PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.66, 0.10, 0.90)}
+# The cuff's button: its colour, roughness and metal (the film tier's material hand_brass and the rough sheet's two
+# patches hold the same three). Ruling B2505 (6): "ours a dome 33 px, yellower, with a bright spot, against the copy's
+# flat disc". MEASURED Dec 7, 2026 with pipeline/look/bench/hands_tools/button_measure.py on a /tmp copy of H5: the
+# button 149, 101, 70, red over green 1.48, green over blue 1.44, 0.08 of its px lighter than 1.25 of its median luma.
+# It was #a6803d, roughness 0.36, metal 0.84, and read from the seat 165 to 168, 98 to 101, 29 to 31 (red over green
+# 1.66 to 1.68, green over blue 3.26 to 3.38), 0.24 to 0.27 of its px lighter than 1.25 of the median: a polished
+# yellow metal that takes its colour from the lamp. Two trials from the seat: #966442, 0.60, 0.30 read 204, 116, 61;
+# #765c4e, 0.50, 0.45 read 158 to 164, 97 to 103, 64 to 70 (1.59 to 1.63, 1.46 to 1.52). The seat's light is warm:
+# the sheet's own red over green is 1.20 where the seat reads 1.45. #6e5c4e, 0.50, 0.45 read 167 to 171, 115 to 119,
+# 78 to 81 (1.44 to 1.46, 1.46 to 1.47), luma 124 to 127 against H5's 109: so the same two ratios, darker.
+# #605044 reads 148 to 151, 100 to 102, 67 to 69 (1.48 and 1.48 to 1.50), luma 108 to 110, no px lighter than 1.25
+# of the median.
+# tests/hands.cuff-button.test.ts holds the three.
+BUTTON_COLOUR = "#605044"
+BUTTON_ROUGH = 0.50
+BUTTON_METAL = 0.45
 # The stitch thread's colour on the sheet (ruling B2366: "the thread's colour"). MEASURED on a /tmp copy of H5 with
 # pipeline/look/bench/hands_tools/thread_colour.py: the twins' thread 134, 97, 94 (right cuff) and 133, 95, 94 (left):
 # red over green 1.38 to 1.40, green over blue 1.01 to 1.03, its luma 1.41 to 1.62 of the cloth's beside it. A pale
@@ -860,9 +876,9 @@ def make_materials(tex_paths):
     )
     mats["brass"] = make_pbr(
         "hand_brass",
-        base_hex="#a6803d",
-        roughness=0.36,
-        metallic=0.84,
+        base_hex=BUTTON_COLOUR,
+        roughness=BUTTON_ROUGH,
+        metallic=BUTTON_METAL,
     )
     mats["watch_brass"] = make_pbr(
         "watch_case_metal",
@@ -986,7 +1002,7 @@ def generate_rough_sheet(tex_paths):
     _sheet_fill(colour, rgb("denim_color"), A["cuff"], (1.0, 1.0))
     _sheet_fill(colour, rgb("leather_color"), A["strap"], (2.0, 1.0))
     _sheet_fill(colour, rgb("nail_color"), A["nails"], (1.0, 1.0))
-    _sheet_flat(colour, A["button"], _hex_srgb("#a6803d"))
+    _sheet_flat(colour, A["button"], _hex_srgb(BUTTON_COLOUR))
     _sheet_flat(colour, A["case"], _hex_srgb("#b5a07a"))
 
     # red: not used (1); green: roughness; blue: metal
@@ -997,7 +1013,7 @@ def generate_rough_sheet(tex_paths):
     _sheet_fill(orm, one("denim_rough"), A["cuff"], (1.0, 1.0), rough_of)
     _sheet_flat(orm, A["strap"], (1.0, 0.62, 0.0))
     _sheet_flat(orm, A["nails"], (1.0, 0.88, 0.0))
-    _sheet_flat(orm, A["button"], (1.0, 0.36, 0.84))
+    _sheet_flat(orm, A["button"], (1.0, BUTTON_ROUGH, BUTTON_METAL))
     _sheet_flat(orm, A["case"], (1.0, 0.28, 0.88))
 
     def bend(strength):
@@ -1349,6 +1365,9 @@ def add_ellipsoid_bm(bm, center, radii, rot_euler=(0.0, 0.0, 0.0), u_segs=20, v_
         for iu in range(u_segs):
             iun = (iu + 1) % u_segs
             bm.faces.new((rA[iu], rB[iu], rB[iun], rA[iun]))
+    # its rings from the top down, its top and its foot: for a caller that sets them on a line of its own. (Not by
+    # their place in bm.verts: a shape made before may have freed places there, and new points fill those first.)
+    return rings, top, bot
 
 
 # ---------------------------------------------------------------------------
@@ -2043,21 +2062,40 @@ def build_denim_cuff(side, level):
     # wrist's (H4, H5): 14.2, 15.0 and 15.7 mm on this cuff (88.8 mm) and wrist (69.8 mm). It stood at 12 mm
     # (tests/hands.cuff-button.test.ts, row 5).
     btn_r = 0.0075
-    btn_h = 0.0028
     btn_segs = 22 if level == "film" else 12
-    # Main flanged disc
+    # A flat disc with a rounded shoulder (ruling B2505, 6: "ours a dome ... against the copy's flat disc"). It was a
+    # cone 2.8 mm deep under a dome that rose 0.74 mm over its outer quarter, with a boss at its middle: 3.78 mm from
+    # underside to top, and from the seat a wall as high as a fifth of its width, in shade. Now: a top that is flat
+    # out to 0.8 of the radius, a shoulder that falls 0.75 mm from there to the edge, and under the edge a wall
+    # that leans in to a foot 0.8 of the radius wide (from the seat the wall is seen at a slant and less of it):
+    # 2.7 mm in all. The same three shapes with the same counts of points and triangles (swap_cloth.py carries a part
+    # only when its counts stand): the cone is the wall, the first ellipsoid's rings are set on the top's and the
+    # shoulder's line (BTN_LINE: share of the radius, height), the second lies inside the disc, unseen.
+    # tests/hands.cuff-button.test.ts holds the height and the top's rise; its row 3 (the top 2 mm or more over the
+    # cloth as the page seats it) is why the disc is not thinner: at 2.6 mm the film's left hand read 2.00.
+    BTN_UNDER, BTN_EDGE, BTN_TOP = -0.0014, 0.00055, 0.0013
+    BTN_FOOT_SHARE = 0.80
+    BTN_LINE = ((0.45, BTN_TOP), (0.80, BTN_TOP - 0.00002), (0.93, BTN_TOP - 0.0002), (1.0, BTN_EDGE),
+                (0.97, BTN_EDGE - 0.00035), (0.60, 0.0), (0.30, 0.0))
     bmesh.ops.create_cone(
         bm_btn,
         cap_ends=True,
         cap_tris=False,
         segments=btn_segs,
-        radius1=btn_r,
-        radius2=btn_r * 0.94,
-        depth=btn_h,
+        radius1=btn_r * BTN_FOOT_SHARE,
+        radius2=btn_r * 0.995,
+        depth=BTN_EDGE - BTN_UNDER,
+        matrix=Matrix.Translation((0.0, 0.0, 0.5 * (BTN_EDGE + BTN_UNDER))),
     )
-    # Raised outer rim + slight center tack dimple (authentic denim button detail)
-    add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.42), (btn_r * 0.84, btn_r * 0.84, 0.0012), u_segs=btn_segs, v_segs=8)
-    add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.56), (btn_r * 0.30, btn_r * 0.30, 0.0008), u_segs=btn_segs, v_segs=6)
+    btn_rings, btn_top, btn_foot = add_ellipsoid_bm(bm_btn, (0.0, 0.0, 0.0), (btn_r, btn_r, 0.001), u_segs=btn_segs, v_segs=8)
+    assert len(btn_rings) == len(BTN_LINE)
+    for ring, (share, height) in zip(btn_rings, BTN_LINE):
+        for iu, vert in enumerate(ring):
+            th_b = 2.0 * math.pi * (iu / float(btn_segs))
+            vert.co = Vector((btn_r * share * math.cos(th_b), btn_r * share * math.sin(th_b), height))
+    btn_top.co = Vector((0.0, 0.0, BTN_TOP))
+    btn_foot.co = Vector((0.0, 0.0, 0.0))
+    add_ellipsoid_bm(bm_btn, (0.0, 0.0, -0.0005), (btn_r * 0.30, btn_r * 0.30, 0.0004), u_segs=btn_segs, v_segs=6)
     cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
     rx_b, rz_b = 0.0468, 0.0332
     btn_pos = Vector((cx_b * rx_b, y_start_base - BUTTON_BEHIND_HEM_M, cz_b * rz_b - 0.002))

@@ -39,8 +39,25 @@
 //      H5 0.225 of the wrist's (46 of 204 px). On our files the cuff is 88.8 mm across and the wrist at the hem
 //      69.8 mm, so the approved button is 14.2 mm by the cuff and 15.0 and 15.7 mm by the wrist. Before this row the
 //      button was 12.0 mm across on all four files: 0.135 of the cuff and 0.172 of the wrist.
+//   6. off the four built files, the button is a flat disc (ruling B2505, 6: "ours a dome 33 px, yellower, with a
+//      bright spot, against the copy's flat disc"): along its own axis it is no more than 2.8 mm from underside to
+//      top, and its top rises no more than 0.3 mm over the highest point of its outer quarter (the rim). Before this
+//      row it was 3.78 mm high and its dome rose 0.74 mm over the rim's quarter. Row 3 (the top 2 mm or more over
+//      the cloth as the page seats it) is why the disc is not thinner: at 2.6 mm the film's left hand read 2.00.
+//   7. the button's stuff, as the files hold it (the film tier's material hand_brass: three numbers; the rough
+//      tier's one sheet: the middle of the button's patch in the colour sheet and in the roughness and metal sheet):
+//      metal no more than 0.5, roughness 0.5 or more, the colour's red over green 1.05 to 1.4 and green over blue
+//      1.0 to 1.4. MEASURED Dec 7, 2026 with pipeline/look/bench/hands_tools/button_measure.py on a /tmp copy of
+//      H5: the button 149, 101, 70, red over green 1.48, green over blue 1.44; 0.08 of its px lighter than 1.25 of
+//      its median luma and 0.02 darker than 0.75 of it. Ours from the seat before this row, both tiers: 165 to 168,
+//      98 to 101, 29 to 31, red over green 1.66 to 1.68, green over blue 3.26 to 3.38; 0.24 to 0.27 lighter, 0.21
+//      to 0.24 darker: a polished yellow metal with a bright spot and a dark side (#a6803d: red over green 1.30,
+//      green over blue 2.10; roughness 0.36, metal 0.84). The seat's light is warm, so the file's ratios are under
+//      the picture's: #605044 (1.20 and 1.18) reads 1.48 and 1.48 to 1.50 from the seat. Before this row, off the files:
+//      height 3.78 mm, rise 0.74 mm, 166, 128, 61, roughness 0.36, metal 0.84.
 import fs from "node:fs";
 import path from "node:path";
+import { inflateSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -71,7 +88,18 @@ const BUTTON_ACROSS_M: [number, number] = [0.0142, 0.0157];
 const PART = { cloth: 1, button: 3, case: 5 } as const;
 
 type Kind = "cloth" | "button" | "case" | null;
-type Read = { acrossM: number; fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number; proudM: number; floatM: number };
+type Read = { acrossM: number; fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number; proudM: number; floatM: number; heightM: number; riseM: number };
+/** The button from underside to top along its own axis, at the most, metres. */
+const BUTTON_HEIGHT_MOST_M = 0.0028;
+/** The button's top over the highest point of its outer quarter, at the most, metres. */
+const BUTTON_RISE_MOST_M = 0.0003;
+/** The button's stuff: its metal at the most, its roughness at the least, and its colour (sRGB) by two ratios. */
+const BUTTON_METAL_MOST = 0.5;
+const BUTTON_ROUGH_LEAST = 0.5;
+const BUTTON_RED_OVER_GREEN: [number, number] = [1.05, 1.4];
+const BUTTON_GREEN_OVER_BLUE: [number, number] = [1.0, 1.4];
+/** The rough tier's one sheet: the button's patch (ROUGH_SHEET_AT in build_hands.py), x from the left, y from the foot. */
+const ROUGH_BUTTON_PATCH = { x: 1104, fromFoot: 672, size: 64 };
 const reads = new Map<string, Read>();
 
 const g = globalThis as Record<string, unknown>;
@@ -134,7 +162,28 @@ beforeAll(async () => {
       const under = readied.cloth.filter((p) => p.dot(out) > 0 && Math.abs(p.z - at.z) <= half && Math.abs(p.clone().sub(at).dot(across)) <= half);
       if (under.length === 0) throw new Error(`${side}-hand.${tier}.glb: no point of the readied cloth under the button`);
       const highest = Math.max(...under.map((p) => p.dot(out)));
+      // the button's own axis: the way its points are spread the least (the least axis of their spread about their
+      // middle, found by repeated multiplying; the disc is the same all round, so that axis is its own)
+      const centre = mid.clone();
+      const c = [0, 0, 0, 0, 0, 0]; // xx, yy, zz, xy, xz, yz
+      for (const p of built.button) {
+        const d = p.clone().sub(centre);
+        c[0] += d.x * d.x; c[1] += d.y * d.y; c[2] += d.z * d.z; c[3] += d.x * d.y; c[4] += d.x * d.z; c[5] += d.y * d.z;
+      }
+      const tr = c[0]! + c[1]! + c[2]!;
+      const axis = new THREE.Vector3(mid.x, mid.y, 0).normalize();
+      for (let k = 0; k < 200; k++) {
+        const { x, y, z } = axis;
+        axis.set(tr * x - (c[0]! * x + c[3]! * y + c[4]! * z), tr * y - (c[3]! * x + c[1]! * y + c[5]! * z), tr * z - (c[4]! * x + c[5]! * y + c[2]! * z)).normalize();
+      }
+      if (axis.dot(new THREE.Vector3(mid.x, mid.y, 0)) < 0) axis.negate();
+      const hOf = (p: THREE.Vector3) => p.clone().sub(centre).dot(axis);
+      const rOf = (p: THREE.Vector3) => p.clone().sub(centre).addScaledVector(axis, -hOf(p)).length();
+      const radius = Math.max(...built.button.map(rOf));
+      const top = Math.max(...built.button.map(hOf));
       reads.set(`${tier} ${side}`, {
+        heightM: top - Math.min(...built.button.map(hOf)),
+        riseM: top - Math.max(...built.button.filter((p) => rOf(p) >= 0.75 * radius).map(hOf)),
         acrossM: farthest(built.button),
         fromBackDeg,
         behindEdgeM: mid.z - edge,
@@ -196,4 +245,93 @@ describe("the cuff's button on the back of the cuff", () => {
   it("as the page makes a hand ready, no point of the cloth is drawn farther toward the fingers than the lip's rest and 2 mm", () => {
     for (const [name, r] of reads) expect(r.lipLeastM, `${name}: the readied cloth's least place up the arm, metres`).toBeGreaterThanOrEqual(CUFF.lipRestM - LIP_SLACK_M);
   });
+});
+
+/** One px of a picture held in a hand file (an 8 bit PNG, not interlaced), as [r, g, b]. */
+const pixelOf = (file: string, name: string, x: number, fromFoot: number): [number, number, number] => {
+  const glb = fs.readFileSync(path.resolve(process.cwd(), "public/models/hands", file));
+  const jsonLength = glb.readUInt32LE(12);
+  const json = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8"));
+  const bin = glb.subarray(20 + jsonLength + 8);
+  const image = (json.images as { name: string; bufferView: number }[]).find((i) => i.name === name);
+  if (!image) throw new Error(`${file} holds no picture named ${name}`);
+  const view = json.bufferViews[image.bufferView];
+  const buf = Buffer.from(bin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength));
+  let at = 8, width = 0, height = 0, bpp = 0;
+  const idat: Buffer[] = [];
+  while (at < buf.length) {
+    const len = buf.readUInt32BE(at);
+    const type = buf.subarray(at + 4, at + 8).toString("ascii");
+    const data = buf.subarray(at + 8, at + 8 + len);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bpp = data[9] === 6 ? 4 : data[9] === 2 ? 3 : 0;
+      if (bpp === 0 || data[8] !== 8 || data[12] !== 0) throw new Error(`${file}, ${name}: a PNG of a kind that is not read`);
+    } else if (type === "IDAT") idat.push(data);
+    else if (type === "IEND") break;
+    at += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const y1 = height - 1 - fromFoot;
+  let prev = new Uint8Array(stride), line = new Uint8Array(stride);
+  const paeth = (a: number, b: number, c: number) => {
+    const p = a + b - c, da = Math.abs(p - a), db = Math.abs(p - b), dc = Math.abs(p - c);
+    return da <= db && da <= dc ? a : db <= dc ? b : c;
+  };
+  for (let y = 0; y <= y1; y++) {
+    const filter = raw[y * (stride + 1)];
+    const from = y * (stride + 1) + 1;
+    line = new Uint8Array(stride);
+    for (let i = 0; i < stride; i++) {
+      const v = raw[from + i]!;
+      const a = i >= bpp ? line[i - bpp]! : 0, b = prev[i]!, c = i >= bpp ? prev[i - bpp]! : 0;
+      line[i] = filter === 1 ? (v + a) & 255 : filter === 2 ? (v + b) & 255 : filter === 3 ? (v + ((a + b) >> 1)) & 255 : filter === 4 ? (v + paeth(a, b, c)) & 255 : v;
+    }
+    prev = line;
+  }
+  return [line[x * bpp]!, line[x * bpp + 1]!, line[x * bpp + 2]!];
+};
+const toSrgb = (v: number): number => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+
+describe("the cuff's button is a flat disc of a dull brass, as H5's copy has it (ruling B2505, 6)", () => {
+  it("along its own axis the button is no more than 2.8 mm high and its top rises no more than 0.3 mm over its rim, both hands, both tiers", () => {
+    for (const [name, r] of reads) console.log(`MEASURED ${name}: the button ${(r.heightM * 1000).toFixed(2)} mm from underside to top, its top ${(r.riseM * 1000).toFixed(2)} mm over its rim`);
+    for (const [name, r] of reads) {
+      expect(r.heightM, `${name}: the button from underside to top, metres`).toBeLessThanOrEqual(BUTTON_HEIGHT_MOST_M);
+      expect(r.riseM, `${name}: the button's top over its rim, metres`).toBeLessThanOrEqual(BUTTON_RISE_MOST_M);
+    }
+  });
+
+  for (const side of SIDES) {
+    for (const tier of TIERS) {
+      it(`${side}, ${tier}: the button's metal, roughness and colour as the file holds them`, () => {
+        let rgb: [number, number, number], rough: number, metal: number;
+        if (tier === "film") {
+          const glb = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.film.glb`));
+          const json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
+          const mat = (json.materials as { name: string; pbrMetallicRoughness: { baseColorFactor?: number[]; metallicFactor?: number; roughnessFactor?: number } }[]).find((m) => m.name === "hand_brass");
+          if (!mat) throw new Error(`${side}-hand.film.glb holds no material named hand_brass`);
+          const c = mat.pbrMetallicRoughness.baseColorFactor ?? [1, 1, 1, 1];
+          rgb = [toSrgb(c[0]!), toSrgb(c[1]!), toSrgb(c[2]!)];
+          rough = mat.pbrMetallicRoughness.roughnessFactor ?? 1;
+          metal = mat.pbrMetallicRoughness.metallicFactor ?? 1;
+        } else {
+          const x = ROUGH_BUTTON_PATCH.x + ROUGH_BUTTON_PATCH.size / 2, fromFoot = ROUGH_BUTTON_PATCH.fromFoot + ROUGH_BUTTON_PATCH.size / 2;
+          rgb = pixelOf(`${side}-hand.rough.glb`, "rough_sheet_colour", x, fromFoot);
+          const orm = pixelOf(`${side}-hand.rough.glb`, "rough_sheet_orm", x, fromFoot);
+          rough = orm[1] / 255;
+          metal = orm[2] / 255;
+        }
+        console.log(`MEASURED ${tier} ${side}: the button ${rgb.join(", ")}; red over green ${(rgb[0] / rgb[1]).toFixed(2)}, green over blue ${(rgb[1] / rgb[2]).toFixed(2)}; roughness ${rough.toFixed(2)}, metal ${metal.toFixed(2)}`);
+        expect(metal).toBeLessThanOrEqual(BUTTON_METAL_MOST);
+        expect(rough).toBeGreaterThanOrEqual(BUTTON_ROUGH_LEAST);
+        expect(rgb[0] / rgb[1]).toBeGreaterThanOrEqual(BUTTON_RED_OVER_GREEN[0]);
+        expect(rgb[0] / rgb[1]).toBeLessThanOrEqual(BUTTON_RED_OVER_GREEN[1]);
+        expect(rgb[1] / rgb[2]).toBeGreaterThanOrEqual(BUTTON_GREEN_OVER_BLUE[0]);
+        expect(rgb[1] / rgb[2]).toBeLessThanOrEqual(BUTTON_GREEN_OVER_BLUE[1]);
+      });
+    }
+  }
 });
