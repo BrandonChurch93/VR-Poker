@@ -30,9 +30,16 @@ const STANDING: Record<number, { chain: string; lastTick: number }> = {
   1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
   3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
 };
+// THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
+// of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
+// said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
+// of the seeded generator moves them, and then they are written anew here with the cause, by the lead's word.
+// MEASURED on agent/talk 26f44378d. The nights of the hard schedule are not pinned.
+const SIREN_LAST_TICK: Record<number, number> = { 2: 66283, 3: 96601, 1987: 113784 };
+const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {
-  "two a night (minutes 7 and 14)": [7, 14].map((m) => m * 60 * hz),
+  [TWO_A_NIGHT]: [7, 14].map((m) => m * 60 * hz),
   [HARD]: Array.from({ length: 90 }, (_, i) => (30 + 24 * i) * hz),
 };
 const span = sirenSpanOfTheList();
@@ -71,6 +78,7 @@ describe("the siren and the table: kit/addenda/014", () => {
       test("the nights are read", { timeout: LONG }, () => {
         for (const seed of SEEDS) for (const line of wordsOfSirens(nightOf(schedule, seed))) console.log(`MEASURED ${line}`);
         for (const seed of SEEDS) expect(nightOf(schedule, seed).sirens.length, `seed ${seed} has a siren`).toBeGreaterThan(0);
+        if (schedule === TWO_A_NIGHT) for (const seed of SEEDS) expect(nightOf(schedule, seed).lastTick, `seed ${seed}, the last tick of the night of two sirens (it moves with any engine mend)`).toBe(SIREN_LAST_TICK[seed]);
       });
 
       test("1. no line of level 3 or 4 but D1.m15's starts inside a quiet", () => {
