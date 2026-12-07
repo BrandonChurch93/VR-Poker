@@ -118,6 +118,8 @@ interface Play {
   paused: boolean;
   pausedHand: number;
   resumes: number;
+  /** The place in `items` of the entry last noted as waiting for a need of the story (B1966, 3): one note an entry. */
+  needsWaitAt?: number;
   reason: string;
   /** Not dropped as stale before this hand is over (for "the same hand or the next"). */
   keepUntilHand: number;
@@ -919,6 +921,21 @@ export const createTalk = (options: TalkOptions): Talk => {
         head.idx++;
         if (head.idx >= head.items.length && !head.started) drop(head, "not said: no line of it still makes sense on the tick it would begin");
         continue;
+      }
+      // B1966 (3), the lead's ruling: a story's needs are asked when it is set off (raise, above) and again each time
+      // an entry of it is about to begin, the one place rule 9 lets a story pause; inside an entry they are not
+      // asked. While a need is untrue the story waits between its entries: it pauses as it does for the player's
+      // first bet or the showdown (below), and goes on, is held over the hand's end or is dropped by those same rules.
+      // A story that has not begun yet waits for its first entry the same way, without a pause (nothing to go back to).
+      if (head.kind === "story" && !needsTrue(head.moment.needs)) {
+        if (head.started) pause(head);
+        // One note for each entry that waits: its id, the first tick it was due with a need untrue, and the need.
+        if (head.needsWaitAt !== head.idx) {
+          head.needsWaitAt = head.idx;
+          const untrue = head.moment.needs.filter((name) => !needsTrue([name]));
+          notes.push({ tick: now, moment: head.moment.id, lineId: item.lineId, note: `${item.lineId} waits: the story does not go on with it while a condition of the story is not true (${untrue.join(", ")})` });
+        }
+        return;
       }
       const main = mainVoice();
       if (item.actOnly) {
