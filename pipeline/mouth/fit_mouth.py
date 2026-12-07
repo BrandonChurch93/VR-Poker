@@ -1255,6 +1255,16 @@ def main():
         assert 0.0 < float(ts["gain"]) <= 1.0
         pc[tg] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
         report["tongueShade"] = {**{k: ts[k] for k in ("from", "to", "gain")}, "tonguePointsShaded": int((tg & (t_ > 0)).sum())}
+    # tongueTint [r, g, b] (or by tier): the tongue's own colours times these three, cut at 1, after tongueShade. For a
+    # tongue that reads darker and redder in a picture than the copy's (the inside's red, named in B2595 (4)). A fit without
+    # the knob is left as it was.
+    tt3 = fit.get("tongueTint")
+    if tt3:
+        tt3 = tt3.get(a.tier) if isinstance(tt3, dict) else tt3
+        if tt3:
+            tg = pp_all == 3
+            pc[tg, :3] = np.clip(pc[tg, :3] * np.array([float(x) for x in tt3]), 0.0, 1.0)
+            report["tongueTint"] = {"times": [float(x) for x in tt3], "tonguePoints": int(tg.sum())}
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
     pc = np.clip(pc, 0.0, 1.0)
