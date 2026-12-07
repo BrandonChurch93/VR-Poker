@@ -1,0 +1,226 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_edge_to_px.py",
+ "head": "donnie-head.rough.cb12.glb",
+ "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "still": "cb12.rough.x3.rest.rest.png",
+ "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+ "forward": [
+  -1,
+  0,
+  -0.0001
+ ],
+ "checkout": {
+  "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "cameraOfThisStill": {
+  "name": "x3",
+  "fov": 26.3,
+  "aim": [
+   0.698,
+   1.32,
+   0.041
+  ]
+ },
+ "plane": "4974:4976,4820:4817",
+ "moves": [
+  {
+   "points": [
+    4820,
+    4976
+   ],
+   "toPx": [
+    1224.0,
+    772.0
+   ],
+   "fromPx": [
+    1224.0,
+    763.8
+   ],
+   "landsPx": [
+    1224.0,
+    772.0
+   ],
+   "moveMm": [
+    0.42,
+    -3.95,
+    0.45
+   ],
+   "lengthMm": 4.0,
+   "pointsMovedWithCopies": 3
+  },
+  {
+   "points": [
+    4817,
+    4975
+   ],
+   "toPx": [
+    1253.5,
+    769.5
+   ],
+   "fromPx": [
+    1255.0,
+    758.8
+   ],
+   "landsPx": [
+    1253.5,
+    769.5
+   ],
+   "moveMm": [
+    0.52,
+    -5.17,
+    1.65
+   ],
+   "lengthMm": 5.45,
+   "pointsMovedWithCopies": 4
+  },
+  {
+   "points": [
+    4813
+   ],
+   "halfOf": 4820,
+   "moveMm": [
+    0.21,
+    -1.97,
+    0.23
+   ],
+   "pointsMovedWithCopies": 1
+  },
+  {
+   "points": [
+    4844
+   ],
+   "halfOf": 4817,
+   "moveMm": [
+    0.26,
+    -2.58,
+    0.83
+   ],
+   "pointsMovedWithCopies": 1
+  }
+ ],
+ "pointsMoved": 9,
+ "rowsWithAMovedPoint": 15,
+ "ofThemAllHair": 15,
+ "leastTexelsAMm_ofThoseRows": {
+  "before_least_middle": [
+   0.0,
+   0.0
+  ],
+  "after_least_middle": [
+   0.0,
+   0.0
+  ],
+  "byRow": [
+   {
+    "row": 11351,
+    "allHair": true,
+    "before": 0.406,
+    "after": 0.34
+   },
+   {
+    "row": 11437,
+    "allHair": true,
+    "before": 0.339,
+    "after": 0.292
+   },
+   {
+    "row": 11438,
+    "allHair": true,
+    "before": 0.368,
+    "after": 0.277
+   },
+   {
+    "row": 11439,
+    "allHair": true,
+    "before": 0.346,
+    "after": 0.283
+   },
+   {
+    "row": 11447,
+    "allHair": true,
+    "before": 0.389,
+    "after": 0.313
+   },
+   {
+    "row": 11488,
+    "allHair": true,
+    "before": 0.386,
+    "after": 0.313
+   },
+   {
+    "row": 11489,
+    "allHair": true,
+    "before": 0.354,
+    "after": 0.294
+   },
+   {
+    "row": 11642,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11643,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11670,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11687,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11688,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11715,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11856,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   },
+   {
+    "row": 11863,
+    "allHair": true,
+    "before": 0.0,
+    "after": 0.0
+   }
+  ]
+ },
+ "reckonedInBox": {
+  "box_x0_y0_x1_y1": [
+   1215,
+   755,
+   1265,
+   780
+  ],
+  "his": "his.rough.x3.rest.rest.png",
+  "hisSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e",
+  "stepLum": 40,
+  "lighterPxOfTheStill": 53,
+  "ofThemOnAllHairRows_before": 0,
+  "ofThemOnAllHairRows_after": 52,
+  "pxOnAllHairRows_before": 216,
+  "pxOnAllHairRows_after": 541
+ },
+ "out": "sb2.glb",
+ "outSha256": "cde5bbdfd22bf204140755e5ded62b7dca3505319c824ed02e42ea135ae89367",
+ "outBytes": 3417676
+}
