@@ -1,10 +1,12 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
 import { gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import { readTheList } from "../src/sound/testing/listread";
-import { boxOfPlacement, eyesView, overlaps, rectOfBox, type SeatView } from "../src/ui/placer";
+import { boxOfPlacement, eyesView, overlaps, placeCaptionCalls, rectOfBox, resetPlaceCaptionCalls, type SeatView } from "../src/ui/placer";
 import { captionsForView, faceBox, playerCardsBox, trialEPlayerObstacles } from "../src/ui/system";
 import type { World } from "../src/core/world";
 
@@ -142,5 +144,37 @@ describe("B2099 (3): caption plates stay inside the drawn camera view edge", () 
       }
       expect(cutFrames, `${preset} s${seed} eyesView: ${cutFrames}/${capFrames}`).toBe(0);
     }
+  }, 60000);
+
+  it("row 3 (B2118 2): captionsForView is bound to named cameras alone; eyes view and drawHeadset make 0 draw-time placeCaption calls over a full hand", () => {
+    const apiSrc = readFileSync(resolve(process.cwd(), "src/capture/api.ts"), "utf8");
+    const drawGameStart = apiSrc.indexOf("const drawGame =");
+    const drawHeadsetStart = apiSrc.indexOf("const drawHeadset =");
+    expect(drawGameStart).toBeGreaterThan(-1);
+    expect(drawHeadsetStart).toBeGreaterThan(drawGameStart);
+    const drawGameBody = apiSrc.slice(drawGameStart, drawHeadsetStart);
+    const drawHeadsetBody = apiSrc.slice(drawHeadsetStart, apiSrc.indexOf("};", drawHeadsetStart) + 2);
+    // drawHeadset never calls captionsForView.
+    expect(drawHeadsetBody).not.toContain("captionsForView");
+    // drawGame only calls captionsForView when `named` is non-null (a named or free camera, never eyes).
+    expect(drawGameBody).toMatch(/named\s*&&[\s\S]*?captionsForView\(/);
+
+    // Over a full hand (hand.whole seed 1987), eyes / headset draw (view === null) makes 0 placeCaption calls.
+    resetPlaceCaptionCalls();
+    const { engine } = startNight({ preset: "hand.whole", seed: 1987, captions: true, autoplay: true, mode: "capture" });
+    let captionFrames = 0;
+    let drawPlaceCalls = 0;
+    for (let f = 0; f < 6840 && !engine.world.game.over; f++) {
+      const w = engine.world;
+      if (w.ui.captions.length > 0) captionFrames++;
+      const before = placeCaptionCalls();
+      const res = captionsForView(w, null, config);
+      const after = placeCaptionCalls();
+      drawPlaceCalls += after - before;
+      expect(res).toBe(w.ui.captions);
+      engine.step(1);
+    }
+    expect(captionFrames).toBeGreaterThan(3000);
+    expect(drawPlaceCalls, `eyes/headset draw placeCaption calls over ${captionFrames} caption frames`).toBe(0);
   }, 60000);
 });
