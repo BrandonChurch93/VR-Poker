@@ -21,7 +21,7 @@ import {
   LET_GO, groundAt, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 import { hyp2 } from "../src/scenes/table/hyp";
-import { farthestCorner } from "../src/scenes/table/letgo";
+import { cornerBeyond, farthestCorner } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 type Flat = [number, number];
@@ -874,6 +874,69 @@ describe("a place is on the felt by groundAt exactly when it is no farther from 
     expect(onFelt, "places on the felt").toBeGreaterThan(50_000);
     expect(read - onFelt, "places off it").toBeGreaterThan(50_000);
     expect(onEdge, "places at the radius to the last bit").toBeGreaterThan(0);
+  });
+});
+
+// What letGoShortAt gives back asked of every place whether a corner of the thing's outline lies past the
+// felt, with a walk by `for ... of` and hyp2 at each corner. cornerBeyond (letgo.ts) answers it with hyp2's
+// steps written in and no walk (tests/table.steady-alloc.test.ts, the thirteenth row). What is held here is
+// that it answers what the walk answered: for drawn outlines of 0 to 24 corners about the felt's edge, with
+// corners at the bound to the last bit and one step of a number either side of it, and with corners without
+// end or not a number at all, in every place of the outline.
+describe("whether a corner of an outline lies past a bound from the middle: cornerBeyond answers what the walk with hyp2 answered", () => {
+  const walk = (poly: readonly (readonly [number, number])[], most: number): boolean => {
+    for (const p of poly) if (hyp2(p[0], p[1]) > most) return true;
+    return false;
+  };
+  it("for 200,000 drawn outlines, and the odd numbers in every place of an outline", () => {
+    const random = { seed: 71207, next(): number { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 4294967296; } };
+    const R = TABLE.feltRadius;
+    const step = (v: number, up: boolean): number => {
+      const f = new Float64Array([v]);
+      const u = new BigUint64Array(f.buffer);
+      u[0] = u[0]! + (up === v > 0 ? 1n : -1n);
+      return f[0]!;
+    };
+    let read = 0;
+    let beyond = 0;
+    const off: string[] = [];
+    const one = (poly: [number, number][], most: number): void => {
+      const a = walk(poly, most);
+      const b = cornerBeyond(poly, most);
+      read++;
+      if (a) beyond++;
+      if (a !== b && off.length < 20) off.push(`${JSON.stringify(poly)} against ${most}: the walk ${a}, cornerBeyond ${b}`);
+    };
+    for (let i = 0; i < 200_000; i++) {
+      const n = Math.floor(random.next() * 25);
+      const most = i % 4 === 0 ? R - random.next() * 0.02 + 1e-6 : R * (0.2 + random.next());
+      const far = most + (random.next() - 0.6) * 0.1;
+      const turn = random.next() * Math.PI * 2;
+      const cx = far * Math.cos(turn);
+      const cz = far * Math.sin(turn);
+      const poly: [number, number][] = [];
+      for (let k = 0; k < n; k++) {
+        const a = (k / Math.max(1, n)) * Math.PI * 2;
+        const r = 0.01 + random.next() * 0.05;
+        poly.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]);
+      }
+      // One in eight has a corner at the bound to the last bit, or one step of a number either side of it.
+      if (n > 0 && i % 8 === 0) poly[Math.floor(random.next() * n)] = [[most, 0], [0, -most], [step(most, true), 0], [0, step(most, false)], [-step(most, true), -0]][i % 5]! as [number, number];
+      one(poly, most);
+    }
+    const odd = [0, -0, R, -R, step(R, true), step(R, false), 1e-300, -1e300, Infinity, -Infinity, NaN];
+    for (const x of odd) for (const z of odd) for (const most of [R, 0, -1, Infinity, -Infinity, NaN, step(R, true), step(R, false)]) {
+      one([[x, z]], most);
+      one([[0.1, 0.1], [x, z]], most);
+      one([[x, z], [0.1, 0.1], [2, 2]], most);
+      one([[NaN, 0], [x, z]], most);
+    }
+    one([], R);
+    console.log(`MEASURED ${read} outlines read by the walk with hyp2 and by cornerBeyond: ${off.length} on which the two part; ${beyond} with a corner past the bound.`);
+    expect(off, "outlines on which the two part").toEqual([]);
+    expect(read, "outlines read").toBe(200_000 + 11 * 11 * 8 * 4 + 1);
+    expect(beyond, "outlines with a corner past the bound").toBeGreaterThan(40_000);
+    expect(read - beyond, "outlines with none").toBeGreaterThan(40_000);
   });
 });
 
