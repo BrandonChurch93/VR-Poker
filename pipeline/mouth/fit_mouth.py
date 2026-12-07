@@ -1107,6 +1107,24 @@ def main():
         floor_c = np.array(hf, float) * gain / texel
         report["hollowFloor"] = {"linear": [float(x) for x in hf], "pointsRaised": int((pc[is5] < floor_c).any(1).sum())}
         pc[is5] = np.maximum(pc[is5], floor_c)
+    # hollowShade {"top": g, "bottom": g} (B2296 (4): "the hollow is one flat black-red with no back, roof or throat"): the
+    # hollow's own colours (not the lip loop's copies) times a number that runs from `bottom` at the hollow's low end to
+    # `top` at its high end (the points' height at rest, between the 5th and the 95th centile of the hollow's own
+    # points). The game casts no shadow inside a mouth, so the shade under the upper teeth is drawn in colour, after the
+    # floor so that the top may stand under it. MEASURED on a copy of F1's laugh: the top third of the hollow reads 7.1,
+    # the bottom third 14.9 (plum.py's lum); on P10's film laugh from the front 12.7 to 13.7 and 15.9 to 16.2.
+    if "hollowShade" in fit:
+        hs = fit["hollowShade"]; hs = hs.get(a.tier, hs) if isinstance(hs.get(a.tier), dict) else hs
+        own5 = np.concatenate([pp == 5, np.zeros(L, bool)]); yall = newP[n_old:n_old + n_new + L, 1].astype(float)
+        y0, y1 = np.percentile(yall[own5], [5, 95])
+        # fromMm and toMm lay the run on the heights a reader sees through the opening instead (rest height, mm): MEASURED on Sal's rough hollow, 58 mm
+        # tall and 100 mm deep, the laugh from the front shows the back wall between about -70 and -82 mm, where the centiles' run gave 0.5 to 0.8.
+        if "fromMm" in hs: y0 = float(hs["fromMm"]) / 1000
+        if "toMm" in hs: y1 = float(hs["toMm"]) / 1000
+        hs_t = np.clip((yall - y0) / max(y1 - y0, 1e-9), 0, 1); hs_t = hs_t * hs_t * (3 - 2 * hs_t)
+        hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
+        pc[own5] *= hs_g[own5][:, None]
+        report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
     report["colourOverOneBefore"] = {"points": int((pc > 1.0).any(1).sum()), "greatest": round(float(pc.max()), 4)}
     if tooth.any():
         top = pc[tooth].max(0); down = np.maximum(top, 1.0)

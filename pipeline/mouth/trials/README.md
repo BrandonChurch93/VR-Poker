@@ -239,4 +239,110 @@ to draw a shell that the trace puts 0.5 to 3.5 mm behind the wall is UNKNOWN. Dr
 blue body, rough, seat and the three face views: 0 px of the far sheet over the piece and 0 px of blue over the piece's
 picture at the widest speech, the laugh, the smile and rest.
 
+## B2347: the readers' result, the names put right, the new row (Dec 7, 2:55 AM)
+
+The readers (sheet h27, eight pairs of P9 and P10, both readers): the cell with the lower tongue reads more as a living
+mouth in all eight, and by the key that is P10. P10 is the base on the pair 9b9243fd7. Their faults against P10, worst
+first: the tongue's top outline (a level top with corners and straight slanted sides, a straight piece of 45 to 67 px
+in all 16 cells); the hollow one flat dark colour (lum 14 to 19, spread under 1 in a box) with no back and no roof; the
+tongue a smooth lump of one colour with no groove and no floor of the mouth round it; the lower teeth squared blocks of
+one width (seams 32 to 36 px) with flat tops; the outer lower teeth stacked plates 32 to 42 px tall that step 23 to 32
+px over the front row; a piece standing apart at the picture's left in the seat view (50 px from the row); a black line
+under the right lower teeth.
+
+The gum row of the section before this one is WITHDRAWN (B2347 (7)): the approved F1 shows no gum in the laugh, and the
+approved picture stands over a reader's remark. `rootrow.py`'s GUMROW stays as a tool and is no row of the bar.
+
+Names put right (B2347 (5)). `make_piece.py` now has two options: `--tongueRound` (the ring's points at even steps along
+a half ellipse, 24 on film and 14 on rough) and `--tongueGroove` (the bell groove down the middle). P11 is P10 on the
+ring alone; P12 is P10 on the ring with the groove. What the two sections before this one call P11 (rough blob 4f35ae9c)
+is P12, and `pieceRound/` equals `--tongueRound --tongueGroove` (MEASURED: the arrays are equal); with no option the
+arrays equal the built ones (MEASURED). The stills of P12 lie in the lot folder named P11 and those of P11 in P11a.
+
+MEASURED on the pair 9b9243fd7, the longest straight piece of the tongue's top outline at the laugh from the front
+(`tstraight.py`, bar 32 px or under on both tiers):
+
+| trial | piece | rough | film |
+| --- | --- | --- | --- |
+| P10 | built | 52 (blob 7a4f1b02) | 53 (blob cc161bbf) |
+| P11 | ring alone | 54 (blob 3787a62a) | not drawn |
+| P12 | ring and groove | 29 (blob 4f35ae9c) | 31 (blob e2a5a494) |
+
+So the ring alone leaves the level top (rough: 54 px at the laugh and 56 at the widest speech from the front, 38 and 39
+at the seat) and it is the groove that breaks it. P11's film tier was not drawn, since the row fails on rough. P12 on
+film (49,528 triangles, piece 4,471 of 6,000, 0 points through the flesh over 13 faces): the two lower middle teeth 24
+and 18 px from the front and 12 and 10 at the seat; the straight piece 32 px at the widest speech from the front, 41 and
+38 at the seat; the level run 89 columns at the laugh from the front; the groove 1.1 px at the laugh and 0.6 at the
+widest speech; the tongue 30 and 29 px over the teeth's tops at the laugh from the front.
+
+The new row (B2347 (4)): `teethstep.py <stills dir> <tier> <view> <face>` reads the step of the outer lower teeth over the
+front row on the part mask: the front row's line is the median top of the columns of the four middle teeth, a front
+tooth's height the median height of those columns, a side's step the line less the third highest top among the columns
+outside them. The bar: the step no more than one front tooth's height. F1's copy shows the lower row in the laugh as a
+strip 3 px tall (5 at most) over 72 columns with its top within 2.5 px of a straight line and no outer tooth standing
+over it, so the bar's second form is used. MEASURED at the widest speech (P10, and P12 the same): from the front, film,
+step 26 px picture-left and 28 picture-right against a front tooth of 17 (tallest column 32 and 35); rough 19 and 23
+against 12; at the seat, film 16 and 17 against 9, rough 12 and 14 against 7. NOT MET on both tiers.
+
+The hollow (B2347 (6)): at the laugh from the front on both tiers a spread of 12 or more and the bottom third 6 lum or
+more over the top third; the mean 12 to 15 until a trial comes under 15. `sheethollow.py <png> x0 x1 y0 y1` reads the
+same three numbers off a picture's box; on a copy of F1 (never the approved file itself) the laugh reads mean 11.3,
+spread 15.7, thirds 7.1, 9.3 and 14.9. P10 on film reads spread 3.4 and thirds about 13, 14.5 and 16. `fit_mouth.py`
+takes a new key `hollowShade {"top", "bottom"}`: the hollow's own point colours times a factor that runs with the rest
+height between the hollow's 5th and 95th centile (no triangle, no draw added). H1 is P10 with top 0.30 and bottom 1.15
+(`sal.H1.json`, `h1r.sh`).
+
+Vince, the dotted px (B2347 (9)). `depthbits.mjs` (the trace with every draw call read with its own target bound), the
+rough tier, faceLeft34, the widest speech: the main target is a renderbuffer of DEPTH_COMPONENT24 (24 bits, unsigned
+normalized), 4 samples, 1080 px square; depth test LEQUAL, no polygon offset, no alpha to coverage; the shell's call
+(13,428 indices, no culling) comes before the head's (30,906 indices, back faces culled); 35 draw calls. The drawer is
+"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)", a drawer in software. The camera:
+near 0.05, far 60, 13.31 degrees, 1.243 m from its aim. One step of 24 bits at that distance is
+z^2 (far - near) / (far near 2^24) = 0.0018 mm, so the 0.5 to 3.5 mm between wall and shell is about 270 to 1,900
+steps and does NOT lie inside what the depth can tell apart. `slope.py`: the green px that have a pair of surfaces read
+0.77, 0.875 and 1.37 mm between them (10th, 50th, 90th centile). `centre.py` (each triangle's depth taken at the px's
+middle for all four samples) gives a shell sample in 9 of the 70 green px. The cause is still UNKNOWN. The film tier is
+drawn with no multisampling (its samples are whole pictures laid over each other) and has 0 green px in the mouth's box.
+`vdraws.sh <tier> <draws>` draws the far sheet with the blue body; it must carry queue 30's flags (the first run of
+draw 2 lacked them and was thrown away).
+
+## B2364: rough's cap, the hollow's run, the dotted px traced to four samples (Dec 7, 3:00 AM)
+
+Bar 5 on rough (B2364 (2)): the cap is 900 triangles for the piece. The words that rough must not add are taken back
+for a piece that meets a row P10 fails: P12's 897 is MET with 3 to spare. Nothing more goes onto the rough piece
+without a cut elsewhere in it. P11 (the ring alone) is dropped on its rough number, 54 px (B2364 (1)).
+
+The hollow on rough, the laugh from the front, pair 9b9243fd7 (`rootrow.py`'s HOLLOWROW; the bar: spread 12 or more,
+the bottom third 6 or more over the top third, the mean 12 to 15):
+
+| lot | hollowShade | blob | spread | thirds (top, middle, bottom) | mean |
+| --- | --- | --- | --- | --- | --- |
+| P10 | none | 7a4f1b02 | 7.1 | 17.1, 15.3, 16.9 | 18.2 |
+| H0 (control) | top 0, bottom 0 | not kept | 0.9 | 0.3, 0.9, 1.2 | 2.8 |
+| H1 | top 0.30, bottom 1.15, the centiles' run (-105.4 to -47.6 mm) | a249e556 | 6.5 | 13.3, 13.7, 16.9 | 16.9 |
+| H2 | top 0.05, bottom 1.2, the run -88 to -68 mm | 79c4acb0 | 8.7 | 10.7, 14.1, 18.4 | 17.3 |
+
+H0 says the hollow's lum in the picture is its point colours' (nothing else lights it: 0.3 to 1.2 with the colours at
+0). `hollowpts.py <fitted glb> [shape=weight ...]` lists the hollow's points: Sal's rough hollow has 43 points of its
+own, stands 58 mm tall and 100 mm deep, and the back wall that shows in the laugh from the front holds points at rest
+heights -76.2, -78.9 and -88.2 mm; so `hollowShade` takes `fromMm` and `toMm` to lay its run on those heights. The
+picture's lum goes about as the factor to the power 0.45 (H1: factors 0.5 to 0.72 gave 13.3 of 17.1).
+
+Vince's dotted px, the cause narrowed (B2364 (4)). `depthbits.mjs --forceSamples 0` draws the same still (rough's
+geometry, the probe's shell, faceLeft34, the widest speech) with every multisampled renderbuffer made with 0 samples;
+the still's own rows read 0 samples on the 28 calls of the main target. MEASURED: 70 green px with 4 samples, 0 with
+none. `rimline.py` and `rimline2.py` on the 4-sample still: all 70 px are a mix (g 146 to 153; the shell alone reads
+221) and none whole green; 69 of the 70 lie on 7 edges inside the hollow (part 5), median 0.1 px from the edge, each
+edge held by two triangles that share its two points by number and both face the eye; the 70th lies on an edge of the
+upper row. From the lip's loop the px stand 4.9 px at the least and 21.5 at the median (0 within 2 px); 25 of the 70
+stand within 1 px of the shell's rim, all of them on one of the 7 edges. So the px are not a seam between two meshes
+at the lip: they are single samples of four along edges inside one mesh, in the software drawer's 4-sample picture,
+where a surface 0.5 to 3.5 mm behind the wall is drawn over the wall. The far sheet reads 0 at the same px. Whether a
+headset's drawer does the same is UNKNOWN and cannot be read on this machine.
+
+`draws3.py` lays Vince's three draws of the far sheet with the blue body side by side: rough, 16 stills, the far sheet
+over the piece 0 / 0 / 0 and the body's blue over the piece's picture 0 / 0 / 0 in every still, the three draws equal
+count for count. A software drawer draws the same picture each time, so bar 1 is read from one draw a tier from here
+on (B2364 (5)).
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

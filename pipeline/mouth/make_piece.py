@@ -265,6 +265,7 @@ TONGUE_ST = [(-9.0, -3.2, 9.0, 3.0), (-11.5, -2.6, 15.0, 6.0), (-16.0, -1.6, 20.
 TONGUE_RING = None
 TONGUE_ROUND = {"film": (16, 7), "rough": (10, 3)}
 TONGUE_GROOVE = (1.0, 2.5)
+TONGUE_BELL = False  # `--tongueGroove`: the bell groove, a trial of its own (B2330 (4)); `--tongueRound` alone keeps the groove as it was
 
 
 def tongue_angles(tier, w, th):
@@ -295,8 +296,10 @@ def tongue(mesh, tier):
             if TONGUE_RING:
                 x = 0.5 * w * ca
                 yy = y + LO_Y0 + 0.5 * th * (sa if sa > 0 else 0.55 * sa)
-                if sa > 0:
+                if sa > 0 and TONGUE_BELL:
                     yy -= TONGUE_GROOVE[0] * math.exp(-(x / TONGUE_GROOVE[1]) ** 2) * (1 - smooth(0.6, 0.95, q))
+                elif sa > 0.5:
+                    yy -= 0.7 * math.exp(-(x / 3.0) ** 2) * (1 - q)  # the groove as it was (B2330 (4): one change a trial)
             elif sa > 0.5:
                 yy -= 0.7 * math.exp(-(x / 3.0) ** 2) * (1 - q)  # the groove down the middle
             pts.append([x, yy, z + LO["z0"]])
@@ -458,10 +461,12 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING
+    global TONGUE_RING, TONGUE_BELL
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     if "--tongueRound" in argv:
         argv = [x for x in argv if x != "--tongueRound"]; TONGUE_RING = TONGUE_ROUND
+    if "--tongueGroove" in argv:
+        argv = [x for x in argv if x != "--tongueGroove"]; TONGUE_BELL = True
     here = os.path.dirname(os.path.abspath(__file__))
     out = argv[0] if argv else os.path.join(here, "built")
     os.makedirs(out, exist_ok=True)
