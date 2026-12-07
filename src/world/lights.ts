@@ -68,13 +68,13 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   sal: {
     grade: [1.56, 1.82, 1.72],
     roughMin: 0.96,
-    feltStrength: 0.19,
+    feltStrength: 0.30,
     feltLo: -0.24,
     feltHi: 0.52,
     shadowHi: 0.30,
     shadowLo: 0.02,
-    downCap: 0.42,
-    pitchFade: 0.85,
+    downCap: 0.0,
+    pitchFade: 0.0,
     crownSoftCap: 0.28,
     mouthBox: [0.0, -0.078, 0.048, 0.058, 0.022, 0.075],
   },
@@ -756,8 +756,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       const [ux, uz] = SEAT_DIRECTIONS[seat];
       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
-      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
-      men[seat].top.castShadow = menCast;
+      const topSeatScale = seat === "sal" ? 0 : seatScale;
+      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, topSeatScale);
+      men[seat].top.castShadow = menCast && topSeatScale > 0;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
