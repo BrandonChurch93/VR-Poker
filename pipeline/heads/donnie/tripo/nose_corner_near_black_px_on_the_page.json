@@ -20,26 +20,26 @@
  "whoseBar": "the lead's, B2150 (4) (b)",
  "heads": {
   "named.rough": {
-   "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "tier": "rough",
    "stills": {
     "13.3": {
-     "still": "named.rough.held.13.3.gl.png",
-     "stillSha256": "0051ab0fda4eb5571e6257c3dcc9d83f338750f49033a9587fc86a385c869acb",
+     "still": "n13gl.rough.png",
+     "stillSha256": "8d15d4bf77b7f24252f890a467b64e88fecf7793184ccdcc74f9624f5d6f6da6",
      "box": [
-      705,
+      706,
       259,
-      735,
+      736,
       289
      ],
      "boxLaidOnTheEyeBy": {
-      "markedStill": "wb.rough.held.13.3.gl.png",
-      "markedStillSha256": "6e7a206b65bc53beabffbd2533c8add9fb2d8eb3db34482676c796f896da1813",
-      "markedCopySha256": "c57ea9c97f01f89cf554b7834a5ce698169a79e6929130c50c4319987eee2e3e",
-      "xEnd": 719,
+      "markedStill": "wb13gl.rough.png",
+      "markedStillSha256": "7389f10b872da802e2142c91e916062f444644e3332fedd5cf6864d9a85962d8",
+      "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+      "xEnd": 720,
       "yMid": 274,
       "picturesRightEyesBallBoxPx": [
-       719,
+       720,
        257,
        804,
        291
@@ -60,10 +60,9 @@
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
       "parents": [
-       "b8784816a6e6476f559825fc664125c57e29562f",
-       "3304148b57c0cf70b13e25ef9ce30968404528e8"
+       "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -89,25 +88,25 @@
      "eyeShapesThePageHadSetAtTheStill": {
       "eyeBlinkLeft": 0.0101,
       "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
+      "eyeLookOutLeft": 0.4317,
       "eyeBlinkRight": 0.0101,
       "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeLookInRight": 0.5954
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
        "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "toHisLeft": 13.81
       },
       "eyeball_R": {
        "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "toHisLeft": 17.86
       }
      }
     },
     "26.3": {
-     "still": "named.rough.held.26.3.gl.png",
-     "stillSha256": "8ea5008c8ea91c63d82ce1d348aeea737e586e9c4d864194184136547a92d568",
+     "still": "n26gl.rough.png",
+     "stillSha256": "09425304c99452bb6c68062aa9e6658cdeea831ca715631353f3ccb65b9e9dd6",
      "box": [
       673,
       304,
@@ -115,15 +114,15 @@
       330
      ],
      "boxLaidOnTheEyeBy": {
-      "markedStill": "wb.rough.held.26.3.gl.png",
-      "markedStillSha256": "5b003b22a6f07425ba72e76c012c90a6d9c1946b5eb0a924730215a2feaabe40",
-      "markedCopySha256": "c57ea9c97f01f89cf554b7834a5ce698169a79e6929130c50c4319987eee2e3e",
+      "markedStill": "wb26gl.rough.png",
+      "markedStillSha256": "2bdbe2a4c81a9568150f71c3eda56d39b69b5b24c25b96a6bfd35b7c54d4a1e3",
+      "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
       "xEnd": 680,
       "yMid": 317,
       "picturesRightEyesBallBoxPx": [
        680,
        309,
-       720,
+       721,
        325
       ]
      },
@@ -142,10 +141,9 @@
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
       "parents": [
-       "b8784816a6e6476f559825fc664125c57e29562f",
-       "3304148b57c0cf70b13e25ef9ce30968404528e8"
+       "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -171,48 +169,48 @@
      "eyeShapesThePageHadSetAtTheStill": {
       "eyeBlinkLeft": 0.0101,
       "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
+      "eyeLookOutLeft": 0.4317,
       "eyeBlinkRight": 0.0101,
       "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeLookInRight": 0.5954
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
        "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "toHisLeft": 13.81
       },
       "eyeball_R": {
        "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "toHisLeft": 17.86
       }
      }
     }
    }
   },
   "named.film": {
-   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "tier": "film",
    "stills": {
     "13.3": {
-     "still": "named.film.held.13.3.gl.png",
-     "stillSha256": "73c0834a3f3bf2e944a748b7601c7aaefd86d18f5a21a9bd8113fc349f80981d",
+     "still": "n13gl.film.png",
+     "stillSha256": "994b9bc9280c1b9a91c0da26ec4d304d98e5784be3db9e723655fd4f2dce75cb",
      "box": [
-      750,
+      703,
       259,
-      780,
+      733,
       289
      ],
      "boxLaidOnTheEyeBy": {
-      "markedStill": "wb.film.held.13.3.gl.png",
-      "markedStillSha256": "859a64c0de3c6bbdb06172e4db138c5dfe925e88f9f78a0b2e648dcac0c175cb",
-      "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
-      "xEnd": 764,
+      "markedStill": "wb13gl.film.png",
+      "markedStillSha256": "6968376b911d45928d28643deba8d7a88461a7bf42bd486aeb750d28639e44cc",
+      "markedCopySha256": "02c03f210bb18615255863fe7a46dabb33547816a100450915b22ceb067f7bae",
+      "xEnd": 717,
       "yMid": 274,
       "picturesRightEyesBallBoxPx": [
-       764,
+       717,
        257,
-       847,
-       292
+       805,
+       291
       ]
      },
      "inTheFixedBox": {
@@ -230,9 +228,9 @@
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
       "parents": [
-       "75eaf0d881e49173de93a9a003b10c55776f139f"
+       "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -256,43 +254,43 @@
      ],
      "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0107,
-      "eyeLookDownLeft": 0.0579,
-      "eyeLookOutLeft": 0.0637,
-      "eyeBlinkRight": 0.0107,
-      "eyeLookDownRight": 0.0579,
-      "eyeLookInRight": 0.2081
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4317,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5954
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.77,
-       "toHisLeft": -4.04
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 4.31,
-       "toHisLeft": 10.48
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
       }
      }
     },
     "26.3": {
-     "still": "named.film.held.26.3.gl.png",
-     "stillSha256": "b4de4a54ae3cb070b590862cf59be7d0baabc89eb9c435ecef93aebf37eabd1b",
+     "still": "n26gl.film.png",
+     "stillSha256": "ca63db77baa9524f7e32f331494390892b639418a2eea779759c5b93e053a8d7",
      "box": [
-      695,
+      672,
       304,
-      712,
+      689,
       330
      ],
      "boxLaidOnTheEyeBy": {
-      "markedStill": "wb.film.held.26.3.gl.png",
-      "markedStillSha256": "d49348e184f5ff05e707955d6a0f3058023aada06bb27ff608210354951604b1",
-      "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
-      "xEnd": 702,
+      "markedStill": "wb26gl.film.png",
+      "markedStillSha256": "00abf75e469800170b8be9d2f9c88b629abb41230a297af5d771f3424897b4e8",
+      "markedCopySha256": "02c03f210bb18615255863fe7a46dabb33547816a100450915b22ceb067f7bae",
+      "xEnd": 679,
       "yMid": 317,
       "picturesRightEyesBallBoxPx": [
-       702,
+       679,
        309,
-       742,
+       721,
        325
       ]
      },
@@ -311,9 +309,9 @@
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
       "parents": [
-       "75eaf0d881e49173de93a9a003b10c55776f139f"
+       "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -337,21 +335,21 @@
      ],
      "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0107,
-      "eyeLookDownLeft": 0.0579,
-      "eyeLookOutLeft": 0.0637,
-      "eyeBlinkRight": 0.0107,
-      "eyeLookDownRight": 0.0579,
-      "eyeLookInRight": 0.2081
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4317,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5954
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.77,
-       "toHisLeft": -4.04
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 4.31,
-       "toHisLeft": 10.48
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
       }
      }
     }
@@ -379,8 +377,10 @@
      "stillSha256": "ad6922b23feaee8c38f3ee29f68854d5c37c0d6f4513d8ab4b86049262506cba",
      "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8"
     }
-   }
+   },
+   "onTheFacesPage131f55d0ThisFileReadNote": "carried from the reading before this one: that reading was of film sha256 657a61c8 on an older page, not of this file"
   }
  },
- "boxesNote": "the fixed boxes; a still read with --marked carries its own box, laid on the eye (see the tool)"
+ "boxesNote": "the fixed boxes; a still read with --marked carries its own box, laid on the eye (see the tool)",
+ "readAgain": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06), the whole-ball counting copies with the pupil marked magenta (pupil_mark.py mark --pupil magenta). Every count reads as in the reading before (rough sha256 90406a6d, film sha256 657a61c8): 0 near-black px in the four stills."
 }

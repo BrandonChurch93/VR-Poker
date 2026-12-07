@@ -7,10 +7,45 @@
   "asked": "--man donnie --json"
  },
  "tiers": {
+  "rough": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "stillSha256": "a1f6a582a3176e512bd2582fe50dc65573ce4b4969b68ba300beb4cab5d959c0",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "camera": {
+    "placeM": [
+     0,
+     1.32,
+     0.85
+    ],
+    "aimM": [
+     0.999,
+     1.255,
+     -0.205
+    ],
+    "fovDeg": 6
+   },
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+   "ringL": 16.1,
+   "ringLab": [
+    16.1,
+    19.1,
+    15.1
+   ],
+   "ringRgb": [
+    68.8,
+    27.6,
+    19.4
+   ],
+   "pupilL": 0.4,
+   "step": 15.7,
+   "ringPx": 1869,
+   "radiusPx": 45.5
+  },
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
-   "stillSha256": "9bf97ce27c6aeb1c27da7031f522073bb817d1b194c1e31ca9770890b7e342a4",
-   "checkout": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "stillSha256": "0edeb43538c6bb172f550a961ec0a2d46ada1344a5bab9c6ee243f62da8a5bd5",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
    "camera": {
     "placeM": [
@@ -29,77 +64,19 @@
    "ringL": 15.7,
    "ringLab": [
     15.7,
-    20.5,
-    15.8
+    18.9,
+    14.7
    ],
    "ringRgb": [
-    69.5,
-    25.5,
-    17.4
-   ],
-   "pupilL": 8.9,
-   "step": 6.8,
-   "ringPx": 387,
-   "radiusPx": 53.9,
-   "withABoxLaidOnTheEyeAgainstNoBar": {
-    "why": "the reader's own box for Donnie is fixed in the picture (y 140 to 240, x 145 to 265); when the page stands the head otherwise the iris leaves it and the reader reads a part of the disc",
-    "boxPxY0Y1X0X1": [
-     130,
-     245,
-     200,
-     350
-    ],
-    "ringL": 15.7,
-    "ringLab": [
-     15.7,
-     19.3,
-     14.8
-    ],
-    "ringRgb": [
-     67.8,
-     26.5,
-     18.9
-    ],
-    "pupilL": 0.3,
-    "step": 15.3,
-    "ringPx": 2016,
-    "radiusPx": 47.3
-   }
-  },
-  "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
-   "stillSha256": "b336a53b33c7e2c3705214774f3ad532d39715759be139534ee0fae053fdfb0a",
-   "checkout": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
-   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "camera": {
-    "placeM": [
-     0,
-     1.32,
-     0.85
-    ],
-    "aimM": [
-     0.999,
-     1.255,
-     -0.205
-    ],
-    "fovDeg": 6
-   },
-   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 16.2,
-   "ringLab": [
-    16.2,
-    19.1,
-    15.1
-   ],
-   "ringRgb": [
-    69.0,
-    27.7,
-    19.5
+    67.7,
+    27.0,
+    19.3
    ],
    "pupilL": 0.4,
-   "step": 15.8,
-   "ringPx": 1875,
-   "radiusPx": 45.8
+   "step": 15.4,
+   "ringPx": 2003,
+   "radiusPx": 46.4
   }
- }
+ },
+ "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06) by the same reader, no box laid on the eye. Before: rough (sha256 90406a6d on 23d83cb0) ringL 16.2, pupilL 0.4, step 15.8, ringPx 1875; film (sha256 657a61c8 on f0953755) ringL 15.7, pupilL 8.9, step 6.8, ringPx 387 by the reader's own box."
 }
