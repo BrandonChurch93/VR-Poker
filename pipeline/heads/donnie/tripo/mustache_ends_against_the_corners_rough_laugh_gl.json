@@ -1,0 +1,45 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mustache_ends_against_the_corners.py",
+ "picture": {
+  "still": {
+   "file": "rough.laugh.gl.png",
+   "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+  },
+  "head": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "tier": "rough"
+  },
+  "trace": {
+   "file": "tr.rough.laugh.json",
+   "sha256": "7f7246b0a11c5f510e226a84122a12365111b4bdc81b19b337a0cfa523f88002"
+  },
+  "tracedBox": [
+   700,
+   515,
+   885,
+   615
+  ]
+ },
+ "rule": "the opening: traced px not drawn by the head's skin, the largest joined patch (7175 px)",
+ "mustacheFrom": "mustache_on_the_page.json (the laugh)",
+ "mustacheWidthPx": 193,
+ "mustacheBoxPx": [
+  710,
+  483,
+  902,
+  550
+ ],
+ "pictureLeft": {
+  "cornerColumn": 724,
+  "cornerRow": 528.0,
+  "endsLowestRow": 547,
+  "endUnderTheCornerPx": 19.0
+ },
+ "pictureRight": {
+  "cornerColumn": 875,
+  "cornerRow": 529.2,
+  "endsLowestRow": 550,
+  "endUnderTheCornerPx": 20.8
+ }
+}

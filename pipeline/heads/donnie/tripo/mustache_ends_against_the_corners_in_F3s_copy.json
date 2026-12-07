@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mustache_ends_against_the_corners.py",
+ "picture": {
+  "sheetCopy": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "box": [
+   1700,
+   480,
+   1900,
+   575
+  ]
+ },
+ "rule": "the inside: px under lum 60 with red 45 or more over blue, joined patches of 20 px or more (1378 px in 3 patches)",
+ "mustacheFrom": "mustache_on_the_page.json (the laugh)",
+ "mustacheWidthPx": 212,
+ "mustacheBoxPx": [
+  1694,
+  452,
+  1905,
+  517
+ ],
+ "pictureLeft": {
+  "cornerColumn": 1712,
+  "cornerRow": 499.2,
+  "endsLowestRow": 513,
+  "endUnderTheCornerPx": 13.8
+ },
+ "pictureRight": {
+  "cornerColumn": 1882,
+  "cornerRow": 502.6,
+  "endsLowestRow": 517,
+  "endUnderTheCornerPx": 14.4
+ }
+}
