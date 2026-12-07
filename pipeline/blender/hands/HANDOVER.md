@@ -187,3 +187,19 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   13 mm on, 43.1 to 46.4 at 21 mm on, the hem's own top 43.2 to 44.5), and from the seat that swell hides the
   corner at the foot where the view grazes the cloth. Next trial: the sleeve held under a rising line from the
   foot (SLEEVE_UNDER_HEM_SLOPE) for the first 30 to 60 mm; the fold rows are read again on it.
+
+## 2:13 PM MT, Dec 7: B2816 (1), four things not held after a scripted take (in work)
+
+MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that plays `{do:"take"}` then `{do:"rest"}`:
+- glass.You (left hand, right hand), a bought glass, a bought camera, a bought ball: held 0 ticks, hold asked on 432 to 452 ticks,
+  scripted.skipped empty. A bought lighter: held 433 ticks.
+- The grip table gives all of them "fist" (glass by the wrapped grip, reach "side"; camera, ball, lighter generic, reach "over").
+- At the first tick of the ask the palm point is 0.103 to 0.194 m from the thing's middle (reach 0.060 to 0.164 m against
+  grabReachM 0.042) with the wrist where the script asked it: the thing is no longer where it stood. The glass had moved
+  14 to 21 mm 11 to 13 ticks before the ask; at the end glass 72 to 158 mm, camera 138 mm, ball 207 mm from where it stood.
+- CAUSE (MEASURED by a trial not committed): the script's way to the grasp is one straight reach with an arc of 20 mm plus
+  10 to 18% of its length, so the open hand's solid sweeps into a thing that stands. With the grasp come to from 0.14 m
+  over it (the `from` of scripted.ts `take`, never passed today) the same six takes hold 414 to 435 ticks and the thing has
+  not moved 1 mm before the hold. Not the grip table, not the size against the span, not the table's hand-off.
+- Next: the row first (tests/hands.take-standing.test.ts), then the mend in src/hands/sources/scripted.ts, the roll's,
+  the keys' and the stacks' takes left as they are (the player's script's ticks).
