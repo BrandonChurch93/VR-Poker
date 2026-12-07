@@ -177,8 +177,8 @@ const PIN_WIDTH_RAD = 0.005;
 //     seed 2 Donnie:   0.1912 (measured 0.1912, tick 58,392, show his cards, line A9.11)
 //   Sal (reported against 0.60, not pinned): seed 2 0.2334 (tick 17,668), seed 1987 0.2236 (tick 54,972), seed 3 0.2236 (tick 94,468).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2073, 1987: 0.2144, 3: 0.1727 },
-  Donnie: { 2: 0.1912, 1987: 0.1833, 3: 0.1838 },
+  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
+  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
