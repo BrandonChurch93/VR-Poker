@@ -1589,3 +1589,36 @@ describe("Donnie's mustache's ends and thickness on the page against F3's with a
     }
   }
 });
+
+/**
+ * B2419 (3), row first: the top band of the lower lip on rough beside film's on the same view. Read by lower_lip_top_band.py
+ * (lower_lip_top_band_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6; from the seat at 26.3
+ * degrees upright; the laugh's peak as the faces' a62fce9cb lays it, by hand): across 0.20 of the mustache's rest width each side of the
+ * mouth's middle, the first 4 rows of each column that show the lower lip. The bar is the lead's: film's reading on the same view.
+ * Two cells a state. The first reads the head's own paint with no light under the band's px on the two tiers (the map's own colour):
+ * rough's lum no more than 2 of 255 over film's (the 2 is this builder's own, for the px that fall on other texels on the two tiers).
+ * The second reads the still: rough's band no brighter than film's and no greater part of it with red at 255. Where the first passes
+ * and the second fails the band is not burnt out by the map; the json holds how far the band's skin leans up on each tier.
+ * What the row cannot say: which of the shape and the light's terms burns it out (light_parts_still.mjs's stills read on the same px
+ * say that), nor how the lip looks. F3's band is not read here: film's own band stands over F3's by the readers' numbers.
+ */
+describe("Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lower_lip_top_band_on_the_page.json`, "utf8"));
+  const own = (tier) => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+  for (const [state, says] of [["rest", "at rest"], ["laugh", "at the laugh's peak"]]) {
+    const band = (tier) => doc.tiers[tier][state].band;
+    it(`rough, ${says}: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files`, () => {
+      const r = band("rough").theHeadsOwnPaintThere, f = band("film").theHeadsOwnPaintThere;
+      console.log(`donnie tripo head, ${says}, the lower lip's top band, the head's own paint: rough ${r.meanColour} lum ${r.lum} (${band("rough").px} px); film ${f.meanColour} lum ${f.lum} (${band("film").px} px)`);
+      for (const tier of ["film", "rough"]) expect(doc.tiers[tier].headSha256).toBe(own(tier));
+      expect(r.lum).toBeLessThanOrEqual(f.lum + 2);
+    });
+    it(`rough, ${says}, on the page from the seat at 26.3 degrees upright: the band's lum and the part of it with red at 255 are no more than film's on the same view, read on these head files`, () => {
+      const r = band("rough"), f = band("film");
+      console.log(`donnie tripo head, ${says}, the lower lip's top band, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): rough ${r.onTheStill.meanColour} lum ${r.onTheStill.lum}, red at 255 in ${r.onTheStill.partWhoseRedIs255}, leaning up ${r.leansUpDeg.mean} degrees; film ${f.onTheStill.meanColour} lum ${f.onTheStill.lum}, red at 255 in ${f.onTheStill.partWhoseRedIs255}, leaning up ${f.leansUpDeg.mean} degrees`);
+      for (const tier of ["film", "rough"]) expect(doc.tiers[tier].headSha256).toBe(own(tier));
+      expect(r.onTheStill.lum).toBeLessThanOrEqual(f.onTheStill.lum);
+      expect(r.onTheStill.partWhoseRedIs255).toBeLessThanOrEqual(f.onTheStill.partWhoseRedIs255);
+    });
+  }
+});
