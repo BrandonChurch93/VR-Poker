@@ -107,7 +107,14 @@ const MOST_RIBS_IN_SHADE = 0.6;
  * 0.47; a sheet at 0.65 to 0.71 gives 0.41.
  */
 const MOST_SHADE_OVER_SLEEVE = 0.74;
-const LEAST_SHADE_OVER_SLEEVE = 0.6;
+/**
+ * The floor stood at 0.6 while the shade lay on the face of the hem's step (pass 48), where the picture draws the
+ * paint large. Since pass 49 the shade lies on the sleeve's first strip under the hem, where the same paint draws
+ * small (MEASURED from the seat, rough tier: a narrow line at 0.51 to 0.57 on the sheet read 0.61 to 0.77 in the
+ * picture; as a cast shade from the step's foot, 0.53 to 0.55 on the sheet reads 0.62 on the right cuff and 0.48 on
+ * the left, the copy of H5 0.47). The lead had the line beforehand (Dec 7, 2026, 7:43 AM).
+ */
+const LEAST_SHADE_OVER_SLEEVE = 0.5;
 
 type Tile = { p: Picture; x0: number; yTop: number; size: number };
 const tileOf = (side: string, tier: string): Tile => {
@@ -186,6 +193,41 @@ describe("the hem's edge over the sleeve: an even rim, an even shade under it (r
         expect(ribs).toBeLessThanOrEqual(MOST_RIBS_IN_SHADE);
         expect(shade).toBeLessThanOrEqual(MOST_SHADE_OVER_SLEEVE);
         expect(shade).toBeGreaterThanOrEqual(LEAST_SHADE_OVER_SLEEVE);
+      });
+    }
+  }
+});
+
+// The band's edge is thick (ruling B2522, 4: "the copy has a turned-back band with thick edges ... ours has a flat
+// band ... a dark gap line under it that the copy does not have"). The mesh's step from the hem down to the sleeve
+// has a face (the sheet's v 0.192 to 0.196) that is turned to the player's eyes; the shade was painted ON that face
+// (its middle at v 0.1945), so the band's own edge was the dark line and the band read as flat with a gap under it.
+// On a /tmp copy of H5 the band's edge is the lightest place (139 against the cuff's 130, hem_edge.py) and the dark
+// line lies 4 px past the edge, on the sleeve. So: the face is cloth as light as the cuff's, and the shade's darkest
+// line lies past the face, on the sleeve's first strip under the hem (v 0.196 to 0.204).
+const FACE_V = { from: 0.1925, to: 0.1955 };
+const UNDER_V = { from: 0.196, to: 0.204 };
+/** The face's median luma is at least this share of the cuff's. */
+const LEAST_FACE_OVER_CUFF = 0.85;
+/** The sheet's v of a picture's line (the line's middle). */
+const vOf = (t: Tile, y: number): number => 1 - (y - t.yTop + 0.5) / t.size;
+
+describe("the band's edge over the sleeve: its face is lit cloth, the shade lies on the sleeve under it (ruling B2522, 4)", () => {
+  for (const side of ["left", "right"]) {
+    for (const tier of ["film", "rough"]) {
+      it(`${side}, ${tier}: the darkest line lies under the step, and the step's face is as light as the cuff`, () => {
+        const t = tileOf(side, tier);
+        let dark = Infinity, darkV = 0;
+        for (let y = lineOf(t, 0.21); y <= lineOf(t, 0.186); y++) {
+          const m = median(lineLuma(t, y));
+          if (m < dark) [dark, darkV] = [m, vOf(t, y)];
+        }
+        const face = median(allOf(t, FACE_V));
+        const cuff = median(allOf(t, CUFF_V));
+        console.log(`${side} ${tier}: the darkest line at v ${darkV.toFixed(4)} (luma ${dark.toFixed(1)}); the face ${face.toFixed(1)}, ${(face / cuff).toFixed(2)} of the cuff's ${cuff.toFixed(1)}`);
+        expect(darkV).toBeGreaterThanOrEqual(UNDER_V.from);
+        expect(darkV).toBeLessThanOrEqual(UNDER_V.to);
+        expect(face / cuff).toBeGreaterThanOrEqual(LEAST_FACE_OVER_CUFF);
       });
     }
   }

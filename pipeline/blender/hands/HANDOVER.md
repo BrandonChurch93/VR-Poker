@@ -1,0 +1,30 @@
+# The player's hands: hand-over notes
+
+Notes a next builder of the hands needs and cannot read off the code. The build itself is in `README.md` beside this
+file; the rulings are named by their numbers in the lead's mail.
+
+## The sleeve's folds and their row are not on this line (Dec 7, 2026)
+
+`tests/hands.sleeve-folds.test.ts` left this branch together with the folds it reads, in commit
+`5f185465a0c0a5e21e3b5f7f46c349c1e7067777`.
+
+- Why: ruling B2522. Pass 46 laid the sleeve's folds into the mesh as slanting dents across the forearm. At one
+  third of the size the folds are not told apart (the lead's words), and a blind reader found patches where the
+  weave's ribs step under a fold. The folds pass is not joined. Ruling B2533 (1) put the sleeve's mesh back as it
+  stood before pass 46, under the later sheets.
+- The row asks for the very dents that commit takes out, so it cannot stand on a mesh without them. No row was
+  loosened: the thing it reads is not on this line (ruling B2565, 1).
+- Where both stand: branch `agent/blender-hands-folds46`, tip `76ebd4d7bad06cccb5fbcb4b8ef1ee6c80b098c4` (pass 46's
+  proofs). The folds' own commit is `44b61844ec8e76576de76c883d5159551a7878f1`; the file is in it and passes there.
+- If the folds come back, the file comes back with them unchanged.
+- The next folds pass has its own bar (ruling B2522, 3): 6 or more hollows on the cloth in view from the seat (a
+  joined patch more than 2.5 lum under its surround), one of them a long crease, 0 patches where the ribs step, and
+  the outline no further off a straight line than it stood. First find what makes the ribs step under a fold, and
+  hold it with a row at 0.
+
+## Carrying a change into the standing hand files
+
+The files in `public/models/hands` are not fresh builds: the intake's two steps mended them after the build (see the
+head of `swap_cloth.py`). A change of the cloth's mesh goes in by `swap_cloth.py --old <build by the script as it
+stood> --new <build by the script as it is>`; a change of sheets only by `swap_sheets.py`.
+`pipeline/look/bench/hands_tools/glb_diff.py` tells what differs between two hand files before a swap.

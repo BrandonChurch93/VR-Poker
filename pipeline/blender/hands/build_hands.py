@@ -166,10 +166,12 @@ WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
 # The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
 # with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
 HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
-HEM_SHADE_V = 0.1945     # the middle of the shade under the hem, the sheet's v
-HEM_SHADE_W = 0.0020     # its half width (the shade is 1.67 of this wide at half its depth: 0.018 of the cuff)
+HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
+                         # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
+HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
+HEM_SHADE_W = 0.0045     # and down the sleeve: a cast shade, darkest in the corner, gone 3 mm down
 HEM_SHADE_MIX = 0.90     # how far the cloth goes over to the shade's one colour at the middle
-HEM_SHADE_OF = 0.85      # that colour, as a share of the warp's
+HEM_SHADE_OF = 0.60      # that colour, as a share of the warp's
 # How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
 # y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
 WATCH_LIP_BACK_M = 0.0215
@@ -569,12 +571,20 @@ def generate_textures(level):
     # (too dark; before this 0.53, 6 px, with the teeth); 0.0020, 0.75 to 0.30: 0.46 but the ribs on the rough tier at
     # 0.69 of the cuff's; 0.0020, 0.90 to 0.50: 0.35; 0.0020, 0.90 to 0.85 (these): 0.41, 4.5 px, ribs 0.29 (film)
     # and 0.50 (rough) of the cuff's. The copy of H5: 0.47, 5.5 px on a 163-px cuff, ribs 0.42 to 0.54.
+    # Pass 49 (ruling B2522, 4: "the copy has a turned-back band with thick edges ... ours has a flat band ... a dark
+    # gap line under it"): that shade lay ON the face of the hem's step (v 0.192 to 0.196), which is turned to the
+    # player's eyes, so the band's own edge was the dark line. On the copy the band's edge is the lightest place and
+    # the dark line lies past it, on the sleeve. Now the step is 2.2 mm (HEM_STEP_M, was 1.6), its face is cloth as
+    # light as the cuff's, and the shade is a cast one: darkest at the step's foot (HEM_SHADE_V), dying fast toward
+    # the face (HEM_SHADE_W_UP) and over 3 mm down the sleeve (HEM_SHADE_W). MEASURED from the seat on rough: as a
+    # narrow line under the step (half width 0.0020 at v 0.1985, to 0.85 or to 0.45 of the warp's) it read 0.61 to
+    # 0.77 of the sleeve's luma, barely there; as it is here, to 0.60 of the warp's, 0.62 (right cuff) and 0.48 (left).
     seam_groove = np.exp(-((vv - 0.194) / 0.0040) ** 2)
     in_cuff_v = (vv >= 0.008) & (vv <= 0.192)
     placket_groove = np.exp(-((uu - 0.465) / 0.0036) ** 2) * np.where(in_cuff_v, 1.0, 0.0)
     groove_all = np.maximum(seam_groove, placket_groove * 0.85)
     denim_lin *= (1.0 - 0.58 * (placket_groove * 0.85)[..., None])
-    hem_shade = (HEM_SHADE_MIX * np.exp(-((vv - HEM_SHADE_V) / HEM_SHADE_W) ** 2))[..., None]
+    hem_shade = (HEM_SHADE_MIX * np.exp(-((vv - HEM_SHADE_V) / np.where(vv < HEM_SHADE_V, HEM_SHADE_W_UP, HEM_SHADE_W)) ** 2))[..., None]
     denim_lin = denim_lin * (1.0 - hem_shade) + (denim_warp * HEM_SHADE_OF)[None, None, :] * hem_shade
 
     # The cuff's stitch rows as the approved pictures have them (ruling B2479, 3). MEASURED on /tmp copies of H3 and
@@ -1740,7 +1750,7 @@ SLEEVE_FAR_END_M = 0.52
 SLEEVE_FAR_FOLD = 1.0
 # How far the cuff's hem stands proud of the sleeve under it, metres, and over how much of the sleeve from the hem
 # its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
-HEM_STEP_M = 0.0016
+HEM_STEP_M = 0.0022
 SLEEVE_GATHER_IN_M = 0.020
 # Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
 # from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's
