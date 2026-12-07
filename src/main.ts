@@ -152,6 +152,10 @@ const makeStage = (): Api => {
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
     },
+    onFirstDrawFailed: () => {
+      showFailedStart();
+      if (noteBox) noteBox.textContent = copy.page.failedStart;
+    },
     onDrawn: (w, stampMs) => {
       world = w;
       // Each drawn frame's own stamp, for ?stats=1 and ?mode=probe (in a headset the page's own frames stop).

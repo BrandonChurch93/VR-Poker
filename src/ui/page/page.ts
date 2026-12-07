@@ -153,6 +153,7 @@ export const buildPage = (): PageHandle => {
     controls.hidden = !playable;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
     sit.setAttribute("aria-busy", String(next === "sitting"));
+    if (!playable) sit.disabled = false;
     panel.hidden = next === "seated";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };

@@ -287,4 +287,258 @@ describe("B2523 (2) & (3): live first-frame shader compile and 1 px read", () =>
       await ctx.close();
     }
   }, 180_000);
+
+  it("B2806: frames of 11 ms for 600 frames give 0 fenceSync calls", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    try {
+      const page = await ctx.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+      page.on("console", (m) => {
+        if (m.type() === "error") errors.push(`console.error: ${m.text()}`);
+      });
+      await page.addInitScript(() => {
+        const w = window as unknown as Record<string, unknown>;
+        const state = { active: false, now: 0, fenceCalls: 0, rafQueue: [] as FrameRequestCallback[] };
+        w.__b2806 = state;
+        const origNow = performance.now.bind(performance);
+        performance.now = () => (state.active ? state.now : origNow());
+        const origRaf = window.requestAnimationFrame.bind(window);
+        let nextId = 100000;
+        window.requestAnimationFrame = (cb: FrameRequestCallback) => {
+          if (!state.active) return origRaf(cb);
+          state.rafQueue.push(cb);
+          return ++nextId;
+        };
+        const origFence = WebGL2RenderingContext.prototype.fenceSync;
+        WebGL2RenderingContext.prototype.fenceSync = function (cond: number, flags: number) {
+          if (state.active) state.fenceCalls++;
+          return origFence.call(this, cond, flags);
+        };
+        const origGetSync = WebGL2RenderingContext.prototype.getSyncParameter;
+        WebGL2RenderingContext.prototype.getSyncParameter = function (sync: WebGLSync, pname: number) {
+          if (state.active && pname === this.SYNC_STATUS) return this.SIGNALED;
+          return origGetSync.call(this, sync, pname);
+        };
+        for (const fn of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"] as const) {
+          const orig = WebGL2RenderingContext.prototype[fn] as (...a: unknown[]) => unknown;
+          (WebGL2RenderingContext.prototype as unknown as Record<string, unknown>)[fn] = function (...a: unknown[]) {
+            if (state.active) return;
+            return orig.apply(this, a);
+          };
+        }
+        w.__b2806Run = (steps: readonly number[]) => {
+          state.active = true;
+          state.now = origNow();
+          state.fenceCalls = 0;
+          const perFrame: number[] = [];
+          for (const dt of steps) {
+            state.now += dt;
+            const q = state.rafQueue.splice(0);
+            const before = state.fenceCalls;
+            for (const cb of q) cb(state.now);
+            perFrame.push(state.fenceCalls - before);
+          }
+          state.active = false;
+          return { totalFences: state.fenceCalls, perFrame };
+        };
+      });
+
+      await page.goto(`${baseUrl}/?seed=1987&tier=rough`, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: boolean } }).vrPoker?.ready), {
+        timeout: 120_000,
+      });
+      await page.waitForFunction(() => {
+        const b = document.querySelector<HTMLButtonElement>("#sit");
+        return Boolean(b && !b.disabled);
+      }, { timeout: 120_000 });
+      await page.evaluate(() => {
+        const w = window as unknown as { __b2806: { active: boolean; now: number; rafQueue: FrameRequestCallback[] } };
+        w.__b2806.now = performance.now();
+        w.__b2806.active = true;
+      });
+      await page.click("#sit", { noWaitAfter: true });
+      await page.waitForFunction(() => (window as unknown as { __b2806: { rafQueue: unknown[] } }).__b2806.rafQueue.length > 0, {
+        timeout: 10_000,
+      });
+      const res = await page.evaluate(() => {
+        const w = window as unknown as { __b2806Run: (steps: number[]) => { totalFences: number; perFrame: number[] } };
+        return w.__b2806Run(Array.from({ length: 600 }, () => 11));
+      });
+      console.log(`B2806 11ms x 600 MEASURED: totalFences=${res.totalFences}`);
+      expect(errors).toEqual([]);
+      expect(res.totalFences).toBe(0);
+    } finally {
+      await ctx.close();
+    }
+  }, 180_000);
+
+  it("B2806: frames of 3,000 ms arm a fence on each drawn frame, then turn off again below 33 ms", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    try {
+      const page = await ctx.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+      page.on("console", (m) => {
+        if (m.type() === "error") errors.push(`console.error: ${m.text()}`);
+      });
+      await page.addInitScript(() => {
+        const w = window as unknown as Record<string, unknown>;
+        const state = { active: false, now: 0, fenceCalls: 0, rafQueue: [] as FrameRequestCallback[] };
+        w.__b2806 = state;
+        const origNow = performance.now.bind(performance);
+        performance.now = () => (state.active ? state.now : origNow());
+        const origRaf = window.requestAnimationFrame.bind(window);
+        let nextId = 100000;
+        window.requestAnimationFrame = (cb: FrameRequestCallback) => {
+          if (!state.active) return origRaf(cb);
+          state.rafQueue.push(cb);
+          return ++nextId;
+        };
+        const origFence = WebGL2RenderingContext.prototype.fenceSync;
+        WebGL2RenderingContext.prototype.fenceSync = function (cond: number, flags: number) {
+          if (state.active) state.fenceCalls++;
+          return origFence.call(this, cond, flags);
+        };
+        const origGetSync = WebGL2RenderingContext.prototype.getSyncParameter;
+        WebGL2RenderingContext.prototype.getSyncParameter = function (sync: WebGLSync, pname: number) {
+          if (state.active && pname === this.SYNC_STATUS) return this.SIGNALED;
+          return origGetSync.call(this, sync, pname);
+        };
+        for (const fn of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"] as const) {
+          const orig = WebGL2RenderingContext.prototype[fn] as (...a: unknown[]) => unknown;
+          (WebGL2RenderingContext.prototype as unknown as Record<string, unknown>)[fn] = function (...a: unknown[]) {
+            if (state.active) return;
+            return orig.apply(this, a);
+          };
+        }
+        w.__b2806Run = (steps: readonly number[]) => {
+          state.active = true;
+          state.now = origNow();
+          state.fenceCalls = 0;
+          const perFrame: number[] = [];
+          for (const dt of steps) {
+            state.now += dt;
+            const q = state.rafQueue.splice(0);
+            const before = state.fenceCalls;
+            for (const cb of q) cb(state.now);
+            perFrame.push(state.fenceCalls - before);
+          }
+          state.active = false;
+          return { totalFences: state.fenceCalls, perFrame };
+        };
+      });
+
+      await page.goto(`${baseUrl}/?seed=1987&tier=rough`, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: boolean } }).vrPoker?.ready), {
+        timeout: 120_000,
+      });
+      await page.waitForFunction(() => {
+        const b = document.querySelector<HTMLButtonElement>("#sit");
+        return Boolean(b && !b.disabled);
+      }, { timeout: 120_000 });
+      await page.evaluate(() => {
+        const w = window as unknown as { __b2806: { active: boolean; now: number; rafQueue: FrameRequestCallback[] } };
+        w.__b2806.now = performance.now();
+        w.__b2806.active = true;
+      });
+      await page.click("#sit", { noWaitAfter: true });
+      await page.waitForFunction(() => (window as unknown as { __b2806: { rafQueue: unknown[] } }).__b2806.rafQueue.length > 0, {
+        timeout: 10_000,
+      });
+      const res = await page.evaluate(() => {
+        const w = window as unknown as { __b2806Run: (steps: number[]) => { totalFences: number; perFrame: number[] } };
+        return w.__b2806Run([...Array.from({ length: 10 }, () => 3000), ...Array.from({ length: 20 }, () => 11)]);
+      });
+      const slowFrames = res.perFrame.slice(1, 10);
+      const lastFastFrames = res.perFrame.slice(20);
+      console.log(
+        `B2806 3000ms->11ms MEASURED: slowFences=${slowFrames.reduce((a, b) => a + b, 0)}/${slowFrames.length} lastFastFences=${lastFastFrames.reduce((a, b) => a + b, 0)}/${lastFastFrames.length}`,
+      );
+      expect(errors).toEqual([]);
+      expect(slowFrames.every((c) => c === 1)).toBe(true);
+      expect(lastFastFrames.every((c) => c === 0)).toBe(true);
+    } finally {
+      await ctx.close();
+    }
+  }, 180_000);
+
+  it("B2806: emulated Quest 3 headset session makes 0 fenceSync calls", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    try {
+      const page = await ctx.newPage();
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+      page.on("console", (m) => {
+        if (m.type() === "error") errors.push(`console.error: ${m.text()}`);
+      });
+      await page.addInitScript(() => {
+        const w = window as unknown as Record<string, unknown>;
+        const hs = { total: 0, inSession: 0, active: false };
+        w.__hsFence = hs;
+        const origFence = WebGL2RenderingContext.prototype.fenceSync;
+        WebGL2RenderingContext.prototype.fenceSync = function (cond: number, flags: number) {
+          hs.total++;
+          if (hs.active) hs.inSession++;
+          return origFence.call(this, cond, flags);
+        };
+      });
+      await page.goto(`${baseUrl}/?xr=emulator&preset=hand.ante&seed=2&tier=rough&w=640&h=360`, { waitUntil: "load" });
+      await page.waitForFunction(
+        () =>
+          Boolean(
+            (window as unknown as { vrPoker?: { ready?: Promise<unknown> }; vrPokerEmulator?: unknown }).vrPoker?.ready &&
+              (window as unknown as { vrPokerEmulator?: unknown }).vrPokerEmulator,
+          ),
+        { timeout: 120_000 },
+      );
+      await page.evaluate(async () => {
+        const w = window as unknown as {
+          vrPoker: { ready: Promise<unknown> };
+          vrPokerEmulator: { pump: (n: number) => void };
+        };
+        await w.vrPoker.ready;
+        for (let i = 0; i < 400 && document.body.dataset.picture !== "game"; i++) {
+          await new Promise<void>((r) => queueMicrotask(r));
+          w.vrPokerEmulator.pump(1);
+        }
+      });
+      await page.waitForFunction(() => {
+        const b = document.querySelector<HTMLButtonElement>("#sit");
+        return Boolean(b && !b.disabled);
+      }, { timeout: 120_000 });
+      await page.evaluate(() => {
+        (window as unknown as { __hsFence: { active: boolean } }).__hsFence.active = true;
+      });
+      await page.click("#sit");
+      for (let i = 0; i < 400; i++) {
+        const ok = await page.evaluate(async () => {
+          await new Promise<void>((r) => queueMicrotask(r));
+          const w = window as unknown as {
+            vrPokerEmulator: { pump: (n: number) => void };
+            vrPoker: { seated: () => boolean; headset: { state: () => { seat: unknown; head: unknown; presenting: boolean } } };
+          };
+          w.vrPokerEmulator.pump(1);
+          const st = w.vrPoker.headset.state();
+          return Boolean(st.seat && st.head && st.presenting && w.vrPoker.seated());
+        });
+        if (ok) break;
+      }
+      const hs = await page.evaluate(() => {
+        const w = window as unknown as {
+          vrPokerEmulator: { play: (n: number) => { frames: number } };
+          __hsFence: { total: number; inSession: number };
+        };
+        const played = w.vrPokerEmulator.play(20);
+        return { ...w.__hsFence, playedFrames: played.frames };
+      });
+      console.log(`B2806 headset fenceSync MEASURED: total=${hs.total} inSession=${hs.inSession} playedFrames=${hs.playedFrames}`);
+      expect(errors).toEqual([]);
+      expect(hs.playedFrames).toBe(20);
+      expect(hs.inSession).toBe(0);
+      expect(hs.total).toBe(0);
+    } finally {
+      await ctx.close();
+    }
+  }, 180_000);
 });
