@@ -542,4 +542,119 @@ describe("the frame-time readout and the probe", () => {
       await browser.close();
     }
   }, 60000);
+
+  it("B2633 (2) Road 2: WebGL context lost before the first loop tick holds and enables Sit down on restore, or ends busy with a note if the hold timer expires", async () => {
+    const waitReady = async (page: BrowserPage) => {
+      await page.waitForFunction(
+        () => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready),
+        undefined,
+        { polling: 50, timeout: 60_000 },
+      );
+      await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+    };
+    const loseOrRestore = (page: BrowserPage, kind: "lose" | "restore") =>
+      page.evaluate(async (how) => {
+        const canvas = document.getElementById("view") as HTMLCanvasElement;
+        const gl = canvas.getContext("webgl2") as WebGL2RenderingContext;
+        const keep = window as unknown as { __lose?: WEBGL_lose_context | null };
+        const ext = (keep.__lose ??= gl.getExtension("WEBGL_lose_context"))!;
+        const done = new Promise<void>((r) => canvas.addEventListener(how === "lose" ? "webglcontextlost" : "webglcontextrestored", () => r(), { once: true }));
+        if (how === "lose") ext.loseContext();
+        else ext.restoreContext();
+        await done;
+        return gl.isContextLost();
+      }, kind);
+
+    // 2a. Lost before first loop tick, then restored: holds while lost, draws frame 0 on restore, enables Sit down.
+    const restored = await openPage({ main: null, query: "?seed=1987" });
+    try {
+      await waitReady(restored.page);
+      expect(await loseOrRestore(restored.page, "lose")).toBe(true);
+      await restored.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(2, 16));
+      const whileLost = await restored.page.evaluate(() => ({
+        picture: document.body.dataset.picture,
+        lost: (window as unknown as { vrPoker: { contextHold: { state(): { lost: boolean } } } }).vrPoker.contextHold.state().lost,
+        disabled: (document.querySelector("#sit") as HTMLButtonElement | null)?.disabled,
+      }));
+      expect(whileLost).toEqual({ picture: "still", lost: true, disabled: true });
+
+      expect(await loseOrRestore(restored.page, "restore")).toBe(false);
+      await restored.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      await restored.page.waitForFunction(
+        () => {
+          const btn = document.querySelector("#sit") as HTMLButtonElement | null;
+          return !!btn && !btn.disabled && btn.getAttribute("aria-busy") === "false" && document.body.dataset.picture === "game";
+        },
+        undefined,
+        { polling: 50, timeout: 35_000 },
+      );
+    } finally {
+      await restored.page.context().browser()!.close();
+    }
+
+    // 2b. Lost before first loop tick and hold timer expires without restore: never stays busy with no word.
+    const unrecovered = await openPage({ main: null, query: "?seed=1987" });
+    try {
+      await waitReady(unrecovered.page);
+      expect(await loseOrRestore(unrecovered.page, "lose")).toBe(true);
+      await unrecovered.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      await unrecovered.page.evaluate(() => (window as unknown as { vrPoker: { contextHold: { fire(): void } } }).vrPoker.contextHold.fire());
+      const afterExpire = await unrecovered.page.evaluate(() => {
+        const sit = document.querySelector("#sit") as HTMLButtonElement | null;
+        const controls = document.querySelector("#controls") as HTMLElement | null;
+        const say = document.querySelector("#say")?.textContent ?? "";
+        const note = document.querySelector("#note")?.textContent ?? "";
+        return { page: document.body.dataset.page, ariaBusy: sit?.getAttribute("aria-busy"), controlsHidden: controls?.hidden, say, note };
+      });
+      expect(afterExpire.page).toBe("failedStart");
+      expect(afterExpire.ariaBusy).toBe("false");
+      expect(afterExpire.controlsHidden).toBe(true);
+      expect(afterExpire.say).toBe(copy.page.failedStart);
+      expect(afterExpire.note).toBe(copy.page.failedStart);
+    } finally {
+      await unrecovered.page.context().browser()!.close();
+    }
+  }, 120000);
+
+  it("B2633 (2) Road 3: an uncaught throw at the first draw is caught, notes the failure under the picture, ends busy, and still logs to console", async () => {
+    const throwOnFirstDraw = () => {
+      const proto = WebGL2RenderingContext.prototype;
+      let tripped = false;
+      for (const fn of ["drawElements", "drawArrays"] as const) {
+        const orig = proto[fn] as (...args: unknown[]) => unknown;
+        proto[fn] = function (this: WebGL2RenderingContext, ...args: unknown[]) {
+          if (!tripped) {
+            tripped = true;
+            throw new Error("simulated first-draw fault");
+          }
+          return orig.apply(this, args);
+        };
+      }
+    };
+    const opened = await openPage({ main: null, query: "?seed=1987", init: [throwOnFirstDraw] });
+    try {
+      await opened.page.waitForFunction(
+        () => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready),
+        undefined,
+        { polling: 50, timeout: 60_000 },
+      );
+      await opened.page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+      await opened.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      const after = await opened.page.evaluate(() => {
+        const sit = document.querySelector("#sit") as HTMLButtonElement | null;
+        const controls = document.querySelector("#controls") as HTMLElement | null;
+        const say = document.querySelector("#say")?.textContent ?? "";
+        const note = document.querySelector("#note")?.textContent ?? "";
+        return { page: document.body.dataset.page, ariaBusy: sit?.getAttribute("aria-busy"), controlsHidden: controls?.hidden, say, note };
+      });
+      expect(opened.consoleLines.some((l) => l.includes("simulated first-draw fault"))).toBe(true);
+      expect(after.page).toBe("failedStart");
+      expect(after.ariaBusy).toBe("false");
+      expect(after.controlsHidden).toBe(true);
+      expect(after.say).toBe(copy.page.failedStart);
+      expect(after.note).toBe(copy.page.failedStart);
+    } finally {
+      await opened.page.context().browser()!.close();
+    }
+  }, 120000);
 });

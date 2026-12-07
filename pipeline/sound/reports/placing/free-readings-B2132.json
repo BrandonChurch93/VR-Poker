@@ -1,0 +1,193 @@
+{
+ "what": "Free readings of the words of the held cuts E2.05 and B3.05, and of the two bought takes of A6.53 (the lead's B2132 (3), Dec 6, 2026). No credits, no network. What a reader writes is a tool's word (STATED by a tool), never a claim about how a take sounds: that is UNKNOWN. Nothing here changes a row, a caption or the game's list; E2.05 and B3.05 stay held (B2110 (2)).",
+ "written": "Dec 6, 2026, 10:18 PM MT",
+ "readers": {
+  "smallEn": "faster-whisper 1.2.1 on CTranslate2 4.9.1, model small.en, CPU, int8, one channel at 16 kHz (pipeline/sound/stt/hear.py, the kit's hearing tool), run tonight",
+  "wav2vec2": "torchaudio 2.9.1+cpu on torch 2.9.1+cpu, WAV2VEC2_ASR_BASE_960H, greedy CTC, CPU, one channel at 16 kHz, no text handed to it (a scratch script of the sound's owner, not a tool of the build), run tonight",
+  "mediumEn": "NOT on the machine tonight; its words are those of the takes' records of Dec 5, 2026 (audio/voice/source/<take>.json, wordsHeard)"
+ },
+ "ranBeside": "the mouths' draw of night.first seed 2",
+ "rows": [
+  {
+   "id": "E2.05",
+   "man": "Sal",
+   "script": "After the draw it's two stacks a bet. That's when it hurts.",
+   "file": "audio/voice/cuts/E2.05.wav (take 1)",
+   "smallEn": {
+    "text": "After the draw, it's two stacks of bet, that's when it hurts.",
+    "words": [
+     {
+      "w": "After",
+      "start": 0,
+      "end": 0.34,
+      "p": 0.932
+     },
+     {
+      "w": "the",
+      "start": 0.34,
+      "end": 0.54,
+      "p": 0.994
+     },
+     {
+      "w": "draw,",
+      "start": 0.54,
+      "end": 0.9,
+      "p": 0.982
+     },
+     {
+      "w": "it's",
+      "start": 1.16,
+      "end": 1.42,
+      "p": 0.978
+     },
+     {
+      "w": "two",
+      "start": 1.42,
+      "end": 1.72,
+      "p": 0.867
+     },
+     {
+      "w": "stacks",
+      "start": 1.72,
+      "end": 2.2,
+      "p": 0.996
+     },
+     {
+      "w": "of",
+      "start": 2.2,
+      "end": 2.46,
+      "p": 0.934
+     },
+     {
+      "w": "bet,",
+      "start": 2.46,
+      "end": 2.76,
+      "p": 0.573
+     },
+     {
+      "w": "that's",
+      "start": 3.9,
+      "end": 4.2,
+      "p": 0.8
+     },
+     {
+      "w": "when",
+      "start": 4.2,
+      "end": 4.38,
+      "p": 0.997
+     },
+     {
+      "w": "it",
+      "start": 4.38,
+      "end": 4.58,
+      "p": 0.998
+     },
+     {
+      "w": "hurts.",
+      "start": 4.58,
+      "end": 4.86,
+      "p": 0.997
+     }
+    ]
+   },
+   "wav2vec2": "after the drawr it's two stacks of bet that's when it hurts",
+   "mediumEnDec5": "After the draw, it's two stacks of bet. Heh, that's when it hurts.",
+   "differs": "all three write \"of\" where the script has \"a\"",
+   "secondTake": {
+    "file": "audio/voice/source/E2.05.take1.remake.wav",
+    "wav2vec2": "after the draw it's two stacks of bet that's when it hurts",
+    "mediumEnDec5": "After the draw, it's two stacks of bet. Heh, that's when it hurts."
+   }
+  },
+  {
+   "id": "B3.05",
+   "man": "Sal",
+   "script": "Ohh, that one stung. I felt it from here.",
+   "file": "audio/voice/cuts/B3.05.wav (cut from the scene rest.B3.m02, take 1)",
+   "smallEn": {
+    "text": "Oh, that one stung! I felt it from here!",
+    "words": [
+     {
+      "w": "Oh,",
+      "start": 0,
+      "end": 0.88,
+      "p": 0.257
+     },
+     {
+      "w": "that",
+      "start": 2.22,
+      "end": 2.48,
+      "p": 0.973
+     },
+     {
+      "w": "one",
+      "start": 2.48,
+      "end": 2.7,
+      "p": 0.969
+     },
+     {
+      "w": "stung!",
+      "start": 2.7,
+      "end": 3.5,
+      "p": 0.987
+     },
+     {
+      "w": "I",
+      "start": 4,
+      "end": 4.18,
+      "p": 0.994
+     },
+     {
+      "w": "felt",
+      "start": 4.18,
+      "end": 4.4,
+      "p": 0.874
+     },
+     {
+      "w": "it",
+      "start": 4.4,
+      "end": 4.58,
+      "p": 0.997
+     },
+     {
+      "w": "from",
+      "start": 4.58,
+      "end": 4.76,
+      "p": 0.995
+     },
+     {
+      "w": "here!",
+      "start": 4.76,
+      "end": 5.12,
+      "p": 0.989
+     }
+    ]
+   },
+   "wav2vec2": "oh that one stung i felt it from here",
+   "mediumEnDec5": "Oh, that one stung! I felt it from here!",
+   "differs": "all three write the script's words, with \"Oh\" for \"Ohh\""
+  },
+  {
+   "id": "A6.53",
+   "man": "Vince",
+   "script": "Raise. Sorry, kid.",
+   "takes": [
+    {
+     "file": "audio/voice/source/A6.53.take1.wav",
+     "wav2vec2": "race sorry sorry kid",
+     "smallEnDec5": "Race. Sorry. Sorry, kid."
+    },
+    {
+     "file": "audio/voice/source/A6.53.take1.remake.wav",
+     "settingsSent": {
+      "stability": 1
+     },
+     "wav2vec2": "race sorry kid",
+     "smallEnDec5": "Race. Sorry kid.",
+     "mediumEnDec5": "Race. Sorry, kid."
+    }
+   ],
+   "differs": "every reader writes \"Race\" where the script has \"Raise\"; take 1 is also written with \"Sorry\" twice"
+  }
+ ]
+}

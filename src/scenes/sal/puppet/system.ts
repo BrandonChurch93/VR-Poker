@@ -30,7 +30,7 @@ import { tidy3 } from "./vec";
 /** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
 export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
   Sal: [
-    "F1.01", // shipped via D1.r01
+    "F1.01", // shipped via B2.r01 (the first of its cues with a file, in LINE's order: B2.r01, D1.r01, D2.r02; B2788)
     "F1.02", // shipped via D1.r03
     "F1.03",
     "F1.04",
@@ -170,6 +170,14 @@ export const IDLE_PICKS = 720720;
  * (`CUT_MOVE_MOST_SECONDS`, three plain moves: 0.6 s, 9 puppet steps at 15 a second).
  */
 export const BEFORES_STEPS = 9;
+/**
+ * How many puppet steps back `beforesLong` reaches: the steps the built men's pace of the look's turn of the
+ * shoulders lasts after a change of action (src/scenes/men/drawn.ts: `shouldersBandAt` is SHOULDERS_BAND_MOST_RAD
+ * from step 34, and from there nothing is paced), and BEFORES_STEPS more, so that the list holds, for the action
+ * before this one, every start `befores` held when that action began (what he was still going over from on the
+ * step before it). tests/men.pacebefore.test.ts holds the numbers together.
+ */
+export const BEFORES_LONG_STEPS = 34 + BEFORES_STEPS;
 
 /**
  * The most starts `befores` holds. Where a 17th would have to be kept the rule below keeps the newest 16 and
@@ -192,15 +200,20 @@ export const BEFORES_MOST = 16;
  * mix still its own, and Sal's left wrist went 106.9 mm on the idle's first step
  * (tests/scene.sal.walkhome-cutters, the eighth cutter). Every list the old rule wrote is the head of the
  * list this one writes; this one is longer only where three starts fall inside each other's 9 steps.
+ *
+ * `keepSteps` is the man's own count where his character names one (`beforesKeepSteps`, the lead's B2709 (1),
+ * Dec 7, 2026): a built man whose drawer walks a cut action home over more than 9 steps and reads it from
+ * this list. Left out it is BEFORES_STEPS, and the list is the one written before. The most stays 16 for
+ * every count (tests/scene.sal.befores-keep).
  */
-export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number): B[] => {
+export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number, keepSteps: number = BEFORES_STEPS): B[] => {
   const list: B[] = [];
   let above = T;
   for (const b of starts) {
     // The newest 16 are kept; the oldest goes. Nothing here may throw: this runs in the game's own step.
     if (list.length >= BEFORES_MOST) break;
     list.push(b);
-    if (above - b.since >= BEFORES_STEPS * k) break;
+    if (above - b.since >= keepSteps * k) break;
     above = b.since;
   }
   return list;
@@ -429,7 +442,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
       // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
       // above). A drawer that eases out of a row finds the rows it was still easing out of in it.
-      s.befores = beforesAfterStart([s.before, ...s.befores], T, k);
+      s.befores = beforesAfterStart([s.before, ...s.befores], T, k, ch.beforesKeepSteps);
+      // The same list kept BEFORES_LONG_STEPS back (the lead's B2549 (3), Dec 7, 2026): `befores` is its head.
+      const long = [];
+      for (const b of [s.before, ...s.beforesLong]) {
+        long.push(b);
+        // Never shorter than `befores` (the lead's B2650 (2), B2651 (1)): it goes on for as long as `befores` goes.
+        if (long.length >= s.befores.length && T - b.since >= BEFORES_LONG_STEPS * k) break;
+      }
+      s.beforesLong = long;
     }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
     s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
@@ -575,11 +596,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (world.shop.temper) s.temper = world.shop.temper[me];
     // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
     noteTalk(world);
+    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
+    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
+    // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
+    // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
+    // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
+    // his face rested through the first 1 to 4 ticks the play stood in the world's talk. Only the take-up leaves
+    // the gate, and only for his face (`faceLineId`, read by src/scenes/men/facerow.ts): `lineId`, the row's
+    // end, his action, his look and everything else of his body keep the puppet step below (tests/men.linewait;
+    // MEASURED with `lineId` itself taken up here: tests/scene.sal.joined read a change of pose between two
+    // puppet steps at tick 13,747, and three rows of tests/men.rowlook read 2 ticks of the look before the row).
+    if (mine) {
+      s.faceLineId = mine.lineId;
+      s.faceLineSince = mine.startTick;
+      s.faceLineUntil = mine.endTick;
+    }
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
-    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
-    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
     const wasSaying = s.lineId;
     if (mine) {
       s.lineId = mine.lineId;
@@ -589,6 +623,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.lastLineId = mine.lineId;
     } else {
       s.lineId = null;
+      s.faceLineId = null;
     }
 
     // The happenings, in the order they came. The last action of the game among them is the one he does.

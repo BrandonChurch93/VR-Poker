@@ -351,7 +351,17 @@ export const fanRowOutline = (): Flat[] => {
       u0 = Math.min(u0, a); u1 = Math.max(u1, a); v0 = Math.min(v0, b); v1 = Math.max(v1, b);
     }
   }
-  return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
+  // The four corners are written out, not made by `.map`: the engine gives the list `.map` makes one kind
+  // while fanRowOutline runs slow and another once it has made fanRowOutline fast, and at that change it threw
+  // away the fast code of standingFor, which reads this list ("wrong map" where standingFor reads
+  // `poly.reduce`, in the middle of a pass of calls made after the set-up; MEASURED by V8's trace, Dec 7, 2026;
+  // tests/table.steady-alloc, the twenty-first row). The numbers are the same, to the last bit.
+  return [
+    [u0 * u[0] + v0 * v[0], u0 * u[1] + v0 * v[1]],
+    [u1 * u[0] + v0 * v[0], u1 * u[1] + v0 * v[1]],
+    [u1 * u[0] + v1 * v[0], u1 * u[1] + v1 * v[1]],
+    [u0 * u[0] + v1 * v[0], u0 * u[1] + v1 * v[1]],
+  ];
 };
 /**
  * ONE FUNCTION GIVES BOTH ANSWERS (the lead's B2061, Dec 6, 2026: "one function gives both answers ... By
@@ -371,6 +381,33 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   placeNear(things, id, at, roomM, tally);
 /** The place the let-go takes for a named place (releaseTo): freePlaceNear's answer with no margin, by name. */
 export const letGoPlace = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => freePlaceNear(things, id, at);
+/**
+ * One thing as the search of a free place reads it laid (letgo.ts, freeBesideStanding, `laidAt`): a copy of
+ * `t` turned `q` with `data`, written at each place the search asks (`fixed` false), or lying at (x, z) and
+ * read only at the asked place (`fixed` true: the ranking card at its own place).
+ *
+ * The two were two functions written at two places of placeNear. The engine makes `lack` fast for the one it
+ * has met, and throws that fast code away the first time the other is handed in (MEASURED, Dec 7, 2026, V8's
+ * own trace on the set-up: "wrong feedback cell" in lack); where that came late in the set-up, lack was slow
+ * when the set-up ended and made a number at every sum until the engine had made it fast again (the
+ * seventeenth row of tests/table.steady-alloc read 0.62 to 1.02 MB against 0.28 in about 1 read of 10).
+ * The two copies were two object makings as well, and the engine held them for two kinds of thing: the same
+ * throw-away, "wrong map" where lack reads the laid thing's kind (MEASURED, 2 of 45 reads). Written once here,
+ * the one-thing asks hand in one function and one copy of one making. The fan's own (placeNear, below) stays
+ * apart: its cards lie at his row's places wherever the middle is asked.
+ */
+const laidOne = (t: Thing, x: number, z: number, q: Thing["q"], data: Thing["data"], fixed: boolean): ((mid: Flat, asked: boolean) => Thing[] | null) => {
+  const there: Thing = { ...t, p: [x, t.p[1], z], q, data };
+  const list: Thing[] = [there];
+  const laid = (mid: Flat, asked: boolean): Thing[] | null => {
+    if (fixed) return asked ? list : null;
+    there.p[0] = mid[0];
+    there.p[2] = mid[1];
+    return list;
+  };
+  return laid;
+};
+
 const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
@@ -411,12 +448,16 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
   const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
   if (rankingHome) {
-    const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
-    const atHome = freeBesideStanding(things.list, only, (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome, ready });
+    const atHome = freeBesideStanding(things.list, only, laidOne(t, rankingHome.at[0], rankingHome.at[1], rankingHome.q, t.data, true), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome, ready });
     if (atHome) return atHome;
   }
   const q = qLying(yawOf(t.q));
-  const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
+  // The thing as it would lie at a place: made once for this call and written at each place the search reads.
+  // The search reads it at a place and drops it before it asks for the next (letgo.ts, freeBesideStanding,
+  // `lack`), and nothing keeps it. It was made anew for every place: a list of one, a copy of the thing, a place
+  // and a copy of its data (MEASURED, tests/table.steady-alloc, the sixteenth row: 3,440 calls in the pass,
+  // 2.0 objects and 2.0 lists each).
+  const laid = laidOne(t, 0, 0, q, { ...t.data, tip: false }, false);
   const home = homeOf(things, t);
   /** Its own home, when that is free for it (B1630, 5), else null. */
   const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready: readyAtHome() }) : null);

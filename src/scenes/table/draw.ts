@@ -5,6 +5,7 @@
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
@@ -1014,8 +1015,8 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
   const loader = new GLTFLoader();
   try {
     const [tableGltf, propsGltf] = await Promise.all([
-      loader.loadAsync(`${base}models/table/table.${set}.glb`),
-      loader.loadAsync(`${base}models/table/table_props.${set}.glb`),
+      loadGlb(`${base}models/table/table.${set}.glb`, loader),
+      loadGlb(`${base}models/table/table_props.${set}.glb`, loader),
     ]);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -1915,7 +1916,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
       const state = world.men?.[name];
       if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
-      if (!mayCarryGlass(state, frame.tick, sipHomeTicks(name)) && state.homing?.action !== "sip") return;
+      if (!mayCarryGlass(state, frame.tick, sipHomeTicks(name))) return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
       const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);

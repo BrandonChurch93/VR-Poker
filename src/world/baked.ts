@@ -59,7 +59,7 @@ const warnedFallbacks = new Set<string>();
 
 let manifestLoaded: BakedManifest | null = null;
 let preloadAttempted = false;
-const preloadedTiers = new Set<BakedTier>();
+const preloadPromises = new Map<BakedTier, Promise<void>>();
 
 const syncWindowStats = (): void => {
   if (typeof window === "undefined") return;
@@ -155,12 +155,15 @@ const fetchRgba = async (url: string, width: number, height: number): Promise<Ui
   }
 };
 
-export const preloadBakedPictures = async (tier: BakedTier, baseUrl = "./baked"): Promise<void> => {
-  if (typeof window === "undefined" || typeof fetch !== "function" || typeof createImageBitmap !== "function") return;
-  if (preloadedTiers.has(tier)) return;
-  preloadedTiers.add(tier);
-  preloadAttempted = true;
-  syncWindowStats();
+export const preloadBakedPictures = (tier: BakedTier, baseUrl = "./baked"): Promise<void> => {
+  if (typeof window === "undefined" || typeof fetch !== "function" || typeof createImageBitmap !== "function") {
+    return Promise.resolve();
+  }
+  const existing = preloadPromises.get(tier);
+  if (existing) return existing;
+  const task = (async () => {
+    preloadAttempted = true;
+    syncWindowStats();
 
   if (!manifestLoaded) {
     try {
@@ -217,6 +220,9 @@ export const preloadBakedPictures = async (tier: BakedTier, baseUrl = "./baked")
     releaseDecoder();
   }
   syncWindowStats();
+  })();
+  preloadPromises.set(tier, task);
+  return task;
 };
 
 export const getBakedLayer = (name: string, px: number): Layer | undefined => {

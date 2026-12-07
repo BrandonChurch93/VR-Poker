@@ -1,0 +1,106 @@
+seed | row plays | with sound | late plays (>2 ticks after first word) | different rows late | of rows with a first word | plays off rest before the row sounds | frames drawn
+2 | 398 | 396 | 59 | 41 | 192 | 20 | 2239
+3 | 543 | 540 | 92 | 38 | 214 | 39 | 3097
+1987 | 665 | 662 | 107 | 48 | 247 | 31 | 3766
+
+LATE ROWS (62 different rows over the three seeds), the longest first. For each seed: late plays of the row's plays in that night, least to most ticks after the first word ("-": the row was not late in that seed; "np": not played).
+row | man | seed 2 | seed 3 | seed 1987
+A3.16 | Sal | 1 of 1, +9.2 | 1 of 1, +9.2 | 1 of 1, +10.2
+A2.07 | Sal | 1 of 1, +7.2 | 1 of 1, +7.2 | 1 of 1, +8.2
+B1.06 | Sal | 1 of 1, +7.2 | 1 of 1, +8.2 | 1 of 1, +8.2
+A7.11 | Sal | 1 of 1, +6.2 | 1 of 2, +7.2 | 1 of 4, +7.2
+A9.11 | Donnie | 4 of 4, +6.2 to +7.2 | 11 of 11, +6.2 to +7.2 | 10 of 10, +6.2 to +7.2
+B12.06 | Donnie | 1 of 1, +7.2 | np | np
+A8.03 | Sal | 4 of 5, +5.6 to +6.6 | 5 of 8, +5.6 to +6.6 | 5 of 7, +5.6 to +6.6
+A12.10 | Vince | np | - of 1 | 1 of 1, +6.6
+E2.04 | Sal | 1 of 1, +5.6 | 1 of 1, +5.6 | 1 of 1, +6.6
+A2.01 | Sal | 1 of 1, +5.3 | 2 of 2, +5.3 to +6.3 | 5 of 5, +5.3 to +6.3
+B1.11 | Sal | 1 of 1, +6.2 | 1 of 1, +6.2 | 3 of 3, +5.2 to +6.2
+A6.82 | Donnie | 1 of 1, +5.9 | np | 1 of 1, +4.9
+E1.14 | Sal | 1 of 1, +5.6 | 1 of 1, +5.6 | 1 of 1, +5.6
+A9.09 | Vince | - of 4 | 5 of 11, +4.3 to +5.3 | 5 of 6, +4.3 to +5.3
+B5.04 | Vince | np | np | 1 of 1, +5.3
+A1.10 | Sal | 2 of 2, +4.2 to +5.2 | 6 of 6, +4.2 to +5.2 | 4 of 4, +4.2 to +5.2
+A7.07 | Sal | - of 1 | - of 1 | 1 of 1, +4.4
+A13.06 | Vince | np | 1 of 1, +3.4 | 1 of 1, +4.4
+D1.99 | Donnie | 1 of 1, +2.4 | 1 of 1, +3.4 | 1 of 1, +4.4
+D4.03 | Vince | 1 of 1, +4.4 | np | 1 of 1, +4.4
+A6.70 | Vince | 2 of 3, +3.3 to +4.3 | 2 of 2, +3.3 to +4.3 | 7 of 7, +3.3 to +4.3
+A7.08 | Sal | 2 of 2, +4.2 | 2 of 2, +4.2 | 1 of 1, +4.2
+D1.18 | Vince | 1 of 1, +4.2 | np | np
+B1.15 | Sal | 1 of 1, +4 | 1 of 1, +4 | 1 of 1, +4
+A9.32 | Vince | np | 1 of 1, +3.9 | 1 of 1, +2.9
+D2.109 | Donnie | 1 of 1, +3.9 | np | 1 of 1, +2.9
+A6.01 | Sal | 1 of 1, +3.8 | np | 1 of 1, +2.8
+E8.02 | Donnie | np | 1 of 1, +3.8 | - of 1
+A3.02 | Sal | 3 of 3, +2.2 | 1 of 1, +3.2 | 5 of 5, +2.2 to +3.2
+A3.07 | Sal | 4 of 10, +2.2 to +3.2 | 9 of 18, +2.2 to +3.2 | 12 of 19, +2.2 to +3.2
+A6.18 | Vince | np | np | 1 of 1, +3.2
+A6.39 | Donnie | 5 of 8, +2.2 to +3.2 | 9 of 14, +2.2 to +3.2 | 6 of 16, +2.2 to +3.2
+A6.58 | Sal | 1 of 1, +3.2 | np | np
+A9.20 | Sal | np | 2 of 3, +2.2 | 1 of 2, +3.2
+B6.04 | Sal | np | np | 1 of 1, +3.2
+B12.19 | Sal | 1 of 1, +3.2 | np | np
+D1.105 | Sal | np | 1 of 1, +3.2 | np
+D2.75 | Sal | np | np | 1 of 1, +3.2
+E1.05 | Sal | 1 of 1, +3.2 | 1 of 1, +3.2 | 1 of 1, +3.2
+E4.04 | Sal | 1 of 1, +2.2 | 1 of 1, +3.2 | 1 of 1, +2.2
+E1.06 | Vince | 1 of 1, +3.1 | 1 of 1, +3.1 | 1 of 1, +3.1
+D2.74 | Sal | np | np | 1 of 1, +2.8
+D2.72 | Sal | np | np | 1 of 1, +2.7
+A1.11 | Sal | np | 2 of 2, +2.6 | - of 1
+A2.03 | Sal | 1 of 1, +2.6 | 2 of 2, +2.6 | 1 of 5, +2.6
+A7.06 | Sal | 1 of 3, +2.6 | 4 of 7, +2.6 | 4 of 8, +2.6
+A10.41 | Donnie | - of 1 | - of 1 | 1 of 1, +2.6
+A13.01 | Sal | - of 2 | 2 of 4, +2.6 | 1 of 3, +2.6
+B12.04 | Sal | 1 of 1, +2.6 | - of 1 | np
+B12.05 | Sal | 1 of 1, +2.6 | - of 1 | np
+D1.126 | Donnie | 1 of 1, +2.6 | np | - of 1
+D3.10 | Sal | np | - of 1 | 1 of 1, +2.6
+E1.02 | Sal | 1 of 1, +2.6 | 1 of 1, +2.6 | 1 of 1, +2.6
+E1.07 | Sal | 1 of 1, +2.6 | 1 of 1, +2.6 | 1 of 1, +2.6
+E1.22 | Sal | 1 of 1, +2.6 | 1 of 1, +2.6 | 1 of 1, +2.6
+A5.01 | Sal | - of 12 | 6 of 18, +2.5 | 5 of 21, +2.5
+A10.34 | Sal | 1 of 1, +2.5 | np | - of 2
+A5.32 | Sal | np | 1 of 1, +2.4 | - of 1
+A10.18 | Vince | 1 of 1, +2.4 | 1 of 1, +2.4 | 1 of 1, +2.4
+C2.12 | Donnie | np | 1 of 1, +2.2 | - of 1
+D1.07 | Sal | 1 of 1, +2.2 | np | np
+D1.13 | Donnie | 1 of 1, +2.2 | np | 1 of 1, +2.2
+
+ROWS WHOSE JAW LEAVES REST BEFORE THE ROW FIRST SOUNDS (34 different rows): plays so, of the row's plays, by seed; then the most ticks before the sound over the three seeds. The sound's begin is the first slice within 30 dB of the file's peak (the sound owner's number).
+row | man | seed 2 | seed 3 | seed 1987 | most ticks before
+A1.01 | Sal | 2 of 6 | 2 of 8 | 1 of 11 | -0.4
+A1.02 | Sal | 0 of 4 | 1 of 7 | 3 of 10 | -0.4
+A3.07 | Sal | 2 of 10 | 6 of 18 | 4 of 19 | -0.4
+A3.10 | Sal | 3 of 12 | 7 of 12 | 2 of 19 | -0.4
+A4.09 | Sal | np | 1 of 1 | 0 of 1 | -0.4
+A5.08 | Vince | np | 1 of 1 | 0 of 1 | -0.6
+A5.14 | Donnie | 0 of 1 | 1 of 3 | 1 of 2 | -0.4
+A5.32 | Sal | np | 0 of 1 | 1 of 1 | -3.2
+A6.33 | Sal | 1 of 1 | 1 of 1 | 0 of 1 | -0.4
+A6.39 | Donnie | 1 of 8 | 5 of 14 | 4 of 16 | -1
+A6.70 | Vince | 1 of 3 | 0 of 2 | 0 of 7 | -0.6
+A7.07 | Sal | 1 of 1 | 1 of 1 | 0 of 1 | -0.4
+A7.10 | Sal | np | 0 of 1 | 1 of 3 | -0.4
+A9.09 | Vince | 1 of 4 | 2 of 11 | 0 of 6 | -0.4
+A9.17 | Donnie | 0 of 2 | 2 of 4 | 0 of 1 | -0.4
+A10.20 | Donnie | 1 of 1 | 0 of 1 | 0 of 1 | -1.6
+A10.34 | Sal | 0 of 1 | np | 1 of 2 | -0.4
+A12.04 | Vince | np | 1 of 1 | 0 of 1 | -1
+B1.07 | Sal | 1 of 10 | 2 of 12 | 5 of 12 | -0.4
+B1.10 | Sal | 1 of 1 | np | 1 of 3 | -0.4
+B1.13 | Sal | 1 of 2 | 0 of 7 | 1 of 9 | -0.4
+B2.12 | Sal | np | 1 of 1 | 0 of 1 | -0.4
+B12.08 | Donnie | 1 of 1 | 0 of 1 | np | -0.6
+B12.09 | Sal | np | 1 of 1 | np | -0.4
+D1.17 | Donnie | 1 of 1 | np | np | -0.4
+D1.42 | Sal | np | np | 1 of 1 | -0.4
+D1.126 | Donnie | 0 of 1 | np | 1 of 1 | -0.4
+D2.05 | Donnie | np | 1 of 1 | np | -0.4
+D2.30 | Sal | np | 0 of 1 | 1 of 1 | -0.6
+D2.39 | Donnie | np | 0 of 1 | 1 of 1 | -0.2
+D3.01 | Donnie | np | 0 of 1 | 1 of 1 | -0.4
+E1.10 | Donnie | 1 of 1 | 1 of 1 | 1 of 1 | -1
+E2.03 | Sal | 1 of 1 | 1 of 1 | 0 of 1 | -0.4
+E4.08 | Vince | np | 1 of 1 | 0 of 1 | -6

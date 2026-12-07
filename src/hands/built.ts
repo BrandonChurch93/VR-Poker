@@ -4,7 +4,7 @@
 // on the whole-game join (Dec 4, 2026; kit/notes/whole_game_join.md) beside the stand-in balls of ./draw.ts, which
 // it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../core/prefetch";
 import { config, type ShowcaseConfig } from "../core/config";
 import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
@@ -94,7 +94,7 @@ export const shareHandSheets = (from: ClayHandRig["root"], to: ClayHandRig["root
  */
 export const loadBuiltHands = async (
   stage: Stage,
-  load: (url: string) => Promise<{ scene: ClayHandRig["root"] }> = (url) => new GLTFLoader().loadAsync(url),
+  load: (url: string) => Promise<{ scene: ClayHandRig["root"] }> = (url) => loadGlb(url),
 ): Promise<BuiltHands | null> => {
   if (typeof window === "undefined") return null;
   const base = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/").replace(/\/?$/, "/");

@@ -66,6 +66,14 @@ export interface Character {
    * (Sal's sip). Without it the field is never written.
    */
   homing?: { actions: readonly string[]; steps: number };
+  /**
+   * How many puppet steps a start must have run, when the next one began, for `befores` to end at it
+   * (`beforesAfterStart`, src/scenes/sal/puppet/system.ts; the lead's B2709 (1), Dec 7, 2026). Given for a
+   * man whose drawer walks a cut action home over more than BEFORES_STEPS and reads it from `befores` (the
+   * built Vince and Donnie). Left out: BEFORES_STEPS, 9, and his list is the one written before. Sal leaves
+   * it out: his cut sip is named by `homing`.
+   */
+  beforesKeepSteps?: number;
   /** The unit of config.units, also the first word of his part ids and of his random streams. */
   unit: "sal" | "vince" | "donnie";
   build: Build;

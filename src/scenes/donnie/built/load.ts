@@ -2,7 +2,7 @@
 // It throws, with the file's name, when the head's file is not named or does not load: his body is never drawn
 // with the plain ball of the body's file in its place (the lead's ruling B480). built/index.ts catches it.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../../core/prefetch";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
@@ -31,7 +31,7 @@ export const loadBuiltDonnie = async (o: LoadDonnieOptions): Promise<BuiltDonnie
   const headUrl = o.files.head;
   if (!headUrl) throw new Error("built Donnie: no head file was named (files.head): he is not drawn with a plain ball for a head");
   const [gltf, head] = await Promise.all([
-    new GLTFLoader().loadAsync(bodyUrl),
+    loadGlb(bodyUrl),
     loadHead({ man: "Donnie", tier: o.tier, url: headUrl }).catch((e: unknown) => {
       throw new Error(`built Donnie: his head file ${headFile(headUrl, o.tier)} was not found or did not load (${e instanceof Error ? e.message : String(e)}): he is not drawn with a plain ball for a head`);
     }),

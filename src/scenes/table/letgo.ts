@@ -740,14 +740,41 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
   const feltIn = TABLE.feltRadius - roomM + 1e-6;
   /** How long the line's heading is: the same at every place of one call. */
   const fLong = hisToMove ? hyp2(f[0], f[1]) : 1;
+  // The place as a list, and the least outline about it that the standing things' gap is read against: made
+  // once for the call and written at each place. Those that are handed them read them and keep nothing
+  // (isPastLineOf, shortOfGap, gapBetween). The function below made the first anew twice and the second with
+  // its three corners at every standing thing near (MEASURED, tests/table.steady-alloc, the eighteenth row:
+  // 1.5 lists a place over 1,975 places).
+  const at: Flat = [0, 0];
+  const dot: Flat[] = [[0, 0], [0, 0], [0, 0]];
   // `outline`: the thing's outline there, when the caller has made it already (B1768, 2); else it is made here.
   return (there: Thing, outline?: Flat[]): number => {
     const x = there.p[0];
     const z = there.p[2];
     // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
-    const mid = hyp2(x, z);
+    // hyp2(x, z), its steps written out here as in cornerBeyond and farthestCorner above: the same number to
+    // the last bit, and no function asked for it. Asked by name, what it gave came back in a box of its own
+    // on the heap at every place (MEASURED, tests/table.steady-alloc, the eighteenth row: hyp2's frame under
+    // this function, 0.02 to 0.05 MB a pass with the lists gone, 1,975 of its 2,311 askings this one).
+    const xa = x < 0 ? -x : x;
+    const za = z < 0 ? -z : z;
+    let mid = 0;
+    if (xa === Infinity) mid = xa;
+    else if (za === Infinity) mid = za;
+    else if (xa !== xa) mid = xa;
+    else if (za !== za) mid = za;
+    else {
+      const most = xa > za ? xa : za;
+      if (most !== 0) {
+        const n0 = xa / most;
+        const n1 = za / most;
+        mid = Math.sqrt(n0 * n0 + n1 * n1) * most;
+      }
+    }
+    at[0] = x;
+    at[1] = z;
     const toLine = hisToMove ? Math.min(mid - LINE.radius, (-f[0] * x - f[1] * z) / fLong) : Infinity;
-    if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z])))) {
+    if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", at)))) {
       // Off the felt: things.ts's groundAt names a place "felt" exactly when it is no farther from the middle
       // than the felt's radius. That is read here with nothing made, where groundAt makes an object to say so
       // (tests/table.steady-alloc.test.ts, the twelfth row; tests/table.freeplace.test.ts holds the two alike).
@@ -759,7 +786,7 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
       // hyp2's own, so the number is reachOf's to the last bit (tests/table.freeplace.test.ts).
       const r = farthestCorner(poly, x, z);
       if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(mid + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
-      const far = shortOfGap(poly, [x, z], r, blockers, want);
+      const far = shortOfGap(poly, at, r, blockers, want);
       if (far !== 0) return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));
     }
     // It may rest here. Read last, and so only at such places: where its fall leaves it (the same places are
@@ -775,8 +802,25 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
       let lacks = 0;
       for (let i = 0; i < st.length; i++) {
         const g = st[i]!;
-        if (hyp2(x - g.x, z - g.z) - g.r - r >= need) continue;
-        const gap = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
+        // Its circle is that far off when it is that far off along x or along z alone: hyp2 gives no less than
+        // the greater of its two sizes (the greater over itself is 1, so the root is 1 or more, times the
+        // greater), and taking the two reaches off a number no less leaves no less (tests/table.hyp.test.ts
+        // holds both; a size that is not a number is told off by neither and goes on to hyp2). hyp2 is asked
+        // only of those not told off so (it was asked of every standing thing at every such place; the
+        // eighteenth row).
+        const dx = x - g.x;
+        const dz = z - g.z;
+        const ax = dx < 0 ? -dx : dx;
+        const az = dz < 0 ? -dz : dz;
+        if ((ax - g.r - r >= need || az - g.r - r >= need) && dx === dx && dz === dz) continue;
+        if (hyp2(dx, dz) - g.r - r >= need) continue;
+        dot[0]![0] = x;
+        dot[0]![1] = z;
+        dot[1]![0] = x + 1e-7;
+        dot[1]![1] = z;
+        dot[2]![0] = x;
+        dot[2]![1] = z + 1e-7;
+        const gap = gapBetween(g.poly, dot) - r;
         if (need - gap > lacks) lacks = need - gap;
       }
       if (lacks > 0) return Math.max(SHORT_UNREAD, lacks);
@@ -980,10 +1024,18 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   const lay = LAY_CLEAR_M + room;
   const { standing, from, every, reach, low } = opts.ready ?? standingFor(list, except, keptFree, room);
   /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
-  const atHome: boolean[] = atItsHome ? every.map((g) => atItsHome(g)) : [];
+  // The marks are numbers in a store of one kind and one length at every call (1: at its home; all 0 where
+  // no home is asked of). They were a list of true and false made by `every.map` where a home is asked of
+  // and an empty list where none is, read past its end: two kinds of list at the one reading in `lack`, and
+  // the engine threw its fast code for `lack` away the first time the other kind came (MEASURED, Dec 7,
+  // 2026, V8's own trace, tests/table.steady-alloc, the twentieth row: "wrong map" in lack in 3 of 8 reads),
+  // after which lack ran slow for as long as the engine took to make it fast again and made a number at
+  // every sum meanwhile.
+  const atHome = new Uint8Array(every.length);
+  if (atItsHome) for (let i = 0; i < every.length; i++) atHome[i] = atItsHome(every[i]!) ? 1 : 0;
   const away: Blocker[] = [];
   const homed: Blocker[] = [];
-  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
+  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] === 1 ? homed : away).push(standing[i]!);
   /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
   const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
   // The laid thing's outline at a place is read and dropped before the next place is read, so it is written
@@ -991,13 +1043,25 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   // reading a place (`ringDepth` over 0; none is known) makes its own lists, as before.
   const ownFoot = ringDepth === 0 ? (laidFoot ??= keptFoot()) : undefined;
   /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
+  // The place the laid thing is asked for with, and the laid thing's middle: two lists made once for this call
+  // and written at each place. What is asked reads the place when it is asked, and the middle is read and
+  // dropped before the next thing is read; nothing keeps either. lack made both anew at every place and walked
+  // the laid things with `for ... of` (MEASURED, tests/table.steady-alloc, the seventeenth row: 2.0 lists and
+  // 1.0 walks a call over 3,441 calls).
+  const askAt: Flat = [0, 0];
+  const middle: Flat = [0, 0];
   const lack = (x: number, z: number, asked: boolean): number => {
-    const laid = laidAt([x, z], asked);
+    askAt[0] = x;
+    askAt[1] = z;
+    const laid = laidAt(askAt, asked);
     if (!laid) return SHORT_UNREAD;
-    for (const t of laid) {
+    for (let n = 0; n < laid.length; n++) {
+      const t = laid[n]!;
       const poly = ownFoot ? footprintInto(t, ownFoot) : footprintOf(t);
       const kind = kindOf(t.kind);
-      const c: Flat = [t.p[0], t.p[2]];
+      const c = middle;
+      c[0] = t.p[0];
+      c[1] = t.p[2];
       // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
       // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
       // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
@@ -1021,14 +1085,15 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         for (let i = 0; i < every.length; i++) {
           const g = every[i]!;
           if (hyp2(g.p[0] - c[0], g.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
-          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === true));
+          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === 1));
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
-        for (const i of low) {
+        for (let k = 0; k < low.length; k++) {
+          const i = low[k]!;
           const card = every[i]!;
           if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
-          const clear = clearOf(asked, atHome[i] === true);
+          const clear = clearOf(asked, atHome[i] === 1);
           const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
           if (deep === 0) continue;
           const gap = gapToCard(card, t, kind, c[0], c[1]);

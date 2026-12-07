@@ -1,0 +1,383 @@
+{
+ "id": "G5.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G5.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[real anguish, pleading] No, no, no! Not the hair! I had plans for that hair!",
+ "scene": {
+  "file": "audio/voice/source/G5.09.take1.wav",
+  "start": 0.01,
+  "end": 5.15
+ },
+ "seconds": 5.14,
+ "words": {
+  "start": 0.23,
+  "end": 5.27
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.201
+  },
+  {
+   "c": "N",
+   "start": 0.201,
+   "end": 0.381
+  },
+  {
+   "c": "o",
+   "start": 0.381,
+   "end": 0.442
+  },
+  {
+   "c": ",",
+   "start": 0.442,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 0.703
+  },
+  {
+   "c": "n",
+   "start": 0.703,
+   "end": 0.823
+  },
+  {
+   "c": "o",
+   "start": 0.823,
+   "end": 0.843
+  },
+  {
+   "c": ",",
+   "start": 0.843,
+   "end": 0.843
+  },
+  {
+   "c": " ",
+   "start": 0.843,
+   "end": 1.104
+  },
+  {
+   "c": "n",
+   "start": 1.104,
+   "end": 1.305
+  },
+  {
+   "c": "o",
+   "start": 1.305,
+   "end": 1.345
+  },
+  {
+   "c": "!",
+   "start": 1.345,
+   "end": 1.345
+  },
+  {
+   "c": " ",
+   "start": 1.345,
+   "end": 1.927
+  },
+  {
+   "c": "N",
+   "start": 1.927,
+   "end": 2.028
+  },
+  {
+   "c": "o",
+   "start": 2.028,
+   "end": 2.088
+  },
+  {
+   "c": "t",
+   "start": 2.088,
+   "end": 2.128
+  },
+  {
+   "c": " ",
+   "start": 2.128,
+   "end": 2.189
+  },
+  {
+   "c": "t",
+   "start": 2.189,
+   "end": 2.229
+  },
+  {
+   "c": "h",
+   "start": 2.229,
+   "end": 2.289
+  },
+  {
+   "c": "e",
+   "start": 2.289,
+   "end": 2.309
+  },
+  {
+   "c": " ",
+   "start": 2.309,
+   "end": 2.409
+  },
+  {
+   "c": "h",
+   "start": 2.409,
+   "end": 2.59
+  },
+  {
+   "c": "a",
+   "start": 2.59,
+   "end": 2.63
+  },
+  {
+   "c": "i",
+   "start": 2.63,
+   "end": 2.711
+  },
+  {
+   "c": "r",
+   "start": 2.711,
+   "end": 2.751
+  },
+  {
+   "c": "!",
+   "start": 2.751,
+   "end": 2.751
+  },
+  {
+   "c": " ",
+   "start": 2.751,
+   "end": 3.353
+  },
+  {
+   "c": "I",
+   "start": 3.353,
+   "end": 3.373
+  },
+  {
+   "c": " ",
+   "start": 3.373,
+   "end": 3.453
+  },
+  {
+   "c": "h",
+   "start": 3.453,
+   "end": 3.494
+  },
+  {
+   "c": "a",
+   "start": 3.494,
+   "end": 3.554
+  },
+  {
+   "c": "d",
+   "start": 3.554,
+   "end": 3.574
+  },
+  {
+   "c": " ",
+   "start": 3.574,
+   "end": 3.735
+  },
+  {
+   "c": "p",
+   "start": 3.735,
+   "end": 3.795
+  },
+  {
+   "c": "l",
+   "start": 3.795,
+   "end": 3.935
+  },
+  {
+   "c": "a",
+   "start": 3.935,
+   "end": 3.996
+  },
+  {
+   "c": "n",
+   "start": 3.996,
+   "end": 4.116
+  },
+  {
+   "c": "s",
+   "start": 4.116,
+   "end": 4.136
+  },
+  {
+   "c": " ",
+   "start": 4.136,
+   "end": 4.216
+  },
+  {
+   "c": "f",
+   "start": 4.216,
+   "end": 4.277
+  },
+  {
+   "c": "o",
+   "start": 4.277,
+   "end": 4.297
+  },
+  {
+   "c": "r",
+   "start": 4.297,
+   "end": 4.317
+  },
+  {
+   "c": " ",
+   "start": 4.317,
+   "end": 4.357
+  },
+  {
+   "c": "t",
+   "start": 4.357,
+   "end": 4.397
+  },
+  {
+   "c": "h",
+   "start": 4.397,
+   "end": 4.477
+  },
+  {
+   "c": "a",
+   "start": 4.477,
+   "end": 4.497
+  },
+  {
+   "c": "t",
+   "start": 4.497,
+   "end": 4.538
+  },
+  {
+   "c": " ",
+   "start": 4.538,
+   "end": 4.598
+  },
+  {
+   "c": "h",
+   "start": 4.598,
+   "end": 4.718
+  },
+  {
+   "c": "a",
+   "start": 4.718,
+   "end": 4.919
+  },
+  {
+   "c": "i",
+   "start": 4.919,
+   "end": 4.979
+  },
+  {
+   "c": "r",
+   "start": 4.979,
+   "end": 5.02
+  },
+  {
+   "c": "!",
+   "start": 5.02,
+   "end": 5.02
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No,",
+   "start": 0.201,
+   "end": 0.442
+  },
+  {
+   "w": "no,",
+   "start": 0.703,
+   "end": 0.843
+  },
+  {
+   "w": "no!",
+   "start": 1.104,
+   "end": 1.345
+  },
+  {
+   "w": "Not",
+   "start": 1.927,
+   "end": 2.128
+  },
+  {
+   "w": "the",
+   "start": 2.189,
+   "end": 2.309
+  },
+  {
+   "w": "hair!",
+   "start": 2.409,
+   "end": 2.751
+  },
+  {
+   "w": "I",
+   "start": 3.353,
+   "end": 3.373
+  },
+  {
+   "w": "had",
+   "start": 3.453,
+   "end": 3.574
+  },
+  {
+   "w": "plans",
+   "start": 3.735,
+   "end": 4.136
+  },
+  {
+   "w": "for",
+   "start": 4.216,
+   "end": 4.317
+  },
+  {
+   "w": "that",
+   "start": 4.357,
+   "end": 4.538
+  },
+  {
+   "w": "hair!",
+   "start": 4.598,
+   "end": 5.02
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a950ddcacc26db84",
+  "sound": {
+   "from": 0.03,
+   "to": 5.02
+  },
+  "firstWordAfterSound": 0.171,
+  "movedBy": {
+   "start": {
+    "w": "hair!",
+    "by": 0.152,
+    "timing": 4.75,
+    "tool": 4.598
+   },
+   "end": {
+    "w": "no!",
+    "by": 0.165,
+    "timing": 1.51,
+    "tool": 1.345
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

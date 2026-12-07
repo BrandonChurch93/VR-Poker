@@ -8,11 +8,11 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, afterSilenceRuleOf, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, RULED_PLACED, RULED_TAKES, FIRST_TAKES, missedOnWords, shipsByFirstTake, shipsByRuledTake, placedByRuling, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut, soundOfFile } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
-import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, TIMING_ENVELOPE, TIMING_HEARD_WORDS, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
+import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, TIMING_ENVELOPE, TIMING_HEARD_WORDS, TIMING_RULED, RULED_TAKE, FIRST_TAKE_MISSED, ruledTakeFlags, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
 
 type Ch = { c: string; start: number; end: number };
 type Word = { w: string; start: number; end: number };
@@ -362,8 +362,11 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(other.state).toBe(STATE.untimed);
   });
 
-  it("the named rows are the seven the hearing placed on Dec 5, 2026, and the two of B1368 (Dec 6, 2026), and no other; D1.13, A3.16 and D1.157 carry their own mails", () => {
-    expect(SECOND_WAY.named.rows).toEqual(["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157"]);
+  it("the named rows are the seven the hearing placed on Dec 5, 2026, the two of B1368 (Dec 6, 2026) and C11.13 of B2655 (2) (Dec 7, 2026), and no other; D1.13, A3.16, D1.157 and C11.13 carry their own mails", () => {
+    expect(SECOND_WAY.named.rows).toEqual(["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157", "C11.13"]);
+    expect(namedRuleOf("C11.13")).toContain("B2655 (2)");
+    expect(namedForSecondWay("C11.13")).toBe(true);
+    expect(namedForSecondWay("D3.23")).toBe(false);
     expect(SECOND_WAY.named.rule).toContain("B1301 (2)");
     expect(namedRuleOf("A9.11")).toBe(SECOND_WAY.named.rule);
     expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
@@ -439,8 +442,12 @@ describe("the second way: a hearing's word times place the words the tool could 
       expect(twice.moved.map((m: { to: number }) => m.to)).toEqual([0.89]);
     });
 
-    it("the rows are the lead's two, A3.16 and D1.157, and no other: B3.05, whose word holds its silence inside itself, stays held (B1214)", () => {
-      expect(SECOND_WAY.named.afterSilence.rows).toEqual(["A3.16", "D1.157"]);
+    it("the rows are the lead's two, A3.16 and D1.157, and C11.13, which he named to be placed at no credits (B2655 (2)), and no other: B3.05, whose word holds its silence inside itself, stays held (B1214)", () => {
+      expect(SECOND_WAY.named.afterSilence.rows).toEqual(["A3.16", "D1.157", "C11.13"]);
+      expect(afterSilenceRuleOf("A3.16")).toBe(SECOND_WAY.named.afterSilence.rule);
+      expect(afterSilenceRuleOf("C11.13")).toContain("B2655 (2)");
+      expect(afterSilenceRuleOf("C11.13")).toContain("B1368 (1)");
+      expect(startsAfterSilence("C11.13")).toBe(true);
       expect(SECOND_WAY.named.afterSilence.rule).toContain("B1368 (1)");
       expect(startsAfterSilence("A3.16")).toBe(true);
       expect(startsAfterSilence("D1.157")).toBe(true);
@@ -639,15 +646,21 @@ describe("the second way: a hearing's word times place the words the tool could 
 
   it("the two rows the lead names ship their wordless start, and no other row's times are written by this rule", () => {
     const withStart = readdirSync("audio/voice/cuts").filter((n) => n.endsWith(".json")).map((n) => JSON.parse(readFileSync(`audio/voice/cuts/${n}`, "utf8"))).filter((c) => c.timing?.wordlessStart);
-    expect(withStart.map((c) => c.id).sort()).toEqual(["C4.05", "C6.04", "D2.41"]);
+    expect(withStart.map((c) => c.id).sort()).toEqual(["B3.05", "C4.05", "C6.04", "D2.41", "E5.08"]);
     // The way is held to the ids of the code's list, each with the number of the lead's mail that put it there
     // (B1082 (2): "No row joins the list without a number of mine"). C6.04 was bought Dec 5, 2026, 2:28 PM MT, and
     // the tool wrote its wordless start before any mail named it: this owner's fault, told; B1082 (1) said yes.
     // B3.05 joined by the lead's mail B1200 (b), Dec 5, 2026, with its MEASURED span: "the row goes on the
-    // wordless-start list with its measured span (0.03 to 1.24 s)". It is held out still (its "stung." holds a
-    // silence of 0.12 s), so no file of it carries the start yet: the lists below stay at three.
-    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }]);
+    // wordless-start list with its measured span (0.03 to 1.24 s)". It was held out (its "stung." holds a
+    // silence of 0.12 s) until the lead's ruling B2143 (2), Dec 6, 2026, placed it with the aligner's times as
+    // they stand: its file carries the MEASURED start now, and the lists below hold four.
+    // E5.08 joined by the lead's ruling B2180 (2), Dec 6, 2026, 11:22 PM MT: "add its wordless start, MEASURED (the
+    // file's first sound to the first word at 1.263 s), row first, as B3.05 carries its own." Its file sounds
+    // without a break from 0.03 s past the first word (one run, 0.03 to 1.56 s, MEASURED), so its span ends at the
+    // first word's start and not at a silence before it (`toFirstWord`).
+    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }, { id: "E5.08", by: "B2180", span: { start: 0.03, end: 1.263 }, toFirstWord: true }]);
     expect(wordlessRuleOf("B3.05")).toContain("B1200 (b)");
+    expect(wordlessRuleOf("E5.08")).toContain("B2180 (2)");
     const asked = new Set(["C4.05", "C6.04", "D2.38"]);
     expect(mayHaveWordlessStart("C4.05", asked)).toBe(true);
     expect(mayHaveWordlessStart("C6.04", asked)).toBe(true);
@@ -658,7 +671,7 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(wordlessRuleOf("D2.38")).toBeNull();
     const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
     const inList = Object.entries(list.items as Record<string, { timing?: { wordlessStart?: unknown } }>).filter(([, e]) => e.timing?.wordlessStart).map(([id]) => id).sort();
-    expect(inList).toEqual(["C4.05", "C6.04", "D2.41"]);
+    expect(inList).toEqual(["B3.05", "C4.05", "C6.04", "D2.41", "E5.08"]);
     expect(withStart.find((c) => c.id === "C6.04").timing.wordlessStart.rule).toContain("B1082 (1)");
     expect(withStart.find((c) => c.id === "C4.05").timing.wordlessStart.rule).toBe(WORDLESS_START.rule);
     // B1200 (b): the span of B3.05 is read off its own file. It runs from the file's first sounding slice to the end
@@ -677,20 +690,35 @@ describe("the second way: a hearing's word times place the words the tool could 
       const ws = c.timing.wordlessStart;
       expect(c.timing.passed, c.id).toBe(true);
       expect(ws.start, c.id).toBe(c.timing.sound.from);
-      expect(ws.end, c.id).toBe(c.wordTimes[0].start);
+      // A start the lead named by its MEASURED span (B3.05, B1200 (b)) ends where the file's sound before the first
+      // word ends, not at the word, and holds no syllable: no hearing wrote one.
+      if (ws.measured) expect(ws.end, c.id).toBeLessThanOrEqual(c.wordTimes[0].start);
+      else expect(ws.end, c.id).toBe(c.wordTimes[0].start);
       expect(ws.end, c.id).toBeGreaterThan(ws.start);
-      for (const s of ws.syllables) expect(syllables, c.id).toContain(String(s.w).toLowerCase().replace(/[^a-z]/g, ""));
+      for (const s of ws.syllables ?? []) expect(syllables, c.id).toContain(String(s.w).toLowerCase().replace(/[^a-z]/g, ""));
+      expect(Boolean(ws.measured), c.id).toBe(c.id === "B3.05" || c.id === "E5.08");
+      // The note beside a MEASURED start names no hearing and no syllable: none wrote it.
+      if (ws.measured) { expect(ws.note, c.id).not.toMatch(/as the hearing places it|every syllable/); expect(ws.note, c.id).toContain("MEASURED"); expect(ws.note, c.id).toContain("UNKNOWN"); }
+      else expect(ws.note, c.id).toContain("as the hearing places it");
       expect(heldForItsWords(c), c.id).toBe(false);
-      expect(items[c.id].timing.wordlessStart, c.id).toEqual({ start: ws.start, end: ws.end, heard: ws.heard });
+      expect(items[c.id].timing.wordlessStart, c.id).toEqual({ start: ws.start, end: ws.end, heard: ws.heard, ...(ws.measured ? { measured: true } : {}) });
     }
-    // E5.08, the third row of that shape (the lead's mail B953 (4)): it may carry the field, the floor of B544 (5)
-    // not moved. Its hearing writes no syllable before its words and gives the word "I" no length, so nothing places
-    // its words: it carries no field and stays held out of the game's list.
+    // E5.08, the third row of that shape (the lead's mail B953 (4)). No hearing places its words (its hearing writes
+    // no syllable before them and gives the word "I" no length); since the lead's ruling B2143 (2), Dec 6, 2026, it
+    // is in the game's list by the aligner's times as they stand, and since his ruling B2180 (2) it carries its
+    // wordless start, MEASURED on its own file: from the file's first sounding slice to its first word's start.
     const e = JSON.parse(readFileSync("audio/voice/cuts/E5.08.json", "utf8"));
-    expect(e.timing.passed).toBe(false);
-    expect(e.timing.wordlessStart).toBeUndefined();
-    expect(heldForItsWords(e)).toBe(true);
-    expect(items["E5.08"]).toBeUndefined();
+    const sound508 = soundOfFile("audio/voice/cuts/E5.08.wav");
+    const asked508 = new Set(["E5.08"]);
+    expect(measuredWordlessStart("E5.08", sound508, e.wordTimes, asked508)).toEqual({ start: 0.03, end: 1.263, measured: true, rule: "the lead's ruling B2180 (2), Dec 6, 2026" });
+    expect(sound508.runs[0][0]).toBe(0.03);
+    expect(sound508.runs[0][1]).toBeGreaterThan(e.wordTimes[0].start); // no silence between the sound and the word
+    expect(measuredWordlessStart("E5.08", sound508, e.wordTimes, new Set())).toBeNull(); // not asked for by the script
+    expect(measuredWordlessStart("E5.08", sound508, [{ ...e.wordTimes[0], start: 1.4 }, ...e.wordTimes.slice(1)], asked508)).toBeNull(); // other times: not the span he named
+    expect(measuredWordlessStart("E5.08", { ...sound508, from: 0.2, runs: [[0.2, 1.56], ...sound508.runs.slice(1)] }, e.wordTimes, asked508)).toBeNull(); // another file
+    expect(e.timing.wordlessStart).toMatchObject({ start: 0.03, end: 1.263, heard: "", measured: true });
+    expect(mayHaveWordlessStart("E5.08", asked508)).toBe(true);
+    expect(e.timing.state).toBe(STATE.ruled);
   });
 
   it("a hearing whose words lie outside the file's sound, or across a silence, places nothing", () => {
@@ -824,9 +852,21 @@ describe("a sound outside the row's words is written into its timing (the lead's
 
     // The lead's ruling B1420 (3), Dec 6, 2026, 3:23 AM MT: C11.14's stretch before its first word "is taken as the first
     // sound of Okay drawn out": the word starts there, so the row left this list by his word. Ten rows before, nine now.
-    it("the rows are the nine of the lead's mails, by id: four before the first word, five after the last; a row that joins or leaves fails here until a mail names it", () => {
-      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "D2.34", "H1.12"]);
-      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "D1.15", "D1.124", "D1.158"]);
+    // The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT, placed G4.24 from a take of it: the rule finds 0.513 s of
+    // sound before its first word (0.02 to 0.643 s, MEASURED), so the row carries the field. It joined by the rule's
+    // own measure when it was placed; the join is named to the lead in the report of that placing.
+    // The lead's ruling B2143 (3)(a), Dec 6, 2026: a first take of E8.07 was bought with E8.08 (one scene). The rule
+    // finds 0.992 s of sound before its first word (0.03 to 1.022 s, MEASURED; the two hearings wrote the row's
+    // words in order and no word before them, STATED by tools; what the sound is: UNKNOWN). It joined by the
+    // rule's own measure when it shipped; the join is named to the lead in the report of that buying.
+    // The lead's ruling B2638 (2), Dec 7, 2026, 10:25 AM MT (the third group): a first take of C1.03 was bought and
+    // shipped. The rule finds 0.287 s of sound after its last word (0.973 to 1.52 s, the loudest slice at 1.06 s,
+    // 12.7 dB under the file's peak, MEASURED; the hearing wrote the row's two words and no word after them, STATED
+    // by a tool; what the sound is: UNKNOWN). It joined by the rule's own measure when it shipped; the join is named
+    // to the lead in the report of that buying.
+    it("the rows are the nine of the lead's mails, G4.24, E8.07 and C1.03, by id: six before the first word, six after the last; a row that joins or leaves fails here until a mail names it", () => {
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "D2.34", "E8.07", "G4.24", "H1.12"]);
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "C1.03", "D1.15", "D1.124", "D1.158"]);
     });
 
     it("every line whose timing passed carries the field where the rule finds a stretch, with the rule's start and end, and nowhere else", () => {
@@ -917,5 +957,184 @@ describe("the start of a row's first word where the lead ruled it (the lead's ru
     const letters: Letter[] = [{ c: "O", start: 0.582, end: 0.722 }, { c: "k", start: 0.722, end: 0.942 }];
     expect(withFirstWordStart(letters, { from: 0.03, to: 3.73 }, { at: 0, rule: "r" })).toEqual({ characters: [{ c: "O", start: 0.03, end: 0.722 }, letters[1]], firstWordStart: { from: 0.582, to: 0.03, asked: 0, rule: "r" } });
     firstLetterAt("C11.14", 0.03);
+  });
+});
+
+// The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: seven rows that played with a plate and no sound go into
+// the game's list at no credits, listen-first. "Their timing files are written from the aligner's times as they
+// stand and marked listen-first with the reason, so the mouth moves with the sound." Only the lead adds a row.
+describe("rows placed by the lead's ruling with the aligner's times as they stand (B2143 (2))", () => {
+  const text = "Two stacks a bet. It hurts.";
+  const came = chars(text, 0.1, 0.05);
+  const snd = sound(0.08, 3.0);
+  const unsure = () => tool(text, 0.2, 0.05, 0.1).map((w, i) => (i === 2 ? { ...w, score: 0.099 } : w));
+  const ruled = { ruled: true, ruledRule: RULED_PLACED.rule, hearings: [], sameWord: (a: string, b: string) => a === b };
+
+  it("the list is the lead's seven rows and no other", () => {
+    expect(RULED_PLACED.rows).toEqual(["B3.05", "E2.05", "A6.53", "E5.08", "G3.12", "G4.24", "A6.60"]);
+    expect(RULED_PLACED.rule).toContain("B2143 (2)");
+    expect([placedByRuling("E2.05"), placedByRuling("A6.60"), placedByRuling("E2.04"), placedByRuling("D2.r02")]).toEqual([true, true, false, false]);
+  });
+
+  it("a word the tool is not sure of: a row on the list ships the tool's times and says so; any other row stays not timed", () => {
+    const v = timeRow(line(came), { words: unsure() }, snd, TIMING, ruled);
+    expect(v.passed).toBe(true);
+    expect(v.state).toBe(STATE.ruled);
+    expect(v.by).toBe(BY.tool);
+    expect(v.wordTimes.map((w: Word) => [w.w, w.start, w.end])).toEqual(unsure().map((w) => [w.w, Math.round(w.start * 1000) / 1000, Math.round(w.end * 1000) / 1000]));
+    expect(v.ruled.fault).toContain('not sure of "a" (score 0.099');
+    expect(v.ruled.scores).toEqual([0.9, 0.9, 0.099, 0.9, 0.9, 0.9]);
+    expect(v.ruled.listenFirst).toBe(true);
+    expect(v.why).toContain("B2143 (2)");
+    // not on the list: the floor of B544 (5) is not moved
+    const not = timeRow(line(came), { words: unsure() }, snd, TIMING, { hearings: [], sameWord: () => true });
+    expect([not.passed, not.state]).toEqual([false, STATE.untimed]);
+    expect(timeRow(line(came), { words: unsure() }, snd, TIMING, null).passed).toBe(false);
+  });
+
+  it("a word that holds a measured silence longer than the tolerance: the same, with that fault named", () => {
+    const holed = sound(0.08, 3.0, [[0.08, 0.5], [0.62, 3.0]]);
+    const words = tool(text, 0.2, 0.05, 0.1).map((w, i) => (i === 1 ? { ...w, start: 0.45, end: 0.9 } : i === 0 ? { ...w, end: 0.4 } : { ...w, start: w.start + 0.3, end: w.end + 0.3 }));
+    const v = timeRow(line(came), { words }, holed, TIMING, ruled);
+    expect([v.passed, v.state]).toEqual([true, STATE.ruled]);
+    expect(v.ruled.fault).toContain("holds a measured silence of 0.12 s");
+  });
+
+  it("the ruling places nothing the tool did not place: a word outside the file's sound, or a word short, stays not timed", () => {
+    const outside = unsure().map((w, i, all) => (i === all.length - 1 ? { ...w, start: 3.4, end: 3.6 } : w));
+    expect(timeRow(line(came), { words: outside }, snd, TIMING, ruled).state).toBe(STATE.untimed);
+    expect(timeRow(line(came), { words: unsure().slice(0, 5) }, snd, TIMING, ruled).state).toBe(STATE.untimed);
+    expect(timeRow(line(came), { fault: "no path", words: [] }, snd, TIMING, ruled).state).toBe(STATE.untimed);
+  });
+
+  it("a row the tool places with no fault of its own passes as any other row does, and carries no ruled field", () => {
+    const v = timeRow(line(came), { words: tool(text, 0.2, 0.05, 0.1) }, snd, TIMING, ruled);
+    expect(v.passed).toBe(true);
+    expect(v.ruled).toBeUndefined();
+    expect(v.state).not.toBe(STATE.ruled);
+  });
+
+  it("the flag written on the list names the tool's fault and its scores, and says nobody has heard the row", () => {
+    const t = { passed: true, state: STATE.ruled, toleranceSeconds: 0.1, firstWordAfterSound: 0.05, sound: { from: 0.03, to: 1 }, words: [{ w: "a", start: 0.1, end: 0.2 }, { w: "bet.", start: 0.3, end: 0.6 }], ruled: { rule: RULED_PLACED.rule, fault: 'the tool is not sure of "a" (score 0.099)', scores: [0.099, 0.978] } };
+    const flags = timingFlags({ timing: t });
+    expect(flags).toHaveLength(1);
+    expect(flags[0].startsWith(TIMING_RULED)).toBe(true);
+    expect(flags[0]).toContain("a 0.099, bet. 0.978");
+    expect(flags[0]).toContain("Nobody in the build has heard it");
+    expect(timingFlags({ timing: { ...t, ruled: undefined } })).toEqual([]);
+  });
+
+  it("the four rows whose cut stood are in the game's list with the tool's times, each listen-first with its fault; B3.05 carries its measured wordless start", () => {
+    const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
+    const faults: Record<string, string> = { "B3.05": '"stung." (2.945 to 3.466 s) holds a measured silence of 0.12 s', "E2.05": 'not sure of "a" (score 0.099', "E5.08": 'not sure of "the" (score 0.065', "G3.12": 'not sure of "pal!" (score 0.069' };
+    for (const [id, fault] of Object.entries(faults)) {
+      const cut = JSON.parse(readFileSync(join(root, "audio/voice/cuts", `${id}.json`), "utf8"));
+      expect([cut.timing.passed, cut.timing.state], id).toEqual([true, STATE.ruled]);
+      expect(cut.timing.ruled.fault, id).toContain(fault);
+      expect(heldForItsWords(cut), id).toBe(false);
+      expect(m.items[id], id).toBeDefined();
+      expect(m.items[id].timing.passed, id).toBe(true);
+      expect(m.items[id].timing.words.length, id).toBe(cut.wordTimes.length);
+      expect((m.notShipped ?? []).some((x: { row: string }) => x.row === id), id).toBe(false);
+      const listed = (m.listenFirst ?? []).find((x: { id: string }) => x.id === id);
+      expect(listed, id).toBeDefined();
+      expect(listed.why.some((w: string) => w.startsWith(TIMING_RULED) && w.includes(fault)), id).toBe(true);
+      // the aligner's answer as kept, word for word: no time is moved by hand (B1409 (4))
+      const aligned = Object.values(readAligned().files as Record<string, { file: string; words: Word[] }>).find((a) => a.file === `audio/voice/cuts/${id}.wav`);
+      expect(aligned, id).toBeDefined();
+      cut.wordTimes.forEach((w: Word, i: number) => {
+        expect(Math.abs(w.start - aligned!.words[i].start), `${id} ${w.w}`).toBeLessThanOrEqual(TIMING.toleranceSeconds + 0.001);
+        expect(Math.abs(w.end - aligned!.words[i].end), `${id} ${w.w}`).toBeLessThanOrEqual(TIMING.toleranceSeconds + 0.001);
+      });
+    }
+    expect(m.items["B3.05"].timing.wordlessStart).toEqual({ start: 0.03, end: 1.24, heard: "", measured: true });
+  });
+
+  it("a row with no cut ships by the take the ruling names, and by no other: the ledger's verdict of the take is not rewritten", () => {
+    expect(Object.keys(RULED_TAKES.rows)).toEqual(["A6.53", "G4.24"]);
+    expect(RULED_TAKES.rows["A6.53"].take).toBe("A6.53.take1.remake"); // "take 2, the one without the doubled word"
+    expect(["G4.24.take1", "G4.24.take1.remake"]).toContain(RULED_TAKES.rows["G4.24"].take); // "the better of its two takes by the tools"
+    expect(RULED_TAKES.rows["G4.24"].why).toContain("least score");
+    const cut = { id: "A6.53", take: "A6.53.take1.remake", ruledTake: { rule: RULED_TAKES.rule } };
+    expect(shipsByRuledTake(cut)).toBe(true);
+    expect(shipsByRuledTake({ ...cut, take: "A6.53.take1" })).toBe(false); // the other take
+    expect(shipsByRuledTake({ ...cut, ruledTake: undefined })).toBe(false); // a cut the ruled road did not write
+    expect(shipsByRuledTake({ ...cut, id: "A6.52" })).toBe(false); // a row the lead did not name
+    expect(shipsByRuledTake({ id: "E2.05", take: "E2.05.take1", ruledTake: { rule: RULED_TAKES.rule } })).toBe(false); // a ruled row with a cut that stood: the ledger's road
+    expect(shipsByRuledTake(null)).toBe(false);
+    expect(ruledTakeFlags(null)).toEqual([]);
+    expect(ruledTakeFlags({ id: "E2.05" })).toEqual([]); // a cut the ruled road did not write carries no such reason
+  });
+
+  it("the three rows that had no cut are in the game's list from the take the ruling names, each listen-first, and their ledger rows stand as they were charged", () => {
+    const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
+    for (const id of ["A6.53", "G4.24"]) {
+      const cut = JSON.parse(readFileSync(join(root, "audio/voice/cuts", `${id}.json`), "utf8"));
+      expect(shipsByRuledTake(cut), id).toBe(true);
+      // the check the ledger says the take missed, as written there
+      expect(cut.ruledTake.missed, id).toContain(id === "A6.53" ? "a line voiced alone is not heard with the same other word by both hearings" : "the words heard in each cut file are the row's own words");
+      expect(cut.timing.passed, id).toBe(true);
+      expect(m.items[id], id).toBeDefined();
+      expect(m.items[id].timing.passed, id).toBe(true);
+      expect((m.notShipped ?? []).some((x: { row: string }) => x.row === id), id).toBe(false);
+      const listed = (m.listenFirst ?? []).find((x: { id: string }) => x.id === id);
+      expect(listed, id).toBeDefined();
+      expect(listed.why.some((w: string) => w.startsWith(RULED_TAKE) && w.includes("B2143 (2)") && w.includes(cut.take) && w.includes(cut.ruledTake.missed)), id).toBe(true);
+      expect(ruledTakeFlags(cut)).toHaveLength(1);
+    }
+    // A6.60: one whole saying of its word, cut at the take's own silence by the road of kit/addenda/009, section 6.
+    const again = JSON.parse(readFileSync(join(root, "audio/voice/cuts", "A6.60.json"), "utf8"));
+    expect(again.halves).toBeDefined();
+    expect(m.items["A6.60"]).toBeDefined();
+    expect((m.listenFirst ?? []).some((x: { id: string }) => x.id === "A6.60")).toBe(true);
+    // No credit is charged or taken back by the placing: the three rows' charged sums are as they were bought.
+    const ledger = readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n").filter((l) => /,(A6\.53|G4\.24|A6\.60),voice,/.test(l));
+    expect(ledger.map((l) => l.split(",voice,eleven_v4,")[1].split(",").slice(0, 3).join(","))).toEqual(["31,14,14", "36,16,16", "36,16,16", "31,14,14", "65,29,29", "65,29,29"]);
+  });
+
+  // The lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT: "A first take that misses on its words ships listen-first
+  // (addendum 009 section 5) and gets no second take now."
+  it("a first take of the lead's order that missed on its words ships by that take alone; a miss of another kind does not", () => {
+    expect(FIRST_TAKES.rule).toContain("B2143 (4)");
+    const words = "the words heard in each cut file are the row's own words (speech-to-text, two hearings)";
+    expect([missedOnWords(words), missedOnWords(`${words} + a one-word line is said once in its take`), missedOnWords("a line voiced alone is not heard with the same other word by both hearings")]).toEqual([true, true, true]);
+    expect([missedOnWords("not silent"), missedOnWords(`${words} + no clipping`), missedOnWords(""), missedOnWords(null)]).toEqual([false, false, false, false]);
+    const cut = { id: "X1.01", take: "X1.01.take1", ruledTake: { rule: FIRST_TAKES.rule, take: "X1.01.take1", missed: words } };
+    expect([shipsByFirstTake(cut), shipsByRuledTake(cut)]).toEqual([true, true]);
+    expect(shipsByFirstTake({ ...cut, id: "B13.01", take: "rest.B13.m01.take1", ruledTake: { ...cut.ruledTake, take: "rest.B13.m01.take1" } })).toBe(true); // a row of a scene
+    expect(shipsByRuledTake({ ...cut, take: "X1.01.take1.remake", ruledTake: { ...cut.ruledTake, take: "X1.01.take1.remake" } })).toBe(false); // never a second take
+    expect(shipsByRuledTake({ ...cut, take: "X1.01.take2" })).toBe(false); // not the take the record names
+    expect(shipsByRuledTake({ ...cut, ruledTake: { ...cut.ruledTake, missed: "not silent" } })).toBe(false); // a miss that is not of its words
+    expect(shipsByRuledTake({ ...cut, ruledTake: { ...cut.ruledTake, rule: "another rule" } })).toBe(false);
+    expect(shipsByRuledTake({ ...cut, ruledTake: undefined })).toBe(false);
+    const flags = ruledTakeFlags({ ...cut, ruledTake: { ...cut.ruledTake, why: "its one take", heard: 'The row "a"; small.en wrote "b"' } });
+    expect(flags).toHaveLength(1);
+    expect(flags[0].startsWith(FIRST_TAKE_MISSED)).toBe(true);
+    expect(flags[0]).toContain("no second take");
+    expect(flags[0]).not.toContain("Both its takes");
+  });
+
+  it("every cut that ships by a missed first take is the first take of a call the ledger holds on the lead's ruling B2143 (3), not passed there, in the list and listen-first", () => {
+    const m = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
+    const ledger = readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n");
+    const dir = join(root, "audio/voice/cuts");
+    const cuts = readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => JSON.parse(readFileSync(join(dir, n), "utf8"))).filter((c) => c.ruledTake?.rule === FIRST_TAKES.rule);
+    expect(cuts.map((c) => c.id)).toContain("A11.01");
+    for (const cut of cuts) {
+      const id = cut.id;
+      expect(shipsByFirstTake(cut), id).toBe(true);
+      const rows = ledger.filter((l) => l.includes(`kept ${cut.take}.wav`));
+      expect(rows, id).toHaveLength(1);
+      expect(rows[0], id).toContain("B2143 (3)");
+      expect(rows[0], id).toContain(`check not passed: ${cut.ruledTake.missed}`);
+      expect(rows[0], id).not.toContain("checks passed"); // the ledger's verdict of the take stands as written
+      expect(ledger.filter((l) => l.includes(`,${cut.piece},voice,`)), id).toHaveLength(1); // one take, no second
+      expect(cut.timing.passed, id).toBe(true);
+      expect(m.items[id], id).toBeDefined();
+      expect((m.notShipped ?? []).some((x: { row: string }) => x.row === id || x.row === cut.piece), id).toBe(false);
+      const listed = (m.listenFirst ?? []).find((x: { id: string }) => x.id === id);
+      expect(listed, id).toBeDefined();
+      expect(listed.why.some((w: string) => w.startsWith(FIRST_TAKE_MISSED) && w.includes("B2143 (4)") && w.includes(cut.take) && w.includes(cut.ruledTake.missed)), id).toBe(true);
+    }
   });
 });

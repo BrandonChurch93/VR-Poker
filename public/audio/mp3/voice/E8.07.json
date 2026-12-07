@@ -1,0 +1,556 @@
+{
+ "id": "E8.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E8.m04",
+ "take": "rest.E8.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grumbling, half admiring] Nobody reads Vince. Twenty years I've known him. I don't even know his last name.",
+ "scene": {
+  "file": "audio/voice/source/rest.E8.m04.take1.wav",
+  "start": 0.04,
+  "end": 6.35
+ },
+ "seconds": 6.31,
+ "words": {
+  "start": 1,
+  "end": 6.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.022,
+   "end": 1.022
+  },
+  {
+   "c": "N",
+   "start": 1.022,
+   "end": 1.082
+  },
+  {
+   "c": "o",
+   "start": 1.082,
+   "end": 1.182
+  },
+  {
+   "c": "b",
+   "start": 1.182,
+   "end": 1.262
+  },
+  {
+   "c": "o",
+   "start": 1.262,
+   "end": 1.302
+  },
+  {
+   "c": "d",
+   "start": 1.302,
+   "end": 1.362
+  },
+  {
+   "c": "y",
+   "start": 1.362,
+   "end": 1.382
+  },
+  {
+   "c": " ",
+   "start": 1.382,
+   "end": 1.583
+  },
+  {
+   "c": "r",
+   "start": 1.583,
+   "end": 1.663
+  },
+  {
+   "c": "e",
+   "start": 1.663,
+   "end": 1.723
+  },
+  {
+   "c": "a",
+   "start": 1.723,
+   "end": 1.763
+  },
+  {
+   "c": "d",
+   "start": 1.763,
+   "end": 1.843
+  },
+  {
+   "c": "s",
+   "start": 1.843,
+   "end": 1.863
+  },
+  {
+   "c": " ",
+   "start": 1.863,
+   "end": 2.003
+  },
+  {
+   "c": "V",
+   "start": 2.003,
+   "end": 2.123
+  },
+  {
+   "c": "i",
+   "start": 2.123,
+   "end": 2.163
+  },
+  {
+   "c": "n",
+   "start": 2.163,
+   "end": 2.244
+  },
+  {
+   "c": "c",
+   "start": 2.244,
+   "end": 2.264
+  },
+  {
+   "c": "e",
+   "start": 2.264,
+   "end": 2.284
+  },
+  {
+   "c": ".",
+   "start": 2.284,
+   "end": 2.284
+  },
+  {
+   "c": " ",
+   "start": 2.284,
+   "end": 2.925
+  },
+  {
+   "c": "T",
+   "start": 2.925,
+   "end": 3.005
+  },
+  {
+   "c": "w",
+   "start": 3.005,
+   "end": 3.105
+  },
+  {
+   "c": "e",
+   "start": 3.105,
+   "end": 3.125
+  },
+  {
+   "c": "n",
+   "start": 3.125,
+   "end": 3.185
+  },
+  {
+   "c": "t",
+   "start": 3.185,
+   "end": 3.245
+  },
+  {
+   "c": "y",
+   "start": 3.245,
+   "end": 3.265
+  },
+  {
+   "c": " ",
+   "start": 3.265,
+   "end": 3.345
+  },
+  {
+   "c": "y",
+   "start": 3.345,
+   "end": 3.445
+  },
+  {
+   "c": "e",
+   "start": 3.445,
+   "end": 3.486
+  },
+  {
+   "c": "a",
+   "start": 3.486,
+   "end": 3.526
+  },
+  {
+   "c": "r",
+   "start": 3.526,
+   "end": 3.586
+  },
+  {
+   "c": "s",
+   "start": 3.586,
+   "end": 3.626
+  },
+  {
+   "c": " ",
+   "start": 3.626,
+   "end": 3.706
+  },
+  {
+   "c": "I",
+   "start": 3.706,
+   "end": 3.766
+  },
+  {
+   "c": "'",
+   "start": 3.766,
+   "end": 3.786
+  },
+  {
+   "c": "v",
+   "start": 3.786,
+   "end": 3.826
+  },
+  {
+   "c": "e",
+   "start": 3.826,
+   "end": 3.846
+  },
+  {
+   "c": " ",
+   "start": 3.846,
+   "end": 3.886
+  },
+  {
+   "c": "k",
+   "start": 3.886,
+   "end": 3.926
+  },
+  {
+   "c": "n",
+   "start": 3.926,
+   "end": 3.986
+  },
+  {
+   "c": "o",
+   "start": 3.986,
+   "end": 4.006
+  },
+  {
+   "c": "w",
+   "start": 4.006,
+   "end": 4.046
+  },
+  {
+   "c": "n",
+   "start": 4.046,
+   "end": 4.086
+  },
+  {
+   "c": " ",
+   "start": 4.086,
+   "end": 4.127
+  },
+  {
+   "c": "h",
+   "start": 4.127,
+   "end": 4.167
+  },
+  {
+   "c": "i",
+   "start": 4.167,
+   "end": 4.187
+  },
+  {
+   "c": "m",
+   "start": 4.187,
+   "end": 4.207
+  },
+  {
+   "c": ".",
+   "start": 4.207,
+   "end": 4.207
+  },
+  {
+   "c": " ",
+   "start": 4.207,
+   "end": 4.788
+  },
+  {
+   "c": "I",
+   "start": 4.788,
+   "end": 4.808
+  },
+  {
+   "c": " ",
+   "start": 4.808,
+   "end": 4.868
+  },
+  {
+   "c": "d",
+   "start": 4.868,
+   "end": 4.888
+  },
+  {
+   "c": "o",
+   "start": 4.888,
+   "end": 4.908
+  },
+  {
+   "c": "n",
+   "start": 4.908,
+   "end": 4.948
+  },
+  {
+   "c": "'",
+   "start": 4.948,
+   "end": 4.968
+  },
+  {
+   "c": "t",
+   "start": 4.968,
+   "end": 4.988
+  },
+  {
+   "c": " ",
+   "start": 4.988,
+   "end": 5.028
+  },
+  {
+   "c": "e",
+   "start": 5.028,
+   "end": 5.068
+  },
+  {
+   "c": "v",
+   "start": 5.068,
+   "end": 5.108
+  },
+  {
+   "c": "e",
+   "start": 5.108,
+   "end": 5.128
+  },
+  {
+   "c": "n",
+   "start": 5.128,
+   "end": 5.148
+  },
+  {
+   "c": " ",
+   "start": 5.148,
+   "end": 5.188
+  },
+  {
+   "c": "k",
+   "start": 5.188,
+   "end": 5.228
+  },
+  {
+   "c": "n",
+   "start": 5.228,
+   "end": 5.268
+  },
+  {
+   "c": "o",
+   "start": 5.268,
+   "end": 5.288
+  },
+  {
+   "c": "w",
+   "start": 5.288,
+   "end": 5.308
+  },
+  {
+   "c": " ",
+   "start": 5.308,
+   "end": 5.369
+  },
+  {
+   "c": "h",
+   "start": 5.369,
+   "end": 5.389
+  },
+  {
+   "c": "i",
+   "start": 5.389,
+   "end": 5.409
+  },
+  {
+   "c": "s",
+   "start": 5.409,
+   "end": 5.449
+  },
+  {
+   "c": " ",
+   "start": 5.449,
+   "end": 5.509
+  },
+  {
+   "c": "l",
+   "start": 5.509,
+   "end": 5.609
+  },
+  {
+   "c": "a",
+   "start": 5.609,
+   "end": 5.649
+  },
+  {
+   "c": "s",
+   "start": 5.649,
+   "end": 5.709
+  },
+  {
+   "c": "t",
+   "start": 5.709,
+   "end": 5.729
+  },
+  {
+   "c": " ",
+   "start": 5.729,
+   "end": 5.829
+  },
+  {
+   "c": "n",
+   "start": 5.829,
+   "end": 5.969
+  },
+  {
+   "c": "a",
+   "start": 5.969,
+   "end": 6.01
+  },
+  {
+   "c": "m",
+   "start": 6.01,
+   "end": 6.03
+  },
+  {
+   "c": "e",
+   "start": 6.03,
+   "end": 6.17
+  },
+  {
+   "c": ".",
+   "start": 6.17,
+   "end": 6.17
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nobody",
+   "start": 1.022,
+   "end": 1.382
+  },
+  {
+   "w": "reads",
+   "start": 1.583,
+   "end": 1.863
+  },
+  {
+   "w": "Vince.",
+   "start": 2.003,
+   "end": 2.284
+  },
+  {
+   "w": "Twenty",
+   "start": 2.925,
+   "end": 3.265
+  },
+  {
+   "w": "years",
+   "start": 3.345,
+   "end": 3.626
+  },
+  {
+   "w": "I've",
+   "start": 3.706,
+   "end": 3.846
+  },
+  {
+   "w": "known",
+   "start": 3.886,
+   "end": 4.086
+  },
+  {
+   "w": "him.",
+   "start": 4.127,
+   "end": 4.207
+  },
+  {
+   "w": "I",
+   "start": 4.788,
+   "end": 4.808
+  },
+  {
+   "w": "don't",
+   "start": 4.868,
+   "end": 4.988
+  },
+  {
+   "w": "even",
+   "start": 5.028,
+   "end": 5.148
+  },
+  {
+   "w": "know",
+   "start": 5.188,
+   "end": 5.308
+  },
+  {
+   "w": "his",
+   "start": 5.369,
+   "end": 5.449
+  },
+  {
+   "w": "last",
+   "start": 5.509,
+   "end": 5.729
+  },
+  {
+   "w": "name.",
+   "start": 5.829,
+   "end": 6.17
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "30dee148a103aba1",
+  "sound": {
+   "from": 0.03,
+   "to": 6.19
+  },
+  "firstWordAfterSound": 0.992,
+  "soundOutsideWords": {
+   "before": {
+    "start": 0.03,
+    "end": 1.022,
+    "sounds": 0.992,
+    "loudest": {
+     "at": 1,
+     "dbUnderPeak": 16.7
+    }
+   },
+   "seconds": 0.5,
+   "rule": "the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: a field for a sound after the row's last word, and for a sound before the first word of a row whose script asks for no wordless sound there, so that a mouth made from it carries a pulse while the file sounds outside the row's words",
+   "unknown": "what the sound is stays UNKNOWN to the build (a breath, a word drawn out, a sound of the room): nobody heard it; no word time is moved by this field",
+   "note": "MEASURED: the file sounds and no word of the row is placed there. `after` runs from the end of the row's last word to the end of the file's last sounding slice; `before` from the start of the file's first sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless sound at its start. A stretch is written when it is longer than `seconds`; `sounds` is how much of it sounds, in seconds (slices of 0.01 s within 40 dB of the file's peak); `loudest` is the stretch's loudest slice: `at` its start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under the file's own peak."
+  },
+  "movedBy": {
+   "start": {
+    "w": "Twenty",
+    "by": 0.155,
+    "timing": 3.08,
+    "tool": 2.925
+   },
+   "end": {
+    "w": "Vince.",
+    "by": 0.156,
+    "timing": 2.44,
+    "tool": 2.284
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}
