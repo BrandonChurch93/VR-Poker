@@ -1,0 +1,843 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_glint_row.py",
+ "box": [
+  940,
+  345,
+  1010,
+  385
+ ],
+ "darkLumUnder": 40.0,
+ "skinLumOver": 105.0,
+ "skinRedOver": 150.0,
+ "his": {
+  "still": "rough.rest.at26p3.lit.png",
+  "stillSha256": "9dcba8e6f3f2b1211f96c9c9894b6f62319d60a9574a8221213fa4c8ece2eed2",
+  "head": {},
+  "camera": null,
+  "view": null,
+  "forward": null,
+  "checkout": null,
+  "betweenPx": 59,
+  "bodies": 11,
+  "largestBodyPx": 19,
+  "skinPxClosedInByTheLargestBody": 0,
+  "bodiesOf4PxOrMore": [
+   {
+    "px": 19,
+    "box": [
+     996,
+     364,
+     1010,
+     367
+    ],
+    "meanColour": [
+     83.9,
+     44.1,
+     33.1
+    ]
+   },
+   {
+    "px": 15,
+    "box": [
+     974,
+     357,
+     985,
+     363
+    ],
+    "meanColour": [
+     85.5,
+     65.1,
+     56.2
+    ]
+   },
+   {
+    "px": 8,
+    "box": [
+     968,
+     357,
+     974,
+     360
+    ],
+    "meanColour": [
+     97.8,
+     69.1,
+     58.5
+    ]
+   },
+   {
+    "px": 4,
+    "box": [
+     940,
+     353,
+     944,
+     355
+    ],
+    "meanColour": [
+     76.0,
+     57.0,
+     49.2
+    ]
+   },
+   {
+    "px": 4,
+    "box": [
+     950,
+     356,
+     954,
+     357
+    ],
+    "meanColour": [
+     109.5,
+     69.8,
+     60.2
+    ]
+   }
+  ],
+  "everyBody_px_x0_y0_x1_y1": [
+   [
+    4,
+    940,
+    353,
+    944,
+    355
+   ],
+   [
+    4,
+    950,
+    356,
+    954,
+    357
+   ],
+   [
+    2,
+    957,
+    357,
+    959,
+    358
+   ],
+   [
+    1,
+    962,
+    357,
+    963,
+    358
+   ],
+   [
+    2,
+    965,
+    356,
+    967,
+    358
+   ],
+   [
+    8,
+    968,
+    357,
+    974,
+    360
+   ],
+   [
+    15,
+    974,
+    357,
+    985,
+    363
+   ],
+   [
+    1,
+    987,
+    363,
+    988,
+    364
+   ],
+   [
+    1,
+    989,
+    364,
+    990,
+    365
+   ],
+   [
+    2,
+    993,
+    365,
+    995,
+    366
+   ],
+   [
+    19,
+    996,
+    364,
+    1010,
+    367
+   ]
+  ],
+  "betweenPxSpan_x": [
+   940,
+   1010
+  ],
+  "darkPx": 1047,
+  "skinPx": 1694
+ },
+ "stills": {
+  "pair": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "11c2cea44a05337d446fa10c946d609710626de5c9873ebdcfd1b6647bd05ce4",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 328,
+   "bodies": 2,
+   "largestBodyPx": 292,
+   "skinPxClosedInByTheLargestBody": 5,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 292,
+     "box": [
+      956,
+      356,
+      1001,
+      374
+     ],
+     "meanColour": [
+      100.9,
+      79.1,
+      71.1
+     ]
+    },
+    {
+     "px": 36,
+     "box": [
+      940,
+      357,
+      957,
+      363
+     ],
+     "meanColour": [
+      77.4,
+      63.8,
+      58.2
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     36,
+     940,
+     357,
+     957,
+     363
+    ],
+    [
+     292,
+     956,
+     356,
+     1001,
+     374
+    ]
+   ],
+   "betweenPxSpan_x": [
+    940,
+    1001
+   ],
+   "darkPx": 1205,
+   "skinPx": 1267,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 292,
+    "his": 19,
+    "met": false
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 328,
+    "his": 59,
+    "met": false
+   },
+   "met": false
+  },
+  "hs6": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "cb7ed19a9709e3b20c04ac243bc87e6a4bcc9102141077f314bf973a5507eee8",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 17,
+   "bodies": 3,
+   "largestBodyPx": 9,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 9,
+     "box": [
+      968,
+      357,
+      974,
+      360
+     ],
+     "meanColour": [
+      82.3,
+      64.2,
+      61.7
+     ]
+    },
+    {
+     "px": 7,
+     "box": [
+      1000,
+      363,
+      1005,
+      365
+     ],
+     "meanColour": [
+      137.1,
+      84.0,
+      75.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     9,
+     968,
+     357,
+     974,
+     360
+    ],
+    [
+     7,
+     1000,
+     363,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    968,
+    1009
+   ],
+   "darkPx": 1021,
+   "skinPx": 1762,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 9,
+    "his": 19,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 17,
+    "his": 59,
+    "met": true
+   },
+   "met": true
+  },
+  "hs6b": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "67d5d9b06ff17faa362374101ab5d6be72e0cb6a9bbf207cd34042d0dcac1770",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 417,
+   "bodies": 1,
+   "largestBodyPx": 417,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 417,
+     "box": [
+      940,
+      346,
+      1009,
+      365
+     ],
+     "meanColour": [
+      102.6,
+      66.4,
+      63.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     417,
+     940,
+     346,
+     1009,
+     365
+    ]
+   ],
+   "betweenPxSpan_x": [
+    940,
+    1009
+   ],
+   "darkPx": 597,
+   "skinPx": 1786,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 417,
+    "his": 19,
+    "met": false
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 417,
+    "his": 59,
+    "met": false
+   },
+   "met": false
+  },
+  "hs6c": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "edce881d79772a43b49089961420d6aa38c88d5f8f7ce1fbc9746d7405758560",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 20,
+   "bodies": 3,
+   "largestBodyPx": 12,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 12,
+     "box": [
+      968,
+      357,
+      974,
+      360
+     ],
+     "meanColour": [
+      83.4,
+      64.8,
+      61.4
+     ]
+    },
+    {
+     "px": 7,
+     "box": [
+      1000,
+      363,
+      1005,
+      365
+     ],
+     "meanColour": [
+      136.9,
+      84.4,
+      75.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     12,
+     968,
+     357,
+     974,
+     360
+    ],
+    [
+     7,
+     1000,
+     363,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    968,
+    1009
+   ],
+   "darkPx": 1020,
+   "skinPx": 1760,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 12,
+    "his": 19,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 20,
+    "his": 59,
+    "met": true
+   },
+   "met": true
+  },
+  "hs6d": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "ea7442f147ff046f2d2396ec39e796991c1e64dbf9d93ea3381911b52344a03b",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 26,
+   "bodies": 4,
+   "largestBodyPx": 17,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 17,
+     "box": [
+      968,
+      356,
+      976,
+      360
+     ],
+     "meanColour": [
+      81.5,
+      60.2,
+      59.8
+     ]
+    },
+    {
+     "px": 7,
+     "box": [
+      1000,
+      363,
+      1005,
+      365
+     ],
+     "meanColour": [
+      136.9,
+      84.4,
+      75.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     17,
+     968,
+     356,
+     976,
+     360
+    ],
+    [
+     1,
+     979,
+     360,
+     980,
+     361
+    ],
+    [
+     7,
+     1000,
+     363,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    968,
+    1009
+   ],
+   "darkPx": 1012,
+   "skinPx": 1762,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 17,
+    "his": 19,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 26,
+    "his": 59,
+    "met": true
+   },
+   "met": true
+  },
+  "hs6e": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "91b3d7aaf39805b74e33be16f8cc309b87376ffb2618ef0dc0ecc6b2233ab471",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 162,
+   "bodies": 4,
+   "largestBodyPx": 141,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 141,
+     "box": [
+      959,
+      354,
+      1005,
+      365
+     ],
+     "meanColour": [
+      81.0,
+      54.5,
+      51.7
+     ]
+    },
+    {
+     "px": 12,
+     "box": [
+      940,
+      352,
+      945,
+      355
+     ],
+     "meanColour": [
+      67.3,
+      43.1,
+      46.1
+     ]
+    },
+    {
+     "px": 8,
+     "box": [
+      948,
+      354,
+      953,
+      356
+     ],
+     "meanColour": [
+      59.0,
+      41.5,
+      40.5
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     12,
+     940,
+     352,
+     945,
+     355
+    ],
+    [
+     8,
+     948,
+     354,
+     953,
+     356
+    ],
+    [
+     141,
+     959,
+     354,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    940,
+    1009
+   ],
+   "darkPx": 870,
+   "skinPx": 1768,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 141,
+    "his": 19,
+    "met": false
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 162,
+    "his": 59,
+    "met": false
+   },
+   "met": false
+  },
+  "hs8": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "7f57641e3be9abfa5d8c646cf3265b9a74609aa51256be6a3441036cbad71bc2",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 15,
+   "bodies": 3,
+   "largestBodyPx": 7,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 7,
+     "box": [
+      968,
+      357,
+      972,
+      359
+     ],
+     "meanColour": [
+      65.1,
+      48.1,
+      49.4
+     ]
+    },
+    {
+     "px": 7,
+     "box": [
+      1000,
+      363,
+      1005,
+      365
+     ],
+     "meanColour": [
+      137.1,
+      84.0,
+      75.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     7,
+     968,
+     357,
+     972,
+     359
+    ],
+    [
+     7,
+     1000,
+     363,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    968,
+    1009
+   ],
+   "darkPx": 1025,
+   "skinPx": 1760,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 7,
+    "his": 19,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 15,
+    "his": 59,
+    "met": true
+   },
+   "met": true
+  },
+  "hs9": {
+   "still": "rough.rest.at26p3.lit.png",
+   "stillSha256": "f5228ba74e1cf0865594bc5d1f88e1a51f8c9500b9430f693de6321ab5426192",
+   "head": {},
+   "camera": null,
+   "view": null,
+   "forward": null,
+   "checkout": null,
+   "betweenPx": 11,
+   "bodies": 3,
+   "largestBodyPx": 7,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 7,
+     "box": [
+      1000,
+      363,
+      1005,
+      365
+     ],
+     "meanColour": [
+      137.1,
+      84.0,
+      75.1
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     3,
+     969,
+     357,
+     971,
+     359
+    ],
+    [
+     7,
+     1000,
+     363,
+     1005,
+     365
+    ],
+    [
+     1,
+     1008,
+     363,
+     1009,
+     364
+    ]
+   ],
+   "betweenPxSpan_x": [
+    969,
+    1009
+   ],
+   "darkPx": 1029,
+   "skinPx": 1760,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 7,
+    "his": 19,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 11,
+    "his": 59,
+    "met": true
+   },
+   "met": true
+  }
+ }
+}

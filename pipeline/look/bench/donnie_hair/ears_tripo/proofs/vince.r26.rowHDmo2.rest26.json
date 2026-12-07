@@ -1,0 +1,194 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_mo2.py",
+ "rule": "reader mo2's, tools/readers_rules/x5_rule.mo2.py, on the stills",
+ "view": "rest26",
+ "his": {
+  "still": "/tmp/vh/g12/his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "boxInTheStill": [
+   949,
+   520,
+   1066,
+   584
+  ],
+  "hairPx": 4156,
+  "halfDarkPx": 65,
+  "columnsWithHalfDark": 57,
+  "columns": 118,
+  "greyCrumbPx": 0,
+  "steps2": 2,
+  "steps3": 0,
+  "largestStep": 2,
+  "columnsWithoutHair": 0
+ },
+ "kinds": {
+  "pair": {
+   "still": "/tmp/vh/c/g/hs5m.rough.x3.rest.rest.png",
+   "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3799,
+   "halfDarkPx": 96,
+   "columnsWithHalfDark": 60,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 11,
+   "steps3": 4,
+   "largestStep": 8,
+   "columnsWithoutHair": 0,
+   "ofHis": 1.477,
+   "edgeMeanDistanceFromHisPx": 5.11
+  },
+  "hs6": {
+   "still": "/tmp/vh/c/g/hs6.rough.x3.rest.rest.png",
+   "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3968,
+   "halfDarkPx": 62,
+   "columnsWithHalfDark": 51,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 4,
+   "steps3": 1,
+   "largestStep": 3,
+   "columnsWithoutHair": 0,
+   "ofHis": 0.954,
+   "edgeMeanDistanceFromHisPx": 1.73
+  },
+  "hs6b": {
+   "still": "/tmp/vh/c/g/hs6b.rough.x3.rest.rest.png",
+   "stillSha256": "8f8e0bb06f6761d82cab1f0865be25f0c1dca57359a0fab81ef2238379fe6e47",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3542,
+   "halfDarkPx": 446,
+   "columnsWithHalfDark": 108,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 3,
+   "steps3": 0,
+   "largestStep": 2,
+   "columnsWithoutHair": 0,
+   "ofHis": 6.862,
+   "edgeMeanDistanceFromHisPx": 5.29
+  },
+  "hs6c": {
+   "still": "/tmp/vh/c/g/hs6c.rough.x3.rest.rest.png",
+   "stillSha256": "34f0116eacb4af4ad92b0f2120079d159e42eecb3c0081afc4780a244188e71c",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3975,
+   "halfDarkPx": 56,
+   "columnsWithHalfDark": 45,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 4,
+   "steps3": 0,
+   "largestStep": 2,
+   "columnsWithoutHair": 0,
+   "ofHis": 0.862,
+   "edgeMeanDistanceFromHisPx": 1.67
+  },
+  "hs6d": {
+   "still": "/tmp/vh/c/g/hs6d.rough.x3.rest.rest.png",
+   "stillSha256": "9dfca9def28a249075de1768fb17f70831229f34d23e7e3c67d2ce22145d3120",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3952,
+   "halfDarkPx": 73,
+   "columnsWithHalfDark": 59,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 1,
+   "steps3": 0,
+   "largestStep": 2,
+   "columnsWithoutHair": 0,
+   "ofHis": 1.123,
+   "edgeMeanDistanceFromHisPx": 1.83
+  },
+  "hs6e": {
+   "still": "/tmp/vh/c/g/hs6e.rough.x3.rest.rest.png",
+   "stillSha256": "0ab0970a87bfd2445faec0e7d7be14c81936ac0508b8f635883d193ac67760ce",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3906,
+   "halfDarkPx": 108,
+   "columnsWithHalfDark": 65,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 4,
+   "steps3": 0,
+   "largestStep": 2,
+   "columnsWithoutHair": 0,
+   "ofHis": 1.662,
+   "edgeMeanDistanceFromHisPx": 2.22
+  },
+  "hs8": {
+   "still": "/tmp/vh/c/g/hs8.rough.x3.rest.rest.png",
+   "stillSha256": "2210371aeb2a9f09d9cc479beddd8b254756d33913174908c288ff9ec2aae8ec",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3982,
+   "halfDarkPx": 59,
+   "columnsWithHalfDark": 44,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 3,
+   "steps3": 1,
+   "largestStep": 3,
+   "columnsWithoutHair": 0,
+   "ofHis": 0.908,
+   "edgeMeanDistanceFromHisPx": 1.69
+  },
+  "hs9": {
+   "still": "/tmp/vh/c/g/hs9.rough.x3.rest.rest.png",
+   "stillSha256": "7ff451e6742ff55e1120a506501a809da1db407628d109f8dcf712df390d1656",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3992,
+   "halfDarkPx": 53,
+   "columnsWithHalfDark": 41,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 1,
+   "steps3": 0,
+   "largestStep": 2,
+   "columnsWithoutHair": 0,
+   "ofHis": 0.815,
+   "edgeMeanDistanceFromHisPx": 1.63
+  }
+ }
+}
