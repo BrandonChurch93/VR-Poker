@@ -1,0 +1,100 @@
+{
+ "what": "the lids at his cards (lead's B1946 (4), B2030 (2)): the faces' owner's view of Vince at his cards (hand.deal, seed 2, tick 4880; the shoulders' turn of that tick is not laid), 13.3 degrees upright, 1920 px. Read from holes.mjs's picture of the skin's distance from the lens (face.probeDepth): the skin's outline and the places where skin stands over skin by more than stepOverMm between two neighbouring px. Two readings. THE NEAR LID'S NOSE END (his right eye): in nearBox, the wall in which the upper lid's end stands over the skin beside the nose: the rows of the picture in which a px of skin stands over the px of skin beside it (left or right), how many, and the step's size. THE FAR LID'S LOBE (his left eye, seen past the bridge of the nose): in farBox, the skin deeper than lobeDeeperThanTheFarBallsMiddleLessMm before the far ball's middle that joins the box's top edge without a step: its lowest row, its px, its px outside his file's lobe, its widest row, and how much of the 24 px box at its lowest outer corner it fills. The bar is his file as it came, at rest, in the same view by the same tool, plus the floor (the px that differ between two runs of the tool on one tree). lid_cards_px.sh draws and counts. In his file the eye is part of the skin's surface, so his near reading carries his lid's edge standing over his eye where the pair's has a ball that is no skin: his numbers are no smaller for that. The far lobe's lowest row is the lid's own follow of the look down (lead's B1664), so that reading is printed against his file's rest and counted, and says how far the lid has come down, not a fault by itself. The rows at rest are printed and not counted.",
+ "place": [
+  0,
+  1.32,
+  0.9
+ ],
+ "aim": [
+  -0.69071,
+  1.27933,
+  0.01611
+ ],
+ "aimHead": [
+  0,
+  -0.002,
+  0.03
+ ],
+ "uprightDeg": 13.3,
+ "px": 1920,
+ "stepOverMm": 1.5,
+ "nearBoxFromTheNearBallsMiddlePx": [
+  206,
+  -57,
+  306,
+  103
+ ],
+ "farBoxFromTheFarBallsMiddlePx": [
+  71,
+  4,
+  271,
+  184
+ ],
+ "lobeDeeperThanTheFarBallsMiddleLessMm": 45.0,
+ "cornerBoxPx": 24,
+ "faces": {
+  "d018": {
+   "shapes": {
+    "eyeLookDownLeft": 0.18,
+    "eyeLookDownRight": 0.18,
+    "eyeLookOutLeft": 0.2187,
+    "eyeLookInRight": 0.9
+   },
+   "eyesAtRest": 1,
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 7.0,
+     "pitchDownDeg": 23.4
+    },
+    "right": {
+     "yawToHisLeftDeg": 27.0,
+     "pitchDownDeg": 23.4
+    }
+   },
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1,
+   "probeDepth": 1
+  },
+  "d045": {
+   "shapes": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookDownRight": 0.45,
+    "eyeLookOutLeft": 0.2187,
+    "eyeLookInRight": 0.9
+   },
+   "eyesAtRest": 1,
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 7.0,
+     "pitchDownDeg": 23.4
+    },
+    "right": {
+     "yawToHisLeftDeg": 27.0,
+     "pitchDownDeg": 23.4
+    }
+   },
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1,
+   "probeDepth": 1
+  },
+  "rest": {
+   "shapes": {},
+   "eyesAtRest": 1,
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1,
+   "probeDepth": 1
+  }
+ }
+}
