@@ -54,3 +54,57 @@ export const withShouldersHeld = <F extends { eyes: { left: Turn; right: Turn };
   };
   return { ...face, eyes: { left: eye(face.eyes.left, true), right: eye(face.eyes.right, false) }, shoulders: { yaw: heldYaw } };
 };
+
+/**
+ * True while a card of the man's is on its way between his row and his hand and no path moves it (the table's
+ * `data.fanUp`, src/scenes/table/cards.ts `stepFanWays`; the same cards that function calls `on`).
+ */
+export const cardOnWay = (world: unknown, man: string): boolean => {
+  const list = (world as { things?: { list?: readonly ({ kind?: unknown; where?: unknown; heldBy?: unknown; data?: Record<string, unknown> } | null | undefined)[] } } | null | undefined)?.things?.list;
+  if (!Array.isArray(list)) return false;
+  for (const t of list) {
+    if (!t || t.kind !== "card" || !t.data || t.data.seat !== man || typeof t.data.fanUp !== "number" || !Number.isFinite(t.data.fanUp) || t.data.path) continue;
+    if ((t.data.spot === "fan" || t.data.spot === "row") && t.where !== "away" && t.heldBy === null) return true;
+  }
+  return false;
+};
+
+/** The ticks gone since the man's body's last step: his body steps on the ticks a whole number of puppet steps from his action's start (src/scenes/men/drawn.ts). */
+export const sinceBodyStep = (tick: number, actionSince: number, k: number): number => {
+  if (!Number.isFinite(tick) || !Number.isFinite(actionSince) || !(k > 1)) return 0;
+  return (((tick - actionSince) % k) + k) % k;
+};
+
+/**
+ * THE LOOK'S WHOLE TURN KEPT INSIDE A BOUND, BY A DIFFERENCE AND NEVER BY A QUOTIENT (the lead's B2369 (2) and
+ * (3), Dec 7, 2026). `head` and `shoulders`: the two yaws of a look, radians; their sum is the look's whole turn.
+ * `held`: the bound of that sum and its weight (src/faces/live.ts, `seatHeadYawBounds`). Where the sum stands
+ * outside the bound, the difference between the bounded sum and the sum (times the weight) is laid on the two
+ * parts in shares that add to 1, and neither part moves by more than that difference.
+ *
+ * WHY. Until this commit the two parts were multiplied by (bounded sum) / (sum). MEASURED Dec 7, 2026 on the same
+ * form in src/faces/live.ts (seed 2, tick 33,339, Vince, his face smooth): the parts stood opposed, about -3.2 and
+ * +3.2 degrees, their sum -0.05; the bound's edge stood at -0.346 degrees with weight 0.694, so the sum was moved
+ * 0.2 degree, the quotient was 4.9, and the parts came out -15.96 and +15.70 degrees: his left hold went 85.6 mm
+ * out in one tick and 119.8 mm back.
+ *
+ * THE SHARES. Two parts of one sign (every case the quotient was right in): by their sizes, which is what the
+ * quotient gave, to the last bit of the sum's rounding. Opposed parts: the part that carries the sum past the
+ * bound gives first, toward 0 and not past it; what is left of the difference goes on the other.
+ */
+export const yawKeptIn = (head: number, shoulders: number, held: { readonly lo: number; readonly hi: number; readonly weight: number }): { head: number; shoulders: number } => {
+  const total = head + shoulders;
+  if (!Number.isFinite(total) || (total >= held.lo && total <= held.hi)) return { head, shoulders };
+  const delta = (Math.min(Math.max(total, held.lo), held.hi) - total) * held.weight;
+  if (head * shoulders >= 0) {
+    const sizes = Math.abs(head) + Math.abs(shoulders);
+    const share = sizes > 0 ? Math.abs(head) / sizes : 1;
+    return { head: head + delta * share, shoulders: shoulders + delta * (1 - share) };
+  }
+  // Opposed: the part of the sign the difference goes against gives first, to 0 at most.
+  const headGives = head * delta < 0;
+  const first = headGives ? head : shoulders;
+  const cut = Math.sign(delta) * Math.min(Math.abs(delta), Math.abs(first));
+  const rest = delta - cut;
+  return headGives ? { head: head + cut, shoulders: shoulders + rest } : { head: head + rest, shoulders: shoulders + cut };
+};

@@ -1,0 +1,99 @@
+// SAL'S LEFT HOLD BETWEEN TWO STEPS OF HIS BODY, HIS SHOULDERS STANDING (the lead's B2270 (2), Dec 7, 2026: "the
+// fifteen ticks where Sal's yaw stood and his left hold still stepped (largest 28.1 mm at tick 53,627, idle since
+// 53,620, line A3.07 ...). A hold that steps 40 mm in one tick is seen from the seat.").
+//
+// What it reads: the night as the engine alone plays it (autoplay) WITH THE LIST READ (B810: its ticks are the
+// page's), Sal joined from the rough files and drawn alone by his scene's own `drawAt` on EVERY TICK with his face
+// drawn smooth (`stepped: false`, what src/scenes/sal/built/index.ts hands him on the page unless a capture sets
+// its switch). On each tick: his left hold (body.holds.L) in the room and the yaw the look gives his shoulders.
+// THE BAR, said here and not tuned toward: on a tick between two steps of his body (src/scenes/men/lookhold.ts,
+// `sinceBodyStep`) on which the look's yaw of his shoulders stands (within YAW_STANDS_DEG of the tick before), his
+// left hold goes no further than HOLD_MOST_MM from the tick before. 5 mm is the bar tests/table.fansteps holds a
+// hold to on a card's way.
+// NOT what it reads: the ticks on which the look turns his shoulders between two steps of his body (the lead's
+// B2270 (3): they stand); Vince and Donnie; the table.
+//
+// MEASURED on 5609903a (seed 2, public/assets/men/sal-body.rough.glb e770c8fa, sal-head.rough.glb 9a9ba351), the
+// probe that named the cause (the men's builder's report of 2:29 AM MT, Dec 7): 15 ticks over the bar, every one
+// 0.0 mm with his face drawn in its steps. 7 of them in a sip cut by a line (src/scenes/sal/built/sip.ts,
+// `apply`: the hold laid on the lips' point read from the live lip vertices; 28.0 and 28.1 mm at ticks 53,625 and
+// 53,627), 8 with no sip (`clearStandingGlass`: 28.0 mm at tick 42,171).
+// THE MEND (src/scenes/sal/built/man.ts, the lead's B2350 (4), road (1)): where his body stands on a step and his
+// face is drawn smooth, the sip's rig and the standing glass's clearing read his face as it stood on his body's
+// last step (his chest's turn and breath and his head's shapes of that tick), and his live face is laid back after
+// them. MEASURED before it on a2493a11's bytes: 19 / 19 / 13 ticks over the bar (seeds 2 / 1987 / 3), furthest
+// 28.1 / 36.4 / 21.5 mm. With it: 0 / 0 / 0 over, furthest 3.8 / 3.9 / 3.9 mm (tick 27,834, idle, line B13.05).
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { sinceBodyStep } from "../src/scenes/men/lookhold";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+/** The furthest his left hold may go in one tick between two steps of his body with his shoulders standing, mm. */
+const HOLD_MOST_MM = 5;
+/** The look's yaw of his shoulders stands: it changed by no more than this from the tick before, degrees. */
+const YAW_STANDS_DEG = 0.005;
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const SEEDS = [2, 1987, 3] as const;
+/**
+ * The bar on the fifteen named ticks, the lead's B2409 (4) (Dec 7, 2026): 0.5 mm. WHY not 0: the hold is solved on
+ * his face as it stood on his body's last step, then his live face is laid back, and his live breath lifts his
+ * chest between two steps; his arm rides that. MEASURED on cb91bd57: 0.19 mm at the most (tick 42,171). The bar is
+ * the lead's, said here and not tuned toward; before the mend each of these ticks read over 5 mm, 28.1 mm at the most.
+ */
+const NAMED_MOST_MM = 0.5;
+/** The fifteen ticks of seed 2 the lead's B2270 (2) names (the probe's, on 5609903a). */
+const NAMED = new Set([5025, 8642, 28425, 28426, 32017, 32019, 42171, 44789, 50409, 50410, 53338, 53625, 53627, 53641, 58174]);
+
+describe("Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth", () => {
+  for (const seed of SEEDS) {
+    it(`night.first, seed ${seed}, the list read, the rough files: on no such tick does his left hold go further than ${HOLD_MOST_MM} mm`, async () => {
+      const said = (await readTheList()) ? "the list read" : "silent lengths";
+      expect(said, "this row's ticks are the page's").toBe("the list read");
+      const man = await joinFromDisk("rough", { stepped: false });
+      seatSal(man, config);
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const hold = man.body.holds.L as THREE.Object3D;
+      const now = new THREE.Vector3();
+      const was = new THREE.Vector3();
+      let yawWas = Number.NaN;
+      let read = 0, stood = 0, most = 0, mostAt = "";
+      const over: string[] = [];
+      let named = 0, namedMost = 0, namedAt = 0;
+      while (!world.game.over && world.tick < 400_000) {
+        night.engine.step(1);
+        const tick = world.tick;
+        const shown = man.drawAt(world as never, tick) as { face: { shoulders: { yaw: number } } | null; now?: { name?: string; step?: number } };
+        man.root.updateMatrixWorld(true);
+        hold.getWorldPosition(now);
+        const yaw = ((shown.face?.shoulders.yaw ?? Number.NaN) * 180) / Math.PI;
+        const s = world.men.Sal;
+        if (read > 0 && sinceBodyStep(tick, s.actionSince, K) !== 0 && Number.isFinite(yaw) && Number.isFinite(yawWas)) {
+          if (Math.abs(yaw - yawWas) <= YAW_STANDS_DEG) {
+            stood++;
+            const mm = now.distanceTo(was) * 1000;
+            const at = `tick ${tick}, ${s.action} since ${s.actionSince}, line ${s.lineId ?? "-"}, ${shown.now?.name ?? "-"} step ${typeof shown.now?.step === "number" ? shown.now.step.toFixed(2) : "-"}`;
+            if (mm > most) { most = mm; mostAt = at; }
+            if (mm > HOLD_MOST_MM) over.push(`${mm.toFixed(1)} mm at ${at}`);
+            if (seed === 2 && NAMED.has(tick)) { named++; if (mm >= namedMost) { namedMost = mm; namedAt = tick; } }
+          }
+        }
+        was.copy(now);
+        yawWas = yaw;
+        read++;
+      }
+      console.log(`MEASURED seed ${seed} (night.first, ${said}), ${world.tick} ticks, Sal alone, his face smooth: ticks between two steps of his body with his shoulders' yaw standing ${stood}; his left hold's furthest step on them ${most.toFixed(1)} mm (${mostAt}); over ${HOLD_MOST_MM} mm: ${over.length}${over.length ? `: ${over.join("; ")}` : ""}${seed === 2 ? `; of the ${NAMED.size} ticks the lead's B2270 (2) names, ${named} are such ticks, his left hold's furthest step on them ${namedMost.toFixed(2)} mm (tick ${namedAt})` : ""}`);
+      expect(stood, "ticks read").toBeGreaterThan(10_000);
+      expect(over, `ticks his left hold goes over ${HOLD_MOST_MM} mm with his shoulders standing`).toEqual([]);
+      if (seed === 2) {
+        expect(named, "the named ticks that are such ticks").toBe(NAMED.size);
+        expect(namedMost, `his left hold's furthest step on the ${NAMED.size} named ticks, mm`).toBeLessThanOrEqual(NAMED_MOST_MM);
+      }
+    }, 300_000);
+  }
+});
