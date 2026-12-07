@@ -830,7 +830,7 @@ const init = (world: World, ctx: Ctx): void => {
   };
   resetUiState();
   // B1710 (7): Warm up JIT compilation of the placer, pose helpers, and step() once while loading, before tick 0.
-  if (!uiSystemWarmedUp) {
+  if (!uiSystemWarmedUp && world.men && world.hands?.head) {
     uiSystemWarmedUp = true;
     warmupPlacer(ctx.config);
     // B1710 (7): Run the placer + lookahead on a made-up line before tick 0 to eliminate cold-start peaks.
@@ -1409,12 +1409,12 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                       hitsAny(d.input.softObstacles);
                     if (!blocked) {
                       const span = Math.min(240, Math.max(1, d.effEndTick - tick));
-                      if (span > 48) {
+                      if (span > 4) {
                         const raFaces: Box[] = [];
                         const raObs: Box[] = [];
                         const raMenHands: Box[] = [];
                         const raCardsHand: Box[] = [];
-                        appendLineLookaheadRange(world, tick + 48, tick + span, c, raFaces, raObs, raCardsHand, 64, raMenHands, cache, poseMemo);
+                        appendLineLookaheadRange(world, tick + 1, tick + span, c, raFaces, raObs, raCardsHand, 4, raMenHands, cache, poseMemo);
                         blocked = hitsAny(raFaces) || hitsAny(raMenHands) || hitsAny(raCardsHand);
                       }
                     }
@@ -1472,7 +1472,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // B1710 (6): Sliced pre-placing for upcoming lines (both world.talk.speaking before part 0 starts and
   // world.talk.coming) so a line's arrival tick only shows the plate. Runs at most 1 deterministic slice per tick.
-  if (u.captionsOn && !placedCaptionThisTick && (world.talk.coming.length > 0 || world.talk.speaking.length > 0)) {
+  const coming = world.talk?.coming;
+  if (u.captionsOn && !placedCaptionThisTick && world.men && ((coming && coming.length > 0) || world.talk.speaking.length > 0)) {
     // Drop stale preplaceJob if its line was cut or already reached its first caption tick.
     if (cache.preplaceJob) {
       const jk = cache.preplaceJob.key;
@@ -1481,7 +1482,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         (world.talk.speaking.some(
           (l) => l.what === "line" && (l.cutTick === null || l.cutTick > tick) && l.lineId === cache.preplaceJob!.lineId,
         ) ||
-          world.talk.coming.some((l) => l.cutTick === null && l.lineId === cache.preplaceJob!.lineId));
+          (coming ? coming.some((l) => l.cutTick === null && l.lineId === cache.preplaceJob!.lineId) : false));
       if (!stillPending || cache.preplaced.has(jk)) cache.preplaceJob = null;
     }
     if (!cache.preplaceJob) {
@@ -1509,9 +1510,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         if (l.what !== "line" || (l.cutTick !== null && l.cutTick <= tick)) continue;
         consider(l.lineId, l.speaker, l.startTick, l.cutTick !== null ? Math.min(l.cutTick, l.endTick) : l.endTick);
       }
-      for (const l of world.talk.coming) {
-        if (l.cutTick !== null) continue;
-        consider(l.lineId, l.speaker, l.startTick, l.endTick);
+      if (coming) {
+        for (const l of coming) {
+          if (l.cutTick !== null) continue;
+          consider(l.lineId, l.speaker, l.startTick, l.endTick);
+        }
       }
       if (best) {
         const b = best as {
