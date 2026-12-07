@@ -1,296 +1,295 @@
 {
-  "man": "Sal",
-  "scale": 1.35,
+ "man": "Sal",
+ "scale": 1.35,
+ "origin": [
+  0.0008,
+  -0.0754,
+  0.0415
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  -8.104,
+  0
+ ],
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "jawOpen": 0.45,
+   "mouthLowerDownLeft": 0.16,
+   "mouthLowerDownRight": 0.16,
+   "mouthUpperUpLeft": 0.12,
+   "mouthUpperUpRight": 0.12
+  },
+  "laughBuilder": {
+   "jawOpen": 0.58,
+   "mouthSmileLeft": 0.9,
+   "mouthSmileRight": 0.9,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "browInnerUp": 0.4
+  },
+  "smile": {
+   "mouthSmileLeft": 0.7,
+   "mouthSmileRight": 0.7,
+   "jawOpen": 0.43,
+   "cheekSquintLeft": 0.35,
+   "cheekSquintRight": 0.35,
+   "eyeSquintLeft": 0.1,
+   "eyeSquintRight": 0.1,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.14,
+   "browInnerUp": 0.1
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "clench": {
+   "sal_cigarClench": 1.0
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  },
+  "laughC3b": {
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.55,
+   "mouthSmileRight": 0.55,
+   "mouthLowerDownLeft": 0.04,
+   "mouthLowerDownRight": 0.04,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "eyeSquintLeft": 0.5,
+   "eyeSquintRight": 0.5,
+   "browInnerUp": 0.2,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.4,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1.0
+  },
+  "speechWidest": {
+   "viseme_aa": 0.992,
+   "mouthSmileLeft": 0.557,
+   "mouthSmileRight": 0.498,
+   "mouthFrownLeft": 0.165,
+   "mouthFrownRight": 0.165,
+   "mouthShrugLower": 0.039,
+   "mouthLowerDownLeft": 0.027,
+   "mouthLowerDownRight": 0.027,
+   "mouthUpperUpLeft": 0.204,
+   "mouthUpperUpRight": 0.145,
+   "cheekSquintLeft": 0.498,
+   "cheekSquintRight": 0.498,
+   "sal_cigarClench": 1.0
+  }
+ },
+ "lowerFollowsLip": 0.0,
+ "rough": {
   "origin": [
-    0.0008,
-    -0.0754,
-    0.0415
+   0.0008,
+   -0.07615,
+   0.04
   ],
-  "pitchDegrees": 0,
   "lowerShiftMm": [
-    0,
-    -8.104,
-    0
+   0,
+   -8.696,
+   0
   ],
-  "faces": {
-    "laugh": {
-      "mouthSmileLeft": 0.78,
-      "mouthSmileRight": 0.78,
-      "cheekSquintLeft": 0.6,
-      "cheekSquintRight": 0.6,
-      "noseSneerLeft": 0.14,
-      "noseSneerRight": 0.14,
-      "jawOpen": 0.45,
-      "mouthLowerDownLeft": 0.16,
-      "mouthLowerDownRight": 0.16,
-      "mouthUpperUpLeft": 0.12,
-      "mouthUpperUpRight": 0.12
-    },
-    "laughBuilder": {
-      "jawOpen": 0.58,
-      "mouthSmileLeft": 0.9,
-      "mouthSmileRight": 0.9,
-      "mouthUpperUpLeft": 0.35,
-      "mouthUpperUpRight": 0.35,
-      "cheekSquintLeft": 0.6,
-      "cheekSquintRight": 0.6,
-      "browInnerUp": 0.4
-    },
-    "smile": {
-      "mouthSmileLeft": 0.7,
-      "mouthSmileRight": 0.7,
-      "jawOpen": 0.43,
-      "cheekSquintLeft": 0.35,
-      "cheekSquintRight": 0.35,
-      "eyeSquintLeft": 0.1,
-      "eyeSquintRight": 0.1,
-      "browOuterUpLeft": 0.4,
-      "browOuterUpRight": 0.14,
-      "browInnerUp": 0.1
-    },
-    "jawOpen1": {
-      "jawOpen": 1.0
-    },
-    "aa": {
-      "viseme_aa": 1.0
-    },
-    "PP": {
-      "viseme_PP": 1.0
-    },
-    "pucker": {
-      "mouthPucker": 0.5
-    },
-    "frown": {
-      "mouthFrownLeft": 0.86,
-      "mouthFrownRight": 0.86
-    },
-    "clench": {
-      "sal_cigarClench": 1.0
-    },
-    "aaWidest": {
-      "viseme_aa": 1.0,
-      "jawOpen": 0.749
-    },
-    "laughC3b": {
-      "jawOpen": 0.22,
-      "mouthSmileLeft": 0.55,
-      "mouthSmileRight": 0.55,
-      "mouthLowerDownLeft": 0.04,
-      "mouthLowerDownRight": 0.04,
-      "mouthUpperUpLeft": 0.25,
-      "mouthUpperUpRight": 0.25,
-      "cheekSquintLeft": 0.6,
-      "cheekSquintRight": 0.6,
-      "eyeSquintLeft": 0.5,
-      "eyeSquintRight": 0.5,
-      "browInnerUp": 0.2,
-      "browOuterUpLeft": 0.4,
-      "browOuterUpRight": 0.4,
-      "noseSneerLeft": 0.14,
-      "noseSneerRight": 0.14,
-      "sal_cigarClench": 1.0
-    },
-    "speechWidest": {
-      "viseme_aa": 0.992,
-      "mouthSmileLeft": 0.557,
-      "mouthSmileRight": 0.498,
-      "mouthFrownLeft": 0.165,
-      "mouthFrownRight": 0.165,
-      "mouthShrugLower": 0.039,
-      "mouthLowerDownLeft": 0.027,
-      "mouthLowerDownRight": 0.027,
-      "mouthUpperUpLeft": 0.204,
-      "mouthUpperUpRight": 0.145,
-      "cheekSquintLeft": 0.498,
-      "cheekSquintRight": 0.498,
-      "sal_cigarClench": 1.0
-    }
+  "teethLight": 1.0,
+  "teethLift": 2.5,
+  "lowerRowUpAtJawOpenMm": -9.5,
+  "lowerFollowsLipIn": {
+   "viseme_aa": 1.0
   },
-  "lowerFollowsLip": 0.0,
+  "lowerFollowsLipBack": 0.35
+ },
+ "facesFrom": {
+  "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
+ },
+ "keepInHead": true,
+ "giveBackClosingAtJawOpen": 0.43,
+ "stillFace": {
+  "mouthFrownLeft": 0.4,
+  "mouthFrownRight": 0.4,
+  "mouthShrugLower": 0.6,
+  "sal_cigarClench": 1
+ },
+ "film": {
+  "teethLight": 1.0,
+  "lowerFollowsLipIn": {
+   "viseme_aa": 1.0
+  },
+  "lowerFollowsLipBack": 0.35,
+  "lowerRowUpAtJawOpenMm": -10.0,
+  "lowerRootsCutToMm": -7.0
+ },
+ "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth).",
+ "rings": {
+  "cornerTurns": 0.1,
+  "backMm": 2.0,
+  "inMm": 3.0,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "widen": true,
+  "shutWhereNoRoom": true
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   -0.4,
+   1.0
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5,
+   "2": 0.5,
+   "3": 1.0
+  }
+ },
+ "hollowGain": 1.6,
+ "hollowFloor": [
+  0.07,
+  0.0175,
+  0.015
+ ],
+ "hollowNote": "Trial on merge 24's pair (4f4646b9), B1567 (5) and B1647: the hollow's normals turned toward [0, -0.4, 1] (oneLight). Toward [0, 0.5, 1] (Donnie's) the hollow read grey-brown from the seat whatever its own colour (rough, the laugh of D2.10: (73, 48, 35) at gain 0.3 and at 0.15, and (33, 19, 12) with its green and blue halved): the lamp's shine off the wall. Turned down the shine is gone and the colour is the point colours': (23, 3, 2) at tick 18 and (39, 8, 4) at tick 70 on rough beside F1's copy (median (26, 4, 3), mean (33.5, 9.8, 7.6) of the px darker than Y 70 in the mouth). MEASURED on scratch stills of the game, not on a committed proof.",
+ "lowerRowNote": "rough.lowerRowUpAtJawOpenMm 3.0: on merge 24's rough head the lower row's tops stood 1.3 mm over the lower lip's crest in the laugh (0 px of it from the seat); with 3.0 they stand 2.7 mm over it. Film's row shows without it.",
+ "wallsIn": {
+  "rough": [
+   {
+    "rings": [
+     2
+    ],
+    "turnFrom": 0.62,
+    "turnTo": 0.66,
+    "mm": -6.0
+   }
+  ]
+ },
+ "wallsInNote": "B1773 (3): on rough the hollow's low point of ring 2 on his right (turn 0.643) stands 6 mm farther from the hollow's middle, which turns the one triangle (rings 1 and 2, turns 0.571 and 0.643; about 84 degrees from the seat's line) away from the seat. That triangle, wholly inside the head (nearest skin 15.6 mm), was drawn as single px over the cheek where it faced the eye at a grazing angle: 9 px from the seat on pair 61a83015; with inMm 3.0 alone 0 from the seat, 1 from 2 cm to one side, 8 from 2 cm higher (each px traced to that triangle by stills with the triangles of one bit of their number taken out). With this knob, pair 3984bf4f, the whole piece painted against unpainted: 0 px from the seat, from 2 cm to each side and from 2 cm higher, in the laugh and in the smile. Five points 5 mm toward the middle also read 0 but left 6 points of the lower teeth outside the hollow at rest: not taken. Holding the hollow 2 mm under the skin moved a tooth 10.35 mm and read 111 green px: not taken. MEASURED on scratch stills of the game over merge 25. UNKNOWN whether the headset draws such a triangle the same way.",
+ "ringsNote": "rings.inMm 3.0 (was 0.5; B1723, B1773 (3)): with 0.5 the hollow's two points at his left corner stood 0.86 and 1.0 mm outside the skin by the cigar and the green probe read 6 px there on rough (pair 61a83015, 20 stills: the laugh from the seat 3, the smile from the seat 1, the laugh from the front 2); with 3.0 that corner reads 0. MEASURED on scratch stills of the game over merge 25.",
+ "lowerFollowsLipNote": "lowerFollowsLipIn viseme_aa 1.0, back 0.35, both tiers (trial Q, on pair 61a83015): in viseme_aa the lower lip leaves the jaw, and the lower row goes with the lip.",
+ "lipEdgeOwn": true,
+ "zigsShut": {
   "rough": {
-    "origin": [
-      0.0008,
-      -0.07615,
-      0.04
+   "turns": [
+    [
+     0.36,
+     0.38
     ],
-    "lowerShiftMm": [
-      0,
-      -8.696,
-      0
+    [
+     0.33,
+     0.345
+    ]
+   ]
+  }
+ },
+ "closingKeepsJawEdgesUnderMm": 3.0,
+ "closingKeepsJawEdgesInMm": {
+  "absXUnder": 36.0,
+  "yFrom": -98.0,
+  "yTo": -81.5,
+  "zOver": 25.0
+ },
+ "closingKeepsJawEdgesNote": "B1932 (4): row (a) of tests/scene.sal.lip-rim.test.ts counts, in its box of the lower lip (|x| < 36 mm, y -98 to -81.5 mm, z > 25 mm at rest), the skin edges whose two ends part by more than 3.0 mm in jawOpen's step. The closing of the rest lips, given back as the jaw opens, made 4 such edges on rough (his file has 0 in the box). The closing is held off the moved ends of those edges: 3 points on rough (2971, 3088, 3091), none on film. Without the box the same rule holds the closing off 115 of 197 points on rough.",
+ "lonePxNote": "B1808 (5) and B1891 (2), on Sal's rough head of 17e026e3 (blob 91793e97) over merge 30, scratch stills, the seat's four eyes at 26.3 degrees, rest. MEASURED: 8 px where the painted piece shows through the skin (0, 2, 6, 0 from the seat, 2 cm to his left, 2 cm to his right, 2 cm higher); at 64 places inside each px the nearest drawn triangle is skin, and with 1 sample a px all 8 read within 1 level of the still without the piece: the tier's 4 samples take single samples of two band triangles that stand on zigs of the lip's edge (row 11669, seen 88.9 to 89.8 degrees from flat-on; row 11665, 0.00005 ndc behind the lip). lipEdgeOwn (the band's first ring in the lip's own colour) brings the seen count (over 12 levels from the still without the piece) from 8 to 3; zigsShut at the two zigs (turns 0.36 to 0.38 and 0.33 to 0.345) brings the painted count to 0, 0, 0, 0 at rest. Tried and dropped: the first-ring point at turn 0.357 set 8 mm outward (rest 0, 2, 3, 0 but 2 and 8 new px at the widest speech shape); the two points of a zig taken in the other order by the band (rest 0 but 3 to 4 new px a still at the widest speech shape); every first-ring point on the lip's edge (teeth moved up to 15.1 mm). One px of the upper eye (476, 533) stands in the still WITHOUT the piece too (a skin triangle of the head seen at 89.8 degrees) and is not the piece's.",
+ "roofDown": {
+  "rough": [
+   {
+    "rings": [
+     2
     ],
-    "teethLight": 1.0,
-    "teethLift": 2.5,
-    "lowerRowUpAtJawOpenMm": 3.0,
-    "lowerFollowsLipIn": {
-      "viseme_aa": 1.0
-    },
-    "lowerFollowsLipBack": 0.35
-  },
-  "facesFrom": {
-    "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
-  },
-  "keepInHead": true,
-  "giveBackClosingAtJawOpen": 0.43,
-  "stillFace": {
-    "mouthFrownLeft": 0.4,
-    "mouthFrownRight": 0.4,
-    "mouthShrugLower": 0.6,
-    "sal_cigarClench": 1
+    "turnFrom": 0.25,
+    "turnTo": 0.45,
+    "yToMm": -60
+   }
+  ]
+ },
+ "roofDownNote": "B1960 (2). Rough, rest, from 2 cm higher at 26.3 degrees: 1 px at his right nostril's wing, (476,533), where the head's own skin row 1337 stands on edge (89.8 degrees) and the hollow's rows 11605 and 11574 lay 0.0046 and 0.0016 ndc behind it. By projection, 4 to 5 rows of the hollow lay behind the wing's three skin rows in each of the four views; drawing the wall toward the hollow's middle did not clear them under 15 mm; ring 2's three points on his right upper side brought straight down to y -60 mm (farthest 16.4 mm) leaves 0 rows behind the wing in all four views (3 px and 6 px margins), and the px then reads the value of the still without the piece.",
+ "leaveOut": {
+  "rough": [
+   [
+    443,
+    431,
+    430
+   ],
+   [
+    442,
+    443,
+    430
+   ],
+   [
+    371,
+    367,
+    366
+   ],
+   [
+    407,
+    403,
+    402
+   ],
+   [
+    402,
+    403,
+    398
+   ]
+  ]
+ },
+ "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px.",
+ "trial": "L4 (B2434 (4)): the kinds that met the lower row's bar from both views, each on its tier: rough as L2 (lowerRowUpAtJawOpenMm -9.5, roots whole: seat 0.33, front 0.22), film as L3 (lowerRowUpAtJawOpenMm -10.0 with lowerRootsCutToMm -7.0: seat 0.27, front 0.16); the copy of F1 0.25, bar 0.15 to 0.35. No new change: the two files are L2's rough and L3's film, byte for byte. Landed as \"L4d5\" (B2831 (1)) on his pair of d568e754a. pieceOptions is empty here: the trials' tool (fitsalP.sh) hands fit_mouth.py no --piece, so every kind of the L series, L4d5 among them, was fitted with the piece of no option (built/piece.*.npz) and not with --tongueRound --tongueGroove; the pair the readers read on sheet sl5 is that one, and build.sh makes it again byte for byte only with no option.",
+ "lowerRowUpMm": {
+  "viseme_aa": 3.0
+ },
+ "tongueStepIn": {
+  "mouthSmileLeft": [
+   0,
+   -3.85,
+   0
+  ],
+  "mouthSmileRight": [
+   0,
+   -3.85,
+   0
+  ]
+ },
+ "tongueDown": {
+  "rough": {
+   "back": 0.35,
+   "front": 0.5
   },
   "film": {
-    "teethLight": 1.0,
-    "lowerFollowsLipIn": {
-      "viseme_aa": 1.0
-    },
-    "lowerFollowsLipBack": 0.35
-  },
-  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth).",
-  "rings": {
-    "cornerTurns": 0.1,
-    "backMm": 2.0,
-    "inMm": 3.0,
-    "gapMm": 1.5,
-    "gapInAFaceMm": 0.5,
-    "widen": true,
-    "shutWhereNoRoom": true
-  },
-  "oneLight": {
-    "toward": [
-      0.0,
-      -0.4,
-      1.0
-    ],
-    "parts": {
-      "5": 1.0,
-      "4": 0.5,
-      "2": 0.5,
-      "3": 1.0
-    }
-  },
-  "hollowGain": 1.6,
-  "hollowFloor": [
-    0.07,
-    0.0175,
-    0.015
-  ],
-  "hollowNote": "Trial on merge 24's pair (4f4646b9), B1567 (5) and B1647: the hollow's normals turned toward [0, -0.4, 1] (oneLight). Toward [0, 0.5, 1] (Donnie's) the hollow read grey-brown from the seat whatever its own colour (rough, the laugh of D2.10: (73, 48, 35) at gain 0.3 and at 0.15, and (33, 19, 12) with its green and blue halved): the lamp's shine off the wall. Turned down the shine is gone and the colour is the point colours': (23, 3, 2) at tick 18 and (39, 8, 4) at tick 70 on rough beside F1's copy (median (26, 4, 3), mean (33.5, 9.8, 7.6) of the px darker than Y 70 in the mouth). MEASURED on scratch stills of the game, not on a committed proof.",
-  "lowerRowNote": "rough.lowerRowUpAtJawOpenMm 3.0: on merge 24's rough head the lower row's tops stood 1.3 mm over the lower lip's crest in the laugh (0 px of it from the seat); with 3.0 they stand 2.7 mm over it. Film's row shows without it.",
-  "wallsIn": {
-    "rough": [
-      {
-        "rings": [
-          2
-        ],
-        "turnFrom": 0.62,
-        "turnTo": 0.66,
-        "mm": -6.0
-      }
-    ]
-  },
-  "wallsInNote": "B1773 (3): on rough the hollow's low point of ring 2 on his right (turn 0.643) stands 6 mm farther from the hollow's middle, which turns the one triangle (rings 1 and 2, turns 0.571 and 0.643; about 84 degrees from the seat's line) away from the seat. That triangle, wholly inside the head (nearest skin 15.6 mm), was drawn as single px over the cheek where it faced the eye at a grazing angle: 9 px from the seat on pair 61a83015; with inMm 3.0 alone 0 from the seat, 1 from 2 cm to one side, 8 from 2 cm higher (each px traced to that triangle by stills with the triangles of one bit of their number taken out). With this knob, pair 3984bf4f, the whole piece painted against unpainted: 0 px from the seat, from 2 cm to each side and from 2 cm higher, in the laugh and in the smile. Five points 5 mm toward the middle also read 0 but left 6 points of the lower teeth outside the hollow at rest: not taken. Holding the hollow 2 mm under the skin moved a tooth 10.35 mm and read 111 green px: not taken. MEASURED on scratch stills of the game over merge 25. UNKNOWN whether the headset draws such a triangle the same way.",
-  "ringsNote": "rings.inMm 3.0 (was 0.5; B1723, B1773 (3)): with 0.5 the hollow's two points at his left corner stood 0.86 and 1.0 mm outside the skin by the cigar and the green probe read 6 px there on rough (pair 61a83015, 20 stills: the laugh from the seat 3, the smile from the seat 1, the laugh from the front 2); with 3.0 that corner reads 0. MEASURED on scratch stills of the game over merge 25.",
-  "lowerFollowsLipNote": "lowerFollowsLipIn viseme_aa 1.0, back 0.35, both tiers (trial Q, on pair 61a83015): in viseme_aa the lower lip leaves the jaw, and the lower row goes with the lip.",
-  "lipEdgeOwn": true,
-  "zigsShut": {
-    "rough": {
-      "turns": [
-        [
-          0.36,
-          0.38
-        ],
-        [
-          0.33,
-          0.345
-        ]
-      ]
-    }
-  },
-  "closingKeepsJawEdgesUnderMm": 3.0,
-  "closingKeepsJawEdgesInMm": {
-    "absXUnder": 36.0,
-    "yFrom": -98.0,
-    "yTo": -81.5,
-    "zOver": 25.0
-  },
-  "closingKeepsJawEdgesNote": "B1932 (4): row (a) of tests/scene.sal.lip-rim.test.ts counts, in its box of the lower lip (|x| < 36 mm, y -98 to -81.5 mm, z > 25 mm at rest), the skin edges whose two ends part by more than 3.0 mm in jawOpen's step. The closing of the rest lips, given back as the jaw opens, made 4 such edges on rough (his file has 0 in the box). The closing is held off the moved ends of those edges: 3 points on rough (2971, 3088, 3091), none on film. Without the box the same rule holds the closing off 115 of 197 points on rough.",
-  "lonePxNote": "B1808 (5) and B1891 (2), on Sal's rough head of 17e026e3 (blob 91793e97) over merge 30, scratch stills, the seat's four eyes at 26.3 degrees, rest. MEASURED: 8 px where the painted piece shows through the skin (0, 2, 6, 0 from the seat, 2 cm to his left, 2 cm to his right, 2 cm higher); at 64 places inside each px the nearest drawn triangle is skin, and with 1 sample a px all 8 read within 1 level of the still without the piece: the tier's 4 samples take single samples of two band triangles that stand on zigs of the lip's edge (row 11669, seen 88.9 to 89.8 degrees from flat-on; row 11665, 0.00005 ndc behind the lip). lipEdgeOwn (the band's first ring in the lip's own colour) brings the seen count (over 12 levels from the still without the piece) from 8 to 3; zigsShut at the two zigs (turns 0.36 to 0.38 and 0.33 to 0.345) brings the painted count to 0, 0, 0, 0 at rest. Tried and dropped: the first-ring point at turn 0.357 set 8 mm outward (rest 0, 2, 3, 0 but 2 and 8 new px at the widest speech shape); the two points of a zig taken in the other order by the band (rest 0 but 3 to 4 new px a still at the widest speech shape); every first-ring point on the lip's edge (teeth moved up to 15.1 mm). One px of the upper eye (476, 533) stands in the still WITHOUT the piece too (a skin triangle of the head seen at 89.8 degrees) and is not the piece's.",
-  "roofDown": {
-    "rough": [
-      {
-        "rings": [
-          2
-        ],
-        "turnFrom": 0.25,
-        "turnTo": 0.45,
-        "yToMm": -60
-      }
-    ]
-  },
-  "roofDownNote": "B1960 (2). Rough, rest, from 2 cm higher at 26.3 degrees: 1 px at his right nostril's wing, (476,533), where the head's own skin row 1337 stands on edge (89.8 degrees) and the hollow's rows 11605 and 11574 lay 0.0046 and 0.0016 ndc behind it. By projection, 4 to 5 rows of the hollow lay behind the wing's three skin rows in each of the four views; drawing the wall toward the hollow's middle did not clear them under 15 mm; ring 2's three points on his right upper side brought straight down to y -60 mm (farthest 16.4 mm) leaves 0 rows behind the wing in all four views (3 px and 6 px margins), and the px then reads the value of the still without the piece.",
-  "leaveOut": {
-    "rough": [
-      [
-        443,
-        431,
-        430
-      ],
-      [
-        442,
-        443,
-        430
-      ],
-      [
-        371,
-        367,
-        366
-      ],
-      [
-        407,
-        403,
-        402
-      ],
-      [
-        402,
-        403,
-        398
-      ]
-    ]
-  },
-  "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px.",
-  "trial": "P12T3H (B2434 (3)): P12's piece (make_piece.py --tongueRound --tongueGroove) with P12T3's tongue (oneLight parts 3 at 1.0; tongueDown back 0.35, front 0.5) and P12H's hollow (hollowShade top 0.08, bottom 1.42 from -90 to -76 mm). Each half was read by both readers on sheet t44.",
-  "lowerRowUpMm": {
-    "viseme_aa": 3.0
-  },
-  "tongueStepIn": {
-    "mouthSmileLeft": [
-      0,
-      -3.85,
-      0
-    ],
-    "mouthSmileRight": [
-      0,
-      -3.85,
-      0
-    ]
-  },
-  "tongueDown": {
-    "rough": {
-      "back": 0.35,
-      "front": 0.5
-    },
-    "film": {
-      "back": 0.35,
-      "front": 0.5
-    }
-  },
-  "hollowShade": {
-    "top": 0.08,
-    "bottom": 1.42,
-    "fromMm": -90,
-    "toMm": -76
-  },
-  "pieceOptions": [
-    "--tongueRound",
-    "--tongueGroove"
-  ]
+   "back": 0.35,
+   "front": 0.5
+  }
+ },
+ "hollowShade": {
+  "top": 0.08,
+  "bottom": 1.42,
+  "fromMm": -90,
+  "toMm": -76
+ },
+ "pieceOptions": []
 }

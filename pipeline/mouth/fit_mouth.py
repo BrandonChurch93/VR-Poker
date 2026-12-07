@@ -1170,6 +1170,15 @@ def main():
         ts_g = float(ts["back"]) + (float(ts["front"]) - float(ts["back"])) * ts_t
         pc[own3] *= ts_g[own3][:, None]
         report["tongueDown"] = {"back": float(ts["back"]), "front": float(ts["front"]), "fromMm": round(float(z0) * 1000, 1), "toMm": round(float(z1) * 1000, 1), "points": int(own3.sum())}
+    # tongueTint [r, g, b] (B2676 (3): "the tongue's colour toward 150,80,70, saturation at most 0.55"): the tongue's own
+    # colours times this, a channel each, laid after tongueDown so that its run from tip to root is kept (tongueFlat
+    # would level it). MEASURED on Vince's VT21 in the game's room: the tongue reads 119,38,34 on rough and 108,37,29
+    # on film where its stored colours stand at 1 : 0.24 : 0.24. Off unless a fit names it.
+    if "tongueTint" in fit:
+        tt = fit["tongueTint"]; tt = tt.get(a.tier, tt) if isinstance(tt, dict) else tt
+        own3t = np.concatenate([pp == 3, np.zeros(L, bool)]); assert own3t.any(), "tongueTint: the piece has no tongue"
+        pc[own3t] *= np.array(tt, float)
+        report["tongueTint"] = {"tint": [float(x) for x in tt], "points": int(own3t.sum()), "greatestAfter": round(float(pc[own3t].max()), 4)}
     report["colourOverOneBefore"] = {"points": int((pc > 1.0).any(1).sum()), "greatest": round(float(pc.max()), 4)}
     if tooth.any():
         top = pc[tooth].max(0); down = np.maximum(top, 1.0)

@@ -922,3 +922,52 @@ BARE OVER TONGUE 0.65 / no bare columns / 0.58 / 0.51; ISLANDS 0 px in all four;
 faces a tier; piece 848 / 4,234 triangles. Sheet vl4 (`vlsheet.py` with VLFOOT=0: no words at the foot, the head's
 commit in each cell's label): VT10 beside VT21 by lot, a copy of F2's laughing mouth at the left. The room's cells in
 these sheets are b29's view from the seat's eye at 13.3 degrees upright.
+
+### Vince VT22, VT23: the tongue's colour (knob `tongueTint`); the flake and the strip; Sal's L4d5 landed (B2831)
+
+`tongueTint` (fit_mouth.py, after tongueDown): the tongue's vertex colour times three factors (red, green, blue), one
+set a tier or one for both. VT22 (VT21 + 1.5, 3.75, 3.45; rough only): tongue's mean in the room 149,96,82, on the
+bench 133,83,70. VT23 (VT21 + 1.5, 2.6, 2.45, both tiers; aim 150,80,70, saturation 0.55 or less): rough room
+149,77,65, rough bench 132,66,55, film room 136,68,51, film bench 122,59,44; saturation 0.56 in the rough room and
+0.63 in the film room: NOT MET on both tiers. 0 points through the flesh; piece 848 / 4,234 triangles. The branch
+agent/mouth-inside (e4b339b1f, another builder's) carries a knob of the same name, written apart from this one.
+
+The red flake under the middle of Vince's lower teeth and the strip at the left corner on film (`maskloop.py`: the
+head's seam skin painted orange, the piece's parts in their mask colours): both stay grey in the paint and both stand on
+the bare pair (pipeline/heads/vince/tripo/built/vince-head.film.glb, blob 94558afb at 85191cf93) with no piece in it.
+They are the head's skin (B2831 (4)); nothing in the piece moves for them.
+
+`vopen.py` prints TONGUE TOP BY MASK first and names it the read of the tongue's top since VT21 (B2831 (3)); FIRST
+LIFT is printed beside it and is no longer the read.
+
+Sal, L4d5 landed (B2831 (1)). Both readers on sheet sl5: L4 over the pair of d568e754a nearer the copy of F1 than the
+join's kind (pair of ff5c27d6) in all eight rows. `landsal.sh`: fit/sal.json took trials/sal.L4.json and build.sh made
+the pair again from d568e754a (agent/sal-k6-on-ff5c27d6, public/assets/men): public/assets/men/sal-head.rough.glb blob
+88be288f, sal-head.film.glb blob a6490996, the trial's two files byte for byte. FOUND while landing: with
+`pieceOptions` (--tongueRound --tongueGroove) as the landing of 3448253d5 carried them, build.sh gives another pair
+(rough blob 2b16428e, 897 triangles in the piece; film e3f5aaec, 4,471), because the trials' tool `fitsalP.sh` hands
+fit_mouth.py no --piece: every kind of the L series was fitted with the piece of no option, and the readers read that
+one. fit/sal.json therefore carries an empty `pieceOptions`; the piece is 875 triangles on rough and 4,231 on film, 0
+points through the flesh on both tiers. L4d5 with the rounded, grooved tongue is not drawn and not read.
+The 1 px dark upright line on the cheek in the join's rough cells of sl5's rows 5 and 6 is in the join's stills (D2.10
+frame 35: front x 322, y 495 to 659, darker than both neighbours by 8 lum or more in 128 of 164 rows; seat x 431, y 517
+to 630, 92 of 113 rows), not in the sheet's making; L4d5's stills carry 0 and 1 such rows at the same places.
+ROWS NOT MET on L4d5, by name (no test's mark is changed for them): bar 1 as a whole (the far three-quarter views are
+not drawn); on rough a red-brown wedge in the tooth row and a peak of lip over the teeth (rows 1, 2, 5, 6 of sl5); on
+film one tooth at the left hanging lower and the last tooth by the cigar taller and pointed (rows 3, 4, 7, 8); no
+lower teeth in any cell (0 pieces of 30 pale px against the copy's strip of 885 px); the row one even tone against the
+copy's fall from 186,160,142 to 111,80,70; the rough hollow's older row (15.8 against 12 to 15, read on the pair of
+abe087ed5, not read again here); bars 2 and 3 UNKNOWN; bar 7 (below).
+B446's line for L4d5 (`b446.sh`), MEASURED in /tmp/wt231 on the join's tip 0d91cf4e4 (agent/whole-game-scratch-next21,
+the newest join pushed that was found; ff5c27d6 is under it), laid there by files (src, tests, tools, scripts, config
+whole; public, kit and pipeline outside pipeline/look by the 787 files that differ from 231c197cb; every file of src,
+tests, tools, scripts, config, public and kit then equal to 0d91cf4e4's blob but Sal's pair, which is L4d5's):
+tsc --noEmit 0 errors (979 files of the project read). tests/table.dealjoin.test.ts 5 passed of 5, 57.57 s by vitest's
+line, but the npx that started it ended with status 143 (Terminated) 52.7 s in while vitest ran on and printed its
+whole report, cause UNKNOWN; run again alone with node called directly: 5 passed of 5, 60.23 s, exit 0.
+tests/shop.economy-stress.test.ts 12 passed of 12, 72.23 s, exit 0 (its first 5 s ran beside the end of the first
+dealjoin run). tests/hands.playthrough.test.ts 6 passed of 6, 46.33 s, exit 0. No time limit lengthened, no test
+skipped, no mark changed. The faces' tests (bar 7) are NOT run on this pair: the last read is L4 over the pair of
+231c197cb on merge 31's tree, 3 failed, the same three as the control, 0 rows differing; not called MET.
+A newer pair of Sal's head was named at 2:34 PM MT by its builder (f89b5ffd8 on agent/sal-k6-on-ff5c27d6: rough blob
+99bf4728, film 51e127a6, both files changed against d568e754a); L4 is not fitted to it here.
