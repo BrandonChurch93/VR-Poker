@@ -43,10 +43,10 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
-import { TABLE, type Flat } from "./layout";
+import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
+import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, keptOutlineOf, type Blocker } from "./landing";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -103,6 +103,14 @@ export const LET_GO = {
   /** Within this far of where a slide starts and of where it ends it may pass as near a thing as that end lies to it. */
   nearM: 0.03,
 } as const;
+
+/**
+ * How often a fall was played ahead (the lead's B1908 (2), Dec 6, 2026: "0 calls of restOf fall inside any
+ * tick"): `falls` by the let-go's own rule inside a tick (whyNoFall, one for each share of the hand's speed
+ * tried), `rests` by restOfLetGo (ahead.ts), which is asked from outside. A count for whoever measures; the
+ * table reads neither.
+ */
+export const AHEAD_TALLY = { falls: 0, rests: 0 };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
@@ -170,8 +178,11 @@ const dropAs = (t: Thing, v: Vec3, w: Vec3) => {
  * True when the thing, let go with this speed and stepped alone, comes to lie on the felt, its middle was over
  * the table all the way (the felt, or the rail, from which it slips onto the felt as before) and it was off
  * every standing thing all the way.
+ * Said by name (the lead's B1865, 2, Dec 6, 2026: "the let-go's result carries the name of the rule that sends a
+ * thing home"): null when it flies clear, else the rule that does not let it fall with this speed.
  */
-const fliesClear = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly Standing[], clock: ClockNumbers): boolean => {
+const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly Standing[], clock: ClockNumbers): string | null => {
+  AHEAD_TALLY.falls++;
   const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [0, 0, 0], w: [0, 0, 0], data: { ...t.data }, heldBy: null };
   dropAs(copy, v, w);
   const list = things.list.map((g) => (g === t ? copy : g));
@@ -184,35 +195,47 @@ const fliesClear = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonl
     ? things.list.filter((g) => g && g !== t && hasKind(g.kind) && isFlat(g) && standsYet(g)).map((g) => ({ r: reachOf(g), g, poly: footprintOf(g), top: g.p[1] + halfOf(g) }))
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
-  const clear = (atRest = false): boolean => {
+  const mm = `${LET_GO.standClearM * 1000} mm`;
+  const clear = (atRest = false): string | null => {
     const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
     const under = copy.p[1] - halfTallOf(copy);
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => Math.hypot(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
-    if (atRest ? !whole() : Math.hypot(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return false;
+    if (atRest ? !whole() : Math.hypot(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
-      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) return false;
+      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) {
+        // Which one: read only now that the fall is refused.
+        let which = "";
+        let least = Infinity;
+        for (const g of st) {
+          if (under >= g.top - 1e-6) continue;
+          const d = gapBetween(g.poly, [[copy.p[0], copy.p[2]], [copy.p[0] + 1e-7, copy.p[2]], [copy.p[0], copy.p[2] + 1e-7]]) - r;
+          if (d < least) { least = d; which = g.id; }
+        }
+        return `its circle would come within ${mm} of ${which}, which stands`;
+      }
     } else {
       // A card is long: off the standing things by its own outline (as it is turned and as it will lie), not by its circle.
       for (const g of st) {
         if (under >= g.top - 1e-6 || Math.hypot(copy.p[0] - g.x, copy.p[2] - g.z) - g.r - r >= LET_GO.standClearM) continue;
         mine ??= [footprintOf(copy), footprintOf(laid())];
-        if (gapBetween(mine[0], g.poly) < LET_GO.standClearM || gapBetween(mine[1], g.poly) < LET_GO.standClearM) return false;
+        if (gapBetween(mine[0], g.poly) < LET_GO.standClearM || gapBetween(mine[1], g.poly) < LET_GO.standClearM) return `its outline would come within ${mm} of ${g.id}, which stands`;
       }
     }
     for (const l of lying) {
       if (under >= l.top - 1e-6 || Math.hypot(copy.p[0] - l.g.p[0], copy.p[2] - l.g.p[2]) > r + l.r) continue;
       mine ??= [footprintOf(copy), footprintOf(laid())];
-      if (gapBetween(mine[0], l.poly) <= 0 || gapBetween(mine[1], l.poly) <= 0) return false;
+      if (gapBetween(mine[0], l.poly) <= 0 || gapBetween(mine[1], l.poly) <= 0) return `it would come down over ${l.g.id}, which lies`;
     }
-    return true;
+    return null;
   };
   for (let n = 0; n < LET_GO.mostTicks; n++) {
-    if (!clear()) return false;
-    if (stepAlone(list, copy, clock)) return clear(true) && copy.where === "table";
+    const why = clear();
+    if (why !== null) return why;
+    if (stepAlone(list, copy, clock)) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
   }
-  return false;
+  return `it would not lie within ${LET_GO.mostTicks} ticks`;
 };
 
 // ---- a computed way: a line of points, eased, by the thing's own count ----
@@ -377,6 +400,39 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
   }
   return least;
 };
+/**
+ * 0 where the outline is `want` or more from every one of the blockers; else how far at least it must be moved
+ * to be so: what it lacks of `want` to the one it lacks the most of, and where the two overlap, how deep they
+ * lie in one another as well (every outline here is convex: a hull, a 16-sided round, a box). So that a search
+ * need not read the places nearer than that (B1735, 2: one call cost 479 ms).
+ */
+const shortOfGap = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker[], want: number): number => {
+  // No blocker says more than `want` and what its circle and the thing's lie in one another: the one that may
+  // say the most is read first, and after it only those that may say more than is known.
+  let first = -1;
+  let firstMay = 0;
+  for (let i = 0; i < blockers.length; i++) {
+    const b = blockers[i]!;
+    const may = want + r + b.r - Math.hypot(c[0] - b.c[0], c[1] - b.c[1]);
+    if (may > firstMay) { firstMay = may; first = i; }
+  }
+  if (first < 0) return 0;
+  let most = 0;
+  const read = (b: Blocker): void => {
+    const g = gapBetween(poly, b.poly);
+    if (g >= want) return;
+    const far = g > 0 ? want - g : want + depthBetween(poly, b.poly);
+    if (far > most) most = far;
+  };
+  read(blockers[first]!);
+  for (let i = 0; i < blockers.length; i++) {
+    if (i === first) continue;
+    const b = blockers[i]!;
+    if (want + r + b.r - Math.hypot(c[0] - b.c[0], c[1] - b.c[1]) <= most) continue;
+    read(b);
+  }
+  return most;
+};
 /** True when `t`, as it lies, may stay: the whole of it on the felt and LANDING.clearM clear of every thing, the pot's disc and the card places. */
 export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
@@ -384,8 +440,99 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius + 1e-6) return false;
   return leastGapTo(poly, [t.p[0], t.p[2]], reachOf(t), blockersOf(list, false, new Set([t.id])), LANDING.clearM - 1e-6) >= LANDING.clearM - 1e-6;
 };
+/** The same reading by name (B1865, 2): null when `t` may stay as it lies, else what it lies on, off or too near. Read only when a thing is sent on. */
+export const whyNotFree = (list: readonly Thing[], t: Thing): string | null => {
+  if (liesFree(list, t)) return null;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return `its middle lies on the ${groundAt(t.p[0], t.p[2]).name}`;
+  const poly = footprintOf(t);
+  for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius + 1e-6) return "a corner of it lies off the felt";
+  let what = "";
+  let least = Infinity;
+  for (const b of blockersOf(list, false, new Set([t.id]))) {
+    const g = gapBetween(poly, b.poly);
+    if (g < least) { least = g; what = b.what; }
+  }
+  return `it lies ${(least * 1000).toFixed(1)} mm from ${what}, under ${LANDING.clearM * 1000} mm`;
+};
+/**
+ * FOR THE CALL THAT SAYS WHERE A THING IS LAID (queries.ts, freePlaceNear; the lead's B1658 (1), Dec 6, 2026:
+ * "for the five let-go things the call answers only a place where the let-go lets the thing stay"). A reading
+ * for `t`, one of the five, of a place it would be laid at (`there`: the thing as it would lie): 0 where the
+ * let-go leaves it, by the rules of this file as they stand:
+ *   - the roll and the keys past the player's line: his move, they stay (stepLetGoRest);
+ *   - else the whole of it on the felt (a thing that is not flat by its circle, LET_GO.edgeM inside the edge,
+ *     as its fall and the glass's way down read it) and LANDING.clearM clear of every thing, the pot's disc
+ *     and the card places (liesFree).
+ * Where it is not left, a length over 0: no place nearer `there` than that is one it is left at either (what
+ * it lacks of LANDING.clearM to the nearest thing, and no more than the way to the player's line for the roll
+ * and the keys; SHORT_UNREAD where that is not read), so that a search need not read those places.
+ * Its own home is not read here: at its home a thing stays (stepLetGoRest), and the call reads that place
+ * itself. What lies on the table is read once, when the reading is made.
+ * `roomM` (the lead's B1711 (2), Dec 6, 2026: "one argument in metres added to each clearance the call reads,
+ * 0 by default so that every call of today answers as today"): the reading is 0 only where the thing is left
+ * at `there` and at every place within `roomM` of it: LANDING.clearM and `roomM` clear, the whole of it `roomM`
+ * inside the felt's edge; and past the player's line the roll and the keys stay only where the place is past
+ * it by `roomM` or more (nearer the line than that, it must be clear as on the player's side).
+ */
+export const SHORT_UNREAD = 1e-9;
+export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?: ReadAgainst): ((there: Thing, outline?: Flat[]) => number) => {
+  const blockers = blockersOf(list, false, new Set([t.id]));
+  const hisToMove = t.kind === "roll" || t.kind === "keys";
+  const f = SEATS.You.facing;
+  const want = LANDING.clearM + roomM - 1e-6;
+  // AS ITS FALL READS IT (the lead's B1849, 2, Dec 6, 2026: "every place it answers is a place the let-go
+  // takes"): a thing that is not flat is let fall only where its circle is on the felt, LET_GO.edgeM inside
+  // the edge, and LET_GO.standClearM off every standing thing (letGo, whyNoFall; the glass's way down reads
+  // the same). That is read here on both sides of the player's line. MEASURED before this: the keys asked
+  // (-0.44, -0.11) were answered (-0.4660, -0.0650), past his line, 89.4 mm from Vince's glass; let go still
+  // over it they went home, 275.7 mm away.
+  const falls = !isFlat(t);
+  // What stands: from what the call has made already (`ready`, B1768, 2), else made here.
+  const st: Standing[] = !falls
+    ? []
+    : ready
+      ? ready.standing.flatMap((b, i) => (ready.from[i]! >= 0 && !isFlat(ready.every[ready.from[i]!]!.g) ? [{ id: b.what, x: b.c[0], z: b.c[1], r: b.r, top: Infinity, poly: b.poly }] : []))
+      : standingOf(list, t);
+  /** The laid thing's reach: the same at every place of one call (it is laid turned the same). */
+  let reach = -1;
+  // `outline`: the thing's outline there, when the caller has made it already (B1768, 2); else it is made here.
+  return (there: Thing, outline?: Flat[]): number => {
+    const x = there.p[0];
+    const z = there.p[2];
+    // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
+    const toLine = hisToMove ? Math.min(Math.hypot(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / Math.hypot(f[0], f[1])) : Infinity;
+    if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z])))) {
+      if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
+      const poly = outline ?? footprintOf(there);
+      for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
+      const r = reachOf(there);
+      if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(Math.hypot(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
+      const far = shortOfGap(poly, [x, z], r, blockers, want);
+      if (far !== 0) return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));
+    }
+    // It may rest here. Read last, and so only at such places: where its fall leaves it (the same places are
+    // answered as when this is read first; read first it cost every place of every ring a look at each standing thing).
+    if (falls) {
+      if (reach < 0) reach = reachOf(there);
+      const r = reach;
+      // What it lacks is how far about this place no place is free either: a step moves its circle no more than the step.
+      const over = Math.hypot(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM);
+      if (over > 0) return Math.max(SHORT_UNREAD, over);
+      // (clearanceAt's reading, asked only of the standing things whose circles are that near: the same answer.)
+      const need = LET_GO.standClearM + roomM;
+      let lacks = 0;
+      for (const g of st) {
+        if (Math.hypot(x - g.x, z - g.z) - g.r - r >= need) continue;
+        const gap = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
+        if (need - gap > lacks) lacks = need - gap;
+      }
+      if (lacks > 0) return Math.max(SHORT_UNREAD, lacks);
+    }
+    return 0;
+  };
+};
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
-const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
@@ -406,6 +553,333 @@ const freePlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mo
     if (may && !may(c.x, c.z)) continue;
     const poly = base.map((p): Flat => [p[0] + c.x, p[1] + c.z]);
     if (leastGapTo(poly, [c.x, c.z], r, blockers, want) >= want) return [c.x, c.z];
+  }
+  return null;
+};
+/**
+ * How clear of what stands, of the two cards of words and of the fan's row a thing is laid where the hand asks
+ * (the lead's B1603 (2), Dec 6, 2026: "the bar stands at 5 mm clear, as B1545 (3) says"). The number's one place.
+ */
+export const LAY_CLEAR_M = 0.005;
+/**
+ * A gap that reads LAY_CLEAR_M to within this is LAY_CLEAR_M: the ranking card and the house card lie 5.000 mm
+ * apart at their places, and the sum of their halves and the 5 mm came out a hair over their middles' distance,
+ * so each asked over its own place was answered 1 mm beside it. A millionth of a millimetre.
+ */
+const LAY_TIE_M = 1e-9;
+/**
+ * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3, Dec 6, 2026): "A thing laid down where another
+ * stands is laid at the nearest free place beside it, and the standing thing moves 0 mm."
+ * `laidAt(at, asked)` gives the laid thing (or the cards of the row) as it would lie with its middle at `at`,
+ * or null where nothing is laid. A place is free when, laid there,
+ *   - each outline is LAY_CLEAR_M (5 mm) clear of every STANDING thing on the table: a thing that is not
+ *     flat, not held and not in `except`, and of every outline of `keptFree` (the fan's row, B1603, 4);
+ *   - each is 5 mm clear of the ranking card and the house card, outline to outline as things.ts reads it
+ *     where a thing goes off a card (no thing ends at rest over either: a row of cards laid over the house
+ *     card slides apart, each card its own way); one of those two cards laid is clear by its sides of EVERY
+ *     thing (clearOfCard), as it is where it goes off a thing.
+ * What else lies flat (a card, a bill, a stack) and the fixed places (the pot, the card places) do not bar it:
+ * money is bet into the pot and a stack is laid on a stack. A free place is wholly on the felt, the asked place
+ * too (B1606, 3: a thing let go with its middle on the felt and a corner over the rail lay there, and one let
+ * go over the rail lay on the rail). The asked place itself is the answer when it is free. Else the nearest
+ * free place: rings about the asked place, 1 mm apart, read at
+ * points no more than 1 mm apart along the ring from the heading +x on; the first free point is the answer.
+ * null when no ring has one. With `askedOnly` no ring is read: the asked place or null.
+ * `atItsHome` is given when the asked place is the laid thing's own home (the lead's B1630 (5), Dec 6, 2026:
+ * "a thing's own home is free for itself. Asked over its own place a thing is answered its own place, 0 mm off,
+ * while each neighbour within 5 mm stands at its own home too; the 5 mm count against a thing that is away
+ * from its home."). A thing it says true of stands at its own home: against the ASKED place it counts
+ * REST_CLEAR_M (3 mm, the gap things rest at) and not the 5 mm, so the layout's own gaps stand (4.29 mm between
+ * the player's roll and the ashtray, 5.00 mm between the two cards of words). The rings count 5 mm of all.
+ * `short`, when given, is asked of each laid thing at each place as well (letGoShortAt: a let-go thing is
+ * answered only a place where the let-go leaves it, B1658, 1): 0 where it is left to lie, else the length
+ * within which no place is one it is left at. Those places are marked on a grid of the rings' own step and
+ * not read again: the answer is the same as with every point read, in fewer readings. `withinM`: no ring
+ * farther than this is read.
+ * `roomM` (the lead's B1711 (2), Dec 6, 2026: "A thing that will be SENT is given a place with room about it";
+ * "one argument in metres added to each clearance the call reads, 0 by default so that every call of today
+ * answers as today"): over 0, it is added to the 5 mm (and to the rest gap of a thing at its home), and a free
+ * place lies that much farther inside the felt's edge, the asked place too. And one thing more is read as
+ * standing then: every flat thing whose top is LET_GO.pileM over the felt or more (a stack, a pile). A sent
+ * thing slides on the felt and such a thing stops its way (slideBack, B357); laid with its edge over a pile
+ * the thing slid off it and was sent home (MEASURED: the keys asked for (0.44, 0) were answered a place over
+ * Donnie's piles, and at 5 of 8 points 10 mm about it they went home, 786 to 805 mm).
+ */
+export interface FreeBeside {
+  /** Outlines kept free of the laid thing (the fan's row). */
+  keptFree?: readonly Flat[][];
+  /** The asked place or null: no ring is read. */
+  askedOnly?: boolean;
+  /** Given when the asked place is the laid thing's own home: true of a thing that stands at its own home. */
+  atItsHome?: (g: Thing) => boolean;
+  /** 0 where a laid thing, as it would lie, is left to lie; else the length within which no place is one it is left at. */
+  short?: (laid: Thing, outline: Flat[]) => number;
+  /** No ring farther from the asked place than this is read. */
+  withinM?: number;
+  /** Room about the place, metres (B1711, 2): added to each clearance, and piles are read as standing. 0 when left out. */
+  roomM?: number;
+  /** When given, counted into: the rings gone out over (1 mm each) and the places read on them. */
+  tally?: { rings: number; read: number };
+  /** True when `laidAt` lays one thing with its middle at the place, turned the same at every place: then a bar's length says how far about a place no place is free. */
+  one?: boolean;
+  /** What the laid thing is read against, made by standingFor from this call's list, `except`, `keptFree` and `roomM`; made here when left out. */
+  ready?: ReadAgainst;
+}
+/**
+ * What a laid thing is read against: the outlines of what stands (and of what is kept free), each thing on
+ * the table with its kind and reach, and which of them are low. Made once and read by every reading of one
+ * call (the lead's B1768, 2, Dec 6, 2026: "Cut the outlines made anew in each call"): the call for a let-go
+ * thing reads the asked place, its home and the rings, and made these three times over. Nothing is kept
+ * after the call.
+ */
+export interface ReadAgainst {
+  standing: Blocker[];
+  /** For each of `standing`: which of `every` it is, or -1 for an outline kept free. */
+  from: number[];
+  every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[];
+  /** Which of `every` are low (the two cards of words). */
+  low: number[];
+}
+export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number, pilesStand: boolean | ((g: Thing) => boolean) = false): ReadAgainst => {
+  const standing: Blocker[] = [];
+  const from: number[] = [];
+  for (const poly of keptFree) {
+    const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+    standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+    from.push(-1);
+  }
+  const every: ReadAgainst["every"] = [];
+  const low: number[] = [];
+  for (const g of list) {
+    if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
+    const kind = kindOf(g.kind);
+    every.push({ g, kind, r: Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2 });
+    if (isLow(g.kind)) low.push(every.length - 1);
+    // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
+    // And with no room asked for, a pile bars a thing that is not flat (`pilesStand`; the lead's B1849, 2: "the
+    // no-margin call reads stacks and piles as standing for a thing that is not flat, so every place it answers
+    // is a place the let-go takes"): the keys were answered a place inside the outline of a man's stacks, which
+    // no slide reaches. `pilesStand` given as a rule: the piles it names bar, the others do not (queries.ts,
+    // letGoPlace: a lying thing let go with a named place is read against the men's piles; B1951, 4).
+    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
+    // Its outline as it lies, kept while it lies so (landing.ts, keptOutlineOf; B1881, 1).
+    standing.push(keptOutlineOf(g).stand);
+    from.push(every.length - 1);
+  }
+  return { standing, from, every, low };
+};
+export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
+  const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
+  const one = opts.one === true;
+  const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
+  const lay = LAY_CLEAR_M + room;
+  const { standing, from, every, low } = opts.ready ?? standingFor(list, except, keptFree, room);
+  /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
+  const atHome: boolean[] = atItsHome ? every.map((e) => atItsHome(e.g)) : [];
+  const away: Blocker[] = [];
+  const homed: Blocker[] = [];
+  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
+  /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
+  const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
+  /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
+  const lack = (x: number, z: number, asked: boolean): number => {
+    const laid = laidAt([x, z], asked);
+    if (!laid) return SHORT_UNREAD;
+    for (const t of laid) {
+      const poly = footprintOf(t);
+      const kind = kindOf(t.kind);
+      const c: Flat = [t.p[0], t.p[2]];
+      // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
+      // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
+      // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
+      let r = 0;
+      let out = 0;
+      for (const p of poly) {
+        r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+        out = Math.max(out, Math.hypot(p[0], p[1]) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
+      }
+      if (out > 0) return one ? Math.max(SHORT_UNREAD, out) : SHORT_UNREAD;
+      // Read first: it says how far about this place need not be read at all.
+      if (short) {
+        const far = short(t, poly);
+        if (far > 0) return one ? far : SHORT_UNREAD;
+      }
+      if (asked && atItsHome) {
+        if (leastGapTo(poly, c, r, away, lay) < clearOf(true, false) || leastGapTo(poly, c, r, homed, REST_CLEAR_M + room) < clearOf(true, true)) return SHORT_UNREAD;
+      } else if (one) {
+        const far = shortOfGap(poly, c, r, standing, lay - LAY_TIE_M);
+        if (far > 0) return far;
+      } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
+      if (isLow(t.kind)) {
+        for (let i = 0; i < every.length; i++) {
+          const e = every[i]!;
+          if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
+          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, atHome[i] === true));
+          if (deep > 0) return one ? deep : SHORT_UNREAD;
+        }
+      } else {
+        for (const i of low) {
+          const l = every[i]!;
+          const card = l.g;
+          if (Math.hypot(card.p[0] - c[0], card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
+          const clear = clearOf(asked, atHome[i] === true);
+          const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
+          if (deep === 0) continue;
+          const gap = gapToCard(card, t, kind, c[0], c[1]);
+          // Barred where it is not clear by the card's sides AND its outline is under `clear` from the card's: free again no nearer than the less of the two ways out.
+          if (gap < clear) return one ? Math.min(deep, gap > 0 ? clear - gap : clear + depthInCard(card, t, kind, c[0], c[1])) : SHORT_UNREAD;
+        }
+      }
+    }
+    return 0;
+  };
+  if (!Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
+  if (lack(at[0], at[1], true) === 0) return [at[0], at[1]];
+  if (askedOnly) return null;
+  const ring = 0.001;
+  const half = Math.ceil(TABLE.feltRadius / ring) + 1;
+  const side = 2 * half + 1;
+  // The places known to be barred: discs, each a place read and the length within which no place is free
+  // (its middle from the asked place: how far and which way; its reach, a hair under the length read).
+  // The points of a ring are read in their order, as they always were; a point inside a disc is not read, and
+  // the points after it on the ring that lie inside the same disc are passed over at once. So the answer is
+  // the one every point read would give, in fewer readings (B1735, 2).
+  const feltR = TABLE.feltRadius;
+  const fromMid = Math.hypot(at[0], at[1]);
+  const toFelt = Math.atan2(-at[1], -at[0]);
+  const discX: number[] = [];
+  const discZ: number[] = [];
+  const discR: number[] = [];
+  const discFar: number[] = [];
+  const discTurn: number[] = [];
+  let last = -1;
+  const holds = (k: number, x: number, z: number): boolean => {
+    const dx = x - discX[k]!;
+    const dz = z - discZ[k]!;
+    return dx * dx + dz * dz < discR[k]! * discR[k]!;
+  };
+  // The discs are asked newest first, as they always were. Of those known when a ring is begun only the ones
+  // that reach the ring are asked (`near`, newest first): a disc whose middle is farther from the ring than
+  // its reach holds no point of it (B1768, 2: before, every disc was asked at every point).
+  let near: number[] = [];
+  let known = 0;
+  const discAt = (x: number, z: number): number => {
+    if (last >= 0 && holds(last, x, z)) return last;
+    for (let k = discX.length - 1; k >= known; k--) if (holds(k, x, z)) return (last = k);
+    for (const k of near) if (holds(k, x, z)) return (last = k);
+    return -1;
+  };
+  // The same discs as headings on the ring being read (B1768, 2): each disc that reaches the ring bars the
+  // headings within `arcOpen` of `arcTurn`, where cos(arcOpen) = (d^2 + far^2 - r^2) / (2 d far). A point whose
+  // heading lies within one is inside that disc and is passed over with the points after it up to the heading
+  // where the ring leaves the disc, without its x and z being worked out; so are the points of the ring off the
+  // felt, for one thing. Before, x and z (a cosine and a sine) and the disc's opening (an arc cosine) were
+  // worked out at each point passed over, and the last point inside a disc was read a second time.
+  const arcTurn: number[] = [];
+  const arcOpen: number[] = [];
+  const addArc = (k: number, d: number): void => {
+    const far = discFar[k]!;
+    if (!(far > 0)) return;
+    const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
+    if (c >= 1) return;
+    arcTurn.push(discTurn[k]!);
+    arcOpen.push(Math.acos(Math.max(-1, c)));
+  };
+  /** How far the heading `a` (0 to a whole turn) lies from the heading `turn` (half a turn either way). */
+  const turnFrom = (a: number, turn: number): number => {
+    const by = a - turn;
+    return by > Math.PI ? by - 2 * Math.PI : by < -Math.PI ? by + 2 * Math.PI : by;
+  };
+  for (let d = ring; d <= Math.min(2 * TABLE.feltRadius, withinM); d += ring) {
+    const n = Math.ceil((2 * Math.PI * d) / ring);
+    if (opts.tally) opts.tally.rings++;
+    // A ring wholly inside one disc holds no free place.
+    let whole = false;
+    near = [];
+    known = discX.length;
+    for (let k = known - 1; k >= 0 && !whole; k--) {
+      whole = discFar[k]! + d < discR[k]!;
+      if (Math.abs(discFar[k]! - d) < discR[k]! + 1e-9) near.push(k);
+    }
+    if (whole) continue;
+    // The part of this ring over the felt, for one thing: the headings within openFelt of toFelt (-1: all of it).
+    let openFelt = -1;
+    if (one && fromMid > 0) {
+      const c = (d * d + fromMid * fromMid - feltR * feltR) / (2 * d * fromMid);
+      if (c >= 1) continue; // the whole ring is off the felt
+      if (c > -1) openFelt = Math.acos(c);
+    } else if (one && d > feltR) continue;
+    // Oldest first, so that the newest is asked first from the end, as the discs are.
+    arcTurn.length = 0;
+    arcOpen.length = 0;
+    for (let j = near.length - 1; j >= 0; j--) addArc(near[j]!, d);
+    for (let i = 0; i < n; ) {
+      const a = (2 * Math.PI * i) / n;
+      if (openFelt >= 0 && Math.abs(turnFrom(a, toFelt)) > openFelt) {
+        // Off the felt: on to the first point at or past the heading where the ring comes back over it.
+        let ahead = (toFelt - openFelt - a) % (2 * Math.PI);
+        if (ahead < 0) ahead += 2 * Math.PI;
+        i += Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n) + 1;
+        continue;
+      }
+      let inArc = -1;
+      let by = 0;
+      for (let j = arcTurn.length - 1; j >= 0 && inArc < 0; j--) {
+        by = turnFrom(a, arcTurn[j]!);
+        if (Math.abs(by) < arcOpen[j]!) inArc = j;
+      }
+      if (inArc >= 0) {
+        // Inside a disc: on to the first point at or past the heading where the ring leaves it.
+        i += Math.floor((((arcOpen[inArc]! - by) * (1 - 1e-9)) / (2 * Math.PI)) * n) + 1;
+        continue;
+      }
+      const x = at[0] + d * Math.cos(a);
+      const z = at[1] + d * Math.sin(a);
+      const ci = Math.round(x / ring) + half;
+      const cj = Math.round(z / ring) + half;
+      if (ci < 0 || cj < 0 || ci >= side || cj >= side || (one && x * x + z * z > feltR * feltR)) {
+        // Off the table; and one thing with its middle off the felt has a corner off it too, so no such place is
+        // free. The ring comes back over the felt at the heading toFelt - openFelt: the points before it are passed over.
+        let step = 1;
+        if (one && openFelt >= 0) {
+          let ahead = (toFelt - openFelt - a) % (2 * Math.PI);
+          if (ahead < 0) ahead += 2 * Math.PI;
+          step = Math.max(1, Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n));
+        }
+        i += step;
+        continue;
+      }
+      const k = discAt(x, z);
+      if (k >= 0) {
+        // The ring leaves disc k at the heading discTurn + open, where cos(open) = (d^2 + far^2 - r^2) / (2 d far).
+        let step = 1;
+        const far = discFar[k]!;
+        if (far > 0) {
+          const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
+          if (c < 1) {
+            const open = Math.acos(Math.max(-1, c));
+            let ahead = (discTurn[k]! + open - a) % (2 * Math.PI);
+            if (ahead < 0) ahead += 2 * Math.PI;
+            if (ahead <= 2 * open) step = Math.max(1, Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n));
+          }
+        }
+        i += step;
+        continue;
+      }
+      if (opts.tally) opts.tally.read++;
+      const lacks = lack(x, z, false);
+      if (lacks === 0) return [x, z];
+      i++;
+      const reach = lacks * (1 - 1e-9) - 1e-9;
+      if (reach < 0.25 * ring) continue;
+      discX.push(x);
+      discZ.push(z);
+      discR.push(reach);
+      discFar.push(Math.hypot(x - at[0], z - at[1]));
+      discTurn.push(Math.atan2(z - at[1], x - at[0]));
+      last = discX.length - 1;
+      addArc(last, d);
+    }
   }
   return null;
 };
@@ -667,12 +1141,12 @@ const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Qu
   const q = home ? qUnit(home.q) : qLying(yawOf(t.q));
   if (home && groundAt(home.at[0], home.at[1]).name === "felt" && placeFree(list, t, home.at, q)) return { at: home.at, q };
   if (!home) {
-    const at = freePlaceNear(list, t, q, [t.p[0], t.p[2]]);
+    const at = freeGridPlaceNear(list, t, q, [t.p[0], t.p[2]]);
     return at ? { at, q } : null;
   }
   const now = Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]);
   const nearer = (x: number, z: number): boolean => Math.hypot(x - home.at[0], z - home.at[1]) <= now;
-  const at = freePlaceNear(list, t, q, home.at, LET_GO.nearHomeM) ?? freePlaceNear(list, t, q, [t.p[0], t.p[2]], LET_GO.nearHomeM, nearer);
+  const at = freeGridPlaceNear(list, t, q, home.at, LET_GO.nearHomeM) ?? freeGridPlaceNear(list, t, q, [t.p[0], t.p[2]], LET_GO.nearHomeM, nearer);
   return at ? { at, q } : null;
 };
 
@@ -709,7 +1183,7 @@ const glassDown = (things: ThingsSlice, t: Thing): void => {
   const there = ghostAt(t, down, up);
   there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
   if (!liesFree(list, there)) {
-    const free = freePlaceNear(list, t, up, down);
+    const free = freeGridPlaceNear(list, t, up, down);
     if (free) {
       const way = slideWay(standingOf(list, there, true), down, free, r);
       if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);
@@ -732,20 +1206,25 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   if (!isLetGoThing(t)) return false;
   t.data.letGo = true;
   t.data.letGoTries = 0;
+  if ("letGoRule" in t.data) delete t.data.letGoRule;
   if (t.kind === "glass") {
     glassDown(things, t);
     return true;
   }
   const st = standingOf(things.list, t);
   const most = clampVelocity(v, SIM.letGoSpeed);
+  // Why the last share, a fall with no speed, is not let fall: the rule that sends it home (B1865, 2).
+  let why: string | null = null;
   for (const share of LET_GO.shares) {
     const tryV: Vec3 = [most[0] * share, most[1] * share, most[2] * share];
     const tryW: Vec3 = [w[0] * share, w[1] * share, w[2] * share];
-    if (!fliesClear(things, t, tryV, tryW, st, clock)) continue;
+    why = whyNoFall(things, t, tryV, tryW, st, clock);
+    if (why !== null) continue;
     dropAs(t, tryV, tryW);
     return true;
   }
   // No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between.
+  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
   const goal = goalOf(things.list, t, home);
   if (!goal) {
     dropAs(t, [0, 0, 0], [0, 0, 0]);
@@ -754,6 +1233,59 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   const way = liftedWay(things.list, t, st, goal.at, goal.q);
   if (kindOf(t.kind).tips) t.data.tip = false;
   startGoWay(things, t, way.pts, goal.q, way.turnOn);
+  return true;
+};
+
+/**
+ * A hand lets a thing go and names the place it sends it to (the lead's B1908 (2), way (a), Dec 6, 2026: "the
+ * table's let-go takes the place the hand names ... and brings the thing there on a computed way, as it
+ * already does for a thing's home; the hand makes its stroke at a set speed and asks nothing of the table
+ * inside a tick"). `to` is a place on the felt where the thing may lie turned `q` (queries.ts, releaseTo,
+ * finds it). The way: level at the hand's height, or first up to where its underside is LET_GO.liftClearM
+ * over the top of every thing that stands or lies within its own reach of the way (and over all that lies
+ * lower than a pile), round the men (roundMen), and straight down onto the place. It turns on the last level
+ * leg. No fall is played ahead and no outline is read: each thing by its middle, its radius and its top. One
+ * of the five let-go things keeps the rule of the rest (stepLetGoRest) as after any let-go. False, with
+ * nothing written, when `to` is not on the felt.
+ */
+export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat): boolean => {
+  if (!t || !hasKind(t.kind) || !Number.isFinite(to[0]) || !Number.isFinite(to[1]) || groundAt(to[0], to[1]).name !== "felt") return false;
+  const list = things.list;
+  const endQ = qUnit(q);
+  const ghost = ghostAt(t, to, endQ);
+  const turns = turnBetween(qUnit(t.q), endQ) > 1;
+  const size = kindOf(t.kind).size;
+  const ball = Math.hypot(size[0], size[1], size[2]) / 2;
+  const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
+  const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
+  const endY = supportY(list, t, to[0], to[1]) + halfOf(ghost);
+  const from: Flat = [t.p[0], t.p[2]];
+  const legs: Flat[] = [from, ...roundMen(from, to, r)];
+  let most = TABLE.feltY + LET_GO.pileM;
+  for (const g of list) {
+    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+    const top = g.p[1] + halfOf(g);
+    if (top <= most) continue;
+    const reach = radiusOf(g) + r + LET_GO.standClearM;
+    for (let i = 1; i < legs.length; i++) {
+      if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
+      most = top;
+      break;
+    }
+  }
+  const high = Math.max(t.p[1], most + half + LET_GO.liftClearM, endY);
+  const pts: Pt[] = [];
+  if (high > t.p[1] + 1e-6) pts.push([from[0], high, from[1], 0]);
+  for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);
+  const turnOn = pts.length - 1;
+  if (high > endY + 1e-6) pts.push([to[0], endY, to[1], 0]);
+  if (isLetGoThing(t)) {
+    t.data.letGo = true;
+    t.data.letGoTries = 0;
+  }
+  if ("letGoRule" in t.data) delete t.data.letGoRule;
+  if (kindOf(t.kind).tips) t.data.tip = false;
+  startGoWay(things, t, pts, endQ, turnOn);
   return true;
 };
 
@@ -812,6 +1344,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     const goal = goalOf(things.list, t, home);
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
+    t.data.letGoRule = refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(things.list, t) ?? "it lies free"}`;
     went.push(t.id);
     const list = things.list;
     if (isFlat(t)) {
@@ -993,9 +1526,76 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     if (near) { by = near; break; }
     ok = i;
   }
-  const card0 = list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path);
-  const overCardAt = (x: number, z: number): boolean =>
-    Boolean(card0 && card0 !== t && gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), footprintOf(card0)) < OFF_THE_CARD.clearM);
+  // The two cards that lie low (the ranking card, the house card): it ends over neither (the lead's B1461, 5).
+  const low = list.filter((g) => g && g !== t && (g.kind === "ranking_card" || g.kind === "house_card") && g.where === "table" && g.heldBy === null && !g.data?.path).map((g) => ({ id: g.id, poly: footprintOf(g) }));
+  const laidAt = (x: number, z: number): Flat[] => mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]);
+  const overCardAt = (x: number, z: number): boolean => {
+    if (low.length === 0) return false;
+    const poly = laidAt(x, z);
+    return low.some((c) => gapBetween(poly, c.poly) < OFF_THE_CARD.clearM);
+  };
+  // ITS OUTLINE INSIDE THE OUTLINE OF A PILE OR OF A STANDING THING AT ITS OWN HEIGHT (the lead's B1461 (2),
+  // Dec 6, 2026: "at rest no thing's outline overlaps the outline of a pile or of a standing thing at its own
+  // height unless it lies on it. The slide played backward stops the thing at the rest gap of 3.0 mm from the
+  // pile's outline and plays no further."). Such a thing (a card on the felt whose edge a stroke left inside
+  // the outline of the pot's lowest stack) is not left there: where the way asked for is stopped, or would
+  // end with it still inside, it slides over the felt the nearest way out, to the first place where it is
+  // REST_CLEAR_M from the outline of every pile and standing thing at its height, off both cards that lie
+  // low, the whole of it on the felt and no higher than it rests now; and there it lies. `stoppedBy` names
+  // what stopped the way asked for.
+  const ownTop = t.p[1] + halfOf(t);
+  const ownUnder = t.p[1] - halfOf(t);
+  const underOf = new Map<string, number>();
+  for (const g of list) if (g && hasKind(g.kind)) underOf.set(g.id, g.p[1] - halfOf(g));
+  const level = st.filter((g) => (underOf.get(g.id) ?? Infinity) < ownTop - 1e-4 && g.top > ownUnder + 1e-4);
+  const insideAt = (x: number, z: number, clear: number): string => {
+    let poly: Flat[] | null = null;
+    for (const g of level) {
+      if (Math.hypot(x - g.x, z - g.z) - g.r - r >= clear) continue;
+      poly ??= laidAt(x, z);
+      if (gapBetween(poly, g.poly) < clear - 1e-9) return g.id;
+    }
+    return "";
+  };
+  const inNow = insideAt(from[0], from[1], 1e-7);
+  if (inNow !== "" && (ok < steps || insideAt(to[0], to[1], REST_CLEAR_M) !== "") && insideAt(...at(ok), REST_CLEAR_M) !== "") {
+    const freeAt = (x: number, z: number): boolean =>
+      insideAt(x, z, REST_CLEAR_M) === "" && outAt(x, z) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(x, z) && supportY(list, t, x, z) <= restsNow + 1e-6;
+    // Thirty-two ways, the one toward the place asked for first; by 1 mm, then halved to the first free place.
+    const toward = Math.atan2(to[1] - from[1], to[0] - from[0]);
+    let out: Flat | null = null;
+    for (let n = 1; n <= 400 && !out; n++) {
+      for (let k = 0; k < 32 && !out; k++) {
+        const a = toward + ((k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 16;
+        const wx = Math.cos(a);
+        const wz = Math.sin(a);
+        if (!freeAt(from[0] + wx * n * 0.001, from[1] + wz * n * 0.001)) continue;
+        let lo = (n - 1) * 0.001;
+        let hi = n * 0.001;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (freeAt(from[0] + wx * mid, from[1] + wz * mid)) hi = mid;
+          else lo = mid;
+        }
+        out = [from[0] + wx * hi, from[1] + wz * hi];
+      }
+    }
+    if (!out) return stay(by || inNow);
+    forget(t);
+    // Level, at the height it rests at (its middle may lie under a pile's overhang: it climbs nothing); over
+    // what lies low on its way it rides as every slide does.
+    const wayOut: Pt[] = [];
+    const goes = Math.hypot(out[0] - from[0], out[1] - from[1]);
+    const legs = Math.max(1, Math.ceil(goes / 0.0025));
+    for (let i = 1; i <= legs; i++) {
+      const x = from[0] + ((out[0] - from[0]) * i) / legs;
+      const z = from[1] + ((out[1] - from[1]) * i) / legs;
+      const y = supportY(list, t, x, z);
+      wayOut.push([x, (y - groundAt(x, z).y < LET_GO.pileM ? Math.max(y, restsNow) : restsNow) + halfOf(t), z, 0]);
+    }
+    const ticks = startGoWay(things, t, wayOut, qUnit(t.q));
+    return { ticks, ends: out, arrives: false, stoppedBy: by || inNow, shortM: Math.hypot(to[0] - out[0], to[1] - out[1]), round: false, lifted: false };
+  }
   // ASKED TO GO ROUND (`round`), and a standing thing stops the straight way: the way round it over the felt
   // (slideWay, the way a let-go thing goes home by), where there is one and the place asked for is on the felt
   // and off the ranking card. It passes every standing thing by its widest reach, LET_GO.standClearM clear.
@@ -1021,19 +1621,12 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     const ticks = startGoWay(things, t, over.pts, q, over.turnOn);
     return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: false, lifted: true };
   }
-  // Not left over the ranking card, stopped short or at the place asked for: back to the last place clear of it.
-  const card = ok > 0 ? list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path) : undefined;
-  if (card && card !== t) {
-    const cardPoly = footprintOf(card);
-    const overCard = (i: number): boolean => {
-      const [x, z] = at(i);
-      return gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), cardPoly) < OFF_THE_CARD.clearM;
-    };
-    if (overCard(ok)) {
-      // What stopped it is the thing that stood in its way; the card is named only when nothing else did.
-      if (ok === steps) by = card.id;
-      while (ok > 0 && overCard(ok)) ok--;
-    }
+  // Not left over the ranking card or the house card, stopped short or at the place asked for: back to the
+  // last place clear of both.
+  if (ok > 0 && low.length > 0 && overCardAt(...at(ok))) {
+    // What stopped it is the thing that stood in its way; the card is named only when nothing else did.
+    if (ok === steps) by = low.find((c) => gapBetween(laidAt(...at(ok)), c.poly) < OFF_THE_CARD.clearM)!.id;
+    while (ok > 0 && overCardAt(...at(ok))) ok--;
   }
   if (ok === 0) return stay(by);
   const ends = at(ok);

@@ -45,7 +45,7 @@ const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
  * closed and at-the-teeth holds (0 to 1), a talking curve (1 inside phrases, 0 in pauses) and the
  * marked moments.
  */
-export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
+export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null }) {
   const weights = new Map(shapes.filter((n) => n !== "viseme_sil").map((n) => [n, new Float64Array(frames)]));
   const last = frames - 1;
   const frameOf = (t) => Math.max(0, Math.min(last, Math.round(t * hz)));
@@ -54,7 +54,7 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
   const rest = (t) => targets.push({ t, shape: null, reach: 0 });
   const pauses = [];
   spans.forEach((s, i) => {
-    const prev = spans[i - 1];
+    const prev = spans[i - 1], next = spans[i + 1];
     if (!prev) rest(Math.max(0, s.start - 0.1));
     else if (s.start - prev.end >= 0.22) { rest(prev.end + 0.09); rest(s.start - 0.09); pauses.push([prev.end + 0.09, s.start - 0.09]); }
     const length = s.end - s.start;
@@ -63,10 +63,33 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
       const reach = s.stress === 0 ? (s.name === "AH" ? 0.55 : 0.7) : s.stress === 2 ? 0.9 : 1;
       if (s.glideTo) { targets.push({ t: s.start + 0.38 * length, shape: s.shape, reach, vowel: s }); targets.push({ t: s.start + 0.85 * length, shape: s.glideTo, reach: 0.75 * reach }); }
       else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach, vowel: s });
-    } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s });
+    } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s, wordFinal: !(next && next.word === s.word) });
     else if (s.teeth) targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: 1, hold: s });
     else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: s.stutter ? 0.9 : 0.85 });
   });
+  // On voiced lines, align each bilabial closure (B/P/M) to the quietest one-step window near it so
+  // viseme_PP closes in the pre-burst silence or dip rather than clamping the loud vowel peak shut.
+  if (loud) {
+    const latestFirst = last - per - 1 - (per - 1);
+    for (const target of targets) {
+      if (!target.hold || !target.hold.closed) continue;
+      const s = target.hold;
+      const want = per;
+      const origFirst = Math.max(per, Math.min(latestFirst, frameOf(target.t) - Math.floor((want - 1) / 2)));
+      const lo = target.wordFinal ? origFirst : Math.max(per, Math.round((s.start - 0.1) * hz));
+      const hi = target.wordFinal ? Math.min(latestFirst, Math.round((s.end + 0.06) * hz)) : Math.min(latestFirst, origFirst);
+      let bestFirst = origFirst, bestScore = Infinity;
+      for (let f = lo; f <= hi; f++) {
+        let sum = 0;
+        for (let k = 0; k < want; k++) sum += loud[f + k] || 0;
+        const score = sum / want + 0.002 * Math.abs(f - origFirst);
+        if (score < bestScore) { bestScore = score; bestFirst = f; }
+      }
+      target.first = bestFirst;
+      target.want = want;
+      target.t = (bestFirst + (want - 1) / 2) / hz;
+    }
+  }
   const endOfWords = spans.length ? spans[spans.length - 1].end : 0;
   if (spans.length) rest(Math.min(endOfWords + 0.14, last / hz));
   targets.sort((a, b) => a.t - b.t);
@@ -86,9 +109,9 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes }) {
   for (const target of targets) {
     if (!target.hold) continue;
     const s = target.hold;
-    const want = s.closed ? Math.max(per, Math.min(per + 3, Math.round(0.7 * (s.end - s.start) * hz))) : Math.max(3, Math.min(6, Math.round(0.6 * (s.end - s.start) * hz)));
+    const want = target.want ?? (s.closed ? Math.max(per, Math.min(per + 3, Math.round(0.7 * (s.end - s.start) * hz))) : Math.max(3, Math.min(6, Math.round(0.6 * (s.end - s.start) * hz))));
     const centre = frameOf(target.t);
-    let first = centre - Math.floor((want - 1) / 2), lastFrame = first + want - 1;
+    let first = target.first ?? (centre - Math.floor((want - 1) / 2)), lastFrame = first + want - 1;
     // the first frame of a file is rest, and the last step always shows the resting last frame
     // (FORMAT.md, section 4), so a hold stays a whole step clear of the start (a line that starts part way through a step never shows its part-step 0) and a whole step and a frame clear of the end
     const latest = last - per - 1;

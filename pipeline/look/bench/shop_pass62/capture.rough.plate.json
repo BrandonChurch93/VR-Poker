@@ -1,0 +1,106 @@
+{
+  "commit": "d01b71e6c264a875c750d48dae0e16d58189af14",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.plate.ordered.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 1,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.ordered-x2.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 2,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.owned.grid.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 0,
+      "bought": 1
+    },
+    {
+      "name": "card.plate.owned.tile.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 0,
+      "bought": 1
+    },
+    {
+      "name": "card.plate.owned-x2.grid.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 0,
+      "bought": 2
+    },
+    {
+      "name": "card.plate.owned-x2.tile.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 0,
+      "bought": 2
+    }
+  ],
+  "errors": [],
+  "files": [
+    "card.plate.ordered.read.rough.png",
+    "card.plate.ordered-x2.read.rough.png",
+    "card.plate.owned.grid.read.rough.png",
+    "card.plate.owned.tile.read.rough.png",
+    "card.plate.owned-x2.grid.read.rough.png",
+    "card.plate.owned-x2.tile.read.rough.png"
+  ]
+}

@@ -1,5 +1,6 @@
 // THE SHOP'S OWN DRAW, TIMED (the lead's B1191, point 2). A bench tool; no part of `npm test`.
-//   npx tsx pipeline/look/bench/shop_tools/drawtime.ts [draws, 20000]
+//   npx tsx --import ./pipeline/look/bench/shop_tools/ttf-hook.mjs pipeline/look/bench/shop_tools/drawtime.ts [draws, 20000]
+// (the hook: the card's drawer takes its two faces as Vite does, `.ttf?url`, which tsx alone cannot read.)
 // The time of `drawer.draw()` of src/shop/draw3d.ts (the shop's part of a frame before three.js draws it: the bought
 // things put where the world has them, the one shadow shape, the one still shape) with 21 things at rest on the
 // felt, the rough tier, the one still shape "off" against "own". No picture is drawn and nothing is sent to a card:

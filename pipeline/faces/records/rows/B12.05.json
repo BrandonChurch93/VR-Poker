@@ -243,14 +243,14 @@
    "closed": true,
    "teeth": false,
    "start": 2.123,
-   "end": 2.221
+   "end": 2.202
   },
   {
    "word": 5,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 2.221,
+   "start": 2.202,
    "end": 2.299
   },
   {

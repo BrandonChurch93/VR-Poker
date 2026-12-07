@@ -1,0 +1,127 @@
+{
+  "made": "Dec 6, 2026, 4:34 PM MT",
+  "agent": "lead",
+  "commit": "29e8d16317d829a1d24b71ac85dee2a1d31528fc",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card",
+  "thing": "lighter",
+  "shortOf": "whiskey_bottle",
+  "boughtFirst": [
+    "boombox",
+    "camera",
+    "extinguisher",
+    "bottle_rocket",
+    "clippers"
+  ],
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 1364,
+  "stillAtTick": 2728,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 2729,
+    "sha256": "dc021e6016cb5241d08d2b369a75902e96e83ab092f57d25553c1134937106e8",
+    "script": [
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:boombox"
+        ]
+      },
+      {
+        "tick": 8,
+        "presses": [
+          "shop.buy:camera"
+        ]
+      },
+      {
+        "tick": 12,
+        "presses": [
+          "shop.buy:extinguisher"
+        ]
+      },
+      {
+        "tick": 16,
+        "presses": [
+          "shop.buy:bottle_rocket"
+        ]
+      },
+      {
+        "tick": 20,
+        "presses": [
+          "shop.buy:clippers"
+        ]
+      },
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 10
+    },
+    "ordersOfTheThingWaiting": 0,
+    "boughtOfTheThing": 0
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 9.16,
+  "drawSeconds": 6.14,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "33a09fdfbf6660e2445594e714980e06c806982e7e4c4cfb6d64143f3389460b",
+    "pngBytes": 1290880
+  },
+  "lens": {
+    "fovDegreesUpright": 28.2156,
+    "pixelsToADegreeAtTheMiddle": 25
+  }
+}

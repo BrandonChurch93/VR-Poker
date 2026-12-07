@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { ShopItemId } from "./catalog";
+import { shopFacesIn, TYPEWRITER, whenShopFacesIn } from "./typeface";
 
 const mat = (
   color: number,
@@ -183,7 +184,8 @@ const drawLabel = (ctx: CanvasRenderingContext2D, spec: LabelSpec, lettersWide =
   ctx.fillStyle = spec.textColor;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  const fontOf = (i: number): string => (i === 0 ? "bold 32px 'Courier New', monospace" : "bold 24px 'Courier New', monospace");
+  // The bundled typewriter face (src/shop/type.ts), as on the card: no face of the device (the lead's B1871, 3).
+  const fontOf = (i: number): string => `bold ${i === 0 ? 32 : 24}px ${TYPEWRITER}`;
   // Never wider than the label holds: the widest line stays inside the border.
   let wide = Number.isFinite(lettersWide) && lettersWide > 0 ? lettersWide : 1;
   if (wide !== 1 && typeof ctx.measureText === "function") {
@@ -229,6 +231,17 @@ const labelTexture = (
   tex.anisotropy = 4;
   tex.userData.shopLabel = spec;
   tex.userData.lettersWide = 1;
+  tex.userData.lettersAsked = 1;
+  // A label made before the two faces are in carries the device's type till they are: it is drawn again then,
+  // and till then it says so (`lettersAwaited`), so that no copy of it is taken (src/shop/roughthing.ts).
+  tex.userData.lettersAwaited = !shopFacesIn();
+  if (tex.userData.lettersAwaited) {
+    void whenShopFacesIn().then(() => {
+      tex.userData.lettersWide = drawLabel(ctx, spec, tex.userData.lettersAsked as number);
+      tex.userData.lettersAwaited = false;
+      tex.needsUpdate = true;
+    });
+  }
   return tex;
 };
 
@@ -253,6 +266,7 @@ const widenLabelLetters = (g: THREE.Group, by: readonly number[]): void => {
       if (!(share > 0) || Math.abs(share - 1) < 1e-6) continue;
       const ctx = (map.image as HTMLCanvasElement | undefined)?.getContext?.("2d");
       if (!ctx) continue;
+      map.userData.lettersAsked = 1 / share;
       map.userData.lettersWide = drawLabel(ctx, spec, 1 / share);
       map.needsUpdate = true;
     }

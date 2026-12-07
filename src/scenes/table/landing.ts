@@ -104,10 +104,15 @@ export const hullOf = (points: Flat[]): Poly => {
   upper.pop();
   return lower.concat(upper);
 };
+/** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
+const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
+const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.sin((i / LANDING.roundSides) * Math.PI * 2));
 const roundPoly = (x: number, z: number, r: number): Poly => {
   const n = LANDING.roundSides;
   const out = r / Math.cos(Math.PI / n); // drawn around the circle, so it never under-covers
-  return Array.from({ length: n }, (_, i): Flat => [x + out * Math.cos((i / n) * Math.PI * 2), z + out * Math.sin((i / n) * Math.PI * 2)]);
+  const poly: Poly = new Array<Flat>(n);
+  for (let i = 0; i < n; i++) poly[i] = [x + out * ROUND_COS[i]!, z + out * ROUND_SIN[i]!];
+  return poly;
 };
 const boxPoly = (x: number, z: number, w: number, d: number, yaw: number): Poly => {
   const c = Math.cos(yaw);
@@ -156,6 +161,32 @@ export const gapBetween = (a: Poly, b: Poly): number => {
   return least;
 };
 
+/**
+ * How deep two convex outlines that touch or overlap lie in one another: the least way one is moved for the
+ * two only to touch. Read along the normals of the edges of both, where the least way of two convex outlines
+ * lies. 0 when one of those normals parts them.
+ */
+export const depthBetween = (a: Poly, b: Poly): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i];
+      const q = poly[(i + 1) % poly.length];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!(len > 0)) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const v of a) { const s = v[0] * nx + v[1] * nz; if (s < a0) a0 = s; if (s > a1) a1 = s; }
+      for (const v of b) { const s = v[0] * nx + v[1] * nz; if (s < b0) b0 = s; if (s > b1) b1 = s; }
+      const over = Math.min(a1 - b0, b1 - a0);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return Number.isFinite(least) ? least : 0;
+};
+
 /** A thing's outline seen from above, as it lies or stands now. */
 export const footprintOf = (t: Thing): Poly => {
   const kind = kindOf(t.kind);
@@ -179,8 +210,13 @@ export interface Blocker {
   r: number;
 }
 const blocker = (what: string, poly: Poly): Blocker => {
-  const c: Flat = [poly.reduce((a, p) => a + p[0], 0) / poly.length, poly.reduce((a, p) => a + p[1], 0) / poly.length];
-  return { what, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) };
+  let sx = 0;
+  let sz = 0;
+  for (const p of poly) { sx += p[0]; sz += p[1]; }
+  const c: Flat = [sx / poly.length, sz / poly.length];
+  let r = -Infinity;
+  for (const p of poly) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  return { what, poly, c, r };
 };
 /**
  * THE FIXED PLACES: the pot's disc and each seat's five card places. They are kept clear whether anything
@@ -203,12 +239,13 @@ const fixedPlacesOf = (): FixedPlace[] => {
   return out;
 };
 /** Which fixed place a thing (as counted) lies wholly inside, or -1. */
-const fixedPlaceOf = (t: Thing): number => {
+const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
   const places = fixedPlacesOf();
   for (let n = 0; n < places.length; n++) {
     const f = places[n];
     if (Math.hypot(t.p[0] - f.c[0], t.p[2] - f.c[1]) > f.r) continue;
-    const poly = footprintOf(t);
+    // The thing's outline is made once for all the places and for the caller (B1768, 2), not once for each.
+    const poly = outline ?? (outline = footprintOf(t));
     let inside = true;
     if (f.round) {
       for (const q of poly) if (Math.hypot(q[0] - f.c[0], q[1] - f.c[1]) > f.r + 1e-9) { inside = false; break; }
@@ -229,6 +266,44 @@ const fixedPlaceOf = (t: Thing): number => {
   return -1;
 };
 /**
+ * THE KEPT OUTLINES (the lead's B1849, 4, Dec 6, 2026: "builds the cheapest cut he sees (a coarse grid of the
+ * standing things kept from tick to tick is one)"; and B1881, 1: "The kept outlines: ALLOWED, one map by name
+ * ... No second map without a ruling.").
+ * What is kept of a thing as it lies: its outline seen from above, the circle about the outline's middle
+ * (`b`, as blockersOf reads it), the circle about the thing's own middle (`stand`, as the let-go's reading of
+ * what stands reads it) and the fixed place it lies wholly inside (-1: none). The four are made from the
+ * thing's kind, its id, where its middle is seen from above and how it is turned, and from nothing else
+ * (footprintOf, fixedPlaceOf); they are kept under exactly those, so what is read is what would be made anew,
+ * and a thing that has moved or turned is made anew. Nothing that reads a kept outline writes to it. No
+ * cooldown, no sound and nothing of the game is in it: it holds nothing the list does not say.
+ * MEASURED before this (0b28f0af): of a call of freePlaceNear for the keys asked (0.44, 0), 2.2 ms, the
+ * outlines of the table's things made anew in each call were about 0.5 ms.
+ * The rows: tests/table.keptoutlines (the kept equal to the fresh on every reading of the four seeds' whole
+ * nights; the answers the same with the map emptied in the middle of a night).
+ */
+export interface KeptOutline { kind: string; id: string; x: number; z: number; q0: number; q1: number; q2: number; q3: number; epoch: number; fixed: number; b: Blocker; stand: Blocker }
+const keptOutlines = new WeakMap<Thing, KeptOutline>();
+/**
+ * For the rows alone: `check`, when set, is given every kept outline as it is read (kept or just made);
+ * `epoch` up by one empties the map (what was kept before is made anew at its next reading).
+ */
+export const KEPT_OUTLINES: { epoch: number; check: ((t: Thing, kept: KeptOutline, wasKept: boolean) => void) | null } = { epoch: 0, check: null };
+export const keptOutlineOf = (t: Thing): KeptOutline => {
+  const k = keptOutlines.get(t);
+  if (k && k.epoch === KEPT_OUTLINES.epoch && k.kind === t.kind && k.id === t.id && k.x === t.p[0] && k.z === t.p[2] && k.q0 === t.q[0] && k.q1 === t.q[1] && k.q2 === t.q[2] && k.q3 === t.q[3]) {
+    if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, k, true);
+    return k;
+  }
+  const outline = footprintOf(t);
+  const c: Flat = [t.p[0], t.p[2]];
+  let r = -Infinity;
+  for (const p of outline) r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
+  const made: KeptOutline = { kind: t.kind, id: t.id, x: t.p[0], z: t.p[2], q0: t.q[0], q1: t.q[1], q2: t.q[2], q3: t.q[3], epoch: KEPT_OUTLINES.epoch, fixed: fixedPlaceOf(t, outline), b: blocker(t.id, outline), stand: { what: t.id, poly: outline, c, r } };
+  keptOutlines.set(t, made);
+  if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, made, false);
+  return made;
+};
+/**
  * Everything a sliding thing must stay clear of on the felt: each thing that lies or stands on the table
  * (a thing on a computed way counts where it will stop), the pot's disc, and each seat's five card places.
  * `withHands` adds the player's two resting hands: they bar a resting place, not the way.
@@ -243,8 +318,17 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
     if (Math.hypot(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
-    if (fixedPlaceOf(counted) >= 0) continue; // the place it lies in is kept clear below
-    const b = blocker(t.id, footprintOf(counted));
+    let b: Blocker;
+    if (counted === t) {
+      // As it lies: its outline, its circle and the place it lies in are kept while it lies so (keptOutlineOf).
+      const k = keptOutlineOf(t);
+      if (k.fixed >= 0) continue; // the place it lies in is kept clear below
+      b = k.b;
+    } else {
+      const outline = footprintOf(counted);
+      if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
+      b = blocker(t.id, outline);
+    }
     const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && Math.hypot(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
     if (pile) {
       pile.points.push(...b.poly);

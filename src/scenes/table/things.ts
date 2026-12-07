@@ -18,7 +18,7 @@
 //     their middle.
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
-import { CRATE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
+import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 
 export const SIM = {
@@ -182,15 +182,28 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
  * lies lower than it and covers its middle. (The highest top, not a sum: the answer does not change when a
  * thing is laid somewhere else in the pile.)
  */
-export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUnderAt(list, self, self.p[0], self.p[1], self.p[2]);
+export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUnderAt(list, self, self.p[0], baseY(self), self.p[2]);
+/** No place: `pileAt` asks of a place the thing is not at yet. */
+const NOT_THERE_YET = 1e9;
+/** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
+const upOf = (t: Thing): number => {
+  const d = t.data;
+  return d && typeof d.up === "number" && d.upY === t.p[1] ? d.up : 0;
+};
+/** The height of a thing's middle with what the card raised it by taken off: the very number it had (`upFrom`). */
+const baseY = (t: Thing): number => (upOf(t) > 0 && typeof t.data.upFrom === "number" ? t.data.upFrom : t.p[1]);
+/** The flat thing the last `pileUnderAt` found under the place; undefined when it found none. */
+let pileThing: Thing | undefined;
 /**
  * The same rule for a place the thing is not at yet: how high above the top under (x, z) it would rest if it
  * were laid there now (a thing on its way lands on the pile, `pathAt`). `layAt` asks the same of where it lays.
  */
-export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, 1e9, z);
+export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, NOT_THERE_YET, z);
 const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   let top = -Infinity;
   let selfAt = -1;
+  const here = y !== NOT_THERE_YET;
+  pileThing = undefined;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
     if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
@@ -198,7 +211,13 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     if (dx > FAR || dx < -FAR) continue;
     const dz = z - g.p[2];
     if (dz > FAR || dz < -FAR) continue;
-    if (g.p[1] > y) continue;
+    // Where a thing IS, the ranking card holds up nothing by this rule and no height is read with the card's
+    // lift in it (`liftOverCard` adds the lift after the step): what slides over the card goes as it would
+    // with no card. Where a thing is to be LAID, the card and what lies on it are read as they lie.
+    // (A card Sal has touched and not yet lifted holds up what falls on it, as every flat thing so touched: B1428, 2 e.)
+    if (here && isLow(g.kind) && !g.data?.path) continue;
+    const gy = here ? baseY(g) : g.p[1];
+    if (gy > y) continue;
     // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
     // (A thing Sal has touched and not yet lifted lies there still: `standsYet`.)
     if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
@@ -206,14 +225,18 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     // pile against every card under it, on every tick something near the pile moves.
     const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
     if (!kind || !kind.flat) continue;
-    const gTop = g.p[1] + kind.size[1] / 2;
+    const gTop = gy + kind.size[1] / 2;
     if (!(gTop > top)) continue;
-    if (g.p[1] === y) {
+    // Under the ranking card is what lies lower than the card does. A thin thing whose underside is no lower
+    // than the card's own (a playing card, a bill) is over the card and raised by it, not a thing the card
+    // climbs on to.
+    if (here && isLow(self.kind) && gy - kind.size[1] / 2 >= y - KINDS[self.kind]!.size[1] / 2 - 1e-6) continue;
+    if (gy === y) {
       // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    if (footprintHolds(g, x, z, kind)) top = gTop;
+    if (footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
   }
   return Math.max(0, top - groundYAt(x, z));
 };
@@ -223,14 +246,16 @@ export const settlePiles = (things: ThingsSlice): void => {
     let moved = false;
     const flats = things.list.filter((t) => isFlat(t) && isFree(t) && t.asleep).sort((a, b) => a.p[1] - b.p[1]);
     for (const t of flats) {
-      const y = supportOf(things.list, t) + halfOf(t);
-      if (Math.abs(y - t.p[1]) > 1e-9) { t.p[1] = y; moved = true; }
+      const y = restOf(things.list, t) + halfOf(t);
+      if (Math.abs(y + upOf(t) - t.p[1]) > 1e-9) { dropUp(t); t.p[1] = y; liftOverCard(things.list, [t]); moved = true; }
     }
     if (!moved) return;
   }
 };
-/** The height a thing's underside rests at, where it is now. */
-export const supportOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2]) + pileUnder(list, t);
+/** The height a thing's underside rests at, where it is now, with no card under it read (the step's own number). */
+const restOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2]) + pileUnder(list, t);
+/** The height a thing's underside rests at, where it is now: with what a low card under it holds it up by (`liftOverCard`). */
+export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(list, t) + upOf(t);
 
 /**
  * Where a thing in a hand may be: the hand goes where the player's own hand goes, but what it holds stays
@@ -385,7 +410,9 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   t.where = ground.name === "floor" ? "floor" : "table";
   t.data.on = ground.name;
   if (ground.name !== "floor" && "leftTable" in t.data) delete t.data.leftTable;
+  dropUp(t);
   t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
+  liftOverCard(things.list, [t]);
 };
 
 // ---- one thing, one piece of its path ----
@@ -597,14 +624,17 @@ export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
  *
  * The outlines against the card: the card's own rectangle as it lies; a box's rectangle as it lies or stands;
  * a round thing's circle; a thing on its side, or not upright, the half of its box's longest diagonal. Each is
- * read along the card's two sides only, so near a corner a thing is taken a little sooner than its outline
- * says, never later. Two standing things against each other: as `pushApart` reads them.
+ * read along the card's two sides, and a thing read as a circle off the card's corner by its circle (clearOfCard),
+ * so near a corner a box is taken a little sooner than its outline says, never later. Two standing things against each other: as `pushApart` reads them.
  *
  * What it keeps, in the thing's own data and only while it is awake: `offX`, `offZ` (where it slides to) and
  * `offCardM` (how far it has slid).
  */
-export const OFF_THE_CARD = { speed: 0.3, clearM: REST_CLEAR_M, stepM: 0.005, farM: 0.6, mostM: 1 } as const;
+export const OFF_THE_CARD = { speed: 0.3, clearM: REST_CLEAR_M, stepM: 0.005, farM: 0.6, mostM: 1, headClearM: 0.005, headStepM: 0.0025 } as const;
 const RANKING = "ranking_card";
+const HOUSE = "house_card";
+/** The two cards that lie low and are ridden over: one rule for both (the lead's B1461, 5). */
+export const isLow = (kind: string): boolean => kind === RANKING || kind === HOUSE;
 /**
  * A round thing is read as wide as landing.ts draws it: the 16-sided outline AROUND its circle (roundPoly,
  * LANDING.roundSides), whose corners stand out 1.96 % of the radius (1.35 mm on the ashtray). So the gap the
@@ -619,19 +649,291 @@ const reachOf = (g: Thing, kind: Kind, nx: number, nz: number): number => {
   if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
   return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : reachAlong(g.q, kind, nx, nz);
 };
-/** Is the thing `g`, were its middle at (gx, gz), clear of the card, were the card's middle at (cx, cz)? */
-const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number): boolean => {
-  const size = kindOf(RANKING).size;
+/** The radius a thing is read by when it is read as a circle (a round thing upright; a thing not upright); else, for a box, -1. */
+const roundReachOf = (g: Thing, kind: Kind): number => {
+  if (kind.flat && kind.shape === "box") return -1;
+  if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
+  return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : -1;
+};
+/**
+ * Is the thing `g`, were its middle at (gx, gz), `clear` or more from the card, were the card's middle at (cx, cz)?
+ * A box is read along the card's two sides. A thing read as a circle is read by its circle: beside a side as
+ * before, and off a corner by how far its middle is from the corner (the lead's B1768, 4, Dec 6, 2026. MEASURED
+ * on f18eb4f9 with the house card at (0.010, 0.29): the ashtray, its outline 6.99 mm from the card's off the
+ * card's corner, was read 0.0 mm clear, the square about its circle against the card's rectangle; over a 2 mm
+ * grid with a gap of 10 mm that reading stood up to 31.73 mm under the outlines' gap). The circle is the one
+ * about the 16-sided outline (ROUND_OUT): the reading is never over the outline's gap, and at most 1.96 % of
+ * the radius under it.
+ */
+export const clearOfCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): boolean =>
+  deepInCard(card, cx, cz, g, gKind, gx, gz, clear) === 0;
+/**
+ * 0 where the thing `g`, were its middle at (gx, gz), is `clear` or more from the card (clearOfCard); else how
+ * far at least its middle must be moved for that: for a box the less of what it lacks along the card's two
+ * sides; for a thing read as a circle the same over the card and beside a side, and off a corner what its
+ * middle lacks of its radius and `clear` from the corner.
+ */
+export const deepInCard = (card: Thing, cx: number, cz: number, g: Thing, gKind: Kind, gx: number, gz: number, clear: number = OFF_THE_CARD.clearM): number => {
+  const size = kindOf(card.kind).size;
   const ax = qTurn(card.q, [1, 0, 0]);
   const az = qTurn(card.q, [0, 0, 1]);
   const dx = gx - cx;
   const dz = gz - cz;
-  const du = dx * ax[0] + dz * ax[2];
-  const ru = size[0] / 2 + reachOf(g, gKind, ax[0], ax[2]) + OFF_THE_CARD.clearM;
-  if (du >= ru || du <= -ru) return true;
-  const dv = dx * az[0] + dz * az[2];
-  const rv = size[2] / 2 + reachOf(g, gKind, az[0], az[2]) + OFF_THE_CARD.clearM;
-  return dv >= rv || dv <= -rv;
+  const du = Math.abs(dx * ax[0] + dz * ax[2]);
+  const round = roundReachOf(g, gKind);
+  const ru = size[0] / 2 + (round >= 0 ? round : reachOf(g, gKind, ax[0], ax[2])) + clear;
+  if (du >= ru) return 0;
+  const dv = Math.abs(dx * az[0] + dz * az[2]);
+  const rv = size[2] / 2 + (round >= 0 ? round : reachOf(g, gKind, az[0], az[2])) + clear;
+  if (dv >= rv) return 0;
+  if (round >= 0 && du > size[0] / 2 && dv > size[2] / 2) return Math.max(0, round + clear - Math.hypot(du - size[0] / 2, dv - size[2] / 2));
+  return Math.min(ru - du, rv - dv);
+};
+type Flat2 = readonly [number, number];
+/** The thing's outline seen from above, were its middle at (x, z): as landing.ts draws it (a round thing 16-sided, around its circle). */
+const outlineAt = (g: Thing, kind: Kind, x: number, z: number): Flat2[] => {
+  if ((kind.flat && kind.shape === "box") || (upright(g) && kind.shape !== "disc")) {
+    const ax = qTurn(g.q, [1, 0, 0]);
+    const az = qTurn(g.q, [0, 0, 1]);
+    const w = kind.size[0] / 2;
+    const d = kind.size[2] / 2;
+    return [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]): Flat2 => [x + ax[0] * a! + az[0] * b!, z + ax[2] * a! + az[2] * b!]);
+  }
+  const r = (upright(g) ? Math.max(kind.size[0], kind.size[2]) / 2 : Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2) * ROUND_OUT;
+  const out: Flat2[] = [];
+  for (let i = 0; i < 16; i++) out.push([x + r * Math.cos((i * Math.PI) / 8), z + r * Math.sin((i * Math.PI) / 8)]);
+  return out;
+};
+const side = (a: Flat2, b: Flat2, p: Flat2): number => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+const within = (p: Flat2, poly: readonly Flat2[]): boolean => {
+  let sign = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const c = side(poly[i]!, poly[(i + 1) % poly.length]!, p);
+    if (c === 0) continue;
+    if (sign === 0) sign = Math.sign(c);
+    else if (Math.sign(c) !== sign) return false;
+  }
+  return true;
+};
+const toEdge = (p: Flat2, a: Flat2, b: Flat2): number => {
+  const dx = b[0] - a[0];
+  const dz = b[1] - a[1];
+  const len2 = dx * dx + dz * dz;
+  const k = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
+  return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
+};
+/** How deep the card where it lies and the thing `g`, were its middle at (x, z), lie in one another, by the outlines gapToCard reads (both convex): the least way `g` is moved for the two only to touch; 0 when they are apart. */
+export const depthInCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
+  const a = outlineAt(card, kindOf(card.kind), card.p[0], card.p[2]);
+  const b = outlineAt(g, kind, x, z);
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (!(len > 0)) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const v of a) { const s = v[0] * nx + v[1] * nz; if (s < a0) a0 = s; if (s > a1) a1 = s; }
+      for (const v of b) { const s = v[0] * nx + v[1] * nz; if (s < b0) b0 = s; if (s > b1) b1 = s; }
+      const over = Math.min(a1 - b0, b1 - a0);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return Number.isFinite(least) ? least : 0;
+};
+/** The gap seen from above between the card where it lies and the thing `g`, were its middle at (x, z); 0 when they touch or overlap. */
+export const gapToCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
+  const a = outlineAt(card, kindOf(card.kind), card.p[0], card.p[2]);
+  const b = outlineAt(g, kind, x, z);
+  if (within(a[0]!, b) || within(b[0]!, a)) return 0;
+  let least = Infinity;
+  for (let i = 0; i < a.length; i++) {
+    const a0 = a[i]!;
+    const a1 = a[(i + 1) % a.length]!;
+    for (let j = 0; j < b.length; j++) {
+      const b0 = b[j]!;
+      const b1 = b[(j + 1) % b.length]!;
+      if (side(a0, a1, b0) * side(a0, a1, b1) < 0 && side(b0, b1, a0) * side(b0, b1, a1) < 0) return 0;
+      least = Math.min(least, toEdge(a0, b0, b1), toEdge(b0, a0, a1));
+    }
+  }
+  return least;
+};
+/** How far two outlines (each convex) lie in one another, seen from above: the least way that parts them; 0 when they do not overlap. */
+const deepIn = (a: readonly Flat2[], b: readonly Flat2[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1e-12) continue;
+      const nx = (q[1] - p[1]) / len;
+      const nz = -(q[0] - p[0]) / len;
+      let alo = Infinity;
+      let ahi = -Infinity;
+      let blo = Infinity;
+      let bhi = -Infinity;
+      for (const c of a) { const d = c[0] * nx + c[1] * nz; if (d < alo) alo = d; if (d > ahi) ahi = d; }
+      for (const c of b) { const d = c[0] * nx + c[1] * nz; if (d < blo) blo = d; if (d > bhi) bhi = d; }
+      const over = Math.min(ahi, bhi) - Math.max(alo, blo);
+      if (over <= 0) return 0;
+      if (over < least) least = over;
+    }
+  }
+  return least === Infinity ? 0 : least;
+};
+/**
+ * WHAT LIES FLAT COMES TO REST IN NO STANDING THING'S OUTLINE (the lead's B1480, 5, and B1497, 1, Dec 6, 2026:
+ * "bar 0 things at rest inside another's outline unless lying on it").
+ *
+ * MEASURED before this: a stack driven by a hand at the whiskey bottle came to rest with the bottle's outline
+ * 45.05 mm inside its own (44 such pairs at rest over 12 strokes), and stacks pushed under the bottle's or a
+ * glass's middle lifted it 42.00 mm; `pushApart` reads only the things that are not flat. Now a flat thing
+ * sliding on the table, by itself or under a hand's push, goes about a thing that stands at its own height
+ * (`stopAtStanding`), `REST_CLEAR_M` clear of its outline, or stops there when no turn of a quarter or less
+ * is free. Neither is pushed (the lead's B357: "A sliding thing never pushes another thing"). The two cards
+ * that lie low are not read: the thing goes as it would with no card. What is nearer than that to a standing
+ * thing already (a thing that fell into its outline: NOT MET by name, B1439, 4) may go any way that brings
+ * it no nearer. The hand's own line is not bent here: a straight stroke goes on past a stack that has turned
+ * aside (the second half of B1506, 3, NOT MET by name).
+ *
+ * How deep the flat thing `t`, were its middle at (x, z), lies in the outline of a thing that stands at its
+ * own height; with `clear`, how deep in that outline grown by `clear`. 0 when it is in none.
+ */
+const deepInStanding = (list: readonly Thing[], t: Thing, kind: Kind, x: number, z: number, clear = 0): number => {
+  inWhich = null;
+  const h = halfOf(t);
+  let own: Flat2[] | null = null;
+  let most = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || !hasKind(g.kind) || !lies(g) || isFlat(g)) continue;
+    const dx = g.p[0] - x;
+    const dz = g.p[2] - z;
+    if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
+    const hg = halfOf(g);
+    if (t.p[1] - h >= g.p[1] + hg - 1e-4 || g.p[1] - hg >= t.p[1] + h - 1e-4) continue;
+    own ??= outlineAt(t, kind, x, z);
+    const theirs = outlineAt(g, kindOf(g.kind), g.p[0], g.p[2]);
+    let deep = deepIn(own, theirs);
+    if (clear > 0 && deep === 0) {
+      // Apart: nearer than `clear`, it is in the grown outline by what is short of it.
+      let gap = Infinity;
+      for (let a = 0; a < own.length; a++) for (let b = 0; b < theirs.length; b++) {
+        gap = Math.min(gap, toEdge(own[a]!, theirs[b]!, theirs[(b + 1) % theirs.length]!), toEdge(theirs[b]!, own[a]!, own[(a + 1) % own.length]!));
+      }
+      deep = Math.max(0, clear - gap);
+    } else if (clear > 0) deep += clear;
+    if (deep > most) { most = deep; inWhich = g; }
+  }
+  return most;
+};
+/** The standing thing the last call of `deepInStanding` found the flat thing deepest in; null when in none. */
+let inWhich: Thing | null = null;
+/** Is the thing `g`, were its middle at (x, z), over the card where it lies: outline over outline, seen from above? */
+const overCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): boolean =>
+  !clearOfCard(card, card.p[0], card.p[2], g, kind, x, z, 0) && gapToCard(card, g, kind, x, z) === 0;
+/** The ranking card and the house card, each where it lies on the table, in no hand and on no way. */
+const lyingCards = (list: readonly Thing[]): Thing[] => {
+  // Where each stood in the list last time is tried first (a place to look, nothing more).
+  if (list[rankingAt]?.kind !== RANKING) rankingAt = list.findIndex((g) => g && g.kind === RANKING);
+  if (list[houseAt]?.kind !== HOUSE) houseAt = list.findIndex((g) => g && g.kind === HOUSE);
+  const out: Thing[] = [];
+  const a = rankingAt < 0 ? undefined : list[rankingAt];
+  if (a && lies(a)) out.push(a);
+  const b = houseAt < 0 ? undefined : list[houseAt];
+  if (b && lies(b)) out.push(b);
+  return out;
+};
+/**
+ * WHAT IS OVER THE RANKING CARD LIES ON ITS TOP, BY ITS WHOLE OUTLINE, AND GOES AS IT WOULD WITH NO CARD (the
+ * lead's B1396, 2 and 3, Dec 6, 2026: "what lies low (a card, a bill, the house card, the ranking card) is
+ * ridden over", "each thing's end place the same as with no card, to 1 mm", "a thing passing over neither
+ * sinks into the card nor jumps over 1 mm").
+ *
+ * The step moves every thing as if the card were not there (`pileUnderAt` leaves it out). After the step
+ * each thing that was stepped is raised: one whose outline is over the card's (as `clearOfCard` reads them,
+ * with no gap) and whose underside is lower than the card's top, to the card's top; one that lies on a
+ * raised thing, by as much as that thing. What it was raised by is kept in its own data (`up`, with `upY`,
+ * the height it was raised to, and `upFrom`, the height it had) and taken off again before its next step
+ * (`dropUp`). A height that another hand has set since is left as set.
+ */
+const dropUp = (t: Thing): void => {
+  const d = t.data;
+  if (!d || !("up" in d)) return;
+  if (d.upY === t.p[1] && typeof d.upFrom === "number") t.p[1] = d.upFrom;
+  delete d.up;
+  delete d.upY;
+  delete d.upFrom;
+};
+/** What the lying cards raise the thing by, its underside at `under`: to the top of the card its outline is over. */
+const liftBy = (cards: readonly Thing[], t: Thing, under: number): number => {
+  let up = 0;
+  for (const card of cards) {
+    // One of the two cards is raised over the other only while the other lies at rest.
+    if (card === t || (isLow(t.kind) && !card.asleep)) continue;
+    const dx = t.p[0] - card.p[0];
+    const dz = t.p[2] - card.p[2];
+    if (dx > 0.4 || dx < -0.4 || dz > 0.4 || dz < -0.4) continue;
+    const cardHalf = kindOf(card.kind).size[1] / 2;
+    const cardTop = card.p[1] + cardHalf;
+    if (under >= cardTop - 1e-9 || card.p[1] - cardHalf > under + 1e-6 || cardTop - under <= up) continue;
+    if (overCard(card, t, KINDS[t.kind]!, t.p[0], t.p[2])) up = cardTop - under;
+  }
+  return up;
+};
+/**
+ * A thing that sleeps raised (`up`) is held up by a card that lies under it, or by a raised thing it lies
+ * on. Is it still? When the card has gone from under it (shoved by a hand, taken, gone home) it is not, and
+ * it wakes and comes down to the felt (the lead's B1502, 2, Dec 6, 2026: "a pushed stack crossing the house
+ * card rides no higher than B1396 (3)(d) allows and lies on the felt again after it").
+ */
+const heldUpStill = (list: readonly Thing[], t: Thing): boolean => {
+  const up = upOf(t);
+  if (!(up > 0)) return true;
+  const under = baseY(t) - halfOf(t);
+  let now = liftBy(lyingCards(list), t, under);
+  if (now === 0) {
+    const pile = pileUnder(list, t);
+    const g = pileThing;
+    if (g && pile > 0 && Math.abs(under - (groundYAt(t.p[0], t.p[2]) + pile)) <= SIM.eps) now = upOf(g);
+  }
+  return Math.abs(now - up) <= 1e-9;
+};
+const liftOverCard = (list: readonly Thing[], stepped: readonly Thing[]): void => {
+  const cards = lyingCards(list);
+  if (cards.length === 0) return;
+  const own = (t: Thing): number => liftBy(cards, t, t.p[1] - halfOf(t));
+  const found = new Map<Thing, number>();
+  const liftOf = (t: Thing, deep: number): number => {
+    const had = found.get(t);
+    if (had !== undefined) return had;
+    let up = own(t);
+    if (up === 0 && deep < 32) {
+      const pile = pileUnder(list, t);
+      const g = pileThing;
+      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYAt(t.p[0], t.p[2]) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
+    }
+    found.set(t, up);
+    return up;
+  };
+  for (const t of stepped) {
+    if (!hasKind(t.kind)) continue;
+    liftOf(t, 0);
+  }
+  for (const [t, up] of found) {
+    if (!(up > 0) || !stepped.includes(t)) continue;
+    if (!t.data) t.data = {};
+    t.data.upFrom = t.p[1];
+    t.p[1] += up;
+    t.data.up = up;
+    t.data.upY = t.p[1];
+  }
 };
 /** Is the mover `t`, were its middle at (x, z), clear of the card (or, being the card, of every thing)? */
 const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: number, z: number): boolean => {
@@ -649,30 +951,70 @@ const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: n
   return clearOfCard(card, card.p[0], card.p[2], t, kind, x, z);
 };
 /**
+ * The standing things another thing on its way off a card may stand in, each with the place it is read at:
+ * where it stands, or, while it is still on its way over the table, where it comes to lie by itself, slowed by
+ * the felt as stepOne slows it (the same sum by which slipOffCard reads the mover's own place). The lead's
+ * B1768 (4), Dec 6, 2026. MEASURED on f107110d with the house card at (0.010, 0.29): the keys shoved 35
+ * degrees aslant at 1.5 m/s knock dice.0 on along their own heading; on the tick the keys chose their way off
+ * the card the die was 52.7 mm ahead of them at (0.1400, 0.2560), going on at 0.825 m/s, and barred the way on
+ * where it was on that tick; it came to lie at (0.1848, 0.3407), 36.05 mm clear of the keys' outline at the
+ * place on along their heading, and the keys had turned from a way that was free.
+ */
+interface Stander { g: Thing; x: number; z: number; r: number; hg: number }
+const standersFor = (list: readonly Thing[], t: Thing, h: number): Stander[] => {
+  const out: Stander[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || !isFree(g) || isFlat(g)) continue;
+    let x = g.p[0];
+    let z = g.p[2];
+    const speed = g.asleep ? 0 : Math.hypot(g.v[0], g.v[2]);
+    if (speed > 1e-6 && hasKind(g.kind)) {
+      const slow = (tipped(g) ? 0.08 : kindOf(g.kind).drag) * SIM.gravity * h;
+      let far = 0;
+      if (slow > 0) for (let v = speed; v > 0; v -= slow) far += v * h;
+      x += (g.v[0] / speed) * far;
+      z += (g.v[2] / speed) * far;
+    }
+    out.push({ g, x, z, r: radiusOf(g), hg: halfOf(g) });
+  }
+  return out;
+};
+/**
  * The standing mover `t`, were its middle at (x, z), having come from (px, pz): 0 when it would push no other
  * standing thing; 1 when it stands in one that it is going away from; 2 when it stands in one and is not going
  * away from it. "Stands in": as `pushApart` reads two things that are not flat, their plain radii and their
  * heights, with `clearM` between them, so that a thing on its way off the card pushes nothing (the lead's
- * B357: "A sliding thing never pushes another thing").
+ * B357: "A sliding thing never pushes another thing"). Each other thing is read at the place `standersFor`
+ * gives it.
  */
-const inAStandingThing = (list: readonly Thing[], t: Thing, x: number, z: number, px: number, pz: number): 0 | 1 | 2 => {
+const inAStandingThing = (standers: readonly Stander[], t: Thing, x: number, z: number, px: number, pz: number): 0 | 1 | 2 => {
   const r = radiusOf(t) + OFF_THE_CARD.clearM;
   const h = halfOf(t);
   let out: 0 | 1 | 2 = 0;
-  for (let i = 0; i < list.length; i++) {
-    const g = list[i];
-    if (!g || g === t || !isFree(g) || isFlat(g)) continue;
-    const dx = g.p[0] - x;
-    const dz = g.p[2] - z;
+  for (let i = 0; i < standers.length; i++) {
+    const s = standers[i]!;
+    const g = s.g;
+    const dx = s.x - x;
+    const dz = s.z - z;
     if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
-    const hg = halfOf(g);
-    if (t.p[1] - h >= g.p[1] + hg || g.p[1] - hg >= t.p[1] + h) continue;
+    if (t.p[1] - h >= g.p[1] + s.hg || g.p[1] - s.hg >= t.p[1] + h) continue;
     const far = Math.hypot(dx, dz);
-    if (far >= r + radiusOf(g)) continue;
-    if (far <= Math.hypot(g.p[0] - px, g.p[2] - pz)) return 2;
+    if (far >= r + s.r) continue;
+    if (far <= Math.hypot(s.x - px, s.z - pz)) return 2;
     out = 1;
   }
   return out;
+};
+/**
+ * Is the thing `t`, were its middle at (x, z), past the line as the game counts it (money.ts, isPastLineOf):
+ * inside the ring, or on the far half of the felt from its seat (the player's, for a thing of no seat's)?
+ */
+const pastLine = (t: Thing, x: number, z: number): boolean => {
+  if (Math.hypot(x, z) < LINE.radius) return true;
+  // A thing of no seat's (the roll, the keys, a die) is counted by the player's line (letgo.ts; the hands' port).
+  const seat = SEATS[t.owner !== null && t.owner in SEATS ? (t.owner as keyof typeof SEATS) : "You"];
+  return -seat.facing[0] * x - seat.facing[1] * z < 0;
 };
 /** The sixteen ways tried, as parts of the card's two sides: along them first, then between, then the rest. */
 const OFF_WAYS: readonly (readonly [number, number])[] = [0, 4, 8, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15].map(
@@ -683,13 +1025,29 @@ const forgetOffCard = (t: Thing): void => {
   if ("offX" in t.data) delete t.data.offX;
   if ("offZ" in t.data) delete t.data.offZ;
   if ("offCardM" in t.data) delete t.data.offCardM;
+  if ("offHead" in t.data) delete t.data.offHead;
+  if ("headX" in t.data) delete t.data.headX;
+  if ("headZ" in t.data) delete t.data.headZ;
 };
+/**
+ * What a thing near the card keeps in its own data, beside the three above: `pushed`, true on the tick a hand
+ * pushed it (queries.ts, pushWith), and `headX`, `headZ`, the way it last moved along the table (a unit
+ * length), kept until it sleeps or falls straight down.
+ */
 let rankingAt = -1;
+let houseAt = -1;
 /** The speed (x, z) this step of length `h` for a thing on its way off the card; null when it has none. */
 export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number): [number, number] | null => {
   const O = OFF_THE_CARD;
   const d = t.data;
   const gone = Number(d.offCardM ?? 0);
+  // A hand is pushing it on this tick: it goes as the hand pushes it, as it would with no card.
+  if (d.pushed === true) {
+    if ("offX" in d) delete d.offX;
+    if ("offZ" in d) delete d.offZ;
+    if ("offHead" in d) delete d.offHead;
+    return null;
+  }
   if (typeof d.offX === "number" && typeof d.offZ === "number") {
     // On its way: straight to the place found, and there it stops.
     const ex = d.offX - t.p[0];
@@ -705,24 +1063,88 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
     const k = far <= step ? 1 / h : O.speed / far;
     return [ex * k, ez * k];
   }
-  if (gone >= O.mostM || Math.hypot(t.v[0], t.v[2]) > O.speed) return null;
+  const speed = Math.hypot(t.v[0], t.v[2]);
+  if (gone >= O.mostM || speed > O.speed) return null;
   const list = things.list;
-  const self = t.kind === RANKING;
-  let card: Thing | undefined = self ? t : undefined;
-  if (!self) {
-    // Where the card stood in the list last time is tried first (a place to look, nothing more).
-    if (list[rankingAt]?.kind !== RANKING) rankingAt = list.findIndex((g) => g && g.kind === RANKING);
-    const g = rankingAt < 0 ? undefined : list[rankingAt];
-    if (g && lies(g)) card = g;
-  }
-  // Another thing goes off the card that lies at rest. While the card itself is on its way out from under a
-  // thing, that thing stays.
-  if (!card || (!self && !card.asleep)) return null;
-  if (clearAt(list, t, kind, card, t.p[0], t.p[2])) return null;
+  const self = isLow(t.kind);
+  // Another thing goes off a card that lies at rest. While a card itself is on its way out from under a
+  // thing, that thing stays. One rule for the ranking card and the house card (B1461, 5).
+  const cards: readonly Thing[] = self ? [t] : lyingCards(list).filter((c) => c.asleep);
+  if (cards.length === 0) return null;
+  const overAt = (x: number, z: number): boolean => cards.some((c) => overCard(c, t, kind, x, z));
+  const gapAt = (x: number, z: number): number => cards.reduce((least, c) => Math.min(least, gapToCard(c, t, kind, x, z)), Infinity);
+  // Clear by `clearM`: a card of every thing by its sides (clearAt); another thing of both cards, outline to
+  // outline (the first place found keeps the rest gap and no more, however the thing is turned: B1439, 1).
+  const clearAll = (x: number, z: number): boolean =>
+    self ? clearAt(list, t, kind, t, x, z) : cards.every((c) => clearOfCard(c, c.p[0], c.p[2], t, kind, x, z) || gapToCard(c, t, kind, x, z) >= O.clearM);
+  // A card goes off whatever is nearer to it than `clearM`; another thing goes off a card when it is over it
+  // (a thing that came to lie beside the card, however near, lies where it would with no card: B1396, 3 a).
+  const card = self ? t : cards.find((c) => overCard(c, t, kind, t.p[0], t.p[2]));
+  if (!card || (self && clearAt(list, t, kind, t, t.p[0], t.p[2]))) return null;
   const onFelt = Math.hypot(t.p[0], t.p[2]) <= TABLE.feltRadius;
   const ax = qTurn(card.q, [1, 0, 0]);
   const az = qTurn(card.q, [0, 0, 1]);
   const stands = !self && !isFlat(t);
+  let read: Stander[] | null = null;
+  const standers = (): Stander[] => (read ??= standersFor(list, t, h));
+  // SLID OR PUSHED OVER THE CARD (B1396, 3 a and b): where it would come to lie by itself, slowed by the felt
+  // as stepOne slows it. Clear of the card there: it goes on as it goes, and lies where it would with no
+  // card. On the card there: it goes on along its own heading (the way it slides, or the way it last
+  // moved) to the first place `headClearM` clear of the card's edge, outline to outline. (A heading
+  // that runs off the felt or into a standing thing: the sixteen ways, as below.)
+  const pushedOn = typeof d.headX === "number" && typeof d.headZ === "number";
+  // The side of the line it would end on with no card (the lead's B1461, 3: "what stands past the line is
+  // the game's own count, and a card lying on the felt must not change it"); null for a thing with no heading.
+  let side: boolean | null = null;
+  if (!self && (speed > 1e-6 || pushedOn)) {
+    const ux = speed > 1e-6 ? t.v[0] / speed : Number(d.headX);
+    const uz = speed > 1e-6 ? t.v[2] / speed : Number(d.headZ);
+    const slow = (tipped(t) ? 0.08 : kind.drag) * SIM.gravity * h;
+    let far = 0;
+    for (let v = speed; v > 0; v -= slow) far += v * h;
+    if (!overAt(t.p[0] + ux * far, t.p[2] + uz * far)) return null;
+    side = pastLine(t, t.p[0] + ux * far, t.p[2] + uz * far);
+    // Of the two places along its heading (on, or back) that keep its side, the nearer (the lead's B1480, 2).
+    let best: { m: number; x: number; z: number } | null = null;
+    for (const way of [1, -1]) {
+      const wx = ux * way;
+      const wz = uz * way;
+      const reach = reachOf(t, kind, wx, wz);
+      let last = 0;
+      for (let n = 1; n * O.headStepM <= O.farM; n++) {
+        const m = n * O.headStepM;
+        const x = t.p[0] + wx * m;
+        const z = t.p[2] + wz * m;
+        if (onFelt && Math.hypot(x, z) + reach > TABLE.feltRadius) break;
+        if (stands && inAStandingThing(standers(), t, x, z, t.p[0] + wx * last, t.p[2] + wz * last) === 2) break;
+        last = m;
+        if (gapAt(x, z) < O.headClearM) continue;
+        if (stands && inAStandingThing(standers(), t, x, z, t.p[0] + wx * (m - O.headStepM), t.p[2] + wz * (m - O.headStepM)) !== 0) continue;
+        // The first place: between the last step that was not clear and this one, by halving.
+        let lo = m - O.headStepM;
+        let hi = m;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (gapAt(t.p[0] + wx * mid, t.p[2] + wz * mid) >= O.headClearM) hi = mid;
+          else lo = mid;
+        }
+        if (pastLine(t, t.p[0] + wx * hi, t.p[2] + wz * hi) !== side) break;
+        // How far that place is from where it would come to lie with no card.
+        const from = way === 1 ? Math.abs(hi - far) : hi + far;
+        if (!best || from < best.m - 1e-9) best = { m: from, x: t.p[0] + wx * hi, z: t.p[2] + wz * hi };
+        break;
+      }
+    }
+    if (best) {
+      d.offX = best.x;
+      d.offZ = best.z;
+      d.offHead = true;
+      return slipOffCard(things, t, kind, h);
+    }
+  } else if (!self) {
+    // Put down on a card with no heading: it keeps the side of the line it was put down on.
+    side = pastLine(t, t.p[0], t.p[2]);
+  }
   const shut: boolean[] = [];
   for (let n = 1; n * O.stepM <= O.farM; n++) {
     for (let w = 0; w < OFF_WAYS.length; w++) {
@@ -735,13 +1157,25 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
       if (onFelt && far > 1e-9 && far + reachOf(t, kind, x / far, z / far) > TABLE.feltRadius) { shut[w] = true; continue; }
       if (stands) {
         const k = n - 1;
-        const inOne = inAStandingThing(list, t, x, z, t.p[0] + wx * k * O.stepM, t.p[2] + wz * k * O.stepM);
+        const inOne = inAStandingThing(standers(), t, x, z, t.p[0] + wx * k * O.stepM, t.p[2] + wz * k * O.stepM);
         if (inOne === 2) shut[w] = true;
         if (inOne) continue;
       }
-      if (!clearAt(list, t, kind, card, x, z)) continue;
-      d.offX = x;
-      d.offZ = z;
+      if (!clearAll(x, z)) continue;
+      // The first clear place on this way: between the last step that was not clear and this one, by halving
+      // (B1439, 1: a let-go thing keeps the rest gap from the card and goes no farther than that takes).
+      let lo = (n - 1) * O.stepM;
+      let hi = n * O.stepM;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        if (clearAll(t.p[0] + wx * mid, t.p[2] + wz * mid)) hi = mid;
+        else lo = mid;
+      }
+      const near = !stands || inAStandingThing(standers(), t, t.p[0] + wx * hi, t.p[2] + wz * hi, t.p[0] + wx * lo, t.p[2] + wz * lo) === 0;
+      // The nearest free place on its side of the line (B1461, 3 and 4).
+      if (side !== null && pastLine(t, near ? t.p[0] + wx * hi : x, near ? t.p[2] + wz * hi : z) !== side) continue;
+      d.offX = near ? t.p[0] + wx * hi : x;
+      d.offZ = near ? t.p[2] + wz * hi : z;
       return slipOffCard(things, t, kind, h);
     }
   }
@@ -750,66 +1184,87 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
   return null;
 };
 /**
- * A THING THAT SLIDES TOWARD THE RANKING CARD STOPS AT ITS EDGE (the lead's B1342, 3, Dec 6, 2026: "keep the
- * rule that no thing lies on the card or under it, and make a shoved thing stop at the card's edge instead (its
- * speed into the card taken off as its rim reaches the edge)"). Before, a thing shoved toward the card slid on
- * to it and `slipOffCard` then slid it back to where it began.
+ * THE RANKING CARD OR THE HOUSE CARD, SLIDING, STOPS AT WHAT LIES BESIDE IT (the lead's B1342, 3, Dec 6, 2026;
+ * that ruling's stop of another thing at the card's edge is withdrawn by B1396, 2: what lies low is ridden over).
  *
- * For a thing that lies on something beside the card (its underside lower than the card's top; a thing that
- * has come down on the card's top is `slipOffCard`'s), is clear of the card now (`clearOfCard`, with the same
- * outlines and the same `clearM`) and would not be after this step of length `h`: its speed toward the card,
- * along the card's side it is clear of, is cut to what brings its rim to `clearM` from the edge; what it has
- * along the edge it keeps. For the ranking card itself, sliding toward any thing that lies or stands: its
- * speed is cut to what brings it to the last place where it is clear of every thing (by halving, 12 times).
- * Called with the thing's speed for this step already set; it changes `t.v` only.
+ * For one of the two cards sliding toward any thing that lies or stands: its speed is cut to what brings it to
+ * the last place where it is clear of every thing (by halving, 12 times). Called with the card's speed for
+ * this step already set; it changes `t.v` only.
  */
 const stopAtCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void => {
   if (t.v[0] === 0 && t.v[2] === 0) return;
   const list = things.list;
-  if (t.kind === RANKING) {
-    if (!clearAt(list, t, kind, t, t.p[0], t.p[2]) || clearAt(list, t, kind, t, t.p[0] + t.v[0] * h, t.p[2] + t.v[2] * h)) return;
-    let lo = 0;
-    let hi = 1;
-    for (let i = 0; i < 12; i++) {
+  if (!isLow(t.kind)) return;
+  if (!clearAt(list, t, kind, t, t.p[0], t.p[2]) || clearAt(list, t, kind, t, t.p[0] + t.v[0] * h, t.p[2] + t.v[2] * h)) return;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2;
+    if (clearAt(list, t, kind, t, t.p[0] + t.v[0] * h * mid, t.p[2] + t.v[2] * h * mid)) lo = mid;
+    else hi = mid;
+  }
+  t.v[0] *= lo;
+  t.v[2] *= lo;
+};
+
+/**
+ * A FLAT THING SLIDING GOES ABOUT A STANDING THING (B1497, 1 and B1506, 3; see `deepInStanding`). Called with
+ * the thing's speed for this step already set; it changes `t.v` only. The step is read in pieces of
+ * `OFF_THE_CARD.stepM` (so that no standing thing is stepped over); the first piece that ends nearer than
+ * `REST_CLEAR_M` to a standing thing is halved 12 times to the last place clear of it, and the rest of the
+ * step is turned by the least of sixteenths of a half turn (to a quarter turn at most, first to the side on
+ * which the thing's middle lies off the standing thing's) that keeps it clear. With no such turn it stops
+ * there. A thing that is nearer than that already may go any way that brings it no nearer.
+ */
+const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void => {
+  if (!kind.flat || isLow(t.kind) || (t.v[0] === 0 && t.v[2] === 0)) return;
+  const list = things.list;
+  const dx = t.v[0] * h;
+  const dz = t.v[2] * h;
+  const far = Math.hypot(dx, dz);
+  const now = deepInStanding(list, t, kind, t.p[0], t.p[2], REST_CLEAR_M);
+  const clear = (x: number, z: number): boolean => deepInStanding(list, t, kind, x, z, REST_CLEAR_M) <= now + 1e-9;
+  const n = Math.max(1, Math.ceil(far / OFF_THE_CARD.stepM));
+  for (let i = 1; i <= n; i++) {
+    if (clear(t.p[0] + (dx * i) / n, t.p[2] + (dz * i) / n)) continue;
+    const at = inWhich;
+    let lo = (i - 1) / n;
+    let hi = i / n;
+    for (let k = 0; k < 12; k++) {
       const mid = (lo + hi) / 2;
-      if (clearAt(list, t, kind, t, t.p[0] + t.v[0] * h * mid, t.p[2] + t.v[2] * h * mid)) lo = mid;
+      if (clear(t.p[0] + dx * mid, t.p[2] + dz * mid)) lo = mid;
       else hi = mid;
+    }
+    const x0 = t.p[0] + dx * lo;
+    const z0 = t.p[2] + dz * lo;
+    const rest = far * (1 - lo);
+    const ux = dx / far;
+    const uz = dz / far;
+    // The side on which its middle lies off the standing thing's middle, seen along its way.
+    const first = at && -uz * (t.p[0] - at.p[0]) + ux * (t.p[2] - at.p[2]) < 0 ? -1 : 1;
+    for (let k = 1; k <= 8; k++) {
+      for (const side of [first, -first]) {
+        const a = (side * k * Math.PI) / 16;
+        const wx = ux * Math.cos(a) - uz * Math.sin(a);
+        const wz = ux * Math.sin(a) + uz * Math.cos(a);
+        let free = true;
+        const m = Math.max(1, Math.ceil(rest / OFF_THE_CARD.stepM));
+        for (let j = 1; j <= m && free; j++) free = clear(x0 + (wx * rest * j) / m, z0 + (wz * rest * j) / m);
+        if (!free) continue;
+        t.v[0] = (dx * lo + wx * rest) / h;
+        t.v[2] = (dz * lo + wz * rest) / h;
+        return;
+      }
     }
     t.v[0] *= lo;
     t.v[2] *= lo;
     return;
   }
-  if (list[rankingAt]?.kind !== RANKING) rankingAt = list.findIndex((g) => g && g.kind === RANKING);
-  const card = rankingAt < 0 ? undefined : list[rankingAt];
-  if (!card || !lies(card) || !card.asleep) return;
-  const dx = t.p[0] - card.p[0];
-  const dz = t.p[2] - card.p[2];
-  if (dx > 0.4 || dx < -0.4 || dz > 0.4 || dz < -0.4) return;
-  if (t.p[1] - halfOf(t) >= card.p[1] + halfOf(card) - 1e-6) return;
-  const size = kindOf(RANKING).size;
-  const ax = qTurn(card.q, [1, 0, 0]);
-  const az = qTurn(card.q, [0, 0, 1]);
-  const du = dx * ax[0] + dz * ax[2];
-  const dv = dx * az[0] + dz * az[2];
-  const ru = size[0] / 2 + reachOf(t, kind, ax[0], ax[2]) + OFF_THE_CARD.clearM;
-  const rv = size[2] / 2 + reachOf(t, kind, az[0], az[2]) + OFF_THE_CARD.clearM;
-  const clearU = du >= ru || du <= -ru;
-  const clearV = dv >= rv || dv <= -rv;
-  if (!clearU && !clearV) return;
-  let vu = t.v[0] * ax[0] + t.v[2] * ax[2];
-  let vv = t.v[0] * az[0] + t.v[2] * az[2];
-  const nu = du + vu * h;
-  const nv = dv + vv * h;
-  if (nu >= ru || nu <= -ru || nv >= rv || nv <= -rv) return;
-  // It would come over the card on this step: to the edge and no farther (a hair outside it, so that it reads clear).
-  const hair = 1e-9;
-  if (clearU) vu = ((du > 0 ? ru + hair : -ru - hair) - du) / h;
-  else vv = ((dv > 0 ? rv + hair : -rv - hair) - dv) / h;
-  t.v[0] = ax[0] * vu + az[0] * vv;
-  t.v[2] = ax[2] * vu + az[2] * vv;
 };
 
 const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
+  // What the card raised it by after its last step comes off first (liftOverCard): the step is the same with no card.
+  dropUp(t);
   if (!hasKind(t.kind)) return;
   if (!t.data) t.data = {};
   const kind = kindOf(t.kind);
@@ -826,7 +1281,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   if (isBadVec3(t.w)) {
     t.w = sanitizeSpin(t.w);
   }
-  const top = supportOf(things.list, t);
+  const top = restOf(things.list, t);
   const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
   if (onSomething) {
     t.p[1] = Math.min(ROOM.ceiling - half, top + half);
@@ -858,7 +1313,10 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       if (off) {
         t.v[0] = off[0];
         t.v[2] = off[1];
-      } else stopAtCard(things, t, kind, h);
+      } else {
+        stopAtCard(things, t, kind, h);
+        stopAtStanding(things, t, kind, h);
+      }
     }
   } else {
     // On its way off the ranking card, or the ranking card on its way off a pile's top: it goes level to the
@@ -984,7 +1442,13 @@ interface Seen {
 }
 const seen = new WeakMap<ThingsSlice, Seen>();
 const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
-const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+// The last flag: is the thing held up by the ranking card now (`upOf`)? A card laid on the ranking card lies on
+// it as on a pile; the step after, it lies at the felt's height and the card holds it up by the same 0.8 mm:
+// its place and its turn are the same numbers, and what it holds up is not. Without this flag a sleeper whose
+// middle is over such a card was not looked at again and slept 0.2 mm inside it (tests/table.sim.test.ts, B1206).
+const flagsOf = (t: Thing): number =>
+  (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7) + (upOf(t) > 0 ? 128 : 0);
+const whereOf = (flags: number): number => Math.floor(flags / 16) % 8;
 const remember = (things: ThingsSlice) => {
   const list = things.list;
   let s = seen.get(things);
@@ -1040,12 +1504,12 @@ const changedSince = (things: ThingsSlice): number[] | null => {
 let anyChange = false;
 /** By its flags (flagsOf): held, on a path, or anywhere but on the table or the floor. pileUnder's own three reasons. */
 const holdsNothingUp = (flags: number): boolean => {
-  const where = Math.floor(flags / 16);
+  const where = whereOf(flags);
   return (flags & 2) !== 0 || (flags & 4) !== 0 || (where !== WHERE_CODE.table && where !== WHERE_CODE.floor);
 };
 /** By its flags: asleep and one the solver moves (isFree: not held, not on a path, on the table, on the floor or in the air). */
 const isFreeSleeper = (flags: number): boolean => {
-  const where = Math.floor(flags / 16);
+  const where = whereOf(flags);
   return (flags & 1) !== 0 && (flags & 2) === 0 && (flags & 4) === 0 && (where === WHERE_CODE.table || where === WHERE_CODE.floor || where === WHERE_CODE.air);
 };
 
@@ -1060,6 +1524,16 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
   let awake = false;
   for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
   if (awake) {
+    const stepped: Thing[] = [];
+    const went = new Map<Thing, readonly [number, number]>();
+    for (const card of lyingCards(list)) {
+      for (const t of list) {
+        if (!isFree(t) || t.asleep || t === card || !Array.isArray(t.p)) continue;
+        const dx = t.p[0] - card.p[0];
+        const dz = t.p[2] - card.p[2];
+        if (dx <= 0.4 && dx >= -0.4 && dz <= 0.4 && dz >= -0.4) went.set(t, [t.p[0], t.p[2]]);
+      }
+    }
     for (let s = 0; s < clock.physicsSubsteps; s++) {
       for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h, tick);
       pushApart(things, tick);
@@ -1068,7 +1542,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       if (!isFree(t) || t.asleep) continue;
       if (!t.data) t.data = {};
       const ground = groundAt(t.p[0], t.p[2]);
-      const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
+      const on = undersideOf(t) <= restOf(list, t) + SIM.eps;
       const was = t.where;
       t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
       if (on) t.data.on = ground.name;
@@ -1083,11 +1557,28 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
         t.v = [0, 0, 0];
         settleTurn(t, kindOf(t.kind));
         // Laid to rest by rule: on the top under it and on the flat things lying lower there.
-        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), supportOf(list, t) + halfOf(t));
+        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), restOf(list, t) + halfOf(t));
         t.asleep = true;
         forgetOffCard(t);
       }
+      if ("pushed" in t.data) delete t.data.pushed;
+      stepped.push(t);
+      // The way it went on this tick, for a thing near the card (slipOffCard's heading).
+      const from = went.get(t);
+      if (from) {
+        const mx = t.p[0] - from[0];
+        const mz = t.p[2] - from[1];
+        const far = Math.hypot(mx, mz);
+        if (far > 1e-6) {
+          t.data.headX = mx / far;
+          t.data.headZ = mz / far;
+        } else if (t.where === "air" && "headX" in t.data) {
+          delete t.data.headX;
+          delete t.data.headZ;
+        }
+      }
     }
+    liftOverCard(list, stepped);
   }
   // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
   // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
@@ -1109,7 +1600,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
         for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;
         if (!near) continue;
       }
-      if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
+      if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
     }
     remember(things);
   }

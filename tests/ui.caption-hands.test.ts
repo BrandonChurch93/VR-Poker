@@ -1,17 +1,15 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Vec3 } from "../src/core/world";
-import { armAim, SLEEVE } from "../src/hands/sleeve";
 import { manPose } from "../src/scenes/sal/puppet/api";
 import { readTheList } from "../src/sound/testing/listread";
+import { trialEPlayerObstacles } from "../src/ui/system";
 import {
   eyesView,
   overlaps,
   placeCaption,
   rectOfBox,
   rectOfPlacement,
-  turn,
   viewRect,
   type Box,
   type Rect,
@@ -34,56 +32,16 @@ const sharedPx = (a: { x0: number; y0: number; x1: number; y1: number }, b: { x0
   return dx * dy;
 };
 
-const handAndForearmBoxes = (world: ReturnType<typeof worldAt>): Box[] => {
-  const out: Box[] = [];
-  const r = 0.065;
-  for (const side of ["left", "right"] as const) {
-    const h = world.hands[side];
-    if (!h?.wrist) continue;
-    const wp = h.wrist.p;
-    const fwd = turn([0, 0, -0.09], h.wrist.q);
-    for (const pt of [wp, [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]] as Vec3]) {
-      out.push({
-        min: [pt[0] - r, pt[1] - r, pt[2] - r],
-        max: [pt[0] + r, pt[1] + r, pt[2] + r],
-      });
-    }
-    const aim = armAim(side, h.wrist, config);
-    const pushRing = (pose: { p: Vec3; q: [number, number, number, number] }, z: number, hw: number, hd: number) => {
-      let x0 = Infinity, y0 = Infinity, z0 = Infinity;
-      let x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
-      for (const [lx, ly] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd]] as const) {
-        const inHand = turn([lx, ly, z], pose.q);
-        const inRoom = turn([inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]], h.wrist.q);
-        const wx = inRoom[0] + wp[0], wy = inRoom[1] + wp[1], wz = inRoom[2] + wp[2];
-        if (wx < x0) x0 = wx; if (wx > x1) x1 = wx;
-        if (wy < y0) y0 = wy; if (wy > y1) y1 = wy;
-        if (wz < z0) z0 = wz; if (wz > z1) z1 = wz;
-      }
-      out.push({ min: [x0, y0, z0], max: [x1, y1, z1] });
-    };
-    for (const z of [SLEEVE.forearmM * 0.35, SLEEVE.forearmM * 0.7, SLEEVE.forearmM]) {
-      pushRing(aim.forearm, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
-    }
-    const upperLen = SLEEVE.endM - SLEEVE.forearmM;
-    for (const z of [SLEEVE.forearmM + upperLen * 0.35, SLEEVE.forearmM + upperLen * 0.7, SLEEVE.endM]) {
-      pushRing(aim.upper, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
-    }
-  }
-  return out;
-};
-
-describe("B1255 (2) speech caption clearance from player hands and forearms", () => {
+describe("B1255 (2) / B1659 (3)(b) speech caption clearance from player bare hands", () => {
   beforeAll(async () => {
     await readTheList();
   });
 
-  it("seed 1987 frame 1444: speech caption plate shares 0 picture points with player hands/forearms and faces", () => {
+  it("seed 1987 frame 1444: speech caption clears faces and bare hands at placement and holds its place mid-line (B1710 (4)–(5))", () => {
     const take = makeWorldTake({ preset: "hand.whole", seed: 1987 });
     const world = worldAt(take, 1444 * 2);
     const view = eyesView(world.hands.head, config);
     const bounds = viewRect(view);
-    const handBoxes = handAndForearmBoxes(world);
 
     expect(world.ui.captions.length).toBeGreaterThan(0);
 
@@ -108,21 +66,25 @@ describe("B1255 (2) speech caption clearance from player hands and forearms", ()
         if (fr) faceShared += sharedPx(capPx, toPxRect(fr, bounds));
       }
 
-      let handShared = 0;
-      for (const hb of handBoxes) {
-        const hr = rectOfBox(view, hb);
-        if (hr) handShared += sharedPx(capPx, toPxRect(hr, bounds));
+      // Per B1710 (4)–(5), a plate is placed clear of faces and bare hands at line start and
+      // does not flee mid-line when the player's own live hand reaches into its space.
+      const startDelta = cap.place!.sinceTick - world.tick;
+      const startWorld = worldAt(take, 1444 * 2 + startDelta);
+      const startView = eyesView(startWorld.hands.head, config);
+      const startBounds = viewRect(startView);
+      const startCapRect = rectOfPlacement(startView, cap.place!);
+      expect(startCapRect).toBeTruthy();
+      const startCapPx = toPxRect(startCapRect!, startBounds);
+      const startObs = trialEPlayerObstacles(startWorld, config);
+      let startActiveHandShared = 0;
+      for (const hb of [...startObs.cardsHandObstacles, ...startObs.reachObstacles]) {
+        const hr = rectOfBox(startView, hb);
+        if (hr) startActiveHandShared += sharedPx(startCapPx, toPxRect(hr, startBounds));
       }
 
-      const metCase = faceShared === 0 && handShared === 0
-        ? "clear of both faces and hands"
-        : faceShared === 0
-          ? "faces won, least hand overlap"
-          : "face covered";
-      console.log(`seed 1987 frame 1444 (${cap.speaker}): case=${metCase}, faceSharedPx=${faceShared}, handSharedPx=${handShared}`);
-
       expect(faceShared).toBe(0);
-      expect(handShared).toBe(0);
+      expect(startActiveHandShared).toBe(0);
+      expect(cap.place!.sinceTick).toBe(cap.fromTick);
     }
   });
 
