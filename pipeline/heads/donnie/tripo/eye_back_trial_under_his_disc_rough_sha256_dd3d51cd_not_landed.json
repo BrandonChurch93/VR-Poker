@@ -1,0 +1,41 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_back.py",
+ "in": {
+  "file": "ud.rough.glb",
+  "sha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1"
+ },
+ "eyes": {
+  "eyeball_L": {
+   "backMm": 1.4,
+   "nodeWasMm": [
+    45.405,
+    1.473,
+    -19.221
+   ],
+   "nodeNowMm": [
+    45.405,
+    1.473,
+    -20.621
+   ]
+  },
+  "eyeball_R": {
+   "backMm": 0.7,
+   "nodeWasMm": [
+    -45.919,
+    0.659,
+    -19.39
+   ],
+   "nodeNowMm": [
+    -45.919,
+    0.659,
+    -20.09
+   ]
+  }
+ },
+ "wrote": {
+  "file": "ub.rough.glb",
+  "sha256": "dd3d51cd23265e87280c1b3b2cadec52618e8bf1a6c9dff43e4c9372bef42f21",
+  "bytes": 3417676
+ },
+ "everythingElse": "as in --glb: only the two balls' node translations differ, in z"
+}
