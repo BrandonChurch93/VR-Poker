@@ -1,0 +1,11 @@
+#!/bin/bash
+# ttrial.sh <name> <tier> <faces...>: Sal's tongue trial <name> (fit in /tmp/sal33/<name>), over merge 31 (/tmp/wt26): plain and part mask, front 13.3 and seat 26.3 degrees upright
+n=$1; t=$2; shift 2; cd /tmp/wt26; W=/home/user/workspace/VR-Poker; D=/tmp/sal33/$n; O=/tmp/mouth-proof/sal33/tongue/$n; mkdir -p $D/b $O
+for f in "$@"; do
+python3 $W/pipeline/mouth/bake.py --man sal --glb $D/sal-head.$t.glb --face $f --out $D/b/plain.$t.$f.glb > $D/b/plain.$t.$f.note 2>&1
+python3 /tmp/mi/maskhead.py $D/b/plain.$t.$f.glb $D/b/mask.$t.$f.glb > $D/b/mask.$t.$f.note 2>&1
+node pipeline/mouth/proof.mjs --man Sal --tiers $t --views front,seat --serve $D/b/plain.$t.$f.glb --as ${f}plain --out $O > $O/log.$t.$f.plain.txt 2>&1 || echo "FAILED plain $t $f"
+node pipeline/mouth/proof.mjs --man Sal --tiers $t --views front,seat --serve $D/b/mask.$t.$f.glb --as ${f}mask --out $O > $O/log.$t.$f.mask.txt 2>&1 || echo "FAILED mask $t $f"
+rm -f $D/b/plain.$t.$f.glb $D/b/mask.$t.$f.glb
+done
+echo d > /tmp/mi/ttrial.$n.$t.done
