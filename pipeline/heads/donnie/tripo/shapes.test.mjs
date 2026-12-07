@@ -1760,6 +1760,34 @@ describe("Donnie's open mouth on the page: no skin is drawn inside the mouth's o
   }
 });
 
+/**
+ * B2686 (2), row first: three pale dots of 2 px hang in the black by the image-right corner of rough's mouth at the laugh (both blind
+ * readers on the sheet dc7, STATED by the lead), with a dotted pale edge under them. By trace_box.py they are the skin row 3903 (and
+ * 3902 under it): rows of the corner's web whose points carry COLOR_0 1 between the lining and the skin rows 2918 to 2920 whose points
+ * carry COLOR_0 under 0.03 (laugh_corner_dots_rough_sha256_fa1c1f2c.json). lit_px_in_the_black.py counts lit px (lum 60 or more) with px of
+ * lum under 30 on two opposite sides, held only where they stand in two draws of three (B1988 (4)). The bar is 0 on both drawers.
+ */
+describe("Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2))", () => {
+  for (const tier of ["rough"]) {
+    it(`${tier}, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with black on two opposite sides in two draws of three, read on this head file`, () => {
+      const got = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = JSON.parse(readFileSync(`${DIR}/lit_px_in_the_black_${tier}_laugh_${drawer}.json`, "utf8"));
+        expect(r.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+        expect(r.drawer).toBe(drawer);
+        expect(r.draws.length).toBe(3);
+        expect(r.rules).toEqual({ litIsLumOfAtLeast: 60, blackIsLumUnder: 30, heldInAtLeastDrawsOf3: 2 });
+        expect(r.camera.fovDeg).toBe(26.3);
+        expect(r.face.name).toBe("laughPeakA62f");
+        got[drawer] = r.pxInAtLeastTwoDrawsOfThree;
+        console.log(`donnie tripo head, ${tier}, the laugh, drawer ${drawer}, box ${r.box}: ${r.pxInAtLeastTwoDrawsOfThree} lit px in the black in two draws of three (bar 0), per draw ${r.draws.map((d) => d.counted)}, in one draw only ${r.pxInOneDrawOnly}; groups: ${r.groups.map((g) => `box ${g.box} ${g.px} px`).join("; ")}`);
+      }
+      expect(got.gl).toBe(0);
+      expect(got.ss).toBe(0);
+    });
+  }
+});
+
 // B2529 (1): the hair's builder's step nc1 (his fold_texels_step.py at his commit e0fd29386f56, taken by both readers on his sheet n51, STATED by the
 // lead) is carried into the rough file as it is: 17 texels of the normal picture at the hair's fold, and nothing else. The two readings are
 // glb_rows_diff.py's and pictures_px_differ.py's, of this folder, of the file with the step against the rough before it (sha256 90406a6d).
