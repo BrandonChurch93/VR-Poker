@@ -15,9 +15,10 @@
  * WARM_PASSES passes over the same things and places: the first meets every form, the others give the engine
  * the time to finish what the first began.
  *
- * Nothing of the table that is being set up is read, moved or remembered by this: the calls are made on the
- * table of its own, which is dropped. `warmed` says only that this process has paid, so that a second table
- * set up in it does not pay again.
+ * Nothing of the table that is being set up is read, moved or remembered by these calls: they are made on
+ * the table of its own, which is dropped. `warmed` says only that this process has paid, so that a second
+ * table set up in it does not pay again. Of the table that is being set up only the outlines of its things
+ * are kept (keepOutlines, below), at every set-up.
  */
 import type { ClockNumbers } from "../../core/tick";
 import type { Thing, ThingsSlice } from "../../core/world";
@@ -26,6 +27,8 @@ import type { Card, SeatName } from "../../game/events";
 import { SEAT_NAMES, TABLE } from "./layout";
 import { cardOfThing, dealHands, deckCards, pathEnd, stepPaths } from "./cards";
 import { pushToPot } from "./money";
+import { hasKind } from "./kinds";
+import { keptOutlineOf } from "./landing";
 import { carry, freePlaceNear, hold } from "./queries";
 import { setTable } from "./setup";
 
@@ -79,7 +82,26 @@ const warmPass = (own: ThingsSlice): number => {
   return calls;
 };
 
+/**
+ * THE OUTLINES OF THE TABLE THAT IS BEING SET UP, kept here, outside any tick (landing.ts, keptOutlineOf: the
+ * outline of a thing as it lies, kept on the thing while it lies so). The calls above are made on a table of
+ * their own, so the things of this table had no kept outline, and the first call inside a tick made one for
+ * each of them: 136 outlines in the first call after the hand is dealt, 0 in the calls after it, and that
+ * first call 1.76 to 1.89 ms against a median of 0.90 to 0.93 ms (MEASURED Dec 7, 2026, Node, 89a9aaf8;
+ * Headset: UNKNOWN). Every table set up pays this, not the first in a process alone: the outlines are of its
+ * own things. A thing that has moved since is made anew at its next reading, as before. Nothing of the table
+ * is moved, and nothing is written on its list: tests/table.firstcall holds both (the tables the same thing
+ * for thing; no outline made anew in the first call for a thing that lies as the set-up laid it).
+ */
+const keepOutlines = (things: ThingsSlice): void => {
+  for (let i = 0; i < things.list.length; i++) {
+    const t = things.list[i];
+    if (t && hasKind(t.kind)) keptOutlineOf(t);
+  }
+};
+
 export const warmFreePlace = (things: ThingsSlice, clock: ClockNumbers): void => {
+  keepOutlines(things);
   if (warmed) return;
   warmed = true;
   const own = tableInAHand(things, clock);
