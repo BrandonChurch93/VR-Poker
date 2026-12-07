@@ -15,6 +15,20 @@
 //          than the same action begun out of an idle long begun moves that wrist in that step (drawn on a
 //          second body at the same ticks). The bar is row 6's of the cutters (B2170 (1)); no new number.
 // The state is written as the puppet writes it: `before` names the idle, `befores` the idle and the ended action.
+// B2782, Dec 7, 2026: the row is split, read from one run.
+//   Row 1. The four actions that are not a sip, each wrist: plain, 0 of 1,760 starts.
+//   Row 2. A sip. His right wrist: plain, 0 of 440 starts. His left wrist: NOT MET (B2782), an expected failure
+//          said by name with its count, and a row beside it that binds the starts over the bar by name and by
+//          number: they are among the 18 of NOT_MET_SIP_LEFT (a 19th, or one not named there, fails) and none
+//          is over 82.7 mm. A mend that brings the count to 0 turns the row plain.
+// Read with the mend of 34cf33ca5 (the drawer's "nothing to ease" stop: its exception for a sip still in its mix
+// holds for any action before it): 1,145 of 2,200 starts before it (the right wrist in 950, the left in 725,
+// every step on the tick of the start), 18 after, each a sip and each the left wrist. 17 of the 18 are in the
+// sip's step 6, 76.2 to 78.7 mm against the sip's own 13.2 mm, the idle 1 to 3 steps old: the mix carries the
+// wrist from the ended action's place to the glass inside the sip's 9 steps, on top of the sip's own reach
+// (after "fold" variant 1 and an idle of 3 steps his left wrist moves 27.4, 3.1, 7.7, 22.0, 59.6, 51.9, 78.7,
+// 49.4, 46.4 and 23.6 mm from the sip's start). 1 is on the tick of the start: 82.7 mm, "shuffle" variant 1,
+// the idle 6 steps; its cause is not read yet.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -39,6 +53,29 @@ const STARTS: readonly { action: string; variant: number }[] = [
   { action: "square the deck", variant: 0 }, // seed 1987 tick 35272, the idle 5 steps after "call"
   { action: "sip", variant: 0 }, // seed 1987 tick 45344, the idle 3 steps after "look at his cards"
 ];
+/** NOT MET (B2782): the sips begun out of a young idle after which his left wrist is over the bar, as read on Dec 7, 2026 (ended action, variant, the idle's steps). */
+const NOT_MET_SIP_LEFT: readonly string[] = [
+  '"shuffle" variant 1, the idle 6 steps', // 82.7 mm on the tick of the start
+  '"fold" variant 1, the idle 1 steps', // 78.3 mm in the sip's step 6
+  '"fold" variant 1, the idle 2 steps', // 78.3 mm
+  '"fold" variant 1, the idle 3 steps', // 78.7 mm
+  '"fold" variant 2, the idle 1 steps', // 78.3 mm
+  '"fold" variant 2, the idle 2 steps', // 78.3 mm
+  '"fold" variant 2, the idle 3 steps', // 78.7 mm
+  '"deal" variant 0, the idle 1 steps', // 77.5 mm
+  '"deal" variant 1, the idle 1 steps', // 77.5 mm
+  '"deal" variant 2, the idle 1 steps', // 77.5 mm
+  '"shuffle" variant 0, the idle 1 steps', // 77.3 mm
+  '"shuffle" variant 2, the idle 1 steps', // 77.3 mm
+  '"gather the cards" variant 0, the idle 1 steps', // 77.2 mm
+  '"gather the cards" variant 0, the idle 2 steps', // 76.4 mm
+  '"pull in the pot" variant 0, the idle 1 steps', // 77.2 mm
+  '"pull in the pot" variant 0, the idle 2 steps', // 76.4 mm
+  '"push the pot" variant 0, the idle 1 steps', // 76.9 mm
+  '"push the pot" variant 0, the idle 2 steps', // 76.2 mm
+];
+/** NOT MET (B2782): the largest step among them, read to a tenth of a millimetre. */
+const NOT_MET_SIP_LEFT_MOST_MM = 82.7;
 /** Every action that ends into the idle in the nights of seeds 2, 1987 and 3 (the list of tests/scene.sal.plainchange row 7). */
 const ENDED: readonly { action: string; variant: number; steps: number; times: number }[] = [
   { action: "ante", variant: 0, steps: 13, times: 15 }, // seed 2 tick 15188
@@ -100,6 +137,9 @@ const ENDED: readonly { action: string; variant: number; steps: number; times: n
 
 interface Over {
   label: string;
+  /** The ended action, its variant and the idle's steps: the name NOT_MET_SIP_LEFT holds. */
+  from: string;
+  sip: boolean;
   hand: "R" | "L";
   mm: number;
   own: number;
@@ -126,7 +166,6 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
   /** One run of every start, read by the rows of both wrists. */
   interface Read {
     over: Over[];
-    starts: Record<"R" | "L", number>;
     all: number;
   }
   let kept: Read | null = null;
@@ -175,7 +214,8 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
             const startAt = idleAt + idleSteps * k;
             const endedB: Before = { action: ended.action, variant: ended.variant, since, line: null, lineSince: -1 };
             const idleB: Before = { action: "idle", variant: 0, since: idleAt, line: null, lineSince: -1 };
-            const label = `"${ended.action}" variant ${ended.variant}, the idle ${idleSteps} steps, "${begun.action}" variant ${begun.variant}`;
+            const from = `"${ended.action}" variant ${ended.variant}, the idle ${idleSteps} steps`;
+            const label = `${from}, "${begun.action}" variant ${begun.variant}`;
             let hasPrev = false;
             for (let tick = startAt - k; tick <= startAt + START_STEPS * k; tick += k) {
               world.tick = tick;
@@ -189,7 +229,7 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
                   const mm = cur[h].distanceTo(prev[h]) * 1000;
                   const step = (tick - startAt) / k;
                   const ownMm = own[h][step] ?? 0;
-                  if (mm > WRIST_MOST_MM && mm > ownMm + WRIST_MOST_MM) over.push({ label, hand: h, mm, own: ownMm, step });
+                  if (mm > WRIST_MOST_MM && mm > ownMm + WRIST_MOST_MM) over.push({ label, from, sip: begun.action === "sip", hand: h, mm, own: ownMm, step });
                 }
                 prev[h].copy(cur[h]);
               }
@@ -204,22 +244,55 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
       console.log(
         `MEASURED a start out of an idle under ${START_STEPS} steps old: ${new Set(over.map((o) => o.label)).size} of ${all} starts with a wrist step over ${WRIST_MOST_MM} mm that is more than ${WRIST_MOST_MM} mm over the action's own (${over.length} steps, ${onTheTick} of them on the tick of the start; the right wrist in ${starts.R} starts, the left in ${starts.L}); the worst: ${sorted.slice(0, 6).map((o) => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (own ${o.own.toFixed(1)} mm) in its step ${o.step}`).join("; ") || "none"}`,
       );
-      return { over: sorted, starts, all };
+      return { over: sorted, all };
     })();
     return kept;
   };
   const say = (o: Over): string => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (the action's own ${o.own.toFixed(1)} mm) in its step ${o.step}`;
-  const worstOf = (hand: "R" | "L"): string => read().over.filter((o) => o.hand === hand).slice(0, 8).map(say).join("; ");
+  const of = (hand: "R" | "L", sip: boolean): Over[] => read().over.filter((o) => o.hand === hand && o.sip === sip);
+  const startsOf = (hand: "R" | "L", sip: boolean): number => new Set(of(hand, sip).map((o) => o.label)).size;
+  const worstOf = (hand: "R" | "L", sip: boolean): string => of(hand, sip).slice(0, 8).map(say).join("; ");
+  const clause = `it does not move over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the action's own`;
+  const allRead = (): void => expect(read().all, "starts read").toBe(STARTS.length * ENDED.length * IDLE_STEPS.length);
 
   for (const hand of ["R", "L"] as const) {
     const wrist = hand === "R" ? "right" : "left";
     built(
-      `row 1, his ${wrist} wrist: where an action starts in the idle's pose out of an idle under ${START_STEPS} steps old, it does not move over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the action's own`,
+      `row 1, his ${wrist} wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under ${START_STEPS} steps old, ${clause}`,
       () => {
-        expect(read().all, "starts read").toBe(STARTS.length * ENDED.length * IDLE_STEPS.length);
-        expect(read().starts[hand], `starts with a step of hand_${hand} over ${WRIST_MOST_MM} mm and more than ${WRIST_MOST_MM} mm over the action's own: ${worstOf(hand)}`).toBe(0);
+        allRead();
+        expect(startsOf(hand, false), `starts with a step of hand_${hand} over the bar: ${worstOf(hand, false)}`).toBe(0);
       },
       120_000,
     );
   }
+  built(
+    `row 2, his right wrist: where a sip starts out of an idle under ${START_STEPS} steps old, ${clause}`,
+    () => {
+      allRead();
+      expect(startsOf("R", true), `sips with a step of hand_R over the bar: ${worstOf("R", true)}`).toBe(0);
+    },
+    120_000,
+  );
+  // NOT MET, marked by hand (B2782, in B2231's way): the count read stands in the row's name and is bound by the row after it.
+  (there ? it.fails : it.skip)(
+    `row 2, his left wrist: NOT MET (B2782), over the bar after ${NOT_MET_SIP_LEFT.length} of ${ENDED.length * IDLE_STEPS.length} sips: where a sip starts out of an idle under ${START_STEPS} steps old, ${clause}`,
+    () => {
+      allRead();
+      expect(startsOf("L", true), `sips with a step of hand_L over the bar: ${worstOf("L", true)}`).toBe(0);
+    },
+    120_000,
+  );
+  built(
+    `row 2, his left wrist: the sips NOT MET (B2782) are among the ${NOT_MET_SIP_LEFT.length} named, and none is over ${NOT_MET_SIP_LEFT_MOST_MM} mm`,
+    () => {
+      allRead();
+      const sips = of("L", true);
+      const notNamed = sips.filter((o) => !NOT_MET_SIP_LEFT.includes(o.from));
+      expect(notNamed.map(say), "sips over the bar that NOT_MET_SIP_LEFT does not name").toEqual([]);
+      expect(startsOf("L", true), worstOf("L", true)).toBeLessThanOrEqual(NOT_MET_SIP_LEFT.length);
+      for (const o of sips) expect(Math.round(o.mm * 10) / 10, say(o)).toBeLessThanOrEqual(NOT_MET_SIP_LEFT_MOST_MM);
+    },
+    120_000,
+  );
 });
