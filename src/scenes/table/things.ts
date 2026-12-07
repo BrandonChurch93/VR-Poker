@@ -1441,6 +1441,14 @@ interface Seen {
   n: Float64Array;
 }
 const seen = new WeakMap<ThingsSlice, Seen>();
+/**
+ * Where changedSince writes the places it finds (x, z, old and new, four numbers a thing), and how many
+ * numbers of it are this tick's (the lead's B2023 (4), Dec 6, 2026: kept arrays instead of new ones). Written
+ * and read inside one step and never between two: it holds nothing of the game. It is as long as four times
+ * the longest list remembered (remember makes it longer; changedSince looks at no list not remembered).
+ */
+let changedAt = new Float64Array(0);
+let changedN = 0;
 const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
 // The last flag: is the thing held up by the ranking card now (`upOf`)? A card laid on the ranking card lies on
 // it as on a pile; the step after, it lies at the felt's height and the card holds it up by the same 0.8 mm:
@@ -1456,6 +1464,7 @@ const remember = (things: ThingsSlice) => {
     s = { ids: new Array<string>(list.length), kinds: new Array<string>(list.length), n: new Float64Array(list.length * SEEN_PER) };
     seen.set(things, s);
   }
+  if (changedAt.length < list.length * 4) changedAt = new Float64Array(list.length * 4);
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
@@ -1467,38 +1476,41 @@ const remember = (things: ThingsSlice) => {
   }
 };
 /**
- * The places (x, z, old and new) where something is not as the last step left it; null when the slice
- * was never seen or its list is another list (then everything is looked at).
+ * The places (x, z, old and new) where something is not as the last step left it, written into `changedAt`
+ * (`changedN` numbers of it); false when the slice was never seen or its list is another list (then
+ * everything is looked at). Nothing is made here: no array, no object.
  */
-const changedSince = (things: ThingsSlice): number[] | null => {
+const changedSince = (things: ThingsSlice): boolean => {
   const s = seen.get(things);
   const list = things.list;
   anyChange = false;
-  if (!s || s.ids.length !== list.length) return null;
-  const out: number[] = [];
+  changedN = 0;
+  if (!s || s.ids.length !== list.length) return false;
+  const out = changedAt;
+  let k = 0;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
-    if (!t || s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
+    if (!t || s.ids[i] !== t.id || s.kinds[i] !== t.kind) return false;
     const n = s.n;
-    const px = t.p?.[0] ?? NaN;
-    const py = t.p?.[1] ?? NaN;
-    const pz = t.p?.[2] ?? NaN;
-    const qx = t.q?.[0] ?? NaN;
-    const qy = t.q?.[1] ?? NaN;
-    const qz = t.q?.[2] ?? NaN;
-    const qw = t.q?.[3] ?? NaN;
+    const p = t.p;
+    const q = t.q;
     const flags = flagsOf(t);
-    if (n[o] === px && n[o + 1] === py && n[o + 2] === pz && n[o + 3] === qx && n[o + 4] === qy && n[o + 5] === qz && n[o + 6] === qw && n[o + 7] === flags) continue;
+    // Read plainly, with no "or else" on each number: a number that may be one of two things is boxed on the
+    // heap each time (73 MB a 7,200-tick night, tests/table.steady-alloc.test.ts). A thing with no place or no
+    // turn is never as it was left, as before.
+    if (p && q && n[o] === p[0] && n[o + 1] === p[1] && n[o + 2] === p[2] && n[o + 3] === q[0] && n[o + 4] === q[1] && n[o + 5] === q[2] && n[o + 6] === q[3] && n[o + 7] === flags) continue;
     anyChange = true;
     // A thing that held nothing up before and holds nothing up now (in a hand, on a computed path, in the air,
     // with a man, put away: pileUnder passes each of these by), and is not itself a free sleeper now, changes
     // no sleeper's support: its move is not a place to look near. A card flying along its path is the case
     // that costs: without this every card of the deck was measured against the deck on every tick of a deal.
     if (holdsNothingUp(n[o + 7]) && holdsNothingUp(flags) && !isFreeSleeper(flags)) continue;
-    out.push(n[o], n[o + 2], px, pz);
+    out[k] = n[o]; out[k + 1] = n[o + 2]; out[k + 2] = p ? p[0] ?? NaN : NaN; out[k + 3] = p ? p[2] ?? NaN : NaN;
+    k += 4;
   }
-  return out;
+  changedN = k;
+  return true;
 };
 /** Set by changedSince: true when anything at all is not as the last step left it, a place to look near or not. */
 let anyChange = false;
@@ -1583,8 +1595,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
   // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
   // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
   // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
-  const changed = changedSince(things);
-  if (changed === null || anyChange) {
+  const known = changedSince(things);
+  if (!known || anyChange) {
     for (const t of list) {
       if (!t || !t.asleep || !isFree(t)) continue;
       if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {
@@ -1595,9 +1607,9 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
         wake(t);
         continue;
       }
-      if (changed !== null) {
+      if (known) {
         let near = false;
-        for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;
+        for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= FAR && Math.abs(t.p[2] - changedAt[c + 1]) <= FAR;
         if (!near) continue;
       }
       if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);

@@ -352,18 +352,25 @@ export const fanRowOutline = (): Flat[] => {
   }
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
 };
-export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null =>
-  placeNear(things, id, at, roomM, tally, false);
 /**
- * The place the let-go takes for a named place (releaseTo): freePlaceNear's answer with no margin, but that a
- * lying thing (a stack, a playing card) is read against the piles of every man but its own too (the lead's
- * B1951 (4), Dec 6, 2026: "a stack named among a man's money does not come down inside a pile; the let-go's
- * answer counts the men's piles as taken"). Its own man's piles and the pot are not read: a stack is laid on
- * his own money and into the pot as before. MEASURED before it (tests/table.namedplace on 05322c1f): a stack
- * and a card named the middle of a stack of each man's, 12 of 12 let-goes a seed rested inside his pile.
+ * ONE FUNCTION GIVES BOTH ANSWERS (the lead's B2061, Dec 6, 2026: "one function gives both answers ... By
+ * B1951 (4) the let-go's answer is the right one by a man's money: freePlaceNear takes the same keep-out").
+ * The place the hand is told (freePlaceNear, no margin) and the place the let-go takes for a named place
+ * (letGoPlace, releaseTo) were two readings: the let-go's read a lying thing (a stack, a playing card)
+ * against the piles of every man but its own (B1951 (4): "a stack named among a man's money does not come
+ * down inside a pile; the let-go's answer counts the men's piles as taken"), the hand's did not. So the hand
+ * was told a place among a man's money and the let-go took the thing somewhere else. MEASURED before this
+ * (tests/table.sameplace on cc92b9c3): a stack, 2,335 of 8,405 places of a 10 mm grid on the felt told one
+ * place and taken to another, the farthest 203.0 mm apart; the keys 0 of 8,405. The finding is the hands'
+ * builder's: asked (-0.4, 0.07), told that place, taken to (-0.2440, 0.0730), 156.0 mm away.
+ * Now both are the let-go's reading. Its own man's piles are not read, nor the pot for money: a stack is
+ * laid on his own money and into the pot as before.
  */
-export const letGoPlace = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => placeNear(things, id, at, 0, undefined, true);
-const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined, menStand: boolean): [number, number] | null => {
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null =>
+  placeNear(things, id, at, roomM, tally);
+/** The place the let-go takes for a named place (releaseTo): freePlaceNear's answer with no margin, by name. */
+export const letGoPlace = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => freePlaceNear(things, id, at);
+const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
     const held = playersFan(things);
@@ -392,10 +399,13 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // What the thing is read against, made once for every reading of this call (B1768, 2).
   // A thing that is not flat is read against the stacks and piles too (B1849, 2). Its own home is not: at its
   // home a thing stays (stepLetGoRest), and the keys' home lies nearer his own stacks than the rest gap.
-  // For the let-go's answer a lying thing is read against the other men's piles (letGoPlace).
+  // A lying thing is read against the other men's piles (B1951, 4; B2061), and one that is
+  // not money against the pot's money too (the lead's B1972, 3: a card named on the ante's stack came to rest
+  // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
   const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
-  const menPile = (g: Thing): boolean => g.owner !== null && g.owner !== own && g.data.spot === "pile";
-  const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? (menStand ? menPile : false) : true);
+  const notMoney = !isMoney(t);
+  const menPile = (g: Thing): boolean => (g.owner !== null && g.owner !== own && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
+  const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? menPile : true);
   let homeReady: typeof ready | null = isFlat(t) ? ready : null;
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
   const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);

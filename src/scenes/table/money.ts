@@ -163,7 +163,15 @@ const HEAP_TRIES = 96;
  * z 0.1318, and lay at rest on the card, 11,250 thing-ticks of tests/table.rideover's bar. Of the first 60
  * places 12 put a stack's outline over the ranking card at z 0.170 and 13 at z 0.161.
  * With nothing of the kind in the ring and the n-th place clear of the cards the answer is potPlace(n), unless
- * a piece that went on holds it. When none of the HEAP_TRIES places after the n-th is free, the n-th is taken.
+ * a piece that went on holds it.
+ * WHEN NONE OF THE PLACES READ IS FREE (Dec 6, 2026): the first of them, from the n-th on, that no piece holds
+ * and that is REST_CLEAR_M clear of the two cards; the n-th only when there is none. Before, the n-th was taken
+ * whatever lay there, a card too. The keys staked lie in the heap's middle as the pot's and are no money: their
+ * outline bars most of the heap's places, and once the few left are held every piece fell through to its n-th
+ * place. MEASURED before (tests/table.potfree, the keys in the middle, the men push 45 stacks): 5 of 45 sent
+ * to a place over a card, 0.0 mm from it; and on night.first, seed 5, with the ranking card's middle at z 0.161:
+ * Sal's call, the 11th piece, sent to (-0.0130, 0.0583), lay at rest on the ranking card, its underside 0.80 mm
+ * over the felt (tests/table.rideover, ticks 47913 to 47917).
  */
 export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
   const first = potPlace(n);
@@ -198,11 +206,15 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
   }
   if (notTheHeaps.length === 0 && lows.length === 0) return first;
-  const free = (place: { at: Flat; yaw: number }): boolean => {
-    const outline = footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
-    for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+  const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+  const offTheCards = (outline: Flat[]): boolean => {
     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return true;
+  };
+  const free = (place: { at: Flat; yaw: number }): boolean => {
+    const outline = outlineAt(place);
+    for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+    return offTheCards(outline);
   };
   // A place a piece went on to is held: the next piece's n-th place may be that one.
   const held = (place: { at: Flat }): boolean => heapAt.some((at) => Math.hypot(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
@@ -210,6 +222,11 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
     const place = potPlace(k);
     if (!held(place) && free(place)) return place;
+  }
+  // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
+  for (let k = n; k <= n + HEAP_TRIES; k++) {
+    const place = k === n ? first : potPlace(k);
+    if (!held(place) && offTheCards(outlineAt(place))) return place;
   }
   return first;
 };
