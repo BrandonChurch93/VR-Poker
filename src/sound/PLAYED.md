@@ -149,3 +149,10 @@ Each is a call whose id is not a string or a name the tool can follow (a variabl
 No file of `src/` calls these yet, so their rows are not played today and stay planned.
 
 - src/sound/peanut.ts, `peanutOnHead`: the manager's call M60: the unit that sees a peanut land on a head calls it (phases 3 and 4)
+
+## What the lead ruled to be written in this file
+
+Each line below is a ruling of the lead's, kept in `src/sound/plan.json` (`notes`) and printed here as it stands there. None is read from the code, and the tool checks none against it.
+
+- C1.03 (Vince, "Pace yourself."): the game's list holds no voice file for it; when it plays no file sounds, it lasts its silent length and its caption is shared out over that time by characters (B2359 (3)).
+- A line whose file is not on the site: a wait on it costs its whole bound once a press (B2359 (7)).
