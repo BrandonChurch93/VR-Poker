@@ -762,6 +762,39 @@ def main():
                     r1 = ring1[k]
                     for i in range(len(names)):
                         dX[i][r, :2] += c * (dX[i][r1, :2] - dX[i][r, :2])
+        # `cornerLining` (off unless the fit names it): the lining this fit takes out stood behind each corner and went
+        # farther than the lip's corner in the faces that draw the corner (the smile, the frown). The hollow stands where
+        # it stood, so the deeper rings at a corner take the motion of the corner's lining, sideways and up or down, by
+        # the same share as above: the lining's motion is the mean of the `points` points taken out on that side that
+        # rise most in the side's own smile.
+        cl = rk.get("cornerLining")
+        if cl:
+            gone = np.setdiff1d(np.unique(np.asarray(removed).reshape(-1)), np.unique(np.asarray(kept).reshape(-1)))
+            said = {}
+            Lc = {}
+            for side, nm in ((+1, "mouthSmileLeft"), (-1, "mouthSmileRight")):
+                t = shapes[names.index(nm)][gone, 1]
+                cand = gone[(side * (P[gone, 0] - O[0]) > 0.015)]
+                top = cand[np.argsort(-shapes[names.index(nm)][cand, 1])[:int(cl.get("points", 8))]]
+                Lc[side] = [np.asarray(shapes[i][top], float).mean(0) for i in range(len(names))]
+                said["hisLeft" if side > 0 else "hisRight"] = {"points": [int(x) for x in top], "riseMm": round(float(shapes[names.index(nm)][top, 1].mean()) * 1000, 2)}
+            za = piece["v"].astype(float)[:, 2]; moved = 0
+            for rr in range(2, int(ring.max())):
+                rows_r = np.nonzero(ring == rr)[0]
+                f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(cl.get("share", 1.0))
+                for k, r in enumerate(rows_r):
+                    u = pturn[r]
+                    dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+                    c = float(np.clip(1.0 - dcorner / (float(cl.get("turns", 1.5)) * ct), 0, 1)) if ct > 0 else 0.0
+                    c = c * c * (3 - 2 * c) * f_r
+                    if c <= 0:
+                        continue
+                    side = +1 if X[r, 0] >= O[0] else -1
+                    for i in range(len(names)):
+                        dX[i][r, :2] += c * (Lc[side][i][:2] - dX[i][r, :2])
+                    moved += 1
+            said["hollowPointsMoved"] = moved
+            report["cornerLining"] = said
         half1 = {+1: float(X[ring1, 0].max() - O[0]), -1: float(O[0] - X[ring1, 0].min())}
         widened = {}
         if rk.get("widen", True):

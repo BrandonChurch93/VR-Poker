@@ -477,6 +477,35 @@
    ]
   }
  },
+ "cornerLining": {
+  "hisLeft": {
+   "points": [
+    11791,
+    12066,
+    12062,
+    8972,
+    11794,
+    12065,
+    8975,
+    12072
+   ],
+   "riseMm": 23.07
+  },
+  "hisRight": {
+   "points": [
+    10422,
+    10428,
+    10429,
+    10706,
+    10427,
+    10432,
+    10423,
+    10430
+   ],
+   "riseMm": 22.2
+  },
+  "hollowPointsMoved": 90
+ },
  "rings": {
   "firstRingPointsOnTheLipsEdge": 18,
   "farthestMoveMm": 21.3,
@@ -502,10 +531,10 @@
  "hollowsWallKeptInTheHeadByItsTriangles": {
   "mouthSmileRight": {
    "into": "mouthSmileRight",
-   "placesOutBefore": 20,
+   "placesOutBefore": 10,
    "placesOutAfter": 0,
-   "points": 7,
-   "farthestMm": 3.0
+   "points": 5,
+   "farthestMm": 2.0
   },
   "mouthFrownLeft": {
    "into": "mouthFrownLeft",
@@ -535,23 +564,16 @@
    "points": 3,
    "farthestMm": 2.0
   },
-  "viseme_SS": {
-   "into": "viseme_SS",
-   "placesOutBefore": 2,
-   "placesOutAfter": 0,
-   "points": 4,
-   "farthestMm": 1.0
-  },
   "viseme_aa": {
    "into": "viseme_aa",
    "placesOutBefore": 6,
-   "placesOutAfter": 7,
-   "points": 7,
+   "placesOutAfter": 4,
+   "points": 8,
    "farthestMm": 6.0
   },
   "viseme_E": {
    "into": "viseme_E",
-   "placesOutBefore": 4,
+   "placesOutBefore": 3,
    "placesOutAfter": 0,
    "points": 4,
    "farthestMm": 3.0
@@ -561,7 +583,7 @@
    "placesOutBefore": 9,
    "placesOutAfter": 0,
    "points": 9,
-   "farthestMm": 3.0
+   "farthestMm": 2.0
   },
   "viseme_O": {
    "into": "viseme_O",
@@ -578,24 +600,24 @@
    "farthestMm": 2.0
   },
   "face laugh": {
-   "into": "jawOpen",
-   "placesOutBefore": 32,
+   "into": "mouthSmileLeft",
+   "placesOutBefore": 2,
    "placesOutAfter": 0,
-   "points": 13,
-   "farthestMm": 6.0
+   "points": 4,
+   "farthestMm": 1.0
   },
   "face aa": {
    "into": "viseme_aa",
-   "placesOutBefore": 7,
+   "placesOutBefore": 4,
    "placesOutAfter": 0,
-   "points": 7,
+   "points": 5,
    "farthestMm": 4.0
   },
   "face aaWidest": {
    "into": "jawOpen",
-   "placesOutBefore": 11,
+   "placesOutBefore": 6,
    "placesOutAfter": 0,
-   "points": 9,
+   "points": 11,
    "farthestMm": 1.0
   }
  },
@@ -679,7 +701,7 @@
    "notBroughtIn": 0
   },
   "face laugh": {
-   "into": "jawOpen",
+   "into": "mouthSmileLeft",
    "points": 2,
    "farthestMm": 2.5,
    "notBroughtIn": 0
@@ -692,7 +714,7 @@
   },
   "face aaWidest": {
    "into": "jawOpen",
-   "points": 7,
+   "points": 8,
    "farthestMm": 5.5,
    "notBroughtIn": 0
   }
@@ -710,6 +732,17 @@
    "gumFarthestMm": 2.35,
    "gumPoints": 9
   },
+  "noseSneerRight": {
+   "into": "noseSneerRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
   "viseme_I": {
    "into": "viseme_I",
    "points": 1,
@@ -720,6 +753,17 @@
    "farthestIs": "a gum",
    "gumFarthestMm": 0.85,
    "gumPoints": 1
+  },
+  "viseme_U": {
+   "into": "viseme_U",
+   "points": 4,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 4
   },
   "mouthSmile both": {
    "into": "mouthSmileLeft",
@@ -735,24 +779,13 @@
   "mouthDimple both": {
    "into": "mouthDimpleLeft",
    "points": 2,
-   "farthestMm": 1.1,
+   "farthestMm": 1.35,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
-   "gumFarthestMm": 1.1,
+   "gumFarthestMm": 1.35,
    "gumPoints": 2
-  },
-  "face jawOpen1": {
-   "into": "jawOpen",
-   "points": 3,
-   "farthestMm": 1.6,
-   "notCleared": 0,
-   "farthestToothMm": 0.0,
-   "teeth": {},
-   "farthestIs": "a gum",
-   "gumFarthestMm": 1.6,
-   "gumPoints": 3
   },
   "face aaWidest": {
    "into": "jawOpen",
@@ -795,7 +828,7 @@
     0.07
    ],
    "jawOpen": [
-    35,
+    36,
     25,
     1.47
    ],
@@ -863,7 +896,7 @@
   "facesPushed": {
    "laugh": [
     "jawOpen",
-    22,
+    21,
     8,
     2.62
    ],
@@ -959,7 +992,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7712524,
+  "bytes": 7715604,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,

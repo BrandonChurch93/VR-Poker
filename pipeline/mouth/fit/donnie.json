@@ -167,7 +167,11 @@
   "inMm": 0.5,
   "gapMm": 1.5,
   "gapInAFaceMm": 0.5,
-  "widen": true
+  "widen": true,
+  "cornerLining": {
+   "points": 8,
+   "share": 0.8
+  }
  },
  "oneLight": {
   "toward": [
