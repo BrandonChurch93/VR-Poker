@@ -143,6 +143,9 @@ export interface WorkMemory {
   speedWas: Record<HandSide, number>;
   /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
   slowOn: Record<HandSide, ManName | null>;
+  /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
+  heldWas: Record<HandSide, string | null>;
+  grabbedAt: Map<string, number>;
 }
 export const newWorkMemory = (): WorkMemory => ({
   armed: { left: null, right: null },
@@ -154,6 +157,8 @@ export const newWorkMemory = (): WorkMemory => ({
   touchEndedAt: { left: -1e9, right: -1e9 },
   speedWas: { left: 0, right: 0 },
   slowOn: { left: null, right: null },
+  heldWas: { left: null, right: null },
+  grabbedAt: new Map(),
 });
 
 /** The part of a man's hair the clippers find first (src/shop/items.ts, resolveClippersCut): where a zone is not yet read from the hand. */
@@ -358,6 +363,49 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     }
     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
     mem.touching[side] = man;
+  }
+  return out;
+};
+
+// ---- a hand that takes hold of a man's own thing (kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them") ----
+
+/** A man's own glass in world.things: his name is its owner. His cards and money are the script's (blocks B8, B9) and are not heard. */
+const mansGlass = (t: Thing): ManName | null => (t.kind === "glass" && isManName(t.owner) ? t.owner : null);
+
+/**
+ * The holds of this tick on a man's own glass: a hand of the player's that came to hold it (the hands gave the
+ * hold), or an empty hand whose fingers closed this tick (world.hands.more[side].closedAt) with its wrist within
+ * HAND_LENGTH_M of it. One closing on one glass is heard once, and not again within TOUCH_AGAIN_SECONDS.
+ */
+export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: WorkMemory): HandOnManAction[] => {
+  const out: HandOnManAction[] = [];
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  const hear = (thing: Thing, man: ManName) => {
+    const last = mem.grabbedAt.get(thing.id);
+    mem.grabbedAt.set(thing.id, tick);
+    if (last === undefined || tick - last >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "grab", man, thing: "glass" });
+  };
+  for (const side of SIDES) {
+    const st = world.hands?.[side];
+    const holds = typeof st?.holds === "string" ? st.holds : null;
+    if (holds !== null && holds !== mem.heldWas[side]) {
+      const thing = list.find((t) => t.id === holds);
+      const man = thing ? mansGlass(thing) : null;
+      if (thing && man) hear(thing, man);
+    } else if (holds === null && st && isPlace(st.wrist?.p) && world.hands?.more?.[side]?.closedAt === tick) {
+      let best: Thing | null = null;
+      let least = HAND_LENGTH_M;
+      for (const t of list) {
+        if (mansGlass(t) === null || t.where === "away" || !isPlace(t.p)) continue;
+        const d = dist(st.wrist.p, t.p);
+        if (d <= least) {
+          least = d;
+          best = t;
+        }
+      }
+      if (best) hear(best, mansGlass(best)!);
+    }
+    mem.heldWas[side] = holds;
   }
   return out;
 };
