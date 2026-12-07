@@ -282,6 +282,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     return said;
   };
 
+  /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
+  let byBeats = false;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     if (rawName === "laugh") {
       // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
@@ -346,7 +348,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lineSinceAtStart = s.lineSince;
     let v = 0;
     if (def.variants > 1) {
-      v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
+      // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
+      // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
+      // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips
+      // after tick 45,000 took variants 3, 3, 2, 3, 2, 2, 3 where the night without them takes 1, 1, 2, 1, 3, 1, 2.
+      v = ctx.random.stream(byBeats ? `${ch.unit}.laughbeats` : `${ch.unit}.variant`).int(def.variants);
       if (v === s.lastVariant[name]) v = (v + 1) % def.variants;
     }
     // B752: a push the run squeezed (`ticks` given) is drawn as a variant whose release can be drawn in those
@@ -671,7 +677,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const held = musts.length > 0 || s.queue.length > 0 || s.awaits.length > 0 || s.action === "serve" || (safeActionOf(s.action).kind === "game" && T < s.actionUntil);
       if (span !== null && !held) {
         const step = laughStepOf(span, T - s.lineSince, laughing);
-        if (step === "start") start(s, "laugh", [], T, world, ctx, k);
+        if (step === "start") {
+          byBeats = true;
+          try {
+            start(s, "laugh", [], T, world, ctx, k);
+          } finally {
+            byBeats = false;
+          }
+        }
         else if (step === "stop") start(s, "idle", [], T, world, ctx, k);
       } else if (s.lineId === null && wasSaying !== null && laughing && laughSpanOf(wasSaying) !== null) {
         start(s, "idle", [], T, world, ctx, k);

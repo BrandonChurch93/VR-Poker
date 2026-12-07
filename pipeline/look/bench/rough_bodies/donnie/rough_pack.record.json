@@ -34,8 +34,8 @@
       "painted": true,
       "material": "donnie_painted",
       "triangles": 6964,
-      "shadowTriangles": 1400,
-      "corners": 5486,
+      "shadowTriangles": 1398,
+      "corners": 5187,
       "shadowParts": [
         {
           "name": "donnie_skin",
@@ -55,11 +55,11 @@
         },
         {
           "name": "donnie_jacket_body",
-          "from": 1560,
+          "from": 1756,
           "asked": 350,
-          "triangles": 350,
-          "corners": 177,
-          "error": 0.01459
+          "triangles": 348,
+          "corners": 178,
+          "error": 0.01337
         }
       ],
       "parts": [
@@ -85,11 +85,11 @@
         },
         {
           "name": "donnie_jacket_body",
-          "from": 1560,
+          "from": 1756,
           "asked": 1560,
           "triangles": 1560,
-          "corners": 1084,
-          "error": 0,
+          "corners": 784,
+          "error": 0.00455,
           "colour": [
             0.006000000052154064,
             0.006000000052154064,
@@ -111,11 +111,11 @@
         },
         {
           "name": "donnie_jacket_rib",
-          "from": 1172,
+          "from": 952,
           "asked": 720,
           "triangles": 720,
           "corners": 368,
-          "error": 0.01747,
+          "error": 0.01455,
           "colour": [
             0.00800000037997961,
             0.00800000037997961,
@@ -231,15 +231,15 @@
   "planSha256": "9b1f6531221868a953fe02a06a365bfbb05c2c99937dd6941a69178f332bfda1",
   "from": {
     "file": "out/work/donnie/donnie-body.rough.parts.glb",
-    "bytes": 1926568,
-    "sha256": "8800af7d3acc572b358268a052ff8a2aac81cded44a3df1193ca0f0fa21c4562",
+    "bytes": 1936648,
+    "sha256": "27de3846e94188ff210630b87ab2282b6579aab9e29ad5b8e227ba5568c1dd4f",
     "meshes": 13,
     "materials": 11
   },
   "to": {
     "file": "out/work/donnie/donnie-body.rough.glb",
-    "bytes": 1663448,
-    "sha256": "cd31fd21aa546b46fe8c634250768e0378d3e77a11da4f6f666f9d8c3314a939",
+    "bytes": 1644264,
+    "sha256": "624a69d1df70eebb816299072510c885efee7e87ad952f7ec784e7244af29d84",
     "meshes": 3,
     "materials": 3,
     "nodes": 58,
@@ -251,8 +251,8 @@
     "mainDraws": 2,
     "shadowDraws": 1,
     "trianglesInMainPass": 8408,
-    "trianglesInShadowPass": 1400,
-    "trianglesBothPasses": 9808,
+    "trianglesInShadowPass": 1398,
+    "trianglesBothPasses": 9806,
     "limit": 10000,
     "under": true
   }
