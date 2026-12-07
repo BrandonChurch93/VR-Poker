@@ -1533,11 +1533,11 @@ describe("Donnie's lower lip's height on the page is no more than 0.140 of the m
  * this reader, 72.4 or more at rest and 62.0 in the laugh (it was this builder's own 54.3 and 46.5, F3's with a quarter's room, until
  * that ruling). The green over red's bar is still this builder's own and not ruled: F3's with a quarter's room, 0.524 at rest, 0.490 in
  * the laugh.
- * Two cells a tier and state. The first reads the head's own paint with no light on the mustache's px (Brandon's paint, B970 and
- * B2295 (7): no repaint). The second reads the still. Against the lead's bar his paint itself reads under F3's (lum 57.3 to 57.6
- * against 72.4 and 62.0 at rest): that cell fails by his file's own paint and no mend of it is this builder's to make. Where the second
- * reads under the first, the page draws the paint darker and redder than it is; the json holds the drawn lum over the paint's. Which of
- * the lamps, the tone curve or the grade takes it is not this row's to say: mustache_light_parts_on_the_page.json holds that trace
+ * One cell a tier and state: it reads the still. The cells that held the head's own paint with no light against F3's lit picture are
+ * out of the row by the lead's B2512 (1) (unlit paint against a lit picture is no like measure); the paint's numbers are still printed
+ * beside the page's, with no bar on them (Brandon's paint, B970 and B2295 (7): no repaint). The page's cells are the light's by the
+ * same ruling: where the page reads under the paint, the page draws the paint darker and redder than it is; the json holds the drawn
+ * lum over the paint's, and mustache_light_parts_on_the_page.json holds the trace of which part of the light takes it
  * (light_parts_still.mjs, each part taken away for one draw). The readings must be of this very head file. It says nothing of how the
  * mustache looks.
  */
@@ -1546,16 +1546,9 @@ describe("Donnie's mustache's colour against F3's (B2338 (9), B2488 (4))", () =>
   for (const tier of ["film", "rough"]) {
     for (const [state, says, lum, gr] of [["rest", "at rest", 72.4, 0.524], ["laugh", "at the laugh's peak", 62.0, 0.49]]) {
       const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
-      it(`${tier}, ${says}: the head's own paint on the mustache's px, with no light, is lum ${lum} or more and green over red ${gr} or more, read on this head file`, () => {
-        const p = doc.tiers[tier][state].inTheHeadsOwnPaint;
-        console.log(`donnie tripo head, ${tier}, ${says}, the head's own paint on the mustache's ${doc.tiers[tier][state].px} px (F3 on the sheet lum ${doc.sheetF3[state].onTheSheet.lum}, ${doc.sheetF3[state].onTheSheet.greenOverRed}): ${p.meanColour.join(", ")}, lum ${p.lum}, green over red ${p.greenOverRed}`);
-        expect(doc.tiers[tier].headSha256).toBe(own());
-        expect(p.lum).toBeGreaterThanOrEqual(lum);
-        expect(p.greenOverRed).toBeGreaterThanOrEqual(gr);
-      });
       it(`${tier}, ${says}, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum ${lum} or more and green over red ${gr} or more, read on this head file`, () => {
         const t = doc.tiers[tier][state];
-        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): the mustache's ${t.px} px drawn ${t.onThePage.meanColour.join(", ")}, lum ${t.onThePage.lum}, green over red ${t.onThePage.greenOverRed}; ${t.inTheHeadsOwnPaint.drawnLumOverThePaints} of the paint's lum`);
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): the mustache's ${t.px} px drawn ${t.onThePage.meanColour.join(", ")}, lum ${t.onThePage.lum}, green over red ${t.onThePage.greenOverRed}; ${t.inTheHeadsOwnPaint.drawnLumOverThePaints} of the paint's lum (the head's own paint there, with no light and no bar: ${t.inTheHeadsOwnPaint.meanColour.join(", ")}, lum ${t.inTheHeadsOwnPaint.lum}, green over red ${t.inTheHeadsOwnPaint.greenOverRed}; F3 on the sheet lum ${doc.sheetF3[state].onTheSheet.lum}, ${doc.sheetF3[state].onTheSheet.greenOverRed})`);
         expect(doc.tiers[tier].headSha256).toBe(own());
         expect(t.onThePage.lum).toBeGreaterThanOrEqual(lum);
         expect(t.onThePage.greenOverRed).toBeGreaterThanOrEqual(gr);
