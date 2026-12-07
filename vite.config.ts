@@ -133,6 +133,9 @@ const NIGHT_TESTS = [
   "tests/table.refusedkeys.test.ts",
   "tests/ui.placer-budget.test.ts",
   "tests/world.hand.skin.seat.test.ts",
+  // tests/world.sal.bodymask.whole opens a page and draws the whole game (the packer's f98a3e5d); listed here by the
+  // joiner, in the nights' list and not the browser list, on the lead's B2594 (2) and B2602 (3).
+  "tests/world.sal.bodymask.whole.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a
