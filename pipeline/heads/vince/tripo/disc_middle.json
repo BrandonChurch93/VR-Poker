@@ -1,0 +1,15 @@
+{
+ "what": "lead's B2502 (2): the painted disc's dark middle on the ball's own forward. Each tier, each eye, read on the file alone: the ball's own picture on the ball's own points (placesASide places a side on every triangle, each place counting by the room it takes as seen from the ball's middle: its triangle's area over the count of places, turned to the line of sight from the ball's middle and over its distance squared, so that the disc's near-upright wall counts edge on, as a look from in front sees it; the picture between its four texels). A place is dark where its lum lies under the middle between the picture's dark (the middle value of the places under darkUnder) and its light (the middle value of those over lightOver). The dark's middle is the direction from the ball's middle of the dark places' summed directions, each by its area, taken over the dark places within withinDeg of the middle found before, rounds times over, starting at the ball's own forward (+z of the ball's node). Bound: the angle between that middle and the ball's own forward, at most offMostDeg, each eye, each tier. Told beside, no bar: the same toward his left and up; the middle of the dark's box (halfway between its furthest places toward his left and his right, and up and down); the axis of the circle of the ball through the dark's rim (as disc_yaw_tiers.py finds it) and the rim places it stood on; the dark's share of the room the ball's drawn points take as seen from its middle.",
+ "placesASide": 8,
+ "lightOver": 128,
+ "darkUnder": 64,
+ "withinDeg": 30.0,
+ "rounds": 8,
+ "rimWithinDeg": 0.3,
+ "rimRounds": 6,
+ "rimOffMostDeg": 0.8,
+ "bar": {
+  "offMostDeg": 0.25
+ },
+ "barNote": "lead's B2502 (2): the painted disc with its dark middle on the ball's own forward within 0.25 degrees"
+}
