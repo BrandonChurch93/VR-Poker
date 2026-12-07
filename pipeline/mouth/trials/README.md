@@ -797,3 +797,32 @@ VT9's, blob a64c83cb). MEASURED, cells as above: row A 0.54 / 0.63 / 0.54 / 0.67
 0.36 / 0.27 / 0.20 (0.2000, at the line) / 0.16; row C 0.57 / 0.46 / 0.58 / 0.46; row D 1.25 / 1.22 / 1.29 / 1.31
 with 0 columns over; SHARE 0.43 / 0.35 / 0.39 / 0.34. NOT MET: row B on film on the bench (0.16). Sheet by lot vl3
 (VT3n, VT10), outside the tree, the key to the lead alone.
+
+Film's light on the tongue, two probes on VT9's film file in the game's room (`zeropart.py`, `probelum.py`; laugh's
+peak, 13.3 degrees upright). MEASURED: with the tongue's stored colour at 0 and its normals as fitted (mean
+[0, -0.02, -0.96], turned to the back by `towardByPart`) the still reads lum 22.4 over the top 12 px of the tongue
+(whole tongue 17.6; the hollow 5); with the stored colour at 0 and every tongue normal set to [0, 0, 1] it reads 0.0
+(whole tongue 4.1). So film lays a light no stored colour takes away on a tongue whose normals face away from the eye.
+
+VT11 = VT10 with one change on film alone: the film section carries its own `oneLight` without `towardByPart`, so
+film's tongue is turned toward [0, -0.4, 1] as the lining is (film blob 57a9bb89; rough is VT9's, blob a64c83cb).
+MEASURED on film, room / bench: row A 0.69 / 0.75; row B 0.25 / 0.14; row C 0.58 / 0.46; row D 1.29 / 1.31, 0
+columns; SHARE 0.14 / 0.11 (the tongue reads lum 23.7 and 19.2). NOT MET: SHARE under its band 0.34 to 0.50 in both
+views, row B on the bench. VT11 is dropped; VT10 stays the kind to go on from.
+
+VT10 in the light's own tree with the light's cut (`chainvc.sh VT10`: /tmp/wtlight, agent/b2388-vince-mouth-box at
+2ed3193b5, lights.ts blob 5f5b394a, b29's view, 13.3 degrees upright, rest and laugh's peak, plain and part mask).
+MEASURED at the laugh, rough / film, beside the same kind over merge 31 without the cut in brackets: row A 0.48
+(0.54) / 0.52 (0.54); row B 0.39 (0.36) / 0.18 (0.20); row C 0.57 (0.57) / 0.58 (0.58); row D 1.25 / 1.29 with 0
+columns (the same); SHARE 0.54 (0.43) / 0.42 (0.39); tongue lum 90.8 / 73.2; hollow lum 13.8 / 13.0; gum 295 px (209
+lit and red) / 31 px (4); lining lit 150 / 260 px. NOT MET with the cut: rough's row A (0.48 against 0.50 to 0.80),
+rough's SHARE (0.54 against 0.34 to 0.50), film's row B (0.18 against 0.20 or more).
+
+B2566 (6), the red pieces between the lips at rest (`restrow.py`, the same stills at rest, the box of the lips' line
+x 500-790, y 452-500): bright and red px rough 3,493, film 3,010; by the part mask 3,418 and 2,859 of them are the
+head's skin, 75 and 151 an edge's mix or a thing of the room, and 0 are the piece's. The piece shows 71 px (rough)
+and 3 px (film) of unlit lining at rest in that box (91 and 24 in the mouth's whole box). So the row for the piece
+reads 0 px at rest and was not seen failing: the bright pieces at rest are the head's skin under the light.
+
+B2666 (4), Sal's upper row against his upper lip (`upgeo.py`, read from the file, no draw; `nolips.py`, `sal124.sh`
+for the stills at F1.03 tick 124). See the mail of the day for the numbers.
