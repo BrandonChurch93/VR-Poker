@@ -43,6 +43,7 @@ import his_surface, glbedit, eye_rows as er
 from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('film', 'rough', 'his', 'place', 'kinds', 'out'): ap.add_argument('--' + k, required=True)
+ap.add_argument('--more-looks');   # json {name: {"L": [yaw, pitch], "R": [yaw, pitch], "shapes": {..}}}: looks read beside the tool's own (for readings outside the rows; the rows' json is written without it)
 ap.add_argument('--step-mm', type=float, default=0.1); ap.add_argument('--window-mm', type=float, default=5.4); a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0
 LOOKS = {  # per ball: yaw (+ to his left), pitch (+ down), degrees; the head's shapes
@@ -54,6 +55,7 @@ LOOKS = {  # per ball: yaw (+ to his left), pitch (+ down), degrees; the head's 
     'held': dict(L=(13.75, 2.96), R=(17.97, 2.96), shapes={'eyeLookOutLeft': 0.4296, 'eyeLookInRight': 0.5989, 'eyeLookDownLeft': 0.114, 'eyeLookDownRight': 0.114, 'eyeBlinkLeft': 0.0101, 'eyeBlinkRight': 0.0101}),
     'heldEachBallOnItsOwnLine': dict(L=(-4.04, 2.77), R=(10.48, 4.31), shapes={'eyeLookOutLeft': 0.0637, 'eyeLookInRight': 0.2081, 'eyeLookDownLeft': 0.0579, 'eyeLookDownRight': 0.0579, 'eyeBlinkLeft': 0.0107, 'eyeBlinkRight': 0.0107}),
 }
+if a.more_looks: LOOKS.update({k: dict(L=tuple(v['L']), R=tuple(v['R']), shapes=v['shapes']) for k, v in json.load(open(a.more_looks)).items()})
 def turn(yaw, pitch):
     y, p = np.radians(yaw), np.radians(pitch); Ry = np.array([[np.cos(y), 0, np.sin(y)], [0, 1, 0], [-np.sin(y), 0, np.cos(y)]]); Rx = np.array([[1, 0, 0], [0, np.cos(p), -np.sin(p)], [0, np.sin(p), np.cos(p)]]); return Ry @ Rx
 Pm, T, how = his_surface.placed(a.his, a.place); kind = np.load(a.kinds)['kind']; assert len(kind) == len(T), 'the kinds are not of his file'; Te = T[kind == 5]

@@ -33,7 +33,7 @@ import glbedit, eye_rows as er
 from lid_clear import raster
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--report', required=True)
 ap.add_argument('--margin-mm', type=float, default=0.03); ap.add_argument('--rounds', type=int, default=12); ap.add_argument('--step-mm', type=float, default=0.1); ap.add_argument('--yaw-steps', type=int, default=13); ap.add_argument('--reach-mm', type=float, default=5.0); ap.add_argument('--rim-mm', type=float, default=0.15); ap.add_argument('--back-most-mm', type=float, default=6.0); ap.add_argument('--lever', type=float, default=0.15)
-ap.add_argument('--looks-file'); ap.add_argument('--sides', default='R,L'); ap.add_argument('--under-the-middle-only', action='store_true')   # --looks-file: json {"R": [[yaw, pitch, {shape: weight}], ..], "L": [..]}: ONLY these looks are read, each with the shapes the page had set (the page of 75eaf0d8 turns a ball by its own forward, so its shapes are not the turn's share); --sides: the balls whose lids may move; --under-the-middle-only: only points under the ball's middle height (the lower lid)
+ap.add_argument('--forward-most-mm', type=float, default=1e9); ap.add_argument('--looks-file'); ap.add_argument('--sides', default='R,L'); ap.add_argument('--under-the-middle-only', action='store_true')   # --looks-file: json {"R": [[yaw, pitch, {shape: weight}], ..], "L": [..]}: ONLY these looks are read, each with the shapes the page had set (the page of 75eaf0d8 turns a ball by its own forward, so its shapes are not the turn's share); --sides: the balls whose lids may move; --under-the-middle-only: only points under the ball's middle height (the lower lid)
 a = ap.parse_args(); step = a.step_mm / 1000.0; sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 IN, OUT, UP, DOWN, USE, DOWN_MOST = 30.0, 32.0, 22.0, 26.0, 0.9, 0.45   # src/faces/head.ts eyeTurnDegrees and eyeUse; the page looks down 0.45 at most (the lead, B1971 (3))
 def turn(yaw, pitch):
@@ -93,7 +93,8 @@ push = np.zeros(len(P)); back_ = np.zeros(len(P)); rounds = []
 for r in range(a.rounds + 1):
     ask, left = round_(push); rounds.append(left); print(r, json.dumps(left), flush=True)
     if not ask.any() or r == a.rounds: break
-    push += ask
+    push = np.minimum(push + ask, a.forward_most_mm / 1000.0)   # --forward-most-mm: no point goes further forward than this (a trial's ladder; the places then left are said)
+    if a.forward_most_mm < 1e8 and r >= 2: break
 # the opening's outline is kept at rest and at the rows' looks: where the white was seen and the raised rim now hides it, the socket's points inside the ball
 # (behind it, never seen) go back along -z by the least amounts that show the white there again; a place that hangs on such points by
 # less than --lever of its triangle is left (it would ask for a long way back)
@@ -129,7 +130,7 @@ m2 = dict(m); m2['P'] = P.astype(np.asarray(m['P']).dtype); J2, B2 = glbedit.rep
 J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); d = np.asarray(m3['P'], np.float64) - P0; far = np.linalg.norm(d, axis=1)
 others = all(np.array_equal(np.asarray(m3[k]), np.asarray(m[k])) for k in m if k != 'P' and isinstance(m[k], np.ndarray))
 rep = dict(tool='pipeline/heads/donnie/tripo/lid_over_disc.py', read=os.path.basename(a.glb), readSha256=sha(a.glb), sha256=sha(a.out), bytes=os.path.getsize(a.out), marginMm=a.margin_mm, stepMm=a.step_mm,
-           looksABall=len(eyes['R']['looks']), looksFile=(json.load(open(a.looks_file)) if a.looks_file else None), sides=a.sides, underTheMiddleOnly=a.under_the_middle_only, sitsIn='the rest shape only: points of the lids taken forward along +z, and the socket\'s points inside the ball beside the rim taken back along -z; no shape, no normal, no x or y, no other draw changed',
+           looksABall=len(eyes['R']['looks']), forwardMostMm=(a.forward_most_mm if a.forward_most_mm < 1e8 else None), looksFile=(json.load(open(a.looks_file)) if a.looks_file else None), sides=a.sides, underTheMiddleOnly=a.under_the_middle_only, sitsIn='the rest shape only: points of the lids taken forward along +z, and the socket\'s points inside the ball beside the rim taken back along -z; no shape, no normal, no x or y, no other draw changed',
            pointsTakenForward=int((push > 0).sum()), forwardAtMostMm=round(float(push.max()) * 1000, 3), pointsTakenBack=int((back > 0).sum()), backAtMostMm=round(float(back.max()) * 1000, 3), outlineAtRestAndTheRowsLooks=outline,
            pointsMoved=int((far > 0).sum()), largestMoveMm=round(float(far.max()) * 1000, 3), movedOver1Mm=int((far > 0.001).sum()), movedOverHalfAMm=int((far > 0.0005).sum()), sidewaysMoveAtMostMm=round(float(np.abs(d[:, :2]).max()) * 1000, 6),
            everythingElseInTheDrawAsItWas=bool(others), rounds=rounds, placesLeft={s: rounds[-1][s]['places'] for s in rounds[-1]}, placesLeftOnTrianglesWhollyOutsideTheWhite={s: rounds[-1][s]['onTrianglesWhollyOutsideTheWhite'] for s in rounds[-1]})
