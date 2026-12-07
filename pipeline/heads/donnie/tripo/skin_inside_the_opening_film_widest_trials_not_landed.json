@@ -1,0 +1,833 @@
+{
+ "what": "Film at the widest speech (viseme_aa 1, jawOpen 0.749), from the seat at 26.3, box 700,560,885,695: the skin drawn inside the opening (B2686 (3), B2773 (1)), bar 0. The landed film and the trial f15 (under /tmp, NOT LANDED, named to no one) read by box_px_what.py on a traced still (the machine's gl) and by skin_inside_the_opening_in_memory.py from the triangles alone; then one trial held in memory only, no file written.",
+ "writtenAt": {
+  "commit": "f506229319a077221bc527bfa6f3bd95ce178433"
+ },
+ "landedFilm": {
+  "inMemory": {
+   "head": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f"
+   },
+   "record": {
+    "file": "film.widest.gl.png.record.json",
+    "ofTheHeadFile": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "px": 262,
+   "pxInSmallerGroupsNotCounted": 3,
+   "theOpening": {
+    "px": 5175,
+    "box": [
+     742,
+     560,
+     864,
+     626
+    ]
+   },
+   "kinds": {
+    "the skin": 16228,
+    "the head's own lining": 6043,
+    "a skin row from under the skin at rest, no skin close behind": 1453,
+    "no triangle": 976,
+    "another draw: teeth_lower": 155,
+    "a row that lies under the skin at rest": 120
+   },
+   "groups": [
+    {
+     "px": 99,
+     "box": [
+      749,
+      572,
+      759,
+      590
+     ],
+     "rowsWithTheMostPx": {
+      "9823": 13,
+      "10193": 12,
+      "9820": 10,
+      "10192": 10,
+      "9908": 9
+     }
+    },
+    {
+     "px": 95,
+     "box": [
+      832,
+      601,
+      848,
+      613
+     ],
+     "rowsWithTheMostPx": {
+      "18617": 91,
+      "18616": 4
+     }
+    },
+    {
+     "px": 27,
+     "box": [
+      850,
+      579,
+      855,
+      594
+     ],
+     "rowsWithTheMostPx": {
+      "10458": 10,
+      "10443": 5,
+      "10457": 5,
+      "10414": 2,
+      "10381": 2
+     }
+    },
+    {
+     "px": 15,
+     "box": [
+      855,
+      576,
+      861,
+      583
+     ],
+     "rowsWithTheMostPx": {
+      "10697": 6,
+      "10302": 2,
+      "10698": 2,
+      "10723": 2,
+      "10313": 2
+     }
+    },
+    {
+     "px": 14,
+     "box": [
+      833,
+      614,
+      842,
+      623
+     ],
+     "rowsWithTheMostPx": {
+      "18616": 8,
+      "18597": 4,
+      "18596": 2
+     }
+    },
+    {
+     "px": 5,
+     "box": [
+      746,
+      561,
+      751,
+      566
+     ],
+     "rowsWithTheMostPx": {
+      "9772": 3,
+      "9771": 2
+     }
+    },
+    {
+     "px": 4,
+     "box": [
+      850,
+      573,
+      854,
+      576
+     ],
+     "rowsWithTheMostPx": {
+      "10299": 3,
+      "10300": 1
+     }
+    },
+    {
+     "px": 3,
+     "box": [
+      856,
+      594,
+      859,
+      597
+     ],
+     "rowsWithTheMostPx": {
+      "10731": 3
+     }
+    }
+   ],
+   "rowsWithTheMostPx": {
+    "18617": 91,
+    "9823": 13,
+    "10193": 12,
+    "18616": 12,
+    "9820": 10,
+    "10192": 10,
+    "10458": 10,
+    "9908": 9
+   },
+   "againstBoxPxWhat": {
+    "file": "what.film.json",
+    "ofTheHeadFile": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+    "sameHeadFile": true,
+    "itsPx": 262,
+    "thisPx": 262,
+    "itsGroups": [
+     [
+      99,
+      749,
+      572,
+      759,
+      590
+     ],
+     [
+      95,
+      832,
+      601,
+      848,
+      613
+     ],
+     [
+      27,
+      850,
+      579,
+      855,
+      594
+     ],
+     [
+      15,
+      855,
+      576,
+      861,
+      583
+     ],
+     [
+      14,
+      833,
+      614,
+      842,
+      623
+     ],
+     [
+      5,
+      746,
+      561,
+      751,
+      566
+     ],
+     [
+      4,
+      850,
+      573,
+      854,
+      576
+     ],
+     [
+      3,
+      856,
+      594,
+      859,
+      597
+     ]
+    ],
+    "theseGroups": [
+     [
+      99,
+      749,
+      572,
+      759,
+      590
+     ],
+     [
+      95,
+      832,
+      601,
+      848,
+      613
+     ],
+     [
+      27,
+      850,
+      579,
+      855,
+      594
+     ],
+     [
+      15,
+      855,
+      576,
+      861,
+      583
+     ],
+     [
+      14,
+      833,
+      614,
+      842,
+      623
+     ],
+     [
+      5,
+      746,
+      561,
+      751,
+      566
+     ],
+     [
+      4,
+      850,
+      573,
+      854,
+      576
+     ],
+     [
+      3,
+      856,
+      594,
+      859,
+      597
+     ]
+    ],
+    "groupsTheSame": true,
+    "itsKinds": {
+     "the skin": 16229,
+     "the head's own lining": 6043,
+     "a skin row from under the skin at rest, no skin close behind": 1453,
+     "no triangle": 976,
+     "another draw: teeth_lower": 155,
+     "a row that lies under the skin at rest": 119
+    },
+    "kindsTheSame": false
+   }
+  }
+ },
+ "trialF15": {
+  "boxPxWhatOnItsTracedStill": {
+   "still": {
+    "file": "f15.widest.gl.png",
+    "sha256": "9e010192301b25605624e1e1d3410a9a36cc7d9a0ee773a739ba2ca18b63b112"
+   },
+   "head": {
+    "file": "f15.film.glb",
+    "sha256": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5",
+    "tier": "film"
+   },
+   "skinDrawnInsideTheOpening": {
+    "runsOfAtMostPx": 10,
+    "groupsOfAtLeastPx": 3,
+    "px": 174,
+    "pxInSmallerGroupsNotCounted": 4,
+    "groups": [
+     {
+      "px": 98,
+      "box": [
+       749,
+       569,
+       761,
+       587
+      ]
+     },
+     {
+      "px": 36,
+      "box": [
+       851,
+       576,
+       858,
+       588
+      ]
+     },
+     {
+      "px": 25,
+      "box": [
+       758,
+       621,
+       770,
+       628
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       746,
+       561,
+       751,
+       566
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       850,
+       573,
+       854,
+       576
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       850,
+       592,
+       851,
+       595
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       851,
+       602,
+       853,
+       605
+      ]
+     }
+    ],
+    "meanColour": [
+     182.3,
+     92.8,
+     71.7
+    ],
+    "rowsWithTheMostPx": {
+     "9823": 13,
+     "9873": 13,
+     "9844": 8,
+     "9845": 8,
+     "10458": 8,
+     "9897": 7,
+     "9893": 6,
+     "9874": 6
+    },
+    "pxByRunsOfAtMostPx": {
+     "6": 142,
+     "10": 174,
+     "14": 211
+    }
+   },
+   "kinds": {
+    "the skin": 17422,
+    "the head's own lining": 5370,
+    "no triangle": 976,
+    "another draw: gums": 817,
+    "another draw: teeth_lower": 262,
+    "a skin row from under the skin at rest, no skin close behind": 91,
+    "a row that lies under the skin at rest": 37
+   }
+  },
+  "inMemory": {
+   "head": {
+    "file": "f15.film.glb",
+    "sha256": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5"
+   },
+   "record": {
+    "file": "f15.widest.gl.png.record.json",
+    "ofTheHeadFile": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5",
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "px": 174,
+   "pxInSmallerGroupsNotCounted": 4,
+   "theOpening": {
+    "px": 6483,
+    "box": [
+     743,
+     560,
+     859,
+     637
+    ]
+   },
+   "kinds": {
+    "the skin": 17422,
+    "the head's own lining": 5369,
+    "no triangle": 976,
+    "another draw: gums": 818,
+    "another draw: teeth_lower": 262,
+    "a skin row from under the skin at rest, no skin close behind": 91,
+    "a row that lies under the skin at rest": 37
+   },
+   "groups": [
+    {
+     "px": 98,
+     "box": [
+      749,
+      569,
+      761,
+      587
+     ],
+     "rowsWithTheMostPx": {
+      "9823": 13,
+      "9873": 13,
+      "9844": 8,
+      "9845": 8,
+      "9897": 7
+     }
+    },
+    {
+     "px": 36,
+     "box": [
+      851,
+      576,
+      858,
+      588
+     ],
+     "rowsWithTheMostPx": {
+      "10458": 7,
+      "10443": 5,
+      "10414": 4,
+      "10381": 4,
+      "10727": 4
+     }
+    },
+    {
+     "px": 25,
+     "box": [
+      758,
+      621,
+      770,
+      628
+     ],
+     "rowsWithTheMostPx": {
+      "10042": 6,
+      "10032": 5,
+      "10043": 5,
+      "10025": 3,
+      "10214": 3
+     }
+    },
+    {
+     "px": 5,
+     "box": [
+      746,
+      561,
+      751,
+      566
+     ],
+     "rowsWithTheMostPx": {
+      "9772": 3,
+      "9771": 2
+     }
+    },
+    {
+     "px": 4,
+     "box": [
+      850,
+      573,
+      854,
+      576
+     ],
+     "rowsWithTheMostPx": {
+      "10299": 3,
+      "10300": 1
+     }
+    },
+    {
+     "px": 3,
+     "box": [
+      850,
+      592,
+      851,
+      595
+     ],
+     "rowsWithTheMostPx": {
+      "10458": 1,
+      "10457": 1,
+      "10783": 1
+     }
+    },
+    {
+     "px": 3,
+     "box": [
+      851,
+      602,
+      853,
+      605
+     ],
+     "rowsWithTheMostPx": {
+      "10780": 2,
+      "10492": 1
+     }
+    }
+   ],
+   "rowsWithTheMostPx": {
+    "9823": 13,
+    "9873": 13,
+    "9844": 8,
+    "9845": 8,
+    "10458": 8,
+    "9897": 7,
+    "9893": 6,
+    "9874": 6
+   },
+   "againstBoxPxWhat": {
+    "file": "what.f15.widest.gl.json",
+    "ofTheHeadFile": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5",
+    "sameHeadFile": true,
+    "itsPx": 174,
+    "thisPx": 174,
+    "itsGroups": [
+     [
+      98,
+      749,
+      569,
+      761,
+      587
+     ],
+     [
+      36,
+      851,
+      576,
+      858,
+      588
+     ],
+     [
+      25,
+      758,
+      621,
+      770,
+      628
+     ],
+     [
+      5,
+      746,
+      561,
+      751,
+      566
+     ],
+     [
+      4,
+      850,
+      573,
+      854,
+      576
+     ],
+     [
+      3,
+      850,
+      592,
+      851,
+      595
+     ],
+     [
+      3,
+      851,
+      602,
+      853,
+      605
+     ]
+    ],
+    "theseGroups": [
+     [
+      98,
+      749,
+      569,
+      761,
+      587
+     ],
+     [
+      36,
+      851,
+      576,
+      858,
+      588
+     ],
+     [
+      25,
+      758,
+      621,
+      770,
+      628
+     ],
+     [
+      5,
+      746,
+      561,
+      751,
+      566
+     ],
+     [
+      4,
+      850,
+      573,
+      854,
+      576
+     ],
+     [
+      3,
+      850,
+      592,
+      851,
+      595
+     ],
+     [
+      3,
+      851,
+      602,
+      853,
+      605
+     ]
+    ],
+    "groupsTheSame": true,
+    "itsKinds": {
+     "the skin": 17422,
+     "the head's own lining": 5370,
+     "no triangle": 976,
+     "another draw: gums": 817,
+     "another draw: teeth_lower": 262,
+     "a skin row from under the skin at rest, no skin close behind": 91,
+     "a row that lies under the skin at rest": 37
+    },
+    "kindsTheSame": false
+   }
+  }
+ },
+ "inMemoryTrials": [
+  {
+   "name": "ride",
+   "base": "the landed film",
+   "what": "the 106 points of the 67 rows of the lips' inner face at the two corners (the rows f15 sent back) given, for jawOpen and viseme_aa, the move of the lip loop's nearest point at rest (the loop's 81 points as the second mouth's builder printed them for the film of 86a104da; 14 of the 106 share a loop point's place; the farthest stands 13.65 mm from its loop point)",
+   "px": 420,
+   "groups": [
+    [
+     196,
+     742,
+     574,
+     759,
+     606
+    ],
+    [
+     95,
+     832,
+     601,
+     848,
+     613
+    ],
+    [
+     26,
+     850,
+     579,
+     855,
+     594
+    ],
+    [
+     24,
+     751,
+     608,
+     755,
+     617
+    ],
+    [
+     19,
+     759,
+     614,
+     765,
+     620
+    ],
+    [
+     16,
+     855,
+     576,
+     862,
+     583
+    ],
+    [
+     14,
+     833,
+     614,
+     842,
+     623
+    ],
+    [
+     6,
+     741,
+     611,
+     747,
+     617
+    ],
+    [
+     5,
+     746,
+     561,
+     751,
+     566
+    ],
+    [
+     5,
+     735,
+     599,
+     737,
+     603
+    ],
+    [
+     4,
+     850,
+     573,
+     854,
+     576
+    ],
+    [
+     4,
+     755,
+     621,
+     757,
+     624
+    ],
+    [
+     3,
+     856,
+     594,
+     859,
+     597
+    ],
+    [
+     3,
+     759,
+     600,
+     760,
+     603
+    ]
+   ],
+   "kinds": {
+    "the skin": 15892,
+    "a skin row from under the skin at rest, no skin close behind": 1429,
+    "a row that lies under the skin at rest": 251
+   },
+   "written": "no file"
+  }
+ ]
+}
