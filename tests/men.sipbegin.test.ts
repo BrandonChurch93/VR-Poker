@@ -12,6 +12,10 @@
 // glass), each against the drawn step before it, so the step from the pose before the sip into the sip's first
 // is read too. The steps after the grab, the glass up and the way home are not read by this row.
 //
+// Each step over the bar is printed with the share of the look's turn the sip had taken off on the step before and
+// on this one (`sipOff`) and the yaw as it stood before that taking-off, so the taking-off's own steps can be told
+// from a step of what the faces' reader gave.
+//
 // The bar: 3.0 degrees a drawn step (the lead's number, said here and not tuned toward). The same number
 // tests/men.lookbound holds on a sip drawn from rest OUTSIDE the sip's taking-off of the look's turn; this row
 // reads the nights and leaves no step of the beginning out, the taking-off's steps with it.
@@ -40,7 +44,7 @@ const k = config.clock.tickHz / config.clock.puppetStepHz;
 const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
 
 interface Pose { name: string; step: number }
-interface Shown { drawn: Pose; face: { shoulders: { yaw: number } } | null }
+interface Shown { drawn: Pose; face: { shoulders: { yaw: number } } | null; sipOff: number }
 interface Drawer { drawAt(world: World, tick: number): Shown; sips: ReadonlyMap<string, { grab: number }> }
 const men = async (): Promise<Record<Man, Drawer>> => {
   const held = new Map<string, unknown>();
@@ -57,7 +61,7 @@ const men = async (): Promise<Record<Man, Drawer>> => {
 interface Read { sips: number; steps: number; over: string[]; most: number; at: string }
 const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
   const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
-  const was = {} as Record<Man, number | null>;
+  const was = {} as Record<Man, { yaw: number; off: number } | null>;
   const read = {} as Record<Man, Read>;
   for (const m of MEN) { was[m] = null; read[m] = { sips: 0, steps: 0, over: [], most: 0, at: "none" }; }
   for (;;) {
@@ -71,14 +75,17 @@ const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
       if (!shown.face) throw new Error(`${m}: no face was put on his head at tick ${w.tick}`);
       const yaw = shown.face.shoulders.yaw / RAD;
       const before = was[m];
-      was[m] = yaw;
+      was[m] = { yaw, off: shown.sipOff };
       const row = man.sips.get(shown.drawn.name);
       if (!row || shown.drawn.step > row.grab || before === null) continue;
       const r = read[m];
       if (shown.drawn.step === 0) r.sips++;
       r.steps++;
-      const step = Math.abs(yaw - before);
-      const where = `seed ${seed} ${m} tick ${w.tick} (${shown.drawn.name} step ${shown.drawn.step} of its grab ${row.grab}): ${before.toFixed(2)} to ${yaw.toFixed(2)} degrees, a step of ${step.toFixed(2)}`;
+      const step = Math.abs(yaw - before.yaw);
+      // What the look's turn was before the sip's taking-off (src/scenes/men/sip.ts, `lookEased`: the yaw is the
+      // reader's times 1 less the share taken off), printed so a step can be told from the taking-off's own.
+      const whole = (y: number, off: number): string => (off < 0.999 ? (y / (1 - off)).toFixed(2) : "all taken off");
+      const where = `seed ${seed} ${m} tick ${w.tick} (${shown.drawn.name} step ${shown.drawn.step} of its grab ${row.grab}): ${before.yaw.toFixed(2)} to ${yaw.toFixed(2)} degrees, a step of ${step.toFixed(2)}; taken off ${before.off.toFixed(3)} to ${shown.sipOff.toFixed(3)}; before the taking-off ${whole(before.yaw, before.off)} to ${whole(yaw, shown.sipOff)}`;
       if (step > r.most) { r.most = step; r.at = where; }
       if (step > MOST_DEGREES) r.over.push(where);
     }
