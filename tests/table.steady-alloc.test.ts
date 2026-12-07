@@ -63,6 +63,24 @@
  * in its walks, of a pass of 47.27 and 47.28 MB. The bar of 8.1 MB is half of 16.2; this file's own, not a
  * ruling. That the outline's numbers are the same to the last bit is held by tests/table.landing.test.ts.
  *
+ * THE FIFTH ROW, the pass's largest maker left, named before its mend (B2229, 4; B2341, 5: "then the pass's
+ * largest maker"): the number hyp2 gives (hyp.ts), which comes back in a box of its own on the heap, 16 bytes
+ * each. No list and no object is written where it is made, so no counter in the code can count it; it is read
+ * by size: of V8's samples of the pass under the frame gapBetween 10,673 of 10,677 were of one size, under
+ * shortOfGap 8,107 of 8,664 and under depthBetween 1,321 of 1,321, and that size (528 bytes a sample) is the
+ * one a thing of 16 bytes gives, which a boxed number is (a probe of the same pass with one sample every 512
+ * bytes; not in the repo; that they are numbers is STATED from the size, not read). The engine folds a function it knows into the one that calls it, and what the
+ * folded one makes is then read under the caller's frame; so the row reads hyp2's own frame and the four
+ * frames that ask it over and over under the pass and make next to nothing else there (segDist, gapBetween,
+ * depthBetween in landing.ts; shortOfGap in letgo.ts): under 2.56 MB together. SEEN FAILING (MEASURED, Dec 7,
+ * 2026) on e9c5a649's hyp.ts: 10.24, 10.63 and 10.69 MB (gapBetween 5.18 to 5.43, shortOfGap 4.26 to 4.37,
+ * depthBetween 0.56 to 0.61, hyp2 0.17 to 0.33, segDist 0.00), of a pass of 33.29 to 34.34 MB. The bar of 2.56
+ * MB is a quarter of 10.24; this file's own, not a ruling, and it stands on this file's own reading as the
+ * third and fourth do. The cause was read by a probe on the same bundle (not in the repo): with hyp2's last
+ * line put in segDist as a plain root, gapBetween's frame made 0.07 MB where it had made 5.49; with the two
+ * names `Infinity` and `NaN` no longer read on hyp2's ways out, 0.07 MB again. That hyp2's numbers are the
+ * same to the last bit is held by tests/table.hyp.test.ts.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -116,6 +134,10 @@ const FOOT_A_CALL = 8;
 const IN_FOOT: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: FOOT };
 /** Half of the 16.2 MB it made in its own frame and in the walks it started over one pass of the warm calls made again (see the head). */
 const FOOT_BAR = 8.1;
+/** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
+const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
+/** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
+const BOXED_BAR = 2.56;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -332,6 +354,43 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.calls, `calls of ${FOOT} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
       expect(tally.arrays, `lists with something in them made in ${FOOT} over ${tally.calls} calls (at most ${FOOT_A_CALL} a call)`).toBeLessThanOrEqual(FOOT_A_CALL * tally.calls);
       expect((own + walks) / (1024 * 1024), `MB made in ${FOOT}'s own frame and the walks it starts in the pass, by V8's sampling`).toBeLessThan(FOOT_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (${BOXED.join(", ")}) make under ${BOXED_BAR} MB`, async () => {
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    const b = await bundled();
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      // The names are the bundle's own: a frame that is not found under its name would read 0 MB and pass.
+      const text = fs.readFileSync(b.file, "utf8");
+      const named = BOXED.filter((name) => text.includes(`\n    ${name} = (`));
+      expect(named, "the frames' functions, found under their names in the bundle").toEqual([...BOXED]);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      const own = new Map<string, number>(BOXED.map((name) => [name, 0]));
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        const name = n.callFrame.functionName;
+        if (own.has(name) && n.callFrame.url.endsWith(path.basename(b.file))) own.set(name, own.get(name)! + n.selfSize);
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      const boxed = [...own.values()].reduce((x, y) => x + y, 0);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls; the frames a number of hyp2 comes back in made ${mb(boxed)} MB (${BOXED.map((name) => `${name} ${mb(own.get(name)!)}`).join(", ")}), by V8's sampling (the bar: under ${BOXED_BAR} MB); the pass made ${mb(all)} MB in all (Headset: UNKNOWN)`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(boxed / (1024 * 1024), `MB made in the frames ${BOXED.join(", ")} in the pass, by V8's sampling`).toBeLessThan(BOXED_BAR);
     } finally {
       session.disconnect();
       b.remove();
