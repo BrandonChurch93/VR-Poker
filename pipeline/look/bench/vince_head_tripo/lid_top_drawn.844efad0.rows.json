@@ -1,0 +1,509 @@
+{
+ "what": "the upper lid's top line AS IT IS DRAWN (lead's B2710 (3); both blind readers on the no-look sheet: the dome lower and flatter than his file's, the top line broken, tabs, holes, a 13 px step). Read on the stills with no look and no shape and the mesh named head in the plain standard material (cards_cells.mjs --plain 1, the drawer of lid_fold_drawn's row (a)) against his file's still through the same drawer, lens and place of the head; 13.3 degrees upright, 0.15 mm a px on his eye. HIS OPENING is lid_fold_drawn's: the px within openWithinPx of a ball's middle whose place of his file nearest the lens is of his eye's kind; its top px in a column is where the walk starts, in his still and in the pair's alike. THE TOP LINE in a column of the still, luma (0.2126, 0.7152, 0.0722) smoothed over smoothPx px square: the lid's brightest px lidFromPx to lidToPx px over his opening's top; the darkest px over that one, up to upToPx px over his opening's top; where the two differ by leastContrast or more of 255, the line is the px under the lowest px between them that is darker than midway. It is the edge of the lit lid against the dark of the fold over it, which is what an eye takes for the dome's top. Columns in which his opening is under leastOpeningPx px high, and endsLeftOut of the opening's columns at each end, are not read. Read in the columns where both stills have a line: (1) HEIGHT AT THE MIDDLE: the median over the middle fifth of the columns of this head's row less his (plus is lower in the picture). (2) RISE: the mean row of the outer fifths less the median row of the middle fifth, this head's over his. (3) GREATEST STEP: the greatest change of the line's row between two neighbouring columns, against his. (4) columns in which his still has a line and this head's has none. (5) TABS (lead's B2752 (2)): the stretches of tabColumnsAtMost columns or fewer that leave the line by more than tabLeavesByPx px, the line there being the median of the row over the tabColumnsAtMost columns on each side, which a stretch that short cannot move; counted in his still and in this head's. Read beside, with the tabs: the columns in which this head's line stands more than farFromHisPx px from his (the walk found no dark over the lid there). (6) GREATEST BEND: the greatest of |row[x - k] - 2 row[x] + row[x + k]| over the read columns, k = bendColumns: how far the line at a column leaves the straight between the columns k before and k after it, twice over; a ledge that climbs over a few columns shows here. An eye in which his own still has a line in under leastShareOfColumnsToBind of his opening's columns, or in which his own line steps more than hisOwnStepAtMostToBindPx px, is read and not bound (his far eye at his cards, of which the lens sees a sliver).",
+ "commit": "844efad0008eb3ccba2d0bf8ecac90c36c5182e3",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/lid_top_drawn.py <the work folder no_look.sh and fold_plain.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes> <the heads' commit drawn on>",
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "theStillsDrawnAt": "f1f2fde51334e4c2e63da8f1807f502bef0e98c1",
+ "theDrawer": "both stills through pipeline/heads/vince/tripo/cards_cells.mjs in the page's room and light at the same tick: the pair with --nolook 1 --plain 1 (fold_plain.sh), his file as it came with its own material as the loader gives it, standing where the built head stands (no_look.sh)",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785"
+ },
+ "numbers": {
+  "lidFromPx": 13,
+  "lidToPx": 60,
+  "upToPx": 260,
+  "leastContrast": 40,
+  "smoothPx": 3,
+  "leastOpeningPx": 4,
+  "endsLeftOut": 0.0,
+  "leastColumns": 60,
+  "leastShareOfColumnsToBind": 0.6,
+  "hisOwnStepAtMostToBindPx": 4,
+  "tabColumnsAtMost": 4,
+  "tabLeavesByPx": 3.0,
+  "bendColumns": 8,
+  "farFromHisPx": 40
+ },
+ "bar": {
+  "lowerAtTheMiddleAtMostPx": 2.0,
+  "higherAtTheMiddleAtMostPx": 2.0,
+  "riseAtLeastOfHis": 0.9,
+  "greatestStepOverHisPx": 2,
+  "columnsWithoutALineAtMost": 0
+ },
+ "barNote": "RULED by the lead's B2752 (2) and B2758: this is the row that binds the naming, with four bars: the top line at most 2.0 px lower or higher than his at the lid's middle; the rise at least 0.9 of his; the greatest step at most his + 2 px; 0 columns of his line where this head draws none. The step bar covers the tabs, so the tabs (a stretch of 4 columns or fewer that leaves the line by more than 3 px, B2752 (2)) have no bar of their own: they are counted and read beside. Where the walk finds no dark over the lid and runs up to the brow, the fold is missing there, and the step it makes is bound as it reads (rough, his left eye's outer end). Read beside and bound nowhere: the line's greatest bend over bendColumns columns. A step bar, both tiers. An eye at a tick where the two stills share a line in under leastColumns columns is written NOT READ by name and counts as not met.",
+ "rows": {
+  "film": {
+   "player": {
+    "tick": 4868,
+    "look": "You",
+    "uprightDeg": 13.3,
+    "pxOfAStill": 1920,
+    "eyes": {
+     "left": {
+      "bound": true,
+      "columnsOfHisOpening": 302,
+      "columnsWithHisLine": 302,
+      "columnsWithThisHeadsLine": 302,
+      "columns": 302,
+      "noColumnBetweenThemWithoutALine": true,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 4.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 3.6,
+       "most": 9,
+       "least": -2
+      },
+      "theDomesRisePx": {
+       "his": 35.7,
+       "thisHeads": 35.2,
+       "ofHis": 0.988
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 1,
+       "thisHeads": 8,
+       "bar": 3,
+       "thisHeadsAtColumnPx": 1459
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 4,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 0,
+       "columnsPx": []
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 3.0,
+       "thisHeads": 9.0,
+       "thisHeadsAtColumnPx": 1171
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 2,
+       "thisHeadsEach": [
+        {
+         "fromColumnPx": 1162,
+         "toColumnPx": 1163,
+         "leavesTheLineByPx": 5.0
+        },
+        {
+         "fromColumnPx": 1460,
+         "toColumnPx": 1460,
+         "leavesTheLineByPx": 4.0
+        }
+       ]
+      },
+      "notMet": [
+       "the top line as drawn 4.0 px lower than his at the lid's middle against 2.0",
+       "the top line as drawn steps 8 px between two neighbouring columns against 3 (at column 1459 of the still)"
+      ]
+     },
+     "right": {
+      "bound": true,
+      "columnsOfHisOpening": 352,
+      "columnsWithHisLine": 352,
+      "columnsWithThisHeadsLine": 352,
+      "columns": 352,
+      "noColumnBetweenThemWithoutALine": false,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 6.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 6.6,
+       "most": 15,
+       "least": -6
+      },
+      "theDomesRisePx": {
+       "his": 38.3,
+       "thisHeads": 38.7,
+       "ofHis": 1.013
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 2,
+       "thisHeads": 16,
+       "bar": 4,
+       "thisHeadsAtColumnPx": 361
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 2,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 0,
+       "columnsPx": []
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 3.0,
+       "thisHeads": 20.0,
+       "thisHeadsAtColumnPx": 358
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 0,
+       "thisHeadsEach": []
+      },
+      "notMet": [
+       "the top line as drawn 6.0 px lower than his at the lid's middle against 2.0",
+       "the top line as drawn steps 16 px between two neighbouring columns against 4 (at column 361 of the still)"
+      ]
+     }
+    }
+   },
+   "cards": {
+    "tick": 4980,
+    "look": "cards",
+    "uprightDeg": 13.3,
+    "pxOfAStill": 1920,
+    "eyes": {
+     "left": {
+      "bound": false,
+      "columnsOfHisOpening": 93,
+      "columnsWithHisLine": 93,
+      "columnsWithThisHeadsLine": 92,
+      "columns": 92,
+      "noColumnBetweenThemWithoutALine": false,
+      "columnsOfHisLineWhereThisHeadHasNone": 1,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 5.0,
+      "lowerOverAllColumnsPx": {
+       "mean": -3.2,
+       "most": 18,
+       "least": -56
+      },
+      "theDomesRisePx": {
+       "his": 11.1,
+       "thisHeads": 0.5,
+       "ofHis": 0.045
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 75,
+       "thisHeads": 4,
+       "bar": 77,
+       "thisHeadsAtColumnPx": 1163
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 0,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 4,
+       "columnsPx": [
+        1154,
+        1155,
+        1156,
+        1157
+       ]
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 113.0,
+       "thisHeads": 9.0,
+       "thisHeadsAtColumnPx": 1157
+      },
+      "tabs_readNotBound": {
+       "his": 2,
+       "thisHeads": 0,
+       "thisHeadsEach": []
+      },
+      "notMet": []
+     },
+     "right": {
+      "bound": true,
+      "columnsOfHisOpening": 328,
+      "columnsWithHisLine": 328,
+      "columnsWithThisHeadsLine": 328,
+      "columns": 328,
+      "noColumnBetweenThemWithoutALine": true,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 18.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 12.8,
+       "most": 23,
+       "least": 5
+      },
+      "theDomesRisePx": {
+       "his": 10.3,
+       "thisHeads": 3.9,
+       "ofHis": 0.375
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 1,
+       "thisHeads": 13,
+       "bar": 3,
+       "thisHeadsAtColumnPx": 560
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 4,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 0,
+       "columnsPx": []
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 2.0,
+       "thisHeads": 28.0,
+       "thisHeadsAtColumnPx": 561
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 1,
+       "thisHeadsEach": [
+        {
+         "fromColumnPx": 561,
+         "toColumnPx": 561,
+         "leavesTheLineByPx": 13.0
+        }
+       ]
+      },
+      "notMet": [
+       "the top line as drawn 18.0 px lower than his at the lid's middle against 2.0",
+       "the dome's rise as drawn 0.375 of his against 0.9",
+       "the top line as drawn steps 13 px between two neighbouring columns against 3 (at column 560 of the still)"
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "player": {
+    "tick": 4868,
+    "look": "You",
+    "uprightDeg": 13.3,
+    "pxOfAStill": 1920,
+    "eyes": {
+     "left": {
+      "bound": true,
+      "columnsOfHisOpening": 302,
+      "columnsWithHisLine": 302,
+      "columnsWithThisHeadsLine": 302,
+      "columns": 302,
+      "noColumnBetweenThemWithoutALine": true,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 5.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 3.9,
+       "most": 149,
+       "least": -4
+      },
+      "theDomesRisePx": {
+       "his": 35.7,
+       "thisHeads": 35.5,
+       "ofHis": 0.995
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 1,
+       "thisHeads": 151,
+       "bar": 3,
+       "thisHeadsAtColumnPx": 1462
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 8,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 1,
+       "columnsPx": [
+        1463
+       ]
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 3.0,
+       "thisHeads": 139.0,
+       "thisHeadsAtColumnPx": 1455
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 3,
+       "thisHeadsEach": [
+        {
+         "fromColumnPx": 1163,
+         "toColumnPx": 1163,
+         "leavesTheLineByPx": 3.5
+        },
+        {
+         "fromColumnPx": 1459,
+         "toColumnPx": 1460,
+         "leavesTheLineByPx": 7.0
+        },
+        {
+         "fromColumnPx": 1463,
+         "toColumnPx": 1463,
+         "leavesTheLineByPx": 152.0
+        }
+       ]
+      },
+      "notMet": [
+       "the top line as drawn 5.0 px lower than his at the lid's middle against 2.0",
+       "the top line as drawn steps 151 px between two neighbouring columns against 3 (at column 1462 of the still)"
+      ]
+     },
+     "right": {
+      "bound": true,
+      "columnsOfHisOpening": 352,
+      "columnsWithHisLine": 352,
+      "columnsWithThisHeadsLine": 352,
+      "columns": 352,
+      "noColumnBetweenThemWithoutALine": false,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 7.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 6.6,
+       "most": 13,
+       "least": 1
+      },
+      "theDomesRisePx": {
+       "his": 38.3,
+       "thisHeads": 35.9,
+       "ofHis": 0.939
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 2,
+       "thisHeads": 8,
+       "bar": 4,
+       "thisHeadsAtColumnPx": 422
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 2,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 0,
+       "columnsPx": []
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 3.0,
+       "thisHeads": 14.0,
+       "thisHeadsAtColumnPx": 422
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 1,
+       "thisHeadsEach": [
+        {
+         "fromColumnPx": 422,
+         "toColumnPx": 422,
+         "leavesTheLineByPx": 7.0
+        }
+       ]
+      },
+      "notMet": [
+       "the top line as drawn 7.0 px lower than his at the lid's middle against 2.0",
+       "the top line as drawn steps 8 px between two neighbouring columns against 4 (at column 422 of the still)"
+      ]
+     }
+    }
+   },
+   "cards": {
+    "tick": 4980,
+    "look": "cards",
+    "uprightDeg": 13.3,
+    "pxOfAStill": 1920,
+    "eyes": {
+     "left": {
+      "bound": false,
+      "columnsOfHisOpening": 93,
+      "columnsWithHisLine": 93,
+      "columnsWithThisHeadsLine": 91,
+      "columns": 91,
+      "noColumnBetweenThemWithoutALine": false,
+      "columnsOfHisLineWhereThisHeadHasNone": 2,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 10.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 0.6,
+       "most": 23,
+       "least": -53
+      },
+      "theDomesRisePx": {
+       "his": 11.1,
+       "thisHeads": -1.3,
+       "ofHis": -0.117
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 75,
+       "thisHeads": 3,
+       "bar": 77,
+       "thisHeadsAtColumnPx": 1170
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 0,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 3,
+       "columnsPx": [
+        1155,
+        1156,
+        1157
+       ]
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 113.0,
+       "thisHeads": 9.0,
+       "thisHeadsAtColumnPx": 1167
+      },
+      "tabs_readNotBound": {
+       "his": 2,
+       "thisHeads": 0,
+       "thisHeadsEach": []
+      },
+      "notMet": []
+     },
+     "right": {
+      "bound": true,
+      "columnsOfHisOpening": 328,
+      "columnsWithHisLine": 328,
+      "columnsWithThisHeadsLine": 328,
+      "columns": 328,
+      "noColumnBetweenThemWithoutALine": true,
+      "columnsOfHisLineWhereThisHeadHasNone": 0,
+      "theHeadsLineLowerThanHisAtTheMiddlePx": 16.0,
+      "lowerOverAllColumnsPx": {
+       "mean": 14.9,
+       "most": 19,
+       "least": 7
+      },
+      "theDomesRisePx": {
+       "his": 10.3,
+       "thisHeads": 8.2,
+       "ofHis": 0.801
+      },
+      "theTopLinesGreatestStepPx": {
+       "his": 1,
+       "thisHeads": 1,
+       "bar": 3,
+       "thisHeadsAtColumnPx": 451
+      },
+      "columnsWhereTheLineStepsMoreThanHisGreatest": 0,
+      "columnsWhereTheLineStandsFarFromHis": {
+       "overPx": 40,
+       "columns": 0,
+       "columnsPx": []
+      },
+      "theTopLinesGreatestBendPx_readNotBound": {
+       "his": 2.0,
+       "thisHeads": 4.0,
+       "thisHeadsAtColumnPx": 629
+      },
+      "tabs_readNotBound": {
+       "his": 0,
+       "thisHeads": 0,
+       "thisHeadsEach": []
+      },
+      "notMet": [
+       "the top line as drawn 16.0 px lower than his at the lid's middle against 2.0",
+       "the dome's rise as drawn 0.801 of his against 0.9"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film, player (tick 4868), his left eye: the top line as drawn 4.0 px lower than his at the lid's middle against 2.0",
+  "film, player (tick 4868), his left eye: the top line as drawn steps 8 px between two neighbouring columns against 3 (at column 1459 of the still)",
+  "film, player (tick 4868), his right eye: the top line as drawn 6.0 px lower than his at the lid's middle against 2.0",
+  "film, player (tick 4868), his right eye: the top line as drawn steps 16 px between two neighbouring columns against 4 (at column 361 of the still)",
+  "film, cards (tick 4980), his right eye: the top line as drawn 18.0 px lower than his at the lid's middle against 2.0",
+  "film, cards (tick 4980), his right eye: the dome's rise as drawn 0.375 of his against 0.9",
+  "film, cards (tick 4980), his right eye: the top line as drawn steps 13 px between two neighbouring columns against 3 (at column 560 of the still)",
+  "rough, player (tick 4868), his left eye: the top line as drawn 5.0 px lower than his at the lid's middle against 2.0",
+  "rough, player (tick 4868), his left eye: the top line as drawn steps 151 px between two neighbouring columns against 3 (at column 1462 of the still)",
+  "rough, player (tick 4868), his right eye: the top line as drawn 7.0 px lower than his at the lid's middle against 2.0",
+  "rough, player (tick 4868), his right eye: the top line as drawn steps 8 px between two neighbouring columns against 4 (at column 422 of the still)",
+  "rough, cards (tick 4980), his right eye: the top line as drawn 16.0 px lower than his at the lid's middle against 2.0",
+  "rough, cards (tick 4980), his right eye: the dome's rise as drawn 0.801 of his against 0.9"
+ ]
+}
