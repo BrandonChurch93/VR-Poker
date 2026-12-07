@@ -14,6 +14,10 @@ nearest texel of an all-skin row, --half at the edge falling to none at m mm; wi
 --lineMm m [--half 0.5] (B2102 (4), the line's rows outside the 48): the LIGHT texels under --rows (mean of r, g, b at --darkMean or over) whose place on the head is within
 m mm of the place of a DARK texel under any row of the head are mixed with that dark texel's colour, --half at the line falling to none at m mm (with --flat, --half everywhere
 inside m mm). Only texels within m mm of the line under --rows are written.
+--outlineOf rows.json --outlineMm m [--half 0.5] (B2129 (1), where the 48 rows' outline falls on the listed rows): THE OUTLINE is every side of the --outlineOf rows that only one of
+them holds (points at one place joined). The texels under --rows within m mm on the head of an outline side are mixed with the colour of the nearest texel (by place) under the
+--outlineOf rows, --half at the outline falling to none at m mm (with --flat, --half everywhere inside m mm). No texel under the --outlineOf rows is written. Told: the outline's
+sides and mm, and of them those a --rows row holds too, those a row on neither list holds, those no other row holds.
 """
 import sys, os, io, json, argparse, hashlib
 import numpy as np
@@ -24,7 +28,7 @@ import ear_glbio as g
 from hairline_island import raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--lineMm', type=float, default=0); ap.add_argument('--sigma', type=float, default=1.0); ap.add_argument('--reach', type=int, default=2); ap.add_argument('--darkMean', type=float, default=70); ap.add_argument('--pad', type=int, default=2); ap.add_argument('--toSkinMm', type=float, default=0.0); ap.add_argument('--half', type=float, default=0.5); ap.add_argument('--rimMm', type=float, default=0.0); ap.add_argument('--flat', action='store_true'); ap.add_argument('--edgeToSkinMm', type=float, default=2.0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--lineMm', type=float, default=0); ap.add_argument('--outlineOf'); ap.add_argument('--outlineMm', type=float, default=0); ap.add_argument('--sigma', type=float, default=1.0); ap.add_argument('--reach', type=int, default=2); ap.add_argument('--darkMean', type=float, default=70); ap.add_argument('--pad', type=int, default=2); ap.add_argument('--toSkinMm', type=float, default=0.0); ap.add_argument('--half', type=float, default=0.5); ap.add_argument('--rimMm', type=float, default=0.0); ap.add_argument('--flat', action='store_true'); ap.add_argument('--edgeToSkinMm', type=float, default=2.0); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); M = g.read_mesh(J, B, 'head'); T = M['T']; UV = M['UV']; V = J['bufferViews']; Pm = M['P'] * 1000; part = M['part'].ravel()
     raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in V]
     mat = J['materials'][pr['material']]; ci = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; im0 = Image.open(io.BytesIO(raws[J['images'][ci]['bufferView']])); col = np.asarray(im0.convert('RGB')).copy(); S = col.shape[0]; was = col.copy(); jpg = J['images'][ci]['mimeType'] == 'image/jpeg'
@@ -36,7 +40,26 @@ def main():
     st = np.ones((2 * a.reach + 1, 2 * a.reach + 1), bool); band = inrows & ((hair & nd.binary_dilation(skin, st)) | (skin & nd.binary_dilation(hair, st)))
     wgt = nd.gaussian_filter(inrows.astype(float), a.sigma); new = np.stack([nd.gaussian_filter(was[..., c].astype(float) * inrows, a.sigma) / np.maximum(wgt, 1e-9) for c in range(3)], -1)
     rim = None
-    if a.lineMm > 0:
+    if a.outlineOf and a.outlineMm > 0:
+        from scipy.spatial import cKDTree
+        try: oof = np.array([int(r) for r in json.load(open(a.outlineOf))['rows']])
+        except Exception: oof = np.array([int(x) for x in open(a.outlineOf).read().replace('\n', ',').split(',') if x.strip()])
+        grp = cKDTree(Pm).query_ball_point(Pm, 0.01); canon = np.array([min(q) for q in grp]); Tc = canon[T]; sd = lambda t, i: (min(t[i], t[(i + 1) % 3]), max(t[i], t[(i + 1) % 3])); holders = {}
+        for r, t in enumerate(Tc):
+            for i in range(3): holders.setdefault(sd(t, i), []).append(r)
+        oset = set(oof.tolist()); rset = set(rows.tolist()); outline = [k for k, h in holders.items() if sum(1 for r in h if r in oset) == 1 and k[0] != k[1]]
+        kind = lambda k: 'none' if len(holders[k]) == 1 else ('rows' if any(r in rset for r in holders[k]) else 'neither'); ln = lambda k: float(np.linalg.norm(Pm[k[0]] - Pm[k[1]]))
+        told = {q: [sum(1 for k in outline if kind(k) == q), round(sum(ln(k) for k in outline if kind(k) == q), 1)] for q in ('rows', 'neither', 'none')}
+        inrows = inrows & ~np.isin(own, oof); ys_, xs_ = np.where(inrows); q = place[ys_, xs_]; d = np.full(len(q), 1e9)
+        for i0, i1 in outline:
+            A = Pm[i0]; Bv = Pm[i1] - A; tt = np.clip(((q - A) @ Bv) / max(float(Bv @ Bv), 1e-12), 0, 1); d = np.minimum(d, np.linalg.norm(q - (A + tt[:, None] * Bv), axis=1))
+        om = np.isin(own, oof); tr = cKDTree(place[om]); _, nn = tr.query(q); wm = ((d < a.outlineMm).astype(float) if a.flat else np.clip(1 - d / a.outlineMm, 0, 1))[:, None] * a.half
+        col[ys_, xs_] = np.round(np.clip(was[ys_, xs_] * (1 - wm) + was[om][nn] * wm, 0, 255)).astype(np.uint8); band = np.zeros_like(inrows); band[ys_, xs_] = wm[:, 0] > 0
+        hair = inrows & (was.astype(float).mean(-1) < a.darkMean); skin = inrows & ~hair
+        rim = {'outlineOf': os.path.basename(a.outlineOf), 'outlineRows': int(len(oof)), 'outlineMm': a.outlineMm, 'half': a.half, 'flat': bool(a.flat), 'outlineSides_count_mm': [len(outline), round(sum(ln(k) for k in outline), 1)],
+               'ofThem_heldByARowOf_rows_count_mm': told['rows'], 'heldOnlyByRowsOnNeitherList_count_mm': told['neither'], 'heldByNoOtherRow_count_mm': told['none'], 'texelsUnderTheRows': int(len(ys_)), 'ofThemWithin_outlineMm': int((d < a.outlineMm).sum()),
+               'ofThoseLight': int(((d < a.outlineMm) & (was[ys_, xs_].astype(float).mean(-1) >= a.darkMean)).sum())}
+    elif a.lineMm > 0:
         from scipy.spatial import cKDTree
         dk = (own >= 0) & (was.astype(float).mean(-1) < a.darkMean); tr = cKDTree(place[dk]); ys_, xs_ = np.where(skin); d, nn = tr.query(place[ys_, xs_]); wm = ((d < a.lineMm).astype(float) if a.flat else np.clip(1 - d / a.lineMm, 0, 1))[:, None] * a.half
         col[ys_, xs_] = np.round(np.clip(was[ys_, xs_] * (1 - wm) + was[dk][nn] * wm, 0, 255)).astype(np.uint8); band = np.zeros_like(inrows); band[ys_, xs_] = wm[:, 0] > 0

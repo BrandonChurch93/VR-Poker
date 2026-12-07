@@ -24,7 +24,7 @@ from PIL import Image
 from scipy import ndimage as nd
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--his', required=True); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--marks')
+    ap = argparse.ArgumentParser(); ap.add_argument('--his', required=True); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--marks'); ap.add_argument('--levels', default='')
     ap.add_argument('--deep', type=float, default=4); ap.add_argument('--shine', type=float, default=80); ap.add_argument('--within', type=float, default=0.25)
     ap.add_argument('--skinR', type=float, default=110); ap.add_argument('--skinRB', type=float, default=30); ap.add_argument('--skinG', type=float, default=90); ap.add_argument('--shrink', type=int, default=2); ap.add_argument('--hairRB', type=float, default=60)
     a = ap.parse_args(); x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]
@@ -46,6 +46,11 @@ def main():
                'linesDown': down, 'linesPer100PxDown': round(100 * down / n, 2), 'linesPer100PxAcross': round(100 * across / n, 2), 'downOverAcross': round(down / max(across, 1), 2),
                'gapDown_middlePx': round(float(np.median(gaps)), 1) if len(gaps) else None, 'gapDown_spreadOverMean': round(float(gaps.std() / gaps.mean()), 3) if len(gaps) else None, 'gapsDown': int(len(gaps)),
                'shinePx': int(sh.sum()), 'shinePxPer1000': round(1000 * sh.sum() / n, 2), 'meanLuma': round(float(Y[m].mean()), 2)}
+        if a.levels:   # B2129 (3): the split of SH by levels: hair px over each luma, the largest and the 99th percentile, where the shine px lie
+            ys_, xs_ = np.where(sh); out['hairPxOverLuma'] = {str(int(t)): int((m & (Y > t)).sum()) for t in [float(q) for q in a.levels.split(',')]}
+            out['largestLuma'] = round(float(Y[m].max()), 1) if n else None; out['luma99th'] = round(float(np.percentile(Y[m], 99)), 1) if n else None
+            out['shinePxBoxInTheStill'] = [int(xs_.min()) + x0, int(ys_.min()) + y0, int(xs_.max()) + x0, int(ys_.max()) + y0] if len(ys_) else None; out['shinePxLines'] = int(len(set(ys_.tolist())))
+            out['shinePxLumaLeastMost'] = [round(float(Y[sh].min()), 1), round(float(Y[sh].max()), 1)] if len(ys_) else None
         return out, im, v, sh
     his, hi, hv, hs = read(a.his); out = {'tool': 'pipeline/look/bench/donnie_hair/tools/side_hair_rows.py', 'box_x0_y0_x1_y1': [x0, y0, x1, y1], 'deep': a.deep, 'shineLumaOver': a.shine, 'rows': {'SL': 'lines per 100 px down within %g of his' % a.within, 'SH': 'shine px per 1,000 between half and twice his'}, 'his': his, 'kinds': {}}
     cells = [('his', hi, hv, hs)]; pick = ('hairPxRead', 'linesPer100PxDown', 'linesPer100PxAcross', 'downOverAcross', 'gapDown_middlePx', 'gapDown_spreadOverMean', 'shinePx', 'shinePxPer1000')
