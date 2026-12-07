@@ -580,20 +580,6 @@
   "pairsLeftOutOfOrderForTheNecksSake": {},
   "pointsLaidOnTheRingInFront": 0
  },
- "wallsIn": [
-  {
-   "rings": [
-    1
-   ],
-   "turnFrom": 0.455,
-   "turnTo": 0.485,
-   "mm": 2.0,
-   "points": [
-    25931,
-    25932
-   ]
-  }
- ],
  "oneLight": {
   "toward": [
    0.0,
