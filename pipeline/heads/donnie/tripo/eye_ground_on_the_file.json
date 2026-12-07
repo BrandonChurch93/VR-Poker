@@ -1,0 +1,220 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_ground.py",
+ "view": "straight from the front, flat (no camera of the page, no look laid)",
+ "acrossTheOpening": "0 at the nose corner, 1 at the outer corner",
+ "hisFile": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "kindsSha256": "997b0d2a307b6da85b1139dd7c23cbb0cc97a551e6faf9ffc72f03aeae9a4a33",
+  "discFrom": "donnie-head.rough.json eyesFromHis (eyes_from_his.py)",
+  "eyes": {
+   "eyeball_R": {
+    "openingMmFromTheFacesMiddle": [
+     30.32,
+     62.44
+    ],
+    "openingWideMm": 32.12,
+    "discsMiddleByItsEdgeMmFromTheFacesMiddle": 45.84,
+    "irisAcrossTheOpening": 0.483,
+    "byTheDarkPxOwnMiddle": 0.492,
+    "paintedSurfacesFacingAtTheDisc": {
+     "pointsRead": 246,
+     "towardTheOuterSideDeg": 2.62,
+     "upDeg": -0.22
+    }
+   },
+   "eyeball_L": {
+    "openingMmFromTheFacesMiddle": [
+     28.58,
+     61.69
+    ],
+    "openingWideMm": 33.1,
+    "discsMiddleByItsEdgeMmFromTheFacesMiddle": 45.28,
+    "irisAcrossTheOpening": 0.504,
+    "byTheDarkPxOwnMiddle": 0.529,
+    "paintedSurfacesFacingAtTheDisc": {
+     "pointsRead": 239,
+     "towardTheOuterSideDeg": 2.0,
+     "upDeg": 3.16
+    }
+   }
+  },
+  "thePaintedSurfacesFacingsMeet": {
+   "theyMeet": true,
+   "mmInFrontOfTheBallsMiddles": -1130.4,
+   "xMmFromTheFacesMiddle": 5.9,
+   "angleBetweenDeg": 4.62,
+   "says": "behind the head: the axes part going forward"
+  }
+ },
+ "heads": {
+  "namedRough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "eyes": {
+    "eyeball_R": {
+     "openingMmFromTheFacesMiddle": [
+      30.44,
+      62.04
+     ],
+     "openingWideMm": 31.6,
+     "pupilsMiddleMmFromTheFacesMiddle": 45.95,
+     "ballsMiddleMmFromTheFacesMiddle": 44.09,
+     "irisAcrossTheOpening": 0.491,
+     "ballsMiddleAcrossTheOpening": 0.432,
+     "axis": {
+      "towardTheOuterSideDeg": 4.25,
+      "upDeg": 1.32
+     }
+    },
+    "eyeball_L": {
+     "openingMmFromTheFacesMiddle": [
+      28.74,
+      60.74
+     ],
+     "openingWideMm": 32.0,
+     "pupilsMiddleMmFromTheFacesMiddle": 45.45,
+     "ballsMiddleMmFromTheFacesMiddle": 42.79,
+     "irisAcrossTheOpening": 0.522,
+     "ballsMiddleAcrossTheOpening": 0.439,
+     "axis": {
+      "towardTheOuterSideDeg": 6.09,
+      "upDeg": -0.23
+     }
+    }
+   },
+   "theAxesMeet": {
+    "theyMeet": true,
+    "mmInFrontOfTheBallsMiddles": -479.9,
+    "xMmFromTheFacesMiddle": -8.5,
+    "angleBetweenDeg": 10.34,
+    "says": "behind the head: the axes part going forward"
+   }
+  },
+  "namedFilm": {
+   "file": "donnie-head.film.glb",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "eyes": {
+    "eyeball_R": {
+     "openingMmFromTheFacesMiddle": [
+      30.53,
+      61.73
+     ],
+     "openingWideMm": 31.2,
+     "pupilsMiddleMmFromTheFacesMiddle": 45.94,
+     "ballsMiddleMmFromTheFacesMiddle": 44.09,
+     "irisAcrossTheOpening": 0.494,
+     "ballsMiddleAcrossTheOpening": 0.435,
+     "axis": {
+      "towardTheOuterSideDeg": 4.23,
+      "upDeg": 1.31
+     }
+    },
+    "eyeball_L": {
+     "openingMmFromTheFacesMiddle": [
+      28.91,
+      60.71
+     ],
+     "openingWideMm": 31.8,
+     "pupilsMiddleMmFromTheFacesMiddle": 45.44,
+     "ballsMiddleMmFromTheFacesMiddle": 42.79,
+     "irisAcrossTheOpening": 0.52,
+     "ballsMiddleAcrossTheOpening": 0.437,
+     "axis": {
+      "towardTheOuterSideDeg": 6.07,
+      "upDeg": -0.23
+     }
+    }
+   },
+   "theAxesMeet": {
+    "theyMeet": true,
+    "mmInFrontOfTheBallsMiddles": -481.9,
+    "xMmFromTheFacesMiddle": -8.5,
+    "angleBetweenDeg": 10.3,
+    "says": "behind the head: the axes part going forward"
+   }
+  },
+  "trialOfTheTurnRough_sha256_1015a8a8": {
+   "file": "ax.rough.glb",
+   "sha256": "1015a8a80a520228b92e74f78645353366fe0664c6f68ac87daed064b1f63b82",
+   "eyes": {
+    "eyeball_R": {
+     "openingMmFromTheFacesMiddle": [
+      30.34,
+      62.04
+     ],
+     "openingWideMm": 31.7,
+     "pupilsMiddleMmFromTheFacesMiddle": 44.09,
+     "ballsMiddleMmFromTheFacesMiddle": 44.09,
+     "irisAcrossTheOpening": 0.434,
+     "ballsMiddleAcrossTheOpening": 0.434,
+     "axis": {
+      "towardTheOuterSideDeg": -0.0,
+      "upDeg": 0.0
+     }
+    },
+    "eyeball_L": {
+     "openingMmFromTheFacesMiddle": [
+      28.74,
+      60.64
+     ],
+     "openingWideMm": 31.9,
+     "pupilsMiddleMmFromTheFacesMiddle": 42.79,
+     "ballsMiddleMmFromTheFacesMiddle": 42.79,
+     "irisAcrossTheOpening": 0.44,
+     "ballsMiddleAcrossTheOpening": 0.44,
+     "axis": {
+      "towardTheOuterSideDeg": 0.0,
+      "upDeg": -0.0
+     }
+    }
+   },
+   "theAxesMeet": {
+    "theyMeet": false,
+    "angleBetweenDeg": 0.0,
+    "says": "the axes run side by side and meet nowhere"
+   }
+  },
+  "trialOfTheTurnFilm_sha256_44082ac7": {
+   "file": "ax.film.glb",
+   "sha256": "44082ac77f275f8a502d4311311e245736dfef4f1243f27f77b813340dbb8762",
+   "eyes": {
+    "eyeball_R": {
+     "openingMmFromTheFacesMiddle": [
+      30.44,
+      61.74
+     ],
+     "openingWideMm": 31.3,
+     "pupilsMiddleMmFromTheFacesMiddle": 44.09,
+     "ballsMiddleMmFromTheFacesMiddle": 44.09,
+     "irisAcrossTheOpening": 0.436,
+     "ballsMiddleAcrossTheOpening": 0.436,
+     "axis": {
+      "towardTheOuterSideDeg": -0.0,
+      "upDeg": 0.0
+     }
+    },
+    "eyeball_L": {
+     "openingMmFromTheFacesMiddle": [
+      28.84,
+      60.84
+     ],
+     "openingWideMm": 32.0,
+     "pupilsMiddleMmFromTheFacesMiddle": 42.79,
+     "ballsMiddleMmFromTheFacesMiddle": 42.79,
+     "irisAcrossTheOpening": 0.436,
+     "ballsMiddleAcrossTheOpening": 0.436,
+     "axis": {
+      "towardTheOuterSideDeg": -0.0,
+      "upDeg": -0.0
+     }
+    }
+   },
+   "theAxesMeet": {
+    "theyMeet": false,
+    "angleBetweenDeg": 0.0,
+    "says": "the axes run side by side and meet nowhere"
+   }
+  }
+ }
+}
