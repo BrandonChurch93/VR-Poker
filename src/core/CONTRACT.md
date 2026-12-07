@@ -246,3 +246,19 @@ With the key true:
   3. `drawn`: `drawnSeconds(unit, action, variant)`, as before.
   The scene's table has neither `drawPieces` nor `drawnByPlace` today, so nothing moves. `useRowTable` is for a test or a trial alone. The test: `tests/men.rowseconds.test.ts`.
 - The test: `tests/men.rowswhole.test.ts`. Key false: the three standing nights, to the tick and the chained sha256. Key true: every ordered row whole, no order dropped, the player's step never held, no step held longer than the row it waited behind.
+
+## O. The row a man's face plays (Dec 7, 2026, 2:28 AM MT; the lead's rulings B2279 (2) and B2353 (6))
+
+A man's step takes a line up for his body on his own puppet step alone. His face takes it up on the tick his step first reads the play in the world's talk, 1 to 3 ticks before that puppet step.
+
+| Field of `world.men[man]` | What it holds |
+| --- | --- |
+| `faceLineId` | Optional, `string \| null`. The line his FACE plays. Written on every tick his step finds a play of his in `world.talk.speaking` (not cut, not ended); null from the puppet step on which his step finds none. |
+| `faceLineSince` | Optional, a tick. That play's `startTick`. |
+| `faceLineUntil` | Optional, a tick. That play's `endTick`. |
+
+- Who writes them: `step` of `src/scenes/sal/puppet/system.ts` (the men's system), and no one else.
+- Who reads them: `src/scenes/men/facerow.ts` alone (`faceRowAhead`, `faceRowWorld`), for the three built men's face players. Nothing of his body, of the stand-in, of `world.game` or of `world.talk` reads them.
+- A state without them (a take or a world made before 0a9e9b4a, or `stillMan`'s default) is read as his body's three: `lineId`, `lineSince`, `lineUntil`. His body's three are written as before, on his puppet step alone.
+- The breath stays his body's row's on the ticks the two differ (`withBodyBreath`), so his bones change on his puppet steps alone.
+- The test: `tests/men.linewait.test.ts`, three nights of the page (seeds 2, 1987 and 3, the list read).
