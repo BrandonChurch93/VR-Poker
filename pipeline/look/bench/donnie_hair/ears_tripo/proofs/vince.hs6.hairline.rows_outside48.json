@@ -1,0 +1,7127 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_rows_outside.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "crossedRule": {
+  "share": 0.03,
+  "darkUnder": 99.7,
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_crossed_rows.py"
+ },
+ "namedRows": 48,
+ "crossedRowsOfTheHead": 390,
+ "ofThemNamed": 1,
+ "ringsMm": {
+  "near": 15.0,
+  "middle": 40.0
+ },
+ "outsideTheNamed": {
+  "all": {
+   "rows": 389,
+   "allSkin_hairAndSkin_allHair": [
+    172,
+    50,
+    167
+   ],
+   "edgeMmReckoned": 3064.3,
+   "ofIt_onRowsReadAtSevenPlaces": 440.0,
+   "texels": 20771,
+   "areaMm2": 25336.2,
+   "middlesMm_x_y_z_least_most": [
+    [
+     -121.2,
+     121.5
+    ],
+    [
+     -120.9,
+     136.5
+    ],
+    [
+     -172.1,
+     23.8
+    ]
+   ]
+  },
+  "near": {
+   "rows": 44,
+   "allSkin_hairAndSkin_allHair": [
+    22,
+    15,
+    7
+   ],
+   "edgeMmReckoned": 398.1,
+   "ofIt_onRowsReadAtSevenPlaces": 0,
+   "texels": 3866,
+   "areaMm2": 3005.7,
+   "middlesMm_x_y_z_least_most": [
+    [
+     -96.4,
+     36.3
+    ],
+    [
+     100.1,
+     130.5
+    ],
+    [
+     -62.7,
+     23.8
+    ]
+   ]
+  },
+  "middle": {
+   "rows": 18,
+   "allSkin_hairAndSkin_allHair": [
+    4,
+    3,
+    11
+   ],
+   "edgeMmReckoned": 237.6,
+   "ofIt_onRowsReadAtSevenPlaces": 0,
+   "texels": 1898,
+   "areaMm2": 2079.4,
+   "middlesMm_x_y_z_least_most": [
+    [
+     -104.4,
+     53.0
+    ],
+    [
+     72.6,
+     134.8
+    ],
+    [
+     -69.4,
+     6.2
+    ]
+   ]
+  },
+  "beyond": {
+   "rows": 327,
+   "allSkin_hairAndSkin_allHair": [
+    146,
+    32,
+    149
+   ],
+   "edgeMmReckoned": 2428.6,
+   "ofIt_onRowsReadAtSevenPlaces": 440.0,
+   "texels": 15007,
+   "areaMm2": 20251.0,
+   "middlesMm_x_y_z_least_most": [
+    [
+     -121.2,
+     121.5
+    ],
+    [
+     -120.9,
+     136.5
+    ],
+    [
+     -172.1,
+     -13.3
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "row": 1680,
+   "points": "allSkin",
+   "middleMm": [
+    -10.29,
+    106.23,
+    22.07
+   ],
+   "areaMm2": 37.19,
+   "texels": 20,
+   "dark": 1,
+   "light": 19,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.73,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 0.9,
+   "ring": "near"
+  },
+  {
+   "row": 1861,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -85.72,
+    120.12,
+    -51.69
+   ],
+   "areaMm2": 119.8,
+   "texels": 44,
+   "dark": 41,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.95,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 1.4,
+   "ring": "near"
+  },
+  {
+   "row": 4254,
+   "points": "allSkin",
+   "middleMm": [
+    -18.42,
+    108.8,
+    19.07
+   ],
+   "areaMm2": 44.27,
+   "texels": 32,
+   "dark": 10,
+   "light": 22,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 10.59,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 1.6,
+   "ring": "near"
+  },
+  {
+   "row": 4255,
+   "points": "allSkin",
+   "middleMm": [
+    -16.68,
+    106.42,
+    21.13
+   ],
+   "areaMm2": 38.44,
+   "texels": 26,
+   "dark": 3,
+   "light": 23,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.65,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 2.6,
+   "ring": "near"
+  },
+  {
+   "row": 1688,
+   "points": "allSkin",
+   "middleMm": [
+    -29.06,
+    111.31,
+    15.95
+   ],
+   "areaMm2": 43.38,
+   "texels": 62,
+   "dark": 19,
+   "light": 43,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 7.53,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 2.9,
+   "ring": "near"
+  },
+  {
+   "row": 4325,
+   "points": "hairAndSkin",
+   "middleMm": [
+    2.45,
+    107.61,
+    23.38
+   ],
+   "areaMm2": 19.92,
+   "texels": 87,
+   "dark": 46,
+   "light": 41,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 3.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.2,
+   "ring": "near"
+  },
+  {
+   "row": 4258,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -2.35,
+    104.63,
+    23.5
+   ],
+   "areaMm2": 19.0,
+   "texels": 85,
+   "dark": 7,
+   "light": 78,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 1.42,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.3,
+   "ring": "near"
+  },
+  {
+   "row": 4269,
+   "points": "allSkin",
+   "middleMm": [
+    -32.72,
+    111.23,
+    14.43
+   ],
+   "areaMm2": 135.65,
+   "texels": 44,
+   "dark": 11,
+   "light": 33,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 14.05,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.3,
+   "ring": "near"
+  },
+  {
+   "row": 4326,
+   "points": "hairAndSkin",
+   "middleMm": [
+    0.74,
+    104.57,
+    23.79
+   ],
+   "areaMm2": 23.37,
+   "texels": 94,
+   "dark": 6,
+   "light": 88,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 1.5,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.3,
+   "ring": "near"
+  },
+  {
+   "row": 4278,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -2.31,
+    110.61,
+    22.83
+   ],
+   "areaMm2": 22.21,
+   "texels": 91,
+   "dark": 72,
+   "light": 19,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 1.48,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.5,
+   "ring": "near"
+  },
+  {
+   "row": 4259,
+   "points": "allSkin",
+   "middleMm": [
+    -24.4,
+    107.74,
+    18.43
+   ],
+   "areaMm2": 40.65,
+   "texels": 48,
+   "dark": 3,
+   "light": 45,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.76,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 3.6,
+   "ring": "near"
+  },
+  {
+   "row": 6016,
+   "points": "allHair",
+   "middleMm": [
+    -83.7,
+    116.33,
+    -52.28
+   ],
+   "areaMm2": 25.4,
+   "texels": 13,
+   "dark": 5,
+   "light": 8,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 6.99,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.0,
+   "ring": "near"
+  },
+  {
+   "row": 4334,
+   "points": "allSkin",
+   "middleMm": [
+    28.28,
+    114.53,
+    14.69
+   ],
+   "areaMm2": 99.28,
+   "texels": 46,
+   "dark": 17,
+   "light": 29,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 20.57,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.1,
+   "ring": "near"
+  },
+  {
+   "row": 4312,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -49.99,
+    121.25,
+    -2.61
+   ],
+   "areaMm2": 90.92,
+   "texels": 390,
+   "dark": 106,
+   "light": 284,
+   "darkLightPairs": 35,
+   "edgeMmReckoned": 16.9,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.2,
+   "ring": "near"
+  },
+  {
+   "row": 4322,
+   "points": "hairAndSkin",
+   "middleMm": [
+    6.61,
+    106.05,
+    23.83
+   ],
+   "areaMm2": 30.77,
+   "texels": 135,
+   "dark": 14,
+   "light": 121,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 2.39,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.2,
+   "ring": "near"
+  },
+  {
+   "row": 4280,
+   "points": "allSkin",
+   "middleMm": [
+    -7.74,
+    111.02,
+    20.96
+   ],
+   "areaMm2": 50.63,
+   "texels": 18,
+   "dark": 14,
+   "light": 4,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.68,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.3,
+   "ring": "near"
+  },
+  {
+   "row": 4992,
+   "points": "allHair",
+   "middleMm": [
+    19.73,
+    125.43,
+    22.84
+   ],
+   "areaMm2": 118.54,
+   "texels": 19,
+   "dark": 18,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 5.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.8,
+   "ring": "near"
+  },
+  {
+   "row": 1728,
+   "points": "allSkin",
+   "middleMm": [
+    22.66,
+    112.05,
+    17.95
+   ],
+   "areaMm2": 115.63,
+   "texels": 38,
+   "dark": 14,
+   "light": 24,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 17.44,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 4.9,
+   "ring": "near"
+  },
+  {
+   "row": 1862,
+   "points": "allSkin",
+   "middleMm": [
+    -80.97,
+    121.91,
+    -43.68
+   ],
+   "areaMm2": 95.1,
+   "texels": 67,
+   "dark": 38,
+   "light": 29,
+   "darkLightPairs": 11,
+   "edgeMmReckoned": 13.11,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.0,
+   "ring": "near"
+  },
+  {
+   "row": 1712,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -45.4,
+    119.2,
+    3.44
+   ],
+   "areaMm2": 74.23,
+   "texels": 320,
+   "dark": 36,
+   "light": 284,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 6.74,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.1,
+   "ring": "near"
+  },
+  {
+   "row": 4274,
+   "points": "allSkin",
+   "middleMm": [
+    -22.68,
+    112.97,
+    16.13
+   ],
+   "areaMm2": 38.83,
+   "texels": 24,
+   "dark": 18,
+   "light": 6,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 5.09,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.2,
+   "ring": "near"
+  },
+  {
+   "row": 4268,
+   "points": "allSkin",
+   "middleMm": [
+    -33.18,
+    117.26,
+    10.65
+   ],
+   "areaMm2": 121.09,
+   "texels": 66,
+   "dark": 36,
+   "light": 30,
+   "darkLightPairs": 16,
+   "edgeMmReckoned": 21.67,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.4,
+   "ring": "near"
+  },
+  {
+   "row": 1720,
+   "points": "allSkin",
+   "middleMm": [
+    18.08,
+    112.57,
+    19.11
+   ],
+   "areaMm2": 56.59,
+   "texels": 26,
+   "dark": 12,
+   "light": 14,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 13.28,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.8,
+   "ring": "near"
+  },
+  {
+   "row": 4296,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -63.52,
+    125.01,
+    -18.79
+   ],
+   "areaMm2": 124.13,
+   "texels": 530,
+   "dark": 266,
+   "light": 264,
+   "darkLightPairs": 36,
+   "edgeMmReckoned": 17.42,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 5.8,
+   "ring": "near"
+  },
+  {
+   "row": 1860,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -91.57,
+    112.75,
+    -55.97
+   ],
+   "areaMm2": 91.3,
+   "texels": 43,
+   "dark": 35,
+   "light": 8,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 10.2,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 6.2,
+   "ring": "near"
+  },
+  {
+   "row": 4279,
+   "points": "allSkin",
+   "middleMm": [
+    -4.2,
+    113.63,
+    21.81
+   ],
+   "areaMm2": 51.16,
+   "texels": 23,
+   "dark": 22,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.49,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 7.2,
+   "ring": "near"
+  },
+  {
+   "row": 6032,
+   "points": "allHair",
+   "middleMm": [
+    -93.56,
+    110.64,
+    -62.73
+   ],
+   "areaMm2": 173.97,
+   "texels": 45,
+   "dark": 28,
+   "light": 17,
+   "darkLightPairs": 21,
+   "edgeMmReckoned": 41.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 7.7,
+   "ring": "near"
+  },
+  {
+   "row": 1719,
+   "points": "allSkin",
+   "middleMm": [
+    12.51,
+    110.95,
+    21.19
+   ],
+   "areaMm2": 48.33,
+   "texels": 11,
+   "dark": 10,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 7.8,
+   "ring": "near"
+  },
+  {
+   "row": 4323,
+   "points": "hairAndSkin",
+   "middleMm": [
+    8.12,
+    111.39,
+    21.63
+   ],
+   "areaMm2": 46.95,
+   "texels": 210,
+   "dark": 167,
+   "light": 43,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 4.73,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 7.9,
+   "ring": "near"
+  },
+  {
+   "row": 1705,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -71.44,
+    124.83,
+    -27.43
+   ],
+   "areaMm2": 105.4,
+   "texels": 468,
+   "dark": 160,
+   "light": 308,
+   "darkLightPairs": 32,
+   "edgeMmReckoned": 15.19,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 8.2,
+   "ring": "near"
+  },
+  {
+   "row": 1756,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -92.17,
+    107.05,
+    -52.64
+   ],
+   "areaMm2": 86.74,
+   "texels": 56,
+   "dark": 4,
+   "light": 52,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.73,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 9.0,
+   "ring": "near"
+  },
+  {
+   "row": 5802,
+   "points": "allHair",
+   "middleMm": [
+    31.67,
+    118.04,
+    12.36
+   ],
+   "areaMm2": 73.74,
+   "texels": 21,
+   "dark": 11,
+   "light": 10,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 22.49,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 9.1,
+   "ring": "near"
+  },
+  {
+   "row": 4275,
+   "points": "allSkin",
+   "middleMm": [
+    -22.59,
+    117.85,
+    14.53
+   ],
+   "areaMm2": 40.21,
+   "texels": 56,
+   "dark": 48,
+   "light": 8,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 5.93,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 9.3,
+   "ring": "near"
+  },
+  {
+   "row": 1682,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -40.46,
+    124.69,
+    3.06
+   ],
+   "areaMm2": 64.58,
+   "texels": 276,
+   "dark": 241,
+   "light": 35,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 6.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 9.5,
+   "ring": "near"
+  },
+  {
+   "row": 4386,
+   "points": "allSkin",
+   "middleMm": [
+    31.74,
+    117.99,
+    10.97
+   ],
+   "areaMm2": 65.01,
+   "texels": 18,
+   "dark": 9,
+   "light": 9,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 17.1,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 9.6,
+   "ring": "near"
+  },
+  {
+   "row": 4385,
+   "points": "allSkin",
+   "middleMm": [
+    25.31,
+    120.53,
+    12.37
+   ],
+   "areaMm2": 50.26,
+   "texels": 27,
+   "dark": 23,
+   "light": 4,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 5.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 10.5,
+   "ring": "near"
+  },
+  {
+   "row": 5803,
+   "points": "allHair",
+   "middleMm": [
+    29.88,
+    125.58,
+    15.79
+   ],
+   "areaMm2": 110.58,
+   "texels": 35,
+   "dark": 33,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.33,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 11.5,
+   "ring": "near"
+  },
+  {
+   "row": 4333,
+   "points": "allSkin",
+   "middleMm": [
+    19.68,
+    119.55,
+    14.66
+   ],
+   "areaMm2": 45.63,
+   "texels": 63,
+   "dark": 53,
+   "light": 10,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 7.66,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 11.7,
+   "ring": "near"
+  },
+  {
+   "row": 1713,
+   "points": "allSkin",
+   "middleMm": [
+    -29.56,
+    123.01,
+    8.87
+   ],
+   "areaMm2": 43.05,
+   "texels": 24,
+   "dark": 23,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.34,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 12.4,
+   "ring": "near"
+  },
+  {
+   "row": 4344,
+   "points": "allSkin",
+   "middleMm": [
+    13.73,
+    117.56,
+    17.06
+   ],
+   "areaMm2": 22.23,
+   "texels": 22,
+   "dark": 20,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.01,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 12.6,
+   "ring": "near"
+  },
+  {
+   "row": 4256,
+   "points": "allSkin",
+   "middleMm": [
+    -35.4,
+    126.42,
+    4.74
+   ],
+   "areaMm2": 46.32,
+   "texels": 14,
+   "dark": 13,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.82,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 12.8,
+   "ring": "near"
+  },
+  {
+   "row": 4411,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -96.44,
+    100.08,
+    -59.62
+   ],
+   "areaMm2": 85.69,
+   "texels": 61,
+   "dark": 26,
+   "light": 35,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 10.67,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 13.0,
+   "ring": "near"
+  },
+  {
+   "row": 4996,
+   "points": "allHair",
+   "middleMm": [
+    36.3,
+    130.52,
+    9.24
+   ],
+   "areaMm2": 90.63,
+   "texels": 44,
+   "dark": 41,
+   "light": 3,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 7.18,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 14.4,
+   "ring": "near"
+  },
+  {
+   "row": 5806,
+   "points": "allHair",
+   "middleMm": [
+    36.15,
+    119.99,
+    8.38
+   ],
+   "areaMm2": 78.94,
+   "texels": 24,
+   "dark": 12,
+   "light": 12,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 25.39,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 14.6,
+   "ring": "near"
+  },
+  {
+   "row": 5066,
+   "points": "allHair",
+   "middleMm": [
+    -97.98,
+    101.15,
+    -66.2
+   ],
+   "areaMm2": 78.94,
+   "texels": 55,
+   "dark": 33,
+   "light": 22,
+   "darkLightPairs": 15,
+   "edgeMmReckoned": 17.97,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 15.0,
+   "ring": "middle"
+  },
+  {
+   "row": 6038,
+   "points": "allHair",
+   "middleMm": [
+    -99.78,
+    114.26,
+    -65.18
+   ],
+   "areaMm2": 118.9,
+   "texels": 31,
+   "dark": 30,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.92,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 15.2,
+   "ring": "middle"
+  },
+  {
+   "row": 4379,
+   "points": "allSkin",
+   "middleMm": [
+    39.79,
+    119.33,
+    6.16
+   ],
+   "areaMm2": 96.88,
+   "texels": 42,
+   "dark": 19,
+   "light": 23,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 12.15,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 17.7,
+   "ring": "middle"
+  },
+  {
+   "row": 4289,
+   "points": "allSkin",
+   "middleMm": [
+    -96.98,
+    93.26,
+    -59.57
+   ],
+   "areaMm2": 106.03,
+   "texels": 74,
+   "dark": 8,
+   "light": 66,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 5.99,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 18.5,
+   "ring": "middle"
+  },
+  {
+   "row": 6037,
+   "points": "allHair",
+   "middleMm": [
+    -103.51,
+    107.08,
+    -69.4
+   ],
+   "areaMm2": 152.65,
+   "texels": 40,
+   "dark": 37,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.86,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 19.4,
+   "ring": "middle"
+  },
+  {
+   "row": 5065,
+   "points": "allHair",
+   "middleMm": [
+    -102.84,
+    99.53,
+    -68.99
+   ],
+   "areaMm2": 71.99,
+   "texels": 44,
+   "dark": 38,
+   "light": 6,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 6.4,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 20.7,
+   "ring": "middle"
+  },
+  {
+   "row": 4380,
+   "points": "hairAndSkin",
+   "middleMm": [
+    43.88,
+    121.63,
+    2.7
+   ],
+   "areaMm2": 141.2,
+   "texels": 593,
+   "dark": 266,
+   "light": 327,
+   "darkLightPairs": 21,
+   "edgeMmReckoned": 10.25,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 23.5,
+   "ring": "middle"
+  },
+  {
+   "row": 6015,
+   "points": "allHair",
+   "middleMm": [
+    -98.18,
+    88.32,
+    -65.95
+   ],
+   "areaMm2": 44.85,
+   "texels": 27,
+   "dark": 5,
+   "light": 22,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 6.44,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 24.2,
+   "ring": "middle"
+  },
+  {
+   "row": 6005,
+   "points": "allHair",
+   "middleMm": [
+    -102.19,
+    90.12,
+    -65.6
+   ],
+   "areaMm2": 44.59,
+   "texels": 18,
+   "dark": 14,
+   "light": 4,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 6.3,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 24.9,
+   "ring": "middle"
+  },
+  {
+   "row": 5848,
+   "points": "allHair",
+   "middleMm": [
+    43.76,
+    125.13,
+    0.86
+   ],
+   "areaMm2": 173.78,
+   "texels": 18,
+   "dark": 11,
+   "light": 7,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 12.43,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 26.2,
+   "ring": "middle"
+  },
+  {
+   "row": 5865,
+   "points": "allHair",
+   "middleMm": [
+    46.39,
+    134.82,
+    -1.06
+   ],
+   "areaMm2": 181.64,
+   "texels": 36,
+   "dark": 34,
+   "light": 2,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 8.98,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 27.6,
+   "ring": "middle"
+  },
+  {
+   "row": 4410,
+   "points": "allSkin",
+   "middleMm": [
+    -100.72,
+    84.97,
+    -66.1
+   ],
+   "areaMm2": 88.83,
+   "texels": 79,
+   "dark": 35,
+   "light": 44,
+   "darkLightPairs": 16,
+   "edgeMmReckoned": 16.97,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 28.3,
+   "ring": "middle"
+  },
+  {
+   "row": 1716,
+   "points": "allSkin",
+   "middleMm": [
+    -100.05,
+    79.46,
+    -62.6
+   ],
+   "areaMm2": 62.8,
+   "texels": 66,
+   "dark": 10,
+   "light": 56,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 4.88,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 32.3,
+   "ring": "middle"
+  },
+  {
+   "row": 5959,
+   "points": "allHair",
+   "middleMm": [
+    -99.95,
+    77.6,
+    -62.22
+   ],
+   "areaMm2": 141.58,
+   "texels": 20,
+   "dark": 7,
+   "light": 13,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 21.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 33.9,
+   "ring": "middle"
+  },
+  {
+   "row": 5043,
+   "points": "allHair",
+   "middleMm": [
+    -104.42,
+    77.72,
+    -60.35
+   ],
+   "areaMm2": 128.34,
+   "texels": 14,
+   "dark": 11,
+   "light": 3,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 12.11,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 35.7,
+   "ring": "middle"
+  },
+  {
+   "row": 4387,
+   "points": "hairAndSkin",
+   "middleMm": [
+    52.14,
+    126.91,
+    -7.46
+   ],
+   "areaMm2": 135.25,
+   "texels": 579,
+   "dark": 302,
+   "light": 277,
+   "darkLightPairs": 27,
+   "edgeMmReckoned": 13.05,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 37.3,
+   "ring": "middle"
+  },
+  {
+   "row": 1697,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -102.46,
+    72.58,
+    -61.46
+   ],
+   "areaMm2": 95.3,
+   "texels": 94,
+   "dark": 56,
+   "light": 38,
+   "darkLightPairs": 19,
+   "edgeMmReckoned": 19.13,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 39.5,
+   "ring": "middle"
+  },
+  {
+   "row": 5872,
+   "points": "allHair",
+   "middleMm": [
+    53.04,
+    128.73,
+    -10.38
+   ],
+   "areaMm2": 215.87,
+   "texels": 68,
+   "dark": 41,
+   "light": 27,
+   "darkLightPairs": 30,
+   "edgeMmReckoned": 53.45,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 39.7,
+   "ring": "middle"
+  },
+  {
+   "row": 1708,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -100.35,
+    71.08,
+    -51.73
+   ],
+   "areaMm2": 114.24,
+   "texels": 98,
+   "dark": 7,
+   "light": 91,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 5.4,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 40.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5029,
+   "points": "allHair",
+   "middleMm": [
+    -106.14,
+    70.38,
+    -55.23
+   ],
+   "areaMm2": 123.57,
+   "texels": 19,
+   "dark": 16,
+   "light": 3,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 10.2,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 43.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4388,
+   "points": "hairAndSkin",
+   "middleMm": [
+    57.24,
+    127.67,
+    -13.31
+   ],
+   "areaMm2": 138.84,
+   "texels": 603,
+   "dark": 371,
+   "light": 232,
+   "darkLightPairs": 28,
+   "edgeMmReckoned": 13.44,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 44.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 1693,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -100.69,
+    65.41,
+    -48.38
+   ],
+   "areaMm2": 78.48,
+   "texels": 141,
+   "dark": 9,
+   "light": 132,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 5.97,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 46.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5926,
+   "points": "allHair",
+   "middleMm": [
+    58.3,
+    136.46,
+    -16.69
+   ],
+   "areaMm2": 335.45,
+   "texels": 55,
+   "dark": 53,
+   "light": 2,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 9.88,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 47.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5859,
+   "points": "allHair",
+   "middleMm": [
+    -102.0,
+    60.35,
+    -52.35
+   ],
+   "areaMm2": 101.67,
+   "texels": 36,
+   "dark": 17,
+   "light": 19,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 21.85,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 51.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4284,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -103.5,
+    57.71,
+    -55.67
+   ],
+   "areaMm2": 103.68,
+   "texels": 154,
+   "dark": 127,
+   "light": 27,
+   "darkLightPairs": 17,
+   "edgeMmReckoned": 13.95,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 53.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5004,
+   "points": "allHair",
+   "middleMm": [
+    -106.02,
+    58.65,
+    -49.91
+   ],
+   "areaMm2": 102.21,
+   "texels": 39,
+   "dark": 35,
+   "light": 4,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 6.48,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 54.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 689,
+   "points": "allSkin",
+   "middleMm": [
+    -102.34,
+    51.66,
+    -51.68
+   ],
+   "areaMm2": 126.06,
+   "texels": 168,
+   "dark": 105,
+   "light": 63,
+   "darkLightPairs": 27,
+   "edgeMmReckoned": 23.39,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 59.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 5036,
+   "points": "allHair",
+   "middleMm": [
+    66.43,
+    128.11,
+    -29.56
+   ],
+   "areaMm2": 264.69,
+   "texels": 52,
+   "dark": 34,
+   "light": 18,
+   "darkLightPairs": 24,
+   "edgeMmReckoned": 54.15,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 62.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 1754,
+   "points": "hairAndSkin",
+   "middleMm": [
+    67.88,
+    126.66,
+    -29.05
+   ],
+   "areaMm2": 100.61,
+   "texels": 418,
+   "dark": 212,
+   "light": 206,
+   "darkLightPairs": 37,
+   "edgeMmReckoned": 18.15,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 62.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5819,
+   "points": "allHair",
+   "middleMm": [
+    -101.55,
+    46.2,
+    -49.49
+   ],
+   "areaMm2": 96.91,
+   "texels": 57,
+   "dark": 21,
+   "light": 36,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 15.65,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 65.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 688,
+   "points": "allSkin",
+   "middleMm": [
+    -105.57,
+    43.97,
+    -57.4
+   ],
+   "areaMm2": 110.36,
+   "texels": 163,
+   "dark": 151,
+   "light": 12,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 6.58,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 67.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 1853,
+   "points": "allSkin",
+   "middleMm": [
+    70.15,
+    127.85,
+    -36.73
+   ],
+   "areaMm2": 101.85,
+   "texels": 36,
+   "dark": 31,
+   "light": 5,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.05,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 69.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5997,
+   "points": "allHair",
+   "middleMm": [
+    71.69,
+    135.29,
+    -36.48
+   ],
+   "areaMm2": 198.59,
+   "texels": 57,
+   "dark": 55,
+   "light": 2,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 7.47,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 71.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 5783,
+   "points": "allHair",
+   "middleMm": [
+    -105.07,
+    40.48,
+    -50.95
+   ],
+   "areaMm2": 111.68,
+   "texels": 35,
+   "dark": 21,
+   "light": 14,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 17.86,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 71.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 2816,
+   "points": "allSkin",
+   "middleMm": [
+    -106.09,
+    36.12,
+    -57.9
+   ],
+   "areaMm2": 130.1,
+   "texels": 150,
+   "dark": 125,
+   "light": 25,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 13.04,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 75.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 787,
+   "points": "allSkin",
+   "middleMm": [
+    -104.0,
+    31.65,
+    -53.12
+   ],
+   "areaMm2": 178.64,
+   "texels": 242,
+   "dark": 40,
+   "light": 202,
+   "darkLightPairs": 20,
+   "edgeMmReckoned": 17.18,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 79.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 6001,
+   "points": "allHair",
+   "middleMm": [
+    76.16,
+    126.59,
+    -45.2
+   ],
+   "areaMm2": 152.53,
+   "texels": 79,
+   "dark": 73,
+   "light": 6,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 12.51,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 79.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4731,
+   "points": "hairAndSkin",
+   "middleMm": [
+    79.02,
+    121.56,
+    -46.49
+   ],
+   "areaMm2": 147.09,
+   "texels": 71,
+   "dark": 50,
+   "light": 21,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 17.27,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 81.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5765,
+   "points": "allHair",
+   "middleMm": [
+    -106.81,
+    24.35,
+    -57.38
+   ],
+   "areaMm2": 56.33,
+   "texels": 63,
+   "dark": 33,
+   "light": 30,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 11.35,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 86.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 786,
+   "points": "allSkin",
+   "middleMm": [
+    -106.2,
+    20.58,
+    -59.48
+   ],
+   "areaMm2": 86.91,
+   "texels": 244,
+   "dark": 78,
+   "light": 166,
+   "darkLightPairs": 34,
+   "edgeMmReckoned": 20.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 90.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5759,
+   "points": "allHair",
+   "middleMm": [
+    -108.54,
+    18.43,
+    -60.95
+   ],
+   "areaMm2": 73.44,
+   "texels": 65,
+   "dark": 41,
+   "light": 24,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 13.82,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 92.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4375,
+   "points": "allSkin",
+   "middleMm": [
+    93.16,
+    95.75,
+    -55.09
+   ],
+   "areaMm2": 97.83,
+   "texels": 66,
+   "dark": 7,
+   "light": 59,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 4.87,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 97.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 1752,
+   "points": "hairAndSkin",
+   "middleMm": [
+    91.46,
+    102.86,
+    -58.33
+   ],
+   "areaMm2": 148.16,
+   "texels": 107,
+   "dark": 31,
+   "light": 76,
+   "darkLightPairs": 19,
+   "edgeMmReckoned": 22.36,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 97.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5758,
+   "points": "allHair",
+   "middleMm": [
+    -106.51,
+    9.99,
+    -65.87
+   ],
+   "areaMm2": 119.8,
+   "texels": 77,
+   "dark": 20,
+   "light": 57,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 17.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 100.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 1739,
+   "points": "allSkin",
+   "middleMm": [
+    94.37,
+    90.75,
+    -58.69
+   ],
+   "areaMm2": 84.83,
+   "texels": 62,
+   "dark": 14,
+   "light": 48,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 10.53,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 101.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 5762,
+   "points": "allHair",
+   "middleMm": [
+    -110.78,
+    8.06,
+    -70.52
+   ],
+   "areaMm2": 57.42,
+   "texels": 28,
+   "dark": 22,
+   "light": 6,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 8.59,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 104.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 1721,
+   "points": "hairAndSkin",
+   "middleMm": [
+    98.89,
+    65.08,
+    -49.27
+   ],
+   "areaMm2": 71.98,
+   "texels": 177,
+   "dark": 10,
+   "light": 167,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 5.74,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 106.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 2927,
+   "points": "allSkin",
+   "middleMm": [
+    -108.93,
+    4.29,
+    -64.46
+   ],
+   "areaMm2": 152.96,
+   "texels": 473,
+   "dark": 155,
+   "light": 318,
+   "darkLightPairs": 33,
+   "edgeMmReckoned": 18.77,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 106.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4401,
+   "points": "allSkin",
+   "middleMm": [
+    96.21,
+    87.3,
+    -65.23
+   ],
+   "areaMm2": 73.91,
+   "texels": 50,
+   "dark": 39,
+   "light": 11,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 9.73,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 108.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5939,
+   "points": "allHair",
+   "middleMm": [
+    98.32,
+    72.84,
+    -58.42
+   ],
+   "areaMm2": 77.13,
+   "texels": 30,
+   "dark": 17,
+   "light": 13,
+   "darkLightPairs": 18,
+   "edgeMmReckoned": 28.86,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 109.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4975,
+   "points": "allHair",
+   "middleMm": [
+    -112.31,
+    3.42,
+    -73.25
+   ],
+   "areaMm2": 54.53,
+   "texels": 24,
+   "dark": 21,
+   "light": 3,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 7.54,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 109.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 6002,
+   "points": "allHair",
+   "middleMm": [
+    98.24,
+    79.69,
+    -61.93
+   ],
+   "areaMm2": 72.14,
+   "texels": 20,
+   "dark": 17,
+   "light": 3,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 7.6,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 109.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 1738,
+   "points": "hairAndSkin",
+   "middleMm": [
+    98.85,
+    78.29,
+    -61.22
+   ],
+   "areaMm2": 89.52,
+   "texels": 58,
+   "dark": 30,
+   "light": 28,
+   "darkLightPairs": 17,
+   "edgeMmReckoned": 21.12,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 109.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 4416,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -121.16,
+    18.34,
+    -112.35
+   ],
+   "areaMm2": 153.82,
+   "texels": 23,
+   "dark": 22,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 110.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5940,
+   "points": "allHair",
+   "middleMm": [
+    102.87,
+    77.52,
+    -58.37
+   ],
+   "areaMm2": 110.58,
+   "texels": 27,
+   "dark": 23,
+   "light": 4,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 8.09,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 110.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5929,
+   "points": "allHair",
+   "middleMm": [
+    104.45,
+    71.14,
+    -53.66
+   ],
+   "areaMm2": 138.8,
+   "texels": 23,
+   "dark": 20,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 7.37,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 110.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 5871,
+   "points": "allHair",
+   "middleMm": [
+    103.65,
+    61.52,
+    -49.77
+   ],
+   "areaMm2": 129.81,
+   "texels": 33,
+   "dark": 32,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.98,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 111.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 4337,
+   "points": "allSkin",
+   "middleMm": [
+    100.37,
+    53.06,
+    -51.14
+   ],
+   "areaMm2": 95.56,
+   "texels": 126,
+   "dark": 103,
+   "light": 23,
+   "darkLightPairs": 23,
+   "edgeMmReckoned": 20.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 114.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4997,
+   "points": "allHair",
+   "middleMm": [
+    99.43,
+    47.09,
+    -47.92
+   ],
+   "areaMm2": 90.63,
+   "texels": 33,
+   "dark": 27,
+   "light": 6,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 8.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 115.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 2960,
+   "points": "allSkin",
+   "middleMm": [
+    -108.38,
+    -5.14,
+    -64.8
+   ],
+   "areaMm2": 164.42,
+   "texels": 644,
+   "dark": 55,
+   "light": 589,
+   "darkLightPairs": 19,
+   "edgeMmReckoned": 9.6,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 116.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 2926,
+   "points": "allSkin",
+   "middleMm": [
+    -109.52,
+    -6.14,
+    -73.08
+   ],
+   "areaMm2": 89.05,
+   "texels": 671,
+   "dark": 130,
+   "light": 541,
+   "darkLightPairs": 35,
+   "edgeMmReckoned": 12.75,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 117.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7918,
+   "points": "allSkin",
+   "middleMm": [
+    -118.33,
+    10.79,
+    -119.9
+   ],
+   "areaMm2": 13.1,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.81,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 119.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8249,
+   "points": "allSkin",
+   "middleMm": [
+    -119.87,
+    5.52,
+    -109.88
+   ],
+   "areaMm2": 1.73,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 1.32,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 119.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 8417,
+   "points": "allSkin",
+   "middleMm": [
+    -119.87,
+    5.52,
+    -109.88
+   ],
+   "areaMm2": 1.73,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 1.32,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 119.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7919,
+   "points": "allSkin",
+   "middleMm": [
+    -118.54,
+    13.06,
+    -124.15
+   ],
+   "areaMm2": 9.91,
+   "texels": 4,
+   "dark": 2,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 119.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 8028,
+   "points": "allSkin",
+   "middleMm": [
+    -118.5,
+    7.56,
+    -115.98
+   ],
+   "areaMm2": 25.6,
+   "texels": 7,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.74,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 120.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5751,
+   "points": "allHair",
+   "middleMm": [
+    -108.24,
+    -8.79,
+    -74.68
+   ],
+   "areaMm2": 170.3,
+   "texels": 18,
+   "dark": 5,
+   "light": 13,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 15.38,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 120.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5804,
+   "points": "allHair",
+   "middleMm": [
+    103.17,
+    41.13,
+    -49.23
+   ],
+   "areaMm2": 101.82,
+   "texels": 35,
+   "dark": 28,
+   "light": 7,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 11.94,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 121.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4336,
+   "points": "allSkin",
+   "middleMm": [
+    103.23,
+    46.38,
+    -55.7
+   ],
+   "areaMm2": 121.55,
+   "texels": 190,
+   "dark": 184,
+   "light": 6,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 5.6,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 122.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 1268,
+   "points": "allSkin",
+   "middleMm": [
+    102.11,
+    40.38,
+    -51.34
+   ],
+   "areaMm2": 154.91,
+   "texels": 159,
+   "dark": 118,
+   "light": 41,
+   "darkLightPairs": 33,
+   "edgeMmReckoned": 32.57,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 122.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7916,
+   "points": "allSkin",
+   "middleMm": [
+    -120.15,
+    3.07,
+    -112.64
+   ],
+   "areaMm2": 9.12,
+   "texels": 5,
+   "dark": 2,
+   "light": 3,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.35,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 122.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4972,
+   "points": "allHair",
+   "middleMm": [
+    -111.5,
+    -11.79,
+    -75.05
+   ],
+   "areaMm2": 34.22,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 5.85,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 124.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7922,
+   "points": "allSkin",
+   "middleMm": [
+    -116.44,
+    15.31,
+    -136.47
+   ],
+   "areaMm2": 11.15,
+   "texels": 4,
+   "dark": 2,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 124.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7950,
+   "points": "allSkin",
+   "middleMm": [
+    -121.16,
+    1.03,
+    -113.29
+   ],
+   "areaMm2": 28.1,
+   "texels": 8,
+   "dark": 1,
+   "light": 7,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.87,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 125.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7949,
+   "points": "allSkin",
+   "middleMm": [
+    -118.81,
+    -2.49,
+    -110.2
+   ],
+   "areaMm2": 16.78,
+   "texels": 8,
+   "dark": 3,
+   "light": 5,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 5.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 126.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7923,
+   "points": "allSkin",
+   "middleMm": [
+    -115.82,
+    14.67,
+    -141.55
+   ],
+   "areaMm2": 7.16,
+   "texels": 1,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.68,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 128.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 1759,
+   "points": "allSkin",
+   "middleMm": [
+    -112.04,
+    -14.07,
+    -86.25
+   ],
+   "areaMm2": 69.2,
+   "texels": 93,
+   "dark": 90,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.59,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 128.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4985,
+   "points": "allHair",
+   "middleMm": [
+    101.49,
+    29.03,
+    -52.22
+   ],
+   "areaMm2": 92.79,
+   "texels": 31,
+   "dark": 2,
+   "light": 29,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.19,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 129.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 686,
+   "points": "allSkin",
+   "middleMm": [
+    -108.44,
+    -18.13,
+    -78.42
+   ],
+   "areaMm2": 241.75,
+   "texels": 446,
+   "dark": 78,
+   "light": 368,
+   "darkLightPairs": 27,
+   "edgeMmReckoned": 19.88,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 130.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8011,
+   "points": "allSkin",
+   "middleMm": [
+    -115.91,
+    -9.39,
+    -105.7
+   ],
+   "areaMm2": 13.63,
+   "texels": 9,
+   "dark": 8,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.23,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 130.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 3597,
+   "points": "allSkin",
+   "middleMm": [
+    104.59,
+    34.05,
+    -56.55
+   ],
+   "areaMm2": 47.38,
+   "texels": 123,
+   "dark": 107,
+   "light": 16,
+   "darkLightPairs": 11,
+   "edgeMmReckoned": 6.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 130.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5741,
+   "points": "allHair",
+   "middleMm": [
+    -110.79,
+    -20.18,
+    -75.52
+   ],
+   "areaMm2": 96.28,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.81,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 132.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7819,
+   "points": "allSkin",
+   "middleMm": [
+    -114.23,
+    11.79,
+    -145.94
+   ],
+   "areaMm2": 2.4,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 132.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4420,
+   "points": "allSkin",
+   "middleMm": [
+    -109.87,
+    -20.35,
+    -86.26
+   ],
+   "areaMm2": 35.06,
+   "texels": 193,
+   "dark": 175,
+   "light": 18,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 5.11,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 133.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 3622,
+   "points": "allSkin",
+   "middleMm": [
+    104.19,
+    26.29,
+    -55.21
+   ],
+   "areaMm2": 76.37,
+   "texels": 105,
+   "dark": 30,
+   "light": 75,
+   "darkLightPairs": 20,
+   "edgeMmReckoned": 17.06,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 134.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5774,
+   "points": "allHair",
+   "middleMm": [
+    105.8,
+    25.01,
+    -56.4
+   ],
+   "areaMm2": 77.57,
+   "texels": 50,
+   "dark": 31,
+   "light": 19,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 16.19,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 136.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 3596,
+   "points": "allSkin",
+   "middleMm": [
+    106.56,
+    26.57,
+    -60.92
+   ],
+   "areaMm2": 64.92,
+   "texels": 90,
+   "dark": 80,
+   "light": 10,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 6.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 138.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 785,
+   "points": "allSkin",
+   "middleMm": [
+    -106.73,
+    -28.49,
+    -75.18
+   ],
+   "areaMm2": 268.49,
+   "texels": 523,
+   "dark": 54,
+   "light": 469,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 9.31,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 139.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5725,
+   "points": "allHair",
+   "middleMm": [
+    -109.16,
+    -28.25,
+    -75.97
+   ],
+   "areaMm2": 47.41,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.89,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 139.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4979,
+   "points": "allHair",
+   "middleMm": [
+    -111.51,
+    -25.4,
+    -99.43
+   ],
+   "areaMm2": 49.35,
+   "texels": 1,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.02,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 142.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 4968,
+   "points": "allHair",
+   "middleMm": [
+    -113.75,
+    -28.47,
+    -93.81
+   ],
+   "areaMm2": 48.99,
+   "texels": 0,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.0,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 143.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5721,
+   "points": "allHair",
+   "middleMm": [
+    -104.87,
+    -33.3,
+    -76.48
+   ],
+   "areaMm2": 43.7,
+   "texels": 0,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.61,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 144.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 6449,
+   "points": "allHair",
+   "middleMm": [
+    -110.95,
+    4.2,
+    -156.62
+   ],
+   "areaMm2": 82.52,
+   "texels": 20,
+   "dark": 17,
+   "light": 3,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 10.16,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 144.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 5748,
+   "points": "allHair",
+   "middleMm": [
+    -110.29,
+    -28.81,
+    -98.69
+   ],
+   "areaMm2": 25.23,
+   "texels": 0,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 5.02,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 144.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4986,
+   "points": "allHair",
+   "middleMm": [
+    105.14,
+    14.7,
+    -62.38
+   ],
+   "areaMm2": 127.35,
+   "texels": 90,
+   "dark": 36,
+   "light": 54,
+   "darkLightPairs": 16,
+   "edgeMmReckoned": 19.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 145.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 1175,
+   "points": "allSkin",
+   "middleMm": [
+    108.37,
+    19.39,
+    -65.32
+   ],
+   "areaMm2": 141.44,
+   "texels": 158,
+   "dark": 146,
+   "light": 12,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 12.3,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 146.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7976,
+   "points": "allSkin",
+   "middleMm": [
+    -113.05,
+    2.02,
+    -156.57
+   ],
+   "areaMm2": 73.96,
+   "texels": 21,
+   "dark": 20,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.75,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 146.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 8156,
+   "points": "allSkin",
+   "middleMm": [
+    -110.22,
+    -1.01,
+    -155.6
+   ],
+   "areaMm2": 6.59,
+   "texels": 2,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.57,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 147.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 5735,
+   "points": "allHair",
+   "middleMm": [
+    -109.93,
+    -33.89,
+    -96.18
+   ],
+   "areaMm2": 77.53,
+   "texels": 0,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.81,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 149.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4239,
+   "points": "allSkin",
+   "middleMm": [
+    -106.6,
+    -38.41,
+    -82.69
+   ],
+   "areaMm2": 127.47,
+   "texels": 384,
+   "dark": 68,
+   "light": 316,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 7.49,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 150.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 3623,
+   "points": "allSkin",
+   "middleMm": [
+    108.19,
+    8.03,
+    -60.0
+   ],
+   "areaMm2": 139.42,
+   "texels": 319,
+   "dark": 58,
+   "light": 261,
+   "darkLightPairs": 26,
+   "edgeMmReckoned": 17.19,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 150.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 6529,
+   "points": "allHair",
+   "middleMm": [
+    -110.49,
+    -3.84,
+    -160.5
+   ],
+   "areaMm2": 113.78,
+   "texels": 6,
+   "dark": 5,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 8.71,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 153.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7985,
+   "points": "allSkin",
+   "middleMm": [
+    -107.77,
+    -11.59,
+    -160.96
+   ],
+   "areaMm2": 7.45,
+   "texels": 3,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.73,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 158.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 1238,
+   "points": "allSkin",
+   "middleMm": [
+    109.97,
+    1.58,
+    -66.19
+   ],
+   "areaMm2": 171.61,
+   "texels": 389,
+   "dark": 189,
+   "light": 200,
+   "darkLightPairs": 37,
+   "edgeMmReckoned": 24.58,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 159.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8035,
+   "points": "allSkin",
+   "middleMm": [
+    -110.67,
+    -10.88,
+    -163.8
+   ],
+   "areaMm2": 8.26,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.87,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 160.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 3595,
+   "points": "allSkin",
+   "middleMm": [
+    108.11,
+    -5.09,
+    -62.92
+   ],
+   "areaMm2": 133.96,
+   "texels": 282,
+   "dark": 29,
+   "light": 253,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 5.51,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 161.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 8142,
+   "points": "allSkin",
+   "middleMm": [
+    -109.59,
+    -14.5,
+    -164.34
+   ],
+   "areaMm2": 9.51,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.08,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 163.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 6657,
+   "points": "allHair",
+   "middleMm": [
+    -106.95,
+    -17.59,
+    -161.85
+   ],
+   "areaMm2": 24.32,
+   "texels": 4,
+   "dark": 2,
+   "light": 2,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.47,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 163.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 8136,
+   "points": "allSkin",
+   "middleMm": [
+    -109.04,
+    -16.9,
+    -165.34
+   ],
+   "areaMm2": 6.04,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.46,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 165.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 8127,
+   "points": "allSkin",
+   "middleMm": [
+    -108.01,
+    -19.17,
+    -163.86
+   ],
+   "areaMm2": 18.19,
+   "texels": 5,
+   "dark": 4,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.91,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 166.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5324,
+   "points": "allHair",
+   "middleMm": [
+    -106.1,
+    -21.51,
+    -161.61
+   ],
+   "areaMm2": 56.68,
+   "texels": 6,
+   "dark": 4,
+   "light": 2,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 3.07,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 166.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 6683,
+   "points": "allHair",
+   "middleMm": [
+    -101.79,
+    -27.06,
+    -157.38
+   ],
+   "areaMm2": 85.21,
+   "texels": 2,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.23,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 168.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 1267,
+   "points": "allSkin",
+   "middleMm": [
+    107.72,
+    -9.44,
+    -71.01
+   ],
+   "areaMm2": 74.01,
+   "texels": 185,
+   "dark": 75,
+   "light": 110,
+   "darkLightPairs": 18,
+   "edgeMmReckoned": 11.38,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 168.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4976,
+   "points": "allHair",
+   "middleMm": [
+    114.59,
+    -3.35,
+    -73.57
+   ],
+   "areaMm2": 20.81,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.56,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 168.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 8128,
+   "points": "allSkin",
+   "middleMm": [
+    -107.16,
+    -25.25,
+    -163.98
+   ],
+   "areaMm2": 34.59,
+   "texels": 10,
+   "dark": 9,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.72,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 171.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4973,
+   "points": "allHair",
+   "middleMm": [
+    114.09,
+    -7.7,
+    -74.38
+   ],
+   "areaMm2": 15.43,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.93,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 171.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 8132,
+   "points": "allSkin",
+   "middleMm": [
+    -105.38,
+    -30.03,
+    -161.89
+   ],
+   "areaMm2": 16.11,
+   "texels": 6,
+   "dark": 3,
+   "light": 3,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.64,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 173.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5362,
+   "points": "allHair",
+   "middleMm": [
+    -101.61,
+    -34.3,
+    -159.55
+   ],
+   "areaMm2": 72.65,
+   "texels": 0,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.52,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 175.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5742,
+   "points": "allHair",
+   "middleMm": [
+    113.72,
+    -13.02,
+    -74.29
+   ],
+   "areaMm2": 20.78,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.56,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 175.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5729,
+   "points": "allHair",
+   "middleMm": [
+    105.19,
+    -20.22,
+    -73.18
+   ],
+   "areaMm2": 116.33,
+   "texels": 8,
+   "dark": 1,
+   "light": 7,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 176.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 6775,
+   "points": "allHair",
+   "middleMm": [
+    -97.18,
+    -39.13,
+    -156.58
+   ],
+   "areaMm2": 39.7,
+   "texels": 0,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.3,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 177.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5724,
+   "points": "allHair",
+   "middleMm": [
+    113.49,
+    -17.98,
+    -73.22
+   ],
+   "areaMm2": 13.84,
+   "texels": 1,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.72,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 178.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8172,
+   "points": "allSkin",
+   "middleMm": [
+    -102.36,
+    -40.23,
+    -157.39
+   ],
+   "areaMm2": 34.02,
+   "texels": 11,
+   "dark": 6,
+   "light": 5,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 8.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 178.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 6769,
+   "points": "allHair",
+   "middleMm": [
+    -102.21,
+    -36.65,
+    -163.23
+   ],
+   "areaMm2": 20.27,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.5,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 179.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5723,
+   "points": "allHair",
+   "middleMm": [
+    108.66,
+    -24.68,
+    -73.28
+   ],
+   "areaMm2": 83.57,
+   "texels": 2,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.14,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 180.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 1174,
+   "points": "allSkin",
+   "middleMm": [
+    106.51,
+    -26.31,
+    -73.83
+   ],
+   "areaMm2": 267.17,
+   "texels": 298,
+   "dark": 142,
+   "light": 156,
+   "darkLightPairs": 26,
+   "edgeMmReckoned": 24.62,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 181.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 8155,
+   "points": "allSkin",
+   "middleMm": [
+    -100.46,
+    -46.31,
+    -154.52
+   ],
+   "areaMm2": 26.69,
+   "texels": 8,
+   "dark": 3,
+   "light": 5,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 7.31,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 182.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7630,
+   "points": "allSkin",
+   "middleMm": [
+    117.34,
+    5.07,
+    -104.38
+   ],
+   "areaMm2": 10.61,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.26,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 183.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 4978,
+   "points": "allHair",
+   "middleMm": [
+    116.79,
+    -13.31,
+    -88.77
+   ],
+   "areaMm2": 66.62,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.16,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 184.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5937,
+   "points": "allHair",
+   "middleMm": [
+    115.28,
+    -7.64,
+    -96.48
+   ],
+   "areaMm2": 117.07,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 10.82,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 184.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4173,
+   "points": "hairAndSkin",
+   "middleMm": [
+    119.99,
+    8.98,
+    -108.74
+   ],
+   "areaMm2": 4.28,
+   "texels": 25,
+   "dark": 24,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 0.41,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 185.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7537,
+   "points": "allSkin",
+   "middleMm": [
+    117.79,
+    -2.99,
+    -99.97
+   ],
+   "areaMm2": 23.39,
+   "texels": 10,
+   "dark": 9,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.53,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 185.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4964,
+   "points": "allHair",
+   "middleMm": [
+    109.88,
+    -29.54,
+    -74.35
+   ],
+   "areaMm2": 52.98,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.28,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 185.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7549,
+   "points": "allSkin",
+   "middleMm": [
+    117.2,
+    7.87,
+    -110.71
+   ],
+   "areaMm2": 11.59,
+   "texels": 3,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.4,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 185.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7628,
+   "points": "allSkin",
+   "middleMm": [
+    117.17,
+    1.75,
+    -105.47
+   ],
+   "areaMm2": 25.27,
+   "texels": 11,
+   "dark": 9,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 185.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7632,
+   "points": "allSkin",
+   "middleMm": [
+    116.78,
+    9.61,
+    -112.95
+   ],
+   "areaMm2": 13.27,
+   "texels": 5,
+   "dark": 4,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.26,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 186.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7637,
+   "points": "allSkin",
+   "middleMm": [
+    117.77,
+    12.44,
+    -114.4
+   ],
+   "areaMm2": 11.52,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.39,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 186.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 8208,
+   "points": "allSkin",
+   "middleMm": [
+    -97.34,
+    -52.04,
+    -153.21
+   ],
+   "areaMm2": 10.06,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.17,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 186.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 1843,
+   "points": "allSkin",
+   "middleMm": [
+    -96.23,
+    -53.1,
+    -154.41
+   ],
+   "areaMm2": 54.74,
+   "texels": 223,
+   "dark": 211,
+   "light": 12,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 3.96,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 187.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7633,
+   "points": "allSkin",
+   "middleMm": [
+    117.51,
+    8.72,
+    -114.79
+   ],
+   "areaMm2": 13.19,
+   "texels": 3,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.63,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 188.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7638,
+   "points": "allSkin",
+   "middleMm": [
+    117.33,
+    13.16,
+    -118.24
+   ],
+   "areaMm2": 28.08,
+   "texels": 10,
+   "dark": 6,
+   "light": 4,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 10.05,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 188.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8202,
+   "points": "allSkin",
+   "middleMm": [
+    -96.71,
+    -54.93,
+    -151.87
+   ],
+   "areaMm2": 3.2,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 1.79,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 188.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 4205,
+   "points": "allSkin",
+   "middleMm": [
+    113.9,
+    -12.61,
+    -97.76
+   ],
+   "areaMm2": 50.53,
+   "texels": 18,
+   "dark": 14,
+   "light": 4,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.68,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 188.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5746,
+   "points": "allHair",
+   "middleMm": [
+    116.18,
+    -20.38,
+    -87.1
+   ],
+   "areaMm2": 52.92,
+   "texels": 1,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.27,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 188.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 8204,
+   "points": "allSkin",
+   "middleMm": [
+    -94.83,
+    -58.06,
+    -147.14
+   ],
+   "areaMm2": 31.59,
+   "texels": 8,
+   "dark": 2,
+   "light": 6,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.99,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 188.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 6987,
+   "points": "allHair",
+   "middleMm": [
+    -88.63,
+    -59.34,
+    -145.38
+   ],
+   "areaMm2": 47.23,
+   "texels": 1,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.87,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 188.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 1871,
+   "points": "hairAndSkin",
+   "middleMm": [
+    121.5,
+    25.17,
+    -124.72
+   ],
+   "areaMm2": 196.21,
+   "texels": 50,
+   "dark": 48,
+   "light": 2,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.98,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 189.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7719,
+   "points": "allSkin",
+   "middleMm": [
+    115.42,
+    -13.1,
+    -97.42
+   ],
+   "areaMm2": 8.95,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.99,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 189.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 8332,
+   "points": "allSkin",
+   "middleMm": [
+    115.42,
+    -13.1,
+    -97.42
+   ],
+   "areaMm2": 8.95,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.99,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 189.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7568,
+   "points": "allSkin",
+   "middleMm": [
+    116.28,
+    -6.44,
+    -103.93
+   ],
+   "areaMm2": 25.16,
+   "texels": 6,
+   "dark": 3,
+   "light": 3,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 4.1,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 189.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8248,
+   "points": "allSkin",
+   "middleMm": [
+    -92.73,
+    -57.36,
+    -150.05
+   ],
+   "areaMm2": 89.04,
+   "texels": 36,
+   "dark": 27,
+   "light": 9,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.72,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 189.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8416,
+   "points": "allSkin",
+   "middleMm": [
+    -92.73,
+    -57.36,
+    -150.05
+   ],
+   "areaMm2": 89.04,
+   "texels": 36,
+   "dark": 27,
+   "light": 9,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.72,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 189.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5025,
+   "points": "allHair",
+   "middleMm": [
+    112.11,
+    -14.85,
+    -99.22
+   ],
+   "areaMm2": 32.69,
+   "texels": 2,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 5.72,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 189.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7720,
+   "points": "allSkin",
+   "middleMm": [
+    115.23,
+    -14.25,
+    -98.26
+   ],
+   "areaMm2": 15.78,
+   "texels": 5,
+   "dark": 4,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.78,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 190.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8333,
+   "points": "allSkin",
+   "middleMm": [
+    115.23,
+    -14.25,
+    -98.26
+   ],
+   "areaMm2": 15.78,
+   "texels": 5,
+   "dark": 4,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.78,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 190.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7446,
+   "points": "allSkin",
+   "middleMm": [
+    115.04,
+    -11.02,
+    -102.07
+   ],
+   "areaMm2": 40.56,
+   "texels": 11,
+   "dark": 6,
+   "light": 5,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 9.6,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 190.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 3487,
+   "points": "allSkin",
+   "middleMm": [
+    105.64,
+    -36.58,
+    -77.25
+   ],
+   "areaMm2": 201.92,
+   "texels": 465,
+   "dark": 213,
+   "light": 252,
+   "darkLightPairs": 48,
+   "edgeMmReckoned": 31.63,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 190.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 5555,
+   "points": "allHair",
+   "middleMm": [
+    -87.27,
+    -63.26,
+    -141.96
+   ],
+   "areaMm2": 40.31,
+   "texels": 1,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.35,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 190.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4963,
+   "points": "allHair",
+   "middleMm": [
+    105.78,
+    -35.19,
+    -79.64
+   ],
+   "areaMm2": 129.34,
+   "texels": 1,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 11.37,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 190.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 1652,
+   "points": "allSkin",
+   "middleMm": [
+    111.16,
+    -20.2,
+    -95.87
+   ],
+   "areaMm2": 30.88,
+   "texels": 17,
+   "dark": 12,
+   "light": 5,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 9.43,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 190.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4999,
+   "points": "allHair",
+   "middleMm": [
+    111.51,
+    -18.2,
+    -98.81
+   ],
+   "areaMm2": 21.72,
+   "texels": 0,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.66,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 191.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7721,
+   "points": "allSkin",
+   "middleMm": [
+    113.68,
+    -16.95,
+    -99.79
+   ],
+   "areaMm2": 21.46,
+   "texels": 10,
+   "dark": 7,
+   "light": 3,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 192.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8334,
+   "points": "allSkin",
+   "middleMm": [
+    113.68,
+    -16.95,
+    -99.79
+   ],
+   "areaMm2": 21.46,
+   "texels": 10,
+   "dark": 7,
+   "light": 3,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 192.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7447,
+   "points": "allSkin",
+   "middleMm": [
+    113.32,
+    -15.16,
+    -102.55
+   ],
+   "areaMm2": 5.76,
+   "texels": 3,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.4,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 192.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5747,
+   "points": "allHair",
+   "middleMm": [
+    113.03,
+    -23.94,
+    -93.03
+   ],
+   "areaMm2": 94.0,
+   "texels": 1,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.7,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 192.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4994,
+   "points": "allHair",
+   "middleMm": [
+    110.54,
+    -22.0,
+    -98.12
+   ],
+   "areaMm2": 40.25,
+   "texels": 0,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.34,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 193.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7722,
+   "points": "allSkin",
+   "middleMm": [
+    111.96,
+    -21.08,
+    -100.27
+   ],
+   "areaMm2": 5.84,
+   "texels": 2,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.42,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 194.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 8335,
+   "points": "allSkin",
+   "middleMm": [
+    111.96,
+    -21.08,
+    -100.27
+   ],
+   "areaMm2": 5.84,
+   "texels": 2,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.42,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 194.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 4204,
+   "points": "allSkin",
+   "middleMm": [
+    110.21,
+    -25.91,
+    -96.43
+   ],
+   "areaMm2": 32.47,
+   "texels": 51,
+   "dark": 29,
+   "light": 22,
+   "darkLightPairs": 20,
+   "edgeMmReckoned": 15.96,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 194.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5637,
+   "points": "allHair",
+   "middleMm": [
+    -86.8,
+    -69.13,
+    -139.06
+   ],
+   "areaMm2": 65.68,
+   "texels": 3,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.1,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 194.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7652,
+   "points": "allSkin",
+   "middleMm": [
+    118.58,
+    17.56,
+    -130.65
+   ],
+   "areaMm2": 8.31,
+   "texels": 2,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.88,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 195.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 8247,
+   "points": "allSkin",
+   "middleMm": [
+    -88.72,
+    -67.65,
+    -144.36
+   ],
+   "areaMm2": 128.58,
+   "texels": 35,
+   "dark": 27,
+   "light": 8,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 11.5,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 195.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 8415,
+   "points": "allSkin",
+   "middleMm": [
+    -88.72,
+    -67.65,
+    -144.36
+   ],
+   "areaMm2": 128.58,
+   "texels": 35,
+   "dark": 27,
+   "light": 8,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 11.5,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 195.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4974,
+   "points": "allHair",
+   "middleMm": [
+    109.34,
+    -29.45,
+    -94.88
+   ],
+   "areaMm2": 47.49,
+   "texels": 0,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.89,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 196.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5726,
+   "points": "allHair",
+   "middleMm": [
+    106.49,
+    -35.93,
+    -88.76
+   ],
+   "areaMm2": 74.91,
+   "texels": 1,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.66,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 196.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5734,
+   "points": "allHair",
+   "middleMm": [
+    108.35,
+    -33.28,
+    -93.8
+   ],
+   "areaMm2": 62.76,
+   "texels": 0,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.92,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 197.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 1644,
+   "points": "allSkin",
+   "middleMm": [
+    106.54,
+    -38.57,
+    -88.35
+   ],
+   "areaMm2": 61.74,
+   "texels": 183,
+   "dark": 64,
+   "light": 119,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 4.65,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 198.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8246,
+   "points": "allSkin",
+   "middleMm": [
+    -85.08,
+    -73.11,
+    -138.17
+   ],
+   "areaMm2": 14.61,
+   "texels": 2,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.82,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 198.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8414,
+   "points": "allSkin",
+   "middleMm": [
+    -85.08,
+    -73.11,
+    -138.17
+   ],
+   "areaMm2": 14.61,
+   "texels": 2,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.82,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 198.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 1645,
+   "points": "allSkin",
+   "middleMm": [
+    108.61,
+    -34.48,
+    -92.66
+   ],
+   "areaMm2": 50.52,
+   "texels": 165,
+   "dark": 127,
+   "light": 38,
+   "darkLightPairs": 20,
+   "edgeMmReckoned": 11.07,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 198.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7613,
+   "points": "allSkin",
+   "middleMm": [
+    118.21,
+    16.83,
+    -135.38
+   ],
+   "areaMm2": 5.07,
+   "texels": 2,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.25,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 199.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7612,
+   "points": "allSkin",
+   "middleMm": [
+    117.63,
+    16.71,
+    -139.51
+   ],
+   "areaMm2": 6.2,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.49,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 202.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5699,
+   "points": "allHair",
+   "middleMm": [
+    -82.47,
+    -79.1,
+    -138.82
+   ],
+   "areaMm2": 76.78,
+   "texels": 11,
+   "dark": 7,
+   "light": 4,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 21.14,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 203.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7523,
+   "points": "allSkin",
+   "middleMm": [
+    117.54,
+    14.69,
+    -143.37
+   ],
+   "areaMm2": 11.08,
+   "texels": 3,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.33,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 206.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7520,
+   "points": "allSkin",
+   "middleMm": [
+    116.47,
+    13.62,
+    -145.54
+   ],
+   "areaMm2": 7.49,
+   "texels": 3,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.74,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 207.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4788,
+   "points": "hairAndSkin",
+   "middleMm": [
+    118.89,
+    16.82,
+    -146.91
+   ],
+   "areaMm2": 166.87,
+   "texels": 39,
+   "dark": 27,
+   "light": 12,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 24.82,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 208.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7521,
+   "points": "allSkin",
+   "middleMm": [
+    115.76,
+    11.11,
+    -147.85
+   ],
+   "areaMm2": 7.39,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.72,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 210.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7191,
+   "points": "allHair",
+   "middleMm": [
+    -79.42,
+    -82.83,
+    -147.35
+   ],
+   "areaMm2": 145.95,
+   "texels": 15,
+   "dark": 14,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 210.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7484,
+   "points": "allSkin",
+   "middleMm": [
+    114.52,
+    7.8,
+    -149.36
+   ],
+   "areaMm2": 8.53,
+   "texels": 3,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.92,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 212.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7483,
+   "points": "allSkin",
+   "middleMm": [
+    114.86,
+    5.39,
+    -149.88
+   ],
+   "areaMm2": 20.18,
+   "texels": 7,
+   "dark": 4,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.09,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 214.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4423,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -74.84,
+    -94.36,
+    -134.08
+   ],
+   "areaMm2": 88.61,
+   "texels": 19,
+   "dark": 2,
+   "light": 17,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 8.64,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 216.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7570,
+   "points": "allSkin",
+   "middleMm": [
+    113.24,
+    1.3,
+    -151.43
+   ],
+   "areaMm2": 6.02,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.45,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 217.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4793,
+   "points": "hairAndSkin",
+   "middleMm": [
+    115.32,
+    0.23,
+    -150.78
+   ],
+   "areaMm2": 122.31,
+   "texels": 11,
+   "dark": 3,
+   "light": 8,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 10.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 217.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7192,
+   "points": "allHair",
+   "middleMm": [
+    -76.49,
+    -93.29,
+    -143.21
+   ],
+   "areaMm2": 158.31,
+   "texels": 19,
+   "dark": 18,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 5.77,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 218.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4477,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -74.74,
+    -95.09,
+    -139.65
+   ],
+   "areaMm2": 44.32,
+   "texels": 21,
+   "dark": 14,
+   "light": 7,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 8.72,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 219.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7494,
+   "points": "allSkin",
+   "middleMm": [
+    113.49,
+    -1.98,
+    -152.13
+   ],
+   "areaMm2": 5.84,
+   "texels": 2,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.42,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 219.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7593,
+   "points": "allSkin",
+   "middleMm": [
+    114.21,
+    -2.33,
+    -152.77
+   ],
+   "areaMm2": 11.94,
+   "texels": 1,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.46,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 220.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7486,
+   "points": "allSkin",
+   "middleMm": [
+    113.0,
+    -4.93,
+    -152.96
+   ],
+   "areaMm2": 1.25,
+   "texels": 0,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 1.12,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 221.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 8318,
+   "points": "allSkin",
+   "middleMm": [
+    113.0,
+    -4.93,
+    -152.96
+   ],
+   "areaMm2": 1.25,
+   "texels": 0,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 1.12,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 221.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7248,
+   "points": "allHair",
+   "middleMm": [
+    -69.46,
+    -99.23,
+    -133.48
+   ],
+   "areaMm2": 62.03,
+   "texels": 8,
+   "dark": 1,
+   "light": 7,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 5.57,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 221.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5713,
+   "points": "allHair",
+   "middleMm": [
+    -73.11,
+    -99.29,
+    -135.62
+   ],
+   "areaMm2": 32.86,
+   "texels": 7,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 4.33,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 221.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4476,
+   "points": "allSkin",
+   "middleMm": [
+    -71.71,
+    -97.28,
+    -142.7
+   ],
+   "areaMm2": 42.64,
+   "texels": 16,
+   "dark": 13,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.9,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 222.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7592,
+   "points": "allSkin",
+   "middleMm": [
+    115.89,
+    -4.23,
+    -155.65
+   ],
+   "areaMm2": 51.16,
+   "texels": 2,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.15,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 224.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4743,
+   "points": "allSkin",
+   "middleMm": [
+    111.75,
+    -24.27,
+    -144.3
+   ],
+   "areaMm2": 153.74,
+   "texels": 11,
+   "dark": 3,
+   "light": 8,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 11.22,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 225.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4475,
+   "points": "allSkin",
+   "middleMm": [
+    -67.57,
+    -101.66,
+    -142.07
+   ],
+   "areaMm2": 50.96,
+   "texels": 26,
+   "dark": 9,
+   "light": 17,
+   "darkLightPairs": 11,
+   "edgeMmReckoned": 15.4,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 226.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4515,
+   "points": "allSkin",
+   "middleMm": [
+    -66.62,
+    -101.4,
+    -146.78
+   ],
+   "areaMm2": 41.4,
+   "texels": 24,
+   "dark": 20,
+   "light": 4,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 9.19,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 228.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7468,
+   "points": "allSkin",
+   "middleMm": [
+    112.7,
+    -13.54,
+    -157.05
+   ],
+   "areaMm2": 11.7,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.42,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 228.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7591,
+   "points": "allSkin",
+   "middleMm": [
+    116.77,
+    -9.58,
+    -158.85
+   ],
+   "areaMm2": 58.04,
+   "texels": 1,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 7.62,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 229.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7487,
+   "points": "allSkin",
+   "middleMm": [
+    114.87,
+    -12.82,
+    -158.33
+   ],
+   "areaMm2": 10.05,
+   "texels": 0,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.17,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 230.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 5714,
+   "points": "allHair",
+   "middleMm": [
+    -63.69,
+    -108.42,
+    -136.39
+   ],
+   "areaMm2": 54.07,
+   "texels": 12,
+   "dark": 1,
+   "light": 11,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.12,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 231.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 4514,
+   "points": "allSkin",
+   "middleMm": [
+    -63.46,
+    -105.54,
+    -146.17
+   ],
+   "areaMm2": 29.65,
+   "texels": 18,
+   "dark": 13,
+   "light": 5,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 6.42,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 232.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4549,
+   "points": "allSkin",
+   "middleMm": [
+    -62.78,
+    -104.84,
+    -150.1
+   ],
+   "areaMm2": 28.35,
+   "texels": 28,
+   "dark": 27,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.01,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 233.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7469,
+   "points": "allSkin",
+   "middleMm": [
+    113.61,
+    -18.43,
+    -158.85
+   ],
+   "areaMm2": 11.44,
+   "texels": 0,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.38,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 233.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7221,
+   "points": "allHair",
+   "middleMm": [
+    -65.36,
+    -109.59,
+    -140.47
+   ],
+   "areaMm2": 66.04,
+   "texels": 22,
+   "dark": 4,
+   "light": 18,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 10.4,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 233.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7416,
+   "points": "allSkin",
+   "middleMm": [
+    107.3,
+    -28.72,
+    -156.33
+   ],
+   "areaMm2": 6.47,
+   "texels": 0,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.54,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 234.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7458,
+   "points": "allSkin",
+   "middleMm": [
+    112.29,
+    -23.12,
+    -158.78
+   ],
+   "areaMm2": 19.48,
+   "texels": 0,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.41,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 235.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7417,
+   "points": "allSkin",
+   "middleMm": [
+    108.42,
+    -28.85,
+    -156.34
+   ],
+   "areaMm2": 8.78,
+   "texels": 1,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 2.96,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 235.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 1852,
+   "points": "allSkin",
+   "middleMm": [
+    105.76,
+    -38.7,
+    -149.37
+   ],
+   "areaMm2": 154.35,
+   "texels": 11,
+   "dark": 5,
+   "light": 6,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 14.98,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 235.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7764,
+   "points": "allSkin",
+   "middleMm": [
+    97.65,
+    -46.41,
+    -146.62
+   ],
+   "areaMm2": 346.38,
+   "texels": 11,
+   "dark": 7,
+   "light": 4,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 16.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 236.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8377,
+   "points": "allSkin",
+   "middleMm": [
+    97.65,
+    -46.41,
+    -146.62
+   ],
+   "areaMm2": 346.38,
+   "texels": 11,
+   "dark": 7,
+   "light": 4,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 16.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 236.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7190,
+   "points": "allHair",
+   "middleMm": [
+    -61.02,
+    -108.43,
+    -150.78
+   ],
+   "areaMm2": 27.94,
+   "texels": 25,
+   "dark": 21,
+   "light": 4,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 5.29,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 236.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7349,
+   "points": "allSkin",
+   "middleMm": [
+    105.25,
+    -32.89,
+    -156.93
+   ],
+   "areaMm2": 18.95,
+   "texels": 0,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.35,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 237.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7418,
+   "points": "allSkin",
+   "middleMm": [
+    109.14,
+    -31.16,
+    -157.06
+   ],
+   "areaMm2": 14.44,
+   "texels": 0,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.8,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 237.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7334,
+   "points": "allSkin",
+   "middleMm": [
+    104.2,
+    -39.56,
+    -152.72
+   ],
+   "areaMm2": 12.97,
+   "texels": 0,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.6,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 238.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7419,
+   "points": "allSkin",
+   "middleMm": [
+    111.73,
+    -28.64,
+    -158.65
+   ],
+   "areaMm2": 12.23,
+   "texels": 0,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.5,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 238.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 4548,
+   "points": "allSkin",
+   "middleMm": [
+    -59.9,
+    -110.95,
+    -148.35
+   ],
+   "areaMm2": 40.62,
+   "texels": 22,
+   "dark": 14,
+   "light": 8,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 13.59,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 238.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7348,
+   "points": "allSkin",
+   "middleMm": [
+    103.47,
+    -38.62,
+    -154.81
+   ],
+   "areaMm2": 34.53,
+   "texels": 1,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 5.88,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 238.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7214,
+   "points": "allHair",
+   "middleMm": [
+    -58.49,
+    -109.73,
+    -151.58
+   ],
+   "areaMm2": 29.65,
+   "texels": 25,
+   "dark": 19,
+   "light": 6,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.27,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 238.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7331,
+   "points": "allSkin",
+   "middleMm": [
+    102.92,
+    -45.08,
+    -150.34
+   ],
+   "areaMm2": 9.25,
+   "texels": 1,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.04,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 239.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4742,
+   "points": "allSkin",
+   "middleMm": [
+    101.04,
+    -46.82,
+    -149.66
+   ],
+   "areaMm2": 86.39,
+   "texels": 16,
+   "dark": 15,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.32,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 239.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5659,
+   "points": "allHair",
+   "middleMm": [
+    -56.59,
+    -108.1,
+    -157.99
+   ],
+   "areaMm2": 38.1,
+   "texels": 42,
+   "dark": 40,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 1.9,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 240.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 1896,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -58.83,
+    -111.09,
+    -152.04
+   ],
+   "areaMm2": 49.27,
+   "texels": 10,
+   "dark": 9,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.22,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 240.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7332,
+   "points": "allSkin",
+   "middleMm": [
+    101.12,
+    -48.47,
+    -148.84
+   ],
+   "areaMm2": 12.0,
+   "texels": 0,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.46,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 240.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7763,
+   "points": "allSkin",
+   "middleMm": [
+    93.25,
+    -58.32,
+    -142.23
+   ],
+   "areaMm2": 76.68,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 240.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 8376,
+   "points": "allSkin",
+   "middleMm": [
+    93.25,
+    -58.32,
+    -142.23
+   ],
+   "areaMm2": 76.68,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 240.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7333,
+   "points": "allSkin",
+   "middleMm": [
+    100.99,
+    -45.38,
+    -152.12
+   ],
+   "areaMm2": 14.36,
+   "texels": 1,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 3.79,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 240.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7232,
+   "points": "allHair",
+   "middleMm": [
+    83.32,
+    -70.41,
+    -133.23
+   ],
+   "areaMm2": 45.02,
+   "texels": 2,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.71,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 240.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7215,
+   "points": "allHair",
+   "middleMm": [
+    -55.7,
+    -112.37,
+    -151.56
+   ],
+   "areaMm2": 45.4,
+   "texels": 23,
+   "dark": 11,
+   "light": 12,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 7.02,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 241.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5695,
+   "points": "allHair",
+   "middleMm": [
+    -54.0,
+    -113.66,
+    -151.78
+   ],
+   "areaMm2": 30.41,
+   "texels": 31,
+   "dark": 14,
+   "light": 17,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 7.92,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 242.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7216,
+   "points": "allHair",
+   "middleMm": [
+    -53.0,
+    -110.19,
+    -159.54
+   ],
+   "areaMm2": 32.43,
+   "texels": 28,
+   "dark": 26,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.15,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 243.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7211,
+   "points": "allHair",
+   "middleMm": [
+    87.18,
+    -68.9,
+    -137.81
+   ],
+   "areaMm2": 81.26,
+   "texels": 2,
+   "dark": 3,
+   "light": 4,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.01,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 243.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4860,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -55.47,
+    -113.87,
+    -153.03
+   ],
+   "areaMm2": 47.25,
+   "texels": 12,
+   "dark": 7,
+   "light": 5,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 7.94,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 243.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7217,
+   "points": "allHair",
+   "middleMm": [
+    -51.72,
+    -113.79,
+    -154.25
+   ],
+   "areaMm2": 24.93,
+   "texels": 37,
+   "dark": 18,
+   "light": 19,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 8.21,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 244.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5660,
+   "points": "allHair",
+   "middleMm": [
+    -51.09,
+    -110.43,
+    -161.66
+   ],
+   "areaMm2": 17.84,
+   "texels": 20,
+   "dark": 18,
+   "light": 2,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 0.94,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 244.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7762,
+   "points": "allSkin",
+   "middleMm": [
+    87.08,
+    -72.69,
+    -135.88
+   ],
+   "areaMm2": 199.74,
+   "texels": 7,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 16.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 244.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 8375,
+   "points": "allSkin",
+   "middleMm": [
+    87.08,
+    -72.69,
+    -135.88
+   ],
+   "areaMm2": 199.74,
+   "texels": 7,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 16.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 244.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5661,
+   "points": "allHair",
+   "middleMm": [
+    -50.06,
+    -111.44,
+    -161.49
+   ],
+   "areaMm2": 27.22,
+   "texels": 15,
+   "dark": 14,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.35,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 245.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4685,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -46.95,
+    -113.02,
+    -158.24
+   ],
+   "areaMm2": 46.6,
+   "texels": 13,
+   "dark": 11,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.68,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 245.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4859,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -53.72,
+    -118.19,
+    -149.71
+   ],
+   "areaMm2": 37.68,
+   "texels": 23,
+   "dark": 5,
+   "light": 18,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 8.96,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 246.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5690,
+   "points": "allHair",
+   "middleMm": [
+    -47.37,
+    -111.81,
+    -162.54
+   ],
+   "areaMm2": 27.06,
+   "texels": 24,
+   "dark": 22,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.12,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 246.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7235,
+   "points": "allHair",
+   "middleMm": [
+    -48.68,
+    -115.26,
+    -155.28
+   ],
+   "areaMm2": 41.83,
+   "texels": 20,
+   "dark": 10,
+   "light": 10,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 10.12,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 246.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5662,
+   "points": "allHair",
+   "middleMm": [
+    -46.26,
+    -110.77,
+    -164.69
+   ],
+   "areaMm2": 19.24,
+   "texels": 25,
+   "dark": 23,
+   "light": 2,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 0.88,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 246.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7761,
+   "points": "allSkin",
+   "middleMm": [
+    81.59,
+    -81.93,
+    -129.89
+   ],
+   "areaMm2": 17.97,
+   "texels": 1,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.24,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 247.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 8374,
+   "points": "allSkin",
+   "middleMm": [
+    81.59,
+    -81.93,
+    -129.89
+   ],
+   "areaMm2": 17.97,
+   "texels": 1,
+   "dark": 1,
+   "light": 6,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 4.24,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 247.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4684,
+   "points": "allSkin",
+   "middleMm": [
+    -41.73,
+    -112.33,
+    -161.23
+   ],
+   "areaMm2": 58.26,
+   "texels": 15,
+   "dark": 13,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.91,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 247.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4882,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -49.88,
+    -117.76,
+    -152.46
+   ],
+   "areaMm2": 44.46,
+   "texels": 23,
+   "dark": 3,
+   "light": 20,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.17,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 247.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5663,
+   "points": "allHair",
+   "middleMm": [
+    -45.5,
+    -111.75,
+    -164.34
+   ],
+   "areaMm2": 21.0,
+   "texels": 33,
+   "dark": 31,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.39,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 247.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7218,
+   "points": "allHair",
+   "middleMm": [
+    -44.83,
+    -115.69,
+    -157.36
+   ],
+   "areaMm2": 31.28,
+   "texels": 16,
+   "dark": 6,
+   "light": 10,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 9.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 248.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5664,
+   "points": "allHair",
+   "middleMm": [
+    -43.44,
+    -112.96,
+    -164.14
+   ],
+   "areaMm2": 22.73,
+   "texels": 16,
+   "dark": 14,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.38,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 248.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7219,
+   "points": "allHair",
+   "middleMm": [
+    -42.08,
+    -116.13,
+    -158.47
+   ],
+   "areaMm2": 33.5,
+   "texels": 25,
+   "dark": 12,
+   "light": 13,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 8.1,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 249.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7210,
+   "points": "allHair",
+   "middleMm": [
+    82.06,
+    -80.59,
+    -136.28
+   ],
+   "areaMm2": 82.96,
+   "texels": 1,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 9.11,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 249.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7145,
+   "points": "allHair",
+   "middleMm": [
+    85.49,
+    -73.89,
+    -143.27
+   ],
+   "areaMm2": 145.24,
+   "texels": 10,
+   "dark": 9,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 3.81,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 250.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 4683,
+   "points": "allSkin",
+   "middleMm": [
+    -39.74,
+    -116.76,
+    -157.02
+   ],
+   "areaMm2": 71.64,
+   "texels": 21,
+   "dark": 8,
+   "light": 13,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 16.62,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 250.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5665,
+   "points": "allHair",
+   "middleMm": [
+    -40.69,
+    -113.97,
+    -163.92
+   ],
+   "areaMm2": 28.29,
+   "texels": 24,
+   "dark": 22,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.17,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 250.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7535,
+   "points": "allSkin",
+   "middleMm": [
+    80.19,
+    -83.51,
+    -133.8
+   ],
+   "areaMm2": 78.91,
+   "texels": 2,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.88,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 250.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 8319,
+   "points": "allSkin",
+   "middleMm": [
+    80.19,
+    -83.51,
+    -133.8
+   ],
+   "areaMm2": 78.91,
+   "texels": 2,
+   "dark": 2,
+   "light": 5,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 8.88,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 250.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5691,
+   "points": "allHair",
+   "middleMm": [
+    -38.56,
+    -117.11,
+    -158.01
+   ],
+   "areaMm2": 39.01,
+   "texels": 25,
+   "dark": 10,
+   "light": 15,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 7.49,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 251.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7146,
+   "points": "allHair",
+   "middleMm": [
+    82.19,
+    -76.36,
+    -143.99
+   ],
+   "areaMm2": 8.73,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.48,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 251.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7196,
+   "points": "allHair",
+   "middleMm": [
+    -37.11,
+    -115.09,
+    -163.06
+   ],
+   "areaMm2": 27.23,
+   "texels": 14,
+   "dark": 11,
+   "light": 3,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 5.58,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 251.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 4682,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -33.7,
+    -116.08,
+    -160.67
+   ],
+   "areaMm2": 82.03,
+   "texels": 22,
+   "dark": 13,
+   "light": 9,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 17.38,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 252.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 7212,
+   "points": "allHair",
+   "middleMm": [
+    -34.46,
+    -116.45,
+    -160.83
+   ],
+   "areaMm2": 36.08,
+   "texels": 8,
+   "dark": 5,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 6.37,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 252.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5666,
+   "points": "allHair",
+   "middleMm": [
+    -30.68,
+    -115.42,
+    -163.9
+   ],
+   "areaMm2": 13.09,
+   "texels": 9,
+   "dark": 7,
+   "light": 2,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 4.82,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 253.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5667,
+   "points": "allHair",
+   "middleMm": [
+    -28.6,
+    -116.54,
+    -162.46
+   ],
+   "areaMm2": 46.22,
+   "texels": 19,
+   "dark": 11,
+   "light": 8,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 20.28,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 254.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7171,
+   "points": "allHair",
+   "middleMm": [
+    -27.81,
+    -114.3,
+    -168.09
+   ],
+   "areaMm2": 30.35,
+   "texels": 16,
+   "dark": 14,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.13,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 254.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4681,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -30.93,
+    -120.92,
+    -156.45
+   ],
+   "areaMm2": 88.35,
+   "texels": 26,
+   "dark": 1,
+   "light": 25,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.69,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 255.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4693,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -19.67,
+    -113.94,
+    -165.98
+   ],
+   "areaMm2": 88.24,
+   "texels": 16,
+   "dark": 14,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 4.7,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 255.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7172,
+   "points": "allHair",
+   "middleMm": [
+    -25.73,
+    -114.91,
+    -167.81
+   ],
+   "areaMm2": 23.61,
+   "texels": 18,
+   "dark": 16,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.44,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 255.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5668,
+   "points": "allHair",
+   "middleMm": [
+    -23.59,
+    -117.21,
+    -162.93
+   ],
+   "areaMm2": 35.32,
+   "texels": 56,
+   "dark": 21,
+   "light": 35,
+   "darkLightPairs": 13,
+   "edgeMmReckoned": 10.32,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 256.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5651,
+   "points": "allHair",
+   "middleMm": [
+    -21.79,
+    -114.62,
+    -168.65
+   ],
+   "areaMm2": 42.2,
+   "texels": 43,
+   "dark": 37,
+   "light": 6,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 5.94,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 256.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 4688,
+   "points": "hairAndSkin",
+   "middleMm": [
+    -23.5,
+    -119.78,
+    -159.5
+   ],
+   "areaMm2": 94.86,
+   "texels": 31,
+   "dark": 3,
+   "light": 28,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.25,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 257.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4677,
+   "points": "allSkin",
+   "middleMm": [
+    -11.08,
+    -112.01,
+    -168.18
+   ],
+   "areaMm2": 110.57,
+   "texels": 29,
+   "dark": 27,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.86,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 257.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5669,
+   "points": "allHair",
+   "middleMm": [
+    -19.16,
+    -114.47,
+    -169.04
+   ],
+   "areaMm2": 27.38,
+   "texels": 33,
+   "dark": 29,
+   "light": 4,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 1.82,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 257.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 5692,
+   "points": "allHair",
+   "middleMm": [
+    -17.67,
+    -116.95,
+    -163.3
+   ],
+   "areaMm2": 51.03,
+   "texels": 18,
+   "dark": 7,
+   "light": 11,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 11.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 257.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5670,
+   "points": "allHair",
+   "middleMm": [
+    -14.81,
+    -116.89,
+    -163.03
+   ],
+   "areaMm2": 26.39,
+   "texels": 22,
+   "dark": 8,
+   "light": 14,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 9.86,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 258.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7173,
+   "points": "allHair",
+   "middleMm": [
+    -14.54,
+    -114.49,
+    -168.85
+   ],
+   "areaMm2": 22.34,
+   "texels": 39,
+   "dark": 32,
+   "light": 7,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 3.03,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 258.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7174,
+   "points": "allHair",
+   "middleMm": [
+    -13.32,
+    -114.22,
+    -170.17
+   ],
+   "areaMm2": 16.52,
+   "texels": 47,
+   "dark": 42,
+   "light": 5,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 2.37,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 259.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7175,
+   "points": "allHair",
+   "middleMm": [
+    -12.38,
+    -113.54,
+    -170.91
+   ],
+   "areaMm2": 21.73,
+   "texels": 40,
+   "dark": 35,
+   "light": 5,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.21,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 259.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7176,
+   "points": "allHair",
+   "middleMm": [
+    -11.41,
+    -114.24,
+    -169.35
+   ],
+   "areaMm2": 22.75,
+   "texels": 44,
+   "dark": 36,
+   "light": 8,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.16,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 259.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4678,
+   "points": "allSkin",
+   "middleMm": [
+    -6.1,
+    -115.77,
+    -163.53
+   ],
+   "areaMm2": 119.61,
+   "texels": 37,
+   "dark": 14,
+   "light": 23,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 21.58,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 260.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7195,
+   "points": "allHair",
+   "middleMm": [
+    -9.85,
+    -117.38,
+    -162.8
+   ],
+   "areaMm2": 45.58,
+   "texels": 55,
+   "dark": 16,
+   "light": 39,
+   "darkLightPairs": 11,
+   "edgeMmReckoned": 10.01,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 260.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4598,
+   "points": "allSkin",
+   "middleMm": [
+    72.54,
+    -96.5,
+    -136.6
+   ],
+   "areaMm2": 77.23,
+   "texels": 75,
+   "dark": 30,
+   "light": 45,
+   "darkLightPairs": 17,
+   "edgeMmReckoned": 17.25,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 260.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7166,
+   "points": "allHair",
+   "middleMm": [
+    78.5,
+    -85.23,
+    -149.31
+   ],
+   "areaMm2": 198.15,
+   "texels": 24,
+   "dark": 23,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.87,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 260.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7194,
+   "points": "allHair",
+   "middleMm": [
+    -8.05,
+    -115.25,
+    -168.3
+   ],
+   "areaMm2": 28.69,
+   "texels": 38,
+   "dark": 30,
+   "light": 8,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 5.21,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 261.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5671,
+   "points": "allHair",
+   "middleMm": [
+    -5.41,
+    -117.55,
+    -163.02
+   ],
+   "areaMm2": 28.97,
+   "texels": 50,
+   "dark": 16,
+   "light": 34,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 5.33,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 261.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7177,
+   "points": "allHair",
+   "middleMm": [
+    -6.48,
+    -115.23,
+    -168.63
+   ],
+   "areaMm2": 14.39,
+   "texels": 45,
+   "dark": 36,
+   "light": 9,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 2.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 261.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7178,
+   "points": "allHair",
+   "middleMm": [
+    -4.5,
+    -114.7,
+    -169.6
+   ],
+   "areaMm2": 17.57,
+   "texels": 39,
+   "dark": 34,
+   "light": 5,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.01,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 262.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7231,
+   "points": "allHair",
+   "middleMm": [
+    77.03,
+    -93.11,
+    -142.73
+   ],
+   "areaMm2": 151.17,
+   "texels": 22,
+   "dark": 21,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 5.24,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 262.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7169,
+   "points": "allHair",
+   "middleMm": [
+    -3.28,
+    -114.95,
+    -168.68
+   ],
+   "areaMm2": 26.1,
+   "texels": 41,
+   "dark": 32,
+   "light": 9,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 4.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 262.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5672,
+   "points": "allHair",
+   "middleMm": [
+    -2.09,
+    -117.92,
+    -161.97
+   ],
+   "areaMm2": 23.44,
+   "texels": 21,
+   "dark": 5,
+   "light": 16,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 7.4,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 262.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4721,
+   "points": "allSkin",
+   "middleMm": [
+    3.59,
+    -115.73,
+    -163.52
+   ],
+   "areaMm2": 122.21,
+   "texels": 36,
+   "dark": 16,
+   "light": 20,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 22.11,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 263.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 5673,
+   "points": "allHair",
+   "middleMm": [
+    -0.62,
+    -115.75,
+    -167.5
+   ],
+   "areaMm2": 20.23,
+   "texels": 19,
+   "dark": 16,
+   "light": 3,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 4.13,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 263.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 5716,
+   "points": "allHair",
+   "middleMm": [
+    72.06,
+    -102.14,
+    -134.5
+   ],
+   "areaMm2": 42.92,
+   "texels": 11,
+   "dark": 2,
+   "light": 9,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 5.93,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 263.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7198,
+   "points": "allHair",
+   "middleMm": [
+    1.54,
+    -117.58,
+    -162.87
+   ],
+   "areaMm2": 48.44,
+   "texels": 32,
+   "dark": 11,
+   "light": 21,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 9.84,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 264.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7197,
+   "points": "allHair",
+   "middleMm": [
+    2.98,
+    -115.4,
+    -168.45
+   ],
+   "areaMm2": 25.81,
+   "texels": 36,
+   "dark": 28,
+   "light": 8,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.54,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 264.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4594,
+   "points": "allSkin",
+   "middleMm": [
+    70.71,
+    -99.47,
+    -140.36
+   ],
+   "areaMm2": 65.59,
+   "texels": 78,
+   "dark": 57,
+   "light": 21,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 7.34,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 264.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7181,
+   "points": "allHair",
+   "middleMm": [
+    4.47,
+    -115.45,
+    -168.59
+   ],
+   "areaMm2": 13.38,
+   "texels": 11,
+   "dark": 10,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.21,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 265.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7201,
+   "points": "allHair",
+   "middleMm": [
+    7.53,
+    -117.51,
+    -162.57
+   ],
+   "areaMm2": 46.46,
+   "texels": 0,
+   "dark": 5,
+   "light": 2,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 6.82,
+   "readAtSevenPlaces": true,
+   "mmToTheNamedRows": 265.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7182,
+   "points": "allHair",
+   "middleMm": [
+    9.18,
+    -115.56,
+    -167.52
+   ],
+   "areaMm2": 18.82,
+   "texels": 12,
+   "dark": 9,
+   "light": 3,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.76,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 266.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7183,
+   "points": "allHair",
+   "middleMm": [
+    10.41,
+    -114.19,
+    -169.29
+   ],
+   "areaMm2": 20.29,
+   "texels": 20,
+   "dark": 18,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.01,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 266.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7184,
+   "points": "allHair",
+   "middleMm": [
+    11.79,
+    -113.35,
+    -170.92
+   ],
+   "areaMm2": 34.4,
+   "texels": 51,
+   "dark": 45,
+   "light": 6,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 267.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4595,
+   "points": "allSkin",
+   "middleMm": [
+    66.48,
+    -103.89,
+    -140.0
+   ],
+   "areaMm2": 45.41,
+   "texels": 73,
+   "dark": 37,
+   "light": 36,
+   "darkLightPairs": 17,
+   "edgeMmReckoned": 13.41,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 267.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 5675,
+   "points": "allHair",
+   "middleMm": [
+    12.95,
+    -116.59,
+    -164.37
+   ],
+   "areaMm2": 39.74,
+   "texels": 56,
+   "dark": 26,
+   "light": 30,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 8.42,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 267.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 4820,
+   "points": "hairAndSkin",
+   "middleMm": [
+    17.4,
+    -113.87,
+    -166.18
+   ],
+   "areaMm2": 93.73,
+   "texels": 15,
+   "dark": 13,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 7.5,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 267.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7185,
+   "points": "allHair",
+   "middleMm": [
+    14.92,
+    -113.9,
+    -171.54
+   ],
+   "areaMm2": 30.56,
+   "texels": 32,
+   "dark": 30,
+   "light": 2,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 1.95,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 269.1,
+   "ring": "beyond"
+  },
+  {
+   "row": 5676,
+   "points": "allHair",
+   "middleMm": [
+    16.16,
+    -116.62,
+    -165.27
+   ],
+   "areaMm2": 34.95,
+   "texels": 31,
+   "dark": 16,
+   "light": 15,
+   "darkLightPairs": 8,
+   "edgeMmReckoned": 8.49,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 269.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7186,
+   "points": "allHair",
+   "middleMm": [
+    17.14,
+    -113.47,
+    -172.09
+   ],
+   "areaMm2": 19.12,
+   "texels": 41,
+   "dark": 37,
+   "light": 4,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.05,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 269.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 7180,
+   "points": "allHair",
+   "middleMm": [
+    18.5,
+    -116.24,
+    -165.23
+   ],
+   "areaMm2": 34.53,
+   "texels": 70,
+   "dark": 38,
+   "light": 32,
+   "darkLightPairs": 14,
+   "edgeMmReckoned": 9.83,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 269.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7179,
+   "points": "allHair",
+   "middleMm": [
+    19.58,
+    -113.79,
+    -170.93
+   ],
+   "areaMm2": 32.3,
+   "texels": 23,
+   "dark": 21,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 3.56,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 270.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7187,
+   "points": "allHair",
+   "middleMm": [
+    21.73,
+    -114.49,
+    -169.27
+   ],
+   "areaMm2": 29.49,
+   "texels": 20,
+   "dark": 19,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 2.43,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4638,
+   "points": "allSkin",
+   "middleMm": [
+    61.83,
+    -110.21,
+    -139.07
+   ],
+   "areaMm2": 27.15,
+   "texels": 102,
+   "dark": 4,
+   "light": 98,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 2.06,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 7188,
+   "points": "allHair",
+   "middleMm": [
+    23.05,
+    -116.89,
+    -163.28
+   ],
+   "areaMm2": 35.2,
+   "texels": 27,
+   "dark": 13,
+   "light": 14,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 13.7,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.5,
+   "ring": "beyond"
+  },
+  {
+   "row": 4818,
+   "points": "hairAndSkin",
+   "middleMm": [
+    21.84,
+    -119.56,
+    -159.53
+   ],
+   "areaMm2": 100.31,
+   "texels": 39,
+   "dark": 4,
+   "light": 35,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 4.81,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 4641,
+   "points": "allSkin",
+   "middleMm": [
+    63.17,
+    -106.2,
+    -145.07
+   ],
+   "areaMm2": 32.41,
+   "texels": 31,
+   "dark": 29,
+   "light": 2,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 4.09,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5677,
+   "points": "allHair",
+   "middleMm": [
+    24.6,
+    -113.96,
+    -168.78
+   ],
+   "areaMm2": 14.3,
+   "texels": 27,
+   "dark": 25,
+   "light": 2,
+   "darkLightPairs": 3,
+   "edgeMmReckoned": 2.18,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 271.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7200,
+   "points": "allHair",
+   "middleMm": [
+    26.36,
+    -116.39,
+    -163.17
+   ],
+   "areaMm2": 43.86,
+   "texels": 40,
+   "dark": 23,
+   "light": 17,
+   "darkLightPairs": 16,
+   "edgeMmReckoned": 16.75,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 272.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 7241,
+   "points": "allHair",
+   "middleMm": [
+    65.92,
+    -110.37,
+    -139.94
+   ],
+   "areaMm2": 76.48,
+   "texels": 17,
+   "dark": 7,
+   "light": 10,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 10.61,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 272.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7199,
+   "points": "allHair",
+   "middleMm": [
+    27.51,
+    -114.47,
+    -167.3
+   ],
+   "areaMm2": 18.64,
+   "texels": 4,
+   "dark": 3,
+   "light": 1,
+   "darkLightPairs": 0,
+   "edgeMmReckoned": 0.0,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 272.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7222,
+   "points": "allHair",
+   "middleMm": [
+    32.6,
+    -117.35,
+    -158.83
+   ],
+   "areaMm2": 46.69,
+   "texels": 13,
+   "dark": 6,
+   "light": 7,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.79,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 274.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 4711,
+   "points": "hairAndSkin",
+   "middleMm": [
+    32.74,
+    -116.56,
+    -161.56
+   ],
+   "areaMm2": 93.84,
+   "texels": 29,
+   "dark": 20,
+   "light": 9,
+   "darkLightPairs": 10,
+   "edgeMmReckoned": 17.99,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 274.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 4712,
+   "points": "hairAndSkin",
+   "middleMm": [
+    29.77,
+    -120.6,
+    -156.47
+   ],
+   "areaMm2": 92.87,
+   "texels": 30,
+   "dark": 3,
+   "light": 27,
+   "darkLightPairs": 4,
+   "edgeMmReckoned": 7.04,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 274.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 7204,
+   "points": "allHair",
+   "middleMm": [
+    35.08,
+    -115.04,
+    -163.19
+   ],
+   "areaMm2": 31.35,
+   "texels": 7,
+   "dark": 6,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 2.12,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 275.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 5707,
+   "points": "allHair",
+   "middleMm": [
+    60.29,
+    -112.62,
+    -142.48
+   ],
+   "areaMm2": 27.8,
+   "texels": 22,
+   "dark": 5,
+   "light": 17,
+   "darkLightPairs": 7,
+   "edgeMmReckoned": 7.87,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 275.2,
+   "ring": "beyond"
+  },
+  {
+   "row": 7205,
+   "points": "allHair",
+   "middleMm": [
+    37.23,
+    -114.12,
+    -164.5
+   ],
+   "areaMm2": 25.79,
+   "texels": 10,
+   "dark": 9,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.61,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 275.7,
+   "ring": "beyond"
+  },
+  {
+   "row": 7206,
+   "points": "allHair",
+   "middleMm": [
+    39.41,
+    -116.2,
+    -158.73
+   ],
+   "areaMm2": 72.94,
+   "texels": 21,
+   "dark": 14,
+   "light": 7,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 9.32,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 276.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4668,
+   "points": "allSkin",
+   "middleMm": [
+    60.11,
+    -110.25,
+    -147.88
+   ],
+   "areaMm2": 28.06,
+   "texels": 31,
+   "dark": 30,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 1.9,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 276.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4713,
+   "points": "hairAndSkin",
+   "middleMm": [
+    39.23,
+    -117.26,
+    -157.86
+   ],
+   "areaMm2": 76.77,
+   "texels": 21,
+   "dark": 14,
+   "light": 7,
+   "darkLightPairs": 5,
+   "edgeMmReckoned": 9.56,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 276.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5680,
+   "points": "allHair",
+   "middleMm": [
+    42.21,
+    -112.43,
+    -166.07
+   ],
+   "areaMm2": 17.94,
+   "texels": 16,
+   "dark": 15,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.06,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 277.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 7223,
+   "points": "allHair",
+   "middleMm": [
+    44.57,
+    -115.56,
+    -157.98
+   ],
+   "areaMm2": 41.11,
+   "texels": 37,
+   "dark": 30,
+   "light": 7,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 12.65,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 277.9,
+   "ring": "beyond"
+  },
+  {
+   "row": 5682,
+   "points": "allHair",
+   "middleMm": [
+    45.81,
+    -112.6,
+    -164.26
+   ],
+   "areaMm2": 34.21,
+   "texels": 16,
+   "dark": 15,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.46,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 278.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 5684,
+   "points": "allHair",
+   "middleMm": [
+    52.98,
+    -110.85,
+    -159.03
+   ],
+   "areaMm2": 35.51,
+   "texels": 29,
+   "dark": 28,
+   "light": 1,
+   "darkLightPairs": 1,
+   "edgeMmReckoned": 1.11,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 278.6,
+   "ring": "beyond"
+  },
+  {
+   "row": 7236,
+   "points": "allHair",
+   "middleMm": [
+    52.14,
+    -114.27,
+    -153.08
+   ],
+   "areaMm2": 36.1,
+   "texels": 31,
+   "dark": 23,
+   "light": 8,
+   "darkLightPairs": 11,
+   "edgeMmReckoned": 11.87,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 278.8,
+   "ring": "beyond"
+  },
+  {
+   "row": 5696,
+   "points": "allHair",
+   "middleMm": [
+    48.6,
+    -115.54,
+    -155.51
+   ],
+   "areaMm2": 43.7,
+   "texels": 11,
+   "dark": 10,
+   "light": 1,
+   "darkLightPairs": 2,
+   "edgeMmReckoned": 3.99,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 279.0,
+   "ring": "beyond"
+  },
+  {
+   "row": 7237,
+   "points": "allHair",
+   "middleMm": [
+    56.27,
+    -112.76,
+    -151.64
+   ],
+   "areaMm2": 55.23,
+   "texels": 25,
+   "dark": 18,
+   "light": 7,
+   "darkLightPairs": 9,
+   "edgeMmReckoned": 13.38,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 279.3,
+   "ring": "beyond"
+  },
+  {
+   "row": 4940,
+   "points": "hairAndSkin",
+   "middleMm": [
+    49.66,
+    -117.93,
+    -152.63
+   ],
+   "areaMm2": 46.48,
+   "texels": 23,
+   "dark": 15,
+   "light": 8,
+   "darkLightPairs": 6,
+   "edgeMmReckoned": 8.53,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 280.4,
+   "ring": "beyond"
+  },
+  {
+   "row": 4926,
+   "points": "hairAndSkin",
+   "middleMm": [
+    54.34,
+    -117.35,
+    -149.92
+   ],
+   "areaMm2": 59.64,
+   "texels": 22,
+   "dark": 12,
+   "light": 10,
+   "darkLightPairs": 12,
+   "edgeMmReckoned": 19.76,
+   "readAtSevenPlaces": false,
+   "mmToTheNamedRows": 281.4,
+   "ring": "beyond"
+  }
+ ]
+}

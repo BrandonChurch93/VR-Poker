@@ -1,0 +1,44 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_lighter_px.py",
+ "box_x0_y0_x1_y1": [
+  1215,
+  755,
+  1265,
+  780
+ ],
+ "stepLum": 40,
+ "row": "SP: lighter px no more than 10",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e"
+ },
+ "kinds": {
+  "sb2": {
+   "still": "sb2.rough.x3.rest.rest.png",
+   "stillSha256": "af002594817a24decdb014ec5f32b506c251f239f3f0eacadc568b54ee17cd97",
+   "lighterPx": 0,
+   "lighterSpan_x0_y0_x1_y1": null,
+   "lighterMeanRgb": null,
+   "darkerPx": 148,
+   "SP_met": true
+  },
+  "nC2": {
+   "still": "nC2.rough.x3.rest.rest.png",
+   "stillSha256": "046bad8a1954ac7663c97d50007e5b1374db68f18d2dc4e16883d613498f31f2",
+   "lighterPx": 76,
+   "lighterSpan_x0_y0_x1_y1": [
+    1215,
+    765,
+    1223,
+    779
+   ],
+   "lighterMeanRgb": [
+    226.5,
+    138.4,
+    108.9
+   ],
+   "darkerPx": 105,
+   "SP_met": false
+  }
+ }
+}

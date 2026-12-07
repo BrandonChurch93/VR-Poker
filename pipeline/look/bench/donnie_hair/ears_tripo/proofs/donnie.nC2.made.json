@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/point_normal_to_rows.py",
+ "head": "sb2.glb",
+ "headSha256": "cde5bbdfd22bf204140755e5ded62b7dca3505319c824ed02e42ea135ae89367",
+ "points": [
+  {
+   "point": 1457,
+   "namedPoint": 1457,
+   "degFromItsSkinRowsMeanBefore": 58.0,
+   "degFromEachSkinRowBefore": {
+    "1339": 49.8,
+    "1340": 61.4,
+    "1376": 58.7,
+    "3048": 50.0,
+    "3050": 57.8,
+    "6097": 62.5
+   },
+   "normalBefore": [
+    0.5339,
+    -0.8153,
+    0.2242
+   ],
+   "normalAfter": [
+    0.9924,
+    0.0332,
+    0.1184
+   ]
+  }
+ ],
+ "pointsChanged": 1,
+ "out": "nC2.glb",
+ "outSha256": "2695b55933434ccaa6188e74170f9cc5bdb4c426d5fec50c977a0ad1bfb4b23d",
+ "outBytes": 3417676,
+ "check": {
+  "placesRowsUnwrappingAsBefore": true,
+  "pointsWhoseNormalDiffers": [
+   1457
+  ]
+ }
+}
