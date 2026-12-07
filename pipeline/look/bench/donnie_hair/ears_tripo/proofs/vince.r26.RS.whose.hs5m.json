@@ -1,0 +1,319 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_px_whose.py",
+ "head": "hs5m.glb",
+ "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+ "headBytes": 3534640,
+ "still": "hs5m.rough.x3.rest.rest.png",
+ "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+ "box": [
+  960,
+  535,
+  1075,
+  600
+ ],
+ "body": null,
+ "draw": "head",
+ "primitive": 0,
+ "material": "clay_head",
+ "pictures": {
+  "colour": {
+   "name": "his_colour",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "normal": {
+   "name": "his_normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "roughness": {
+   "name": "his_roughness_one_number",
+   "size": [
+    4,
+    4
+   ],
+   "coordinateSet": 1,
+   "factor": 1
+  }
+ },
+ "lumpPx": 210,
+ "pxOnNoRowOfTheMesh": 0,
+ "pxByKindOfRow": {
+  "allSkin": 163,
+  "hairAndSkin": 13,
+  "allHair": 34
+ },
+ "rowsHoldingThem": 31,
+ "rows": [
+  {
+   "row": 1688,
+   "px": 49,
+   "points": [
+    2067,
+    717,
+    2057
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    784,
+    578,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    228.3,
+    149.1,
+    125.3
+   ],
+   "colourTexelMeanRgb": [
+    216.0,
+    140.5,
+    130.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    124.2,
+    88.7,
+    246.7
+   ]
+  },
+  {
+   "row": 4268,
+   "px": 39,
+   "points": [
+    2067,
+    2054,
+    551
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    804,
+    581,
+    827,
+    590
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    214.2,
+    140.8,
+    123.5
+   ],
+   "colourTexelMeanRgb": [
+    163.6,
+    108.6,
+    106.3
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    136.3,
+    118.9,
+    240.5
+   ]
+  },
+  {
+   "row": 4269,
+   "px": 38,
+   "points": [
+    2067,
+    551,
+    717
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    800,
+    578,
+    816,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    213.7,
+    141.3,
+    121.6
+   ],
+   "colourTexelMeanRgb": [
+    167.9,
+    119.1,
+    112.9
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    122.6,
+    117.2,
+    245.5
+   ]
+  },
+  {
+   "row": 5763,
+   "px": 14,
+   "points": [
+    4039,
+    4031,
+    4057
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    272,
+    4,
+    284,
+    28
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    185.6,
+    121.7,
+    107.8
+   ],
+   "colourTexelMeanRgb": [
+    90.1,
+    62.9,
+    68.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    128.1,
+    210.8,
+    198.4
+   ]
+  },
+  {
+   "row": 4275,
+   "px": 10,
+   "points": [
+    2057,
+    2068,
+    2067
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    777,
+    580,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    219.3,
+    133.9,
+    111.5
+   ],
+   "colourTexelMeanRgb": [
+    186.7,
+    118.5,
+    111.9
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    149.2,
+    103.6,
+    247.6
+   ]
+  },
+  {
+   "row": 4982,
+   "px": 9,
+   "points": [
+    4056,
+    4038,
+    4039
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    260,
+    9,
+    277,
+    38
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    217.7,
+    140.4,
+    120.8
+   ],
+   "colourTexelMeanRgb": [
+    49.1,
+    32.3,
+    41.3
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    122.2,
+    194.3,
+    223.4
+   ]
+  }
+ ]
+}

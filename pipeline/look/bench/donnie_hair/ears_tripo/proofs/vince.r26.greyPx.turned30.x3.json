@@ -1,0 +1,108 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_grey_px.py",
+ "box_x0_y0_x1_y1": [
+  994,
+  540,
+  1054,
+  585
+ ],
+ "rule": "pale and grey: lum over 105 and red minus blue under 30",
+ "his": {
+  "still": "his.rough.x3.rest.turned.png",
+  "stillSha256": "6c74dd9dccabd0116b690a3b18ce87bd594e4d32b9eb90c7070a0da42cf5e33f",
+  "head": "/tmp/vh/his.inframe.glb",
+  "headSha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+  "paleGreyPx": 7,
+  "lightestPaleGreyLum": 241.6,
+  "largestBody": {
+   "px": 6,
+   "box": [
+    1004,
+    573,
+    1009,
+    575
+   ],
+   "meanRgb": [
+    255.0,
+    235.0,
+    227.3
+   ]
+  },
+  "lightestLumNotSkinByTheFirstRule": 103.0,
+  "middleLumOfTheSkinPx": 217.2
+ },
+ "kinds": {
+  "hs5m": {
+   "still": "hs5m.rough.x3.rest.turned.png",
+   "stillSha256": "7582679a1b57a54a70dedf5648df937d7e758736138cd18ba8f5222d0f534c11",
+   "head": "/tmp/vh/c/hs5m.glb",
+   "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+   "paleGreyPx": 3,
+   "lightestPaleGreyLum": 238.9,
+   "largestBody": {
+    "px": 3,
+    "box": [
+     994,
+     575,
+     997,
+     576
+    ],
+    "meanRgb": [
+     255.0,
+     233.0,
+     226.7
+    ]
+   },
+   "lightestLumNotSkinByTheFirstRule": 127.0,
+   "middleLumOfTheSkinPx": 214.9
+  },
+  "hs6": {
+   "still": "hs6.rough.x3.rest.turned.png",
+   "stillSha256": "5f1448c765b8df671b2b9b9a8ec16a8ac3a7c1776ecd421f3900c25ce62767cd",
+   "head": "/tmp/vh/c/hs6.glb",
+   "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+   "paleGreyPx": 3,
+   "lightestPaleGreyLum": 238.9,
+   "largestBody": {
+    "px": 3,
+    "box": [
+     994,
+     575,
+     997,
+     576
+    ],
+    "meanRgb": [
+     255.0,
+     233.0,
+     226.7
+    ]
+   },
+   "lightestLumNotSkinByTheFirstRule": 105.3,
+   "middleLumOfTheSkinPx": 218.1
+  },
+  "hs5fn": {
+   "still": "hs5fn.rough.x3.rest.turned.png",
+   "stillSha256": "dbd12edf6e77ff5e659a6a1c6668cf971432a60dffbd0f6539a58d7e3687f92d",
+   "head": "/tmp/vh/c/hs5fn.glb",
+   "headSha256": "037a98af199b3881557bd6f36887a517cd1ba83848b25af5fc31ae8048c96028",
+   "paleGreyPx": 3,
+   "lightestPaleGreyLum": 238.9,
+   "largestBody": {
+    "px": 3,
+    "box": [
+     994,
+     575,
+     997,
+     576
+    ],
+    "meanRgb": [
+     255.0,
+     233.0,
+     226.7
+    ]
+   },
+   "lightestLumNotSkinByTheFirstRule": 127.0,
+   "middleLumOfTheSkinPx": 215.9
+  }
+ }
+}

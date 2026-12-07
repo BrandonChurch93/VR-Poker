@@ -796,3 +796,14 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
   - SAID BEFORE: the two parts need not sum to the whole (the tone curve is not straight); the sum is told beside.
 - The reader for the angle: `tools/normals_still_angle.py`, committed before its numbers.
 - FOUND AT THE FIRST LOOK (6:56:54 PM MT), before any number: the normals' stills are not n * 0.5 + 0.5 as written above: the page's Sampler lays its grade on every frame (ACES curve at exposure 1, gain 1.13, 0.93, 0.93, sRGB). `tools/normals_still_angle.py` undoes it by the nearest of 400,000 unit normals sent through the same grade and tells the distance left over as its check. The stills were drawn at the tool's blob of commit 3cffe2e1 (the noPlain run after a comment in the tool was changed; no code line).
+
+### B1977 (2) READ, 6:58:51 PM MT, Dec 6: the roll by parts on n05p10 (sha256 feaf704f) against his file (sha256 0e612e02), the seat at 70 degrees, tree 4bd5686b, head commit 20fb5d52
+- THE PAIR: `public/assets/men/donnie-head.rough.glb`, git blob f0d99bea at 20fb5d52. n05p10 is a trial bound nowhere.
+- MEASURED, the roll's mean grey, trial minus his (`proofs/donnie.r26.n05p10.noShine.roll.*.json`, `.noPlain.roll.*.json`):
+  - at rest (box 1565,402,1680,452): the plain light alone 22.16 against 18.00, +4.16; the shine alone 10.47 against 9.79, +0.68. Sum +4.84; the whole read +4.54.
+  - toPlayer (box 1550,412,1725,455): the plain light alone 21.29 against 21.64, -0.35; the shine alone 10.31 against 12.76, -2.45. Sum -2.80; the whole read -2.27.
+- MEASURED, the normals (`proofs/donnie.r26.n05p10.normals.*.json`; the grade undone, left-over distance mean 0.36 on the trial, 1.01 on his at rest, 8-bit steps):
+  - at rest: mean angle px by px 22.57 degrees (middle 17.42; 43.8 hundredths over 20 degrees, 12.7 over 45), 4,571 px; the mean normal his -0.514, 0.187, 0.616, the trial's -0.610, 0.287, 0.462 (camera frame: x right, y up, z to the camera): 14.53 degrees between the two means, the trial's leaning more to the left and up and less to the camera.
+  - toPlayer: mean angle px by px 19.35 degrees (middle 15.03), 6,464 px; the mean normals his -0.353, 0.278, 0.634, the trial's -0.366, 0.291, 0.636: 0.99 degrees between the two means.
+- SO: at rest the plain light carries the excess (+4.16 of the +4.84 summed) and there the roll's facing as a whole differs from his by 14.5 degrees; turned, the facing as a whole agrees to 1 degree, the plain light agrees (-0.35), and the shine falls short (-2.45). The sign's turn is both: the plain light's excess goes (-4.51 between the views) and the shine falls (-3.13).
+- UNKNOWN: whether the 14.5 degrees at rest is the shape or the baked normals (the stills show the two together); why the shine is short turned (the facing as a whole agrees; px by px the normals differ 19 degrees; his file is drawn with the built head's roughness, his roughness picture is not carried).

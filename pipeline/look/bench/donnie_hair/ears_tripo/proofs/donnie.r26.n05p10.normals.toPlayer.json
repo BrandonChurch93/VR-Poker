@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normals_still_angle.py",
+ "box_x0_y0_x1_y1": [
+  1550,
+  412,
+  1725,
+  455
+ ],
+ "hairPx": "hair in both lit stills: not (r over 110 and r - b over 30 and g over 90), shrunk 2 px",
+ "frame": "the camera frame: x right, y up, z to the camera",
+ "hisNormals": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "652085f9e3be04f5823c8d396dd35da5a8c74dd4f945e99fa17ca164d114c48d",
+  "head": "/tmp/earp/g3/his.inframe.glb",
+  "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "tree": null,
+  "forward": null,
+  "lightPartPutOn": "normals"
+ },
+ "thisNormals": {
+  "still": "n05p10.rough.x1.rest.toPlayer.png",
+  "stillSha256": "5adffe5d1f77901cd7b1a58a5e465670eb11c19d488c2ab0f604cbf2140969c3",
+  "head": "/tmp/earp/d2/n05p10.glb",
+  "headSha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+  "tree": null,
+  "forward": null,
+  "lightPartPutOn": "normals"
+ },
+ "hisLit": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "ee156c97a2d8d36bbb7e9513c3212307952468bc551f4bca87bac6463e018dd1",
+  "head": "/tmp/earp/g3/his.inframe.glb",
+  "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "tree": null,
+  "forward": null,
+  "lightPartPutOn": null
+ },
+ "thisLit": {
+  "still": "n05p10.rough.x1.rest.toPlayer.png",
+  "stillSha256": "f04728d771e1e8e6225cf086362ccdc1dadc3c24123f8b88344f4e425d8109b7",
+  "head": "/tmp/earp/d2/n05p10.glb",
+  "headSha256": "feaf704f682ac7f3e17d5e2eedef441ceac7fd6e1f40b4a6a52796a6e0ea2659",
+  "tree": null,
+  "forward": null,
+  "lightPartPutOn": null
+ },
+ "pxMeasured": 6464,
+ "pxLeftOut_leftOverMoreThan12": 49,
+ "look": {
+  "file": "/tmp/join/config/look.json",
+  "sha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "toneCurve": "aces",
+  "exposure": 1.0,
+  "grade": {
+   "gain": [
+    1.13,
+    0.93,
+    0.93
+   ],
+   "lift": [
+    0,
+    0,
+    0
+   ],
+   "saturation": 1
+  }
+ },
+ "meanAngleDeg": 19.35,
+ "middleAngleDeg": 15.03,
+ "shareOver20Deg": 0.3742,
+ "shareOver45Deg": 0.0772,
+ "hisMeanUnitNormal_xyz": [
+  -0.3525,
+  0.2778,
+  0.6335
+ ],
+ "thisMeanUnitNormal_xyz": [
+  -0.3657,
+  0.2906,
+  0.636
+ ],
+ "angleBetweenTheTwoMeansDeg": 0.99,
+ "hisLeftOver_mean_p95": [
+  0.82,
+  3.83
+ ],
+ "thisLeftOver_mean_p95": [
+  0.31,
+  0.56
+ ],
+ "hisSpread_meanLengthOfTheMeanNormal": 0.7764,
+ "thisSpread_meanLengthOfTheMeanNormal": 0.7891
+}
