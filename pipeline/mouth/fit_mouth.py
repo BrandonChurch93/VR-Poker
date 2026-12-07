@@ -861,10 +861,18 @@ def main():
         mid_h = Xn[pp == 5].mean(0); said = []
         for w_ in wi:
             sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+            # with "shape" named the move is not made at rest: it is added to that one shape's step (at the shape's
+            # weight 1), so that a wall is turned only in the face where it stands on edge (Vince's rough, B1872: the
+            # move at rest took the green out of the widest speech and put it into the laugh)
+            si = names.index(w_["shape"]) if w_.get("shape") else None
             for r in sel:
                 d = mid_h - Xn[r]; d /= max(np.linalg.norm(d), 1e-12)
-                Xn[r] += d * float(w_["mm"]) * 0.001
-            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + r) for r in sel]})
+                if si is None:
+                    Xn[r] += d * float(w_["mm"]) * 0.001
+                else:
+                    new_shapes[si][n_old + r] += d * float(w_["mm"]) * 0.001
+            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + r) for r in sel],
+                         **({"shape": w_["shape"]} if w_.get("shape") else {})})
         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
         X = newP[n_old:n_old + n_new].astype(float)
         report["wallsIn"] = said

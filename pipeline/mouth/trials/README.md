@@ -15,3 +15,16 @@ committed on this branch: a trial is a fit on a copy.
 
 Sal's tongue trials (fits in `pipeline/mouth/fit/trials/`): `sal.T1.json` (tongueStepIn on mouthSmileLeft and Right),
 `sal.T2.json` (tongueShade), `sal.T3.json` (both).
+
+Vince's ring 2 (pair a291090d, trial copies; B2057 (3)):
+- `fit/trials/vince.WA.json`: fit H plus `wallsIn` on ring 2, turn 0.5 to 0.571, 4 mm, with `"shape": "viseme_aa"`: the
+  move is added to that one shape's step and not made at rest (new key of fit_mouth.py; a fit without it is the same
+  bytes: H's rough file a6f76cbc... MEASURED before and after, Dec 6 2026).
+- `fitvin2.sh`, `vring3.sh <name> '<wallsIn json>'`: the fit and its nine probe stills (laugh, widest speech, smile from
+  seat, front, frontNear).
+- `trace30.mjs`, `vtr2.sh`, `pxang.py`: where every point of the served head falls in a still, and what lies under a px.
+- `shellpx.py`, `shellras.py`: what the game draws at each green px of a probe still, and the shell and the head's
+  fronts drawn again from the trace at n x n samples a px.
+- `vfar.sh`, `vfarfilm.sh`, `farcount.py`: the far green sheet (`bake.py --far`) and its count inside the head's
+  outline and over the piece's picture; `--cut 30` is its control.
+The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

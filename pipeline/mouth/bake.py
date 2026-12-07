@@ -14,6 +14,11 @@ inside; never more than 0.4 of the way to the skin, read at every place of each 
 and without the triangles hung on the lip loop), two-sided, unlit pure green. Any line of sight that enters the mouth and misses the piece meets it, so the
 green pixels of a game still are the see-through pixels. --cut N takes N triangles out of the hollow's back wall first:
 the control that shows the probe is seen when the hollow has a hole.
+
+--far adds, in the shell's place, one node `mouth_far`: a one-sided green ball round the whole head that shows its
+front to its inside, so that only its far half is drawn, as a sheet behind the head. It puts nothing near the hollow's
+walls. Green inside the head's outline is then a line of sight gone through the head (pipeline/mouth/trials/farcount.py
+counts it against the head's outline and the piece's picture, both drawn again from a trace). --cut is its control too.
 """
 import sys, os, json, argparse
 import numpy as np
@@ -74,6 +79,8 @@ def main():
     ap.add_argument("--probe-skin-mm", type=float, default=3.0)
     ap.add_argument("--probe-out", default="middle", choices=("middle", "winding"))
     ap.add_argument("--probe-under", default="beside", choices=("beside", "head"))
+    ap.add_argument("--far", action="store_true", help="a far green sheet instead of the shell: see the head of the file")
+    ap.add_argument("--far-mm", type=float, default=60.0)
     ap.add_argument("--hide", default=None, help="a node by name made too small to see (a man's own thing, to see what lies behind it)")
     a = ap.parse_args()
     fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
@@ -229,6 +236,40 @@ def main():
                 if hi in sc.get("nodes", []):
                     sc["nodes"].append(ni)
         note["probe"] = {"shellKeptOutOfTheHollow": cut_in, "shellKeptUnderTheSkin": out_of_skin, "out": a.probe_out, "pointsWhoseNormalLooksAwayFromTheMiddle": turned, "ofPoints": int(len(Q)), "triangles": int(len(Fr)), "pushedOutMm": {"least": round(float(off.min()) * 1000, 2), "median": round(float(np.median(off)) * 1000, 2), "most": round(float(off.max()) * 1000, 2)}}
+    if a.far:
+        # --far: a second witness that puts nothing near the hollow's walls. One more node, `mouth_far`: a ball around
+        # the whole head, --far-mm outside its farthest point, unlit green, ONE-sided and wound to show its front to its
+        # inside. From any eye outside it the near half is turned away and not drawn; the far half stands as a green
+        # sheet behind the head. The game draws the head's fronts only, so a line of sight that gets through a hole in
+        # the mouth passes the head's far side undrawn and ends on the sheet: green INSIDE THE MOUTH'S OPENING is a view
+        # through the head (green.py --opening tells inside from outside; all round the head's outline the sheet is seen
+        # and means nothing). What it cannot see: a hole behind which a thing of the body stands between head and sheet.
+        cen = (P.min(0) + P.max(0)) / 2; rad = float(np.linalg.norm(P - cen, axis=1).max()) + a.far_mm * 0.001
+        nu, nv = 48, 24; pts = []; tris = []
+        for j in range(nv + 1):
+            th = np.pi * j / nv
+            for i in range(nu):
+                ph = 2 * np.pi * i / nu
+                pts.append(cen + rad * np.array([np.sin(th) * np.cos(ph), np.cos(th), np.sin(th) * np.sin(ph)]))
+        for j in range(nv):
+            for i in range(nu):
+                q0, q1, q2, q3 = j * nu + i, j * nu + (i + 1) % nu, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu
+                tris += [[q0, q1, q2], [q1, q3, q2]]
+        pts = np.array(pts); tris = np.array(tris)
+        fnm = np.cross(pts[tris[:, 1]] - pts[tris[:, 0]], pts[tris[:, 2]] - pts[tris[:, 0]])
+        ar2 = np.linalg.norm(fnm, axis=1); tris = tris[ar2 > 1e-12]; fnm = fnm[ar2 > 1e-12]
+        away = np.einsum("ij,ij->i", fnm, cen - pts[tris].mean(1)) < 0          # a triangle whose front looks away from the middle is turned
+        tris[away] = tris[away][:, [0, 2, 1]]
+        g.setdefault("extensionsUsed", [])
+        if "KHR_materials_unlit" not in g["extensionsUsed"]:
+            g["extensionsUsed"].append("KHR_materials_unlit")
+        g["materials"].append({"name": "mouth_far", "doubleSided": False, "extensions": {"KHR_materials_unlit": {}},
+                               "pbrMetallicRoughness": {"baseColorFactor": [0.0, 1.0, 0.0, 1.0], "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+        pa = rw.add(pts, "VEC3", 5126, target=34962, minmax=True)
+        ia = rw.add(tris.reshape(-1).astype(np.int64), "SCALAR", 5125, target=34963)
+        g["meshes"].append({"name": "mouth_far", "primitives": [{"attributes": {"POSITION": pa}, "indices": ia, "material": len(g["materials"]) - 1}]})
+        hnode.setdefault("children", []).append(len(g["nodes"])); g["nodes"].append({"name": "mouth_far", "mesh": len(g["meshes"]) - 1})
+        note["far"] = {"middle": [round(float(x), 4) for x in cen], "radiusMm": round(rad * 1000, 1), "triangles": int(len(tris)), "turned": int(away.sum()), "under": head_name}
     if a.hide:
         for n in g["nodes"]:
             if n.get("name") == a.hide:
