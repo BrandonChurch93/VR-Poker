@@ -9,6 +9,14 @@
 // each px of the picture's cut (x 500, y 450, 220 x 160) is read. A px of the body that no px of the body joins to
 // the cut's edge is a px of the neck seen through the head: the same count as pipeline/mouth/count_body.py --apart
 // makes on the page's still with the body painted green.
+// HIS OUTLINE IS NOT HIS OPENING (the lead's B2557 (3), Dec 7, 2026: "a px of the body with no triangle of the head
+// anywhere on its ray is his outline and is not counted; the row keeps counting the body where the head's triangles
+// stand on the ray"). At E1.03.json frame 141 with his head 30 degrees down the count read 8 px that are not in his
+// mouth: an island of the body at his head's outline, 77 mm to his right of the middle of his head and 13 to 16 mm
+// under the mouth's box, the room on one side of it and his head's skin on the other, with no triangle of his head
+// before or behind any of the 8. So a px of the body that no px of the body joins to the cut's edge is counted only
+// where a triangle of his head's file, facing the eye or not, drawn or not, lies on the px's line of sight: a line
+// that goes in through his opening and reaches the neck inside his head has the back of his head behind it.
 // The steepest pitch the game reaches (B2096 (1), read on merge 31's tree): what the face lays on the head (the look,
 // the listening, the laugh's shake, a line's nods) is held so that the whole downward pitch, the body's pose and the
 // head's together, is at most 30.0 degrees below level: MAX_DOWN_HEAD_PITCH_DEG in src/faces/live.ts, held in
@@ -72,8 +80,9 @@ const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE
 
 /** His body and head joined and seated once; the count at a mouth (every shape it does not name is 0) with his head
  *  as the frame stands it (down null) or `down` degrees below level. At each px of the cut, what stands nearest the
- *  eye: 0 nothing of his, 1 his head's file, 2 his body's file. */
-const standing = async (set: Set): Promise<((mouth: Record<string, number>, down: number | null) => { kind: Uint8Array; headDownDeg: number }) & { head: THREE.Mesh | null }> => {
+ *  eye: 0 nothing of his, 1 his head's file, 2 his body's file; and whether any triangle of his head's file, drawn
+ *  or not, lies on the px's line of sight. */
+const standing = async (set: Set): Promise<((mouth: Record<string, number>, down: number | null) => { kind: Uint8Array; headOnTheRay: Uint8Array; headDownDeg: number }) & { head: THREE.Mesh | null }> => {
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -91,7 +100,7 @@ const standing = async (set: Set): Promise<((mouth: Record<string, number>, down
     const mesh = o as THREE.Mesh;
     if (mesh.isMesh && mesh.name === "head") headMesh = mesh;
   });
-  const count = (mouth: Record<string, number>, down: number | null): { kind: Uint8Array; headDownDeg: number } => {
+  const count = (mouth: Record<string, number>, down: number | null): { kind: Uint8Array; headOnTheRay: Uint8Array; headDownDeg: number } => {
   const shapes: Record<string, number> = {};
   for (const k of Object.keys(face.shapes)) shapes[k] = mouth[k] ?? 0;
   let pitch = face.head.pitch;
@@ -113,6 +122,7 @@ const standing = async (set: Set): Promise<((mouth: Record<string, number>, down
   camera.updateProjectionMatrix();
 
   const kind = new Uint8Array(CUT.w * CUT.h);
+  const headOnTheRay = new Uint8Array(CUT.w * CUT.h);
   const depth = new Float32Array(CUT.w * CUT.h).fill(Infinity);
   const v = new THREE.Vector3();
   m.root.traverse((o) => {
@@ -140,8 +150,8 @@ const standing = async (set: Set): Promise<((mouth: Record<string, number>, down
       const ax = sx[a]!, ay = sy[a]!, bx = sx[b]!, by = sy[b]!, cx = sx[c]!, cy = sy[c]!;
       const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); // px, y down: a front face (counter-clockwise as drawn) is negative
       if (area === 0) continue;
-      if (material.side === THREE.FrontSide && area > 0) continue;
-      if (material.side === THREE.BackSide && area < 0) continue;
+      const notDrawn = (material.side === THREE.FrontSide && area > 0) || (material.side === THREE.BackSide && area < 0);
+      if (notDrawn && !underHead) continue;
       const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(CUT.w - 1, Math.ceil(Math.max(ax, bx, cx)));
       const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(CUT.h - 1, Math.ceil(Math.max(ay, by, cy)));
       for (let y = y0; y <= y1; y++) {
@@ -153,6 +163,8 @@ const standing = async (set: Set): Promise<((mouth: Record<string, number>, down
           if (w0 < 0 || w1 < 0 || w2 < 0) continue;
           const z = w0 * sz[a]! + w1 * sz[b]! + w2 * sz[c]!;
           const i = y * CUT.w + x;
+          if (underHead) headOnTheRay[i] = 1;
+          if (notDrawn) continue;
           if (z < depth[i]!) {
             depth[i] = z;
             kind[i] = underHead ? 1 : 2;
@@ -161,13 +173,14 @@ const standing = async (set: Set): Promise<((mouth: Record<string, number>, down
       }
     }
   });
-  return { kind, headDownDeg };
+  return { kind, headOnTheRay, headDownDeg };
   };
   return Object.assign(count, { head: headMesh as THREE.Mesh | null });
 };
 
-/** The px of the body that no px of the body joins to the cut's edge. */
-const bodySeenThroughTheHead = (kind: Uint8Array): number => {
+/** The px of the body that no px of the body joins to the cut's edge, where a triangle of his head lies on the px's
+ *  line of sight (B2557 (3): without one the px is his outline). `outline` is the count of those left out. */
+const bodySeenThroughTheHead = (kind: Uint8Array, headOnTheRay: Uint8Array): { px: number; outline: number } => {
   const seen = new Uint8Array(kind.length);
   const todo: number[] = [];
   const push = (x: number, y: number): void => {
@@ -184,9 +197,13 @@ const bodySeenThroughTheHead = (kind: Uint8Array): number => {
     const x = i % CUT.w, y = (i - x) / CUT.w;
     push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
   }
-  let n = 0;
-  for (let i = 0; i < kind.length; i++) if (kind[i] === 2 && !seen[i]) n++;
-  return n;
+  let px = 0;
+  let outline = 0;
+  for (let i = 0; i < kind.length; i++) if (kind[i] === 2 && !seen[i]) {
+    if (headOnTheRay[i]) px++;
+    else outline++;
+  }
+  return { px, outline };
 };
 
 type Mouth = { name: string; mouth: Record<string, number>; chinDropMm: number };
@@ -300,9 +317,10 @@ describe("Donnie's neck is not seen in his open mouth from the seat, at the mout
         // the widest of them opens him: the chin drops more than 20 mm at the most
         expect(Math.max(...mouths.map((m) => m.chinDropMm))).toBeGreaterThan(20);
         const over: string[] = [];
+        const atTheOutline: string[] = [];
         let first = true;
         for (const m of mouths) {
-          const { kind, headDownDeg } = count(m.mouth, down);
+          const { kind, headOnTheRay, headDownDeg } = count(m.mouth, down);
           if (first) {
             // the cut holds his head and his body: the count is not of an empty picture
             expect(kind.filter((k) => k === 1).length).toBeGreaterThan(5000);
@@ -311,9 +329,11 @@ describe("Donnie's neck is not seen in his open mouth from the seat, at the mout
           }
           if (down === null) expect(headDownDeg).toBeGreaterThan(20);
           else expect(Math.abs(headDownDeg - down)).toBeLessThan(0.05);
-          const px = bodySeenThroughTheHead(kind);
+          const { px, outline } = bodySeenThroughTheHead(kind, headOnTheRay);
+          if (outline > 0) atTheOutline.push(`${outline} px at ${m.name}`);
           if (px > 0) over.push(`${px} px at ${m.name} (chin ${m.chinDropMm.toFixed(1)} mm, jawOpen ${(m.mouth.jawOpen ?? 0).toFixed(3)})`);
         }
+        console.log(`Donnie ${set}, his head ${down === null ? "as the frame stands it" : `${down} degrees down`}: px of his body apart from the rest of it with no triangle of his head on their line of sight, his outline, not counted (B2557 (3)): ${atTheOutline.length ? atTheOutline.join("; ") : "none"}`);
         expect(over, over.join("; ")).toEqual([]);
       }, 120_000);
     }
