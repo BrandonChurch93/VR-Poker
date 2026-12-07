@@ -6,20 +6,22 @@ HIS hair's edge (numpy, scipy, Pillow). A trial copy is written under /tmp, is n
     python3 rim_texels_trial.py --glb IN.glb --out /tmp/OUT.glb --his-reading hrn.json --box-mm x0,x1,y0,y1,z0,z1
             [--ways front,foot] [--reach-mm 2.0] [--part 1.0] [--report r.json]
 
---his-reading: his_rim_normals.py's reading of his file and of IN.glb over the same box (the mean lean OUT of his drawn normals per band
-of mm out, for the front edge and for the foot). The lean wanted at d mm out is his band's mean lean, taken at the bands' middles and
-drawn straight between them, times --part; under 5 degrees nothing is written. A texel's mm out is the mm from its middle to the nearest
-hair-painted texel's middle LESS HALF A TEXEL (the edge lies between the two; his samples are his triangles, under 0.3 mm wide).
+--his-reading: his_rim_normals.py's reading of his file and of IN.glb over the same box: per band of mm out, for the front edge and
+for the foot, his mean drawn normal AGAINST HIS FAR SKIN OF THAT WAY (its parts along the far skin's normal, the way out, and the cross
+of the two). The normal wanted at d mm out is those three parts, taken at the bands' middles and drawn straight between them (the two
+leaning parts times --part), laid on OUR texel's own three: its ground, its way out, and the cross of the two. Under 5 degrees of tilt
+nothing is written. A texel's mm out is the mm from its middle to the nearest hair-painted texel's middle LESS HALF A TEXEL (the edge
+lies between the two; his samples are his triangles, under 0.3 mm wide).
 WHICH TEXELS: every texel whose middle lies under a skin row of the head's draw (no row of _PART 6) in the box, whose paint (the colour
 picture's texel) is not hair (lum 60 or more), that stands within --reach-mm of a hair-painted texel (lum under 60) of the skin rows in
 the box, and whose way out from it (from the nearest hair-painted texel's place to its own, laid square to the skin's normal) lies over
 0.7 along the head's forward (front) or over 0.7 downward (foot), as --ways names; with --texel-box x0,y0,x1,y1 only texels in that box of
 the picture (the box in mm also holds rows of other parts of the unwrapping).
-WHAT IS WRITTEN: the texel that draws, in its row's own frame (bake_normal.py's frame and shaded, as normal_rebase.py), the GROUND
-normal tipped toward the way out by the lean wanted. The ground of a texel is the mean drawn normal of the skin texels 2 to 4 mm out
-within 5 mm of it (the far skin beside it), or of all of them when none is that near.
+WHAT IS WRITTEN: the texel that draws that normal in its row's own frame (bake_normal.py's frame and shaded, as normal_rebase.py).
+The GROUND of a texel is the mean drawn normal of the skin texels 2 to 4 mm out of the same way (front or foot) within 4 mm of it (the
+far skin beside it), or of all of that way when none is that near.
 A lean the picture cannot hold in the row's frame (the texel's own z under 0.15, about 81 degrees from the stored normal) is lessened
-2 degrees at a time until it can; how many texels and to what is said.
+a twentieth at a time until it can; how many texels and to what part is said.
 It moves no point, no row, no stored normal, no shape, no unwrapping, no colour texel and no texel outside those named.
 IT SAYS: the texels written by way and band with the lean before and after; how far each written texel's drawn normal moved (middle,
 most), which is how far it now stands from what was baked from Brandon's surface at that place (B1442: said, not hidden); how far the
@@ -40,7 +42,7 @@ box = [float(v) / 1000 for v in a.box_mm.split(',')]; inbox = lambda P: (P[:, 0]
 H = json.load(open(a.his_reading)); assert H['ours']['sha256'] == sha(a.glb), 'the reading of his file was made beside another head file'; ways = a.ways.split(',')
 prof = {}
 for wn in ways:
-    b = [q for q in H['his']['bands'][wn] if q['samples']]; prof[wn] = (np.array([(q['mmOut'][0] + q['mmOut'][1]) / 2 for q in b]), np.array([q['drawnLeanOutDeg']['mean'] for q in b]))
+    b = [q for q in H['his']['bands'][wn] if q['samples']]; prof[wn] = (np.array([(q['mmOut'][0] + q['mmOut'][1]) / 2 for q in b]), np.array([q['againstTheFarSkinOfThisWay']['meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut'] for q in b]))
 R = bn.skin_of(a.glb, a.material); J, B = R['J'], bytearray(R['B']); P, N, UV, T = R['P'], R['N'], R['UV'], R['T']; part = R.get('part', np.zeros(len(P), int)); assert not R['tangents']
 def pic(image):
     bv = J['bufferViews'][J['images'][image]['bufferView']]; raw = bytes(B[bv.get('byteOffset', 0):bv.get('byteOffset', 0) + bv['byteLength']]); return raw, np.asarray(Image.open(io.BytesIO(raw)).convert('RGB')).copy()
@@ -59,28 +61,36 @@ paint = col[yy, xx].astype(float); L = paint @ LUM; hair = L < 60; skin = (paint
 mmATexel = float(np.median(np.linalg.norm(e1[rows], axis=1) / np.maximum(np.linalg.norm(d1[rows] * np.array([w, h]), axis=1), 1e-9)) * 1000)
 dist, near = cKDTree(place[hair]).query(place); dist = dist * 1000; fromEdge = np.maximum(dist - mmATexel / 2, 0.0); farm = skin & (dist >= 2.0) & (dist <= 4.0); assert farm.any(); ftree = cKDTree(place[farm]); gall = bn.unit(drawn[farm].sum(0))
 tb = [int(v) for v in a.texel_box.split(',')] if a.texel_box else [0, 0, w, h]; intb = (xx >= tb[0]) & (xx < tb[2]) & (yy >= tb[1]) & (yy < tb[3])
-cand = np.where(~hair & (fromEdge <= a.reach_mm) & intb)[0]; ground = np.zeros((len(cand), 3))
+wayOf = lambda o: np.where(o[:, 2] > 0.7, 'front', np.where(o[:, 1] < -0.7, 'foot', 'other'))
+o0 = place - place[hair][near]; o0 = bn.unit(o0 - (o0 @ gall)[:, None] * gall); way0 = wayOf(o0)   # every texel's way out against the far skin of the whole box: which far skin is a texel's own
+cand = np.where(~hair & (fromEdge <= a.reach_mm) & intb)[0]; ground = np.zeros((len(cand), 3)); groundFrom = np.zeros(len(cand), int)
 for n, i in enumerate(cand):
-    q = ftree.query_ball_point(place[i], 0.005); ground[n] = bn.unit(drawn[farm][q].sum(0)) if q else gall
-out = place[cand] - place[hair][near[cand]]; out = bn.unit(out - (out * ground).sum(1)[:, None] * ground); way = np.where(out[:, 2] > 0.7, 'front', np.where(out[:, 1] < -0.7, 'foot', 'other'))
-want_lean = np.zeros(len(cand))
-for wn in ways: mw = way == wn; want_lean[mw] = np.interp(fromEdge[cand][mw], prof[wn][0], prof[wn][1], left=prof[wn][1][0], right=0.0) * a.part
-do = np.isin(way, ways) & (want_lean >= 5.0); cand, ground, out, way, want_lean = cand[do], ground[do], out[do], way[do], np.minimum(want_lean[do], 80.0)
-M = np.stack([Tr[cand], Br[cand], No[cand]], axis=2); good = np.abs(np.linalg.det(M)) > 1e-6; asked = want_lean.copy(); held = np.zeros(len(cand), bool)
-def solve(lean_deg):
-    wv = bn.unit(np.cos(np.radians(lean_deg))[:, None] * ground + np.sin(np.radians(lean_deg))[:, None] * out); q = np.zeros((len(cand), 3)); q[:, 2] = 1.0; q[good] = np.linalg.solve(M[good], wv[good][:, :, None])[:, :, 0]; q = bn.unit(q); return wv, q
-for _ in range(40):   # a lean the picture cannot hold in that row's frame (the texel's own z under 0.15) is lessened by 2 degrees at a time until it can
-    want, abc = solve(want_lean); low = (abc[:, 2] < 0.15) & (want_lean > 0)
+    fm = farm & (way0 == way0[i]); idx = np.where(fm)[0]
+    if len(idx):
+        near_i = idx[np.linalg.norm(place[idx] - place[i], axis=1) < 0.004]; use = near_i if len(near_i) else idx; groundFrom[n] = len(use); ground[n] = bn.unit(drawn[use].sum(0))
+    else: ground[n] = gall
+out = place[cand] - place[hair][near[cand]]; out = bn.unit(out - (out * ground).sum(1)[:, None] * ground); way = wayOf(out); along = np.cross(ground, out); loc = np.zeros((len(cand), 3)); loc[:, 0] = 1.0
+for wn in ways:
+    mw = way == wn
+    for c in range(3): loc[mw, c] = np.interp(fromEdge[cand][mw], prof[wn][0], prof[wn][1][:, c], left=prof[wn][1][0, c], right=(1.0, 0.0, 0.0)[c])
+loc[:, 1:] *= a.part; loc = bn.unit(loc); tilt = np.degrees(np.arccos(np.clip(loc[:, 0], -1, 1)))
+do = np.isin(way, ways) & (tilt >= 5.0); cand, ground, out, along, way, loc, groundFrom = cand[do], ground[do], out[do], along[do], way[do], loc[do], groundFrom[do]; want_lean = np.degrees(np.arctan2(loc[:, 1], loc[:, 0]))
+M = np.stack([Tr[cand], Br[cand], No[cand]], axis=2); good = np.abs(np.linalg.det(M)) > 1e-6; f = np.ones(len(cand)); held = np.zeros(len(cand), bool)
+def solve(f):
+    l2 = loc.copy(); l2[:, 1:] *= f[:, None]; l2[:, 0] = np.sqrt(np.maximum(1.0 - (l2[:, 1:] ** 2).sum(1), 0.0)) * np.sign(loc[:, 0]); wv = bn.unit(l2[:, :1] * ground + l2[:, 1:2] * out + l2[:, 2:3] * along)
+    q = np.zeros((len(cand), 3)); q[:, 2] = 1.0; q[good] = np.linalg.solve(M[good], wv[good][:, :, None])[:, :, 0]; q = bn.unit(q); return wv, q
+for _ in range(40):   # a lean the picture cannot hold in that row's frame (the texel's own z under 0.15) is lessened by a twentieth at a time until it can
+    want, abc = solve(f); low = (abc[:, 2] < 0.15) & (f > 0)
     if not low.any(): break
-    want_lean[low] = np.maximum(want_lean[low] - 2.0, 0.0); held |= low
+    f[low] = np.maximum(f[low] - 0.05, 0.0); held |= low
 abc[:, 1] *= -1.0; over = abc[:, 2] < 0.1; abc[over] = (0.0, 0.0, 1.0); abc[:, :2] /= R['scale']; abc = bn.unit(abc); new8 = np.clip(np.round((abc * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8)
 back = bn.shaded(Tr[cand], Br[cand], No[cand], new8 / 255.0, R['scale'], False); old8 = pic8[yy[cand], xx[cand]].copy(); before = drawn[cand]; pic8[yy[cand], xx[cand]] = new8
 lean = lambda V: np.degrees(np.arctan2((V * out).sum(1), (V * ground).sum(1))); q = lambda v: dict(middle=round(float(np.median(v)), 1), most=round(float(v.max()), 1)) if len(v) else None
 rep = dict(tool='pipeline/heads/donnie/tripo/rim_texels_trial.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), picture=dict(name=J['images'][R['image']].get('name'), size=[w, h], sha256=hashlib.sha256(raw).hexdigest()),
-           boxMm=a.box_mm, texelBox=tb, mmATexelOnTheseRowsMiddle=round(mmATexel, 3), ways=ways, reachMm=a.reach_mm, part=a.part, hisLeanOutByMmOut={wn: dict(mm=[round(float(v), 3) for v in prof[wn][0]], deg=[round(float(v), 1) for v in prof[wn][1]]) for wn in ways},
-           texels=dict(underSkinRowsInTheBox=int(len(tt)), hairPainted=int(hair.sum()), written=int(len(cand)), ofThemChanged=int((new8 != old8).any(1).sum()), thePictureCannotHoldWrittenFlat=int(over.sum()), leanLessenedToWhatThePictureHolds=dict(texels=int(held.sum()), askedDeg=q(asked[held]) if held.any() else None, writtenDeg=dict(middle=round(float(np.median(want_lean[held])), 1), least=round(float(want_lean[held].min()), 1)) if held.any() else None), box_x0_y0_x1_y1=[int(xx[cand].min()), int(yy[cand].min()), int(xx[cand].max()) + 1, int(yy[cand].max()) + 1] if len(cand) else None,
+           boxMm=a.box_mm, texelBox=tb, mmATexelOnTheseRowsMiddle=round(mmATexel, 3), ways=ways, reachMm=a.reach_mm, part=a.part, hisDrawnNormalAgainstHisFarSkinByMmOut={wn: dict(mm=[round(float(v), 3) for v in prof[wn][0]], along_farNormal_wayOut_cross=[[round(float(x), 4) for x in v] for v in prof[wn][1]]) for wn in ways},
+           texels=dict(underSkinRowsInTheBox=int(len(tt)), hairPainted=int(hair.sum()), written=int(len(cand)), ofThemChanged=int((new8 != old8).any(1).sum()), thePictureCannotHoldWrittenFlat=int(over.sum()), leanLessenedToWhatThePictureHolds=dict(texels=int(held.sum()), partOfTheLeanWritten=dict(middle=round(float(np.median(f[held])), 2), least=round(float(f[held].min()), 2)) if held.any() else None), box_x0_y0_x1_y1=[int(xx[cand].min()), int(yy[cand].min()), int(xx[cand].max()) + 1, int(yy[cand].max()) + 1] if len(cand) else None,
                        drawnNormalMovedDeg=q(deg(before, back)), drawnNormalFromTheOneWantedDeg=q(deg(back, want)),
-                       byWay={wn: [dict(mmOut=[b0, b1], texels=int(mm.sum()), leanOutBeforeDeg=round(float(lean(before)[mm].mean()), 1), leanOutAfterDeg=round(float(lean(back)[mm].mean()), 1), leanWantedDeg=round(float(want_lean[mm].mean()), 1))
+                       byWay={wn: [dict(mmOut=[b0, b1], texels=int(mm.sum()), leanOutBeforeDeg=round(float(lean(before)[mm].mean()), 1), leanOutAfterDeg=round(float(lean(back)[mm].mean()), 1), leanOutWantedDeg=round(float(want_lean[mm].mean()), 1), upAfter_y=round(float(back[mm][:, 1].mean()), 3), upBefore_y=round(float(before[mm][:, 1].mean()), 3), meanDrawnAfter=[round(float(v), 3) for v in bn.unit(back[mm].sum(0))])
                                    for b0, b1 in zip((0, 0.5, 1.0, 1.5), (0.5, 1.0, 1.5, 2.5)) for mm in [(way == wn) & (fromEdge[cand] >= b0) & (fromEdge[cand] < b1)] if mm.any()] for wn in ways}))
 png = bn.png_bytes(pic8); total = bn.glb_with_image(J, bytes(B), R['image'], png, 'image/png', a.out)
 R2 = bn.skin_of(a.out, a.material); J2 = R2['J']; bv2 = J2['bufferViews'][J2['images'][R2['image']]['bufferView']]; pic2 = np.asarray(Image.open(io.BytesIO(bytes(R2['B'][bv2.get('byteOffset', 0):bv2.get('byteOffset', 0) + bv2['byteLength']]))).convert('RGB'))

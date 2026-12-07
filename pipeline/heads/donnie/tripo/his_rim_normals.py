@@ -16,6 +16,9 @@ far skin's normal). THE FAR SKIN's normal: the mean drawn normal of skin samples
 Per band of mm out, for every skin sample and apart for the FRONT edge (the way out lies over 0.7 along the head's forward) and
 the FOOT (over 0.7 downward), it says: samples; the mean drawn normal; its angle from the far skin's; its lean OUT (the degrees it is tipped from
 the far skin's normal toward the way out; negative = toward the hair); its lean along the edge; and the same of the stored normals alone.
+Per band and way it says as well the band's mean drawn normal AGAINST THE FAR SKIN OF THAT WAY: its three parts along that far skin's
+normal, along the band's mean way out laid square to it, and along the cross of the two (for the front edge that cross lies downward);
+this is the lean a trial carries from his edge to ours.
 What it cannot say: what a px shows (the page reads the picture between its smaller copies), how the rim looks, or which lamp lights it.
 """
 import argparse, hashlib, io, json, os, sys
@@ -42,13 +45,16 @@ def read(S, hairLeftOut=None):
     lean = lambda V, ax: np.degrees(np.arctan2((V * ax).sum(1), V @ nf))
     ways = dict(all=np.ones(len(d), bool), front=out[:, 2] > 0.7, foot=out[:, 1] < -0.7); res = {}
     for wn, wm in ways.items():
-      rows = []
+      rows = []; fw = far & wm; nfw = bn.unit(D[fw].sum(0)) if fw.any() else nf
       for b0, b1 in zip(bands[:-1], bands[1:]):
         m = (d >= b0) & (d < b1) & wm
         if not m.any(): rows.append(dict(mmOut=[b0, b1], samples=0)); continue
         rows.append(dict(mmOut=[b0, b1], samples=int(m.sum()), meanDrawnNormal=[round(float(v), 3) for v in bn.unit(D[m].sum(0))], drawnFromTheFarSkinsDeg=round(float(deg(bn.unit(D[m].sum(0)), nf)), 1),
                          drawnLeanOutDeg=dict(mean=round(float(lean(D[m], out[m]).mean()), 1), middle=round(float(np.median(lean(D[m], out[m]))), 1)), drawnLeanAlongTheEdgeDeg=round(float(lean(D[m], along[m]).mean()), 1),
                          storedLeanOutDeg=round(float(lean(St[m], out[m]).mean()), 1), meanWayOut=[round(float(v), 3) for v in bn.unit(out[m].sum(0))]))
+        o = bn.unit(out[m].sum(0)); o = bn.unit(o - (o @ nfw) * nfw); al = np.cross(nfw, o); nb = bn.unit(D[m].sum(0)); loc = [float(nb @ nfw), float(nb @ o), float(nb @ al)]
+        rows[-1].update(againstTheFarSkinOfThisWay=dict(farSkinsMeanDrawnNormal=[round(float(v), 3) for v in nfw], farSamples=int(fw.sum()), meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut=[round(v, 4) for v in loc],
+                                                        leanOutDeg=round(float(np.degrees(np.arctan2(loc[1], loc[0]))), 1), leanAlongDeg=round(float(np.degrees(np.arctan2(loc[2], loc[0]))), 1)))
       res[wn] = rows
     return dict(samples=len(L), hair=int(hair.sum()), skin=int(skin.sum()), hairLeftOutAsRowsOfPart6=hairLeftOut, farSkin=dict(mmOut=[f0, f1], samples=int(far.sum()), meanDrawnNormal=[round(float(v), 3) for v in nf]),
                 waysOut=dict(all='every skin sample', front='the way out lies over 0.7 along the head\'s forward (z): the hair\'s front edge', foot='the way out lies over 0.7 downward (-y): under the hair\'s foot'), bands=res)
@@ -84,5 +90,6 @@ for k in ('his', 'ours'):
     r = rep[k]; print(k, 'sha256', r['sha256'][:8], 'samples', r['samples'], 'hair', r['hair'], 'skin', r['skin'])
     for wn in ('front', 'foot'):
       for b in r.get('bands', {}).get(wn, []):
+        if b['samples']: print('  ' + wn, b['againstTheFarSkinOfThisWay']['meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut'], b['againstTheFarSkinOfThisWay']['leanOutDeg'], b['againstTheFarSkinOfThisWay']['leanAlongDeg'])
         if b['samples']: print('  ' + wn + ' %.2f to %.2f mm out: %5d samples, drawn lean out %+6.1f (middle %+6.1f), along %+5.1f, from the far skin %5.1f deg; stored lean out %+5.1f' % (b['mmOut'][0], b['mmOut'][1], b['samples'], b['drawnLeanOutDeg']['mean'], b['drawnLeanOutDeg']['middle'], b['drawnLeanAlongTheEdgeDeg'], b['drawnFromTheFarSkinsDeg'], b['storedLeanOutDeg']))
 if a.out: json.dump(rep, open(a.out, 'w'), indent=1)
