@@ -908,3 +908,17 @@ room, 16.0 / 23.8 / 40.6 on film room, 9.1 / 15.5 / 27.5 on film bench. VT19's o
 1.88 / 1.86 / 1.81; LOWER OVER UPPER 0.65 / 0.56 / 0.69 / 0.56; FIRST LIFT 0.33 / 0.48 / 0.33 / 0.44; TONGUE ACROSS
 0.70 / 1.00 / 0.69 / 0.93 (the tongue's own columns do not move with a shade); ISLANDS 0 px in all four; 0 points
 through the flesh in the 11 faces of each tier. Over merge 31, without the light's cut.
+
+VT20, VT21 (B2676 (2), the tongue's top; one change against VT19, the tongue lower at the laugh). `vopen.py` carries a
+new row, TONGUE TOP BY MASK (the tongue's first px down each column's gap by the part mask, as a share of the gap):
+with the lining's fall of shade FIRST LIFT reads the lining's lift and no longer the tongue. By mask, rough room /
+rough bench / film room / film bench: VT10 0.35 / 0.48 / 0.49 / 0.64; VT16 and VT19 0.27 / 0.42 / 0.39 / 0.58; VT20
+(1.36 mm, rough only) 0.32 / 0.49; VT21 (3.2 mm on rough, 0.7 mm on film; rough blob da505135, film 6063a208) 0.41 /
+0.57 / 0.43 / 0.61 against 0.40 to 0.55. The room's cells read the tongue's top 0.15 to 0.17 higher in the opening
+than the bench's on rough and 0.18 to 0.19 on film, and the band is 0.15 wide: no height of the tongue stands in the
+band in both views; VT21 takes the room (B2715). VT21's other rows: OPENING OVER UPPER 1.84 / 1.88 / 1.86 / 1.81; LOWER
+OVER UPPER 0.65 / 0.56 / 0.69 / 0.56; TONGUE ACROSS 0.67 / 1.00 / 0.69 / 0.93 (38 / 0 / 35 / 11 bare at the right);
+BARE OVER TONGUE 0.65 / no bare columns / 0.58 / 0.51; ISLANDS 0 px in all four; 0 points through the flesh over 11
+faces a tier; piece 848 / 4,234 triangles. Sheet vl4 (`vlsheet.py` with VLFOOT=0: no words at the foot, the head's
+commit in each cell's label): VT10 beside VT21 by lot, a copy of F2's laughing mouth at the left. The room's cells in
+these sheets are b29's view from the seat's eye at 13.3 degrees upright.

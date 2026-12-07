@@ -3,7 +3,7 @@
 mouth at the left (the same cell in every row; read from a copy of the approved sheet in /tmp), then the kinds in an order drawn by lot (os.urandom), named 1,
 2, ... on the sheet; rows: rough in the game's room, rough on the bench, film in the game's room, film on the bench, all at the laugh's peak. Room: b29's view
 (the seat's eye, 13.3 degrees upright, 1280 x 720; /tmp/mouth-proof/vb29/<kind>), the crop x 420 to 800, y 400 to 620, px at 2 times. Bench: the bench's front
-view, 13.3 degrees upright (/tmp/mouth-proof/vbench/<kind>), the crop x 318 to 743, y 478 to 724, px at 1.8 times. No kind is named on the sheet; the key
+view, 13.3 degrees upright (/tmp/mouth-proof/vbench/<kind>), the crop x 318 to 743, y 478 to 724, px at 1.8 times. No kind is named on the sheet (VLFOOT=0: no words at the foot, B2676; the head's commit then stands in each cell's label); the key
 (which kind stands where, each kind's head blobs and stills) goes to the key file alone."""
 import sys, os, json, hashlib, subprocess
 from PIL import Image, ImageDraw, ImageFont
@@ -12,17 +12,18 @@ ROOM, BENCH = (420, 400, 800, 620), (318, 478, 743, 724); W, H = 760, 440; F = I
 order = sorted(range(len(kinds)), key=lambda i: os.urandom(8))
 F2 = Image.open('/tmp/apcopy/F2.png').convert('RGB').crop((1650, 480, 1940, 648)).resize((W, H), Image.LANCZOS)
 rows = [('rough', 'room'), ('rough', 'bench'), ('film', 'room'), ('film', 'bench')]
-sheet = Image.new('RGB', ((len(kinds) + 1) * (W + 10), len(rows) * (H + 38) + 74), (24, 24, 24)); d = ImageDraw.Draw(sheet)
+sheet = Image.new('RGB', ((len(kinds) + 1) * (W + 10), len(rows) * (H + 38) + (74 if os.environ.get('VLFOOT', '1') != '0' else 14)), (24, 24, 24)); d = ImageDraw.Draw(sheet)
 still = lambda k, t, v: f'/tmp/mouth-proof/vb29/{k}/vince_{t}_cam_laugh.png' if v == 'room' else f'/tmp/mouth-proof/vbench/{k}/vince_{t}_faceFront_laughplain.png'
 for r, (t, v) in enumerate(rows):
     y = r * (H + 38) + 34
     sheet.paste(F2, (0, y)); d.text((4, y - 20), "a copy of F2's laughing mouth (the same cell in every row)", fill=(255, 255, 255), font=F)
     for c, i in enumerate(order):
         im = Image.open(still(kinds[i], t, v)).convert('RGB').crop(ROOM if v == 'room' else BENCH).resize((W, H), Image.LANCZOS); sheet.paste(im, ((c + 1) * (W + 10), y))
-        d.text(((c + 1) * (W + 10) + 4, y - 20), f"kind {c + 1}: {t}, laugh's peak, " + ("the game's room, the seat's eye, 13.3 degrees upright, px at 2 times" if v == 'room' else "the bench's front view, 13.3 degrees upright, px at 1.8 times"), fill=(255, 255, 255), font=F)
-d.text((4, sheet.height - 58), "Vince, laugh's peak. Room rows: line C6.21, the voice at its peak, preset hand.before-draw, seed 1987, 1280 x 720, over merge 31 (b09bcdfe5). Bench rows: the bench's plain light, the laugh baked in.", fill=(255, 255, 255), font=F)
-d.text((4, sheet.height - 39), "Head in every kind: the pair of commit 85191cf93 (agent/head-vince), pipeline/heads/vince/tripo/built/vince-head.rough.glb blob f12b7c71, vince-head.film.glb blob 94558afb,", fill=(255, 255, 255), font=F)
-d.text((4, sheet.height - 20), "with the first mouth's piece fitted. Which kind is which is in the key alone.", fill=(255, 255, 255), font=F)
+        d.text(((c + 1) * (W + 10) + 4, y - 20), f"kind {c + 1}: {t}, laugh's peak, " + ("the game's room, the seat's eye, 13.3 degrees upright, px at 2 times" if v == 'room' else "the bench's front view, 13.3 degrees upright, px at 1.8 times") + ('' if os.environ.get('VLFOOT', '1') != '0' else '; head 85191cf93'), fill=(255, 255, 255), font=F)
+if os.environ.get('VLFOOT', '1') != '0':
+    d.text((4, sheet.height - 58), "Vince, laugh's peak. Room rows: line C6.21, the voice at its peak, preset hand.before-draw, seed 1987, 1280 x 720, over merge 31 (b09bcdfe5). Bench rows: the bench's plain light, the laugh baked in.", fill=(255, 255, 255), font=F)
+    d.text((4, sheet.height - 39), "Head in every kind: the pair of commit 85191cf93 (agent/head-vince), pipeline/heads/vince/tripo/built/vince-head.rough.glb blob f12b7c71, vince-head.film.glb blob 94558afb,", fill=(255, 255, 255), font=F)
+    d.text((4, sheet.height - 20), "with the first mouth's piece fitted. Which kind is which is in the key alone.", fill=(255, 255, 255), font=F)
 sheet.save(out)
 blob = lambda p: subprocess.run(['git', '-C', '/home/user/workspace/VR-Poker', 'hash-object', p], capture_output=True, text=True).stdout[:8]
 key = {'sheet': out, 'sha256': hashlib.sha256(open(out, 'rb').read()).hexdigest(), 'columns': {f'kind {c + 1}': {'kind': kinds[i], 'headBlobs': {t: blob(f'/tmp/vin85/{kinds[i]}/vince-head.{t}.glb') for t in ('rough', 'film')}, 'stills': {f'{t} {v}': still(kinds[i], t, v) for t, v in rows}} for c, i in enumerate(order)}}
