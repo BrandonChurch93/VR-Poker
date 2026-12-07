@@ -171,6 +171,57 @@ export function vestWeightsInto(io: Float64Array, m: ArrayLike<number>): void {
   }
 }
 
+// B2116 (1) / B2236 (1): the jacket's collar beside the neck, on shapes of its own: `jacketYieldL` and `jacketYieldR`
+// on both tiers, and `jacketYieldEdgeL` on the tier whose file has it (film; the same move as `jacketYieldL`).
+// The two sides of the jacket do not stand alike: at rest the left collar stands 2.6 to 5.5 mm from the jaw on film
+// (4.5 to 7.7 on rough) and the right 20.6 to 28.5 (12.6 to 16.4), MEASURED, so no reading of nearness can part the
+// left's rest from its crossings. Read instead: how far the jaw's rear corner (a point of the head's file, not moved
+// by the jaw's opening) has travelled from its place at rest, in the body's space at rest, along a line that leads
+// into the collar. Three lines, each with the travel at which the weight starts and the travel at which it would be
+// whole (straight between them), and the most it gives:
+//   left, front edge: the corner going down, out and forward; the collar there wants little (0.1 to 0.4 of the
+//     shape at 3 to 15 mm of travel, MEASURED pose by pose on film), so it grows over 18 mm and stops at half;
+//   left, top edge at the side of the neck: the corner going up and back in the laugh; crossings at 52 mm and over,
+//     no pose that stands clear past 37 mm;
+//   right: the corner going out, down and back; crossings at 19 mm and over, no side 15 mm clear past 8 mm.
+// `jacketYieldL` goes by the vest's weight of that side. `jacketYieldEdgeL` carries what the left's two lines ask
+// over that, so that the two together are the greater of the vest's weight and the lines and never more than whole;
+// rough has no such shape because the vest's weight covers every left crossing of its jacket (118 of 118 in the
+// lab) and the lines would only move its collar in ordinary play. `jacketYieldR` goes by its own line alone,
+// because the vest's weight would move the right collar 1 mm or more on 356 film sides that stand 15 mm clear or
+// more of it (MEASURED). Metres; the right side is read with x turned.
+const JACKET_CORNER = [0.087, -0.12, -0.028] as const;
+const JACKET_REST = [0.1348, 1.1267, 0.1278] as const;
+// Each line: its direction (x, y, z), the travel where the weight starts, the travel where it would be whole, and
+// the most it gives.
+const JACKET_LEFT_FRONT = [0.34, -0.874, 0.347, 0.0005, 0.0185, 0.5] as const;
+const JACKET_LEFT_TOP = [0.036, 0.534, -0.845, 0.047, 0.055, 1] as const;
+const JACKET_RIGHT = [0.778, -0.42, -0.467, 0.0085, 0.0185, 1] as const;
+
+/** The jacket's weights for this pose, written to io[3] (jacketYieldL), io[4] (jacketYieldR) and io[5]
+ *  (jacketYieldEdgeL), with the vest's weights read from io[0] and io[1] as vestWeightsInto left them. `m` as
+ *  there. Nothing is allocated and no number is handed in or back. */
+export function jacketWeightsInto(io: Float64Array, m: ArrayLike<number>): void {
+  for (let s = 0; s < 2; s++) {
+    const side = 1 - 2 * s;
+    const hx = JACKET_CORNER[0] * side, hy = JACKET_CORNER[1], hz = JACKET_CORNER[2];
+    // The corner's travel from its place at rest, turned to his left side.
+    const ux = (m[0]! * hx + m[4]! * hy + m[8]! * hz + m[12]!) * side - JACKET_REST[0];
+    const uy = m[1]! * hx + m[5]! * hy + m[9]! * hz + m[13]! - JACKET_REST[1];
+    const uz = m[2]! * hx + m[6]! * hy + m[10]! * hz + m[14]! - JACKET_REST[2];
+    if (s === 0) {
+      const F = JACKET_LEFT_FRONT, T = JACKET_LEFT_TOP;
+      const front = Math.min(F[5], (ux * F[0] + uy * F[1] + uz * F[2] - F[3]) / (F[4] - F[3]));
+      const top = Math.min(T[5], (ux * T[0] + uy * T[1] + uz * T[2] - T[3]) / (T[4] - T[3]));
+      io[3] = io[0]!;
+      io[5] = Math.max(0, Math.max(front, top) - io[0]!);
+    } else {
+      const R = JACKET_RIGHT;
+      io[4] = Math.max(0, Math.min(R[5], (ux * R[0] + uy * R[1] + uz * R[2] - R[3]) / (R[4] - R[3])));
+    }
+  }
+}
+
 interface Track {
   node: THREE.Object3D;
   to: "quaternion" | "position" | "scale";
@@ -400,6 +451,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // each side of the neck, which gives way under the jaw's lower corner of that side (0 at rest;
   // scripts/add-sal-collar-yield.mts bakes the shapes).
   const vestYieldMeshes: { mesh: THREE.Mesh; left: number; right: number }[] = [];
+  // B2116 (1): and the meshes carrying `jacketYieldL` and `jacketYieldR`, the jacket's collar beside the neck.
+  const jacketYieldMeshes: { mesh: THREE.Mesh; left: number; right: number; edgeLeft: number }[] = [];
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -413,6 +466,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       mesh.morphTargetInfluences[dict.vestYieldL] = 0;
       mesh.morphTargetInfluences[dict.vestYieldR] = 0;
     }
+    if (dict && typeof dict.jacketYieldL === "number" && typeof dict.jacketYieldR === "number" && mesh.morphTargetInfluences) {
+      const edgeLeft = typeof dict.jacketYieldEdgeL === "number" ? dict.jacketYieldEdgeL : -1;
+      jacketYieldMeshes.push({ mesh, left: dict.jacketYieldL, right: dict.jacketYieldR, edgeLeft });
+      mesh.morphTargetInfluences[dict.jacketYieldL] = 0;
+      mesh.morphTargetInfluences[dict.jacketYieldR] = 0;
+      if (edgeLeft >= 0) mesh.morphTargetInfluences[edgeLeft] = 0;
+    }
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
       mesh.frustumCulled = false;
     } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
@@ -423,14 +483,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // every point of the zone weighs 1.000 on `chest`), so the rim's line stands still in the body's space at rest
   // and the jaw's corners are brought to it: rest <- chest's bind <- chest's world, inverted <- the head mesh's world.
   let vestChestBind: THREE.Matrix4 | null = null;
-  for (let i = 0; i < vestYieldMeshes.length && !vestChestBind; i++) {
-    const skeleton = (vestYieldMeshes[i]!.mesh as THREE.SkinnedMesh).skeleton as THREE.Skeleton | undefined;
+  for (let i = 0; i < vestYieldMeshes.length + jacketYieldMeshes.length && !vestChestBind; i++) {
+    const carrier = i < vestYieldMeshes.length ? vestYieldMeshes[i]! : jacketYieldMeshes[i - vestYieldMeshes.length]!;
+    const skeleton = (carrier.mesh as THREE.SkinnedMesh).skeleton as THREE.Skeleton | undefined;
     const at = skeleton ? skeleton.bones.indexOf(chest as THREE.Bone) : -1;
     if (skeleton && at >= 0) vestChestBind = skeleton.boneInverses[at]!.clone().invert();
   }
   const vestJawMesh = head.skins.find((skin) => skin.mesh.name === "head" && skin.at.jawOpen !== undefined)?.mesh ?? null;
   const _vyM = new THREE.Matrix4();
-  const _vyW = new Float64Array(3);
+  const _vyW = new Float64Array(6);
   const _cyHeadQ = new THREE.Quaternion();
   const _cyChestQ = new THREE.Quaternion();
   const _cyFwd = new THREE.Vector3();
@@ -1622,7 +1683,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
     // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
-    if (collarYieldMeshes.length > 0 || vestYieldMeshes.length > 0) {
+    if (collarYieldMeshes.length > 0 || vestYieldMeshes.length > 0 || jacketYieldMeshes.length > 0) {
       body.head.getWorldQuaternion(_cyHeadQ);
       _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
       const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
@@ -1647,19 +1708,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // patch in this pose, not by the pitch nor by the jaw's number: whole at VEST_NEAR_M or nearer, nothing at
       // VEST_FAR_M or farther. One matrix inverted and two multiplied, eight points carried, each against four
       // edges and a plane; nothing is allocated.
-      if (vestYieldMeshes.length > 0) {
+      if (vestYieldMeshes.length > 0 || jacketYieldMeshes.length > 0) {
         _vyW[0] = 0;
         _vyW[1] = 0;
+        _vyW[3] = 0;
+        _vyW[4] = 0;
+        _vyW[5] = 0;
         if (vestChestBind && vestJawMesh) {
           vestJawMesh.updateWorldMatrix(true, false);
           _vyM.copy(chest.matrixWorld).invert().premultiply(vestChestBind).multiply(vestJawMesh.matrixWorld);
           _vyW[2] = jawOpen;
           vestWeightsInto(_vyW, _vyM.elements);
+          // B2116 (1): the jacket's collar by the vest's weight and the travel of the jaw's rear corner (one point a
+          // side, three lines).
+          if (jacketYieldMeshes.length > 0) jacketWeightsInto(_vyW, _vyM.elements);
         }
         for (let i = 0; i < vestYieldMeshes.length; i++) {
           const entry = vestYieldMeshes[i]!;
           entry.mesh.morphTargetInfluences![entry.left] = _vyW[0]!;
           entry.mesh.morphTargetInfluences![entry.right] = _vyW[1]!;
+        }
+        for (let i = 0; i < jacketYieldMeshes.length; i++) {
+          const entry = jacketYieldMeshes[i]!;
+          entry.mesh.morphTargetInfluences![entry.left] = _vyW[3]!;
+          entry.mesh.morphTargetInfluences![entry.right] = _vyW[4]!;
+          if (entry.edgeLeft >= 0) entry.mesh.morphTargetInfluences![entry.edgeLeft] = _vyW[5]!;
         }
       }
     }

@@ -540,6 +540,159 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
   },
 );
 
+// B2116 (1): the jaw against the jacket's collar, read beside the vest. The first row holds the cigar off the lapel
+// and nothing held the jaw and chin off the jacket; at his cards and in the laugh they stand in the jacket's collar
+// beside the neck. Read as the two rows above: the same jaw and chin triangles, the same look at his cards, the same
+// performances, the same steps, the same signed distance. The jacket's triangles: on both tiers the mesh sal_jacket,
+// the triangles whose middle stands at y 0.95 or over and z -0.78 or over (the first row's lapel, taken from 0.95 up
+// in place of 0.78: from 0.78 the film row read 7,232 triangles and took 37.9 s alone with the same two numbers).
+// The laugh is read with the jaw at 0, 0.15, 0.30, 0.45 and 0.55, as the vest's wider row reads it.
+// Bars: 0 mm or more on both tiers through his cards and the laugh; and, each side read by itself, 0 poses in which
+// that side's own shapes (`jacketYieldL` and film's `jacketYieldEdgeL`; `jacketYieldR`) have moved its collar 1 mm
+// or more while the jaw stood 15 mm clear or more of that side of the jacket with no shape on it; and a side's
+// shapes together never give more than one whole move (12 mm).
+describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
+  "B2116 (1): Sal's jaw and chin stay out of the jacket's collar (>= 0 mm) through look-at-cards and laugh",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: jaw/chin to the jacket stays >= 0 mm through look-at-cards and laugh`, async () => {
+        const laughPerf: Performance = {
+          v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600,
+          timing: { from: "test", checked: true },
+          curves: { jawOpen: Math.round(PEAK_LAUGH_JAW_OPEN * 255) },
+          marks: [], accents: [], mood: [], words: [], looks: [],
+          steps: { hz: 15, per: 4, picks: [] },
+        };
+        const paths = builtPaths(tier);
+        const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+        const man = joinSal({
+          config,
+          body: bodyGlb.scene,
+          animations: bodyGlb.animations,
+          head: headOf("Sal", tier, headGlb.scene),
+          lines: { get: (id) => (id === "TEST.LAUGH" ? laughPerf : null) },
+        });
+        seatSal(man, config);
+        const hm = man.root.getObjectByName("sal_head_mount")!;
+        let headMesh: THREE.Mesh | null = null;
+        hm.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === "head") headMesh = m;
+        });
+        expect(headMesh).not.toBeNull();
+        const hPos = headMesh!.geometry.getAttribute("position");
+        const jawIdx = headMesh!.morphTargetDictionary!["jawOpen"]!;
+        const jawAttr = headMesh!.geometry.morphAttributes.position![jawIdx]!;
+        const isJawVert = new Uint8Array(hPos.count);
+        for (let i = 0; i < hPos.count; i++) {
+          const y = hPos.getY(i), z = hPos.getZ(i);
+          const d = Math.hypot(jawAttr.getX(i), jawAttr.getY(i), jawAttr.getZ(i));
+          if (d > 0.008 && y >= -0.145 && y <= -0.055 && z >= -0.035) isJawVert[i] = 1;
+        }
+        let jacketMesh: THREE.Mesh | null = null;
+        man.root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === "sal_jacket") jacketMesh = m;
+        });
+        expect(jacketMesh, `${tier}: the mesh sal_jacket`).not.toBeNull();
+        const jMesh = jacketMesh!;
+
+        const groups = [
+          { kind: "look-cards", action: "look at his cards" as const, names: ["sal.action.look-at-his-cards.1", "sal.action.look-at-his-cards.2", "sal.action.look-at-his-cards.3"], jaw: 0 },
+          ...[0, 0.15, 0.3, 0.45].map((jaw) => ({ kind: `laugh jaw ${jaw.toFixed(2)}`, action: "laugh" as const, names: ["sal.action.laugh.1", "sal.action.laugh.2", "sal.action.laugh.3"], jaw })),
+          { kind: "laugh", action: "laugh" as const, names: ["sal.action.laugh.1", "sal.action.laugh.2", "sal.action.laugh.3"], jaw: PEAK_LAUGH_JAW_OPEN },
+        ];
+        const jShapes = vestShapesOf(man.root, "jacketYield");
+        const jRestX = jMesh.geometry.getAttribute("position");
+        let movedPoses = 0, noNeed = 0, clearestMoved = -Infinity, clearestAt = "", greatestMove = 0;
+        const said: string[] = [];
+        const worst: Record<string, { mm: number; at: string }> = {};
+        for (const group of groups) {
+          let min = Infinity, at = "", poses = 0, crossing = 0, jacketCount = 0;
+          const crossed: string[] = [];
+          if (group.jaw > 0) laughPerf.curves = { jawOpen: Math.round(group.jaw * 255) };
+          for (let vIdx = 0; vIdx < group.names.length; vIdx++) {
+            const clipName = group.names[vIdx]!;
+            const clip = man.clips.get(clipName)!;
+            const world = emptyWorld(config, 1988);
+            world.men.Sal.action = group.action;
+            world.men.Sal.variant = vIdx;
+            world.men.Sal.actionSince = 0;
+            world.men.Sal.actionUntil = clip.steps * 4 + 10;
+            world.men.Sal.lookPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromEyes = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromShoulders = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromStand = CARDS_LOOK_POINT;
+            world.men.Sal.lookSince = -120;
+            if (group.jaw > 0) {
+              world.men.Sal.lineId = "TEST.LAUGH";
+              world.men.Sal.lineSince = 0;
+              world.men.Sal.lineUntil = clip.steps * 4 + 10;
+            }
+            const stepInc = Math.max(1, Math.floor(clip.steps / 8));
+            for (let s = 0; s < clip.steps; s += stepInc) {
+              man.drawAt(world, s * 4, { play: { name: clipName, step: s } });
+              if (group.jaw > 0 && headMesh!.morphTargetInfluences) {
+                headMesh!.morphTargetInfluences[jawIdx] = Math.max(headMesh!.morphTargetInfluences[jawIdx] ?? 0, group.jaw);
+              }
+              man.root.updateMatrixWorld(true);
+              const q = new THREE.Quaternion();
+              hm.getWorldQuaternion(q);
+              const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+              const pitchDeg = (Math.atan2(-fwd.y, Math.hypot(fwd.x, fwd.z)) * 180) / Math.PI;
+              const jawTris = buildTris(bakeWorldVerts(headMesh!), headMesh!, (a, b, c) => !!(isJawVert[a] && isJawVert[b] && isJawVert[c]));
+              const jacketTris = buildTris(bakeWorldVerts(jMesh), jMesh, (_a, _b, _c, _mx, my, mz) => my >= 0.95 && mz >= -0.78);
+              jacketCount = jacketTris.length;
+              const r = exactSignedDistMm(jawTris, jacketTris);
+              poses++;
+              // Each side by itself (the left collar stands 2.6 to 9.6 mm from the jaw in every pose read, so the two
+              // sides read as one would count nothing): where a side's shape has moved its collar 1 mm or more, how
+              // clear the jaw stood of that side of the jacket with no shape on it.
+              for (const sgn of [1, -1]) {
+                // A side's move: its shapes' moves together (film's left has two, `jacketYieldL` and
+                // `jacketYieldEdgeL`, the same move twice).
+                const letter = sgn === 1 ? "L" : "R";
+                let moveMm = 0;
+                for (const sh of jShapes) if (sh.name.endsWith(letter)) moveMm += (sh.mesh.morphTargetInfluences![sh.index] ?? 0) * sh.longestMm;
+                greatestMove = Math.max(greatestMove, moveMm);
+                if (moveMm < 1) continue;
+                movedPoses++;
+                const kept = jShapes.map((o) => o.mesh.morphTargetInfluences![o.index] ?? 0);
+                for (const o of jShapes) o.mesh.morphTargetInfluences![o.index] = 0;
+                const bare = exactSignedDistMm(jawTris, buildTris(bakeWorldVerts(jMesh), jMesh, (va, _b, _c, _mx, my, mz) => my >= 0.95 && mz >= -0.78 && jRestX.getX(va) * sgn > 0));
+                jShapes.forEach((o, k) => { o.mesh.morphTargetInfluences![o.index] = kept[k]!; });
+                if (bare.signedMm >= 15) noNeed++;
+                if (bare.signedMm > clearestMoved) { clearestMoved = bare.signedMm; clearestAt = `${letter}|${clipName.replace("sal.action.", "")}|jaw${group.jaw.toFixed(2)}|s${s} moved ${moveMm.toFixed(2)}mm`; }
+              }
+              if (r.hitTris > 0) {
+                crossing++;
+                // The pose, its depth and the weights the draw gave the jacket's two shapes there (L, R; "none" on a
+                // file whose jacket has no shape).
+                const dict = jMesh.morphTargetDictionary, infl = jMesh.morphTargetInfluences;
+                const wOf = (name: string): string => (dict && infl && typeof dict[name] === "number" ? (infl[dict[name]!] ?? 0).toFixed(2) : "none");
+                crossed.push(`${clipName.replace("sal.action.", "")}@s${s} ${r.signedMm.toFixed(2)}mm w ${wOf("jacketYieldL")}/${wOf("jacketYieldR")}`);
+              }
+              if (r.signedMm < min) { min = r.signedMm; at = `${clipName}@s${s}(p=${pitchDeg.toFixed(1)}°) hits=${r.hitTris}`; }
+            }
+          }
+          if (crossed.length > 0) said.push(`[${group.kind}] crossing poses: ${crossed.join(", ")}`);
+          expect(jacketCount, `${tier}: the jacket's triangles read`).toBeGreaterThan(100);
+          worst[group.kind] = { mm: min, at };
+          said.push(`[${group.kind}] jaw->jacket=${min.toFixed(2)}mm (${at}); poses read ${poses}, with a crossing ${crossing}; jacket triangles ${jacketCount}`);
+        }
+        console.log(`MEASURED B2116(1) ${tier}: ${said.join("; ")}`);
+        console.log(`MEASURED B2116(1) ${tier}: shapes that start jacketYield ${jShapes.length}; sides (a pose's left and right counted apart) whose shape moved the collar 1 mm or more ${movedPoses}; of those, with the jaw 15 mm clear or more of that side unmoved ${noNeed}; a side's greatest move ${greatestMove.toFixed(2)}mm; the clearest side that moved ${movedPoses ? `${clearestMoved.toFixed(2)}mm (${clearestAt})` : "none"}`);
+        for (const group of groups) {
+          expect(worst[group.kind]!.mm, `${tier} ${group.kind} jaw/chin -> jacket (${worst[group.kind]!.at})`).toBeGreaterThanOrEqual(0);
+        }
+        expect(noNeed, `${tier}: sides whose collar moved 1 mm or more with the jaw 15 mm clear of that side unmoved`).toBe(0);
+        expect(greatestMove, `${tier}: a side's shapes together, the greatest move in mm`).toBeLessThanOrEqual(12.01);
+      }, 240_000);
+    }
+  },
+);
+
 // B2171 (2): the wider row of the jaw against the vest. The row of B2086 (3) reads the laugh with the jaw at 0.55 and
 // his cards with the look held on them for long; it does not read the jaw between (his own laugh sounds, F1.02 and
 // F1.03, peak at 0.451) nor the head on its way down. This row reads, with the same jaw and vest triangles and the
@@ -753,13 +906,13 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
 
 // The vest's shapes on a man: every shape whose name begins `vestYield` (one on 5c05c3b7, one a side since), with
 // the longest move it gives any point. The rim's move in a pose is the shape's weight times that.
-function vestShapesOf(root: THREE.Object3D): { mesh: THREE.Mesh; index: number; name: string; longestMm: number }[] {
+function vestShapesOf(root: THREE.Object3D, prefix = "vestYield"): { mesh: THREE.Mesh; index: number; name: string; longestMm: number }[] {
   const shapes: { mesh: THREE.Mesh; index: number; name: string; longestMm: number }[] = [];
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh || !m.morphTargetDictionary) return;
     for (const [name, at] of Object.entries(m.morphTargetDictionary)) {
-      if (!name.startsWith("vestYield") || !m.geometry.morphAttributes.position?.[at]) continue;
+      if (!name.startsWith(prefix) || !m.geometry.morphAttributes.position?.[at]) continue;
       const d = m.geometry.morphAttributes.position[at]!;
       let longest = 0;
       for (let i = 0; i < d.count; i++) longest = Math.max(longest, Math.hypot(d.getX(i), d.getY(i), d.getZ(i)));
@@ -829,6 +982,9 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
         seatSal(man, config);
         const shapes = vestShapesOf(man.root);
         expect(shapes.length, `${tier}: meshes that carry vestYield`).toBeGreaterThan(0);
+        // B2116 (1): and the jacket's own shapes, by the same bar.
+        const jShapes = vestShapesOf(man.root, "jacketYield");
+        let worstJ = 0, worstJAt = "", overJ = 0;
         const EYE = VIEW_FROM_SEAT.from;
         let worst = 0, worstAt = "", poses = 0, over = 0, widestJaw = 0;
         const read = (id: string | null, tick: number, lineSince: number, tag: string): void => {
@@ -849,6 +1005,9 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           poses++;
           if (mm >= 1) over++;
           if (mm > worst) { worst = mm; worstAt = `${tag} (jawOpen drawn ${jawOpen.toFixed(3)})`; }
+          const jmm = vestMoveMm(jShapes);
+          if (jmm >= 1) overJ++;
+          if (jmm > worstJ) { worstJ = jmm; worstJAt = `${tag} (jawOpen drawn ${jawOpen.toFixed(3)})`; }
         };
         for (let k = 0; k < flat.length; k++) for (const tick of [0, 150, 300, 450]) read(flat[k]! > 0 ? `TEST.FLAT.${k}` : null, tick, 0, `flat jaw ${flat[k]!.toFixed(2)} tick ${tick}`);
         for (const w of wide) {
@@ -857,7 +1016,10 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
         }
         console.log(`MEASURED B2171(3) ${tier}: poses ${poses} (flat ${flat.length * 4}, lines ${wide.length}: ${wide.map((w) => `${w.id}@${w.frame}=${w.peak.toFixed(3)}`).join(" ")}); widest jawOpen drawn ${widestJaw.toFixed(3)}; poses with the rim moved 1 mm or more ${over}; greatest move ${worst.toFixed(2)}mm at ${worstAt}; the shape's longest move ${shapes.map((s) => `${s.mesh.name} ${s.name} ${s.longestMm.toFixed(2)}mm`).join(", ")}`);
         expect(widestJaw, `${tier}: the jaw did open in the poses read`).toBeGreaterThan(0.6);
+        console.log(`MEASURED B2116(1) ${tier} at rest: shapes that start jacketYield ${jShapes.length} (${jShapes.map((sh) => `${sh.mesh.name} ${sh.name} ${sh.longestMm.toFixed(2)}mm`).join(", ")}); poses with the jacket moved 1 mm or more ${overJ} of ${poses}; greatest move ${worstJ.toFixed(2)}mm at ${worstJAt}`);
         expect(worst, `${tier}: the rim's greatest move at rest (${worstAt})`).toBeLessThan(1);
+        expect(jShapes.length, `${tier}: shapes that start jacketYield`).toBeGreaterThan(0);
+        expect(worstJ, `${tier}: the jacket's greatest move at rest (${worstJAt})`).toBeLessThan(1);
       }, 60_000);
     }
   },

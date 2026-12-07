@@ -7,6 +7,8 @@
 //   - 0.0000 mm displacement at rest (weight = 0),
 //   - the vest's upper rim beside the neck moves outward and down under the jaw's lower corners (the shapes
 //     `vestYieldL` and `vestYieldR`, B2086 (3) / B2116 (1) / B2171; held by the second row of tests/scene.sal.pitch30-clearance.test.ts),
+//   - the jacket's collar beside the neck moves outward under the jaw's rear corner (the shapes `jacketYieldL` and
+//     `jacketYieldR`, B2116 (1) / B2236 (1); held by the row "B2116 (1)" of tests/scene.sal.pitch30-clearance.test.ts),
 //   - both tests/scene.sal.collar-yield-edges.test.ts (<= 1.5x) and
 //     tests/scene.sal.pitch30-clearance.test.ts (>= 0 mm) pass on both tiers.
 //
@@ -52,6 +54,35 @@ function vestYieldDelta(x: number, y: number, z: number): [number, number, numbe
   const wz = smooth01((z - (VEST_Z0 - VEST_Z_RUN)) / VEST_Z_RUN);
   const w = wx * wy * wz;
   return [Math.sign(x) * (v.outMm / 1000) * w, (-v.dropMm / 1000) * w, 0];
+}
+// B2116 (1) / B2236 (1): the jacket's collar beside the neck gives way as the vest does, on two shapes of its own,
+// `jacketYieldL` (his left, +x) and `jacketYieldR` (his right, -x): outward from the neck, whole inside the zone the
+// jaw reaches at his cards and in the laugh, running out to nothing around it. One amount for both tiers; the mesh
+// is sal_jacket on both. Film's file carries the left's move a second time, `jacketYieldEdgeL`. The weights are
+// read in src/scenes/sal/built/man.ts (jacketWeightsInto).
+const JACKET_YIELD = { outMm: 12 } as const;
+const JACKET_X0 = 0.115, JACKET_X1 = 0.165, JACKET_X_RUN = 0.04; // whole between these |x|, running out over 40 mm each way
+const JACKET_Y0 = 1.03, JACKET_Y_RUN = 0.05; // whole from this height up, running out below it over 50 mm
+const JACKET_Z0 = 0.05, JACKET_Z_RUN = 0.04; // whole from this depth forward, running out behind it over 40 mm
+function jacketYieldDelta(x: number, y: number, z: number): [number, number, number] {
+  const ax = Math.abs(x);
+  const wx = ax < JACKET_X0 ? smooth01(1 - (JACKET_X0 - ax) / JACKET_X_RUN) : ax > JACKET_X1 ? smooth01(1 - (ax - JACKET_X1) / JACKET_X_RUN) : 1;
+  const wy = smooth01((y - (JACKET_Y0 - JACKET_Y_RUN)) / JACKET_Y_RUN);
+  const wz = smooth01((z - (JACKET_Z0 - JACKET_Z_RUN)) / JACKET_Z_RUN);
+  return [Math.sign(x) * (JACKET_YIELD.outMm / 1000) * wx * wy * wz, 0, 0];
+}
+// The jacket's moves of one tier and how many of its points move.
+function jacketYieldOf(mesh: THREE.Mesh | undefined | null, tier: string): { sides: [Float32Array, Float32Array]; moved: number } {
+  if (!mesh) throw new Error(`No ${tier} sal_jacket`);
+  const pos = mesh.geometry.getAttribute("position");
+  const delta = new Float32Array(pos.count * 3);
+  let moved = 0;
+  for (let i = 0; i < pos.count; i++) {
+    const [dx, dy, dz] = jacketYieldDelta(pos.getX(i), pos.getY(i), pos.getZ(i));
+    delta[i * 3] = dx; delta[i * 3 + 1] = dy; delta[i * 3 + 2] = dz;
+    if (Math.abs(dx) >= 1e-6) moved++;
+  }
+  return { sides: bySide(pos, delta), moved };
 }
 // One mesh's moves, parted by the side of the point at rest: [his left (+x), his right (-x)].
 function bySide(pos: { count: number; getX(i: number): number }, delta: Float32Array): [Float32Array, Float32Array] {
@@ -510,14 +541,20 @@ function patchGlbWithSparseMorph(
   // The file read is the file written (B2086 (4)): where builtPaths finds the body (FACES_BODY_DIR, else out/work/sal,
   // else public/assets/men), so a row can run the script on copies and the shape is never baked from one file into another.
   const shirtVestSides = bySide(shirtPos, shirtVestDelta), vestSides = bySide(vestPos, vestDelta);
+  const filmJacket = jacketYieldOf(filmMeshes["sal_jacket"], "film");
   const filmGlb = path.resolve(builtPaths("film").body);
   const filmPatch = patchGlbWithSparseMorph(filmGlb, [
     { name: "collarYield", deltasByMesh: filmDeltas },
     { name: "vestYieldL", deltasByMesh: new Map([["sal_shirt", shirtVestSides[0]], ["sal_waistcoat", vestSides[0]]]) },
     { name: "vestYieldR", deltasByMesh: new Map([["sal_shirt", shirtVestSides[1]], ["sal_waistcoat", vestSides[1]]]) },
+    { name: "jacketYieldL", deltasByMesh: new Map([["sal_jacket", filmJacket.sides[0]]]) },
+    { name: "jacketYieldR", deltasByMesh: new Map([["sal_jacket", filmJacket.sides[1]]]) },
+    // Film alone: the left's move a second time, for what the jaw's rear corner asks over the vest's weight
+    // (src/scenes/sal/built/man.ts gives the two no more than one whole move between them).
+    { name: "jacketYieldEdgeL", deltasByMesh: new Map([["sal_jacket", filmJacket.sides[0]]]) },
   ]);
   console.log(
-    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${filmVest}, shirt under it ${filmShirtUnder}) | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
+    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${filmVest}, shirt under it ${filmShirtUnder}) jacket=(out ${JACKET_YIELD.outMm}mm, a shape a side of its own; verts ${filmJacket.moved}) | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
   );
 
   // 2. Patch ROUGH tier: classify every collar/shirt/tie index-connected component in sal_body
@@ -534,9 +571,11 @@ function patchGlbWithSparseMorph(
 
   const manRough = await joinFromDisk("rough", config);
   let roughBody: THREE.Mesh | null = null;
+  let roughJacketMesh: THREE.Mesh | null = null;
   manRough.root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (m.isMesh && m.name === "sal_body") roughBody = m;
+    if (m.isMesh && m.name === "sal_jacket") roughJacketMesh = m;
   });
   if (!roughBody) throw new Error("No rough sal_body");
   const rPos = roughBody.geometry.getAttribute("position");
@@ -675,12 +714,15 @@ function patchGlbWithSparseMorph(
     if (Math.abs(dy) >= 1e-6 || Math.abs(dz) >= 1e-6) rVest++;
   }
   const rVestSides = bySide(rPos, rVestDelta);
+  const roughJacket = jacketYieldOf(roughJacketMesh, "rough");
   const roughPatch = patchGlbWithSparseMorph(roughGlb, [
     { name: "collarYield", deltasByMesh: new Map([["sal_body", rDelta]]) },
     { name: "vestYieldL", deltasByMesh: new Map([["sal_body", rVestSides[0]]]) },
     { name: "vestYieldR", deltasByMesh: new Map([["sal_body", rVestSides[1]]]) },
+    { name: "jacketYieldL", deltasByMesh: new Map([["sal_jacket", roughJacket.sides[0]]]) },
+    { name: "jacketYieldR", deltasByMesh: new Map([["sal_jacket", roughJacket.sides[1]]]) },
   ]);
   console.log(
-    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${rVest}) | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
+    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${rVest}) jacket=(out ${JACKET_YIELD.outMm}mm, a shape a side of its own; verts ${roughJacket.moved}) | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
   );
 })();

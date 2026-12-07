@@ -110,9 +110,15 @@ describe("B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full wei
 // than 1.5 times its length at rest, on both tiers. Read twice: the shape alone (the laugh, head level, where the
 // collar's shape is at 0), and with every other shape of the same mesh at full weight as well (his cards, where both
 // are at 1; on rough both shapes are on sal_body). An edge is read when the vest's shape moves either end.
-describe("B2086 (3): Sal vestYield edge-length ratio stays <= 1.5x at full weight on both tiers", () => {
+// B2116 (1) / B2236 (1): and the same bar, read the same way, for the jacket's own shapes `jacketYieldL` and
+// `jacketYieldR` (the jacket's collar beside the neck).
+for (const kind of [
+  { shape: "vestYield", order: "B2086 (3)", whose: "the vest's" },
+  { shape: "jacketYield", order: "B2116 (1)", whose: "the jacket's" },
+] as const)
+describe(`${kind.order}: Sal ${kind.shape} edge-length ratio stays <= 1.5x at full weight on both tiers`, () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`${tier}: no edge the vest's shape moves exceeds ${MAX_EDGE_RATIO}x rest length at vestYield = 1.0, alone and with the mesh's other shapes at 1.0`, async () => {
+    it(`${tier}: no edge ${kind.whose} shape moves exceeds ${MAX_EDGE_RATIO}x rest length at ${kind.shape} = 1.0, alone and with the mesh's other shapes at 1.0`, async () => {
       const gltf = await parseGlb(join(BODY_DIR, `sal-body.${tier}.glb`));
       let foundTarget = 0;
       const read = { alone: { edges: 0, ratio: 1, at: "" }, together: { edges: 0, ratio: 1, at: "" } };
@@ -124,13 +130,17 @@ describe("B2086 (3): Sal vestYield edge-length ratio stays <= 1.5x at full weigh
         const morphs = mesh.geometry?.morphAttributes.position;
         // B2171: the shape is two, one a side (`vestYieldL`, `vestYieldR`); each is read as the shape, the other
         // side's among "the mesh's other shapes".
-        for (const name of ["vestYieldL", "vestYieldR"]) {
+        for (const name of Object.keys(dict ?? {}).filter((n) => n.startsWith(kind.shape)).sort()) {
         const shapeAt = dict?.[name];
         if (shapeAt === undefined || !morphs || !morphs[shapeAt]) continue;
         foundTarget++;
         const pos = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
         const vest = morphs[shapeAt] as THREE.BufferAttribute;
-        const others = morphs.filter((_m, k) => k !== shapeAt) as THREE.BufferAttribute[];
+        // The mesh's other shapes, less those of this kind and this side: film's jacket has the left's move twice
+        // (`jacketYieldL`, `jacketYieldEdgeL`) and the draw gives the two no more than one whole move between them
+        // (held by the row "B2116 (1)" of tests/scene.sal.pitch30-clearance.test.ts).
+        const twin = new Set(Object.entries(dict ?? {}).filter(([n]) => n !== name && n.startsWith(kind.shape) && n.endsWith(name.slice(-1))).map(([, at]) => at));
+        const others = morphs.filter((_m, k) => k !== shapeAt && !twin.has(k)) as THREE.BufferAttribute[];
         const index = mesh.geometry.getIndex();
         const triCount = index ? Math.floor(index.count / 3) : Math.floor(pos.count / 3);
         const seen = new Set<string>();
@@ -166,12 +176,12 @@ describe("B2086 (3): Sal vestYield edge-length ratio stays <= 1.5x at full weigh
         }
       });
       console.log(
-        `MEASURED B2086(3) ${tier} vestYield edges: targets=${foundTarget} edges read=${read.alone.edges} greatest move=${maxMoveMm.toFixed(2)}mm; alone worst ${read.alone.ratio.toFixed(3)}x ${read.alone.at}; with the mesh's other shapes worst ${read.together.ratio.toFixed(3)}x ${read.together.at}`,
+        `MEASURED ${kind.order.replace(" ", "")} ${tier} ${kind.shape} edges: targets=${foundTarget} edges read=${read.alone.edges} greatest move=${maxMoveMm.toFixed(2)}mm; alone worst ${read.alone.ratio.toFixed(3)}x ${read.alone.at}; with the mesh's other shapes worst ${read.together.ratio.toFixed(3)}x ${read.together.at}`,
       );
-      expect(foundTarget, `${tier} must have the vestYieldL and vestYieldR morph targets`).toBeGreaterThanOrEqual(2);
-      expect(read.alone.edges, `${tier} must have edges the vestYield shape moves`).toBeGreaterThan(0);
-      expect(read.alone.ratio, `${tier} vestYield alone, worst edge ${read.alone.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
-      expect(read.together.ratio, `${tier} vestYield with the mesh's other shapes, worst edge ${read.together.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
+      expect(foundTarget, `${tier} must have the ${kind.shape}L and ${kind.shape}R morph targets`).toBeGreaterThanOrEqual(2);
+      expect(read.alone.edges, `${tier} must have edges the ${kind.shape} shape moves`).toBeGreaterThan(0);
+      expect(read.alone.ratio, `${tier} ${kind.shape} alone, worst edge ${read.alone.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
+      expect(read.together.ratio, `${tier} ${kind.shape} with the mesh's other shapes, worst edge ${read.together.at}`).toBeLessThanOrEqual(MAX_EDGE_RATIO);
     });
   }
 });
