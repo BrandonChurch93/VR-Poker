@@ -12,7 +12,7 @@ ball), and how many of those the probe's rule counts, how many it leaves out alt
 from the still at 1 sample (there the skin seen with the ball hidden differs from the skin at the px's middle by more than 6).
 It judges nothing and moves no bar.
 
-  python3 lid_edge_page.py --stills DIR --root CHECKOUT [--probe-json P.json] --out lid_edge_on_the_page.json [--picture X.png]
+  python3 lid_edge_page.py --stills DIR --root CHECKOUT [--probe-json P.json] --out lid_counted_px_on_the_page.json [--picture X.png]
 """
 import argparse, hashlib, json, os, subprocess, numpy as np
 from PIL import Image
