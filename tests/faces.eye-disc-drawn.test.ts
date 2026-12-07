@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { blinkAt, dartAt } from "../src/faces/live";
-import type { ManName } from "../src/faces/types";
+import type { ManName } from "../src/game/events";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
