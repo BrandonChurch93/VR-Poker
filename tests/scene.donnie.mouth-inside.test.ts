@@ -337,3 +337,56 @@ describe("what fills Donnie's open mouth at his laugh's peak, from the seat in t
     }, 60_000);
   }
 });
+
+// HIS LOWER ROW STANDS LEVEL FROM SIDE TO SIDE (the lead's B2557 (2), Dec 7, 2026: "the bow the same on both sides of the
+// row's middle, the ends eased; left less right within 1.5 mm on both tiers as a row of its own, seen failing on b5
+// first"). The trial kind b5 (in /tmp only) let his right half of the lower row step down with the middle of the lip
+// and held his left end, so that the row met the centre bar from the seat; read from the files by this row it stands
+// 11.4 mm (film) and 10.3 mm (rough) higher at his left end than at his right, and from in front of his head the row
+// runs uphill (STATED from my own look at the stills). What
+// this row reads, with no drawing and no camera, from the head's file alone: the draw teeth_lower with the shapes of
+// his laugh's peak laid on it (those of them the draw holds); the row's two ends are the outer eighth of its width at
+// rest on either side (7.7 mm of the draw's 62); an end's top is its highest point at the peak; the number is the top at
+// his left end (+x) less the top at his right end, in the file's own millimetres. The bar is the lead's: 1.5 mm.
+const LEFT_LESS_RIGHT_BAR_MM = 1.5;
+const lowerRowEnds = async (set: Set): Promise<{ leftMm: number; rightMm: number; widthMm: number; tops: string }> => {
+  const headFile = await parseGlb(`public/assets/men/donnie-head.${set}.glb`);
+  let row: THREE.Mesh | null = null;
+  headFile.scene.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh && mesh.name === "teeth_lower") row = mesh;
+  });
+  if (!row) throw new Error("his head's file has no draw named teeth_lower");
+  const mesh = row as THREE.Mesh;
+  const pos = mesh.geometry.attributes.position!;
+  const dict = mesh.morphTargetDictionary ?? {};
+  const steps = mesh.geometry.morphAttributes.position ?? [];
+  const mouth = peak();
+  let x0 = Infinity, x1 = -Infinity;
+  for (let i = 0; i < pos.count; i++) { x0 = Math.min(x0, pos.getX(i)); x1 = Math.max(x1, pos.getX(i)); }
+  const eighth = (x1 - x0) / 8;
+  const top = new Array<number>(8).fill(-Infinity);
+  for (let i = 0; i < pos.count; i++) {
+    let y = pos.getY(i);
+    for (const [k, v] of Object.entries(mouth)) {
+      const at = steps[dict[k] ?? -1];
+      if (at) y += at.getY(i) * v;
+    }
+    const b = Math.min(7, Math.floor((pos.getX(i) - x0) / eighth));
+    top[b] = Math.max(top[b]!, y * 1000);
+  }
+  return { leftMm: top[7]!, rightMm: top[0]!, widthMm: (x1 - x0) * 1000, tops: top.map((t) => t.toFixed(1)).join(" ") };
+};
+
+describe("Donnie's lower row of teeth stands level from side to side at his laugh's peak, read from his head's file", () => {
+  for (const set of ["rough", "film"] as const) {
+    it(`${set}: the top of his lower row at his left end stands within ${LEFT_LESS_RIGHT_BAR_MM} mm of the top at his right end`, async () => {
+      const e = await lowerRowEnds(set);
+      const d = e.leftMm - e.rightMm;
+      console.log(`Donnie ${set}: his lower row at his laugh's peak, from the file (${e.widthMm.toFixed(1)} mm wide at rest): the tops of its eight parts from his right to his left ${e.tops} mm; his left end less his right end ${d.toFixed(1)} mm (bar ${LEFT_LESS_RIGHT_BAR_MM})`);
+      // the reading is of a row
+      expect(e.widthMm).toBeGreaterThan(30);
+      expect(Math.abs(d), `the top of his lower row stands ${d.toFixed(1)} mm higher at his left end than at his right (${e.tops})`).toBeLessThanOrEqual(LEFT_LESS_RIGHT_BAR_MM);
+    }, 60_000);
+  }
+});
