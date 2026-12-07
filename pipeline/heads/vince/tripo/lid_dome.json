@@ -1,0 +1,12 @@
+{
+ "what": "Files only, at rest with no look and no shape, through lid_steps.py's own lenses, boxes, band and laying (lid_steps.json; this tool runs that file's own functions), each eye, both tiers. THE DOME'S TOP LINE is, column by column: between the upper lid's px nearest the lens and the px of the fold over it that stands deepest behind both the lid and the brow, the highest px going up from the lid that is still nearer the lens than shareOfTheFoldsDepth of the way from the one to the other; where the fold is under leastFoldM deep the column has no line. It is where the lid's dome has turned away into the fold, and it holds still where a surface is smooth. Read in the still's own rows, his file's line and the head's at the same columns (those in which both are read, less a tenth at each end). (1) THE DOME'S HEIGHT AT THE LID'S MIDDLE: the median, over the middle fifth of those columns, of how many px the head's line stands LOWER in the still than his (lead's B2710 (3): both readers, the dome lower and flatter than his file's, 3 to 7 px held on the player and 11 to 13 px at his cards). (2) THE DOME'S RISE: the line's row at the middle fifth over the mean of its rows in the two outer fifths, the head's as a share of his (flatter is under 1). (3) THE TOP LINE'S GREATEST STEP: the greatest change of the line's row between two neighbouring columns (the readers: the top line broken, tabs, holes, a 13 px step). Read beside and bound nowhere: how much lower than his the deepest px of the fold stands (lid_steps' crease). An eye that lid_steps does not bind (the far eye at his cards) is read and not bound.",
+ "bar": {
+  "lowerAtTheMiddleAtMostPx": 2.0,
+  "higherAtTheMiddleAtMostPx": 2.0,
+  "riseAtLeastOfHis": 0.9,
+  "greatestStepOverHisPx": 2
+ },
+ "barNote": "PROPOSED by the head's builder with the row, before any mend; the lead rules. A step bar, both tiers.",
+ "shareOfTheFoldsDepth": 0.5,
+ "leastFoldM": 0.0005
+}
