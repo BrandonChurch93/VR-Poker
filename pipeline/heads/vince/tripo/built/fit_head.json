@@ -482,7 +482,7 @@
    "written": {
     "file": "vince-head.film.glb",
     "bytes": 9983084,
-    "sha256": "39195ea213daf6f9c846d167e9e81db440aca32932e71bdc1969f0b8c18f3871",
+    "sha256": "932f9443783b37251024a1a2443d0574398ba7b8bd565f4d71ab2531d9f8eda1",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -2577,8 +2577,8 @@
           -13.11
          ],
          "skinPointsWithinReach": 495,
-         "ofThemChanged": 294,
-         "ofThemBehindTheLips": 141
+         "ofThemChanged": 0,
+         "ofThemBehindTheLips": 0
         },
         "Right": {
          "cornerAtMm": [
@@ -2592,18 +2592,18 @@
           -14.9
          ],
          "skinPointsWithinReach": 473,
-         "ofThemChanged": 242,
-         "ofThemBehindTheLips": 104
+         "ofThemChanged": 0,
+         "ofThemBehindTheLips": 0
         }
        },
-       "aPointsMoveChangedAtMostMm": 13.28,
-       "edgesThatWouldHaveTornAsAsked": 44,
-       "roundsOfDrawingTogether": 2999,
-       "aPointKeptShortOfTheAskedMoveByAtMostMm": 1.76,
+       "aPointsMoveChangedAtMostMm": 0.0,
+       "edgesThatWouldHaveTornAsAsked": 0,
+       "roundsOfDrawingTogether": 0,
+       "aPointKeptShortOfTheAskedMoveByAtMostMm": 0.0,
        "edgesTornByIt": 0,
        "anEdgesPartingMostMmBeforeAndAfter": [
         9.41,
-        8.61
+        9.41
        ]
       }
      }
@@ -2927,7 +2927,7 @@
    "written": {
     "file": "vince-head.rough.glb",
     "bytes": 3517756,
-    "sha256": "f617ef0ba076c583535a1ce6e306f5ff54b09839b5342aaff79c77b782cecfcc",
+    "sha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -4781,8 +4781,8 @@
           -12.06
          ],
          "skinPointsWithinReach": 83,
-         "ofThemChanged": 55,
-         "ofThemBehindTheLips": 19
+         "ofThemChanged": 0,
+         "ofThemBehindTheLips": 0
         },
         "Right": {
          "cornerAtMm": [
@@ -4796,14 +4796,14 @@
           -12.31
          ],
          "skinPointsWithinReach": 87,
-         "ofThemChanged": 59,
-         "ofThemBehindTheLips": 23
+         "ofThemChanged": 0,
+         "ofThemBehindTheLips": 0
         }
        },
-       "aPointsMoveChangedAtMostMm": 14.05,
-       "edgesThatWouldHaveTornAsAsked": 26,
-       "roundsOfDrawingTogether": 2999,
-       "aPointKeptShortOfTheAskedMoveByAtMostMm": 4.62,
+       "aPointsMoveChangedAtMostMm": 0.0,
+       "edgesThatWouldHaveTornAsAsked": 0,
+       "roundsOfDrawingTogether": 0,
+       "aPointKeptShortOfTheAskedMoveByAtMostMm": 0.0,
        "edgesTornByIt": 0,
        "anEdgesPartingMostMmBeforeAndAfter": [
         35.18,
