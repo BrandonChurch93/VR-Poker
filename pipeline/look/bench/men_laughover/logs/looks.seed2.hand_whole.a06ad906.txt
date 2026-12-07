@@ -1,0 +1,184 @@
+2079 Sal look table since 2036 until 2197; idle.0 since 1868; line E1.13 2000
+2079 Vince look Donnie since 1976 until 2083; idle.0 since 1068; line null 1693
+2079 Donnie look Sal since 2008 until 2107; idle.0 since 0; line null 1872
+2080 Sal look You since 2080 until 2104; call the ante.0 since 2080; line null 2000
+2080 Vince look Sal since 2080 until 2163; idle.0 since 1068; line null 1693
+2104 Sal look pot since 2104 until 2262; idle.0 since 2104; line null 2000
+2124 Sal look You since 2124 until 2385; idle.0 since 2104; line E1.14 2122
+2164 Vince look You since 2164 until 2267; idle.0 since 1068; line null 1693
+2268 Vince look table since 2268 until 2370; idle.0 since 1068; line null 1693
+2288 Donnie look You since 2288 until 2411; idle.0 since 0; line null 1872
+2372 Vince look Sal since 2372 until 2548; idle.0 since 1068; line null 1693
+2388 Sal look Vince since 2388 until 2469; idle.0 since 2104; line null 2122
+2400 Vince look You since 2400 until 2510; idle.0 since 1068; line E1.19 2397
+2412 Donnie look table since 2412 until 2527; idle.0 since 0; line null 1872
+2472 Sal look You since 2472 until 2624; idle.0 since 2104; line null 2122
+2512 Vince look pot since 2512 until 2678; idle.0 since 1068; line null 2397
+2524 Donnie look You since 2524 until 2660; idle.0 since 0; line E1.20 2522
+2552 Sal look You since 2472 until 2624; lean back.2 since 2552; line null 2122
+2640 Sal look Donnie since 2640 until 2801; idle.0 since 2640; line null 2122
+2660 Donnie look table since 2660 until 2800; idle.0 since 0; line null 2522
+2676 Sal look Donnie since 2640 until 2801; idle.0 since 2640; line E1.21 2672
+2680 Vince look Sal since 2680 until 2786; idle.0 since 1068; line null 2397
+2788 Vince look table since 2788 until 2948; idle.0 since 1068; line null 2397
+2796 Sal look Donnie since 2640 until 2801; idle.0 since 2640; line null 2672
+2800 Donnie look You since 2800 until 2878; idle.0 since 0; line null 2522
+2804 Sal look pot since 2804 until 2892; idle.0 since 2640; line null 2672
+2844 Sal look You since 2844 until 3095; idle.0 since 2640; line E1.22 2839
+2948 Vince look Sal since 2948 until 3126; idle.0 since 1068; line null 2397
+3096 Sal look pot since 3096 until 3233; idle.0 since 2640; line null 2839
+3116 Donnie look table since 3116 until 3214; idle.0 since 0; line null 2522
+3128 Vince look glass since 3128 until 3335; idle.0 since 1068; line null 2397
+3144 Sal look pot since 3096 until 3233; idle.0 since 2640; line E1.23 3140
+3216 Donnie look Sal since 3216 until 3319; idle.0 since 0; line null 2522
+3220 Sal look pot since 3096 until 3233; idle.0 since 2640; line null 3140
+3224 Sal look You since 3224 until 3508; idle.0 since 2640; line E2.01 3220
+3336 Vince look Sal since 3336 until 3516; idle.0 since 1068; line null 2397
+3476 Donnie look You since 3476 until 3560; idle.0 since 0; line null 2522
+3508 Sal look glass since 3508 until 3639; idle.0 since 2640; line null 3220
+3512 Donnie look pot since 3512 until 3608; ante.2 since 3512; line null 2522
+3516 Vince look table since 3516 until 3668; idle.0 since 1068; line null 2397
+3524 Donnie look pot since 3512 until 3608; ante.2 since 3512; line D4.05 3520
+3540 Vince look pot since 3540 until 3664; ante.2 since 3540; line null 2397
+3572 Sal look pot since 3572 until 3624; ante.1 since 3572; line null 3220
+3608 Donnie look Sal since 3608 until 3691; idle.0 since 3608; line D4.05 3520
+3624 Sal look Donnie since 3624 until 3752; lean back.0 since 3624; line null 3220
+3664 Vince look Sal since 3664 until 3877; idle.0 since 3664; line null 2397
+3664 Donnie look Sal since 3608 until 3691; idle.0 since 3608; line null 3520
+3692 Donnie look pot since 3692 until 3792; idle.0 since 3608; line null 3520
+3712 Sal look Donnie since 3624 until 3752; idle.0 since 3712; line null 3220
+3712 Vince look Donnie since 3712 until 3796; idle.0 since 3664; line D4.03 3708
+3752 Sal look Vince since 3752 until 3942; idle.0 since 3712; line null 3220
+3792 Donnie look Vince since 3792 until 3918; idle.0 since 3608; line null 3520
+3796 Vince look You since 3796 until 3915; idle.0 since 3664; line null 3708
+3872 Sal look You since 3872 until 4008; idle.0 since 3712; line A1.10 3868
+3900 Donnie look You since 3900 until 3958; idle.0 since 3608; line null 3520
+3940 Donnie look You since 3900 until 3958; fix his hair.2 since 3940; line null 3520
+4008 Sal look Vince since 4008 until 4189; idle.0 since 3712; line null 3868
+4012 Sal look deck since 4012 until 4240; shuffle.0 since 4012; line D1.05 4009
+4012 Vince look deck since 4012 until 4095; idle.0 since 3664; line null 3708
+4012 Donnie look deck since 4012 until 4070; fix his hair.2 since 3940; line null 3520
+4024 Donnie look deck since 4012 until 4070; idle.0 since 4024; line null 3520
+4072 Donnie look Sal since 4072 until 4151; idle.0 since 4024; line null 3520
+4096 Vince look Sal since 4096 until 4295; idle.0 since 3664; line null 3708
+4240 Sal look pot since 4240 until 4402; idle.0 since 4240; line D1.05 4009
+4248 Sal look pot since 4240 until 4402; idle.0 since 4240; line null 4009
+4252 Donnie look You since 4252 until 4369; idle.0 since 4024; line null 3520
+4260 Vince look Sal since 4096 until 4318; idle.0 since 3664; line D1.06 4257
+4320 Vince look Donnie since 4320 until 4439; idle.0 since 3664; line null 4257
+4332 Sal look pot since 4240 until 4402; idle.0 since 4240; line D1.07 4330
+4372 Donnie look Sal since 4372 until 4461; idle.0 since 4024; line null 3520
+4404 Sal look glass since 4404 until 4549; idle.0 since 4240; line D1.07 4330
+4440 Vince look Sal since 4440 until 4658; idle.0 since 3664; line null 4257
+4472 Sal look glass since 4404 until 4549; idle.0 since 4240; line null 4330
+4484 Sal look deck since 4484 until 4772; deal.1 since 4484; line null 4330
+4484 Vince look deck since 4484 until 4567; idle.0 since 3664; line null 4257
+4484 Donnie look deck since 4484 until 4542; idle.0 since 4024; line D1.r02 4481
+4536 Donnie look deck since 4484 until 4542; idle.0 since 4024; line null 4481
+4544 Donnie look Sal since 4544 until 4633; idle.0 since 4024; line null 4481
+4568 Vince look table since 4568 until 4654; idle.0 since 3664; line null 4257
+4636 Donnie look You since 4636 until 4698; idle.0 since 4024; line null 4481
+4656 Vince look pot since 4656 until 4825; idle.0 since 3664; line null 4257
+4700 Donnie look pot since 4700 until 4839; idle.0 since 4024; line null 4481
+4748 Donnie look cards since 4748 until 4836; look at his cards.1 since 4748; line null 4481
+4772 Sal look You since 4772 until 4859; sip.1 since 4772; line null 4330
+4772 Vince look cards since 4772 until 4852; look at his cards.1 since 4772; line null 4257
+4784 Sal look cards since 4784 until 4864; look at his cards.1 since 4784; line null 4330
+4836 Donnie look pot since 4836 until 4959; idle.0 since 4836; line null 4481
+4852 Vince look pot since 4852 until 5021; idle.0 since 4852; line null 4257
+4864 Sal look glass since 4864 until 5033; idle.0 since 4864; line null 4330
+4872 Sal look Donnie since 4872 until 4944; idle.0 since 4864; line null 4330
+4872 Vince look Donnie since 4872 until 4955; idle.0 since 4852; line null 4257
+4872 Donnie look cards since 4872 until 4930; idle.0 since 4836; line null 4481
+4944 Sal look Vince since 4944 until 5125; idle.0 since 4864; line null 4330
+4956 Vince look glass since 4956 until 5155; idle.0 since 4852; line null 4257
+5000 Sal look You since 5000 until 5072; idle.0 since 4864; line null 4330
+5000 Vince look You since 5000 until 5083; idle.0 since 4852; line null 4257
+5000 Donnie look pot since 5000 until 5084; knock.1 since 5000; line null 4481
+5012 Donnie look pot since 5000 until 5084; knock.1 since 5000; line A6.11 5008
+5072 Sal look Donnie since 5072 until 5256; idle.0 since 4864; line null 4330
+5084 Vince look Donnie since 5084 until 5185; idle.0 since 4852; line null 4257
+5084 Donnie look You since 5084 until 5200; idle.0 since 5084; line A6.11 5008
+5188 Vince look cards since 5188 until 5328; idle.0 since 4852; line null 4257
+5196 Donnie look You since 5084 until 5200; idle.0 since 5084; line null 5008
+5200 Sal look You since 5200 until 5496; idle.0 since 4864; line E2.02 5195
+5300 Donnie look Sal since 5300 until 5419; idle.0 since 5084; line null 5008
+5328 Vince look You since 5328 until 5442; idle.0 since 4852; line null 4257
+5420 Donnie look You since 5420 until 5531; idle.0 since 5084; line null 5008
+5452 Donnie look You since 5420 until 5531; eat a peanut.0 since 5452; line null 5008
+5496 Sal look Vince since 5496 until 5568; idle.0 since 4864; line null 5195
+5496 Vince look cards since 5496 until 5579; idle.0 since 4852; line null 4257
+5496 Donnie look Vince since 5496 until 5554; eat a peanut.0 since 5452; line null 5008
+5512 Sal look Vince since 5496 until 5568; idle.0 since 4864; line B1.04 5507
+5520 Donnie look Vince since 5496 until 5554; idle.0 since 5520; line null 5008
+5556 Donnie look Sal since 5556 until 5653; idle.0 since 5520; line null 5008
+5568 Sal look You since 5568 until 5651; idle.0 since 4864; line B1.04 5507
+5580 Vince look pot since 5580 until 5786; idle.0 since 4852; line null 4257
+5592 Sal look Vince since 5592 until 5644; take a fold.0 since 5592; line null 5507
+5592 Vince look discards since 5592 until 5708; fold.1 since 5592; line null 4257
+5636 Vince look discards since 5592 until 5708; fold.1 since 5592; line A6.70 5634
+5644 Sal look cards since 5644 until 5815; idle.0 since 5644; line null 5507
+5656 Donnie look Vince since 5656 until 5738; idle.0 since 5520; line null 5008
+5692 Vince look discards since 5592 until 5708; fold.1 since 5592; line null 5634
+5708 Vince look You since 5708 until 5855; idle.0 since 5708; line null 5634
+5740 Donnie look You since 5740 until 5821; idle.0 since 5520; line null 5008
+5752 Sal look pot since 5752 until 5804; call.2 since 5752; line null 5507
+5752 Vince look Donnie since 5752 until 5835; idle.0 since 5708; line null 5634
+5752 Donnie look cards since 5752 until 5810; idle.0 since 5520; line null 5008
+5768 Sal look pot since 5752 until 5804; call.2 since 5752; line A6.29 5763
+5804 Sal look You since 5804 until 5947; idle.0 since 5804; line null 5763
+5836 Vince look You since 5836 until 5943; idle.0 since 5708; line null 5634
+5892 Donnie look pot since 5892 until 5957; idle.0 since 5520; line null 5008
+5932 Sal look pot since 5932 until 6004; idle.0 since 5804; line null 5763
+5932 Vince look pot since 5932 until 6015; idle.0 since 5708; line null 5634
+5932 Donnie look pot since 5892 until 6008; call.1 since 5932; line null 5008
+5948 Donnie look pot since 5892 until 6008; call.1 since 5932; line A6.43 5943
+5960 Vince look pot since 5932 until 6015; sip.0 since 5960; line null 5634
+6004 Sal look Donnie since 6004 until 6165; idle.0 since 5804; line null 5763
+6008 Donnie look You since 6008 until 6119; idle.0 since 6008; line A6.43 5943
+6080 Vince look Donnie since 6080 until 6163; sip.0 since 5960; line null 5634
+6080 Donnie look cards since 6080 until 6138; idle.0 since 6008; line null 5943
+6092 Sal look Donnie since 6004 until 6165; idle.0 since 5804; line A5.01 6089
+6140 Donnie look pot since 6140 until 6222; idle.0 since 6008; line null 5943
+6164 Vince look Sal since 6164 until 6266; idle.0 since 6164; line null 5634
+6168 Sal look You since 6168 until 6270; idle.0 since 5804; line A5.01 6089
+6180 Sal look You since 6168 until 6270; idle.0 since 5804; line null 6089
+6224 Donnie look cards since 6224 until 6312; idle.0 since 6008; line null 5943
+6232 Sal look Donnie since 6232 until 6312; deal the draw.0 since 6232; line null 6089
+6232 Vince look You since 6232 until 6315; idle.0 since 6164; line null 5634
+6232 Donnie look cards since 6224 until 6316; ask for cards.2 since 6232; line null 5943
+6244 Donnie look cards since 6224 until 6316; ask for cards.2 since 6232; line A5.13 6240
+6280 Donnie look cards since 6224 until 6316; ask for cards.2 since 6232; line null 6240
+6312 Sal look You since 6312 until 6462; idle.0 since 6312; line null 6089
+6316 Vince look table since 6316 until 6532; idle.0 since 6164; line null 5634
+6316 Donnie look You since 6316 until 6453; fix his hair.0 since 6316; line null 6240
+6332 Sal look You since 6312 until 6640; idle.0 since 6312; line E2.04 6330
+6400 Donnie look You since 6316 until 6453; idle.0 since 6400; line null 6240
+6456 Donnie look Vince since 6456 until 6532; idle.0 since 6400; line null 6240
+6532 Vince look Sal since 6532 until 6710; idle.0 since 6164; line null 5634
+6532 Donnie look Sal since 6532 until 6655; idle.0 since 6400; line null 6240
+6640 Sal look glass since 6640 until 6768; idle.0 since 6312; line null 6330
+6656 Donnie look You since 6656 until 6799; idle.0 since 6400; line null 6240
+6680 Sal look glass since 6640 until 6768; sip.0 since 6680; line null 6330
+6712 Vince look You since 6712 until 6850; idle.0 since 6164; line null 5634
+6744 Donnie look You since 6656 until 6799; sip.2 since 6744; line null 6240
+6896 Donnie look You since 6656 until 7021; idle.0 since 6896; line null 6240
+6920 Vince look You since 6712 until 6955; shoot his cuffs.0 since 6920; line null 5634
+6932 Sal look You since 6932 until 7080; idle.0 since 6932; line null 6330
+6952 Sal look You since 6932 until 7080; deal the draw.0 since 6952; line null 6330
+6952 Vince look Sal since 6952 until 7035; shoot his cuffs.0 since 6920; line null 5634
+6952 Donnie look Sal since 6952 until 7010; idle.0 since 6896; line null 6240
+6956 Vince look Sal since 6952 until 7035; idle.0 since 6956; line null 5634
+6964 Sal look You since 6932 until 7080; deal the draw.0 since 6952; line A5.28 6962
+7032 Sal look You since 6932 until 7080; idle.0 since 7032; line A5.28 6962
+7044 Sal look You since 6932 until 7080; idle.0 since 7032; line null 6962
+7080 Sal look cards since 7080 until 7177; idle.0 since 7032; line null 6962
+7092 Sal look cards since 7080 until 7177; dealer draws.0 since 7092; line null 6962
+7104 Sal look cards since 7080 until 7177; dealer draws.0 since 7092; line A5.22 7100
+7172 Sal look cards since 7080 until 7177; idle.0 since 7172; line A5.22 7100
+7180 Sal look Donnie since 7180 until 7364; idle.0 since 7172; line A5.22 7100
+7200 Sal look Donnie since 7180 until 7364; idle.0 since 7172; line null 7100
+7200 Vince look Donnie since 7200 until 7283; idle.0 since 6956; line null 5634
+7200 Donnie look cards since 7200 until 7258; idle.0 since 6896; line null 6240
+7248 Sal look You since 7248 until 7480; idle.0 since 7172; line E2.05 7244
+7284 Vince look Sal since 7284 until 7425; idle.0 since 6956; line null 5634

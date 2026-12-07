@@ -648,8 +648,14 @@ describe("the men: what they do", () => {
   });
 
   it("the men look at the player more when his hand moves than when he sits still", () => {
-    const watch = (moving: boolean): number => {
-      let looks = 0;
+    // Counted in two ways since the lead's B1512 (3), B1524 (3) (Dec 6, 2026): while a man's own row sounds his
+    // look is on the one the row is said to, and a moving hand does not take it (src/scenes/men/saidto.ts). The
+    // moving hand's pull is the wander's, so the 1.3 is asked of the steps outside his own rows; over all steps
+    // the moving hand must still give more looks than the still one. MEASURED on this seed, looks at the seat
+    // on puppet steps in 40 s, still / moving: before that rule 569 / 867 over all steps (302 / 530 outside
+    // his own rows); with it 572 / 739 over all steps (261 / 428 outside his own rows).
+    const watch = (moving: boolean): { all: number; free: number } => {
+      const looks = { all: 0, free: 0 };
       playMenNight({
         seed: config.seed,
         maxTicks: 40 * clock.tickHz,
@@ -659,16 +665,21 @@ describe("the men: what they do", () => {
             const a = (world.tick / clock.tickHz) * 2;
             (world as World).hands.right.wrist.p = [0.2 + 0.15 * Math.cos(a), config.seat.tableHeightM + 0.15, 0.4 + 0.1 * Math.sin(a)];
           }
-          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") looks++;
+          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") {
+            looks.all++;
+            if (world.men[man].lineId === null) looks.free++;
+          }
         },
       });
       return looks;
     };
     const still = watch(false);
     const moving = watch(true);
-    expect(moving).toBeGreaterThan(still * 1.3);
+    console.log(`MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: ${still.all} / ${moving.all} over all steps, ${still.free} / ${moving.free} outside his own rows`);
+    expect(moving.free).toBeGreaterThan(still.free * 1.3);
+    expect(moving.all).toBeGreaterThan(still.all);
     // And the same moving hand gives the same count again.
-    expect(watch(true)).toBe(moving);
+    expect(watch(true)).toEqual(moving);
   });
 
   it("a man's mouth opens while he says a line and is shut when he has none", () => {

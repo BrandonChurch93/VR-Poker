@@ -1,0 +1,96 @@
+
+ RUN  v4.1.12 /tmp/gen/ctree
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.10 under shuffle: the body's laugh whole from tick 17 to 116 of the row (beats 18 to 105, last letter 194); laid over on 136 ticks, the game's action on 208; the hands' bones (32) at most 0.359 mm from the action alone; the head at most 95.0 mm from it; on 4 ticks an arm did not reach under the whole size and less was laid, at the least 0.52 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under shuffle: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 68 ticks, the game's action on 68; the hands' bones (32) at most 0.262 mm from the action alone; the head at most 85.6 mm from it; on 12 ticks an arm did not reach under the whole size and less was laid, at the least 0.66 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.38 under deal: the body's laugh whole from tick 5 to 68 of the row (beats 7 to 59, last letter 139); laid over on 68 ticks, the game's action on 68; the hands' bones (32) at most 0.476 mm from the action alone; the head at most 85.6 mm from it; on 16 ticks an arm did not reach under the whole size and less was laid, at the least 0.19 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried
+MEASURED D2.78 under look at his cards: the body's laugh whole from tick 5 to 48 of the row (beats 5 to 37, last letter 100); laid over on 80 ticks, the game's action on 112; the hands' bones (32) at most 0.000 mm from the action alone; the head at most 44.1 mm from it; on 0 ticks an arm did not reach under the whole size and less was laid, at the least 1.00 of the rule's size
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.03: the action laugh's last tick 520 of the row, the last beat 513, the sound's end 533; the rule falls from tick 521 to 0 on tick 533 over 3 puppet steps (sizes 1.00 0.67 0.33); drawn laid over from tick 521 (sizes 1.00 0.67 0.33); the head's way from the action alone, mm: 0.4 29.2 13.6; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 29.3 on the falling steps, 13.6 after the end (the first step after it 13.6)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.04: the action laugh's last tick 184 of the row, the last beat 178, the sound's end 213; the rule falls from tick 185 to 0 on tick 213 over 7 puppet steps (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); drawn laid over from tick 185 (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); the head's way from the action alone, mm: 31.7 24.6 20.5 13.0 9.8 6.6 3.3; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 31.0 on the falling steps, 8.9 after the end (the first step after it 8.9)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the built files are on this machine: every test below runs on them
+MEASURED on /tmp/gen/ctree/public/assets/men/sal-body.film.glb and /tmp/gen/ctree/public/assets/men/sal-head.film.glb
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the five names of the contract are found on the joined man, in the film files and in the rough ones, and his head hangs on the mount
+MEASURED film: the five names found once each; 143 performances; 51 bones; 68 face shapes
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.32: the action laugh's last tick 344 of the row, the last beat 339, the sound's end 389; the rule falls from tick 345 to 0 on tick 389 over 11 puppet steps (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); drawn laid over from tick 345 (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); the head's way from the action alone, mm: 7.1 19.1 27.6 29.3 22.7 16.2 6.7 1.7 6.6 7.1 4.1; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 22.7 while his action is the laugh, 19.4 on the falling steps, 4.1 after the end (the first step after it 4.1)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the five names of the contract are found on the joined man, in the film files and in the rough ones, and his head hangs on the mount
+MEASURED rough: the five names found once each; 143 performances; 51 bones; 53 face shapes
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the pose is the same, number for number, on every tick between two puppet steps, through a night of the men
+MEASURED 14400 ticks drawn, 3553 changes of pose, every one on a tick that 4 divides (puppet step 15 a second, face step 15 a second = 4 ticks)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the same seed and the same ticks give the same bone numbers: one sha256 over every bone of every tick, twice
+MEASURED sha256 over 51 bones x 7 numbers x 14400 ticks, seed 1987: 0ddcd47657e5340a08319b2b0e2e14c3a926be02f3eeed1ce5acbd2428f946f1 and 0ddcd47657e5340a08319b2b0e2e14c3a926be02f3eeed1ce5acbd2428f946f1
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > on every frame the action writes first, then faceAt, applyFace, applyBody, the shoulders and the breath; the cigar moves only before the action
+MEASURED 14400 frames in the order action, faceAt, applyFace, applyBody, shoulders, breath; the cigar changed place 6 times
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > applyBody's turn of the head lies on top of the action's pose: it is not written over, and the action's own pose of every other bone is not changed by it
+MEASURED a head turn of 0.3 rad asked: the bone head's heading moved 0.3000 rad; bones whose numbers changed: neck, head
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.38 Sal (rough), the laugh sal.act.D2.38.1 cut for idle on its step 8 (the laugh 4280 to 4376, the line 4275 to 4347), 8.75 puppet steps before the line's end: the head's largest turn in one puppet step 0.0888 rad with the laugh laid over, 0.0276 rad with the action alone; laid on 9 steps; by step from the cut: +0: 0.0114 (alone 0.0276, size 1.00); +4: 0.0632 (alone 0.0046, size 1.00); +8: 0.0168 (alone 0.0134, size 1.00); +12: 0.0155 (alone 0.0172, size 1.00); +16: 0.0888 (alone 0.0188, size 1.00); +20: 0.0133 (alone 0.0185, size 1.00); +24: 0.0150 (alone 0.0162, size 1.00); +28: 0.0669 (alone 0.0124, size 1.00); +32: 0.0588 (alone 0.0076, size 0.43); +36: 0.0505 (alone 0.0025, size 0.00); +40: 0.0002 (alone 0.0002, size 0.00); +44: 0.0002 (alone 0.0002, size 0.00)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > no build-up: five frames of one tick give the same numbers, and so does the tick drawn after other ticks and after another night's frame
+MEASURED 11 ticks drawn five times each, with other ticks drawn in between: 0 differ
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the breath and the shoulders lie on top with no build-up: the chest rises by face.breath and turns by face.shoulders.yaw, the same on the fifth frame as on the first
+MEASURED a full breath in (chest 1, depth 1) lifts the chest 7.00 mm (BREATH_M 0.007); a shoulder turn of 20 degrees moves the right hand's hold 141.51 mm and turns the head 19.69 degrees; the five frames: 1 and 1 different numbers
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > a line that is cut leaves the face at rest within one step: the row's own last frame is on the head's skin at the next step, at every start
+MEASURED D1.79 cut at its widest jaw (frame 49 of 209, jawOpen 0.290; on the skin 0.110) at 4 starts: at the next face step the skin's jawOpen is the last frame's 0.000; 0 faults
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): after mountHead on the joined man the head file's +z is the man's forward
+MEASURED at the body's rest pose, seated in the room: the head file's +z is 0.000001 degrees off the man's forward; its +y is 1.000000 of the room's up; the point between his eyes is 176.94 mm ahead of the middle of the head's skin, along his forward. At the home pose (idle 1, step 0) the head file's +z is 10.00 degrees off his forward (the pose's own lean).
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): the cigar does not jump at moveOwnThing, into the hand; what it moves from frame to frame at the two changes is stated
+MEASURED sal.action.idle-at-the-table.2 (R hand, out at step 6, back at step 50): the cigar's tip moves 0.00 mm at moveOwnThing into the hand, in one pose; 0.00 mm at moveOwnThing back to the mouth, in the pose of step 50. From frame to frame with a still face: 0.00 mm from step 5 to 6, 0.00 mm from step 49 to 50; the most between two other steps is 330.64 mm (into step 47). In the night, with the live face: tick 3516 to R: 0.00 mm; tick 3696 to head: 17.26 mm; tick 5372 to R: 0.00 mm; tick 5436 to head: 0.00 mm; tick 7016 to R: 0.00 mm; tick 7148 to head: 20.16 mm
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.78 Donnie (rough), the laugh donnie.act.D2.78.1 cut for idle on its step 5 (the laugh 4280 to 4392, the line 4275 to 4392), 23 puppet steps before the line's end: the head's largest turn in one puppet step 0.0883 rad with the laugh laid over, 0.0608 rad with the action alone; laid on 15 steps; by step from the cut: +0: 0.0883 (alone 0.0608, size 1.00); +4: 0.0344 (alone 0.0353, size 1.00); +8: 0.0320 (alone 0.0130, size 1.00); +12: 0.0564 (alone 0.0182, size 1.00); +16: 0.0465 (alone 0.0181, size 1.00); +20: 0.0284 (alone 0.0096, size 1.00); +24: 0.0272 (alone 0.0076, size 0.90); +28: 0.0479 (alone 0.0058, size 0.80); +32: 0.0449 (alone 0.0042, size 0.70); +36: 0.0265 (alone 0.0027, size 0.60); +40: 0.0365 (alone 0.0377, size 0.50); +44: 0.0299 (alone 0.0120, size 0.40); +48: 0.0229 (alone 0.0411, size 0.30); +52: 0.0076 (alone 0.0163, size 0.20); +56: 0.0139 (alone 0.0076, size 0.10); +60: 0.0038 (alone 0.0000, size 0.00); +64: 0.0000 (alone 0.0000, size 0.00); +68: 0.0000 (alone 0.0000, size 0.00); +72: 0.0000 (alone 0.0000, size 0.00); +76: 0.0000 (alone 0.0000, size 0.00); +80: 0.0000 (alone 0.0000, size 0.00); +84: 0.0000 (alone 0.0000, size 0.00); +88: 0.0000 (alone 0.0000, size 0.00); +92: 0.0000 (alone 0.0000, size 0.00); +96: 0.0000 (alone 0.0000, size 0.00); +100: 0.0000 (alone 0.0000, size 0.00)
+
+ ✓ tests/men.laughover.test.ts (9 tests) 23923ms
+     ✓ D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  4546ms
+     ✓ D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried  1874ms
+     ✓ D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried  2443ms
+     ✓ D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried  3301ms
+     ✓ F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  1987ms
+     ✓ F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  2190ms
+     ✓ F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick  2682ms
+     ✓ D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  1949ms
+     ✓ D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end  1616ms
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm
+MEASURED the look held still (stillSteps 1, easeSteps 6): sal.action.idle-at-the-table.2 (out at step 6, back at step 50), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 5 to 6 (a still face: 0.00 mm) and 0.00 mm from step 49 to 50 (a still face: 0.00 mm, the hand's own travel in the file); at step 28 the weight is 1.000 and the head's heading is 65.30 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.1 (out at step 10, back at step 43), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 9 to 10 (a still face: 0.00 mm) and 0.00 mm from step 42 to 43 (a still face: 0.00 mm, the hand's own travel in the file); at step 27 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.2 (out at step 10, back at step 55), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 9 to 10 (a still face: 0.00 mm) and 0.00 mm from step 54 to 55 (a still face: 0.00 mm, the hand's own travel in the file); at step 33 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00); sal.action.sip.3 (out at step 10, back at step 26), a head turn of 60 degrees to the side and 28 down asked: the tip moves 0.00 mm from step 9 to 10 (a still face: 0.00 mm) and 0.00 mm from step 25 to 26 (a still face: 0.00 mm, the hand's own travel in the file); at step 18 the weight is 0.000 and the head's heading is 0.00 degrees off the still one; at the take the left eye's yaw is 28.80 degrees (a still face: 0.00)
+
+stdout | tests/scene.sal.joined.test.ts > the built Sal, joined: his body's file, his head's file and the face player > MEASURED: where the built man's head and mouth are against the places the puppet writes into world.men.Sal
+MEASURED tick 600 (idle): the point between the built eyes is at -0.001, 1.287, -0.675; the mount at -0.001, 1.286, -0.669; the puppet's head -0.043, 1.291, -0.880, its mouth -0.040, 1.229, -0.756; from the puppet's head to the built eyes 209.28 mm
+
+ ✓ tests/scene.sal.joined.test.ts (14 tests) 25911ms
+     ✓ the five names of the contract are found on the joined man, in the film files and in the rough ones, and his head hangs on the mount  625ms
+     ✓ no build-up: five frames of one tick give the same numbers, and so does the tick drawn after other ticks and after another night's frame  2344ms
+     ✓ MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): after mountHead on the joined man the head file's +z is the man's forward  434ms
+     ✓ MEASURED (UNKNOWN in src/faces/HANDOVER.md, section 7): the cigar does not jump at moveOwnThing, into the hand; what it moves from frame to frame at the two changes is stated  640ms
+     ✓ the look is held still while his hand is at his mouth: with the head turned its widest the cigar's tip moves no more at the take and at the return than it does with a still face, and at the take under 2 mm  664ms
+     ✓ MEASURED: where the built man's head and mouth are against the places the puppet writes into world.men.Sal  357ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  18:04:45
+   Duration  28.29s (transform 3.85s, setup 0ms, import 5.18s, tests 49.83s, environment 0ms)
+
+EXIT 0 Sun Dec  6 11:05:14 MST 2026
