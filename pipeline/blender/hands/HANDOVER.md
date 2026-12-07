@@ -178,3 +178,12 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   the lead at 1:45 PM. What still differs: the copy has a step and one dark line; ours has a light band under the
   line because the height picture there is a groove whose rising wall now faces the lamp. Next: the height picture
   at the hem as a step, the shade's edge on the cuff's side sharper.
+- 1:58 PM Dec 7, the hem, tried in memory (build_hands.py in the working tree holds TRIAL numbers read from the
+  environment; none is committed). With the rings flat the LEFT sleeves' profile across the hem has the copy's shape
+  (rough left: 87 to 44 in 3 px, then a slow rise; H5 at 0.64: 87 to 33). The height's groove out and a narrow fall
+  at the step's foot in the normal picture (HEM_FOOT_FALL 0.5 over v 0.1958 to 0.1990) bring the left lines to
+  71 (film) and 33 (rough). The RIGHT sleeves' line stays light (86, 72) whatever the pictures hold: MEASURED on the
+  right film mesh, the sleeve swells back out under the hem (the foot's ring 41.0 mm from the arm's line, 42.3 at
+  13 mm on, 43.1 to 46.4 at 21 mm on, the hem's own top 43.2 to 44.5), and from the seat that swell hides the
+  corner at the foot where the view grazes the cloth. Next trial: the sleeve held under a rising line from the
+  foot (SLEEVE_UNDER_HEM_SLOPE) for the first 30 to 60 mm; the fold rows are read again on it.
