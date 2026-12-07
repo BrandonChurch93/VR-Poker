@@ -1325,6 +1325,17 @@ def lay(Hd, name):
         if LB:
             full = np.zeros((len(P), 3)); full[ix] = nd; old = np.zeros((len(P), 3)); old[ix] = d_; full = lid_ride(nm_, full, old, True)
             ix = np.union1d(ix, np.where(np.linalg.norm(full, axis=1) > 0)[0]); nd = full[ix]; d_ = old[ix]
+        # eyeLookIn and eyeLookOut carry no point away from its eyeball's middle (lead's B2030 (2): at his cards the near
+        # upper lid's body stood as a wall over the nose's side). The old head's two shapes slide the lids toward the
+        # look AND lift them off the ball (MEASURED on rough, eyeLookInRight at 1, upper lid: 1.6 to 5.2 mm toward the
+        # nose and 1.8 to 2.6 mm forward); this ball is a plain sphere with nothing for a lid to climb. Here the part
+        # of each point's move that points away from the ball's middle is taken out; the slide and any part toward the
+        # ball stay. It is laid here only, not in laid_move, so no other shape's fit reads it.
+        if K["lidRise"].get("lookSideNoLift") and nm_.startswith(("eyeLookIn", "eyeLookOut")):
+            sd_ = "Left" if nm_.endswith("Left") else "Right"
+            u_ = lid_v[sd_][ix] / np.maximum(np.linalg.norm(lid_v[sd_][ix], axis=1), 1e-9)[:, None]
+            off_ = np.maximum((nd * u_).sum(1), 0.0); nd = nd - off_[:, None] * u_
+            rec.setdefault("lookSideNoLift", {})[nm_] = {"pointsOverHalfAMm": int((off_ > 5e-4).sum()), "mostTakenOutMm": round(float(off_.max() * 1e3), 2)}
         # The smile lifts the lips' middle less (lead's B1568 (4): the upper lip's edge stood straight at the laugh
         # where F2's is an arc, its corners over its middle by some 0.07 of the mouth's width, and the edge stood
         # over the upper row's gum line). The old head's mouthSmile carried the lips' middle up nearly as far as
