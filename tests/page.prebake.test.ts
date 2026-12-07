@@ -10,6 +10,8 @@ import http from "node:http";
 import path from "node:path";
 // @ts-expect-error plain JavaScript browser launcher
 import { launch } from "../tools/lib/browser.mjs";
+// @ts-expect-error plain JavaScript frozen site builder
+import { frozenSite } from "../tools/lib/frozen.mjs";
 import { config } from "../src/core/config";
 import { KINDS } from "../src/scenes/table/kinds";
 import { makeLayer } from "../src/world/textures";
@@ -20,7 +22,12 @@ import { capPxFor, captionCard, helpCard, rankingCard, rankingCardInsideLeft, ra
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const BAKED_DIR = path.join(ROOT, "public", "baked");
-const DIST_DIR = path.join(ROOT, "dist");
+
+/** Builds the current tree once per process via frozenSite() so tests never depend on a stale dist/ on disk (B2569 (4)). */
+const resolvePrebakeSiteDirs = async (_diskDistDir?: string): Promise<string[]> => {
+  const site = await frozenSite(ROOT);
+  return [site.dir, site.publicDir];
+};
 
 const MIME: Record<string, string> = {
   ".html": "text/html",
@@ -38,9 +45,10 @@ const MIME: Record<string, string> = {
 };
 
 const serveDir = async (
-  dir: string,
+  dir: string | readonly string[],
   opts?: { missingUrls?: ReadonlySet<string> },
 ): Promise<{ url: string; close: () => Promise<void> }> => {
+  const roots = (Array.isArray(dir) ? dir : [dir]).map((d) => path.resolve(d));
   const server = http.createServer((req, res) => {
     const urlPath = (req.url || "/").split("?")[0];
     if (opts?.missingUrls?.has(urlPath)) {
@@ -48,8 +56,11 @@ const serveDir = async (
       res.end("Not found");
       return;
     }
-    const filePath = path.join(dir, urlPath === "/" ? "index.html" : decodeURIComponent(urlPath));
-    if (!filePath.startsWith(dir) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    const rel = urlPath === "/" ? "index.html" : decodeURIComponent(urlPath);
+    const filePath = roots
+      .map((r) => ({ r, f: path.join(r, rel) }))
+      .find(({ r, f }) => f.startsWith(r) && fs.existsSync(f) && !fs.statSync(f).isDirectory())?.f;
+    if (!filePath) {
       res.writeHead(404);
       res.end("Not found");
       return;
@@ -175,8 +186,9 @@ describe("B2457 (2): pre-baked lossless WebP pictures", () => {
   }, 120000);
 
   it("(b) on a load of the built page no maker runs for a stored recipe", async () => {
-    expect(fs.existsSync(path.join(DIST_DIR, "index.html"))).toBe(true);
-    const srv = await serveDir(DIST_DIR);
+    const siteDirs = await resolvePrebakeSiteDirs();
+    expect(fs.existsSync(path.join(siteDirs[0], "index.html"))).toBe(true);
+    const srv = await serveDir(siteDirs);
     const b = await launch({ width: 1280, height: 720, frameLimit: true });
     try {
       await b.page.goto(`${srv.url}/?seed=1987`, { waitUntil: "domcontentloaded" });
@@ -210,9 +222,10 @@ describe("B2457 (2): pre-baked lossless WebP pictures", () => {
   }, 90000);
 
   it("(c) a missing stored file falls back to the maker and says so once in the console", async () => {
-    expect(fs.existsSync(path.join(DIST_DIR, "index.html"))).toBe(true);
+    const siteDirs = await resolvePrebakeSiteDirs();
+    expect(fs.existsSync(path.join(siteDirs[0], "index.html"))).toBe(true);
     const missing = new Set(["/baked/layer.wood.512.webp", "/baked/dartboard.256.webp"]);
-    const srv = await serveDir(DIST_DIR, { missingUrls: missing });
+    const srv = await serveDir(siteDirs, { missingUrls: missing });
     const b = await launch({ width: 1280, height: 720, frameLimit: true });
     const warnings: string[] = [];
     b.page.on("console", (msg: { type: () => string; text: () => string }) => {
@@ -243,4 +256,19 @@ describe("B2457 (2): pre-baked lossless WebP pictures", () => {
       await srv.close();
     }
   }, 90000);
+
+  it("(d) built-page resolution does not depend on whatever stale folder lies at dist/ on disk", async () => {
+    const staleDir = fs.mkdtempSync(path.join(ROOT, ".tmp-prebake-stale-"));
+    try {
+      fs.writeFileSync(path.join(staleDir, "index.html"), "<!doctype html><!-- stale-dist-folder -->");
+      const dirs = await resolvePrebakeSiteDirs(staleDir);
+      const htmlPath = dirs.map((d) => path.join(d, "index.html")).find((p) => fs.existsSync(p));
+      expect(htmlPath, "must resolve a built index.html").toBeDefined();
+      const html = fs.readFileSync(htmlPath!, "utf8");
+      expect(html, "must not serve a stale dist/ folder from disk").not.toContain("<!-- stale-dist-folder -->");
+      expect(dirs[0], "must not point at the stale disk dist/ directory").not.toBe(staleDir);
+    } finally {
+      fs.rmSync(staleDir, { recursive: true, force: true });
+    }
+  }, 60000);
 });

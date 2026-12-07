@@ -110,19 +110,26 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
       async () => {
         const beside = await openPage({
           tier: "rough",
-          width: 320,
-          height: 180,
+          width: 160,
+          height: 90,
           seed: 2,
           query: { preset: PRESET },
         });
+        const besideWaitMs = tier === "film" ? 5000 : 250;
+        // Warm the companion's rough shaders once so every fresh-page still sees fast concurrent draws.
+        await beside.page.evaluate((f: number) => (window as any).vrPoker.still("room.v1", f), FRAME);
         let keepDrawing = true;
         let besideDraws = 0;
+        const besideWindows: { start: number; end: number }[] = [];
         const besideLoop = (async () => {
           while (keepDrawing) {
             try {
+              const start = performance.now();
               await beside.page.evaluate((f: number) => (window as any).vrPoker.still("room.v1", f), FRAME);
+              const end = performance.now();
+              besideWindows.push({ start, end });
               besideDraws++;
-              await new Promise((r) => setTimeout(r, 1000));
+              await new Promise((r) => setTimeout(r, besideWaitMs));
             } catch {
               break;
             }
@@ -130,11 +137,14 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
         })();
 
         const pages: Record<string, string>[] = [];
+        const stillWindows: { page: number; view: string; start: number; end: number; ms: number }[] = [];
+        const pageLoadMs: number[] = [];
         let equalPairs = 0;
         let solidCount = 0;
 
         try {
           for (let pIdx = 0; pIdx < 3; pIdx++) {
+            const tOpen = performance.now();
             const opened = await openPage({
               tier,
               width,
@@ -142,70 +152,70 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
               seed: 2,
               query: { preset: PRESET },
             });
+            pageLoadMs.push(Math.round(performance.now() - tOpen));
             try {
-              const out = await opened.page.evaluate(
-                ({ views, frame, checkPairs }: { views: readonly string[]; frame: number; checkPairs: boolean }) => {
-                  const game = (window as any).vrPoker;
-                  const pngs: Record<string, string> = {};
-                  for (const v of views) pngs[v] = game.still(v, frame);
-
+              const rec: Record<string, string> = {};
+              for (const v of VIEWS) {
+                const start = performance.now();
+                const png = await opened.page.evaluate(
+                  ({ view, frame }: { view: string; frame: number }) => (window as any).vrPoker.still(view, frame),
+                  { view: v, frame: FRAME },
+                );
+                const end = performance.now();
+                stillWindows.push({ page: pIdx, view: v, start, end, ms: Math.round(end - start) });
+                rec[v] = sha(pngOf(png));
+              }
+              if (pIdx === 0) {
+                const out = await opened.page.evaluate(() => {
                   let eqPairs = 0;
                   let solids = 0;
-                  if (checkPairs) {
-                    let scene = (window as any).vrPokerWorld?.lights?.group;
-                    while (scene?.parent) scene = scene.parent;
-                    if (scene) {
-                      const pathOf = (obj: any): string => {
-                        const parts: string[] = [];
-                        let cur = obj;
-                        while (cur) {
-                          let seg = cur.name ?? "";
-                          if (cur.parent) {
-                            let dup = !seg;
-                            if (!dup) {
-                              const ch = cur.parent.children;
-                              for (let i = 0; i < ch.length; i++) {
-                                if (ch[i] !== cur && ch[i].name === seg) { dup = true; break; }
-                              }
+                  let scene = (window as any).vrPokerWorld?.lights?.group;
+                  while (scene?.parent) scene = scene.parent;
+                  if (scene) {
+                    const pathOf = (obj: any): string => {
+                      const parts: string[] = [];
+                      let cur = obj;
+                      while (cur) {
+                        let seg = cur.name ?? "";
+                        if (cur.parent) {
+                          let dup = !seg;
+                          if (!dup) {
+                            const ch = cur.parent.children;
+                            for (let i = 0; i < ch.length; i++) {
+                              if (ch[i] !== cur && ch[i].name === seg) { dup = true; break; }
                             }
-                            if (dup) seg = `${seg}#${cur.parent.children.indexOf(cur)}`;
                           }
-                          parts.push(seg);
-                          cur = cur.parent;
+                          if (dup) seg = `${seg}#${cur.parent.children.indexOf(cur)}`;
                         }
-                        return parts.reverse().join("/");
-                      };
-                      const keys: string[] = [];
-                      scene.traverseVisible((o: any) => {
-                        if (!o.isMesh) return;
-                        const mats = Array.isArray(o.material) ? o.material : [o.material];
-                        for (let mi = 0; mi < mats.length; mi++) {
-                          const m = mats[mi];
-                          if (!m || m.transparent) continue;
-                          solids++;
-                          const variant = (o.isInstancedMesh ? 2 : 0) + (o.isSkinnedMesh ? 1 : 0);
-                          keys.push(`${o.renderOrder}|${m.name ?? ""}|${variant}|${o.name ?? ""}|${pathOf(o)}|${mi}`);
-                        }
-                      });
-                      const seen = new Set<string>();
-                      for (const k of keys) {
-                        if (seen.has(k)) eqPairs++;
-                        else seen.add(k);
+                        parts.push(seg);
+                        cur = cur.parent;
                       }
+                      return parts.reverse().join("/");
+                    };
+                    const keys: string[] = [];
+                    scene.traverseVisible((o: any) => {
+                      if (!o.isMesh) return;
+                      const mats = Array.isArray(o.material) ? o.material : [o.material];
+                      for (let mi = 0; mi < mats.length; mi++) {
+                        const m = mats[mi];
+                        if (!m || m.transparent) continue;
+                        solids++;
+                        const variant = (o.isInstancedMesh ? 2 : 0) + (o.isSkinnedMesh ? 1 : 0);
+                        keys.push(`${o.renderOrder}|${m.name ?? ""}|${variant}|${o.name ?? ""}|${pathOf(o)}|${mi}`);
+                      }
+                    });
+                    const seen = new Set<string>();
+                    for (const k of keys) {
+                      if (seen.has(k)) eqPairs++;
+                      else seen.add(k);
                     }
                   }
-                  return { pngs, eqPairs, solids };
-                },
-                { views: VIEWS, frame: FRAME, checkPairs: pIdx === 0 },
-              );
-
-              const rec: Record<string, string> = {};
-              for (const v of VIEWS) rec[v] = sha(pngOf(out.pngs[v]));
-              pages.push(rec);
-              if (pIdx === 0) {
+                  return { eqPairs, solids };
+                });
                 equalPairs = out.eqPairs;
                 solidCount = out.solids;
               }
+              pages.push(rec);
             } finally {
               await opened.close();
             }
@@ -216,6 +226,29 @@ describe("B1259 (1) deterministic opaque sort by name and path (never id)", () =
           await besideLoop;
         }
 
+        const inStillCounts = stillWindows.map((sw) => ({
+          ...sw,
+          besideInStill: besideWindows.filter((w) => w.start >= sw.start && w.end <= sw.end).length,
+          besideOverlap: besideWindows.filter((w) => w.end >= sw.start && w.start <= sw.end).length,
+        }));
+        console.log(
+          `MEASURED ${tier} split: loadsMs=[${pageLoadMs.join(",")}] ` +
+            `stills=${inStillCounts.map((s) => `p${s.page}.${s.view}:${s.ms}ms(in=${s.besideInStill},ov=${s.besideOverlap})`).join(" ")} ` +
+            `besideTotal=${besideDraws}`,
+        );
+        for (const s of inStillCounts) {
+          if (tier === "film") {
+            expect(
+              s.besideInStill,
+              `${tier} page ${s.page + 1} ${s.view}: companion must complete >= 1 draw inside this still`,
+            ).toBeGreaterThan(0);
+          } else {
+            expect(
+              s.besideOverlap,
+              `${tier} page ${s.page + 1} ${s.view}: companion must draw concurrently with this still`,
+            ).toBeGreaterThan(0);
+          }
+        }
         expect(besideDraws, `${tier}: companion page must have drawn beside the 3 fresh pages`).toBeGreaterThan(0);
         expect(solidCount, `${tier}: scene must contain solid shapes`).toBeGreaterThan(20);
         expect(equalPairs, `${tier}: 0 pairs of solid shapes compare equal`).toBe(0);

@@ -2,7 +2,7 @@
 // every part by the name of its node, and puts a Face on it. It keeps no number of a point: the mesh
 // may change under the names (pipeline/blender/look/ is another builder's).
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../core/prefetch";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
@@ -99,7 +99,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
 
 /** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
 export const loadHead = async (options: { man: ManName; tier: Tier; url: string }): Promise<Head> => {
-  const gltf = await new GLTFLoader().loadAsync(headFile(options.url, options.tier));
+  const gltf = await loadGlb(headFile(options.url, options.tier));
   roughHeadCastsNone(gltf.scene, options.tier);
   return headOf(options.man, headSetOf(options.tier), gltf.scene);
 };
