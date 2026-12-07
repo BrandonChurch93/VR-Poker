@@ -696,7 +696,7 @@
     "leastPoints": 4,
     "beyondDeg": 8,
     "grooveWithinDeg": 3,
-    "footShare": 0.15,
+    "floorOnHisSurface": true, "floorNote": "lead's B2578 (3), a TRIAL on the ball's depth alone. MEASURED on 6089d453's pair by disc_shown.py: his lids hide no more of the disc than this head's (0.959 to 1.000 of the disc px his surface shows), but the ball's disc stood a middle 1.0 to 1.4 mm behind his eye's own surface on the player and 1.4 to 2.7 mm along the lens' line at his cards, and showed 0.699 (film) and 0.746 (rough) of his own painted disc on the far eye: the cap lay under the ball's radius by what his surface lies under his white, and his white stands about 1 mm over the ball's radius. true: inside the wall's foot the cap lies where his surface lies from the ball's middle, never over the ball's radius; the wall then runs from that foot to the ball's radius at its top. The picture and each ring's place in it are as before. false: as in 6089d453's pair.", "footShare": 0.15,
     "leastWallDeg": 0.4,
     "paintNote": "the wall's own room in the eyes' picture: seen from the ball's middle the wall is under a degree wide, so the picture is drawn with the wall unrolled. Each of his points keeps its angle about the axis; its angle from the axis grows by the wall's height taken as an arc on the ball, in the share of the wall's rise that the point has climbed where it lies within wallPaintWithinDeg of the circle, by none of it inside that and by all of it outside; near the wall each slice is first slid onto the circle, fading to nothing slideFadeDeg either side. The cap's rings take their places in the picture by the same rule.",
     "wallPaintWithinDeg": 1.5,

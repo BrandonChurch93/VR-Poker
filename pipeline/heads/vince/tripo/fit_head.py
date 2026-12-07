@@ -584,7 +584,12 @@ for name, sgn, c in (("left", 1, balls_new[0]), ("right", -1, balls_new[1])):
         foot_, top_ = 0.5 * (foot_ + top_ - RL["leastWallDeg"]), 0.5 * (foot_ + top_ + RL["leastWallDeg"])
     under_ = np.minimum(md_ - white_r, 0.0)
     in_ = bc_ < foot_ - 1e-9
-    relief = {"at": np.r_[0.0, bc_[in_], foot_, top_], "under": np.r_[under_[0], under_[in_], under_[if_], 0.0], "footDeg": foot_, "topDeg": top_}
+    # floorOnHisSurface (lead's B2578 (3), a TRIAL on the ball's depth alone): inside the wall's foot the cap lies where his
+    # surface lies from the ball's middle, never over the ball's own radius, in place of lying under the ball's radius by
+    # what his surface lies under his white (his white stands about 1 mm over the ball's radius, so the whole disc stood
+    # that much behind his). The wall's room in the picture (r_foot, extra_ below) is left as it was: no texel changes.
+    cap_under_ = np.minimum(md_ - R_new, 0.0) if RL.get("floorOnHisSurface") else under_
+    relief = {"at": np.r_[0.0, bc_[in_], foot_, top_], "under": np.r_[cap_under_[0], cap_under_[in_], cap_under_[if_], 0.0], "footDeg": foot_, "topDeg": top_}
     # The wall's own room in the picture. Seen from the ball's middle the wall is under a degree wide: by direction
     # alone its paint (his disc's dark runs some way up it) would be two texels. So the picture is drawn with the
     # wall unrolled: each of his points keeps its angle about the axis, and its angle FROM the axis grows by the
