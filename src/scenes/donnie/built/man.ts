@@ -14,7 +14,7 @@ import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from 
 import { makePoser } from "../../men/mix";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, SIP_EASE_STEPS_OF, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { longestWayToRest, lookEased, lookOffCutAt, lookOffsAt, lookOffsCutAt, releaseFallOf, SIP_EASE_PLUS, SIP_EASE_STEPS_OF, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipCut, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -241,6 +241,13 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   }
   pose("", 0);
   root.updateMatrixWorld(true);
+  // The most drawn steps after an action's start on which a cut sip's release can still be on: its longest way
+  // home and the longest list of falls (src/scenes/men/sip.ts, SipCut).
+  let MOST_HOME = 0, SIP_CUT_STEPS = 0;
+  for (const row of sips.values()) {
+    MOST_HOME = Math.max(MOST_HOME, longestWayToRest(row));
+    SIP_CUT_STEPS = Math.max(SIP_CUT_STEPS, releaseFallOf(row, SIP_RELEASE.Donnie!).length);
+  }
 
   const poseDrawn = makePoser(bones, pose);
   // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
@@ -263,9 +270,14 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     // His own count of steps the turn is taken off over (src/scenes/men/sip.ts, SIP_EASE_STEPS_OF) and his own
     // release after `back` (SIP_RELEASE).
-    const off = lookOffAt(sips, now, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
+    // A sip cut by another performance gives the look back by its own release and not with the going-over's mix
+    // (the lead's B2284 (2); src/scenes/men/sip.ts, SipCut): read only on an action's first steps.
+    const elapsed = Math.floor((tick - s.actionSince) / k);
+    const entered = !o.play && elapsed >= 0 && elapsed < MOST_HOME + SIP_CUT_STEPS ? enteredOf(s, k, names) : null;
+    const cut: SipCut | null = entered ? { before: entered.before, since: elapsed - entered.step + 1 } : null;
+    const off = lookOffCutAt(sips, now, cut, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
     // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
-    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Donnie, undefined, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
+    const offs = lookOffsCutAt(sips, now, cut, SIP_EASE_PLUS.Donnie, undefined, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.

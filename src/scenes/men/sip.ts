@@ -374,6 +374,84 @@ export const lookOffsAt = (
 };
 
 /**
+ * A SIP CUT BY ANOTHER PERFORMANCE GIVES THE LOOK BACK BY ITS OWN RELEASE (the lead's B2284 (2), Dec 7, 2026: "the
+ * share in a cut may leave the mix. It comes back by its own release, the falls a whole sip uses, so that no step
+ * of the mount reads 0.24 rad or more").
+ * MEASURED before it on the side branch's longer sips (the night of seed 3, ticks 37,956 to 37,964, Donnie): his
+ * lean back cuts sip.3 and `lookOffAt` lets the share fall with the going-over's mix (0.2, 0.42, 0.9: the share
+ * 0.800, 0.580, 0.100); the step of 0.48 of the turn turned the head's mount 0.2841 rad in one drawn step.
+ *
+ * `before`: what was drawn on the step before the performance's own first step (a man's `enteredOf`, its
+ * `before`: the cut sip's last drawn step, after its own steps home where it has them). `since`: the drawn steps
+ * since then, 1 on the performance's first own step.
+ */
+export interface SipCut {
+  before: Readonly<Drawn>;
+  since: number;
+}
+/**
+ * The part of the share the cut sip had on its last drawn step that is still off `since` steps after it: the
+ * falls of the sip's release (`releaseFallOf`) go on from where the sip stood, as if its steps after `back` were
+ * drawn (a sip cut up to `back` begins the list). 0 from the list's end on (B706 (1)). Null where the man has no
+ * release, where there is no cut, or where what was drawn before is no sip's step: the mix, as before.
+ */
+export const sipCutLeft = (rows: ReadonlyMap<string, SipRow>, cut: Readonly<SipCut> | null | undefined, release?: Readonly<SipRelease>): number | null => {
+  if (!cut || !release || !(cut.since >= 1)) return null;
+  const row = cut.before.as === "PLAYS" ? rows.get(cut.before.name) : undefined;
+  if (!row) return null;
+  const fall = releaseFallOf(row, release);
+  const left = (x: number): number => {
+    if (x >= fall.length) return 0;
+    let l = 1;
+    for (let i = 0; i < x; i++) l -= fall[i]!;
+    return Math.max(0, l);
+  };
+  const done = Math.max(0, cut.before.step - row.back);
+  const at = left(done);
+  return at > 0 ? Math.min(1, left(done + cut.since) / at) : 0;
+};
+/** What is drawn, on its own step alone (no going-over read). */
+const ownOf = (d: Readonly<Drawn>): Drawn => ({ name: d.name, step: d.step, as: d.as });
+/**
+ * `lookOffAt` with a cut sip's release: the larger of the share of what is drawn on its own step (a sip begun
+ * over the cut one rises by its own share) and the share the cut sip had on its last drawn step times the part
+ * still off. The going-over's mix is not read. No cut's release (`sipCutLeft` null): `lookOffAt`.
+ */
+export const lookOffCutAt = (
+  rows: ReadonlyMap<string, SipRow>,
+  d: Readonly<Drawn>,
+  cut: Readonly<SipCut> | null | undefined,
+  release?: Readonly<SipRelease>,
+  steps: number = SIP_EASE_STEPS,
+): number => {
+  const part = sipCutLeft(rows, cut, release);
+  if (part === null) return lookOffAt(rows, d, release, steps);
+  const own = lookOffAt(rows, ownOf(d), release, steps);
+  return part <= 0 ? own : Math.max(own, lookOffAt(rows, cut!.before, release, steps) * part);
+};
+/** `lookOffsAt` with a cut sip's release, each share as `lookOffCutAt` has it. */
+export const lookOffsCutAt = (
+  rows: ReadonlyMap<string, SipRow>,
+  d: Readonly<Drawn>,
+  cut: Readonly<SipCut> | null | undefined,
+  ease: Readonly<SipEasePlus> | undefined,
+  easeMinus?: Readonly<SipEasePlus>,
+  release?: Readonly<SipRelease>,
+  steps: number = SIP_EASE_STEPS,
+): LookOff => {
+  const part = sipCutLeft(rows, cut, release);
+  if (part === null) return lookOffsAt(rows, d, ease, easeMinus, release, steps);
+  const own = lookOffsAt(rows, ownOf(d), ease, easeMinus, release, steps);
+  if (part <= 0) return own;
+  const was = lookOffsAt(rows, cut!.before, ease, easeMinus, release, steps);
+  return {
+    off: Math.max(own.off, was.off * part),
+    plus: Math.max(own.plus, was.plus * part),
+    ...(own.minus !== undefined || was.minus !== undefined ? { minus: Math.max(own.minus ?? own.off, (was.minus ?? was.off) * part) } : {}),
+  };
+};
+
+/**
  * The face with `off` of the look's turn of head, neck and shoulders taken away (0: the same object). Everything
  * else is the reader's. Given the two shares, the one taken is `off` where the look's own shoulders' yaw is 0 or
  * on the minus side, `plus` from 3 degrees on the plus side, and between them it rises smoothly with the yaw
