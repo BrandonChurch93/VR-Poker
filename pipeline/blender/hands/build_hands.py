@@ -1909,7 +1909,10 @@ def build_denim_cuff(side, level):
 
     # Antique Brass Tack Button seated on the raised outer-wrist cuff placket (H3 & H4)
     bm_btn = bmesh.new()
-    btn_r = 0.0060  # 12 mm denim jacket tack button
+    # 15 mm across. The approved pictures hold the button at 0.16 of the cuff's width (H4) and 0.215 and 0.225 of the
+    # wrist's (H4, H5): 14.2, 15.0 and 15.7 mm on this cuff (88.8 mm) and wrist (69.8 mm). It stood at 12 mm
+    # (tests/hands.cuff-button.test.ts, row 5).
+    btn_r = 0.0075
     btn_h = 0.0028
     btn_segs = 22 if level == "film" else 12
     # Main flanged disc
