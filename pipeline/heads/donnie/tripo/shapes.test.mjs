@@ -2084,3 +2084,33 @@ describe("Donnie's skin beside the hair's front edge before the ear: the wedge a
     expect(t.overTheBar).toBe(0);
   });
 });
+
+/**
+ * B2834 (3), B2851 (3), row first: the second mouth's sheets show a band between the upper lip and the upper teeth at the laugh (STATED by the
+ * lead: 6 px on rough and 4 on film). lip_inner_face_band.py reads it from trace_box.py's trace of one still from the seat at 26.3: in each px
+ * column that shows the upper teeth, the unbroken run straight above their topmost px that the skin's front does not draw, said by kind. The
+ * HEAD FILE'S OWN there is the head's own lining (rows of the head's draw that own no texels) and the skin's back. The bar, written by the
+ * head's builder and not by the lead: 0 px of the head file's own, on both tiers and both drawers (B2072 (6a)). The gums' px and the mouth's
+ * own draw's px in the band are printed and are not this row's.
+ */
+describe("Donnie's laugh on the page: none of the head file's own stands between the upper lip's skin and the upper teeth (B2834 (3))", () => {
+  for (const tier of ["rough", "film"]) {
+    it(`${tier}, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE'S OWN in the band over the upper teeth, read on this head file`, () => {
+      const mine = {};
+      for (const drawer of ["gl", "ss"]) {
+        const f = `${DIR}/lip_inner_face_band_${tier}_laugh_${drawer}.json`;
+        expect(existsSync(f), `not read yet on drawer ${drawer}: ${f}`).toBe(true);
+        const r = JSON.parse(readFileSync(f, "utf8"));
+        expect(r.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+        expect(r.drawer).toBe(drawer);
+        expect(r.camera.fovDeg).toBe(26.3);
+        expect(r.face.name).toBe("laughPeakA62f");
+        expect(r.columnsWhoseRunLeavesTheBoxBeforeTheSkinNotCounted).toBe(0);
+        mine[drawer] = r.bandPxOfTheHeadFilesOwn;
+        console.log(`donnie tripo head, ${tier}, the laugh, drawer ${drawer}: ${r.columnsOverTheUpperTeeth} columns over the upper teeth, ${r.columnsWithABand} with a band, ${r.bandPx} px in all (${JSON.stringify(r.bandPxByKind)}); the head file's own ${r.bandPxOfTheHeadFilesOwn} px in ${r.columnsWithTheHeadFilesOwnInTheBand} columns (bar 0), height middle ${r.heightPxOfTheHeadFilesOwn.middle}, most ${r.heightPxOfTheHeadFilesOwn.most} px, columns by height ${JSON.stringify(r.heightPxOfTheHeadFilesOwn.columnsByHeight)}; mean colour ${JSON.stringify(r.meanColourByKind)}`);
+      }
+      expect(mine.gl, "drawer gl").toBe(0);
+      expect(mine.ss, "drawer ss").toBe(0);
+    });
+  }
+});
