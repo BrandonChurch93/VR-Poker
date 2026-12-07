@@ -1158,7 +1158,12 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
     }
   });
 
-  it(`night.first of seed ${SEED}, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes ${LACK} fast and throws that fast code away 0 times`, async () => {
+  /**
+   * The night's start and one pass of the warm calls in a process of its own, with the engine's trace on: what
+   * it printed. Run once in this worker for the rows that read it (the twentieth and the twenty-first).
+   */
+  let traced: Promise<{ status: number | null; stdout: string; stderr: string }> | null = null;
+  const tracedPass = (): Promise<{ status: number | null; stdout: string; stderr: string }> => (traced ??= (async () => {
     const esbuild = req("esbuild");
     const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vrpoker-table-trace-"));
@@ -1180,19 +1185,38 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       );
       const { spawnSync } = await import("node:child_process");
       const got = spawnSync(process.execPath, ["--trace-opt", "--trace-deopt", run], { encoding: "utf8", maxBuffer: 1 << 27 });
-      const lines = got.stdout.split("\n");
-      const named = (line: string) => line.includes(`<JSFunction ${LACK} `);
-      const made = lines.filter((line) => named(line) && line.startsWith("[completed optimizing")).length;
-      const thrown = lines.filter((line) => named(line) && line.includes("deoptimizing")).map((line) => `${/reason: ([^)]*)\)/.exec(line)?.[1] ?? "?"} at bytecode offset ${/bytecode offset (\d+)/.exec(line)?.[1] ?? "?"}`);
-      const asked = Number(/^ASKED (\d+)$/m.exec(got.stdout)?.[1] ?? Number.NaN);
-      console.log(`MEASURED night.first, seed ${SEED}, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: ${asked} free-place calls in the pass; ${LACK} made fast ${made} times and its fast code thrown away ${thrown.length} times${thrown.length > 0 ? ` (${thrown.join("; ")})` : ""}. Headset: UNKNOWN.`);
-      expect(got.status, `the process ended well: ${got.stderr.slice(0, 400)}`).toBe(0);
-      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
-      expect(made, `times the trace says ${LACK} was made fast (the count counts)`).toBeGreaterThanOrEqual(1);
-      expect(thrown, `times the engine threw ${LACK}'s fast code away, with its reason`).toEqual([]);
+      return { status: got.status, stdout: got.stdout, stderr: got.stderr };
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  })());
+  /** What the trace says of one function: how often it was made fast, and each time its fast code was thrown away, with the reason. */
+  const tracedOf = (stdout: string, fn: string): { made: number; thrown: string[]; asked: number } => {
+    const lines = stdout.split("\n");
+    const named = (line: string) => line.includes(`<JSFunction ${fn} `);
+    const made = lines.filter((line) => named(line) && line.startsWith("[completed optimizing")).length;
+    const thrown = lines.filter((line) => named(line) && line.includes("deoptimizing")).map((line) => `${/reason: ([^)]*)\)/.exec(line)?.[1] ?? "?"} at bytecode offset ${/bytecode offset (\d+)/.exec(line)?.[1] ?? "?"}`);
+    return { made, thrown, asked: Number(/^ASKED (\d+)$/m.exec(stdout)?.[1] ?? Number.NaN) };
+  };
+
+  it(`night.first of seed ${SEED}, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes ${LACK} fast and throws that fast code away 0 times`, async () => {
+    const got = await tracedPass();
+    const { made, thrown, asked } = tracedOf(got.stdout, LACK);
+    console.log(`MEASURED night.first, seed ${SEED}, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: ${asked} free-place calls in the pass; ${LACK} made fast ${made} times and its fast code thrown away ${thrown.length} times${thrown.length > 0 ? ` (${thrown.join("; ")})` : ""}. Headset: UNKNOWN.`);
+    expect(got.status, `the process ended well: ${got.stderr.slice(0, 400)}`).toBe(0);
+    expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+    expect(made, `times the trace says ${LACK} was made fast (the count counts)`).toBeGreaterThanOrEqual(1);
+    expect(thrown, `times the engine threw ${LACK}'s fast code away, with its reason`).toEqual([]);
+  });
+
+  it(`night.first of seed ${SEED}, the same process and trace: the engine makes ${STANDING} fast and throws that fast code away 0 times`, async () => {
+    const got = await tracedPass();
+    const { made, thrown, asked } = tracedOf(got.stdout, STANDING);
+    console.log(`MEASURED night.first, seed ${SEED}, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: ${asked} free-place calls in the pass; ${STANDING} made fast ${made} times and its fast code thrown away ${thrown.length} times${thrown.length > 0 ? ` (${thrown.join("; ")})` : ""}. Headset: UNKNOWN.`);
+    expect(got.status, `the process ended well: ${got.stderr.slice(0, 400)}`).toBe(0);
+    expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+    expect(made, `times the trace says ${STANDING} was made fast (the count counts)`).toBeGreaterThanOrEqual(1);
+    expect(thrown, `times the engine threw ${STANDING}'s fast code away, with its reason`).toEqual([]);
   });
 
   it("when the rows above are done, this file's worker holds under half of the heap Node gives it", () => {

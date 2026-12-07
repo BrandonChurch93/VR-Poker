@@ -351,7 +351,17 @@ export const fanRowOutline = (): Flat[] => {
       u0 = Math.min(u0, a); u1 = Math.max(u1, a); v0 = Math.min(v0, b); v1 = Math.max(v1, b);
     }
   }
-  return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
+  // The four corners are written out, not made by `.map`: the engine gives the list `.map` makes one kind
+  // while fanRowOutline runs slow and another once it has made fanRowOutline fast, and at that change it threw
+  // away the fast code of standingFor, which reads this list ("wrong map" where standingFor reads
+  // `poly.reduce`, in the middle of a pass of calls made after the set-up; MEASURED by V8's trace, Dec 7, 2026;
+  // tests/table.steady-alloc, the twenty-first row). The numbers are the same, to the last bit.
+  return [
+    [u0 * u[0] + v0 * v[0], u0 * u[1] + v0 * v[1]],
+    [u1 * u[0] + v0 * v[0], u1 * u[1] + v0 * v[1]],
+    [u1 * u[0] + v1 * v[0], u1 * u[1] + v1 * v[1]],
+    [u0 * u[0] + v1 * v[0], u0 * u[1] + v1 * v[1]],
+  ];
 };
 /**
  * ONE FUNCTION GIVES BOTH ANSWERS (the lead's B2061, Dec 6, 2026: "one function gives both answers ... By

@@ -12,8 +12,8 @@
  * until all of it lies), each asked thing taken in turn by the table's own hold and carry and put back as it
  * lay (one thing in a hand at a time: with the house card in one hand and the ranking card in the other a call
  * cost 1,254 to 2,588 ms, MEASURED Dec 6, 2026, which is not this file's to pay). The calls are made in
- * WARM_PASSES passes over the same things and places: the first meets every form, the others give the engine
- * the time to finish what the first began.
+ * a meeting pass (below) and then WARM_PASSES passes over the same things and places: the first meets every
+ * form, the others give the engine the time to finish what the first began.
  *
  * Nothing of the table that is being set up is read, moved or remembered by these calls: they are made on
  * the table of its own, which is dropped. `warmed` says only that this process has paid, so that a second
@@ -36,6 +36,19 @@ const WARM_PASSES = 2;
 const WARM_IDS = ["keys", "roll.You.0", "glass.You", "house_card", "ranking_card", "stack.You.0"] as const;
 const WARM_AT: readonly (readonly [number, number])[] = [[0.44, 0], [-0.09, 0.34], [0.3, 0.2], [0, 0.17]];
 const WARM_ROOMS = [0, 0.01] as const;
+/**
+ * THE MEETING PASS, before the others: one call for each asked thing, at the first place with no room. The
+ * passes ask one thing eight times before the next, so the engine made standingFor fast on the keys alone and
+ * threw that fast code away at the first flat thing, whose call gives a rule where the keys' gives yes or no
+ * ("Insufficient type feedback for call", once or twice a run in 4 of 4 traced runs; asked in the other order,
+ * a flat thing first, it threw at the keys instead, "wrong map", 3 of 3). With every form met in six calls
+ * first: standingFor made fast once and thrown away 0 times, 4 of 4 traced runs and the twenty-first row of
+ * tests/table.steady-alloc (MEASURED Dec 7, 2026, Node; Headset: UNKNOWN). The set-up's time is not told
+ * apart: 329.6 to 396.6 ms without, 314.9 to 431.1 ms with, ten starts of a night each. Not mended by it: the
+ * engine still throws away freeBesideStanding (3 times) and footprintOf (2 times) inside the set-up.
+ */
+const WARM_MEET_AT = WARM_AT.slice(0, 1);
+const WARM_MEET_ROOMS = WARM_ROOMS.slice(0, 1);
 const POT_STACKS_A_MAN = 3;
 let warmed = false;
 
@@ -62,7 +75,7 @@ const tableInAHand = (things: ThingsSlice, clock: ClockNumbers): ThingsSlice => 
 };
 
 /** One pass of the calls over the things and places on `own`; gives how many calls were made. */
-const warmPass = (own: ThingsSlice): number => {
+const warmPass = (own: ThingsSlice, places: readonly (readonly [number, number])[] = WARM_AT, rooms: readonly number[] = WARM_ROOMS): number => {
   let calls = 0;
   WARM_IDS.forEach((id, i) => {
     const t = own.list.find((g) => g.id === id);
@@ -73,7 +86,7 @@ const warmPass = (own: ThingsSlice): number => {
     const grip = { p: [0.1, TABLE.feltY + 0.2, 0.25] as [number, number, number], q: [...t.q] as Thing["q"] };
     hold(own, id, side, grip);
     carry(own, id, side, grip);
-    for (const at of WARM_AT) for (const room of WARM_ROOMS) {
+    for (const at of places) for (const room of rooms) {
       freePlaceNear(own, id, at, room);
       calls++;
     }
@@ -105,6 +118,7 @@ export const warmFreePlace = (things: ThingsSlice, clock: ClockNumbers): void =>
   if (warmed) return;
   warmed = true;
   const own = tableInAHand(things, clock);
+  warmPass(own, WARM_MEET_AT, WARM_MEET_ROOMS);
   for (let pass = 0; pass < WARM_PASSES; pass++) warmPass(own);
 };
 
