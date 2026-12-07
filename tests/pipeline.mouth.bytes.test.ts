@@ -12,8 +12,12 @@
 // Sal: `out` is what the tool wrote at this row's first commit from the pair of 11b96c55, the commit his built
 // record names. It is NOT the landed sal-head pair: the tool at that commit no longer writes Sal's landed bytes
 // (film 0a5dfc27 built, ed95a212 landed; rough 5f7840a3 built, 7e9b950c landed), which is told in the row's print
-// and is not this row's to judge. 11b96c55 is not in this branch's history: in a clone without it the row says which
-// commit to fetch and does not pass, since a row that cannot tell must not read as one that told.
+// and is not this row's to judge. 11b96c55 is not in this branch's history. By B2690 (1) (lead, Dec 7, 2026,
+// 11:23 AM MT: "Where 11b96c55 is missing in a clone the two rows for Sal are skipped with a printed line that names
+// the commit to fetch; they do not fail.") his record carries `"whereMissing": "skip"`: in a clone without that commit
+// his two rows print the commit to fetch and are counted as skipped, neither passed nor failed. A man whose record
+// does not carry the mark (Donnie, whose commit is in this branch's own history) still fails where his commit is
+// missing, since a row that cannot tell must not read as one that told.
 //
 // The piece is read as committed (pipeline/mouth/built/piece.<tier>.npz); make_piece.py is not run here.
 import { execFileSync } from "node:child_process";
@@ -24,7 +28,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 type Tier = { in: string; out: string };
-type Man = { from: string; readAt: string; landed: boolean; film: Tier; rough: Tier };
+type Man = { from: string; readAt: string; landed: boolean; whereMissing?: "skip"; film: Tier; rough: Tier };
 const RECORD = JSON.parse(readFileSync("pipeline/mouth/built/bytes.json", "utf8")) as { men: Record<string, Man> };
 const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
 const python = (args: string[]): void => {
@@ -34,13 +38,18 @@ const python = (args: string[]): void => {
 describe("the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it", () => {
   for (const [man, rec] of Object.entries(RECORD.men)) {
     for (const tier of ["rough", "film"] as const) {
-      it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, () => {
+      it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, (ctx) => {
         const dir = mkdtempSync(join(tmpdir(), "mouth-bytes-"));
         try {
           let head: Buffer;
           try {
             head = execFileSync("git", ["show", `${rec.readAt}:public/assets/men/${man}-head.${tier}.glb`], { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
           } catch {
+            if (rec.whereMissing === "skip") {
+              const note = `${man} ${tier}: SKIPPED, not told: ${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone; fetch it with: git fetch origin ${rec.readAt}`;
+              console.log(note);
+              ctx.skip(note);
+            }
             throw new Error(`${man}'s head pair before the mouth is read at ${rec.readAt}, which is not in this clone (git fetch origin ${rec.readAt}); the row cannot tell and does not pass`);
           }
           expect(sha(head), `${man}-head.${tier}.glb at ${rec.readAt.slice(0, 8)} is the file his built record names`).toBe(rec[tier].in);
