@@ -139,6 +139,9 @@ describe("the card's own canvas in the real browser: the rows of ink of a plain 
   });
 
   // The bar (B1820, 3), as tests/shop.print reads it: a height in whole px of the picture, rounded to the nearest.
+  // MEASURED on this row (rough tier, the four plain prices of the grid): the 1 and the 0 read 11.7 to 12.0 px,
+  // the $ 14.9 to 15.3 px. The row stays plain in whole px (the lead, 9:28 PM MT Dec 6): 11.7 rounds to 12. The
+  // 0.3 px under 12 is named by the lead in the status beside the two rows of tests/shop.print that stand NOT MET.
   it(`the 1 and the 0 of a plain price stand ${BAR_CAPITAL_PX} px high or more on the canvas the browser drew, seen in the hand; the $ too`, () => {
     for (const ch of ["1", "0", "$"]) for (const g of of(ch)) expect(Math.round(g.seen), `${ch} of ${g.word} at ${g.at.join(",")}: ${g.rows} rows, ${g.seen.toFixed(1)} px`).toBeGreaterThanOrEqual(BAR_CAPITAL_PX);
   });
