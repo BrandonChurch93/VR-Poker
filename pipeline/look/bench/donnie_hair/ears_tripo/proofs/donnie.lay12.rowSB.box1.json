@@ -1,0 +1,74 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "hairPx": 9704,
+   "alongShare": 0.0205,
+   "hairPxWhereTheWayIsPlain": 9704,
+   "alongShare_whereTheWayIsPlain": 0.0205,
+   "fineOneWayness_weighedMean": 0.9708,
+   "meanSlopeStrength": 5.841
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 9812,
+   "alongShare": 0.0422,
+   "hairPxWhereTheWayIsPlain": 9681,
+   "alongShare_whereTheWayIsPlain": 0.0417,
+   "fineOneWayness_weighedMean": 0.9261,
+   "meanSlopeStrength": 6.419
+  },
+  "fh33": {
+   "still": "fh33.rough.x3.rest.rest.png",
+   "stillSha256": "23dea7850fc97f66a48ad57ddf67c49cb608cac071cc37a7b47513d896571341",
+   "hairPx": 9812,
+   "alongShare": 0.0295,
+   "hairPxWhereTheWayIsPlain": 9660,
+   "alongShare_whereTheWayIsPlain": 0.0285,
+   "fineOneWayness_weighedMean": 0.9496,
+   "meanSlopeStrength": 6.057
+  },
+  "tn6": {
+   "still": "tn6.rough.x3.rest.rest.png",
+   "stillSha256": "7583f0616a7e93441ed9517ec7c97f1407d5a72c31b847792a7a2b4bfca0c3e1",
+   "hairPx": 9812,
+   "alongShare": 0.0443,
+   "hairPxWhereTheWayIsPlain": 9686,
+   "alongShare_whereTheWayIsPlain": 0.0429,
+   "fineOneWayness_weighedMean": 0.9236,
+   "meanSlopeStrength": 6.39
+  },
+  "tn6h33": {
+   "still": "tn6h33.rough.x3.rest.rest.png",
+   "stillSha256": "fe178f4fb09e6665a24dff62d20dac0f80961957802ed1c356ce8da428e9f51e",
+   "hairPx": 9812,
+   "alongShare": 0.0313,
+   "hairPxWhereTheWayIsPlain": 9669,
+   "alongShare_whereTheWayIsPlain": 0.0298,
+   "fineOneWayness_weighedMean": 0.9476,
+   "meanSlopeStrength": 6.027
+  },
+  "lr50": {
+   "still": "lr50.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 9812,
+   "alongShare": 0.0422,
+   "hairPxWhereTheWayIsPlain": 9681,
+   "alongShare_whereTheWayIsPlain": 0.0417,
+   "fineOneWayness_weighedMean": 0.9261,
+   "meanSlopeStrength": 6.419
+  }
+ }
+}

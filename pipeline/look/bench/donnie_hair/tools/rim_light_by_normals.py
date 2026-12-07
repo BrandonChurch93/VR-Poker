@@ -6,7 +6,8 @@
 
 For every skin px of the texels' box that stands at least --fitFrom px from any hair px on its line (skin and hair as tools/front_rim_row.py says them, on the
 whole still), the light is taken as the plain light's still's lum over the lum of the colour picture between its four texels there (tools/px_colour_texels.py).
-One straight rule is fitted over those px of ALL the stills together: light = c0 + c1 R + c2 G + c3 B of the normals' still (0 to 255). Told: the rule, how much
+One straight rule is fitted over those px of ALL the stills together: light = c0 + c1 R + c2 G + c3 B of the normals' still (0 to 255). The normals' still's colours are the page's grade of
+0.5 + 0.5 n, so the rule is one on the still's own colours and tells no degrees. Told: the rule, how much
 of the light's spread it carries (R squared) for all and for each still, and then, on row RM's own lines and px (front_rim_row.read's edges), for each still:
 the light as measured near and far, the light the rule gives from the normals near and far, and near less far of both; and the same with each still's near
 normals swapped for the other's (what his lean would give on the other head's far light). The near px are NOT in the fit when --fitFrom is over --near's last.

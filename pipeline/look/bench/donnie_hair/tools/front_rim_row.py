@@ -6,7 +6,7 @@ edge less the lum of the skin farther out. In Brandon's file the skin lightens t
 
 --lumFrom: the edges and the hair and skin px are found on --stills (the whole stills) and the lum told is read at the same px on another still of the
 same view under the same name (a part-draw: noShine, noPlain, normals), which may not hold skin's colours itself. Told too: the mean colour (RGB) of
-the near px, of the far px and of each px 1 to 8 out, on the still the lum is read on (for a normals still the colour is the normal's way: 0.5 + 0.5 n).
+the near px, of the far px and of each px 1 to 8 out, on the still the lum is read on (for a normals still the colour is the page's GRADE of 0.5 + 0.5 n, not 0.5 + 0.5 n itself: degrees are read by tools/rim_lean_trial.py, which undoes the grade).
 
 Hair px: lum under --hairLum. Skin px: red over 110, red less blue over 30, green over 90 (tools/seat_hair_light.py's own words for skin).
 On each line y of the box the front edge is the first hair px met coming from --side (left: skin lies left of the hair, as in the 26.3 degree at-rest
