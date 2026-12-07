@@ -10,11 +10,11 @@
         },
         {
           "file": "public/assets/men/vince-body.film.glb",
-          "sha256": "7beabd7b99b7c175ca3f68139f62f48d4c3fba694005b7cebc242a4235eb6c18"
+          "sha256": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861"
         }
       ],
       "commit": "a291090d",
-      "renderedAt": "2026-12-06T21:04:10.993Z"
+      "renderedAt": "2026-12-07T00:25:23.605Z"
     },
     "donnie": {
       "file": "portrait-donnie.png",
@@ -26,11 +26,11 @@
         },
         {
           "file": "public/assets/men/donnie-body.film.glb",
-          "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386"
+          "sha256": "79a000a4b454f1f6228edcb9391fb0d1b9d96f9a3bfbc35cba44224a7d5b5f27"
         }
       ],
       "commit": "20fb5d52",
-      "renderedAt": "2026-12-06T22:26:40.405Z"
+      "renderedAt": "2026-12-07T00:25:27.572Z"
     },
     "sal": {
       "file": "portrait-sal.png",
@@ -42,11 +42,11 @@
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
-          "sha256": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038"
+          "sha256": "8eb90e124e9facf9a2a4f05a656b81c44360c20f8b03f339eb43012bdcd0cad5"
         }
       ],
       "commit": "0e7741db",
-      "renderedAt": "2026-12-06T22:26:34.069Z"
+      "renderedAt": "2026-12-07T00:25:19.448Z"
     }
   }
 }
