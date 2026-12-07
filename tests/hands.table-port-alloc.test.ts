@@ -153,14 +153,17 @@ const was = {
       return false;
     }),
   // THE HEAD'S BALL (the lead's B2867, Dec 7, 2026): not as at 19f46519 (a ball r 0.13 at the layout's eyes) but
-  // as ruled, written out from the men's own names: at world.men.<man>.head, the layout's eyes for a man with no
-  // row, with the radius of his head (Sal's built head's half width; Vince's and Donnie's the men's own head
+  // as ruled, written out from the men's own names: at world.men.<man>.headDrawn when his row carries it, else
+  // at world.men.<man>.head, the layout's eyes for a man with no row, with the radius of his head (Sal's built head's half width; Vince's and Donnie's the men's own head
   // radius, a stand-in). The body's ball and the walls are as at 19f46519.
   solids: (world: Readonly<World>): Solid[] => [
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
-      const h = world.men[name]?.head ?? e;
-      const r = name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head;
+      // (B2942: world.men.<man>.headDrawn { p, radiusM } by that name when the man's row carries it.)
+      const made = (world.men[name] as unknown as { headDrawn?: { p: [number, number, number]; radiusM: number } } | undefined)?.headDrawn;
+      const drawn = made && made.p.every((v) => Number.isFinite(v)) && Number.isFinite(made.radiusM) && made.radiusM > 0 ? made : undefined;
+      const h = drawn?.p ?? world.men[name]?.head ?? e;
+      const r = drawn?.radiusM ?? (name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head);
       return [
         { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r },
         {
