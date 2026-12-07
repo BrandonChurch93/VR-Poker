@@ -15,7 +15,7 @@ WHY: B1919 (2) (b): both blind readers read the white grey-beige and darker than
   make   a copy whose whites carry one linear colour (--white), or the skin-under-the-eye's own linear colour of a `file` report
          (--white-of): same ball, same place, same light, another base colour.
   read   on stills of one camera (ring_still.mjs, the seat's flags): MARKED is the whole-ball marked copy's still (pupil_mark.py mark
-         --whole-ball: the white pure red); a white px is a red px of it (red over 150, green and blue under 60); the eyes are parted at
+         --whole-ball: the white pure red); a white px is a red px of it (red over 150, green and blue under 60) joined through marked px to a pupil's or an iris's mark; the eyes are parted at
          the widest empty gap of columns. The skin under an eye: in each of its columns, the px 6 to 14 below the lowest marked px.
          Said per eye from the picture's left, for NAMED and every trial still: the middle value of lum (8 bit) over the white's px and
          over the skin's px, and their middle colours.
@@ -79,8 +79,9 @@ def read(a):
     rec = lambda p: json.load(open(p + '.record.json')); mk = np.asarray(Image.open(a.marked).convert('RGB'), float); rm = rec(a.marked)
     red = (mk[..., 0] > 150) & (mk[..., 1] < 60) & (mk[..., 2] < 60); ball = (mk.max(2) > 60) & (np.sort(mk, 2)[..., 0] < 0.08 * mk.max(2))
     lab = __import__('scipy.ndimage', fromlist=['label']).label(ball)[0]; keep = np.zeros_like(ball)
-    for i in np.unique(lab[red]):
-        if i and (lab == i).sum() >= 20: keep |= lab == i
+    mark = ((mk[..., 1] > 150) & (mk[..., 0] < 60) & (mk[..., 2] < 60)) | ((mk[..., 2] > 150) & (mk[..., 0] < 60) & (mk[..., 1] < 60))   # the pupil's green, the iris's blue
+    for i in np.unique(lab[mark]):
+        if i: keep |= lab == i                                                                       # only what is joined to a pupil or an iris is a ball (the room holds red things too)
     red &= keep; ball &= keep; cols = np.where(ball.any(0))[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; H = mk.shape[0]
     masks = []
     for (s, e) in ((int(cols[0]), cut), (cut, int(cols[-1]) + 1)):
