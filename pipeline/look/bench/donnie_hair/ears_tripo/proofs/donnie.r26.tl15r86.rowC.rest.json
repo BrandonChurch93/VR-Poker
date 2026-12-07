@@ -1,6 +1,6 @@
 {
  "a": {
-  "still": "tl15.rough.x1.rest.rest.png",
+  "still": "tl12.rough.x1.rest.rest.png",
   "head": {
    "file": "/tmp/earp/d2/tl12.glb",
    "sha256": "5b4f416c26253a901f477a8cff99915adb128393f0d6f4179ee8518ac0893189",
@@ -75,26 +75,26 @@
  ],
  "whole": {
   "px": 2073600,
-  "pxThatDifferAtAll": 18840,
-  "pxWithAStepOver8": 2142,
-  "pxWithAStepOver30": 0,
-  "largestStep": 16,
+  "pxThatDifferAtAll": 32149,
+  "pxWithAStepOver8": 8919,
+  "pxWithAStepOver30": 224,
+  "largestStep": 57,
   "boxRoundThePxThatDiffer": [
-   1541,
+   1540,
    395,
    1869,
    696
   ],
   "meanRgbOverThePxThatDiffer": {
    "a": [
-    56.6,
-    25.3,
-    32.0
+    41.1,
+    17.9,
+    22.6
    ],
    "b": [
-    60.0,
-    28.6,
-    34.1
+    41.8,
+    18.9,
+    23.1
    ]
   }
  },

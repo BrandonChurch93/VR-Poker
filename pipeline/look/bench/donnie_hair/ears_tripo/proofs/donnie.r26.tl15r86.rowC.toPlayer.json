@@ -1,6 +1,6 @@
 {
  "a": {
-  "still": "tl15.rough.x1.rest.toPlayer.png",
+  "still": "tl12.rough.x1.rest.toPlayer.png",
   "head": {
    "file": "/tmp/earp/d2/tl12.glb",
    "sha256": "5b4f416c26253a901f477a8cff99915adb128393f0d6f4179ee8518ac0893189",
@@ -75,38 +75,54 @@
  ],
  "whole": {
   "px": 2073600,
-  "pxThatDifferAtAll": 10616,
-  "pxWithAStepOver8": 1150,
-  "pxWithAStepOver30": 0,
-  "largestStep": 16,
+  "pxThatDifferAtAll": 17978,
+  "pxWithAStepOver8": 5082,
+  "pxWithAStepOver30": 147,
+  "largestStep": 58,
   "boxRoundThePxThatDiffer": [
    1505,
    403,
    1775,
-   568
+   670
   ],
   "meanRgbOverThePxThatDiffer": {
    "a": [
-    64.4,
-    30.2,
-    37.2
+    47.2,
+    21.5,
+    26.5
    ],
    "b": [
-    67.5,
-    33.3,
-    39.2
+    48.1,
+    22.7,
+    27.1
    ]
   }
  },
  "boxes": {
   "cheek": {
    "px": 3111,
-   "pxThatDifferAtAll": 0,
+   "pxThatDifferAtAll": 4,
    "pxWithAStepOver8": 0,
    "pxWithAStepOver30": 0,
-   "largestStep": 0,
-   "boxRoundThePxThatDiffer": null,
-   "meanRgbOverThePxThatDiffer": null,
+   "largestStep": 3,
+   "boxRoundThePxThatDiffer": [
+    1731,
+    570,
+    1734,
+    570
+   ],
+   "meanRgbOverThePxThatDiffer": {
+    "a": [
+     186.0,
+     105.0,
+     68.2
+    ],
+    "b": [
+     185.5,
+     104.8,
+     67.0
+    ]
+   },
    "box": [
     1680,
     570,
