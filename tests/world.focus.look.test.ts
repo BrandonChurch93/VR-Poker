@@ -4,7 +4,7 @@
 // radius stays 0.0015, and the same tick drawn twice gives the same focus distance to <= 1 mm.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config, look } from "../src/core/config";
-import { lensForEyes } from "../src/capture/focus";
+import { lensForEyes, readingFocusTarget } from "../src/capture/focus";
 import { system as uiSystem } from "../src/ui/system";
 import type { Ctx, Inputs, Quat, Vec3, World } from "../src/core/world";
 
@@ -99,5 +99,27 @@ describe("B2245 (4)-(5) focus-follows-look lens", () => {
     expect(Math.abs(f1 - f2)).toBeLessThanOrEqual(0.001);
     expect(f1).toBeGreaterThanOrEqual(0.30);
     expect(f1).toBeLessThanOrEqual(3.0);
+  });
+
+  it("B2338 (1): helpOpen locks blend=1 (ignoring base.focusM, explaining g24 pixel-identity) and fails to release focus when looking away from the help card", () => {
+    // 1. Place left wrist with help card 0.40 m in front of the seat eye
+    const { world, ctx, inputs } = makeWorld([0, 1.25, 0.898], [0, 0, 0, 1]);
+    world.hands.left.wrist = { p: [-0.05, 1.15, 0.50], q: [0, 0, 0, 1] };
+    world.ui.helpOpen = true;
+    for (let t = 1; t <= 20; t++) {
+      world.tick = t;
+      uiSystem.step(world, inputs, t, ctx);
+    }
+    const a = lensForEyes(world, { radiusM: 0.0015, focusM: 1.25 });
+    const b = lensForEyes(world, { radiusM: 0.0015, focusM: 2.5 });
+    // MEASURED root cause of g24 rows 1 & 2 being pixel-identical: at blend=1, base.focusM has 0 weight.
+    expect(a.focusM).toBeCloseTo(b.focusM, 6);
+    expect(a.radiusM).toBeCloseTo(b.radiusM, 6);
+
+    // 2. Turn head 40 deg right (away from the help card); focus should release (null)
+    const yawRight40: Quat = [0, Math.sin(-Math.PI / 9), 0, Math.cos(-Math.PI / 9)];
+    world.hands.head.q = yawRight40;
+    const away = readingFocusTarget(world, false);
+    expect(away.depthM, `helpOpen still locks focus to ${away.depthM} m even when looking 40 deg away`).toBeNull();
   });
 });
