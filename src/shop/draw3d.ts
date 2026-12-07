@@ -293,6 +293,9 @@ export const GRID_PRICE_FONT_RATIO = 0.0315;
  */
 export const GRID_SALE_FIGURES = 1.4;
 
+/** The pen's new price, as a multiple of the type of the figure it stands beside (the struck old price). */
+export const PEN_OF_TYPE = 1.04;
+
 /**
  * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
  * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
@@ -1213,7 +1216,7 @@ const drawPrice = (
     const newText = formatShopDollars(price);
     const oldText = formatShopDollars(oldP);
     let effFontPx = fontPx;
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+    ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
     spaceType(ctx);
     let newW = ctx.measureText(newText).width;
     ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
@@ -1224,7 +1227,7 @@ const drawPrice = (
     if (maxWidth !== undefined && maxWidth > 0 && totalW > maxWidth) {
       const scale = maxWidth / totalW;
       effFontPx = Math.max(8, effFontPx * scale);
-      ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+      ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
       spaceType(ctx);
       newW = ctx.measureText(newText).width;
       ctx.font = `bold ${Math.round(effFontPx * struckOfPrice)}px ${TYPEWRITER}`;
@@ -1273,7 +1276,7 @@ const drawPrice = (
       ctx.stroke();
     }
 
-    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
+    ctx.font = `bold italic ${Math.round(effFontPx * PEN_OF_TYPE)}px ${PEN}`;
 
     spaceType(ctx);
     ctx.fillStyle = PALETTE.penBlue;
