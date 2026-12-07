@@ -45,6 +45,7 @@ const BROWSER_TESTS = [
   "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
+  "tests/scene.sal.turned.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
