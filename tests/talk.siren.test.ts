@@ -2,8 +2,8 @@
 // and 1987 (section 3.7): no line of level 3 or 4 but D1.m15's starts inside a quiet; no line is cut by a
 // siren; no hand has two exchanges; D1.m15 is said at most once a night and never without a siren.
 //
-// The room's own street (src/scenes/room/street.ts, when the room has one) is switched off in every night of
-// this file: each call of `sirenNight` passes false as its fourth argument (`streetOff`; the lead's B2291 (1),
+// The room's own street (src/scenes/room/street.ts, when the room has one) is switched off in every night this
+// file places a siren in or holds a standing reading of: those calls of `sirenNight` pass false as the fourth argument (`streetOff`; the lead's B2291 (1),
 // after his ruling of Dec 2, 2026, 6:35 PM MT). The rules held here are the talk's, and they are held on sirens
 // placed by this file, where the room's own one or two a night would only add to them. Until the room has a
 // street the switch does nothing. So the ticks a siren is due on
@@ -11,12 +11,15 @@
 // second 30, far more than a night has) that lands sirens in every part of a hand and makes the hold show. The siren's span is read from the shipped list
 // (public/audio/manifest.json), the numbers the sound's `soundingSpanOf` gives: 0.73 to 10.19 s of 12.00 s.
 //
-// Ten whole nights, 15 to 20 s each.
+// One row is of the street left ON: the nights as the game plays them, pinned (STREET_ON below).
+//
+// Thirteen whole nights, 15 to 20 s each.
 import { describe, expect, test } from "vitest";
 import { config } from "../src/core/config";
 import { MOMENT } from "../src/talk/data";
 import { SIREN_MOMENT, TUNING } from "../src/talk/tuning";
 import { SIREN_LINES, sirenNight, sirenSpanOfTheList, wordsOfSirens, type SirenNight } from "../src/capture/testing/sirens";
+import * as room from "../src/scenes/room";
 
 const hz = config.clock.tickHz;
 const SEEDS = [2, 3, 1987] as const;
@@ -44,6 +47,30 @@ const SIREN_LAST_TICK: Record<number, number> = { 2: 66283, 3: 96601, 1987: 1137
 // every 24 s from second 30, seeds 2, 3 and 1987. THEY MOVE WITH ANY ENGINE MEND, as the three above do, and are
 // written anew here with the cause, by the lead's word. MEASURED on agent/talk 26f44378d and again on 7f67aa384.
 const HARD_LAST_TICK: Record<number, number> = { 2: 65434, 3: 95469, 1987: 114550 };
+// THE NIGHTS WITH THE ROOM'S OWN STREET ON, PINNED (Dec 7, 2026, 2:00 AM MT; the lead's B2269, point 3, and B2309,
+// point 7). These are the nights the game plays: no tick is given here, the room asks for each siren itself
+// (src/scenes/room/street.ts: siren 1 due from the start of a hand of 5 to 8, siren 2 in half the nights from a
+// hand of 13 to 16), and the talk starts each at the first calm table. Each number with the one before it, which
+// is the standing reading above (the same night with the street switched off):
+//   seed 2     last tick 67,059 -> 67,079    chain e2a102439332e890 -> fd4397abb6f27e6c    lines 385 -> 387
+//   seed 3     last tick 96,413 -> 96,453    chain e29b0a4233f47c91 -> e717324755d08cc6    lines 523 -> 527
+//   seed 1987  last tick 113,921 -> 113,921  chain 17f7f3c7b2c59215 -> bb9ca9c57a656d0f    lines 658 -> 661
+// `sirens`: for each siren the tick it was due, the tick it started, its hand, and whether D1.m15 was said to it.
+// THEY MOVE WITH ANY ENGINE MEND AND WITH ANY CHANGE OF THE ROOM'S SCHEDULE, as the last ticks below do, and are
+// then written anew here with the cause, by the lead's word.
+// MEASURED on the merge of agent/talk f7d0e6695 with the street's tip c4161835a (agent/room-street-on-next21).
+const STREET_ON: Record<number, { chain: string; lastTick: number; lines: number; sirens: [number, number, number, boolean][] }> = {
+  2: { chain: "fd4397abb6f27e6c", lastTick: 67079, lines: 387, sirens: [[26481, 31318, 6, true], [65638, 66452, 13, false]] },
+  3: { chain: "e717324755d08cc6", lastTick: 96453, lines: 527, sirens: [[21857, 21929, 5, true], [64899, 64971, 13, false]] },
+  1987: { chain: "bb9ca9c57a656d0f", lastTick: 113921, lines: 661, sirens: [[28326, 38108, 8, true], [74895, 74967, 15, false]] },
+};
+/**
+ * Does the room of this tree have a street? Read by name off the room's index, as src/capture/testing/sirens.ts
+ * reads `streetOff`: the street reaches the join in a lay of its own (c4161835a), after this file. Until it is
+ * there the row below holds the standing readings, since a night no room asks a siren of has none; from then on
+ * it holds the pins above. When the street is on main this switch and the row's first half go.
+ */
+const HAS_STREET = typeof (room as unknown as { sirenHands?: unknown }).sirenHands === "function";
 const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {
@@ -78,6 +105,25 @@ describe("the siren and the table: kit/addenda/014", () => {
       expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length, `seed ${seed}: D1.m15 is never said without a siren`).toBe(0);
       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
+    }
+  });
+
+  test("the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987", { timeout: LONG }, () => {
+    for (const seed of SEEDS) {
+      const n = sirenNight(seed, [], span);
+      const sirens = n.sirens.map((s) => [s.dueTick, s.startTick, s.hand, s.saidTick !== null]);
+      if (!HAS_STREET) {
+        // No street in this tree's room: nothing asks for a siren, and the night is the standing one.
+        expect({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, sirens }, `seed ${seed}, a room with no street`).toEqual({ ...STANDING[seed], sirens: [] });
+        console.log(`MEASURED the room has no street in this tree, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading, no siren`);
+        continue;
+      }
+      expect({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, lines: n.lines.length, sirens }, `seed ${seed}, the street on (it moves with any engine mend)`).toEqual(STREET_ON[seed]);
+      // The room's siren sets D1.m15 off in the middle of the night alone, and no line is being said where one starts.
+      for (const s of n.sirens) expect(s.setOff, `seed ${seed}: the siren of hand ${s.hand} (${s.phase})`).toBe(s.phase === "middle");
+      expect(n.saidAtStart, `seed ${seed}: lines being said on the tick a siren starts`).toEqual(n.sirens.map(() => []));
+      console.log(`MEASURED the street on, seed ${seed}: last tick ${STANDING[seed].lastTick} -> ${n.lastTick}, chained sha256 ${STANDING[seed].chain}… -> ${n.chain.slice(0, 16)}…, ${n.lines.length} lines`);
+      for (const line of wordsOfSirens(n).slice(1)) console.log(`MEASURED ${line}`);
     }
   });
 
