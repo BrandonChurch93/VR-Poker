@@ -401,6 +401,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const glassCarry = new THREE.Vector3();
   const glassFrom = new THREE.Vector3();
   /**
+   * What the lift over his money raised his right wrist on the steps before, of which a share is kept by the
+   * ease of a cut sip's walk home (`GLASS_CARRY`). Set to nothing in each draw and read in the same draw.
+   */
+  const moneyCarry = new THREE.Vector3();
+  const moneyFrom = new THREE.Vector3();
+  /**
    * His two wrists in a mix of poses. A mix of joint turns carries a wrist along a bow: fastest in its
    * middle, and down through the felt between two poses that both stand over it (47 mm of his left wrist on
    * one drawn step of a walk home whose share moves 31 mm of the straight way; the lift out of the felt and
@@ -1118,7 +1124,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let cutSipCigarReturn = 0;
     // `alone`: the ease of a sip cut with the glass on the felt and the cigar in his mouth (nothing was let go).
     // `eased`: for a walk home the state names, how much of the glass's clearance is asked on this step.
-    let cutSipEase = null as { backPose: Now; weight: number; alone?: boolean; eased?: number } | null;
+    // `back`: the weights the same ease had one, two and three steps before, as far back as it was this ease.
+    let cutSipEase = null as { backPose: Now; weight: number; alone?: boolean; eased?: number; back?: number[] } | null;
     // The tick of the start that cut the sip whose walk home the state names (`homing`), when it is walked from there.
     let homingCutAt = NaN;
     // On the sip's own steps of a named walk home after the glass is down: how much of its clearance is asked.
@@ -1145,7 +1152,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             if (!easeAlone || !gValid || prev.step >= gRow!.steps - 1) return false;
             const afterCut = Math.floor((safeTick - cutAt) / k) + 1;
             if (Number.isFinite(afterCut) && afterCut >= 1 && afterCut <= easeSteps) {
-              cutSipEase = { backPose: prev, weight: homeShare01(afterCut / (easeSteps + 1)), alone: true, eased: clearShare(afterCut, afterCut, easeSteps) };
+              cutSipEase = { backPose: prev, weight: homeShare01(afterCut / (easeSteps + 1)), alone: true, eased: clearShare(afterCut, afterCut, easeSteps), back: [] };
+              for (let b = 1; b <= GLASS_CARRY.length && afterCut - b >= 1; b++) cutSipEase.back!.push(homeShare01((afterCut - b) / (easeSteps + 1)));
             }
             return true;
           }
@@ -1218,7 +1226,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
                   backPose: { name: prev.name, step: endStep, as: "PLAYS" },
                   weight: paced ? smoothstep01(afterEnd / (easeSteps + 1)) : homeShare01(afterEnd / (easeSteps + 1)),
                   ...(paced ? {} : { eased: clearShare(afterEnd + (gValid ? Math.max(0, goBack ? gRow!.grab - endStep : endStep - gRow!.back) : 0), afterEnd, easeSteps) }),
+                  back: [],
                 };
+                for (let b = 1; b <= GLASS_CARRY.length && afterEnd - b >= 0; b++) {
+                  cutSipEase.back!.push(paced ? smoothstep01((afterEnd - b) / (easeSteps + 1)) : homeShare01((afterEnd - b) / (easeSteps + 1)));
+                }
               }
             }
           }
@@ -1554,6 +1566,41 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           }
         }
       }
+      // The lift over his money lets go over steps as well (B2220 (4), B2576 (2)). In the ease that ends a
+      // cut sip's walk home his right hand comes down from his mouth to stand over his money, and the lift
+      // that keeps it over the money's box came on in full on one step and went on the next, as the point
+      // beyond his little finger crossed the box's corner (18, 67, 27 and 44 mm of lift on four steps running
+      // under "push the pot": his wrist went 61.1 mm in the third; tests/scene.sal.walkhome-cutters, the
+      // ninth cutter). So the ease is read as it stood one, two and three steps before (the cutter's pose
+      // that many steps back, at the weight the ease had then; the world as it is, nothing kept by a draw),
+      // and what the lift raised his right wrist in each is taken by GLASS_CARRY's share: the one that
+      // raises it most. Where the lift below raises his wrist less than that on this step, his wrist is
+      // brought to that much from where the lift found it, and the lift runs once more. It only raises: the
+      // steps on which the lift grows stay as they were. Read only where the ease mixes the cutter's own
+      // pose alone and the cutter was that pose's action on those steps.
+      const rightArm = reachArms[1]!;
+      moneyCarry.set(0, 0, 0);
+      const easeBack = straight ? cutSipEase!.back : undefined;
+      if (easeBack && blendChain.length === 1 && salStacksTopY > 0 && rightArm.hand && now.as === "PLAYS" && !idleNow) {
+        const top = blendChain[0]!;
+        const topPose = top.pose;
+        for (let back = 1; back <= GLASS_CARRY.length && back <= easeBack.length && back <= topPose.step; back++) {
+          const wBack = easeBack[back - 1]!;
+          top.pose = { name: topPose.name, step: topPose.step - back, as: topPose.as };
+          mixPoses(wBack);
+          top.pose = topPose;
+          root.updateMatrixWorld(true);
+          if (rightArm.shed.lengthSq() >= 1e-8) {
+            reachWrist(rightArm, rightArm.hand.getWorldPosition(rightArm.at).addScaledVector(rightArm.shed, 4 * wBack * (1 - wBack)));
+            root.updateMatrixWorld(true);
+          }
+          rightArm.hand.getWorldPosition(moneyFrom);
+          liftBlendClearance("R", salStacksTopY, restRightWeightAt(topPose.name, topPose.step - back), stackShareAt(false));
+          root.updateMatrixWorld(true);
+          rightArm.hand.getWorldPosition(_v).sub(moneyFrom).multiplyScalar(GLASS_CARRY[back - 1]!);
+          if (_v.y > moneyCarry.y) moneyCarry.copy(_v);
+        }
+      }
       mixPoses(null);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
@@ -1567,7 +1614,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
       }
       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
+      const moneyCarried = moneyCarry.y > 1e-4 && !!rightArm.hand;
+      if (moneyCarried) {
+        root.updateMatrixWorld(true);
+        rightArm.hand!.getWorldPosition(moneyFrom);
+      }
       liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShareAt(false));
+      if (moneyCarried) {
+        root.updateMatrixWorld(true);
+        if (rightArm.hand!.getWorldPosition(_v).y - moneyFrom.y < moneyCarry.y) {
+          reachWrist(rightArm, _v.copy(moneyFrom).add(moneyCarry));
+          liftBlendClearance("R", salStacksTopY, blendRestW, stackShareAt(false));
+        }
+      }
     } else {
       pose(now.name, now.step);
       if (salStacksTopY > 0) {
