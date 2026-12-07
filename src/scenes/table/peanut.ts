@@ -5,7 +5,8 @@
 // The rows are tests/table.peanut.test.ts. What is here:
 //   MADE: on the tick an empty hand of the player's closes (a pinch or a fist, by the hands' own numbers) with
 //     its grip point in the opening of a bowl of peanuts that stands free, one thing of kind "peanut" is made
-//     at the grip point. One a closing: none again until that hand has opened or left the bowl.
+//     at the grip point. One a closing: none again until that hand has opened. A bowl the player's other
+//     hand holds serves as one that stands.
 //   HELD AND THROWN: as any thing (queries.ts, hold, carry, release); nothing of the peanut's own.
 //   IN A GLASS: a free peanut that comes down inside the mouth of a glass standing on the table is in the
 //     drink: a "landed" row whose `on` is the glass's id ("glass.Vince"), the glass counts it
@@ -53,12 +54,20 @@ const closed = (h: Readonly<HandState>): boolean => h.pinch >= handsTuning.grabP
 /** Stands free on its foot where a thing can come down into it: on a ground, in no hand, on no way, not over. */
 const standsOpen = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && typeof g.data.takeSince !== "number" && !tipped(g) && qTurn(g.q, [0, 1, 0])[1] >= 0.99;
 
-/** The bowl whose opening the point is in, or null. */
-const bowlAt = (things: ThingsSlice, at: Vec3): Thing | null => {
+/**
+ * The bowl whose opening the point is in, or null: a bowl that stands free, or one the player's OTHER hand
+ * holds (`side` is the hand that reaches in). A held bowl is read in its own frame, so it may be held leaning.
+ */
+export const peanutBowlAt = (things: ThingsSlice, at: Vec3, side: string | null = null): Thing | null => {
   for (const b of things.list) {
-    if (!b || b.kind !== "peanut_bowl" || !standsOpen(b)) continue;
+    if (!b || b.kind !== "peanut_bowl" || b.where === "away") continue;
+    const held = b.heldBy !== null && b.heldBy !== side;
+    if (!held && !standsOpen(b)) continue;
     const half = halfOf(b);
-    if (Math.hypot(at[0] - b.p[0], at[2] - b.p[2]) <= PEANUT.inBowlM && at[1] >= b.p[1] - half && at[1] <= b.p[1] + half + PEANUT.overBowlM) return b;
+    const [x, y, z, w] = b.q;
+    // the point in the bowl's own frame (q's inverse turn)
+    const off = qTurn([-x, -y, -z, w], [at[0] - b.p[0], at[1] - b.p[1], at[2] - b.p[2]]);
+    if (Math.hypot(off[0], off[2]) <= PEANUT.inBowlM && off[1] >= -half && off[1] <= half + PEANUT.overBowlM) return b;
   }
   return null;
 };
@@ -86,7 +95,7 @@ export const stepPeanuts = (world: World, tick: number): void => {
     if (!now || was || hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;
-    const bowl = bowlAt(things, at);
+    const bowl = peanutBowlAt(things, at, side);
     if (!bowl) continue;
     // No more than `most` lie about: the oldest that is in no hand goes.
     const about = peanutsOf(things);

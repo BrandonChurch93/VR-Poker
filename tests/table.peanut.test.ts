@@ -2,14 +2,17 @@
 // empty hand closes in a bowl; it can be eaten, thrown and dropped in a man's glass, and a landed row says
 // whose glass. Rows first.").
 //
-// The table's own step in Node, with the hands set as a test sets them (a wrist, a pinch, what is held): no
-// hands unit is stepped here, so whether the hands' own closing takes the peanut that is made is NOT read in
-// this file. MEASURED in Node; Headset: UNKNOWN.
+// The table's own step in Node. In all rows but the last the hands are set as a test sets them (a wrist, a
+// pinch, what is held) and no hands unit is stepped. The last row steps the hands' unit (src/hands, read, not
+// changed) before the table each tick, with wrists steered by this file: what a closing takes is the hands'.
+// MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, system } from "../src/scenes/table";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { HAND, gripPointOf, system } from "../src/scenes/table";
 import { PEANUT, mouthOf, peanutsOf } from "../src/scenes/table/peanut";
 
 const clock = clockNumbers();
@@ -138,6 +141,39 @@ describe("a peanut is a thing (B2817, 3)", () => {
     console.log(`MEASURED the bowl ${bowl.id} at (${bowl.p.map((v) => v.toFixed(3)).join(", ")}), ${String(bowl.data.on)}: 3 peanuts made by 3 closings in it (two pinches, a fist), 0 by an open hand, a closed hand that stays, one carried in closed, one closed beside it and one that holds a glass; the first ${(fromGrip * 1000).toFixed(1)} mm from the grip point on its tick.`);
   });
 
+  it("from a bowl in the other hand: the left hand holds the bowl 0.25 m up and leaning 20 degrees, the right closes in its opening, and one peanut is made at the right hand's grip point; the left hand closing again on the bowl it holds makes none", () => {
+    const n = night();
+    n.step(2);
+    const bowl = bowlOf(n);
+    const lean = (20 * Math.PI) / 180;
+    const o = HAND.gripOffset;
+    const held: Vec3 = [0.3, bowl.p[1] + 0.25, 0.6];
+    n.world.hands.left.wrist = { p: [held[0], held[1], held[2]], q: [0, 0, Math.sin(lean / 2), Math.cos(lean / 2)] };
+    n.world.hands.left.pinch = 1;
+    n.world.hands.left.holds = bowl.id;
+    n.step(3);
+    expect(bowl.heldBy, "the bowl is in the left hand").toBe("left");
+    expect(n.world.things.made.peanut ?? 0, "peanuts made by the hand that took the bowl").toBe(0);
+    // the right hand's grip point 0.03 m up the bowl's own axis from its middle
+    const upAxis: Vec3 = [-Math.sin(lean), Math.cos(lean), 0];
+    const at: Vec3 = [bowl.p[0] + upAxis[0] * 0.03, bowl.p[1] + upAxis[1] * 0.03, bowl.p[2] + upAxis[2] * 0.03];
+    open(n);
+    n.world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+    n.step(2);
+    close(n);
+    n.step(1);
+    const made = peanutsOf(n.world.things);
+    console.log(`MEASURED the bowl in the left hand at (${bowl.p.map((v) => v.toFixed(3)).join(", ")}), leaning 20 degrees: the right hand closed 30 mm up its axis and ${made.length} peanut was made, ${made[0] ? (far(made[0].p, at) * 1000).toFixed(1) : "-"} mm from its grip point.`);
+    expect(made.length, "peanuts made by the right hand closing in the held bowl").toBe(1);
+    expect(far(made[0]!.p, at)).toBeLessThan(0.005);
+    expect(made[0]!.data.from).toBe(bowl.id);
+    n.world.hands.left.pinch = 0;
+    n.step(1);
+    n.world.hands.left.pinch = 1;
+    n.step(2);
+    expect(n.world.things.made.peanut, "peanuts made after the holding hand closed again").toBe(1);
+  });
+
   it("held and thrown: it goes where the hand goes; let go with the hand's motion it flies over 0.3 m, and a landed or hit row names it", () => {
     const n = night();
     n.step(2);
@@ -253,5 +289,74 @@ describe("a peanut is a thing (B2817, 3)", () => {
     console.log(`MEASURED ${PEANUT.most + 8} peanuts taken and dropped: made ${String(n.world.things.made.peanut)}, not away ${about.length}, things in the list ${n.world.things.list.length}.`);
     expect(n.world.things.made.peanut).toBe(PEANUT.most + 8);
     expect(about.length, "peanuts that are not away").toBe(PEANUT.most);
+  });
+
+  it("with the hands' unit stepped: the left hand takes the bowl and carries it up; the right hand closes in it, a pinch and a fist at six turns of the wrist, and each time one peanut is made on that tick and is in the right hand on the next", () => {
+    const s2 = Math.SQRT1_2;
+    type Q = [number, number, number, number];
+    const turns: [string, Q][] = [["no turn", [0, 0, 0, 1]], ["z 180", [0, 0, 1, 0]], ["z +90", [0, 0, s2, s2]], ["z -90", [0, 0, -s2, s2]], ["x +90", [s2, 0, 0, s2]], ["x -90", [-s2, 0, 0, s2]]];
+    const idq: Q = [0, 0, 0, 1];
+    /** One night: the left hand goes for the bowl if `leftTakes`; the right closes at tick 150 with its clay grip point 0.03 m over the bowl's middle. */
+    const run = (mode: "pinch" | "fist", q: Q, leftTakes: boolean) => {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      const hands = handsSystem(tablePort);
+      hands.init?.(world, ctx);
+      system.init?.(world, ctx);
+      const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+      const start: Vec3 = [bowl.p[0], bowl.p[1] + 0.03, bowl.p[2]];
+      let wristL: Vec3 = [start[0], start[1] + 0.3, start[2]];
+      let wristR: Vec3 = [0.3, 1.1, 0.75];
+      let madeAt = -1;
+      let heldAt = -1;
+      let held = "";
+      for (let tick = 0; tick < 170; tick++) {
+        world.tick = tick;
+        const inputs = stillInputs(tick, config);
+        if (leftTakes) {
+          if (tick < 28) {
+            const gp = gripPointOf({ p: wristL, q: idq });
+            const want: Vec3 = [start[0], start[1] + 0.3 * Math.max(0, 1 - tick / 25), start[2]];
+            wristL = [wristL[0] + want[0] - gp[0], wristL[1] + want[1] - gp[1], wristL[2] + want[2] - gp[2]];
+          } else if (tick >= 35 && tick < 95) wristL = [wristL[0] + (0.3 - start[0]) / 60, wristL[1] + 0.2 / 60, wristL[2] + (0.7 - start[2]) / 60];
+          inputs.hands.left = { tracked: true, wrist: { p: wristL, q: idq }, pinch: tick >= 30 ? 1 : 0, curl: [0, 0, 0, 0, 0], joints: null };
+        }
+        if (tick >= 100 && tick < 145) {
+          const gp = gripPointOf({ p: wristR, q });
+          const want: Vec3 = [bowl.p[0], bowl.p[1] + 0.03 + 0.2 * Math.max(0, 1 - (tick - 100) / 35), bowl.p[2]];
+          const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+          const k = Math.min(1, 0.03 / Math.max(Math.hypot(d[0], d[1], d[2]), 1e-9));
+          wristR = [wristR[0] + d[0] * k, wristR[1] + d[1] * k, wristR[2] + d[2] * k];
+        }
+        inputs.hands.right = { tracked: true, wrist: { p: wristR, q }, pinch: mode === "pinch" && tick >= 150 ? 1 : 0, curl: mode === "fist" && tick >= 150 ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+        hands.step(world, inputs, tick, ctx);
+        system.step(world, inputs, tick, ctx);
+        if (madeAt < 0 && (world.things.made.peanut ?? 0) > 0) madeAt = tick;
+        if (heldAt < 0 && world.hands.right.holds !== null) {
+          heldAt = tick;
+          held = world.hands.right.holds;
+        }
+      }
+      return { left: world.hands.left.holds, made: world.things.made.peanut ?? 0, madeAt, heldAt, held, kind: world.things.list.find((t) => t.id === held)?.kind ?? "nothing" };
+    };
+    let both = 0;
+    let standing = 0;
+    const tookStanding: Record<string, number> = {};
+    for (const mode of ["pinch", "fist"] as const) {
+      for (const [name, q] of turns) {
+        const r = run(mode, q, true);
+        expect(r.left, `${mode}, ${name}: the left hand holds the bowl`).toBe("peanut_bowl");
+        expect(r.made, `${mode}, ${name}: peanuts made`).toBe(1);
+        expect(r.madeAt, `${mode}, ${name}: the tick it was made`).toBe(150);
+        expect(r.kind, `${mode}, ${name}: what the right hand took`).toBe("peanut");
+        expect(r.heldAt, `${mode}, ${name}: the tick the right hand had it`).toBe(151);
+        both++;
+        // The bowl standing, no other hand on it: what the hands' unit takes is its own rule. Printed, no bar.
+        const alone = run(mode, q, false);
+        tookStanding[`${alone.kind}, ${alone.made} made`] = (tookStanding[`${alone.kind}, ${alone.made} made`] ?? 0) + 1;
+        standing++;
+      }
+    }
+    console.log(`MEASURED with the hands' unit stepped: the bowl in the left hand, ${both} of ${both} closings of the right hand in it (a pinch and a fist at six turns) made one peanut on the closing tick and had it in the right hand a tick later. The bowl standing with no hand on it, ${standing} closings (no bar): ${JSON.stringify(tookStanding)}.`);
   });
 });
