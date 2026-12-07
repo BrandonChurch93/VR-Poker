@@ -118,9 +118,55 @@ const PIN_WIDTH_RAD = 0.005;
 //   seed 2 Donnie 0.2599 -> 0.2425 (tick 44,756, lean back, a cut).
 // Mover: the faces' merge 29 d6f74a66 (the upward head of d51b6f16 and the downward head's cap of 580c97f2 and
 // d6f74a66), MEASURED by the faces' owner on merge 29 + 83d52402 and by the joiner on the sequence's tip.
+// One pin counted again by the joiner on next19 (the lead's B1947 (2)), the bar's line above untouched (0.30 rad;
+// the width 0.005 rad):
+//   seed 2 Donnie 0.2425 (tick 44,756, lean back, a cut) -> 0.2342 (tick 44,752, lean back).
+// Mover: the faces' merge 31 b09bcdfe (the seat's 55 degree head-turn cap of 084d951a), MEASURED by the joiner by
+// halving, the file alone each time: f69fedc0 (before merge 31) reads 0.2425 at tick 44,756; 42f57091 (merge 31)
+// reads 0.2342 at tick 44,752; the faces' mend 097850ad (the cap eased from 48 to 68 degrees) leaves it at 0.2342
+// (f93c361c). The other five read their pins there (Vince 0.2437 / 0.2331 / 0.2400, Donnie 0.2396 / 0.2321).
+// One pin counted again by the men's builder on the merge of next19 ac150967 into agent/rough-bodies (b777b5cc; the
+// lead's B2010 (1)), the bar's line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 1987 Donnie 0.2396 (tick 109,720, idle) -> 0.2246 (tick 19,756, idle, line D1.99).
+// MEASURED on b777b5cc's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 /
+// b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269. Mover: MEASURED by halving on
+// b8af1f4f (the lead's B2065 (6), B2092 (4)), silent lengths: hunk 8 of src/scenes/sal/puppet/system.ts against next19's
+// (blob 986522ef against 5e3a942f), the block "ONE LOOK WHILE A MAN'S OWN ROW SOUNDS", its branch
+// `if (saidTo !== null)`: the men's `saidToOf` says whom a man's own row is said to, where next19 held the heads'
+// listener rule. It stands in this form since the merge 2fbdb30f (the men's e099d8e3 and the heads' 07542430 written
+// as one). With that hunk alone as next19 wrote it the night reads 0.2396 at tick 109,720 again. Tried alone and not
+// the mover: the held look's bound, the body's laugh by the row's beats, "himself -> cards" with the coming row,
+// Donnie's drawer (src/scenes/donnie/built/man.ts and played.ts as next19 wrote them). UNKNOWN: whether e099d8e3
+// alone moves it or the writing as one. The other five read inside their pins' width there (Vince 0.2431 / 0.2341 /
+// 0.2400 pinned; Donnie seed 2 0.2342, seed 3 0.2288 against 0.2321).
+// ONE READING HELD OUT OF THE PINS AS AN EXPECTED FAILURE (the lead's B2145 (2), B2153 (1), Dec 6, 2026). On the
+// merge of the join's next21 013c84c5 into agent/rough-bodies the night of seed 3 reads Vince 0.2798 rad at tick
+// 81,228 (idle) where the pin is 0.2400 (tick 92,852, idle); the join's own tree pins 0.2220 (tick 48,624) for the
+// same night. The lead: "0.020 under the bar is a step a player sees"; it is NOT pinned. Its pin below stays 0.24
+// and the row of its own at the end of this file (`it.fails`) holds the reading against that pin: it is reported
+// as an expected failure while the reading is off the pin, and it FAILS the day the reading comes back inside the
+// pin's width, so that the mark is taken out then. The bar of 0.30 rad is held on that reading as on every other.
+// The step is being traced by the holds' builder (the look, the hold, the clip, the cap); the mark comes out with
+// his trace. MEASURED on the merge's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb
+// Vince 68d887f7 / 224ba001, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269: at tick 81,228 the game has Vince
+// idle (since 80,876), in a look at Sal begun on tick 81,204 from a look at the player, while Sal's line A3.10
+// (from 81,155) ends. Mover of the night's length: the talk's 26f44378 (the join's merge a7c24d7b; MEASURED by the
+// joiner by halving, the night ends on tick 96,413 where 96,388 stood). UNKNOWN: which of the men's commits makes
+// the turn at 81,228 larger than the join's tree draws it; it was not halved. The other five read inside their
+// pins' width there (Vince 0.2431 / 0.2331; Donnie 0.2342 / 0.2246 / 0.2288).
+// ALL SIX PINS SET ANEW AND STALE MARK TAKEN OUT (the lead's B2265 (6), Dec 7, 2026).
+// MEASURED on a scratch merge (never pushed) of agent/faces-without-cap fcd7ef3a6 with the holds' 152dc62f
+// (agent/men-glass-holds-lookheld), silent lengths, bar 0.30 rad untouched, width 0.005 rad untouched:
+//   Vince:  seed 2 0.2431 -> 0.1681 (tick 5,872, idle); seed 1987 0.2341 -> 0.1811 (tick 27,904, sip);
+//           seed 3 0.2400 (stale EXPECTED FAILURE 0.2798 at tick 81,228 taken out) -> 0.1727 (tick 86,192, show his cards).
+//   Donnie: seed 2 0.2342 -> 0.1912 (tick 58,392, show his cards, line A9.11);
+//           seed 1987 0.2246 -> 0.1903 (tick 79,936, show his cards, line A9.11);
+//           seed 3 0.2321 -> 0.2055 (tick 77,316, idle).
+//   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
+// Mover: the faces' B2177 (1) look-ease lengthening (agent/faces-without-cap) combined with the holds' 152dc62f.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
-  Donnie: { 2: 0.2425, 1987: 0.2396, 3: 0.2321 },
+  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
+  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
