@@ -1738,13 +1738,18 @@ describe("Donnie's open mouth on the page: no black piece beside the opening and
  * the rows above count them as the opening itself and read 0. box_px_what.py is widened: it counts the skin's front px that stand in
  * runs of at most 10 px between two px of the opening's piece (on a line, a column or a diagonal), in groups of at least 3 px. On f13
  * the count is in corner_trials_film_not_landed_px_outside_the_opening.json. The bar is 0 on both tiers, both faces and both drawers.
+ * B2878 (1), row first: the same count at his laugh's peak (box 700,515,885,615), where the lead's bar for film is 0 on both drawers too.
+ * B2902 (2): the landed film (sha256 e4ee031d) itself reads 35 px there on gl in three groups (23 at 720,526 to 729,531; 7 at 733,543 to
+ * 737,550; 5 at 869,549 to 872,553), and the landed rough (sha256 22389dbb) 54 px in four; the trial under /tmp that reads 0 at the widest
+ * speech and at jawOpen 1 reads the same 35. Drawer ss is not read yet at the laugh, and the row says so.
  */
 describe("Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3))", () => {
-  const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"]];
+  const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"], ["laugh", "laughPeak", "his laugh's peak"]];
   for (const tier of ["film", "rough"]) for (const [tag, mix, says] of POSES) {
     it(`${tier}, ${says}, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file`, () => {
       const got = {};
       for (const drawer of ["gl", "ss"]) {
+        expect(existsSync(`${DIR}/box_px_what_${tier}_${tag}_${drawer}.json`), `${tier}, ${says}: drawer ${drawer} is not read yet`).toBe(true);
         const r = JSON.parse(readFileSync(`${DIR}/box_px_what_${tier}_${tag}_${drawer}.json`, "utf8")), d = r.skinDrawnInsideTheOpening;
         expect(r.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
         expect(r.mix).toBe(mix);
