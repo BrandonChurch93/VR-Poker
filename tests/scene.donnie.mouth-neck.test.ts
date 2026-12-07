@@ -16,13 +16,28 @@
 // (LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN of src/faces/live.ts names Sal only), and config/showcase.json
 // faces.live.headMaxDegrees.down is 28, the most the head turns from the trunk. This frame stands him 24.56 degrees
 // down; pipeline/mouth/seat_parts.tool.ts --down 30 stands him at the steepest and tells the piece's parts apart.
-import { readFileSync } from "node:fs";
+// THE GAME'S OWN SHAPES (B2266 (5), Dec 7, 2026). The shape of the first case below (viseme_aa 1 with jawOpen 0.749)
+// drops his chin 61 mm on his head's files and is not drawn by the game: taken through the game's own faceAt, no
+// frame of his spoken files holds viseme_aa over 0.5 together with jawOpen over 0.104 (MEASURED on the faces' tip
+// ed73ee2a4: 189 files, 31,520 frames; the widest chin drop of any frame 28.7 mm). The second group of cases
+// counts the same thing at the shapes the game does draw: every frame of every spoken file of his in public/faces
+// is taken through faceAt; of the distinct mouths (the shapes named jaw..., viseme_... and mouth...; every other
+// shape 0) the 24 of most chin drop (the chin's point as tests/faces.donnie-chin.test.ts picks it: |x| < 15 mm,
+// z > 30 mm, most drop in jawOpen) and the 12 of most jawOpen are kept, and the laugh's peak (LAUGH_MIX_BY_MAN's
+// hold and pulse, summed, each at most 1) is added. Each is counted with his head as the frame stands it (24.56
+// degrees down) and at the steepest pitch the game holds (30 degrees down: the face's pitch is turned until the
+// head's mount stands there). The first case is left as it was written.
+import { readdirSync, readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
+import { faceAt } from "../src/faces";
 import { headOf } from "../src/faces/head";
+import { LAUGH_MIX_BY_MAN } from "../src/faces/live";
+import { readPerformance } from "../src/faces/performance";
+import type { FaceWorld } from "../src/faces/types";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 
 type Set = "film" | "rough";
@@ -49,7 +64,11 @@ const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE
 };
 
 /** What stands nearest the eye at each px of the cut: 0 nothing of his, 1 his head's file, 2 his body's file. */
-const nearestAtEachPx = async (set: Set): Promise<{ kind: Uint8Array; headDownDeg: number }> => {
+const nearestAtEachPx = async (set: Set): Promise<{ kind: Uint8Array; headDownDeg: number }> => (await standing(set))(WIDEST_SPEECH, null);
+
+/** His body and head joined and seated once; the count at a mouth (every shape it does not name is 0) with his head
+ *  as the frame stands it (down null) or `down` degrees below level. */
+const standing = async (set: Set): Promise<((mouth: Record<string, number>, down: number | null) => { kind: Uint8Array; headDownDeg: number }) & { head: THREE.Mesh | null }> => {
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -58,13 +77,29 @@ const nearestAtEachPx = async (set: Set): Promise<{ kind: Uint8Array; headDownDe
   world.tick = TICK;
   (world.men as unknown as Record<string, unknown>).Donnie = JSON.parse(JSON.stringify(DONNIE_AT_THE_STILL));
   const face = m.drawAt(world, TICK).face;
+  const downNow = (): number => {
+    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(m.body.mount.getWorldQuaternion(new THREE.Quaternion()));
+    return (Math.asin(-fwd.y) * 180) / Math.PI;
+  };
+  let headMesh: THREE.Mesh | null = null;
+  m.root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh && mesh.name === "head") headMesh = mesh;
+  });
+  const count = (mouth: Record<string, number>, down: number | null): { kind: Uint8Array; headDownDeg: number } => {
   const shapes: Record<string, number> = {};
-  for (const k of Object.keys(face.shapes)) shapes[k] = WIDEST_SPEECH[k] ?? 0;
-  m.drawAt(world, TICK, { face: { ...face, shapes } });
+  for (const k of Object.keys(face.shapes)) shapes[k] = mouth[k] ?? 0;
+  let pitch = face.head.pitch;
+  m.drawAt(world, TICK, { face: { ...face, shapes, head: { ...face.head, pitch } } });
   m.root.updateMatrixWorld(true);
-
-  const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(m.body.mount.getWorldQuaternion(new THREE.Quaternion()));
-  const headDownDeg = (Math.asin(-fwd.y) * 180) / Math.PI;
+  if (down !== null) {
+    for (let k = 0; k < 6; k++) {
+      pitch += ((down - downNow()) * Math.PI) / 180;
+      m.drawAt(world, TICK, { face: { ...face, shapes, head: { ...face.head, pitch } } });
+      m.root.updateMatrixWorld(true);
+    }
+  }
+  const headDownDeg = downNow();
 
   const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 50);
   camera.position.set(PLACE[0], PLACE[1], PLACE[2]);
@@ -122,6 +157,8 @@ const nearestAtEachPx = async (set: Set): Promise<{ kind: Uint8Array; headDownDe
     }
   });
   return { kind, headDownDeg };
+  };
+  return Object.assign(count, { head: headMesh as THREE.Mesh | null });
 };
 
 /** The px of the body that no px of the body joins to the cut's edge. */
@@ -158,5 +195,87 @@ describe("Donnie's neck is not seen in his open mouth from the seat", () => {
       expect(kind.filter((k) => k === 2).length).toBeGreaterThan(5000);
       expect(bodySeenThroughTheHead(kind)).toBe(0);
     }, 120_000);
+  }
+});
+
+/** The mouths the game draws: see the head of this file. Each with where it was read and its chin drop (mm). */
+const theGamesMouths = (head: THREE.Mesh): { name: string; mouth: Record<string, number>; chinDropMm: number }[] => {
+  const pos = head.geometry.attributes.position!;
+  const dict = head.morphTargetDictionary ?? {};
+  const steps = head.geometry.morphAttributes.position ?? [];
+  const jaw = steps[dict.jawOpen ?? -1];
+  if (!jaw) throw new Error("his head's file has no jawOpen");
+  let chin = -1;
+  let most = -Infinity;
+  for (let i = 0; i < pos.count; i++) {
+    if (Math.abs(pos.getX(i)) >= 0.015 || pos.getZ(i) <= 0.03) continue;
+    const drop = -jaw.getY(i);
+    if (drop > most) { most = drop; chin = i; }
+  }
+  const dropOf = (mouth: Record<string, number>): number => {
+    let y = 0;
+    for (const [k, v] of Object.entries(mouth)) {
+      const at = steps[dict[k] ?? -1];
+      if (at) y += at.getY(chin) * v;
+    }
+    return -y * 1000;
+  };
+  const world = {
+    seed: SEED,
+    talk: { speaking: [] },
+    men: {
+      Sal: { action: "idle", lookAt: "You", lookPoint: [0, 1.32, 0.9], lookSince: 0 },
+      Vince: { action: "idle", lookAt: "You", lookPoint: [0, 1.32, 0.9], lookSince: 0 },
+      Donnie: { action: "idle", lookAt: "You", lookPoint: [0, 1.32, 0.9], lookSince: 0, lineId: "TEST", lineSince: 600 },
+    },
+  } as unknown as FaceWorld;
+  const seen = new Map<string, { name: string; mouth: Record<string, number>; chinDropMm: number }>();
+  for (const f of readdirSync("public/faces").filter((x) => x.endsWith(".json") && x !== "index.json").sort()) {
+    const perf = readPerformance(JSON.parse(readFileSync(`public/faces/${f}`, "utf8")), () => {});
+    if (!perf || perf.man !== "Donnie") continue;
+    const w = { ...world, men: { ...world.men, Donnie: { ...world.men.Donnie, lineId: perf.id, lineSince: 600 } } } as unknown as FaceWorld;
+    for (let i = 0; i < perf.frames; i++) {
+      const face = faceAt({ man: "Donnie", world: w, tick: 600 + Math.round((i / perf.hz) * config.clock.tickHz), config, performance: perf, stepped: false });
+      const mouth: Record<string, number> = {};
+      for (const [k, v] of Object.entries(face.shapes)) if (/^(jaw|viseme_|mouth)/.test(k) && Math.abs(v) > 0.005) mouth[k] = Math.round(v * 1000) / 1000;
+      const key = JSON.stringify(Object.keys(mouth).sort().map((k) => [k, mouth[k]]));
+      if (!seen.has(key)) seen.set(key, { name: `${f} frame ${i}`, mouth, chinDropMm: dropOf(mouth) });
+    }
+  }
+  const all = [...seen.values()];
+  const kept = new Set<{ name: string; mouth: Record<string, number>; chinDropMm: number }>();
+  for (const m of [...all].sort((a, b) => b.chinDropMm - a.chinDropMm).slice(0, 24)) kept.add(m);
+  for (const m of [...all].sort((a, b) => (b.mouth.jawOpen ?? 0) - (a.mouth.jawOpen ?? 0))) {
+    if (kept.size >= 36) break;
+    kept.add(m);
+  }
+  const laugh: Record<string, number> = {};
+  const mix = LAUGH_MIX_BY_MAN.Donnie;
+  for (const [k, v] of Object.entries(mix.hold)) laugh[k] = (laugh[k] ?? 0) + (v ?? 0);
+  for (const [k, v] of Object.entries(mix.pulse)) laugh[k] = Math.min(1, (laugh[k] ?? 0) + (v ?? 0));
+  return [...kept, { name: "the laugh's peak", mouth: laugh, chinDropMm: dropOf(laugh) }];
+};
+
+describe("Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws", () => {
+  for (const set of ["rough", "film"] as const) {
+    for (const down of [null, 30] as const) {
+      it(`${set}: at his 36 widest spoken mouths and his laugh's peak, his head ${down === null ? "down on his cards as the frame stands it" : "30 degrees down, the steepest the game holds"}, 0 px of his body stand inside the opening`, async () => {
+        const count = await standing(set);
+        expect(count.head).not.toBeNull();
+        const mouths = theGamesMouths(count.head!);
+        expect(mouths.length).toBe(37);
+        // the widest of them opens him: the chin drops more than 20 mm at the most
+        expect(Math.max(...mouths.map((m) => m.chinDropMm))).toBeGreaterThan(20);
+        const over: string[] = [];
+        for (const m of mouths) {
+          const { kind, headDownDeg } = count(m.mouth, down);
+          if (down === null) expect(headDownDeg).toBeGreaterThan(20);
+          else expect(Math.abs(headDownDeg - down)).toBeLessThan(0.05);
+          const px = bodySeenThroughTheHead(kind);
+          if (px > 0) over.push(`${px} px at ${m.name} (chin ${m.chinDropMm.toFixed(1)} mm, jawOpen ${(m.mouth.jawOpen ?? 0).toFixed(3)})`);
+        }
+        expect(over, over.join("; ")).toEqual([]);
+      }, 120_000);
+    }
   }
 });
