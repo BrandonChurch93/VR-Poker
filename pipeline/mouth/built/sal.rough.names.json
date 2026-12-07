@@ -1,0 +1,4772 @@
+{
+ "his": "sal-head.rough.glb",
+ "mine": "sal-head.rough.glb",
+ "his skin points": 6068,
+ "mine skin points": 5942,
+ "mine matched": 5942,
+ "his points matched by more than one of mine": 0,
+ "his skin points not in mine": {
+  "all": 126,
+  "used by no triangle of his": 60,
+  "used by a triangle of his": 66
+ },
+ "box of the used ones, mm": [
+  [
+   -39.56,
+   -90.48,
+   30.24
+  ],
+  [
+   40.32,
+   -77.34,
+   49.3
+  ]
+ ],
+ "used ones by the parts of the triangles on them": {
+  "5": 66
+ },
+ "used ones with a point of mine at the same place (under 0.001 mm)": 63,
+ "used ones by part of the nearest point of mine": {
+  "0": 43,
+  "5": 23
+ },
+ "the used ones named": [
+  {
+   "his number": 2581,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2589,
+   "place mm": [
+    -30.36,
+    -77.54,
+    37.98
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6465,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2590,
+   "place mm": [
+    -30.36,
+    -77.54,
+    37.98
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6465,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2593,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2595,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2596,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2884,
+   "place mm": [
+    34.23,
+    -83.78,
+    40.6
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2877,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2892,
+   "place mm": [
+    38.39,
+    -81.25,
+    37.84
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3108,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2893,
+   "place mm": [
+    38.39,
+    -81.25,
+    37.84
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3108,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2895,
+   "place mm": [
+    36.76,
+    -80.13,
+    38.58
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2885,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2898,
+   "place mm": [
+    36.76,
+    -80.13,
+    38.58
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2885,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2899,
+   "place mm": [
+    36.76,
+    -80.13,
+    38.58
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2885,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2901,
+   "place mm": [
+    35.95,
+    -79.38,
+    39.75
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2946,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2909,
+   "place mm": [
+    39.27,
+    -82.17,
+    35.75
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6500,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2910,
+   "place mm": [
+    39.27,
+    -82.17,
+    35.75
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6500,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 2961,
+   "place mm": [
+    37.18,
+    -79.06,
+    40.79
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6495,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3376,
+   "place mm": [
+    1.53,
+    -88.69,
+    46.39
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6513,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3379,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3388,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3390,
+   "place mm": [
+    -30.36,
+    -77.54,
+    37.98
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6465,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3393,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3395,
+   "place mm": [
+    -3.55,
+    -89.76,
+    45.18
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3366,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3396,
+   "place mm": [
+    -3.55,
+    -89.76,
+    45.18
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3366,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3399,
+   "place mm": [
+    -38.67,
+    -81.77,
+    33.72
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2605,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3400,
+   "place mm": [
+    -38.67,
+    -81.77,
+    33.72
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2605,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3402,
+   "place mm": [
+    -33.18,
+    -78.73,
+    35.11
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3368,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3403,
+   "place mm": [
+    -33.18,
+    -78.73,
+    35.11
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 3368,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3405,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3406,
+   "place mm": [
+    -39.56,
+    -85.81,
+    30.24
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2589,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3408,
+   "place mm": [
+    -26.38,
+    -80.3,
+    42.0
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2764,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3409,
+   "place mm": [
+    -26.38,
+    -80.3,
+    42.0
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2764,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3411,
+   "place mm": [
+    -33.18,
+    -78.73,
+    35.11
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3368,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3412,
+   "place mm": [
+    -33.18,
+    -78.73,
+    35.11
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3368,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3414,
+   "place mm": [
+    -21.19,
+    -80.2,
+    43.88
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 3,
+   "of those by greatest part": {
+    "5": 3
+   },
+   "nearest point of mine": {
+    "number": 6520,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3416,
+   "place mm": [
+    -30.36,
+    -77.54,
+    37.98
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6465,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3417,
+   "place mm": [
+    -30.36,
+    -77.54,
+    37.98
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6465,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3419,
+   "place mm": [
+    -37.8,
+    -79.81,
+    32.01
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6460,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3420,
+   "place mm": [
+    -37.8,
+    -79.81,
+    32.01
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6460,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3425,
+   "place mm": [
+    -26.52,
+    -77.34,
+    41.97
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2641,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3426,
+   "place mm": [
+    -26.52,
+    -77.34,
+    41.97
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 2641,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3429,
+   "place mm": [
+    -0.88,
+    -89.92,
+    45.45
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3381,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3430,
+   "place mm": [
+    -0.88,
+    -89.92,
+    45.45
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3381,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3432,
+   "place mm": [
+    -10.65,
+    -81.82,
+    49.3
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2833,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3434,
+   "place mm": [
+    -17.66,
+    -81.18,
+    45.29
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 3383,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3436,
+   "place mm": [
+    -10.74,
+    -84.63,
+    46.85
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 3384,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3438,
+   "place mm": [
+    -7.32,
+    -87.32,
+    46.29
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6516,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3439,
+   "place mm": [
+    -7.32,
+    -87.32,
+    46.29
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6516,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3445,
+   "place mm": [
+    40.32,
+    -82.92,
+    35.66
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 2966,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3447,
+   "place mm": [
+    38.77,
+    -81.51,
+    36.29
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3391,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3448,
+   "place mm": [
+    38.77,
+    -81.51,
+    36.29
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3391,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3450,
+   "place mm": [
+    5.69,
+    -90.19,
+    45.42
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3392,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3451,
+   "place mm": [
+    5.69,
+    -90.19,
+    45.42
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3392,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3454,
+   "place mm": [
+    36.71,
+    -78.99,
+    40.53
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6494,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3455,
+   "place mm": [
+    36.71,
+    -78.99,
+    40.53
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6494,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3458,
+   "place mm": [
+    23.16,
+    -84.31,
+    43.97
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6505,
+    "part": 5,
+    "mm away": 0.081
+   }
+  },
+  {
+   "his number": 3459,
+   "place mm": [
+    23.16,
+    -84.31,
+    43.97
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6505,
+    "part": 5,
+    "mm away": 0.081
+   }
+  },
+  {
+   "his number": 3461,
+   "place mm": [
+    19.77,
+    -84.35,
+    43.84
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6506,
+    "part": 5,
+    "mm away": 0.103
+   }
+  },
+  {
+   "his number": 3463,
+   "place mm": [
+    27.3,
+    -83.37,
+    44.42
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3081,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3464,
+   "place mm": [
+    27.3,
+    -83.37,
+    44.42
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3081,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3474,
+   "place mm": [
+    3.48,
+    -89.94,
+    45.62
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6512,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3475,
+   "place mm": [
+    3.48,
+    -89.94,
+    45.62
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 6512,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3477,
+   "place mm": [
+    13.64,
+    -88.69,
+    45.0
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6508,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3479,
+   "place mm": [
+    16.68,
+    -86.56,
+    44.49
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 6507,
+    "part": 5,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3481,
+   "place mm": [
+    10.71,
+    -89.64,
+    45.39
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 2,
+   "of those by greatest part": {
+    "5": 2
+   },
+   "nearest point of mine": {
+    "number": 3406,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3483,
+   "place mm": [
+    8.1,
+    -90.48,
+    45.14
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3407,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 3484,
+   "place mm": [
+    8.1,
+    -90.48,
+    45.14
+   ],
+   "uv": [
+    0.40205,
+    0.47942
+   ],
+   "his triangles on it": 1,
+   "of those by greatest part": {
+    "5": 1
+   },
+   "nearest point of mine": {
+    "number": 3407,
+    "part": 0,
+    "mm away": 0.0
+   }
+  }
+ ],
+ "the unused ones named": [
+  {
+   "his number": 3753,
+   "place mm": [
+    -90.72,
+    -31.58,
+    -92.24
+   ],
+   "uv": [
+    0.0092,
+    0.23025
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 3676,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6429,
+   "place mm": [
+    84.94,
+    -108.05,
+    -91.61
+   ],
+   "uv": [
+    0.24471,
+    0.68518
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 3700,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6430,
+   "place mm": [
+    79.68,
+    -93.55,
+    -120.6
+   ],
+   "uv": [
+    0.25322,
+    0.73633
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 3698,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6897,
+   "place mm": [
+    58.82,
+    -53.62,
+    -152.76
+   ],
+   "uv": [
+    0.82661,
+    0.59854
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5090,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6898,
+   "place mm": [
+    62.84,
+    -55.18,
+    -149.14
+   ],
+   "uv": [
+    0.83295,
+    0.59968
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5093,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6899,
+   "place mm": [
+    64.94,
+    -54.54,
+    -147.29
+   ],
+   "uv": [
+    0.83642,
+    0.59886
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5097,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6900,
+   "place mm": [
+    68.29,
+    -53.83,
+    -143.4
+   ],
+   "uv": [
+    0.84264,
+    0.59803
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5103,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6901,
+   "place mm": [
+    70.87,
+    -53.72,
+    -138.66
+   ],
+   "uv": [
+    0.84877,
+    0.59826
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5109,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6902,
+   "place mm": [
+    74.06,
+    -50.07,
+    -133.19
+   ],
+   "uv": [
+    0.85682,
+    0.59466
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5119,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6903,
+   "place mm": [
+    77.32,
+    -43.14,
+    -127.94
+   ],
+   "uv": [
+    0.86551,
+    0.58683
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5136,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6904,
+   "place mm": [
+    80.84,
+    -35.81,
+    -120.68
+   ],
+   "uv": [
+    0.87663,
+    0.57753
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5163,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6905,
+   "place mm": [
+    82.56,
+    -28.92,
+    -121.86
+   ],
+   "uv": [
+    0.87749,
+    0.56796
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5168,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6906,
+   "place mm": [
+    83.9,
+    -20.61,
+    -122.13
+   ],
+   "uv": [
+    0.87854,
+    0.55672
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5182,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6907,
+   "place mm": [
+    86.32,
+    -15.44,
+    -120.8
+   ],
+   "uv": [
+    0.8817,
+    0.54865
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5218,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6908,
+   "place mm": [
+    87.86,
+    -8.48,
+    -117.32
+   ],
+   "uv": [
+    0.88599,
+    0.53812
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5245,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6909,
+   "place mm": [
+    89.22,
+    -3.75,
+    -114.18
+   ],
+   "uv": [
+    0.88973,
+    0.53026
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5260,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6910,
+   "place mm": [
+    89.42,
+    -2.76,
+    -87.07
+   ],
+   "uv": [
+    0.92285,
+    0.51764
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5266,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6911,
+   "place mm": [
+    89.69,
+    -6.23,
+    -82.64
+   ],
+   "uv": [
+    0.9298,
+    0.52089
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5268,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6912,
+   "place mm": [
+    90.65,
+    1.17,
+    -94.53
+   ],
+   "uv": [
+    0.91272,
+    0.51464
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5278,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6913,
+   "place mm": [
+    91.39,
+    -11.78,
+    -78.23
+   ],
+   "uv": [
+    0.9375,
+    0.52697
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5284,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6914,
+   "place mm": [
+    90.27,
+    -0.07,
+    -110.44
+   ],
+   "uv": [
+    0.8939,
+    0.52347
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5286,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6915,
+   "place mm": [
+    90.7,
+    1.25,
+    -98.27
+   ],
+   "uv": [
+    0.90809,
+    0.51635
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5288,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6916,
+   "place mm": [
+    91.04,
+    1.38,
+    -109.11
+   ],
+   "uv": [
+    0.89557,
+    0.5206
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5296,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6917,
+   "place mm": [
+    91.23,
+    -15.05,
+    -78.91
+   ],
+   "uv": [
+    0.93684,
+    0.53317
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5297,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6918,
+   "place mm": [
+    92.91,
+    -8.58,
+    -79.52
+   ],
+   "uv": [
+    0.93568,
+    0.52119
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5301,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6919,
+   "place mm": [
+    91.48,
+    -18.38,
+    -77.14
+   ],
+   "uv": [
+    0.93962,
+    0.53785
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5309,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6920,
+   "place mm": [
+    91.39,
+    -30.09,
+    -75.14
+   ],
+   "uv": [
+    0.94174,
+    0.55701
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5312,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6921,
+   "place mm": [
+    91.49,
+    -23.99,
+    -76.09
+   ],
+   "uv": [
+    0.94104,
+    0.54701
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5317,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6922,
+   "place mm": [
+    92.36,
+    -26.23,
+    -74.56
+   ],
+   "uv": [
+    0.94338,
+    0.54942
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5330,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6923,
+   "place mm": [
+    92.97,
+    -21.22,
+    -75.63
+   ],
+   "uv": [
+    0.94228,
+    0.54084
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5340,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6924,
+   "place mm": [
+    92.03,
+    -32.93,
+    -62.87
+   ],
+   "uv": [
+    0.95929,
+    0.55567
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5343,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6925,
+   "place mm": [
+    91.92,
+    -28.19,
+    -73.92
+   ],
+   "uv": [
+    0.94394,
+    0.55284
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5350,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6926,
+   "place mm": [
+    92.58,
+    -35.09,
+    -56.24
+   ],
+   "uv": [
+    0.96868,
+    0.55523
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5360,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6927,
+   "place mm": [
+    -98.25,
+    2.01,
+    -93.22
+   ],
+   "uv": [
+    0.58371,
+    0.50927
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5502,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6928,
+   "place mm": [
+    -98.82,
+    -0.22,
+    -90.53
+   ],
+   "uv": [
+    0.57965,
+    0.51094
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5510,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6929,
+   "place mm": [
+    -97.05,
+    -11.19,
+    -83.35
+   ],
+   "uv": [
+    0.56895,
+    0.52527
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5522,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6930,
+   "place mm": [
+    -96.67,
+    -4.88,
+    -83.99
+   ],
+   "uv": [
+    0.57111,
+    0.51556
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5528,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6931,
+   "place mm": [
+    -96.86,
+    5.39,
+    -100.91
+   ],
+   "uv": [
+    0.59422,
+    0.50886
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5537,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6932,
+   "place mm": [
+    -96.11,
+    5.5,
+    -107.57
+   ],
+   "uv": [
+    0.602,
+    0.51211
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5552,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6933,
+   "place mm": [
+    -96.15,
+    4.29,
+    -95.11
+   ],
+   "uv": [
+    0.58754,
+    0.50772
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5559,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6934,
+   "place mm": [
+    -96.92,
+    -20.84,
+    -82.86
+   ],
+   "uv": [
+    0.56755,
+    0.54061
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5560,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6935,
+   "place mm": [
+    -95.71,
+    -33.18,
+    -83.11
+   ],
+   "uv": [
+    0.56911,
+    0.56076
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5571,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6936,
+   "place mm": [
+    -95.48,
+    2.83,
+    -91.04
+   ],
+   "uv": [
+    0.58249,
+    0.50792
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5574,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6937,
+   "place mm": [
+    -94.91,
+    -19.93,
+    -78.55
+   ],
+   "uv": [
+    0.56248,
+    0.53863
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5577,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6938,
+   "place mm": [
+    -93.75,
+    1.92,
+    -114.1
+   ],
+   "uv": [
+    0.60954,
+    0.52049
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5582,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6939,
+   "place mm": [
+    -94.55,
+    -27.0,
+    -80.16
+   ],
+   "uv": [
+    0.565,
+    0.55117
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5586,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6940,
+   "place mm": [
+    -92.74,
+    -2.76,
+    -116.95
+   ],
+   "uv": [
+    0.61231,
+    0.52807
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5595,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6941,
+   "place mm": [
+    -92.91,
+    -29.64,
+    -73.06
+   ],
+   "uv": [
+    0.55598,
+    0.55404
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5607,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6942,
+   "place mm": [
+    -90.32,
+    -14.67,
+    -120.38
+   ],
+   "uv": [
+    0.61623,
+    0.54552
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5627,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6943,
+   "place mm": [
+    -91.79,
+    -8.82,
+    -118.84
+   ],
+   "uv": [
+    0.61409,
+    0.53696
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5630,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6944,
+   "place mm": [
+    -88.04,
+    -19.03,
+    -121.4
+   ],
+   "uv": [
+    0.61878,
+    0.55239
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5661,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6945,
+   "place mm": [
+    -85.85,
+    -28.86,
+    -121.38
+   ],
+   "uv": [
+    0.6206,
+    0.56592
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5664,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6946,
+   "place mm": [
+    -83.77,
+    -30.78,
+    -123.59
+   ],
+   "uv": [
+    0.62465,
+    0.56938
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5704,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6947,
+   "place mm": [
+    -82.58,
+    -36.24,
+    -124.24
+   ],
+   "uv": [
+    0.62673,
+    0.57649
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5718,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6948,
+   "place mm": [
+    -80.41,
+    -43.28,
+    -127.41
+   ],
+   "uv": [
+    0.63245,
+    0.58522
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5740,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6949,
+   "place mm": [
+    -77.94,
+    -48.62,
+    -131.4
+   ],
+   "uv": [
+    0.639,
+    0.59144
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5758,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6950,
+   "place mm": [
+    -74.28,
+    -53.53,
+    -136.32
+   ],
+   "uv": [
+    0.64728,
+    0.59701
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5786,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6951,
+   "place mm": [
+    -68.82,
+    -55.77,
+    -144.94
+   ],
+   "uv": [
+    0.65944,
+    0.59903
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5800,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6952,
+   "place mm": [
+    -92.7,
+    -30.07,
+    -68.36
+   ],
+   "uv": [
+    0.54937,
+    0.55279
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 3463,
+    "part": 0,
+    "mm away": 0.0
+   }
+  },
+  {
+   "his number": 6953,
+   "place mm": [
+    90.92,
+    -31.47,
+    -71.33
+   ],
+   "uv": [
+    0.94685,
+    0.55823
+   ],
+   "his triangles on it": 0,
+   "of those by greatest part": {},
+   "nearest point of mine": {
+    "number": 5830,
+    "part": 0,
+    "mm away": 0.0
+   }
+  }
+ ],
+ "target keys his/mine": [
+  [
+   "POSITION"
+  ],
+  [
+   "POSITION"
+  ]
+ ],
+ "matched points that differ": {
+  "points": 196,
+  "moved at rest": 191,
+  "farthest at rest mm": 1.0,
+  "rest move mm, counts": {
+   "0": 5,
+   "0 to 0.25": 41,
+   "0.25 to 0.5": 49,
+   "0.5 to 0.75": 42,
+   "0.75 to 1.0": 59,
+   "over 1.0": 0
+  },
+  "normal differs": 2,
+  "greatest normal difference": 0.0331,
+  "shapes whose full step differs: [points, greatest mm or unit]": {
+   "jawOpen": [
+    194,
+    2.326
+   ]
+  },
+  "shapes whose full step is the same on every matched point": 67
+ },
+ "the differing points named": [
+  {
+   "mine": 2548,
+   "his": 2548,
+   "place mm (his)": [
+    3.13,
+    -82.78,
+    50.97
+   ],
+   "rest mm": 0.397,
+   "jawOpen step mm": 0.924
+  },
+  {
+   "mine": 2551,
+   "his": 2551,
+   "place mm (his)": [
+    1.59,
+    -84.61,
+    55.21
+   ],
+   "rest mm": 0.051,
+   "jawOpen step mm": 0.118
+  },
+  {
+   "mine": 2553,
+   "his": 2553,
+   "place mm (his)": [
+    -0.04,
+    -81.7,
+    53.13
+   ],
+   "rest mm": 0.759,
+   "jawOpen step mm": 1.766
+  },
+  {
+   "mine": 2554,
+   "his": 2554,
+   "place mm (his)": [
+    0.54,
+    -81.79,
+    52.92
+   ],
+   "rest mm": 0.674,
+   "jawOpen step mm": 1.567
+  },
+  {
+   "mine": 2555,
+   "his": 2555,
+   "place mm (his)": [
+    2.55,
+    -82.67,
+    51.25
+   ],
+   "rest mm": 0.375,
+   "jawOpen step mm": 0.873
+  },
+  {
+   "mine": 2559,
+   "his": 2559,
+   "place mm (his)": [
+    0.2,
+    -79.15,
+    55.72
+   ],
+   "rest mm": 0.269,
+   "jawOpen step mm": 0.626
+  },
+  {
+   "mine": 2560,
+   "his": 2560,
+   "place mm (his)": [
+    0.17,
+    -78.18,
+    56.37
+   ],
+   "rest mm": 0.095,
+   "jawOpen step mm": 0.22
+  },
+  {
+   "mine": 2563,
+   "his": 2563,
+   "place mm (his)": [
+    0.55,
+    -80.77,
+    54.25
+   ],
+   "rest mm": 0.722,
+   "jawOpen step mm": 1.68
+  },
+  {
+   "mine": 2564,
+   "his": 2564,
+   "place mm (his)": [
+    0.81,
+    -80.72,
+    54.27
+   ],
+   "rest mm": 0.702,
+   "jawOpen step mm": 1.632
+  },
+  {
+   "mine": 2565,
+   "his": 2565,
+   "place mm (his)": [
+    0.35,
+    -79.86,
+    55.16
+   ],
+   "rest mm": 0.43,
+   "jawOpen step mm": 1.0
+  },
+  {
+   "mine": 2566,
+   "his": 2566,
+   "place mm (his)": [
+    0.54,
+    -79.27,
+    55.61
+   ],
+   "rest mm": 0.281,
+   "jawOpen step mm": 0.654
+  },
+  {
+   "mine": 2568,
+   "his": 2568,
+   "place mm (his)": [
+    1.46,
+    -82.3,
+    51.82
+   ],
+   "rest mm": 0.54,
+   "jawOpen step mm": 1.257
+  },
+  {
+   "mine": 2569,
+   "his": 2569,
+   "place mm (his)": [
+    2.0,
+    -82.45,
+    51.4
+   ],
+   "rest mm": 0.437,
+   "jawOpen step mm": 1.015
+  },
+  {
+   "mine": 2570,
+   "his": 2570,
+   "place mm (his)": [
+    0.95,
+    -82.06,
+    52.38
+   ],
+   "rest mm": 0.583,
+   "jawOpen step mm": 1.356
+  },
+  {
+   "mine": 2581,
+   "his": 2582,
+   "place mm (his)": [
+    -3.03,
+    -84.29,
+    50.29
+   ],
+   "rest mm": 0.121,
+   "jawOpen step mm": 0.282
+  },
+  {
+   "mine": 2675,
+   "his": 2681,
+   "place mm (his)": [
+    -5.21,
+    -77.88,
+    56.06
+   ],
+   "rest mm": 0.064,
+   "jawOpen step mm": 0.149
+  },
+  {
+   "mine": 2688,
+   "his": 2694,
+   "place mm (his)": [
+    -2.31,
+    -77.7,
+    56.61
+   ],
+   "rest mm": 0.043,
+   "jawOpen step mm": 0.099
+  },
+  {
+   "mine": 2689,
+   "his": 2695,
+   "place mm (his)": [
+    -4.24,
+    -79.12,
+    55.23
+   ],
+   "rest mm": 0.292,
+   "jawOpen step mm": 0.679
+  },
+  {
+   "mine": 2703,
+   "his": 2709,
+   "place mm (his)": [
+    -1.64,
+    -79.17,
+    55.64
+   ],
+   "rest mm": 0.291,
+   "jawOpen step mm": 0.678
+  },
+  {
+   "mine": 2705,
+   "his": 2711,
+   "place mm (his)": [
+    -4.86,
+    -80.02,
+    54.26
+   ],
+   "rest mm": 0.526,
+   "jawOpen step mm": 1.223
+  },
+  {
+   "mine": 2717,
+   "his": 2723,
+   "place mm (his)": [
+    -2.19,
+    -80.1,
+    54.78
+   ],
+   "rest mm": 0.565,
+   "jawOpen step mm": 1.313
+  },
+  {
+   "mine": 2719,
+   "his": 2725,
+   "place mm (his)": [
+    -5.08,
+    -80.68,
+    53.59
+   ],
+   "rest mm": 0.721,
+   "jawOpen step mm": 1.677
+  },
+  {
+   "mine": 2720,
+   "his": 2726,
+   "place mm (his)": [
+    -5.24,
+    -80.62,
+    53.59
+   ],
+   "rest mm": 0.703,
+   "jawOpen step mm": 1.635
+  },
+  {
+   "mine": 2722,
+   "his": 2728,
+   "place mm (his)": [
+    -5.44,
+    -78.86,
+    55.15
+   ],
+   "rest mm": 0.214,
+   "jawOpen step mm": 0.498
+  },
+  {
+   "mine": 2730,
+   "his": 2736,
+   "place mm (his)": [
+    -2.32,
+    -80.79,
+    54.1
+   ],
+   "rest mm": 0.82,
+   "jawOpen step mm": 1.907
+  },
+  {
+   "mine": 2731,
+   "his": 2737,
+   "place mm (his)": [
+    -2.46,
+    -80.69,
+    54.19
+   ],
+   "rest mm": 0.781,
+   "jawOpen step mm": 1.817
+  },
+  {
+   "mine": 2733,
+   "his": 2739,
+   "place mm (his)": [
+    -5.25,
+    -79.77,
+    54.39
+   ],
+   "rest mm": 0.431,
+   "jawOpen step mm": 1.002
+  },
+  {
+   "mine": 2744,
+   "his": 2750,
+   "place mm (his)": [
+    -2.37,
+    -79.25,
+    55.49
+   ],
+   "rest mm": 0.311,
+   "jawOpen step mm": 0.724
+  },
+  {
+   "mine": 2773,
+   "his": 2779,
+   "place mm (his)": [
+    -4.76,
+    -85.26,
+    56.5
+   ],
+   "rest mm": 0.007,
+   "jawOpen step mm": 0.017
+  },
+  {
+   "mine": 2775,
+   "his": 2781,
+   "place mm (his)": [
+    -5.3,
+    -81.94,
+    53.67
+   ],
+   "rest mm": 0.59,
+   "jawOpen step mm": 1.372
+  },
+  {
+   "mine": 2777,
+   "his": 2783,
+   "place mm (his)": [
+    -4.3,
+    -81.77,
+    52.89
+   ],
+   "rest mm": 0.727,
+   "jawOpen step mm": 1.691
+  },
+  {
+   "mine": 2778,
+   "his": 2784,
+   "place mm (his)": [
+    -5.76,
+    -81.49,
+    52.63
+   ],
+   "rest mm": 0.689,
+   "jawOpen step mm": 1.603
+  },
+  {
+   "mine": 2779,
+   "his": 2785,
+   "place mm (his)": [
+    -4.85,
+    -81.59,
+    52.81
+   ],
+   "rest mm": 0.753,
+   "jawOpen step mm": 1.752
+  },
+  {
+   "mine": 2780,
+   "his": 2786,
+   "place mm (his)": [
+    -3.68,
+    -81.79,
+    51.99
+   ],
+   "rest mm": 0.792,
+   "jawOpen step mm": 1.843
+  },
+  {
+   "mine": 2781,
+   "his": 2787,
+   "place mm (his)": [
+    -2.2,
+    -82.09,
+    52.91
+   ],
+   "rest mm": 0.719,
+   "jawOpen step mm": 1.672
+  },
+  {
+   "mine": 2799,
+   "his": 2805,
+   "place mm (his)": [
+    -0.82,
+    -85.39,
+    56.2
+   ],
+   "rest mm": 0.006,
+   "jawOpen step mm": 0.013
+  },
+  {
+   "mine": 2800,
+   "his": 2806,
+   "place mm (his)": [
+    -2.73,
+    -82.42,
+    53.92
+   ],
+   "rest mm": 0.598,
+   "jawOpen step mm": 1.39
+  },
+  {
+   "mine": 2801,
+   "his": 2807,
+   "place mm (his)": [
+    -1.8,
+    -81.81,
+    53.08
+   ],
+   "rest mm": 0.814,
+   "jawOpen step mm": 1.894
+  },
+  {
+   "mine": 2802,
+   "his": 2808,
+   "place mm (his)": [
+    -2.29,
+    -81.93,
+    52.91
+   ],
+   "rest mm": 0.783,
+   "jawOpen step mm": 1.821
+  },
+  {
+   "mine": 2803,
+   "his": 2809,
+   "place mm (his)": [
+    -1.23,
+    -82.18,
+    52.82
+   ],
+   "rest mm": 0.613,
+   "jawOpen step mm": 1.425
+  },
+  {
+   "mine": 2804,
+   "his": 2810,
+   "place mm (his)": [
+    -0.47,
+    -82.25,
+    52.49
+   ],
+   "rest mm": 0.589,
+   "jawOpen step mm": 1.371
+  },
+  {
+   "mine": 2805,
+   "his": 2811,
+   "place mm (his)": [
+    0.86,
+    -82.4,
+    52.09
+   ],
+   "rest mm": 0.478,
+   "jawOpen step mm": 1.113
+  },
+  {
+   "mine": 2806,
+   "his": 2812,
+   "place mm (his)": [
+    0.26,
+    -84.4,
+    50.26
+   ],
+   "rest mm": 0.074,
+   "jawOpen step mm": 0.172
+  },
+  {
+   "mine": 2830,
+   "his": 2836,
+   "place mm (his)": [
+    -9.98,
+    -80.68,
+    51.54
+   ],
+   "rest mm": 0.382,
+   "jawOpen step mm": 0.889
+  },
+  {
+   "mine": 2832,
+   "his": 2838,
+   "place mm (his)": [
+    -9.98,
+    -80.73,
+    51.51
+   ],
+   "rest mm": 0.376,
+   "jawOpen step mm": 0.874
+  },
+  {
+   "mine": 2841,
+   "his": 2847,
+   "place mm (his)": [
+    -7.51,
+    -82.02,
+    54.25
+   ],
+   "rest mm": 0.385,
+   "jawOpen step mm": 0.895
+  },
+  {
+   "mine": 2842,
+   "his": 2848,
+   "place mm (his)": [
+    -7.65,
+    -81.52,
+    52.6
+   ],
+   "rest mm": 0.474,
+   "jawOpen step mm": 1.103
+  },
+  {
+   "mine": 2843,
+   "his": 2849,
+   "place mm (his)": [
+    -8.92,
+    -81.0,
+    52.12
+   ],
+   "rest mm": 0.484,
+   "jawOpen step mm": 1.126
+  },
+  {
+   "mine": 2844,
+   "his": 2850,
+   "place mm (his)": [
+    -7.62,
+    -81.26,
+    52.33
+   ],
+   "rest mm": 0.561,
+   "jawOpen step mm": 1.305
+  },
+  {
+   "mine": 2845,
+   "his": 2851,
+   "place mm (his)": [
+    -7.24,
+    -81.48,
+    51.43
+   ],
+   "rest mm": 0.522,
+   "jawOpen step mm": 1.215
+  },
+  {
+   "mine": 2846,
+   "his": 2852,
+   "place mm (his)": [
+    -6.38,
+    -82.23,
+    51.86
+   ],
+   "rest mm": 0.426,
+   "jawOpen step mm": 0.991
+  },
+  {
+   "mine": 2847,
+   "his": 2853,
+   "place mm (his)": [
+    -6.73,
+    -83.72,
+    49.88
+   ],
+   "rest mm": 0.106,
+   "jawOpen step mm": 0.246
+  },
+  {
+   "mine": 2850,
+   "his": 2856,
+   "place mm (his)": [
+    -9.11,
+    -76.74,
+    51.91
+   ],
+   "rest mm": 0.001,
+   "jawOpen step mm": 0.001
+  },
+  {
+   "mine": 2851,
+   "his": 2857,
+   "place mm (his)": [
+    -9.39,
+    -79.92,
+    52.92
+   ],
+   "rest mm": 0.273,
+   "jawOpen step mm": 0.634
+  },
+  {
+   "mine": 2852,
+   "his": 2858,
+   "place mm (his)": [
+    -8.28,
+    -80.4,
+    52.92
+   ],
+   "rest mm": 0.421,
+   "jawOpen step mm": 0.979
+  },
+  {
+   "mine": 2853,
+   "his": 2859,
+   "place mm (his)": [
+    -7.88,
+    -80.69,
+    52.73
+   ],
+   "rest mm": 0.537,
+   "jawOpen step mm": 1.249
+  },
+  {
+   "mine": 2854,
+   "his": 2860,
+   "place mm (his)": [
+    -7.66,
+    -80.59,
+    52.89
+   ],
+   "rest mm": 0.521,
+   "jawOpen step mm": 1.211
+  },
+  {
+   "mine": 2855,
+   "his": 2861,
+   "place mm (his)": [
+    -7.48,
+    -79.92,
+    53.61
+   ],
+   "rest mm": 0.381,
+   "jawOpen step mm": 0.886
+  },
+  {
+   "mine": 2856,
+   "his": 2862,
+   "place mm (his)": [
+    -6.93,
+    -79.08,
+    54.57
+   ],
+   "rest mm": 0.224,
+   "jawOpen step mm": 0.522
+  },
+  {
+   "mine": 2857,
+   "his": 2863,
+   "place mm (his)": [
+    -8.34,
+    -78.02,
+    55.16
+   ],
+   "rest mm": 0.054,
+   "jawOpen step mm": 0.126
+  },
+  {
+   "mine": 2868,
+   "his": 2874,
+   "place mm (his)": [
+    -10.24,
+    -80.37,
+    51.83
+   ],
+   "rest mm": 0.324,
+   "jawOpen step mm": 0.754
+  },
+  {
+   "mine": 2869,
+   "his": 2875,
+   "place mm (his)": [
+    -10.16,
+    -79.56,
+    52.66
+   ],
+   "rest mm": 0.203,
+   "jawOpen step mm": 0.473
+  },
+  {
+   "mine": 2870,
+   "his": 2876,
+   "place mm (his)": [
+    -9.81,
+    -78.94,
+    53.7
+   ],
+   "rest mm": 0.147,
+   "jawOpen step mm": 0.342
+  },
+  {
+   "mine": 2878,
+   "his": 2885,
+   "place mm (his)": [
+    20.85,
+    -83.72,
+    46.74
+   ],
+   "rest mm": 0.215,
+   "jawOpen step mm": 0.499
+  },
+  {
+   "mine": 2879,
+   "his": 2886,
+   "place mm (his)": [
+    30.06,
+    -83.91,
+    43.27
+   ],
+   "rest mm": 0.308,
+   "jawOpen step mm": 0.716
+  },
+  {
+   "mine": 2886,
+   "his": 2896,
+   "place mm (his)": [
+    5.4,
+    -82.52,
+    50.72
+   ],
+   "rest mm": 0.497,
+   "jawOpen step mm": 1.155
+  },
+  {
+   "mine": 2897,
+   "his": 2912,
+   "place mm (his)": [
+    30.43,
+    -83.23,
+    44.9
+   ],
+   "rest mm": 0.391,
+   "jawOpen step mm": 0.909
+  },
+  {
+   "mine": 2900,
+   "his": 2915,
+   "place mm (his)": [
+    30.36,
+    -83.04,
+    44.5
+   ],
+   "rest mm": 0.354,
+   "jawOpen step mm": 0.822
+  },
+  {
+   "mine": 2906,
+   "his": 2921,
+   "place mm (his)": [
+    31.01,
+    -82.47,
+    43.26
+   ],
+   "rest mm": 0.372,
+   "jawOpen step mm": 0.864
+  },
+  {
+   "mine": 2913,
+   "his": 2928,
+   "place mm (his)": [
+    32.15,
+    -81.66,
+    42.15
+   ],
+   "rest mm": 0.268,
+   "jawOpen step mm": 0.623
+  },
+  {
+   "mine": 2914,
+   "his": 2929,
+   "place mm (his)": [
+    31.69,
+    -81.75,
+    42.53
+   ],
+   "rest mm": 0.274,
+   "jawOpen step mm": 0.638
+  },
+  {
+   "mine": 2918,
+   "his": 2933,
+   "place mm (his)": [
+    32.3,
+    -78.91,
+    44.46
+   ],
+   "rest mm": 0.013,
+   "jawOpen step mm": 0.031
+  },
+  {
+   "mine": 2920,
+   "his": 2935,
+   "place mm (his)": [
+    19.11,
+    -75.76,
+    53.11
+   ],
+   "rest mm": 0.001,
+   "jawOpen step mm": 0.002
+  },
+  {
+   "mine": 2922,
+   "his": 2937,
+   "place mm (his)": [
+    23.27,
+    -78.69,
+    48.86
+   ],
+   "rest mm": 0.018,
+   "jawOpen step mm": 0.041
+  },
+  {
+   "mine": 2928,
+   "his": 2943,
+   "place mm (his)": [
+    31.24,
+    -81.82,
+    43.02
+   ],
+   "rest mm": 0.3,
+   "jawOpen step mm": 0.697
+  },
+  {
+   "mine": 2932,
+   "his": 2947,
+   "place mm (his)": [
+    18.78,
+    -77.03,
+    51.99
+   ],
+   "rest mm": 0.154,
+   "jawOpen step mm": 0.358
+  },
+  {
+   "mine": 2933,
+   "his": 2948,
+   "place mm (his)": [
+    21.31,
+    -77.41,
+    50.66
+   ],
+   "rest mm": 0.04,
+   "jawOpen step mm": 0.092
+  },
+  {
+   "mine": 2936,
+   "his": 2951,
+   "place mm (his)": [
+    22.51,
+    -80.32,
+    47.78
+   ],
+   "rest mm": 0.364,
+   "jawOpen step mm": 0.846
+  },
+  {
+   "mine": 2939,
+   "his": 2954,
+   "place mm (his)": [
+    23.58,
+    -81.21,
+    46.66
+   ],
+   "rest mm": 0.146,
+   "jawOpen step mm": 0.34
+  },
+  {
+   "mine": 2949,
+   "his": 2965,
+   "place mm (his)": [
+    15.71,
+    -77.05,
+    53.27
+   ],
+   "rest mm": 0.206,
+   "jawOpen step mm": 0.48
+  },
+  {
+   "mine": 2950,
+   "his": 2966,
+   "place mm (his)": [
+    15.74,
+    -76.17,
+    54.22
+   ],
+   "rest mm": 0.041,
+   "jawOpen step mm": 0.096
+  },
+  {
+   "mine": 2951,
+   "his": 2967,
+   "place mm (his)": [
+    18.78,
+    -78.35,
+    50.72
+   ],
+   "rest mm": 0.578,
+   "jawOpen step mm": 1.344
+  },
+  {
+   "mine": 2952,
+   "his": 2968,
+   "place mm (his)": [
+    20.93,
+    -78.93,
+    49.47
+   ],
+   "rest mm": 0.413,
+   "jawOpen step mm": 0.96
+  },
+  {
+   "mine": 2956,
+   "his": 2972,
+   "place mm (his)": [
+    21.35,
+    -80.16,
+    48.34
+   ],
+   "rest mm": 0.662,
+   "jawOpen step mm": 1.539
+  },
+  {
+   "mine": 2958,
+   "his": 2974,
+   "place mm (his)": [
+    22.97,
+    -79.61,
+    48.21
+   ],
+   "rest mm": 0.12,
+   "jawOpen step mm": 0.278
+  },
+  {
+   "mine": 2967,
+   "his": 2983,
+   "place mm (his)": [
+    13.76,
+    -76.88,
+    54.31
+   ],
+   "rest mm": 0.181,
+   "jawOpen step mm": 0.421
+  },
+  {
+   "mine": 2970,
+   "his": 2986,
+   "place mm (his)": [
+    18.95,
+    -79.37,
+    49.84
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 2971,
+   "his": 2987,
+   "place mm (his)": [
+    20.47,
+    -80.06,
+    48.74
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 2972,
+   "his": 2988,
+   "place mm (his)": [
+    18.21,
+    -79.48,
+    50.05
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 2973,
+   "his": 2989,
+   "place mm (his)": [
+    19.99,
+    -79.53,
+    49.33
+   ],
+   "rest mm": 0.894,
+   "jawOpen step mm": 2.079
+  },
+  {
+   "mine": 2976,
+   "his": 2992,
+   "place mm (his)": [
+    21.42,
+    -78.62,
+    49.56
+   ],
+   "rest mm": 0.217,
+   "jawOpen step mm": 0.504
+  },
+  {
+   "mine": 2985,
+   "his": 3001,
+   "place mm (his)": [
+    12.04,
+    -78.16,
+    53.65
+   ],
+   "rest mm": 0.521,
+   "jawOpen step mm": 1.211
+  },
+  {
+   "mine": 2986,
+   "his": 3002,
+   "place mm (his)": [
+    13.99,
+    -75.64,
+    55.59
+   ],
+   "rest mm": 0.001,
+   "jawOpen step mm": 0.001
+  },
+  {
+   "mine": 2987,
+   "his": 3003,
+   "place mm (his)": [
+    16.31,
+    -78.38,
+    51.7
+   ],
+   "rest mm": 0.694,
+   "jawOpen step mm": 1.613
+  },
+  {
+   "mine": 2988,
+   "his": 3004,
+   "place mm (his)": [
+    13.75,
+    -78.72,
+    52.4
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 2991,
+   "his": 3007,
+   "place mm (his)": [
+    18.51,
+    -78.94,
+    50.35
+   ],
+   "rest mm": 0.896,
+   "jawOpen step mm": 2.083
+  },
+  {
+   "mine": 2992,
+   "his": 3008,
+   "place mm (his)": [
+    20.01,
+    -78.78,
+    49.9
+   ],
+   "rest mm": 0.562,
+   "jawOpen step mm": 1.308
+  },
+  {
+   "mine": 2993,
+   "his": 3009,
+   "place mm (his)": [
+    17.05,
+    -78.48,
+    51.32
+   ],
+   "rest mm": 0.742,
+   "jawOpen step mm": 1.725
+  },
+  {
+   "mine": 2994,
+   "his": 3010,
+   "place mm (his)": [
+    20.71,
+    -77.8,
+    50.49
+   ],
+   "rest mm": 0.176,
+   "jawOpen step mm": 0.41
+  },
+  {
+   "mine": 3003,
+   "his": 3019,
+   "place mm (his)": [
+    5.09,
+    -77.59,
+    56.48
+   ],
+   "rest mm": 0.08,
+   "jawOpen step mm": 0.186
+  },
+  {
+   "mine": 3004,
+   "his": 3020,
+   "place mm (his)": [
+    11.52,
+    -79.15,
+    52.83
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3006,
+   "his": 3022,
+   "place mm (his)": [
+    16.99,
+    -79.31,
+    50.69
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3007,
+   "his": 3023,
+   "place mm (his)": [
+    14.58,
+    -79.47,
+    51.48
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3008,
+   "his": 3024,
+   "place mm (his)": [
+    16.13,
+    -79.47,
+    50.91
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3011,
+   "his": 3027,
+   "place mm (his)": [
+    18.55,
+    -77.11,
+    51.99
+   ],
+   "rest mm": 0.19,
+   "jawOpen step mm": 0.443
+  },
+  {
+   "mine": 3018,
+   "his": 3034,
+   "place mm (his)": [
+    2.64,
+    -77.7,
+    56.64
+   ],
+   "rest mm": 0.047,
+   "jawOpen step mm": 0.108
+  },
+  {
+   "mine": 3019,
+   "his": 3035,
+   "place mm (his)": [
+    4.41,
+    -78.89,
+    55.39
+   ],
+   "rest mm": 0.31,
+   "jawOpen step mm": 0.72
+  },
+  {
+   "mine": 3021,
+   "his": 3037,
+   "place mm (his)": [
+    12.36,
+    -79.64,
+    52.12
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3023,
+   "his": 3039,
+   "place mm (his)": [
+    16.52,
+    -79.09,
+    51.06
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3024,
+   "his": 3040,
+   "place mm (his)": [
+    14.49,
+    -79.35,
+    51.6
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3025,
+   "his": 3041,
+   "place mm (his)": [
+    15.08,
+    -78.87,
+    51.79
+   ],
+   "rest mm": 0.95,
+   "jawOpen step mm": 2.21
+  },
+  {
+   "mine": 3026,
+   "his": 3042,
+   "place mm (his)": [
+    12.92,
+    -79.16,
+    52.33
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3032,
+   "his": 3048,
+   "place mm (his)": [
+    2.01,
+    -79.05,
+    55.63
+   ],
+   "rest mm": 0.253,
+   "jawOpen step mm": 0.589
+  },
+  {
+   "mine": 3034,
+   "his": 3050,
+   "place mm (his)": [
+    5.28,
+    -79.73,
+    54.39
+   ],
+   "rest mm": 0.614,
+   "jawOpen step mm": 1.428
+  },
+  {
+   "mine": 3036,
+   "his": 3052,
+   "place mm (his)": [
+    12.31,
+    -79.67,
+    52.1
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3038,
+   "his": 3054,
+   "place mm (his)": [
+    15.19,
+    -78.3,
+    52.2
+   ],
+   "rest mm": 0.655,
+   "jawOpen step mm": 1.524
+  },
+  {
+   "mine": 3039,
+   "his": 3055,
+   "place mm (his)": [
+    12.84,
+    -78.73,
+    52.76
+   ],
+   "rest mm": 0.768,
+   "jawOpen step mm": 1.787
+  },
+  {
+   "mine": 3041,
+   "his": 3057,
+   "place mm (his)": [
+    13.91,
+    -77.56,
+    53.49
+   ],
+   "rest mm": 0.679,
+   "jawOpen step mm": 1.58
+  },
+  {
+   "mine": 3046,
+   "his": 3062,
+   "place mm (his)": [
+    2.83,
+    -79.89,
+    54.74
+   ],
+   "rest mm": 0.464,
+   "jawOpen step mm": 1.079
+  },
+  {
+   "mine": 3048,
+   "his": 3064,
+   "place mm (his)": [
+    6.05,
+    -80.32,
+    53.53
+   ],
+   "rest mm": 0.911,
+   "jawOpen step mm": 2.119
+  },
+  {
+   "mine": 3050,
+   "his": 3066,
+   "place mm (his)": [
+    5.7,
+    -78.68,
+    55.35
+   ],
+   "rest mm": 0.282,
+   "jawOpen step mm": 0.655
+  },
+  {
+   "mine": 3057,
+   "his": 3073,
+   "place mm (his)": [
+    3.56,
+    -80.5,
+    53.93
+   ],
+   "rest mm": 0.782,
+   "jawOpen step mm": 1.818
+  },
+  {
+   "mine": 3058,
+   "his": 3074,
+   "place mm (his)": [
+    3.31,
+    -80.64,
+    53.83
+   ],
+   "rest mm": 0.803,
+   "jawOpen step mm": 1.867
+  },
+  {
+   "mine": 3059,
+   "his": 3075,
+   "place mm (his)": [
+    5.84,
+    -80.12,
+    53.81
+   ],
+   "rest mm": 0.832,
+   "jawOpen step mm": 1.935
+  },
+  {
+   "mine": 3067,
+   "his": 3083,
+   "place mm (his)": [
+    3.24,
+    -79.71,
+    54.82
+   ],
+   "rest mm": 0.448,
+   "jawOpen step mm": 1.041
+  },
+  {
+   "mine": 3071,
+   "his": 3087,
+   "place mm (his)": [
+    31.09,
+    -85.44,
+    47.61
+   ],
+   "rest mm": 0.078,
+   "jawOpen step mm": 0.18
+  },
+  {
+   "mine": 3083,
+   "his": 3099,
+   "place mm (his)": [
+    22.63,
+    -82.31,
+    47.94
+   ],
+   "rest mm": 0.479,
+   "jawOpen step mm": 1.114
+  },
+  {
+   "mine": 3085,
+   "his": 3101,
+   "place mm (his)": [
+    22.29,
+    -81.89,
+    47.15
+   ],
+   "rest mm": 0.661,
+   "jawOpen step mm": 1.538
+  },
+  {
+   "mine": 3086,
+   "his": 3102,
+   "place mm (his)": [
+    23.48,
+    -82.07,
+    46.31
+   ],
+   "rest mm": 0.344,
+   "jawOpen step mm": 0.799
+  },
+  {
+   "mine": 3087,
+   "his": 3103,
+   "place mm (his)": [
+    21.72,
+    -83.17,
+    50.47
+   ],
+   "rest mm": 0.325,
+   "jawOpen step mm": 0.756
+  },
+  {
+   "mine": 3091,
+   "his": 3107,
+   "place mm (his)": [
+    19.67,
+    -81.5,
+    48.25
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3092,
+   "his": 3108,
+   "place mm (his)": [
+    20.28,
+    -81.83,
+    48.53
+   ],
+   "rest mm": 0.913,
+   "jawOpen step mm": 2.123
+  },
+  {
+   "mine": 3094,
+   "his": 3110,
+   "place mm (his)": [
+    21.69,
+    -81.74,
+    47.35
+   ],
+   "rest mm": 0.799,
+   "jawOpen step mm": 1.858
+  },
+  {
+   "mine": 3095,
+   "his": 3111,
+   "place mm (his)": [
+    20.47,
+    -81.54,
+    47.84
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3096,
+   "his": 3112,
+   "place mm (his)": [
+    5.95,
+    -83.65,
+    53.33
+   ],
+   "rest mm": 0.206,
+   "jawOpen step mm": 0.478
+  },
+  {
+   "mine": 3097,
+   "his": 3113,
+   "place mm (his)": [
+    21.32,
+    -83.0,
+    47.99
+   ],
+   "rest mm": 0.366,
+   "jawOpen step mm": 0.852
+  },
+  {
+   "mine": 3098,
+   "his": 3114,
+   "place mm (his)": [
+    5.84,
+    -81.56,
+    51.94
+   ],
+   "rest mm": 0.908,
+   "jawOpen step mm": 2.112
+  },
+  {
+   "mine": 3099,
+   "his": 3115,
+   "place mm (his)": [
+    5.9,
+    -81.95,
+    51.34
+   ],
+   "rest mm": 0.74,
+   "jawOpen step mm": 1.72
+  },
+  {
+   "mine": 3100,
+   "his": 3116,
+   "place mm (his)": [
+    6.17,
+    -82.3,
+    50.91
+   ],
+   "rest mm": 0.604,
+   "jawOpen step mm": 1.406
+  },
+  {
+   "mine": 3101,
+   "his": 3117,
+   "place mm (his)": [
+    5.96,
+    -82.47,
+    50.89
+   ],
+   "rest mm": 0.543,
+   "jawOpen step mm": 1.262
+  },
+  {
+   "mine": 3102,
+   "his": 3118,
+   "place mm (his)": [
+    5.02,
+    -82.62,
+    50.85
+   ],
+   "rest mm": 0.518,
+   "jawOpen step mm": 1.206
+  },
+  {
+   "mine": 3111,
+   "his": 3127,
+   "place mm (his)": [
+    20.25,
+    -76.96,
+    51.48
+   ],
+   "rest mm": 0.057,
+   "jawOpen step mm": 0.133
+  },
+  {
+   "mine": 3112,
+   "his": 3128,
+   "place mm (his)": [
+    19.13,
+    -78.26,
+    50.66
+   ],
+   "rest mm": 0.507,
+   "jawOpen step mm": 1.178
+  },
+  {
+   "mine": 3119,
+   "his": 3135,
+   "place mm (his)": [
+    2.74,
+    -81.54,
+    52.74
+   ],
+   "rest mm": 0.726,
+   "jawOpen step mm": 1.689
+  },
+  {
+   "mine": 3120,
+   "his": 3136,
+   "place mm (his)": [
+    3.23,
+    -81.67,
+    52.42
+   ],
+   "rest mm": 0.764,
+   "jawOpen step mm": 1.778
+  },
+  {
+   "mine": 3121,
+   "his": 3137,
+   "place mm (his)": [
+    3.47,
+    -82.0,
+    51.74
+   ],
+   "rest mm": 0.679,
+   "jawOpen step mm": 1.58
+  },
+  {
+   "mine": 3122,
+   "his": 3138,
+   "place mm (his)": [
+    3.7,
+    -82.3,
+    51.12
+   ],
+   "rest mm": 0.572,
+   "jawOpen step mm": 1.331
+  },
+  {
+   "mine": 3123,
+   "his": 3139,
+   "place mm (his)": [
+    4.02,
+    -82.71,
+    50.86
+   ],
+   "rest mm": 0.442,
+   "jawOpen step mm": 1.028
+  },
+  {
+   "mine": 3124,
+   "his": 3140,
+   "place mm (his)": [
+    3.64,
+    -82.81,
+    50.93
+   ],
+   "rest mm": 0.412,
+   "jawOpen step mm": 0.959
+  },
+  {
+   "mine": 3125,
+   "his": 3141,
+   "place mm (his)": [
+    3.6,
+    -82.8,
+    50.89
+   ],
+   "rest mm": 0.415,
+   "jawOpen step mm": 0.966
+  },
+  {
+   "mine": 3126,
+   "his": 3142,
+   "place mm (his)": [
+    13.85,
+    -84.69,
+    48.61
+   ],
+   "rest mm": 0.059,
+   "jawOpen step mm": 0.137
+  },
+  {
+   "mine": 3127,
+   "his": 3143,
+   "place mm (his)": [
+    13.31,
+    -81.82,
+    50.89
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3128,
+   "his": 3144,
+   "place mm (his)": [
+    14.49,
+    -81.56,
+    50.4
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3129,
+   "his": 3145,
+   "place mm (his)": [
+    15.45,
+    -81.47,
+    50.04
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3130,
+   "his": 3146,
+   "place mm (his)": [
+    14.5,
+    -81.62,
+    50.49
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3131,
+   "his": 3147,
+   "place mm (his)": [
+    14.69,
+    -82.15,
+    51.34
+   ],
+   "rest mm": 0.966,
+   "jawOpen step mm": 2.247
+  },
+  {
+   "mine": 3132,
+   "his": 3148,
+   "place mm (his)": [
+    15.29,
+    -83.4,
+    53.16
+   ],
+   "rest mm": 0.34,
+   "jawOpen step mm": 0.79
+  },
+  {
+   "mine": 3137,
+   "his": 3153,
+   "place mm (his)": [
+    17.44,
+    -84.37,
+    47.82
+   ],
+   "rest mm": 0.095,
+   "jawOpen step mm": 0.221
+  },
+  {
+   "mine": 3138,
+   "his": 3154,
+   "place mm (his)": [
+    17.42,
+    -81.75,
+    49.75
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3139,
+   "his": 3155,
+   "place mm (his)": [
+    18.37,
+    -81.61,
+    48.98
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3140,
+   "his": 3156,
+   "place mm (his)": [
+    18.22,
+    -81.49,
+    48.92
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3141,
+   "his": 3157,
+   "place mm (his)": [
+    17.51,
+    -81.55,
+    49.35
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3142,
+   "his": 3158,
+   "place mm (his)": [
+    17.75,
+    -82.09,
+    50.23
+   ],
+   "rest mm": 0.913,
+   "jawOpen step mm": 2.124
+  },
+  {
+   "mine": 3143,
+   "his": 3159,
+   "place mm (his)": [
+    18.52,
+    -83.46,
+    52.21
+   ],
+   "rest mm": 0.311,
+   "jawOpen step mm": 0.723
+  },
+  {
+   "mine": 3148,
+   "his": 3164,
+   "place mm (his)": [
+    11.96,
+    -83.45,
+    53.45
+   ],
+   "rest mm": 0.424,
+   "jawOpen step mm": 0.985
+  },
+  {
+   "mine": 3149,
+   "his": 3165,
+   "place mm (his)": [
+    11.62,
+    -82.31,
+    51.71
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3150,
+   "his": 3166,
+   "place mm (his)": [
+    11.46,
+    -81.88,
+    50.98
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3151,
+   "his": 3167,
+   "place mm (his)": [
+    12.17,
+    -81.67,
+    50.81
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3152,
+   "his": 3168,
+   "place mm (his)": [
+    11.03,
+    -81.86,
+    50.93
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3153,
+   "his": 3169,
+   "place mm (his)": [
+    9.66,
+    -82.11,
+    51.09
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3154,
+   "his": 3170,
+   "place mm (his)": [
+    10.46,
+    -84.52,
+    49.15
+   ],
+   "rest mm": 0.178,
+   "jawOpen step mm": 0.415
+  },
+  {
+   "mine": 3163,
+   "his": 3179,
+   "place mm (his)": [
+    8.88,
+    -83.6,
+    53.45
+   ],
+   "rest mm": 0.263,
+   "jawOpen step mm": 0.611
+  },
+  {
+   "mine": 3164,
+   "his": 3180,
+   "place mm (his)": [
+    8.54,
+    -81.45,
+    51.49
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3165,
+   "his": 3181,
+   "place mm (his)": [
+    8.55,
+    -81.85,
+    51.05
+   ],
+   "rest mm": 0.82,
+   "jawOpen step mm": 1.908
+  },
+  {
+   "mine": 3166,
+   "his": 3182,
+   "place mm (his)": [
+    9.14,
+    -82.03,
+    50.92
+   ],
+   "rest mm": 0.943,
+   "jawOpen step mm": 2.193
+  },
+  {
+   "mine": 3167,
+   "his": 3183,
+   "place mm (his)": [
+    8.08,
+    -82.22,
+    50.96
+   ],
+   "rest mm": 0.661,
+   "jawOpen step mm": 1.536
+  },
+  {
+   "mine": 3168,
+   "his": 3184,
+   "place mm (his)": [
+    7.17,
+    -82.33,
+    50.92
+   ],
+   "rest mm": 0.622,
+   "jawOpen step mm": 1.446
+  },
+  {
+   "mine": 3169,
+   "his": 3185,
+   "place mm (his)": [
+    7.62,
+    -84.11,
+    49.59
+   ],
+   "rest mm": 0.124,
+   "jawOpen step mm": 0.289
+  },
+  {
+   "mine": 3172,
+   "his": 3188,
+   "place mm (his)": [
+    8.18,
+    -78.06,
+    55.28
+   ],
+   "rest mm": 0.26,
+   "jawOpen step mm": 0.606
+  },
+  {
+   "mine": 3173,
+   "his": 3189,
+   "place mm (his)": [
+    8.41,
+    -79.48,
+    53.7
+   ],
+   "rest mm": 0.756,
+   "jawOpen step mm": 1.757
+  },
+  {
+   "mine": 3174,
+   "his": 3190,
+   "place mm (his)": [
+    8.38,
+    -79.98,
+    53.16
+   ],
+   "rest mm": 0.989,
+   "jawOpen step mm": 2.3
+  },
+  {
+   "mine": 3175,
+   "his": 3191,
+   "place mm (his)": [
+    9.57,
+    -79.86,
+    52.85
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3176,
+   "his": 3192,
+   "place mm (his)": [
+    7.76,
+    -79.47,
+    53.93
+   ],
+   "rest mm": 0.675,
+   "jawOpen step mm": 1.571
+  },
+  {
+   "mine": 3177,
+   "his": 3193,
+   "place mm (his)": [
+    6.88,
+    -78.72,
+    54.99
+   ],
+   "rest mm": 0.379,
+   "jawOpen step mm": 0.882
+  },
+  {
+   "mine": 3178,
+   "his": 3194,
+   "place mm (his)": [
+    8.2,
+    -77.51,
+    55.86
+   ],
+   "rest mm": 0.139,
+   "jawOpen step mm": 0.324
+  },
+  {
+   "mine": 3185,
+   "his": 3201,
+   "place mm (his)": [
+    11.04,
+    -78.79,
+    53.39
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3186,
+   "his": 3202,
+   "place mm (his)": [
+    10.66,
+    -79.36,
+    52.92
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3187,
+   "his": 3203,
+   "place mm (his)": [
+    10.58,
+    -79.68,
+    52.66
+   ],
+   "rest mm": 1.0,
+   "jawOpen step mm": 2.326
+  },
+  {
+   "mine": 3188,
+   "his": 3204,
+   "place mm (his)": [
+    9.94,
+    -79.09,
+    53.52
+   ],
+   "rest mm": 0.856,
+   "jawOpen step mm": 1.991
+  },
+  {
+   "mine": 3189,
+   "his": 3205,
+   "place mm (his)": [
+    9.37,
+    -78.48,
+    54.41
+   ],
+   "rest mm": 0.518,
+   "jawOpen step mm": 1.205
+  },
+  {
+   "mine": 3190,
+   "his": 3206,
+   "place mm (his)": [
+    11.2,
+    -77.42,
+    54.81
+   ],
+   "rest mm": 0.236,
+   "jawOpen step mm": 0.549
+  },
+  {
+   "mine": 3191,
+   "his": 3207,
+   "place mm (his)": [
+    11.35,
+    -76.0,
+    56.36
+   ],
+   "rest mm": 0.006,
+   "jawOpen step mm": 0.013
+  },
+  {
+   "mine": 3396,
+   "his": 3457,
+   "place mm (his)": [
+    23.16,
+    -84.31,
+    43.97
+   ],
+   "rest mm": 0.081,
+   "jawOpen step mm": 0.188
+  },
+  {
+   "mine": 3397,
+   "his": 3460,
+   "place mm (his)": [
+    19.77,
+    -84.35,
+    43.84
+   ],
+   "rest mm": 0.103,
+   "jawOpen step mm": 0.238
+  },
+  {
+   "mine": 4464,
+   "his": 4590,
+   "place mm (his)": [
+    -67.51,
+    -204.39,
+    -34.72
+   ],
+   "rest mm": 0.0,
+   "jawOpen step mm": 0.0,
+   "normal": 0.0331
+  },
+  {
+   "mine": 4465,
+   "his": 4589,
+   "place mm (his)": [
+    -67.51,
+    -204.39,
+    -34.72
+   ],
+   "rest mm": 0.0,
+   "jawOpen step mm": 0.0,
+   "normal": 0.0331
+  }
+ ],
+ "images: same bytes, in order": true,
+ "images sha256 his": [
+  "e534028e46728446",
+  "63f7f82f12bc593a",
+  "e9cda3df793e1914",
+  "71c14003f3cf68ab",
+  "9d3f7b74fe2abcf2",
+  "94b9126dc3525b7e",
+  "83301477f4019864"
+ ],
+ "images sha256 mine": [
+  "e534028e46728446",
+  "63f7f82f12bc593a",
+  "e9cda3df793e1914",
+  "71c14003f3cf68ab",
+  "9d3f7b74fe2abcf2",
+  "94b9126dc3525b7e",
+  "83301477f4019864"
+ ]
+}
