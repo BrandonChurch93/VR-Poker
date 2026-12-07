@@ -42,22 +42,9 @@ export const tableLine = (world: World, stackValue: number, marked: readonly num
 };
 
 /**
- * The first line of the note under the picture: what is drawn, from the page's own state (the manager's call
- * M53, Dec 2, 2026; B208). It is never written by hand for a join.
- * - no stand-in is drawn: no note (null);
- * - nothing built is drawn: the sentence of the page as it was;
- * - something built is drawn beside stand-ins: the manager's sentence, with the built units by their plain
- *   names in the kit's order, two joined by "and", more by commas and "and", and "are" for "is".
- * `built` holds unit names (keys of config.units); a name that is no unit is not named. `standIns` is how many
- * stand-in parts the scene has flagged (info().standIns).
+ * The first line of the note under the picture (B2246 (2)):
+ * - no stand-in is drawn (`standIns <= 0`): null (no sentence about a stand-in);
+ * - stand-ins remain (`standIns > 0`): "VR Poker, still being built." (names no unit by hand).
  */
-export const buildNote = (built: readonly string[], standIns: number): string | null => {
-  if (standIns <= 0) return null;
-  const named = words.units.filter(([unit]) => built.includes(unit));
-  const names = named.map(([, name]) => name);
-  if (!names.length) return words.gameNote;
-  const joined = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} ${words.and} ${names[names.length - 1]}`;
-  // "are" for more than one name, and for one name that is plural by itself (M53's plural).
-  const more = names.length > 1 || words.plural.includes(named[0][0]);
-  return words.builtNote(joined[0].toUpperCase() + joined.slice(1), more);
-};
+export const buildNote = (_built: readonly string[], standIns: number): string | null =>
+  standIns > 0 ? words.stillBeingBuilt : null;
