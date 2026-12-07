@@ -9,6 +9,12 @@ changed files (numpy, PIL, scipy.ndimage). A pixel is the ball's where MARKED ha
 over 24 (pure red, green, blue and their mixes) and it is joined, through such pixels, to a pixel of the pupil's or the iris's mark; such
 pixels not joined to an eye are left out and counted. A patch enclosed by the ball that holds a pixel with every channel over 200 is the
 lamp's highlight and is taken as the ball. The two eyes are parted at
+(withEveryPxWhereTheTwoStillsDifferTakenAsBall: the same reading once more, beside the first and against no bar, with every pixel taken as
+the ball's too where MARKED stands over 40 in a channel from NAMED and that is joined to the ball. The two files differ in the balls'
+colours alone, so where the stills differ the ball is what shows; lid, skin or lining standing across the ball reads alike in both and
+stays counted, unless it is an island wholly enclosed by the ball (taken as the highlight's middle, where both stills go to white; the
+first reading still counts such an island). Why: a highlight that is dimmer than 200 in a channel, or one that touches the lid's edge and so is not enclosed, is
+counted by the first reading as pixels crossing the ball and as a step of the upper edge. The rows of shapes.test.mjs read the first.)
 the widest empty gap of columns. For each eye, from the picture's left:
   lowerEdge, upperEdge   for every column of the eye, the lowest and the highest ball pixel; a column is a STEP where that edge stands
                          --step px (3) or more from the median of the edge over the 11 columns around it (the eye's first and last 3 columns left out). Said: the columns, the steps'
@@ -44,33 +50,40 @@ holes = ndimage.binary_fill_holes(ball) & ~ball; hl, hn = ndimage.label(holes, s
 for i in range(1, hn + 1):  # the lamp's highlight on the ball: an enclosed patch that holds a pixel with every channel over 200
     if (K.min(2)[hl == i] > 200).any(): ball |= hl == i; lamp += int((hl == i).sum())
 lin = np.where(N / 255 <= 0.04045, N / 255 / 12.92, ((N / 255 + 0.055) / 1.055) ** 2.4); Y = lin @ np.array([0.2126, 0.7152, 0.0722]); L = np.where(Y > 0.008856, 116 * np.cbrt(Y) - 16, 903.3 * Y)
-big = np.zeros(W, bool)
-for x in range(W): big[x] = ball[:, x].sum() >= 3
-cols = np.where(big)[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; eyes = []
-def edge(v, cs):
-    v = np.asarray(v, float); med = np.array([np.median(v[max(0, i - 5):i + 6]) for i in range(len(v))]); d = v - med; d[:3] = 0; d[-3:] = 0; st = np.abs(d) >= a.step
-    return dict(steps=int(st.sum()), greatestStepPx=round(float(np.abs(d).max()), 1), atColumn=int(cs[int(np.argmax(np.abs(d)))]), stepColumns=[int(c) for c in cs[st]])
-for s, e in ((0, cut), (cut, W)):
-    cs = np.array([x for x in range(s, e) if big[x]]); top = np.array([np.where(ball[:, x])[0].min() for x in cs]); bot = np.array([np.where(ball[:, x])[0].max() for x in cs])
-    x0, x1, y0, y1 = int(cs.min()), int(cs.max()), int(top.min()), int(bot.max())
-    crossed = [(int(x), int((~ball[t:b + 1, x]).sum())) for x, t, b in zip(cs, top, bot) if (~ball[t:b + 1, x]).any()]
-    near = np.zeros_like(ball); n = a.near
-    for dy in range(-n, n + 1):
-        for dx in range(-n, n + 1):
-            if dy * dy + dx * dx <= n * n: near[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] |= ball[max(-dy, 0):H + min(-dy, 0), max(-dx, 0):W + min(-dx, 0)]
-    box = np.zeros_like(ball); box[max(y0 - n, 0):y1 + n + 1, max(x0 - n, 0):x1 + n + 1] = True; dark = near & ~ball & box & (L < a.dark_L); dy_, dx_ = np.where(dark)
-    botOf = dict(zip(cs.tolist(), bot.tolist())); under = int(sum(1 for y, x in zip(dy_, dx_) if x in botOf and y > botOf[x]))
-    band = np.zeros_like(ball)
-    for x, b in zip(cs, bot): band[b + 3:b + 15, x] = True
-    band &= ~ball; lum = N @ np.array([0.2126, 0.7152, 0.0722]); med = float(np.median(lum[band])); dl = band & (lum < 0.8 * ndimage.median_filter(lum, size=9)); ly, lx = np.where(dl)
-    ins = [i for i in range(1, len(cs) - 1) if cs[i] - cs[0] >= 2 and cs[-1] - cs[i] >= 2 and cs[i + 1] - cs[i - 1] == 2]
-    def off(v): d = [abs(float(v[i]) - (float(v[i - 1]) + float(v[i + 1])) / 2) for i in ins]; return dict(greatestPx=round(max(d), 1), atColumn=int(cs[ins[int(np.argmax(d))]])) if d else None
-    inside = dict(columnsRead=len(ins), lowerEdgeFromTheLineThroughItsTwoNeighbours=off(bot), upperEdgeFromTheLineThroughItsTwoNeighbours=off(top), crossedPx=int(sum(n_ for x, n_ in crossed if any(cs[i] == x for i in ins))))
-    eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed]), twoPxInsideTheEnds=inside,
-                     darkBeside=dict(px=int(dark.sum()), underTheBallsLowestPx=under, boxPx=[int(dx_.min()), int(dy_.min()), int(dx_.max()), int(dy_.max())] if len(dx_) else None),
-                     darkOnTheLowerLid=dict(px=int(dl.sum()), bandsMedianLuma=round(med, 1), boxPx=[int(lx.min()), int(ly.min()), int(lx.max()), int(ly.max())] if len(lx) else None)))
+def read(ball):
+    big = np.zeros(W, bool)
+    for x in range(W): big[x] = ball[:, x].sum() >= 3
+    cols = np.where(big)[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; eyes = []
+    def edge(v, cs):
+        v = np.asarray(v, float); med = np.array([np.median(v[max(0, i - 5):i + 6]) for i in range(len(v))]); d = v - med; d[:3] = 0; d[-3:] = 0; st = np.abs(d) >= a.step
+        return dict(steps=int(st.sum()), greatestStepPx=round(float(np.abs(d).max()), 1), atColumn=int(cs[int(np.argmax(np.abs(d)))]), stepColumns=[int(c) for c in cs[st]])
+    for s, e in ((0, cut), (cut, W)):
+        cs = np.array([x for x in range(s, e) if big[x]]); top = np.array([np.where(ball[:, x])[0].min() for x in cs]); bot = np.array([np.where(ball[:, x])[0].max() for x in cs])
+        x0, x1, y0, y1 = int(cs.min()), int(cs.max()), int(top.min()), int(bot.max())
+        crossed = [(int(x), int((~ball[t:b + 1, x]).sum())) for x, t, b in zip(cs, top, bot) if (~ball[t:b + 1, x]).any()]
+        near = np.zeros_like(ball); n = a.near
+        for dy in range(-n, n + 1):
+            for dx in range(-n, n + 1):
+                if dy * dy + dx * dx <= n * n: near[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] |= ball[max(-dy, 0):H + min(-dy, 0), max(-dx, 0):W + min(-dx, 0)]
+        box = np.zeros_like(ball); box[max(y0 - n, 0):y1 + n + 1, max(x0 - n, 0):x1 + n + 1] = True; dark = near & ~ball & box & (L < a.dark_L); dy_, dx_ = np.where(dark)
+        botOf = dict(zip(cs.tolist(), bot.tolist())); under = int(sum(1 for y, x in zip(dy_, dx_) if x in botOf and y > botOf[x]))
+        band = np.zeros_like(ball)
+        for x, b in zip(cs, bot): band[b + 3:b + 15, x] = True
+        band &= ~ball; lum = N @ np.array([0.2126, 0.7152, 0.0722]); med = float(np.median(lum[band])); dl = band & (lum < 0.8 * ndimage.median_filter(lum, size=9)); ly, lx = np.where(dl)
+        ins = [i for i in range(1, len(cs) - 1) if cs[i] - cs[0] >= 2 and cs[-1] - cs[i] >= 2 and cs[i + 1] - cs[i - 1] == 2]
+        def off(v): d = [abs(float(v[i]) - (float(v[i - 1]) + float(v[i + 1])) / 2) for i in ins]; return dict(greatestPx=round(max(d), 1), atColumn=int(cs[ins[int(np.argmax(d))]])) if d else None
+        inside = dict(columnsRead=len(ins), lowerEdgeFromTheLineThroughItsTwoNeighbours=off(bot), upperEdgeFromTheLineThroughItsTwoNeighbours=off(top), crossedPx=int(sum(n_ for x, n_ in crossed if any(cs[i] == x for i in ins))))
+        eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed]), twoPxInsideTheEnds=inside,
+                         darkBeside=dict(px=int(dark.sum()), underTheBallsLowestPx=under, boxPx=[int(dx_.min()), int(dy_.min()), int(dx_.max()), int(dy_.max())] if len(dx_) else None),
+                         darkOnTheLowerLid=dict(px=int(dl.sum()), bandsMedianLuma=round(med, 1), boxPx=[int(lx.min()), int(ly.min()), int(lx.max()), int(ly.max())] if len(lx) else None)))
+    return eyes
+eyes = read(ball)
+# beside it, against no bar: every px where MARKED stands over 40 in a channel from NAMED is taken as the ball too, when joined to the ball
+differ = np.abs(K - N).max(2) > 40; lab2, _ = ndimage.label(ball | differ, structure=np.ones((3, 3))); keep2 = np.unique(lab2[ball]); ball2 = np.isin(lab2, keep2[keep2 > 0])
+encl = ndimage.binary_fill_holes(ball2) & ~ball2; ball2 |= encl   # the highlight's middle reads alike in both stills (both go to white): a patch wholly enclosed by the ball is taken as the ball here
+two = dict(rule='a px is the ball\'s also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls\' colours alone', pxAdded=int(ball2.sum() - ball.sum()), ofThemEnclosedPxWhereTheStillsReadAlike=int(encl.sum()), eyesFromThePicturesLeft=[{k: e[k] for k in ('boxPx', 'columns', 'ballPx', 'lowerEdge', 'upperEdge', 'crossed', 'twoPxInsideTheEnds')} for e in read(ball2)])
 out = dict(tool='pipeline/heads/donnie/tripo/lid_edge.py', named=dict(still=os.path.basename(a.named), sha256=sha(a.named)), marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked)), tier=rn.get('tier'), headSha256=M['readSha256'], markedCopySha256=M['sha256'],
            checkout=rn['checkout']['commit'], camera=rn['camera'], px=rn['px'], state=rn.get('state'), eyeShapesThePageHadSet=rn.get('eyeShapesThePageHadSetAtTheStill'), stepPx=a.step, nearPx=a.near, darkL=a.dark_L,
-           markedColouredPxNotJoinedToAnEyeAndLeftOut=strays, lampsHighlightPxTakenAsBall=lamp, eyesFromThePicturesLeft=eyes)
+           markedColouredPxNotJoinedToAnEyeAndLeftOut=strays, lampsHighlightPxTakenAsBall=lamp, eyesFromThePicturesLeft=eyes, withEveryPxWhereTheTwoStillsDifferTakenAsBall=two)
 print(json.dumps(out))
 if a.report: json.dump(out, open(a.report, 'w'), indent=1)
