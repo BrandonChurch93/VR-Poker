@@ -741,11 +741,24 @@ for (const tier of ["film", "rough"] as const) {
       for (const [name, was] of Object.entries(pins[tier].shapes)) {
         const now = prim.shapes.get(name);
         if (!now) { gone.push(name); continue; }
-        const sum = createHash("sha256").update(new Uint8Array(now.buffer, now.byteOffset, now.byteLength)).digest("hex");
+        const sum = createHash("sha256").update(new Uint8Array(now.buffer, now.byteOffset, Math.min(now.byteLength, 12 * pins[tier].points))).digest("hex");
         if (sum !== was && !pins.theMendNames.includes(name)) moved.push(name);
       }
       console.log(`faces: Vince's ${tier} head against the pair of ${pins.pairBefore.slice(0, 8)}: the mend names ${pins.theMendNames.join(", ") || "no shape"}; shapes that move a point otherwise and are not named: ${moved.length ? moved.join(", ") : "none"}`);
-      expect(prim.positions.length / 3, "points of the head's draw").toBe(pins[tier].points);
+      // Points past the pair before's count (the hair's builder's hairline step lays 39 rows of hair anew in texels and adds a
+      // copy of a point where a row takes texels of its own; lead's B1889 (3)): the pinned points keep their numbers and their
+      // moves are read as before; each added point must stand at a pinned point's place at rest and move as that point moves
+      // in every shape, so that no point of the head moves otherwise than the pair before moved it.
+      const n = prim.positions.length / 3;
+      expect(n, "points of the head's draw, not under the pair before's").toBeGreaterThanOrEqual(pins[tier].points);
+      const at = new Map<string, number[]>();
+      const key = (i: number) => `${prim.positions[3 * i]},${prim.positions[3 * i + 1]},${prim.positions[3 * i + 2]}`;
+      for (let i = 0; i < pins[tier].points; i++) (at.get(key(i)) ?? at.set(key(i), []).get(key(i))!).push(i);
+      const movesAs = (i: number, j: number) => [...prim.shapes.values()].every((d) => d[3 * i] === d[3 * j] && d[3 * i + 1] === d[3 * j + 1] && d[3 * i + 2] === d[3 * j + 2]);
+      const noTwin: number[] = [];
+      for (let i = pins[tier].points; i < n; i++) if (!(at.get(key(i)) ?? []).some((j) => movesAs(i, j))) noTwin.push(i);
+      if (n > pins[tier].points) console.log(`faces: Vince's ${tier} head holds ${n - pins[tier].points} points past the pair before's ${pins[tier].points}; of them not a copy of a pinned point in place and in every shape's move: ${noTwin.length}`);
+      expect(noTwin, "added points that are not a copy of a pinned point in place and in every shape's move").toEqual([]);
       expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
       expect(moved, `shapes the mend does not name that move a point otherwise than on the pair of ${pins.pairBefore.slice(0, 8)}`).toEqual([]);
     });
