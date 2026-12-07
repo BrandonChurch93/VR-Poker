@@ -10,9 +10,14 @@ THE READING. The skin = draw `head` without the hair (on rough the points whose 
 (x0,x1,y0,y1 in mm in the head's frame, the head's own step laid on) and at rest a ray from it straight forward (+z) meets a skin triangle
 that faces forward (its normal's z over 0) and does not hold the point: the point stands BEHIND the outer skin. At a face (the shapes laid at
 their shares) the same ray is cast from the moved point against the moved skin. The point has COME THROUGH when the ray meets no
-forward-facing skin triangle any more; how far in front it stands is the distance straight back (-z) from it to the nearest forward-facing
-skin triangle (None when there is none straight behind it).
-It says, by face: points read, points come through, the most and the middle mm in front, and the box of the come-through points at rest.
+forward-facing skin triangle any more AND meets one straight behind it (-z): outer skin stands on its line and the point is in front of it
+(the lead, B2103 (2)). How far in front is the distance straight back to the nearest such triangle.
+A point with no forward-facing skin on its line at all, in front or behind, stands IN THE OPENING of the mouth. Those are counted apart and
+carry no bar; for each it says how far it stands behind the lower lip's inner edge at the face, in mm along z: the lower lip is the skin
+points that mouthRollLower moves more than half as far as the point it moves most (the holds' reader's own rule), and the inner edge by a
+point is the highest of the lip's points at the face within 3 mm of it in x (the nearest in x when none is that near).
+It says, by face: points read, points come through, the most and the middle mm in front, the box of the come-through points at rest, and
+the points in the opening with their distances.
 What it does not read: how the place looks. That takes the pair from the seat.
 """
 import argparse, hashlib, json, os, sys
@@ -51,12 +56,17 @@ def read(path, faces, box):
     P, T, S, part = skin(path); x0, x1, y0, y1 = box
     cand = np.nonzero((part == 0) & (P[:, 0] >= x0) & (P[:, 0] <= x1) & (P[:, 1] >= y0) & (P[:, 1] <= y1))[0]; cand = np.intersect1d(cand, np.unique(T))
     d0 = forward_hits(P, T, cand, 1); pts = cand[np.isfinite(d0)]; res = []
+    rl = np.linalg.norm(S['mouthRollLower'], axis=1); lip = np.intersect1d(np.nonzero(rl > 0.5 * rl.max())[0], np.unique(T))
     for f in faces:
         Q = P.copy()
         for n, w in f.items(): Q += w * S[n]
-        d1 = forward_hits(Q, T, pts, 1); thr = pts[~np.isfinite(d1)]; back = forward_hits(Q, T, thr, -1); fin = back[np.isfinite(back)]
+        d1 = forward_hits(Q, T, pts, 1); unc = pts[~np.isfinite(d1)]; back = forward_hits(Q, T, unc, -1); thr = unc[np.isfinite(back)]; opn = unc[~np.isfinite(back)]; fin = back[np.isfinite(back)]
+        lipq = Q[lip]; behind = []
+        for i in opn:                                                # how far the point stands behind the lower lip's inner edge at the face
+            dx = np.abs(lipq[:, 0] - Q[i, 0]); c = np.nonzero(dx <= 3.0)[0]; q = c[np.argmax(lipq[c, 1])] if len(c) else int(np.argmin(dx)); behind.append(round(float(lipq[q, 2] - Q[i, 2]), 1))
         res.append(dict(face=f, pointsRead=int(len(pts)), comeThrough=int(len(thr)), mostMmInFront=round(float(fin.max()), 2) if len(fin) else None, middleMmInFront=round(float(np.median(fin)), 2) if len(fin) else None,
-                        withNoOuterSkinStraightBehind=int((~np.isfinite(back)).sum()), boxAtRestMm=[[round(float(v), 1) for v in P[thr].min(0)], [round(float(v), 1) for v in P[thr].max(0)]] if len(thr) else None, points=[int(i) for i in thr]))
+                        boxAtRestMm=[[round(float(v), 1) for v in P[thr].min(0)], [round(float(v), 1) for v in P[thr].max(0)]] if len(thr) else None, points=[int(i) for i in thr],
+                        inTheOpening=int(len(opn)), inTheOpeningMmBehindTheLowerLipsInnerEdge=sorted(behind), inTheOpeningBoxAtRestMm=[[round(float(v), 1) for v in P[opn].min(0)], [round(float(v), 1) for v in P[opn].max(0)]] if len(opn) else None))
     return res
 
 

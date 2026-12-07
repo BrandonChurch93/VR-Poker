@@ -19,7 +19,6 @@
    "comeThrough": 112,
    "mostMmInFront": 5.23,
    "middleMmInFront": 2.97,
-   "withNoOuterSkinStraightBehind": 0,
    "boxAtRestMm": [
     [
      -35.8,
@@ -145,7 +144,10 @@
     15720,
     15721,
     15722
-   ]
+   ],
+   "inTheOpening": 0,
+   "inTheOpeningMmBehindTheLowerLipsInnerEdge": [],
+   "inTheOpeningBoxAtRestMm": null
   },
   {
    "face": {
@@ -153,15 +155,14 @@
     "jawOpen": 0.749
    },
    "pointsRead": 554,
-   "comeThrough": 217,
+   "comeThrough": 201,
    "mostMmInFront": 20.65,
    "middleMmInFront": 5.27,
-   "withNoOuterSkinStraightBehind": 16,
    "boxAtRestMm": [
     [
      -45.1,
-     -124.4,
-     -16.9
+     -121.4,
+     -8.8
     ],
     [
      44.3,
@@ -194,18 +195,6 @@
     8735,
     8736,
     8737,
-    8781,
-    8783,
-    8784,
-    8787,
-    8792,
-    8793,
-    8799,
-    8800,
-    8851,
-    8852,
-    8854,
-    8855,
     8863,
     8864,
     8865,
@@ -301,8 +290,6 @@
     11063,
     11064,
     11074,
-    11109,
-    11110,
     11449,
     11450,
     11451,
@@ -381,12 +368,41 @@
     12386,
     12387,
     12395,
-    12448,
-    12449,
     15717,
     15719,
     15720,
     15721
+   ],
+   "inTheOpening": 16,
+   "inTheOpeningMmBehindTheLowerLipsInnerEdge": [
+    13.9,
+    13.9,
+    16.2,
+    16.2,
+    16.3,
+    18.3,
+    19.0,
+    19.3,
+    21.1,
+    21.3,
+    25.5,
+    25.5,
+    26.6,
+    26.6,
+    26.8,
+    26.8
+   ],
+   "inTheOpeningBoxAtRestMm": [
+    [
+     -19.2,
+     -124.4,
+     -16.9
+    ],
+    [
+     25.9,
+     -115.0,
+     -15.7
+    ]
    ]
   }
  ]

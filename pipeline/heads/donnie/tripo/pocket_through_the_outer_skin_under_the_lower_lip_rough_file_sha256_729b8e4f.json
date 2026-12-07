@@ -19,9 +19,11 @@
    "comeThrough": 0,
    "mostMmInFront": null,
    "middleMmInFront": null,
-   "withNoOuterSkinStraightBehind": 0,
    "boxAtRestMm": null,
-   "points": []
+   "points": [],
+   "inTheOpening": 0,
+   "inTheOpeningMmBehindTheLowerLipsInnerEdge": [],
+   "inTheOpeningBoxAtRestMm": null
   },
   {
    "face": {
@@ -32,9 +34,11 @@
    "comeThrough": 0,
    "mostMmInFront": null,
    "middleMmInFront": null,
-   "withNoOuterSkinStraightBehind": 0,
    "boxAtRestMm": null,
-   "points": []
+   "points": [],
+   "inTheOpening": 0,
+   "inTheOpeningMmBehindTheLowerLipsInnerEdge": [],
+   "inTheOpeningBoxAtRestMm": null
   }
  ]
 }

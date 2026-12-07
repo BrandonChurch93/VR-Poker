@@ -880,8 +880,13 @@ describe("Donnie's eyes' forwards, on the file and at the look held on the playe
  * the pocket behind it by 18 to 26 mm, so the pocket comes out through the skin. This row reads that (pocket_through.py reads the same):
  * a skin point (draw head; on rough _PART 0) is READ when at rest it lies within 60 mm of x 0 and between 130 and 112 mm under the head's
  * origin and a ray from it straight forward (+z) meets a skin triangle that faces forward and does not hold it (it stands behind the outer
- * skin). It has COME THROUGH at a face when that ray, cast from the moved point against the moved skin, meets no such triangle. The bar
- * is 0 at the two widest faces of the page's speech.
+ * skin). It has COME THROUGH at a face when that ray, cast from the moved point against the moved skin, meets no such triangle and a ray
+ * straight back (-z) does: outer skin stands on its line and the point is in front of it. The bar is 0 at the two widest faces of the
+ * page's speech.
+ * B2103 (2): a point with no forward-facing skin on its line at all, in front or behind, stands in the mouth's OPENING. Those are printed
+ * apart by count, each with how far it stands behind the lower lip's inner edge at the face (mm along z), and carry no bar now. The lower
+ * lip is the skin points mouthRollLower moves more than half as far as the point it moves most (the holds' reader's rule); the inner edge
+ * by a point is the highest of the lip's points at the face within 3 mm of it in x (the nearest in x when none is that near).
  */
 const pocketThrough = (glb, face, box = [-60, 60, -130, -112]) => {
   const part = glb.parts.get("head");
@@ -901,8 +906,8 @@ const pocketThrough = (glb, face, box = [-60, 60, -130, -112]) => {
     const [a, b, c] = [head.indices[t], head.indices[t + 1], head.indices[t + 2]];
     if (skin(a) && skin(b) && skin(c)) { tris.push([a, b, c]); used[a] = used[b] = used[c] = 1; }
   }
-  // is there a forward-facing skin triangle straight in front (+z) of point i, not holding it?
-  const covered = (X, i) => {
+  // is there a forward-facing skin triangle on point i's line along z, not holding it: in front (sign 1) or behind (sign -1)?
+  const covered = (X, i, sign) => {
     const x = X[3 * i], y = X[3 * i + 1], z = X[3 * i + 2];
     for (const [a, b, c] of tris) {
       if (a === i || b === i || c === i) continue;
@@ -914,18 +919,41 @@ const pocketThrough = (glb, face, box = [-60, 60, -130, -112]) => {
       if (Math.abs(den) <= 1e-12) continue;
       const w0 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / den, w1 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / den, w2 = 1 - w0 - w1;
       if (w0 < 0 || w1 < 0 || w2 < 0) continue;
-      if (w0 * X[3 * a + 2] + w1 * X[3 * b + 2] + w2 * X[3 * c + 2] - z > 1e-6) return true;
+      const t = w0 * X[3 * a + 2] + w1 * X[3 * b + 2] + w2 * X[3 * c + 2] - z;
+      if (sign * t > 1e-6) return true;
     }
     return false;
   };
+  const roll = head.shapes.get("mouthRollLower");
+  if (!roll) throw new Error("the head has no shape mouthRollLower");
+  const far = (i) => Math.hypot(roll[3 * i], roll[3 * i + 1], roll[3 * i + 2]);
+  let mostRoll = 0;
+  for (let i = 0; i < n; i++) if (used[i] && far(i) > mostRoll) mostRoll = far(i);
+  const lip = [];
+  for (let i = 0; i < n; i++) if (used[i] && far(i) > 0.5 * mostRoll) lip.push(i);
+  // how far point i stands behind the lower lip's inner edge at the face, mm along z
+  const behindTheLip = (i) => {
+    let best = -1, nearest = -1;
+    for (const q of lip) {
+      const dx = Math.abs(Q[3 * q] - Q[3 * i]);
+      if (nearest < 0 || dx < Math.abs(Q[3 * nearest] - Q[3 * i])) nearest = q;
+      if (dx <= 3 && (best < 0 || Q[3 * q + 1] > Q[3 * best + 1])) best = q;
+    }
+    const q = best >= 0 ? best : nearest;
+    return Math.round((Q[3 * q + 2] - Q[3 * i + 2]) * 10) / 10;
+  };
   let read = 0, through = 0;
+  const opening = [];
   for (let i = 0; i < n; i++) {
     if (!used[i] || P[3 * i] < box[0] || P[3 * i] > box[1] || P[3 * i + 1] < box[2] || P[3 * i + 1] > box[3]) continue;
-    if (!covered(P, i)) continue;
+    if (!covered(P, i, 1)) continue;
     read++;
-    if (!covered(Q, i)) through++;
+    if (covered(Q, i, 1)) continue;
+    if (covered(Q, i, -1)) through++;
+    else opening.push(behindTheLip(i));
   }
-  return { read, through };
+  opening.sort((a, b) => a - b);
+  return { read, through, opening };
 };
 
 describe("Donnie's mouth pocket does not come out through the skin under the lower lip at the page's widest speech (B2072 (b))", () => {
@@ -933,7 +961,7 @@ describe("Donnie's mouth pocket does not come out through the skin under the low
     for (const [name, face] of [["jawOpen 0.678 alone", { jawOpen: 0.678 }], ["viseme_aa 1 with jawOpen 0.749", { viseme_aa: 1, jawOpen: 0.749 }]]) {
       it(`${tier}, ${name}: no point of the pocket behind the lower lip stands in front of the outer skin`, () => {
         const r = pocketThrough(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))), face);
-        console.log(`donnie tripo head, ${tier}, ${name}: ${r.through} of ${r.read} points of the pocket behind the lower lip come through the outer skin`);
+        console.log(`donnie tripo head, ${tier}, ${name}: ${r.through} of ${r.read} points of the pocket behind the lower lip come through the outer skin; ${r.opening.length} more stand in the mouth's opening (no bar), mm behind the lower lip's inner edge: ${r.opening.join(", ")}`);
         expect(r.through).toBe(0);
       });
     }
