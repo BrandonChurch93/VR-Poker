@@ -98,4 +98,77 @@ describe("B2004 (2) k4 Sal head brow under-edge crumbs and skin rows", () => {
     expect(s.filmRightDotDark, "film viewer-right lid under brow dark dot px").toBe(0);
     expect(s.roughRightDotDark, "rough viewer-right lid under brow dark dot px").toBe(0);
   });
+
+  it("k4 item 3: interior eye-opening rim stair-step deviation <= 0.25 mm on L and R eyes (film and rough)", () => {
+    const py = `
+import json, struct, sys
+import numpy as np
+from collections import Counter, defaultdict
+
+def max_eye_rim_step(p):
+    data = open(p, "rb").read()
+    jlen = struct.unpack_from("<I", data, 12)[0]
+    g = json.loads(data[20:20+jlen])
+    b = data[20+jlen+8:]
+    def acc(i):
+        a = g["accessors"][i]
+        bv = g["bufferViews"][a["bufferView"]]
+        off = bv.get("byteOffset",0)+a.get("byteOffset",0)
+        ncomp = {"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[a["type"]]
+        dt = {5121:np.uint8, 5123:np.uint16, 5125:np.uint32, 5126:np.float32}[a["componentType"]]
+        arr = np.frombuffer(b, dtype=dt, count=a["count"]*ncomp, offset=off).copy()
+        return arr.reshape(a["count"], ncomp) if ncomp>1 else arr
+    prim = [pr for m in g["meshes"] for pr in m["primitives"] if g["materials"][pr["material"]].get("name","").startswith("clay_head")][0]
+    pos = acc(prim["attributes"]["POSITION"])
+    idx = acc(prim["indices"]).reshape(-1, 3)
+    edges = Counter()
+    for a, b_, c in idx:
+        for u, v in [(a,b_), (b_,c), (c,a)]:
+            edges[(min(u,v), max(u,v))] += 1
+    b_adj = defaultdict(list)
+    for (u, v), cnt in edges.items():
+        if cnt == 1:
+            b_adj[u].append(v); b_adj[v].append(u)
+    eye_b = set(v for v in b_adj if -0.012 < pos[v,1] < 0.008 and pos[v,2] > 0.018 and 0.020 < abs(pos[v,0]) < 0.062)
+    visited = set()
+    res = {"L": 0.0, "R": 0.0}
+    for v in sorted(eye_b):
+        if v in visited: continue
+        comp = [v]; visited.add(v); cur = v
+        while True:
+            nbs = [nb for nb in b_adj[cur] if nb in eye_b and nb not in visited]
+            if not nbs: break
+            cur = nbs[0]; visited.add(cur); comp.append(cur)
+        if len(comp) < 10: continue
+        pts = pos[comp] * 1000.0
+        side = "L" if pts[:,0].mean() > 0 else "R"
+        for i in range(len(pts)):
+            if not (27.0 <= abs(pts[i,0]) <= 57.0): continue
+            p0, p1, p2 = pts[(i-1)%len(pts)][:2], pts[i][:2], pts[(i+1)%len(pts)][:2]
+            d = p2 - p0
+            L = float(np.linalg.norm(d))
+            if L > 1e-4:
+                perp = abs(float((p1[0]-p0[0])*d[1] - (p1[1]-p0[1])*d[0])) / L
+                if perp > res[side]: res[side] = perp
+    return res
+
+print(json.dumps({
+    "film": max_eye_rim_step(sys.argv[1]),
+    "rough": max_eye_rim_step(sys.argv[2]),
+}))
+`;
+    const filmPath = path.join(ROOT, "public/assets/men/sal-head.film.glb");
+    const roughPath = path.join(ROOT, "public/assets/men/sal-head.rough.glb");
+    const r = JSON.parse(execFileSync("python3", ["-c", py, filmPath, roughPath], { encoding: "utf8" }).trim()) as {
+      film: { L: number; R: number };
+      rough: { L: number; R: number };
+    };
+    console.log(
+      `MEASURED k4 item 3 (eye-opening rim max stair-step): rough L=${r.rough.L.toFixed(3)}mm R=${r.rough.R.toFixed(3)}mm | film L=${r.film.L.toFixed(3)}mm R=${r.film.R.toFixed(3)}mm`,
+    );
+    expect(r.rough.L, `rough L eye-rim max step ${r.rough.L.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
+    expect(r.rough.R, `rough R eye-rim max step ${r.rough.R.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
+    expect(r.film.L, `film L eye-rim max step ${r.film.L.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
+    expect(r.film.R, `film R eye-rim max step ${r.film.R.toFixed(3)} mm`).toBeLessThanOrEqual(0.25);
+  });
 });
