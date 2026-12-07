@@ -11,10 +11,14 @@ and red over 150, a between px is neither) in his boxes. Counted in each view: t
 largest body of between px (his GD1), each at most Brandon's file's own count in the same box of the same view plus addPx.
 
 ROW MO2 (B2101 (4)): reader mo2's crumb rule in mo2's boxes. A cell is cut from each still as sheet x5's cells were cut
-(cells in the cfg), laid on a sheet of x5's size at x5's places (his file first, the heads after it) and saved as x5 was saved
+(cells in the cfg), laid on a sheet of x5's size at x5's places and saved as x5 was saved
 (JPEG, quality and subsampling in the cfg), then read back: a crumb px is a px of the box with max(R,G,B) - min(R,G,B) under
 30 and lum over 75 and under 230, counted over the whole box. Counted in each row of x5: at most his file's count on sheet x5
 itself (read here from --x5 with the same rule; it must be the cfg's hisOnX5, or the reading stops) plus addPx.
+ONE SHEET A HEAD, his file in the first cell and the head in the cell beside it: the JPEG's count depends on where on the sheet a
+cell lies (the first run, 803c3f6a, laid all heads on one sheet: the hs5 pair's rough twice over, as `pair` and as `hs5`, alike
+on the stills, read 8 and 7, 4 and 1, 76 and 71, 10 and 13 crumb px in the four rows), so every head is read at one and the
+same place.
 Told beside, no bar (B2101 (4): mo2 names its weak point himself): the edge's mean distance from his file's edge (hair = lum
 under 60, the largest 4-joined blob in the box, its lowest px in each column; mean of the absolute difference over all columns
 of the box), his file's own crumb count on the sheet made here, and every count on the still before the JPEG.
@@ -63,19 +67,21 @@ X = np.asarray(Image.open(a.x5).convert("RGB")).astype(float)
 if sha(a.x5) != M["x5Sha256"]: sys.exit("the sheet handed in is not x5 (sha256 %s)" % sha(a.x5))
 onx5 = {row: read(X, row, 0)["crumbPx"] for row in M["rows"]}
 if any(onx5[row] != M["rows"][row]["hisOnX5"] for row in M["rows"]): sys.exit("his file's crumb px on x5 read %s here, not the cfg's" % onx5)
-S = Image.new("RGB", tuple(M["sheetSize"]), tuple(M["sheetGround"]))
+def sheet_of(pair):                                                                                     # his file in the first cell, one head in the cell beside it
+    S = Image.new("RGB", tuple(M["sheetSize"]), tuple(M["sheetGround"]))
+    for row, R in M["rows"].items():
+        for i, n in enumerate(pair):
+            im = Image.open(f"{dirs[n]}/{R['view']}.png").convert("RGB"); x, y = R["cutAt"]; w, h = R["cutSize"]
+            S.paste(im.crop((x, y, x + w, y + h)), (R["cellAt"][0] + i * R["cellStep"], R["cellAt"][1]))
+    f = f"{a.work}/mo2.sheet.{pair[1]}.jpg"; S.save(f, "JPEG", quality=M["jpegQuality"], subsampling=M["jpegSubsampling"])
+    return np.asarray(Image.open(f).convert("RGB")).astype(float), np.asarray(S).astype(float)             # the sheet read back, and the same before it is saved as a JPEG
+sheets = {n: sheet_of(["his", n]) for n in names[1:]}
 for row, R in M["rows"].items():
-    for i, n in enumerate(names):
-        im = Image.open(f"{dirs[n]}/{R['view']}.png").convert("RGB"); x, y = R["cutAt"]; w, h = R["cutSize"]
-        S.paste(im.crop((x, y, x + w, y + h)), (R["cellAt"][0] + i * R["cellStep"], R["cellAt"][1]))
-sheet = f"{a.work}/mo2.sheet.jpg"; S.save(sheet, "JPEG", quality=M["jpegQuality"], subsampling=M["jpegSubsampling"])
-A = np.asarray(Image.open(sheet).convert("RGB")).astype(float); PNG = np.asarray(S).astype(float)   # PNG: the same sheet before it is saved as a JPEG
-for row, R in M["rows"].items():
-    his = read(A, row, 0); bar = R["hisOnX5"] + M["addPx"]
+    A, PNG = sheets[names[1]]; his = read(A, row, 0); bar = R["hisOnX5"] + M["addPx"]
     e = {"view": R["view"], "boxInCell": R["boxInCell"], "hisFileOnX5": R["hisOnX5"], "bar": bar, "hisFileOnTheSheetMadeHere": his["crumbPx"], "hisFileOnTheStillBeforeTheJpeg": read(PNG, row, 0)["crumbPx"], "heads": {}}
-    for i, n in enumerate(names[1:], 1):
-        r = read(A, row, i); dd = r["edge"] - his["edge"]
-        e["heads"][n] = {"crumbPx": r["crumbPx"], "met": bool(r["crumbPx"] <= bar), "crumbPxOnTheStillBeforeTheJpeg_noBar": read(PNG, row, i)["crumbPx"], "edgesMeanDistanceFromHisFilesPx_noBar": round(float(np.abs(dd).mean()), 2), "edgesLargestDistancePx_noBar": int(np.abs(dd).max()), "columnsWithoutHair": r["columnsWithoutHair"]}
+    for n in names[1:]:
+        A, PNG = sheets[n]; r = read(A, row, 1); dd = r["edge"] - read(A, row, 0)["edge"]
+        e["heads"][n] = {"crumbPx": r["crumbPx"], "met": bool(r["crumbPx"] <= bar), "crumbPxOnTheStillBeforeTheJpeg_noBar": read(PNG, row, 1)["crumbPx"], "edgesMeanDistanceFromHisFilesPx_noBar": round(float(np.abs(dd).mean()), 2), "edgesLargestDistancePx_noBar": int(np.abs(dd).max()), "columnsWithoutHair": r["columnsWithoutHair"]}
         if r["crumbPx"] > bar: out["notMet"].append(f"MO2 row {row} ({R['view']}) {n}: {r['crumbPx']} crumb px over {bar} (his file on x5 {R['hisOnX5']} plus {M['addPx']})")
     out["MO2"][row] = e
 # ---- lead's B2091 (3): the bone-turn views against the hook's counts, where the hs5 pair's rough was handed in as hs5
