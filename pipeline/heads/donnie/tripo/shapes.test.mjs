@@ -1622,3 +1622,26 @@ describe("Donnie's lower lip's top band on rough reads as film's on the same vie
     });
   }
 });
+
+/**
+ * B2419 (4), B2445 (3), row first: the fleck on film's chin in the laugh. The draw `head` is one-sided, and some of its triangles stand
+ * twice, once with each winding, so they draw from both sides. Read by doubled_rows_cover.py
+ * (doubled_pairs_in_front_of_the_skin_at_the_laugh.json): a pair that lies under the skin at rest, as the seat's camera sees the head,
+ * and at the laugh's peak (as the faces' a62fce9cb lays it) has a place with no skin in front of it and skin within 5 mm behind it, is
+ * drawn over the head's own skin. The bar is this builder's own: 0 such pairs on either tier. The json also holds, by held_px_trace.py
+ * on the laugh's still of each tier, how many px of a box round them the page draws from their rows; no bar is laid on that count here,
+ * the box is not the whole head.
+ * What the row cannot say: what the page shows from another camera or at another mix, and how the chin looks.
+ */
+describe("Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/doubled_pairs_in_front_of_the_skin_at_the_laugh.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}, at the laugh's peak, as the seat's camera sees the head: 0 doubled pairs that lie under the skin at rest stand just in front of it, read on this head file`, () => {
+      const r = doc.tiers[tier], m = r.mixes.laughPeak;
+      console.log(`donnie tripo head, ${tier}, doubled pairs ${r.pairs}, under the skin at rest ${r.pairsCoveredAtRest}; at the laugh's peak just in front of the skin ${m.pairsJustInFrontOfTheSkin}: ${m.they.map((b) => `rows ${b.rows} (${Math.min(...b.skinInFrontAtRestMm)} mm under at rest; skin ${b.skinBehindAtTheMixMm.filter((v) => v !== null).join(", ")} mm behind at the peak)`).join("; ")}; on the page ${m.onThePage.pxDrawnByARowOfThosePairs} px of ${m.onThePage.pxTraced} traced (${m.onThePage.still.file}, box ${m.onThePage.boxTracedPx})`);
+      expect(r.headSha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+      expect(m.mix.jawOpen).toBe(0.6);
+      expect(m.pairsJustInFrontOfTheSkin).toBe(0);
+    });
+  }
+});

@@ -1,0 +1,788 @@
+{
+ "says": "A reading of the doubled triangles of the draw `head` that lie under the skin at rest and stand just in front of it at the laugh's peak, as the seat's camera sees the head, by doubled_rows_cover.py (B2419 (4), B2445 (3)); and, by held_px_trace.py on the laugh's still of each tier (the stills lips_on_the_page.json names: the light's trial_a 4afd7ee6, from the seat at 26.3 degrees upright, llvmpipe, 1600 by 900 px, the laugh's peak as the faces' a62fce9cb lays it, by hand), how many px of a box round them the page draws from their rows. The reader's own header says what a pair, a place and 'just in front of the skin' are. Bar, this builder's own: 0 pairs on either tier.",
+ "tiers": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/doubled_rows_cover.py",
+   "head": "donnie-head.film.glb",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "viewer": {
+    "kind": "the camera of a still, put into the head's frame",
+    "cameraPlaceM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "cameraAimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "headNodeStoodAtM": [
+     0.7891,
+     1.2916,
+     0.0421
+    ],
+    "recordsCheckout": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+    "eyeInTheHeadsFrameMm": [
+     333.7,
+     -46.3,
+     1115.1
+    ],
+    "fromTheHeadsMiddleItLiesAlong": [
+     0.2865,
+     -0.0398,
+     0.9573
+    ]
+   },
+   "nearMm": 5.0,
+   "trianglesOfTheDraw": 26531,
+   "trianglesThatOwnTexels": 18675,
+   "pairs": 13,
+   "pairsWithARowThatOwnsTexels": 4,
+   "pairsCoveredAtRest": 11,
+   "mixes": {
+    "laughPeak": {
+     "mix": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "pairsJustInFrontOfTheSkin": 2,
+     "they": [
+      {
+       "rows": [
+        18352,
+        18674
+       ],
+       "aRowOwnsTexels": true,
+       "points": [
+        [
+         8698,
+         8700,
+         8697
+        ],
+        [
+         15717,
+         15718,
+         15719
+        ]
+       ],
+       "middleAtRestMm": [
+        -2.94,
+        -114.95,
+        21.27
+       ],
+       "middleMovedByTheMixMm": [
+        -1.55,
+        -29.5,
+        -14.13
+       ],
+       "skinInFrontAtRestMm": [
+        3.09,
+        2.69,
+        3.22,
+        3.53
+       ],
+       "skinInFrontAtRestRows": [
+        1123,
+        1148,
+        1151
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 3,
+       "skinBehindAtTheMixMm": [
+        1.16,
+        1.64,
+        1.76,
+        null
+       ],
+       "skinBehindAtTheMixRows": [
+        1149
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "1149": [
+         -1.45,
+         -25.63,
+         -19.1
+        ]
+       }
+      },
+      {
+       "rows": [
+        23724,
+        26530
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         11948,
+         11941,
+         8737
+        ],
+        [
+         15720,
+         15721,
+         15722
+        ]
+       ],
+       "middleAtRestMm": [
+        -0.4,
+        -114.95,
+        21.27
+       ],
+       "middleMovedByTheMixMm": [
+        -0.2,
+        -30.02,
+        -14.15
+       ],
+       "skinInFrontAtRestMm": [
+        3.1,
+        2.69,
+        3.64,
+        3.21
+       ],
+       "skinInFrontAtRestRows": [
+        1122,
+        1148,
+        5254,
+        5280
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 4,
+       "skinBehindAtTheMixMm": [
+        1.43,
+        1.48,
+        1.12,
+        1.78
+       ],
+       "skinBehindAtTheMixRows": [
+        1149,
+        5279
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "1149": [
+         -1.45,
+         -25.63,
+         -19.1
+        ],
+        "5279": [
+         0.89,
+         -25.35,
+         -19.61
+        ]
+       }
+      }
+     ],
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 3,
+     "onThePage": {
+      "by": "pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there",
+      "still": {
+       "file": "film.laugh.png",
+       "sha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781"
+      },
+      "camera": {
+       "placeM": [
+        0,
+        1.25,
+        0.898
+       ],
+       "aimM": [
+        0.827,
+        1.26,
+        0
+       ],
+       "fovDeg": 26.3
+      },
+      "shapesLaid": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36,
+       "eyeBlinkLeft": 0.0101,
+       "eyeLookDownLeft": 0.057,
+       "eyeLookOutLeft": 0.4296,
+       "eyeBlinkRight": 0.0101,
+       "eyeLookDownRight": 0.057,
+       "eyeLookInRight": 0.5989
+      },
+      "boxTracedPx": [
+       750,
+       610,
+       829,
+       664
+      ],
+      "pxTraced": 4400,
+      "pxDrawnByARowOfThosePairs": 8,
+      "they": [
+       {
+        "at": [
+         788,
+         636
+        ],
+        "colour": [
+         239,
+         175,
+         141
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         789,
+         636
+        ],
+        "colour": [
+         236,
+         170,
+         136
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         790,
+         636
+        ],
+        "colour": [
+         226,
+         154,
+         119
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         791,
+         636
+        ],
+        "colour": [
+         217,
+         140,
+         106
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         792,
+         636
+        ],
+        "colour": [
+         211,
+         132,
+         98
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         790,
+         637
+        ],
+        "colour": [
+         240,
+         178,
+         144
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         791,
+         637
+        ],
+        "colour": [
+         235,
+         169,
+         134
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       },
+       {
+        "at": [
+         792,
+         637
+        ],
+        "colour": [
+         232,
+         164,
+         128
+        ],
+        "row": 18674,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/doubled_rows_cover.py",
+   "head": "donnie-head.rough.glb",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "viewer": {
+    "kind": "the camera of a still, put into the head's frame",
+    "cameraPlaceM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "cameraAimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "headNodeStoodAtM": [
+     0.7891,
+     1.2916,
+     0.0421
+    ],
+    "recordsCheckout": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+    "eyeInTheHeadsFrameMm": [
+     333.7,
+     -46.3,
+     1115.1
+    ],
+    "fromTheHeadsMiddleItLiesAlong": [
+     0.2865,
+     -0.0398,
+     0.9573
+    ]
+   },
+   "nearMm": 5.0,
+   "trianglesOfTheDraw": 11891,
+   "trianglesThatOwnTexels": 7241,
+   "pairs": 389,
+   "pairsWithARowThatOwnsTexels": 12,
+   "pairsCoveredAtRest": 324,
+   "mixes": {
+    "laughPeak": {
+     "mix": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "pairsJustInFrontOfTheSkin": 5,
+     "they": [
+      {
+       "rows": [
+        8779,
+        8999
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         6595,
+         5042,
+         5074
+        ],
+        [
+         5042,
+         6595,
+         5074
+        ]
+       ],
+       "middleAtRestMm": [
+        -36.47,
+        -90.83,
+        11.77
+       ],
+       "middleMovedByTheMixMm": [
+        -14.32,
+        6.44,
+        -21.07
+       ],
+       "skinInFrontAtRestMm": [
+        4.77,
+        2.34,
+        3.11,
+        1.35
+       ],
+       "skinInFrontAtRestRows": [
+        1095,
+        1166,
+        5768,
+        9003
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 1,
+       "skinBehindAtTheMixMm": [
+        null,
+        null,
+        2.25,
+        null
+       ],
+       "skinBehindAtTheMixRows": [
+        2429
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "2429": [
+         -7.95,
+         6.35,
+         -19.73
+        ]
+       }
+      },
+      {
+       "rows": [
+        8780,
+        9001
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         5042,
+         5073,
+         5074
+        ],
+        [
+         5074,
+         5073,
+         5042
+        ]
+       ],
+       "middleAtRestMm": [
+        -37.15,
+        -91.21,
+        8.97
+       ],
+       "middleMovedByTheMixMm": [
+        -14.01,
+        5.62,
+        -20.77
+       ],
+       "skinInFrontAtRestMm": [
+        8.26,
+        3.44,
+        12.12,
+        14.21
+       ],
+       "skinInFrontAtRestRows": [
+        1166,
+        3840,
+        5766,
+        5768
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 1,
+       "skinBehindAtTheMixMm": [
+        null,
+        1.97,
+        null,
+        null
+       ],
+       "skinBehindAtTheMixRows": [
+        2429
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "2429": [
+         -7.95,
+         6.35,
+         -19.73
+        ]
+       }
+      },
+      {
+       "rows": [
+        8781,
+        9002
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         5043,
+         5075,
+         5044
+        ],
+        [
+         5044,
+         5075,
+         5043
+        ]
+       ],
+       "middleAtRestMm": [
+        -36.86,
+        -90.21,
+        11.7
+       ],
+       "middleMovedByTheMixMm": [
+        -15.43,
+        8.28,
+        -19.15
+       ],
+       "skinInFrontAtRestMm": [
+        8.89,
+        6.4,
+        1.18,
+        5.67
+       ],
+       "skinInFrontAtRestRows": [
+        1063,
+        8784
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 1,
+       "skinBehindAtTheMixMm": [
+        null,
+        null,
+        null,
+        0.38
+       ],
+       "skinBehindAtTheMixRows": [
+        2186
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "2186": [
+         -8.29,
+         10.39,
+         -16.67
+        ]
+       }
+      },
+      {
+       "rows": [
+        8783,
+        9004
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         5044,
+         5076,
+         5045
+        ],
+        [
+         5045,
+         5076,
+         5044
+        ]
+       ],
+       "middleAtRestMm": [
+        -36.41,
+        -89.45,
+        12.21
+       ],
+       "middleMovedByTheMixMm": [
+        -16.44,
+        10.13,
+        -17.48
+       ],
+       "skinInFrontAtRestMm": [
+        9.64,
+        5.75,
+        15.92,
+        6.81
+       ],
+       "skinInFrontAtRestRows": [
+        1063,
+        6365,
+        6367
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 1,
+       "skinBehindAtTheMixMm": [
+        null,
+        0.35,
+        null,
+        null
+       ],
+       "skinBehindAtTheMixRows": [
+        2186
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "2186": [
+         -8.29,
+         10.39,
+         -16.67
+        ]
+       }
+      },
+      {
+       "rows": [
+        8784,
+        9005
+       ],
+       "aRowOwnsTexels": false,
+       "points": [
+        [
+         5044,
+         5075,
+         5076
+        ],
+        [
+         5076,
+         5075,
+         5044
+        ]
+       ],
+       "middleAtRestMm": [
+        -37.51,
+        -89.89,
+        9.06
+       ],
+       "middleMovedByTheMixMm": [
+        -15.47,
+        9.08,
+        -17.63
+       ],
+       "skinInFrontAtRestMm": [
+        12.52,
+        6.03,
+        14.97,
+        16.23
+       ],
+       "skinInFrontAtRestRows": [
+        1063,
+        6365
+       ],
+       "placesInFrontOfTheSkinAtTheMix": 1,
+       "skinBehindAtTheMixMm": [
+        null,
+        0.16,
+        null,
+        null
+       ],
+       "skinBehindAtTheMixRows": [
+        2186
+       ],
+       "thatSkinMovedByTheMixMm": {
+        "2186": [
+         -8.29,
+         10.39,
+         -16.67
+        ]
+       }
+      }
+     ],
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 68,
+     "onThePage": {
+      "by": "pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there",
+      "still": {
+       "file": "rough.laugh.png",
+       "sha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8"
+      },
+      "camera": {
+       "placeM": [
+        0,
+        1.25,
+        0.898
+       ],
+       "aimM": [
+        0.827,
+        1.26,
+        0
+       ],
+       "fovDeg": 26.3
+      },
+      "shapesLaid": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36,
+       "eyeBlinkLeft": 0.0101,
+       "eyeLookDownLeft": 0.057,
+       "eyeLookOutLeft": 0.4296,
+       "eyeBlinkRight": 0.0101,
+       "eyeLookDownRight": 0.057,
+       "eyeLookInRight": 0.5989
+      },
+      "boxTracedPx": [
+       670,
+       490,
+       769,
+       564
+      ],
+      "pxTraced": 7500,
+      "pxDrawnByARowOfThosePairs": 1,
+      "they": [
+       {
+        "at": [
+         726,
+         537
+        ],
+        "colour": [
+         197,
+         102,
+         74
+        ],
+        "row": 8779,
+        "thePaintThere": [
+         199,
+         128,
+         122
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
