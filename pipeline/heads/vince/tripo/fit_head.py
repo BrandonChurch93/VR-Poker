@@ -29,6 +29,7 @@ import xatlas
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import neck_column
 import pick_seat
+import disc_middle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))
@@ -2618,11 +2619,29 @@ def write(Hd, G, name, toothpick_t, ride, stick=None):
     for bi, (nm, c) in enumerate((("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1]))):
         m = j["meshes"][Hd["node"][nm]["mesh"]]
         d_, nr_, tr_, uv_, rg_, rm_ = ball_cap(BT, BT["segments"], bi); ball_rec["ringsDeg"][nm] = rg_; ball_rec["ringsRadiusMm"][nm] = rm_
+        quat_ = BALL_EYES[bi]["quat"]; HDf = BK.get("hidden") or {}
+        if HDf.get("on") and HDf.get("forwardOnTheDarkMiddle"):
+            # The ball's own forward through the painted disc's dark middle (lead's B2502 (2), a TRIAL). The cap is made
+            # about the axis of his surface's wall, and his painted dark stands to one side of that axis; with his own
+            # lower half mirrored over the hidden half the whole dark stands there. Nothing of his paint moves (lead's
+            # B1456): the node's rest turn is turned further, onto the dark's middle as disc_middle.py reads it on this
+            # cap and this picture, and the cap's points and facings are turned back by the same, so that every point
+            # stands in the head at rest where it stood. What changes is the line the game aims: +z of the node.
+            img_ = np.asarray(Image.open(io.BytesIO(eyes_jpg)).convert("RGB"), float); m0_, r0_ = disc_middle.dark_middle(d_, tr_, uv_, img_)
+            S_, sq_ = _turn_onto(m0_); Q0_ = BALL_EYES[bi]["Q"]; w0_ = d_ @ Q0_.T; d_ = d_ @ S_; nr_ = nr_ @ S_
+            ax_, ay_, az_, aw_ = quat_; bx_, by_, bz_, bw_ = [float(x) for x in sq_]
+            quat_ = [aw_ * bx_ + ax_ * bw_ + ay_ * bz_ - az_ * by_, aw_ * by_ - ax_ * bz_ + ay_ * bw_ + az_ * bx_, aw_ * bz_ + ax_ * by_ - ay_ * bx_ + az_ * bw_, aw_ * bw_ - ax_ * bx_ - ay_ * by_ - az_ * bz_]
+            x_, y_, z_, w_ = quat_; Q1_ = np.array([[1 - 2 * (y_ * y_ + z_ * z_), 2 * (x_ * y_ - z_ * w_), 2 * (x_ * z_ + y_ * w_)], [2 * (x_ * y_ + z_ * w_), 1 - 2 * (x_ * x_ + z_ * z_), 2 * (y_ * z_ - x_ * w_)], [2 * (x_ * z_ - y_ * w_), 2 * (y_ * z_ + x_ * w_), 1 - 2 * (x_ * x_ + y_ * y_)]])
+            assert np.abs(Q1_ - Q0_ @ S_).max() < 1e-9 and np.abs(d_ @ Q1_.T - w0_).max() < 1e-9, nm
+            m1_, r1_ = disc_middle.dark_middle(d_, tr_, uv_, img_)
+            ball_rec.setdefault("forwardOnTheDarkMiddle", {})[nm] = {"darkMiddleOffTheWallsAxisDeg": r0_["darkMiddleOffTheBallsOwnForwardDeg"], "ofThatToHisLeftAndUpDeg": [r0_["darkMiddleOnTheBallDeg"]["toHisLeft"], r0_["darkMiddleOnTheBallDeg"]["up"]],
+                                                                   "darkMiddleOffTheBallsOwnForwardDegAfter": r1_["darkMiddleOffTheBallsOwnForwardDeg"], "restTurnXYZW": [round(float(x), 6) for x in quat_],
+                                                                   "restTurnXYZWOnTheWallsAxis": [round(float(x), 6) for x in BALL_EYES[bi]["quat"]], "noPointMovedInTheHeadAtRestByOverM": float(np.abs(d_ @ Q1_.T - w0_).max())}
         q = {"attributes": {"POSITION": put(d_.astype("<f4"), 5126, "VEC3", minmax=True), "NORMAL": put(nr_.astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(uv_.astype("<f4"), 5126, "VEC2")},
              "indices": put(tr_.reshape(-1).astype("<u2"), 5123, "SCALAR", 34963), "material": eye_mi}
         ball_rec["points"] += len(d_); ball_rec["triangles"] += len(tr_)
         meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [q]})
-        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c], "rotation": BALL_EYES[bi]["quat"]})
+        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c], "rotation": [float(x) for x in quat_]})
     m = j["meshes"][Hd["node"]["toothpick"]["mesh"]]
     # the stick: pick_seat.py's own shape (points, normals, triangles) and tripo.json's colour for it when they are given, else the old stick as it came
     if stick is not None:

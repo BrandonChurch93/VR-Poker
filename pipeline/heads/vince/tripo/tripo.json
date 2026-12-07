@@ -675,6 +675,8 @@
    "hidden": {
     "note": "what his lid hides of each painted eye (lead's B2300 (3), a TRIAL: nothing of the eye's picture lands before the blind readers answer, B1721 (5)). on false: the rings' fill alone, as in 85191cf9's pair (each hidden texel takes the middle colour of his texels at its distance from the disc's middle). on true: a hidden texel takes his own texel at the mirrored place (the same distance from the disc's middle, the same side; over the line across the middle of the tile) where that stands inside his painted eye by the inset; a fleck of his paint that the disc's dark closes round, of fleckMostPxAt128 px or under at 128, is not laid twice (the mirrored copy takes the dark beside it). Where neither stands, the nearest of the two, evened by evenPxAt128 away from them, going over to the rings' fill by e to the minus distance over fadeDeg. Inside the disc (stepRimDeg inside the wall's foot) the fill at his lid's line is his own texel nearest under it, going over to the mirrored texels by e to the minus distance over stepFadeDeg. His own texels are taken as before (inset, feather).",
     "on": true,
+    "forwardOnTheDarkMiddle": true,
+    "forwardNote": "lead's B2502 (2), a TRIAL: with on true the eyeball's node is turned at rest onto the painted disc's dark middle as disc_middle.py reads it on the cap and the picture just made, and the cap's points are turned back by the same, so no point and no texel moves in the head at rest; +z of the node, the line the game aims, runs through the dark middle. false: +z stays the axis of his surface's wall.",
     "fleckMostPxAt128": 12,
     "evenPxAt128": 1.0,
     "fadeDeg": 3.0,
