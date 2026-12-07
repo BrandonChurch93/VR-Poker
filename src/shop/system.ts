@@ -31,6 +31,8 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
+import { throwsHeard } from "./hears";
+import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -170,16 +172,19 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
   (item === "quarters" && engine.looseQuartersMade > 0);
 
+/** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
+const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
+  const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+};
+
 const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
   if (press.startsWith(USE_PRESS)) {
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
-    else {
-      const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
-      engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
-    }
+    else giveUse(engine, action);
     return;
   }
   if (press.startsWith(HANDS_PRESS)) {
@@ -438,6 +443,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
   let refused: RefusedShopPress[] = [];
+  /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
+  let heardThrows = new Set<string>();
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
   let touch: CardTouchReader = createCardTouchReader(baseConfig);
@@ -538,6 +545,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       dispatched = [];
       givenCursor = 0;
       refused = [];
+      heardThrows = new Set();
       gag = null;
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
@@ -591,6 +599,16 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             seen.add(p);
             handlePress(engine, p, refused);
           }
+        }
+      }
+
+      // What the player's hands threw at a man (src/shop/hears.ts): the table's own row "hit" on a man's name, of
+      // the thing a hand let go last. It is given to the engine as the press of that use or hand would have been.
+      if (!gate.nightOver) {
+        for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+          if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
+          else engine.handOnMan({ kind: "throw_other", man: thrown.man });
         }
       }
 

@@ -13,9 +13,11 @@
 // began. Either way of joining passes a row: a press made for the act, or a function of the shop that reads the
 // table's own row (world.things.happened: what "hit", on a man's name).
 //
-// Every row here is NOT MET today and stands as an expected failure (it.fails, as tests/shop.print.test.ts keeps its
-// own): each was run as a plain row first and seen failing on 466abdfb, Dec 7, 2026, 1:27 PM MT, 28 of 28. A join that
-// makes one pass turns it red, and its `it.fails` is then taken off in the same commit.
+// Every row here was run as a plain row first and seen failing on 466abdfb, Dec 7, 2026, 1:27 PM MT, 28 of 28, and
+// stood as an expected failure (it.fails, as tests/shop.print.test.ts keeps its own). A join that makes one pass
+// turns it red, and its `it.fails` is then taken off in the same commit. The shop's own join (src/shop/hears.ts: the
+// table's row "hit" on a man, of the thing a hand let go last) met 15 of them; they are plain rows now and name
+// the event. The rows still marked NOT MET wait on the hands or the table.
 //
 // What each row prints when it fails: what the hands and the table DID raise for the act (how many ticks the hand
 // held the thing, the table's rows for it, whether the hand was held back), so the gap is read from the row itself.
@@ -26,6 +28,7 @@ import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/wor
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { SHOP_ITEMS } from "../src/shop/catalog";
+import { FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 interface Lead { from: number; ticks: number; hold: number; to: Vec3 }
@@ -79,40 +82,81 @@ const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string |
 
 const eyesOf = (world: World, man: Man): Vec3 => tablePort.layout(world).menEyes[man];
 
+/** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
+const boughtThrownAtVince = (item: string) => {
+  const n = nightByHands(`shop.buy:${item}`);
+  const { night, world, hands } = n;
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+    if (t && t.asleep) id = t.id;
+  }
+  expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+  night.engine.step(120);
+  const eyes = eyesOf(world, "Vince");
+  const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
+  hands.add(steps);
+  return play(n, 480, id, "left");
+};
+/** The room's own thing, taken by the left hand and tossed at the man. */
+const roomsThrownAt = (thing: string, man: Man) => {
+  const n = nightByHands(null);
+  n.night.engine.step(30);
+  const eyes = eyesOf(n.world, man);
+  n.hands.add([{ do: "take", hand: "left", thing }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
+  return play(n, 480, thing, "left");
+};
+
 describe("each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6)", () => {
-  it.fails.each(SHOP_ITEMS.map((item) => item.id))("%s: NOT MET (B2793)", (item) => {
-    const n = nightByHands(`shop.buy:${item}`);
-    const { night, world, hands } = n;
-    const before = new Set(world.things.list.map((t) => t.id));
-    let id: string | null = null;
-    for (let i = 0; i < 2400 && id === null; i++) {
-      night.engine.step(1);
-      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
-      if (t && t.asleep) id = t.id;
-    }
-    expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
-    night.engine.step(120);
-    const eyes = eyesOf(world, "Vince");
-    const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
-    hands.add(steps);
-    const got = play(n, 480, id, "left");
+  // The thing hits him (the table's row "hit" on Vince) and the shop raises the event of that throw, once.
+  const heard: readonly [string, string][] = [
+    ["lighter", "hands.throw.vince"],
+    ["whiskey_bottle", "hands.throw.vince"],
+    ["beer", "hands.throw.vince"],
+    ["dice", "hands.throw.vince"],
+    ["peanuts", "hands.throw.vince"],
+    ["darts", "use.darts.hit.vince"],
+    ["quarters", "hands.throw.vince"],
+    ["hairspray", "hands.throw.vince"],
+    ["flare", "hands.throw.vince"],
+    ["firecrackers", "hands.throw.vince"],
+    ["bottle_rocket", "hands.throw.vince"],
+    ["clippers", "hands.throw.vince"],
+    ["tonic", "hands.throw.vince"],
+  ];
+  it.each(heard)("%s: the shop raises %s once", (item, event) => {
+    const got = boughtThrownAtVince(item);
+    expect(got.tableRows, `the table wrote no hit on Vince for the ${item}; the hand held it ${got.held} ticks`).toContain("hit on Vince");
+    expect(got.heard.filter((e) => e === event), `the shop heard of the ${item} thrown at Vince: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+  });
+
+  // Not met: the hand never holds the glass, the camera or the ball; the boombox and the extinguisher do not reach him.
+  it.fails.each(["glass", "ball", "camera", "boombox", "extinguisher"])("%s: NOT MET (B2793)", (item) => {
+    const got = boughtThrownAtVince(item);
     expect(got.heard, `the shop heard nothing of the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+  });
+
+  it("every one of the eighteen has its row above", () => {
+    expect([...heard.map((h) => h[0]), "glass", "ball", "camera", "boombox", "extinguisher"].sort()).toEqual(SHOP_ITEMS.map((item) => item.id).sort());
   });
 });
 
 describe("the room's own things and a man's own thing, by the hands' own take and toss (kit/13-SHOP.md, section 6)", () => {
-  const rows: readonly [string, string, Man][] = [
-    ["a die of the room thrown at Donnie (a thing that bounces off him)", "dice.0", "Donnie"],
-    ["the player's own glass thrown at Vince (a drink in a man's face)", "glass.You", "Vince"],
-    ["the room's lighter thrown at Sal", "lighter", "Sal"],
+  const rows: readonly [string, string, Man, string][] = [
+    ["a die of the room thrown at Donnie (a thing that bounces off him)", "dice.0", "Donnie", "hands.throw.donnie"],
+    ["the room's lighter thrown at Sal", "lighter", "Sal", "hands.throw.sal"],
   ];
-  it.fails.each(rows)("%s: NOT MET (B2793)", (_name, thing, man) => {
-    const n = nightByHands(null);
-    n.night.engine.step(30);
-    const eyes = eyesOf(n.world, man);
-    n.hands.add([{ do: "take", hand: "left", thing }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
-    const got = play(n, 480, thing, "left");
-    expect(got.heard, `the shop heard nothing of ${thing} thrown at ${man}. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+  it.each(rows)("%s", (_name, thing, man, event) => {
+    const got = roomsThrownAt(thing, man);
+    expect(got.tableRows, `the table wrote no hit on ${man} for ${thing}; the hand held it ${got.held} ticks`).toContain(`hit on ${man}`);
+    expect(got.heard.filter((e) => e === event), `the shop heard of ${thing} thrown at ${man}: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+  });
+
+  it.fails("the player's own glass thrown at Vince (a drink in a man's face): NOT MET (B2793)", () => {
+    const got = roomsThrownAt("glass.You", "Vince");
+    expect(got.heard, `the shop heard nothing of glass.You thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
   });
 
   it.fails("the hand takes hold of Vince's own glass (he holds on, pulls back or covers it): NOT MET (B2793)", () => {
@@ -121,6 +165,23 @@ describe("the room's own things and a man's own thing, by the hands' own take an
     n.hands.add([{ do: "take", hand: "left", thing: "glass.Vince" }, { do: "rest", hand: "left" }]);
     const got = play(n, 360, "glass.Vince", "left");
     expect(got.heard, `the shop heard nothing of a hand on Vince's glass. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+  });
+
+  it("a thing no hand of the player let go is no throw of his: a die that hits a man by itself is not heard", () => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    // The table's own row, as it writes it for a hit on a man, of a thing the hands never held.
+    n.world.things.happened.push({ what: "hit", id: "dice.1", at: [0, 1, 0], speed: 1, on: "Donnie" });
+    expect(throwsHeard(n.world, n.world.tick, config.clock.tickHz, new Set())).toEqual([]);
+    // The same row of the thing a hand let go a moment ago is a throw, heard once.
+    n.world.hands.more.left.lastHeld = "dice.1";
+    n.world.hands.more.left.letGoAt = n.world.tick - 10;
+    const heard = new Set<string>();
+    expect(throwsHeard(n.world, n.world.tick, config.clock.tickHz, heard).map((t) => t.act)).toEqual([{ use: { item: "dice", kind: "throw_at_man", man: "Donnie" } }]);
+    expect(throwsHeard(n.world, n.world.tick, config.clock.tickHz, heard)).toEqual([]);
+    // And not when the hand let it go longer ago than a flight lasts.
+    n.world.hands.more.left.letGoAt = n.world.tick - FLIGHT_SECONDS * config.clock.tickHz - 1;
+    expect(throwsHeard(n.world, n.world.tick, config.clock.tickHz, new Set())).toEqual([]);
   });
 });
 
