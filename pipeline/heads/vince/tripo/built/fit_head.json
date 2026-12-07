@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9986364,
-    "sha256": "93f91cf60050b6e803186313ff66b98b6e0c6ad2ef14360535e0cc7b7605c05f",
+    "bytes": 9989996,
+    "sha256": "17020a7f475cdf5f7754c3b85787b8fc6049cf1500766d9789550589eec61ee7",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -555,7 +555,7 @@
       ]
      },
      "segments": 32,
-     "pictureBytes": 20896,
+     "pictureBytes": 24525,
      "tilePx": 384,
      "filled": {
       "left": {
@@ -570,7 +570,12 @@
         11.0,
         11.0,
         19.0
-       ]
+       ],
+       "whatHisLidHides": {
+        "texelsMirrored": 26575,
+        "flecksTexelsNotLaidTwice": 32,
+        "hisLidsLineOverTheTilesMiddleDeg": 2.24
+       }
       },
       "right": {
        "texelsOfHisPaintedEye": 31022,
@@ -584,7 +589,12 @@
         15.4,
         14.6,
         23.6
-       ]
+       ],
+       "whatHisLidHides": {
+        "texelsMirrored": 26504,
+        "flecksTexelsNotLaidTwice": 287,
+        "hisLidsLineOverTheTilesMiddleDeg": 3.37
+       }
       }
      }
     },
@@ -3052,8 +3062,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3521592,
-    "sha256": "88b4a7c12d745ed402e6664d53b2e58be6f518550a2bd7712533bbfc920fb087",
+    "bytes": 3523320,
+    "sha256": "a2be42225df0884c9ce1215efed073b8a0f2df3e451a785a2cec8ace4456937c",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -3114,7 +3124,7 @@
       ]
      },
      "segments": 24,
-     "pictureBytes": 11737,
+     "pictureBytes": 13465,
      "tilePx": 256,
      "filled": {
       "left": {
@@ -3129,7 +3139,12 @@
         11.5,
         11.3,
         19.3
-       ]
+       ],
+       "whatHisLidHides": {
+        "texelsMirrored": 11815,
+        "flecksTexelsNotLaidTwice": 13,
+        "hisLidsLineOverTheTilesMiddleDeg": 2.1
+       }
       },
       "right": {
        "texelsOfHisPaintedEye": 13790,
@@ -3143,7 +3158,12 @@
         14.8,
         13.6,
         21.8
-       ]
+       ],
+       "whatHisLidHides": {
+        "texelsMirrored": 11783,
+        "flecksTexelsNotLaidTwice": 125,
+        "hisLidsLineOverTheTilesMiddleDeg": 3.37
+       }
       }
      }
     },

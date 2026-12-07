@@ -1,7 +1,7 @@
 {
  "what": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5), B1934 (3), B2063 (5)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs5 (lead's B1934 (1), (3)): the 39 rows of the front hairline and the 9 rows at the temple, --hairNotSkin, with the fade of 4 mm at the island's border and the normal faded to the facing outside the border. texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers under a thousandth and his row HS is met as well; at 1.3 his row HS is not met. hs6 (lead's B2063 (5)): before his step runs, hairline_points.py sets the seven points of the hair's edge at the front hairline named in pointsMovedFirst to the places the hair's builder moved them to (onto Brandon's file's hairline as the seat sees it; his tools/hairline_edge_to_his_line.py, his hs6.moved.glb), and his step lays the rows of rowsFile, which holds the same rows with their places as moved. No point is added by the move; the step adds its copies as before.",
- "commit": "21c19d859c9d14e2b0d7bde1ef7822f43d084b48",
- "changes": "zero +changes",
+ "commit": "ce9329ae9e67ec9274c7703016d61a3b8e7e6103",
+ "changes": "+1 changes",
  "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
  "hisBranch": "agent/head-donnie-hair",
  "ran": [
@@ -16,14 +16,14 @@
   "inGit": false
  },
  "in": {
-  "sha256": "88b4a7c12d745ed402e6664d53b2e58be6f518550a2bd7712533bbfc920fb087",
-  "bytes": 3521592,
-  "blob": "97370b45e60f0e96cb5c59a1c41907cff4df95db"
+  "sha256": "a2be42225df0884c9ce1215efed073b8a0f2df3e451a785a2cec8ace4456937c",
+  "bytes": 3523320,
+  "blob": "7af2b8defcd64affd06d7589b2ceb21a93c31118"
  },
  "out": {
-  "sha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
-  "bytes": 3538452,
-  "blob": "c561acd530d39be3ff5596eedb0e16fec4598218"
+  "sha256": "fdd04c460ed860f1313303679ec34444464b96a67a4f00da554d45fd753ba110",
+  "bytes": 3540180,
+  "blob": "d4322c2ae5cf32ad3e614ec5fe364529a14d57f3"
  },
  "pointsMovedFirst": {
   "pointsMoved": 7,
@@ -57,18 +57,18 @@
     "movedMm": 6.05
    }
   ],
-  "bytesIn": 3521592,
-  "bytesOut": 3521592
+  "bytesIn": 3523320,
+  "bytesOut": 3523320
  },
  "moved": {
-  "sha256": "6af5e63a4967cfa55d672969f1b07ee3eb5ac1ce29c66339d3631126aeb191c5",
-  "bytes": 3521592
+  "sha256": "83efaaefe198b310ae8fb00775b8a3c2bb2cad3df988c0ed719d457de65d033a",
+  "bytes": 3523320
  },
  "hisStepsPrint": {
   "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step.py",
   "head": "moved.glb",
-  "headSha256": "6af5e63a4967cfa55d672969f1b07ee3eb5ac1ce29c66339d3631126aeb191c5",
-  "headBytes": 3521592,
+  "headSha256": "83efaaefe198b310ae8fb00775b8a3c2bb2cad3df988c0ed719d457de65d033a",
+  "headBytes": 3523320,
   "rowsFile": "vince.hairline.rows48.hs6.json",
   "rows": 48,
   "rowsLargestGapMm": 0.0,
@@ -78,8 +78,8 @@
   "bakeLeanCapDeg": 0.0,
   "patchSha256": "925af33a203498211f3061a379f600b05ef7c94feeca7560bc9c9124ce49e66d",
   "out": "out.glb",
-  "outSha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
-  "outBytes": 3538452,
+  "outSha256": "fdd04c460ed860f1313303679ec34444464b96a67a4f00da554d45fd753ba110",
+  "outBytes": 3540180,
   "pointsBefore": 7405,
   "pointsMore": 34,
   "pointsAfter": 7439,
@@ -89,7 +89,7 @@
   "fade": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_border_fade.py",
    "head": "moved.glb",
-   "headSha256": "6af5e63a4967cfa55d672969f1b07ee3eb5ac1ce29c66339d3631126aeb191c5",
+   "headSha256": "83efaaefe198b310ae8fb00775b8a3c2bb2cad3df988c0ed719d457de65d033a",
    "patch": "patch.npz",
    "patchSha256": "0597fc4aefc60254d33c98fedc43afb50e854c30a7bf1dc90c75ac7d2f148727",
    "fadeMm": 4.0,
@@ -125,8 +125,8 @@
   "island": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
    "head": "moved.glb",
-   "headSha256": "6af5e63a4967cfa55d672969f1b07ee3eb5ac1ce29c66339d3631126aeb191c5",
-   "headBytes": 3521592,
+   "headSha256": "83efaaefe198b310ae8fb00775b8a3c2bb2cad3df988c0ed719d457de65d033a",
+   "headBytes": 3523320,
    "picture": 1024,
    "box": null,
    "times": 4.0,
@@ -257,8 +257,8 @@
   "bind": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
    "head": "moved.glb",
-   "headSha256": "6af5e63a4967cfa55d672969f1b07ee3eb5ac1ce29c66339d3631126aeb191c5",
-   "headBytes": 3521592,
+   "headSha256": "83efaaefe198b310ae8fb00775b8a3c2bb2cad3df988c0ed719d457de65d033a",
+   "headBytes": 3523320,
    "patch": "patch.npz",
    "patchSha256": "925af33a203498211f3061a379f600b05ef7c94feeca7560bc9c9124ce49e66d",
    "rows": 48,
@@ -317,8 +317,8 @@
     ]
    },
    "out": "out.glb",
-   "outSha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
-   "outBytes": 3538452,
+   "outSha256": "fdd04c460ed860f1313303679ec34444464b96a67a4f00da554d45fd753ba110",
+   "outBytes": 3540180,
    "bytesMore": 16860,
    "shapesAfter": {
     "jawOpen": {
@@ -353,8 +353,8 @@
   "onTheFileOut": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step_row.py",
    "head": "out.glb",
-   "headSha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
-   "headBytes": 3538452,
+   "headSha256": "fdd04c460ed860f1313303679ec34444464b96a67a4f00da554d45fd753ba110",
+   "headBytes": 3540180,
    "points": 7439,
    "triangles": 12646,
    "rowsFile": "vince.hairline.rows48.hs6.json",
