@@ -150,14 +150,14 @@
    "closed": true,
    "teeth": false,
    "start": 1.08,
-   "end": 1.188
+   "end": 1.159
   },
   {
    "word": 2,
    "sound": "OY1",
    "closed": false,
    "teeth": false,
-   "start": 1.188,
+   "start": 1.159,
    "end": 1.311
   },
   {
@@ -262,14 +262,14 @@
    "closed": true,
    "teeth": false,
    "start": 2.543,
-   "end": 2.65
+   "end": 2.622
   },
   {
    "word": 6,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 2.65,
+   "start": 2.622,
    "end": 2.718
   },
   {
