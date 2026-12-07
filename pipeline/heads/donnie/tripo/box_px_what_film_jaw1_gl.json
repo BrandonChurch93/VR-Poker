@@ -1166,5 +1166,19 @@
    "meanColourOfTheLit": null,
    "litRowsWithTheMostPx": {}
   }
+ },
+ "skinDrawnInsideTheOpening": {
+  "runsOfAtMostPx": 10,
+  "groupsOfAtLeastPx": 3,
+  "px": 0,
+  "pxInSmallerGroupsNotCounted": 9,
+  "groups": [],
+  "meanColour": null,
+  "rowsWithTheMostPx": {},
+  "pxByRunsOfAtMostPx": {
+   "6": 0,
+   "10": 0,
+   "14": 0
+  }
  }
 }
