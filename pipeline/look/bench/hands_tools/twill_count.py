@@ -5,7 +5,8 @@
 The line is drawn by hand along the arm across the band, from the hand's side to the sleeve's side. The picture's luma
 is read in a strip `wide` px wide about that line; the strongest ripple in it with a period between `least` and `most`
 px is the twill. Printed: the ripple's period square to the ribs, the ribs' angle to the line, the period along the
-line and across it, where the orange rows of stitches cross the line (as shares of its length), and the count of ribs
+line and across it, where the orange rows of stitches cross the line (as shares of its length) and how wide each
+is at half its rise of red over blue, and the count of ribs
 between each pair of rows and over the whole line. The count between two rows asks nothing of the picture's scale,
 so a picture of ours and an approved picture's copy can be set side by side.
 
@@ -48,9 +49,23 @@ def rows_of_stitches(band, step):
             start = i
         if not v and start is not None:
             if (i - start) * step >= 1.0:
-                found.append(0.5 * (start + i - 1) * step)
+                found.append((0.5 * (start + i - 1) * step, _wide_at_half(red_over_blue, start, i, step)))
             start = None
     return found
+
+
+def _wide_at_half(red_over_blue, start, end, step):
+    """A row's width in px: where red over blue stands above half its rise over the cloth beside the row."""
+    n = len(red_over_blue)
+    side = int(round(6.0 / step))
+    beside = np.concatenate([red_over_blue[max(0, start - side):max(0, start - side // 2)],
+                             red_over_blue[min(n, end + side // 2):min(n, end + side)]])
+    if len(beside) == 0:
+        return float("nan")
+    floor = float(np.median(beside))
+    lo, hi = max(0, start - side // 2), min(n, end + side // 2)
+    top = float(red_over_blue[lo:hi].max())
+    return float((red_over_blue[lo:hi] > 0.5 * (floor + top)).sum() * step)
 
 
 def main():
@@ -66,7 +81,8 @@ def main():
     rgb = np.asarray(Image.open(a.picture).convert("RGB"), float)
     x0, y0, x1, y1 = (float(v) for v in a.line.split(","))
     band, length, step = strip(rgb, x0, y0, x1, y1, a.wide)
-    rows = rows_of_stitches(band, step)
+    found = rows_of_stitches(band, step)
+    rows = [p for p, _ in found]
     luma = band @ np.array([0.2126, 0.7152, 0.0722])
     orange = (band[..., 0] / np.maximum(band[..., 2], 1.0)) > 0.95
     luma = np.where(orange, np.median(luma), luma)
@@ -90,7 +106,7 @@ def main():
     print(f"  along the line one rib every {1.0 / f_along:.2f} px; across it every "
           f"{(1.0 / abs(f_across)) if f_across else float('inf'):.2f} px")
     print(f"  ribs over the whole line: {length * f_along:.1f}")
-    print("  rows of stitches at " + ", ".join(f"{p:.1f} px ({p / length:.3f})" for p in rows))
+    print("  rows of stitches at " + ", ".join(f"{p:.1f} px ({p / length:.3f}), {w:.1f} px wide" for p, w in found))
     for i in range(len(rows)):
         for j in range(i + 1, len(rows)):
             print(f"  ribs between row {i + 1} and row {j + 1}: {(rows[j] - rows[i]) * f_along:.1f} "
