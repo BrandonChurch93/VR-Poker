@@ -148,6 +148,18 @@
  * landing.ts: 6,326 calls of gapBetween, 350,650 askings of segDist. This row reads no MB, and a
  * reading that falls on one read in twenty or fewer is not one a row here can hold. Headset: UNKNOWN.
  *
+ * THE ELEVENTH ROW AND THE TWELFTH, the next maker in the pass by the page's built bundle: what the function letGoShortAt
+ * gives back (letgo.ts) asks at every place the ring search reads. It asked reachOf for the laid thing's
+ * reach, which made the thing's outline anew (a list a corner and one for the outline) though the outline was
+ * in its hand, and asked groundAt whether the place is on the felt, which makes an object to say so. The rows
+ * count in Node, over the same pass, inside letGoShortAt and the function it gives back: the eleventh the
+ * askings of reachOf, at most 1 for each call of letGoShortAt (the reach of a thing that falls is read once a
+ * call and kept), and the twelfth the askings of groundAt, 0. SEEN FAILING on ff62ceae's letgo.ts: 39 calls of
+ * letGoShortAt, 1,641 askings of reachOf, 1,617 askings of groundAt. The page's built
+ * bundle by the probe (not in the repo), 100 reads of the pass on ff62ceae: reachOf's own frame 0.38 to
+ * 0.63 MB, groundAt's 0.26 to 0.43 MB, footprintOf's 0.76 to 1.05 MB and roundPoly's 0.45 to 0.71 MB (both
+ * asked by others too), of a pass of 10.96 to 13.20 MB. These rows read no MB. Headset: UNKNOWN.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -224,6 +236,11 @@ const IN_LACK_FOOT: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/,
 const GAP = "gapBetween";
 /** What is counted in the tenth: landing.ts, inside gapBetween, and where it asks segDist by name. */
 const IN_GAP_SEG: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: GAP, asks: "segDist" };
+/** What says how far a thing is short of lying at a place, letgo.ts: letGoShortAt and the function it gives back. */
+const SHORT = "letGoShortAt";
+/** What is counted in the eleventh: letgo.ts, inside letGoShortAt, and where reachOf, then groundAt, is asked by name there. */
+const IN_SHORT_REACH: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: SHORT, asks: "reachOf" };
+const IN_SHORT_GROUND: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: SHORT, asks: "groundAt" };
 /** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
@@ -580,6 +597,39 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
     } finally {
       b.remove();
     }
+  });
+
+  // The eleventh row's two counts, each in a bundle of its own (the counters name one function asked).
+  const shortAsks = async (within: Counted): Promise<{ asked: number; calls: number; asks: number }> => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(within);
+    try {
+      expect(b.counted, `functions named ${SHORT} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      const asked = again();
+      return { asked, calls: tally.calls, asks: tally.asks };
+    } finally {
+      b.remove();
+    }
+  };
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: what ${SHORT} gives back asks reachOf at most once for each call of ${SHORT}`, async () => {
+    const reach = await shortAsks(IN_SHORT_REACH);
+    console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${reach.asked} free-place calls, ${SHORT} called ${reach.calls} times; inside it and the function it gives back reachOf was asked ${reach.asks} times (the bar: at most 1 a call of ${SHORT}). No MB are read by this row (see the head). Headset: UNKNOWN.`);
+    expect(reach.asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+    expect(reach.calls, `calls of ${SHORT} in the pass (the count counts)`).toBeGreaterThan(0);
+    expect(reach.asks, `askings of reachOf inside ${SHORT} over ${reach.calls} calls (at most 1 a call)`).toBeLessThanOrEqual(reach.calls);
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: what ${SHORT} gives back asks groundAt 0 times`, async () => {
+    const ground = await shortAsks(IN_SHORT_GROUND);
+    console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${ground.asked} free-place calls, ${SHORT} called ${ground.calls} times; inside it and the function it gives back groundAt was asked ${ground.asks} times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.`);
+    expect(ground.asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+    expect(ground.calls, `calls of ${SHORT} in the pass (the count counts)`).toBeGreaterThan(0);
+    expect(ground.asks, `askings of groundAt inside ${SHORT} over ${ground.calls} calls`).toBe(0);
   });
 
   it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${HULL} writes no list and no push, and makes under ${HULL_BAR} MB in its own frame and in all it starts`, async () => {
