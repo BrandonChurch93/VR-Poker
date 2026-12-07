@@ -647,11 +647,14 @@ def main():
             # right) a point's step down is no smaller than s times the step at the row's middle, so that the teeth far
             # back on that side go down with the middle's and none of them is left standing as a step (B2504 (iii): from
             # the seat his head is turned 15 degrees and the eye sees over the dropped middle of the lip to the back teeth
-            # of the far side, behind the lip's corner, where the lip itself drops little).
+            # of the far side, behind the lip's corner, where the lip itself drops little). "x": 0 is both sides: the
+            # whole row steps no less than s times the middle's step, the same to his left and to his right (B2557 (2):
+            # a one-sided bow left the row's top at his left end 10.0 mm over his right end on film, 8.8 on rough).
             fs_ = fit.get("lowerRowBowFlatSide")
             if fs_:
                 xm_ = 0.5 * (X[rowsel, 0].min() + X[rowsel, 0].max())
                 side_ = (X[rowsel, 0] - xm_) * float(fs_["x"]) > 0
+                if float(fs_["x"]) == 0: side_ = np.ones_like(side_)
                 sy_ = np.where(side_, np.minimum(sy_, float(fs_["share"]) * sy_.min()), sy_)
             dX[i][rowsel, 1] += lb * sy_
             dX[i][rowsel, 2] += lb * float(fit.get("lowerFollowsLipBack", 0.35)) * sz_
