@@ -926,9 +926,18 @@ export const createTalk = (options: TalkOptions): Talk => {
       // an entry of it is about to begin, the one place rule 9 lets a story pause; inside an entry they are not
       // asked. While a need is untrue the story waits between its entries: it pauses as it does for the player's
       // first bet or the showdown (below), and goes on, is held over the hand's end or is dropped by those same rules.
-      // A story that has not begun yet waits for its first entry the same way, without a pause (nothing to go back to).
+      // B1990 (3), the lead's ruling: a story set off whose need has turned untrue before its first entry is not
+      // played (kit/02-SUBJECT.md, line 58; kit/11-TALK.md, section 3). It does not wait and is not told. Nothing of
+      // it was said, so it goes back among the stories that may be chosen tonight (its count of the night is put
+      // back; it was never started, so the draw may take it again), and it leaves one note.
       if (head.kind === "story" && !needsTrue(head.moment.needs)) {
-        if (head.started) pause(head);
+        if (!head.started) {
+          const untrue = head.moment.needs.filter((name) => !needsTrue([name]));
+          counts.set(head.moment.id, Math.max(0, (counts.get(head.moment.id) ?? 1) - 1));
+          drop(head, `not played: a condition of the story is not true on the tick its first entry would begin (${untrue.join(", ")}); nothing of it was said, and it goes back among the stories that may be chosen tonight`);
+          continue;
+        }
+        pause(head);
         // One note for each entry that waits: its id, the first tick it was due with a need untrue, and the need.
         if (head.needsWaitAt !== head.idx) {
           head.needsWaitAt = head.idx;
