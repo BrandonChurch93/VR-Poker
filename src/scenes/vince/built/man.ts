@@ -409,6 +409,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           // The pose of that step is `from`, the step before the action's first tick: after a cut sip `before`
           // is the end of the sip's own steps home, steps later (tests/men.sipcuthome), and a sip's step is read
           // inside the sip's bound whether or not the sip's pace was still on.
+          // After a cut sip that is walked home by its own steps (`entered.step` over 0) the turn is read before
+          // the sip's taking-off on every step of the action, as it is while those steps are drawn: the steps
+          // home give the taking-off back and leave none, so the rest that follows them is paced from the turn
+          // the walk ends on. Read with the taking-off of the cut's step, the rest was paced from the sip's share
+          // of the turn again on the first step after the walk (tests/men.sipcuthome, the last row: his wrists
+          // 62.3 and 66.4 mm at -20.0 degrees, sip.1 cut after step 39, drawn step 12 of the way).
           const was = entered.from;
           const cameIn = enteredBeforeOf(s, k, names);
           let paceWas: Pace | null = null;
@@ -422,7 +428,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           }
           poseDrawn(was);
           root.updateMatrixWorld(true);
-          const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), held ?? heldWas, paceWas).shoulders.yaw;
+          const before = faceOf(lookTickBefore(s), sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), held ?? heldWas, paceWas).shoulders.yaw;
           poseDrawn(drawn);
           root.updateMatrixWorld(true);
           pace = { before, band, sip };
