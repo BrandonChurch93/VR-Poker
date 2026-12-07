@@ -1104,6 +1104,99 @@
      "nearBlackPx": 0
     }
    ]
+  },
+  "f4.widest.gl": {
+   "headSha256": "45acbaf2cd9dce83ea8cfd9338117ffa85de806bdec39941a4904f90be0d4549",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     734,
+     560,
+     864,
+     637
+    ],
+    "px": 6894
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 109,
+    "the head's own lining": 5
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 116,
+    "the head's own lining": 5699
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 229,
+    "the head's own lining": 5705
+   },
+   "nearBlackPxBeside": 53,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 7
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      740,
+      628,
+      758,
+      649
+     ],
+     "px": 48,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 48
+     },
+     "nearBlackPx": 23
+    },
+    {
+     "box": [
+      829,
+      670,
+      839,
+      678
+     ],
+     "px": 32,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 31,
+      "the head's own lining": 1
+     },
+     "nearBlackPx": 15
+    },
+    {
+     "box": [
+      855,
+      634,
+      870,
+      650
+     ],
+     "px": 30,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 30
+     },
+     "nearBlackPx": 15
+    },
+    {
+     "box": [
+      754,
+      600,
+      755,
+      604
+     ],
+     "px": 4,
+     "pxByKind": {
+      "the head's own lining": 4
+     },
+     "nearBlackPx": 0
+    }
+   ]
   }
  },
  "what": "B2571 (3) and (4), film's corners and the skin-coloured sheet in the opening: trial copies of donnie-head.film.glb (sha256 e5d84f06), in /tmp only, named to no one, not landed. Stills by ring_still.mjs from the seat, the look held on the player, 26.3 degrees upright, 1600 x 900, on the scratch page b08c7556 (the joiner's 2e3f4fe7 with the two head files of 6b59d664; it holds the faces' a62fce9cb, 689a0fa4, 60902dfd, 62d49426a and the light's 4afd7ee6, 2ed3193b, 789537d1). widest = viseme_aa 1 + jawOpen 0.749; jaw1 = jawOpen 1; gl = llvmpipe, ss = swiftshader. Bars: 0 px of pair rows, lining and under-rows outside the opening (B2529 (4)); row A (nearBlackPxBeside) 0; row B (lit skin px joined to the opening from 10 mm and deeper under the skin at rest) 0.",
@@ -1283,12 +1376,71 @@
    "trianglesSame": true,
    "normalsSame": true,
    "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  },
+  "f4": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "read": {
+    "file": "f2.film.glb",
+    "sha256": "80bac752e5d724739c7ac4c413b122da759c6567e24e8314ccb0df81999cbe60",
+    "bytes": 9884164
+   },
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 2.0,
+   "reachMm": 30.0,
+   "boxMm": "-50,50,-140,-85,-30,70",
+   "thePoints": 1254,
+   "thePointsPlacesAtRest": 827,
+   "outerSkinTriangles": 18539,
+   "jawOpensMoveOfEachPointLosesAlongZMm": {
+    "most": 22.653,
+    "pointsOverNone": 671
+   },
+   "pointsWhoseMoveChanged": 671,
+   "mostAPointsMoveChangedMm": 22.653,
+   "jawOpensMostMoveMm": {
+    "before": 37.864,
+    "after": 39.282
+   },
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 22.653,
+     "pointsWithANeed": 671,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 566
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 0.795,
+     "pointsWithANeed": 132,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+   "wrote": {
+    "file": "f4.film.glb",
+    "sha256": "45acbaf2cd9dce83ea8cfd9338117ffa85de806bdec39941a4904f90be0d4549",
+    "bytes": 9884164
+   },
+   "mostAnyOtherShapeChanged": 0.0,
+   "mostXOrYOfJawOpenChanged": 0.0,
+   "pointsAtRestMovedMost": 0.0,
+   "pointsOfJawOpenChangedOnTheFileRead": 671,
+   "trianglesSame": true,
+   "normalsSame": true,
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
   }
  },
  "trialsSay": {
   "n8f": "normal deltas alone: every count at the widest speech on both drawers is the head file's, and at jawOpen 1 on llvmpipe too",
   "f1": "rows_back.py over a box round the mouth, by jawOpen: lining outside the opening 957 to 221 and row A 427 to 63 at the widest speech, under-rows 30 to 140, row B 1,160 to 1,188; at the laugh's widest face 511 px of the still differ from the head file's (316 by over 40 levels) with a piece at the opening's left edge. A trade: named to no one",
-  "f2": "deep_points_with_the_skin.py on 77 rows of the pocket's bottom (70 points, 32.48 to 42.9 mm under the chin's skin at rest): jawOpen's and viseme_aa's moves of those points made the move of the skin in front of them. Row B 1,160 to 0 at the widest speech on llvmpipe; row A, the under-rows and the lining outside the opening as the head file's (lining 957 to 954); rest and the laugh's widest face 0 px differ from the head file's stills; jawOpen 1's counts as the head file's. swiftshader not yet drawn"
+  "f2": "deep_points_with_the_skin.py on 77 rows of the pocket's bottom (70 points, 32.48 to 42.9 mm under the chin's skin at rest): jawOpen's and viseme_aa's moves of those points made the move of the skin in front of them. Row B 1,160 to 0 at the widest speech on llvmpipe; row A, the under-rows and the lining outside the opening as the head file's (lining 957 to 954); rest and the laugh's widest face 0 px differ from the head file's stills; jawOpen 1's counts as the head file's. swiftshader not yet drawn",
+  "f4": "f2 and rows_back.py over the box round the mouth by viseme_aa alone at the widest speech (671 points, most 22.653 mm): lining outside the opening 957 to 5 and row A 427 to 53 at the widest speech on llvmpipe, row B 0; under-rows outside the opening 30 to 109 (23 rows in three pieces: two dark cuts beside the chin and a speck); rest and the laugh's widest face 0 px differ from the head file's stills; jawOpen 1 not yet read. Not at the bar"
  },
  "stillsPxThatDifferFromTheHeadFilesOnLlvmpipe": {
   "tool": "pipeline/heads/donnie/tripo/still_diff.py",
@@ -1429,8 +1581,74 @@
      606
     ],
     "most": 135
+   },
+   {
+    "a": "film.rest.png",
+    "b": "f4.rest.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 0,
+     "40": 0
+    },
+    "boxOfThePxOverTheFirst": null,
+    "most": 0
+   },
+   {
+    "a": "film.laugh.png",
+    "b": "f4.laugh.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 0,
+     "40": 0
+    },
+    "boxOfThePxOverTheFirst": null,
+    "most": 0
+   },
+   {
+    "a": "film.widest.gl.png",
+    "b": "f4.widest.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 4269,
+     "40": 3244
+    },
+    "boxOfThePxOverTheFirst": [
+     735,
+     578,
+     873,
+     693
+    ],
+    "most": 254
+   },
+   {
+    "a": "film.jaw1.gl.png",
+    "b": "f4.jaw1.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 168,
+     "40": 36
+    },
+    "boxOfThePxOverTheFirst": [
+     754,
+     587,
+     849,
+     606
+    ],
+    "most": 135
    }
   ]
  },
- "notYetRead": "f2 on swiftshader; f4 (f2 and rows_back.py by viseme_aa at the widest speech alone) and f5 (f4 and rows_back.py by jawOpen at jawOpen 1 alone) are built and not drawn"
+ "notYetRead": "f2 on swiftshader; f4 at jawOpen 1; f5 (f4 and rows_back.py by jawOpen at jawOpen 1 alone); f6 (f4 and the 23 under-rows that showed, back by viseme_aa alone)"
 }
