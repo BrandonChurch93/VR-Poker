@@ -16,7 +16,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, eyesViewInto, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -339,6 +339,11 @@ export const captionRows = (caption: Pick<Caption, "text">): string[] => caption
 
 /** Cached caption parts and max plate size per spoken line (depends only on lineId, startTick, endTick, and config). */
 interface CachedLineInfo {
+  startTick: number;
+  endTick: number;
+  charactersPerLine: number;
+  maxLines: number;
+  textHeightDegrees: number;
   parts: CaptionPart[];
   texts: string[];
   maxW: number;
@@ -346,9 +351,20 @@ interface CachedLineInfo {
 }
 const lineInfoCache = new Map<string, CachedLineInfo>();
 const getLineInfo = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig): CachedLineInfo | null => {
-  const key = `${lineId}|${startTick}|${endTick}|${c.captions.charactersPerLine}|${c.captions.maxLines}|${c.captions.textHeightDegrees}`;
-  const hit = lineInfoCache.get(key);
-  if (hit) return hit;
+  const cpl = c.captions.charactersPerLine;
+  const ml = c.captions.maxLines;
+  const thd = c.captions.textHeightDegrees;
+  const hit = lineInfoCache.get(lineId);
+  if (
+    hit &&
+    hit.startTick === startTick &&
+    hit.endTick === endTick &&
+    hit.charactersPerLine === cpl &&
+    hit.maxLines === ml &&
+    hit.textHeightDegrees === thd
+  ) {
+    return hit;
+  }
   const row = LINE.get(lineId);
   if (!row) return null;
   const parts = captionParts(lineId, startTick, endTick, c);
@@ -362,9 +378,19 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
     if (s.widthCaps > maxW) maxW = s.widthCaps;
     if (s.heightCaps > maxH) maxH = s.heightCaps;
   }
-  const info: CachedLineInfo = { parts, texts, maxW, maxH };
+  const info: CachedLineInfo = {
+    startTick,
+    endTick,
+    charactersPerLine: cpl,
+    maxLines: ml,
+    textHeightDegrees: thd,
+    parts,
+    texts,
+    maxW,
+    maxH,
+  };
   if (lineInfoCache.size > 256) lineInfoCache.clear();
-  lineInfoCache.set(key, info);
+  lineInfoCache.set(lineId, info);
   return info;
 };
 
@@ -656,7 +682,7 @@ interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
   softBlocked: Map<string, string>;
   lastSpeakerPlace: Map<ManName, Pick<Placement, "p" | "q" | "atEdge">>;
-  preplaced: Map<string, { place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
+  preplaced: Map<string, { lineId: string; firstPartTick: number; place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
   preplaceJob: PreplaceJob | null;
   readySlot: Map<ManName, { place: Placement; tick: number; eyeP: Vec3; eyeQ: Quat }>;
   readyJob: ReadySlotJob;
@@ -668,7 +694,11 @@ interface WorldUiCache {
   cardsSig: string;
   lastMinFaceGap: number;
   rankingOpenLinear: number;
-  refusalTurnKey: string;
+  refusalTurnInit: boolean;
+  refusalTurnHand: number;
+  refusalTurnStage: string;
+  refusalTurnActor: string;
+  refusalTurnWhat: string;
   refusalCount: number;
   refusalText: string | null;
   refusalUntilTick: number;
@@ -694,7 +724,11 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
       cardsSig: "",
       lastMinFaceGap: 0,
       rankingOpenLinear: 0,
-      refusalTurnKey: "",
+      refusalTurnInit: false,
+      refusalTurnHand: 0,
+      refusalTurnStage: "",
+      refusalTurnActor: "",
+      refusalTurnWhat: "",
       refusalCount: 0,
       refusalText: null,
       refusalUntilTick: -1,
@@ -730,7 +764,11 @@ const init = (world: World, ctx: Ctx): void => {
       cardsSig: "",
       lastMinFaceGap: 0,
       rankingOpenLinear: 0,
-      refusalTurnKey: "",
+      refusalTurnInit: false,
+      refusalTurnHand: 0,
+      refusalTurnStage: "",
+      refusalTurnActor: "",
+      refusalTurnWhat: "",
       refusalCount: 0,
       refusalText: null,
       refusalUntilTick: -1,
@@ -914,9 +952,18 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // B397 (d): Refusal line — shown for 3 s at the hand-name plate's place after two refused moves in one turn;
   // never shown on the first refusal; per-turn count resets when the turn passes.
-  const turnKey = `${view?.handNumber ?? 0}|${view?.stage ?? ""}|${world.game.pending?.actor ?? ""}|${world.game.pending?.what ?? ""}`;
+  const turnHand = view?.handNumber ?? 0;
+  const turnStage = view?.stage ?? "";
+  const turnActor = world.game.pending?.actor ?? "";
+  const turnWhat = world.game.pending?.what ?? "";
+  const turnChanged =
+    cache.refusalTurnInit &&
+    (turnHand !== cache.refusalTurnHand ||
+      turnStage !== cache.refusalTurnStage ||
+      turnActor !== cache.refusalTurnActor ||
+      turnWhat !== cache.refusalTurnWhat);
   const turnPassed =
-    (cache.refusalTurnKey !== "" && turnKey !== cache.refusalTurnKey) ||
+    turnChanged ||
     world.game.happenings.some(
       (h) =>
         h.kind === "hand_started" ||
@@ -925,7 +972,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         h.kind === "draw_turn_started" ||
         ((h.kind === "move" || h.kind === "cards_swapped" || h.kind === "ante_paid") && h.seat === "You"),
     );
-  cache.refusalTurnKey = turnKey;
+  cache.refusalTurnInit = true;
+  cache.refusalTurnHand = turnHand;
+  cache.refusalTurnStage = turnStage;
+  cache.refusalTurnActor = turnActor;
+  cache.refusalTurnWhat = turnWhat;
   if (turnPassed) {
     cache.refusalCount = 0;
     cache.refusalText = null;
@@ -962,8 +1013,6 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const slideTargets = cache.slideTargets;
     // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
     const active: { caption: Caption; maxW: number; maxH: number; partIdx: number; effEndTick: number }[] = [];
-    let linesKey = "";
-    let allPlaced = true;
     for (const line of world.talk.speaking) {
       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
       const info = getLineInfo(line.lineId, line.startTick, line.endTick, c);
@@ -974,8 +1023,6 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const text = info.texts[partIdx];
       const old = before.find((b) => b.lineId === line.lineId);
       const place = old?.place ?? null;
-      if (!place) allPlaced = false;
-      linesKey += `${line.lineId}:${partIdx}|`;
       const effEndTick = line.cutTick !== null ? Math.min(line.cutTick, line.endTick) : line.endTick;
       active.push({
         caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
@@ -986,7 +1033,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       });
     }
     if (active.length > 0) {
-      const eyes = eyesView(inputs.head, c);
+      const eyes = eyesViewInto(inputs.head, c);
       let anyNeedsPlace = false;
       for (const a of active) {
         if (!a.caption.place || !stillInView(eyes, a.caption.place)) {
@@ -997,6 +1044,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       if (!anyNeedsPlace) {
         for (const a of active) now.push(a.caption);
       } else {
+        let linesKey = "";
+        for (const a of active) linesKey += `${a.caption.lineId}:${a.partIdx}|`;
         const hp = inputs.head.p;
         const hq = inputs.head.q;
         const mSal = world.men.Sal;
@@ -1393,8 +1442,9 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         if (!info || info.parts.length === 0 || info.maxW <= 0 || info.maxH <= 0) return;
         const firstPartTick = info.parts[0].startTick;
         if (firstPartTick <= tick || firstPartTick - tick > 12) return;
-        const k = `${lineId}@${firstPartTick}`;
-        if (cache.preplaced.has(k)) return;
+        for (const pre of cache.preplaced.values()) {
+          if (pre.lineId === lineId && pre.firstPartTick === firstPartTick) return;
+        }
         if (!best || firstPartTick < best.firstPartTick) {
           best = { lineId, speaker, firstPartTick, endTick, maxW: info.maxW, maxH: info.maxH };
         }
@@ -1497,6 +1547,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const hq = inputs.head.q;
         const preActionsKey = `${world.men.Sal.action}|${world.men.Vince.action}|${world.men.Donnie.action}`;
         cache.preplaced.set(job.key, {
+          lineId: job.lineId,
+          firstPartTick: job.startTick,
           place: placed,
           eyeP: [hp[0], hp[1], hp[2]],
           eyeQ: [hq[0], hq[1], hq[2], hq[3]],
