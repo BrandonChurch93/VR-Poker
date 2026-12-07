@@ -2451,3 +2451,11 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - The light's builder MEASURED on 0ae59098 rough, grade on against off: collar 0.58 apart, tie 0.00, vest 0.00, face 5.73; the mask of 1e5117a78 leaves the clothes ungraded as meant. The mend of the collar's rough rows is Sal's scene's (B1922 (2)).
 - Running since 5:42:19 PM on 81685149, alone: headset; world.sal.bodymask; faces.downward-head-cap; the owners' unit files; the owners' browser files. The pins, the nights group and the whole test wait for the two mends (the lead may say otherwise).
 - Every builder, one line (B1393 (5)): a merge that touches src/faces/live.ts or face.ts reads tests/men.headturn before it is named (207 s).
+
+### 5:57 PM MT, Dec 6: next19 pushed as a scratch ref; three failed files on it by name
+- Pushed on the lead's word (B1930 (2)): origin agent/whole-game-scratch-next19 = 81685149d621a5d33b1e02ed0f02d7c00887bc05 (tree ea467881). A scratch ref: not main, not agent/whole-game.
+- Laid on top, local, its own merge: 19cee3c41c95db8496f07e6d7cb58084a29d2ecf (tree a3d26ff4), the light's 1a9011ba (tests/world.sal.bodymask alone, the guard row of B1913 (2); B1929). Not read yet.
+- MEASURED on 81685149, each alone: tests/engine.headset 7 of 7, 690.70 s; tests/faces.downward-head-cap 4 of 4, 37.26 s; tests/world.sal.bodymask 1 failed of 2, not on the clock (113,171 ms): "tie dE=16.08: expected 16.076869284339818 to be less than or equal to 6".
+- FAILED on next19 by name: tests/men.headturn (1 row; the faces' merge 31; the faces' owner mends, B1930 (3)); tests/scene.sal.collar.browser (rough rows) and tests/world.sal.bodymask (1 row): Sal's rough cloth colours under the light's 1e5117a78; Sal's scene's builder mends (B1922 (2)).
+- Whole read of 83d52402 by the packer, STATED by him (5:49 PM): 480 files, 475 passed, 2 failed, 3 skipped whole, 0 not read; 4,331 tests, 4,292 passed, 3 failed, 5 expected fail, 31 skipped; the 3 failed rows are 2 of tests/scene.sal.collar.browser and 1 of tests/world.sal.bodymask ("shirt dE=24.66"). 83d52402 goes to no main.
+- Named for next20 and not taken yet (B446 owed: tsc on a merge with the join's tip, the three whole-night files with times): the table's f823ba9c, the page's 7a1ac49d. The hands' three-commit branch is laid off the scratch ref when its row passes (B1930 (5)).
