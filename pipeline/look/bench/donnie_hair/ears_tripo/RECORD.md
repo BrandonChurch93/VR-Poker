@@ -1953,3 +1953,16 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - THE LARGEST BREAK OF bl4b AWAY FROM THE RIM is 21.1 at 4907 to 6683 (rows of 16 and 26 px; fold 10.3, laid flat 10.2): half the shape's, half the count's. Row 11838 there is drawn at 11.6 degrees where the file's way is 172.6.
 - NAMED: `tools/breaks_by_row_px.py` gains `--minSpan 3` (told beside the bar: the edges whose two rows both span 3 px or more each way); `tools/flow_solve_zone_trial.py` gains `--freeFrom N` (only points numbered N and over are free). Both committed with this entry before they are run.
 - NAMED, bl4bn (a trial copy; the shape's cause and the count's, the count's on the NEW points only): bl4b, then `flow_solve_zone_trial.py --freeFrom 6664` on the zone: the 18 old points keep count and slope, the 175 new ones are solved. Reckoned as the others; all five kinds read anew by the reader with --minSpan. Drawn only if the largest break over ALL edges is under 15.7.
+
+### bl4bn RECKONED: WORSE (52.4), DROPPED; all six kinds read with --minSpan; NOTHING DRAWN; written 6:25:29 AM MT
+- Pairs by a fetch at 6:24:44 AM: Donnie `public/assets/men/donnie-head.rough.glb` git blob c46aa85f (3,530,428 B; sha256 90406a6d) on agent/head-donnie 429429a5bee5; Vince `pipeline/heads/vince/tripo/built/vince-head.rough.glb` git blob d4322c2a (3,540,180 B) on agent/head-vince 0c42043f076e. Join tip b8784816a6e6: GitHub's compare from fa74ecc1 says 60 ahead, 98 files, 0 in B2361 (1)'s folders. The game's tree /tmp/join63 stands at fa74ecc1. 1.5 G free.
+- MEASURED (`proofs/donnie.bl4bn.made.json`; bl4bn sha256 8cd7f1f4 = bl4b with the 175 NEW points' count and slope solved, the old ones kept): 379 rows in the fit; counts moved 0.403 mm mean, 1.532 most; the free points' way turned 3.77 mean, 16.48 most; rate 1.429 times; left of the fit 4.6 mean by area, 65.93 most.
+- MEASURED (`proofs/donnie.BL.breaksPx.*.json`; the largest break over ALL edges [the bar's reading] / over edges whose two rows span 3 px or more each way / rows of 12 px or more / rows of 20 px or more; bar under 15.7):
+  - landed 90406a6d: 31.3 / 31.3 / 31.3 / 31.3 (18 edges; 4 at or over the bar). NOT MET.
+  - bl4a b3786356: 25.6 / 25.0 / 19.5 / 11.1 (208 edges; 5 at or over). NOT MET.
+  - bl4b dd1da511: 89.6 / 21.1 / 21.1 / 9.9 (206 edges; 3 at or over, 1 of them away from the rim). NOT MET.
+  - bl4c e1fb856f: 81.2 / 22.8 / 13.6 / 0.7 (109 edges; 3 at or over). NOT MET.
+  - bl4bs c98c1fcc: 88.6 / 56.2 / 56.2 / 23.4. NOT MET, worse. DROPPED.
+  - bl4bn 8cd7f1f4: 87.7 / 52.4 / 52.4 / 21.2 (11 at or over). NOT MET, worse. DROPPED.
+- READ: solving the count anew, over all the zone's points or over the new ones only, makes the breaks larger (21.1 to 56.2 and 52.4), at the long edges of the zone's border where a solved row meets an unsolved one. The file's own count laid on the split shape (bl4b) is the least. What is left on bl4b away from the rim is ONE edge, 4907 to 6683, at 21.1.
+- NOTHING IS DRAWN; no shape row (STN, RM, silhouette) is run, for they need a draw.

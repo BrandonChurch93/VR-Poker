@@ -29,6 +29,19 @@
   "at10OrOver": 8,
   "underTheBar": false
  },
+ "edgesWhoseTwoRowsBothSpanAtLeastThisManyPxEachWay": {
+  "minSpan": 3,
+  "edges": 16,
+  "edgesLeftOut": 2,
+  "largestBreakDeg": 31.3,
+  "atEdge": [
+   4904,
+   4907
+  ],
+  "atOrOverTheBar": 3,
+  "at10OrOver": 7,
+  "underTheBar": false
+ },
  "edgesWhoseTwoRowsBothHoldAtLeast": {
   "8": {
    "edges": 18,
