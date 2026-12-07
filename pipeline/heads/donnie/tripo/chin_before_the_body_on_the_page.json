@@ -4,17 +4,16 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/chin_before_neck.py",
    "tier": "rough",
-   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
-    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "parents": [
-     "165cafa098757cda647e010bc67fd7e0b19f48c9",
-     "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0
    },
@@ -101,54 +100,48 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1561,
-     "bodyDrawnFirst": 4014,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 189,
-     "counted": 4203,
+     "pxOfTheChinsBoxSeen": 4350,
+     "bodyDrawnFirst": 821,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 821,
      "countedByDraw": {
-      "donnie_body": 4203
+      "donnie_body": 821
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.02,
-      21.8,
-      29.74,
-      38.98,
-      91.31
+      29.32,
+      33.66,
+      43.66,
+      61.95,
+      84.99
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.01,
-      0.58,
-      1.1,
-      1.53,
-      2.0
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      591,
-      516,
+      639,
+      538,
       697,
       601
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.01,
-      37.72,
-      54.61,
-      71.61,
-      168.68
+      53.36,
+      61.05,
+      79.86,
+      113.63,
+      157.13
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -32.0,
+       1.6,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -123.2
       ],
       "z": [
-       -18.0,
-       34.6
+       -12.9,
+       25.8
       ]
      }
     },
@@ -162,54 +155,48 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 175,
-     "bodyDrawnFirst": 447,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 19,
-     "counted": 466,
+     "pxOfTheChinsBoxSeen": 485,
+     "bodyDrawnFirst": 93,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 93,
      "countedByDraw": {
-      "donnie_body": 466
+      "donnie_body": 93
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.21,
-      21.97,
-      29.9,
-      38.91,
-      90.98
+      29.27,
+      34.0,
+      43.86,
+      61.64,
+      83.1
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.07,
-      0.51,
-      0.92,
-      1.53,
-      1.93
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      624,
-      412,
+      640,
+      420,
       659,
       440
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.12,
-      38.82,
-      55.17,
-      71.34,
-      168.06
+      53.27,
+      61.82,
+      80.23,
+      113.07,
+      153.45
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -27.3,
+       7.9,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -128.6
       ],
       "z": [
-       -18.0,
-       34.6
+       -12.9,
+       25.8
       ]
      }
     },
@@ -223,48 +210,48 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 5963,
-     "bodyDrawnFirst": 264,
+     "pxOfTheChinsBoxSeen": 6331,
+     "bodyDrawnFirst": 2,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 264,
+     "counted": 2,
      "countedByDraw": {
-      "donnie_body": 264
+      "donnie_body": 2
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.23,
-      5.73,
-      8.6,
-      11.22,
-      18.29
+      18.39,
+      18.45,
+      18.52,
+      18.59,
+      18.65
      ],
      "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      659,
-      530,
       680,
-      567
+      551,
+      682,
+      553
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      3.82,
-      13.36,
-      18.35,
-      22.89,
-      35.37
+      34.83,
+      34.96,
+      35.08,
+      35.21,
+      35.34
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       52.7,
-       59.5
+       59.2,
+       59.2
       ],
       "y": [
        -143.5,
-       -128.6
+       -143.5
       ],
       "z": [
        -12.9,
-       1.2
+       -12.9
       ]
      }
     },
@@ -278,50 +265,18 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 665,
-     "bodyDrawnFirst": 30,
+     "pxOfTheChinsBoxSeen": 705,
+     "bodyDrawnFirst": 0,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 30,
-     "countedByDraw": {
-      "donnie_body": 30
-     },
+     "counted": 0,
+     "countedByDraw": {},
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.9,
-      6.53,
-      9.41,
-      11.91,
-      17.3
-     ],
+     "mmTheBodyStandsInFrontQuartiles": null,
      "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
-     "pxBoxOfTheCounted": [
-      646,
-      417,
-      653,
-      429
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      4.97,
-      14.76,
-      19.77,
-      24.06,
-      33.61
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       52.7,
-       59.5
-      ],
-      "y": [
-       -143.5,
-       -130.9
-      ],
-      "z": [
-       -12.9,
-       1.2
-      ]
-     }
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
     },
     {
      "pose": "cards+widestSpeech",
@@ -333,54 +288,48 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1557,
-     "bodyDrawnFirst": 4002,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 187,
-     "counted": 4189,
+     "pxOfTheChinsBoxSeen": 4353,
+     "bodyDrawnFirst": 806,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 806,
      "countedByDraw": {
-      "donnie_body": 4189
+      "donnie_body": 806
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.01,
-      21.74,
-      29.7,
-      38.88,
-      91.24
+      29.14,
+      33.57,
+      43.74,
+      62.32,
+      84.91
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.02,
-      0.59,
-      1.12,
-      1.61,
-      1.99
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      591,
-      516,
+      639,
+      539,
       697,
       601
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.01,
-      37.58,
-      54.64,
-      71.71,
-      169.18
+      53.23,
+      61.13,
+      80.33,
+      114.63,
+      157.57
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -32.0,
+       1.6,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -123.2
       ],
       "z": [
-       -18.0,
-       34.6
+       -12.9,
+       25.8
       ]
      }
     },
@@ -394,109 +343,103 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 177,
-     "bodyDrawnFirst": 442,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 20,
-     "counted": 462,
+     "pxOfTheChinsBoxSeen": 485,
+     "bodyDrawnFirst": 90,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 90,
      "countedByDraw": {
-      "donnie_body": 462
+      "donnie_body": 90
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.0,
-      21.65,
-      29.89,
-      38.66,
-      90.91
+      29.1,
+      33.84,
+      42.69,
+      61.05,
+      83.06
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.03,
-      0.54,
-      0.81,
-      1.56,
-      1.96
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      624,
-      412,
+      640,
+      420,
       659,
       440
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.07,
-      38.33,
-      55.01,
-      71.13,
-      168.56
+      53.17,
+      61.54,
+      78.4,
+      112.4,
+      153.97
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -27.3,
+       7.9,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
-      ],
-      "z": [
-       -18.0,
-       34.6
-      ]
-     }
-    },
-    {
-     "pose": "cards+laughPeak",
-     "fovDeg": 26.3,
-     "headsForwardInTheRoom": [
-      -0.9095,
-      -0.4157,
-      0.0019
-     ],
-     "headDegBelowLevel": 24.56,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 5957,
-     "bodyDrawnFirst": 248,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 248,
-     "countedByDraw": {
-      "donnie_body": 248
-     },
-     "countedOfTheBodysSkin": null,
-     "ofTheBodysSkin": null,
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.16,
-      5.79,
-      8.59,
-      11.09,
-      17.56
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
-     "pxBoxOfTheCounted": [
-      659,
-      530,
-      679,
-      566
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      3.72,
-      13.53,
-      18.4,
-      22.72,
-      34.2
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       52.7,
-       59.5
-      ],
-      "y": [
-       -143.5,
        -128.6
       ],
       "z": [
        -12.9,
-       1.2
+       25.8
+      ]
+     }
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 26.3,
+     "headsForwardInTheRoom": [
+      -0.9095,
+      -0.4157,
+      0.0019
+     ],
+     "headDegBelowLevel": 24.56,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 6318,
+     "bodyDrawnFirst": 2,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 2,
+     "countedByDraw": {
+      "donnie_body": 2
+     },
+     "countedOfTheBodysSkin": null,
+     "ofTheBodysSkin": null,
+     "mmTheBodyStandsInFrontQuartiles": [
+      17.97,
+      18.17,
+      18.38,
+      18.59,
+      18.79
+     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": [
+      680,
+      551,
+      681,
+      553
+     ],
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
+      34.26,
+      34.62,
+      34.98,
+      35.34,
+      35.7
+     ],
+     "restMiddlesOfTheHeadsTrianglesBehindMm": {
+      "x": [
+       59.2,
+       59.2
+      ],
+      "y": [
+       -143.5,
+       -143.5
+      ],
+      "z": [
+       -12.9,
+       -12.9
       ]
      }
     },
@@ -510,50 +453,18 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 660,
-     "bodyDrawnFirst": 28,
+     "pxOfTheChinsBoxSeen": 700,
+     "bodyDrawnFirst": 0,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 28,
-     "countedByDraw": {
-      "donnie_body": 28
-     },
+     "counted": 0,
+     "countedByDraw": {},
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.83,
-      6.56,
-      9.53,
-      11.51,
-      17.39
-     ],
+     "mmTheBodyStandsInFrontQuartiles": null,
      "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
-     "pxBoxOfTheCounted": [
-      646,
-      417,
-      653,
-      429
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      4.87,
-      14.86,
-      20.03,
-      23.58,
-      33.9
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       52.7,
-       59.5
-      ],
-      "y": [
-       -143.5,
-       -130.9
-      ],
-      "z": [
-       -12.9,
-       1.2
-      ]
-     }
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
     },
     {
      "pose": "you+widestSpeech",
@@ -565,54 +476,48 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 6582,
-     "bodyDrawnFirst": 3287,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 574,
-     "counted": 3861,
+     "pxOfTheChinsBoxSeen": 8753,
+     "bodyDrawnFirst": 800,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 800,
      "countedByDraw": {
-      "donnie_body": 3861
+      "donnie_body": 800
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.01,
-      3.26,
-      17.1,
-      22.39,
-      31.73
+      21.72,
+      24.74,
+      25.46,
+      26.68,
+      28.94
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.63,
-      1.13,
-      1.59,
-      2.0
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      610,
-      483,
+      672,
+      522,
       735,
-      574
+      573
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.0,
-      3.35,
-      14.82,
-      24.79,
-      35.27
+      24.53,
+      27.75,
+      28.49,
+      29.77,
+      32.08
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -32.8,
+       18.6,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -130.9
       ],
       "z": [
-       -24.0,
-       27.5
+       -12.9,
+       24.0
       ]
      }
     },
@@ -626,54 +531,48 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 728,
-     "bodyDrawnFirst": 366,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 68,
-     "counted": 434,
+     "pxOfTheChinsBoxSeen": 966,
+     "bodyDrawnFirst": 89,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 89,
      "countedByDraw": {
-      "donnie_body": 434
+      "donnie_body": 89
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.07,
-      3.54,
-      17.38,
-      22.36,
-      31.72
+      22.72,
+      24.75,
+      25.49,
+      26.63,
+      28.82
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.01,
-      0.51,
-      1.16,
-      1.65,
-      1.99
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      630,
-      402,
+      652,
+      414,
       672,
       431
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.01,
-      3.37,
-      15.03,
-      24.78,
-      35.27
+      25.55,
+      27.75,
+      28.49,
+      29.77,
+      31.99
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -32.0,
+       27.4,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -130.9
       ],
       "z": [
-       -24.0,
-       27.1
+       -12.9,
+       21.0
       ]
      }
     },
@@ -687,41 +586,35 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 11035,
-     "bodyDrawnFirst": 1,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 11,
-     "counted": 12,
+     "pxOfTheChinsBoxSeen": 11343,
+     "bodyDrawnFirst": 35,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 35,
      "countedByDraw": {
-      "donnie_body": 12
+      "donnie_body": 35
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.23,
-      0.23,
-      0.23,
-      0.23,
-      0.23
+      6.46,
+      11.13,
+      12.59,
+      13.08,
+      13.79
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.08,
-      0.48,
-      0.78,
-      1.26,
-      1.73
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      714,
-      525,
-      720,
-      530
+      715,
+      518,
+      732,
+      533
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.28,
-      0.82,
-      1.3,
-      1.65,
-      2.31
+      8.75,
+      13.58,
+      15.11,
+      15.61,
+      16.36
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
@@ -748,47 +641,47 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1230,
-     "bodyDrawnFirst": 0,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 1,
-     "counted": 1,
+     "pxOfTheChinsBoxSeen": 1264,
+     "bodyDrawnFirst": 5,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 5,
      "countedByDraw": {
-      "donnie_body": 1
+      "donnie_body": 5
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
-     "mmTheBodyStandsInFrontQuartiles": null,
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      1.26,
-      1.26,
-      1.26,
-      1.26,
-      1.26
+     "mmTheBodyStandsInFrontQuartiles": [
+      7.74,
+      8.33,
+      12.46,
+      12.69,
+      13.3
      ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
       665,
-      415,
-      666,
-      416
+      413,
+      670,
+      417
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.77,
-      0.77,
-      0.77,
-      0.77,
-      0.77
+      10.07,
+      10.69,
+      14.98,
+      15.19,
+      15.83
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
        56.8,
-       56.8
+       59.2
       ],
       "y": [
        -143.5,
        -143.5
       ],
       "z": [
-       -9.0,
+       -12.9,
        -9.0
       ]
      }
@@ -803,54 +696,48 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 592,
-     "bodyDrawnFirst": 4550,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 99,
-     "counted": 4649,
+     "pxOfTheChinsBoxSeen": 3587,
+     "bodyDrawnFirst": 1177,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 1177,
      "countedByDraw": {
-      "donnie_body": 4649
+      "donnie_body": 1177
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.03,
-      14.61,
-      31.84,
-      45.5,
-      104.73
+      31.98,
+      38.76,
+      51.18,
+      71.01,
+      98.84
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.02,
-      0.41,
-      0.89,
-      1.35,
-      1.98
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      588,
-      524,
+      638,
+      538,
       701,
       603
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.03,
-      26.6,
-      62.98,
-      89.28,
-      209.34
+      61.95,
+      75.37,
+      100.49,
+      140.31,
+      197.62
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -27.3,
+       -0.8,
        59.5
       ],
       "y": [
        -144.9,
-       -96.3
+       -123.2
       ],
       "z": [
-       -18.0,
-       34.6
+       -12.9,
+       26.1
       ]
      }
     },
@@ -864,54 +751,48 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 68,
-     "bodyDrawnFirst": 505,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 10,
-     "counted": 515,
+     "pxOfTheChinsBoxSeen": 397,
+     "bodyDrawnFirst": 133,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 133,
      "countedByDraw": {
-      "donnie_body": 515
+      "donnie_body": 133
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.13,
-      15.0,
-      32.24,
-      45.39,
-      104.87
+      32.57,
+      38.8,
+      51.22,
+      70.79,
+      95.58
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.26,
-      0.71,
-      0.86,
-      1.21,
-      1.45
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      623,
-      415,
+      640,
+      420,
       660,
       441
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      1.04,
-      25.57,
-      63.62,
-      89.81,
-      209.59
+      63.1,
+      75.36,
+      100.95,
+      140.16,
+      190.91
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -27.3,
+       1.6,
        59.5
       ],
       "y": [
        -144.9,
-       -96.6
+       -123.2
       ],
       "z": [
        -12.9,
-       34.6
+       26.1
       ]
      }
     },
@@ -925,54 +806,48 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 5146,
-     "bodyDrawnFirst": 637,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 175,
-     "counted": 812,
+     "pxOfTheChinsBoxSeen": 5831,
+     "bodyDrawnFirst": 34,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 34,
      "countedByDraw": {
-      "donnie_body": 812
+      "donnie_body": 34
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.02,
-      2.89,
-      6.59,
-      12.19,
-      21.77
+      19.99,
+      21.35,
+      22.33,
+      23.85,
+      29.09
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.58,
-      1.06,
-      1.53,
-      1.98
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      585,
-      537,
-      683,
-      593
+      656,
+      556,
+      685,
+      577
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.04,
-      4.7,
-      12.39,
-      23.65,
-      44.68
+      40.68,
+      43.61,
+      45.34,
+      49.12,
+      58.48
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -17.6,
-       59.5
+       45.4,
+       59.2
       ],
       "y": [
-       -144.9,
-       -127.3
+       -143.5,
+       -140.8
       ],
       "z": [
        -12.9,
-       26.8
+       6.0
       ]
      }
     },
@@ -986,74 +861,67 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 568,
-     "bodyDrawnFirst": 72,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 21,
-     "counted": 93,
+     "pxOfTheChinsBoxSeen": 648,
+     "bodyDrawnFirst": 3,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 3,
      "countedByDraw": {
-      "donnie_body": 93
+      "donnie_body": 3
      },
      "countedOfTheBodysSkin": null,
      "ofTheBodysSkin": null,
      "mmTheBodyStandsInFrontQuartiles": [
-      0.17,
-      2.9,
-      7.23,
-      12.04,
-      20.17
+      21.3,
+      21.45,
+      21.6,
+      21.78,
+      21.96
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.32,
-      1.15,
-      1.52,
-      1.95
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      622,
-      419,
+      646,
+      426,
       654,
-      438
+      431
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.09,
-      4.51,
-      12.38,
-      22.84,
-      41.58
+      43.71,
+      43.96,
+      44.2,
+      44.78,
+      45.35
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -11.8,
-       59.5
+       49.0,
+       59.2
       ],
       "y": [
-       -144.9,
-       -127.3
+       -143.5,
+       -140.8
       ],
       "z": [
        -12.9,
-       26.8
+       3.4
       ]
      }
     }
    ],
-   "countedInAll": 20267
+   "countedInAll": 4090
   },
   "film": {
    "tool": "pipeline/heads/donnie/tripo/chin_before_neck.py",
    "tier": "film",
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
-    "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
+    "sha256": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "parents": [
-     "165cafa098757cda647e010bc67fd7e0b19f48c9",
-     "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0
    },
@@ -1140,80 +1008,56 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1500,
-     "bodyDrawnFirst": 4045,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 242,
-     "counted": 4287,
+     "pxOfTheChinsBoxSeen": 4782,
+     "bodyDrawnFirst": 771,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 771,
      "countedByDraw": {
-      "donnie_jacket_body": 391,
-      "donnie_jacket_rib": 1085,
-      "donnie_skin": 2494,
-      "donnie_tee": 161,
-      "donnie_zipper": 156
+      "donnie_jacket_body": 400,
+      "donnie_jacket_rib": 220,
+      "donnie_tee": 2,
+      "donnie_zipper": 149
      },
-     "countedOfTheBodysSkin": 2494,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 2252,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.0,
-       4.67,
-       13.59,
-       31.28,
-       54.78
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.02,
-       9.08,
-       21.46,
-       57.22,
-       103.68
-      ],
-      "pxBox": [
-       581,
-       514,
-       659,
-       592
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.0,
-      10.04,
-      27.48,
-      39.85,
-      91.91
+      30.14,
+      35.36,
+      43.6,
+      61.66,
+      85.1
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.01,
-      0.5,
-      0.97,
-      1.5,
-      1.99
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      581,
-      514,
+      637,
+      542,
       695,
       600
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.02,
-      16.88,
-      49.42,
-      71.35,
-      168.66
+      54.65,
+      64.3,
+      79.86,
+      113.02,
+      156.3
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -45.9,
-       59.8
+       2.6,
+       59.5
       ],
       "y": [
        -144.8,
-       -97.0
+       -129.2
       ],
       "z": [
-       -17.1,
-       34.1
+       -11.3,
+       26.2
       ]
      }
     },
@@ -1227,80 +1071,56 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 170,
-     "bodyDrawnFirst": 452,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 28,
-     "counted": 480,
+     "pxOfTheChinsBoxSeen": 537,
+     "bodyDrawnFirst": 87,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 87,
      "countedByDraw": {
-      "donnie_jacket_body": 43,
-      "donnie_jacket_rib": 123,
-      "donnie_skin": 278,
-      "donnie_tee": 19,
-      "donnie_zipper": 17
+      "donnie_jacket_body": 45,
+      "donnie_jacket_rib": 25,
+      "donnie_tee": 1,
+      "donnie_zipper": 16
      },
-     "countedOfTheBodysSkin": 278,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 250,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.02,
-       4.54,
-       12.69,
-       31.36,
-       54.56
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.12,
-       9.03,
-       20.7,
-       56.24,
-       103.31
-      ],
-      "pxBox": [
-       620,
-       411,
-       646,
-       437
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.02,
-      9.68,
-      27.36,
-      39.2,
-      90.27
+      30.92,
+      35.25,
+      43.45,
+      61.36,
+      84.17
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.04,
-      0.69,
-      0.95,
-      1.44,
-      1.93
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      620,
-      411,
+      639,
+      421,
       658,
       440
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.12,
-      16.89,
-      49.08,
-      69.78,
-      165.43
+      56.08,
+      64.01,
+      79.68,
+      112.41,
+      154.51
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -45.9,
-       59.8
+       4.9,
+       59.5
       ],
       "y": [
        -144.8,
-       -97.4
+       -129.8
       ],
       "z": [
-       -16.8,
-       34.1
+       -11.3,
+       26.2
       ]
      }
     },
@@ -1314,73 +1134,23 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 6145,
-     "bodyDrawnFirst": 259,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 9,
-     "counted": 268,
-     "countedByDraw": {
-      "donnie_jacket_rib": 264,
-      "donnie_skin": 4
-     },
-     "countedOfTheBodysSkin": 4,
+     "pxOfTheChinsBoxSeen": 6474,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 0,
+     "countedByDraw": {},
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
       "bodyDrawnFirst": 0,
       "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.64,
-       0.65,
-       0.95,
-       1.35,
-       1.65
-      ],
-      "pxBox": [
-       596,
-       578,
-       599,
-       580
-      ]
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.97,
-      6.96,
-      9.34,
-      11.74,
-      16.75
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      1.06,
-      1.32,
-      1.64,
-      1.66
-     ],
-     "pxBoxOfTheCounted": [
-      596,
-      532,
-      675,
-      580
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.58,
-      15.27,
-      19.35,
-      23.69,
-      32.86
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       -2.2,
-       59.5
-      ],
-      "y": [
-       -144.8,
-       -129.2
-      ],
-      "z": [
-       -11.3,
-       24.0
-      ]
-     }
+     "mmTheBodyStandsInFrontQuartiles": null,
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
     },
     {
      "pose": "laughPeak",
@@ -1392,73 +1162,23 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 676,
-     "bodyDrawnFirst": 29,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 1,
-     "counted": 30,
-     "countedByDraw": {
-      "donnie_jacket_rib": 29,
-      "donnie_skin": 1
-     },
-     "countedOfTheBodysSkin": 1,
+     "pxOfTheChinsBoxSeen": 722,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 0,
+     "countedByDraw": {},
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
       "bodyDrawnFirst": 0,
       "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.77,
-       0.77,
-       0.77,
-       0.77,
-       0.77
-      ],
-      "pxBox": [
-       626,
-       433,
-       627,
-       434
-      ]
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
-     "mmTheBodyStandsInFrontQuartiles": [
-      1.66,
-      7.32,
-      9.2,
-      11.86,
-      15.29
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      1.58,
-      1.58,
-      1.58,
-      1.58,
-      1.58
-     ],
-     "pxBoxOfTheCounted": [
-      626,
-      417,
-      652,
-      434
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.77,
-      16.08,
-      19.22,
-      23.71,
-      30.24
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       2.6,
-       59.5
-      ],
-      "y": [
-       -144.8,
-       -129.2
-      ],
-      "z": [
-       -11.3,
-       24.0
-      ]
-     }
+     "mmTheBodyStandsInFrontQuartiles": null,
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
     },
     {
      "pose": "cards+widestSpeech",
@@ -1470,80 +1190,56 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1506,
-     "bodyDrawnFirst": 4025,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 243,
-     "counted": 4268,
+     "pxOfTheChinsBoxSeen": 4785,
+     "bodyDrawnFirst": 757,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 757,
      "countedByDraw": {
-      "donnie_jacket_body": 385,
-      "donnie_jacket_rib": 1066,
-      "donnie_skin": 2499,
-      "donnie_tee": 162,
-      "donnie_zipper": 156
+      "donnie_jacket_body": 394,
+      "donnie_jacket_rib": 212,
+      "donnie_tee": 2,
+      "donnie_zipper": 149
      },
-     "countedOfTheBodysSkin": 2499,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 2256,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.01,
-       4.68,
-       13.55,
-       31.35,
-       54.88
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.03,
-       9.13,
-       21.6,
-       57.57,
-       104.26
-      ],
-      "pxBox": [
-       581,
-       514,
-       659,
-       592
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.01,
-      10.07,
-      27.5,
-      39.87,
-      91.95
+      30.0,
+      35.33,
+      43.57,
+      61.37,
+      85.05
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.02,
-      0.52,
-      1.0,
-      1.49,
-      1.99
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      581,
-      514,
+      637,
+      542,
       694,
       600
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.03,
-      16.83,
-      49.68,
-      71.34,
-      169.37
+      54.6,
+      64.49,
+      80.08,
+      113.12,
+      156.81
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -45.9,
-       59.8
+       2.6,
+       59.5
       ],
       "y": [
        -144.8,
-       -96.1
+       -129.2
       ],
       "z": [
-       -17.1,
-       34.1
+       -11.3,
+       26.2
       ]
      }
     },
@@ -1557,80 +1253,56 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 169,
-     "bodyDrawnFirst": 449,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 26,
-     "counted": 475,
+     "pxOfTheChinsBoxSeen": 533,
+     "bodyDrawnFirst": 87,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 87,
      "countedByDraw": {
-      "donnie_jacket_body": 43,
-      "donnie_jacket_rib": 122,
-      "donnie_skin": 274,
-      "donnie_tee": 19,
-      "donnie_zipper": 17
+      "donnie_jacket_body": 45,
+      "donnie_jacket_rib": 25,
+      "donnie_tee": 1,
+      "donnie_zipper": 16
      },
-     "countedOfTheBodysSkin": 274,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 248,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.02,
-       4.53,
-       12.83,
-       31.47,
-       54.65
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.15,
-       9.3,
-       21.07,
-       56.52,
-       103.89
-      ],
-      "pxBox": [
-       620,
-       411,
-       646,
-       437
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.02,
-      9.83,
-      27.47,
-      39.27,
-      90.21
+      30.81,
+      35.32,
+      43.17,
+      61.22,
+      84.12
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.29,
-      0.65,
-      0.89,
-      1.31,
-      1.91
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      620,
-      411,
+      639,
+      421,
       658,
       440
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.15,
-      17.52,
-      49.74,
-      70.71,
-      165.96
+      56.1,
+      64.28,
+      79.48,
+      112.58,
+      154.99
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -45.9,
-       59.8
+       4.9,
+       59.5
       ],
       "y": [
        -144.8,
-       -97.4
+       -129.8
       ],
       "z": [
-       -16.8,
-       34.1
+       -11.3,
+       26.2
       ]
      }
     },
@@ -1644,58 +1316,340 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 6133,
-     "bodyDrawnFirst": 245,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 6,
-     "counted": 251,
-     "countedByDraw": {
-      "donnie_jacket_rib": 248,
-      "donnie_skin": 3
-     },
-     "countedOfTheBodysSkin": 3,
+     "pxOfTheChinsBoxSeen": 6456,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 0,
+     "countedByDraw": {},
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
       "bodyDrawnFirst": 0,
       "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.58,
-       0.68,
-       0.78,
-       0.91,
-       1.03
-      ],
-      "pxBox": [
-       596,
-       578,
-       599,
-       580
-      ]
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": null,
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
+    },
+    {
+     "pose": "cards+laughPeak",
+     "fovDeg": 70.0,
+     "headsForwardInTheRoom": [
+      -0.9095,
+      -0.4157,
+      0.0019
+     ],
+     "headDegBelowLevel": 24.56,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 717,
+     "bodyDrawnFirst": 0,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 0,
+     "countedByDraw": {},
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": null,
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": null,
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+     "restMiddlesOfTheHeadsTrianglesBehindMm": null
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 26.3,
+     "headsForwardInTheRoom": [
+      -0.8641,
+      0.0136,
+      0.5031
+     ],
+     "headDegBelowLevel": -0.78,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 11616,
+     "bodyDrawnFirst": 789,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 789,
+     "countedByDraw": {
+      "donnie_jacket_body": 1,
+      "donnie_jacket_rib": 788
+     },
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.04,
-      7.41,
-      9.4,
-      11.76,
-      16.11
+      21.13,
+      25.01,
+      26.2,
+      27.14,
+      29.7
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.89,
-      1.47,
-      1.56,
-      1.66,
-      1.75
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      596,
-      532,
-      675,
-      580
+      672,
+      522,
+      734,
+      571
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.44,
-      15.66,
-      19.61,
-      23.86,
-      31.84
+      23.93,
+      28.04,
+      29.21,
+      30.24,
+      33.0
+     ],
+     "restMiddlesOfTheHeadsTrianglesBehindMm": {
+      "x": [
+       20.8,
+       59.5
+      ],
+      "y": [
+       -144.8,
+       -129.6
+      ],
+      "z": [
+       -11.3,
+       23.8
+      ]
+     }
+    },
+    {
+     "pose": "you+widestSpeech",
+     "fovDeg": 70.0,
+     "headsForwardInTheRoom": [
+      -0.8641,
+      0.0136,
+      0.5031
+     ],
+     "headDegBelowLevel": -0.78,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 1284,
+     "bodyDrawnFirst": 88,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 88,
+     "countedByDraw": {
+      "donnie_jacket_rib": 88
+     },
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": [
+      23.43,
+      25.02,
+      26.21,
+      27.16,
+      29.23
+     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": [
+      657,
+      414,
+      671,
+      426
+     ],
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
+      26.3,
+      28.05,
+      29.27,
+      30.26,
+      32.5
+     ],
+     "restMiddlesOfTheHeadsTrianglesBehindMm": {
+      "x": [
+       36.9,
+       59.5
+      ],
+      "y": [
+       -144.8,
+       -130.5
+      ],
+      "z": [
+       -11.3,
+       16.6
+      ]
+     }
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 26.3,
+     "headsForwardInTheRoom": [
+      -0.8641,
+      0.0136,
+      0.5031
+     ],
+     "headDegBelowLevel": -0.78,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 11604,
+     "bodyDrawnFirst": 12,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 12,
+     "countedByDraw": {
+      "donnie_jacket_rib": 12
+     },
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": [
+      7.49,
+      9.69,
+      12.64,
+      13.68,
+      14.29
+     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": [
+      709,
+      523,
+      725,
+      532
+     ],
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
+      9.81,
+      12.1,
+      15.15,
+      16.22,
+      16.85
+     ],
+     "restMiddlesOfTheHeadsTrianglesBehindMm": {
+      "x": [
+       51.4,
+       58.8
+      ],
+      "y": [
+       -144.8,
+       -143.2
+      ],
+      "z": [
+       -11.3,
+       -2.9
+      ]
+     }
+    },
+    {
+     "pose": "you+laughPeak",
+     "fovDeg": 70.0,
+     "headsForwardInTheRoom": [
+      -0.8641,
+      0.0136,
+      0.5031
+     ],
+     "headDegBelowLevel": -0.78,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 1297,
+     "bodyDrawnFirst": 2,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 2,
+     "countedByDraw": {
+      "donnie_jacket_rib": 2
+     },
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": [
+      10.48,
+      11.31,
+      12.14,
+      12.97,
+      13.8
+     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": [
+      667,
+      414,
+      669,
+      416
+     ],
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
+      12.91,
+      13.77,
+      14.63,
+      15.49,
+      16.35
+     ],
+     "restMiddlesOfTheHeadsTrianglesBehindMm": {
+      "x": [
+       58.8,
+       58.8
+      ],
+      "y": [
+       -143.2,
+       -143.2
+      ],
+      "z": [
+       -11.3,
+       -11.3
+      ]
+     }
+    },
+    {
+     "pose": "down+widestSpeech",
+     "fovDeg": 26.3,
+     "headsForwardInTheRoom": [
+      -0.866,
+      -0.5,
+      0.0018
+     ],
+     "headDegBelowLevel": 30.0,
+     "fitOfTheHeadsFrameMm": 0.0,
+     "pxOfTheChinsBoxSeen": 3798,
+     "bodyDrawnFirst": 1139,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 1139,
+     "countedByDraw": {
+      "donnie_jacket_body": 696,
+      "donnie_jacket_rib": 274,
+      "donnie_tee": 7,
+      "donnie_zipper": 162
+     },
+     "countedOfTheBodysSkin": 0,
+     "ofTheBodysSkin": {
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
+     },
+     "mmTheBodyStandsInFrontQuartiles": [
+      33.56,
+      40.08,
+      53.31,
+      78.2,
+      96.67
+     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
+     "pxBoxOfTheCounted": [
+      633,
+      546,
+      698,
+      602
+     ],
+     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
+      65.1,
+      78.15,
+      104.79,
+      154.75,
+      194.09
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
@@ -1704,400 +1658,11 @@
       ],
       "y": [
        -144.8,
-       -129.2
+       -126.4
       ],
       "z": [
        -11.3,
-       24.0
-      ]
-     }
-    },
-    {
-     "pose": "cards+laughPeak",
-     "fovDeg": 70.0,
-     "headsForwardInTheRoom": [
-      -0.9095,
-      -0.4157,
-      0.0019
-     ],
-     "headDegBelowLevel": 24.56,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 678,
-     "bodyDrawnFirst": 27,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 1,
-     "counted": 28,
-     "countedByDraw": {
-      "donnie_jacket_rib": 27,
-      "donnie_skin": 1
-     },
-     "countedOfTheBodysSkin": 1,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 0,
-      "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.54,
-       0.54,
-       0.54,
-       0.54,
-       0.54
-      ],
-      "pxBox": [
-       626,
-       433,
-       627,
-       434
-      ]
-     },
-     "mmTheBodyStandsInFrontQuartiles": [
-      1.61,
-      7.38,
-      9.23,
-      12.04,
-      15.39
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      1.71,
-      1.71,
-      1.71,
-      1.71,
-      1.71
-     ],
-     "pxBoxOfTheCounted": [
-      626,
-      417,
-      651,
-      434
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.54,
-      16.24,
-      19.35,
-      24.46,
-      30.53
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       2.6,
-       59.5
-      ],
-      "y": [
-       -144.8,
-       -129.2
-      ],
-      "z": [
-       -11.3,
-       24.0
-      ]
-     }
-    },
-    {
-     "pose": "you+widestSpeech",
-     "fovDeg": 26.3,
-     "headsForwardInTheRoom": [
-      -0.8641,
-      0.0136,
-      0.5031
-     ],
-     "headDegBelowLevel": -0.78,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 9262,
-     "bodyDrawnFirst": 3137,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 233,
-     "counted": 3370,
-     "countedByDraw": {
-      "donnie_jacket_rib": 1975,
-      "donnie_skin": 1395
-     },
-     "countedOfTheBodysSkin": 1395,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 1166,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.02,
-       2.1,
-       3.94,
-       6.21,
-       9.28
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.01,
-       3.35,
-       5.43,
-       8.16,
-       11.84
-      ],
-      "pxBox": [
-       609,
-       521,
-       692,
-       575
-      ]
-     },
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.02,
-      5.41,
-      11.94,
-      20.92,
-      30.92
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.5,
-      0.98,
-      1.43,
-      1.99
-     ],
-     "pxBoxOfTheCounted": [
-      609,
-      521,
-      734,
-      575
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.01,
-      6.38,
-      12.98,
-      23.48,
-      34.39
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       -35.6,
-       59.5
-      ],
-      "y": [
-       -144.8,
-       -105.2
-      ],
-      "z": [
-       -11.3,
-       27.3
-      ]
-     }
-    },
-    {
-     "pose": "you+widestSpeech",
-     "fovDeg": 70.0,
-     "headsForwardInTheRoom": [
-      -0.8641,
-      0.0136,
-      0.5031
-     ],
-     "headDegBelowLevel": -0.78,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1028,
-     "bodyDrawnFirst": 344,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 25,
-     "counted": 369,
-     "countedByDraw": {
-      "donnie_jacket_rib": 216,
-      "donnie_skin": 153
-     },
-     "countedOfTheBodysSkin": 153,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 128,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.1,
-       2.22,
-       3.92,
-       6.42,
-       9.17
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.0,
-       3.01,
-       5.41,
-       8.28,
-       11.72
-      ],
-      "pxBox": [
-       630,
-       414,
-       657,
-       432
-      ]
-     },
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.1,
-      5.56,
-      11.94,
-      20.62,
-      30.63
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.1,
-      0.46,
-      0.9,
-      1.39,
-      2.0
-     ],
-     "pxBoxOfTheCounted": [
-      630,
-      414,
-      671,
-      432
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.0,
-      6.41,
-      13.18,
-      23.08,
-      34.1
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       -33.1,
-       59.5
-      ],
-      "y": [
-       -144.8,
-       -108.4
-      ],
-      "z": [
-       -11.3,
-       27.3
-      ]
-     }
-    },
-    {
-     "pose": "you+laughPeak",
-     "fovDeg": 26.3,
-     "headsForwardInTheRoom": [
-      -0.8641,
-      0.0136,
-      0.5031
-     ],
-     "headDegBelowLevel": -0.78,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 11420,
-     "bodyDrawnFirst": 0,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 0,
-     "countedByDraw": {},
-     "countedOfTheBodysSkin": 0,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 0,
-      "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
-      "pxBox": null
-     },
-     "mmTheBodyStandsInFrontQuartiles": null,
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
-     "pxBoxOfTheCounted": null,
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
-     "restMiddlesOfTheHeadsTrianglesBehindMm": null
-    },
-    {
-     "pose": "you+laughPeak",
-     "fovDeg": 70.0,
-     "headsForwardInTheRoom": [
-      -0.8641,
-      0.0136,
-      0.5031
-     ],
-     "headDegBelowLevel": -0.78,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1279,
-     "bodyDrawnFirst": 0,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
-     "counted": 0,
-     "countedByDraw": {},
-     "countedOfTheBodysSkin": 0,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 0,
-      "mmTheBodysSkinStandsInFrontQuartiles": null,
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
-      "pxBox": null
-     },
-     "mmTheBodyStandsInFrontQuartiles": null,
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
-     "pxBoxOfTheCounted": null,
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
-     "restMiddlesOfTheHeadsTrianglesBehindMm": null
-    },
-    {
-     "pose": "down+widestSpeech",
-     "fovDeg": 26.3,
-     "headsForwardInTheRoom": [
-      -0.866,
-      -0.5,
-      0.0018
-     ],
-     "headDegBelowLevel": 30.0,
-     "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 613,
-     "bodyDrawnFirst": 4317,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 77,
-     "counted": 4394,
-     "countedByDraw": {
-      "donnie_jacket_body": 684,
-      "donnie_jacket_rib": 1078,
-      "donnie_skin": 2317,
-      "donnie_tee": 148,
-      "donnie_zipper": 167
-     },
-     "countedOfTheBodysSkin": 2317,
-     "ofTheBodysSkin": {
-      "bodyDrawnFirst": 2240,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.01,
-       6.22,
-       11.91,
-       29.94,
-       60.29
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.09,
-       14.85,
-       25.95,
-       59.94,
-       122.14
-      ],
-      "pxBox": [
-       580,
-       524,
-       659,
-       591
-      ]
-     },
-     "mmTheBodyStandsInFrontQuartiles": [
-      0.01,
-      11.35,
-      30.6,
-      47.51,
-      101.04
-     ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.47,
-      1.0,
-      1.42,
-      1.95
-     ],
-     "pxBoxOfTheCounted": [
-      580,
-      524,
-      698,
-      602
-     ],
-     "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.09,
-      24.76,
-      60.14,
-      92.57,
-      202.68
-     ],
-     "restMiddlesOfTheHeadsTrianglesBehindMm": {
-      "x": [
-       -49.2,
-       59.8
-      ],
-      "y": [
-       -144.8,
-       -96.1
-      ],
-      "z": [
-       -17.2,
-       34.9
+       26.3
       ]
      }
     },
@@ -2111,80 +1676,56 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 65,
-     "bodyDrawnFirst": 486,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 9,
-     "counted": 495,
+     "pxOfTheChinsBoxSeen": 423,
+     "bodyDrawnFirst": 127,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 127,
      "countedByDraw": {
-      "donnie_jacket_body": 75,
-      "donnie_jacket_rib": 122,
-      "donnie_skin": 261,
-      "donnie_tee": 19,
-      "donnie_zipper": 18
+      "donnie_jacket_body": 77,
+      "donnie_jacket_rib": 32,
+      "donnie_tee": 1,
+      "donnie_zipper": 17
      },
-     "countedOfTheBodysSkin": 261,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 252,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.13,
-       6.27,
-       12.24,
-       31.22,
-       59.65
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.57,
-       14.86,
-       26.12,
-       61.43,
-       121.17
-      ],
-      "pxBox": [
-       620,
-       415,
-       646,
-       437
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.13,
-      11.43,
-      30.75,
-      47.45,
-      99.83
+      34.04,
+      40.54,
+      53.37,
+      78.11,
+      94.08
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.1,
-      0.78,
-      1.15,
-      1.48,
-      1.7
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      620,
-      415,
+      639,
+      422,
       659,
       441
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.57,
-      24.47,
-      60.27,
-      93.18,
-      198.79
+      66.06,
+      79.18,
+      104.78,
+      154.38,
+      188.38
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -48.3,
-       59.8
+       -2.2,
+       59.5
       ],
       "y": [
        -144.8,
-       -96.1
+       -128.2
       ],
       "z": [
-       -17.2,
-       34.9
+       -11.3,
+       26.3
       ]
      }
     },
@@ -2198,78 +1739,55 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 4877,
-     "bodyDrawnFirst": 1032,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 207,
-     "counted": 1239,
+     "pxOfTheChinsBoxSeen": 5878,
+     "bodyDrawnFirst": 68,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 68,
      "countedByDraw": {
-      "donnie_jacket_body": 17,
-      "donnie_jacket_rib": 364,
-      "donnie_skin": 858
+      "donnie_jacket_body": 63,
+      "donnie_jacket_rib": 2,
+      "donnie_zipper": 3
      },
-     "countedOfTheBodysSkin": 858,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 654,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.0,
-       1.5,
-       3.29,
-       5.32,
-       8.67
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.0,
-       4.13,
-       8.2,
-       13.62,
-       21.51
-      ],
-      "pxBox": [
-       579,
-       532,
-       648,
-       591
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.0,
-      2.39,
-      5.31,
-      10.48,
-      31.63
+      20.71,
+      22.98,
+      24.66,
+      26.26,
+      33.87
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.0,
-      0.53,
-      1.02,
-      1.5,
-      2.0
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      579,
-      530,
-      679,
-      591
+      649,
+      557,
+      681,
+      583
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.0,
-      5.77,
-      12.51,
-      19.88,
-      63.73
+      43.01,
+      47.2,
+      50.5,
+      53.81,
+      69.1
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -28.6,
+       42.8,
        59.5
       ],
       "y": [
        -144.8,
-       -121.5
+       -140.4
       ],
       "z": [
        -11.3,
-       27.3
+       9.0
       ]
      }
     },
@@ -2283,83 +1801,153 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 545,
-     "bodyDrawnFirst": 115,
-     "headsSkinFirstWithTheBodyLessThanLeastBehind": 25,
-     "counted": 140,
+     "pxOfTheChinsBoxSeen": 653,
+     "bodyDrawnFirst": 8,
+     "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
+     "counted": 8,
      "countedByDraw": {
-      "donnie_jacket_body": 2,
-      "donnie_jacket_rib": 41,
-      "donnie_skin": 97
+      "donnie_jacket_body": 8
      },
-     "countedOfTheBodysSkin": 97,
+     "countedOfTheBodysSkin": 0,
      "ofTheBodysSkin": {
-      "bodyDrawnFirst": 72,
-      "mmTheBodysSkinStandsInFrontQuartiles": [
-       0.01,
-       1.81,
-       3.66,
-       5.21,
-       8.44
-      ],
-      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-       0.33,
-       4.01,
-       8.28,
-       13.56,
-       21.05
-      ],
-      "pxBox": [
-       620,
-       418,
-       636,
-       437
-      ]
+      "bodyDrawnFirst": 0,
+      "mmTheBodysSkinStandsInFrontQuartiles": null,
+      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": null,
+      "pxBox": null
      },
      "mmTheBodyStandsInFrontQuartiles": [
-      0.01,
-      2.66,
-      5.52,
-      10.51,
-      29.02
+      21.23,
+      23.01,
+      24.41,
+      25.9,
+      27.17
      ],
-     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": [
-      0.02,
-      0.64,
-      1.3,
-      1.61,
-      1.84
-     ],
+     "mmTheHeadsSkinStandsInFrontWhereUnderLeastQuartiles": null,
      "pxBoxOfTheCounted": [
-      620,
-      418,
-      653,
-      437
+      645,
+      430,
+      650,
+      433
      ],
      "mmTheSkinWouldComeForwardAlongTheHeadsZToStandLeastInFrontQuartiles": [
-      0.33,
-      5.9,
-      12.87,
-      20.95,
-      58.7
+      44.06,
+      47.24,
+      49.97,
+      52.88,
+      55.68
      ],
      "restMiddlesOfTheHeadsTrianglesBehindMm": {
       "x": [
-       -24.1,
-       59.5
+       45.6,
+       53.1
       ],
       "y": [
        -144.8,
-       -121.7
+       -141.2
       ],
       "z": [
-       -11.3,
-       27.3
+       -3.7,
+       5.4
       ]
      }
     }
    ],
-   "countedInAll": 20094
+   "countedInAll": 3935
+  }
+ },
+ "readAgain": {
+  "says": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630 and film sha256 e5d84f06; the reading before was of the head files and the page named here",
+  "before": {
+   "rough": {
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+    "countedInAll": 20267,
+    "countedByPoseAndFov": {
+     "widestSpeech at 26.3": 4203,
+     "widestSpeech at 70.0": 466,
+     "laughPeak at 26.3": 264,
+     "laughPeak at 70.0": 30,
+     "cards+widestSpeech at 26.3": 4189,
+     "cards+widestSpeech at 70.0": 462,
+     "cards+laughPeak at 26.3": 248,
+     "cards+laughPeak at 70.0": 28,
+     "you+widestSpeech at 26.3": 3861,
+     "you+widestSpeech at 70.0": 434,
+     "you+laughPeak at 26.3": 12,
+     "you+laughPeak at 70.0": 1,
+     "down+widestSpeech at 26.3": 4649,
+     "down+widestSpeech at 70.0": 515,
+     "down+laughPeak at 26.3": 812,
+     "down+laughPeak at 70.0": 93
+    }
+   },
+   "film": {
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+    "countedInAll": 20094,
+    "countedByPoseAndFov": {
+     "widestSpeech at 26.3": 4287,
+     "widestSpeech at 70.0": 480,
+     "laughPeak at 26.3": 268,
+     "laughPeak at 70.0": 30,
+     "cards+widestSpeech at 26.3": 4268,
+     "cards+widestSpeech at 70.0": 475,
+     "cards+laughPeak at 26.3": 251,
+     "cards+laughPeak at 70.0": 28,
+     "you+widestSpeech at 26.3": 3370,
+     "you+widestSpeech at 70.0": 369,
+     "you+laughPeak at 26.3": 0,
+     "you+laughPeak at 70.0": 0,
+     "down+widestSpeech at 26.3": 4394,
+     "down+widestSpeech at 70.0": 495,
+     "down+laughPeak at 26.3": 1239,
+     "down+laughPeak at 70.0": 140
+    }
+   }
+  },
+  "now": {
+   "rough": {
+    "countedInAll": 4090,
+    "countedByPoseAndFov": {
+     "widestSpeech at 26.3": 821,
+     "widestSpeech at 70.0": 93,
+     "laughPeak at 26.3": 2,
+     "laughPeak at 70.0": 0,
+     "cards+widestSpeech at 26.3": 806,
+     "cards+widestSpeech at 70.0": 90,
+     "cards+laughPeak at 26.3": 2,
+     "cards+laughPeak at 70.0": 0,
+     "you+widestSpeech at 26.3": 800,
+     "you+widestSpeech at 70.0": 89,
+     "you+laughPeak at 26.3": 35,
+     "you+laughPeak at 70.0": 5,
+     "down+widestSpeech at 26.3": 1177,
+     "down+widestSpeech at 70.0": 133,
+     "down+laughPeak at 26.3": 34,
+     "down+laughPeak at 70.0": 3
+    }
+   },
+   "film": {
+    "countedInAll": 3935,
+    "countedByPoseAndFov": {
+     "widestSpeech at 26.3": 771,
+     "widestSpeech at 70.0": 87,
+     "laughPeak at 26.3": 0,
+     "laughPeak at 70.0": 0,
+     "cards+widestSpeech at 26.3": 757,
+     "cards+widestSpeech at 70.0": 87,
+     "cards+laughPeak at 26.3": 0,
+     "cards+laughPeak at 70.0": 0,
+     "you+widestSpeech at 26.3": 789,
+     "you+widestSpeech at 70.0": 88,
+     "you+laughPeak at 26.3": 12,
+     "you+laughPeak at 70.0": 2,
+     "down+widestSpeech at 26.3": 1139,
+     "down+widestSpeech at 70.0": 127,
+     "down+laughPeak at 26.3": 68,
+     "down+laughPeak at 70.0": 8
+    }
+   }
   }
  }
 }
