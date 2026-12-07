@@ -28,7 +28,13 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 type Part = { reads: number; readsInWall: number; readsInHollow: number; deepestMm: number };
-type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: { stepsOver: number; longestMm: number }; L: { stepsOver: number; longestMm: number }; hand: Part; forearmAndCuff: Part; reads0: boolean };
+type Over = { stepsOver: number; longestMm: number };
+// A wrist's steps by where in the sip they are drawn (the seam of B2182 (5)): `beforeGrab` on a sip's step up to
+// `grab` (whole, or walked back in a cut), `afterBack` on a step after `back` (whole, or a cut that goes down
+// through it, and the going-over out of it), `between` on the steps from `grab` to `back`.
+// `rest`: with no step of the sip drawn any more.
+type Wrist = Over & { beforeGrab: Over; between: Over; afterBack: Over; rest: Over };
+type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: Wrist; L: Wrist; hand: Part; forearmAndCuff: Part; reads0: boolean };
 const ROWS: Row[] = [];
 const BODIES: Record<string, string> = {};
 const r1 = (x: number): number => Math.round(x * 10) / 10;
@@ -62,7 +68,7 @@ const main = async () => {
     wristBand[man] = bandBy(man, (r) => r.R.stepsOver + r.L.stepsOver === 0);
   }
   const out = {
-    about: "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256): every sip whole and cut after each step, with the look's shoulders' yaw at rest (degrees, on the tick before the sip's first step) at each row. `band` is by the yaw at rest only: `from` and `to` are the outermost rows between which every row reads 0 on both tiers (wrists, hand, forearm and cuff); null where the row nearest 0 itself reads. `wristBand` is the same by the two wrists' steps alone. Nothing is read between a band's end and the first reading row. The rows are this tree's own: the file is made again by the command wherever the men's code or bodies change, never picked from a side.",
+    about: "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256): every sip whole and cut after each step, with the look's shoulders' yaw at rest (degrees, on the tick before the sip's first step) at each row. `band` is by the yaw at rest only: `from` and `to` are the outermost rows between which every row reads 0 on both tiers (wrists, hand, forearm and cuff); null where the row nearest 0 itself reads. `wristBand` is the same by the two wrists' steps alone. Nothing is read between a band's end and the first reading row. Each wrist's steps are also given by where in the sip they are drawn: `beforeGrab` (a sip's step up to its grab, whole or walked back in a cut), `between`, `afterBack` (a step after `back`, whole or in a cut that goes down through it, and the going-over out of it) and `rest` (no step of the sip drawn any more). The rows are this tree's own: the file is made again by the command wherever the men's code or bodies change, never picked from a side.",
     barMm: 60, insideMm: 2, bodies: BODIES, band, wristBand, rows: ROWS,
   };
   const file = `${T}/scenes/men/sipyaw.rows.json`;
@@ -239,11 +245,25 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
       const worst: Record<"R" | "L", { mm: number; where: string }> = { R: { mm: 0, where: "" }, L: { mm: 0, where: "" } };
       const hg = { hand: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] }, arm: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] } };
       let yawLo = Infinity, yawHi = -Infinity, cuts = 0, holdAtGrab = NaN, nearAtGrab = NaN;
-      const step = (was: any, now: any, where: string) => {
+      type Place = "beforeGrab" | "between" | "afterBack" | "rest";
+      const PLACES: readonly Place[] = ["beforeGrab", "between", "afterBack", "rest"];
+      const placed = (): Record<Place, { n: number; mm: number; where: string }> => ({ beforeGrab: { n: 0, mm: 0, where: "" }, between: { n: 0, mm: 0, where: "" }, afterBack: { n: 0, mm: 0, where: "" }, rest: { n: 0, mm: 0, where: "" } });
+      const byPlace = { R: placed(), L: placed() };
+      // The sip's step what is drawn stands on: the sip's own step, or the step a going-over out of it comes from; null at rest.
+      const sipStepNow = (name: string): number | null => {
+        for (let d = shown?.drawn; d; d = d.from) if (d.name === name) return d.step as number;
+        return null;
+      };
+      const step = (was: any, now: any, where: string, name: string, row: { grab: number; back: number }) => {
+        const st = sipStepNow(name);
+        const place: Place = st === null ? "rest" : st > row.back ? "afterBack" : st <= row.grab ? "beforeGrab" : "between";
         for (const side of ["R", "L"] as const) {
           const moved = was[side].distanceTo(now[side]) * 1000;
           if (moved > worst[side].mm) worst[side] = { mm: moved, where };
           if (moved > BAR) over[side].push(`${where}: ${moved.toFixed(1)} mm`);
+          const p = byPlace[side][place];
+          if (moved > BAR) p.n++;
+          if (moved > p.mm) { p.mm = moved; p.where = where; }
         }
       };
       const glassRead = (now: any, where: string) => {
@@ -266,7 +286,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
           else write({ action: "idle", variant: 0, actionSince: T0 + row.steps * k, actionUntil: T0 + (row.steps + 4) * k, before: sip, befores: [sip, rest], cut: false, cutOf: null });
           const now = at(T0 + st * k);
           const where = `${short} whole, step ${st}`;
-          step(was, now, where);
+          step(was, now, where, name, row);
           if (st <= row.grab || st >= row.back) glassRead(now, where);
           if (st === row.grab) { holdAtGrab = holdR.getWorldPosition(holdP).distanceTo(mid) * 1000; nearAtGrab = nearest(); }
           was = now;
@@ -283,7 +303,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
             write({ action: "idle", variant: 0, actionSince: since, actionUntil: since + 4 * k, before: sip, befores: [sip, rest], cut: true, cutOf: sip });
             const now = at(since + e * k);
             const where = `${short} cut after step ${last}, drawn step ${e + 1} of the way`;
-            step(was, now, where);
+            step(was, now, where, name, row);
             if (stands) glassRead(now, where);
             was = now;
           }
@@ -292,13 +312,15 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
       const g = (r: typeof hg.hand) => `${r.reads} reads, more than ${IN_MM} mm inside its wall at ${r.wall}, its hollow at ${r.hollow}, the deepest ${r.mm.toFixed(1)} mm${r.mm > 0 ? ` (${r.where})` : ""}${r.list.length ? `; EACH: ${r.list.slice(0, 8).join(" | ")}` : ""}`;
       console.log(`${who} ${tier} look ${pick.deg} degrees round, the shoulders' yaw at rest ${pick.yaw.toFixed(1)} (drawn before the sips ${yawLo.toFixed(1)} to ${yawHi.toFixed(1)}); the hold ${holdAtGrab.toFixed(1)} mm from the glass's middle at the grab and the hand's nearest point ${nearAtGrab.toFixed(1)} mm outside its wall there; ${cuts} cuts and the sips whole:`);
       for (const side of ["R", "L"] as const) console.log(`  ${side} wrist: steps over ${BAR} mm ${over[side].length}; the longest ${worst[side].mm.toFixed(1)} mm (${worst[side].where})${over[side].length ? `; ${over[side].slice(0, 4).join("; ")}` : ""}`);
+      for (const side of ["R", "L"] as const) console.log(`  ${side} wrist by where in the sip, steps over ${BAR} mm and the longest: ${PLACES.map((pl) => `${pl} ${byPlace[side][pl].n}, ${byPlace[side][pl].mm.toFixed(1)} mm${byPlace[side][pl].n ? ` (${byPlace[side][pl].where})` : ""}`).join("; ")}`);
       console.log(`  R hand against his standing glass: ${g(hg.hand)}`);
       console.log(`  R forearm and cuff against his standing glass: ${g(hg.arm)}`);
       {
         const part = (r: typeof hg.hand): Part => ({ reads: r.reads, readsInWall: r.wall, readsInHollow: r.hollow, deepestMm: r1(r.mm) });
         const file = `${dirOf(low)}/${low}-body.${tier}.glb`;
         BODIES[`${low}-body.${tier}.glb`] = createHash("sha256").update(readFileSync(file)).digest("hex");
-        const side = (x: "R" | "L") => ({ stepsOver: over[x].length, longestMm: r1(worst[x].mm) });
+        const at3 = (x: "R" | "L", pl: Place): Over => ({ stepsOver: byPlace[x][pl].n, longestMm: r1(byPlace[x][pl].mm) });
+        const side = (x: "R" | "L"): Wrist => ({ stepsOver: over[x].length, longestMm: r1(worst[x].mm), beforeGrab: at3(x, "beforeGrab"), between: at3(x, "between"), afterBack: at3(x, "afterBack"), rest: at3(x, "rest") });
         const row: Row = { man: who, tier, lookDegrees: pick.deg, yawAtRest: r1(pick.yaw), R: side("R"), L: side("L"), hand: part(hg.hand), forearmAndCuff: part(hg.arm), reads0: false };
         row.reads0 = row.R.stepsOver + row.L.stepsOver + row.hand.readsInWall + row.hand.readsInHollow + row.forearmAndCuff.readsInWall + row.forearmAndCuff.readsInHollow === 0;
         ROWS.push(row);
