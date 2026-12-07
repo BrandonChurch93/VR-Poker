@@ -56,6 +56,22 @@ type EyeDiscMeasure = {
   stepTowardPicLeft: number;
 };
 
+type GazeRead = {
+  missLDeg: number;
+  missRDeg: number;
+  rayLYawDeg: number;
+  rayLPitchDeg: number;
+  wantLYawDeg: number;
+  wantLPitchDeg: number;
+  rayRYawDeg: number;
+  rayRPitchDeg: number;
+  wantRYawDeg: number;
+  wantRPitchDeg: number;
+  /** Projected screen X (640x480) of each eyeball's painted disc middle under the active turn. */
+  projPicLeftX: number; // eyeball_R
+  projPicRightX: number; // eyeball_L
+};
+
 type ManDiscResult = {
   picLeft: EyeDiscMeasure;
   picRight: EyeDiscMeasure;
@@ -63,13 +79,15 @@ type ManDiscResult = {
   maxAbsStepPx: number;
   headYawDeg: number;
   headPitchDeg: number;
+  gaze?: GazeRead;
 };
 
-describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480 @ 13.3 deg, both tiers)", () => {
+describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers)", () => {
   for (const tier of ["rough", "film"] as const) {
     describe(tier, () => {
       let donnie!: ManDiscResult;
       let vince!: ManDiscResult;
+      let vinceLook64!: ManDiscResult;
 
       beforeAll(async () => {
         const site = await frozenSite();
@@ -91,7 +109,7 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
             await (window as unknown as { vrPoker: { ready: Promise<void> } }).vrPoker.ready;
           });
 
-          const measureMan = async (man: "Donnie" | "Vince", tick: number): Promise<ManDiscResult> =>
+          const measureMan = async (man: "Donnie" | "Vince", tick: number, lookOn = true): Promise<ManDiscResult> =>
             page.evaluate(
               async ({
                 manName,
@@ -99,12 +117,14 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
                 seatEye,
                 target,
                 fov,
+                lookOn: useLook,
               }: {
                 manName: "Donnie" | "Vince";
                 t: number;
                 seatEye: [number, number, number];
                 target: [number, number, number];
                 fov: number;
+                lookOn: boolean;
               }) => {
                 /* eslint-disable @typescript-eslint/no-explicit-any */
                 const api = (window as any).vrPoker;
@@ -122,8 +142,11 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
                 m.actionUntil = 0;
                 m.temper = 0;
                 m.tells = [];
-                if (manName === "Vince") {
-                  // B2551: read Vince with the look at rest (no conjugate turn toward seat),
+                let camEyeUsed: [number, number, number] = seatEye;
+                let camTgtUsed: [number, number, number] = target;
+                let restLookPt: [number, number, number] | null = null;
+                if (manName === "Vince" && !useLook) {
+                  // B2551 (Row A): read Vince with the look at rest (no conjugate turn toward seat),
                   // camera 1.232 m straight in front of vince_head_mount along its +Z forward.
                   m.lookAt = "Table";
                   m.lookPoint = null;
@@ -160,6 +183,9 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
                     pMid[1] + (1.232 * me[9]) / mLen,
                     pMid[2] + (1.232 * me[10]) / mLen,
                   ];
+                  camEyeUsed = camPos;
+                  camTgtUsed = pMid;
+                  restLookPt = camPos;
                   api.setCamera(camPos, pMid, fov);
                 } else {
                   m.lookAt = "You";
@@ -328,13 +354,157 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
                 // picRight moves left (-x -> openMid - discMid = +stepTowardPicLeft).
                 const noseSumPx = -picLeft.stepTowardPicLeft + picRight.stepTowardPicLeft;
                 const maxAbsStepPx = Math.max(Math.abs(picLeft.stepTowardPicLeft), Math.abs(picRight.stepTowardPicLeft));
-                return { picLeft, picRight, noseSumPx, maxAbsStepPx, headYawDeg, headPitchDeg };
+
+                let gaze: GazeRead | undefined;
+                if (manName === "Vince") {
+                  // B2575 (2), (3): ray from ball's middle (node origin (0,0,0), R=28mm sphere) through painted
+                  // dark disc's middle (luma < 85), vs look point, and projected screen X under the active turn.
+                  root.updateMatrixWorld(true);
+                  let mount: any = null;
+                  let eyeL: any = null;
+                  let eyeR: any = null;
+                  root.traverse((o: any) => {
+                    if (o.name === "vince_head_mount") mount = o;
+                  });
+                  mount.traverse((o: any) => {
+                    if (o.name === "eyeball_L") eyeL = o;
+                    if (o.name === "eyeball_R") eyeR = o;
+                  });
+                  const findMesh = (n: any) => {
+                    if (n.isMesh) return n;
+                    let f: any = null;
+                    n.traverse((c: any) => {
+                      if (!f && c.isMesh) f = c;
+                    });
+                    return f;
+                  };
+                  const meshL = findMesh(eyeL);
+                  const meshR = findMesh(eyeR);
+                  const discLocalOf = (mesh: any) => {
+                    const pos = mesh.geometry.getAttribute("position");
+                    const uv = mesh.geometry.getAttribute("uv");
+                    const mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+                    const tex = mat.map;
+                    const img = tex.image;
+                    const cv = document.createElement("canvas");
+                    cv.width = img.width;
+                    cv.height = img.height;
+                    const cx = cv.getContext("2d")!;
+                    cx.drawImage(img, 0, 0);
+                    const id = cx.getImageData(0, 0, cv.width, cv.height).data;
+                    let dx = 0;
+                    let dy = 0;
+                    let dz = 0;
+                    let rSum = 0;
+                    let n = 0;
+                    for (let i = 0; i < pos.count; i++) {
+                      const u = ((uv.getX(i) % 1) + 1) % 1;
+                      const vRaw = ((uv.getY(i) % 1) + 1) % 1;
+                      const v = tex.flipY ? 1 - vRaw : vRaw;
+                      const px = Math.min(cv.width - 1, Math.max(0, Math.floor(u * cv.width)));
+                      const py = Math.min(cv.height - 1, Math.max(0, Math.floor(v * cv.height)));
+                      const k = (py * cv.width + px) * 4;
+                      const luma = 0.299 * id[k]! + 0.587 * id[k + 1]! + 0.114 * id[k + 2]!;
+                      if (luma < 85) {
+                        const x = pos.getX(i);
+                        const y = pos.getY(i);
+                        const z = pos.getZ(i);
+                        dx += x;
+                        dy += y;
+                        dz += z;
+                        rSum += Math.hypot(x, y, z);
+                        n++;
+                      }
+                    }
+                    const r = n > 0 ? rSum / n : 0.028;
+                    const len = Math.hypot(dx, dy, dz) || 1;
+                    return [(r * dx) / len, (r * dy) / len, (r * dz) / len] as [number, number, number];
+                  };
+                  const xform = (e: number[], p: [number, number, number]): [number, number, number] => [
+                    e[0]! * p[0] + e[4]! * p[1] + e[8]! * p[2] + e[12]!,
+                    e[1]! * p[0] + e[5]! * p[1] + e[9]! * p[2] + e[13]!,
+                    e[2]! * p[0] + e[6]! * p[1] + e[10]! * p[2] + e[14]!,
+                  ];
+                  const norm = (v: [number, number, number]): [number, number, number] => {
+                    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+                    return [v[0] / l, v[1] / l, v[2] / l];
+                  };
+                  const sub = (a: [number, number, number], b: [number, number, number]): [number, number, number] => [
+                    a[0] - b[0],
+                    a[1] - b[1],
+                    a[2] - b[2],
+                  ];
+                  const dot = (a: [number, number, number], b: [number, number, number]) =>
+                    a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+                  const cross = (a: [number, number, number], b: [number, number, number]): [number, number, number] => [
+                    a[1] * b[2] - a[2] * b[1],
+                    a[2] * b[0] - a[0] * b[2],
+                    a[0] * b[1] - a[1] * b[0],
+                  ];
+                  const angDeg = (a: [number, number, number], b: [number, number, number]) =>
+                    (Math.acos(Math.max(-1, Math.min(1, dot(norm(a), norm(b))))) * 180) / Math.PI;
+                  const mL = meshL.matrixWorld.elements;
+                  const mR = meshR.matrixWorld.elements;
+                  const mM = mount.matrixWorld.elements;
+                  const cL = xform(mL, [0, 0, 0]);
+                  const cR = xform(mR, [0, 0, 0]);
+                  const dL = xform(mL, discLocalOf(meshL));
+                  const dR = xform(mR, discLocalOf(meshR));
+                  const rayL = norm(sub(dL, cL));
+                  const rayR = norm(sub(dR, cR));
+                  const lookPt = useLook ? seatEye : restLookPt!;
+                  const wantL = norm(sub(lookPt, cL));
+                  const wantR = norm(sub(lookPt, cR));
+                  const ypInMount = (v: [number, number, number]) => {
+                    const mx = norm([mM[0]!, mM[1]!, mM[2]!]);
+                    const my = norm([mM[4]!, mM[5]!, mM[6]!]);
+                    const mz = norm([mM[8]!, mM[9]!, mM[10]!]);
+                    const rx = dot(v, mx);
+                    const ry = dot(v, my);
+                    const rz = dot(v, mz);
+                    return {
+                      yaw: (Math.atan2(rx, rz) * 180) / Math.PI,
+                      pitch: (Math.atan2(ry, Math.hypot(rx, rz)) * 180) / Math.PI,
+                    };
+                  };
+                  const projX = (pt: [number, number, number]) => {
+                    const f = norm(sub(camTgtUsed, camEyeUsed));
+                    const r = norm(cross(f, [0, 1, 0]));
+                    const rel = sub(pt, camEyeUsed);
+                    const cz = dot(rel, f);
+                    const cx = dot(rel, r);
+                    const fy = 1 / Math.tan((fov * Math.PI) / 360);
+                    const fx = fy / (mask.w / mask.h);
+                    return (((cx * fx) / cz) * 0.5 + 0.5) * mask.w;
+                  };
+                  const ypRayL = ypInMount(rayL);
+                  const ypWantL = ypInMount(wantL);
+                  const ypRayR = ypInMount(rayR);
+                  const ypWantR = ypInMount(wantR);
+                  gaze = {
+                    missLDeg: angDeg(rayL, wantL),
+                    missRDeg: angDeg(rayR, wantR),
+                    rayLYawDeg: ypRayL.yaw,
+                    rayLPitchDeg: ypRayL.pitch,
+                    wantLYawDeg: ypWantL.yaw,
+                    wantLPitchDeg: ypWantL.pitch,
+                    rayRYawDeg: ypRayR.yaw,
+                    rayRPitchDeg: ypRayR.pitch,
+                    wantRYawDeg: ypWantR.yaw,
+                    wantRPitchDeg: ypWantR.pitch,
+                    projPicLeftX: projX(dR),
+                    projPicRightX: projX(dL),
+                  };
+                }
+
+                return { picLeft, picRight, noseSumPx, maxAbsStepPx, headYawDeg, headPitchDeg, gaze };
               },
-              { manName: man, t: tick, seatEye: SEAT_EYE, target: TARGET_BY_MAN[man], fov: FOV_DEG },
+              { manName: man, t: tick, seatEye: SEAT_EYE, target: TARGET_BY_MAN[man], fov: FOV_DEG, lookOn },
             );
 
-          donnie = await measureMan("Donnie", donnieTick);
-          vince = await measureMan("Vince", vinceTick);
+          donnie = await measureMan("Donnie", donnieTick, true);
+          vince = await measureMan("Vince", vinceTick, false);
+          vinceLook64 = await measureMan("Vince", 64, true);
           console.log(
             `MEASURED B2295 (2) Donnie ${tier} (tick=${donnieTick}, head yaw=${donnie.headYawDeg.toFixed(1)}): ` +
               `picL(R) open=[${donnie.picLeft.openLeft}..${donnie.picLeft.openRight}] disc=[${donnie.picLeft.discLeft}..${donnie.picLeft.discRight}](w=${donnie.picLeft.discW}) towardNose=${(-donnie.picLeft.stepTowardPicLeft).toFixed(1)}px | ` +
@@ -342,10 +512,27 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
               `noseSum=${donnie.noseSumPx.toFixed(1)}px (bar <= 2.5)`,
           );
           console.log(
-            `MEASURED B2295 (3) Vince ${tier} (tick=${vinceTick}, head yaw=${vince.headYawDeg.toFixed(1)}): ` +
+            `MEASURED B2551 Row A Vince ${tier} at rest (tick=${vinceTick}, look off): ` +
               `picL(R) open=[${vince.picLeft.openLeft}..${vince.picLeft.openRight}] disc=[${vince.picLeft.discLeft}..${vince.picLeft.discRight}](w=${vince.picLeft.discW}) stepL=${vince.picLeft.stepTowardPicLeft.toFixed(1)}px | ` +
               `picR(L) open=[${vince.picRight.openLeft}..${vince.picRight.openRight}] disc=[${vince.picRight.discLeft}..${vince.picRight.discRight}](w=${vince.picRight.discW}) stepL=${vince.picRight.stepTowardPicLeft.toFixed(1)}px | ` +
               `maxAbsStep=${vince.maxAbsStepPx.toFixed(1)}px (bar <= 7)`,
+          );
+          const gRest = vince.gaze!;
+          const g64 = vinceLook64.gaze!;
+          const err64R = Math.abs(vinceLook64.picLeft.discMid - g64.projPicLeftX);
+          const err64L = Math.abs(vinceLook64.picRight.discMid - g64.projPicRightX);
+          console.log(
+            `MEASURED B2575 (2) Row B Vince ${tier} at tick=64 (look on You): ` +
+              `picL(R) drawn=${vinceLook64.picLeft.discMid.toFixed(1)}px vs turnedProj=${g64.projPicLeftX.toFixed(1)}px (diff=${err64R.toFixed(1)}px; old stepOffOpen=${vinceLook64.picLeft.stepTowardPicLeft.toFixed(1)}px) | ` +
+              `picR(L) drawn=${vinceLook64.picRight.discMid.toFixed(1)}px vs turnedProj=${g64.projPicRightX.toFixed(1)}px (diff=${err64L.toFixed(1)}px; old stepOffOpen=${vinceLook64.picRight.stepTowardPicLeft.toFixed(1)}px) | ` +
+              `maxDiff=${Math.max(err64R, err64L).toFixed(1)}px (bar <= 7)`,
+          );
+          console.log(
+            `MEASURED B2575 (3) Vince ${tier} gaze ray miss (deg): ` +
+              `rest L=${gRest.missLDeg.toFixed(2)} (ray yaw=${gRest.rayLYawDeg.toFixed(2)} pitch=${gRest.rayLPitchDeg.toFixed(2)} vs want yaw=${gRest.wantLYawDeg.toFixed(2)} pitch=${gRest.wantLPitchDeg.toFixed(2)}), ` +
+              `R=${gRest.missRDeg.toFixed(2)} (ray yaw=${gRest.rayRYawDeg.toFixed(2)} pitch=${gRest.rayRPitchDeg.toFixed(2)} vs want yaw=${gRest.wantRYawDeg.toFixed(2)} pitch=${gRest.wantRPitchDeg.toFixed(2)}) | ` +
+              `tick64 L=${g64.missLDeg.toFixed(2)} (ray yaw=${g64.rayLYawDeg.toFixed(2)} pitch=${g64.rayLPitchDeg.toFixed(2)} vs want yaw=${g64.wantLYawDeg.toFixed(2)} pitch=${g64.wantLPitchDeg.toFixed(2)}), ` +
+              `R=${g64.missRDeg.toFixed(2)} (ray yaw=${g64.rayRYawDeg.toFixed(2)} pitch=${g64.rayRPitchDeg.toFixed(2)} vs want yaw=${g64.wantRYawDeg.toFixed(2)} pitch=${g64.wantRPitchDeg.toFixed(2)})`,
           );
         } finally {
           await page.goto("about:blank").catch(() => {});
@@ -360,12 +547,44 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
         expect(donnie.noseSumPx, `${tier} Donnie nose-sum px (B2295 (2))`).toBeLessThanOrEqual(2.5);
       });
 
-      // B2551: read with Vince's look at rest (no conjugate turn toward seat), bar <= 7 px unchanged.
+      // B2551 / B2575 (2) Row A: read with Vince's look at rest (no conjugate turn toward seat), bar <= 7 px unchanged.
       // Both rough (maxAbsStep = 5.5 px) and film (maxAbsStep = 5.5 px) pass; B2324 (2) it.fails removed.
-      it(`Vince (${tier}): each disc's step off its opening's middle is <= 7 px (B2295 (3), B2551)`, () => {
+      it(`Vince (${tier}) Row A: at rest with look off, each disc's step off its opening's middle is <= 7 px (B2295 (3), B2551)`, () => {
         expect(vince.picLeft.discW, `${tier} Vince picL disc visible`).toBeGreaterThan(10);
         expect(vince.picRight.discW, `${tier} Vince picR disc visible`).toBeGreaterThan(10);
         expect(vince.maxAbsStepPx, `${tier} Vince max |step| px (B2295 (3), B2551)`).toBeLessThanOrEqual(7);
+      });
+
+      // B2575 (2) Row B: at tick 64 with look held on You, drawn disc middle against the place the ball's own
+      // turn (-11.07 / -16.96 deg) puts the file's painted disc, bar <= 7 px.
+      // Historical record (B2551): reading tick 64 against the rest opening middle gave 0.5 / 9.5 px (rough) and
+      // 1.5 / 8.5 px (film) because the conjugate look turn (-14.02 deg right toward SEAT_EYE at -15.93 deg) moves
+      // both discs picture-left inside the openings.
+      it(`Vince (${tier}) Row B: at tick 64 with look on You, drawn disc matches turned ball disc place within <= 7 px (B2575 (2))`, () => {
+        expect(vinceLook64.picLeft.discW, `${tier} Vince tick64 picL disc visible`).toBeGreaterThan(10);
+        expect(vinceLook64.picRight.discW, `${tier} Vince tick64 picR disc visible`).toBeGreaterThan(10);
+        const g64 = vinceLook64.gaze!;
+        expect(
+          Math.abs(vinceLook64.picLeft.discMid - g64.projPicLeftX),
+          `${tier} Vince tick64 picL(R) drawn vs turned proj px (B2575 (2))`,
+        ).toBeLessThanOrEqual(7);
+        expect(
+          Math.abs(vinceLook64.picRight.discMid - g64.projPicRightX),
+          `${tier} Vince tick64 picR(L) drawn vs turned proj px (B2575 (2))`,
+        ).toBeLessThanOrEqual(7);
+      });
+
+      // B2575 (3): expected failure — angle between ball-middle-to-painted-disc-middle ray and look point
+      // exceeds 2 deg in both eyes at rest and at tick 64 on both tiers (mend to be ruled by lead after numbers).
+      // Built (MEASURED): rough rest L=14.58 R=16.03 deg, tick64 L=14.07 R=14.73 deg;
+      // film rest L=15.90 R=15.35 deg, tick64 L=15.23 R=14.35 deg (bar <= 2 deg).
+      it.fails(`Vince (${tier}): ball-to-painted-disc ray hits look point within <= 2 deg at rest and at tick 64 (B2575 (3))`, () => {
+        const gRest = vince.gaze!;
+        const g64 = vinceLook64.gaze!;
+        expect(gRest.missLDeg, `${tier} Vince rest L miss deg`).toBeLessThanOrEqual(2);
+        expect(gRest.missRDeg, `${tier} Vince rest R miss deg`).toBeLessThanOrEqual(2);
+        expect(g64.missLDeg, `${tier} Vince tick64 L miss deg`).toBeLessThanOrEqual(2);
+        expect(g64.missRDeg, `${tier} Vince tick64 R miss deg`).toBeLessThanOrEqual(2);
       });
     });
   }
