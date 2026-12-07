@@ -49,6 +49,7 @@ const BROWSER_TESTS = [
   "tests/room.shaders.test.ts",
   "tests/scene.sal.b2611-brow-holes.browser.test.ts",
   "tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts",
+  "tests/scene.sal.b2701-iris-lower-arc.browser.test.ts",
   "tests/scene.sal.blink-slit.browser.test.ts",
   "tests/scene.sal.closed-lid-colour.browser.test.ts",
   "tests/scene.sal.closed-lid-spread.browser.test.ts",
