@@ -1,4 +1,4 @@
-// WHAT FILLS DONNIE'S OPEN MOUTH AT THE LAUGH, AS SEEN FROM THE SEAT (B2464 (2) (a) and (c), lead, Dec 7, 2026, 5:01 AM MT).
+// WHAT FILLS DONNIE'S OPEN MOUTH AT THE LAUGH, AS SEEN FROM THE SEAT (B2464 (2) (a), (c) and (d), lead, Dec 7, 2026, 5:01 AM MT).
 //
 // The blind reader ka7 on the sheet s43, the kind carried forward against the copy of F3: "(a) the inside is one flat
 // dark brown with no tongue and no lighter floor"; "(c) the teeth are two square-ended blocks set apart from the
@@ -22,6 +22,15 @@
 //   (a) the tongue holds no less than 0.20 of the opening (the copy's 0.27 less a quarter of it);
 //   (c) the lower row is no more than 0.58 as tall as the upper (ka7's 0.46 for the copy and a quarter of it over).
 // Whether the tongue and the floor are LIT is not counted here: that is read in a drawn still (the picture's readers).
+//
+// (d) "the teeth are too light and flat: ... with no shade from the lip on their top (top against middle 0.99 to 1.01
+// against 0.92)". Read on the /tmp copy in the same band of 25 columns, each row of the upper teeth over the row's
+// middle, top down: 0.64 0.73 0.81 0.88 0.93 0.96 0.98 0.99; the first 4 rows' mean 0.76 as the picture holds it,
+// which is 0.54 as light (sRGB undone at the middle's lum 178). The head's builder's stills of my piece on 4afd7ee6e
+// read 0.96 (film) and 0.97 (rough) there: no lamp of the page casts the lip's shade on the row. What this row reads:
+// the PAINT of the upper row (its points' colour; the row's picture is one texel) at the first 4 px of the row under
+// the lip, over the paint at the row's middle px, column by column in the same middle third, the median. It reads no
+// lamp. The bar is mine until the lead rules it: no more than 0.68 as light (the copy's 0.54 and a quarter of it over).
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -79,7 +88,7 @@ const rowOf = (part: Uint8Array, which: number): Row => {
 };
 
 /** At each px of the cell, the part of his head's file nearest the eye (0 skin and hair, 1 to 5 the mouth's parts), 9 his body, 255 nothing. */
-const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number }> => {
+const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; paint: Float32Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number }> => {
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -141,6 +150,8 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
 
   const part = new Uint8Array(W * H).fill(255);
   const depth = new Float32Array(W * H).fill(Infinity);
+  /** At each px, the lum of the nearest face's own points' colour as light (1 where a draw holds no colour of its points). */
+  const paint = new Float32Array(W * H).fill(1);
   m.root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.visible || !mesh.geometry.attributes.position) return;
@@ -149,6 +160,8 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     const marks = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
     const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.Material;
     const n = mesh.geometry.attributes.position.count;
+    const colour = mesh.geometry.attributes.color;
+    const lumOf = (i: number): number => (colour ? 0.2126 * colour.getX(i) + 0.7152 * colour.getY(i) + 0.0722 * colour.getZ(i) : 1);
     const sx = new Float64Array(n);
     const sy = new Float64Array(n);
     const sz = new Float64Array(n);
@@ -180,6 +193,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
       const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
       const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
       const what = underHead ? Math.min(partOf(a), partOf(b), partOf(c)) : 9;
+      const la = lumOf(a), lb = lumOf(b), lc = lumOf(c);
       for (let y = y0; y <= y1; y++) {
         for (let x = x0; x <= x1; x++) {
           const px = x + 0.5, py = y + 0.5;
@@ -192,27 +206,31 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
           if (z < depth[i]!) {
             depth[i] = z;
             part[i] = what;
+            paint[i] = w0 * la + w1 * lb + w2 * lc;
           }
         }
       }
     }
   });
-  return { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg };
+  return { part, paint, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg };
 };
 
 const TONGUE_SHARE_BAR = 0.2;
 const LOWER_OVER_UPPER_BAR = 0.58;
+const TOP_SHADE_BAR = 0.68;
+const TOP_ROWS = 4;
 
-type Inside = { columns: number; upper: number; lower: number; between: number; tongue: number; gum: number; hollow: number; skin: number; opening: number };
+type Inside = { columns: number; upper: number; lower: number; between: number; tongue: number; gum: number; hollow: number; skin: number; opening: number; topOverMiddle: number; rowsOverMiddle: number[] };
 const median = (a: number[]): number => {
   const s = [...a].sort((p, q) => p - q);
   return s.length ? (s.length % 2 ? s[(s.length - 1) / 2]! : (s[s.length / 2 - 1]! + s[s.length / 2]!) / 2) : 0;
 };
 /** Column by column over the middle third of his upper row: what stands from the row's first px down to the lower row's last px. */
-const insideOf = (part: Uint8Array): Inside => {
+const insideOf = (part: Uint8Array, paint: Float32Array): Inside => {
   const upper = rowOf(part, 1);
   const third = Math.floor((upper.last - upper.first + 1) / 3);
-  const got: Record<keyof Omit<Inside, "columns">, number[]> = { upper: [], lower: [], between: [], tongue: [], gum: [], hollow: [], skin: [], opening: [] };
+  const got: Record<keyof Omit<Inside, "columns" | "rowsOverMiddle">, number[]> = { upper: [], lower: [], between: [], tongue: [], gum: [], hollow: [], skin: [], opening: [], topOverMiddle: [] };
+  const rows: number[][] = [];
   for (let x = upper.first + third; x <= upper.last - third; x++) {
     let u0 = -1, u1 = -1, l0 = -1, l1 = -1, nu = 0, nl = 0;
     for (let y = 0; y < H; y++) {
@@ -226,15 +244,23 @@ const insideOf = (part: Uint8Array): Inside => {
       const p = part[y * W + x];
       if (p === 3) tongue++; else if (p === 4) gum++; else if (p === 5) hollow++; else if (p === 0) skin++;
     }
+    // (d): the upper row's px of this column from its first down, each over the row's middle px (the paint as light)
+    const own: number[] = [];
+    for (let y = u0; y <= u1; y++) if (part[y * W + x] === 1) own.push(paint[y * W + x]!);
+    const mid = median(own.slice(Math.floor(own.length * 0.4), Math.ceil(own.length * 0.6)));
+    if (own.length > 2 * TOP_ROWS && mid > 0) {
+      got.topOverMiddle.push(own.slice(0, TOP_ROWS).reduce((p, q) => p + q, 0) / TOP_ROWS / mid);
+      own.slice(0, 8).forEach((c, k) => (rows[k] ??= []).push(c / mid));
+    }
     got.upper.push(nu); got.lower.push(nl); got.between.push(l0 - u1 - 1); got.tongue.push(tongue); got.gum.push(gum); got.hollow.push(hollow); got.skin.push(skin); got.opening.push(l1 - u0 + 1);
   }
-  return { columns: got.upper.length, upper: median(got.upper), lower: median(got.lower), between: median(got.between), tongue: median(got.tongue), gum: median(got.gum), hollow: median(got.hollow), skin: median(got.skin), opening: median(got.opening) };
+  return { columns: got.upper.length, upper: median(got.upper), lower: median(got.lower), between: median(got.between), tongue: median(got.tongue), gum: median(got.gum), hollow: median(got.hollow), skin: median(got.skin), opening: median(got.opening), topOverMiddle: median(got.topOverMiddle), rowsOverMiddle: rows.map((r) => Math.round(median(r) * 100) / 100) };
 };
 
 describe("what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)", () => {
   for (const set of ["rough", "film"] as const) {
     let read: Promise<{ inside: Inside; jawOpen: number }> | undefined;
-    const reading = (): Promise<{ inside: Inside; jawOpen: number }> => (read ??= cell(set, "seat, his head upright").then(({ part, mouth }) => ({ inside: insideOf(part), jawOpen: mouth.jawOpen ?? 0 })));
+    const reading = (): Promise<{ inside: Inside; jawOpen: number }> => (read ??= cell(set, "seat, his head upright").then(({ part, paint, mouth }) => ({ inside: insideOf(part, paint), jawOpen: mouth.jawOpen ?? 0 })));
     it(`${set}: his tongue holds no less than ${TONGUE_SHARE_BAR} of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)`, async () => {
       const { inside: n, jawOpen } = await reading();
       const share = n.tongue / Math.max(1, n.opening);
@@ -247,6 +273,12 @@ describe("what fills Donnie's open mouth at his laugh's peak, from the seat in t
       const over = n.lower / Math.max(1, n.upper);
       expect(n.columns).toBeGreaterThan(12);
       expect(over, `his lower row stands ${n.lower} px rows tall against his upper row's ${n.upper} (${over.toFixed(2)})`).toBeLessThanOrEqual(LOWER_OVER_UPPER_BAR);
+    }, 60_000);
+    it(`${set}: the paint of the first ${TOP_ROWS} px rows of his upper teeth under his lip is no more than ${TOP_SHADE_BAR} of the paint at the row's middle, as light (the copy of F3: 0.54 as light, 0.76 as the picture holds it)`, async () => {
+      const { inside: n } = await reading();
+      console.log(`Donnie ${set}: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): ${n.rowsOverMiddle.join(" ")}; the first ${TOP_ROWS} rows' mean ${n.topOverMiddle.toFixed(3)} (bar ${TOP_SHADE_BAR}); as a picture holds it ${Math.pow(n.topOverMiddle, 1 / 2.4).toFixed(2)} (the copy 0.76)`);
+      expect(n.columns).toBeGreaterThan(12);
+      expect(n.topOverMiddle, `the top ${TOP_ROWS} px rows of his upper teeth are painted ${n.topOverMiddle.toFixed(3)} of the row's middle`).toBeLessThanOrEqual(TOP_SHADE_BAR);
     }, 60_000);
   }
 });
