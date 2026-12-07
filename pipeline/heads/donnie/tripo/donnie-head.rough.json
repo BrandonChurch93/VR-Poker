@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3542804,
- "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+ "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -9008,5 +9008,136 @@
     "bytes": 3542804
    }
   ]
+ },
+ "laughDotsRowsBack": {
+  "what": "the dots at the laugh (the lead's B2791 (1); the trial both readers saw beside the landed rough on sheet d68, STATED by the lead): one pass of rows_back.py moves only mouthSmileLeft's move of points 6510 and 6511 (the skin rows 3902 and 3903 of the near corner's web) back behind the skin in front of them at the laugh's widest face. No point at rest, no row, no normal, no picture, no other shape and no other draw is touched (glb_rows_diff.py below). Neither point is one of the lip loop's 35 (the second mouth's builder's list, STATED by him).",
+  "tool": "pipeline/heads/donnie/tripo/rough_laugh_dots_rows_back.sh (rows_back.py)",
+  "builtAtCommit": "3035a65479b8a024b14cbaa1a0ec1d003067a85a",
+  "sha256Before": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "bytes": 3542804,
+  "passes": [
+   {
+    "by": "mouthSmileLeft",
+    "rows": [
+     3902,
+     3903
+    ],
+    "mixes": {
+     "laughPeak": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     }
+    },
+    "marginMm": 2.0,
+    "reachMm": 30.0,
+    "pointsWhoseMoveChanged": 2,
+    "mostAPointsMoveChangedMm": 5.467,
+    "before": {
+     "laughPeak": {
+      "mostNeedMm": 5.467,
+      "pointsWithANeed": 2,
+      "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 2,
+      "mmToTheSkinInFront": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "mmToTheSkinBehind": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       3.47,
+       3.47,
+       null,
+       null
+      ]
+     }
+    },
+    "after": {
+     "laughPeak": {
+      "mostNeedMm": 0.0,
+      "pointsWithANeed": 0,
+      "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0,
+      "mmToTheSkinInFront": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       2.0,
+       2.0,
+       null,
+       null
+      ],
+      "mmToTheSkinBehind": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "writtenBy": "jawOpen's sparse list alone written again, every other byte range carried",
+    "mostAnyOtherShapeChanged": 0.0,
+    "pointsAtRestMovedMost": 0.0,
+    "trianglesSame": true,
+    "normalsSame": true,
+    "readSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "wroteSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   }
+  ],
+  "againstTheRoughBefore": {
+   "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+   "drawsThatDiffer": {
+    "head": {
+     "mouthSmileLeft:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 2,
+      "rows": [
+       6510,
+       6511
+      ],
+      "mostMm": 5.467
+     }
+    }
+   }
+  }
  }
 }
