@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import neck_column
 import pick_seat
 import disc_middle
+import crease_floor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))
@@ -1513,6 +1514,37 @@ def lay(Hd, name):
         # The move itself is made once the net is unwrapped and before its pictures are drawn (unwrap_and_draw): made here
         # it changes the unwrap (MEASURED: film 28,279 points against 28,273, and lip_sides.json no longer fits).
         LID_ONTO[name] = (Y0_[moved_].copy(), Y[moved_].copy()); Y = Y0_
+    # creaseFloor (lead's B2710 (3), B2752 (5), B2800): the skin over the upper lids onto the floor of his crease and its
+    # walls; crease_floor.py says how. Worked out here, after every shape is laid, and made once the net is unwrapped,
+    # where lidOntoHis's was and for the same reason. A point whose move turns a triangle of the skin over in eyeLookIn
+    # or eyeLookOut (look_side_turned.py's rule) is put back; a point on his painted lid line is left (B1456).
+    CFK = K.get("creaseFloor")
+    if CFK:
+        assert not LO, "lidOntoHis and creaseFloor both move the upper lid's skin: one of them"
+        Yn_, cf_ = crease_floor.moves(Y, Hd["tri"], part, balls_new, SRC, CFK, stay=on_line)
+        LS_ = K["lidRise"]["lookSideUnturn"]; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]; looks_ = []
+        for (ix2_, nd2_), n_ in zip(tg, Hd["names"]):
+            if n_.startswith(("eyeLookIn", "eyeLookOut")):
+                f_ = np.zeros((len(P), 3)); f_[ix2_] = nd2_; looks_.append((balls_new[0 if n_.endswith("Left") else 1], f_))
+        cr_ = lambda Q_, t_: np.cross(Q_[t_[:, 1]] - Q_[t_[:, 0]], Q_[t_[:, 2]] - Q_[t_[:, 0]])
+
+        def turned_in_a_look(Q_):
+            n0_ = cr_(Q_, tk_); bad_ = np.zeros(len(tk_), dtype=bool)
+            for c, f_ in looks_:
+                tm_ = Q_[tk_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
+                for w_ in LS_["weights"]:
+                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, tk_)).sum(1) < 0)
+            return bad_
+        base_ = turned_in_a_look(Y); moved_ = np.linalg.norm(Yn_ - Y, axis=1) > 1e-9; n_moved_ = int(moved_.sum()); first_ = int((turned_in_a_look(Yn_) & ~base_).sum()); rounds_ = 0
+        for rounds_ in range(CFK["lookPutBackRounds"]):
+            pts_ = np.unique(tk_[turned_in_a_look(Yn_) & ~base_].ravel())
+            kn_ = np.zeros(nW, dtype=bool); kn_[winv[pts_]] = True; m = kn_[winv] & moved_
+            if not m.any():
+                break
+            Yn_[m] = Y[m]; moved_ &= ~m
+        cf_["putBackForATriangleTurnedInALook"] = {"points": n_moved_ - int(moved_.sum()), "rounds": int(rounds_), "suchTrianglesBeforeThePutBack": first_, "left": int((turned_in_a_look(Yn_) & ~base_).sum()), "turnedInALookBeforeTheStep": int(base_.sum())}
+        cf_["pointsOfTheLaidNetMoved"] = int(moved_.sum()); rec["creaseFloor"] = cf_
+        LID_ONTO[name] = (Y[moved_].copy(), Yn_[moved_].copy())
     rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     if os.environ.get("LAY_ONLY"):
@@ -2274,12 +2306,12 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # a triangle the ears' piece carries wound both ways is written again the other way round, on the same points
     tw_ = Hd["twinned"][lay_t] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
     tris = np.vstack([slot[ind], slot[ind[tw_]][:, ::-1], Fm])
-    # lidOntoHis's move (worked out in the laying) is made here: the net is unwrapped, so its points and charts stay; the
+    # lidOntoHis's or creaseFloor's move (worked out in the laying) is made here: the net is unwrapped, so its points and charts stay; the
     # places, the facings and the three pictures drawn below are the moved net's
     lo_ = LID_ONTO.get(name)
     if lo_ is not None and len(lo_[0]):
         d_, k_ = cKDTree(lo_[0]).query(Y); m_ = d_ < 1e-9; Y = Y.copy(); Y[m_] = lo_[1][k_[m_]]
-        lap(f"{name}: lidOntoHis moved {int(m_.sum())} points of the net at {len(lo_[0])} places of the laid one")
+        lap(f"{name}: {'creaseFloor' if K.get('creaseFloor') else 'lidOntoHis'} moved {int(m_.sum())} points of the net at {len(lo_[0])} places of the laid one")
     pos = Y[src_of]
     # facings: of the laid surface, one a place
     fn = np.cross(Y[tri[:, 1]] - Y[tri[:, 0]], Y[tri[:, 2]] - Y[tri[:, 0]])
