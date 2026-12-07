@@ -698,8 +698,28 @@ export const lowPointOf = (kind: Kind, p: Vec3, q: Quat): Vec3 => {
 };
 /** Reads it for the thing `id` in a hand whose grip is now at `grip`, BEFORE the thing is carried there; `taken`: the hand took it on this tick. */
 export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: number, tickHz: number, againTicks: number, taken: boolean): ThingHappening | null => {
-  void things; void id; void grip; void tick; void tickHz; void againTicks; void taken;
-  return null;
+  if (id === FAN_ID) return null;
+  const t = thingById(things, id);
+  if (!t || t.heldBy === null || isCard(t)) return null;
+  const now = lowPointOf(kindOf(t.kind), grip.p, qUnit(grip.q));
+  const was = lowPointOf(kindOf(t.kind), t.p, qUnit(t.q));
+  if (!now.every(Number.isFinite) || !was.every(Number.isFinite)) return null;
+  const top = TABLE.feltY + TABLE.railRise;
+  const d1 = hyp2(now[0], now[2]);
+  const at = d1 > TABLE.feltRadius && d1 <= TABLE.radius && now[1] <= top + STRUCK.nearM && now[1] >= top - SIM.dipM;
+  const wasAt = t.data.atRail === true;
+  t.data.atRail = at;
+  if (taken || !at || wasAt) return null;
+  const d0 = hyp2(was[0], was[2]);
+  // Down onto its top; or, lower than its top, out of the felt into its inner face or in from outside into its outer one.
+  const speed = was[1] > top + STRUCK.nearM ? (was[1] - now[1]) * tickHz : now[1] < top ? (d0 <= TABLE.feltRadius ? (d1 - d0) * tickHz : d0 > TABLE.radius ? (d0 - d1) * tickHz : 0) : 0;
+  if (!(speed >= STRUCK.minSpeed) || speed > HAND.jumpSpeed) return null;
+  const last = Number(t.data.struckAt);
+  if (Number.isFinite(last) && tick >= last && tick - last < againTicks) return null;
+  t.data.struckAt = tick;
+  const row: ThingHappening = { what: "struck", id: t.id, at: clampInRoom([now[0], top, now[2]]), speed: sanitizeEventSpeed(speed), on: "rail" };
+  things.happened.push(row);
+  return row;
 };
 
 // ---- a push ----
