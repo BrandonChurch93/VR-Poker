@@ -3,7 +3,7 @@
  "tier": "film",
  "in": "sal-head.film.glb",
  "inSha256": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
- "inFromCommit": "f429db07cd3f59ba19c3ada5a2691f4d62af9bf6",
+ "inFromCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
  "before": {
   "triangles": 51778,
   "points": 37534,
