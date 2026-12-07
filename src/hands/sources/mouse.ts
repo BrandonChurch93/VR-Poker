@@ -1108,6 +1108,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.stroke || h.sendTo) return;
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
+    // ON A TABLE WHOSE LET-GO TAKES THE PLACE THE HAND NAMES (the lead's B1950, 1: "the hand names the pointer's
+    // place bare and makes no freePlace call; the table's let-go finds the free place"): a thing that goes by the
+    // stroke, held where the pose at the pointer's own place is past the bound, is sent to the pointer's place as
+    // it is and the table is not asked. MEASURED before it, a scratch merge with the table's 5ab4917a, the keys
+    // sent to (0.44, 0) read 21 times: the one freePlace call on the tick of the button's up took 2.54 to 3.50 ms
+    // and that tick of the hands' own step 2.79 to 4.11 ms, 21 of 21 over the bar of 2.0 ms.
+    if (takesPlace() && strokes(world, h)) {
+      const bare = carry(world, side, h, true);
+      if (bare && dist(bare.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+        h.sendTo = aim();
+        return;
+      }
+    }
     const freed = laidAtFree(world, side, h);
     // a stack, a card or the keys let go over a place past the bound: the hand goes on to its stroke and sends the thing there
     // (the place being the free one where the table gives another: MEASURED with the pointer's own place read here, the
