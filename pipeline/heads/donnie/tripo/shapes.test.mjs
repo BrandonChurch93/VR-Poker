@@ -1773,3 +1773,42 @@ describe("Donnie's rough head carries the hair's fold's texels step nc1 and diff
     expect(n.box[3] - n.box[1]).toBe(1);
   });
 });
+
+/*
+ * B2571 (6), row first: the pale rim on the skin at the front edge of the hair's stem before the ear (the hair's builder's Report 155:
+ * by the light alone his file's skin stands paler in the px 1 to 3 out from the hair's edge than in the px 4 to 8 out; ours carries a
+ * third of it). The row is the hair's builder's own, as it stands at his commit 757c94cdc042 (from_the_hairs_builder/stem_1x_rows.py
+ * --box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3), on stills of from_the_hairs_builder/game_three_views.mjs at rest with
+ * 26.3 handed to the page's camera (1920x1080, forward as the game has it), the hair's and skin's px and the edges from the still as the
+ * page lights and paints it, every lum from the still with every colour picture one mid grey; pale_rim_at_the_hairs_foot.py writes
+ * beside it what each still's record says. "His file" is Brandon's Tripo head (B970) laid into the head's frame in /tmp by
+ * from_the_hairs_builder/his_arrays_glb.py and drawn by the page's own patched material; it is never in git.
+ * This builder's own bar, for the lead to move: on each drawer the rough file's rim less skin (STF's mean) is 0.90 or more of his
+ * file's on the same drawer. Film is not read (the row and its box are rough's at this camera).
+ * What the row cannot say: how the rim looks, what stands at the foot's lower edge (his reader finds 2 columns there on his file and
+ * none on ours), what another camera, turn or face shows, or whether the lum is the shape's or the normal picture's.
+ */
+describe("Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6))", () => {
+  it("rough, at rest, 26.3 handed to the page's camera, both drawers: the skin 1 to 3 px out from the hair's edge less the skin 4 to 8 px out is 0.90 or more of his file's, read on this head file", () => {
+    const r = JSON.parse(readFileSync(`${DIR}/pale_rim_at_the_hairs_foot_26_3.json`, "utf8"));
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    expect(r.rowAsked).toBe("--box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3");
+    expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
+    const got = {};
+    for (const drawer of ["ss", "gl"]) {
+      const d = r.drawers[drawer];
+      for (const k of ["lit", "grey"]) {
+        expect(d.file[k].headSha256, `the ${k} still on ${drawer} is of this folder's rough file`).toBe(own);
+        expect(d.file[k].fovDeg).toBe(26.3);
+        expect(d.file[k].pagesCommit).toBe(d.his[k].pagesCommit);
+        expect(d.file[k].pagesFilesThatDifferFromTheCommit).toBe(0);
+        expect(d.file[k].pageErrors).toEqual([]);
+      }
+      expect(d.file.grey.painted).toBe("grey");
+      expect(d.his.grey.painted).toBe("grey");
+      got[drawer] = { ours: d.file.STF.rimLessSkin_mean, his: d.his.STF.rimLessSkin_mean };
+      console.log(`donnie tripo head, rough, pale rim at the hair's front edge, at rest, 26.3, drawer ${drawer}: rim less skin ${d.file.STF.rimLessSkin_mean} on ${d.file.STF.linesRead} lines (rim ${d.file.STF.rimLum_mean}, skin ${d.file.STF.skinLum_mean}); his file ${d.his.STF.rimLessSkin_mean} on ${d.his.STF.linesRead} lines (rim ${d.his.STF.rimLum_mean}, skin ${d.his.STF.skinLum_mean}); bar ${(0.9 * d.his.STF.rimLessSkin_mean).toFixed(2)} (0.90 of his); the foot's line y ${d.file.STN.footsLineY}, his ${d.his.STN.footsLineY}; columns read under the foot ${d.file.STB.columnsRead}, his ${d.his.STB.columnsRead}`);
+    }
+    for (const drawer of ["ss", "gl"]) expect(got[drawer].ours, `drawer ${drawer}`).toBeGreaterThanOrEqual(0.9 * got[drawer].his);
+  });
+});
