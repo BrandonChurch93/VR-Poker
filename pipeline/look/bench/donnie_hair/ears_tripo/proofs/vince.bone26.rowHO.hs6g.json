@@ -1,0 +1,120 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_columns.py",
+ "view": "bone26",
+ "boxColumns": 228,
+ "plain": "/tmp/vh/bt3/hs6/rough.rest.at26p3.lit.png",
+ "plainSha256": "cb7ed19a9709e3b20c04ac243bc87e6a4bcc9102141077f314bf973a5507eee8",
+ "painted": "/tmp/vh/bt3/hs6paint/rough.rest.at26p3.lit.png",
+ "paintedSha256": "875311214e91942b43a9c7d32295b7bdc7fb9ca83d3df734851d5f2d54d3a966",
+ "upPx": 2,
+ "columns": {
+  "named": 226,
+  "listed": 0,
+  "other": 2,
+  "noHair": 0
+ },
+ "paintedPxInTheBox_green_magenta": [
+  10149,
+  2734
+ ],
+ "the8PxUnderTheEdge": {
+  "green": 113,
+  "magenta": 1445,
+  "unpainted": 266
+ },
+ "his": {
+  "still": "/tmp/vh/bt3/his/rough.rest.at26p3.lit.png",
+  "stillSha256": "9dcba8e6f3f2b1211f96c9c9894b6f62319d60a9574a8221213fa4c8ece2eed2",
+  "halfDarkPx": {
+   "all": 200,
+   "named": 197,
+   "listed": 0,
+   "other": 3,
+   "noHair": 0,
+   "columnsWithHalfDark_named_listed_other": [
+    144,
+    0,
+    2
+   ]
+  },
+  "whose": {
+   "onListedPx": 54,
+   "onNamedPx": 138,
+   "onUnpaintedPx": 8
+  }
+ },
+ "rowHOReworded": {
+  "what": "half-dark px on the px the listed rows draw in the counting copy",
+  "hisPx": 54,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "barPx": [
+   45.9,
+   67.5
+  ]
+ },
+ "rowHO": {
+  "what": "half-dark px in the columns that are not named",
+  "hisPx": 3,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "barPx": [
+   2.55,
+   3.75
+  ]
+ },
+ "kinds": {
+  "hs6": {
+   "still": "/tmp/vh/bt3/hs6/rough.rest.at26p3.lit.png",
+   "stillSha256": "cb7ed19a9709e3b20c04ac243bc87e6a4bcc9102141077f314bf973a5507eee8",
+   "halfDarkPx": {
+    "all": 155,
+    "named": 155,
+    "listed": 0,
+    "other": 0,
+    "noHair": 0,
+    "columnsWithHalfDark_named_listed_other": [
+     60,
+     0,
+     0
+    ]
+   },
+   "firstWordingPx": 0,
+   "whose": {
+    "onListedPx": 43,
+    "onNamedPx": 110,
+    "onUnpaintedPx": 2
+   },
+   "rowHOPx": 43,
+   "met": false
+  },
+  "hs6g": {
+   "still": "/tmp/vh/bt3/hs6g/rough.rest.at26p3.lit.png",
+   "stillSha256": "cb9df05fadcc8e77f4fe30fa8390111b8a0e2a1ee91f2e93230e911cd7c36ca2",
+   "halfDarkPx": {
+    "all": 152,
+    "named": 152,
+    "listed": 0,
+    "other": 0,
+    "noHair": 0,
+    "columnsWithHalfDark_named_listed_other": [
+     65,
+     0,
+     0
+    ]
+   },
+   "firstWordingPx": 0,
+   "whose": {
+    "onListedPx": 37,
+    "onNamedPx": 110,
+    "onUnpaintedPx": 5
+   },
+   "rowHOPx": 37,
+   "met": false
+  }
+ }
+}
