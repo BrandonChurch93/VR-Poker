@@ -73,6 +73,9 @@
           0.211
         ], "donnie_chain": [0.138, 0.082, 0.008], "donnie_zipper": [0.06, 0.035, 0.012]
       },
+      "shadowOnly": {
+        "donnie_skin": {"bones": ["chest", "neck"]}
+      },
       "shadow": {
         "parts": {
           "donnie_skin": 700,

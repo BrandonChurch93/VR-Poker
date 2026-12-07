@@ -299,6 +299,10 @@ export interface EyeColumnReading {
   botY: number;
   /** Pupil-column visible-ball height (mm). */
   heightMm: number;
+  /** Horizontal span of visible-ball columns (mm). */
+  widthMm: number;
+  /** heightMm / widthMm (open_h / eye_w on the orthographic eyeball-vs-head z-buffer). */
+  openOverWidth: number;
   /** Greatest visible-ball height anywhere across the eye (mm). */
   maxHeightMm: number;
   /** maxHeightMm / heightMm (> 1.15 in smile/laugh => "the opening's shape" OPEN). */
@@ -415,13 +419,20 @@ export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
       const pupil = colSpan(cxIdx);
       let maxH = 0;
       let maxIx = cxIdx;
+      let minVisIx = nx;
+      let maxVisIx = -1;
       for (let ix = 0; ix < nx; ix++) {
         const s = colSpan(ix);
+        if (s.h > 0) {
+          if (ix < minVisIx) minVisIx = ix;
+          if (ix > maxVisIx) maxVisIx = ix;
+        }
         if (s.h > maxH) {
           maxH = s.h;
           maxIx = ix;
         }
       }
+      const visW = maxVisIx >= minVisIx ? (maxVisIx - minVisIx + 1) * step : 0;
       const maxX = x0 + (maxIx + 0.5) * step;
       const maxOffsetD = eyeD > 0 ? (maxX - ecx) / eyeD : 0;
       const shapeRatio = pupil.h > 0 ? maxH / pupil.h : (maxH > 0 ? Infinity : 1);
@@ -446,6 +457,8 @@ export const loadHeadPictureReader = (glbPath: string): HeadPicturePair => {
         topY: pupil.topY,
         botY: pupil.botY,
         heightMm: pupil.h * 1000,
+        widthMm: visW * 1000,
+        openOverWidth: visW > 0 ? pupil.h / visW : 0,
         maxHeightMm: maxH * 1000,
         shapeRatio,
         maxOffsetD,
@@ -644,7 +657,6 @@ export const measureBrowRidgeMeans = (
   pos: Float32Array,
 ): { L: BrowSideReading; R: BrowSideReading } => {
   const h = reader.head;
-  const part = h.part;
   const eyeCenter = (e: { base: Float32Array }) => {
     let sx = 0, sy = 0, sz = 0;
     const n = e.base.length / 3;
@@ -665,7 +677,7 @@ export const measureBrowRidgeMeans = (
     const [yLo, yHi] = windows[side];
     const idxs: number[] = [];
     for (let i = 0; i < h.base.length / 3; i++) {
-      if (part && part[i] !== 0) continue;
+      // B1527 (3): read all points under the painted brow in the head's own picture, whatever their _PART.
       const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
       if (z > ec[2] - 0.01 && y >= ec[1] + yLo && y <= ec[1] + yHi && x * sign > 0.010 && x * sign < 0.068) {
         idxs.push(i);

@@ -1,0 +1,49 @@
+{
+  "task": "B1644 (2) Sal brow-to-lid band re-read on Merge 25 (4f4646b9a)",
+  "sheet": "pipeline/look/bench/b1644_m25_sal_browband_3x.jpg",
+  "beforeCommit": "b7c5a2abd",
+  "afterCommit": "6621652b6 (81512328 brow band)",
+  "heads": {
+    "sal": "4f4646b9a (Merge 24)",
+    "vince": "219d1e6a6 (Merge 25)",
+    "donnie": "8e004e3f1 (Merge 15)"
+  },
+  "results": {
+    "rough_laugh": {
+      "bandMeanL_before": 53.56,
+      "bandMeanL_after": 59.22,
+      "bandMean_dL": 5.66,
+      "darkBandMeanL_before": 31.77,
+      "darkBandMeanL_after": 44.59,
+      "darkBand_dL": 12.82,
+      "max_dL": 25.43
+    },
+    "rough_lampOut": {
+      "bandMeanL_before": 47.76,
+      "bandMeanL_after": 4.05,
+      "bandMean_dL": -43.71,
+      "darkBandMeanL_before": 24.7,
+      "darkBandMeanL_after": 0.73,
+      "darkBand_dL": -23.98,
+      "max_dL": 7.56
+    },
+    "film_laugh": {
+      "bandMeanL_before": 51.62,
+      "bandMeanL_after": 57.66,
+      "bandMean_dL": 6.04,
+      "darkBandMeanL_before": 31.83,
+      "darkBandMeanL_after": 44.29,
+      "darkBand_dL": 12.46,
+      "max_dL": 25.22
+    },
+    "film_lampOut": {
+      "bandMeanL_before": 46.63,
+      "bandMeanL_after": 3.89,
+      "bandMean_dL": -42.74,
+      "darkBandMeanL_before": 24.87,
+      "darkBandMeanL_after": 0.69,
+      "darkBand_dL": -24.18,
+      "max_dL": -0.31
+    }
+  }
+}

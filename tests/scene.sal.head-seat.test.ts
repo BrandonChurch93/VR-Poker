@@ -105,6 +105,8 @@ const raycastSoups = (
   return hits;
 };
 
+const SKIRT_LOCAL_Y_CUT = -0.2055; // B1510 (2)/(3): matches places.tool.ts (7c95c5da) skirt cut
+
 const measureGapMm2 = (root: THREE.Object3D, view: "sideR" | "seat"): number => {
   root.updateMatrixWorld(true);
   const hm = root.getObjectByName("sal_head_mount")!;
@@ -124,7 +126,19 @@ const measureGapMm2 = (root: THREE.Object3D, view: "sideR" | "seat"): number => 
       rawBody.push(m);
     }
   });
-  for (const m of rawHead) bakeWorldSoup(m, undefined, headBox);
+  // Exclude skirt vertices (local y < -0.2055) from headBox so the band stays on the neck and collar,
+  // not the chest, while keeping the full skirt mesh in headSoups for raycasting (B1510 (2)).
+  const bv = new THREE.Vector3();
+  for (const m of rawHead) {
+    const pos = m.geometry.getAttribute("position");
+    if (!pos) continue;
+    for (let i = 0; i < pos.count; i++) {
+      bv.fromBufferAttribute(pos, i);
+      if (bv.y < SKIRT_LOCAL_Y_CUT) continue;
+      bv.applyMatrix4(m.matrixWorld);
+      headBox.expandByPoint(bv);
+    }
+  }
 
   const yMin = headBox.min.y - 0.02;
   const yMax = headBox.min.y + 0.16;
@@ -176,6 +190,157 @@ const measureGapMm2 = (root: THREE.Object3D, view: "sideR" | "seat"): number => 
     }
   }
   return +(gapRays * areaPerRayMm2).toFixed(1);
+};
+
+// B1518 (3) + B1532 (1): 2D convex hull & point-in-polygon for the collar opening outline
+// taken from the body's collar points projected from the player's seat onto the skirt ray plane.
+const convexHull2D = (pts: Array<[number, number]>): Array<[number, number]> => {
+  if (pts.length <= 2) return pts;
+  const sorted = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o: [number, number], a: [number, number], b: [number, number]): number =>
+    (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower: Array<[number, number]> = [];
+  for (const p of sorted) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  const upper: Array<[number, number]> = [];
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const p = sorted[i]!;
+    while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  lower.pop();
+  upper.pop();
+  return lower.concat(upper);
+};
+
+const pointInConvexPolygon = (x: number, y: number, poly: Array<[number, number]>, eps = 1e-5): boolean => {
+  if (poly.length < 3) return false;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i]!;
+    const b = poly[(i + 1) % poly.length]!;
+    if ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) < -eps) return false;
+  }
+  return true;
+};
+
+const buildCollarOpeningOutline = (
+  bodyMeshes: THREE.Mesh[],
+  seatEye: THREE.Vector3,
+  zPlane: number,
+): Array<[number, number]> => {
+  const pts2D: Array<[number, number]> = [];
+  const v = new THREE.Vector3();
+  for (const m of bodyMeshes) {
+    if (m.name !== "sal_shirt" && m.name !== "sal_body") continue;
+    const pos = m.geometry.getAttribute("position");
+    if (!pos) continue;
+    const col = m.geometry.getAttribute("color");
+    const sm = m as THREE.SkinnedMesh;
+    const isSk = sm.isSkinnedMesh && !!sm.skeleton;
+    if (isSk) sm.skeleton.update();
+    for (let i = 0; i < pos.count; i++) {
+      if (isSk) sm.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+      else v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+      if (Math.abs(v.x) > 0.145 || v.y < 0.94 || v.y > 1.12 || v.z < -0.78) continue;
+      // On rough, sal_body merges shirt + waistcoat + tie; select the light shirt/collar points.
+      if (m.name === "sal_body" && col && (col.getX(i) < 0.5 || col.getY(i) < 0.45 || col.getZ(i) < 0.3)) continue;
+      const t = (zPlane - seatEye.z) / (v.z - seatEye.z);
+      pts2D.push([seatEye.x + (v.x - seatEye.x) * t, seatEye.y + (v.y - seatEye.y) * t]);
+    }
+  }
+  return convexHull2D(pts2D);
+};
+
+// B1510 (3) + B1532 (1): count rays whose FIRST hit across all head+body meshes is a head skirt triangle
+// (any head triangle with at least one vertex under local y < SKIRT_LOCAL_Y_CUT = -0.2055).
+// From the seat, rays falling inside collarOpeningOutline (taken from the body's collar points) are excluded.
+const countVisibleSkirtRays = (root: THREE.Object3D, view: "seat" | "sideR" | "sideL"): number => {
+  root.updateMatrixWorld(true);
+  const hm = root.getObjectByName("sal_head_mount")!;
+  const headSet = new Set<THREE.Object3D>();
+  hm.traverse((o) => headSet.add(o));
+
+  const skirtBox = new THREE.Box3();
+  const skirtOut: number[] = [];
+  const otherHeadMeshes: THREE.Mesh[] = [];
+  const bodyMeshes: THREE.Mesh[] = [];
+
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !m.visible || !m.geometry) return;
+    if (headSet.has(m)) {
+      if (m.name.toLowerCase().includes("cigar")) return;
+      const pos = m.geometry.getAttribute("position");
+      if (!pos) return;
+      const idx = m.geometry.index;
+      const nTris = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      for (let t = 0; t < nTris; t++) {
+        const i0 = idx ? idx.getX(t * 3) : t * 3;
+        const i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+        const i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+        if (pos.getY(i0) >= SKIRT_LOCAL_Y_CUT && pos.getY(i1) >= SKIRT_LOCAL_Y_CUT && pos.getY(i2) >= SKIRT_LOCAL_Y_CUT) continue;
+        a.fromBufferAttribute(pos, i0).applyMatrix4(m.matrixWorld);
+        b.fromBufferAttribute(pos, i1).applyMatrix4(m.matrixWorld);
+        c.fromBufferAttribute(pos, i2).applyMatrix4(m.matrixWorld);
+        skirtBox.expandByPoint(a);
+        skirtBox.expandByPoint(b);
+        skirtBox.expandByPoint(c);
+        skirtOut.push(
+          a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z,
+          Math.min(a.x, b.x, c.x), Math.max(a.x, b.x, c.x),
+          Math.min(a.y, b.y, c.y), Math.max(a.y, b.y, c.y),
+          Math.min(a.z, b.z, c.z), Math.max(a.z, b.z, c.z),
+        );
+      }
+      otherHeadMeshes.push(m);
+    } else {
+      bodyMeshes.push(m);
+    }
+  });
+  if (skirtOut.length === 0) return 0;
+
+  const skirtSoup: TriSoup = { data: new Float32Array(skirtOut), count: skirtOut.length / 15 };
+  const yBand: [number, number] = [skirtBox.min.y - 0.015, skirtBox.max.y + 0.015];
+  const occluders: TriSoup[] = [
+    ...otherHeadMeshes.map((m) => bakeWorldSoup(m, yBand)),
+    ...bodyMeshes.map((m) => bakeWorldSoup(m, yBand)),
+  ];
+
+  const step = 0.002;
+  let visibleSkirt = 0;
+  if (view === "sideR" || view === "sideL") {
+    const ox = view === "sideR" ? 0.5 : -0.5;
+    const dx = view === "sideR" ? -1 : 1;
+    for (let y = skirtBox.min.y; y <= skirtBox.max.y; y += step) {
+      for (let z = skirtBox.min.z; z <= skirtBox.max.z; z += step) {
+        const sHits = raycastSoups([skirtSoup], ox, y, z, dx, 0, 0, "negX");
+        if (sHits.length === 0) continue;
+        const allHits = raycastSoups(occluders, ox, y, z, dx, 0, 0, "negX");
+        if (allHits.length === 0 || sHits[0]! <= allHits[0]! + 1e-4) visibleSkirt++;
+      }
+    }
+  } else {
+    const seatEye = new THREE.Vector3(0, 1.25, 0.898);
+    const zPlane = 0.5 * (skirtBox.min.z + skirtBox.max.z);
+    const collarOpeningOutline = buildCollarOpeningOutline(bodyMeshes, seatEye, zPlane);
+    const target = new THREE.Vector3();
+    const dir = new THREE.Vector3();
+    for (let y = skirtBox.min.y; y <= skirtBox.max.y; y += step) {
+      for (let x = skirtBox.min.x; x <= skirtBox.max.x; x += step) {
+        if (pointInConvexPolygon(x, y, collarOpeningOutline)) continue;
+        target.set(x, y, zPlane);
+        dir.copy(target).sub(seatEye).normalize();
+        const sHits = raycastSoups([skirtSoup], seatEye.x, seatEye.y, seatEye.z, dir.x, dir.y, dir.z, "general");
+        if (sHits.length === 0) continue;
+        const allHits = raycastSoups(occluders, seatEye.x, seatEye.y, seatEye.z, dir.x, dir.y, dir.z, "general");
+        if (allHits.length === 0 || sHits[0]! <= allHits[0]! + 1e-4) visibleSkirt++;
+      }
+    }
+  }
+  return visibleSkirt;
 };
 
 const readWorldPose = (obj: THREE.Object3D): Pose => {
@@ -346,6 +511,46 @@ describe("B1327 (1): Sal head-on-collar seat (+0.13 depth / sal_head_mount.z = 0
             expect(liq.crossesRim, `${tier} ${sname} fill=${fill} crossesRim`).toBe(false);
             expect((liq.rimLowY - liq.nominalTopY) * 1000, `${tier} ${sname} fill=${fill} level margin mm`).toBeGreaterThanOrEqual(0.05);
             expect((tiltOf({ q: gPose.q } as never) * 180) / Math.PI, `${tier} ${sname} fill=${fill} tilt deg`).toBeLessThanOrEqual(66);
+          }
+        }
+      }
+    });
+  }, 60_000);
+
+  it("skirt under local y -0.2055 has 0 first-hit rays outside collarOpeningOutline from seat (and 0 from both side views) at rest, turn_donnie, turn_vince on both tiers", async () => {
+    await withPublicMen(async () => {
+      const poses = [
+        { name: "rest", look: [0, 1.25, 0.898] as [number, number, number] },
+        { name: "turn_donnie", look: [0.859, 1.23, 0] as [number, number, number] },
+        { name: "turn_vince", look: [-0.859, 1.23, 0] as [number, number, number] },
+      ];
+      for (const tier of ["film", "rough"] as const) {
+        const man = await joinFromDisk(tier);
+        seatSal(man, config);
+        const root = man.root;
+        const world = emptyWorld(config, 0);
+        for (const p of poses) {
+          const sal = world.men.Sal;
+          sal.action = "idle";
+          sal.variant = 0;
+          sal.actionSince = 0;
+          sal.actionUntil = 1000;
+          sal.lookPoint = p.look;
+          sal.lookFromPoint = p.look;
+          sal.lookFromEyes = p.look;
+          sal.lookFromShoulders = p.look;
+          sal.lookFromStand = p.look;
+          sal.lookSince = -120;
+          world.tick = 120;
+          man.drawAt(world, { dt: 1 / 60, t: 0, tick: 0 } as never);
+          root.updateMatrixWorld(true);
+
+          for (const view of ["seat", "sideR", "sideL"] as const) {
+            const hits = countVisibleSkirtRays(man.root, view);
+            expect(
+              hits,
+              `${tier} ${p.name} ${view} skirt (< ${SKIRT_LOCAL_Y_CUT}) first-hit rays outside collarOpeningOutline`,
+            ).toBe(0);
           }
         }
       }

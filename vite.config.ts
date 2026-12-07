@@ -20,6 +20,8 @@ const facts = (): Plugin => {
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
+  "tests/faces.downward-head-cap.test.ts",
+  "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
@@ -32,6 +34,7 @@ const BROWSER_TESTS = [
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
   "tests/room.shaders.test.ts",
+  "tests/scene.sal.collar.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
@@ -40,6 +43,7 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  "tests/world.sal.bodymask.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
@@ -50,8 +54,8 @@ const BROWSER_TESTS = [
 // A line that names one of them still runs it where it always ran (B1393 (5)):
 //   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
 //   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
-//   npx vitest run --project nights                           runs the 19, one at a time
-//   npx vitest run --project unit                             runs the unit files WITHOUT the 19
+//   npx vitest run --project nights                           runs the 20, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 20
 //   npm test                                                  runs every file: unit, then nights, then browser
 const NIGHT_TESTS = [
   "tests/hands.mouse-press.test.ts",
@@ -73,6 +77,7 @@ const NIGHT_TESTS = [
   "tests/scene.sal.sip-glass.test.ts",
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
+  "tests/shop.takeoff-table.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a

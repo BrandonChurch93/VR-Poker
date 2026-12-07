@@ -1,0 +1,623 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+[90mstdout[2m | tests/men.wayin.test.ts[2m > [22m[2mthe way in to Donnie's standing glass, as the night draws him (B1326 (3) (b))[2m > [22m[2mDonnie, rough: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth
+[22m[39mWAYIN Donnie rough, seed 2 to tick 16291, list read: sips donnie.action.sip.3, donnie.action.sip.1, donnie.action.sip.2; ticks read with the glass standing 340; hand's points 591; ticks with a point over 2 mm inside 0; nearest 1.7 mm (under 0: inside) at seed 2 tick 6444, donnie.action.sip.3 step 6, thumb_3_R; ticks with a fingertip over the mouth 0
+
+[90mstdout[2m | tests/men.wayin.test.ts[2m > [22m[2mthe way in to Donnie's standing glass, as the night draws him (B1326 (3) (b))[2m > [22m[2mDonnie, film: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth
+[22m[39mWAYIN Donnie film, seed 2 to tick 16291, list read: sips donnie.action.sip.3, donnie.action.sip.1, donnie.action.sip.2; ticks read with the glass standing 340; hand's points 650; ticks with a point over 2 mm inside 0; nearest 1.7 mm (under 0: inside) at seed 2 tick 6444, donnie.action.sip.3 step 6, ring_3_R; ticks with a fingertip over the mouth 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.wayin.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 14672[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, rough: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth [33m 9435[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, film: seed 2, list read, to the end of the first sip of each performance: no point of the right hand over 2 mm inside the standing glass, no fingertip over its mouth [33m 5233[2mms[22m[39m
+ [31m❯[39m [30m[42m unit [49m[39m tests/ui.portraits.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 533[2mms[22m[39m
+[31m     [31m×[31m lists every source file drawn from (head and body) with matching sha256 in portraits.json[39m[32m 76[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the portrait ring round within 3% with the plate square to the eye [33m 370[2mms[22m[39m
+     [32m✓[39m frames every man's head at >= 55% of the 512 px portrait with clean headroom (B779 7)[32m 84[2mms[22m[39m
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 2: last tick 67059; 1992 new looks, 236 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 19 (by the old rule 19); the largest such first step 1.1740 rad (Sal at tick 27680, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 3: last tick 96524; 2865 new looks, 376 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 28 (by the old rule 28); the largest such first step 1.3153 rad (Donnie at tick 74728, 16 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+[90mstdout[2m | tests/men.lookstand.test.ts[2m > [22m[2mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22m[2mseed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[22m[39mMEASURED seed 1987: last tick 113921; 3457 new looks, 468 begun under 0.6 s after the look before; of those, first step turning the drawn head over 0.5 rad: 38 (by the old rule 38); the largest such first step 1.2992 rad (Vince at tick 35308, 4 ticks after the look before began); looks whose lookFromStand is not the old slice's headPointNow: 0
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/men.lookstand.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 124367[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives [33m 32421[2mms[22m[39m
+[31m     [31m×[31m seed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives[39m[33m 41401[2mms[22m[39m
+[31m     [31m×[31m seed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives[39m[33m 50542[2mms[22m[39m
+[90mstdout[2m | tests/men.reach.test.ts[2m > [22m[2mVince's and Donnie's hands are at the stacks they put in the pot (B795 (1))[2m > [22m[2mrough: three whole nights of the page (night.first, seeds 2, 1987, 3)
+[22m[39mthree whole nights, rough, list read: seed 2 over at tick 70864; seed 1987 over at tick 120390; seed 3 over at tick 101226
+Vince: stacks on a push 205; with the hand's steps and seen at the touch 201; sent alone by the table 4; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 23.7 mm (over 30: 0), the giver's hold to it most 20.0 mm
+  from the touch to the let go: nearest pad most 23.7 mm (over 30: 0), the giver's hold most 20.0 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 59.0 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.4 mm; last step in the hand that was not nought most 59.0 mm; first alone longer than the step on the last tick in the hand 0 of 201, longer than the last step in the hand that was not nought 0 of 201
+  alone it goes 188.1 to 460.6 mm, median 325.6 mm, in at most 19 ticks
+  drawn at the touch: call.1@3 x29, call.2@3 x28, call.3@4 x29, push-a-bet.1@3 x22, push-a-bet.2@3 x20, push-a-bet.3@15 x2, push-a-bet.3@3 x20, raise.1@17 x9, raise.1@3 x9, raise.2@3 x15, raise.3@9 x18
+Donnie: stacks on a push 268; with the hand's steps and seen at the touch 258; sent alone by the table 8; no steps 2 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 18.9 mm (over 30: 0), the giver's hold to it most 19.1 mm
+  from the touch to the let go: nearest pad most 20.1 mm (over 30: 0), the giver's hold most 19.1 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 258, longer than the last step in the hand that was not nought 0 of 258
+  alone it goes 242.1 to 435.6 mm, median 344.1 mm, in at most 18 ticks
+  drawn at the touch: call.1@5 x13, call.2@4 x25, call.3@6 x21, push-a-bet.1@5 x57, push-a-bet.2@4 x53, push-a-bet.3@6 x57, raise.1@5 x5, raise.2@5 x15, raise.3@4 x12
+pierces while the hand has a stack 0 of 9409 drawings; at other times of a push clip 0 of 19800
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 72.4 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 57.7 mm
+Vince: ways in to the first touch 129, wrist steps 655, over 60 mm 33; longest step 72.4 mm (seed 2 tick 31704 vince.action.raise.1, his action "raise"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 1, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 9 (vince.action.raise.1 2, vince.action.push-a-bet.1 1, vince.action.push-a-bet.3 2, vince.action.push-a-bet.2 1, vince.action.raise.2 1, vince.action.call.2 1, vince.action.call.1 1; the longest even step 73.8 mm; their stacks stand 123 to 200 mm over the felt), their steps over 60 mm 33; the furthest a step is over its way's even step 2.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 176, wrist steps 1175, over 60 mm 0; longest step 57.7 mm (seed 1987 tick 61572 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 2, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 1.0 mm; first steps not seen 0
+no steps, by the table's count: [[["Donnie call",2]],[["Donnie call",4],["Vince ante",1],["Vince call",2]],[["Vince ante",1],["Donnie raise",4]]]
+
+[90mstdout[2m | tests/men.reach.test.ts[2m > [22m[2mVince's and Donnie's hands are at the stacks they put in the pot (B795 (1))[2m > [22m[2mrough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+[22m[39mhand.whole, rough, list read: seed 2 not over at tick 8918; seed 5 not over at tick 8918; seed 9 not over at tick 8918
+Vince: stacks on a push 5; with the hand's steps and seen at the touch 5; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 12.5 mm (over 30: 0), the giver's hold to it most 10.3 mm
+  from the touch to the let go: nearest pad most 12.5 mm (over 30: 0), the giver's hold most 10.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 57.7 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 46.9 mm; last step in the hand that was not nought most 57.7 mm; first alone longer than the step on the last tick in the hand 0 of 5, longer than the last step in the hand that was not nought 0 of 5
+  alone it goes 278.7 to 364.0 mm, median 364.0 mm, in at most 15 ticks
+  drawn at the touch: call.2@3 x2, push-a-bet.2@3 x1, push-a-bet.3@3 x2
+Donnie: stacks on a push 8; with the hand's steps and seen at the touch 8; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 7.8 mm (over 30: 0), the giver's hold to it most 6.3 mm
+  from the touch to the let go: nearest pad most 9.1 mm (over 30: 0), the giver's hold most 6.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 47.4 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 8, longer than the last step in the hand that was not nought 0 of 8
+  alone it goes 287.1 to 361.8 mm, median 329.5 mm, in at most 15 ticks
+  drawn at the touch: call.2@4 x2, push-a-bet.2@4 x3, push-a-bet.3@6 x3
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 55.7 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 49.2 mm
+Vince: ways in to the first touch 4, wrist steps 20, over 60 mm 0; longest step 49.5 mm (seed 2 tick 3628 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 7, wrist steps 45, over 60 mm 0; longest step 45.4 mm (seed 5 tick 3600 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.8 mm; first steps not seen 0
+no steps, by the table's count: [[],[],[]]
+rule (a), rough: the count of late steps by clip
+vince.action.call.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.call.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.call.3: first touch on step 4, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 1
+vince.action.push-a-bet.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.push-a-bet.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.push-a-bet.3: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.3: first touch on step 9, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 0
+donnie.action.call.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.call.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.call.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.2: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.3: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+
+[90mstdout[2m | tests/men.rowswhole.test.ts[2m > [22m[2mthe rows whole: config.game.orderedRowsWhole[2m > [22m[2mwith the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+[22m[39mMEASURED key true, seed 2: 13 hands (key false 13), 97.1 s a hand between starts, mean (key false 88.5), last tick 73217 (67059); Sal's ordered actions with a built row 147, whole 147, the row longer than the engine's seconds in 136; rows that held a step 100, 133.2 s in all, the longest 2.8 s at Sal|deal the draw|0|62772; by seat {"Donnie":1958,"Sal":5331,"Vince":700}; orders that waited in his queue 3, 2.7 s in all, the longest 1.4 s; for the player 3, for a man none; dropped 0
+MEASURED key true, seed 3: 18 hands (key false 18), 99.3 s a hand between starts, mean (key false 89.1), last tick 107978 (96524); Sal's ordered actions with a built row 218, whole 218, the row longer than the engine's seconds in 200; rows that held a step 157, 209.9 s in all, the longest 2.97 s at Sal|deal the draw|0|45588; by seat {"Donnie":2891,"Sal":8063,"Vince":1641}; orders that waited in his queue 6, 5.7 s in all, the longest 1.33 s; for the player 6, for a man none; dropped 0
+MEASURED key true, seed 1987: 23 hands (key false 23), 92.2 s a hand between starts, mean (key false 82.6), last tick 126987 (113921); Sal's ordered actions with a built row 271, whole 271, the row longer than the engine's seconds in 248; rows that held a step 178, 232.8 s in all, the longest 3.03 s at Sal|deal the draw|0|48432; by seat {"Donnie":3191,"Sal":9386,"Vince":1389}; orders that waited in his queue 5, 3.4 s in all, the longest 1.07 s; for the player 5, for a man none; dropped 0
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/men.rowswhole.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 220494[2mms[22m[39m
+     [32m✓[39m the key is false today[32m 2[2mms[22m[39m
+[31m     [31m×[31m with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written[39m[33m 29391[2mms[22m[39m
+     [33m[2m✓[22m[39m with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length [33m 191099[2mms[22m[39m
+[90mstdout[2m | tests/men.reach.test.ts[2m > [22m[2mVince's and Donnie's hands are at the stacks they put in the pot (B795 (1))[2m > [22m[2mfilm: three whole nights of the page (night.first, seeds 2, 1987, 3)
+[22m[39mthree whole nights, film, list read: seed 2 over at tick 70864; seed 1987 over at tick 120390; seed 3 over at tick 101226
+Vince: stacks on a push 205; with the hand's steps and seen at the touch 201; sent alone by the table 4; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 23.6 mm (over 30: 0), the giver's hold to it most 19.6 mm
+  from the touch to the let go: nearest pad most 23.6 mm (over 30: 0), the giver's hold most 19.6 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 58.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 58.5 mm; first alone longer than the step on the last tick in the hand 0 of 201, longer than the last step in the hand that was not nought 0 of 201
+  alone it goes 191.4 to 461.6 mm, median 328.8 mm, in at most 19 ticks
+  drawn at the touch: call.1@3 x29, call.2@3 x28, call.3@4 x29, push-a-bet.1@3 x22, push-a-bet.2@3 x20, push-a-bet.3@15 x2, push-a-bet.3@3 x20, raise.1@17 x9, raise.1@3 x9, raise.2@3 x15, raise.3@9 x18
+Donnie: stacks on a push 268; with the hand's steps and seen at the touch 258; sent alone by the table 8; no steps 2 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 19.0 mm (over 30: 0), the giver's hold to it most 19.1 mm
+  from the touch to the let go: nearest pad most 19.9 mm (over 30: 0), the giver's hold most 19.1 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.6 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 54.6 mm; first alone longer than the step on the last tick in the hand 0 of 258, longer than the last step in the hand that was not nought 0 of 258
+  alone it goes 242.3 to 435.6 mm, median 344.3 mm, in at most 18 ticks
+  drawn at the touch: call.1@5 x13, call.2@4 x25, call.3@6 x21, push-a-bet.1@5 x57, push-a-bet.2@4 x53, push-a-bet.3@6 x57, raise.1@5 x5, raise.2@5 x15, raise.3@4 x12
+pierces while the hand has a stack 0 of 9409 drawings; at other times of a push clip 0 of 19800
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 72.5 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 57.7 mm
+Vince: ways in to the first touch 129, wrist steps 655, over 60 mm 33; longest step 72.5 mm (seed 2 tick 31704 vince.action.raise.1, his action "raise"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 1, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 9 (vince.action.raise.1 2, vince.action.push-a-bet.1 1, vince.action.push-a-bet.3 2, vince.action.push-a-bet.2 1, vince.action.raise.2 1, vince.action.call.2 1, vince.action.call.1 1; the longest even step 73.9 mm; their stacks stand 123 to 200 mm over the felt), their steps over 60 mm 33; the furthest a step is over its way's even step 2.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 176, wrist steps 1175, over 60 mm 0; longest step 57.7 mm (seed 1987 tick 61572 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 2, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 1.0 mm; first steps not seen 0
+no steps, by the table's count: [[["Donnie call",2]],[["Donnie call",4],["Vince ante",1],["Vince call",2]],[["Vince ante",1],["Donnie raise",4]]]
+
+[90mstdout[2m | tests/men.sip.test.ts[2m > [22m[2mVince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B706, B722)[2m > [22m[2mfrom the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump
+[22m[39mMEASURED seed 2 Vince: 182 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 4.1 mm from the clip's (tick 24340 vince.action.sip.1@29, the rim 93.5 mm from them; reported), the rim nearest the lips as drawn 72.4 mm; 8 pick-ups and 8 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 2 cuts with the glass in the hand, the longest way home 22 drawn steps, the glass's largest step in one 52.6 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 44432 vince.action.sip.1@9)
+MEASURED seed 2 Donnie: 185 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 2.2 mm from the clip's (tick 31008 donnie.action.sip.1@8, the rim 405.8 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 9 pick-ups and 9 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 2 cuts with the glass in the hand, the longest way home 10 drawn steps, the glass's largest step in one 60.4 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.69 mm, through the eases 1.50 mm (tick 10056 donnie.action.sip.2@3)
+MEASURED seed 1987 Vince: 312 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.8 mm from the clip's (tick 92416 vince.action.sip.2@16, the rim 333.6 mm from them; reported), the rim nearest the lips as drawn 72.2 mm; 12 pick-ups and 12 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 10372 vince.action.sip.2@9)
+MEASURED seed 1987 Donnie: 548 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.2 mm from the clip's (tick 17868 donnie.action.sip.2@16, the rim 38.7 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 24 pick-ups and 24 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.33 mm, through the eases 1.50 mm (tick 79184 donnie.action.sip.2@31)
+MEASURED seed 3 Vince: 26 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.2 mm from the clip's (tick 37840 vince.action.sip.1@17, the rim 289.3 mm from them; reported), the rim nearest the lips as drawn 72.4 mm; 1 pick-ups and 1 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 37944 vince.action.sip.1@43)
+MEASURED seed 3 Donnie: 416 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.3 mm from the clip's (tick 6796 donnie.action.sip.1@25, the rim 294.4 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 19 pick-ups and 19 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 3 cuts with the glass in the hand, the longest way home 15 drawn steps, the glass's largest step in one 60.4 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.52 mm, through the eases 1.45 mm (tick 5736 donnie.action.sip.2@31)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sip.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 245351[2mms[22m[39m
+     [33m[2m✓[22m[39m from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump [33m 245332[2mms[22m[39m
+[90mstdout[2m | tests/men.reach.test.ts[2m > [22m[2mVince's and Donnie's hands are at the stacks they put in the pot (B795 (1))[2m > [22m[2mfilm: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+[22m[39mhand.whole, film, list read: seed 2 not over at tick 8918; seed 5 not over at tick 8918; seed 9 not over at tick 8918
+Vince: stacks on a push 5; with the hand's steps and seen at the touch 5; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 11.9 mm (over 30: 0), the giver's hold to it most 10.2 mm
+  from the touch to the let go: nearest pad most 11.9 mm (over 30: 0), the giver's hold most 10.2 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 57.1 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 47.0 mm; last step in the hand that was not nought most 57.1 mm; first alone longer than the step on the last tick in the hand 0 of 5, longer than the last step in the hand that was not nought 0 of 5
+  alone it goes 281.9 to 364.6 mm, median 364.6 mm, in at most 15 ticks
+  drawn at the touch: call.2@3 x2, push-a-bet.2@3 x1, push-a-bet.3@3 x2
+Donnie: stacks on a push 8; with the hand's steps and seen at the touch 8; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 7.9 mm (over 30: 0), the giver's hold to it most 6.3 mm
+  from the touch to the let go: nearest pad most 9.3 mm (over 30: 0), the giver's hold most 6.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.6 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 47.4 mm; last step in the hand that was not nought most 54.6 mm; first alone longer than the step on the last tick in the hand 0 of 8, longer than the last step in the hand that was not nought 0 of 8
+  alone it goes 287.3 to 361.9 mm, median 329.6 mm, in at most 15 ticks
+  drawn at the touch: call.2@4 x2, push-a-bet.2@4 x3, push-a-bet.3@6 x3
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 55.8 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 49.2 mm
+Vince: ways in to the first touch 4, wrist steps 20, over 60 mm 0; longest step 49.3 mm (seed 2 tick 3628 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 7, wrist steps 45, over 60 mm 0; longest step 45.4 mm (seed 5 tick 3600 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.8 mm; first steps not seen 0
+no steps, by the table's count: [[],[],[]]
+rule (a), film: the count of late steps by clip
+vince.action.call.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.call.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.call.3: first touch on step 4, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 1
+vince.action.push-a-bet.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.push-a-bet.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.push-a-bet.3: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.3: first touch on step 9, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 0
+donnie.action.call.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.call.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.call.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.2: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.3: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.reach.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 379145[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: three whole nights of the page (night.first, seeds 2, 1987, 3) [33m 146375[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same [33m 28622[2mms[22m[39m
+     [33m[2m✓[22m[39m film: three whole nights of the page (night.first, seeds 2, 1987, 3) [33m 175472[2mms[22m[39m
+     [33m[2m✓[22m[39m film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same [33m 28658[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 241393[2mms[22m[39m
+     [33m[2m✓[22m[39m the same seed gives the same poses at every puppet step, and another seed gives others [33m 5291[2mms[22m[39m
+     [33m[2m✓[22m[39m the men look at the player more when his hand moves than when he sits still [33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick [33m 212821[2mms[22m[39m
+[90mstdout[2m | tests/men.idle.test.ts[2m > [22m[2mthe idle's own draw (B237 (3))[2m > [22m[2meach idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream
+[22m[39mMEASURED over 30000 ticks of night.first:
+seed 2, Sal: 104 idles; with 3 rows the first eight play 1 0 2 0 2 1 2 0
+seed 2, Vince: 51 idles; with 3 rows the first eight play 1 0 1 0 1 2 1 0
+seed 2, Donnie: 78 idles; with 3 rows the first eight play 2 1 0 2 1 2 1 0
+seed 1987, Sal: 104 idles; with 3 rows the first eight play 1 2 1 0 2 0 2 0
+seed 1987, Vince: 53 idles; with 3 rows the first eight play 2 0 1 2 0 2 0 2
+seed 1987, Donnie: 85 idles; with 3 rows the first eight play 1 0 2 0 1 0 2 0
+seed 3, Sal: 110 idles; with 3 rows the first eight play 1 0 2 1 0 1 2 0
+seed 3, Vince: 59 idles; with 3 rows the first eight play 1 0 1 2 0 1 0 2
+seed 3, Donnie: 96 idles; with 3 rows the first eight play 1 0 2 1 2 1 0 2
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.idle.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 30347[2mms[22m[39m
+     [33m[2m✓[22m[39m each idle that begins draws the next number of the stream <unit>.idle, and nothing else reads that stream [33m 30343[2mms[22m[39m
+[90mstdout[2m | tests/men.rowseconds.test.ts[2m > [22m[2mthe seconds of a built row by place and count (M83)[2m > [22m[2min a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds
+[22m[39mMEASURED, seed 2, key true, a made-up table: Sal's draws read by place and count 12, by the variant's length 2
+
+[90mstdout[2m | tests/men.rowseconds.test.ts[2m > [22m[2mthe seconds of a built row by place and count (M83)[2m > [22m[2min a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor
+[22m[39mMEASURED, seed 2 (silent lengths), key true, drawPieces way (ii): 14 draw rows checked, 4 take-ups, 4 one-sweep ends
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.rowseconds.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 19470[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night with the key true (a trial in memory): each of Sal's draws lasts its own row by place and count, and never less than the engine's seconds [33m 10348[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor [33m 9108[2mms[22m[39m
+[90mstdout[2m | tests/men.clips.test.ts[2m > [22m[2man action of a built man lasts as long as its clip (B520 (2))[2m > [22m[2min a night: every action of his ends on its clip's last step; no change of action is drawn as a cut; the game's own wait for him is not moved
+[22m[39mMEASURED night seed 2, 20,000 ticks: {"Vince":{"starts":32,"drawn":32,"changes":66,"goingOver":56,"bareCuts":0,"gameWaits":17,"clipOtherThanTheWait":14,"shownSteps":664},"Donnie":{"starts":46,"drawn":46,"changes":91,"goingOver":79,"bareCuts":0,"gameWaits":20,"clipOtherThanTheWait":20,"shownSteps":970}}
+
+[90mstdout[2m | tests/men.clips.test.ts[2m > [22m[2man action of a built man lasts as long as its clip (B520 (2))[2m > [22m[2min a night: a business he picked himself is not cut by an action of his that was known when it began
+[22m[39mMEASURED night seed 2, 40,000 ticks: {"Vince":{"business":18,"sips":4,"ranWhole":17,"cutByKnown":0,"cutByOther":{"idle":1}},"Donnie":{"business":48,"sips":7,"ranWhole":45,"cutByKnown":0,"cutByOther":{"lean back":1,"idle":2}}}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.clips.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 20538[2mms[22m[39m
+     [33m[2m✓[22m[39m each man's table of steps and of his sips' rows is what his body's file gives (made by the tool, not typed by hand) [33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night: every action of his ends on its clip's last step; no change of action is drawn as a cut; the game's own wait for him is not moved [33m 7355[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night: a business he picked himself is not cut by an action of his that was known when it began [33m 12789[2mms[22m[39m
+[90mstdout[2m | tests/men.rest.test.ts[2m > [22m[2mthe men's points at rest: where the others look and where a line sounds from (B205)[2m > [22m[2mthe repository's own pinned points are Sal's scene's file, number for number; with no file Sal's would be the stand-in's own at rest
+[22m[39mMEASURED Sal: pinned eye point [-0.0014,1.2809,-0.6562], pinned mouth [-0.0111,1.1618,-0.6161]; the stand-in at rest: eye point [-0.0015,1.3079,-0.7313] (80 mm from the pinned), mouth [-0.0015,1.2299,-0.7242] (128 mm); the look at Vince [-0.8591,1.341,-0.0018], at Donnie [0.8555,1.2965,-0.0018]
+
+[90mstdout[2m | tests/men.rest.test.ts[2m > [22m[2mthe men's points at rest: where the others look and where a line sounds from (B205)[2m > [22m[2min a night every look at a man goes to his point, and every line's `at` is the pinned or rest mouth of its speaker
+[22m[39mMEASURED a made-up night, seed 2, 20000 ticks: 20348 man-ticks of a look at a man (8560 at Sal), 0 not at his point; 112 lines, 0 not at the speaker's mouth; mouths {"Sal.mouth":[-0.0111,1.1618,-0.6161],"Vince.mouth":[-0.6556,1.2607,-0.0014],"Donnie.mouth":[0.6654,1.2062,-0.0014]}
+
+[90mstdout[2m | tests/men.rest.test.ts[2m > [22m[2mthe men's points at rest: where the others look and where a line sounds from (B205)[2m > [22m[2mthe numbers are the same with and without the built files on the machine
+[22m[39mMEASURED 4000 ticks, seed 2, with four made-up files at public/assets/men/ of the working folder and without: 37 looks at a man and 25 lines, the same text both times
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.rest.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 9395[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night every look at a man goes to his point, and every line's `at` is the pinned or rest mouth of its speaker [33m 7226[2mms[22m[39m
+     [33m[2m✓[22m[39m the numbers are the same with and without the built files on the machine [33m 2122[2mms[22m[39m
+[90mstdout[2m | tests/men.sipcut.test.ts[2m > [22m[2ma line of a man's own cuts the sip, the puff with the hand and the peanut he picked himself (B231)[2m > [22m[2min a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line
+[22m[39mMEASURED night seed 3, 20,000 ticks: own lines that started while his own-picked sip, puff with the hand or peanut ran 4 ({"sip":3,"puff his cigar":1}; Sal 2, Vince 0, Donnie 2), all 4 cut by the puppet step that saw the line; ticks with one of them under his own line after that step 0; ticks with a glass, a cigar or a peanut in his hand 0; ticks with another own-picked action under his own line 666, of them the puff with no hand 433
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sipcut.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 8286[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line [33m 8285[2mms[22m[39m
+[90mstdout[2m | tests/table.carryfan.test.ts[2m > [22m[2mthe table carries each man's fan of the game's cards in his left hand[2m > [22m[2mrough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[22m[39mMEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+[90mstdout[2m | tests/table.carryfan.test.ts[2m > [22m[2mthe table carries each man's fan of the game's cards in his left hand[2m > [22m[2mfilm: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+[22m[39mMEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/table.carryfan.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7578[2mms[22m[39m
+     [33m[2m✓[22m[39m rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own [33m 2279[2mms[22m[39m
+     [33m[2m✓[22m[39m film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own [33m 5296[2mms[22m[39m
+[90mstdout[2m | tests/men.headturn.test.ts[2m > [22m[2mthe built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b))[2m > [22m[2mVince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail
+[22m[39mMEASURED seed 2 Sal: largest head turn in one drawn step 0.2483 rad at tick 11564 (deal the draw); reported against 0.6
+MEASURED seed 2 Vince: largest head turn in one drawn step 0.2548 rad at tick 65728 (idle); bar 0.3
+MEASURED seed 2 Donnie: largest head turn in one drawn step 0.2461 rad at tick 44756 (lean back, a cut); bar 0.3
+MEASURED seed 1987 Sal: largest head turn in one drawn step 0.2966 rad at tick 5420 (sip); reported against 0.6
+MEASURED seed 1987 Vince: largest head turn in one drawn step 0.2369 rad at tick 27896 (sip); bar 0.3
+MEASURED seed 1987 Donnie: largest head turn in one drawn step 0.2581 rad at tick 37152 (idle); bar 0.3
+MEASURED seed 3 Sal: largest head turn in one drawn step 0.2966 rad at tick 39332 (deal, a cut); reported against 0.6
+MEASURED seed 3 Vince: largest head turn in one drawn step 0.2439 rad at tick 96412 (idle); bar 0.3
+MEASURED seed 3 Donnie: largest head turn in one drawn step 0.2619 rad at tick 5944 (fix his hair); bar 0.3
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.headturn.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 171511[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail [33m 171507[2mms[22m[39m
+[90mstdout[2m | tests/scene.men.holds.test.ts[2m > [22m[2meach man's glass.json and the measures stand on his body files as they are[2m > [22m[2mVince: holds.measured.json is what is measured on his files now
+[22m[39mMEASURED Vince rough vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.3,"index":17,"middle":1,"ring":0.9,"little":5.3}; nearest pad over 26 held steps 0.9 to 0.9 mm, hand's deepest 0.9 mm, in the bar at 26; rim to lips 4.4 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.3,"index":17,"middle":1,"ring":0.9,"little":5.3}; nearest pad over 26 held steps 0.9 to 0.9 mm, hand's deepest 0.9 mm, in the bar at 26; rim to lips 4.4 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+
+[90mstdout[2m | tests/scene.men.holds.test.ts[2m > [22m[2meach man's glass.json and the measures stand on his body files as they are[2m > [22m[2mVince: holds.measured.json is what is measured on his files now
+[22m[39mMEASURED Vince film vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.9,"index":16.9,"middle":-1.6,"ring":-0.1,"little":5.2}; nearest pad over 26 held steps -1.6 to -1.6 mm, hand's deepest -5.9 mm, in the bar at 0; rim to lips 3.7 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.9,"index":16.9,"middle":-1.6,"ring":-0.1,"little":5.2}; nearest pad over 26 held steps -1.6 to -1.6 mm, hand's deepest -5.9 mm, in the bar at 0; rim to lips 3.7 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+
+[90mstdout[2m | tests/scene.men.holds.test.ts[2m > [22m[2meach man's glass.json and the measures stand on his body files as they are[2m > [22m[2mDonnie: holds.measured.json is what is measured on his files now
+[22m[39mMEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11 mm at step 14, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 24; rim to lips 11 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+
+[90mstdout[2m | tests/men.seconds.test.ts[2m > [22m[2mthe ticks of an action a man picks on his own, against the scene's seconds.json (B191)[2m > [22m[2min a night each of Sal's lasts the ticks of the performance drawn for its variant; Vince's and Donnie's last the steps of the performance their own file draws
+[22m[39mMEASURED night seed 2, 20,000 ticks: actions picked on his own: Sal 19, Vince 10, Donnie 24; 0 with other ticks than the table's (Sal) or his own file's (Vince, Donnie); 19 of Sal's last other ticks than the stand-in's would; of Vince's and Donnie's 27 last other ticks than the stand-in's would and 0 have no performance drawn and last the stand-in's. Sal's first five: square the deck #0 176 ticks (the stand-in's 72); puff his cigar #0 176 ticks (the stand-in's 120); square the deck #0 176 ticks (the stand-in's 72); puff his cigar #1 216 ticks (the stand-in's 120); puff his cigar #2 184 ticks (the stand-in's 120)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.seconds.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7401[2mms[22m[39m
+     [33m[2m✓[22m[39m in a night each of Sal's lasts the ticks of the performance drawn for its variant; Vince's and Donnie's last the steps of the performance their own file draws [33m 7396[2mms[22m[39m
+[90mstdout[2m | tests/scene.men.holds.test.ts[2m > [22m[2meach man's glass.json and the measures stand on his body files as they are[2m > [22m[2mDonnie: holds.measured.json is what is measured on his files now
+[22m[39mMEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11.2 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11.2 mm at step 14, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 24; rim to lips 11.2 mm at step 21, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.men.holds.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1777[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince: holds.measured.json is what is measured on his files now [33m 766[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie: holds.measured.json is what is measured on his files now [33m 736[2mms[22m[39m
+[90mstdout[2m | tests/men.sipcuthome.test.ts[2m > [22m[2ma sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1))[2m > [22m[2mVince, rough: no wrist step over 60 mm on any way, and every way ends at rest
+[22m[39mMEASURED Vince rough (the sound's list read; no night walked past 4 ticks): 103 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 48.9 mm (vince.action.sip.1 cut after step 23, drawn step 16 of the way); the longest way to rest 25 drawn steps (1.667 s)
+
+[90mstdout[2m | tests/men.sipcuthome.test.ts[2m > [22m[2ma sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1))[2m > [22m[2mVince, film: no wrist step over 60 mm on any way, and every way ends at rest
+[22m[39mMEASURED Vince film (the sound's list read; no night walked past 4 ticks): 103 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 48.9 mm (vince.action.sip.1 cut after step 23, drawn step 16 of the way); the longest way to rest 25 drawn steps (1.667 s)
+
+[90mstdout[2m | tests/men.tells.test.ts[2m > [22m[2mthe men: the tick each tell was put on and taken off[2m > [22m[2mtellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)
+[22m[39mseed 2 (silent lengths): 67300 ticks; the game said "a tell shows" 11 times and "a tell stops" 11 times; on the slices 11 words put on, 11 taken off
+seed 1987 (silent lengths): 114162 ticks; the game said "a tell shows" 20 times and "a tell stops" 20 times; on the slices 20 words put on, 20 taken off
+seed 3 (silent lengths): 96765 ticks; the game said "a tell shows" 14 times and "a tell stops" 14 times; on the slices 14 words put on, 14 taken off
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.tells.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3635[2mms[22m[39m
+     [33m[2m✓[22m[39m a man with no tell has empty tellSince and tellUntil, and they are plain data [33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths) [33m 3265[2mms[22m[39m
+[90mstdout[2m | tests/men.sipcuthome.test.ts[2m > [22m[2ma sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1))[2m > [22m[2mDonnie, rough: no wrist step over 60 mm on any way, and every way ends at rest
+[22m[39mMEASURED Donnie rough (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 53.6 mm (donnie.action.sip.2 cut after step 5, drawn step 4 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+[90mstdout[2m | tests/scene.men.heads.test.ts[2m > [22m[2meach man joined with his built head[2m > [22m[2mVince: with his look on the player, his eyes aim at the player's seat
+[22m[39mMEASURED Vince, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.10 to 0.68 degrees off the line to them, and 0.10 to 0.43 with the reader's darts of the eyes stopped (34 steps); 9.95 to 12.08 in his glances away (6 steps)
+
+[90mstdout[2m | tests/scene.men.heads.test.ts[2m > [22m[2meach man joined with his built head[2m > [22m[2mDonnie: with his look on the player, his eyes aim at the player's seat
+[22m[39mMEASURED Donnie, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.18 to 0.96 degrees off the line to them, and 0.07 to 0.42 with the reader's darts of the eyes stopped (34 steps); 9.28 to 11.55 in his glances away (6 steps)
+
+[90mstdout[2m | tests/men.sipcuthome.test.ts[2m > [22m[2ma sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1))[2m > [22m[2mDonnie, film: no wrist step over 60 mm on any way, and every way ends at rest
+[22m[39mMEASURED Donnie film (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 53.6 mm (donnie.action.sip.2 cut after step 5, drawn step 4 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sipcuthome.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 5750[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince, rough: no wrist step over 60 mm on any way, and every way ends at rest [33m 1784[2mms[22m[39m
+     [33m[2m✓[22m[39m Vince, film: no wrist step over 60 mm on any way, and every way ends at rest [33m 1539[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, rough: no wrist step over 60 mm on any way, and every way ends at rest [33m 1064[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, film: no wrist step over 60 mm on any way, and every way ends at rest [33m 1361[2mms[22m[39m
+[90mstdout[2m | tests/scene.men.heads.test.ts[2m > [22m[2ma missing head file is said aloud: no built body with a plain ball[2m > [22m[2ma head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)
+[22m[39mVince's heads: film {"draws":7,"cast":2,"carriesTheWord":true}, rough {"draws":4,"cast":1,"carriesTheWord":true}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.men.heads.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 3208[2mms[22m[39m
+     [33m[2m✓[22m[39m a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier) [33m 2299[2mms[22m[39m
+[90mstdout[2m | tests/men.restglass.test.ts[2m > [22m[2mDonnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3))[2m > [22m[2mDonnie, rough: every step of every clip but the steps the glass is in his hand
+[22m[39mMEASURED Donnie rough (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 591 points of the right hand; at rest (94 first and last steps) the nearest point 56.1 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 0; the nearest of all 1.7 mm (donnie.action.sip.1 step 6).
+
+[90mstderr[2m | tests/scene.donnie.body.test.ts[2m > [22m[2mDonnie Phase 4 body, skeleton, actions, and stand-in head[2m > [22m[2mfalls back cleanly to stand-in drawer if loading fails
+[22m[39ma built file of Donnie's was not found or did not join: simulated 404 donnie-body.rough.glb
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.donnie.body.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2677[2mms[22m[39m
+     [33m[2m✓[22m[39m satisfies GLB budgets, outward winding, watertightness, and finite geometry on both film and rough [33m 1935[2mms[22m[39m
+     [33m[2m✓[22m[39m enforces skeleton contract, stand-in head socket, 15 Hz STEP animations, and 0 neck/head keys [33m 569[2mms[22m[39m
+[90mstdout[2m | tests/men.restglass.test.ts[2m > [22m[2mDonnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3))[2m > [22m[2mDonnie, film: every step of every clip but the steps the glass is in his hand
+[22m[39mMEASURED Donnie film (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 650 points of the right hand; at rest (94 first and last steps) the nearest point 55.9 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 0; the nearest of all 1.7 mm (donnie.action.sip.1 step 6).
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.restglass.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1021[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, rough: every step of every clip but the steps the glass is in his hand [33m 515[2mms[22m[39m
+     [33m[2m✓[22m[39m Donnie, film: every step of every clip but the steps the glass is in his hand [33m 504[2mms[22m[39m
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mevery pose of both men is drawn at its number: its travel from the rest is its number less home's within 0.01 degree (B614 (2))
+[22m[39mLean, MEASURED (vince, rough): 28 of 28 poses are held by a performance; the rest is drawn at -5 deg (number -5); drawn travel from the rest unlike the number's by more than 0.01 deg: 0; drawn the other way: 0 of 27 that travel (before the mend 23 of 23).
+Lean, MEASURED (donnie, rough): 30 of 30 poses are held by a performance; the rest is drawn at -3.4377 deg (number -3.4377); drawn travel from the rest unlike the number's by more than 0.01 deg: 0; drawn the other way: 0 of 29 that travel (before the mend 26 of 26).
+
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mlean in goes forward and lean back goes back, on both men; before the mend both went the other way
+[22m[39mLean, MEASURED (vince, rough): the head's farthest travel toward the table, mm from the rest: lean in 102.9 (before the mend -103.2); lean back -52.9 (before the mend 159.6).
+Lean, MEASURED (donnie, rough): the head's farthest travel toward the table, mm from the rest: lean in 65.2 (before the mend -56.6); lean back -50.6, -50.6, -50.6 (before the mend 112.5).
+
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mthe rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+[22m[39mRest, MEASURED (vince, rough): 13 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 111.1 mm (index_1_R), 19.1 deg (upper_arm_R)
+
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mthe rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+[22m[39mRest, MEASURED (vince, film): 13 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 111.1 mm (index_1_R), 19.1 deg (upper_arm_R)
+
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mthe rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+[22m[39mRest, MEASURED (donnie, rough): 14 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 137.6 mm (middle_3_R), 20.3 deg (forearm_R)
+
+[90mstdout[2m | tests/men.lean.test.ts[2m > [22m[2ma lean is drawn as it is named (B607 (2), B611, B614)[2m > [22m[2mthe rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))
+[22m[39mRest, MEASURED (donnie, film): 14 joints outside the arms against the file of eee9d538; furthest apart 0.0000 mm (none) and 0.0000 deg (none); joints in one and not the other: 0. The arms' and holds' 40 joints (B1027 (3)): furthest apart 137.6 mm (middle_3_R), 20.3 deg (forearm_R)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.lean.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 941[2mms[22m[39m
+     [33m[2m✓[22m[39m the film body file is posed the same: every pose's lean within 0.01 degree and every performance's farthest travel within 1 mm of the rough file's [33m 313[2mms[22m[39m
+[90mstdout[2m | tests/men.asked.test.ts[2m > [22m[2mthe men's slices: startledAt and lastLineId[2m > [22m[2mlastLineId is null until he speaks, is the line he is saying while he says it, and stays when it ends
+[22m[39mMEASURED {"ticks":40000,"saying":21360,"keptAfter":97479,"wrong":0,"early":0} last {"Donnie":"A6.23","Sal":"A5.01","Vince":"A6.73"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.asked.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 884[2mms[22m[39m
+     [33m[2m✓[22m[39m lastLineId is null until he speaks, is the line he is saying while he says it, and stays when it ends [33m 862[2mms[22m[39m
+[90mstdout[2m | tests/men.resthands.test.ts[2m > [22m[2mat rest and at every drawn idle step no hand is under the table's top and no pad is over a pile (B698 (2), B1005 (1))[2m > [22m[2mvince, rough
+[22m[39mRest, MEASURED (vince, rough, vince.action.idle-at-the-table.1, L): 9 steps; 0 vertex-steps under the top, the lowest 70.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -19.7 mm (under 0: outside)
+Rest, MEASURED (vince, rough, vince.action.idle-at-the-table.1, R): 9 steps; 0 vertex-steps under the top, the lowest 3.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -29.4 mm (under 0: outside)
+Rest, MEASURED (vince, rough, vince.action.idle-at-the-table.2, L): 18 steps; 0 vertex-steps under the top, the lowest 70.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -19.7 mm (under 0: outside)
+Rest, MEASURED (vince, rough, vince.action.idle-at-the-table.2, R): 18 steps; 0 vertex-steps under the top, the lowest 3.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -23.8 mm (under 0: outside)
+Rest, MEASURED (vince, rough, vince.action.idle-at-the-table.3, L): 18 steps; 0 vertex-steps under the top, the lowest 70.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -19.7 mm (under 0: outside)
+Rest, MEASURED (vince, rough, vince.action.idle-at-the-table.3, R): 18 steps; 0 vertex-steps under the top, the lowest 3.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -27.8 mm (under 0: outside)
+
+[90mstdout[2m | tests/men.resthands.test.ts[2m > [22m[2mat rest and at every drawn idle step no hand is under the table's top and no pad is over a pile (B698 (2), B1005 (1))[2m > [22m[2mvince, film
+[22m[39mRest, MEASURED (vince, film, vince.action.idle-at-the-table.1, L): 9 steps; 0 vertex-steps under the top, the lowest 69.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -16.9 mm (under 0: outside)
+Rest, MEASURED (vince, film, vince.action.idle-at-the-table.1, R): 9 steps; 0 vertex-steps under the top, the lowest 2.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -29.6 mm (under 0: outside)
+Rest, MEASURED (vince, film, vince.action.idle-at-the-table.2, L): 18 steps; 0 vertex-steps under the top, the lowest 69.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -16.9 mm (under 0: outside)
+Rest, MEASURED (vince, film, vince.action.idle-at-the-table.2, R): 18 steps; 0 vertex-steps under the top, the lowest 2.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -23.8 mm (under 0: outside)
+Rest, MEASURED (vince, film, vince.action.idle-at-the-table.3, L): 18 steps; 0 vertex-steps under the top, the lowest 69.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -16.9 mm (under 0: outside)
+Rest, MEASURED (vince, film, vince.action.idle-at-the-table.3, R): 18 steps; 0 vertex-steps under the top, the lowest 2.3 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -27.7 mm (under 0: outside)
+
+[90mstdout[2m | tests/men.resthands.test.ts[2m > [22m[2mat rest and at every drawn idle step no hand is under the table's top and no pad is over a pile (B698 (2), B1005 (1))[2m > [22m[2mdonnie, rough
+[22m[39mRest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.1, L): 17 steps; 0 vertex-steps under the top, the lowest 34.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.6 mm (under 0: outside)
+Rest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.1, R): 17 steps; 0 vertex-steps under the top, the lowest 9.6 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -63.6 mm (under 0: outside)
+Rest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.2, L): 21 steps; 0 vertex-steps under the top, the lowest 18.4 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.6 mm (under 0: outside)
+Rest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.2, R): 21 steps; 0 vertex-steps under the top, the lowest 9.6 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -61.0 mm (under 0: outside)
+Rest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.3, L): 19 steps; 0 vertex-steps under the top, the lowest 34.2 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.6 mm (under 0: outside)
+Rest, MEASURED (donnie, rough, donnie.action.idle-at-the-table.3, R): 19 steps; 0 vertex-steps under the top, the lowest 8.8 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -27.5 mm (under 0: outside)
+
+[90mstdout[2m | tests/men.resthands.test.ts[2m > [22m[2mat rest and at every drawn idle step no hand is under the table's top and no pad is over a pile (B698 (2), B1005 (1))[2m > [22m[2mdonnie, film
+[22m[39mRest, MEASURED (donnie, film, donnie.action.idle-at-the-table.1, L): 17 steps; 0 vertex-steps under the top, the lowest 34.9 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.1 mm (under 0: outside)
+Rest, MEASURED (donnie, film, donnie.action.idle-at-the-table.1, R): 17 steps; 0 vertex-steps under the top, the lowest 9.6 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -63.6 mm (under 0: outside)
+Rest, MEASURED (donnie, film, donnie.action.idle-at-the-table.2, L): 21 steps; 0 vertex-steps under the top, the lowest 18.4 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.1 mm (under 0: outside)
+Rest, MEASURED (donnie, film, donnie.action.idle-at-the-table.2, R): 21 steps; 0 vertex-steps under the top, the lowest 9.6 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -59.7 mm (under 0: outside)
+Rest, MEASURED (donnie, film, donnie.action.idle-at-the-table.3, L): 19 steps; 0 vertex-steps under the top, the lowest 34.2 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -17.1 mm (under 0: outside)
+Rest, MEASURED (donnie, film, donnie.action.idle-at-the-table.3, R): 19 steps; 0 vertex-steps under the top, the lowest 8.8 mm over it; 0 pad point-steps over 2 mm inside a pile's footprint, the deepest -26.1 mm (under 0: outside)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.resthands.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 525[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.donnie.actions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 551[2mms[22m[39m
+[90mstdout[2m | tests/men.sipway.test.ts[2m > [22m[2ma sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2))[2m > [22m[2mVince, rough: every step of every sip of his file
+[22m[39mMEASURED Vince rough (the files' own steps; no night, no look, no breath): 105 steps of 2 sips, 722 points of the right hand, 229 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 14.9 mm outside); steps with the hand under the top 0 (the lowest point 3.9 mm over it, under 0 is under; at the grab 10.5 mm over the felt)
+
+[90mstdout[2m | tests/men.fold.test.ts[2m > [22m[2mat a fold the fan leaves the hand (B792)[2m > [22m[2mVince, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+[22m[39mMEASURED Vince rough fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 7)
+MEASURED Vince rough fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 12)
+MEASURED Vince rough fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 7)
+
+[90mstdout[2m | tests/men.sipway.test.ts[2m > [22m[2ma sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2))[2m > [22m[2mVince, film: every step of every sip of his file
+[22m[39mMEASURED Vince film (the files' own steps; no night, no look, no breath): 105 steps of 2 sips, 1264 points of the right hand, 450 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 12.7 mm outside); steps with the hand under the top 0 (the lowest point 2.3 mm over it, under 0 is under; at the grab 10.9 mm over the felt)
+
+[90mstdout[2m | tests/men.fold.test.ts[2m > [22m[2mat a fold the fan leaves the hand (B792)[2m > [22m[2mVince, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+[22m[39mMEASURED Vince film fold variant 0 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 7)
+MEASURED Vince film fold variant 1 (vince.action.fold.2, 29 steps): said down from step 15; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 12)
+MEASURED Vince film fold variant 2 (vince.action.fold.1, 17 steps): said down from step 9; the fan's hold is 82.4 mm from his row's middle card there, 82.4 mm at its nearest (step 7)
+
+[90mstdout[2m | tests/men.sipway.test.ts[2m > [22m[2ma sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2))[2m > [22m[2mDonnie, rough: every step of every sip of his file
+[22m[39mMEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 591 points of the right hand, 242 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.2 mm outside); steps with the hand under the top 0 (the lowest point 5.0 mm over it, under 0 is under; at the grab 5.0 mm over the felt)
+
+[90mstdout[2m | tests/men.fold.test.ts[2m > [22m[2mat a fold the fan leaves the hand (B792)[2m > [22m[2mDonnie, rough: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+[22m[39mMEASURED Donnie rough fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie rough fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie rough fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+[90mstdout[2m | tests/men.sipway.test.ts[2m > [22m[2ma sip's way: no pad over a pile's footprint and no point of the hand under the top at any step (B1155 (2))[2m > [22m[2mDonnie, film: every step of every sip of his file
+[22m[39mMEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, 650 points of the right hand, 255 of them pads; steps with a pad inside a footprint 0 (the pad nearest a footprint 44.6 mm outside); steps with the hand under the top 0 (the lowest point 3.3 mm over it, under 0 is under; at the grab 3.3 mm over the felt)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sipway.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 555[2mms[22m[39m
+[90mstdout[2m | tests/men.fold.test.ts[2m > [22m[2mat a fold the fan leaves the hand (B792)[2m > [22m[2mDonnie, film: every variant of the puppet's fold lays the fan down, on a step where the hand is at his row
+[22m[39mMEASURED Donnie film fold variant 0 (donnie.action.fold.1, 21 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie film fold variant 1 (donnie.action.fold.2, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+MEASURED Donnie film fold variant 2 (donnie.action.fold.3, 23 steps): said down from step 6; the fan's hold is 146.0 mm from his row's middle card there, 140.9 mm at its nearest (step 7)
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.fold.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 462[2mms[22m[39m
+[90mstdout[2m | tests/men.sipaim.test.ts[2m > [22m[2mDonnie's sip is aimed at the lips' point at build (B1266, B1270 (2))[2m > [22m[2mthe build's standing glass is the game's, 0.5 mm or nearer
+[22m[39mMEASURED: the game's glass.Donnie in his build frame [-0.1422, -0.4572, 0.7825], the build's [-0.1422, -0.4572, 0.7825]: 0.03 mm apart; the kind's radius 0.039, half height 0.0425
+
+[90mstdout[2m | tests/men.sipaim.test.ts[2m > [22m[2mDonnie's sip is aimed at the lips' point at build (B1266, B1270 (2))[2m > [22m[2mDonnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+[22m[39mMEASURED Donnie rough donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie rough donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie rough donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head e794dacc52a3; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.vince.actions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 364[2mms[22m[39m
+[90mstdout[2m | tests/men.sipaim.test.ts[2m > [22m[2mDonnie's sip is aimed at the lips' point at build (B1266, B1270 (2))[2m > [22m[2mDonnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+[22m[39mMEASURED Donnie film donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie film donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie film donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 5b46f7735d8c, of the head 717511d4505e; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sipaim.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 298[2mms[22m[39m
+[90mstdout[2m | tests/men.squeeze.test.ts[2m > [22m[2ma push squeezed into a run (B752)[2m > [22m[2mthe table of least ticks is what the pose gives: inside the line's ring at every release from the number up, and not one tick under it
+[22m[39mMEASURED ante variant 0: least 24 ticks; one tick under it the hand is 0.1838 / 0.1838 / 0.1838 m (Sal / Vince / Donnie)
+MEASURED ante variant 1: least 15 ticks; one tick under it the hand is 0.2997 / 0.2824 / 0.2908 m (Sal / Vince / Donnie)
+MEASURED ante variant 2: least 8 ticks; one tick under it the hand is 0.0905 / 0.0913 / 0.0916 m (Sal / Vince / Donnie)
+MEASURED push a bet variant 0: least 24 ticks; one tick under it the hand is 0.1838 / 0.1838 / 0.1838 m (Sal / Vince / Donnie)
+MEASURED push a bet variant 1: least 15 ticks; one tick under it the hand is 0.2997 / 0.2824 / 0.2908 m (Sal / Vince / Donnie)
+MEASURED push a bet variant 2: least 8 ticks; one tick under it the hand is 0.0905 / 0.0913 / 0.0916 m (Sal / Vince / Donnie)
+MEASURED call variant 0: least 24 ticks; one tick under it the hand is 0.1838 / 0.1838 / 0.1838 m (Sal / Vince / Donnie)
+MEASURED call variant 1: least 15 ticks; one tick under it the hand is 0.2997 / 0.2824 / 0.2908 m (Sal / Vince / Donnie)
+MEASURED call variant 2: least 8 ticks; one tick under it the hand is 0.0905 / 0.0913 / 0.0916 m (Sal / Vince / Donnie)
+MEASURED raise variant 0: least 23 ticks; one tick under it the hand is 0.2336 / 0.2217 / 0.2259 m (Sal / Vince / Donnie)
+MEASURED raise variant 1: least 47 ticks; one tick under it the hand is 0.2149 / 0.2149 / 0.2149 m (Sal / Vince / Donnie)
+MEASURED raise variant 2: least 22 ticks; one tick under it the hand is 0.1619 / 0.1562 / 0.1567 m (Sal / Vince / Donnie)
+
+[90mstdout[2m | tests/men.squeeze.test.ts[2m > [22m[2ma push squeezed into a run (B752)[2m > [22m[2mthe case that failed: a raise of 28 ticks picked as the toss is 0.28 m or more outside for every man; drawn as the variant the mend gives, every release is inside the ring
+[22m[39mMEASURED Sal raise of 28 ticks: the toss 0.2997 m, drawn as variant 2 0.0939 m; the ring 0.16 m
+MEASURED Vince raise of 28 ticks: the toss 0.2824 m, drawn as variant 2 0.0944 m; the ring 0.16 m
+MEASURED Donnie raise of 28 ticks: the toss 0.2908 m, drawn as variant 2 0.0946 m; the ring 0.16 m
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.squeeze.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 218[2mms[22m[39m
+[90mstdout[2m | tests/men.sipfan.test.ts[2m > [22m[2mthe fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3))[2m > [22m[2mVince, rough: every step of every sip of his file, fans of 1 to 5 cards
+[22m[39mMEASURED Vince rough (the files' own steps; no night, no look, no breath): 105 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 57.6 degrees (vince.action.sip.2 step 50), at step 0 57.7; steps under 90: 105 (reported: this tree's holds.ts is not the join's); steps under step 0's by more than 0.05: 0
+
+[90mstdout[2m | tests/men.sipfan.test.ts[2m > [22m[2mthe fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3))[2m > [22m[2mVince, film: every step of every sip of his file, fans of 1 to 5 cards
+[22m[39mMEASURED Vince film (the files' own steps; no night, no look, no breath): 105 steps of 2 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 57.6 degrees (vince.action.sip.2 step 50), at step 0 57.7; steps under 90: 105 (reported: this tree's holds.ts is not the join's); steps under step 0's by more than 0.05: 0
+
+[90mstdout[2m | tests/men.sipfan.test.ts[2m > [22m[2mthe fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3))[2m > [22m[2mDonnie, rough: every step of every sip of his file, fans of 1 to 5 cards
+[22m[39mMEASURED Donnie rough (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (reported: this tree's holds.ts is not the join's); steps under step 0's by more than 0.05: not held
+
+[90mstdout[2m | tests/men.sipfan.test.ts[2m > [22m[2mthe fan through a sip: no card's face under 90 degrees to a tested place of the seat's box, and Vince's no further toward it than at his rest (B1166 (3))[2m > [22m[2mDonnie, film: every step of every sip of his file, fans of 1 to 5 cards
+[22m[39mMEASURED Donnie film (the files' own steps; no night, no look, no breath): 108 steps of 3 sips, fans of 1 to 5 cards; the least angle of a card's face to a tested place 102.2 degrees (donnie.action.sip.1 step 15), at step 0 105.7; steps under 90: 0 (reported: this tree's holds.ts is not the join's); steps under step 0's by more than 0.05: not held
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.sipfan.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 314[2mms[22m[39m
+[90mstderr[2m | tests/scene.vince.body.test.ts[2m > [22m[2mvince built body: shipped flag and safe fallback loading[2m > [22m[2mfalls back cleanly to stand-in without throwing when files are not shipped or fail to load
+[22m[39ma built file of Vince's was not found or did not join: Failed to parse URL from /assets/men/vince-body.film.glb
+
+[90mstderr[2m | tests/scene.vince.body.test.ts[2m > [22m[2mvince built body: shipped flag and safe fallback loading[2m > [22m[2mfalls back cleanly to stand-in without throwing when files are not shipped or fail to load
+[22m[39ma built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/join.fans.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.vince.body.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 195[2mms[22m[39m
+[90mstdout[2m | tests/men.limit.test.ts[2m > [22m[2mthe limit on the men's built files of one page (B208, 3a)[2m > [22m[2ma request that never answers: the build waits, and when the limit ends the stand-in is drawn and the reason kept
+[22m[39mMEASURED a drawer that never answers: the build ended when the test fired the 30 second timer by hand (no wall time), the stand-in was built once, kept: "his built files did not come within 30 seconds (B208): the stand-in is drawn"
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.limit.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+[90mstderr[2m | tests/scene.donnie.loading.test.ts[2m > [22m[2mDonnie scene loading & tier wiring[2m > [22m[2mfalls back cleanly to the stand-in drawer if the body GLB fails to load
+[22m[39ma built file of Donnie's was not found or did not join: 404 donnie-body.film.glb
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.donnie.loading.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+[90mstdout[2m | tests/men.mix.test.ts[2m > [22m[2mthe going-over lays the gap of the change on the new clip's steps[2m > [22m[2mfrom a pose 200 mm off: the wrist's step is the clip's own and a fifth of the gap, on every step
+[22m[39mMEASURED a going-over from 200 mm off into a clip of 50 mm a step: the wrist's steps 40.0, 64.0, 64.0, 64.0, 64.0 mm
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.mix.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+[90mstderr[2m | tests/scene.vince.loading.test.ts[2m > [22m[2mloading the built Vince[2m > [22m[2mforwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+[22m[39ma built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+[90mstderr[2m | tests/scene.vince.loading.test.ts[2m > [22m[2mloading the built Vince[2m > [22m[2mforwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+[22m[39ma built file of Vince's was not found or did not join: 404 vince-body.rough.glb
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/scene.vince.loading.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 11[2mms[22m[39m
+[90mstdout[2m | tests/men.cuts.test.ts[2m > [22m[2mevery cut eased (B237): whole nights of seeds 2, 1987 and 3[2m > [22m[2mat a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action
+[22m[39mMEASURED, the largest move in one puppet step, mm:
+Sal, the bound (inside whole actions, the smallest of the three seeds), mm: handL 516, handR 577, glass 440, cigar 519
+  seed 2: 47 cuts. At a cut, before: handL 327, handR 653, glass 579, cigar 600; after: handL 327, handR 435, glass 15, cigar 444
+  seed 1987: 82 cuts. At a cut, before: handL 327, handR 787, glass 579, cigar 489; after: handL 327, handR 440, glass 15, cigar 457
+  seed 3: 70 cuts. At a cut, before: handL 382, handR 786, glass 593, cigar 450; after: handL 327, handR 417, glass 15, cigar 445
+Vince, the bound (inside whole actions, the smallest of the three seeds), mm: handL 338, handR 448, glass 448, cigar 283
+  seed 2: 2 cuts. At a cut, before: handL 0, handR 368, glass 543, cigar 52; after: handL 0, handR 187, glass 15, cigar 52
+  seed 1987: 2 cuts. At a cut, before: handL 0, handR 236, glass 0, cigar 19; after: handL 0, handR 86, glass 0, cigar 19
+  seed 3: 1 cuts. At a cut, before: handL 0, handR 268, glass 0, cigar 147; after: handL 0, handR 131, glass 0, cigar 147
+Donnie, the bound (inside whole actions, the smallest of the three seeds), mm: handL 654, handR 632, glass 389, cigar 286
+  seed 2: 8 cuts. At a cut, before: handL 261, handR 344, glass 49, cigar 202; after: handL 153, handR 204, glass 49, cigar 202
+  seed 1987: 4 cuts. At a cut, before: handL 0, handR 268, glass 0, cigar 208; after: handL 0, handR 232, glass 0, cigar 208
+  seed 3: 12 cuts. At a cut, before: handL 6, handR 400, glass 491, cigar 204; after: handL 6, handR 204, glass 15, cigar 204
+
+[90mstdout[2m | tests/men.cuts.test.ts[2m > [22m[2mevery cut eased (B237): whole nights of seeds 2, 1987 and 3[2m > [22m[2mno held thing leaves a hand without a move of its own: what a hand held at a cut is carried
+[22m[39mMEASURED over the three nights: 45 cuts with a thing in a hand; carried after: 45, before: 0
+
+[90mstdout[2m | tests/men.cuts.test.ts[2m > [22m[2mevery cut eased (B237): whole nights of seeds 2, 1987 and 3[2m > [22m[2mhis slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start
+[22m[39mMEASURED befores, seed 2: Sal 508 starts, 55 with more than one entry, the longest list 3; Vince 235 starts, 5 with more than one entry, the longest list 2; Donnie 383 starts, 18 with more than one entry, the longest list 2
+MEASURED befores, seed 1987: Sal 887 starts, 122 with more than one entry, the longest list 3; Vince 395 starts, 5 with more than one entry, the longest list 2; Donnie 716 starts, 28 with more than one entry, the longest list 2
+MEASURED befores, seed 3: Sal 772 starts, 109 with more than one entry, the longest list 3; Vince 369 starts, 9 with more than one entry, the longest list 2; Donnie 603 starts, 27 with more than one entry, the longest list 2
+
+[90mstdout[2m | tests/men.cuts.test.ts[2m > [22m[2mevery cut eased (B237): whole nights of seeds 2, 1987 and 3[2m > [22m[2mthe game and the talk are the same on every tick with the cuts eased and as they were before
+[22m[39mMEASURED seed 2: last tick 67059; the chained sha256 of world.game and world.talk over every tick 3908ea50de4f0f16… both ways
+MEASURED seed 1987: last tick 113921; the chained sha256 of world.game and world.talk over every tick 55e2397091923303… both ways
+MEASURED seed 3: last tick 96524; the chained sha256 of world.game and world.talk over every tick 7d9f3c93f6967826… both ways
+
+[90mstdout[2m | tests/men.cuts.test.ts[2m > [22m[2mevery cut eased (B237): whole nights of seeds 2, 1987 and 3[2m > [22m[2ma cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K; the case found by a search of the nights' openings, the list read)
+[22m[39mTHE LIST READ (411 items, from public/audio/manifest.json on disk): 276 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 276 lines handed to the captions, 256 kept.
+MEASURED (seeds 16, 3, 14, 26, 4, 1, the first 5000 ticks of each, the list read; 6072 ticks stepped to the first case): seed 3, Sal, tick 1072: sip #2 begun on tick 964, cut to idle; carried []; the glass moves 42.6 mm in that puppet step
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/men.cuts.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 229682[2mms[22m[39m
+     [33m[2m✓[22m[39m at a cut no hand and no held thing moves further in one puppet step than the same man's largest move of it inside a whole action [33m 228203[2mms[22m[39m
+     [33m[2m✓[22m[39m a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K; the case found by a search of the nights' openings, the list read) [33m 1474[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.lookstand.test.ts[2m > [22mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22mseed 3: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[31m[1mAssertionError[22m: expected 28 to be 30 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 30[39m
+[31m+ 28[39m
+
+[36m [2m❯[22m tests/men.lookstand.test.ts:[2m131:21[22m[39m
+    [90m129|[39m       [34mexpect[39m(r[33m.[39mwrong[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m130|[39m       [34mexpect[39m(r[33m.[39mbig)[33m.[39m[34mtoBeLessThanOrEqual[39m(r[33m.[39mbigOld)[33m;[39m
+    [90m131|[39m       [34mexpect[39m(r[33m.[39mbig)[33m.[39m[34mtoBe[39m([33mPINNED[39m[seed])[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m132|[39m     }[33m,[39m [34m240_000[39m)[33m;[39m
+    [90m133|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.lookstand.test.ts[2m > [22mthe men: a new look and the stand-in's own from-point (lookFromStand)[2m > [22mseed 1987: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives
+[31m[1mAssertionError[22m: expected 38 to be 36 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 36[39m
+[31m+ 38[39m
+
+[36m [2m❯[22m tests/men.lookstand.test.ts:[2m131:21[22m[39m
+    [90m129|[39m       [34mexpect[39m(r[33m.[39mwrong[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m130|[39m       [34mexpect[39m(r[33m.[39mbig)[33m.[39m[34mtoBeLessThanOrEqual[39m(r[33m.[39mbigOld)[33m;[39m
+    [90m131|[39m       [34mexpect[39m(r[33m.[39mbig)[33m.[39m[34mtoBe[39m([33mPINNED[39m[seed])[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m132|[39m     }[33m,[39m [34m240_000[39m)[33m;[39m
+    [90m133|[39m   }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.rowswhole.test.ts[2m > [22mthe rows whole: config.game.orderedRowsWhole[2m > [22mwith the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+[31m[1mAssertionError[22m: seed 2, the chained sha256 of world.game and world.talk: expected '3908ea50de4f0f16' to be 'ef3ac5353cd495b4' // Object.is equality[39m
+
+Expected: [32m"ef3ac5353cd495b4"[39m
+Received: [31m"3908ea50de4f0f16"[39m
+
+[36m [2m❯[22m tests/men.rowswhole.test.ts:[2m145:101[22m[39m
+    [90m143|[39m       [35mconst[39m n [33m=[39m [34mread[39m(seed[33m,[39m [35mfalse[39m)[33m;[39m
+    [90m144|[39m       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    [90m145|[39m       expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 o…
+    [90m   |[39m                                                                                                     [31m^[39m
+    [90m146|[39m       expect(n.gate, `seed ${seed}: the gate's count`).toEqual({ rows:…
+    [90m147|[39m       expect(n.engineUntilSeen, `seed ${seed}: engineUntil is not writ…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/ui.portraits.test.ts[2m > [22mface pictures (B555 (2), B560)[2m > [22mlists every source file drawn from (head and body) with matching sha256 in portraits.json
+[31m[1mAssertionError[22m: public/assets/men/vince-body.film.glb: expected '7beabd7b99b7c175ca3f68139f62f48d4c3fb…' to be '241d47ece3054ee99fb84e88e94d837c8f466…' // Object.is equality[39m
+
+Expected: [32m"241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814"[39m
+Received: [31m"7beabd7b99b7c175ca3f68139f62f48d4c3fba694005b7cebc242a4235eb6c18"[39m
+
+[36m [2m❯[22m tests/ui.portraits.test.ts:[2m107:34[22m[39m
+    [90m105|[39m       [35mfor[39m ([35mconst[39m s [35mof[39m row[33m.[39msources [33m??[39m []) {
+    [90m106|[39m         [34mexpect[39m([34mexistsSync[39m(s[33m.[39mfile)[33m,[39m s[33m.[39mfile)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m107|[39m         [34mexpect[39m(s[33m.[39msha256[33m,[39m s[33m.[39mfile)[33m.[39m[34mtoBe[39m([34msha256Of[39m(s[33m.[39mfile))[33m;[39m
+    [90m   |[39m                                  [31m^[39m
+    [90m108|[39m       }
+    [90m109|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m35 passed[39m[22m[90m (38)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m173 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (178)[39m
+[2m   Start at [22m 06:46:25
+[2m   Duration [22m 603.02s[2m (transform 5.66s, setup 0ms, import 15.88s, tests 1753.66s, environment 4ms)[22m
+
+ENDRUN

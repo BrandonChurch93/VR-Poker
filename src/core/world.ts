@@ -729,6 +729,7 @@ export interface ShopSlice {
   prints: ShopPrint[];
   /** B930 (2). The thing Sal takes off the table by hand, named by the shop (`thing`: its id in world.things; `since`: the tick it was named; Sal's hand touches at since + 48, the thing is away at since + 196), or null. */ takeOff: { thing: string; since: number } | null;
   /** B930 (3). The orders the guard dropped for want of room (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says TABLE'S FULL. */ full: { item: string; tick: number }[];
+  /** B1537 (3). The orders that left the queue for want of dollars when Sal came to them (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says NO MONEY. */ short: { item: string; tick: number }[];
 }
 
 export interface World {
@@ -981,6 +982,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       prints: [],
       takeOff: null,
       full: [],
+      short: [],
     },
   };
 };

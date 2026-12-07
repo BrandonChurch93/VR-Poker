@@ -180,9 +180,17 @@ export const PICTURES_WITH_ALL_BOUGHT: readonly string[] = ["shop.flare.smoke", 
  * material, and the roughness and metalness of its parts are read from one small picture the shop keeps for all
  * its things (src/shop/roughthing.ts), named `shop.rough-table`. One picture more on the rough tier, by name; the
  * film tier's nine are as they were.
+ *
+ * Step B of the one shape (the lead's B1562, Dec 6): the things at rest on the rough tier are one shape with one
+ * material, and that material reads the dice's faces from one picture of the shop's own, named
+ * `shop.things.still.faces` (it is the material's `map`, so a count of pictures sees it). A second picture more
+ * on the rough tier, by name. The labels' four layers (`shop.things.still.labels`) lie in the material's shader
+ * and not on the material, as no other picture does: these lists do not see them. The two are let go by one
+ * call (tests/shop.onestill.test.ts reads that it lets go of both), so where a list here shows the faces let go
+ * on a rebuild the labels went with them.
  */
 export const picturesWithAllBought = (tier: "rough" | "film" | "preview"): readonly string[] =>
-  tier === "rough" ? [...PICTURES_WITH_ALL_BOUGHT, "shop.rough-table"].sort() : PICTURES_WITH_ALL_BOUGHT;
+  tier === "rough" ? [...PICTURES_WITH_ALL_BOUGHT, "shop.rough-table", "shop.things.still.faces"].sort() : PICTURES_WITH_ALL_BOUGHT;
 
 /** How many of these models have their joined shape in the shop's one still shape (rough tier; `shop.things.still`, src/shop/roughthing.ts; the lead's B930, point 7). */
 export const heldInStillShape = (models: readonly { userData: Record<string, unknown> }[]): number => models.filter((m) => m.userData.inStillShape === true).length;

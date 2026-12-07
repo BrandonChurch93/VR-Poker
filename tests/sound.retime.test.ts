@@ -8,9 +8,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
-import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
+import { readAligned, firstWordGap, heldForItsWords, isRestCut, soundOfFile } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
 import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, TIMING_ENVELOPE, TIMING_HEARD_WORDS, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
 
@@ -643,7 +643,11 @@ describe("the second way: a hearing's word times place the words the tool could 
     // The way is held to the ids of the code's list, each with the number of the lead's mail that put it there
     // (B1082 (2): "No row joins the list without a number of mine"). C6.04 was bought Dec 5, 2026, 2:28 PM MT, and
     // the tool wrote its wordless start before any mail named it: this owner's fault, told; B1082 (1) said yes.
-    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }]);
+    // B3.05 joined by the lead's mail B1200 (b), Dec 5, 2026, with its MEASURED span: "the row goes on the
+    // wordless-start list with its measured span (0.03 to 1.24 s)". It is held out still (its "stung." holds a
+    // silence of 0.12 s), so no file of it carries the start yet: the lists below stay at three.
+    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }]);
+    expect(wordlessRuleOf("B3.05")).toContain("B1200 (b)");
     const asked = new Set(["C4.05", "C6.04", "D2.38"]);
     expect(mayHaveWordlessStart("C4.05", asked)).toBe(true);
     expect(mayHaveWordlessStart("C6.04", asked)).toBe(true);
@@ -657,6 +661,16 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(inList).toEqual(["C4.05", "C6.04", "D2.41"]);
     expect(withStart.find((c) => c.id === "C6.04").timing.wordlessStart.rule).toContain("B1082 (1)");
     expect(withStart.find((c) => c.id === "C4.05").timing.wordlessStart.rule).toBe(WORDLESS_START.rule);
+    // B1200 (b): the span of B3.05 is read off its own file. It runs from the file's first sounding slice to the end
+    // of the last sounding run that ends before the row's first word, and it must be the span the lead named.
+    const b305 = JSON.parse(readFileSync("audio/voice/cuts/B3.05.json", "utf8"));
+    const sound305 = soundOfFile("audio/voice/cuts/B3.05.wav");
+    const asked305 = new Set(["B3.05"]);
+    expect(measuredWordlessStart("B3.05", sound305, b305.wordTimes, asked305)).toEqual({ start: 0.03, end: 1.24, measured: true, rule: "the lead's mail B1200 (b), Dec 5, 2026" });
+    expect(measuredWordlessStart("B3.05", sound305, b305.wordTimes, new Set())).toBeNull(); // not asked for by the script
+    expect(measuredWordlessStart("C4.05", sound305, b305.wordTimes, new Set(["C4.05"]))).toBeNull(); // a row with no span of the lead's
+    expect(measuredWordlessStart("B3.05", { ...sound305, from: 0.2, runs: [[0.2, 1.24], ...sound305.runs.slice(2)] }, b305.wordTimes, asked305)).toBeNull(); // another file: not the span he named
+    expect(measuredWordlessStart("B3.05", sound305, [], asked305)).toBeNull();
     const syllables: string[] = JSON.parse(readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords.wordless.syllables;
     const items = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
     for (const c of withStart) {

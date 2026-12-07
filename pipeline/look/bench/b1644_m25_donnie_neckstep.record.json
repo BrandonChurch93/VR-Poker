@@ -1,0 +1,218 @@
+{
+  "task": "B1644 (6) Donnie neck BEFORE (74bc8cb4) vs AFTER (65b42529 / 6621652b6) on Merge 25",
+  "sheet": "pipeline/look/bench/b1644_m25_donnie_neckstep.jpg",
+  "beforeCommit": "74bc8cb41",
+  "afterCommit": "6621652b6 (65b42529 neck fill)",
+  "heads": {
+    "sal": "4f4646b9a (Merge 24)",
+    "vince": "219d1e6a6 (Merge 25)",
+    "donnie": "8e004e3f1 (Merge 15, unchanged in Merge 25)"
+  },
+  "roi": "chin y=150..250, neck y=265..365, x=150..330, skin mask L 15..85 a 8..40 b 10..45",
+  "results": {
+    "rough_rest": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          62.1,
+          22.5,
+          28.3
+        ],
+        "neckLab": [
+          44.4,
+          22.5,
+          28.8
+        ],
+        "dL_neck_minus_chin": -17.6,
+        "chinPx": 16030,
+        "neckPx": 5410
+      },
+      "after_65b42529": {
+        "chinLab": [
+          62.2,
+          22.6,
+          28.3
+        ],
+        "neckLab": [
+          52.8,
+          23.1,
+          31.3
+        ],
+        "dL_neck_minus_chin": -9.4,
+        "chinPx": 16030,
+        "neckPx": 5410
+      },
+      "neckL_gain": 8.4,
+      "dL_change": 8.2
+    },
+    "rough_You": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          60.1,
+          21.5,
+          27.0
+        ],
+        "neckLab": [
+          45.6,
+          23.0,
+          29.0
+        ],
+        "dL_neck_minus_chin": -14.4,
+        "chinPx": 15023,
+        "neckPx": 5963
+      },
+      "after_65b42529": {
+        "chinLab": [
+          60.2,
+          21.6,
+          27.1
+        ],
+        "neckLab": [
+          53.8,
+          23.7,
+          31.6
+        ],
+        "dL_neck_minus_chin": -6.4,
+        "chinPx": 15030,
+        "neckPx": 5959
+      },
+      "neckL_gain": 8.2,
+      "dL_change": 8.0
+    },
+    "rough_Sal": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          62.4,
+          22.2,
+          28.8
+        ],
+        "neckLab": [
+          45.3,
+          22.5,
+          29.1
+        ],
+        "dL_neck_minus_chin": -17.2,
+        "chinPx": 17076,
+        "neckPx": 5178
+      },
+      "after_65b42529": {
+        "chinLab": [
+          62.7,
+          22.2,
+          28.9
+        ],
+        "neckLab": [
+          54.0,
+          23.1,
+          31.7
+        ],
+        "dL_neck_minus_chin": -8.8,
+        "chinPx": 17076,
+        "neckPx": 5178
+      },
+      "neckL_gain": 8.7,
+      "dL_change": 8.4
+    },
+    "film_rest": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          62.3,
+          22.4,
+          28.2
+        ],
+        "neckLab": [
+          41.7,
+          24.2,
+          29.7
+        ],
+        "dL_neck_minus_chin": -20.6,
+        "chinPx": 16183,
+        "neckPx": 5340
+      },
+      "after_65b42529": {
+        "chinLab": [
+          62.6,
+          22.4,
+          28.3
+        ],
+        "neckLab": [
+          53.9,
+          24.0,
+          31.5
+        ],
+        "dL_neck_minus_chin": -8.7,
+        "chinPx": 16184,
+        "neckPx": 5346
+      },
+      "neckL_gain": 12.2,
+      "dL_change": 11.9
+    },
+    "film_You": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          60.1,
+          21.6,
+          27.1
+        ],
+        "neckLab": [
+          42.0,
+          24.3,
+          29.6
+        ],
+        "dL_neck_minus_chin": -18.1,
+        "chinPx": 15228,
+        "neckPx": 5945
+      },
+      "after_65b42529": {
+        "chinLab": [
+          60.3,
+          21.6,
+          27.1
+        ],
+        "neckLab": [
+          54.2,
+          24.3,
+          31.5
+        ],
+        "dL_neck_minus_chin": -6.0,
+        "chinPx": 15233,
+        "neckPx": 5951
+      },
+      "neckL_gain": 12.2,
+      "dL_change": 12.1
+    },
+    "film_Sal": {
+      "before_74bc8cb4": {
+        "chinLab": [
+          62.2,
+          22.1,
+          28.8
+        ],
+        "neckLab": [
+          43.0,
+          24.3,
+          30.1
+        ],
+        "dL_neck_minus_chin": -19.2,
+        "chinPx": 17079,
+        "neckPx": 5125
+      },
+      "after_65b42529": {
+        "chinLab": [
+          62.8,
+          22.2,
+          28.9
+        ],
+        "neckLab": [
+          55.2,
+          24.0,
+          31.8
+        ],
+        "dL_neck_minus_chin": -7.6,
+        "chinPx": 17080,
+        "neckPx": 5123
+      },
+      "neckL_gain": 12.2,
+      "dL_change": 11.6
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": "B1615 (4) Donnie hair hue (red=0.695, green=1.500, blue=2.080, gain=1.0)",
+  "sheet": "pipeline/look/bench/b1615_donnie_hairhue_0695.jpg",
+  "baseCommit": "ee18cf89f",
+  "salHeadCommit": "2ee45f78f (Merge 20, Sal 3494c34b89)",
+  "donnieHeadCommit": "8e004e3f1 (Merge 15, Donnie 86a2d7839)",
+  "vinceHeadCommit": "b7c5a2abd tree",
+  "DONNIE_HAIR_HUE_SCALE": [
+    0.695,
+    1.5,
+    2.08
+  ],
+  "DONNIE_HAIR_DEFAULT_GAIN": 1.0,
+  "target": {
+    "L_min": 14.0,
+    "a": [
+      8.4,
+      14.4
+    ],
+    "b": [
+      1.0,
+      7.0
+    ]
+  },
+  "cells": {
+    "rough_rest": {
+      "L": 18.49,
+      "a": 13.25,
+      "b": 5.33,
+      "pass": true
+    },
+    "rough_toPlayer": {
+      "L": 18.73,
+      "a": 13.49,
+      "b": 5.13,
+      "pass": true
+    },
+    "film_rest": {
+      "L": 17.7,
+      "a": 12.29,
+      "b": 5.65,
+      "pass": true
+    },
+    "film_toPlayer": {
+      "L": 18.64,
+      "a": 13.05,
+      "b": 5.56,
+      "pass": true
+    }
+  }
+}

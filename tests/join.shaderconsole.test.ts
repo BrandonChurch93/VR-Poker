@@ -81,6 +81,113 @@ describe("the page's console over the seat's first frames holds no shader error 
   }
 });
 
+// THE CARDS, HELD AND ON THE FELT (the lead's ruling B1608 (3), Dec 6, 2026). On next12 and next13 two units each
+// declared `uHeldCardFillYou` in the cards' fragment shader, the shader did not compile, and the cards did not
+// draw; no row asked it of the whole game at a tick with cards in the player's hand. The rows above read
+// hand.before-draw's first frames, where the player holds no card yet (MEASURED on a06ad906: `cardHeldSeat` 4
+// counts 0 of 52 there). This row reads the whole game's page from the seat on both tiers at frame 1470 of
+// hand.whole (tick 5018 with the config's seed: MEASURED on a06ad906, 5 cards held by the player, 10 by the
+// men, 37 by none, the deck and the cards down on the felt) and asks: 0 console lines with a shader fault; the
+// mesh named "every card" in sight, asked to draw, its material's program linked; at least one card held by the
+// player and one held by none; and the cards are IN THE PICTURE: with that mesh's colour not written, more than
+// 1,000 px of the 320x180 picture change by more than 24 levels (MEASURED at 320x180 on 75ce4498: 1,955 px on
+// rough and 1,986 on film; at 1280x720 on a06ad906: 30,607 and 31,076, 0 between two plain draws of the one tick).
+const HELD = { take: "hand.whole", frame: 1470, pxBar: 1000 } as const;
+
+describe("the whole game's page at a tick with held cards: no shader error, and the cards are drawn (B1608 (3))", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`the plain page, ${tier}: at frame ${HELD.frame} of ${HELD.take} the console holds 0 shader faults and the mesh "every card" is drawn, held cards and cards on the felt`, async () => {
+      const began = Date.now();
+      const { page, consoleLines, close } = (await openPage({ width: 320, height: 180, tier, seed: config.seed, query: { preset: HELD.take } })) as {
+        page: BrowserPage;
+        consoleLines: string[];
+        close(): Promise<void>;
+      };
+      try {
+        const out = await page.evaluate(
+          async ({ seed, take, frame }: { seed: number; take: string; frame: number }) => {
+            /* eslint-disable @typescript-eslint/no-explicit-any */
+            const game = (window as any).vrPoker;
+            const made = await game.makeTake({ preset: take, seed });
+            await game.loadTake(made.text);
+            game.still("eyes", frame);
+            let scene = (window as any).vrPokerWorld.lights.group;
+            while (scene.parent) scene = scene.parent;
+            const meshes: any[] = [];
+            scene.traverse((o: any) => {
+              if (o.isMesh && o.name === "every card") meshes.push(o);
+            });
+            if (meshes.length !== 1) return { meshes: meshes.length };
+            const mesh = meshes[0];
+            let renderer: any = null;
+            let asked = 0;
+            const own = mesh.onBeforeRender;
+            mesh.onBeforeRender = function (this: any, r: any, ...rest: any[]) {
+              renderer = r;
+              asked++;
+              return own.call(this, r, ...rest);
+            };
+            const plain: string = game.still("eyes", frame);
+            mesh.onBeforeRender = own;
+            let inSight = true;
+            for (let p = mesh; p; p = p.parent) if (!p.visible) inSight = false;
+            const held = mesh.geometry.getAttribute("cardHeldSeat");
+            const seats = { you: 0, men: 0, none: 0 };
+            for (let i = 0; i < mesh.count; i++) {
+              const s = held ? held.getX(i) : -1;
+              if (s > 3.5) seats.you++;
+              else if (s > 0.5) seats.men++;
+              else seats.none++;
+            }
+            const materials: any[] = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            const gl = renderer ? renderer.getContext() : null;
+            const programs = materials.map((m) => {
+              const p = renderer ? renderer.properties.get(m).currentProgram : null;
+              return { material: String(m.name), linked: p && gl ? !!gl.getProgramParameter(p.program, gl.LINK_STATUS) : false };
+            });
+            const was = materials.map((m) => m.colorWrite);
+            for (const m of materials) m.colorWrite = false;
+            const off: string = game.still("eyes", frame);
+            materials.forEach((m, i) => (m.colorWrite = was[i]));
+            const pixels = async (url: string) => {
+              const im = new Image();
+              im.src = url;
+              await im.decode();
+              const c = document.createElement("canvas");
+              c.width = im.width;
+              c.height = im.height;
+              const g = c.getContext("2d")!;
+              g.drawImage(im, 0, 0);
+              return g.getImageData(0, 0, im.width, im.height).data;
+            };
+            const a = await pixels(plain);
+            const b = await pixels(off);
+            let changed = 0;
+            for (let i = 0; i < a.length; i += 4) if (Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])) > 24) changed++;
+            return { meshes: 1, tick: game.state().tick as number, count: mesh.count as number, inSight, asked, seats, programs, changed };
+            /* eslint-enable @typescript-eslint/no-explicit-any */
+          },
+          { seed: config.seed, take: HELD.take, frame: HELD.frame },
+        );
+        const r = faultsOf(consoleLines);
+        console.log(`MEASURED held cards, ${tier}: ${HELD.take} frame ${HELD.frame}${"tick" in out ? ` (tick ${out.tick})` : ""} in ${Date.now() - began} ms with the page's start, ${consoleLines.length} console lines, ${r.faults.length} shader faults${r.named.length ? `; the compiler's lines: ${r.named.join(" | ")}` : ""}; ${JSON.stringify(out)}`);
+        expect(r.faults.length, `shader faults on the plain page's console (${tier}) at a tick with held cards; the first: ${r.first}; the compiler's lines: ${r.named.join(" | ")}`).toBe(0);
+        expect(out.meshes, 'one mesh named "every card" in the scene').toBe(1);
+        if (!("seats" in out) || !out.seats) throw new Error('the mesh named "every card" was not read');
+        expect(out.inSight, '"every card" is in sight up its tree').toBe(true);
+        expect(out.asked, '"every card" was asked to draw in the frame').toBeGreaterThan(0);
+        expect(out.seats.you, "cards held by the player at this tick").toBeGreaterThan(0);
+        expect(out.seats.none, "cards held by none (on the felt) at this tick").toBeGreaterThan(0);
+        expect(out.programs.length).toBeGreaterThan(0);
+        for (const p of out.programs) expect(p.linked, `the program of ${p.material} is linked`).toBe(true);
+        expect(out.changed, `px of the 320x180 picture that change by more than 24 levels when "every card" writes no colour`).toBeGreaterThan(HELD.pxBar);
+      } finally {
+        await close();
+      }
+    }, 300000);
+  }
+});
+
 interface EmulatedPage {
   vrPoker: {
     ready: Promise<unknown>;

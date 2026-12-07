@@ -1,0 +1,26 @@
+// SCRATCH, never committed (the lead's B1445 (2)): the engine's step split by system over the ticks of a preset's take.
+// node _scratch_split.mjs [--plain]   Nothing in src/ is changed: each system's step is wrapped here, in memory.
+import { register } from "tsx/esm/api";
+import { pathToFileURL } from "node:url";
+register();
+const at = (p) => pathToFileURL(process.cwd() + "/" + p).href;
+const { startNight } = await import(at("src/capture/worldtake.ts"));
+const { gamePresets } = await import(at("src/capture/presets.ts"));
+const preset = "hand.whole", seed = 2;
+const a = performance.now();
+const night = startNight({ preset, seed, mode: "capture" });
+const started = performance.now() - a;
+const ticks = Math.floor(gamePresets[night.preset].seconds * night.engine.ctx.clock.tickHz);
+const plain = process.argv.includes("--plain");
+const by = [];
+if (!plain) for (const s of night.engine.systems) {
+  const f = s.step, r = { name: s.name, slot: s.slot, ms: 0 };
+  by.push(r);
+  s.step = function (...x) { const b = performance.now(); const out = f.apply(this, x); r.ms += performance.now() - b; return out; };
+}
+const b = performance.now();
+night.engine.step(ticks);
+const total = performance.now() - b;
+const sum = by.reduce((n, r) => n + r.ms, 0);
+console.log(JSON.stringify({ preset: night.preset, seed: night.seed, startTick: night.startTick, ticks, endTick: night.engine.world.tick, soundEvents: night.engine.world.sound.events.length, startNightMs: +started.toFixed(1), stepMs: +total.toFixed(1), plain, systems: by.length, sumOfSystemsMs: +sum.toFixed(1) }));
+for (const r of [...by].sort((x, y) => y.ms - x.ms)) console.log(`  ${r.ms.toFixed(1).padStart(9)} ms  ${(100 * r.ms / total).toFixed(1).padStart(5)} %  ${(1000 * r.ms / ticks).toFixed(1).padStart(7)} us a tick  ${r.name} (slot ${r.slot})`);
