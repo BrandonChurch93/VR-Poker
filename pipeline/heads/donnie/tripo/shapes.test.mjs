@@ -1194,6 +1194,9 @@ describe("Donnie's rough head carries the hair's bind T15s8 and the lower lids' 
  * over the middle half of its width. The bars are this builder's own, 0.8 of the sheet's as B1231 (3c) set bars from the sheet: seen
  * mm2 at 0.80 of rest or more, mean height over the middle half of the width at 0.71 of rest or more. The lead has not ruled on them.
  * The reading must be of this very head file. The row does not say how the mustache looks, and nothing of its colour.
+ * The row first failed on the mix the faces' owner had at 5989bf68 (jawOpen 0.26, mouthUpperUp 1.00: film 0.381 and 0.21, rough 0.555 and
+ * 0.253; kept in the reading). He took that mix back at fcd7ef3a6 (jawOpen 0.50, mouthLowerDown 1.00, mouthUpperUp 0.00; STATED by him) and
+ * the reading is now of that mix on the same two head files: no head file changed and no bar moved between the two readings.
  */
 describe("Donnie's mustache stays seen in the laugh (B2266 (5))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/mustache_seen_at_the_laugh.json`, "utf8"));
