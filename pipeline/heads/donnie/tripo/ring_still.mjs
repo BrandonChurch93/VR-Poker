@@ -48,7 +48,7 @@ try {
   await page.goto(`http://127.0.0.1:${VITE}/${url}`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
   await page.evaluate(() => window.vrPoker.ready);
-  const { data, eyeShapes, ballsTurnDeg, ballsPlaceM, lights } = await page.evaluate(({ PLACE, AIM, FOV, LOOK }) => {
+  const { data, eyeShapes, ballsTurnDeg, ballsPlaceM, lights, ballsInTheRoom } = await page.evaluate(({ PLACE, AIM, FOV, LOOK }) => {
     const api = window.vrPoker, w = api.state(); w.tick = 1260; w.talk.speaking.length = 0; const m = w.men.Donnie; m.lineId = m.lastLineId = null; m.lineSince = m.lineUntil = 0;
     m.action = "idle"; m.actionSince = m.actionUntil = 0; m.temper = 0; m.tells = [];
     m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = LOOK; m.lookSince = 1080;
@@ -60,13 +60,15 @@ try {
     const lights = []; const root = window.__WORLD_ROOT;
     if (root && T) { root.updateMatrixWorld(true); root.traverse((o) => { if (o.isLight) { const p = o.getWorldPosition(new T.Vector3()); lights.push({ kind: o.type, name: o.name, strength: +o.intensity.toFixed(4), colour: "#" + o.color.getHexString(), placeM: p.toArray().map((v) => +v.toFixed(3)), castsShadow: !!o.castShadow, seen: o.visible }); } }); }
     const ballsPlaceM = {}; if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) ballsPlaceM[n] = b.getWorldPosition(new T.Vector3()).toArray().map((v) => +v.toFixed(5)); }
-    return { data, eyeShapes: mount ? eyeShapes : null, ballsTurnDeg: mount ? ballsTurnDeg : null, ballsPlaceM: mount ? ballsPlaceM : null, lights: root ? lights : null };
+    // B1919 (2) (a): where each ball and what it hangs on stand in the room at the still (read only), for eye_aim.py
+    const ballsInTheRoom = {}; if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) ballsInTheRoom[n] = { world: b.matrixWorld.elements.map((v) => +v.toFixed(7)), hangsOn: b.parent.name, hangsOnWorld: b.parent.matrixWorld.elements.map((v) => +v.toFixed(7)), turn: b.quaternion.toArray().map((v) => +v.toFixed(7)) }; }
+    return { data, eyeShapes: mount ? eyeShapes : null, ballsTurnDeg: mount ? ballsTurnDeg : null, ballsPlaceM: mount ? ballsPlaceM : null, lights: root ? lights : null, ballsInTheRoom: mount ? ballsInTheRoom : null };
   }, { PLACE, AIM, FOV, LOOK });
   fs.writeFileSync(out, Buffer.from(data.split(",")[1], "base64"));
   const own = path.join(root, `public/assets/men/donnie-head.${tier}.glb`);
   fs.writeFileSync(out + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/ring_still.mjs", checkout: { commit: git("rev-parse HEAD"), parents: git("rev-list --parents -n 1 HEAD").split(" ").slice(1), filesThatDifferFromTheCommit: git("status --porcelain").split("\n").filter(Boolean).length },
     page: url, tier, head: head ? { file: head, sha256: sha(head), timesAsked: served } : { file: own, sha256: sha(own), is: "the checkout's own" },
     lookJsonSha256: sha(path.join(root, "config/look.json")), camera: { placeM: PLACE, aimM: AIM, fovDeg: FOV }, px: PX, state: `tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [${LOOK}] since 1080; still of view eyes`,
-    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the number ${FOV} handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, ballsTurnAtTheStillDeg: ballsTurnDeg, eyeballsMiddlesInTheRoomM: ballsPlaceM, lights: lights ?? undefined, face: hisOwn ? undefined : { name: "rest, the look held on the place given", shapes: {} }, pageErrors: errors, pngSha256: sha(out) }, null, 1));
+    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the number ${FOV} handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, ballsTurnAtTheStillDeg: ballsTurnDeg, eyeballsMiddlesInTheRoomM: ballsPlaceM, lookHeldOnM: hisOwn ? undefined : LOOK, eyeballsInTheRoom: ballsInTheRoom ?? undefined, lights: lights ?? undefined, face: hisOwn ? undefined : { name: "rest, the look held on the place given", shapes: {} }, pageErrors: errors, pngSha256: sha(out) }, null, 1));
   console.log(JSON.stringify({ out, errors: errors.length, served }));
 } finally { await browser.close(); stop(); }
