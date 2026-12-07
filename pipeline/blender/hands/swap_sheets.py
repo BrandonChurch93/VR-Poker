@@ -112,4 +112,5 @@ def main():
               + f"; {len(before) - len(changed)} of {len(before)} byte ranges as they lay")
 
 
-main()
+if __name__ == "__main__":
+    main()
