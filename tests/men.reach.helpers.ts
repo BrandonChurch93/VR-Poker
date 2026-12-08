@@ -142,6 +142,15 @@ export interface NightMeasure {
    * could not be drawn (0, or the rows are short).
    */
   wayIn: Record<Man, { ways: WayIn[]; unseen: number }>;
+  /**
+   * THE ACTION'S FIRST TICK (the lead's B3063 (3), B3103, Dec 7, 2026). By man, over his pushes that got stacks of
+   * their own (stamped with the action on the tick after it began): `stamped`, those whose stacks already carried
+   * the table's stamp of the move, and no `mvSince`, on the action's first tick; `stampedLater`, of them, those
+   * whose reach's share (the draw's own `reached.share`) on the first tick is not the share of the tick after (the
+   * same step of the clip); `unstamped`, those with no stamp on the first tick (the move is said on that very
+   * tick), and `unstampedLater` of them alike.
+   */
+  firstTick: Record<Man, { reaches: number; stamped: number; stampedLater: number; unstamped: number; unstampedLater: number; first: string[] }>;
 }
 
 /** One way in of a hand to its stacks. Metres. */
@@ -207,7 +216,8 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
   await readTheList();
   const night = startNight({ preset: preset as never, seed, mode: "capture", ...(ticks === undefined ? { autoplay: true } : {}) });
   const until = ticks === undefined ? 400000 : ticks;
-  const out: NightMeasure = { seed, preset, over: false, endTick: 0, rows: [], noSteps: [], drawings: 0, inHand: 0, piercesInHand: [], piercesElse: [], padsUnder: { Vince: 0, Donnie: 0 }, padsUnderMostM: { Vince: 0, Donnie: 0 }, wristStepMostM: { Vince: 0, Donnie: 0 }, wristStepMostAt: { Vince: "", Donnie: "" }, wayIn: { Vince: { ways: [], unseen: 0 }, Donnie: { ways: [], unseen: 0 } } };
+  const out: NightMeasure = { seed, preset, over: false, endTick: 0, rows: [], noSteps: [], drawings: 0, inHand: 0, piercesInHand: [], piercesElse: [], padsUnder: { Vince: 0, Donnie: 0 }, padsUnderMostM: { Vince: 0, Donnie: 0 }, wristStepMostM: { Vince: 0, Donnie: 0 }, wristStepMostAt: { Vince: "", Donnie: "" }, wayIn: { Vince: { ways: [], unseen: 0 }, Donnie: { ways: [], unseen: 0 } }, firstTick: { Vince: { reaches: 0, stamped: 0, stampedLater: 0, unstamped: 0, unstampedLater: 0, first: [] }, Donnie: { reaches: 0, stamped: 0, stampedLater: 0, unstamped: 0, unstampedLater: 0, first: [] } } };
+  const firstWas: Record<Man, { since: number; action: string; stamped: boolean; share: number } | null> = { Vince: null, Donnie: null };
   const open = new Map<string, StackRow & { prev: number[] | null; prevPart: string; landed: boolean }>();
   const wristWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
   const sliceWas: Record<Man, unknown> = { Vince: null, Donnie: null };
@@ -234,8 +244,25 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         joint[who].wrist.getWorldPosition(v);
         wristWas[who] = [v.x, v.y, v.z];
       }
-      const shown = man.drawAt(w, w.tick) as { now: { name: string; step: number; as: string }; drawn: { name: string; step: number } };
+      const shown = man.drawAt(w, w.tick) as { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; reached?: { share: number } | null };
       const now = shown.now;
+      {
+        // The action's first tick and the tick after: the stamp on his stacks, and the reach's share drawn.
+        const sl = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[who]!;
+        const share = shown.reached ? shown.reached.share : 0;
+        const was = firstWas[who];
+        if (was && w.tick === was.since + 1 && sl.actionSince === was.since && mine.some((t) => t.data.mvSince === was.since)) {
+          const f = out.firstTick[who];
+          const later = Math.abs(share - was.share) > 1e-9;
+          f.reaches++;
+          if (was.stamped) f.stamped++;
+          else f.unstamped++;
+          if (later && was.stamped) f.stampedLater++;
+          if (later && !was.stamped) f.unstampedLater++;
+          if (later && was.stamped && f.first.length < 4) f.first.push(`seed ${seed} tick ${was.since}, his "${was.action}": share ${was.share.toFixed(3)} on the first tick, ${share.toFixed(3)} on the tick after`);
+        }
+        firstWas[who] = PUSH_ACTIONS.has(sl.action) && sl.actionSince === w.tick ? { since: w.tick, action: sl.action, stamped: mine.some((t) => typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number"), share } : null;
+      }
       man.root.updateMatrixWorld(true);
       const seen = new Set<THREE.Skeleton>();
       const pts: number[][] = [];

@@ -124,6 +124,21 @@ const hold = (tier: Tier, nights: readonly NightMeasure[], label: string, whole:
     expect(count((n) => n.wayIn[who].unseen), `${who}: first steps of a way in not seen`).toBe(0);
     for (const w of own) expect(w.mostM, `${who}: the longest wrist step of the way in at ${w.at}, its even step ${mm(evenStepM(w))} mm`).toBeLessThanOrEqual(Math.max(BAR_M, evenStepM(w) + 0.002));
   }
+  // THE ACTION'S FIRST TICK (the lead's B3063 (3) and B3103, Dec 7, 2026; the wrist's builder's reading: the right
+  // hold's first share was drawn one tick after the action's first whole step, 20 to 50 mm on a tick between two
+  // steps of the body). The bar, said here and not tuned toward: on every push whose stacks already carry the
+  // table's stamp of the move on the action's first tick, the reach's share on that tick is the share of the tick
+  // after (the same step of the clip): 0 drawn later. SEEN FAILING FIRST without the hunk in reach.ts `onMove`
+  // (the numbers are in the commit). The pushes with no stamp on their first tick (the game says the move on
+  // that very tick, and the table's stamp is not readable before the draw) are printed and hold no bar here:
+  // they keep the one-tick hold until the table's order of steps gives the stamp a tick sooner (the lead's B3021 (3)).
+  for (const who of MEN) {
+    const f = nights.map((n) => n.firstTick[who]);
+    const sum = (g: (x: (typeof f)[number]) => number): number => f.reduce((a, x) => a + g(x), 0);
+    console.log(`THE FIRST TICK ${who}, ${label}, ${tier}: pushes with stacks of their own ${sum((x) => x.reaches)} (${f.map((x) => x.reaches).join(", ")} by seed); the stamp lies on the action's first tick in ${sum((x) => x.stamped)} (${f.map((x) => x.stamped).join(", ")}), the first share drawn a tick later in ${sum((x) => x.stampedLater)} of them; no stamp on the first tick in ${sum((x) => x.unstamped)} (${f.map((x) => x.unstamped).join(", ")}), the first share a tick later in ${sum((x) => x.unstampedLater)} of them, PRINTED, NO BAR${f.some((x) => x.first.length) ? `; the first: ${f.flatMap((x) => x.first).slice(0, 4).join(" | ")}` : ""}`);
+    if (whole) expect(sum((x) => x.stamped), `${who}: pushes whose stacks carry the stamp on the action's first tick`).toBeGreaterThan(0);
+    expect(sum((x) => x.stampedLater), `${who}: pushes whose stamp lies on the action's first tick and whose first share is drawn a tick later; the first: ${f.flatMap((x) => x.first).slice(0, 4).join(" | ")}`).toBe(0);
+  }
   expect(inHand, "pierces while the hand has a stack").toEqual([]);
   // The lead's B853 (2): 0 drawings of a push clip with a wrist or an elbow under the felt, with a stack or without.
   expect(other, "a wrist or an elbow under the felt at other times of a push clip").toEqual([]);
