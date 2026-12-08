@@ -3235,3 +3235,15 @@ All MEASURED unless marked.
 - On 8c893532, browser, tests/faces.eye-disc-drawn (1 file, 8 rows), twice beside the chain's unit group: rough 3 passed + 1 expected failure (Vince's Row B rough passes); the film rows 4 not run, "Hook timed out in 180000ms" both times. The same file on 5417033e beside the same load is being read to say whether the lay turned it.
 - On 45cbfd61 the record's row for public/assets/men/sal-head.film.glb no longer equals the file: the record and the made files are made again before any push of it.
 - The chain on 4d0d1f05: the men's unit group running since 4:26 PM.
+
+### Heartbeat, clock read 5:14:28 PM MT (Dec 7): the side branch at a5ba310d; the first mouth's fitted pair laid, its record made again, its made files being made
+
+All MEASURED unless marked.
+
+- Side branch pushed 4:59 PM: 8c893532fb3e3eb80a70f418d38e9242d225acda (the faces' ee5bb956). Pushed 5:06 PM: a5ba310dce0f3d3d9146278c598f5d90a6bf24ab (tree d0048a27639e1221d7ea5c21393d65591f7f88ab), the glass holds' pair 7f2dd1c0 + 3b3e8c97. next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- On a5ba310d: tsc exit 0; `npx tsx src/scenes/men/sipyaw.tool.ts --check` exit 0, "same", 52 rows; `npx vitest run --project unit tests/men.farwrists tests/men.siprelease tests/men.sipcuthome tests/men.sip.test tests/table.dealjoin tests/shop.economy-stress tests/hands.playthrough` (7 files, 42 rows): 42 passed. Donnie's right wrist's longest step 59.5 mm at 20 degrees on both tiers against 60.
+- tests/faces.eye-disc-drawn (browser, 1 file, 8 rows) on 8c893532 beside the chain's unit group, twice: rough 3 passed + 1 expected failure; film 4 rows not read, the film beforeAll "Hook timed out in 180000ms". On 5417033e beside the same load: the same hook the same way, and Vince's Row B rough red (10.14 px against 7). The third reader is asked for the film rows.
+- Laid, not pushed: 45cbfd61819a3154baa8f7d38a9a037b9ebc40e6 the first mouth's 9795b812 -> 8e37ac28815aa3303e5ca8ca4237dde90dd83d32 the record made again (one sha256 row moved: public/assets/men/sal-head.film.glb e9374e76 -> 0fb38430; no number moved). The made files are being made on it.
+- The chain on 4d0d1f05: the men's unit group (149 files, 822 rows) 821 passed + 1 expected failure, 1,956.73 s; tests/page.defer-load 10 of 10.
+- STATED by the back reader: the unit project whole on 9f8836b5, 599 files (592 passed, 4 failed, 3 skipped), 5,140 rows: 5,082 passed, 5 failed (laugh-squeeze, smile-scowl, sal-laugh-eye-arch two marked rows that pass, faces.laugh mended since by the faces' 284b5e34), 21 expected failures, 32 skipped; 3,073 s. His nights project runs on a5ba310d since 5:12 PM.
+- Order from the lead (B2968 (4)): 45cbfd61, the table's 6b7bfbcd (two marks named by B2962 (3)), the page's 70e2416b8, the page's e2da083ca with b265155be, the wrist's 79626a6e, the men's road B. Held: the shop's 4641b6f9 (six new marks in tests/shop.drawnhead not yet named to me), the light's 5cfc8e16, the hands' 7273cb69 and 7329c54a, Sal's head's 69909600a and 73f2fef20, Sal's second's ac4c4bf1.
