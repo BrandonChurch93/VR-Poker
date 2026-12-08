@@ -22,6 +22,13 @@ const SEEDS = [2, 3, 1987] as const;
 /** Milliseconds a test of whole nights may take. */
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+// SEEDS 3 AND 1987 WRITTEN AGAIN (Dec 8, 2026; the lead's B3923 (1), B3949 and B3963 (2)): seed 3 661d1469c24b88b1 became
+// a62cb5907cf039ee and seed 1987 17f7f3c7b2c59215 became ce02366e72ee7eff; the last ticks and seed 2 did not move.
+// WHY THE OLD VALUES COME BACK: these two are the chains this file was first written with (4d96069d, Dec 2, at the
+// same last ticks). The cue row D2.r02 has its file again (the sound's e237e763), so world.talk again holds every row
+// the talk asks for in these nights, as it did before the faces' gate cb7d7f69; world.game alone did not move
+// (GAME_ALONE below). They are the chains of MAIN's nights (seed 3 ends at tick 96,524 here) and belong to main's
+// line alone: a line whose seed-3 night has another last tick has another chain, read there.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
