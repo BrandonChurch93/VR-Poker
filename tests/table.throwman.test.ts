@@ -11,7 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import { HAND, SEATS, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
-import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { halfOf, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
 import { startNight } from "../src/capture/worldtake";
 
@@ -272,6 +272,151 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(got.r.hit, "a hit row on Vince").toBeTruthy();
     expect(Math.abs(got.seat - got.r.post), "from his post and its own radius").toBeLessThanOrEqual(0.01);
   });
+
+  // (The lead's B2970 (2), 5:11 PM MT: "it is put out along the ellipsoid's own normal at the place where it
+  // would enter, so from above it stops on the head. By this it never moves more than 50 mm in a tick, and it
+  // is never drawn more than 10 mm inside the solid. If the solver cannot hold all three at once, take your
+  // (c). Rows first, seen red.")
+  // A THING THAT COMES DOWN ON HIM. Over his head's underside a man is his head alone, so a thing can come
+  // down on his crown or on his shoulders (the post's top) from above. It is not put out sideways in one
+  // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops where it meets him, it is said
+  // hit on him with the speed it came with, and it goes off him, then falls beside him.
+  // DESIGN CHOICES OF THE TABLE'S BUILDER in src/scenes/table/things.ts (the lead's B3006 (1): each stands for now):
+  //   Dec 7, 2026: no bounce on a man: what of its speed goes into him is taken away. NOT MET against a real throw; on the list for the whole hand's look (Phase 7).
+  //   Dec 7, 2026: it goes off him at SIM.railSlipSpeed (0.3 m/s) at the least, seen from above.
+  //   Dec 7, 2026: while it lies on him, what it meets of him sideways is not said hit again (the key t.data.cameTick on the thing).
+  /** Over this height nothing but him is there: the table's rail is at 0.752 m. */
+  const OVER_TABLE = 1.0;
+  const fallen = (kind: string, d: Drawn) => {
+    const lowest = gapTo(d, [0, 9, 0], 0, 0).low;
+    // The head seen from above, in 7,381 points of its skin: a fall line nearer one of them than the thing's radius comes down on it.
+    const shadow: [number, number][] = [];
+    const skin: Vec3[] = [];
+    for (let i = 0; i <= 60; i++) for (let j = 0; j < 121; j++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      const lon = (2 * Math.PI * j) / 121;
+      const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      shadow.push([d.p[0] + q[0], d.p[2] + q[2]]);
+      skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+    }
+    let falls = 0, up = 0, upAt = "", inHead = 0, inHeadAt = "", over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
+    for (let ix = -4; ix <= 8; ix++) for (let iz = -4; iz <= 4; iz++) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+      system.init(world, ctx);
+      let tick = 0;
+      const step = () => { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+      step();
+      step();
+      const x0 = SEAT[0] + ix * 0.07;
+      const z0 = SEAT[1] + iz * 0.07;
+      const t = makeThing(world.things, kind, [x0, 2.0, z0], { id: "fall.1", owner: "You" });
+      letFly(t, [0, 0, 0]);
+      falls++;
+      const r = radiusOf(t);
+      const half = halfOf(t);
+      // Does its line come down on him: by 5 mm or more inside his head's shadow or his post's, or by 5 mm or more clear of both.
+      const toHead = Math.min(...shadow.map(([sx, sz]) => Math.sqrt((sx - x0) ** 2 + (sz - z0) ** 2))) - r;
+      const toPost = Math.sqrt((x0 - SEAT[0]) ** 2 + (z0 - SEAT[1]) ** 2) - SEATS.Vince.solidRadius - r;
+      const on = Math.min(toHead, toPost) < -0.005;
+      const off = Math.min(toHead, toPost) > 0.005;
+      let px = t.p[0], pz = t.p[2], hit = 0, hits = 0;
+      for (let i = 0; i < 240; i++) {
+        const wasUnder = t.p[1] - half;
+        const wasY = t.p[1];
+        step();
+        for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { hits++; if (hit === 0) hit = h.speed; }
+        const side = Math.sqrt((t.p[0] - px) ** 2 + (t.p[2] - pz) ** 2);
+        const at = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`;
+        if (wasUnder > OVER_TABLE) { if (side > over) { over = side; overAt = at; } } else if (side > low) { low = side; lowAt = at; }
+        if (t.p[1] - wasY > up) { up = t.p[1] - wasY; upAt = at; }
+        // How deep the head's skin stands in the thing at the end of the tick (7,381 points of it).
+        if (Math.abs(t.p[1] - d.p[1]) < 0.5 && Math.abs(t.p[0] - d.p[0]) < 0.5 && Math.abs(t.p[2] - d.p[2]) < 0.5) {
+          for (const q of skin) {
+            const dy = half - Math.abs(q[1] - t.p[1]);
+            if (dy <= inHead) continue;
+            const flat = r - Math.sqrt((q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2);
+            if (flat <= inHead) continue;
+            inHead = Math.min(dy, flat);
+            inHeadAt = at;
+          }
+        }
+        px = t.p[0];
+        pz = t.p[2];
+        const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+        const sunk = lowest - (t.p[1] - half);
+        if (seat < SEATS.Vince.solidRadius + r - 0.001 && sunk > deepest) { deepest = sunk; deepestAt = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), tick +${i}`; }
+      }
+      rows = Math.max(rows, hits);
+      if (on) { onHim++; if (hit > 0) { said++; least = Math.min(least, hit); } }
+      if (off) { clear++; if (hit > 0) clearSaid++; }
+      if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
+    }
+    return { falls, up, inHead, over, low, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+  };
+  /** Each grid of falls is read once and kept for the rows that read it. */
+  const kept = new Map<string, ReturnType<typeof fallen>>();
+  const fallenOnce = (kind: string, name: string, d: Drawn) => {
+    const key = `${kind} ${name}`;
+    if (!kept.has(key)) kept.set(key, fallen(kind, d));
+    return kept.get(key)!;
+  };
+  const comesDown = (name: string, d: Drawn) => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
+      const got = fallenOnce(kind, name, d);
+      lines.push(got.line);
+      bars.push(() => {
+        expect(got.onHim, `${kind}: falls that come down on him`).toBeGreaterThan(10);
+        expect(got.over, `${kind}: the largest sideways step in a tick over the table's height`).toBeLessThanOrEqual(0.05);
+        expect(got.said, `${kind}: every fall that comes down on him is said hit on Vince`).toBe(got.onHim);
+        expect(got.least, `${kind}: the least speed of those hit rows`).toBeGreaterThan(2);
+        expect(got.rows, `${kind}: hit rows on him in one fall`).toBeLessThanOrEqual(2);
+        expect(got.clearSaid, `${kind}: falls clear of him said hit on Vince`).toBe(0);
+        expect(got.up, `${kind}: the largest step up in a tick`).toBeLessThanOrEqual(0.05);
+        expect(got.inHead, `${kind}: his head's skin in the thing at a tick's end (B2970 (2): never more than 10 mm inside the solid)`).toBeLessThanOrEqual(0.01);
+        expect(got.deepest, `${kind}: under his head's underside while over his post (B2970 (2))`).toBeLessThanOrEqual(0.01);
+        expect(got.inPost, `${kind}: at rest within his post`).toBe(0);
+      });
+    }
+    console.log(`MEASURED let fall from 2.0 m over a grid of 0.07 m about Vince's seat, his drawn head ${name} (middle (${d.p.map((v) => v.toFixed(3)).join(", ")})):\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
+  };
+
+  it("a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post", () => {
+    comesDown("upright", UPRIGHT);
+  }, 60000);
+
+  it("a thing that comes down on him, leaning and bowed: the same", () => {
+    comesDown("leaning", LEANING);
+  }, 60000);
+
+  // THE BAR AS IT STOOD (the lead's B3006 (2), Dec 7, 2026: "put the bar as it was back as a second row beside
+  // the new one, with a NOT MET mark if it is red, and say in one line what it reads on your tip. No bar goes
+  // or narrows without a mail first."). In 49806e38 the sideways bar read every tick of the fall; 103dbb80
+  // narrowed it to the ticks with the underside over 1.0 m without a mail. Under that height the thing also
+  // meets the table's side, the rail and the floor (one step traced: a boombox, 81.4 mm, "hit on table" at
+  // 0.87 m; the cause of the others is UNKNOWN).
+  const atEveryHeight = (name: string, d: Drawn) => {
+    const lines: string[] = [];
+    let worst = 0;
+    for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
+      const got = fallenOnce(kind, name, d);
+      const most = Math.max(got.over, got.low);
+      worst = Math.max(worst, most);
+      lines.push(`${kind} ${(most * 1000).toFixed(1)} mm (over 1.0 m ${(got.over * 1000).toFixed(1)} mm, lower ${(got.low * 1000).toFixed(1)} mm)`);
+    }
+    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; NOT MET (B3006 (2)), the bar 50 mm: ${lines.join("; ")}`);
+    expect(worst, "the largest sideways step in a tick at any height").toBeLessThanOrEqual(0.05);
+  };
+  it.fails("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+    atEveryHeight("upright", UPRIGHT);
+  }, 60000);
+  it.fails("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+    atEveryHeight("leaning", LEANING);
+  }, 60000);
 
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
