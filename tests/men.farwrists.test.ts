@@ -4,7 +4,8 @@
 // 60").
 //
 // What it reads. (1) src/scenes/men/sipyaw.rows.json: the tool's reading (src/scenes/men/sipyaw.tool.ts) of every
-// sip of his whole and cut by his rest after each step, at 13 turns of the look's shoulders, on both tiers, with a
+// sip of his whole and cut by his rest after each step, at 15 asked turns of the look's shoulders (9 different yaws
+// of his: see BETWEEN THE LOOKS below), on both tiers, with a
 // wrist's step its way from one drawn step to the next. The file is made by `npx tsx src/scenes/men/sipyaw.tool.ts
 // --write` and held to the tree by `--check`; this row reads the file and walks nothing. The bar is the file's own,
 // 60 mm (B843 (2)): said here, not tuned toward. (2) The share of the look's turn taken off on each step of his
@@ -27,6 +28,18 @@
 // of his three sips whole and 38 are ways home after a cut passing the clip's step 1.
 // THE MEND (the next commit): the same whole share laid by the clip's own step, little on steps 1 and 2 and most on
 // steps 3 and 4 (SIP_RELEASE.Donnie in src/scenes/men/sip.ts).
+//
+// BETWEEN THE LOOKS (the lead's B2973 (2) and B2979 (2), Dec 7, 2026). The file's 13 asked looks stood at 8 different
+// yaws a man: a look asked beyond a man's span stands at its end (Donnie's shoulders' yaw at rest goes from -2.0 to
+// 20.0 degrees, Vince's from -20.0 to 2.2). MEASURED on agent/whole-game-inhand a5ba310d with the tool's row of
+// turns asked at every whole degree from -20 to 20 (a tool run; no file of it landed), rough and film alike:
+//   Donnie, 23 different yaws: 0 steps of his right wrist over 60 mm; the longest 59.5 mm at 20.0, the end of his
+//     span (51.5 mm up to 7.8, then never falling: 53.8 at 12.1, 56.2 at 15.9, 57.5 at 18.0, 57.9 at 19.0); the
+//     room 0.5 mm. His left wrist 33.9 mm at the most. Hand and forearm: 0 of 43,392 reads a tier inside the glass.
+//   Vince, 24 different yaws: 0 steps of a wrist over 60 mm; the longest 58.6 mm at -16.8 (his right; the file as
+//     it stood read 58.4 at -16.1); the room 1.4 mm. Hand and forearm: 0 of 44,520 reads a tier inside the glass.
+// So the tool's row of turns got Vince's -17 and Donnie's 19: 15 asked looks, 9 different yaws a man, and this row's
+// titles say both numbers. Between two whole degrees nothing is read. No bar's number changed; 60 mm stands.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { lookOffAt, SIP_RELEASE, type SipRow } from "../src/scenes/men/sip";
@@ -40,11 +53,14 @@ describe("Donnie's right wrist at every turn of the look, whole sips and sips cu
   const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; insideMm: number; rows: YawRow[] };
   const his = file.rows.filter((r) => r.man === "Donnie");
 
-  it("no step of his right wrist is over 60 mm at any of the 13 looks on either tier (the room is 0.5 mm: the longest is 59.5 mm at 20.0 degrees; the bar stays 60)", () => {
+  it("no step of his right wrist is over 60 mm at any of the 15 asked looks, which stand at 9 different yaws of his shoulders, on either tier (the room is 0.5 mm: the longest is 59.5 mm at 20.0 degrees; the bar stays 60)", () => {
     expect(file.barMm).toBe(60);
-    expect(his.length).toBe(26);
-    expect(his.filter((r) => r.tier === "rough").length).toBe(13);
-    expect(his.filter((r) => r.tier === "film").length).toBe(13);
+    expect(his.length).toBe(30);
+    for (const tier of ["rough", "film"]) {
+      const rows = his.filter((r) => r.tier === tier);
+      expect(rows.length, `${tier}: asked looks`).toBe(15);
+      expect(new Set(rows.map((r) => r.yawAtRest)).size, `${tier}: different yaws at rest`).toBe(9);
+    }
     const over: string[] = [];
     const longest: Record<string, { mm: number; yaw: number }> = {};
     for (const r of his) {
@@ -55,11 +71,11 @@ describe("Donnie's right wrist at every turn of the look, whole sips and sips cu
         over.push(`${r.tier}, look ${r.lookDegrees}, the shoulders' yaw at rest ${r.yawAtRest}: ${w.stepsOver} steps over ${file.barMm} mm (before the grab ${w.beforeGrab.stepsOver}, between ${w.between.stepsOver}, after back ${w.afterBack.stepsOver}, at rest ${w.rest.stepsOver}), the longest ${w.longestMm} mm`);
       }
     }
-    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, Donnie's right wrist over his 13 looks: ${Object.entries(longest).map(([tier, v]) => `${tier} the longest step ${v.mm} mm at ${v.yaw} degrees, ${Math.abs(file.barMm - v.mm).toFixed(1)} mm ${v.mm <= file.barMm ? "under" : "over"} the bar`).join("; ")}; rows with a step over the bar ${over.length} of ${his.length}${over.length ? `: ${over.join(" | ")}` : ""}`);
+    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, Donnie's right wrist over his 15 asked looks (9 different yaws): ${Object.entries(longest).map(([tier, v]) => `${tier} the longest step ${v.mm} mm at ${v.yaw} degrees, ${Math.abs(file.barMm - v.mm).toFixed(1)} mm ${v.mm <= file.barMm ? "under" : "over"} the bar`).join("; ")}; rows with a step over the bar ${over.length} of ${his.length}${over.length ? `: ${over.join(" | ")}` : ""}`);
     expect(over).toEqual([]);
   });
 
-  it("at the same 13 looks his hand and his forearm and cuff have 0 points more than 2 mm inside his standing glass, its wall and its hollow apart (B1161)", () => {
+  it("at the same 15 asked looks (9 different yaws) his hand and his forearm and cuff have 0 points more than 2 mm inside his standing glass, its wall and its hollow apart (B1161)", () => {
     expect(file.insideMm).toBe(2);
     const inside: string[] = [];
     let reads = 0;
@@ -68,7 +84,7 @@ describe("Donnie's right wrist at every turn of the look, whole sips and sips cu
       expect(p.reads, `${r.tier} ${r.yawAtRest} ${name}: reads`).toBeGreaterThan(0);
       if (p.readsInWall > 0 || p.readsInHollow > 0) inside.push(`${r.tier} ${r.yawAtRest} ${name}: ${p.readsInWall} reads in the wall, ${p.readsInHollow} in the hollow`);
     }
-    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, Donnie's hand and forearm against his standing glass: ${reads} reads over 26 rows, with a point more than ${file.insideMm} mm inside ${inside.length}${inside.length ? `: ${inside.join(" | ")}` : ""}`);
+    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, Donnie's hand and forearm against his standing glass: ${reads} reads over ${his.length} rows, with a point more than ${file.insideMm} mm inside ${inside.length}${inside.length ? `: ${inside.join(" | ")}` : ""}`);
     expect(inside).toEqual([]);
   });
 });
