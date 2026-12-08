@@ -32,7 +32,7 @@
  },
  "files": {
   "donnie-head.film.glb": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "faces": {
     "rest": {
      "upperRow": {
@@ -85,7 +85,7 @@
    }
   },
   "donnie-head.rough.glb": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "headSha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
    "faces": {
     "rest": {
      "upperRow": {

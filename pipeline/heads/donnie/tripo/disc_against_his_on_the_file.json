@@ -20,7 +20,7 @@
  "unit": "mm in the head's frame, degrees",
  "heads": {
   "named.rough": {
-   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
    "file": "donnie-head.rough.glb",
    "eyes": {
     "eyeball_L": {
@@ -30,16 +30,16 @@
       -19.08
      ],
      "discsMiddleMm": [
-      45.41,
+      45.45,
       1.47,
-      5.43
+      5.88
      ],
      "hisPaintedDiscsMiddleMm": [
       45.28,
       1.48
      ],
-     "apartFromHisMm": 0.13,
-     "towardTheNoseOfHisMm": -0.13,
+     "apartFromHisMm": 0.17,
+     "towardTheNoseOfHisMm": -0.17,
      "upOfHisMm": -0.01,
      "forwardFromTheHeadsForwardDeg": 6.1,
      "forwardToHisLeftDeg": 6.09,
@@ -57,17 +57,17 @@
       -19.32
      ],
      "discsMiddleMm": [
-      -45.92,
-      0.66,
-      5.26
+      -45.95,
+      0.67,
+      5.71
      ],
      "hisPaintedDiscsMiddleMm": [
       -45.84,
       0.63
      ],
-     "apartFromHisMm": 0.08,
-     "towardTheNoseOfHisMm": -0.08,
-     "upOfHisMm": 0.03,
+     "apartFromHisMm": 0.12,
+     "towardTheNoseOfHisMm": -0.11,
+     "upOfHisMm": 0.04,
      "forwardFromTheHeadsForwardDeg": 4.45,
      "forwardToHisLeftDeg": -4.25,
      "forwardDownDeg": -1.32,
@@ -81,7 +81,7 @@
    "theTwoForwardsApartDeg": 10.46
   },
   "named.film": {
-   "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "file": "donnie-head.film.glb",
    "eyes": {
     "eyeball_L": {
