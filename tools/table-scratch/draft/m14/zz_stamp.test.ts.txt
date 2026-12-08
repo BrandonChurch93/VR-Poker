@@ -1,0 +1,37 @@
+import { it } from "vitest";
+import type { Thing, World } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+
+it("stamp tick", () => {
+  const KINDS = ["ante", "bet", "call", "raise"];
+  const sum: Record<string, number> = {};
+  let all = 0;
+  const lines: string[] = [];
+  for (const seed of [2, 1987, 3]) {
+    const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true });
+    const world = (): World => night.engine.world as World;
+    const seen = new Set<string>();
+    // The man's action and its start as they stood after each stepped tick.
+    const was: Record<string, { action: string; since: number }> = {};
+    let n = 0;
+    for (; n < 400000 && !world().game.over; n++) {
+      night.engine.step(1);
+      const w = world();
+      const stepped = w.tick - 1;
+      for (const t of w.things.list as Thing[]) {
+        const d = t.data;
+        if (!d || typeof d.mvSeat !== "string" || (d.mvSeat !== "Vince" && d.mvSeat !== "Donnie") || !KINDS.includes(String(d.mvKind))) continue;
+        const key = `${t.id}|${String(d.mvFirst)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        all++;
+        const man = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[d.mvSeat]!;
+        const first = Number(d.mvFirst);
+        const k = `stamp first read after tick first${stepped - first >= 0 ? "+" : ""}${stepped - first}; his action then began on first${man.actionSince - first >= 0 ? "+" : ""}${man.actionSince - first}; mvSince ${typeof d.mvSince === "number" ? `first${d.mvSince - first >= 0 ? "+" : ""}${d.mvSince - first}` : "none yet"}`;
+        sum[k] = (sum[k] ?? 0) + 1;
+      }
+    }
+    lines.push(`seed ${seed}: ${world().game.over ? "over" : "not over"} at tick ${world().tick}`);
+  }
+  console.log(`ZZ ${all} reaches (stacks of Vince and Donnie on an ante, bet, call or raise; night.first, seeds 2, 1987, 3; ${lines.join("; ")}):\n${Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([k, v]) => `ZZ ${v}  ${k}`).join("\n")}`);
+}, 600000);

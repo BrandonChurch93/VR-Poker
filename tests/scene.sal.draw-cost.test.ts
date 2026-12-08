@@ -25,7 +25,7 @@ describe("Sal draw cost (B1411 (3))", () => {
     ["rough", 1.6],
   ] as const) {
     it(`${tier}: sal.draw stays <= ${maxMsPerTick} ms/tick across ${TICKS} ticks of night.first seed ${SEED}`, async () => {
-      readTheList();
+      await readTheList();
       const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
       const root = new THREE.Group();
       const stage = {

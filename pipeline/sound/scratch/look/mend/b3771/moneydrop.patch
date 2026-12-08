@@ -1,0 +1,123 @@
+diff --git a/src/sound/loader.ts b/src/sound/loader.ts
+index ab411cba2..3cb204edc 100644
+--- a/src/sound/loader.ts
++++ b/src/sound/loader.ts
+@@ -149,6 +149,7 @@ export const PLAYED_AHEAD: readonly string[] = [
+   "cards.slide",
+   "money.push",
+   "money.rake",
++  "money.drop",
+   "table.knock",
+   "keys.drop",
+   "lamp.chain",
+diff --git a/src/sound/plan.json b/src/sound/plan.json
+index 58012bb30..4ba3ca0b8 100644
+--- a/src/sound/plan.json
++++ b/src/sound/plan.json
+@@ -70,17 +70,6 @@
+    "holds": "cards",
+    "why": "the row says \"the cards on the floor\"; the cards are the table's; the floor is the room's"
+   },
+-  {
+-   "id": "money.drop",
+-   "thing": "the pile in the middle",
+-   "mark": "RULED",
+-   "ruling": "B234",
+-   "unit": "table",
+-   "phase": 4,
+-   "says": "stacks dropped or tossed onto the pot",
+-   "holds": "money",
+-   "why": "the row says \"stacks dropped or tossed onto the pot\""
+-  },
+   {
+    "id": "money.roll",
+    "thing": "the roll",
+diff --git a/tests/livesound.loader.test.ts b/tests/livesound.loader.test.ts
+index fa76e6b5a..5b4f1da78 100644
+--- a/tests/livesound.loader.test.ts
++++ b/tests/livesound.loader.test.ts
+@@ -170,7 +170,7 @@ describe("the order of loading", () => {
+       expect(loadRank(id, "sound").ahead, id).toBe(true);
+     }
+   });
+-  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
++  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 174,286 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
+     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
+     const text = readFileSync("public/audio/manifest.json", "utf8");
+     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
+@@ -213,7 +213,8 @@ describe("the order of loading", () => {
+     expect(order.length).toBe(inQueue);
+     const ahead = PLAYED_AHEAD.flatMap((id) => list.items[id].pieces.map((p) => p.file));
+     const beds = Object.entries(list.items).filter(([id, item]) => loadRank(id, item.kind).rank === 0).flatMap(([, item]) => item.pieces).length;
+-    expect([beds, ahead.length]).toEqual([8, 44]);
++    // 44 until the table played money.drop (four files; src/scenes/table/moneydrop.ts, the lead's B3724 (3)).
++    expect([beds, ahead.length]).toEqual([8, 48]);
+     const place = (file: string) => order.indexOf(file) + 1;
+     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
+     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
+@@ -226,19 +227,24 @@ describe("the order of loading", () => {
+     // THE NEW ORDER: the 8 beds, the nine lines of the night's opening on this list (E1.01, three of E3,
+     // five of A1), the 44 played files, then every other line: the last played file is the 61st, nine
+     // files and 25,714 ms later than it was, and the first line is the 9th file.
+-    expect(Math.round(askedMs.get(last) as number)).toBe(162857);
+-    expect(place(last)).toBe(61);
++    //   expect(Math.round(askedMs.get(last) as number)).toBe(162857); expect(place(last)).toBe(61);
++    //   and the first line that is not of the opening was the 62nd.
++    // WITH money.drop PLAYED (four files more ahead of the lines): the last played file is the 65th, asked
++    // for 174,286 ms after the first file, 11,429 ms later; every line but the nine waits those four files.
++    expect(Math.round(askedMs.get(last) as number)).toBe(174286);
++    expect(place(last)).toBe(65);
+     const opening = order.slice(beds, beds + 9);
+     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
+     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
+     // The first line that is not of the opening comes after the last played file.
+-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(62);
++    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(66);
+     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
+     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
+-    // asked for 996 to 1,009 s after the page was opened. Here they are the 53rd to the 56th file (the 44th
+-    // to the 47th before the nine lines of the opening went ahead of them, the lead's B2946 (2)), and every
+-    // played sound's file is inside the 239, the list and the probe counted with them.
+-    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([53, 54, 55, 56]);
++    // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th
++    // to the 47th before the nine lines of the opening went ahead of them, the lead's B2946 (2); the 53rd to
++    // the 56th before money.drop's four files went ahead of them), and every played sound's file is inside
++    // the 239, the list and the probe counted with them.
++    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([57, 58, 59, 60]);
+     expect(place(last) + 2).toBeLessThanOrEqual(239);
+     // Nothing is lost: every file of the list but the music's comes in the end.
+     expect(loader.stats().waiting).toBe(0);
+diff --git a/tests/livesound.played.test.ts b/tests/livesound.played.test.ts
+index 8021b9128..69eacc508 100644
+--- a/tests/livesound.played.test.ts
++++ b/tests/livesound.played.test.ts
+@@ -405,12 +405,13 @@ describe("the tool, on a made-up tree", () => {
+     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
+   });
+ 
+-  it("B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
++  it("B234, the file: all 68 entries are RULED, 67 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+     const plan = readPlan();
+     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
+     expect(t.faults).toEqual([]);
+     expect(notRuled(plan.entries)).toEqual([]);
+-    expect(plan.entries.length).toBe(69);
++    // 69 until the table played money.drop (src/scenes/table/moneydrop.ts, the lead's B3724 (3)): its entry left the plan.
++    expect(plan.entries.length).toBe(68);
+     // B267: the words of the peanut.head entry changed under that number (M60, a peanut on a head with hair). No other entry moved.
+     for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED ${e.id === "peanut.head" ? "B267" : "B234"}`);
+     const head = plan.entries.find((e: { id: string }) => e.id === "peanut.head");
+@@ -433,10 +434,10 @@ describe("the tool, on a made-up tree", () => {
+     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain(`The lead's words (${id === "peanut.head" ? "B267" : "B234"}): `);
+     // The counts: every planned row is counted once by phase, and once for each unit it names.
+     const c = planCounts(t);
+-    expect(c).toMatchObject({ entries: 69, ruled: 69, proposed: 0, unknown: 0 });
+-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(69);
++    expect(c).toMatchObject({ entries: 68, ruled: 68, proposed: 0, unknown: 0 });
++    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(68);
+     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
+-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 69.`);
++    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 68.`);
+     expect(t.played.length + c.ruled).toBe(88);
+     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
+   });

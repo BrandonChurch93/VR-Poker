@@ -1,0 +1,54 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+import { AHEAD_TALLY } from "../src/scenes/table/letgo";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3, step: Vec3, on: boolean) => {
+  (globalThis as any).__firstTouch = on;
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const e0 = AHEAD_TALLY.engine, k0 = AHEAD_TALLY.ticks;
+  const t0 = performance.now();
+  go(1);
+  const ms = performance.now() - t0;
+  (globalThis as any).__firstTouch = false;
+  return { ms, engine: AHEAD_TALLY.engine - e0, ticks: AHEAD_TALLY.ticks - k0 };
+};
+it("first touch, times", () => {
+  const HOW: Record<string, Vec3> = { "still": [0, 0, 0], "5 mm down": [0, -0.005, 0], "5 mm toward the middle": [0.005, 0, 0] };
+  const reps = Number(process.env.REPS ?? 15);
+  const out: string[] = [];
+  for (const [idx, how] of [[563, "5 mm toward the middle"], [131, "5 mm down"], [35, "5 mm down"], [566, "5 mm down"]] as [number, string][]) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    const from: Vec3 = [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)];
+    const step = HOW[how]!;
+    let off = run(from, step, false), on = run(from, step, true);
+    for (let i = 0; i < 40; i++) { run(from, step, false); run(from, step, true); }
+    const offs: number[] = [], ons: number[] = [];
+    for (let i = 0; i < reps; i++) { off = run(from, step, false); offs.push(off.ms); on = run(from, step, true); ons.push(on.ms); }
+    offs.sort((x, y) => x - y); ons.sort((x, y) => x - y);
+    out.push(`place ${idx} ${how}: ticks ahead ${off.ticks} and ${on.ticks}, the engine's ${off.engine} and ${on.engine}; let-go tick median of ${reps} ${offs[reps >> 1]!.toFixed(3)} -> ${ons[reps >> 1]!.toFixed(3)} ms, slowest ${offs[reps - 1]!.toFixed(3)} -> ${ons[reps - 1]!.toFixed(3)}`);
+  }
+  console.log("ZZRIMMS\n" + out.join("\n"));
+}, 600000);

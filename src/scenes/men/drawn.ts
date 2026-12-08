@@ -214,6 +214,13 @@ const longOf = (s: Readonly<ManState>): readonly Readonly<StartOf>[] | null => {
 };
 
 /** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
+/**
+ * How many times a start has been walked (`at` below, once for each start it is asked of) since a reader last set
+ * it to 0. Read by tests/men.walk, which holds what a draw costs by the length of his list of starts (the lead's
+ * B3686, Dec 8, 2026). Nothing of the game reads it.
+ */
+export const WALKED = { starts: 0 };
+
 const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
   // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
   const list = (long ? longOf(s) : null) ?? s.befores;
@@ -226,7 +233,25 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     if (steps === null || since - prev.since !== steps * k) return 0;
     return lateOf(prev, j);
   };
+  // WALKED ONCE A GOING-OVER (the lead's B3686, Dec 8, 2026: "can the list be walked once a draw"). What is drawn of
+  // a start of the list on a tick is a function of that start, the starts before it and the tick, and `at` asks it
+  // of the start before ahead of every early return; `lateOf` asks it again where a start began on the clock's end
+  // of the clip before it, so each such start in the list doubled the walks. MEASURED on b17daecd, rough, night.first
+  // seed 3, every 4th tick: Donnie, the walks of a start a draw 3.8 with 1 start in the list, 118 with 8, 1,339 with
+  // 16 (the most 4,017, tick 52296); 0.438 ms a draw with 1 start, 1.829 with 16. What a start of the list drew on a
+  // tick, and how late its clip is, are now kept for this one going-over (nothing is kept from one call to the
+  // next, so a slice made by hand is read as it stands): tests/men.walk holds the count.
+  const drew: Map<number, Drawn>[] = [];
+  const lateWas: (number | undefined)[] = [];
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+    if (i === 0 || until !== undefined || start !== history[i - 1]) return walk(start, i, t, until);
+    const kept = (drew[i] ??= new Map());
+    let d = kept.get(t);
+    if (!d) kept.set(t, (d = walk(start, i, t, until)));
+    return d;
+  };
+  const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+    WALKED.starts++;
     const elapsed = Math.floor((t - start.since) / k);
     const prev = history[i];
     // TRIAL 3: on a tick before this start began (asked for where the start before it ran under one drawn step,
@@ -292,6 +317,10 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
    * home that are drawn before it, 0 where none are. The same count `at` joins the clip by.
    */
   const lateOf = (start: Readonly<StartOf>, i: number): number => {
+    if (i === 0 || start !== history[i - 1]) return lateWalked(start, i);
+    return (lateWas[i] ??= lateWalked(start, i));
+  };
+  const lateWalked = (start: Readonly<StartOf>, i: number): number => {
     const prev = history[i];
     if (!prev) return 0;
     // begun on the clock's end of a clip drawn late: as late as that clip

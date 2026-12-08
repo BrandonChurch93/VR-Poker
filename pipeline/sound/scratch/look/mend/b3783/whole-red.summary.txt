@@ -1,0 +1,6 @@
+     × names the whole row's lines but the one that speaks, whatever the row's play: the talk says which of them it says (the lead's B3783 (3)(c)) 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 11 to be 12 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Duration  946ms (transform 482ms, setup 0ms, import 601ms, tests 164ms, environment 0ms)

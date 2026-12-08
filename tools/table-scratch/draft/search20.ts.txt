@@ -1,0 +1,21 @@
+import { config } from "/home/user/workspace/VR-Poker/src/core/config";
+import { emptyWorld } from "/home/user/workspace/VR-Poker/src/core/world";
+import { setPictureT, LINE, TABLE, footprintOf, gapBetween, shapeAt, kindOf, insideReach } from "/home/user/workspace/VR-Poker/src/scenes/table";
+const w = emptyWorld(config, config.seed);
+setPictureT(w.things);
+const rc = w.things.list.find((t) => t.id === "ranking_card")!;
+const others = w.things.list.filter((t) => t !== rc && t.where === "table").map((t) => ({ id: t.id, poly: footprintOf(t) }));
+const kind = kindOf("ranking_card");
+let best = { gap: -1, x: 0, z: 0, yaw: 0, id: "" };
+let n = 0;
+for (let yawDeg = 0; yawDeg < 180; yawDeg += 15) for (let x = -0.5; x <= 0.5001; x += 0.005) for (let z = 0; z <= 0.52; z += 0.005) {
+  const o = shapeAt(kind, x, z, (yawDeg * Math.PI) / 180);
+  if (o.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius - 0.005)) continue;
+  if (o.some((c) => Math.hypot(c[0], c[1]) < LINE.radius + 0.005 || c[1] < 0)) continue;
+  if (!insideReach([x, z])) continue;
+  n++;
+  let least = Infinity, id = "";
+  for (const t of others) { const g = gapBetween(o, t.poly); if (g < least) { least = g; id = t.id; } }
+  if (least > best.gap) best = { gap: least, x, z, yaw: yawDeg, id };
+}
+console.log(n, "places tried; the most:", (best.gap * 1000).toFixed(1), "mm at", best.x.toFixed(3), best.z.toFixed(3), "yaw", best.yaw, "nearest", best.id);
