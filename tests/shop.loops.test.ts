@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { ItemUseAction } from "../src/shop/items";
+import { TUNING } from "../src/sound/tuning";
 
 const RUN_TICKS = 60;
 const ROWS: readonly (readonly [string, string, readonly ItemUseAction[], ItemUseAction])[] = [
@@ -243,5 +244,56 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(rows[2]!.tick - rows[1]!.tick, told).toBe(1);
     expect(rows[2]!.loop, told).toBe(true);
     expect(rows[2]!.key, told).toBe(rows[0]!.key);
+  });
+
+  // A STOP ROW OF THE SHOP SAYS ITS FADE (the lead's B3593 (2), passed by the sound's owner Dec 8, 2026, 5:31 AM MT:
+  // "his stop rows through quiet, 3 ticks, or fadeTicks on his hook ... so the log says what plays"). The sound's
+  // own stop (quiet, src/sound/log.ts) writes max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks: 3 at 0.05 s and
+  // 60 ticks. The shop's stop rows are to carry the same, read from the sound's number, not written again here.
+  // MEASURED by the sound's owner on a038994d over the 125 gags: every stop row of the shop held fadeTicks 0, so
+  // the player ended each voice in 0 s.
+  const STOPS: readonly (readonly [string, readonly ItemUseAction[], readonly ItemUseAction[]])[] = [
+    ["tape.hiss", [{ item: "boombox", kind: "play" }], [{ item: "boombox", kind: "stop" }]],
+    ["tape.music", [{ item: "boombox", kind: "play" }], [{ item: "boombox", kind: "stop" }]],
+    ["ext.blast", [{ item: "extinguisher", kind: "pull_pin" }, { item: "extinguisher", kind: "squeeze", men: [] }], [{ item: "extinguisher", kind: "release" }]],
+    ["clip.buzz", [{ item: "clippers", kind: "switch_on" }], [{ item: "clippers", kind: "switch_off" }]],
+    ["clip.cut", [{ item: "clippers", kind: "switch_on" }, { item: "clippers", kind: "cut", man: "Vince", zone: "hair" }], [{ item: "clippers", kind: "left_hair" }]],
+    ["flare.burn", [{ item: "flare", kind: "strike" }], [{ item: "extinguisher", kind: "pull_pin" }, { item: "extinguisher", kind: "squeeze", men: [] }, { item: "extinguisher", kind: "release" }]],
+    ["spray.stream", [{ item: "hairspray", kind: "spray", men: [], stream: true }], []],
+  ];
+  it.each(STOPS)("%s: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))", (which, starts, ends) => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const id = which === "tape.music" ? night.engine.ctx.config.music.tape.id : which;
+    const want = Math.max(1, Math.round(TUNING.stopFadeSeconds * night.engine.ctx.config.clock.tickHz));
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    for (const use of starts) shop.useItem(use);
+    night.engine.step(RUN_TICKS);
+    for (const use of ends) shop.useItem(use);
+    night.engine.step(RUN_TICKS);
+    const stops = world.sound.events.slice(logBefore).filter((e) => e.id === id && e.action === "stop").map((e) => ({ tick: e.tick - tickBefore, key: e.key, fadeTicks: e.fadeTicks }));
+    const told = `the sound's stop fade is ${TUNING.stopFadeSeconds} s, ${want} ticks; in the sound's log: ${stops.map((r) => `${id} stop on tick ${r.tick}, key ${r.key}, fadeTicks ${r.fadeTicks}`).join("; ") || `no stop row of ${id}`}`;
+    console.log(`MEASURED (${which}) ${told}`);
+    expect(stops.length, told).toBeGreaterThanOrEqual(1);
+    for (const r of stops) expect(r.fadeTicks, told).toBe(want);
+  });
+  // The stop rows the night's end and a gag's last tick write carry it too.
+  it("the stop rows written when the night is over and on a gag's last tick carry the sound's own stop fade (B3593 (2))", () => {
+    const want = Math.max(1, Math.round(TUNING.stopFadeSeconds * 60));
+    const left = startNight({ preset: "night.later", seed: 1987, script: [{ tick: 90, moves: [{ do: "leave" }] }] });
+    left.engine.step(30);
+    left.set.shop.engine().useItem({ item: "flare", kind: "strike" });
+    left.engine.step(300);
+    const name = "use.boombox.play";
+    const gag = startNight({ preset: presetOfGag(name) });
+    for (let t = 0; t < SHOP_GAGS[name]!.seconds * 60; t++) gag.engine.step(1);
+    const stops = [...left.engine.world.sound.events.filter((e) => e.id === "flare.burn"), ...gag.engine.world.sound.events.filter((e) => e.id === "tape.hiss")].filter((e) => e.action === "stop").map((e) => ({ id: e.id, tick: e.tick, fadeTicks: e.fadeTicks }));
+    const told = `the sound's stop fade is ${want} ticks; ${stops.map((r) => `${r.id} stop on tick ${r.tick}, fadeTicks ${r.fadeTicks}`).join("; ") || "no stop row"}`;
+    console.log(`MEASURED ${told}`);
+    expect(stops.map((r) => r.id), told).toEqual(["flare.burn", "tape.hiss"]);
+    for (const r of stops) expect(r.fadeTicks, told).toBe(want);
   });
 });

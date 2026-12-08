@@ -9,6 +9,7 @@ import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
+import { TUNING } from "../sound/tuning";
 import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
@@ -1103,6 +1104,10 @@ export class ShopEngine {
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
         ...(s.loop ? { loop: true } : {}),
+        // A stop row says its fade (the lead's B3593 (2), B3605 (3)): the sound's own, as its `quiet` writes it
+        // (src/sound/log.ts), so that the log says what plays. Before, every stop row of the shop held fadeTicks 0
+        // and the player ended the voice in 0 s.
+        ...(s.action === "stop" ? { fadeTicks: Math.max(1, Math.round(TUNING.stopFadeSeconds * this.config.clock.tickHz)) } : {}),
       });
     }
     return this.sounds.length;
