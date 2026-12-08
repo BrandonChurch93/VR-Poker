@@ -665,12 +665,84 @@ async function measureFrame(
   }, [dataUrl, tieYRange[0], tieYRange[1]]);
 }
 
+// B3902 and B3936 (1): THE TIPS OF THE PALE SHAPE UNDER HIS JAW. From the seat each collar point showed a second,
+// shorter tip beside the tie on both tiers: the shirt's front, seen in the waistcoat's opening between the point and
+// the tie (MEASURED on be543c54 by the cream mesh's islands: the points are two islands, the slivers the front's).
+// The copy of V1 has two rounded points. The row asks 2 tips of the rest still on each tier. The band is the part of
+// the 512 x 384 still where the points end (x 130 to 320, y 240 to 300); pale = Lum over 150 with R > G > B; the lower
+// edge is the lowest pale px of each column; a tip is a column of that edge with a column 6 px or more higher, an
+// empty column or the band's side met on each side of it before one as low (the leftmost of a level run counts).
+const TIPS_BAND = [130 / 512, 240 / 384, 320 / 512, 300 / 384] as const;
+const TIP_STANDS_PX = 6;
+const COLLAR_TIPS_ASKED = 2;
+async function paleTipsOf(
+  page: { evaluate: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T> },
+  dataUrl: string,
+): Promise<{ tips: [number, number][]; palePx: number }> {
+  return page.evaluate(async (arg: unknown) => {
+    const [url, band, stands] = arg as [string, number[], number];
+    const img = new Image();
+    img.src = url;
+    await new Promise<void>((res, rej) => {
+      img.onload = () => res();
+      img.onerror = () => rej(new Error("still decode failed"));
+    });
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0);
+    const { data, width, height } = ctx.getImageData(0, 0, c.width, c.height);
+    const x0 = Math.round(band[0]! * width);
+    const y0 = Math.round(band[1]! * height);
+    const x1 = Math.round(band[2]! * width);
+    const y1 = Math.round(band[3]! * height);
+    const low: number[] = [];
+    let palePx = 0;
+    for (let x = x0; x < x1; x++) {
+      let at = -1;
+      for (let y = y0; y < y1; y++) {
+        const i = (y * width + x) * 4;
+        const r = data[i]!;
+        const g = data[i + 1]!;
+        const b = data[i + 2]!;
+        if (0.2126 * r + 0.7152 * g + 0.0722 * b > 150 && r > g && g > b) {
+          palePx++;
+          at = y;
+        }
+      }
+      low.push(at);
+    }
+    const tips: [number, number][] = [];
+    for (let x = 0; x < low.length; x++) {
+      const here = low[x]!;
+      if (here < 0) continue;
+      let tip = true;
+      for (const d of [-1, 1]) {
+        let parted = true; // the band's side, when no column ends the walk
+        for (let k = x + d; k >= 0 && k < low.length; k += d) {
+          const there = low[k]!;
+          if (there > here || (there === here && d === -1)) {
+            parted = false;
+            break;
+          }
+          if (here - there >= stands) break;
+        }
+        if (!parted) tip = false;
+      }
+      if (tip) tips.push([x + x0, here]);
+    }
+    return { tips, palePx };
+  }, [dataUrl, [...TIPS_BAND], TIP_STANDS_PX]);
+}
+
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
   const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
   const restStripes: Partial<Record<"rough" | "film", TieStripeMetrics>> = {};
   let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
   let roughJawRim: { restLeft: number; restRight: number; t148Left: number; t148Right: number; t124Left: number; t124Right: number } | undefined;
   const turned: Partial<Record<"rough" | "film", TurnedPose>> = {};
+  const restTips: Partial<Record<"rough" | "film", { tips: [number, number][]; palePx: number }>> = {};
 
   // B3387: the head's yaw at ticks 124 and 148 and the rays of the turned pose, in Node from the built files of the tree.
   beforeAll(async () => {
@@ -706,6 +778,7 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
         const rest = await measureFrame(page, restUrl, [0.58, 0.83]);
         restLab[tier] = { collar: rest.collarLab, tie: rest.tieLab, vest: rest.vestLab };
         restStripes[tier] = rest.tieStripes;
+        restTips[tier] = await paleTipsOf(page, restUrl);
 
         const t58Url = await page.evaluate(() => {
           const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string } };
@@ -802,6 +875,18 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
       }
     }, 120_000);
   }
+
+  it("B3902 & B3936 (1): at rest the pale shape under his jaw ends in 2 tips on each tier (the collar's two points; the shirt's front beside the tie is not seen as a third and a fourth)", () => {
+    for (const tier of ["rough", "film"] as const) {
+      const got = restTips[tier];
+      expect(got, `${tier} rest tips`).toBeDefined();
+      console.log(`MEASURED B3902 ${tier} rest: ${got!.tips.length} tips of the pale shape's lower edge at ${got!.tips.map(([x, y]) => `(${x}, ${y})`).join(" ")}; ${got!.palePx} pale px in the band`);
+    }
+    for (const tier of ["rough", "film"] as const) {
+      const got = restTips[tier]!;
+      expect(got.tips.length, `${tier} rest: ${got.tips.length} tips at ${got.tips.map(([x, y]) => `(${x}, ${y})`).join(" ")}; asked ${COLLAR_TIPS_ASKED}`).toBe(COLLAR_TIPS_ASKED);
+    }
+  });
 
   it("B1656 (5): drawn collar at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other", () => {
     const rough = restLab.rough?.collar;
