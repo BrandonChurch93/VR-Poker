@@ -96,7 +96,7 @@ describe("the third take of rocket.launch ships as a cut (B3654 B)", () => {
     // Then nothing: every sample 0 to the end.
     expect(x.subarray(a + (n - b)).every((v: number) => v === 0)).toBe(true);
     // The take's own channels are not written to.
-    expect(ramp[a - 1]).toBe(a / n);
+    expect(ramp[a - 1]).toBe(Math.fround(a / n)); // the take is 32-bit: the number as the take holds it
   });
 
   it("the take as it was bought fails \"one sound, no hole\" as the check stands, and the cut made from it passes every check of the kit", () => {

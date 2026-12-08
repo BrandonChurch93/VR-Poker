@@ -566,10 +566,12 @@ describe("the rows of a group with no kept file (M48): found by the tool, named 
     expect(cardsOf(beds, timelineOf(beds.items, 30), "/tmp/x")[0].blocks[0].text).not.toContain("no kept file");
   });
 
-  it("with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups", () => {
+  // Until the lead's B3654 B (Dec 8, 2026) rocket.launch was the shop's second held row; its piece now ships as a
+  // cut of its third take (tests/sound.thirdhold), so the row has a file and is no longer held.
+  it("with the sounds that ship today: the shop's one held row, read from the ledger, and none in the seven delivered groups", () => {
     const plan = planOf(sounds, manifest);
     const held = Object.fromEntries(plan.map((g: any) => [g.key, g.held.map((r: any) => r.id)]));
-    expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], small: [], room: [], hands: [], shop: ["tape.load", "rocket.launch"] });
+    expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], small: [], room: [], hands: [], shop: ["tape.load"] });
     const text = readFileSync(join(repo, "audio", "LEDGER.csv"), "utf8");
     const costs = heldCostsOf(text, held.shop);
     // The numbers are the ledger's own: what this test holds is that they add up from its lines.
