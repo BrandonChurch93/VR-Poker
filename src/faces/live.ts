@@ -115,7 +115,7 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
  */
 export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
   Sal: { in: 25, out: 29 },
-  Vince: { in: 18, out: 25 },
+  Vince: { in: 21, out: 25 },
   Donnie: { in: 20, out: 22 },
 };
 
