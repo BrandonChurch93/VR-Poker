@@ -97,7 +97,12 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
   const handed = bound?.heldLookPoint ? "handed through heldLookPoint, as the puppet hands it" : "written raw (this tree has no src/scenes/men/lookbound.ts)";
   const k = config.clock.tickHz / config.clock.puppetStepHz;
   const BAR = 60, IN_MM = 2, NEAR = 0.25, ARM_NEAR = 0.55;
-  const WANT = [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20];
+  // The row of turns asked. A look asked beyond a man's span stands at its end, so the 13 turns first asked stood at
+  // 8 different yaws a man (Vince -20.0 to 2.2 degrees, Donnie -2.0 to 20.0). -17 and 19 are here by the lead's
+  // B2979 (2), Dec 7, 2026: read at every whole degree on agent/whole-game-inhand a5ba310d, Vince's longest wrist
+  // step lay between two asked turns (58.6 mm at -16.8 against 58.4 at -16.1) and Donnie's grows most in his last
+  // degree (57.9 mm at 19.0, 59.5 at 20.0). 15 asked turns, 9 different yaws a man.
+  const WANT = [-20, -17, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 19, 20];
   await readTheList();
 
   // the glass as the page draws it (the night tool's drawnGlassOf, wallOf, wallAt, hgWhere)

@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Page as BrowserPage, Route } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
-import { launch } from "../tools/lib/browser.mjs";
+import { closeBrowser, launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { freePort } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
@@ -189,7 +189,8 @@ describe("the page's headset session in the WebXR emulator (Quest 3 profile; the
     await waitForEmulatedFirstFrame(page, "headset 640x360 setup");
   }, 240000);
   afterAll(async () => {
-    await browser?.close();
+    await closeBrowser(browser);
+    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
     await server?.close();
   });
 
@@ -521,7 +522,8 @@ describe("headset at full 1280x720 and 4 samples (B754)", () => {
     await waitForEmulatedFirstFrame(page, "headset 1280x720 setup");
   }, 240000);
   afterAll(async () => {
-    await browser?.close();
+    await closeBrowser(browser);
+    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
     await server?.close();
   });
 
@@ -591,7 +593,8 @@ describe("B2627 (2): delayed baked pictures past 400 pumps still draw frame 0 an
       await page.click("#sit");
       expect(beforeClick.picture, `first frame drawn before click (button was disabled=${beforeClick.disabled}, aria-busy=${beforeClick.ariaBusy})`).toBe("game");
     } finally {
-      await opened.browser.close();
+      await closeBrowser(opened.browser);
+      if (server.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
       await server.close();
     }
   }, 240000);
