@@ -73,7 +73,9 @@ export function buildHeadLipModel(
     const ry = head.base[v * 3 + 1]!;
     const rz = head.base[v * 3 + 2]!;
     if (head.part && head.part[v] !== 0) continue;
-    if (Math.abs(rx) < 0.012 && ry < ecy - 0.03 && ry > ecy - 0.175 && rz > zMid + 0.02) {
+    // Stay on the front outer lip skin (rz > zMid + 0.08), in front of any inner mouth bag that
+    // connects upper and lower lips at the back of the cavity (e.g. Donnie's heads-branch 38f35269).
+    if (Math.abs(rx) < 0.012 && ry < ecy - 0.03 && ry > ecy - 0.175 && rz > zMid + 0.08) {
       inStrip[v] = 1;
       if (ry < stripMinY) stripMinY = ry;
       if (ry > stripMaxY) stripMaxY = ry;
