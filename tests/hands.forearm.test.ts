@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FiveFingers, HandSide, Pose } from "../src/core/world";
 import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
-import { SLEEVE_STRAIGHT, sleeveAim } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_STRAIGHT, shoulderOf, sleeveAim } from "../src/hands/sleeve";
 
 const OPEN: FiveFingers = [0, 0, 0, 0, 0];
 const WRIST: Pose = { p: [0.1, 0.9, -0.3], q: [0, 0, 0, 1] };
@@ -171,13 +171,38 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
         const errsAlone = poseClayHand(rig, side, WRIST, 0, OPEN);
         expect(errsAimed).toEqual(errsStraight);
         expect(errsAlone).toEqual(errsStraight);
-        let handStayed = 0, sleeveWent = 0;
+        let handStayed = 0, sleeveWent = 0, longer = 0;
+        // the arm's line in the room at this wrist, and how much longer the piece above the elbow is drawn there
+        const armLine = new THREE.Vector3(0, 0, 1).applyQuaternion(new THREE.Quaternion(...sleeveAim(side, WRIST).q)).applyQuaternion(new THREE.Quaternion(...WRIST.q));
+        // (the whole cloth ends 0.42 m from the wrist and the wrist's way past the reach, and 0.10 m more from 0.20 m past it on: tests/hands.upper-arm.test.ts)
+        const over = Math.hypot(WRIST.p[0] - shoulderOf(side)[0], WRIST.p[1] - shoulderOf(side)[1], WRIST.p[2] - shoulderOf(side)[2]) - (SLEEVE.upperArmM + SLEEVE.forearmM);
+        const step = Math.max(0, Math.min(1, over / 0.2));
+        const factor = over > 0 ? (SLEEVE.endM - SLEEVE.thinM + over + 0.1 * step * step * (3 - 2 * step) - SLEEVE.forearmM) / (SLEEVE.endM - SLEEVE.thinM - SLEEVE.forearmM) : 1;
+        expect(factor, "this wrist stands past the arm's reach: the piece above the elbow is drawn longer").toBeGreaterThan(1);
         meshes.forEach((m, k) => {
           const place = m.geometry.getAttribute("position");
           sample(m, 37).forEach((i, n) => {
             const now = drawnAt(m, i);
-            // this wrist is past the arm's reach from the shoulder: there the upper-arm piece runs straight on (sleeve.ts, armAim)
-            expect(now.distanceTo(aimed[k]![n]!)).toBeLessThan(1e-6);
+            // this wrist is past the arm's reach from the shoulder: there the upper-arm piece runs straight on (sleeve.ts, armAim).
+            // Up to the elbow the sleeve is the aimed one to the last bit. Above the elbow the piece is drawn longer along
+            // that same line (the lead's B3845 (2), Dec 8, 2026; sleeve.ts, SLEEVE.farShortM; until then this check held
+            // every point where the aimed sleeve has it): a point z up the built arm stands (z - forearmM) x (the factor
+            // - 1) farther along the line, and less than that only inside the elbow's blend.
+            const z = place.getZ(i);
+            if (sleevePart(m, i) === null || z <= SLEEVE.forearmM) {
+              expect(now.distanceTo(aimed[k]![n]!)).toBeLessThan(1e-6);
+            } else {
+              const off = now.clone().sub(aimed[k]![n]!);
+              const along = off.dot(armLine);
+              const most = (z - SLEEVE.forearmM) * (factor - 1);
+              expect(off.addScaledVector(armLine, -along).length(), `a point ${z.toFixed(3)} m up the built arm, off the arm's line`).toBeLessThan(1e-5);
+              expect(along, `a point ${z.toFixed(3)} m up the built arm, how far on along the line`).toBeGreaterThan(-1e-5);
+              expect(along, `a point ${z.toFixed(3)} m up the built arm, how far on along the line`).toBeLessThan(most + 1e-5);
+              if (z >= SLEEVE.forearmM + SLEEVE.elbowBlendM) {
+                expect(Math.abs(along - most), `a point ${z.toFixed(3)} m up the built arm, how far on along the line against ${most.toFixed(4)} m`).toBeLessThan(1e-5);
+                longer++;
+              }
+            }
             if (sleevePart(m, i) === null && place.getZ(i) <= -0.004) {
               expect(now.distanceTo(straight[k]![n]!)).toBeLessThan(1e-6);
               handStayed++;
@@ -185,6 +210,7 @@ describe("the clay hand's forearm: the bend of the wrist", () => {
           });
         });
         expect(handStayed).toBeGreaterThan(0);
+        expect(longer, "points read on the piece above the elbow's blend").toBeGreaterThan(0);
         // at this wrist the elbow is not straight behind the hand: the aim does turn the sleeve
         expect(sleeveWent).toBeGreaterThan(0);
         // the same pose again, with the forearm named straight: nothing moves from the straight one
