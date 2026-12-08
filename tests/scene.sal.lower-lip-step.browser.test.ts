@@ -186,7 +186,14 @@ async function measureLowerLipStep(): Promise<LipEdgeRead[]> {
               await v.loadTake(tk.text);
               await v.frame(frame);
               let root = (window as unknown as { vrPokerWorld?: { lights?: { group?: { parent?: unknown } } } }).vrPokerWorld?.lights?.group as
-                | { parent?: unknown; updateMatrixWorld: (b: boolean) => void; getObjectByName: (n: string) => { getObjectByName: (n: string) => { matrixWorld: { elements: number[] } } } }
+                | {
+                    parent?: unknown;
+                    updateMatrixWorld: (b: boolean) => void;
+                    getObjectByName: (n: string) => {
+                      getObjectByName: (n: string) => { matrixWorld: { elements: number[] } };
+                      traverse: (fn: (o: { name?: string; visible: boolean }) => void) => void;
+                    };
+                  }
                 | undefined;
               while (root && root.parent) root = root.parent as typeof root;
               const mount = root!.getObjectByName("sal_head_mount");
@@ -198,22 +205,38 @@ async function measureLowerLipStep(): Promise<LipEdgeRead[]> {
               await v.frame(frame);
               const dataUrl = v.png();
 
-              const img = new Image();
-              await new Promise<void>((res, rej) => {
-                img.onload = () => res();
-                img.onerror = (e) => rej(e);
-                img.src = dataUrl;
+              // Build cigar part mask by hiding the cigar mesh and re-rendering the same frame
+              const cigars: Array<{ visible: boolean }> = [];
+              mount.traverse((o) => {
+                if (o.name === "cigar") cigars.push(o);
               });
+              for (const c of cigars) c.visible = false;
+              await v.frame(frame);
+              const dataUrlNoCigar = v.png();
+              for (const c of cigars) c.visible = true;
+
+              const loadImg = (src: string) =>
+                new Promise<HTMLImageElement>((res, rej) => {
+                  const im = new Image();
+                  im.onload = () => res(im);
+                  im.onerror = (e) => rej(e);
+                  im.src = src;
+                });
+              const [img, imgNoCigar] = await Promise.all([loadImg(dataUrl), loadImg(dataUrlNoCigar)]);
               const canvas = document.createElement("canvas");
               canvas.width = cw;
               canvas.height = ch;
               const g = canvas.getContext("2d")!;
               g.drawImage(img, cx0, cy0, cw, ch, 0, 0, cw, ch);
               const data = g.getImageData(0, 0, cw, ch).data;
+              g.clearRect(0, 0, cw, ch);
+              g.drawImage(imgNoCigar, cx0, cy0, cw, ch, 0, 0, cw, ch);
+              const dataNoCigar = g.getImageData(0, 0, cw, ch).data;
 
               // tz4 m136 method:
               // Opening = (Lum < 60 and not cigar brown) OR tooth px (G/R > 0.78 and Lum > 100).
               // Lower-lip upper edge in column x = lowest opening px in y [55..174] + 1.
+              // Leave out columns in which the cigar's px (by part mask) lie on the edge.
               const xs: number[] = [];
               const ys: number[] = [];
               for (let x = x0; x <= x1; x++) {
@@ -230,8 +253,24 @@ async function measureLowerLipStep(): Promise<LipEdgeRead[]> {
                   if (isDark || isTooth) lowest = y;
                 }
                 if (lowest >= 0) {
-                  xs.push(x);
-                  ys.push(lowest + 1);
+                  let cigarOnEdge = false;
+                  const ey0 = Math.max(0, lowest - 2);
+                  const ey1 = Math.min(ch - 1, lowest + 3);
+                  for (let y = ey0; y <= ey1; y++) {
+                    const idx = (y * cw + x) * 4;
+                    const diff =
+                      Math.abs(data[idx] - dataNoCigar[idx]) +
+                      Math.abs(data[idx + 1] - dataNoCigar[idx + 1]) +
+                      Math.abs(data[idx + 2] - dataNoCigar[idx + 2]);
+                    if (diff > 18) {
+                      cigarOnEdge = true;
+                      break;
+                    }
+                  }
+                  if (!cigarOnEdge) {
+                    xs.push(x);
+                    ys.push(lowest + 1);
+                  }
                 }
               }
               return { xs, ys };
@@ -264,9 +303,11 @@ async function measureLowerLipStep(): Promise<LipEdgeRead[]> {
           let step1 = 0;
           let steps3 = 0;
           for (let i = 0; i + 1 < ys.length; i++) {
-            const d = Math.abs(ys[i + 1] - ys[i]);
-            if (d > step1) step1 = d;
-            if (d >= 3) steps3++;
+            if (xs[i + 1] - xs[i] === 1) {
+              const d = Math.abs(ys[i + 1] - ys[i]);
+              if (d > step1) step1 = d;
+              if (d >= 3) steps3++;
+            }
           }
           const rms = fitQuadraticRms(xs, ys);
           const maxY = ys.length > 0 ? Math.max(...ys) : 0;
