@@ -265,7 +265,7 @@ const STATES: ((t: Thing) => void)[] = [
 ];
 
 describe("the hands' port to the table throws little away", () => {
-  it("answers as it did before, value for value: on every tick of two nights, and with each thing of his set down by hand at 25 places in 5 states", async () => {
+  it("answers as it did before, value for value (the reference holds the three posts under the men since the keepOut trial, written from the table's own names: the lead's B3647 (1)): on every tick of two nights, and with each thing of his set down by hand at 25 places in 5 states", async () => {
     await readTheList();
     console.log("list read");
     const seen = {
