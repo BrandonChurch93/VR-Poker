@@ -1,0 +1,118 @@
+{
+ "made": "Dec 8, 2026, 9:07 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "1cffd311308a2044232f120d2ad70fcdefea8f63",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "pageFlag": "handsElbowFloorOff=1 (a trial: the elbow's floor under the eyes set aside)",
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:45:30:0:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); one still from the eyes in the seat",
+ "tier": "rough",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "pat:45:30:0:20",
+  "tick": 420,
+  "ticksLed": 20,
+  "ticksHeld": 399,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    0.0009083850600393739,
+    1.1570153468787523,
+    -0.6225602150890144
+   ],
+   "q": [
+    0.2587898041694029,
+    0.01451924412734983,
+    -0.003890419738633707,
+    0.965816697641012
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  },
+  "askedWrist": [
+   0.04414257089602051,
+   1.1871598279192583,
+   -0.4149984895815456
+  ],
+  "askedWristTurn": [
+   0.6877713500371139,
+   -0.09344691984678238,
+   -0.34245528649651746,
+   0.6332160926491548
+  ],
+  "rightWrist": [
+   0.0470286,
+   1.1860606,
+   -0.4048478
+  ],
+  "rightWristTurn": [
+   0.6877714,
+   -0.0934469,
+   -0.3424553,
+   0.6332161
+  ],
+  "pat": {
+   "fwdDeg": 45,
+   "sideDeg": 30,
+   "turnDeg": 0,
+   "heelDeg": 20
+  },
+  "wristFromAskedM": 0.01061008788787316,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "face",
+   "speed": 0.1765021,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.06847321248362662,
+   1.235120485901703,
+   -0.44176079209926467
+  ],
+  "closeCamera": {
+   "place": [
+    -0.32200529639342923,
+    1.1995227145197487,
+    -0.22094563687257046
+   ],
+   "aim": [
+    0.06847321248362662,
+    1.235120485901703,
+    -0.44176079209926467
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    -0.1482742912999223,
+    1.6223391455488199,
+    -0.36704647469830826
+   ],
+   "aim": [
+    0.06847321248362662,
+    1.235120485901703,
+    -0.44176079209926467
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "commitFull": "1cffd311308a2044232f120d2ad70fcdefea8f63",
+ "changesBeforeAndAfterTheRun": 0,
+ "file": "pat_p4_rough_seat.jpg",
+ "from": "the PNG the tool wrote, saved as JPEG quality 90, nothing else done to it"
+}
