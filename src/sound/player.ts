@@ -753,7 +753,17 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
       for (const [key, row] of [...waiting]) {
         const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
-        if (begin(row, isOnDemand ? 0 : Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
+        const waitedTicks = Math.max(0, world.tick - row.tick - 1);
+        if (isOnDemand && waitedTicks / clock.tickHz > TUNING.lateSeconds) {
+          // A TRIAL for the lead's B3520 (4), not ruled. A sound with no key held for its file has the latest
+          // time of a sound whose file was here (`play`): past TUNING.lateSeconds it is counted late and not
+          // played, so it cannot start seconds after what it belongs to, nor beside the later rows of its
+          // piece. Its file goes on coming, for the next asking.
+          waiting.delete(key);
+          countLate(row, "came too late", ((row.offsetTicks + waitedTicks) / clock.tickHz) * row.rate, null);
+          continue;
+        }
+        if (begin(row, isOnDemand ? 0 : waitedTicks)) waiting.delete(key);
         else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);
