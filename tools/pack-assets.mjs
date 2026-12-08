@@ -168,12 +168,20 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     for (const file of oggFiles) rmSync(file);
   }
 
+  const sizes = {};
+  if (facesRel) sizes[facesRel] = statSync(join(distDir, facesRel)).size;
+  if (audioIndexRel) sizes[audioIndexRel] = statSync(join(distDir, audioIndexRel)).size;
+  for (const rel of audioPacks) sizes[rel] = statSync(join(distDir, rel)).size;
+  const totalBytes = Object.values(sizes).reduce((sum, n) => sum + n, 0);
+
   const manifest = {
     v: 1,
     commit: commitSha,
     faces: facesRel,
     audioIndex: audioIndexRel,
     audioPacks,
+    sizes,
+    totalBytes,
   };
   writeFileSync(join(packsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 

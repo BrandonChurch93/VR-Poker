@@ -289,4 +289,274 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     expect(errors).toEqual([]);
     await context.close();
   }, 240_000);
+
+  it("B2881 (2) + B2907 (2a-c): loading label & brass bar cover whole wait without >1s stall, show on >0.5s warm loads, dim disabled Sit down, hide when ready, honour reduced-motion", async () => {
+    const installObserver = async (page: import("playwright").Page) => {
+      await page.addInitScript(() => {
+        const state = {
+          samples: [] as Array<{
+            t: number;
+            busy: boolean;
+            disabled: boolean;
+            sitOpacity: number;
+            labelShown: boolean;
+            labelText: string;
+            barShown: boolean;
+            barWidth: string;
+            barBg: string;
+            barTransition: string;
+            barHeight: number;
+            barTop: number;
+            panelTop: number;
+            labelTop: number;
+            stageBottom: number;
+          }>,
+          pcts: [] as number[],
+          pctChanges: [] as Array<{ t: number; pct: number }>,
+          firstBusyAt: null as number | null,
+          readyAt: null as number | null,
+          reached100WhileBusy: false,
+          firstLabelShownAt: null as number | null,
+          lastLabelShownAt: null as number | null,
+          rafGaps: [] as Array<{ from: number; to: number; dt: number }>,
+          lastRafAt: null as number | null,
+        };
+        (window as unknown as { __loadObs: typeof state }).__loadObs = state;
+        const sample = () => {
+          const sit = document.getElementById("sit") as HTMLButtonElement | null;
+          const label = document.getElementById("load-label");
+          const bar = document.getElementById("load-bar");
+          const panel = document.getElementById("panel");
+          const stage = document.getElementById("stage");
+          if (!sit) return;
+          const isShown = (el: Element | null) => {
+            if (!el) return false;
+            const cs = getComputedStyle(el);
+            return !(el as HTMLElement).hidden && cs.display !== "none" && cs.visibility !== "hidden";
+          };
+          const busy = sit.getAttribute("aria-busy") === "true";
+          const disabled = sit.disabled;
+          const sitOpacity = parseFloat(getComputedStyle(sit).opacity);
+          const labelShown = isShown(label);
+          const labelText = (label?.textContent ?? "").trim();
+          const barShown = isShown(bar);
+          const now = performance.now();
+          if (disabled && state.firstBusyAt === null) state.firstBusyAt = now;
+          if (!disabled && state.firstBusyAt !== null && state.readyAt === null) state.readyAt = now;
+          if (labelShown) {
+            if (state.firstLabelShownAt === null) state.firstLabelShownAt = now;
+            state.lastLabelShownAt = now;
+            const m = /^Loading the room (\d+)%$/.exec(labelText);
+            if (m) {
+              const p = Number(m[1]);
+              state.pcts.push(p);
+              const prev = state.pctChanges[state.pctChanges.length - 1];
+              if (!prev || prev.pct !== p) state.pctChanges.push({ t: now, pct: p });
+              if (p === 100 && disabled) state.reached100WhileBusy = true;
+            }
+          }
+          const barCs = bar ? getComputedStyle(bar) : null;
+          const barRect = bar ? bar.getBoundingClientRect() : null;
+          const panelRect = panel ? panel.getBoundingClientRect() : null;
+          const labelRect = label ? label.getBoundingClientRect() : null;
+          const stageRect = stage ? stage.getBoundingClientRect() : null;
+          if (state.samples.length < 400) {
+            state.samples.push({
+              t: now,
+              busy,
+              disabled,
+              sitOpacity,
+              labelShown,
+              labelText,
+              barShown,
+              barWidth: bar ? (bar as HTMLElement).style.width : "",
+              barBg: barCs?.backgroundColor ?? "",
+              barTransition: barCs?.transitionDuration ?? "",
+              barHeight: barRect?.height ?? 0,
+              barTop: barRect?.top ?? 0,
+              panelTop: panelRect?.top ?? 0,
+              labelTop: labelRect?.top ?? 0,
+              stageBottom: stageRect?.bottom ?? 0,
+            });
+          }
+        };
+        const mo = new MutationObserver(sample);
+        const start = () => {
+          if (document.body) mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+          const tick = () => {
+            const now = performance.now();
+            if (state.lastRafAt !== null && now - state.lastRafAt > 500) {
+              state.rafGaps.push({ from: state.lastRafAt, to: now, dt: now - state.lastRafAt });
+            }
+            state.lastRafAt = now;
+            sample();
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+        else start();
+      });
+    };
+
+    // 1. Cold load
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(120_000);
+    await installObserver(page);
+    await page.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    await page.waitForTimeout(200);
+    const cold = await page.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: {
+          samples: Array<{
+            busy: boolean;
+            disabled: boolean;
+            sitOpacity: number;
+            labelShown: boolean;
+            labelText: string;
+            barShown: boolean;
+            barBg: string;
+            barHeight: number;
+            barTop: number;
+            panelTop: number;
+            labelTop: number;
+            stageBottom: number;
+          }>;
+          pcts: number[];
+          pctChanges: Array<{ t: number; pct: number }>;
+          rafGaps: Array<{ from: number; to: number; dt: number }>;
+          firstBusyAt: number | null;
+          readyAt: number | null;
+          reached100WhileBusy: boolean;
+        };
+      }).__loadObs;
+      const label = document.getElementById("load-label");
+      const bar = document.getElementById("load-bar");
+      const sit = document.getElementById("sit") as HTMLButtonElement | null;
+      const shownNow = (el: Element | null) =>
+        Boolean(el && !(el as HTMLElement).hidden && getComputedStyle(el).display !== "none");
+      const activeSpan = (a: number, b: number): number => {
+        let frozen = 0;
+        for (const g of obs.rafGaps) {
+          const lo = Math.max(a, g.from);
+          const hi = Math.min(b, g.to);
+          if (hi > lo) frozen += hi - lo;
+        }
+        return Math.max(0, b - a - frozen);
+      };
+      let maxStallMs = 0;
+      let maxActiveStallMs = 0;
+      let maxStallInfo = "";
+      for (let i = 1; i < obs.pctChanges.length; i++) {
+        const a = obs.pctChanges[i - 1].t;
+        const b = obs.pctChanges[i].t;
+        const dt = b - a;
+        const activeDt = activeSpan(a, b);
+        if (dt > maxStallMs) maxStallMs = dt;
+        if (activeDt > maxActiveStallMs) {
+          maxActiveStallMs = activeDt;
+          maxStallInfo = `${obs.pctChanges[i - 1].pct}%@${a.toFixed(0)}ms->${obs.pctChanges[i].pct}%@${b.toFixed(0)}ms (wall=${dt.toFixed(0)}ms, active=${activeDt.toFixed(0)}ms)`;
+        }
+      }
+      if (obs.pctChanges.length && obs.readyAt !== null) {
+        const last = obs.pctChanges[obs.pctChanges.length - 1];
+        const dt = obs.readyAt - last.t;
+        const activeDt = activeSpan(last.t, obs.readyAt);
+        if (dt > maxStallMs) maxStallMs = dt;
+        if (activeDt > maxActiveStallMs) {
+          maxActiveStallMs = activeDt;
+          maxStallInfo = `${last.pct}%@${last.t.toFixed(0)}ms->ready@${obs.readyAt.toFixed(0)}ms (wall=${dt.toFixed(0)}ms, active=${activeDt.toFixed(0)}ms)`;
+        }
+      }
+      return {
+        ...obs,
+        maxStallMs,
+        maxActiveStallMs,
+        maxStallInfo,
+        afterLabelShown: shownNow(label),
+        afterBarShown: shownNow(bar),
+        afterSitOpacity: sit ? parseFloat(getComputedStyle(sit).opacity) : 0,
+      };
+    });
+    const busySamples = cold.samples.filter((s) => s.busy && s.disabled && s.labelShown);
+    expect(busySamples.length).toBeGreaterThan(0);
+    expect(cold.pcts.length).toBeGreaterThan(0);
+    for (let i = 1; i < cold.pcts.length; i++) {
+      expect(cold.pcts[i]).toBeGreaterThanOrEqual(cold.pcts[i - 1]);
+    }
+    expect(cold.reached100WhileBusy).toBe(true);
+    expect(cold.afterLabelShown).toBe(false);
+    expect(cold.afterBarShown).toBe(false);
+    // B2907 (2a): never stands still for more than 1 s while loading (excluding SwiftShader's synchronous shader-compile freeze)
+    console.log(`B2907 (2a) cold pctChanges=${cold.pctChanges.length}, maxActiveStallMs=${cold.maxActiveStallMs.toFixed(1)}, maxWallStallMs=${cold.maxStallMs.toFixed(1)} (${cold.maxStallInfo})`);
+    expect(cold.maxActiveStallMs).toBeLessThanOrEqual(1000);
+    // B2907 (2c): Sit down is dimmed while off, full opacity when enabled
+    const firstBusy = busySamples[0];
+    expect(firstBusy.sitOpacity).toBeLessThanOrEqual(0.6);
+    expect(cold.afterSitOpacity).toBe(1);
+    expect(firstBusy.barShown).toBe(true);
+    expect(firstBusy.barBg).toBe("rgb(224, 173, 79)"); // var(--brass)
+    expect(firstBusy.barHeight).toBeGreaterThan(0);
+    expect(firstBusy.barHeight).toBeLessThanOrEqual(4);
+    expect(Math.abs(firstBusy.barTop - firstBusy.panelTop)).toBeLessThanOrEqual(2);
+    expect(firstBusy.labelTop).toBeGreaterThanOrEqual(firstBusy.stageBottom - 0.5);
+
+    // Wait for SW ready so second load is genuinely warm
+    await page.evaluate(async () => {
+      if ("serviceWorker" in navigator) await navigator.serviceWorker.ready;
+    });
+    await page.waitForTimeout(800);
+
+    // 2. Warm load (B2907 (2b): label & bar show whenever Sit down has been off > 0.5 s)
+    const warmPage = await ctx.newPage();
+    warmPage.setDefaultTimeout(120_000);
+    await installObserver(warmPage);
+    await warmPage.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await warmPage.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    const warm = await warmPage.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: { firstBusyAt: number | null; readyAt: number | null; firstLabelShownAt: number | null; lastLabelShownAt: number | null };
+      }).__loadObs;
+      const disabledMs = obs.firstBusyAt !== null && obs.readyAt !== null ? obs.readyAt - obs.firstBusyAt : 0;
+      const shownMs =
+        obs.firstLabelShownAt !== null && obs.lastLabelShownAt !== null
+          ? obs.lastLabelShownAt - obs.firstLabelShownAt
+          : 0;
+      return { shown: obs.firstLabelShownAt !== null, shownMs, disabledMs };
+    });
+    console.log(`B2907 (2b) warm load: disabledMs=${warm.disabledMs.toFixed(1)}, shown=${warm.shown}, shownMs=${warm.shownMs.toFixed(1)}`);
+    if (warm.disabledMs > 500) {
+      expect(warm.shown).toBe(true);
+    }
+    await ctx.close();
+
+    // 3. Reduced motion (cold load)
+    const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
+    const rmPage = await rmCtx.newPage();
+    rmPage.setDefaultTimeout(120_000);
+    await installObserver(rmPage);
+    await rmPage.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await rmPage.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    const rm = await rmPage.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: { samples: Array<{ busy: boolean; labelShown: boolean; barTransition: string }> };
+      }).__loadObs;
+      const busy = obs.samples.filter((s) => s.busy && s.labelShown);
+      return { busyCount: busy.length, barTransition: busy[0]?.barTransition ?? "" };
+    });
+    expect(rm.busyCount).toBeGreaterThan(0);
+    expect(rm.barTransition).toBe("0s");
+    await rmCtx.close();
+  }, 240_000);
 });
