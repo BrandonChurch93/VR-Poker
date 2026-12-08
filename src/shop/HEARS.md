@@ -198,6 +198,29 @@ UNKNOWN: any other move of his that leans his head further than the take-off doe
 take-off are read. The named fallback if a third move breaks the bound (B3240 (3)): a held thing asks with no
 first look (the gate-free road), not taken today.
 
+## DONNIE'S MULLET HANGS BEHIND HIS HEAD AS DRAWN (the lead's B3452 and B3482, 5; Dec 8, 2026)
+
+`headDrawn.halfM` is the box of the head's SKIN; his hair reaches further back. His head's builder's measure
+(agent/head-donnie cceda017, the film head at rest, in the node `donnie_head`): the hair under y -0.040 has its
+middle at (-0.0003, -0.1013, -0.1916) and half sizes 0.1282, 0.0613, 0.0607, so its back stands at z -0.2523,
+157 mm behind the middle of his head as drawn, where the skin's box is 142.1 mm deep. Running clippers are at
+Donnie's hair inside the ellipsoid of his head as drawn grown by `CLIPPERS_BLADE_M`, OR inside that box
+(`DONNIE_MULLET_BOX_M`) grown by `CLIPPERS_BLADE_M` on every side. No new bar: the box is his head's builder's, the
+growth is the blade. The part is his mullet there (the box of his mustache is on the other side of his head).
+
+| Row (tests/shop.by-hands.test.ts) | Seen failing | After |
+|---|---|---|
+| "running clippers brought behind Donnie's neck, 45 mm behind the back of his mullet … cut his mullet once, when the blade reaches it" | 3:14 AM MT: the blade reached his mullet (the clippers within 0.06 m of its box) on the lead's tick 118; the cut was heard on tick 141, when his head had come back to them. 3:15 AM MT with the back of the box tried at -0.2223 (the cut on tick 141) and at -0.3123 (the cut on tick 106, the clippers 116 mm from the box) | the cut on tick 118, the clippers 55 mm from the box |
+
+STATED: the hands brought the clippers to 25 mm behind the box where 45 mm was asked (the held clippers stand off
+the wrist and the hand turns a little on the way); the clay hand was held back on 0 of 60 ticks. UNKNOWN: whether a
+seated player's arm reaches behind Donnie's neck (the row leads the wrist there by the scripted source; the place
+is 1.07 m along x from the middle of the table). UNKNOWN: the mullet's box of the rough head.
+A HAND THAT SHAKES ON THE EDGE between his mustache and his mullet (B3482): six crossings in 27 ticks raised
+`clip.buzz` from Donnie 5 times, the gaps 3, 7, 3, 7 ticks, and `use.clippers.skin.donnie` once (the temper takes
+the rest as one act). The page holds no rule for raising `clip.buzz` again (kit/12-SOUND.md, kit/13-SHOP.md,
+sound/sounds.json: a row of kind `loop`, "while the clippers run"), so the count holds no bar.
+
 ## THE STAND-INS WENT OUT (the lead's B3339, Dec 8, 2026)
 
 All three men write `world.men.<man>.headDrawn` since the men's builder's 8ff99f92 (Vince's and Donnie's `p` within

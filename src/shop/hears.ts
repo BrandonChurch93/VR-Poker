@@ -262,11 +262,13 @@ export const newWorkMemory = (): WorkMemory => ({
  * A man whose head is not given as drawn has no hair the shop can place: nothing is cut on him (the stand-in,
  * within 0.19 m of world.men.<man>.head, went out Dec 8, 2026, when the men's builder's headDrawn for Vince and
  * Donnie came under the shop's tree: the lead's B3339).
+ * DONNIE'S MULLET hangs behind the box of his head's skin: the clippers are at his hair inside that ellipsoid grown
+ * by the blade, or inside the box of his mullet (DONNIE_MULLET_BOX_M, below) grown by the blade.
  */
 const atHairOf = (world: Readonly<World>, man: ManName, at: Vec3): boolean => {
   const drawn = drawnHeadOf(world, man, at);
-  if (drawn === FAR) return false;
-  return drawn !== null && outOfHead(drawn, at, CLIPPERS_BLADE_M) <= 1;
+  if (drawn === FAR || drawn === null) return false;
+  return outOfHead(drawn, at, CLIPPERS_BLADE_M) <= 1 || (man === "Donnie" && inDonniesBox(drawn, at, DONNIE_MULLET_BOX_M));
 };
 
 /**
@@ -285,6 +287,22 @@ export const DONNIE_MUSTACHE_BOX_M = { min: [-0.0552, -0.1, 0.0078], max: [0.056
  */
 export const DONNIE_HEAD_NODE_Z_M = 0.072;
 /**
+ * DONNIE'S MULLET ON HIS HEAD AS BUILT: the box of his hair under y -0.040 (his head's builder's cut of it; middle
+ * (-0.0003, -0.1013, -0.1916), half sizes 0.1282, 0.0613, 0.0607), metres, in the node `donnie_head`. The same
+ * file and measure as the mustache's (agent/head-donnie cceda017). The back of it stands 157 mm behind the middle
+ * of his head as drawn, where the skin's box is 142 mm deep and the ellipsoid less at that height: SEEN Dec 8,
+ * 2026, 3:14 AM MT, running clippers 25 mm behind the box were at no hair for 23 ticks
+ * (tests/shop.by-hands.test.ts, "behind Donnie's neck").
+ */
+export const DONNIE_MULLET_BOX_M = { min: [-0.1285, -0.1626, -0.2523], max: [0.1279, -0.04, -0.1309] } as const;
+/** Whether a place is inside a box of the node `donnie_head` grown by the blade (CLIPPERS_BLADE_M) on every side, his head as drawn given. */
+const inDonniesBox = (drawn: DrawnHead, at: Vec3, box: { readonly min: readonly number[]; readonly max: readonly number[] }): boolean => {
+  const d = inHeadsAxes(drawn, at);
+  const m = donnieHead.middleOwn;
+  const node = [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_HEAD_NODE_Z_M];
+  return node.every((v, i) => v >= box.min[i]! - CLIPPERS_BLADE_M && v <= box.max[i]! + CLIPPERS_BLADE_M);
+};
+/**
  * Whether a place is AT DONNIE'S MUSTACHE AS DRAWN (the lead's B3339 and B3301 (1)(b): the rule follows the head):
  * inside the box of his mustache grown by the blade (CLIPPERS_BLADE_M) on every side, the place read in his
  * head's own frame through world.men.Donnie.headDrawn (the men's builder's 8ff99f92): the turn q undone from the
@@ -295,10 +313,7 @@ const atDonniesMustache = (world: Readonly<World>, at: Vec3): boolean | null => 
   const drawn = drawnHeadOf(world, "Donnie", at);
   if (drawn === null) return null;
   if (drawn === FAR) return false;
-  const d = inHeadsAxes(drawn, at);
-  const m = donnieHead.middleOwn;
-  const node = [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_HEAD_NODE_Z_M];
-  return node.every((v, i) => v >= DONNIE_MUSTACHE_BOX_M.min[i]! - CLIPPERS_BLADE_M && v <= DONNIE_MUSTACHE_BOX_M.max[i]! + CLIPPERS_BLADE_M);
+  return inDonniesBox(drawn, at, DONNIE_MUSTACHE_BOX_M);
 };
 
 /**
