@@ -37,7 +37,12 @@
 // above, with the samples as the tier ships them), read at the px's middle from the head as the page poses it at that
 // tick (every point of the head's mesh and of the two teeth nodes, taken from the page): the px counts when, of the
 // triangles that face the eye there, the nearest is the piece's (a head triangle with no skin point) and a triangle of
-// his skin lies behind it on the same line (pipeline/mouth/piece_before_skin.py). Eight rows more, bar 0 px; each
+// his skin lies behind it on the same line (pipeline/mouth/piece_before_skin.py). TWO CLASSES (B3934 (2), B3961 (1), lead,
+// Dec 8, 12:07 PM MT: "The bar of 0 stands on the NEAR class (under 50 mm: the piece stands before the skin it belongs
+// under). The far class (the hollow's wall seen through the open mouth with the head's far side behind it: triangle
+// 6942) is printed in each row's line with no bar."): near, the skin's front under 50 mm behind the piece; far, 50 mm
+// or farther. Beside them with no bar the tool's own print: at how many of the px a skin triangle with its back to the
+// eye lies between the piece and that front. Eight rows more, bar 0 px on the near class; each
 // prints its px with the triangle and how far behind it the skin lies. On rough the head read is the one the still was
 // drawn from. On film the still is 16 draws laid together, each at its own place in the shutter (src/capture/api.ts,
 // beforeSample), and the head is read as the last of them left it: the row reads that one of the sixteen.
@@ -100,7 +105,7 @@ const aimFor = (p: Vec): Vec => {
 
 interface Posed { name: string; world: string; index: string; part: string | null }
 interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
-interface Before { px: number; at: { x: number; y: number; triangle: number; parts: number[]; mm: number }[]; teethBeside: number; read: number }
+interface Before { px: number; outside: number; inside: number; at: { x: number; y: number; triangle: number; parts: number[]; mm: number; back: boolean; skin: number }[]; teethBeside: number; read: number; slit: { x: number; y: number; gap: number; of: number }[] }
 interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; dots: { x: number; y: number; with: number[]; without: number[] }[] }
 interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots; before: Before }[]> }
 
@@ -309,14 +314,17 @@ describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 
 
 describe("Donnie's far frame as the game draws it (the same stills): no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2))", () => {
   const BEFORE_BAR = 0;
-  const said = (b: Before): string => b.at.map((p) => `${p.x},${p.y} (triangle ${p.triangle}, parts ${p.parts.join(" ")}, the skin ${p.mm} mm behind)`).join("; ") || "none";
+  const FAR_MM = 50;
+  const near = (b: Before): number => b.at.filter((p) => p.mm < FAR_MM).length;
+  const classes = (b: Before): string => `near, the skin under ${FAR_MM} mm behind, ${near(b)} px; far, ${FAR_MM} mm or farther, ${b.at.length - near(b)} px, no bar; a skin's back between at ${b.inside} of the ${b.px}`;
+  const said = (b: Before): string => b.at.map((p) => `${p.x},${p.y} (triangle ${p.triangle}, parts ${p.parts.join(" ")}, the skin ${p.mm} mm behind, its triangle ${p.skin}${p.back ? ", a back between" : ""})`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
-      it(`${tier}, tick ${tick}, the px where the piece shows with the samples as the tier ships them, read at their middles: ${BEFORE_BAR} px where the piece's triangle is the nearest facing the eye and his skin's front lies behind it`, async () => {
+      it(`${tier}, tick ${tick}, the px where the piece shows with the samples as the tier ships them, read at their middles: ${BEFORE_BAR} px where the piece's triangle is the nearest facing the eye and his skin's front lies under ${FAR_MM} mm behind it (the near class; the far class, ${FAR_MM} mm or farther, is printed beside it with no bar)`, async () => {
         const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
-        console.log(`[beforeskin] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}: of ${t.before.read} px where the piece shows, the piece before the skin's front at ${t.before.px}: ${said(t.before)}; beside it with no bar, a teeth node nearest with the skin's front behind it at ${t.before.teethBeside} px; with the samples off, of ${off.before.read} px: ${off.before.px}`);
+        console.log(`[beforeskin] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}: of ${t.before.read} px where the piece shows, the piece before the skin's front at ${t.before.px} (${classes(t.before)}): ${said(t.before)}; beside it with no bar, a teeth node nearest with the skin's front behind it at ${t.before.teethBeside} px; with the samples off, of ${off.before.read} px: ${off.before.px} (${classes(off.before)})`);
         expect(t.lineId, "the tick stands inside his line").toBe(LINE);
-        expect(t.before.px, `the piece before the skin at ${said(t.before)}`).toBeLessThanOrEqual(BEFORE_BAR);
+        expect(near(t.before), `the piece before the skin (${classes(t.before)}) at ${said(t.before)}`).toBeLessThanOrEqual(BEFORE_BAR);
       }, 900_000);
     }
   }
