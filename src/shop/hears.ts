@@ -172,8 +172,17 @@ export const newWorkMemory = (): WorkMemory => ({
  * switched on under his nose were 26 mm from it; at the height of the top of his head 168 mm; under his chin (the
  * old row's place, 0.07 m under his eyes of the layout) 152 mm. 0.1 lies between the first and the other two.
  * A TRIAL'S BAR (the lead's B3301 (1)(b), Dec 8, 2026): the measure it is to come from is the distance from the
- * underside of his nose to his lip on his head as built; that measure is UNKNOWN today (asked of Donnie's head's
- * builder Dec 8, 12:18 AM MT). When it is given the number follows the head, old to new written here.
+ * underside of his nose to his lip on his head as built. GIVEN Dec 8, 1:54 AM MT by Donnie's head's builder
+ * (agent/head-donnie 5dc71b84, pipeline/heads/donnie/tripo/hair_box_and_nose_to_lip.json; the frame of the node
+ * donnie_head, metres, +x his left, +y up, +z out of the face): the nose's underside to the upper lip 17.7 mm
+ * (film), 14.3 mm (rough); to the mouth's line 26.3 and 24.5 mm; the mustache's box, film, from
+ * (-0.0552, -0.1000, 0.0078) to (0.0565, -0.0612, 0.0398), its middle (0.0006, -0.0806, 0.0238).
+ * THE NUMBER DOES NOT FOLLOW THAT MEASURE TODAY, old 0.1 to new 0.1: the measure is the height of the band his
+ * mustache sits in, on his skin; this number is how far the MIDDLE OF THE CLIPPERS may be from a loose stand-in
+ * mouth. MEASURED Dec 8, 2:09 AM MT with it tried at 0.0177 and at 0.0263: the two rows of the clippers under his
+ * nose fail (led there by the hands they cut 98 mm from his mouth). What follows the head is the rule itself: the
+ * mustache's box in the head's frame, grown by the blade (CLIPPERS_BLADE_M), read through his head as drawn in
+ * the world; that comes with the stand-ins' own commit (B3339 (2)), when his headDrawn is under the shop's tree.
  */
 export const MUSTACHE_REACH_M = 0.1;
 
