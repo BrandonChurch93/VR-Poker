@@ -21,6 +21,13 @@ same two places; on the copy the outline is opening_row.py's reading, teeth and 
 holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows
 under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum.
 The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).
+
+WHOSE THE ROW IS (lead's B4139 (2), as traced on the placed pair at c205415c, scratch/opening_form_points.py): the
+lips' outline does not make the difference at the middle (its own share: the copy 0.91, film 0.85, rough 0.77); the
+copy has a lit tongue and the lower row filling the lower half of the opening where the tiers are dark down to the
+lower lip. The tongue's place and the lower row's place are the first mouth's; the tongue's shade is the light's; the
+0.2 of mouthLowerDown at the laugh is the faces'. The head's builder draws no trial for this row; his of it is the
+rough's outline at the left quarter (0.77 against film's 0.85).
 Writes "zero +changes" only when git status is empty.
 """
 import json, os, subprocess, sys
