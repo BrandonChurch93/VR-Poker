@@ -39,8 +39,14 @@ const ROW_STEP_MOST = 12;
 const RING = { from: 25, to: 55 } as const;
 const BRIGHT_R = 240;
 const RING_BRIGHT_MOST = 0.35;
-/** The part of the picture read, wide enough for the ring, the width and the 2 px about a px. */
-const BOX = { x0: WIDTH.x0 - 4, y0: END.y - NEAR_PX - 4, x1: WIDTH.x1 + 4, y1: END.y + NEAR_PX + 4 } as const;
+/**
+ * The floor (the lead's B4216 (2), with no new number): the cloth this far under the bright end reads at least the
+ * bar's own row step (ROW_STEP_MOST) in R over the cloth this far under it. So that rows (b) and (c) are not met
+ * by a glow that is not there.
+ */
+const FLOOR = { nearPx: 25, farPx: 85 } as const;
+/** The part of the picture read, wide enough for the ring, the width, the floor's far patch and the 2 px about a px. */
+const BOX = { x0: WIDTH.x0 - 4, y0: END.y - NEAR_PX - 4, x1: WIDTH.x1 + 4, y1: END.y + FLOOR.farPx + 6 } as const;
 const CLOTH_ABOUT_PX = 2;
 
 interface Read { w: number; h: number; rgb: number[] }
@@ -166,5 +172,28 @@ describe("the struck flare's glow on the cloth, from the seat, film tier, tick 9
     console.log(`MEASURED film, tick ${TICK}: ${told}`);
     expect(ring, told).toBeGreaterThan(0);
     expect(bright / ring, told).toBeLessThanOrEqual(RING_BRIGHT_MOST);
+  });
+
+  it(`(d) the floor: the cloth ${FLOOR.nearPx} px under the bright end reads at least ${ROW_STEP_MOST} in R over the cloth ${FLOOR.farPx} px under it`, () => {
+    /** Mean R of the cloth px of the 5 by 5 about a point, and how many they are. */
+    const patch = (cx: number, cy: number): { r: number; n: number } => {
+      let sum = 0;
+      let n = 0;
+      for (let y = cy - 2; y <= cy + 2; y++) {
+        for (let x = cx - 2; x <= cx + 2; x++) {
+          if (!cloth(x, y)) continue;
+          sum += at(film!, x, y, 0);
+          n++;
+        }
+      }
+      return { r: n > 0 ? sum / n : NaN, n };
+    };
+    const near = patch(END.x, END.y + FLOOR.nearPx);
+    const far = patch(END.x, END.y + FLOOR.farPx);
+    const told = `the cloth ${FLOOR.nearPx} px under the bright end: mean R ${near.r.toFixed(1)} over ${near.n} cloth px of 25; ${FLOOR.farPx} px under it: mean R ${far.r.toFixed(1)} over ${far.n} cloth px of 25; the first over the second by ${(near.r - far.r).toFixed(1)}, against at least ${ROW_STEP_MOST}`;
+    console.log(`MEASURED film, tick ${TICK}: ${told}`);
+    expect(near.n, told).toBeGreaterThan(0);
+    expect(far.n, told).toBeGreaterThan(0);
+    expect(near.r - far.r, told).toBeGreaterThanOrEqual(ROW_STEP_MOST);
   });
 });
