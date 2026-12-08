@@ -575,6 +575,13 @@ const NOT_MET: Record<string, string> = {
   "Donnie|raise|sip.2": "11 second starts over 60 mm, the longest 70.2 mm",
   "Donnie|raise|sip.3": "10 second starts over 60 mm, the longest 70.2 mm",
 };
+// THE TITLES' NUMBERS ARE READ (the holds' builder, Dec 7, 2026). An expected failure passes on any failure, so a
+// NOT MET number in a title held nothing: MEASURED on a local merge of this file's commit 2e0fa4fa with the pair
+// 3b3e8c97 (the far share), Donnie's "raise" at sip.2 read 10 second starts over 60 mm under a title saying 11, and
+// the file still read 31 passed | 10 expected fail. Each row now writes what it measured into `SEEN`, and the last
+// row here reads every one against its NOT MET line (and "" where a row has none), so a number that moves is a red
+// row until its line is changed with its cause said.
+const SEEN: Record<string, string> = {};
 describe("a sip cut by an action and that action cut by another (the man as the page draws him, rough)", () => {
   for (const who of MEN) for (const second of SECOND_CUTTERS) for (const sip of sipsOf(who.played)) {
     // The lead's B2820 (4), Dec 7, 2026: "the four second-cut rows may ride as expected failures titled NOT MET
@@ -584,6 +591,7 @@ describe("a sip cut by an action and that action cut by another (the man as the 
       const t0 = performance.now();
       const r = await secondCuts(who, second, sip.name);
       const ms = performance.now() - t0;
+      SEEN[`${who.who}|${second}|${short(sip.name)}`] = r.over > 0 ? `${r.over} second starts over ${BAR_MM} mm, the longest ${r.mostMm.toFixed(1)} mm` : "";
       console.log(`MEASURED ${who.who}, ${short(sip.name)} cut by "${FIRST_CUTTER}" then "${second}", befores keeps ${BEFORES_STEPS}: ${(ms / 1000).toFixed(1)} s, ${r.read} second starts read, ${(ms / Math.max(1, r.read)).toFixed(1)} ms a start; with a wrist step over ${BAR_MM} mm ${r.over} (the longest ${r.mostMm.toFixed(1)} mm: ${r.mostAt}), the longest under the kept steps ${r.underMm.toFixed(1)} mm (${r.underAt}), by drawn steps after the first cut ${Object.entries(r.gaps).map(([e, n]) => `${e}:${n}`).join(" ") || "none"}; the glass on its place again with no hand at it ${r.alone} (from ${r.aloneMm.toFixed(1)} mm off it: ${r.aloneAt}).`);
       expect(r.read).toBeGreaterThan(500);
       expect(`${r.over} second starts with a wrist step over ${BAR_MM} mm, the longest ${r.mostMm.toFixed(1)} mm`).toBe(`0 second starts with a wrist step over ${BAR_MM} mm, the longest 0.0 mm`);
@@ -598,6 +606,11 @@ describe("a sip cut by an action and that action cut by another (the man as the 
       sums[`${man}|${second}`] = (sums[`${man}|${second}`] ?? 0) + Number(/^(\d+) second starts over/.exec(said)![1]);
     }
     expect(sums).toEqual(WAS);
+  });
+  it("every NOT MET number in a title above is the number its row measured, and a row with no NOT MET line measured 0 over 60 mm (read after the 15 rows, which must all have run)", () => {
+    const rows = MEN.flatMap((who) => SECOND_CUTTERS.flatMap((second) => sipsOf(who.played).map((sip) => `${who.who}|${second}|${short(sip.name)}`)));
+    expect(Object.keys(SEEN).sort()).toEqual([...rows].sort());
+    for (const key of rows) expect(`${key}: ${SEEN[key]}`).toBe(`${key}: ${NOT_MET[key] ?? ""}`);
   });
 });
 
