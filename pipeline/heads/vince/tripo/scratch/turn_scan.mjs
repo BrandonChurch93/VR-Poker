@@ -7,7 +7,7 @@
 // Run from a scratch worktree of the game, copied into its pipeline/mouth (it reads ../../tools/lib/page.mjs):
 //   node pipeline/mouth/page_weights.mjs --mode laugh|far --tier film|rough --head <glb> --out <json> [--seed 2 --tick 3998]
 //        [--cam fromX,fromY,fromZ,aimX,aimY,aimZ,fov] [--w 1280 --h 720]
-import { writeFileSync } from "node:fs";
+import { writeFileSync, appendFileSync } from "node:fs"; const T00 = Date.now();
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { openPage } from "../../tools/lib/page.mjs";
@@ -34,12 +34,14 @@ try {
   await page.evaluate(() => window.vrPoker.ready);
   const from = Number(flag("from", "3960")); const to = Number(flag("to", "4130")); const rows = [];
   await page.evaluate(({ from, cam }) => { const start = window.vrPoker.state().tick; window.vrPoker.step(from - start); window.vrPoker.setCamera(cam.slice(0, 3), cam.slice(3, 6), cam[6]); }, { from, cam });
-  for (let t = from; t <= to; t += 4) {
-    rows.push(await page.evaluate(() => {
+  const every = Number(flag("every", "4")); const t0 = Date.now(); appendFileSync(OUT + ".rows", JSON.stringify({ steppedTo: from, ms: Date.now() - T00 }) + "\n");
+  for (let t = from; t <= to; t += every) {
+    rows.push(await page.evaluate((every) => {
       window.vrPoker.still("eyes"); const w = window.vrPoker.state(); const m = w.men.Vince; const scene = window.__pageWeightsLast; const top = scene.getObjectByName("vince_head"); const hn = top.getObjectByName("head"); let me = null;
       hn.traverse((o) => { if (!me && o.isMesh && o.morphTargetDictionary && !/^(eyeball_|toothpick)/.test(o.name)) me = o; }); me.updateWorldMatrix(true, false); const e = me.matrixWorld.elements; const d = me.morphTargetDictionary; const inf = me.morphTargetInfluences;
       const row = { tick: w.tick, lineId: m.lineId, action: m.action, lookAt: m.lookAt, lookSince: m.lookSince, z: [e[8], e[9], e[10]].map((v) => Math.round(v * 1e5) / 1e5), jawOpen: inf[d.jawOpen], smile: inf[d.mouthSmileLeft], bite: inf[d.vince_toothpickBite], blink: inf[d.eyeBlinkLeft] };
-      window.vrPoker.step(4); return row; }));
+      window.vrPoker.step(every); return row; }, every));
+    appendFileSync(OUT + ".rows", JSON.stringify({ ...rows[rows.length - 1], ms: Date.now() - t0 }) + "\n");
   }
   writeFileSync(OUT, JSON.stringify({ seed, rows }));
 } finally {

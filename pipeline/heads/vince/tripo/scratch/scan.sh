@@ -1,1 +1,3 @@
-cd /dev/shm/vh/g2 && node pipeline/mouth/turn_scan.mjs --mode far --tier film --head /tmp/vh/fl/sh/s/vince-head.film.glb --out /tmp/vh/rr/turn_scan.2ac.json --from 3940 --to 4140 > /tmp/vh/rr/turn_scan.log 2>&1; rm -f /dev/shm/vh/g2/pipeline/mouth/turn_scan.mjs; touch /tmp/vh/rr/scan_done
+# scan.sh: the head's turn and the face's weights tick by tick round the far frame on the scratch game of 2ac85fdf; rows are written as they are read
+rm -f /tmp/vh/rr/turn_scan.2ac.json.rows /tmp/vh/rr/scan_done; cp /tmp/vh/rr/turn_scan.mjs /dev/shm/vh/g2/pipeline/mouth/turn_scan.mjs
+cd /dev/shm/vh/g2 && node pipeline/mouth/turn_scan.mjs --mode far --tier film --head /tmp/vh/fl/sh/s/vince-head.film.glb --out /tmp/vh/rr/turn_scan.2ac.json --from ${FROM:-3960} --to ${TO:-4060} --every ${EVERY:-4} --w 320 --h 180 > /tmp/vh/rr/turn_scan.log 2>&1; rm -f /dev/shm/vh/g2/pipeline/mouth/turn_scan.mjs; touch /tmp/vh/rr/scan_done
