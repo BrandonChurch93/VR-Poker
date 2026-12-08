@@ -3829,3 +3829,16 @@ Mark lines on f46038e3 by `git grep -n -E '\b(it|test)\.fails' -- tests` less co
 Not laid: the men's line 27cde4d1 (B3286 (4)); the sound's b2d30d88 (no B446 line); the light's 785f9064 (same five lines as 7be3be62); the table's 2c06d86e (not named).
 
 Readers (STATED): back reader's unit whole on 4170468e began 11:57:31 PM; third reader's browser whole on e9c312cb at 12 of 51 files, 2 failed rows, both named.
+
+### Heartbeat, clock read 12:20:53 AM MT (Dec 8): three lays more, the light's two rows read, whole-blink's owner named
+
+- STATED by the lead (B3295): the rebuilt line stands from link 5 (7d46952c), top 6efb018e then; nothing goes up as fit for main before both wholes are in; the placer's probe is the page's builder's (B3296); 4c5e89b9 and 910c0372 stay laid (B3234 (1)). (B3310): whole-blink is ruled to the faces' owner as B3309; the four lays since stand in order; f19a2691 and e9b65cc2 stay unpushed as tips.
+- MEASURED on 6efb018e (thin worktree, clean): `npx vitest run --project unit tests/world.handnames.test.ts tests/world.heldcards.test.ts`, 2 files, 6 rows, 6 passed, 0.68 s. The light's two rows pass with his mend 7be3be62 (8fddf2d6).
+- Whole-blink, rough fov 26, the right eye (ballPx 1 against 0): MEASURED alone on Dec 7, 1 of 1 passed on 5417033e (141.14 s), 1 failed on 8c893532 (142.75 s), the next lay, the faces' ee5bb956 (five commits; f86a86d2 changes src/faces/live.ts and index.ts; no model). Named to the lead and to the faces' owner.
+- Laid since, local, not pushed, in order over f46038e3:
+  - fe361aa95c3e21b9ce8171a89ad3ded558d47340: the table's faaf991d (named 12:16 AM with its line; 2 files, +86 -4). Marks 43 lines in 19 files.
+  - 8285611b505f669b074bfab2e2c32ed6a06ff0cd: the men's line at 0e6bacd9 as one lay (seven commits, 25 paths; named 12:16 AM with its line). The three mark lines with the lead's word in B3257 (B) and no others: tests/men.cutclock.test.ts:137, tests/men.sipcuts.test.ts:247, tests/men.sipcuts.test.ts:605. Marks by `git grep -n -E '\b(it|test)\.fails' -- tests` less comment lines: 46 lines in 21 files (MEASURED). beforesKeepSteps 46 (Donnie), 57 (Vince) as it reads.
+  - 8de173387d244fc0091cff624aa579e0f7818d0e: the wrist's 3d2d4886, step A (named 12:18 AM with its line; 3 files, +32 -15; two expected-fail flags struck by him in the table of tests/scene.sal.body-wholestep, the won stacks' row on seeds 1987 and 3; no it.fails line added or removed; marks stay 46 lines in 21 files). It changes src/scenes/sal/built/man.ts: the film record is being made again by command on this tree (began 12:20 AM).
+- Queued on the lays: tsc, the importers of the touched files, tests/men. whole on 8285611b (58 files: 54 unit, 4 nights), tests/men.headturn on f46038e3 and again on 8285611b (the highest pin 0.2860 rad against 0.30), tests/table.firstcall alone, tests/world.hand.skin.seat and tests/world.sal.bodymask alone.
+- The chain is on 6eaf8e27 (the page's f96193d6): tests/page.opaquesort alone being read; 6eaf8e27 is pushed when its reads end.
+- Pushed tip unchanged: agent/whole-game-inhand b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18. next21 unchanged 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
