@@ -147,6 +147,19 @@ export const peanutsInGlassHeard = (world: Readonly<World>): HeardInGlass[] => {
   return out;
 };
 
+// ---- a peanut the player ate (the talk's row C6.m01) ----
+
+/**
+ * The table's count of peanuts the player has eaten tonight (the lead's B3816 (3c), Dec 8, 2026: "write the
+ * happening from the table's count"): world.things.made["peanut.eaten"], which the table raises by one for a peanut
+ * in the player's hand that came within its own reach of his mouth (src/scenes/table/peanut.ts, EATEN). 0 where the
+ * table has counted none. The shop adds no bar of its own: it says one peanut.eat for each one the count goes up.
+ */
+export const peanutsEatenCount = (world: Readonly<World>): number => {
+  const n = world.things?.made?.["peanut.eaten"];
+  return typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
+
 // ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
 //
 // The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is

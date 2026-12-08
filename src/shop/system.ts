@@ -31,7 +31,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { grabsHeard, newWorkMemory, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { grabsHeard, newWorkMemory, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -63,7 +63,7 @@ export interface RefusedShopPress {
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
 export interface HeardByHands {
   readonly tick: number;
-  readonly by: "throw" | "work" | "pour" | "touch" | "grab" | "strike" | "land";
+  readonly by: "throw" | "work" | "pour" | "touch" | "grab" | "strike" | "land" | "eat";
   /** A use as "<item>.<kind>", a hand on a man as "<kind>.<man>". */
   readonly what: string;
 }
@@ -468,6 +468,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
   let heardThrows = new Set<string>();
   let workMemory = newWorkMemory();
+  /** The table's count of peanuts eaten as the shop last read it (src/shop/hears.ts, peanutsEatenCount). */
+  let peanutsEatenSeen = 0;
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   // `endsAt`: the last tick of the gag's own length (SHOP_GAGS[name].seconds from its first tick), the night's last
   // tick for the shop's loops (the lead's B3553 (1)); null until the gag's first tick.
@@ -579,6 +581,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       byHands = [];
       heardThrows = new Set();
       workMemory = newWorkMemory();
+      // Peanuts the table counted eaten before this night's first tick are not said.
+      peanutsEatenSeen = peanutsEatenCount(world);
       gag = null;
       takeLast = null;
       touch = createCardTouchReader(ctx.config);
@@ -678,6 +682,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("land", use);
           engine.useItem(use, null);
         }
+        // A peanut the player ate: the table's own count went up. One of the talk's own names, of no man.
+        for (let eaten = peanutsEatenCount(world); peanutsEatenSeen < eaten; peanutsEatenSeen++) {
+          byHands.push({ tick: safeTick, by: "eat", what: "peanut.eat" });
+          engine.raiseTableName("peanut.eat");
+        }
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
         for (const { man, act } of poursHeard(world, workMemory)) {
           note("pour", "hand" in act ? act.hand : act.use);
@@ -686,6 +695,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           else engine.handOnMan({ kind: "drink_splash", man });
         }
       }
+
+      // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
+      peanutsEatenSeen = peanutsEatenCount(world);
 
       // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
       engine.readWorld(world);

@@ -1561,12 +1561,14 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
   // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
   // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
   // count one eaten (its builder's print of Dec 8, 9:47 AM MT, P1 and P5), so the row takes the peanut and brings it
-  // to the mouth the table's way now (the lead's B3816 (3c)) and what is not met is the shop's own. SEEN FAILING so,
-  // with this mark off, Dec 8, 2026, 11:53 AM MT: "the peanut was eaten and the shop did not send peanut.eat alone.
+  // to the mouth the table's way now (the lead's B3816 (3c)) and what was not met was the shop's own: "the shop does
+  // not write the happening from the table's count of peanuts eaten". SEEN FAILING so, with the mark off, Dec 8,
+  // 2026, 11:53 AM MT: "the peanut was eaten and the shop did not send peanut.eat alone.
   // The right hand held the peanut 114 of 180 ticks at the take and 36 of 240 while it was led to the mouth; the
   // table's rows for it: eaten on You; world.things.made["peanut.eaten"] 1; the peanut where "away"; the shop sent:
-  // nothing; the game's happenings named peanut.eat: 0".
-  it.fails("a peanut is taken out of the bowl by a closed hand and brought to the player's mouth: peanut.eat is sent, once, and the game says it once, of no man: NOT MET (B2793): the shop does not write the happening from the table's count of peanuts eaten (the lead's B3816 (3c))", () => {
+  // nothing; the game's happenings named peanut.eat: 0". The shop reads the count now (src/shop/hears.ts,
+  // peanutsEatenCount) and the row is plain.
+  it("a peanut is taken out of the bowl by a closed hand and brought to the player's mouth: peanut.eat is sent, once, and the game says it once, of no man", () => {
     const { n, ids } = peanutOutOfTheBowl();
     expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
     const got = broughtToTheMouth(n, ids[0]!);
@@ -1575,9 +1577,8 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
     expect(got.told, `the game's happenings named peanut.eat, each with its man. ${got.said}`).toEqual(["null"]);
   });
 
-  // THE TABLE'S PART OF THE PEANUT EATEN, held by itself: the marked row above is an expected failure, and an
-  // expected failure passes whatever fails in it. This row is plain and says a peanut was made, taken, and eaten by
-  // the table's own row and count.
+  // THE TABLE'S PART OF THE PEANUT EATEN, held by itself (written while the row above was an expected failure,
+  // which passes whatever fails in it): a peanut was made, taken, and eaten by the table's own row and count.
   it("a peanut out of the bowl, brought to the player's mouth: the table makes the peanut, writes its own row, eaten on You, counts 1 eaten, and the peanut is away", () => {
     const { n, ids } = peanutOutOfTheBowl();
     expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);

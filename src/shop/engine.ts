@@ -629,6 +629,19 @@ export class ShopEngine {
     return { effect, resolutions };
   }
 
+  /**
+   * One of the talk's own names (catalog.ts, TABLE_NAMES_THE_SHOP_RAISES) raised as it is, where no use of a thing
+   * and no hand on a man stands for it (`peanut.eat`: the player eats a peanut). No temper is counted, no sound is
+   * asked for and nothing is spent: the giver hands it to the game as it hands the shop's own events. Any other
+   * name raises nothing; the answer says whether it was raised.
+   */
+  raiseTableName(name: string): boolean {
+    const tableName = TABLE_NAMES_THE_SHOP_RAISES.get(name);
+    if (!tableName) return false;
+    this.raisedEvents.push({ event: name, tick: this.ensureValidTick(), man: tableName.man, moment: null, temperDelta: 0 });
+    return true;
+  }
+
   /** How many loose quarters cracked rolls have made tonight. */
   get looseQuartersMade(): number {
     return this.quartersMade;
