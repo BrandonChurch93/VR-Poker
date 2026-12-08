@@ -1547,3 +1547,16 @@ of the hollow's rim points stood in them. fit_mouth.py's new key `lipsShapesSkin
 no step in the named shapes; fit/sal.json names the two. With it (trial S1, /tmp/salS): film 1.874, 1.876, 1.898; rough 1.125, 1.125,
 1.119; rim-to-lips 5.849 and 4.519 (bar 6.0); 0 points through the flesh on 16 faces; bytes film 5,344,788, rough 3,350,508.
 `salfit4.sh <dir> <commit> <recipe>` fits with a trial recipe.
+
+B3526 (3) / B3464 (3), Sal's lower row by the knob, through the fit (Dec 8, 4:37 AM MT). Report 128's print lifted the row inside the print;
+it was not a fit. MEASURED through fit_mouth.py on the pair of 8739fea96, one change each against fit/sal.json as in e07e39699
+(lowerRowUpAtJawOpenMm film -10.0, rough -9.5), read by `salzbuf.py` (lower teeth px; the row's top over the opening's height at the middle
+column; front depth buffer, 0.5 mm a px, the recipe's laugh):
+  film:  base 0, 0.000 | +17.5 (U1) 127, 0.000 | +20 (U2) 229, 0.026 | +21.5 (UL) 304, 0.053 | +23 (U5) 385, 0.079 | +24.5 (U3) 473, 0.079 |
+         +26 (U6, UH) 560, 0.105 | +27 (U4) 624, 0.132. Upper 2,094 px and gum 82 px in all.
+  rough: base 0, 0.000 | +17.5 (U1) 0 | +20 (U2) 0 | +27.5 (UL) 180, 0.056 | +29.5 (U5, UH) 273, 0.083 | +31.5 (U6) 374, 0.111 |
+         +32.5 (U3) 411, 0.111 | +35 (U4) 569, 0.139. Upper 2,275 px and gum 23 px in all.
+0 points through the flesh on 16 faces in every one; file sizes 5,344,788 and 3,350,512 B in every one. About 0.24 mm of rise at the laugh
+for each 1 mm of knob; the rough's row starts 1.3 mm lower. UH's film is U6's film and UH's rough is U5's rough, byte for byte (blobs
+f14de916, aa5e04ea). Recipes: sal.U1.json to sal.U6.json, sal.UL.json, sal.UH.json. `up3sheet.py` lays the readers' sheet (a copy of F1 at
+the left, three kinds by lot in every row, the key to a file alone); sheet up3 (base, UL, UH; sha256 begins 49244a7bc26df931) is outside the tree.
