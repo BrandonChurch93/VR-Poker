@@ -633,15 +633,19 @@ describe("the men: what they do", () => {
   });
 
   it("a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line", () => {
-    const lines = JSON.parse(readFileSync(join(__dirname, "..", "script", "lines.json"), "utf8")) as { id: string; speaker: string; detail: string | null }[];
+    const lines = JSON.parse(readFileSync(join(__dirname, "..", "script", "lines.json"), "utf8")) as { id: string; speaker: string; kind: string; text: string | null; detail: string | null }[];
     const byId = new Map(lines.map((l) => [l.id, l]));
     for (const man of MEN) {
       const acts = CHARACTERS[man].flags.acts;
       expect(Object.keys(acts).length).toBeGreaterThan(0);
       for (const [lineId, act] of Object.entries(acts)) {
         // The line is his, the script gives it something to do, and the action is one of the table.
-        expect(byId.get(lineId)?.speaker, lineId).toBe(man);
-        expect(byId.get(lineId)?.detail, lineId).toBeTruthy();
+        // What the script gives it to do: a row of kind line carries it in `detail`; a row of kind cue has no words
+        // and carries it in `text` (the lead's B4018 (2), Dec 8, 2026: "for a row of kind cue its text is what the
+        // script gives it to do"; D2.r04, Vince's act since f81fe18e, is a cue: "one breath out through the nose").
+        const row = byId.get(lineId);
+        expect(row?.speaker, lineId).toBe(man);
+        expect(row?.kind === "cue" ? row.text : row?.detail, lineId).toBeTruthy();
         expect(ACTIONS[act.action], act.action).toBeDefined();
         expect(ACTIONS[act.action].kind).not.toBe("game");
       }
