@@ -257,7 +257,9 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   ]);
   const rawRight = cross([0, 1, 0], faceNormal);
   const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);
-  return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.loose };
+  // (the fingers as at rest, not curled under: two readers saw the curled hand as four lumps with no finger end and
+  // no nail, the lead's B3225; tests/hands.watch-fingers.test.ts holds four fingers showing their length)
+  return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.rest };
 };
 /** The finger that presses the watch: its line is this much of the way from a point `fromBelowM` under the right shoulder to the spot, and this much of the way into the back of the left wrist. `ready`: where the hand is drawn back to before and after, from its place on the spot: down and to the right, under the left hand, which is raised across the seat's middle line. */
 export const PRESS = { reach: 1, into: 0.9, fromBelowM: 0.15, ready: [0.12, -0.18, 0] as Vec3 };
