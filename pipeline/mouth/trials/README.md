@@ -1904,3 +1904,9 @@ row taken from the part mask; each dark px named by what the part mask's still s
 | VT58 film seat26 | 6 (0.40) | 267 | 267 (1.00) | 0 | 13 / 72 |
 So the strip is the upper lip's own skin, dark (95 to 100 percent of its dark px in every cell; the piece's are 0 to 5 percent, on the base's rough
 only). Why the skin is dark there (its own turn from the light, or a shade cast on it) is not parted by this print.
+
+A tighter count of the same strip (8:31 AM MT; vstrip.py's last figure, vstrip_paint.py's picture): the table above names each dark px by the NEAREST flat
+colour of the part mask's still. Of the px so named the skin's, these are further than 12 from the skin's flat colour (px mixed at an edge, which
+may hold a share of the piece): base rough 20, 13, 5; base film 22, 62, 17; VT58 rough 1, 1, 1; VT58 film 1, 62, 18 (front, seat13, seat26). With
+those counted against the skin, the skin's share of the dark px is 0.92 to 1.00 in the 12 cells (least: base rough front, 639 of 692), not 0.95 to
+1.00 as the line above says.
