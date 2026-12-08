@@ -32,6 +32,7 @@ import { BOUND, REACH } from "../src/hands/reach";
 import { shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
+import { gripPointOf } from "../src/scenes/table/queries";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
@@ -104,7 +105,7 @@ const nightByHands = (press: string | null) => {
     /** A wrist led to a place, shaken between it and another while it stays, and led back. */
     leadAndShake: (side: HandSide, to: Vec3, ticks: number, hold: number, shake: { to: Vec3; ticks: number }) => (lead = { side, from: n, ticks, hold, to, work: false, shake }),
     /** A wrist led slowly to a place, the hand closed while it stays there, opened, and led back. */
-    leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false, close: true }),
+    leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: false, close: true, via }),
     /** The hand that holds a thing is led to the place and works the thing there. */
     leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
     /** The hand that holds a thing is led to the place and closes its index finger on the thing ONCE there (a switch thrown once). */
@@ -1454,18 +1455,70 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
 describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut.in_glass)", () => {
   const peanuts = (world: World) => world.things.list.filter((t) => t.kind === "peanut" && t.where !== "away").map((t) => t.id);
 
-  it.fails("a peanut is taken out of the bowl and let go over Sal's glass: peanut.in_glass is sent: NOT MET (B2793)", () => {
+  /**
+   * A night in which the right hand is led so that its grip point comes 0.02 m over the middle of the bowl of
+   * peanuts, from 0.25 m above it, closes there 40 ticks, opens and goes back, and 60 ticks more are played. The way
+   * is the table's builder's own (his probe of Dec 8, 2026, agent/blender-table c8bb4324, tools/table-scratch/
+   * shop-three, P1 with the wrist led from above): the table then makes one thing of kind "peanut"
+   * (src/scenes/table/peanut.ts). Until Dec 8, 2026 these rows named the bowl to a take of the hands' script; the
+   * hand then took hold of the bowl and no peanut was made (his print: "peanuts none; the bowl where floor").
+   */
+  const peanutOutOfTheBowl = () => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    // The hand goes into the bowl and closes: the bowl is the only thing there for a take to name today.
-    n.hands.add([{ do: "take", hand: "right", thing: "peanut_bowl" }, { do: "rest", hand: "right" }]);
-    play(n, 240, "peanut_bowl", "right");
-    const ids = peanuts(n.world);
-    expect(ids, "no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take").not.toEqual([]);
-    const glass = n.world.things.list.find((t) => t.id === "glass.Sal")!;
-    n.hands.add([{ do: "take", hand: "left", thing: ids[0] }, { do: "put", hand: "left", at: [glass.p[0], glass.p[2]], on: "glass.Sal" }, { do: "rest", hand: "left" }]);
-    const got = play(n, 480, ids[0], "left");
-    expect(got.heard, `the shop heard nothing of the peanut in Sal's glass; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).toContain("peanut.in_glass");
+    const bowl = n.world.things.list.find((t) => t.kind === "peanut_bowl")!;
+    const wrist = n.world.hands.right.wrist;
+    const g = gripPointOf(wrist);
+    const to: Vec3 = [bowl.p[0] - (g[0] - wrist.p[0]), bowl.p[1] + 0.02 - (g[1] - wrist.p[1]), bowl.p[2] - (g[2] - wrist.p[2])];
+    n.leadAndClose("right", to, 50, 40, [to[0], to[1] + 0.25, to[2]]);
+    n.night.engine.step(2 * 50 + 40 + 60);
+    return { n, ids: peanuts(n.world) };
+  };
+
+  /**
+   * The peanut is taken by the left hand (180 ticks), the wrist is led in 60 ticks so that the peanut stands 0.2 m
+   * over the middle of Sal's glass and held there, the hand lets go on the 90th tick, and 300 ticks more are played
+   * (the table's builder's probe P4, "drop": the table's row "landed on glass.Sal").
+   */
+  const letGoOverSalsGlass = (n: ReturnType<typeof nightByHands>, id: string) => {
+    const w = n.world;
+    const glass = w.things.list.find((t) => t.id === "glass.Sal")!;
+    const t = w.things.list.find((x) => x.id === id)!;
+    n.hands.add([{ do: "take", hand: "left", thing: id }]);
+    const taken = play(n, 180, id, "left");
+    const wrist = w.hands.left.wrist.p;
+    n.leadTo("left", [wrist[0] + glass.p[0] - t.p[0], wrist[1] + glass.p[1] + 0.2 - t.p[1], wrist[2] + glass.p[2] - t.p[2]], 60, 60);
+    const led = play(n, 90, id, "left");
+    n.hands.add([{ do: "drop", hand: "left" }]);
+    const got = play(n, 300, id, "left");
+    const said = `The left hand held the peanut ${taken.held} of 180 ticks at the take and ${led.held} of 90 while it was led over the glass; the table's rows for it: ${[...led.tableRows, ...got.tableRows].join(", ") || "none"}; glass.Sal counts ${String(glass.data.peanuts)}; the shop heard: ${[...taken.heard, ...led.heard, ...got.heard].join(", ") || "nothing"}`;
+    return { heard: [...taken.heard, ...led.heard, ...got.heard], tableRows: [...led.tableRows, ...got.tableRows], counted: glass.data.peanuts, said };
+  };
+
+  // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
+  // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
+  // say where it landed (its builder's print of Dec 8, 9:47 AM MT, P1 and P4), so the row takes the peanut and lets
+  // it go the table's way now (the lead's B3816 (3b)) and what is not met is the shop's own. SEEN FAILING so, with
+  // this mark off, Dec 8, 2026, 11:51 AM MT: "the peanut landed in Sal's glass and the shop did not send
+  // peanut.in_glass alone. The left hand held the peanut 97 of 180 ticks at the take and 90 of 90 while it was led
+  // over the glass; the table's rows for it: landed on glass.Sal; glass.Sal counts 1; the shop heard: nothing".
+  it.fails("a peanut is taken out of the bowl by a closed hand, led over Sal's glass and let go: peanut.in_glass is sent, once, and nothing else: NOT MET (B2793): the shop does not hear the table's row landed on glass.Sal (the lead's B3816 (3b))", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
+    const got = letGoOverSalsGlass(n, ids[0]!);
+    expect(got.tableRows, `the table wrote no row for the peanut in Sal's glass. ${got.said}`).toContain("landed on glass.Sal");
+    expect(got.heard.filter(onAMan).concat(got.heard.filter((e) => e.startsWith("peanut."))), `the peanut landed in Sal's glass and the shop did not send peanut.in_glass alone. ${got.said}`).toEqual(["peanut.in_glass"]);
+  });
+
+  // THE TABLE'S PART OF THE PEANUT IN SAL'S GLASS, held by itself: the marked row above is an expected failure, and
+  // an expected failure passes whatever fails in it. This row is plain and says a peanut was made, taken, and landed
+  // in the glass by the table's own row and count.
+  it("a peanut out of the bowl, let go over Sal's glass: the table makes the peanut, writes its own row, landed on glass.Sal, and the glass counts 1", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);
+    const got = letGoOverSalsGlass(n, ids[0]!);
+    expect(got.tableRows, got.said).toContain("landed on glass.Sal");
+    expect(got.counted, got.said).toBe(1);
   });
 
   it.fails("a peanut is taken out of the bowl and brought to the player's mouth: peanut.eat is sent: NOT MET (B2793)", () => {
