@@ -197,6 +197,27 @@
      "at": []
     }
    }
+  },
+  "c10_viseme_aa_cut_on_the_x_side_not_landed": {
+   "rawSha256": "1f46bbd93241e674e29330341507a5568ce8fc74cf716507becb2a79420cb47a",
+   "fittedSha256": "ee5b0c665b2a7b4e1727d8a2dfaf1df93c925891ceb87d9b01c7a779b5524207",
+   "joinsTree": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
   }
  },
  "tool": "pipeline/heads/donnie/tripo/neck_rows_on_the_join.py",
