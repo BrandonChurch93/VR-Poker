@@ -53,6 +53,7 @@ import { config } from "../src/core/config";
 import { sinceBodyStep } from "../src/scenes/men/lookhold";
 import { moneyTopInSalsPlace, seatSal } from "../src/scenes/sal/built/man";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { kindOf } from "../src/scenes/table/kinds";
 import { readTheList } from "../src/sound/testing/listread";
 
 /** The furthest a hold may go in one tick between two steps of his body, mm (the lead's B2864). */
@@ -61,6 +62,8 @@ const HOLD_MOST_MM = 0.01;
 const UP_OVER_TOP_MM = 0.1;
 /** The furthest his right hold may go in one tick for the money, mm (the lead's B2905 (A)). */
 const MONEY_MOST_MM = 5;
+/** The deepest a point of his right forearm, cuff or hand may stand inside a standing stack's box, mm (B1344 (3)'s own bar, tests/scene.sal.sip-glass: "0 steps > 2 mm"). */
+const BOX_MOST_MM = 2;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
 /** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET. */
 const NIGHTS = [
@@ -83,6 +86,8 @@ interface NightRead {
   money: { mm: number; where: string }[];
   /** Left hold, over 0.01 mm, standing with the talk of the tick before. */
   byTalk: string[];
+  /** The points of his right forearm, cuff and hand inside a standing stack's box of his, on every tick drawn. */
+  inBox: { points: number; ticks: number; over0: number; overBar: number; deepest: number; where: string; byAction: Map<string, { ticks: number; deepest: number; where: string }>; first: string[]; /** The least room between a point and a box, mm, over the night (the measure is not blind: it reads his arm at the money). */ closest: number; closestWhere: string };
 }
 interface Standing { id: string; where: string; p: readonly number[]; q: readonly number[] }
 
@@ -108,7 +113,59 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const world = night.engine.world;
   const wasL = new THREE.Vector3(), wasR = new THREE.Vector3(), at = new THREE.Vector3();
   const blank = (): HoldRead => ({ over: 0, over5: 0, mid: 0, most: 0, where: "", first: [] });
-  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [] };
+  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" } };
+  // THE SECOND HALF OF THE MONEY ROWS (the lead's B2905 (A), B2926 (2)): every point of the drawn skin that his right
+  // forearm, cuff or hand carries (a weight over 0.01 on one of the 17 bones of B1344 (3), as tests/scene.sal.sip-glass
+  // picks them), against the box of every stack of his standing on the table (`where` "table"; the stack kind's own
+  // size, turned as the stack is, no margin). A point's depth: how far it stands inside the nearest face of the box.
+  // The least room between a point and a box is read with it (points within 30 mm of a box), so the row says what
+  // it saw when it reads 0.
+  const groups = armPoints(man.root);
+  out.inBox.points = groups.reduce((n, g) => n + g.count, 0);
+  const PAD = 0.03;
+  const half = kindOf("stack").size.map((v) => v / 2) as [number, number, number];
+  const boundR = Math.hypot(half[0], half[2]);
+  const qInv = new THREE.Quaternion(), loc = new THREE.Vector3();
+  const deepestInAStack = (): { mm: number; id: string; room: number; roomId: string } => {
+    const stacks = world.things.list.filter((t) => t && t.where === "table" && t.id.startsWith("stack.Sal."));
+    if (stacks.length === 0) return { mm: 0, id: "", room: Infinity, roomId: "" };
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const t of stacks) {
+      x0 = Math.min(x0, t.p[0] - boundR); x1 = Math.max(x1, t.p[0] + boundR);
+      y0 = Math.min(y0, t.p[1] - half[1]); y1 = Math.max(y1, t.p[1] + half[1]);
+      z0 = Math.min(z0, t.p[2] - boundR); z1 = Math.max(z1, t.p[2] + boundR);
+    }
+    const near: [number, number, number][] = [];
+    for (const g of groups) {
+      g.mesh.skeleton.update();
+      worldPoints(g, (wx, wy, wz) => {
+        if (wx < x0 - PAD || wx > x1 + PAD || wy < y0 - PAD || wy > y1 + PAD || wz < z0 - PAD || wz > z1 + PAD) return;
+        near.push([wx, wy, wz]);
+      });
+    }
+    let deep = 0, id = "", room = Infinity, roomId = "";
+    if (near.length === 0) return { mm: 0, id, room, roomId };
+    for (const t of stacks) {
+      qInv.set(t.q[0], t.q[1], t.q[2], t.q[3]).invert();
+      for (const [wx, wy, wz] of near) {
+        if (Math.abs(wy - t.p[1]) >= half[1] + PAD || Math.abs(wx - t.p[0]) >= boundR + PAD || Math.abs(wz - t.p[2]) >= boundR + PAD) continue;
+        loc.set(wx - t.p[0], wy - t.p[1], wz - t.p[2]).applyQuaternion(qInv);
+        const ex = Math.abs(loc.x) - half[0], ey = Math.abs(loc.y) - half[1], ez = Math.abs(loc.z) - half[2];
+        // Outside: the way to the box. Inside: minus the way to its nearest face.
+        const away = ex <= 0 && ey <= 0 && ez <= 0 ? Math.max(ex, ey, ez) : Math.hypot(Math.max(ex, 0), Math.max(ey, 0), Math.max(ez, 0));
+        if (away < room) {
+          room = away;
+          roomId = t.id;
+        }
+        if (-away > deep) {
+          deep = -away;
+          id = t.id;
+        }
+      }
+    }
+    return { mm: deep * 1000, id, room: room * 1000, roomId };
+  };
+  let boxWas = { mm: 0, id: "", room: Infinity, roomId: "" };
   const note = (r: HoldRead, mm: number, said: string): void => {
     r.over++;
     if (mm > 5) r.over5++;
@@ -187,6 +244,34 @@ const readNight = async (seed: number): Promise<NightRead> => {
         r.where = where;
       }
     }
+    // Read again only when his right hold moved or the set of his standing stacks changed (and on every whole step):
+    // on the other ticks his arm and the stacks stand as they did, and the depth is the tick before's.
+    if (!has || !offStep || at.distanceTo(wasR) * 1000 > HOLD_MOST_MM || changed(setWas, set).length > 0) boxWas = deepestInAStack();
+    out.inBox.ticks++;
+    if (boxWas.room < out.inBox.closest) {
+      out.inBox.closest = boxWas.room;
+      out.inBox.closestWhere = `${boxWas.room.toFixed(2)} mm from ${boxWas.roomId} at ${where}`;
+    }
+    if (boxWas.mm > 0) {
+      const b = out.inBox;
+      b.over0++;
+      const said = `${boxWas.mm.toFixed(2)} mm in ${boxWas.id} at ${where}, ${sinceBodyStep(world.tick, s.actionSince, K)} after his step`;
+      if (boxWas.mm > BOX_MOST_MM) {
+        b.overBar++;
+        if (b.first.length < 6) b.first.push(said);
+        const a = b.byAction.get(s.action) ?? { ticks: 0, deepest: 0, where: "" };
+        a.ticks++;
+        if (boxWas.mm > a.deepest) {
+          a.deepest = boxWas.mm;
+          a.where = said;
+        }
+        b.byAction.set(s.action, a);
+      }
+      if (boxWas.mm > b.deepest) {
+        b.deepest = boxWas.mm;
+        b.where = said;
+      }
+    }
     wasR.copy(at);
     left.getWorldPosition(at);
     const leftNow = at.clone();
@@ -226,7 +311,65 @@ const readNight = async (seed: number): Promise<NightRead> => {
   console.log(`BODY WHOLESTEP seed ${seed}, his right hold on the ticks the money's top in his stacks' place changes, the move along up within the change and ${UP_OVER_TOP_MM} mm (the lift is a clearance curve, not one to one with the top; the sideways part has no bar): ${out.byTop.length}${out.byTop.length ? `: ${out.byTop.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, his right hold on the ticks the clear's set of his standing things changes with the top unchanged (the money rows'): ${out.bySet.length}${out.bySet.length ? `: ${out.bySet.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, his left hold on the ticks it stands with the talk of the tick before (the talk rows'): ${out.byTalk.length}${out.byTalk.length ? `: ${out.byTalk.join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP seed ${seed}, the points of his right forearm, cuff and hand inside a standing stack's box of his: ${out.inBox.points} points, ${out.inBox.ticks} ticks read; the least room between a point and a box ${out.inBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inBox.over0}; deeper than ${BOX_MOST_MM} mm on ${out.inBox.overBar}; the deepest ${out.inBox.deepest.toFixed(2)} mm${out.inBox.where ? ` (${out.inBox.where})` : ""}${out.inBox.overBar ? `; by his action: ${[...out.inBox.byAction].map(([a, v]) => `"${a}" ${v.ticks} ticks, the deepest ${v.where}`).join(" | ")}; the first: ${out.inBox.first.join(" | ")}` : ""}`);
   return out;
+};
+
+interface ArmPoints { mesh: THREE.SkinnedMesh; count: number; pos: Float32Array; idx: Uint16Array; wt: Float32Array }
+/** The 17 bones of B1344 (3) (src/scenes/sal/built/sip.ts, RIGHT_ARM_PROP_BONES): his right forearm (the cuff rides it) and his right hand. */
+const RIGHT_ARM_BONES: ReadonlySet<string> = new Set(["forearm_R", "hand_R", ...["index", "little", "middle", "ring", "thumb"].flatMap((f) => [1, 2, 3].map((n) => `${f}_${n}_R`))]);
+/** Every point of a skinned mesh under `root` that one of those bones carries with a weight over 0.01 (as tests/scene.sal.sip-glass picks them). */
+const armPoints = (root: THREE.Object3D): ArmPoints[] => {
+  const groups: ArmPoints[] = [];
+  const p = new THREE.Vector3();
+  root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (!m.isSkinnedMesh || !m.skeleton) return;
+    const si = m.geometry.getAttribute("skinIndex"), sw = m.geometry.getAttribute("skinWeight"), gp = m.geometry.getAttribute("position");
+    if (!si || !sw || !gp) return;
+    const picked: number[] = [];
+    for (let i = 0; i < si.count; i++) {
+      let sum = 0;
+      for (let j = 0; j < 4; j++) if (RIGHT_ARM_BONES.has(m.skeleton.bones[si.getComponent(i, j)]?.name ?? "")) sum += sw.getComponent(i, j);
+      if (sum > 0.01) picked.push(i);
+    }
+    if (picked.length === 0) return;
+    const n = picked.length;
+    const pos = new Float32Array(n * 3), idx = new Uint16Array(n * 4), wt = new Float32Array(n * 4);
+    for (let v = 0; v < n; v++) {
+      const vi = picked[v]!;
+      p.fromBufferAttribute(gp, vi).applyMatrix4(m.bindMatrix);
+      pos[v * 3] = p.x;
+      pos[v * 3 + 1] = p.y;
+      pos[v * 3 + 2] = p.z;
+      for (let j = 0; j < 4; j++) {
+        idx[v * 4 + j] = si.getComponent(vi, j);
+        wt[v * 4 + j] = sw.getComponent(vi, j);
+      }
+    }
+    groups.push({ mesh: m, count: n, pos, idx, wt });
+  });
+  return groups;
+};
+const _skin = new THREE.Matrix4(), _pt = new THREE.Vector3();
+/** Each of those points in the room, as the skin is drawn: matrixWorld * bindMatrixInverse * (the bones' weighted sum on the bound point). The skeleton is updated by the caller. */
+const worldPoints = (g: ArmPoints, each: (x: number, y: number, z: number) => void): void => {
+  const bm = g.mesh.skeleton.boneMatrices!;
+  _skin.multiplyMatrices(g.mesh.matrixWorld, g.mesh.bindMatrixInverse);
+  for (let v = 0; v < g.count; v++) {
+    const bx = g.pos[v * 3]!, by = g.pos[v * 3 + 1]!, bz = g.pos[v * 3 + 2]!;
+    let sx = 0, sy = 0, sz = 0;
+    for (let j = 0; j < 4; j++) {
+      const w = g.wt[v * 4 + j]!;
+      if (w === 0) continue;
+      const o = g.idx[v * 4 + j]! * 16;
+      sx += w * (bm[o]! * bx + bm[o + 4]! * by + bm[o + 8]! * bz + bm[o + 12]!);
+      sy += w * (bm[o + 1]! * bx + bm[o + 5]! * by + bm[o + 9]! * bz + bm[o + 13]!);
+      sz += w * (bm[o + 2]! * bx + bm[o + 6]! * by + bm[o + 10]! * bz + bm[o + 14]!);
+    }
+    _pt.set(sx, sy, sz).applyMatrix4(_skin);
+    each(_pt.x, _pt.y, _pt.z);
+  }
 };
 
 describe("Sal's body between its whole steps, his face drawn smooth (B2864)", () => {
@@ -250,6 +393,18 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
         console.log(`BODY WHOLESTEP seed ${seed}, the money's off-step ticks his right hold moved on: ${n.money.length}; over ${MONEY_MOST_MM} mm: ${over.length}${over.length ? `: ${over.map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
         expect(n.money.length, "the money's ticks read").toBeGreaterThan(0);
         expect(over.length, `the money's off-step ticks his right hold went over ${MONEY_MOST_MM} mm on; the largest: ${over[0] ? `${over[0].mm.toFixed(2)} mm at ${over[0].where}` : "none"}`).toBe(0);
+      },
+      limit,
+    );
+
+    it(
+      `night.first seed ${seed}: on every tick drawn no point of his right forearm, cuff or hand stands deeper than ${BOX_MOST_MM} mm inside the box of a stack of his standing on the table (B1344 (3), the second half of the money rows; the deepest printed)`,
+      async () => {
+        const n = await nightOf(seed);
+        expect(n.inBox.ticks, "ticks read").toBe(n.ticks);
+        expect(n.inBox.points, "points of his right forearm, cuff and hand read").toBeGreaterThan(500);
+        expect(n.inBox.closest, "the least room between a point and a standing stack's box, mm: the measure read his arm at his money").toBeLessThan(30);
+        expect(n.inBox.overBar, `ticks with a point deeper than ${BOX_MOST_MM} mm inside a standing stack's box; the deepest: ${n.inBox.where}`).toBe(0);
       },
       limit,
     );
