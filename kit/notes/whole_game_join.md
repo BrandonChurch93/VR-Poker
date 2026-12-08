@@ -3489,3 +3489,16 @@ index ebfc977bf..d8d55575a 100644
 - Named and not laid: Sal's second's 80f8c892 (waits his whole Sal set's counts, B3138 (c)); the hands' 215f6f6a with 89b0df38 (B2971 (6) hold); the wrist's 8668431f (two new marks, waits the lead's word).
 - B3152 (4), src/scenes/men/lips.measured.json: nothing made; on be27df5d, b1456bc0 and the local tip its four `head` values equal the sha256 of the four head files of the same tree (Vince rough b4e389f5, film 4aeed55d; Donnie rough df17e536, film db9ba1f1); 96aeaba8 is in no file of the local tip outside public/. Asked of the lead which tree and pair he names (1051).
 - UNKNOWN: the three projects whole on any tip after be27df5d.
+
+### Line at 9:09 PM MT, Dec 7 (clock read 9:08 PM in its own step)
+
+- MEASURED: `agent/whole-game-inhand` is 9be86bcc42ba627849ab89b056e7f12b7475d640 (ls-remote). Pushes since b1456bc0: 3d26a38b (9:05 PM; over it e84bdcc5 the shop's acc674b1, 8c67a2b8 the table's 13356a1e with 5544fe23, 3d26a38b the table's 32c06622 with c9fea9b8), 732ae59a (the glass holds' b9d50bf9), 9be86bcc (the shop's 70e2271d). Not a join tip.
+- MEASURED on 3d26a38b: `npx tsc --noEmit` exit 0; `npx vitest run --project unit <36 files>`: 318 rows, 314 passed, 4 expected failures, 0 failed, 490.24 s; `--project nights tests/scene.sal.serve.test.ts`: 1 file, 10 of 10, 52.91 s.
+- MEASURED on 732ae59a: tsc exit 0; `--project unit <8 files: men.farwrists, men.lookbound, men.sipcuthome, men.sipease, men.siprelease, table.dealjoin, shop.economy-stress, hands.playthrough>`: 55 of 55, 133.28 s.
+- MEASURED on 9be86bcc: tsc exit 0; `--project unit tests/shop.touch-again`: 1 file, 3 of 3, 3.13 s.
+- MEASURED: marks by `git grep -n -E '\b(it|test)\.fails' <rev> -- tests` less comment lines: 42 lines in 18 files on each of 3d26a38b, 732ae59a, 9be86bcc.
+- NOT READ on these tips: every browser file (none imports a file these lays touch, by git grep); the build (no page file touched).
+- MEASURED, local, not pushed: af554ab32c65085b59f5003a8bdb3e252c6c99bb (the wrist's 8668431f on db818f55, named by the lead's B3170 (2); marks 44 lines in 19 files; the one new line `(wonNotMet ? it.fails : it)(` carries the two seeds' rows, 1987 and 3) and 3a6a9a2a9979626649f0050bf23457501e38bbcf (the faces' 38766a49, src/faces/live.ts and six test files; marks 44 in 19). tsc on these two: NOT READ yet (queued).
+- B3170 (4): B3152 (4) withdrawn by the lead; nothing made on src/scenes/men/lips.measured.json.
+- Named and not laid: the light's 078f4657 (src/world/lights.ts, a record row; his line does not say on which tree it was read; asked for a merge with my tip, B446); the hands' 215f6f6a with 89b0df38, d1f3fd37, 52fe1af7, 4e009dd0 (B2971 (6) hold, B3170 (5)); Sal's second's 80f8c892 and the page's 80e236cb (B3170 (6): not laid until each is named with its line).
+- UNKNOWN: the three projects whole on any tip after be27df5d.
