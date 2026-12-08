@@ -1,0 +1,84 @@
+1. hands.betpile-men.test.ts | on seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: pairs of a stack of his past his line with a stack that is not his, lying into each other: seed 1987 stack.Donnie.13 on or under stack.You.14, 43.5 mm into each other, first read at tick 5070; seed 1987 stack.You.1
+2. hands.buycard.test.ts | at every tick of hand.whole on seeds 1987, 2, 5 and 9 on which a hand rests and the house card lies on the table, that hand hides from his eyes no point of the card's face that lies on a word, figure,
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: seed 1987: the most points on a word, figure, tab, tile, badge or picture that the resting right hand hides from his eyes ((0.658, 0.00) on the ground, (0.684, 0.04) on the ground, (0.684, 0.00) on the ground, (0.7
+3. hands.fan-cover.test.ts | five cards, the left hand, from the seat's eyes: the hand fills no more than 0.104 of the outline round the cards that show (H5's copy by the same measure; H3's 0.079), both tiers
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): red
+   RED BY NAME: cover against 0.104 NOT MET (B3494 (4), B3510, B3545, B3647)
+   says: AssertionError: tiers whose cover is over 0.104: expected [ 'rough: 0.180', 'film: 0.178' ] to deeply equal []
+4. hands.head-drawn.test.ts | rough, the crown: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the m
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: sal:places: the head's skin carries no shape mouthRollUpper
+5. hands.head-drawn.test.ts | rough, the temple: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the 
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: sal:places: the head's skin carries no shape mouthRollUpper
+6. hands.head-drawn.test.ts | rough, the nape: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the me
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: sal:places: the head's skin carries no shape mouthRollUpper
+7. hands.head-drawn.test.ts | film, the crown: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the me
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: Vince film: the head file holds no mesh named head
+8. hands.head-drawn.test.ts | film, the temple: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the m
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: Vince film: the head file holds no mesh named head
+9. hands.head-drawn.test.ts | film, the nape: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the men
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: Error: Vince film: the head file holds no mesh named head
+10. hands.head-forearm.test.ts | the table's night with the whiskey bottle carried through the place of Sal's head, seed 2: on none of 570 ticks is a point of the drawn forearm's middle line inside the solid the hands hold for his he
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: the solid the hands hold for Sal's head on this tree (the row reads the drawn head: NOT MET until world.men.Sal.headDrawn is written with q and halfM): expected 'a ball' to be 'an ellipsoid' // Object.is equality
+11. hands.head-forearm.test.ts | the open hand pressed 30 mm into Sal's crown and held there, seed 1987: on none of 400 ticks is a point of the drawn forearm's middle line inside the solid the hands hold for his head
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: the solid the hands hold for Sal's head on this tree (the row reads the drawn head: NOT MET until world.men.Sal.headDrawn is written with q and halfM): expected 'a ball' to be 'an ellipsoid' // Object.is equality
+12. hands.head-forearm.test.ts | the drawn elbow moves no further in one tick with the sleeve turned clear of the heads than its largest step in one tick with no head carried, over the two nights above (the lead's B3194 (2))
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: the drawn elbow's largest step in one tick with the heads carried, metres, against the largest with none carried: expected 0.44843418589026374 to be less than or equal to 0.10294082012174371
+13. hands.keepout-step.test.ts | hand.before-draw, the seed of the config, the right hand by a script of inputs through the middle of Vince's and of Donnie's drawn head at 20 and 40 mm a tick and 0.35 m past: no step of the world's w
+   d811c52b (04:12 MT, branch alone): no such row then | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   RED BY NAME: row laid red first (B3544 (3)), commit 26dae6aa; its mend is the keepOut trial, not carried (B3570, B3634)
+   says: AssertionError: carries on which the world's wrist steps over the bar: expected [ …(4) ] to deeply equal []
+14. hands.letgo-named.test.ts | a stack and the keys sent past the bound on a table that takes a place: the stroke is made at the set speed, the table's play is asked nothing, and on the tick of the let-go the hands' slice names the
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: stack sent to (0.44, 0): calls of the port's freePlace from the hand (B1950, 1): expected -1 to be +0 // Object.is equality
+15. hands.mouse-freeplace.test.ts | the hand asks the table's free place at release and lays the thing there: it lies within 1 mm of the answer, 5 mm or more clear of what stands, and no standing thing moves
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: stack.You.0 in the left hand, sent to (0.44, 0): ticks of the way on which it was deeper inside a standing thing than the tick before (deepest 33.44 mm, roll.Donnie.0): expected 1 to be +0 // Object.is equality
+16. hands.mouse-freeplace.test.ts | a glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4)
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: his glass's outline from his row's outline, mm: expected -39 to be greater than or equal to 5
+17. hands.mouse-reach-two.test.ts | a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: mouse on the left hand, keys in the left hand, across to (0.2, 0.3): his glass moved with no hand closed on it, mm: expected 7.122252602937319 to be +0 // Object.is equality
+18. hands.mouse-reach.test.ts | the nearer hand busy: a thing past the bound for the mouse's hand is not reached for and does not move
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: the keys taken by: expected 'right' to be null
+19. hands.sleeve-reach.test.ts | the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399, no head drawn (the night as node has it): no point of the sleeve's thinned stretch is in the seat's picture, in the box
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): red
+   RED BY NAME (B3258 (2); B3634, B3666 (1))
+   says: AssertionError: points of the sleeve's thinned stretch in the seat's picture inside the box of his head (NOT MET until the sleeve reaches the picture's edge): expected 176 to be +0 // Object.is equality
+20. hands.sleeve-reach.test.ts | the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399, his head and the wrist as the browser drew them: no point of the sleeve's thinned stretch is in the seat's picture, in 
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): red
+   RED BY NAME (B3258 (2); B3634, B3666 (1))
+   says: AssertionError: points of the sleeve's thinned stretch in the seat's picture inside the box of his head (NOT MET until the sleeve reaches the picture's edge): expected 118 to be +0 // Object.is equality
+21. hands.stroke-calls.test.ts | with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sendin
+   d811c52b (04:12 MT, branch alone): red | d6ba17af (10:12 MT, branch alone): red | scratch merge 657eeff7 (06:20 MT): green
+   NOT BY NAME
+   says: AssertionError: runs in which a tick calls the table's play of a thing let go: expected [ …(8) ] to deeply equal []
