@@ -4,9 +4,11 @@
 # (smile and mouthLowerDown each the mean of Left and Right; a key the file does not carry reads 0). It reads the files' curves
 # alone: no head file, no drawing. It judges nothing.
 #   python3 -B second_builder/lip_lift_in_face_files.py --kind x1=6.9,0 --kind x2=8,8 --says "..." --out F.json
+# --faces FOLDER --faces-of "...": another checkout's public/faces (a copy outside the tree), with a line that says whose it is.
 import argparse, base64, glob, json, os, subprocess, sys
 ap = argparse.ArgumentParser(); ap.add_argument('--kind', action='append', required=True); ap.add_argument('--says', default=''); ap.add_argument('--out', required=True)
-ap.add_argument('--faces', default=''); a = ap.parse_args()
+ap.add_argument('--faces', default=''); ap.add_argument('--faces-of', default=''); a = ap.parse_args()
+if a.faces and not a.faces_of: sys.exit('--faces asks --faces-of: a line that says which checkout the folder is of')
 here = os.path.dirname(os.path.abspath(__file__)); root = subprocess.run(['git', '-C', here, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
 faces = a.faces or os.path.join(root, 'public', 'faces')
 def curve(c, k, n):
@@ -21,7 +23,7 @@ for f in sorted(glob.glob(os.path.join(faces, '*.json'))):
     s = [(x + y) / 2 for x, y in zip(curve(c, 'mouthSmileLeft', n), curve(c, 'mouthSmileRight', n))]
     l = [(x + y) / 2 for x, y in zip(curve(c, 'mouthLowerDownLeft', n), curve(c, 'mouthLowerDownRight', n))]
     j = curve(c, 'jawOpen', n); m = min(len(s), len(l), len(j)); files.append((d['id'], s[:m], l[:m], j[:m]))
-out = dict(tool='pipeline/heads/donnie/tripo/second_builder/lip_lift_in_face_files.py', says=a.says, facesFolder='public/faces', donnieFiles=len(files), donnieFilesWithoutCurves=without,
+out = dict(tool='pipeline/heads/donnie/tripo/second_builder/lip_lift_in_face_files.py', says=a.says, facesFolder=a.faces or 'public/faces', facesOf=a.faces_of or 'this checkout', donnieFiles=len(files), donnieFilesWithoutCurves=without,
            keysInDonnieFiles=sorted(keys), filesCarrying=dict((k, sum(1 for f in sorted(glob.glob(os.path.join(faces, '*.json'))) if json.load(open(f)).get('man') == 'Donnie' and k in json.load(open(f)).get('curves', {}))) for k in ('mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthSmileLeft', 'jawOpen')),
            filesWithSmileOver0_3=sum(1 for _, s, _, _ in files if max(s) > 0.3), checkout=dict(commit=subprocess.run(['git', '-C', root, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), changes=len(subprocess.run(['git', '-C', root, 'status', '--short'], capture_output=True, text=True).stdout.splitlines())), kinds={})
 for k in a.kind:
