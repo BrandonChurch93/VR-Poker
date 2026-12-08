@@ -4206,3 +4206,12 @@ Labels: MEASURED by the joiner unless marked STATED or UNKNOWN.
 - Not laid: the shop's af11a26b (withdrawn by the lead's B3812); Vince's babaf161 and 235429c4.
 - The late-unkeyed lines of src/sound/player.ts first came with the link fcccbe7c (the lay of the sound's 67c41053): not in 4f4bf408, not in 8bca9306, in e568d02a (MEASURED by git log -S and merge-base --is-ancestor).
 - Readers (STATED): third reader's nights whole on f4a01da7 ended 9:34:55 AM: 30 files, 208 rows, 207 passed, 1 failed (b707 by name). Back reader's browser whole on e568d02a began 9:35:32 AM.
+
+### Heartbeat, clock read 10:12:15 AM MT, Dec 8
+
+- MEASURED: `agent/whole-game-upper` pushed tip is still e568d02a5943feab8b46e886e64c3dea421fb927 (a work tip by B3814 / B3821, no base for main or a page folder).
+- MEASURED, local over it, each its own link, `bash /tmp/reccheck.sh <rev>` 15 named 0 differ on each, marks 46 (`git grep -n -E '\b(it|test)\.fails' <rev> -- 'tests/*.test.ts'`, comment lines left out): 31e916c1 (holds' 29bfead9), 401f64a5 (sound's 19bec3c0), e6dd2932 (wrist's 408d5800), c833bf2b (faces' 2c4e8d48), 0651d4b1 (table's 4a7563aa), 13608f18 (Sal's second's 989a77a9), 1dee7d3b (men's 2dcdf350), 97c82197 (shop's 0bc46851), 9fdbc70f (wrist's 0ae46e19), 6c540572 (first mouth's 127892bc), 34f855bc (the join's own record commit), 2c772e2f (page's 1c8484f2), 6189dcc729475ea2d1216fefb7b10e18e972128c (money.drop as ONE link: table's 74e818d8 + the sound's patch sha256 a4d89253, PLAYED.md made again, `--check` exit 0, tsc exit 0 on its tree), 155045bb2a4f6b66097073a2d2164cc3a80f8e48 (Sal's second's 2b803ae4, last; held for his Sal set by B3821 (2)).
+- MEASURED: both lid-rim reads of P16b (c7098923, be55fc0b) fell on TIME, 300 s, beside the record's tool: the joiner's own doing; no result; queued again alone (P16c). Nothing lengthened.
+- MEASURED: (1397) said 9 first-parent links of 8bca9306..e568d02a; `git rev-list --first-parent --count` gives 23. Set right in (1400).
+- STATED by the sound's owner: tests/page.b2821's failed request is the page's old main script (404) on the upgrade load; his reading names link 479f95d0 (page's f0750ca1); not stepped. UNKNOWN until a green and a red link stand next to each other.
+- Movers named: tests/world.vince.eyewhite film, f46038e3 (third reader, MEASURED by him). UNKNOWN: lid-rim's mover.
