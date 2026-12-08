@@ -104,6 +104,43 @@
    "cheekSquintLeft": 0.498,
    "cheekSquintRight": 0.498,
    "sal_cigarClench": 1.0
+  },
+  "upperLipAlone": {
+   "sal_laughUpperLip": 1.0
+  },
+  "laughC3bUpperLip": {
+   "jawOpen": 0.22,
+   "mouthSmileLeft": 0.55,
+   "mouthSmileRight": 0.55,
+   "mouthLowerDownLeft": 0.04,
+   "mouthLowerDownRight": 0.04,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "eyeSquintLeft": 0.5,
+   "eyeSquintRight": 0.5,
+   "browInnerUp": 0.2,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.4,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1.0,
+   "sal_laughUpperLip": 1.0
+  },
+  "laughUpperLip": {
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "jawOpen": 0.45,
+   "mouthLowerDownLeft": 0.16,
+   "mouthLowerDownRight": 0.16,
+   "mouthUpperUpLeft": 0.12,
+   "mouthUpperUpRight": 0.12,
+   "sal_laughUpperLip": 1.0
   }
  },
  "lowerFollowsLip": 0.0,
