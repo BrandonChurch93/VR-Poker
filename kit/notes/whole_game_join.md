@@ -3748,3 +3748,24 @@ index 76e651543..708177caf 100644
    audioPackBufCache.clear();
    audioPackTotalEntries.clear();
 ```
+
+## Heartbeat, 11:30 PM MT (clock read in its own step before this was written)
+
+Pushed side branch `agent/whole-game-inhand` is still e9c312cb5aa4df32c433a9ab2a457c89555c01d0. Nothing new pushed since 11:14 PM.
+
+Local line, not pushed (worktree branch `wg-n4`), three lays more than the 11:14 PM note:
+- 16. f14d07b2686f7fd6dc980989239695afdcd0a3e6 (faces 4c5e89b9; moves the owner's rows in tests/faces.laugh and tests/faces.laugh-floor; not in B3283, flagged to the lead in mail 1101).
+- 17. 0e48dcd0271176b397824ea45fca878742d0e5b1 (faces 910c0372; flagged with 16).
+- 18. 3633a2b948e99f4d2fc6ce9e6e3f1a12b7798bd0 (table 5a17d542 as a merge of its own over the lay of 0e990052; 4 files, +137 −7; no conflict; flagged in mail 1101). Mark lines by `git grep -n -E '\b(it|test)\.fails' 3633a2b9 -- tests` less comment lines: 46 lines in 21 files (MEASURED).
+
+Rows read since 11:14 PM (MEASURED, by the chain, each `npx vitest run` on the named files in the unit or nights project):
+- a9fa4617 tests/world.mouth.bytes (1 file): 4 of 4 passed, 152.77 s (Sal rough 17,489 ms, film 78,191 ms).
+- af554ab3 (wrist 8668431f), tsc exit 0; unit, 4 files, 44 rows: 38 passed, 6 expected to fail, 0 failed, 413.00 s.
+- 3a6a9a2a (faces 38766a49), tsc exit 0; unit, 33 files, 184 rows: 181 passed, 2 expected to fail, 1 failed, 116.21 s. The failed row is tests/faces.shapes-left-out "a rough head file lacks no name of its man but the names on the list" (expected [ 'sal_laughUpperLip' ] to deeply equal []), red by name since 8edc98a2 (B3189); its mend is the faces' eec824de at 165230fc, two lays later on this line. Nights, 1 file, 2 of 2 passed, 189.84 s.
+- Made files made again on the record's commit 4170468e: every command exit 0 except the faces' check (exit 1, as before); no tracked file moved (MEASURED by `git status --short`, empty).
+
+Red by name on the pushed tip e9c312cb: tests/faces.shapes-left-out (B3189); tests/scene.sal.whole-blink rough fov26 eyeR; the collar row (B1712 (6)); and tests/ui.placer-budget seed 2, which failed in the back reader's nights whole (STATED by him: worsts 10.307, 6.402, 25.116 ms against 2.0); he reads it alone after his whole ends; it stays red until both readings are in (B2915 (3)).
+
+The chain (pid 12238 alive at 11:30 PM) is in the browser rows of 3a6a9a2a, then reads 26d451c2, 165230fc, 368cc775, b0483ddf and the record's commit, then each link in order. Free disk 3,401 MB (`df -m`).
+
+Not done: the push of the record's commit 4170468e waits for those rows. Nothing goes to main or a page folder.
