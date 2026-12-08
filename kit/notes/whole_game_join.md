@@ -3568,3 +3568,183 @@ index ebfc977bf..d8d55575a 100644
 - Rule 7 found by me (MEASURED, `git grep -l "tools/lib/browser.mjs" -- tests` against vite.config.ts): tests/page.b3131-idlewire (the page's 80e236cb), tests/faces.sal-smile-teeth-band (the faces' 85958ff03), tests/faces.sal-laugh-eye-arch (in the line since the faces' 9b0bb5bcf) open a page and were not listed. The page's builder named f96193d6d23ccebfb04f55343eb9d5b84962125b (vite.config.ts +1 line; idlewire 1 of 1, 47.14 s under `--project browser`, STATED).
 - Named 10:51 PM: the table's 0e9900524c86a53cc9f5d2622879a3bc679b84b7 (holds 1c69f56f, two merges of the join's tips 46b4cc61 and e9c312cb, and eight commits more: four rows red first, four mends; B446 line on itself: tsc 0; `--project unit --project nights tests/table.` 77 files, 978 rows, 976 passed, 2 expected, 625.56 s; three long files 23 of 23, 82.37 s; STATED). MEASURED: marks 43 lines in 19 files on it, as on e9c312cb. One merge of it in place of 1c69f56f. Its later b3d64c49 is not named and not taken.
 - Dry run on a dropped branch over b0483ddf (MEASURED, no conflict in any): 857bdc4a, 80e236cb, 789635f2, f96193d6, 0e990052, 27cde4d1 (marks 44 lines in 19 files → 47 in 21), a12e5c7c.
+
+### 11:14 PM MT, Dec 7: heartbeat (the record's commit made; the local line laid to the faces' ee57c552)
+- MEASURED: the record made by `node tools/record-film-lab.mjs` on b0483ddf (rc 0, 10:56:46 to 10:59:49 PM), the join's own commit 4170468ed386669fdf4f05eb6b0bf482db314ac1. Moved old → new: sha256 of src/world/lights.ts 77ce8a1d689e083439fb7ac24c8556e5a99a3f16612243405fd11e1b21edf577 → 583ba5025b60055c7efa6f2401b6c01016ce24641ff12f733bdeb21056d2a02c; of src/scenes/sal/built/man.ts a2137269567f6e6e1095e66a0de70f335dca6d7fa31c3d45efa37e90c1faed25 → 3579e90ddb1e16e9a32db12ceb277e3a8e1587e00725cfba74014ed5bb42e1a3. No number moved.
+- MEASURED on 4170468e, each alone, tsc 0: tests/world.hand.skin.seat (`--project nights`, 1 file) 3 of 3, 19.18 s; tests/world.sal.bodymask (`--project browser`, 1 file) 4 of 4, 24.34 s (record row passed; long rows 11,118 ms and 12,275 ms); tests/scene.sal.eyewhite-film.browser 1 of 1, 122.22 s; tests/scene.sal.blink-slit.browser 1 of 1, 120.49 s; tests/scene.sal.whole-blink.browser 1 failed of 1, 140,461 ms (rough fov26 eyeR ballPx 1 against 0, the named row, B3093).
+- Local line over 4170468e, each a real merge, no conflict in any (MEASURED), none pushed:
+  - b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18 the wrist's 857bdc4a
+  - f19a2691cd955318cc713201ec18082bf03c0d18 the page's 80e236cb
+  - e9b65cc26b2dcefe91e5b5c288e93efd1e18c054 the page's 789635f2 (815284a7, ccb4c1c4)
+  - 6eaf8e27e9ea7dab1e63010cd9cda57668d7a630 the page's f96193d6 (idlewire listed)
+  - 7d46952cc5dc5e196f33bfc32357453cf549a6d0 the table's 0e990052 (ONE merge in place of 1c69f56f); marks 44 lines in 19 files
+  - fe64bea239d9018f812869eebb37443f74572735 the men's 27cde4d1; marks 47 lines in 21 files (the three named by the lead's B3257 (B))
+  - c6f919f313fc7e99cea7dfb5b60138af071289de Sal's second's a12e5c7c (six red rows by name in its message)
+  - f1855927f7600803b96fdc65ce4d7f42b3d033f5 the hands' cbd22396 (one lay of three commits)
+  - 284146ee6217590786b5d669a4cd8ab3f70b8d69 the wrist's 163b0102 (red alone by design; never a pushed tip)
+  - dedf9057b1ac11cebca42417d047acd607e2dcc6 the wrist's 181dabed (touches man.ts, a record row; no record made, B3203 (4))
+  - 3f5bcb65b532006a4eb027476d96e71837801152 the faces' b0fb0ddf (not a pushed tip: sal-card-look 3 of 5 failed by his sweep)
+  - 74943f841640c60faec16b881094f678b817677a the faces' 85958ff0
+  - 0fed150857043c9c437657f5c0454accbb7785c2 the faces' 4867c1f2 (two files listed)
+  - 09e88a0585c0ac47d3f419ef8a21c40735b9f539 the faces' c1c16b69
+  - 19ee156b97f5b455675839cc388873a74d68149e the faces' ee57c552 (one mark struck by its owner); marks 46 lines in 21 files
+- The faces' B3271 line (STATED, 11:11 PM): tests/faces whole on ee57c552: `--project unit tests/faces.` 52 files, 232 rows, 226 passed, 6 expected, 0 failed, 75.95 s; `--project browser tests/faces.` 5 files, 22 rows, 16 passed, 6 expected, 0 failed, 411.79 s; B446 on a merge with e9c312cb: tsc 0, 65.20 / 80.34 / 50.94 s.
+- Readers (STATED): third reader, browser whole on b346811d ended 11:04 PM: 51 files, 222 rows, 206 passed, 5 failed (all named), 11 expected, 6,164 s; browser whole on e9c312cb began 11:05 PM. Back reader, unit whole on 46b4cc61 ended: 608 files, 5,226 rows, 5,142 passed, 1 failed (named), 49 expected, 34 skipped, 3,442 s; nights on e9c312cb began 11:05 PM.
+- The page's hunks of src/core/packs.ts, printed by the lead's B3182 and B3238 (b) (`git diff b932b68c f19a2691 -- src/core/packs.ts`, then `git diff f19a2691 e9b65cc2 -- src/core/packs.ts`):
+
+```diff
+diff --git a/src/core/packs.ts b/src/core/packs.ts
+index d8d55575a..76e651543 100644
+--- a/src/core/packs.ts
++++ b/src/core/packs.ts
+@@ -37,6 +37,7 @@ interface AudioPackIndex {
+ const normBase = (base: string): string => (base.endsWith("/") ? base : `${base}/`);
+ 
+ const manifestCache = new Map<string, Promise<PackManifest | null>>();
++const facesRawCache = new Map<string, Promise<Uint8Array | null>>();
+ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
+ const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
+ const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
+@@ -187,11 +188,41 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
+   return p;
+ };
+ 
++const fetchBytesSafe = async (url: string): Promise<Uint8Array | null> => {
++  try {
++    const res = await fetch(url);
++    if (!res.ok) return null;
++    if ((res.headers.get("content-type") ?? "").startsWith("text/html")) return null;
++    return await readResponseBytes(res);
++  } catch {
++    return null;
++  }
++};
++
++const getFacesRaw = (base = "./"): Promise<Uint8Array | null> => {
++  const b = normBase(base);
++  const hit = facesRawCache.get(b);
++  if (hit) return hit;
++  const p = getPackManifest(b).then((m) => (m?.faces ? fetchBytesSafe(`${b}${m.faces}`) : null));
++  facesRawCache.set(b, p);
++  return p;
++};
++
+ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
+   const b = normBase(base);
+   const hit = facesPackCache.get(b);
+   if (hit) return hit;
+-  const p = getPackManifest(b).then((m) => (m?.faces ? fetchJsonSafe<FacesPack>(`${b}${m.faces}`, true) : null));
++  const p = getFacesRaw(b).then((bytes) => {
++    if (!bytes) return null;
++    try {
++      const parsed = JSON.parse(new TextDecoder().decode(bytes)) as FacesPack;
++      // Release raw bytes once parsed into the JSON object.
++      facesRawCache.delete(b);
++      return parsed;
++    } catch {
++      return null;
++    }
++  });
+   facesPackCache.set(b, p);
+   return p;
+ };
+@@ -298,9 +329,29 @@ export const setReleaseCompletedPacks = (enabled: boolean): void => {
+   releaseCompletedPacks = enabled;
+ };
+ 
++/**
++ * B3131 (1): Begins fetching the raw faces pack and button-gate audio packs (audio-1..audio-3)
++ * once first-frame network requests have finished, keeping the wire busy during first-frame
++ * shader compile/draw while JSON parse and audio decode still wait until after firstDrawEnd.
++ */
++export const prefetchDeferredPacks = (base = "./", maxAudioPackIndex = 3): void => {
++  if (!packsAvailable()) return;
++  const b = normBase(base);
++  void getFacesRaw(b);
++  void getAudioIndex(b).then((idx) => {
++    if (!isValidAudioIndex(idx)) return;
++    const end = Math.min(idx.packs.length - 1, maxAudioPackIndex);
++    for (let i = 1; i <= end; i++) {
++      const packRel = idx.packs[i];
++      if (packRel) void getAudioPackBuf(`${b}${packRel}`);
++    }
++  });
++};
++
+ /** Clears in-memory pack caches (for tests). */
+ export const resetPackCaches = (): void => {
+   manifestCache.clear();
++  facesRawCache.clear();
+   facesPackCache.clear();
+   audioIndexCache.clear();
+   audioPackBufCache.clear();
+```
+
+```diff
+diff --git a/src/core/packs.ts b/src/core/packs.ts
+index 76e651543..708177caf 100644
+--- a/src/core/packs.ts
++++ b/src/core/packs.ts
+@@ -9,6 +9,7 @@ export interface PackManifest {
+   v: 1;
+   commit: string;
+   faces: string | null;
++  facesLater?: string | null;
+   audioIndex: string | null;
+   audioPacks: string[];
+   sizes?: Record<string, number>;
+@@ -28,6 +29,12 @@ export interface FacesPack {
+   sidecars: Record<string, unknown>;
+ }
+ 
++export interface FacesLaterPack {
++  v: 1;
++  rows: Record<string, unknown>;
++  sidecars: Record<string, unknown>;
++}
++
+ interface AudioPackIndex {
+   v: 1;
+   packs: string[];
+@@ -39,6 +46,7 @@ const normBase = (base: string): string => (base.endsWith("/") ? base : `${base}
+ const manifestCache = new Map<string, Promise<PackManifest | null>>();
+ const facesRawCache = new Map<string, Promise<Uint8Array | null>>();
+ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
++const facesLaterPackCache = new Map<string, Promise<FacesLaterPack | null>>();
+ const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
+ const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
+ // B2939 (i): Track how many entries belong to each pack and which keys have been handed out,
+@@ -227,6 +235,24 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
+   return p;
+ };
+ 
++export const getFacesLaterPack = (base = "./"): Promise<FacesLaterPack | null> => {
++  const b = normBase(base);
++  const hit = facesLaterPackCache.get(b);
++  if (hit) return hit;
++  const p = getPackManifest(b).then(async (m) => {
++    if (!m?.facesLater) return null;
++    const data = await fetchJsonSafe<FacesLaterPack>(`${b}${m.facesLater}`);
++    if (!data) {
++      // Evict failed fetch so a subsequent request tries again (B3191 (b)).
++      facesLaterPackCache.delete(b);
++      return null;
++    }
++    return data;
++  });
++  facesLaterPackCache.set(b, p);
++  return p;
++};
++
+ const isValidAudioIndex = (idx: unknown): idx is AudioPackIndex =>
+   Boolean(
+     idx &&
+@@ -353,6 +379,7 @@ export const resetPackCaches = (): void => {
+   manifestCache.clear();
+   facesRawCache.clear();
+   facesPackCache.clear();
++  facesLaterPackCache.clear();
+   audioIndexCache.clear();
+   audioPackBufCache.clear();
+   audioPackTotalEntries.clear();
+```
