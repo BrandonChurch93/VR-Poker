@@ -950,38 +950,43 @@ describe("a thing held to the lit lighter in the other hand (kit/13-SHOP.md, sec
 });
 
 describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, section 6)", () => {
-  // Where the wrist is led: from the middle of the built man's head (world.men.<man>.head), down to the cheek or the
-  // shoulder, up to the crown. Until Dec 7, 2026 these rows led it from the table's stand-in eyes, which lie 0.12 to
-  // 0.17 m lower: the same five acts and the same five events, aimed at the man the player sees.
-  // Sal's row is led to his head AS DRAWN (world.men.Sal.headDrawn): 20 mm over the top of it. An offset of null
-  // says so.
-  const rows: readonly [string, Man, Vec3 | null, number, number, boolean, string][] = [
-    ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", [0.06, -0.04, 0], 8, 2, false, "hands.slap.vince"],
-    ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", [0.06, -0.04, 0], 8, 2, true, "hands.fist.vince"],
-    ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", [-0.02, -0.28, 0.14], 40, 30, false, "hands.pat.donnie"],
-    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", null, 50, 40, false, "hands.head.sal"],
-    ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", [-0.02, 0.1, 0], 40, 60, false, "hands.hair.donnie"],
+  // Where the wrist is led: to the man's head AS DRAWN (world.men.<man>.headDrawn): the cheek is 20 mm before his
+  // face and 0.04 m under the middle of his head, the crown 20 mm over the top of it, both along the head's own
+  // axes; the shoulder is given from the middle of his head as drawn in the room's axes (it does not turn with his
+  // head). Until Dec 7, 2026 these rows led it from the table's eyes of the layout, and until Dec 8, 2026 (B3339)
+  // Vince's and Donnie's from world.men.<man>.head, the stand-in puppet's head, 54.6 and 46.8 mm from the middle of
+  // the head as drawn on tick 30: the same five acts and the same five events, aimed at the man the player sees.
+  const CHEEK: Vec3 = [0, -0.04, 0];
+  const BEFORE_FACE_M = 0.02;
+  const OVER_TOP_M = 0.02;
+  /** Donnie's shoulder from the middle of his head as drawn, in the room's axes. */
+  const SHOULDER: Vec3 = [-0.02, -0.28, 0.14];
+  const shoulderOf = (w: World, man: Man): Vec3 => {
+    const h = w.men[man].headDrawn;
+    expect(h, `world.men.${man}.headDrawn`).toBeDefined();
+    return [h!.p[0] + SHOULDER[0], h!.p[1] + SHOULDER[1], h!.p[2] + SHOULDER[2]];
+  };
+  const rows: readonly [string, Man, (w: World) => Vec3, number, number, boolean, string][] = [
+    ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", (w) => onDrawnHead(w, "Vince", CHEEK, "face", BEFORE_FACE_M), 8, 2, false, "hands.slap.vince"],
+    ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", (w) => onDrawnHead(w, "Vince", CHEEK, "face", BEFORE_FACE_M), 8, 2, true, "hands.fist.vince"],
+    ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", (w) => shoulderOf(w, "Donnie"), 40, 30, false, "hands.pat.donnie"],
+    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", (w) => onDrawnHead(w, "Sal", [0, 0, 0], "top", OVER_TOP_M), 50, 40, false, "hands.head.sal"],
+    ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", (w) => onDrawnHead(w, "Donnie", [0, 0, 0], "top", OVER_TOP_M), 40, 60, false, "hands.hair.donnie"],
   ];
-  it.each(rows)("%s", (_name, man, off, ticks, hold, fist, event) => {
+  it.each(rows)("%s", (_name, man, at, ticks, hold, fist, event) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    const eyes = n.world.men[man].head ?? eyesOf(n.world, man);
-    n.leadRight(off === null ? onSalsDrawnHead(n.world, [0, 0, 0], "top", 0.02) : [eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold, fist);
+    const to = at(n.world);
+    n.leadRight(to, ticks, hold, fist);
     const got = play(n, 2 * ticks + hold + 120, null, "right");
     expect(
       got.heard.filter((e) => e.startsWith("hands.")),
-      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; on the crown of a built head the shop hears by HEAD_TOUCH_M, a STAND-IN until the hands' head ball stands at the built head (the lead's B2911, 2); the shop heard: ${got.heard.join(", ") || "nothing"}`,
+      `the hand on ${man}, led to (${to.map((v) => v.toFixed(3)).join(", ")}), is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toEqual([event]);
   });
 });
 
 describe("a bare hand on a man is placed by the built man's own head, not by the table's stand-in eyes (found Dec 7, 2026: the layout's eyes lie 0.12 to 0.17 m under the middle of the built heads; Sal's lie under his mouth)", () => {
-  /** The middle of the built man's head as his own row gives it (src/core/world.ts, men.<man>.head). */
-  const headOf = (w: World, man: Man): Vec3 => {
-    const h = w.men[man].head;
-    expect(h, `world.men.${man}.head`).toBeDefined();
-    return h!;
-  };
   // Sal's two rows are led to his head AS DRAWN (world.men.Sal.headDrawn; the lead's B2949). Until the shop's zones
   // were aimed at it they were led from world.men.Sal.head, the stand-in 195 mm from the drawn head: "at the height
   // of Sal's mouth" rested behind his drawn nape, and "0.25 m over his head's middle" inside the drawn head's zone
@@ -1005,10 +1010,12 @@ describe("a bare hand on a man is placed by the built man's own head, not by the
   it("an open hand that comes fast to the cheek of the built Vince and goes is a slap", () => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    const head = headOf(n.world, "Vince");
-    n.leadRight([head[0] + 0.06, head[1] - 0.04, head[2]], 8, 2);
+    // Led to his head AS DRAWN since Dec 8, 2026 (B3339): 20 mm before his face, 0.04 m under the middle of it.
+    const to = onDrawnHead(n.world, "Vince", [0, -0.04, 0], "face", 0.02);
+    const middle = n.world.men.Vince.headDrawn!.p;
+    n.leadRight(to, 8, 2);
     const got = play(n, 2 * 8 + 2 + 120, null, "right");
-    expect(got.heard.filter(onAMan), `the hand at the height ${(head[1] - 0.04).toFixed(3)} (his head's middle ${head[1].toFixed(3)}, the layout's eyes ${eyesOf(n.world, "Vince")[1].toFixed(3)}); held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.slap.vince"]);
+    expect(got.heard.filter(onAMan), `the hand led to (${to.map((v) => v.toFixed(3)).join(", ")}) (the middle of his head as drawn at the height ${middle[1].toFixed(3)}, the layout's eyes ${eyesOf(n.world, "Vince")[1].toFixed(3)}); held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.slap.vince"]);
   });
 });
 
