@@ -570,26 +570,30 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
   }
   return [x, y, z];
 };
-/** A held thing goes round a man's drawn head, and after it to the hand, by no more than `stepM` in a tick; the head's skin is found by `halvings`. */
-export const HELD_ROUND = { stepM: 0.04, halvings: 14 } as const;
+/**
+ * A held thing goes round a man's drawn head, and after it to the hand, by `stepM` in a tick; by more only
+ * when the hand goes faster than half of that: then by `gain` times the hand's own step, so that it comes
+ * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
+ */
+export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
 /**
  * A HELD THING GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3112, Dec 7, 2026). `keepOut` puts a held
  * thing out at the nearest side of where the hand is: as the hand passes the head's middle the nearest side is
  * the far one, and the thing was put there in one tick (447.7 mm for a camera, tests/table.throwman). Here
  * `was` is where the thing was and `out` where `keepOut` puts it now. With the thing at a drawn head's skin
  * and the straight way from `was` to `out` through that head, it goes round the head's level cut toward `out`,
- * the shorter way, `stepM` at the most. With `lagging` (it went so on the tick before and is not yet at
- * `out`) and no head between, it goes straight toward `out` by `stepM`. `out` is written anew and true given
- * back; else `out` is left as it is. Nothing is made here.
+ * the shorter way. With `lagging` (it went so on the tick before and is not yet at `out`) and no head between,
+ * it goes straight toward `out`. `stepM` in a tick at the most (queries.ts, carry: HELD_ROUND). `out` is
+ * written anew and true given back; else `out` is left as it is. Nothing is made here.
  */
-export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean): boolean => {
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number): boolean => {
   const ox = out[0];
   const oy = out[1];
   const oz = out[2];
   const far = hyp2(ox - was[0], oz - was[2]);
-  if (!(far > HELD_ROUND.stepM)) return false;
+  if (!(far > stepM)) return false;
   const heads = headSolidsOf(headsSaid);
-  const level = Math.abs(oy - was[1]) <= HELD_ROUND.stepM;
+  const level = Math.abs(oy - was[1]) <= stepM;
   const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
   for (let i = 0; level && i < heads.length; i++) {
     const hd = heads[i];
@@ -613,7 +617,7 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     let turn = Math.atan2(oz - cz, ox - cx) - a0;
     if (turn > Math.PI) turn -= 2 * Math.PI;
     else if (turn <= -Math.PI) turn += 2 * Math.PI;
-    const most = HELD_ROUND.stepM / dWas;
+    const most = stepM / dWas;
     if (turn > most) turn = most;
     else if (turn < -most) turn = -most;
     const ux = Math.cos(a0 + turn);
@@ -636,9 +640,9 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
   }
   if (!lagging) return false;
   // Round his head and not yet in the hand: straight on toward it.
-  out[0] = was[0] + ((ox - was[0]) * HELD_ROUND.stepM) / far;
-  out[2] = was[2] + ((oz - was[2]) * HELD_ROUND.stepM) / far;
-  out[1] = was[1] + ((oy - was[1]) * HELD_ROUND.stepM) / far;
+  out[0] = was[0] + ((ox - was[0]) * stepM) / far;
+  out[2] = was[2] + ((oz - was[2]) * stepM) / far;
+  out[1] = was[1] + ((oy - was[1]) * stepM) / far;
   if (insideASolid(out, half, radius, heads) === null) return true;
   out[0] = ox;
   out[1] = oy;

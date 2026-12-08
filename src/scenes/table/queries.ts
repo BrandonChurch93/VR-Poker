@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_ROUND, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -272,14 +272,23 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
   const out = keepOut(pose.p, half, radiusOf(t), heads);
   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
-  // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; they hold only while it is still there.)
+  // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
+  // where the hand had it then. They hold only while it is still there.)
   const d = t.data;
-  if (heads && heldRound(heads, t.p, out, half, radiusOf(t), d.roundX === t.p[0] && d.roundZ === t.p[2])) {
+  const lagging = d.roundX === t.p[0] && d.roundZ === t.p[2];
+  const ran = lagging ? HELD_ROUND.gain * hyp3(pose.p[0] - Number(d.roundHx), pose.p[1] - Number(d.roundHy), pose.p[2] - Number(d.roundHz)) : 0;
+  if (heads && heldRound(heads, t.p, out, half, radiusOf(t), lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM)) {
     d.roundX = out[0];
     d.roundZ = out[2];
+    d.roundHx = pose.p[0];
+    d.roundHy = pose.p[1];
+    d.roundHz = pose.p[2];
   } else if ("roundX" in d) {
     delete d.roundX;
     delete d.roundZ;
+    delete d.roundHx;
+    delete d.roundHy;
+    delete d.roundHz;
   }
   t.p = out;
   t.q = qUnit(pose.q);
