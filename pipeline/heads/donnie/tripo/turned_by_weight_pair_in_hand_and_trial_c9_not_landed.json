@@ -1,0 +1,487 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_by_weight.py",
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "jawsSideBehind": "|x| over 45, y under -130, z under 5 (mm, the middle at rest)",
+ "shares": [
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.8,
+  1.0
+ ],
+ "files": {
+  "donnie-head.rough.glb": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "faces": {
+    "viseme_aa 1": [
+     {
+      "share": 0.2,
+      "turned": 14,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 24,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 32,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 43,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 60,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 84,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 118,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ],
+    "jawOpen 1": [
+     {
+      "share": 0.2,
+      "turned": 12,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 20,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 23,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 28,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 34,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 55,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 61,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ],
+    "viseme_aa 1 with jawOpen 0.749": [
+     {
+      "share": 0.2,
+      "turned": 18,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 32,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 56,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 64,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 88,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 109,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 146,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ]
+   }
+  },
+  "donnie-head.film.glb": {
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "faces": {
+    "viseme_aa 1": [
+     {
+      "share": 0.2,
+      "turned": 36,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 70,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 96,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 133,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 174,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 320,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 430,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ],
+    "jawOpen 1": [
+     {
+      "share": 0.2,
+      "turned": 13,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 27,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 34,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 41,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 69,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 128,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 228,
+      "ofThemInTheJawsSideBehind": 1
+     }
+    ],
+    "viseme_aa 1 with jawOpen 0.749": [
+     {
+      "share": 0.2,
+      "turned": 43,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 97,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 155,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 232,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 296,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 444,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 646,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ]
+   }
+  },
+  "c9.rough.glb": {
+   "sha256": "296b06e73557c93315485ed79f471a5e036da89d62bc3253991d5e7a7b3bb0f2",
+   "faces": {
+    "viseme_aa 1": [
+     {
+      "share": 0.2,
+      "turned": 14,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 24,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 32,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 43,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 60,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 84,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 118,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ],
+    "jawOpen 1": [
+     {
+      "share": 0.2,
+      "turned": 12,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 20,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 23,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 28,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 34,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 57,
+      "ofThemInTheJawsSideBehind": 2
+     },
+     {
+      "share": 1.0,
+      "turned": 67,
+      "ofThemInTheJawsSideBehind": 6
+     }
+    ],
+    "viseme_aa 1 with jawOpen 0.749": [
+     {
+      "share": 0.2,
+      "turned": 18,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 32,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 56,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 65,
+      "ofThemInTheJawsSideBehind": 1
+     },
+     {
+      "share": 0.6,
+      "turned": 90,
+      "ofThemInTheJawsSideBehind": 2
+     },
+     {
+      "share": 0.8,
+      "turned": 115,
+      "ofThemInTheJawsSideBehind": 6
+     },
+     {
+      "share": 1.0,
+      "turned": 154,
+      "ofThemInTheJawsSideBehind": 8
+     }
+    ]
+   }
+  },
+  "c9.film.glb": {
+   "sha256": "9247687f43af8669313d9cb82ae5f22cc699f89330c0bcc5e7fbb60f482c3a99",
+   "faces": {
+    "viseme_aa 1": [
+     {
+      "share": 0.2,
+      "turned": 36,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 70,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 96,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 133,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 174,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.8,
+      "turned": 320,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 1.0,
+      "turned": 430,
+      "ofThemInTheJawsSideBehind": 0
+     }
+    ],
+    "jawOpen 1": [
+     {
+      "share": 0.2,
+      "turned": 13,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 27,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 34,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 41,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.6,
+      "turned": 71,
+      "ofThemInTheJawsSideBehind": 2
+     },
+     {
+      "share": 0.8,
+      "turned": 134,
+      "ofThemInTheJawsSideBehind": 6
+     },
+     {
+      "share": 1.0,
+      "turned": 246,
+      "ofThemInTheJawsSideBehind": 19
+     }
+    ],
+    "viseme_aa 1 with jawOpen 0.749": [
+     {
+      "share": 0.2,
+      "turned": 43,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.3,
+      "turned": 97,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.4,
+      "turned": 155,
+      "ofThemInTheJawsSideBehind": 0
+     },
+     {
+      "share": 0.5,
+      "turned": 233,
+      "ofThemInTheJawsSideBehind": 1
+     },
+     {
+      "share": 0.6,
+      "turned": 301,
+      "ofThemInTheJawsSideBehind": 5
+     },
+     {
+      "share": 0.8,
+      "turned": 466,
+      "ofThemInTheJawsSideBehind": 22
+     },
+     {
+      "share": 1.0,
+      "turned": 675,
+      "ofThemInTheJawsSideBehind": 29
+     }
+    ]
+   }
+  }
+ }
+}
