@@ -24,11 +24,16 @@ are left as they were). A point that is not in jawOpen's list stays and is count
 jawsMoveNotUnderM, where it is not 0: the step takes the y of jawOpen's move at no point under minus that (the faces'
 lips' gap reader takes a point for the lower lip when jawOpen moves it down by more than 0.008 a unit, and for the
 upper lip only when by less than 0.004).
+lowestEdgeOfTheLipsSkinAlone, where true (lead's B3272 (3): the same move with the outline of the skin before the line
+held): the lip's lowest edge at a place across is read on the edges between two points of the lip's own skin alone, not
+on the edges that run to one of the line's own points. Where one of the line's own points hangs under its neighbours
+the skin behind the line shows under the lip as the seat sees it; read with those edges the lip came down over it and
+that outline moved by more than the limit there. Read without them the lip stops at its own lowest edge.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -68,7 +73,7 @@ def one(src, dst):
     low = (part == 0) & ~jaw[grp] & (sx > x0) & (sx < x1) & (P[:, 2] > C["frontZOverM"])
     xs = np.arange(x0, x1 + C["binM"], C["binM"]); base = np.zeros(len(xs)); okp = low & ~sbg[grp] & (h > -C["hangMostM"]); lineg = np.zeros(n, bool); np.logical_or.at(lineg, grp, line & low)
     for i, j in np.unique(np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1), axis=0):
-        if not ((okp[i] or lineg[i]) and (okp[j] or lineg[j])) or (h[i] >= 0 and h[j] >= 0) or sx[i] == sx[j]: continue
+        if not ((okp[i] or lineg[i]) and (okp[j] or lineg[j])) or (h[i] >= 0 and h[j] >= 0) or sx[i] == sx[j] or (C["lowestEdgeOfTheLipsSkinAlone"] and (lineg[i] or lineg[j])): continue
         (xa, ha), (xb, hb) = sorted(((sx[i], h[i]), (sx[j], h[j]))); k0, k1 = np.searchsorted(xs, [xa, xb]); base[k0:k1] = np.minimum(base[k0:k1], ha + (hb - ha) * (xs[k0:k1] - xa) / (xb - xa))
     hl = h.copy(); h = h - np.interp(sx, xs, base)
     lip = low & ~sbg[grp] & (h > 0) & (hl > -C["hangMostM"])
