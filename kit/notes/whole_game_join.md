@@ -4271,3 +4271,17 @@ Reads of the nine on 6189dcc7, MEASURED, since 10:48:
 - `npx vitest run --project unit tests/faces.`, 57 files: 229 passed, 6 expected, 2 failed of 237, 84.72 s. The two by name (faces.laugh-shapes, faces.laugh-squeeze: film laugh mouth opening 0.1672 against 0.176). tests/faces.smile-scowl green.
 - `npx vitest run --project unit tests/head.`, 13 files: 24 passed, 1 expected, 2 failed of 27, 3.85 s. Both by name (lid-split film R arch -1.669 against -1.0; b2960c 12 dark points).
 - one command, unit, 16 files (tests/table.throwman, table.moneydrop, shop.by-hands, scene.sal.headsum-once, men.headcost, men.headdrawn, shop.drawnhead, shop.drawnhead-asks, shop.loops, hands.buycard, livesound.played, loader, demand, player, sound.plan, sound.events): 318 passed, 13 expected, 5 failed of 336, 876.54 s. The five by name: tests/men.headcost 4, tests/table.throwman 1 (Donnie's night row, 0.0710 against 0.05).
+
+### Heartbeat, clock read 11:22:53 AM MT, Dec 8
+
+Changes to the RED BY NAME list (the lead's B3897, B3899, B3906):
+- tests/scene.sal.b2617-laugh-eye-opening.browser, film row: ON the list. Mover c70989236a5b4ec4378df2211b2017188307f71c (MEASURED by Sal's second: green on be55fc0b, mid height R 21.6% L 23.5%; red on c7098923, R 28.8% L 33.8% against [16.0%, 26.0%]). Mender: Sal's head's builder.
+- tests/scene.sal.b2611-brow-holes.browser, the row under it.fails "NOT MET (B2865)": ON the list as a mark out of date (it meets its bars: seat70 rough salR 5 of 98 px against 7, on be55fc0b and on c7098923, MEASURED by Sal's second; mover under be55fc0b UNKNOWN). Owner Sal's second: three reads on c833bf2b, then the mark off in his own commit. The joiner takes no mark off.
+- tests/scene.sal.lid-edge-and-glint (film speck), tests/scene.sal.lip-rim (film 5.14 mm, rough 8.19 mm against 3.0), tests/scene.sal.rough-lid-dots-and-crease (b): mover c7098923 (MEASURED by Sal's second, green on be55fc0b); mender Sal's head's builder.
+
+Local over c833bf2b, MEASURED, each its own link, marks 46: the nine (0651d4b1 … 6189dcc7); 8a51cdfb (sound's 113a7c84); 0d14b368 (page's d56e55e3); 51255446 (wrist's a1ac4604); dfd75a580d962c86599fdf1294b23e0147a8a893 (Sal's second's 2b803ae4; may go up after the joiner's own reads, B3872 (3)); 184bca6e397aaba74026791098ef94550a59b1a3 (faces' dafddb6a); e1e12ac95d675e331ee554364978671716f33277 (the light's 4d9b2f47; no file met; reccheck 15 named 0 differ; the record's tool is run again on it, alone).
+On a side branch, NOT in the line (B3906): 5d31a462fa378c84ada99e58b644f398c131949f (the first mouth's 6281d427 over the wrist's 51255446): the lid rim, the eye arch, the eye whites, b2617 and b2611 are read on it; lid rim inside 15 and none of the five worse: laid again; lid rim over 15: dropped.
+
+Reads of the nine on 6189dcc7, MEASURED since 11:05:
+- one command, unit, 16 files (the men's 15 importers of drawn.ts and tests/men.siprelease): 183 passed, 13 expected, 2 failed of 198, 649.63 s. The two by name: tests/men.pacestep (79 of 549, 78 of 550).
+- one command, unit, 5 files (the wrist's importers of sip.ts): 56 passed, 4 expected of 60, 441.98 s.
