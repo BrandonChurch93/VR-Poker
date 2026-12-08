@@ -52,6 +52,18 @@ export const SLEEVE = {
    */
   thinM: 0.1,
   /**
+   * Past the arm's reach the sleeve does not end in mid air (the lead's B3845, 2). The player's shoulder stays by his
+   * seat, so a wrist farther from it than the two bones' length has no arm behind it: the straight sleeve's piece
+   * above the elbow is drawn longer, so that the whole cloth (up to where it begins to thin) ends as far from the
+   * wrist as it is built (endM - thinM) and the wrist's way past the reach, and farShortM short of the shoulder's
+   * distance once the wrist is farBlendM past the reach, by a smooth step between. Measured Dec 8, 2026: the
+   * straight sleeve's line leaves the seat's picture 0.64 m from the wrist at the farthest reach of hand.whole on
+   * seed 1987 (the wrist 0.849 m from the shoulder) and 1.18 m at the crown's press (1.373 m); the whole cloth ends
+   * 0.809 and 1.333 m from the wrist by this rule.
+   */
+  farShortM: 0.04,
+  farBlendM: 0.2,
+  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -508,10 +520,29 @@ export interface ArmAim {
   forearm: Pose;
   /** The ring at the elbow: half the turn from the forearm's line to the upper arm's, about the elbow. */
   elbow: Pose;
-  /** The upper-arm piece: from the elbow toward the shoulder. */
+  /**
+   * The upper-arm piece: from the elbow toward the shoulder. With `stretch` above 1 its `p` is where the piece's own
+   * rest point goes once the piece is drawn longer by `stretch` along its line from the elbow: a point `v` of the
+   * sleeve as built goes to `p + q (v.x, v.y, stretch v.z)`.
+   */
   upper: Pose;
+  /** How much longer than built the upper-arm piece is drawn along its own line, from the elbow (sleeveStretch): 1 inside the arm's reach. */
+  stretch: number;
 }
-const ARM_STRAIGHT: ArmAim = { forearm: SLEEVE_STRAIGHT, elbow: SLEEVE_STRAIGHT, upper: SLEEVE_STRAIGHT };
+const ARM_STRAIGHT: ArmAim = { forearm: SLEEVE_STRAIGHT, elbow: SLEEVE_STRAIGHT, upper: SLEEVE_STRAIGHT, stretch: 1 };
+/**
+ * How much longer than built the piece above the elbow is drawn for a wrist `d` metres from its shoulder
+ * (SLEEVE.farShortM): 1 up to the arm's reach.
+ */
+export const sleeveStretch = (d: number): number => {
+  const reach = SLEEVE.upperArmM + SLEEVE.forearmM;
+  const over = d - reach;
+  if (!(over > 0) || !Number.isFinite(over)) return 1;
+  const whole = SLEEVE.endM - SLEEVE.thinM;
+  const c = Math.min(1, over / SLEEVE.farBlendM);
+  const wholeAt = whole + over + (reach - SLEEVE.farShortM - whole) * c * c * (3 - 2 * c);
+  return (wholeAt - SLEEVE.forearmM) / (whole - SLEEVE.forearmM);
+};
 const qTimes = (a: Quat, b: Quat): Quat => [
   a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
   a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
@@ -527,7 +558,16 @@ const qTimes = (a: Quat, b: Quat): Quat => [
 export const armAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config, given?: Pose): ArmAim => {
   if (!wrist.p.every(Number.isFinite) || !wrist.q.every(Number.isFinite)) return ARM_STRAIGHT;
   const forearm = given ?? sleeveAim(side, wrist, c);
-  const straight: ArmAim = { forearm, elbow: forearm, upper: forearm };
+  // past the reach the piece above the elbow is drawn longer along its own line from the elbow (SLEEVE.farShortM)
+  const shoulder = rot(qConj(wrist.q), sub(shoulderFor(side, wrist, c), wrist.p));
+  const stretch = shoulder.every(Number.isFinite) ? sleeveStretch(len(shoulder)) : 1;
+  const longer = (upper: Pose): Pose => {
+    if (!(stretch > 1)) return upper;
+    const along = rot(upper.q, [0, 0, 1]);
+    const by = (stretch - 1) * SLEEVE.forearmM;
+    return { p: [upper.p[0] - along[0] * by, upper.p[1] - along[1] * by, upper.p[2] - along[2] * by], q: upper.q };
+  };
+  const straight: ArmAim = { forearm, elbow: forearm, upper: longer(forearm), stretch };
   // past the arm's reach there is no elbow for the two bones (elbowFor: the sleeve is aimed at the seat's): the
   // upper piece runs straight on from the forearm there, as the whole sleeve did, and comes round to the shoulder
   // over the last of the reach as the elbow comes onto its circle
@@ -535,7 +575,6 @@ export const armAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = confi
   if (!(lifted > 0)) return straight;
   const line = rot(forearm.q, [0, 0, 1]);
   const elbow: Vec3 = [forearm.p[0] + line[0] * SLEEVE.forearmM, forearm.p[1] + line[1] * SLEEVE.forearmM, forearm.p[2] + line[2] * SLEEVE.forearmM];
-  const shoulder = rot(qConj(wrist.q), sub(shoulderFor(side, wrist, c), wrist.p));
   const toShoulder = sub(shoulder, elbow);
   if (!toShoulder.every(Number.isFinite) || len(toShoulder) < 1e-6) return straight;
   const want = norm(toShoulder);
@@ -550,7 +589,7 @@ export const armAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = confi
     const from = rot(q, sub(elbow, forearm.p));
     return { p: [elbow[0] - from[0], elbow[1] - from[1], elbow[2] - from[2]], q: qTimes(q, forearm.q) };
   };
-  return { forearm, elbow: about(turn / 2), upper: about(turn) };
+  return { forearm, elbow: about(turn / 2), upper: longer(about(turn)), stretch };
 };
 
 /** The whole arm as it is drawn: armAim on the drawn forearm (sleeveAimDrawn), with the wrists `before` this tick's. */
@@ -568,9 +607,9 @@ export const armEnd = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = confi
   const rim: Vec3[] = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 2 * Math.PI;
-    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, endM]));
+    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, endM * aim.stretch]));
   }
-  return { middle: at(aim.upper, [0, 0, endM]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
+  return { middle: at(aim.upper, [0, 0, endM * aim.stretch]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
 };
 
 /** The sleeve's end cap in the room: its middle and `n` points round its rim, for a wrist and the forearm it is posed with. */

@@ -26,7 +26,7 @@ export interface ClayHandRig {
    * of `bones` like it.
    */
   elbow?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
-  upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3; restS?: THREE.Vector3 };
   /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
    * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
@@ -347,6 +347,19 @@ const smoothStep = (k: number): number => {
   return c * c * (3 - 2 * c);
 };
 /** One metre up the arm (the hand's +z), in the forearm bone's own frame at rest: the way the band rides. */
+/**
+ * The upper-arm bone drawn longer by `stretch` along the built arm's line (the hand's own +z at rest). The bone's rest
+ * turn puts that line on one of the bone's own axes; a bone whose rest does not is an error thrown by name, not a
+ * sleeve drawn short.
+ */
+const stretchUpTheArm = (bone: THREE.Bone, restQ: THREE.Quaternion, restS: THREE.Vector3, stretch: number): void => {
+  bone.scale.copy(restS);
+  if (!(stretch > 1) || !Number.isFinite(stretch)) return;
+  const line = restS.clone().set(0, 0, 1).applyQuaternion(restQ.clone().invert());
+  const axis = Math.abs(line.x) > 0.9999 ? 0 : Math.abs(line.y) > 0.9999 ? 1 : Math.abs(line.z) > 0.9999 ? 2 : -1;
+  if (axis < 0) throw new Error(`hands: the sleeve's piece above the elbow cannot be drawn longer: the bone ${bone.name || "upper-arm"} does not carry the arm's line on one of its own axes (${line.toArray().map((x) => x.toFixed(4)).join(", ")}).`);
+  bone.scale.setComponent(axis, restS.getComponent(axis) * stretch);
+};
 const upTheArm = (forearm: THREE.Bone): THREE.Vector3 =>
   forearm.position.clone().set(0, 0, 1).applyQuaternion(forearm.quaternion.clone().invert()).divide(forearm.scale);
 /** Is this vertex the cuff's cloth or its button (not the watch, which stays on the arm)? */
@@ -493,7 +506,8 @@ function splitForearm(rig: ClayHandRig): void {
     const hadUpper = wrist.parent.children.find((o) => (o as THREE.Bone).isBone && o.name === UPPER_ARM) as THREE.Bone | undefined;
     if (hadElbow && hadUpper) {
       rig.elbow = again(hadElbow);
-      rig.upperArm = again(hadUpper);
+      hadUpper.scale.copy(wrist.scale);
+      rig.upperArm = { ...again(hadUpper), restS: hadUpper.scale.clone() };
     }
     const hadCuff = had.children.find((o) => (o as THREE.Bone).isBone && o.name === CUFF_BAND) as THREE.Bone | undefined;
     if (hadCuff) {
@@ -666,7 +680,7 @@ function splitForearm(rig: ClayHandRig): void {
   for (const old of made.keys()) old.dispose();
   rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
   rig.elbow = { bone: elbow, restQ: elbow.quaternion.clone(), restP: elbow.position.clone() };
-  rig.upperArm = { bone: upperArm, restQ: upperArm.quaternion.clone(), restP: upperArm.position.clone() };
+  rig.upperArm = { bone: upperArm, restQ: upperArm.quaternion.clone(), restP: upperArm.position.clone(), restS: upperArm.scale.clone() };
   rig.cuff = { bone: cuff, up: upTheArm(forearm) };
 }
 
@@ -725,6 +739,8 @@ export function poseClayHand(
     put(sleeve, forearm);
     put(rig.elbow, arm ? arm.elbow : forearm);
     put(rig.upperArm, arm ? arm.upper : forearm);
+    // past the arm's reach the piece above the elbow is drawn longer along the arm's line (sleeve.ts, SLEEVE.farShortM)
+    if (rig.upperArm?.restS) stretchUpTheArm(rig.upperArm.bone, rig.upperArm.restQ, rig.upperArm.restS, arm ? arm.stretch : 1);
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
