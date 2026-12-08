@@ -46,7 +46,8 @@ rec = {'what': __doc__.split('\n', 1)[1].strip().replace('\n', ' '), 'commit': c
                  'blink': 'UNKNOWN', 'jawOpenReadBackFromThePage': 'UNKNOWN: the page gives no shape back', 'eye': b['eye'], 'aim': b['aim'], 'lensesUprightDeg': [13.3, 70], 'theSameReadBackOnAllFourPages': bool(all(back[t][kk] == b for t in back for kk in back[t]))},
        'pair': pair, 'lumOver': K['lumOver'], 'rows': rows, 'notMet': notmet}
 json.dump(rec, open(outp, 'w'), indent=1)
-c = [430, 400, 800, 650]; c7 = [int(round(W / 2 + (c[0] - W / 2) * k)), int(round(H / 2 + (c[1] - H / 2) * k)), int(round(W / 2 + (c[2] - W / 2) * k)), int(round(H / 2 + (c[3] - H / 2) * k))]
+mp = (b.get('mouthPointFallsAtPx') or {}).get('13.3') or [625, 520]; dx, dy = int(round(mp[0] - 625)), int(round(mp[1] - 520))   # the cut goes with the px the mouth's point is laid on (it stood at 625,520's cut wherever the point was laid)
+c = [430 + dx, 400 + dy, 800 + dx, 650 + dy]; c7 = [int(round(W / 2 + (c[0] - W / 2) * k)), int(round(H / 2 + (c[1] - H / 2) * k)), int(round(W / 2 + (c[2] - W / 2) * k)), int(round(H / 2 + (c[3] - H / 2) * k))]
 tw, th = (c[2] - c[0]) * 2, (c[3] - c[1]) * 2; sheet = Image.new('RGB', (tw * 2 + 8, th * 2 + 8), (0, 0, 0))
 for i, t in enumerate(('film', 'rough')):
     sheet.paste(Image.open('%s/lit/vince_%s_cam13.3.png' % (work, t)).convert('RGB').crop(c).resize((tw, th), Image.LANCZOS), (i * (tw + 8), 0))
