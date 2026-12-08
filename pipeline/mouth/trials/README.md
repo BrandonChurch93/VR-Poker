@@ -1169,3 +1169,20 @@ tongue 125, 70, 58 (Lum 85; the copy 87), hollow 51, 8, 5 (Lum 21; the copy's da
 with red over 90: 1,044 (9 % of the inside). Film blob 468db337; 0 points through flesh over 11 faces; 43,171 triangles,
 the piece 4,234. `v36.sh` fits, draws on the light's tree and reads. `openread.py` takes OPENBOX (x0,y0,x1,y1): the mask's
 colours strayed 5 px outside the mouth without it. A trial, never shipped; no sheet has been read on it.
+
+## VT37: Vince's lower row's top line bowed with the lip (B3003 (2)); `make_piece.py --lowerEdgeY`
+
+`make_piece.py --lowerEdgeY y1,..,y6` sets the lower row's six biting edges a side (the central first) in place of LO_TEETH's
+own (1.6, 1.5, 1.7, 1.0, 1.1, 1.2) and leans each lower crown along the line through its neighbours' edges, so the tops
+make one line and not a stair; the gum reads the same list. Without the option the piece is point for point as it was
+(MEASURED: piece.rough.npz and piece.film.npz made without it carry built/'s sha256; made with VT31's options alone they
+carry VT31's). With it, on VT31's options: lower row's points moved 154 rough / 804 film, gums 28 / 66, no other part,
+greatest 1.9 mm, faces and colours the same.
+`vince.VT37.json` is the working base (VT31) with `--lowerEdgeY -0.1,0.7,1.3,1.0,1.1,1.2`, one change, both tiers. Fit on
+the pair of 85191cf93: rough blob 60687418 (10,302 triangles, the piece 848), film blob c691667f (43,171, the piece 4,234);
+0 points through flesh over 11 faces on each. `lowline.py` reads the row's top and bottom lines from the mask's still;
+`v37.sh` draws on the light's tree f214057cc with his switch off. MEASURED, rough, 13.3 degrees: base (mask over merge 31)
+top line y 554 to 558 (bow -1.0 px), strip 2 to 21 px tall, median 17; VT37 top line y 557 to 566 (bow +3.5 px), strip 2
+to 16 px tall, median 10, greatest step 2 px; the copy F2 scaled to our opening: 7 to 12 px tall, bow 7.7 px. vlow.py's
+LOWER OVER UPPER: base 0.55, VT37 0.32, the copy 0.50. The row's width is not changed (99 columns of an opening 289 wide,
+34 %; the copy 56 %): NOT MET. A trial, never shipped.
