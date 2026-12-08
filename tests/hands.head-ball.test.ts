@@ -21,7 +21,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
-import { HEAD_BALL_MEN, HEAD_BALL_STAND_IN, headBallRadiusOf } from "../src/hands/head-ball";
+import { HEAD_BALL_MEN, HEAD_BALL_STAND_IN, headBallRadiusOf, headDrawnKind, headDrawnMiddle, headDrawnOf } from "../src/hands/head-ball";
 import type { HandsMore, HeldBackBy } from "../src/hands/state";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
@@ -34,6 +34,20 @@ const REST = 40;
 const STEP_M = 0.05;
 /** The men whose ball's radius is a stand-in: the table of src/hands/head-ball.ts says which. */
 const STAND_IN: Man[] = HEAD_BALL_MEN.filter((m) => HEAD_BALL_STAND_IN[m]);
+
+/**
+ * The middle of the solid the hands hold for a man. Where his row writes headDrawn (Sal's second's tip: the head as
+ * drawn, up to 182 mm from world.men.Sal.head, MEASURED Dec 7, 2026) that is what the port reads and the solid
+ * leaves `head`; so the hand of these rows is led over it: `next` (the head the hands' step meets) for where the
+ * hand is led, the tick's own for how far the wrist stands from it afterwards. Where no headDrawn is written,
+ * `head`, as before.
+ */
+const middleOf = (w: Readonly<World>, man: Man, which: "next" | "now"): Vec3 | undefined => {
+  const d = headDrawnOf(w.men[man]);
+  if (!d) return w.men[man].head;
+  const p = which === "next" ? headDrawnMiddle(d) : d.p;
+  return [p[0], p[1], p[2]];
+};
 
 const over = (man: Man) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -49,7 +63,7 @@ const over = (man: Man) => {
       const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
       if (from >= 0 && n >= from) {
         // the place follows his head as his own row has it this tick (a man who acts moves his head)
-        const h = w.men[man].head;
+        const h = middleOf(w, man, "next");
         if (h) to = [h[0], h[1] + OVER_M, h[2]];
         const u = Math.min(1, (n - from + 1) / LEAD);
         const hand = inputs.hands.right;
@@ -62,8 +76,8 @@ const over = (man: Man) => {
   } as unknown as InputSource;
   night.setSource(source);
   night.engine.step(60);
-  const head = world.men[man].head;
-  expect(head, `${man}: world.men.${man}.head is written`).toBeDefined();
+  expect(world.men[man].head, `${man}: world.men.${man}.head is written`).toBeDefined();
+  const head = middleOf(world, man, "next");
   const eyes = tablePort.layout(world).menEyes[man];
   to = [head![0], head![1] + OVER_M, head![2]];
   from = n;
@@ -77,8 +91,9 @@ const over = (man: Man) => {
   const free: string[] = [];
   const unheld: string[] = [];
   const ball = tablePort.solids(world).find((x) => x.name === `${man}.head`);
-  const r = ball && ball.kind === "ball" ? ball.r : NaN;
-  let was: Vec3 = [...world.men[man].head!] as Vec3;
+  // an ellipsoid's ball carries its half sizes: the wrist is surely outside it only past the greatest of them
+  const r = ball && ball.kind === "ball" ? (ball.half ? Math.max(ball.half[0], ball.half[1], ball.half[2]) : ball.r) : NaN;
+  let was: Vec3 = [...middleOf(world, man, "now")!] as Vec3;
   let stepped = 0;
   for (let i = 0; i < REST; i++) {
     night.engine.step(1);
@@ -88,7 +103,7 @@ const over = (man: Man) => {
       byHim++;
       parts[more.blockedBy.part] = (parts[more.blockedBy.part] ?? 0) + 1;
     }
-    const h = world.men[man].head!;
+    const h = middleOf(world, man, "now")!;
     const w = world.hands.right.wrist.p;
     const far = Math.hypot(w[0] - h[0], w[1] - h[1], w[2] - h[2]);
     least = Math.min(least, w[1] - h[1]);
@@ -101,7 +116,7 @@ const over = (man: Man) => {
     if (stepped > STEP_M) steps++;
     was = [...h] as Vec3;
   }
-  return { heldBack, byHim, parts, least, nearest, r, steps, free, unheld, headY: head![1], eyesY: eyes[1] };
+  return { heldBack, byHim, parts, least, nearest, r, egg: !!(ball && ball.kind === "ball" && ball.half), steps, free, unheld, headY: head![1], eyesY: eyes[1] };
 };
 
 describe("a hand led to the top of a man's head", () => {
@@ -111,7 +126,7 @@ describe("a hand led to the top of a man's head", () => {
     const rows = (["Sal", "Vince", "Donnie"] as const).map((man) => ({ man, g: over(man) }));
     for (const { man, g } of rows)
       console.log(
-        `[head-ball] ${man}: the ball's radius ${g.r.toFixed(4)} m${STAND_IN.includes(man) ? " (A STAND-IN, not read from a built head)" : " (his built head's half width)"}; head's middle y ${g.headY.toFixed(4)}, the layout's eyes y ${g.eyesY.toFixed(4)}; the wrist rested ${REST} ticks ${OVER_M} m over the middle: held back on ${g.heldBack}, by him on ${g.byHim} (${Object.entries(g.parts).map(([k, v]) => `${k} ${v}`).join(", ")}); his head stepped over ${STEP_M * 1000} mm on ${g.steps} ticks; free: ${g.free.join("; ") || "none"}; the clay wrist at the least ${(g.nearest * 1000).toFixed(0)} mm from the middle, ${(g.least * 1000).toFixed(0)} mm over it`,
+        `[head-ball] ${man}: the ball's radius ${g.r.toFixed(4)} m${g.egg ? " (the greatest half size of his head as drawn, an ellipsoid)" : STAND_IN.includes(man) ? " (A STAND-IN, not read from a built head)" : " (his built head's half width)"}; head's middle y ${g.headY.toFixed(4)}, the layout's eyes y ${g.eyesY.toFixed(4)}; the wrist rested ${REST} ticks ${OVER_M} m over the middle: held back on ${g.heldBack}, by him on ${g.byHim} (${Object.entries(g.parts).map(([k, v]) => `${k} ${v}`).join(", ")}); his head stepped over ${STEP_M * 1000} mm on ${g.steps} ticks; free: ${g.free.join("; ") || "none"}; the clay wrist at the least ${(g.nearest * 1000).toFixed(0)} mm from the middle, ${(g.least * 1000).toFixed(0)} mm over it`,
       );
     for (const { man, g } of rows) {
       expect(g.unheld, `${man}: ticks of ${REST} not held back by him that do not follow a step of his head, or with the wrist inside the ball`).toEqual([]);
@@ -121,7 +136,7 @@ describe("a hand led to the top of a man's head", () => {
     }
   });
 
-  it("is one ball for the hands and the table: the port's ball stands at world.men.<man>.head with the radius the table of head-ball.ts gives", async () => {
+  it("is one ball for the hands and the table: the port's ball stands at world.men.<man>.head with the radius the table of head-ball.ts gives (at his head as drawn where his row writes that)", async () => {
     await readTheList();
     const night = startNight({ preset: "night.later", seed: 1987 });
     night.engine.step(60);
@@ -140,8 +155,19 @@ describe("a hand led to the top of a man's head", () => {
       if (ball?.kind !== "ball") continue;
       const head = world.men[man]?.head;
       expect(head, `${man}: his head's row`).toBeDefined();
-      expect(ball.c, `${man}: the ball's middle is his head's middle, no offset`).toEqual([head![0], head![1], head![2]]);
-      expect(ball.r, `${man}: the radius`).toBe(headBallRadiusOf(man));
+      const drawn = headDrawnOf(world.men[man]);
+      if (drawn) {
+        // a man who writes his head as drawn: the solid stands there (tests/hands.head-egg.test.ts holds its form)
+        const m = headDrawnMiddle(drawn);
+        expect(ball.c, `${man}: the solid's middle is the middle of his head as drawn, no offset`).toEqual([m[0], m[1], m[2]]);
+        if (headDrawnKind(drawn) === "egg") {
+          expect(ball.half, `${man}: the half sizes are his row's`).toEqual([drawn.halfM![0], drawn.halfM![1], drawn.halfM![2]]);
+          expect(ball.r, `${man}: the radius is the least half size`).toBe(Math.min(drawn.halfM![0], drawn.halfM![1], drawn.halfM![2]));
+        } else expect(ball.r, `${man}: the radius is his row's`).toBe(drawn.radiusM);
+      } else {
+        expect(ball.c, `${man}: the ball's middle is his head's middle, no offset`).toEqual([head![0], head![1], head![2]]);
+        expect(ball.r, `${man}: the radius`).toBe(headBallRadiusOf(man));
+      }
       expect(ball.r).toBeGreaterThan(0.1);
       expect(ball.r).toBeLessThan(0.3);
       console.log(`[head-ball] ${man}: one ball, middle ${ball.c.map((v) => v.toFixed(4)).join(", ")}, radius ${ball.r.toFixed(4)} m${HEAD_BALL_STAND_IN[man] ? " (A STAND-IN)" : ""}`);
