@@ -27,7 +27,7 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
-import { AHEAD_TALLY, LET_GO_TRIAL } from "../src/scenes/table/letgo";
+import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceNear } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -424,5 +424,60 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     expect(longest, "ticks with a fall owed").toBeLessThanOrEqual(LET_GO.shares.length - 1);
     expect(moved, "mm moved while a fall is owed").toBe(0);
     expect(apart, "mm between the two ends").toBeLessThan(1e-6);
+  });
+});
+
+// THE SEARCH FOR A FREE PLACE (the lead's B3172 (3), Dec 7, 2026): asked of the glass, the keys, the roll and the
+// house card on a night with every seat's five cards lying, at 69 places over the felt, three ways: any distance;
+// no farther than LET_GO.nearHomeM; any distance but not within 0.12 m of (-0.45, 0). SEARCH_TALLY.cells counts
+// the grid's cells whose distance from the asked place a search works out.
+describe("the search for a free place on the felt (B3172, 3)", () => {
+  const ASKED: [number, number][] = [];
+  for (let ix = -4; ix <= 4; ix++) for (let iz = -4; iz <= 4; iz++) if (Math.hypot(ix, iz) <= 4.5) ASKED.push([ix * 0.113 + 0.003, iz * 0.113 - 0.002]);
+  const notThere = (x: number, z: number): boolean => Math.hypot(x + 0.45, z) >= 0.12;
+  const WAYS: { name: string; most: number; may?: (x: number, z: number) => boolean }[] = [
+    { name: "any distance", most: Infinity },
+    { name: "no farther than nearHomeM", most: LET_GO.nearHomeM },
+    { name: "not within 0.12 m of (-0.45, 0)", most: Infinity, may: notThere },
+  ];
+  const asked = () => {
+    const { world } = night();
+    const list = world.things.list;
+    const out: { what: string; near: [number, number]; got: [number, number] | null; cells: number }[] = [];
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      for (const way of WAYS) for (const near of ASKED) {
+        const before = SEARCH_TALLY.cells;
+        const got = freeGridPlaceNear(list, t, t.q, near, way.most, way.may);
+        out.push({ what: `${kind}, ${way.name}, asked (${near[0].toFixed(3)}, ${near[1].toFixed(3)})`, near, got: got ? [got[0], got[1]] : null, cells: SEARCH_TALLY.cells - before });
+      }
+    }
+    return out;
+  };
+  it("a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side", () => {
+    const got = asked();
+    const g = LET_GO.gridM;
+    let over = 0;
+    let most = 0;
+    let sum = 0;
+    let given = 0;
+    let worst = "";
+    for (const r of got) {
+      if (!r.got) continue;
+      given++;
+      sum += r.cells;
+      const d = Math.hypot(r.got[0] - r.near[0], r.got[1] - r.near[1]);
+      const bar = (2 * (d / g) + 3) ** 2;
+      if (r.cells > most) most = r.cells;
+      if (r.cells > bar) {
+        over++;
+        if (!worst) worst = `${r.what}: ${r.cells} cells, the place given ${(d * 1000).toFixed(1)} mm away, the square ${Math.floor(bar)} cells`;
+      }
+    }
+    console.log(`MEASURED the search for a free place, ${got.length} searches (${given} gave a place): ${Math.round(sum / Math.max(1, given))} cells a search that gave a place, the most ${most}; over the square: ${over}${worst ? `, the first: ${worst}` : ""}`);
+    expect(got.length, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
+    expect(given, "searches that gave a place").toBeGreaterThan(got.length / 2);
+    expect(over, "searches that worked out more cells than the square").toBe(0);
   });
 });

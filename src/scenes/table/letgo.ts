@@ -836,8 +836,10 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
     return 0;
   };
 };
+/** Counted for the rows: the grid's cells whose distance from the asked place a search for a free place worked out. */
+export const SEARCH_TALLY = { cells: 0 };
 /** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
-const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+export const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
@@ -852,6 +854,7 @@ const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat
     if (!onFelt(x, z, r)) continue;
     cells.push({ x, z, d: hyp2(x - near[0], z - near[1]) });
   }
+  SEARCH_TALLY.cells += cells.length;
   cells.sort((a, b) => a.d - b.d || a.x - b.x || a.z - b.z);
   for (const c of cells) {
     if (c.d > mostM) break;
