@@ -214,7 +214,8 @@ const readSip = async (who: Man, tier: Tier, want: number, name: string, stride 
         const own = phase !== "way" && n.as === "PLAYS" ? (fr[n.step]?.[side] ?? 0) : 0;
         const w = out[side][phase];
         w.n += 1;
-        const isOver = mm > BAR_MM && mm > own + OWN_STEP_MORE_MM;
+        // the header's bar: 60 mm; only where the clip's own step is itself over 60 mm is it that step plus 1.0 mm
+        const isOver = mm > (own > BAR_MM ? own + OWN_STEP_MORE_MM : BAR_MM);
         if (isOver) { w.over += 1; over[side] = true; }
         // the longest: of the steps over the bar, and of those whose own step is itself within 60 mm
         if ((phase === "way" || isOver || own <= BAR_MM) && mm > w.mm) {
