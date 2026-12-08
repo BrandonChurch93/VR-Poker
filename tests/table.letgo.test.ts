@@ -368,7 +368,7 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   const tally = { ...AHEAD_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
-  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, listLong };
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, talls: AHEAD_TALLY.talls - tally.talls, gaps: AHEAD_TALLY.gaps - tally.gaps, listLong };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -454,6 +454,32 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     console.log(`MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
     expect(asks, "times asked at the place last asked at").toBeGreaterThan(100);
     expect(looks, "times of those the rule looked through the things again").toBe(0);
+  });
+  // The fall's own rule (the lead's B3211 (3), Dec 7, 2026). Before every tick played ahead the fall is asked
+  // whether the thing is still over the table and off every standing thing (whyNoFall, `clear`). For that it
+  // worked out, on every tick, how tall the thing is as it is turned, and the gap from its middle to a standing
+  // thing's outline (to one at the least: the first is asked whatever its circle says). MEASURED in a probe
+  // (not in the repo), 24 let-goes, 1,863 askings: 7.98 ms in the rule, beside the group. A thing that does not
+  // turn is as tall on every tick; an outline is asked only where the thing's circle cannot tell.
+  it("the fall's own rule works out how tall the thing is once a fall while it does not turn, and asks a standing thing's outline on fewer than one tick in ten: the keys let go from a still hand and from a hand 5 mm a tick down, at those six places", () => {
+    const lines: string[] = [];
+    let falls = 0;
+    let ticks = 0;
+    let talls = 0;
+    let gaps = 0;
+    for (const by of [[0, 0, 0], [0, -0.005, 0]] as [number, number, number][]) for (const at of SLOW_AT) {
+      const got = keysLetGo(at, by);
+      const a = got.ahead;
+      falls += got.atOnce;
+      ticks += a.ticks;
+      talls += a.talls;
+      gaps += a.gaps;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${by[1] === 0 ? "still" : "5 mm a tick down"}: ${got.atOnce} fall(s), ${a.ticks} ticks played ahead; how tall worked out ${a.talls} times, outlines asked ${a.gaps} times`);
+    }
+    console.log(`MEASURED the fall's own rule in the ticks played ahead, the keys:\n  ${lines.join("\n  ")}\n  in all: ${falls} falls, ${ticks} ticks, how tall ${talls} times, outlines ${gaps} times`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(talls, "times how tall it is was worked out, against the falls").toBeLessThanOrEqual(falls);
+    expect(gaps, "times a standing thing's outline was asked, against a tenth of the ticks").toBeLessThan(ticks / 10);
   });
   it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place", () => {
     const { world } = night();
