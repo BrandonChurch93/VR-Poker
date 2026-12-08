@@ -13,6 +13,16 @@
 // THE BAR, written here before any mend: no step of the world's wrist over 25 mm, or over 1.25 times the script's
 // step where that is more. It is half the table's bar for his middle card (50 mm, or 2.5 times the speed), because
 // his fan goes at 2 times the hand. Asked of both men at 20 and 40 mm a tick.
+// THE SECOND BAR (the lead's B3570 (1)), written here before any mend, from a reckoning of half round a ball: the
+// world's wrist is first held on tick t at a distance R from the place the script's wrist has when the grip is at the
+// head's middle. Were the hand a ball of R about that place and the wrist went round it from the first tick of touch
+// at 1.25 times the script's step (the first bar), then with s the script's way in over R: the wrist stands
+// sqrt((1 - s - cos 1.25 s)^2 + sin^2 1.25 s) R from the script, 1.04 R at the most (at s 1.2); it is half round after
+// pi R / 1.25 steps of the script, which is 0.35 m past the middle after R + 0.35 m of them, so the wrist is back on
+// the script (0.713 R - 0.07 m) / step ticks after the script's last row, or before it. The hand is not a ball, so:
+// (a) the greatest distance from the script no more than 1.3 R; (b) the wrist within 5 mm of the script, to stay, by
+// the script's last tick + (0.713 R - 0.07 m) / step (0 at the least) + 6 ticks. Both widths (1.3 against 1.04; 6
+// ticks) are the hands' builder's own choice.
 // A man whose row carries no headDrawn is NOT MET by name, as in tests/hands.head-drawn.test.ts: the men's commits
 // write it, and this branch does not hold them.
 import { describe, expect, it } from "vitest";
@@ -28,6 +38,7 @@ type Man = "Vince" | "Donnie";
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const PAST_M = 0.35, LEAD = 80, AFTER = 60;
 const STEP_MOST_M = 0.025, STEP_MOST_OF_SCRIPT = 1.25;
+const OFF_MOST_OF_R = 1.3, BACK_M = 0.005, BACK_SPARE_TICKS = 6;
 
 const carried = (man: Man, speed: number) => {
   const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
@@ -56,6 +67,9 @@ const carried = (man: Man, speed: number) => {
   n.setSource(scriptedSource(rows, config));
   let was: Vec3 | null = null, want: Vec3 | null = null, held = false;
   let most = 0, mostAt = -1, off = 0, offAt = -1, over = 0;
+  // the second bar: the first tick of touch, R, and the last tick the wrist stands over BACK_M from the script
+  const mid: Vec3 = [p0[0] - o[0], p0[1] - o[1], p0[2] - o[2]];
+  let touchAt = -1, R = 0, lastOff = -1;
   const bar = Math.max(STEP_MOST_M, STEP_MOST_OF_SCRIPT * speed);
   const overAt: string[] = [];
   for (let i = 1; i <= LEAD + steps + AFTER; i++) {
@@ -69,11 +83,13 @@ const carried = (man: Man, speed: number) => {
       const st = far(now, was);
       if (st > most) { most = st; mostAt = i; }
       if (st > bar) { over++; if (overAt.length < 6) overAt.push(`tick ${i} ${(st * 1000).toFixed(1)} mm`); }
-      if (want) { const d = far(now, want); if (d > off) { off = d; offAt = i; } }
+      if (want) { const d = far(now, want); if (d > off) { off = d; offAt = i; } if (d > BACK_M) lastOff = i; }
+      if (touchAt < 0 && world.hands.more.right.blocked && world.hands.more.right.blockedBy) { touchAt = i; R = far(now, mid); }
     }
     was = now;
   }
-  return { held, most, mostAt, off, offAt, over, overAt, bar, ticks: LEAD + steps + AFTER };
+  const backBar = LEAD + steps + Math.ceil(Math.max(0, 0.713 * R - 0.07) / speed) + BACK_SPARE_TICKS;
+  return { held, most, mostAt, off, offAt, over, overAt, bar, ticks: LEAD + steps + AFTER, touchAt, R, lastOff, backBar, last: LEAD + steps };
 };
 
 describe("the world hand's step under keepOut: the fan carried through the middle of a man's head in a night (B3544 (3))", () => {
@@ -88,6 +104,12 @@ describe("the world hand's step under keepOut: the fan carried through the middl
         lines.push(`${said}: the fan in the hand ${g.held}; ${g.ticks} ticks; the world's wrist steps ${(g.most * 1000).toFixed(1)} mm at the most (tick ${g.mostAt} of the script; the bar ${(g.bar * 1000).toFixed(1)}), over the bar on ${g.over} ticks${g.overAt.length ? ` (${g.overAt.join(", ")})` : ""}; from where the script has it ${(g.off * 1000).toFixed(1)} mm at the most (tick ${g.offAt})`);
         if (!g.held) off.push(`${said}: the fan is not in the hand`);
         if (g.most > g.bar) off.push(`${said}: the wrist steps ${(g.most * 1000).toFixed(1)} mm`);
+        lines.push(`    first held by the man on tick ${g.touchAt}, R ${(g.R * 1000).toFixed(1)} mm; the greatest distance ${(g.off * 1000).toFixed(1)} mm against ${(OFF_MOST_OF_R * g.R * 1000).toFixed(1)}; the last tick over ${BACK_M * 1000} mm from the script ${g.lastOff} against ${g.backBar - 1} (the script's last ${g.last})`);
+        if (g.touchAt < 0) off.push(`${said}: the man never holds the hand (the carry does not meet his head)`);
+        else {
+          if (g.off > OFF_MOST_OF_R * g.R) off.push(`${said}: the wrist stands ${(g.off * 1000).toFixed(1)} mm from the script (${(OFF_MOST_OF_R * g.R * 1000).toFixed(1)})`);
+          if (g.lastOff >= g.backBar) off.push(`${said}: the wrist is still off the script on tick ${g.lastOff} (back by ${g.backBar})`);
+        }
       }
     }
     console.log(`[keepout-step] a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of a man's head as the world says it:\n  ${lines.join("\n  ")}`);
