@@ -149,7 +149,7 @@ export interface SipRig {
    * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
    * it was, to the last bit.
    */
-  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear, watch?: RightWatch): boolean;
   /**
    * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
    * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
@@ -171,6 +171,19 @@ export interface RightClear {
   pen: number;
   /** Set to have the clear only measure `pen` and turn nothing. */
   only?: boolean;
+}
+
+/**
+ * Things a clear of his right arm watches and does not read (the lead's B3926): `things` from `from` on are the
+ * ones a later asking would add to `onWay`, in the order it would add them. The clear lowers `first` to the
+ * lowest of them that could change its answer were it read: one that would bring a measure where there was none,
+ * one holding a point of his arm at a pose the clear measured clear, or his roll. With `first` left as it was,
+ * a clear that reads `things` up to any index under `first` walks the same poses and gives the same answer.
+ */
+export interface RightWatch {
+  things: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[];
+  from: number;
+  first: number;
 }
 
 const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
@@ -206,6 +219,7 @@ const STACK_HALF_Z = STACK_KIND.size[2] / 2;
 const _vLocalProp = new THREE.Vector3();
 const _qRollInv = new THREE.Quaternion();
 const _stackInvPool: THREE.Quaternion[] = [];
+const _watchInvPool: THREE.Quaternion[] = [];
 const _tmpBindV = new THREE.Vector3();
 const _tmpBoneV = new THREE.Vector3();
 const _tmpMat4 = new THREE.Matrix4();
@@ -496,6 +510,8 @@ export const makeSipRig = (
     if (vertsRHand.length > 0) handRPacks.push(buildFastVertPack(m, vertsRHand));
   });
   const nearStacksScratch: Thing[] = [];
+  const watchNearScratch: Thing[] = [];
+  const watchAtScratch: number[] = [];
 
   // Memoize grab-step hold pose, lift-start hold pose, and rigid hand_L -> sal_hold_L offset per sip clip.
   const grabCache = new Map<string, GrabCache>();
@@ -1294,7 +1310,7 @@ export const makeSipRig = (
       handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
       upperR.updateMatrixWorld(true);
     },
-    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear, watch?: RightWatch): boolean {
       if (did) {
         did.pl = -1;
         did.lift = 0;
@@ -1362,7 +1378,51 @@ export const makeSipRig = (
         }
       }
       const nStacks = nearStacksScratch.length;
-      if (!roll && nStacks === 0) return false;
+
+      // The watched things near his arm by the same rule, lowest first, and the box of the read and the watched
+      // together. His roll on a way would be read in place of his roll standing, so it is never only watched.
+      let nWatch = 0;
+      let wMinX = minX, wMaxX = maxX;
+      let wMinY = minY, wMaxY = maxY;
+      let wMinZ = minZ, wMaxZ = maxZ;
+      if (watch) {
+        watchNearScratch.length = 0;
+        watchAtScratch.length = 0;
+        for (let j = watch.from; j < watch.first; j++) {
+          const t = watch.things[j]! as Thing;
+          if (t.id === "roll.Sal.0") {
+            watch.first = j;
+            break;
+          }
+          if (!(t.id.startsWith("stack.Sal.") || (t.kind === "stack" && t.p[0] >= SALS_PLACE.x0 && t.p[0] <= SALS_PLACE.x1 && t.p[2] >= SALS_PLACE.z0 && t.p[2] <= SALS_PLACE.z1))) continue;
+          const px = t.p[0], py = t.p[1], pz = t.p[2];
+          if (
+            aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||
+            aMaxY < py - stackHY || aMinY > py + stackHY ||
+            aMaxZ < pz - stackBoundR || aMinZ > pz + stackBoundR
+          ) continue;
+          watchNearScratch.push(t);
+          watchAtScratch.push(j);
+          if (px - stackBoundR < wMinX) wMinX = px - stackBoundR;
+          if (px + stackBoundR > wMaxX) wMaxX = px + stackBoundR;
+          if (py - stackHY < wMinY) wMinY = py - stackHY;
+          if (py + stackHY > wMaxY) wMaxY = py + stackHY;
+          if (pz - stackBoundR < wMinZ) wMinZ = pz - stackBoundR;
+          if (pz + stackBoundR > wMaxZ) wMaxZ = pz + stackBoundR;
+        }
+        nWatch = watchNearScratch.length;
+        while (_watchInvPool.length < nWatch) _watchInvPool.push(new THREE.Quaternion());
+        for (let wi = 0; wi < nWatch; wi++) {
+          const s = watchNearScratch[wi]!;
+          _watchInvPool[wi]!.set(s.q[0], s.q[1], s.q[2], s.q[3]).invert();
+        }
+      }
+      const watchLow = nWatch > 0 ? watchAtScratch[0]! : 0;
+      if (!roll && nStacks === 0) {
+        // Nothing is measured as the things are; with a watched thing near, a measure would be made.
+        if (nWatch > 0 && watchLow < watch!.first) watch!.first = watchLow;
+        return false;
+      }
 
       if (roll) _qRollInv.set(roll.q[0], roll.q[1], roll.q[2], roll.q[3]).invert();
       while (_stackInvPool.length < nStacks) _stackInvPool.push(new THREE.Quaternion());
@@ -1376,16 +1436,60 @@ export const makeSipRig = (
       // one found, and no more points are placed. The tries that found him still in measured every point to
       // the end for a depth nobody read (the lead's B3371, B3712: 0.238 ms a draw in the dearest 1,000 ticks
       // of seed 2's night, film). The first measure of a call is made whole: its depth is `did.pen`.
+      // The lowest watched thing under `seen` that holds the point, by the stacks' own test; else `seen`.
+      const watchedAt = (wx: number, wy: number, wz: number, seen: number): number => {
+        for (let wi = 0; wi < nWatch; wi++) {
+          if (watchAtScratch[wi]! >= seen) break;
+          const s = watchNearScratch[wi]!;
+          if (Math.abs(wy - s.p[1]) >= stackHY) continue;
+          _vLocalProp.set(wx - s.p[0], wy - s.p[1], wz - s.p[2]).applyQuaternion(_watchInvPool[wi]!);
+          if (stackHX - Math.abs(_vLocalProp.x) <= 0) continue;
+          if (stackHY - Math.abs(_vLocalProp.y) <= 0) continue;
+          if (stackHZ - Math.abs(_vLocalProp.z) <= 0) continue;
+          return watchAtScratch[wi]!;
+        }
+        return seen;
+      };
+      // Whether a read thing holds the point, by the measure's own tests (asked only of a point the measure
+      // leaves out as outside the read things' box, which it would reach with a watched thing read).
+      const readHolds = (wx: number, wy: number, wz: number): boolean => {
+        if (roll) {
+          _vLocalProp.set(wx - roll.p[0], wy - roll.p[1], wz - roll.p[2]).applyQuaternion(_qRollInv);
+          if (rollHY - Math.abs(_vLocalProp.y) > 0 && rollR - Math.hypot(_vLocalProp.x, _vLocalProp.z) > 0) return true;
+        }
+        for (let si = 0; si < nStacks; si++) {
+          const s = nearStacksScratch[si]!;
+          if (Math.abs(wy - s.p[1]) >= stackHY) continue;
+          _vLocalProp.set(wx - s.p[0], wy - s.p[1], wz - s.p[2]).applyQuaternion(_stackInvPool[si]!);
+          if (stackHX - Math.abs(_vLocalProp.x) <= 0) continue;
+          if (stackHY - Math.abs(_vLocalProp.y) <= 0) continue;
+          if (stackHZ - Math.abs(_vLocalProp.z) <= 0) continue;
+          return true;
+        }
+        return false;
+      };
       const measurePen = (anyIn = false): number => {
         let maxPen = 0;
+        // The lowest watched thing that could change this measure were it read. It counts only for a measure
+        // that finds no point in: one that finds a point in finds it with a thing more.
+        let seen = nWatch > 0 ? watch!.first : 0;
         for (let pi = 0; pi < handRPacks.length; pi++) {
           const p = handRPacks[pi]!;
           computePackAABB(p, _packAabbScratch);
+          let packRead = true;
           if (
             _packAabbScratch[1]! < minX || _packAabbScratch[0]! > maxX ||
             _packAabbScratch[3]! < minY || _packAabbScratch[2]! > maxY ||
             _packAabbScratch[5]! < minZ || _packAabbScratch[4]! > maxZ
-          ) continue;
+          ) {
+            if (
+              nWatch === 0 || seen <= watchLow ||
+              _packAabbScratch[1]! < wMinX || _packAabbScratch[0]! > wMaxX ||
+              _packAabbScratch[3]! < wMinY || _packAabbScratch[2]! > wMaxY ||
+              _packAabbScratch[5]! < wMinZ || _packAabbScratch[4]! > wMaxZ
+            ) continue;
+            packRead = false;
+          }
           updatePackWorldBoneMats(p);
           const count = p.count;
           const bp = p.bindPos;
@@ -1425,7 +1529,15 @@ export const makeSipRig = (
               wy += w3 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
               wz += w3 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
             }
-            if (wx < minX || wx > maxX || wy < minY || wy > maxY || wz < minZ || wz > maxZ) continue;
+            if (!packRead || wx < minX || wx > maxX || wy < minY || wy > maxY || wz < minZ || wz > maxZ) {
+              // Not read as the things are. With a watched thing read the box is wider and it may be.
+              if (nWatch === 0 || seen <= watchLow) continue;
+              if (wx < wMinX || wx > wMaxX || wy < wMinY || wy > wMaxY || wz < wMinZ || wz > wMaxZ) continue;
+              if (readHolds(wx, wy, wz)) seen = watchLow;
+              else seen = watchedAt(wx, wy, wz, seen);
+              continue;
+            }
+            if (nWatch > 0 && seen > watchLow) seen = watchedAt(wx, wy, wz, seen);
             if (roll) {
               _vLocalProp.set(wx - roll.p[0], wy - roll.p[1], wz - roll.p[2]).applyQuaternion(_qRollInv);
               const penY = rollHY - Math.abs(_vLocalProp.y);
@@ -1454,6 +1566,7 @@ export const makeSipRig = (
             }
           }
         }
+        if (nWatch > 0 && maxPen <= 0 && seen < watch!.first) watch!.first = seen;
         return maxPen;
       };
 
