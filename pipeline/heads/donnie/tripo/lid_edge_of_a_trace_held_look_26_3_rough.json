@@ -1,0 +1,360 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge_of_a_trace.py",
+ "trace": {
+  "tool": "pipeline/heads/donnie/tripo/held_px_trace.py",
+  "still": {
+   "file": "n26.rough.png",
+   "sha256": "a380f2cf8cff4578f9fe836089231cccdb8746a0ad2b4afd3e1b6b7a43227153"
+  },
+  "head": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "tier": "rough"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "shapesLaid": {
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "check": {
+   "eyeball_L": {
+    "pupilsMiddlePutThroughTheCameraPx": [
+     705.3,
+     316.3
+    ],
+    "stillsColourThere": [
+     33,
+     16,
+     15
+    ]
+   },
+   "eyeball_R": {
+    "pupilsMiddlePutThroughTheCameraPx": [
+     590.8,
+     318.6
+    ],
+    "stillsColourThere": [
+     53,
+     34,
+     28
+    ]
+   }
+  },
+  "pxRead": 4758
+ },
+ "stepPx": 1.3,
+ "rule": "a px is the ball's where the ray through its middle meets that eyeball's triangle first; the step is lid_edge.py's (distance from the median over 11 columns, first and last 3 columns left out)",
+ "eyesFromThePicturesLeft": [
+  {
+   "ball": "eyeball_R",
+   "boxPx": [
+    568,
+    310,
+    602,
+    327
+   ],
+   "columns": 35,
+   "ballPx": 475,
+   "firstColumn": 568,
+   "lowerEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 579,
+    "stepColumns": [],
+    "rowByColumn": [
+     322,
+     323,
+     324,
+     324,
+     324,
+     325,
+     325,
+     325,
+     326,
+     326,
+     326,
+     327,
+     326,
+     326,
+     326,
+     326,
+     326,
+     326,
+     326,
+     326,
+     326,
+     327,
+     326,
+     326,
+     326,
+     326,
+     325,
+     325,
+     324,
+     324,
+     324,
+     323,
+     323,
+     322,
+     321
+    ]
+   },
+   "upperEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 571,
+    "stepColumns": [],
+    "rowByColumn": [
+     318,
+     317,
+     316,
+     315,
+     314,
+     313,
+     312,
+     311,
+     311,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     310,
+     311,
+     311,
+     311,
+     311,
+     312,
+     312,
+     312,
+     313,
+     313,
+     314,
+     315,
+     316,
+     317,
+     319
+    ]
+   },
+   "crossed": {
+    "px": 0,
+    "atColumns": [],
+    "byDraw": {}
+   },
+   "columnsWhoseBallTouchesTheTracedBoxsRim": 0
+  },
+  {
+   "ball": "eyeball_L",
+   "boxPx": [
+    680,
+    308,
+    721,
+    325
+   ],
+   "columns": 42,
+   "ballPx": 578,
+   "firstColumn": 680,
+   "lowerEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 718,
+    "stepColumns": [],
+    "rowByColumn": [
+     322,
+     322,
+     322,
+     323,
+     323,
+     323,
+     323,
+     323,
+     324,
+     324,
+     324,
+     324,
+     324,
+     324,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     325,
+     324,
+     323,
+     322,
+     322,
+     322,
+     322,
+     321,
+     321,
+     321,
+     321
+    ]
+   },
+   "upperEdge": {
+    "steps": 0,
+    "greatestStepPx": 1.0,
+    "atColumn": 683,
+    "stepColumns": [],
+    "rowByColumn": [
+     318,
+     317,
+     316,
+     315,
+     314,
+     313,
+     312,
+     311,
+     311,
+     310,
+     310,
+     309,
+     309,
+     309,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     308,
+     309,
+     309,
+     309,
+     309,
+     309,
+     309,
+     309,
+     310,
+     310,
+     311,
+     312,
+     314,
+     314,
+     315,
+     316,
+     317,
+     318
+    ]
+   },
+   "crossed": {
+    "px": 0,
+    "atColumns": [],
+    "byDraw": {}
+   },
+   "columnsWhoseBallTouchesTheTracedBoxsRim": 0
+  }
+ ],
+ "lidEdgePysFirstReadingOfTheSameStill": {
+  "named": {
+   "still": "n26.rough.png",
+   "sha256": "a380f2cf8cff4578f9fe836089231cccdb8746a0ad2b4afd3e1b6b7a43227153"
+  },
+  "marked": {
+   "still": "wb26.rough.png",
+   "sha256": "7fb09b0ffbe67613b9bedf6902af0a3d255bdbe17545399eb216d816a4b31dd5"
+  },
+  "eyesFromThePicturesLeft": [
+   {
+    "boxPx": [
+     568,
+     310,
+     601,
+     326
+    ],
+    "columns": 34,
+    "ballPx": 397,
+    "lowerEdge": {
+     "steps": 0,
+     "greatestStepPx": 1.0,
+     "atColumn": 588,
+     "stepColumns": []
+    },
+    "upperEdge": {
+     "steps": 4,
+     "greatestStepPx": 3.0,
+     "atColumn": 593,
+     "stepColumns": [
+      593,
+      595,
+      596,
+      597
+     ]
+    },
+    "crossed": {
+     "columns": 0,
+     "px": 0,
+     "atColumns": [],
+     "pxOfTheHighlightsRimLeftOut": 8
+    }
+   },
+   {
+    "boxPx": [
+     680,
+     309,
+     721,
+     325
+    ],
+    "columns": 42,
+    "ballPx": 492,
+    "lowerEdge": {
+     "steps": 0,
+     "greatestStepPx": 0.5,
+     "atColumn": 684,
+     "stepColumns": []
+    },
+    "upperEdge": {
+     "steps": 0,
+     "greatestStepPx": 1.0,
+     "atColumn": 683,
+     "stepColumns": []
+    },
+    "crossed": {
+     "columns": 0,
+     "px": 0,
+     "atColumns": [],
+     "pxOfTheHighlightsRimLeftOut": 7
+    }
+   }
+  ]
+ }
+}
