@@ -1,0 +1,101 @@
+{
+ "what": "The upper lip over the upper teeth at the laugh's still, against the copy's (lead's B3157 (3)): in the copy the lip runs lit into the teeth; a reader (tz4 on m128) measured dark between lip and teeth in every column of the pair's still.",
+ "commit": "da2c16102af105f1b8a07b4fbd23fd2fecb610bc",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "reads": {
+  "bandShareOfTheRowsWidth": 0.06,
+  "litShare": 0.6,
+  "darkUnderLum": 25,
+  "seamUnderLum": 40,
+  "teethRedLessBlueUnder": 45,
+  "teethLeastOver": 95,
+  "copyUpperRowBox": [
+   540,
+   535,
+   690,
+   582
+  ],
+  "cut": [
+   400,
+   330,
+   880,
+   690
+  ],
+  "paintSkin": [
+   208,
+   191,
+   191
+  ]
+ },
+ "work": "out/work/vince_tripo/da2c1610/lit_q",
+ "theCopy": {
+  "columnsWithTheUpperRow": 132,
+  "theUpperRowsWidthPx": 134,
+  "bandTallPx": 8,
+  "litLevelLum": 137.6,
+  "bandPx": 1056,
+  "upperLipShowingPx": 920,
+  "share": 0.871,
+  "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+   "mean": 0.0,
+   "greatest": 0,
+   "meanAsAShareOfTheRowsWidth": 0.0
+  },
+  "columnsWithASeam": 0,
+  "seamPx": 0,
+  "seamPxMeanOverTheColumnsThatHoldIt": 0.0,
+  "columnsWithAPxUnderLum25InTheBand": 0,
+  "leastLumInTheBand": 69.1
+ },
+ "barShare": 0.871,
+ "barColumnsWithASeam": 0,
+ "tiers": {
+  "film": {
+   "columnsWithTheUpperRow": 272,
+   "theUpperRowsWidthPx": 272,
+   "bandTallPx": 16,
+   "litLevelLum": 86.3,
+   "bandPx": 4352,
+   "upperLipShowingPx": 3737,
+   "share": 0.859,
+   "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+    "mean": 1.75,
+    "greatest": 9,
+    "meanAsAShareOfTheRowsWidth": 0.0064
+   },
+   "columnsWithASeam": 54,
+   "seamPx": 179,
+   "seamPxMeanOverTheColumnsThatHoldIt": 3.31,
+   "columnsWithAPxUnderLum25InTheBand": 32,
+   "leastLumInTheBand": 0.6
+  },
+  "rough": {
+   "columnsWithTheUpperRow": 269,
+   "theUpperRowsWidthPx": 269,
+   "bandTallPx": 16,
+   "litLevelLum": 114.6,
+   "bandPx": 4304,
+   "upperLipShowingPx": 3323,
+   "share": 0.772,
+   "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+    "mean": 3.59,
+    "greatest": 22,
+    "meanAsAShareOfTheRowsWidth": 0.0134
+   },
+   "columnsWithASeam": 133,
+   "seamPx": 458,
+   "seamPxMeanOverTheColumnsThatHoldIt": 3.44,
+   "columnsWithAPxUnderLum25InTheBand": 79,
+   "leastLumInTheBand": 0.4
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film: 0.859 of the band is upper lip showing against the copy's 0.871",
+  "film: 54 of 272 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132",
+  "rough: 0.772 of the band is upper lip showing against the copy's 0.871",
+  "rough: 133 of 269 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132"
+ ]
+}
