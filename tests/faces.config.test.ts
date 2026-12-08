@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B3190 (1)(ii): remove sal_laughUpperLip from config/showcase.json faces.shapes.extras.Sal until Sal's head pair carries it (drive kept in src/faces/face.ts and src/faces/live.ts).
-// Previous pin (438d59f5, B3059 (1)): { faces: 32400, bytes: 62698277, sha256: "696bd975a12c4d095ec399c5e3ec8f46d614b6de52ad2da9659c3dc12045622f" }.
-const BEFORE = { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" };
+// Re-pinned for B3212 (3) / m126: Sal smile Kind A (mouthSmile 0.90, jawOpen 0.24, mouthUpperUp 0.20, cheekSquint 0.65, eyeSquint 0.10, eyeWide 0.35/0.30).
+// Previous pin (eec824de, B3190 (1)(ii)): { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" }.
+const BEFORE = { faces: 32400, bytes: 62548266, sha256: "5f34eccab7a624201d26002cabcbf8b38746aca16c79cc57b95d7af1367f95c8" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

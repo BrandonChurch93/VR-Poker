@@ -942,14 +942,19 @@ export interface LaughLineContext {
 
 /** B718 (d): Per-man closed-mouth smile mixes tuned on the built film heads against F1, F2, and F3. */
 const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
+  // B3212 (3) / m126 ruling: Kind A (mouthSmile 0.90, jaw 0.24, upperUp 0.20; working smile, Phase 3 stays open).
   Sal: {
-    mouthSmileLeft: 0.70,
-    mouthSmileRight: 0.70,
-    jawOpen: 0.43,
-    cheekSquintLeft: 0.35,
-    cheekSquintRight: 0.35,
+    mouthSmileLeft: 0.90,
+    mouthSmileRight: 0.90,
+    jawOpen: 0.24,
+    mouthUpperUpLeft: 0.20,
+    mouthUpperUpRight: 0.20,
+    cheekSquintLeft: 0.65,
+    cheekSquintRight: 0.65,
     eyeSquintLeft: 0.10,
     eyeSquintRight: 0.10,
+    eyeWideLeft: 0.35,
+    eyeWideRight: 0.30,
     // B1388 (8): uneven smile brows (R low, L arched high; passes smile-scowl & opening-shape on both tiers).
     browOuterUpLeft: 0.40,
     browOuterUpRight: 0.14,
