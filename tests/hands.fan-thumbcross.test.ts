@@ -23,7 +23,7 @@ beforeAll(async () => { for (const tier of TIERS) clays[tier] = await loadClay("
 
 /** The copy's count of faces the thumb crosses (a reader's, on H5). */
 const FACES_CROSSED = 5;
-/** The least share of what shows of a face that the thumb hides, for the face to count as crossed. */
+/** The least share of what shows of a face that the thumb hides, for the face to count as crossed. The hands' builder's own choice (B3570 (4)): no reader's count gives it. */
 const CROSSED_FROM = 0.05;
 /** The copy's count of bare foot corners on cards 1 to 4. */
 const BARE_CORNERS_MOST = 0;
@@ -65,7 +65,7 @@ const read = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
 };
 
 describe("the fan held up to look, in the game's own step: the cards' lower ends under the thumb (B3545 (1))", () => {
-  it(`five cards, the left hand, from the seat's eyes: the thumb crosses all ${FACES_CROSSED} faces (each by ${CROSSED_FROM} or more of what shows of it) and no foot corner of cards 1 to 4 stands bare (the copy's by a reader's count), both tiers`, () => {
+  it(`five cards, the left hand, from the seat's eyes: the thumb crosses all ${FACES_CROSSED} faces (each by ${CROSSED_FROM} or more of what shows of it; that width is the hands' builder's own choice, B3570 (4)) and no foot corner of cards 1 to 4 stands bare (the copy's by a reader's count), both tiers`, () => {
     const held = heldUpToLook();
     expect(held.holds).toBe("fan.You");
     expect(held.count).toBe(5);

@@ -1,0 +1,35 @@
+import { it } from "vitest";
+import fs from "node:fs";
+import { fromEyes, heldUpToLook, partNamed, H, NOT_CLAY, W } from "../pipeline/look/bench/hands_tools/fan_eyes";
+import { loadClay } from "../pipeline/look/bench/hands_tools/hold_fit";
+it("parts", async () => {
+  const held = heldUpToLook();
+  const out: string[] = [];
+  for (const tier of ["rough", "film"] as const) {
+    const e = fromEyes(await loadClay("left", tier), held);
+    const c = e.quads[e.quads.length - 1]!.map((p) => e.toPicture(p));
+    let area = 0;
+    for (let i = 0; i < 4; i++) { const a = c[i]!, b = c[(i + 1) % 4]!; area += a[0] * b[1] - b[0] * a[1]; }
+    area = Math.abs(area) / 2;
+    const n: Record<string, number> = {}, hid: Record<string, number> = {};
+    let cardShow = 0;
+    for (let k = 0; k < W * H; k++) {
+      const id = e.part[k]!;
+      if (e.card[k] && !(id && e.partDepth[k]! < e.cardDepth[k]!)) cardShow++;
+      if (!id) continue;
+      const name = id === NOT_CLAY ? "cuff and nails" : partNamed(id)!;
+      if (e.partDepth[k]! < e.cardDepth[k]!) n[name] = (n[name] ?? 0) + 1; else hid[name] = (hid[name] ?? 0) + 1;
+    }
+    out.push(`${tier}: last card's face ${area.toFixed(0)} points; cards that show ${cardShow} = ${(cardShow / area).toFixed(2)}; shows, over a card: ${Object.entries(n).map(([k, v]) => `${k} ${(v / area).toFixed(2)}`).join(", ")}; behind the cards: ${Object.entries(hid).map(([k, v]) => `${k} ${(v / area).toFixed(2)}`).join(", ")}`);
+    // a picture of the parts
+    const px = Buffer.alloc(W * H * 3);
+    const col = [[0,0,0],[255,0,0],[255,128,0],[255,255,0],[0,255,0],[0,255,255],[0,0,255],[255,0,255]];
+    for (let k = 0; k < W * H; k++) {
+      const id = e.part[k]!, before = id && e.partDepth[k]! < e.cardDepth[k]!;
+      const cc = before ? (id === NOT_CLAY ? [128, 128, 128] : col[id]!) : e.card[k] ? [200 + 10 * e.card[k]!, 200 + 10 * e.card[k]!, 200 + 10 * e.card[k]!] : [30, 30, 30];
+      px[k * 3] = cc[0]!; px[k * 3 + 1] = cc[1]!; px[k * 3 + 2] = cc[2]!;
+    }
+    fs.writeFileSync(`/tmp/wp/m63/parts_${tier}.ppm`, Buffer.concat([Buffer.from(`P6\n${W} ${H}\n255\n`), px]));
+  }
+  fs.writeFileSync(process.env.OUT ?? "/tmp/wp/m63/parts.txt", out.join("\n") + "\n");
+}, 300_000);

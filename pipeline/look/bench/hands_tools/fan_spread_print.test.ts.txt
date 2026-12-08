@@ -1,0 +1,61 @@
+import { it } from "vitest";
+import fs from "node:fs";
+import * as THREE from "three";
+import { EYES, fromEyes, heldUpToLook } from "../pipeline/look/bench/hands_tools/fan_eyes";
+import { loadClay } from "../pipeline/look/bench/hands_tools/hold_fit";
+import { config } from "../src/core/config";
+import { FAN_HOLD_WIDE_STEP, gripFor } from "../src/hands/grips";
+import { FAN_UP, lookPose } from "../src/hands/poses";
+import type { ThingShape } from "../src/hands/port";
+import * as table from "../src/scenes/table";
+
+const fan5: ThingShape = { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count: 5, step: FAN_HOLD_WIDE_STEP } as ThingShape;
+it("spread", async () => {
+  const held = heldUpToLook();
+  const clay = await loadClay("left", "rough");
+  const out: string[] = [];
+  const M = FAN_UP as unknown as { lookBackDeg: { left: number }; lookAwayDeg: number; lookLeanDeg: { left: number } };
+  const was = { back: M.lookBackDeg.left, away: M.lookAwayDeg, lean: M.lookLeanDeg.left };
+  const p0 = lookPose("left", config, gripFor("left", fan5), EYES);
+  out.push(`the look's wrist by lookPose against the step's: ${(Math.hypot(p0.p[0] - held.drawn.wrist.p[0], p0.p[1] - held.drawn.wrist.p[1], p0.p[2] - held.drawn.wrist.p[2]) * 1000).toFixed(2)} mm apart; q ${p0.q.map((x) => x.toFixed(4)).join(" ")} against ${held.drawn.wrist.q.map((x) => x.toFixed(4)).join(" ")}`);
+  const cells: [number, number, number][] = [];
+  for (const lean of [40, 20]) for (const back of [15, 10, 5, 0, -5]) for (const away of [15, 10, 5, 0]) cells.push([back, away, lean]);
+  for (const [back, away, lean] of cells) {
+    M.lookBackDeg.left = back; M.lookAwayDeg = away; M.lookLeanDeg.left = lean;
+    const pose = lookPose("left", config, gripFor("left", fan5), EYES);
+    const e = fromEyes(clay, { ...held, drawn: { ...held.drawn, wrist: { p: pose.p, q: pose.q } } });
+    const ang = (a: readonly number[], b: readonly number[]) => { const [lo, hi] = a[1]! > b[1]! ? [a, b] : [b, a]; return (Math.atan2(hi[0]! - lo[0]!, -(hi[1]! - lo[1]!)) * 180) / Math.PI; };
+    const len = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
+    const lefts: number[] = []; let far = 0, shortOverLong = 0, sides = "";
+    e.quads.forEach((q, i) => {
+      const c = q.map((x) => e.toPicture(x));
+      // the two long edges: 0-3 and 1-2; the left one in the picture
+      const l03 = (c[0]![0] + c[3]![0]) / 2 < (c[1]![0] + c[2]![0]) / 2;
+      const left = l03 ? [c[0]!, c[3]!] : [c[1]!, c[2]!], right = l03 ? [c[1]!, c[2]!] : [c[0]!, c[3]!];
+      // by the picture's way up: the long edge that lies to the upper left
+      lefts.push(ang(left[0]!, left[1]!));
+      if (i === e.quads.length - 1) {
+        far = ang(right[0]!, right[1]!);
+        const L1 = len(c[0]!, c[3]!), L2 = len(c[1]!, c[2]!), S1 = len(c[0]!, c[1]!), S2 = len(c[2]!, c[3]!);
+        shortOverLong = (S1 + S2) / (L1 + L2);
+        sides = `long ${L1.toFixed(0)} / ${L2.toFixed(0)}, short ${S1.toFixed(0)} / ${S2.toFixed(0)}`;
+      }
+    });
+    lefts.sort((a, b) => a - b);
+    // what each man has of the faces: the least over the cards of the face's way on the line to his eyes
+    const men = (["Sal", "Vince", "Donnie"] as const).map((name) => {
+      const eyes = table.eyesOf(name);
+      let least = Infinity;
+      for (const q of e.quads) {
+        const n = q[1]!.clone().sub(q[0]!).cross(q[3]!.clone().sub(q[0]!)).normalize();
+        const mid = q[0]!.clone().add(q[2]!).multiplyScalar(0.5);
+        if (n.dot(new THREE.Vector3(...EYES).sub(mid)) < 0) n.negate();
+        least = Math.min(least, n.dot(new THREE.Vector3(...eyes).sub(mid).normalize()));
+      }
+      return `${name} ${least.toFixed(2)}`;
+    });
+    out.push(`back ${back}, away ${away}, lean ${lean}: left long edges ${lefts.map((x) => x.toFixed(1)).join(", ")}; front card's far edge ${far.toFixed(1)}; first to far ${(far - lefts[0]!).toFixed(1)}, like edges ${(lefts[lefts.length - 1]! - lefts[0]!).toFixed(1)}; front card ${sides}: ${shortOverLong.toFixed(3)}; the men's share of the faces (0.2 is shown): ${men.join(", ")}`);
+  }
+  M.lookBackDeg.left = was.back; M.lookAwayDeg = was.away; M.lookLeanDeg.left = was.lean;
+  fs.writeFileSync(process.env.OUT ?? "/tmp/wp/m63/spread.txt", out.join("\n") + "\n");
+}, 300_000);

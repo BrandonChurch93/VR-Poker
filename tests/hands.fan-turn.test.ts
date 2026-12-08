@@ -10,7 +10,8 @@
 // (pipeline/look/bench/hands_tools/fan_eyes.ts): each card's lean is that of the line from the middle of its foot's
 // short edge to the middle of its upper short edge, in the picture.
 // THE BARS, the copy's by the reader's count, written here before any mend:
-//   the middle card's lean within 5 degrees of +20.8;
+//   the middle card's lean within 5 degrees of +20.8 (the +20.8 is the reader's; the 5 degrees are the hands'
+//   builder's own choice, B3570 (4));
 //   the first card leans left (its lean under 0).
 // The fan's own turn is the table's and stays (B3390); what this row asks is the plate's. The spread from first to
 // last and the steps' evenness are the table's builder's difference (the lead's B3555 (1)): printed here, not barred.
@@ -22,7 +23,7 @@ import { loadClay } from "../pipeline/look/bench/hands_tools/hold_fit";
 const MIDDLE_LEAN = 20.8, MIDDLE_WITHIN = 5;
 
 describe("the fan held up to look, in the game's own step: the fan's turn in the picture (B3545 (2))", () => {
-  it(`five cards, the left hand, from the seat's eyes: the middle card leans within ${MIDDLE_WITHIN} degrees of +${MIDDLE_LEAN} and the first card leans left (the copy's by a reader's count)`, async () => {
+  it(`five cards, the left hand, from the seat's eyes: the middle card leans within ${MIDDLE_WITHIN} degrees (that width is the hands' builder's own choice, B3570 (4)) of +${MIDDLE_LEAN} and the first card leans left (the copy's by a reader's count)`, async () => {
     const held = heldUpToLook();
     expect(held.holds).toBe("fan.You");
     expect(held.count).toBe(5);
