@@ -1,0 +1,516 @@
+{
+ "made": "Dec 8, 2026, 11:33 AM MT",
+ "commit": "cd44c4dd1864f347d3288ccf4a0944096040a357",
+ "what": "the peanut bowl let go beside its seat: the stills of the strip in the order of their ticks, left to right and then down",
+ "madeBy": [
+  "pipeline/look/bench/table_bowlseat/strip.mjs",
+  "pipeline/look/bench/table_bowlseat/sheet.py"
+ ],
+ "tier": "film",
+ "format": {
+  "width": 1280,
+  "height": 720,
+  "name": "1280x720"
+ },
+ "samples": 16,
+ "preset": "night.later",
+ "seed": 1987,
+ "view": "free camera at the player's head, aimed at the bowl's place",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.816,
+   0.765,
+   0.896
+  ],
+  "fov": 30
+ },
+ "cropOfEachStill": {
+  "left": 320,
+  "top": 180,
+  "right": 960,
+  "bottom": 540
+ },
+ "askedOffM": 0.03,
+ "start": {
+  "tick": 155,
+  "bowl": "peanut_bowl",
+  "home": [
+   0.816,
+   0.765,
+   0.896
+  ],
+  "head": [
+   0,
+   1.2,
+   0.9
+  ],
+  "wristAtRest": [
+   0.18,
+   0.7758043,
+   0.42
+  ],
+  "heldTicks": 65,
+  "holds": "peanut_bowl"
+ },
+ "sitsFromTicksAfterTheHandOpens": 29,
+ "stills": [
+  {
+   "place": 1,
+   "ticksAfterTheHandOpens": 0,
+   "bowlOffMm": 30.0,
+   "bowlUpMm": 50.0,
+   "bowlFlatSpeed": 0,
+   "where": "hand",
+   "sha256": "4b30ee3444a5ea89936b29b2263e9cef059706a5473a475dc26c3342c3d41286"
+  },
+  {
+   "place": 2,
+   "ticksAfterTheHandOpens": 3,
+   "bowlOffMm": 30.0,
+   "bowlUpMm": 58.19,
+   "bowlFlatSpeed": 0,
+   "where": "air",
+   "sha256": "234e89d18eee149d4034e95bdd071516b0b2499b28451dd24e20f8bcae53407d"
+  },
+  {
+   "place": 3,
+   "ticksAfterTheHandOpens": 6,
+   "bowlOffMm": 30.0,
+   "bowlUpMm": 41.86,
+   "bowlFlatSpeed": 0,
+   "where": "air",
+   "sha256": "b3e8c94695ceaa2344dae1fcb000c976583a5c7f65fb9724c5c51703915bf1a8"
+  },
+  {
+   "place": 4,
+   "ticksAfterTheHandOpens": 9,
+   "bowlOffMm": 30.0,
+   "bowlUpMm": 1.01,
+   "bowlFlatSpeed": 0,
+   "where": "air",
+   "sha256": "d8e7c4e6019f1663aec4bf0d729bb364d8039c6fd084c674834488fec1e28d07"
+  },
+  {
+   "place": 5,
+   "ticksAfterTheHandOpens": 12,
+   "bowlOffMm": 28.52,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "2ec086e29c3b6f8c2876ff735a7437029a5e3243fd15a2c6810a049230cbf2ca"
+  },
+  {
+   "place": 6,
+   "ticksAfterTheHandOpens": 15,
+   "bowlOffMm": 24.09,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "2e1a45da6dc015cefe33157e869cb3c15494eebd14ae0aa9041fe32f9db0a050"
+  },
+  {
+   "place": 7,
+   "ticksAfterTheHandOpens": 18,
+   "bowlOffMm": 19.65,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "cbe50d24e2e6778c8b56ae852f883bc42494eb6bc9e10b1b8339ae65fa8b0545"
+  },
+  {
+   "place": 8,
+   "ticksAfterTheHandOpens": 21,
+   "bowlOffMm": 15.22,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "107ae8c462790c40d273e3dd535bf8d3ec40aa9163f30953320159a196ecdf1c"
+  },
+  {
+   "place": 9,
+   "ticksAfterTheHandOpens": 24,
+   "bowlOffMm": 10.78,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "7b268d1c0d3ae5cc154c5e5c52ee81d50b935688544ed3ba3149dee93a67e041"
+  },
+  {
+   "place": 10,
+   "ticksAfterTheHandOpens": 27,
+   "bowlOffMm": 6.35,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0.0683,
+   "where": "table",
+   "sha256": "59c01ab7bc2614b082433018c29acfa0c279077f3d73765c9e1dc44729c0c7e2"
+  },
+  {
+   "place": 11,
+   "ticksAfterTheHandOpens": 30,
+   "bowlOffMm": 4.64,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0,
+   "where": "table",
+   "sha256": "28132499b2ad8f64e8f94eef7404f8e7d2d813da08d2e7cb68b9e49b49eb0157"
+  },
+  {
+   "place": 12,
+   "ticksAfterTheHandOpens": 33,
+   "bowlOffMm": 4.64,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0,
+   "where": "table",
+   "sha256": "cfc89ce5f4e8b8696af15783077103a89e9e8c41fd532e9ca6b233e1c7c657ec"
+  },
+  {
+   "place": 13,
+   "ticksAfterTheHandOpens": 36,
+   "bowlOffMm": 4.64,
+   "bowlUpMm": 0,
+   "bowlFlatSpeed": 0,
+   "where": "table",
+   "sha256": "35c4dba3c9a76cfcf54bc4bd07d61862b36db6892a67b3e56369264b6aa8614d"
+  }
+ ],
+ "everyTick": [
+  {
+   "ticksAfterTheHandOpens": 0,
+   "offMm": 30.0,
+   "upMm": 50.0,
+   "flatSpeed": 0,
+   "where": "hand",
+   "heldBy": "right"
+  },
+  {
+   "ticksAfterTheHandOpens": 1,
+   "offMm": 30.0,
+   "upMm": 55.46,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 2,
+   "offMm": 30.0,
+   "upMm": 58.19,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 3,
+   "offMm": 30.0,
+   "upMm": 58.19,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 4,
+   "offMm": 30.0,
+   "upMm": 55.47,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 5,
+   "offMm": 30.0,
+   "upMm": 50.03,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 6,
+   "offMm": 30.0,
+   "upMm": 41.86,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 7,
+   "offMm": 30.0,
+   "upMm": 30.97,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 8,
+   "offMm": 30.0,
+   "upMm": 17.35,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 9,
+   "offMm": 30.0,
+   "upMm": 1.01,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 10,
+   "offMm": 30.0,
+   "upMm": 0.24,
+   "flatSpeed": 0,
+   "where": "air",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 11,
+   "offMm": 30.0,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 12,
+   "offMm": 28.52,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 13,
+   "offMm": 27.04,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 14,
+   "offMm": 25.57,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 15,
+   "offMm": 24.09,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 16,
+   "offMm": 22.61,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 17,
+   "offMm": 21.13,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 18,
+   "offMm": 19.65,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 19,
+   "offMm": 18.17,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 20,
+   "offMm": 16.7,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 21,
+   "offMm": 15.22,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 22,
+   "offMm": 13.74,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 23,
+   "offMm": 12.26,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 24,
+   "offMm": 10.78,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 25,
+   "offMm": 9.31,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 26,
+   "offMm": 7.83,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 27,
+   "offMm": 6.35,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 28,
+   "offMm": 4.87,
+   "upMm": 0,
+   "flatSpeed": 0.0683,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 29,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 30,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 31,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 32,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 33,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 34,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 35,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  },
+  {
+   "ticksAfterTheHandOpens": 36,
+   "offMm": 4.64,
+   "upMm": 0,
+   "flatSpeed": 0,
+   "where": "table",
+   "heldBy": null
+  }
+ ],
+ "jpegQuality": 90,
+ "sha256": "4aaba0c244b83d4349cc03e8f8e0cdf875afe77d37288a5985dd23ea3c9673a6",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "men": {
+  "Sal": {
+   "drawn": "built",
+   "why": "body ./assets/men/sal-body, head ./assets/men/sal-head",
+   "set": "film"
+  }
+ },
+ "standIns": [
+  "code.made-up-player",
+  "donnie.action.idle-at-the-table",
+  "room.beads",
+  "room.calendar",
+  "room.crates",
+  "room.dartboard",
+  "room.door",
+  "room.fan",
+  "room.floor",
+  "room.kegs",
+  "room.lamp",
+  "room.lamp-chain",
+  "room.light-bake",
+  "room.neon-sign",
+  "room.phone",
+  "room.radio",
+  "room.shelf",
+  "room.smoke-in-the-room",
+  "room.walls",
+  "shop.house-card",
+  "shop.item.camera",
+  "shop.item.firecrackers",
+  "shop.item.quarters",
+  "table.thing.banded-stack",
+  "vince.action.idle-at-the-table"
+ ],
+ "headset": "UNKNOWN"
+}
