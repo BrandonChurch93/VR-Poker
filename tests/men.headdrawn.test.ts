@@ -387,15 +387,20 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
   }
 
   // THE LINE HE SAYS (the lead's B3455 (2), B3525 (2): "a row red first (the sum from the drawn head's point within
-  // 0.05 mm over F1.33's ticks on seed 3), then the mend that gives the sum the line's file"). NOT MET, by name.
-  // MEASURED on this tree, 5:15 AM MT, Dec 8, 2026, seed 3 (102,170 ticks), the 472 ticks Donnie says F1.33 (a laugh
-  // of 27 beats): the sum 2.867 mm at the most from the drawn head's point where the table's box's middle is (tick
-  // 27588), against 0.05 mm. The sum holds no line's file, so the face player lays none of its nods and lifts on
-  // his head's pitch and none of its beats on his breath. The row reads the night the rows above read (run alone it
-  // reads the night itself); the point is the one the sum sums (head.json, `middleOwn`, the film head's box's
-  // middle) on the head as drawn, so the rough head's own middle is not in it. PRINTED BESIDE IT, NO BAR, in each
-  // man's line of every whole night above: the same distance over every line he says and over the ticks he says none.
-  it.fails("NOT MET (B3525 (2); read on the line: 2.867 mm at the most on the 472 ticks he says it, tick 27588): Donnie's line F1.33 on the whole night of seed 3 (night.first, rough, list read), drawn smooth: on every tick he says it p stands within 0.05 mm of the drawn head's point where the table's box's middle is", async () => {
+  // 0.05 mm over F1.33's ticks on seed 3), then the mend that gives the sum the line's file"). The row was red first,
+  // marked expected-fail by name: MEASURED before the mend, 5:15 AM MT, Dec 8, 2026, seed 3 (102,170 ticks), the 472
+  // ticks Donnie says F1.33 (a laugh of 27 beats): the sum 2.867 mm at the most from the drawn head's point where
+  // the table's box's middle is (tick 27588), against 0.05 mm. The sum held no line's file, so the face player laid
+  // none of its nods and lifts on his head's pitch and none of its beats on his breath.
+  // THE MEND (src/scenes/men/headsum.ts, `lineFileOf`): what the face player reads of a line's file for the head's
+  // turn and the breath is numbers in the head's table (head.json, `lines`, made by headtable.tool.ts from
+  // public/faces), given to it as a file of that line that holds nothing else; the sum opens no file. MEASURED with
+  // it, 5:23 to 5:40 AM MT, on a scratch of the mend before its commit: 0.013 mm at the most on the 472 ticks (tick
+  // 27532). The row reads the night the rows above read (run alone it reads the night itself); the point is the one
+  // the sum sums (head.json, `middleOwn`, the film head's box's middle) on the head as drawn, so the rough head's own
+  // middle is not in it. PRINTED BESIDE IT, NO BAR, in each man's line of every whole night above: the same distance
+  // over every line he says and over the ticks he says none.
+  it("Donnie's line F1.33 on the whole night of seed 3 (night.first, rough, list read), drawn smooth: on every tick he says it p stands within 0.05 mm of the drawn head's point where the table's box's middle is (B3525 (2); it was NOT MET until the sum was given the line's nods, lifts and beats: 2.867 mm at the most on the 472 ticks, tick 27588)", async () => {
     const night = await nightOf(3);
     const said = night.of.Donnie.lines["F1.33"];
     expect(said?.ticks ?? 0, "ticks Donnie says F1.33 on the night of seed 3").toBeGreaterThan(0);
