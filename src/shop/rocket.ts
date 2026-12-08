@@ -151,12 +151,25 @@ const placeAt = (r: ShopRocket, u: number): Vec3 => {
  * keeps the tail as high as it lay: the middle rises off the felt, the nose lifts about the tail, and the tail
  * comes off last, when the middle is high enough over where it lay for the rod to point along the path. Before:
  * the rod turned along the path about its middle on the tick it left the felt, the middle still 20 mm over it,
- * and its tail went down through the table for six ticks (85 mm under at the worst; the test's row).
+ * and its tail went down through the table for six ticks (at the worst the end of the rod's axis 85.3 mm under
+ * the felt's top and its skin 105.5 mm under; the test's row measures the skin).
+ *
+ * AND AT ONE RATE (the lead's B3935 (1)). The rule alone let the nose up faster each tick (9.0, 9.1, 9.5, 10.2,
+ * 11.8, 14.4 degrees) and then stopped it in one tick, on the path. The nose now goes up no faster than the rule
+ * lets it on its first tick off the felt, that same turn each tick, until it points along the path. That rate is
+ * read from the path (the rise of the middle in one tick over half the rod's length); it is no number of its own.
+ * Slower than the rule, never faster: the tail stays as high as it lay or higher.
  */
 const tailLast = (r: ShopRocket, u: number, p: Vec3, along: Vec3): Vec3 => {
   if (u > ROCKET_FLIGHT.popSeconds / ROCKET_FLIGHT.seconds || !(along[1] > 0)) return along;
   const half = Math.max(...KINDS.bottle_rocket.size) / 2;
-  const most = Math.max(0, Math.min(1, (p[1] - r.from.p[1]) / half));
+  const lets = (y: number): number => Math.max(0, Math.min(1, (y - r.from.p[1]) / half));
+  const span = r.until - r.since;
+  const edge = ROCKET_FLIGHT.skitterSeconds / ROCKET_FLIGHT.seconds;
+  // What the rule lets on the first tick off the felt, as an angle; that much for each tick since the felt.
+  const first = Math.asin(lets(placeAt(r, edge + 1 / span)[1]));
+  const even = Math.sin(Math.max(0, Math.min(Math.PI / 2, first * (u - edge) * span)));
+  const most = Math.min(lets(p[1]), even);
   if (along[1] <= most) return along;
   const flat = Math.hypot(along[0], along[2]);
   const h: Vec3 = flat > 1e-9 ? [along[0] / flat, 0, along[2] / flat] : rocketHeading(r);
