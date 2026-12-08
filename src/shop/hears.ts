@@ -9,6 +9,7 @@
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
+import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
 import { isManName } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
@@ -266,7 +267,8 @@ export const newWorkMemory = (): WorkMemory => ({
  * mouth. MEASURED Dec 8, 2:09 AM MT with it tried at 0.0177 and at 0.0263: the two rows of the clippers under his
  * nose fail (led there by the hands they cut 98 mm from his mouth). What follows the head is the rule itself: the
  * mustache's box in the head's frame, grown by the blade (CLIPPERS_BLADE_M), read through his head as drawn in
- * the world; that comes with the stand-ins' own commit (B3339 (2)), when his headDrawn is under the shop's tree.
+ * the world (atDonniesMustache below, since the men's builder's 8ff99f92 writes his headDrawn). This number is
+ * read only where his head is not given as drawn.
  */
 export const MUSTACHE_REACH_M = 0.1;
 
@@ -289,12 +291,47 @@ const atHairOf = (world: Readonly<World>, man: ManName, at: Vec3): boolean => {
 };
 
 /**
+ * DONNIE'S MUSTACHE ON HIS HEAD AS BUILT: its box, metres, in the frame of the node `donnie_head` of
+ * public/assets/men/donnie-head.film.glb (+x his left, +y up, +z out of his face). His head's builder's measure
+ * (MEASURED by him Dec 8, 2026, 1:54 AM MT, agent/head-donnie 5dc71b84,
+ * pipeline/heads/donnie/tripo/hair_box_and_nose_to_lip.json; the film head at rest). The mustache is paint on the
+ * skin and has no mesh of its own, so no file of this tree gives the box: it is held here, and it follows his
+ * head's builder's file when that file says another number.
+ */
+export const DONNIE_MUSTACHE_BOX_M = { min: [-0.0552, -0.1, 0.0078], max: [0.0565, -0.0612, 0.0398] } as const;
+/**
+ * How far the node `donnie_head` stands along +z from the root of his head's file, metres: the root is what
+ * world.men.Donnie.headDrawn is given in (its q, and head.json's middleOwn). MEASURED Dec 8, 2026, 2:10 AM MT from
+ * the film and the rough file (the node's own translation); tests/shop.by-hands.test.ts reads it from both files.
+ */
+export const DONNIE_HEAD_NODE_Z_M = 0.072;
+/**
+ * Whether a place is AT DONNIE'S MUSTACHE AS DRAWN (the lead's B3339 and B3301 (1)(b): the rule follows the head):
+ * inside the box of his mustache grown by the blade (CLIPPERS_BLADE_M) on every side, the place read in his
+ * head's own frame through world.men.Donnie.headDrawn (the men's builder's 8ff99f92): the turn q undone from the
+ * middle p, the middle's own place (src/scenes/donnie/built/head.json, middleOwn) put back, the node's 72 mm
+ * taken off. Null where his head is not given as drawn, or the place is too far from him for it to be asked.
+ */
+const atDonniesMustache = (world: Readonly<World>, at: Vec3): boolean | null => {
+  const drawn = drawnHeadOf(world, "Donnie", at);
+  if (drawn === null) return null;
+  if (drawn === FAR) return false;
+  const d = inHeadsAxes(drawn, at);
+  const m = donnieHead.middleOwn;
+  const node = [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_HEAD_NODE_Z_M];
+  return node.every((v, i) => v >= DONNIE_MUSTACHE_BOX_M.min[i]! - CLIPPERS_BLADE_M && v <= DONNIE_MUSTACHE_BOX_M.max[i]! + CLIPPERS_BLADE_M);
+};
+
+/**
  * The part of a man's hair the clippers find (src/shop/items.ts, resolveClippersCut). Donnie's is read from where
- * the clippers are when the cut is heard: within MUSTACHE_REACH_M of his mouth his mustache, else his mullet.
+ * the clippers are when the cut is heard: at his mustache as drawn (atDonniesMustache) his mustache, else his
+ * mullet. Where his head is not given as drawn a STAND-IN stays: within MUSTACHE_REACH_M of world.men.Donnie.mouth.
  * Vince's and Sal's are not yet read from the hand.
  */
 const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone => {
   if (man === "Donnie") {
+    const drawn = atDonniesMustache(world, at);
+    if (drawn !== null) return drawn ? "mustache" : "mullet";
     const mouth = world.men?.Donnie?.mouth;
     return isPlace(mouth) && dist(at, mouth) <= MUSTACHE_REACH_M ? "mustache" : "mullet";
   }
@@ -392,14 +429,17 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
         }
         {
-          // A cut is heard when running clippers are AT HIS HAIR (within CLIPPERS_CUT_REACH_M of it, or at Donnie's
-          // mustache) and are switched on there, come there running, or come, running, from another part of him to
-          // his mustache (zoneOf). Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
+          // A cut is heard when running clippers are AT HIS HAIR (atHairOf, or at Donnie's mustache) and are
+          // switched on there, come there running, or come, running, from one part of him to another: Donnie's
+          // mustache from his hair, or his hair from his mustache (zoneOf; the second since Dec 8, 2026, 3:00 AM
+          // MT: clippers that passed his mustache on the way to his crown never cut his mullet).
+          // Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const zone = man !== null ? zoneOf(man, world, here) : null;
           const atHair = man !== null && zone !== null && (zone === "mustache" || atHairOf(world, man, here));
           const cameToHair = atHair && !mem.zoneAt.has(id);
-          const toMustache = atHair && zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
-          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
+          const was = mem.zoneAt.get(id);
+          const toOtherPart = atHair && man === "Donnie" && was !== undefined && was !== zone && (zone === "mustache" || was === "mustache");
+          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toOtherPart)) out.push({ item: "clippers", kind: "cut", man, zone });
           if (atHair && zone !== null) mem.zoneAt.set(id, zone);
           else mem.zoneAt.delete(id);
         }
