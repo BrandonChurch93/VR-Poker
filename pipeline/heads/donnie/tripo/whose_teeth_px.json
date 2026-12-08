@@ -54,11 +54,35 @@
     },
     "teeth_lower": {
      "points": 460,
-     "triangles": 872
+     "triangles": 872,
+     "boxMmAtRest": [
+      [
+       -31.11,
+       -96.09,
+       -3.25
+      ],
+      [
+       31.0,
+       -86.27,
+       21.8
+      ]
+     ]
     },
     "teeth_upper": {
      "points": 760,
-     "triangles": 1472
+     "triangles": 1472,
+     "boxMmAtRest": [
+      [
+       -36.05,
+       -92.86,
+       -9.67
+      ],
+      [
+       35.92,
+       -73.95,
+       24.78
+      ]
+     ]
     }
    },
    "pointsOfTheDrawHeadByPartValue": null,
@@ -83,11 +107,35 @@
     },
     "teeth_upper": {
      "points": 154,
-     "triangles": 230
+     "triangles": 230,
+     "boxMmAtRest": [
+      [
+       -34.33,
+       -90.81,
+       -9.26
+      ],
+      [
+       33.76,
+       -76.07,
+       26.15
+      ]
+     ]
     },
     "teeth_lower": {
      "points": 154,
-     "triangles": 230
+     "triangles": 230,
+     "boxMmAtRest": [
+      [
+       -30.81,
+       -105.87,
+       -13.18
+      ],
+      [
+       31.24,
+       -90.35,
+       17.45
+      ]
+     ]
     }
    },
    "pointsOfTheDrawHeadByPartValue": {
@@ -122,11 +170,35 @@
     },
     "teeth_upper": {
      "points": 804,
-     "triangles": 1452
+     "triangles": 1452,
+     "boxMmAtRest": [
+      [
+       -33.65,
+       -91.69,
+       -10.42
+      ],
+      [
+       33.29,
+       -69.36,
+       25.75
+      ]
+     ]
     },
     "teeth_lower": {
      "points": 804,
-     "triangles": 1452
+     "triangles": 1452,
+     "boxMmAtRest": [
+      [
+       -30.51,
+       -106.37,
+       -14.47
+      ],
+      [
+       30.63,
+       -90.57,
+       17.49
+      ]
+     ]
     }
    },
    "pointsOfTheDrawHeadByPartValue": {

@@ -14,9 +14,10 @@ for s in a.files:
     nm, p = s.split('=', 1); assert '/references/' not in os.path.abspath(p); J, B = glbedit.load(p); e = dict(sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest(), draws={}, pointsOfTheDrawHeadByPartValue=None)
     for x in J['meshes']:
         m = glbedit.read(J, B, x['name']); e['draws'][x['name']] = dict(points=int(len(m['P'])), triangles=int(len(np.asarray(m['T']).reshape(-1, 3))))
+        if x['name'].startswith('teeth'): P = np.asarray(m['P'], float) * 1000.0; e['draws'][x['name']]['boxMmAtRest'] = [[round(float(v), 2) for v in P.min(0)], [round(float(v), 2) for v in P.max(0)]]
         if x['name'] == 'head' and m.get('part') is not None:
             v, c = np.unique(np.asarray(m['part']).reshape(-1).round().astype(int), return_counts=True); e['pointsOfTheDrawHeadByPartValue'] = {str(int(k)): int(n) for k, n in zip(v, c)}
     e['trianglesTheTestMarksUpperTeeth'] = e['draws'].get('teeth_upper', {}).get('triangles', 0); e['trianglesTheTestMarksLowerTeeth'] = e['draws'].get('teeth_lower', {}).get('triangles', 0)
     e['pointsOfTheDrawHeadMarked1Or2'] = sum((e['pointsOfTheDrawHeadByPartValue'] or {}).get(k, 0) for k in ('1', '2')); doc['files'][nm] = e
-    print(nm, e['sha256'][:8], 'draws', {k: v['triangles'] for k, v in e['draws'].items()}, '| head _PART', e['pointsOfTheDrawHeadByPartValue'])
+    print(nm, e['sha256'][:8], 'draws', {k: v['triangles'] for k, v in e['draws'].items()}, '| head _PART', e['pointsOfTheDrawHeadByPartValue'], '| teeth boxes mm', {k: v['boxMmAtRest'] for k, v in e['draws'].items() if 'boxMmAtRest' in v})
 if a.out: json.dump(doc, open(a.out, 'w'), indent=1)
