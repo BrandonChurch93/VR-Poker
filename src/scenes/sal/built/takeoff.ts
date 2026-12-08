@@ -31,6 +31,12 @@ export interface ShopTakeOff {
 }
 
 const MAX_TAKEOFF_LEAN_RAD = (25 * Math.PI) / 180;
+/**
+ * B3765 (i): the most he leans to reach the thing at the touch. At 25 degrees his arm did not reach the
+ * clippers' hold at z +0.16 (22.5 mm short on rough, 28.4 mm on film; MEASURED Dec 8, 2026); at 28 it reaches
+ * on rough, at 29 on both tiers. The lead's bound is 30 (`MAX_LEAN_RAD` of ./serve.ts).
+ */
+const MAX_TAKEOFF_TOUCH_LEAN_RAD = (29 * Math.PI) / 180;
 const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
 const SAL_GLASS_TOP_Y = 0.835;
 const SAL_GLASS_CLEAR_R = 0.088;
@@ -141,12 +147,13 @@ export const takeOffPlanAtAge = (
     if (pt[2] <= sh[2]) return baseLeanRad;
     const d = Math.hypot(pt[0] - sh[0], pt[1] - sh[1], pt[2] - sh[2]);
     const need = clamp((d - (palmReachM - 0.14)) / 0.14, 0, 1) * MAX_TAKEOFF_LEAN_RAD;
-    return Math.min(MAX_TAKEOFF_LEAN_RAD, Math.max(baseLeanRad, need));
+    // The base may be the touch's lean on its way down (over 25 degrees); what the place needs is as before.
+    return Math.min(MAX_TAKEOFF_TOUCH_LEAN_RAD, Math.max(baseLeanRad, need));
   };
   const distTouch = Math.hypot(pTouch[0] - sh[0], pTouch[1] - sh[1], pTouch[2] - sh[2]);
   const reachLeanRad = Math.min(
-    MAX_TAKEOFF_LEAN_RAD,
-    Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_LEAN_RAD,
+    MAX_TAKEOFF_TOUCH_LEAN_RAD,
+    Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_TOUCH_LEAN_RAD,
   );
 
   // B3765 (i): the hold stands as far over the thing's middle while he carries it as it stood at the touch.

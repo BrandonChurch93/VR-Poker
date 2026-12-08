@@ -62,7 +62,7 @@ import {
   type SipLipsRow,
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
-import { MAX_SERVE_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
 import { TAKE_OFF_TICKS, takeOffLeanAt, type ShopTakeOff } from "./takeoff";
 
 type Q = [number, number, number, number];
@@ -353,7 +353,7 @@ export const serveLeanOf = (
         headSteps.palmReachM,
       );
   }
-  return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, leanRad));
+  return Math.max(0, Math.min(MAX_LEAN_RAD, leanRad));
 };
 
 const FIRST = headSteps.poses.first as Readonly<Record<string, number>>;

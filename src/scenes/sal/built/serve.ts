@@ -206,6 +206,11 @@ export interface ServeGrip {
 /** Maximum forward lean on spine_1 during a serve, matching `sal.action.push-a-bet.3` (25 deg; B368). */
 export const MAX_SERVE_LEAN_DEG = 25;
 export const MAX_SERVE_LEAN_RAD = (MAX_SERVE_LEAN_DEG * Math.PI) / 180;
+/**
+ * The most the rig leans for any plan (the lead's B3765 (i): at most 30 degrees). A serve's plan stays at
+ * `MAX_SERVE_LEAN_RAD` by its own sum; a take-off's touch may ask more (./takeoff.ts).
+ */
+export const MAX_LEAN_RAD = (30 * Math.PI) / 180;
 
 /** Sal's glass world centre and keep-out radius in XZ (setup.ts: glass.Sal at [0.219, 0.7825, -0.380]). */
 const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
@@ -232,7 +237,7 @@ export interface ServePlan {
   target: Vec3;
   /** 0..1 blend weight of the serve arm over the base pose (1 during carry, eases to 0 at return). */
   armWeight: number;
-  /** Forward lean angle about `spine_1` in radians (`0 <= leanRad <= MAX_SERVE_LEAN_RAD`). */
+  /** Forward lean angle about `spine_1` in radians (`0 <= leanRad <= MAX_LEAN_RAD`; a serve's own plan at most `MAX_SERVE_LEAN_RAD`). */
   leanRad: number;
   /** True during the carry sub-phase of `sliding` (`fromTick <= tick <= downTick`, `!byFloor`). */
   carrying: boolean;
@@ -1253,7 +1258,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   };
 
   const applyLean = (leanRad: number): void => {
-    const clamped = clamp(leanRad, 0, MAX_SERVE_LEAN_RAD);
+    const clamped = clamp(leanRad, 0, MAX_LEAN_RAD);
     if (!spine1 || clamped <= 1e-5) return;
     root.updateMatrixWorld(true);
     // Rotate spine_1 forward toward +z around the room's +X axis.
