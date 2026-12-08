@@ -1,0 +1,89 @@
+{
+ "what": "trial f of film's head (under /tmp, named to no one, not a head file of the repo) as trial_f_film_recipe.sh writes it from the landed film by committed tools; each step's file read and written. The file written last is bit for bit the trial read in trial_f_film_mouth_boxes_readings_not_landed.json",
+ "steps": [
+  {
+   "step": "a",
+   "tool": "pipeline/heads/donnie/tripo/lining_keeps_behind_the_skin_beside_it.py",
+   "read": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "a.film.glb",
+    "sha256": "fe06bee8d4d509d7015dbc5e082cc592da57999a612f25fb8e26b3ee08c821be",
+    "bytes": 9884168
+   }
+  },
+  {
+   "step": "d",
+   "tool": "pipeline/heads/donnie/tripo/corner_points_onto_a_line.py",
+   "read": {
+    "file": "a.film.glb",
+    "sha256": "fe06bee8d4d509d7015dbc5e082cc592da57999a612f25fb8e26b3ee08c821be",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "d.film.glb",
+    "sha256": "481317164004da631a311a655abfcf9f6afd5e6f6002ad3269cbde824c510526",
+    "bytes": 9884168
+   }
+  },
+  {
+   "step": "e",
+   "tool": "pipeline/heads/donnie/tripo/corner_points_onto_a_line.py",
+   "read": {
+    "file": "d.film.glb",
+    "sha256": "481317164004da631a311a655abfcf9f6afd5e6f6002ad3269cbde824c510526",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "e.film.glb",
+    "sha256": "b5156cbb70dc3e0943574c19ecd1c3887d57d277050825b86b5f858e982cf7d5",
+    "bytes": 9884168
+   }
+  },
+  {
+   "step": "h2b",
+   "tool": "pipeline/heads/donnie/tripo/corner_moves_blend.py",
+   "read": {
+    "file": "e.film.glb",
+    "sha256": "b5156cbb70dc3e0943574c19ecd1c3887d57d277050825b86b5f858e982cf7d5",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "h2b.film.glb",
+    "sha256": "48cacf5d8eff7b73f0b3848486fccc8e760c7af968c6d2b79108b9cd4b880892",
+    "bytes": 9884168
+   }
+  },
+  {
+   "step": "c",
+   "tool": "pipeline/heads/donnie/tripo/corner_points_onto_a_line.py",
+   "read": {
+    "file": "h2b.film.glb",
+    "sha256": "48cacf5d8eff7b73f0b3848486fccc8e760c7af968c6d2b79108b9cd4b880892",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "c.film.glb",
+    "sha256": "25400cf7f83ef74a209105af1b9d673dc9b5201955655ab053b5e38c49172f3c",
+    "bytes": 9884168
+   }
+  },
+  {
+   "step": "f",
+   "tool": "pipeline/heads/donnie/tripo/lining_ring_takes_the_loops_move.py",
+   "read": {
+    "file": "c.film.glb",
+    "sha256": "25400cf7f83ef74a209105af1b9d673dc9b5201955655ab053b5e38c49172f3c",
+    "bytes": 9884168
+   },
+   "wrote": {
+    "file": "f.film.glb",
+    "sha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+    "bytes": 9884276
+   }
+  }
+ ]
+}
