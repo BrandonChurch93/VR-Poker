@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9ChargedB2638, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9ChargedB2638, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue, b3885Guard, oneChangeOf, B3885_TAKES } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -830,5 +830,94 @@ describe("the loop's gate: my own test files before each push, and a unit that d
     expect(src).toContain("is skipped for the next that fits");
     // The order's walk is what picks it, as before (above: "one that does not fit is passed over"): the loop takes its first.
     expect(src).toContain("let unit = walk.buy[0] ?? null;");
+  });
+});
+
+// The lead's mail B3885 (3), Dec 8, 2026, 11:01 AM MT: "D2.r02, the one trigger row with no take that ships.
+// Brandon's word of Dec 7, 10:21 AM MT covers finishing the audio inside the hard stop of 26,400. My word for this
+// row: up to 4 more paid calls (36 credits at 9 a call), the same voice and model as Sal's rows that ship; each call
+// has one named change from the last, written in the ledger before the call; stop at the first take that passes the
+// wordless check and your other gates. If none of the 4 passes, the row ships as it does today and you mail me the
+// four reads and what the player hears on that trigger today. No other paid call."
+describe("D2.r02 alone: four calls at the most, 36 credits, one named change in each, and none after a take that passes (B3885 (3))", () => {
+  const R = REST9.b3885;
+  const row = { key: "D2.r02", held: [] } as unknown as Unit;
+  const tail = (stem: string, passed: boolean) => `kept ${stem}.wav; ${passed ? "checks passed" : "check not passed: a row with no word is not stop-start"}`;
+  const A = "[snickers] Hmhmhmhm.";
+  const B = "[chuckles] Hmhmhmhm.";
+  const C = "[chuckles] Hmhm.";
+  // the four takes of older rulings, each a miss
+  const old = ["D2.r02.take1", "D2.r02.take1.remake", "D2.r02.take1.third", "D2.r02.take1.fourth"].reduce((rows, stem) => bought(rows, "D2.r02", 9, 9, tail(stem, false)), [] as L[]);
+  it("the numbers are the lead's, and a take has a file of its own up to the row's eighth", () => {
+    expect(R.rule).toContain("B3885 (3)");
+    expect([R.tag, R.unit, R.calls, R.credits, R.budget]).toEqual(["B3885", "D2.r02", 4, 36, 26400]);
+    expect([...REST_TAKES, ...B3885_TAKES].map((t: { stem: (k: string) => string }) => t.stem("D2.r02")).slice(4)).toEqual(["D2.r02.take1.fifth", "D2.r02.take1.sixth", "D2.r02.take1.seventh", "D2.r02.take1.eighth"]);
+  });
+  it("one thing changed is the bracket or the letters outside it, never both and never nothing", () => {
+    expect(oneChangeOf(A, B).what).toBe("the bracket");
+    expect(oneChangeOf(B, C).what).toBe("the letters outside the bracket");
+    expect(oneChangeOf(A, C)).toBe(null);
+    expect(oneChangeOf(A, A)).toBe(null);
+    expect(oneChangeOf(A, "Hmhmhmhm.")).toBe(null);
+    expect(oneChangeOf(null, B)).toBe(null);
+  });
+  it("the first call: the row's fifth take, its change named in the note that the ledger holds before the call", () => {
+    const g = b3885Guard(old, row, 9, { change: "the bracket, snickers to chuckles", sent: B, before: A });
+    expect(g.ok, g.why).toBe(true);
+    expect(g.stem).toBe("D2.r02.take1.fifth");
+    expect(g.note).toMatch(/^fifth take of the row: one thing changed from the take before it, the bracket: /);
+    expect(g.note).toContain("the bracket, snickers to chuckles");
+    expect(g.note).toContain(B);
+    expect(g.note).toContain(A);
+    expect(g.note).toContain("call 1 of at most 4");
+    expect(g.note).toContain("B3885 (3)");
+    expect(isRest9Row({ note: g.note })).toBe(true);
+    expect(g.note).not.toMatch(/checks passed|check not passed|failed call|refused|thrown away|cut off/);
+    // the planned row stands in the ledger before any answer, with the change in it
+    const p = planRow(old, { time_mt: "Dec 8, 2026, 11:30:00 AM MT", row_id: "D2.r02", kind: "voice", model: "eleven_v4", seconds_or_characters: "20", planned_credits: "9", note: `${g.note}; one line alone` });
+    expect(p.rows[p.index].note).toContain("the bracket, snickers to chuckles");
+    expect(p.rows[p.index].credits_charged ?? "").toBe("");
+  });
+  it("no call for another row, without a named change, with the same words again, or with two things changed", () => {
+    expect(b3885Guard(old, { key: "F1.05", held: [] } as unknown as Unit, 9, { change: "x", sent: B, before: A }).why).toContain("D2.r02 alone");
+    expect(b3885Guard(old, row, 9, { sent: B, before: A }).why).toContain("--change");
+    expect(b3885Guard(old, row, 9, { change: " ", sent: B, before: A }).why).toContain("--change");
+    expect(b3885Guard(old, row, 9, { change: "x", sent: A, before: A }).why).toContain("one thing");
+    expect(b3885Guard(old, row, 9, { change: "x", sent: C, before: A }).why).toContain("one thing");
+  });
+  it("a call only after the last take is measured and missed; four at the most; none after a take that passes", () => {
+    const g1 = b3885Guard(old, row, 9, { change: "the bracket", sent: B, before: A });
+    const open = bought(old, "D2.r02", 9, 9, "kept D2.r02.take1.fifth.wav", g1.note);
+    expect(b3885Guard(open, row, 9, { change: "the letters", sent: C, before: B }).why).toContain("not measured");
+    const one = bought(old, "D2.r02", 9, 9, tail("D2.r02.take1.fifth", false), g1.note);
+    const g2 = b3885Guard(one, row, 9, { change: "the letters", sent: C, before: B });
+    expect(g2.ok, g2.why).toBe(true);
+    expect(g2.stem).toBe("D2.r02.take1.sixth");
+    expect(g2.note).toContain("call 2 of at most 4");
+    const two = bought(one, "D2.r02", 9, 9, tail("D2.r02.take1.sixth", false), g2.note);
+    const g3 = b3885Guard(two, row, 9, { change: "the bracket", sent: A.replace("Hmhmhmhm", "Hmhm"), before: C });
+    expect(g3.ok, g3.why).toBe(true);
+    expect(g3.stem).toBe("D2.r02.take1.seventh");
+    const three = bought(two, "D2.r02", 9, 9, tail("D2.r02.take1.seventh", false), g3.note);
+    const g4 = b3885Guard(three, row, 9, { change: "the bracket", sent: C, before: A.replace("Hmhmhmhm", "Hmhm") });
+    expect(g4.ok, g4.why).toBe(true);
+    expect(g4.stem).toBe("D2.r02.take1.eighth");
+    expect(g4.note).toContain("call 4 of at most 4");
+    const four = bought(three, "D2.r02", 9, 9, tail("D2.r02.take1.eighth", false), g4.note);
+    const g5 = b3885Guard(four, row, 9, { change: "the letters", sent: B, before: C });
+    expect(g5.ok).toBe(false);
+    expect(g5.why).toContain("4 calls");
+    expect(g5.why).toContain("the lead");
+    const passed = bought(old, "D2.r02", 9, 9, tail("D2.r02.take1.fifth", true), g1.note);
+    expect(b3885Guard(passed, row, 9, { change: "the letters", sent: C, before: B }).why).toContain("first take that passes");
+  });
+  it("36 credits for the four and the hard stop of 26,400 on the whole ledger", () => {
+    const g1 = b3885Guard(old, row, 9, { change: "the bracket", sent: B, before: A });
+    const dear = bought(old, "D2.r02", 28, 28, tail("D2.r02.take1.fifth", false), g1.note);
+    expect(b3885Guard(dear, row, 8, { change: "the letters", sent: C, before: B }).ok).toBe(true);
+    expect(b3885Guard(dear, row, 9, { change: "the letters", sent: C, before: B }).why).toContain("36");
+    const meter = (n: number) => bought(old, "A1.01", n, n);
+    expect(b3885Guard(meter(26400 - 36 - 9), row, 9, { change: "the bracket", sent: B, before: A }).ok).toBe(true);
+    expect(b3885Guard(meter(26400 - 36 - 8), row, 9, { change: "the bracket", sent: B, before: A }).why).toContain("26400");
   });
 });

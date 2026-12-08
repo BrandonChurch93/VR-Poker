@@ -119,6 +119,22 @@ export const REST9 = {
       keys: ["F1.06", "F1.07", "F1.08", "F1.09", "F1.10", "F1.11", "F1.12", "F1.13", "F1.14", "F1.15", "F1.16", "F1.21", "F1.28", "F1.30", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.41", "F1.42", "F1.43", "F1.44", "F1.45", "F1.46"],
     },
   },
+  // The lead's mail B3885 (3), Dec 8, 2026, 11:01 AM MT: "D2.r02, the one trigger row with no take that ships.
+  // Brandon's word of Dec 7, 10:21 AM MT covers finishing the audio inside the hard stop of 26,400. My word for this
+  // row: up to 4 more paid calls (36 credits at 9 a call), the same voice and model as Sal's rows that ship; each call
+  // has one named change from the last, written in the ledger before the call; stop at the first take that passes the
+  // wordless check and your other gates. If none of the 4 passes, the row ships as it does today and you mail me the
+  // four reads and what the player hears on that trigger today. No other paid call." Asked for with `scene --rest
+  // D2.r02 --b3885 --change "<the one thing changed>"`; what is sent is the row's `sentAs` in
+  // pipeline/sound/rest/first.json, changed in one thing before the call. The guard is `b3885Guard`.
+  b3885: {
+    rule: "the lead's mail B3885 (3), Dec 8, 2026, 11:01 AM MT, on Brandon's word of Dec 7, 10:21 AM MT",
+    tag: "B3885",
+    unit: "D2.r02",
+    calls: 4,
+    credits: 36,
+    budget: 26400,
+  },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
   // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
@@ -259,6 +275,12 @@ export const REST_TAKES = [
   { stem: (key) => `${key}.take1.third`, says: "third take of the row" },
   { stem: (key) => `${key}.take1.fourth`, says: "fourth take of the row" },
   { stem: (key) => `${key}.take1.fifth`, says: "fifth take of the row" },
+];
+// The takes after those, for the one row of B3885 (3) alone (REST9.b3885.unit): its four older takes and four calls.
+export const B3885_TAKES = [
+  { stem: (key) => `${key}.take1.sixth`, says: "sixth take of the row" },
+  { stem: (key) => `${key}.take1.seventh`, says: "seventh take of the row" },
+  { stem: (key) => `${key}.take1.eighth`, says: "eighth take of the row" },
 ];
 
 export const isRest9Row = (r) => String(r.note ?? "").includes(REST9.reason);
@@ -668,4 +690,61 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry = 
   if (!next) return { ok: false, charged, why: `no unit of the order fits what is left of the ceiling (${ceiling - charged} credits).` };
   if (next.key !== unit.key) return { ok: false, charged, why: `the order's next unit is ${next.key} (${next.credits} credits planned), not ${unit.key}.` };
   return { ok: true, charged, sum: charged + planned, note: `${REST9.reason}: take 1 of 1` };
+};
+
+/**
+ * What is sent for a row with no word, in its two parts: the bracket it opens with and the letters outside it.
+ * Null where it does not open with one bracket and something after it.
+ */
+const sentParts = (text) => {
+  const m = /^(\[[^\]]+\])\s+(\S.*)$/.exec(String(text ?? ""));
+  return m ? { bracket: m[1], letters: m[2] } : null;
+};
+/**
+ * B3885 (3): "each call has one named change from the last". Which ONE thing differs between what the take before
+ * was sent as and what this call sends: { what } is "the bracket" or "the letters outside the bracket"; null where
+ * nothing differs, where both do, or where either is not a bracket and letters. Pure.
+ */
+export const oneChangeOf = (before, sent) => {
+  const a = sentParts(before);
+  const b = sentParts(sent);
+  if (!a || !b) return null;
+  const bracket = a.bracket !== b.bracket;
+  const letters = a.letters !== b.letters;
+  if (bracket === letters) return null;
+  return { what: bracket ? "the bracket" : "the letters outside the bracket" };
+};
+/**
+ * The guard of B3885 (3) (REST9.b3885): D2.r02 alone; at most 4 calls and 36 credits on that ruling; no call past
+ * the hard stop on the whole ledger; a call only when the take before it is measured and missed, and none after a
+ * take of this ruling that passed; each call names its one change (`change`, the caller's words) and what it sends
+ * (`sent`) differs from what the take before it was sent as (`before`, read by the caller from that take's kept
+ * answer) in one thing. Returns { ok, why } or { ok, n, call, stem, note }: `note` opens the row that the ledger
+ * holds before the call. Pure.
+ */
+export const b3885Guard = (rows, unit, planned, { change = null, sent = null, before = null } = {}) => {
+  const R = REST9.b3885;
+  const charged = rest9Charged(rows);
+  const no = (why) => ({ ok: false, charged, why });
+  const total = rows.reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+  const dear = rows.find((r) => isRest9Row(r) && (num(r.credits_charged) ?? 0) > (num(r.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops));
+  if (dear) return no(`${dear.row_id} was charged ${dear.credits_charged} credits against ${dear.planned_credits} planned, more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over: the buying stops and the lead is told (B514).`);
+  if (unit.key !== R.unit) return no(`${unit.key}: the calls of ${R.tag} are for ${R.unit} alone (${R.rule}).`);
+  if (typeof change !== "string" || !change.trim()) return no(`${unit.key}: a call of ${R.tag} names its one change from the take before it: --change "<the one thing changed>" (${R.rule}).`);
+  const good = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key && (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+  const mine = good.filter((r) => r.note.includes(R.tag));
+  const says = (r) => (/check not passed|checks passed/.test(r.note) ? (r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") ? "not passed" : "passed") : "not measured");
+  if (mine.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: the calls stop at the first take that passes (${R.rule}).`);
+  if (good.length && says(good[good.length - 1]) === "not measured") return no(`${unit.key}: its last take is not measured yet (scene --rest ${unit.key} --measure).`);
+  if (mine.length >= R.calls) return no(`${unit.key} has had its ${R.calls} calls of ${R.tag}: the row ships as it does today and the four reads go to the lead (${R.rule}).`);
+  const spent = rows.filter((r) => isRest9Row(r) && r.note.includes(R.tag)).reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+  if (spent + planned > R.credits) return no(`${unit.key} is planned at ${planned} credits and the calls of ${R.tag} have charged ${spent}: the call would carry them to ${spent + planned}, past the ${R.credits} credits of the lead's word. Stop before this call and mail the lead (${R.rule}).`);
+  if (total + planned > R.budget) return no(`${unit.key} is planned at ${planned} credits and the ledger stands at ${total}: the call would carry it to ${total + planned}, past ${R.budget}. Stop before this call and mail the lead (${R.rule}).`);
+  const one = oneChangeOf(before, sent);
+  if (!one) return no(`${unit.key}: what is sent (${sent}) must differ from what the take before it was sent as (${before}) in one thing, the bracket or the letters outside it, and in one alone (${R.rule}).`);
+  const n = good.length + 1;
+  const T = [...REST_TAKES, ...B3885_TAKES][n - 1];
+  if (!T) return no(`${unit.key} has ${good.length} takes in the ledger and no file is named for a take after them: the lead is told (${R.rule}).`);
+  const named = String(change).trim().replace(/checks? (not )?passed/g, "check").replace(/failed call|refused|thrown away|cut off/gi, "").replace(/;/g, ",").replace(/"/g, "'");
+  return { ok: true, charged, sum: charged + planned, n, call: mine.length + 1, stem: T.stem(unit.key), note: `${T.says}: one thing changed from the take before it, ${one.what}: ${named} (sent as ${sent}, the take before it as ${before}), the row's voice and model as before, no setting; ${REST9.reason}: call ${mine.length + 1} of at most ${R.calls} of the row on ${R.tag} (3), which stop at the first take that passes, under the hard stop at ${R.budget} (${R.rule})` };
 };
