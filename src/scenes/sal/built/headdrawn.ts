@@ -323,6 +323,13 @@ export interface HeadDrawn {
   halfM: Vec3;
   /** The least of the three, for a reader that wants a ball. */
   radiusM: number;
+  /**
+   * His mouth as it is drawn (B3051): where the near end of his cigar sits in his lips, in the room, metres. A
+   * fixed point of the head (`mouthDrawnOf`), so the lips' ride is not in it: while his lips move (a line) the
+   * drawn cigar's end leaves it (tests/scene.sal.mouth-drawn.test.ts prints how far). It stays at his mouth
+   * while the cigar is in his hand.
+   */
+  mouth: Vec3;
   /** The face player's turn the sum was made with (left out where a row gave a whole face). */
   turn?: HeadTurn;
 }
@@ -343,6 +350,17 @@ const MIDDLE = headSteps.middleOwn as Vec3;
 const HALF = headSteps.halfM as Vec3;
 const EYES = headSteps.eyesOwn as Vec3;
 const HEAD_REST_BACK = qBack(headSteps.headRest as Q);
+/** The cigar's near end from the box's middle, in the slice's own axes (q's): made numbers alone. */
+const MOUTH_FROM_MIDDLE: Vec3 = (() => {
+  const own = sub(headSteps.cigarRootOwn as Vec3, MIDDLE);
+  const [x, y, z] = qTurn(headSteps.headRest as Q, own);
+  return [x, y, z];
+})();
+/** The mouth point of a head at `p` turned `q` (see HeadDrawn.mouth). */
+export const mouthDrawnOf = (p: Readonly<Vec3>, q: readonly number[]): Vec3 => {
+  const [x, y, z] = qTurn(q as unknown as Q, MOUTH_FROM_MIDDLE);
+  return [p[0] + x, p[1] + y, p[2] + z];
+};
 const UP: Vec3 = [0, 1, 0];
 
 /**
@@ -616,11 +634,14 @@ export const headDrawnAt = (
   const own = add(add(C, qTurn(yaw, sub(middle, C))), [0, rise, 0]);
   const q = qMul(seatTurn, qMul(yaw, qMul(turn, qMul(Qh, HEAD_REST_BACK))));
   const qLen = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  const p = toRoom(own);
+  const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];
   return {
-    p: toRoom(own),
-    q: [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen],
+    p,
+    q: qn,
     halfM: [HALF[0], HALF[1], HALF[2]],
     radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
+    mouth: mouthDrawnOf(p, qn),
     ...(turnUsed ? { turn: turnUsed } : {}),
   };
 };
@@ -746,15 +767,18 @@ export const headDrawnNextCarried = (
       (i) => carry[5 + i]! + (sign * carry[12 + i]! - carry[5 + i]!) * u,
     );
     const len = Math.hypot(q[0]!, q[1]!, q[2]!, q[3]!) || 1;
+    const p: Vec3 = [
+      carry[2]! + (carry[9]! - carry[2]!) * u,
+      carry[3]! + (carry[10]! - carry[3]!) * u,
+      carry[4]! + (carry[11]! - carry[4]!) * u,
+    ];
+    const qn: Q = [q[0]! / len, q[1]! / len, q[2]! / len, q[3]! / len];
     return {
-      p: [
-        carry[2]! + (carry[9]! - carry[2]!) * u,
-        carry[3]! + (carry[10]! - carry[3]!) * u,
-        carry[4]! + (carry[11]! - carry[4]!) * u,
-      ],
-      q: [q[0]! / len, q[1]! / len, q[2]! / len, q[3]! / len],
+      p,
+      q: qn,
       halfM: [HALF[0], HALF[1], HALF[2]],
       radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
+      mouth: mouthDrawnOf(p, qn),
       carry,
     };
   }

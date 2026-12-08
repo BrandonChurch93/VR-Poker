@@ -18,8 +18,8 @@ import { tidy, tidy3 } from "./vec";
 
 /**
  * The sum for a tick: a function of the world and the tick alone. `next` is written here, not by the sum.
- * `carry`: numbers of the sum's own that ride in the slice from tick to tick (Sal's: whether his head stands or
- * moves, so that the face player is not asked on the ticks it stands). A sum that gives none is asked whole on
+ * `carry`: numbers of the sum's own that ride in the slice from tick to tick (Sal's: his head at the two
+ * ends of a step of his body, so that the face player is not asked on the ticks between). A sum that gives none is asked whole on
  * every tick, twice (once for the tick, once for the tick after), as before; a tick after one whose `next` gave
  * none is summed whole.
  */
@@ -111,7 +111,12 @@ export const withHeadDrawn = (
       before.next !== undefined &&
       sameWords(was!.words, s as unknown as Record<string, unknown>);
     const at = same
-      ? { ...before, p: before.next!.p, q: before.next!.q }
+      ? {
+          ...before,
+          p: before.next!.p,
+          q: before.next!.q,
+          mouth: before.next!.mouth,
+        }
       : sum(world, T, ctx);
     const after = next
       ? next(world, T, ctx, at.carry)
@@ -121,7 +126,12 @@ export const withHeadDrawn = (
       q: same ? at.q : turn(at.q),
       halfM: at.halfM,
       radiusM: at.radiusM,
-      next: { p: tidy3(after.p), q: turn(after.q) },
+      ...(at.mouth ? { mouth: same ? at.mouth : tidy3(at.mouth) } : {}),
+      next: {
+        p: tidy3(after.p),
+        q: turn(after.q),
+        ...(after.mouth ? { mouth: tidy3(after.mouth) } : {}),
+      },
       ...(after.carry ? { carry: after.carry } : {}),
     };
   };
