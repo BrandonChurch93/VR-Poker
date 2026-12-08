@@ -106,7 +106,12 @@ describe("the rule on the kept takes, dry (pipeline/sound/joinrule.mjs)", () => 
   });
 
   it("finds no kept take of today that is cut by the rule: only a take bought from now on names it", () => {
-    for (const t of sceneTakes()) {
+    // The lead's B4131 (2), Dec 8, 2026: "a row that reads nothing does not pass". The takes read here are the ones
+    // whose wav and record are both on the disk; on a tree with no wavs that was none, and the row passed.
+    needTakes();
+    const kept = sceneTakes();
+    expect(kept.length, "the row read no kept take: none has both its wav and its record under audio/voice/source in this tree").toBeGreaterThan(0);
+    for (const t of kept) {
       const rec = JSON.parse(fs.readFileSync(path.join(root, "audio/voice/source", `${t.stem}.json`), "utf8"));
       expect(rec.joinRule, t.stem).toBeUndefined();
     }
