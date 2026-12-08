@@ -2520,3 +2520,61 @@ each is in the mesh is UNKNOWN):
 THE GAP ON dafddb6ae (scratch merge 1d81c7dae = c868f4684 + dafddb6ae, unpushed; lipgap.mts): laugh lip gap film 0.2092 IOD (17.29 mm), rough 0.1978
 (16.81 mm) against at least 0.19; opening 0.1812 (14.97 mm), 0.1795 (15.26 mm) against at least 0.176. Without it: 0.1858 / 0.1756 and 0.1672 /
 0.1646. The faces' group was not run again on that merge.
+
+## B3940 / B3951: Sal's lower row on p9's pose, the trial RU3, the px shares from the drawn cells (12:20 PM MT, Dec 8; nothing landed, recipe unchanged)
+
+B3940: the fault of Report 155's table is the builder's; RU2 stands as the trial on the pose of dafddb6ae ("k4"). B3951: Sal's laugh moves to p9 (jawOpen
+0.30, mouthLowerDownLeft 0.40, mouthLowerDownRight 0.00; the faces' 791aad6e8 over dafddb6ae; its two files' diff, `git diff dafddb6ae 791aad6e8`, laid in
+the scratch tree /tmp/wt231 only; not copied here). Pose for the readers: `b3916/laugh_p9.wts`.
+
+THE TABLE ON p9 (MEASURED, no draw; f7bf99f0d's pair; `lowstrip.py <glb> "$(cat b3916/laugh_p9.wts)" --step 0.25 --to 5 --elev 0|0.44`; copy 0.52 to 0.61):
+
+| | film level | film from the seat's +0.44 degree | rough level | rough from the seat |
+|---|---|---|---|---|
+| as it stands | 0.353 | 0.360 | 0.296 | 0.319 |
+| 2.75 mm | 0.468 | 0.511 | | |
+| 3.0 mm | 0.532 | 0.540 | | |
+| 3.25 mm | 0.554 | 0.576 | | |
+| 3.5 mm | 0.597 | 0.691 | | |
+| 3.75 mm | 0.712 | | 0.481 | 0.511 |
+| 4.0 mm | | | 0.563 | 0.622 |
+| 4.25 mm | | | 0.659 | |
+
+Taken: film 3.25 mm, rough 4.0 mm. TRIAL RU3 (`b3916/sal.RU3.json`: lowerRowUpAtJawOpenMm film 4.91, rough 10.54; one change from RU2; /tmp only; film sha256
+56f2d3f60cb8…, 5,375,420 B; rough 136f696839ea…, 3,350,544 B): lower tops' rise at p9 median 3.25 / 4.00 mm (least 2.42 / 2.61, greatest 8.73 / 11.41); share
+by the mm reader film 0.560 level / 0.571 seat, rough 0.486 level (under 0.52; the table said 0.563) / 0.536 seat; 0 points through the flesh on 16 faces,
+both tiers; piece 4,231 / 875 triangles; rows' nearest approach rest 8.72 / 9.92 mm, widest speech 27.86 / 29.64 (unchanged), laugh p9 12.06 / 12.07 (as it
+stands 15.55 / 15.74), smile 13.54 / 13.00.
+
+PX FROM THE DRAWN CELLS (`cellshare.py <still> <box> [--rule n --mask out.png]`; tooth px by Lum over 70 and saturation under 0.44 (rule 4), joined to the
+opening's dark; box 390,475,870,725 on the close cell (the seat's eye, 13.3 degrees upright) and 490,508,700,643 on the seat cell (26.3), both stopping before
+the cigar's band; each mask was looked at: both rows painted, no skin painted). Take F1.03 frame 124 on night.first, seed 1987, the scratch tree at p9:
+
+| cell | upper row columns, median height px | lower row columns, median height px | width share | height share |
+|---|---|---|---|---|
+| film close, as it stands | 270, 19 | 101, 10 | 0.374 | 0.53 |
+| film close, RU3 | 270, 19 | 172, 21 | 0.637 | 1.11 |
+| rough close, as it stands | 267, 22 | 84, 6 | 0.315 | 0.27 |
+| rough close, RU3 | 267, 22 | 156, 20 | 0.584 | 0.91 |
+| film seat, as it stands | 134, 10 | 51, 5 | 0.381 | 0.50 |
+| film seat, RU3 | 134, 10 | 79, 11 | 0.590 | 1.10 |
+| rough seat, as it stands | 136, 10 | 41, 3 | 0.301 | 0.30 |
+| rough seat, RU3 | 136, 10 | 72, 10.5 | 0.529 | 1.05 |
+
+The copy's sliver is 0.21 of its upper row's height: RU3's strip is 0.9 to 1.1 of it (at p9 the lip goes down on Sal's left alone, so the raise that widens
+the strip also makes it as tall as the upper teeth beside the cigar). On the pose of dafddb6ae, close cell: as it stands film 0.15 (a 2 px sliver by the
+cigar), rough 0; RU2 film 246 / 267 = 0.921, height 0.24; rough 145 / 274 = 0.529, height 0.32. The px share runs over the mm reader's (the cell sees the
+mouth from the side, the reader from the front).
+
+FAULTS: the first rest / smile / speech stills (11:55 AM to 12:05 PM) carried the caption bar of the night's first line over the mouth and are not used;
+`ru2draw.sh` now asks `--nocaptions` (the page's own setCaptions(false)) of the scratch tree's proofT.mjs. cellshare.py's first thresholds (saturation under
+0.20 to 0.30) found no tooth px in the night's warm light (teeth at 0.25 to 0.40, skin from 0.45 up); mended before any number here was read.
+
+m260's PRINTS 2, 4, 5 ON f7bf99f0d's PAIR (SEEN on the take's close cells at both poses, 3x; no id draw): 2, the thin lip-coloured spike before the cigar's
+band, stands (film one sliver; rough a comb of three or four shards); 4, the ragged left corner, stands (film folded bits with a bright red-brown fold; rough
+a ribbed red fold); 5, rough's upper row has stepped lower edges and a dark notch between the second and third seen teeth from the left (film none; its third
+tooth hangs a step lower). 3, the pointed last upper tooth by the cigar, stands on both tiers. Nothing is built for them.
+
+TOOLS: `lowstrip.py` now takes `--half <mm>` (the columns' half width; default 45, Vince's upper row runs to -51.6 / +49.2), `--raises`, `--step`;
+`ru2draw.sh` (one draw step; env RU2SET), `ru2chain.sh` / `p9chain.sh` (the chains; stop at the first FAILED), `ru2sheet.py` (the sheet by lot; env RU2ROWS,
+RU2FOOT, RU2CROP6, RU2CROP3; the key goes to its own file, never on the sheet).

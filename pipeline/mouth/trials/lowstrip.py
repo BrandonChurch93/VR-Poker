@@ -11,7 +11,9 @@ of _PART 2). The mouth's line is lowtops.py's. A column of the upper row is seen
 not stand over the rim. A column of the lower strip is seen where the lower tops stand --h mm or more over the crest inside the window (crest up to the
 upper tips where they hang under the rim, else up to the rim). --h 0.2 mm is about one px of the film's front cell (the upper row's width in mm over
 its 270 px is printed). Also printed: the rows' nearest approach at rest with the lower row raised (a raise that brings it under 0 crosses the upper
-row), and at the pose the room between the lower tops and the upper tips. Reads the file only."""
+row), and at the pose the room between the lower tops and the upper tips. Reads the file only.
+More options: --step <mm> (the table's step, 0.5), --half <mm> (the columns run from -half to +half, 45; a row wider than that needs more: Vince's upper row
+runs from -51.6 to +49.2), --lines <file> (each column's rim, crest, upper tips and lower tops), --raises a,b,c (the raised lines a picture shows)."""
 import sys, os, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib.util
@@ -24,7 +26,7 @@ def main():
     R, P, part, F, jaw, miss = read(src, wts); e = np.radians(elev); ce, se = np.cos(e), np.sin(e)
     X = P[:, 0] * 1000; V = (P[:, 1] * ce - P[:, 2] * se) * 1000
     up, lo = part == 1, part == 2; line = (R[up, 1].min() + R[lo, 1].max()) / 2; zback = P[lo, 2].min(); near = (np.abs(P[:, 0]) < 0.06) & (P[:, 2] > zback) & (part == 0)
-    x0 = -45.0; n = int(90 / col); xc = x0 + (np.arange(n) + 0.5) * col
+    half = opt('--half', 45.0); x0 = -half; n = int(2 * half / col); xc = x0 + (np.arange(n) + 0.5) * col
     def spans(tris):
         """for each column, the list of (vlow, vhigh) each triangle covers there (its cut by the column's plane)"""
         out = [[] for _ in range(n)]
@@ -95,7 +97,8 @@ def main():
         def ln(arr, ok, **k): ax.plot(xc[w & ok], arr[w & ok], **k)
         ln(rim, hasR, color='#b03030', lw=1.6, label="upper lip's rim"); ln(crest, hasC, color='#d06060', lw=1.6, ls='--', label="lower lip's crest")
         ln(tipU, hasU, color='#303030', lw=1.2, label="upper row's tips"); ln(topL, hasL, color='#2050c0', lw=1.4, label="lower row's tops as they stand")
-        for d, c in ((1.05, '#60a0e0'), (2.75, '#30b070'), (3.35, '#e09020')): ln(topL + d * ce, hasL, color=c, lw=1.0, label=f"lower tops raised {d:g} mm")
+        rs = [float(v) for v in sys.argv[sys.argv.index('--raises') + 1].split(',') if v] if '--raises' in sys.argv else [1.0, 2.0, 3.0]   # --raises a,b,c: the raised lines drawn ('' for none)
+        for d, c in zip(rs, ('#60a0e0', '#30b070', '#e09020', '#a060c0', '#808080')): ln(topL + d * ce, hasL, color=c, lw=1.0, label=f"lower tops raised {d:g} mm")
         ax.set_xlabel("x, mm (the head's own; Sal's left to the right)"); ax.set_ylabel("height in the view, mm"); ax.set_ylim(np.nanmin(topL[w & hasL]) - 3, np.nanmax(rim[w & hasR & (np.abs(xc) < 30)]) + 3)
         ax.set_title(f"{sys.argv[sys.argv.index('--title') + 1] if '--title' in sys.argv else os.path.basename(src)}: the laugh's peak from the file, view {elev:g} deg over the level; no draw", fontsize=10)
         ax.grid(alpha=0.3); ax.legend(fontsize=8, loc='center', ncol=2, bbox_to_anchor=(0.45, 0.42)); fig.tight_layout(); fig.savefig(sys.argv[sys.argv.index('--plot') + 1]); print('  plot ' + sys.argv[sys.argv.index('--plot') + 1])
