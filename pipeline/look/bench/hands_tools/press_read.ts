@@ -271,7 +271,7 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     for (const m of meshes) {
       const at = m.mesh.geometry.getAttribute("position");
       if (m.skinned) m.mesh.skeleton.update();
-      const P = m.pts, S = new Float32Array(at.count * 3);
+      const P = m.pts, S = new Float32Array(at.count * 3), E = new Float32Array(at.count * 3);
       for (let i = 0; i < at.count; i++) {
         if (m.kinds[i] === 0) continue;
         if (m.skinned) m.mesh.getVertexPosition(i, v); else v.fromBufferAttribute(at, i);
@@ -279,18 +279,36 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
         P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
         v.applyMatrix4(view);
         const ahead = -v.z;
+        E[i * 3] = v.x; E[i * 3 + 1] = v.y; E[i * 3 + 2] = ahead;
         S[i * 3] = ((v.x / (ahead * tan * ASPECT) + 1) / 2) * W; S[i * 3 + 1] = ((1 - v.y / (ahead * tan)) / 2) * H; S[i * 3 + 2] = ahead;
       }
       for (let t = 0, n = 0; t < m.tri.length; t += 4, n++) {
         const i0 = m.tri[t]!, i1 = m.tri[t + 1]!, i2 = m.tri[t + 2]!, kind = m.tri[t + 3]!;
         if (kind === 3 && at.getZ(i0) >= drawnTo && at.getZ(i1) >= drawnTo && at.getZ(i2) >= drawnTo) continue;
-        const ax = S[i0 * 3]!, ay = S[i0 * 3 + 1]!, az = S[i0 * 3 + 2]!, bx = S[i1 * 3]!, by = S[i1 * 3 + 1]!, bz = S[i1 * 3 + 2]!, cx = S[i2 * 3]!, cy = S[i2 * 3 + 1]!, cz = S[i2 * 3 + 2]!;
-        if (!(az > 0.01 && bz > 0.01 && cz > 0.01)) continue;
-        const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
-        const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
-        if (x0 > x1 || y0 > y1) continue;
-        const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
-        if (Math.abs(den) < 1e-12) continue;
+        // a triangle that crosses the plane 0.01 m ahead of the eye is cut at it, as the page's own drawing cuts it at
+        // its near plane, and what is ahead of it is drawn (Dec 8, 2026: until then such a triangle was left out whole,
+        // which opened a hole in a sleeve that runs on past the eye and showed the far wall's inside through it)
+        const NEAR = 0.01;
+        const a0 = E[i0 * 3 + 2]!, a1 = E[i1 * 3 + 2]!, a2 = E[i2 * 3 + 2]!;
+        if (!(a0 > NEAR || a1 > NEAR || a2 > NEAR)) continue;
+        let poly: number[];
+        if (a0 > NEAR && a1 > NEAR && a2 > NEAR) {
+          poly = [S[i0 * 3]!, S[i0 * 3 + 1]!, a0, S[i1 * 3]!, S[i1 * 3 + 1]!, a1, S[i2 * 3]!, S[i2 * 3 + 1]!, a2];
+        } else {
+          poly = [];
+          const ids = [i0, i1, i2];
+          const put = (x: number, y: number, ahead: number) => poly.push(((x / (ahead * tan * ASPECT) + 1) / 2) * W, ((1 - y / (ahead * tan)) / 2) * H, ahead);
+          for (let e = 0; e < 3; e++) {
+            const p = ids[e]!, q = ids[(e + 1) % 3]!;
+            const pa = E[p * 3 + 2]!, qa = E[q * 3 + 2]!;
+            if (pa > NEAR) put(E[p * 3]!, E[p * 3 + 1]!, pa);
+            if (pa > NEAR !== qa > NEAR) {
+              const f = (NEAR - pa) / (qa - pa);
+              put(E[p * 3]! + (E[q * 3]! - E[p * 3]!) * f, E[p * 3 + 1]! + (E[q * 3 + 1]! - E[p * 3 + 1]!) * f, NEAR);
+            }
+          }
+          if (poly.length < 9) continue;
+        }
         let inside = 0;
         if (kind !== 1) {
           // the cloth seen from its inside: its outward side faces away from the eye
@@ -301,16 +319,24 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
           inside = toEye * m.out[n]! < 0 ? 1 : 0;
         }
         const depth = kind === 1 ? hDepth : cDepth;
-        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-          const l0 = ((by - cy) * (x + 0.5 - cx) + (cx - bx) * (y + 0.5 - cy)) / den;
-          const l1 = ((cy - ay) * (x + 0.5 - cx) + (ax - cx) * (y + 0.5 - cy)) / den;
-          const l2 = 1 - l0 - l1;
-          if (l0 < 0 || l1 < 0 || l2 < 0) continue;
-          const z = 1 / (l0 / az + l1 / bz + l2 / cz);
-          const k = y * W + x;
-          if (z < depth[k]!) {
-            depth[k] = z;
-            if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; cZ[k] = (at.getZ(i0) + at.getZ(i1) + at.getZ(i2)) / 3; }
+        for (let f = 1; f + 1 < poly.length / 3; f++) {
+          const ax = poly[0]!, ay = poly[1]!, az = poly[2]!, bx = poly[f * 3]!, by = poly[f * 3 + 1]!, bz = poly[f * 3 + 2]!, cx = poly[f * 3 + 3]!, cy = poly[f * 3 + 4]!, cz = poly[f * 3 + 5]!;
+          const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+          const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+          if (x0 > x1 || y0 > y1) continue;
+          const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+          if (Math.abs(den) < 1e-12) continue;
+          for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+            const l0 = ((by - cy) * (x + 0.5 - cx) + (cx - bx) * (y + 0.5 - cy)) / den;
+            const l1 = ((cy - ay) * (x + 0.5 - cx) + (ax - cx) * (y + 0.5 - cy)) / den;
+            const l2 = 1 - l0 - l1;
+            if (l0 < 0 || l1 < 0 || l2 < 0) continue;
+            const z = 1 / (l0 / az + l1 / bz + l2 / cz);
+            const k = y * W + x;
+            if (z < depth[k]!) {
+              depth[k] = z;
+              if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; cZ[k] = (at.getZ(i0) + at.getZ(i1) + at.getZ(i2)) / 3; }
+            }
           }
         }
       }
