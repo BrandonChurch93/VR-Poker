@@ -13,9 +13,18 @@ import { gameNumbers } from "../src/game/numbers";
 import { madeUpNightPlayer } from "../src/game/player";
 import { clearances, handsBench, underFelt } from "../src/hands/bench";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
+import { topStacks } from "./hands.mouse-reach.bench";
 
 const LONG = 120_000;
 const FAN = "fan.You";
+/**
+ * The stack that lay under the one the hand took is not pulled out from under it (B4197, 2b): by the tick the hand has
+ * the top one, the lower one's height has changed by at most this, in mm (the table's own 1 mm of
+ * tests/table.mousepress.test.ts), and no hand holds it. On the base before the mend the hand took the lower one and the
+ * upper one dropped 6 mm. Its move along the felt is printed and NOT barred here: MEASURED 5.13 mm on seed 5, pushed
+ * with the top one (8.6 mm) by the arriving hand in the three ticks before the hold; the lead has the number.
+ */
+const UNDER_HEIGHT_MM = 1;
 const hz = config.clock.tickHz;
 const feltY = config.seat.tableHeightM;
 const codeOf = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0];
@@ -27,6 +36,8 @@ interface Played {
   plans: string[];
   held: string[];
   pushed: number;
+  /** Every press on a stack of his that had another of his on it: what was pressed, what the hand took, and how far the pressed one moved by then (in height, along the felt). */
+  tookTop: { tick: number; pressed: string; took: string; underUpMm: number; underAlongMm: number }[];
   ended: number;
   minHands: number;
   minHead: number;
@@ -44,7 +55,7 @@ const playByMouse = (seed: number): Played => {
   bench.engine.setSource(mouse);
   const n = gameNumbers(config);
   const player = madeUpNightPlayer(bench.engine.ctx.random, n);
-  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
+  const p: Played = { world, events: [], read: [], plans: [], held: [], pushed: 0, tookTop: [], ended: -1, minHands: Infinity, minHead: Infinity, maxUnder: -Infinity, poses: [], failed: [] };
   let x = 0;
   let y = -0.2;
 
@@ -99,16 +110,39 @@ const playByMouse = (seed: number): Played => {
     push({ type: "key", code: codeOf(what), down: false });
     tick();
   };
-  /** Press on a thing and wait until the hand has it. */
+  /**
+   * Press on a thing and wait until the hand has it. A press on one of his stacks takes the stack that lies highest
+   * over it (the lead's B4132, B4197: the mend of src/hands/sources/mouse.ts; `topStacks` of the reach's bench, as the
+   * 19 rows restated with it): where another of his stacks lies on the one named, the hand is waited for with that
+   * top one, and the one that lay under it must not have moved by the tick the hand has the top one (B4197, 2b).
+   */
   const grab = (id: string): boolean => {
     to(id, 0.4);
     run(0.25);
+    const stacks = port.playerMoney(world).filter((m) => m.id.startsWith("stack."));
+    const named = stacks.find((m) => m.id === id);
+    const tops = named ? topStacks(world) : [];
+    const over = named
+      ? stacks
+          .filter((m) => tops.includes(m.id) && Math.hypot(m.p[0] - named.p[0], m.p[2] - named.p[2]) < 0.03 && m.p[1] > named.p[1] + 1e-6)
+          .sort((a, b) => b.p[1] - a.p[1])[0]
+      : undefined;
+    const takes = over ? over.id : id;
+    const underAt = over && named ? ([...named.p] as Vec3) : null;
     down();
-    for (let i = 0; i < 300 && world.hands[mouse.active()].holds !== id; i++) tick();
-    if (world.hands[mouse.active()].holds !== id) {
-      p.failed.push(`${world.tick}: the ${mouse.active()} hand did not get ${id}`);
+    for (let i = 0; i < 300 && world.hands[mouse.active()].holds !== takes; i++) tick();
+    if (world.hands[mouse.active()].holds !== takes) {
+      p.failed.push(`${world.tick}: the ${mouse.active()} hand did not get ${takes}`);
       up();
       return false;
+    }
+    if (underAt) {
+      const now = port.shape(world, id)?.p;
+      const upMm = now ? 1000 * Math.abs(now[1] - underAt[1]) : Infinity;
+      const alongMm = now ? 1000 * Math.hypot(now[0] - underAt[0], now[2] - underAt[2]) : Infinity;
+      if (!(upMm <= UNDER_HEIGHT_MM)) p.failed.push(`${world.tick}: ${id} lay under ${takes} and its height changed ${upMm.toFixed(1)} mm when the hand took ${takes}`);
+      if (world.hands.left.holds === id || world.hands.right.holds === id) p.failed.push(`${world.tick}: ${id} lay under ${takes} and a hand holds it`);
+      p.tookTop.push({ tick: world.tick, pressed: id, took: takes, underUpMm: upMm, underAlongMm: alongMm });
     }
     run(0.5);
     return true;
@@ -273,6 +307,11 @@ describe("a whole hand by mouse hands and keys on the real table, against the re
   it("seed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended", () => {
     const p = playByMouse(5);
     sane(p);
+    // the mend's own point (B4197, 2b): this hand lays one of his stacks on another past the line and then presses the
+    // lower one; the hand takes the top one, and the lower one is not pulled out from under it
+    console.log(p.tookTop.map((t) => `tick ${t.tick}: pressed ${t.pressed}, the hand took ${t.took}; ${t.pressed} moved ${t.underUpMm.toFixed(2)} mm in height, ${t.underAlongMm.toFixed(2)} mm along the felt`).join("; "));
+    expect(p.tookTop.length, "a press on a stack with another of his on it").toBeGreaterThan(0);
+    for (const t of p.tookTop) expect(t.underUpMm, `${t.pressed} under ${t.took} at tick ${t.tick}, height`).toBeLessThanOrEqual(UNDER_HEIGHT_MM);
     expect(kinds(p)).toEqual(["ante_paid", "move:call", "move:call", "cards_swapped", "move:raise", "move:call", "hand_shown", "hand_ended"]);
   }, LONG);
 
