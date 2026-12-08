@@ -367,27 +367,27 @@ describe("the pieces and the loops", () => {
       world.talk.started = [];
       sound.system.draw?.(world, { ...live, tick, frame: -1 });
     };
-    for (let tick = 111; tick < 190; tick++) draw(tick);
-    // Sal's next line, on the tick the first ends by the night: the row of the first with another id and tick.
+    for (let tick = 111; tick <= 190; tick++) draw(tick);
+    // Sal's next line, on the tick the first ends by the night: the row of the first with another id and tick. A row
+    // of tick 190 is played on the draw of tick 191, as every row is.
     const row = world.sound.events.find((e) => e.id === "A1.02");
     expect(row?.key).toBe("line:Sal");
     world.sound.events.push({ ...(row as NonNullable<typeof row>), tick: 190, id: "D2.01" });
-    draw(190);
-    type Waits = { waitingForFile: number; waitingForLine?: number };
-    const waits = (): Waits => sound.parts().player?.stats() as Waits;
+    draw(191);
+    const waits = () => sound.parts().player?.stats() ?? { waitingForFile: NaN, waitingForLine: NaN };
     expect(startsOf(audio, 1.5).length).toBe(1);
     expect([waits().waitingForFile, waits().waitingForLine]).toEqual([0, 1]);
     await settle();
-    for (let tick = 191; tick < 199; tick++) draw(tick);
+    for (let tick = 192; tick < 200; tick++) draw(tick);
     // Eight ticks on it has not started and the held line has not been told to stop.
     expect(startsOf(audio, 1.5).length).toBe(1);
     expect(held.stopped).toBeNull();
-    draw(199);
+    draw(200);
     const [, next] = startsOf(audio, 1.5);
     expect(next.started?.offset).toBe(0);
     expect([waits().waitingForFile, waits().waitingForLine]).toEqual([0, 0]);
-    // The held line is ended by the next one no sooner than its own end.
-    if (held.stopped !== null) expect((held.stopped as number) - TUNING.stopFadeSeconds).toBeGreaterThanOrEqual((held.started?.when ?? NaN) + 1.5 - 1e-9);
+    // The next one starts no sooner than the held line's own end.
+    expect(next.started?.when ?? NaN).toBeGreaterThanOrEqual((held.started?.when ?? NaN) + 1.5 - 1e-9);
   });
   it("skips a sound whose file is not loaded, counts it, and goes on", async () => {
     const { audio, sound, night } = await page({ without: [1, 2, 3, 4, 5].map((n) => `audio/opus/sfx/cards.deal.${n}.ogg`) });

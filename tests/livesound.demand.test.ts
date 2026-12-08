@@ -167,7 +167,7 @@ describe("a line called while its decode has not landed (the lead's B3654 A)", (
     to(next + 1);
     // On time by the night, and decoded: it is not started, and the held line is not told to stop.
     // It waits for the line before it, not for a file: the two are counted apart (the lead's B3783 (2)).
-    const waits = player.stats() as ReturnType<typeof player.stats> & { waitingForLine?: number };
+    const waits = player.stats();
     expect([waits.started, waits.waitingForFile, waits.waitingForLine, waits.notLoaded, waits.late]).toEqual([1, 0, 1, 0, 0]);
     expect(first.stopped).toBeNull();
     to(next + lag);

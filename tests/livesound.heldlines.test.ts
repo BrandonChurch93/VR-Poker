@@ -22,8 +22,10 @@
 // THE THIRD ROW (the lead's B3771 (2)): a row of the talk (a moment, momentId) says several lines, and its first
 // line tells which come after. Of the LATER lines of a row (the same momentId as a line no more than 20 s of
 // ticks before them), 0 are held, at x1, x4 and x10: a row's later lines are asked for at the row's start.
-// Before: 56, 27 and 51 of the three nights at x1. The first line of a row is not in this count (54, 24, 39
-// held at x1): the talk tells of it on the tick it starts.
+// Before: 56, 27 and 51 of the three nights at x1. The first line of a row is not in this count: the talk tells
+// of it on the tick it starts (54, 24 and 39 first lines held at x1 on the trial; 60, 27 and 42 with the second
+// row's change alone, where a line that waits for the line before it is counted held; 56, 28 and 42 with this
+// row's change too. pipeline/sound/heldlines.mjs prints them).
 //
 // What is real and what is made up in the nights: pipeline/sound/lib/heldnight.mjs. The samples are the
 // shipped opus file of the line, decoded by ffmpeg. Nobody here can hear: this is a count of samples.

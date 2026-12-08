@@ -77,7 +77,10 @@ export interface PlayerStats {
   running: boolean;
   started: number;
   playing: number;
+  /** Rows held for their file: on its way, or fetched and not decoded. */
   waitingForFile: number;
+  /** Lines that wait for the held line before them under their key (the tail, see `play`): their file is not what they wait for. */
+  waitingForLine: number;
   notLoaded: number;
   late: number;
   unknown: number;
@@ -843,7 +846,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
         // joins the night at the place it has come to, as before.
         // A line that waits for the held line before it (the tail, see `play`) is not started before its tick.
-        if ((notBefore.get(key) ?? 0) > world.tick) continue;
+        const since = notBefore.get(key);
+        if (since !== undefined) {
+          if (since > world.tick) continue;
+          // Its wait for the line is over: from here on it waits for nothing but its file.
+          notBefore.delete(key);
+        }
         if (begin(row, isOnDemand ? 0 : Math.max(0, world.tick - row.tick - 1), !isOnDemand && row.kind === "line")) {
           waiting.delete(key);
           notBefore.delete(key);
@@ -869,7 +877,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
