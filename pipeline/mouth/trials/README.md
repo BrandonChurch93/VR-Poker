@@ -2224,3 +2224,22 @@ A mend would be one number of Sal's fit (giveBackClosingAtJawOpen 0.43 to the la
 (film 0.1927 by his file, over 0.19; rough 0.1823 by his file, under 0.19 with or without the fit), and jawOpen's step on the moved points grows
 (the report's largestAddedOpeningAtJawOpen0749Mm, 0.742 mm now, would be 2.12 mm at 0.24), which is what tests/scene.sal.lip-rim.test.ts (a) and the
 sip's rows read. NOT made: nothing changes in a head file before the lead's word (B3746 (4)).
+
+## B3824 (4): the count by dark lines between teeth: NO ROW (10:17 AM MT, Dec 8)
+`toothlines.py --share s --win w [--sweep] name=<png>@x0,y0,x1,y1[:mask]`: along the lit upper row, the columns where the strip's Lum falls under the
+share s of the row's own Lum (the greatest in a window of w of the strip's width), counted as dark lines; teeth = lines + 1 inside the row's ends.
+Read on a /tmp copy of the approved F1 (crop 1630,470,1900,600, two masks of the row) and on m228's base cells (Sal rough and film, F1.03 f124, front and seat).
+MEASURED: at share 0.96, window 0.06: the copy 5 by both masks; rough front 6, film front 7, rough seat 6, film seat 7. One step to either side the copy
+reads 3 (0.95, 0.06), 4 (0.97, 0.06), 5 or 7 (0.96, 0.08), 6 or 4 (0.96, 0.10); the cells stay 6 to 7 for shares 0.80 to 0.98 at windows 0.06 to 0.08.
+The two lines asked: (1) one setting gives the readers' 5 on the copy, and it is a single point: each neighbour setting gives 3, 4, 6 or 7, and what it
+counts on the copy are bands 8 to 21 px wide in a strip of 92 to 125 px, the round shading of painted teeth, not seams. (2) At that setting rough reads 6,
+which a bar of the copy's 5 within 20 percent (4 to 6) passes while the readers count 7 to 8 there: not red on base. So no row; the count stays the
+readers' item by name. NOT MET stays as the readers have it.
+
+## B3824 (5): film's row 4 read first (10:17 AM MT, Dec 8)
+No draw: the film stills of m228's base in hand (part mask and lit, F1.03 f124). The lower row's colour of the mask (G over R and B by more than 25).
+MEASURED: front cell 6 px in 1 piece, x 390 to 395, y 213 to 214 (lit there about 226,181,154); seat cell 80 px in 2 pieces (x 190 to 194, y 100 to 101,
+10 px; x 197 to 223, y 100 to 102, 70 px). SEEN in the 6x picture (m228_film_row4.png, the lit cell over its mask): two pale slivers of the lower row over
+the lower lip's top edge, the second at about x 427 to 445, y 215 to 216 and under the mask's threshold; the first stands where rough UC's bump stands
+(x 390 to 406). So film's base shows the lower row's tops over the lip at the laugh by 1 to 3 px; rough's base shows none; UC and UB show the bump.
+The mend (the lower row's tops set down in the fit, one change, bench first) is not begun.
