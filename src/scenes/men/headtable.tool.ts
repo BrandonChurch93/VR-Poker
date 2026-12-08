@@ -109,6 +109,21 @@ const readOf = async (man: (typeof HEAD_TABLE_MEN)[number], tier: Tier): Promise
   const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
   // Deep (z): half the depth of the skin at and above the eyes' height, as Sal's (the lead's B2948: within 20 mm of the skin at the brow); the middle stays the whole box's.
   half.z = skull.getSize(new THREE.Vector3()).z * 0.5;
+  // Last, on his seat: what his reach counts the late steps of a push's clip from (src/scenes/men/latestep.ts).
+  const reach =
+    man === "vince"
+      ? await (async () => {
+          const m = await import("../vince/built/man");
+          m.seatVince(joined as never, config);
+          return m.reachVince(joined as never, config);
+        })()
+      : await (async () => {
+          const m = await import("../donnie/built/man");
+          m.seatDonnie(joined as never, config);
+          return m.reachDonnie(joined as never, config);
+        })();
+  if (!reach) throw new Error(`${man}: no reach was made from the ${tier} body file`);
+  const late = reach.lateTable();
   return {
     spine: spine.map((o) => o.name),
     neck: { at: b.neck.position.toArray().map(r6), q: b.neck.quaternion.toArray().map(r6) },
@@ -120,11 +135,19 @@ const readOf = async (man: (typeof HEAD_TABLE_MEN)[number], tier: Tier): Promise
     eyesOwn: { left: eyes[0]!.toArray().map(r5), right: eyes[1]!.toArray().map(r5) },
     numbers: head.numbers,
     sips: Object.fromEntries([...(joined.sips as ReadonlyMap<string, unknown>)].sort(([a], [c]) => (a < c ? -1 : 1))),
+    late,
   } as Read;
 };
 
 /** The most the rough head's box may stand off the film head's, metres, before the tool stops. STARTING NUMBER: 0.005. */
 export const HEAD_TIERS_APART_M = 0.005;
+
+/**
+ * The most a length of the late steps' table may differ between the rough and the film body, metres, before the tool
+ * stops. STARTING NUMBER: 0.005, the head's box's. MEASURED Dec 8, 2026: Vince 0.00377 (the pads of his rough hand
+ * reach that much lower under the wrist), Donnie 0.00033.
+ */
+export const LATE_TIERS_APART_M = 0.005;
 
 /** The text of a man's head table: from the film files; the rough files must hang the same bones in the same places, and how far the rough head's box stands off is written into it. */
 export const headTableText = async (man: (typeof HEAD_TABLE_MEN)[number]): Promise<string> => {
@@ -134,7 +157,27 @@ export const headTableText = async (man: (typeof HEAD_TABLE_MEN)[number]): Promi
     if (JSON.stringify(film[part]) !== JSON.stringify(rough[part])) throw new Error(`${man}: ${part} is ${JSON.stringify(rough[part])} in the rough files and ${JSON.stringify(film[part])} in the film ones`);
   }
   const far = (a: readonly number[], c: readonly number[]): number => Math.max(...a.map((x, i) => Math.abs(x - c[i]!)));
-  const roughApart = { middleM: r5(Math.hypot(...film.middleOwn.map((x, i) => x - rough.middleOwn[i]!))), halfM: r5(far(film.halfM, rough.halfM)), boxOf: rough.boxOf };
+  // The late steps' table is the ROUGH body's: the tier the game's page draws (src/main.ts, `defaults`), and the one
+  // the whole nights of tests/men.headdrawn.test.ts are read on. The film body must have the same clips, first
+  // touches and kept steps; how far its lengths stand off is written beside it (a way of that much more or less can
+  // be one step more or fewer where it stands that near a whole count of steps).
+  const apart = (a: unknown, c: unknown, at: string): number => {
+    if (typeof a === "number" && typeof c === "number") return Math.abs(a - c);
+    if (a === null || c === null || typeof a !== "object" || typeof c !== "object") {
+      if (a !== c) throw new Error(`${man}: the late steps' table at ${at} is ${JSON.stringify(c)} in the rough files and ${JSON.stringify(a)} in the film ones`);
+      return 0;
+    }
+    const ka = Object.keys(a as object), kc = Object.keys(c as object);
+    if (ka.length !== kc.length || ka.some((key, i) => key !== kc[i])) throw new Error(`${man}: the late steps' table at ${at} has ${kc.join(", ")} in the rough files and ${ka.join(", ")} in the film ones`);
+    return Math.max(0, ...ka.map((key) => apart((a as Record<string, unknown>)[key], (c as Record<string, unknown>)[key], `${at}.${key}`)));
+  };
+  for (const [name, clip] of Object.entries(film.late.clips)) {
+    const other = rough.late.clips[name];
+    if (!other || JSON.stringify([clip.first, clip.steps, clip.kept]) !== JSON.stringify([other.first, other.steps, other.kept])) throw new Error(`${man}: ${name}'s first touch, steps or kept steps are not the same in the rough and the film body`);
+  }
+  const lateM = apart(film.late, rough.late, "late");
+  if (lateM > LATE_TIERS_APART_M) throw new Error(`${man}: the late steps' table of the rough body stands ${lateM} m off the film body's; the most let through is ${LATE_TIERS_APART_M}`);
+  const roughApart = { middleM: r5(Math.hypot(...film.middleOwn.map((x, i) => x - rough.middleOwn[i]!))), halfM: r5(far(film.halfM, rough.halfM)), boxOf: rough.boxOf, lateM: Math.round(lateM * 1e9) / 1e9 };
   if (roughApart.middleM > HEAD_TIERS_APART_M || roughApart.halfM > HEAD_TIERS_APART_M) throw new Error(`${man}: the rough head's box stands ${JSON.stringify(roughApart)} off the film head's; the most let through is ${HEAD_TIERS_APART_M} m`);
   const about =
     "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn " +
@@ -144,9 +187,11 @@ export const headTableText = async (man: (typeof HEAD_TABLE_MEN)[number]): Promi
     "a marked neck's skirt left out; `boxOf` says what was counted) in the head root's own axes, from the film head; in z the half depth of the skin at and " +
     "above the eyes. `eyesOwn`: his eyeballs there. `numbers`: what the face player is told of his head. `sips`: his sips' rows as his drawer reads them " +
     "from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and " +
-    "half sizes stand off, metres. tests/men.headdrawn.test.ts holds it equal to the files.";
+    "half sizes stand off, metres, and (`lateM`) the most a length of `late` differs in the film body. `late`: what his reach counts the late steps of a push's " +
+    "clip from (src/scenes/men/reach.ts, `lateTable`; src/scenes/men/latestep.ts), from the ROUGH body on his seat (the tier the game's page draws). " +
+    "tests/men.headdrawn.test.ts holds it equal to the files.";
   const from = Object.fromEntries((["body", "head"] as const).flatMap((part) => (["film", "rough"] as const).map((tier) => [`${part}.${tier}`, `${partFile(man, part, tier)} blob ${blobOf(partFile(man, part, tier))}`])));
-  const table: HeadTable = { about, from, ...film, roughApart };
+  const table: HeadTable = { about, from, ...film, late: rough.late, roughApart };
   return `${JSON.stringify(table, null, 1)}\n`;
 };
 

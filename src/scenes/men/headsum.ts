@@ -5,7 +5,8 @@
 // the built man's head is drawn. The hands' head ball, the shop's clippers and aim and the table's fan read where
 // his head IS. His system runs where no built file is held and no three.js is loaded, so this is his drawer's sum
 // (src/scenes/<man>/built/man.ts, `drawAt`) done again from made numbers, in the drawer's own order:
-//   1. the pose: what is drawn of him on the tick (src/scenes/men/drawn.ts, `drawnAt`, his own book), laid on the
+//   1. the pose: what is drawn of him on the tick (src/scenes/men/drawn.ts, `drawnAt`, his own book; on a push's
+//      clip whose first touch is late the step his reach draws: src/scenes/men/latestep.ts over head.json), laid on the
 //      turns of the bones from the first to `chest` on every step of every performance (the arms' table, arms.json)
 //      by the going-over's own rule (src/scenes/men/mix.ts); `neck`, `head` and the head's mount hang under `chest`
 //      where the head's table has them (head.json: no performance of his file moves them);
@@ -18,7 +19,6 @@
 //   4. the middle of the box of his head's skin in the head root's own axes (head.json), carried by the mount.
 // NOT IN IT (tests/men.headdrawn.test.ts prints how near it stands with these left out, and holds the bars):
 //   - the file of the line he says (its nods and lifts on the head's pitch): the system holds no line's file;
-//   - the reach's later step of a push's clip (src/scenes/men/reach.ts, `drawnOf`): it is read from his body's file;
 //   - of Donnie's laugh laid over the action he is in (src/scenes/men/laughover.ts; its turns of the spine ARE summed):
 //     the less of it his drawer lays where an arm does not reach back to where the hand was.
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
@@ -31,6 +31,7 @@ import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
+import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
 import { cardOnWay, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
@@ -55,7 +56,9 @@ export interface HeadTable {
   numbers: HeadNumbers;
   /** His sips' rows by the clip's name, as his drawer reads them from the clips as posed (his man.ts, `sips`). */
   sips: Record<string, SipRow>;
-  roughApart: { middleM: number; halfM: number; boxOf: string[] };
+  roughApart: { middleM: number; halfM: number; boxOf: string[]; lateM: number };
+  /** What his reach counts the late steps of a push's clip from (src/scenes/men/latestep.ts; `Reach.lateTable`). */
+  late: LateTable;
 }
 
 /** What a man's scene gives the sum (src/scenes/<man>/built/headdrawn.ts). */
@@ -75,6 +78,8 @@ export interface HeadSpec {
   breath: "own" | "face";
   /** True (Donnie): with the face in steps the shoulders are still held between his body's steps while a card is on its way to him. */
   cardHold: boolean;
+  /** The clip his body plays for an action and variant of the puppet's (his played.ts, `playedFor`): the reach's later step of a push's clip is counted with it. */
+  clipOf(action: string, variant: number): string | null;
   /**
    * Given (Donnie): his drawer lays a laugh over the action he is in (src/scenes/men/laughover.ts). `home`: the
    * performance whose first step the laugh's turns are counted from; `isLaugh`: whether a clip is one a laugh of his
@@ -159,6 +164,8 @@ export interface HeadSum {
   next(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): HeadSummed;
   /** The half sizes and the least of them: the same on every tick. */
   size: { halfM: Vec3; radiusM: number };
+  /** For a row: the pose the sum lays on `tick` (the clip and its step) and how much of a laugh it lays over it (0: none). */
+  laidAt(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): { name: string; step: number; laugh: number };
 }
 
 export const makeHeadSum = (spec: HeadSpec): HeadSum => {
@@ -258,7 +265,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     return size < 0 ? qBack(q) : q;
   };
 
-  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>): HeadSummed => {
+  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number }): HeadSummed => {
     const s = world.men[man];
     const clock = clockNumbers(c);
     const k = clock.tickHz / clock.puppetStepHz;
@@ -434,7 +441,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     };
 
     const now = drawnAt(book, s, tick, k, names);
-    const drawn = posed ?? o.drawn ?? now;
+    // What is drawn of him: his book's pose on the step his reach draws (a push's clip whose first touch is late).
+    const drawn = o.drawn ?? lateDrawn(table.late, world as unknown as LateWorld, s, posed ?? now, spec.clipOf, (of) => enteredAt(book, of, k, names));
     const laid = laidOf(drawn);
     const off = offOf(now);
     const offs = offsOf(now);
@@ -461,7 +469,13 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       spec.breath === "own"
         ? Math.sin((2 * Math.PI * ((Math.floor(tick / k) * k) / clock.tickHz)) / idle.breathSeconds)
         : Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth));
-    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)), oversOf(s, tick, k, drawn, off));
+    const overs = oversOf(s, tick, k, drawn, off);
+    if (said) {
+      said.name = drawn.name;
+      said.step = drawn.step;
+      said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
+    }
+    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)), overs);
     const q = qMul(seatTurn, end.Wm);
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
@@ -479,5 +493,10 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       return at(world, tick + 1, c, o, over ? drawnAt(book, s, tick, clock.tickHz / clock.puppetStepHz, names) : undefined);
     },
     size,
+    laidAt: (world, tick, c, o) => {
+      const said = { name: "", step: 0, laugh: 0 };
+      at(world, tick, c, o, undefined, said);
+      return said;
+    },
   };
 };
