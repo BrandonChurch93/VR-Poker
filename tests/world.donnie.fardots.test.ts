@@ -89,8 +89,8 @@ const DOTS_BAR = 0;
 // clause (b) of the opening: a piece counts when every px of it lies, by its middle, within this many px of the lips' line (B3934 (1))
 const LINE_PX = 1;
 // what clause (b) took, in px, when the rows were read on the heads named in TOOK_ON (each row's line prints the live count beside it)
-const TOOK: Record<"rough" | "film", Record<number, number>> = { rough: { 40: 1, 71: 4, 100: 6, 125: 0 }, film: { 40: 0, 71: 0, 100: 0, 125: 7 } };
-const TOOK_ON: Record<"rough" | "film", string> = { rough: "rough bb3f2c36", film: "film ac37fba3" };
+const TOOK: Record<"rough" | "film", Record<number, number>> = { rough: { 40: 3, 71: 0, 100: 1, 125: 0 }, film: { 40: 0, 71: 0, 100: 0, 125: 7 } };
+const TOOK_ON: Record<"rough" | "film", string> = { rough: "rough 6107db5c", film: "film 4b6d3804" };
 // B3987 (1): the most px clause (c), the slit, may take at one tick
 const SLIT_MOST = 8;
 type Tier = "rough" | "film";
