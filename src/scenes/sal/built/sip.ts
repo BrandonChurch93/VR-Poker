@@ -128,7 +128,7 @@ export interface SipRig {
    * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
    * wrist, tests/scene.sal.walkhome-cutters).
    */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number): boolean;
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number, justCut?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   /**
    * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
@@ -927,7 +927,7 @@ export const makeSipRig = (
       }
       root.updateMatrixWorld(true);
     },
-    clearStandingGlass(world, towardGrip = false) {
+    clearStandingGlass(world, towardGrip = false, justCut = false) {
       const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
@@ -1136,7 +1136,14 @@ export const makeSipRig = (
         const py0 = uReach;
         const pz0 = -Math.SQRT1_2 * (1 - uReach);
         const pn = Math.hypot(px0, py0, pz0) || 1;
-        const gm = gripShare * u;
+        // The grip's weight in the push. On the step a reaching sip is cut and the two after it (`justCut`; the
+        // mix's shares there are 0.978, 0.910, 0.800 of 9 steps) the weight keeps the share until his hand is
+        // past the glass (0.16 where `u` has 0.04), so the push is continuous with the sip's own guard the
+        // step before (share 1): by `u` from the cut's step the direction changed its side in one step where
+        // his chest stood low (tests/scene.sal.walkhome-seeds: 66.2 mm on seed 8, the seventh cutter, a sip
+        // cut at its step 8). From the third step after the cut, and where nothing was cut, share x `u` as it
+        // stood, to the bit: the ninth cutter needs the turn there (67.0 mm over his own with the weight kept).
+        const gm = gripShare * (justCut ? Math.max(0, Math.min(1, (nearDx + 0.16) / 0.12)) : u);
         const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
         const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
         const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
