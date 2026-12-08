@@ -1,0 +1,29 @@
+Hands, two prints at the trial place fwd 40, side 60, turn -60, heel 20 (asked by the lead at 1:16 PM MT). No build, no bar moved.
+Stills read: /tmp/wp/eh/t10 (film, with and without the arm; film with the lamp alone, four castings), all drawn from the read tree
+f21c901e74c87323f77b9de3eb03684754ca4fe8 with 0 changes (records beside the stills in this folder).
+
+(a) The px of his head that differ on film between the still with the arm and the one without.
+  Head (skin and ears, no neck) 13,753 px; the arm on it 246 px. Outside the arm, differing by more than 16 of 255: 1,559 px
+  (699 after a 1 px opening), box x 625-727, y 221-348.
+  The arm's shade: only world.light.lamp casts (src/world/lights.ts: lamp.castShadow true, the wide and the others false). In the
+  stills with the lamp alone, at the same tick in one page, the still with every shape casting as it is, the one with the player's
+  shapes not casting, the one with only the player's casting and the one with nothing casting: head px outside the arm that differ
+  by more than 2 of 255 between any two of them: 0. (The casting does change the picture elsewhere: as it is against nothing
+  casting 38,827 px over 16, all inside x 190-1051, y 399-764, the table and below; as it is against the player's shapes not
+  casting 26,951 px, x 503-1051, y 401-764.)
+  So the arm casts no shade on his head at this place. The 1,559 px are his head standing elsewhere in the two stills (2.25 mm apart,
+  the arm led away step by step before the second still): the no-arm still moved 1 px down leaves 47 px (opened) of the 699.
+  The full still of the lamp's run against the full still of the other run (same commit, two pages): 0 head px over 16.
+
+(b) The wrist's bend by the reader (pipeline/look/bench/hands_tools/press_read.ts, the reader's own wrist, his head with his eyes on
+  his cards): 77.8 degrees at the trial place against the 75 of row (b) of tests/hands.elbow-high. (On the page's own wrist and head
+  at the pressed tick the same reader gives 65.)
+  Grid: fwd 30..50 by 2, side 50..70 by 2, turn -100..-20 by 5, heel 0..40 by 4. Places whose wrist lies within 10 mm of the trial
+  one: 495; bend 35.9 to 122.9; at 75 or under: 272; of those, rows (a) to (d) of the press all met on rough: 80.
+  The four nearest that are met on film too (mm off the trial wrist | place | bend | (a) | (b) | (c) | (d) | (e), rough / film):
+    0.8 | 38,62,-50,20 | 68 | 0.667 / 0.667 | 0.558 / 0.550 | 0 / 0 | 0.006 / 0.006 | 0.136 NOT MET
+    2.7 | 38,64,-45,20 | 62 | 0.665 / 0.661 | 0.509 / 0.500 | 0 / 0 | 0.006 / 0.006 | 0.141 NOT MET
+    3.6 | 40,62,-55,20 | 72 | 0.672 / 0.670 | 0.593 / 0.592 | 0 / 0 | 0.007 / 0.007 | 0.143 NOT MET
+    3.8 | 38,60,-55,20 | 74 | 0.672 / 0.671 | 0.597 / 0.602 | 0 / 0 | 0.005 / 0.005 | 0.129 NOT MET
+  Bars: (a) 0.60 or more, (b) 0.50 or more, (c) 0 px, (d) 0.10 or less, (e) 0.20 m or more. (b) at 38,64,-45,20 stands on the bar
+  on film (0.500). None of these was drawn on the page; P5's rows (i) and (ii) were not read at them.
