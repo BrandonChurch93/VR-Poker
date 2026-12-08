@@ -32,10 +32,15 @@ MEASURED, a fault of the first build and its mend: on 38813741 the piece read Lu
 MEASURED, the tile itself (public/models/hands/sleeve-tile.rough.png, cut by pipeline/blender/hands/cut_sleeve_tile.py
   from the plain rows of the sleeve's island, columns 736 to 1247, which come round in exactly 512):
   Lum 88.7, sd 29.83; its broad part (a blur a sixteenth of the tile wide) sd 3.23, 0.012 of its variance, lightest
-  96.4, darkest 80.9. It comes round every 143.9 mm along the arm and once round the arm; 4.1 times along the piece in
-  view in this still.
-UNKNOWN: whether the broad part's coming round is seen in the still. My fold of the still by the tile's place read
-  alike on both stills (0.298 without the tile, 0.231 with it), so it reads the lamp's fall across the arm, not the tile.
+  96.4, darkest 80.9. It comes round every 143.9 mm along the arm and once round the arm; 7.2 times along the piece in
+  view in this still (1.03 m of the piece is in view, by a tube fitted to the still's own depths: radius 38.7 mm,
+  points 1.2 mm off it).
+  SET RIGHT at 1:58 PM: this line first said "4.1 times". That count stood on my reader's place up the arm, which is
+  one number a triangle (its middle), not a place a px; the piece above the elbow is two rings of long triangles, so
+  the count was wrong. The four lines of likeness above do not use that place; they stand.
+UNKNOWN: whether the broad part's coming round is seen in the still. My fold of the still by the tile's place (0.298
+  without the tile, 0.231 with it) stood on the same wrong place and reads nothing; it is withdrawn, with the reason
+  I gave for it.
 UNKNOWN: px changed at the rest pose (the tile takes over between 0.24 and 0.27 m by the place along the arm alone,
   not by the stretch). Not drawn.
 UNKNOWN: ms on a real card. The software drawer is the only one on this machine.
