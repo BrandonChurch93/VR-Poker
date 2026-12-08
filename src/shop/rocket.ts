@@ -24,6 +24,7 @@
 import type { Quat, Thing, Vec3, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
 import { SEATS } from "../scenes/table/layout";
+import { groundAt } from "../scenes/table/things";
 
 /** The shop's word of a launched rocket. */
 export interface ShopRocket {
@@ -62,6 +63,26 @@ const MOVED_M = 0.001;
 
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 const finite4 = (v: unknown): v is Quat => Array.isArray(v) && v.length >= 4 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]) && Number.isFinite(v[3]);
+
+/**
+ * THE GUARD ON A PRESS (the lead's B4028 (1), Dec 8, 2026: "a press is not taken unless the rocket lies on the
+ * felt"). True when the thing `id` is in the room, on the table as the table says it (`where`), in no hand, and
+ * over the felt as the table's own ground says (not the rail). Found: with the flare on the felt Sal serves the
+ * rocket to the floor by the seat; launched from there its path ran under the table and came up through the top
+ * (38 ticks, the lowest 752.0 mm under the rail's top; tests/shop.rocketflight.test.ts).
+ * A PRESS is a script's or a gag's (src/shop/system.ts, handlePress). The hands' own launch is no press: a rocket
+ * held in the lit lighter's flame (src/shop/hears.ts, worksHeard) goes to the engine as it did; this guard does
+ * not read it.
+ */
+export const rocketLiesOnTheFelt = (world: Readonly<World> | null | undefined, id: string | null): boolean => {
+  const list = world?.things?.list;
+  if (id === null || !Array.isArray(list)) return false;
+  for (const t of list) {
+    if (!t || t.id !== id || t.where === "away") continue;
+    return t.where === "table" && (t.heldBy ?? null) === null && finite3(t.p) && groundAt(t.p[0], t.p[2]).name === "felt";
+  }
+  return false;
+};
 
 /** The world's word of a launched rocket, or null: none tonight, or a row that is not whole. */
 export const shopRocketOf = (world: Readonly<World> | null | undefined): ShopRocket | null => {

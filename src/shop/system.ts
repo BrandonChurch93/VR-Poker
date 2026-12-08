@@ -33,6 +33,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { grabsHeard, newWorkMemory, poursHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
+import { rocketLiesOnTheFelt } from "./rocket";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -57,7 +58,7 @@ export interface ShopSystemOptions {
 export interface RefusedShopPress {
   readonly press: string;
   readonly tick: number;
-  readonly why: "not a use" | "not a hand on a man" | "not served tonight";
+  readonly why: "not a use" | "not a hand on a man" | "not served tonight" | "the rocket does not lie on the felt";
 }
 
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
@@ -199,12 +200,21 @@ const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
   engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
 };
 
-const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
+/** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
+const newestRocket = (engine: ShopEngine): string | null => {
+  let uid: string | null = null;
+  for (const h of engine.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+  return uid;
+};
+
+const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[], world?: Readonly<World>): void => {
   if (press.startsWith(USE_PRESS)) {
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    // A launch is not taken unless the rocket lies on the felt (the lead's B4028 (1); src/shop/rocket.ts).
+    else if (world && action.item === "bottle_rocket" && action.kind === "launch" && !rocketLiesOnTheFelt(world, newestRocket(engine))) refused?.push({ press, tick: engine.tick, why: "the rocket does not lie on the felt" });
     else giveUse(engine, action);
     return;
   }
@@ -631,7 +641,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
-            handlePress(engine, p, refused);
+            handlePress(engine, p, refused, world);
           }
         }
       }

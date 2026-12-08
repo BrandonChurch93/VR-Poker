@@ -412,21 +412,27 @@ describe("the bottle rocket launched from the floor never goes under the table's
     const cz = x * v[1] - y * v[0];
     return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
   };
-  it("in a night that has the flare on the felt, a rocket bought, served to the floor and launched there: from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top", () => {
+  it("in a night that has the flare on the felt, a rocket bought, served to the floor and the launch pressed there: from the press to a flight's length after it no point of the rocket's solid that is over the felt or the rail is under that top", () => {
     /** The press of the launch: well after Sal has served the rocket (tick 412 of this take, MEASURED). */
     const PRESS = 700;
     const take = makeWorldTake({ preset: "shop.flare", ticks: 960, script: [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
     const lay = worldAt(take, PRESS - 1).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
     expect(lay, "the rocket is in the room before the press").toBeTruthy();
-    const said = shopRocketOf(worldAt(take, PRESS + 1));
-    expect(said, `the launch is taken; the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}`).not.toBeNull();
+    // Since the guard (B4028 (1)) the press is not taken there; the row reads the rocket as it is drawn either way:
+    // by the shop's word when it says a launched rocket, else where the table has it. The measure is as it was.
+    const FLIGHT = Math.round(skitterSeconds() * config.clock.tickHz);
     expect(lay!.where, "this row is for a rocket that lies by the floor").toBe("floor");
     const half = Math.max(...KINDS.bottle_rocket.size) / 2;
     const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
     let least = { m: Infinity, tick: -1, on: "" };
     const under: number[] = [];
-    for (let t = said!.since; t <= said!.until; t++) {
-      const pose = rocketPoseAt(said!, t);
+    let launched = 0;
+    for (let t = PRESS; t <= PRESS + FLIGHT; t++) {
+      const world = worldAt(take, t);
+      const said = shopRocketOf(world);
+      if (said) launched++;
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
       const axis = turned(pose.q as Q4, [1, 0, 0]);
       let low = Infinity;
       let on = "";
@@ -443,7 +449,7 @@ describe("the bottle rocket launched from the floor never goes under the table's
       if (low < least.m) least = { m: low, tick: t, on };
       if (low < -1e-6) under.push(t);
     }
-    const told = `the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}; launch on tick ${said!.since}, flight to tick ${said!.until}; ticks with a point of its solid under the table's top while over the table: ${under.length}${under.length ? ` (launch + ${under[0] - said!.since} to launch + ${under[under.length - 1] - said!.since})` : ""}; the lowest ${(least.m * 1000).toFixed(1)} mm against the top of the ${least.on} on tick ${least.tick} (launch + ${least.tick - said!.since})`;
+    const told = `the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}; the launch pressed on tick ${PRESS}, read to tick ${PRESS + FLIGHT}; ticks on which the shop says a launched rocket: ${launched}; ticks with a point of its solid under the table's top while over the table: ${under.length}${under.length ? ` (press + ${under[0] - PRESS} to press + ${under[under.length - 1] - PRESS})` : ""}; ${least.tick < 0 ? "no point of it is over the table on any tick" : `the lowest ${(least.m * 1000).toFixed(1)} mm against the top of the ${least.on} on tick ${least.tick} (press + ${least.tick - PRESS})`}`;
     console.log(`MEASURED ${told}`);
     expect(under, told).toEqual([]);
   });
