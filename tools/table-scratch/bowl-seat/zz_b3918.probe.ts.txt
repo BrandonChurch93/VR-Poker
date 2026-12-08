@@ -1,0 +1,199 @@
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Inputs, type InputSource, type Thing, type Vec3, type World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { BOWL_SEAT, HAND, gripPointOf, inItsSeat, radiusOf, system, wake } from "../src/scenes/table";
+import { peanutsOf } from "../src/scenes/table/peanut";
+import { HAND as SKIN, handPoints } from "../src/hands/skeleton";
+import { moreOf } from "../src/hands/system";
+import { PEANUT } from "../src/scenes/table/peanut";
+import { halfOf } from "../src/scenes/table";
+/** The bowl ends this near its place, metres (the lead's B3818 (2)). */
+const BOWL_STAYS_M = 0.02;
+/** The grip point comes this far over the bowl's middle, metres. */
+const OVER_MIDDLE_M = 0.02;
+const CLOSED_TICKS = 40;
+const far = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const f3 = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+
+type Way = { name: string; levelMmATick: number | null };
+const WAYS: readonly Way[] = [
+  { name: "level, 60 mm a tick", levelMmATick: 60 },
+  { name: "level, 160 mm a tick", levelMmATick: 160 },
+  { name: "straight from its rest in 50 ticks", levelMmATick: null },
+];
+
+const reach = (way: Way, straightTicks: number) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  /** The wrist's places, one a tick from the tick the reach begins, and the ticks on which the hand is closed. */
+  let places: Vec3[] = [];
+  let closedFrom = -1;
+  let n = 0;
+  let from = -1;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      const k = n - from;
+      if (from >= 0 && k >= 0 && k < places.length) {
+        const hand = inputs.hands.right;
+        hand.wrist = { p: places[k]!, q: hand.wrist.q };
+        // The scripted source at rest says `holds: null` ("the source says the hand holds nothing", core/world.ts,
+        // HandInput.holds), and the hands' system then gives no hold. A steered hand says nothing of what it
+        // holds: what its closing takes is the hands' (the hands' builder's find, Dec 8, 2026, 10:42 AM MT).
+        delete hand.holds;
+        if (k >= closedFrom && k < closedFrom + CLOSED_TICKS) {
+          hand.curl = [1, 1, 1, 1, 1];
+          hand.pinch = 1;
+        }
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const wrist = world.hands.right.wrist;
+  const rest: Vec3 = [wrist.p[0], wrist.p[1], wrist.p[2]];
+  const grip = gripPointOf(wrist);
+  const to: Vec3 = [home[0] - (grip[0] - rest[0]), home[1] + OVER_MIDDLE_M - (grip[1] - rest[1]), home[2] - (grip[2] - rest[2])];
+  const line = (a: Vec3, b: Vec3, ticks: number): Vec3[] => Array.from({ length: ticks }, (_, i) => [a[0] + ((b[0] - a[0]) * (i + 1)) / ticks, a[1] + ((b[1] - a[1]) * (i + 1)) / ticks, a[2] + ((b[2] - a[2]) * (i + 1)) / ticks] as Vec3);
+  let inWay: Vec3[];
+  if (way.levelMmATick === null) inWay = line(rest, to, straightTicks);
+  else {
+    const over: Vec3 = [rest[0], to[1], rest[2]];
+    const flat = Math.sqrt((to[0] - rest[0]) ** 2 + (to[2] - rest[2]) ** 2);
+    inWay = [...line(rest, over, 20), ...line(over, to, Math.max(1, Math.ceil(flat / (way.levelMmATick / 1000))))];
+  }
+  const stay: Vec3[] = Array.from({ length: CLOSED_TICKS }, () => [to[0], to[1], to[2]] as Vec3);
+  const back = [...inWay].reverse().slice(1);
+  back.push([rest[0], rest[1], rest[2]]);
+  places = [...inWay, ...stay, ...back];
+  closedFrom = inWay.length;
+  from = n;
+  let bowlAtClosing: Vec3 = [0, 0, 0];
+  let gripAtClosing: Vec3 = [0, 0, 0];
+  let farthest = 0;
+  let heldAfter: string | null = null;
+  /** The fastest hit row that names the bowl (a thing pushed into it by the hand), metres a second; 0 with none. */
+  let fastestHit = 0;
+  const hits: string[] = [];
+  const box = world.things.list.find((t) => t.kind === "cigar_box")!;
+  const boxHome: Vec3 = [box.p[0], box.p[1], box.p[2]];
+  for (let k = 0; k < places.length + 120; k++) {
+    night.engine.step(1);
+    farthest = Math.max(farthest, far(bowl.p, home));
+    if (k === closedFrom) {
+      bowlAtClosing = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      gripAtClosing = gripPointOf(world.hands.right.wrist);
+    }
+    if (k === closedFrom + 2) heldAfter = world.hands.right.holds;
+    for (const h of world.things.happened) if (h.what === "hit" && (h.id === bowl.id || h.on === bowl.id)) fastestHit = Math.max(fastestHit, h.speed ?? 0);
+    for (const h of world.things.happened) if (h.what === "hit" && (h.id === bowl.id || h.on === bowl.id)) hits.push(`${k}:${h.id} on ${String(h.on)} ${(h.speed ?? 0).toFixed(2)}`);
+  }
+  const made = peanutsOf(world.things).map((t) => t.id);
+  return { home, rest, to, ticksIn: inWay.length, bowlAtClosing, gripAtClosing, farthest, end: [bowl.p[0], bowl.p[1], bowl.p[2]] as Vec3, where: bowl.where, off: far(bowl.p, home), made, madeCount: world.things.made.peanut ?? 0, heldAfter, fastestHit, hits, boxOff: far(box.p, boxHome), boxWhere: box.where, bowlSeated: inItsSeat(bowl) };
+};
+
+
+// (2) The open hand led out of the SEATED bowl's opening with no lift.
+const leave = (how: { name: string; restIn?: number; westMmATick?: number }) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let places: Vec3[] = [];
+  let n = 0;
+  let from = -1;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      const k = n - from;
+      if (from >= 0 && k >= 0) {
+        const hand = inputs.hands.right;
+        hand.wrist = { p: places[Math.min(k, places.length - 1)]!, q: hand.wrist.q };
+        delete hand.holds;
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const wrist = world.hands.right.wrist;
+  const rest: Vec3 = [wrist.p[0], wrist.p[1], wrist.p[2]];
+  const grip = gripPointOf(wrist);
+  const g: Vec3 = [grip[0] - rest[0], grip[1] - rest[1], grip[2] - rest[2]];
+  const to: Vec3 = [home[0] - g[0], home[1] + OVER_MIDDLE_M - g[1], home[2] - g[2]];
+  const line = (a: Vec3, b: Vec3, ticks: number): Vec3[] => Array.from({ length: ticks }, (_, i) => [a[0] + ((b[0] - a[0]) * (i + 1)) / ticks, a[1] + ((b[1] - a[1]) * (i + 1)) / ticks, a[2] + ((b[2] - a[2]) * (i + 1)) / ticks] as Vec3);
+  const up: Vec3 = [rest[0], home[1] + 0.25 - g[1], rest[2]];
+  const over: Vec3 = [to[0], home[1] + 0.25 - g[1], to[2]];
+  const inWay = [...line(rest, up, 20), ...line(up, over, 20), ...line(over, to, 20), ...Array.from({ length: 10 }, () => [to[0], to[1], to[2]] as Vec3)];
+  const out = how.restIn ? line(to, rest, how.restIn) : line(to, [to[0] - 0.4, to[1], to[2]], Math.round(400 / how.westMmATick!));
+  places = [...inWay, ...out];
+  from = n;
+  const half = halfOf(bowl);
+  const outer = radiusOf(bowl);
+  const inner = PEANUT.inBowlM;
+  let seatedAtLeave = false;
+  let farthest = 0;
+  let deepest = 0;
+  let deepestWhat = "none";
+  let deepestLeaving = 0;
+  let leavingWhat = "none";
+  let leaveTicks = 0;
+  let crossTicks = 0;
+  let insideAtLeave = 0;
+  for (let k = 0; k < inWay.length + 240; k++) {
+    night.engine.step(1);
+    if (k === inWay.length - 1) seatedAtLeave = inItsSeat(bowl);
+    farthest = Math.max(farthest, Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2));
+    if (k < inWay.length - 1) continue;
+    const hand = world.hands.right;
+    const pts = handPoints("right", hand.wrist, hand.pinch, hand.curl, moreOf(world).right?.around ?? 0);
+    const balls: { c: Vec3; r: number; what: string }[] = [{ c: pts.wrist, r: SKIN.wristRadius, what: "wrist" }, ...pts.tips.map((c, f) => ({ c, r: SKIN.tipRadius, what: `tip ${f}` })), ...pts.knuckles.map((c, f) => ({ c, r: SKIN.knuckleRadius, what: `knuckle ${f + 1}` })), { c: pts.palmPoint, r: 0, what: "palm point" }];
+    const rim = bowl.p[1] + half;
+    const bottom = bowl.p[1] - half;
+    let crossed = false;
+    let inside = 0;
+    for (const b of balls) {
+      const rho = Math.sqrt((b.c[0] - bowl.p[0]) ** 2 + (b.c[2] - bowl.p[2]) ** 2);
+      const under = rim - (b.c[1] - b.r);
+      if (rho < inner && under > 0) inside++;
+      // The ball's ring of radii [rho - r, rho + r] overlaps the wall's [inner, outer], and its lowest point is under the rim (and it is not under the bowl).
+      if (rho + b.r > inner && rho - b.r < outer && under > 0 && b.c[1] + b.r > bottom) {
+        crossed = true;
+        if (under > deepest) { deepest = under; deepestWhat = `${b.what}, ${k - (inWay.length - 1)} ticks after the leave begins`; }
+        if (k > inWay.length - 1 && under > deepestLeaving) { deepestLeaving = under; leavingWhat = `${b.what}, on tick ${k - (inWay.length - 1)} of the leave`; }
+      }
+    }
+    if (k === inWay.length - 1) insideAtLeave = inside;
+    if (crossed) crossTicks++;
+    if (crossed && k > inWay.length - 1) leaveTicks++;
+  }
+  return { name: how.name, seatedAtLeave, farthest, off: Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2), where: bowl.where, seated: inItsSeat(bowl), deepest, deepestWhat, deepestLeaving, leavingWhat, leaveTicks, crossTicks, insideAtLeave, made: peanutsOf(world.things).length };
+};
+
+describe("zz b3918", () => {
+  it("(1) the cigar box pushed into the seated bowl by the hand led straight from its rest", () => {
+    for (const ticks of [50, 35, 25, 15]) {
+      const g = reach({ name: "straight", levelMmATick: null }, ticks);
+      console.log(`ZZ1 straight from its rest in ${ticks} ticks: hit rows that name the bowl ${g.hits.join("; ") || "none"}; the fastest ${g.fastestHit.toFixed(2)} m/s; the bowl's farthest ${(g.farthest * 1000).toFixed(1)} mm, it ends ${(g.off * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.bowlSeated)}; the cigar box ends ${(g.boxOff * 1000).toFixed(1)} mm from its place where "${g.boxWhere}"; peanuts made ${g.madeCount}; two ticks after the closing the hand holds ${String(g.heldAfter)}`);
+    }
+  }, 120000);
+  it("(2) the open hand led out of the seated bowl's opening with no lift", () => {
+    for (const how of [{ name: "straight back to where its wrist rested in 12 ticks", restIn: 12 }, { name: "level west at 5 mm a tick", westMmATick: 5 }, { name: "level west at 10 mm a tick", westMmATick: 10 }, { name: "level west at 20 mm a tick", westMmATick: 20 }, { name: "level west at 60 mm a tick", westMmATick: 60 }]) {
+      const g = leave(how);
+      console.log(`ZZ2 ${g.name}: on the last tick of its rest in the opening the bowl is in its seat ${String(g.seatedAtLeave)}, skin balls inside the opening under the rim ${g.insideAtLeave}, the deepest ball in the wall's ring ${(g.deepest * 1000).toFixed(1)} mm under the rim (${g.deepestWhat}); in the 240 ticks after it the bowl's farthest ${(g.farthest * 1000).toFixed(1)} mm, it ends ${(g.off * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}; ticks of the leave on which a skin ball is in the wall's ring under the rim ${g.leaveTicks}; the deepest such ball's lowest point under the rim ${(g.deepestLeaving * 1000).toFixed(1)} mm (${g.leavingWhat}); peanuts made ${g.made}`);
+    }
+  }, 120000);
+});

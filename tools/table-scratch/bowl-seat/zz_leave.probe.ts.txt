@@ -1,0 +1,142 @@
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Inputs, type InputSource, type Thing, type Vec3, type World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { BOWL_SEAT, HAND, gripPointOf, inItsSeat, radiusOf, system, wake } from "../src/scenes/table";
+import { PEANUT, peanutsOf } from "../src/scenes/table/peanut";
+import { halfOf } from "../src/scenes/table";
+import { HAND as SKIN, handPoints } from "../src/hands/skeleton";
+import { moreOf } from "../src/hands/system";
+const OVER_MIDDLE_M = 0.02;
+const putBackByHand = (off: number, mmATick: number, wait: number, upM: number, restIn: number) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  type Leg = { ticks: number; closed: boolean; to?: Vec3; bowlTo?: Vec3 };
+  let legs: Leg[] = [];
+  let bowlId = "";
+  let n = 0;
+  let from = -1;
+  let wrist: Vec3 = [0, 0, 0];
+  let restAt: Vec3 = [0, 0, 0];
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      let k = n - from;
+      n++;
+      if (from < 0 || k < 0) return inputs;
+      const hand = inputs.hands.right;
+      let leg: Leg | null = null;
+      for (const l of legs) {
+        if (k < l.ticks) { leg = l; break; }
+        k -= l.ticks;
+      }
+      if (!leg) {
+        hand.wrist = { p: wrist, q: hand.wrist.q };
+        delete hand.holds;
+        return inputs;
+      }
+      const left = leg.ticks - k;
+      if (leg.to && leg.to[0] === -1 && restIn > 0) wrist = [wrist[0] + (restAt[0] - wrist[0]) / left, wrist[1] + (restAt[1] - wrist[1]) / left, wrist[2] + (restAt[2] - wrist[2]) / left];
+      else if (leg.to && leg.to[0] === -1) wrist = [wrist[0] - mmATick / 1000, wrist[1], wrist[2]];
+      else if (leg.to) wrist = [wrist[0] + (leg.to[0] - wrist[0]) / left, wrist[1] + (leg.to[1] - wrist[1]) / left, wrist[2] + (leg.to[2] - wrist[2]) / left];
+      else if (leg.bowlTo) {
+        const b = w.things.list.find((t) => t.id === bowlId)!;
+        wrist = [wrist[0] + (leg.bowlTo[0] - b.p[0]) / left, wrist[1] + (leg.bowlTo[1] - b.p[1]) / left, wrist[2] + (leg.bowlTo[2] - b.p[2]) / left];
+      }
+      hand.wrist = { p: wrist, q: hand.wrist.q };
+      if (leg.closed) {
+        hand.pinch = 1;
+        hand.curl = [1, 1, 1, 1, 1];
+        hand.holds = bowlId;
+      } else delete hand.holds;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  bowlId = bowl.id;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const now = world.hands.right.wrist;
+  wrist = [now.p[0], now.p[1], now.p[2]];
+  restAt = [now.p[0], now.p[1], now.p[2]];
+  const grip = gripPointOf(now);
+  const g: Vec3 = [grip[0] - wrist[0], grip[1] - wrist[1], grip[2] - wrist[2]];
+  const at = (x: number, y: number, z: number): Vec3 => [x - g[0], y - g[1], z - g[2]];
+  legs = [
+    { ticks: 20, closed: false, to: [wrist[0], home[1] + 0.25 - g[1], wrist[2]] },
+    { ticks: 20, closed: false, to: at(home[0], home[1] + 0.25, home[2]) },
+    { ticks: 20, closed: false, to: at(home[0], home[1] + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, to: at(home[0] - 0.2, home[1] + 0.2 + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, bowlTo: [home[0] - off, home[1] + upM, home[2]] },
+    { ticks: 5, closed: true, bowlTo: [home[0] - off, home[1] + upM, home[2]] },
+    { ticks: wait, closed: false },
+    { ticks: restIn > 0 ? restIn : Math.round(400 / mmATick), closed: false, to: [-1, -1, -1] },
+  ];
+  from = n;
+  const letGoAt = 20 + 20 + 20 + 10 + 20 + 10 + 20 + 5;
+  let heldTicks = 0;
+  let atLetGo: Vec3 = [0, 0, 0];
+  let seatedAfter = -1;
+  const flatOff = () => Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2);
+  const leaveAt = letGoAt + wait;
+  const half = halfOf(bowl);
+  const outer = radiusOf(bowl);
+  const inner = PEANUT.inBowlM;
+  let deepest = 0;
+  let deepestWhat = "none";
+  let deepestRest = 0;
+  let crossTicks = 0;
+  let insideAtLeave = 0;
+  let seatedAtLeave = false;
+  let offAtLeave = 0;
+  let farthestAfter = 0;
+  for (let k = 0; k < leaveAt + 240; k++) {
+    if (k === letGoAt) atLetGo = [bowl.p[0], bowl.p[1], bowl.p[2]];
+    if (k === leaveAt) { seatedAtLeave = inItsSeat(bowl); offAtLeave = flatOff(); }
+    night.engine.step(1);
+    if (world.hands.right.holds === bowl.id) heldTicks++;
+    if (k >= leaveAt - 1) {
+      if (k >= leaveAt) farthestAfter = Math.max(farthestAfter, Math.abs(flatOff() - offAtLeave));
+      const hand = world.hands.right;
+      const pts = handPoints("right", hand.wrist, hand.pinch, hand.curl, moreOf(world).right?.around ?? 0);
+      const balls: { c: Vec3; r: number; what: string }[] = [{ c: pts.wrist, r: SKIN.wristRadius, what: "wrist" }, ...pts.tips.map((c, f) => ({ c, r: SKIN.tipRadius, what: `tip ${f}` })), ...pts.knuckles.map((c, f) => ({ c, r: SKIN.knuckleRadius, what: `knuckle ${f + 1}` })), { c: pts.palmPoint, r: 0, what: "palm point" }];
+      const rim = bowl.p[1] + half;
+      const bottom = bowl.p[1] - half;
+      let crossed = false;
+      let inside = 0;
+      for (const b of balls) {
+        const rho = Math.sqrt((b.c[0] - bowl.p[0]) ** 2 + (b.c[2] - bowl.p[2]) ** 2);
+        const under = rim - (b.c[1] - b.r);
+        if (rho < inner && under > 0) inside++;
+        if (rho + b.r > inner && rho - b.r < outer && under > 0 && b.c[1] + b.r > bottom) {
+          crossed = true;
+          if (k === leaveAt - 1 && under > deepestRest) deepestRest = under;
+          if (k >= leaveAt && under > deepest) { deepest = under; deepestWhat = `${b.what}, on tick ${k - leaveAt + 1} of the leave`; }
+        }
+      }
+      if (k === leaveAt - 1) insideAtLeave = inside;
+      else if (crossed) crossTicks++;
+    }
+    if (k >= letGoAt && seatedAfter < 0 && inItsSeat(bowl)) seatedAfter = k - letGoAt + 1;
+  }
+  return { deepestRest, deepest, deepestWhat, crossTicks, insideAtLeave, seatedAtLeave, offAtLeave, farthestAfter, off, heldTicks, atLetGo, offAtLetGo: Math.sqrt((atLetGo[0] - home[0]) ** 2 + (atLetGo[2] - home[2]) ** 2), upAtLetGo: atLetGo[1] - home[1], seatedAfter, after: flatOff(), seated: inItsSeat(bowl), where: bowl.where, holds: world.hands.right.holds };
+};
+
+
+
+describe("zz leave", () => {
+  it("prints", () => {
+    for (const up of [0.05, 0.002]) for (const how of [{ restIn: 12, mm: 0 }, { restIn: 0, mm: 5 }, { restIn: 0, mm: 10 }, { restIn: 0, mm: 20 }, { restIn: 0, mm: 60 }]) {
+      const g = putBackByHand(0, how.mm || 1, 40, up, how.restIn);
+      console.log(`ZZ3 the bowl held and let go at its place ${(up * 1000).toFixed(0)} mm over where it stood, the open hand stays 40 ticks and is led ${how.restIn ? "straight back to where its wrist rested in 12 ticks" : `level west at ${how.mm} mm a tick`}: when the leave begins the bowl is in its seat ${String(g.seatedAtLeave)}, ${(g.offAtLeave * 1000).toFixed(1)} mm from its place, skin balls inside its opening under its rim ${g.insideAtLeave}, the deepest ball in the wall's ring ${(g.deepestRest * 1000).toFixed(1)} mm under the rim; in 240 ticks the bowl moves ${(g.farthestAfter * 1000).toFixed(1)} mm at most and ends ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}; ticks of the leave on which a skin ball is in the wall's ring under the rim ${g.crossTicks}; the deepest such ball's lowest point under the rim ${(g.deepest * 1000).toFixed(1)} mm (${g.deepestWhat})`);
+    }
+  }, 120000);
+});
