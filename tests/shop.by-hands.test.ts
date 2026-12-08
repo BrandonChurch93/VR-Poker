@@ -546,7 +546,8 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   // sounds). So the count of buzzes is PRINTED and holds no bar. What the row holds: its own premise (six
   // crossings inside 30 ticks by its own measure), each part cut once and no more, and nothing else heard of the
   // clippers but use.clippers.skin.donnie.
-  it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once; the buzzes after are counted and printed (no bar: the page holds no rule for raising clip.buzz again)", () => {
+  /** Running clippers, switched on over the lap, shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks: what the shop said and what it asked the sound for. */
+  const shaken = () => {
     const SHAKE_M = 0.03;
     const LEG_TICKS = 5;
     const n = nightByHands("shop.buy:clippers");
@@ -563,6 +564,7 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     hands.add([{ do: "take", hand: "left", thing: id! }]);
     play(n, 150, id, "left");
     const head = world.hands.head.p;
+    const logBefore = world.sound.events.length;
     n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
     const on = play(n, 2 * 30 + 30 + 10, id, "left");
     const edgeY = DONNIE_MUSTACHE.max[1] + CUT_AT_MUSTACHE_BAR_M;
@@ -598,8 +600,13 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const rang = night.set.shop.engine().sounds.slice(soundsBefore).filter((x) => x.id === "clip.buzz" || x.id === "clip.cut").map((x) => ({ id: x.id, source: x.source, tick: x.tick - tickBefore }));
     const buzzes = rang.filter((x) => x.id === "clip.buzz" && x.source === "Donnie").map((x) => x.tick);
     const spacing = buzzes.slice(1).map((t, i) => t - buzzes[i]!);
-    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${COME} ticks to ${mm(SHAKE_M)} mm under the edge (the top of his mustache's box and ${CUT_AT_MUSTACHE_BAR_M} m), shaken to ${mm(SHAKE_M)} mm over it and back three times, ${LEG_TICKS} ticks each way, and led back; the clippers went from y ${mm(lowY)} to ${mm(highY)} mm of his head's own file (the edge at ${mm(edgeY)}); by the row's own measure they crossed the edge on the lead's ticks ${crossings.join(", ") || "none"}; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}`).join(", ") || "nothing"}; the sounds it asked for: ${rang.map((x) => `${x.id} from ${x.source} on tick ${x.tick}`).join(", ") || "none"}; BUZZES from Donnie: ${buzzes.length}${spacing.length ? `, the gaps between them ${spacing.join(", ")} ticks` : ""}; the page holds no rule for raising clip.buzz again (kit/12-SOUND.md, kit/13-SHOP.md, sound/sounds.json: a loop, "while the clippers run"), so no bar`;
+    const asked = world.sound.events.slice(logBefore).filter((e) => e.id === "clip.buzz").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key, source: e.source }));
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${COME} ticks to ${mm(SHAKE_M)} mm under the edge (the top of his mustache's box and ${CUT_AT_MUSTACHE_BAR_M} m), shaken to ${mm(SHAKE_M)} mm over it and back three times, ${LEG_TICKS} ticks each way, and led back; the clippers went from y ${mm(lowY)} to ${mm(highY)} mm of his head's own file (the edge at ${mm(edgeY)}); by the row's own measure they crossed the edge on the lead's ticks ${crossings.join(", ") || "none"}; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}`).join(", ") || "nothing"}; the sounds it asked for: ${rang.map((x) => `${x.id} from ${x.source} on tick ${x.tick}`).join(", ") || "none"}; BUZZES from Donnie: ${buzzes.length}${spacing.length ? `, the gaps between them ${spacing.join(", ")} ticks` : ""}; in the sound's log (world.sound.events) since before the switch-on: ${asked.map((x) => `clip.buzz ${x.action} on tick ${x.tick}, loop ${x.loop}, key ${x.key}, from ${x.source}`).join("; ") || "no clip.buzz row"}`;
     console.log(`MEASURED ${told}`);
+    return { on, crossings, said, asked, told };
+  };
+  it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once", () => {
+    const { on, crossings, said, told } = shaken();
     expect(on.heard.filter(onAMan), told).toEqual([]);
     expect(crossings.length, told).toBe(6);
     expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
@@ -607,6 +614,18 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(events.filter((e) => e === "use.clippers.mustache.donnie").length, told).toBe(1);
     expect(events.filter((e) => e === "use.clippers.mullet.donnie").length, told).toBe(1);
     expect(events.filter((e) => e !== "use.clippers.mustache.donnie" && e !== "use.clippers.mullet.donnie" && e !== "use.clippers.skin.donnie"), told).toEqual([]);
+  });
+  // ONE VOICE FOR THE CLIPPERS (the lead's B3517 (5), Dec 8, 2026, by the sound's owner's rule of 3:40 AM MT). Before:
+  // each crossing that cut nothing more asked for clip.buzz again, from the man, with no key and no loop: five rows
+  // in 20 ticks, five voices stacked, each played its file once and ended (his measure: +7 dB against one voice).
+  it("the same shake asks for clip.buzz ONCE: one play row in the sound's log, with loop, under the key clip.buzz, written at the switch-on; no crossing asks again and nothing stops it while they run (B3517 (5))", () => {
+    const { crossings, asked, told } = shaken();
+    expect(crossings.length, told).toBeGreaterThanOrEqual(5);
+    const plays = asked.filter((x) => x.action === "play");
+    expect(plays.length, told).toBe(1);
+    expect(plays[0], told).toMatchObject({ loop: true, key: "clip.buzz" });
+    expect(plays[0]!.tick, `${told}; the one play row is to be written at the switch-on, before the lead to his face`).toBeLessThan(0);
+    expect(asked.filter((x) => x.action !== "play"), told).toEqual([]);
   });
   // NO CUT BEFORE THE BLADE IS AT THE HAIR (the lead's B3301 (4), Dec 8, 2026: "a cut that sounds before the blade is
   // at the hair is a thing he did not do"). The clippers are switched on once over the player's own lap, then led,

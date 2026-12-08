@@ -566,7 +566,11 @@ export const applyItemUseAction = (
     case "clippers":
       if (action.kind === "switch_on") {
         sounds.push({ id: "clip.on", tick, source: "clippers" });
-        sounds.push({ id: "clip.buzz", tick, source: "clippers" });
+        // ONE VOICE FOR THE CLIPPERS (the lead's B3517 (5), by the sound's owner's rule, Dec 8, 2026): clip.buzz is a
+        // loop (sound/sounds.json: "while the clippers run"), asked for here alone, under one key, and no cut asks
+        // for it again. Before, every cut that found no hair left asked for it anew with no key and no loop: five
+        // voices in 20 ticks, each played once and ended.
+        sounds.push({ id: "clip.buzz", tick, source: "clippers", key: CLIPPERS_BUZZ_KEY, loop: true });
         return { events: [], sounds, notes };
       }
       if (action.kind === "switch_off") {
@@ -586,6 +590,9 @@ export const applyItemUseAction = (
       return { events: [], sounds, notes };
   }
 };
+
+/** The key of the clippers' one running voice: one for the clippers, not one a man (the lead's B3517 (5)). */
+export const CLIPPERS_BUZZ_KEY = "clip.buzz";
 
 const resolveClippersCut = (
   recovery: RecoveryState,
@@ -608,7 +615,6 @@ const resolveClippersCut = (
       sounds.push({ id: "clip.cut", tick, source: "Donnie" });
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Donnie" });
     return { events: [{ event: "use.clippers.skin.donnie", heldItem }], sounds, notes };
   }
 
@@ -618,7 +624,6 @@ const resolveClippersCut = (
       sounds.push({ id: "clip.cut", tick, source: "Vince" });
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Vince" });
     return { events: [{ event: "use.clippers.skin.vince", heldItem }], sounds, notes };
   }
 
@@ -630,10 +635,8 @@ const resolveClippersCut = (
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
     if (zone === "bald") {
-      sounds.push({ id: "clip.buzz", tick, source: "Sal" });
       return { events: [{ event: "use.clippers.bald.sal", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
     return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
   } else {
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
@@ -642,7 +645,6 @@ const resolveClippersCut = (
       sounds.push({ id: "clip.cut", tick, source: "Sal" });
       return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
     return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
   }
 };

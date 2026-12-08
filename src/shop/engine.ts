@@ -1000,6 +1000,7 @@ export class ShopEngine {
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
+        ...(s.loop ? { loop: true } : {}),
       });
     }
     return this.sounds.length;

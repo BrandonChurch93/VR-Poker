@@ -42,6 +42,8 @@ export interface ShopSoundHook {
   readonly kind?: "sound" | "music" | "line";
   readonly action?: "play" | "stop" | "set";
   readonly key?: string;
+  /** True: it plays round until a "stop" row under the same key (SoundEvent.loop, src/core/world.ts). A looped row carries a key. */
+  readonly loop?: boolean;
 }
 
 export interface RaisedShopEvent {
