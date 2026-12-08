@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3550244,
- "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+ "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -10702,5 +10702,69 @@
    }
   ],
   "notChanged": "two more places of the draw head where vertices at one rest place move apart at jawOpen 1: 6614 and 6613 (3.99 mm), 487 and 3493 (2.52 mm); they do not carry the two rows' px; what they show from other eyes is UNKNOWN"
+ },
+ "gapsAtJawOpenM2": {
+  "says": "B3388, second commit: two more pairs of vertices of the draw head that stand at one place at rest and came apart at jawOpen 1 (row red first in 61211d50: 6614 from 6613 by 3.99 mm, 3493 from 487 by 2.52 mm). Made from the rough file of sha256 4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983 by one step: the lining's vertex of each pair takes the jawOpen move of the skin's vertex it stands on (6614 takes 6613's, 3493 takes 487's). No rest place, no normal, no colour, no picture and no other shape changes.",
+  "sha256Before": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+  "sha256After": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "steps": [
+   {
+    "tool": "pipeline/heads/donnie/tripo/vertex_takes_a_vertexs_move.py",
+    "read": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+     "bytes": 3550244
+    },
+    "shape": "jawOpen",
+    "pairs": [
+     {
+      "vertex": 6614,
+      "takesTheMoveOf": 6613,
+      "restMm": [
+       -28.64,
+       -90.7,
+       21.07
+      ],
+      "moveBeforeMm": [
+       -2.132,
+       -28.842,
+       -20.263
+      ],
+      "moveAfterMm": [
+       -0.658,
+       -26.813,
+       -17.163
+      ],
+      "apartBeforeMm": 3.987
+     },
+     {
+      "vertex": 3493,
+      "takesTheMoveOf": 487,
+      "restMm": [
+       2.01,
+       -89.76,
+       31.74
+      ],
+      "moveBeforeMm": [
+       -1.891,
+       -39.028,
+       -19.517
+      ],
+      "moveAfterMm": [
+       -1.891,
+       -39.028,
+       -16.999
+      ],
+      "apartBeforeMm": 2.518
+     }
+    ],
+    "restPlacesMoved": 0,
+    "wrote": {
+     "file": "/tmp/m2/M2.rough.glb",
+     "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+     "bytes": 3550244
+    }
+   }
+  ]
  }
 }

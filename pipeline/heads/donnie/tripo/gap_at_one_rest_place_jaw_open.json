@@ -2957,76 +2957,12 @@
    ]
   },
   "donnie-head.rough.glb": {
-   "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "draw": "head",
    "setsThatShareAPlaceAtRest": 723,
-   "setsOver": 11,
-   "largestGapMm": 3.987,
+   "setsOver": 9,
+   "largestGapMm": 0.091,
    "sets": [
-    {
-     "vertices": [
-      6613,
-      6614
-     ],
-     "restMm": [
-      -28.64,
-      -90.7,
-      21.07
-     ],
-     "gapMm": 3.987,
-     "movesMm": [
-      [
-       -0.66,
-       -26.81,
-       -17.16
-      ],
-      [
-       -2.13,
-       -28.84,
-       -20.26
-      ]
-     ],
-     "triangles": [
-      2,
-      2
-     ],
-     "trianglesThatOwnTexels": [
-      2,
-      0
-     ]
-    },
-    {
-     "vertices": [
-      487,
-      3493
-     ],
-     "restMm": [
-      2.01,
-      -89.76,
-      31.74
-     ],
-     "gapMm": 2.518,
-     "movesMm": [
-      [
-       -1.89,
-       -39.03,
-       -17.0
-      ],
-      [
-       -1.89,
-       -39.03,
-       -19.52
-      ]
-     ],
-     "triangles": [
-      6,
-      1
-     ],
-     "trianglesThatOwnTexels": [
-      5,
-      0
-     ]
-    },
     {
      "vertices": [
       3339,

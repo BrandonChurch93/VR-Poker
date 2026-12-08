@@ -88,12 +88,12 @@
  },
  "tiers": {
   "rough": {
-   "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "tier": "rough",
    "gl": {
     "still": {
      "file": "rough.laugh.png",
-     "sha256": "a7b21df24826663d5f805bea2ddd955d793163b433135e7f0ca8f53b95527a28"
+     "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "filesThatDifferFromTheCommit": 0,
@@ -210,7 +210,7 @@
    "ss": {
     "still": {
      "file": "rough.laugh.ss.png",
-     "sha256": "58e684d9d73f2e58579d30fa4a9c0bfbe5e2fad2cd2d11181de3b3b26a7b7c67"
+     "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "filesThatDifferFromTheCommit": 0,
