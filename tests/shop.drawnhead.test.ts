@@ -45,10 +45,6 @@ const drawnHead = (man: BuiltSal) => {
   }
   const box = new THREE.Box3().setFromPoints(points);
   const middle = box.getCenter(new THREE.Vector3());
-  // The crown: the highest point of the skin within 20 mm, level, of the box's middle.
-  let crown = new THREE.Vector3(middle.x, box.max.y, middle.z);
-  let top = -Infinity;
-  for (const p of points) if (Math.hypot(p.x - middle.x, p.z - middle.z) <= 0.02 && p.y > top) { top = p.y; crown = p; }
   // The head's own axes in the room: his right, his up, his forward (the head file's +z looks out of the face).
   const own = new THREE.Matrix4().extractRotation(man.head.root.matrixWorld);
   const side = new THREE.Vector3(1, 0, 0).applyMatrix4(own).normalize();
@@ -56,6 +52,39 @@ const drawnHead = (man: BuiltSal) => {
   const forward = new THREE.Vector3(0, 0, 1).applyMatrix4(own).normalize();
   const eyes = man.head.eyes.left!.getWorldPosition(new THREE.Vector3()).add(man.head.eyes.right!.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5);
   const rel = new THREE.Vector3();
+  // The crown: the skin's point nearest the head's OWN up line through the middle of the skin's box in the head's
+  // own axes, among the points in the top quarter of that box. It is found in the head's axes, so it is the same
+  // place of his head however he leans. (Found Dec 7, 2026, 5:34 PM MT, clock read: the crown was first "the
+  // highest point within 20 mm, level, of the room's box's middle"; on the rough files, whose skin is coarse, that
+  // column held no point of the top of the head once he leaned (ticks 236 to 323 of night.later seed 1987), the
+  // crown read (0.042, 1.200, -0.725), 8 mm UNDER the head's middle, and the row led the hand through his head to
+  // 22 mm of the skin: a fault of this file's lead, and the cause of the rough crown's 150 mm row saying a pat.)
+  // Each point once, in the head's own axes from the eyes (side, up, forward), kept in one array: no object a point.
+  const inOwn = new Float64Array(points.length * 3);
+  let loS = Infinity, hiS = -Infinity, loU = Infinity, hiU = -Infinity, loF = Infinity, hiF = -Infinity;
+  for (let i = 0; i < points.length; i++) {
+    rel.copy(points[i]!).sub(eyes);
+    const s = (inOwn[3 * i] = rel.dot(side));
+    const u = (inOwn[3 * i + 1] = rel.dot(up));
+    const f = (inOwn[3 * i + 2] = rel.dot(forward));
+    if (s < loS) loS = s;
+    if (s > hiS) hiS = s;
+    if (u < loU) loU = u;
+    if (u > hiU) hiU = u;
+    if (f < loF) loF = f;
+    if (f > hiF) hiF = f;
+  }
+  const midS = (loS + hiS) / 2;
+  const midF = (loF + hiF) / 2;
+  const topQuarter = hiU - (hiU - loU) / 4;
+  let crown: THREE.Vector3 | null = null;
+  let leastOff = Infinity;
+  for (let i = 0; i < points.length; i++) {
+    if (inOwn[3 * i + 1]! < topQuarter) continue;
+    const offLine = Math.hypot(inOwn[3 * i]! - midS, inOwn[3 * i + 2]! - midF);
+    if (offLine < leastOff) { leastOff = offLine; crown = points[i]!; }
+  }
+  if (!crown) throw new Error("the drawn head has no point of its skin in the top quarter of its own box");
   /** The skin's point furthest along `along` among those within `band` metres of `level` along `axisA` and within `band` of 0 along `axisB`, both measured from the eyes. */
   const furthest = (along: THREE.Vector3, axisA: THREE.Vector3, level: number, axisB: THREE.Vector3, band: number): THREE.Vector3 => {
     let best: THREE.Vector3 | null = null;
@@ -103,6 +132,9 @@ const drawnHead = (man: BuiltSal) => {
   return { middle: middle.toArray() as Vec3, crown: crown.toArray() as Vec3, places: { crown, temple, nape }, off, halfSize: box.getSize(new THREE.Vector3()).multiplyScalar(0.5).toArray() as Vec3, nearest };
 };
 
+/** The most a led wrist steps in one tick, metres: 1.2 m a second at 60 ticks, under the shop's FAST_HAND_MPS (2). */
+const LED_STEP_M = 0.02;
+
 /** A night by hands with Sal drawn beside it; the right wrist is led to `to(...)` in `ticks`, rests `hold`, and goes back. */
 const nightWithSalDrawn = async (set: FileSet) => {
   const man = await joinFromDisk(set);
@@ -119,6 +151,8 @@ const nightWithSalDrawn = async (set: FileSet) => {
    * between an aim taken on tick 30 and a hand's rest 170 ticks later).
    */
   let path: { from: number; points: (() => Vec3)[]; ticks: number[]; hold: number } | null = null;
+  let ledWas: Vec3 | null = null;
+  let mostStep = 0;
   const along = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
   night.setSource({
     name: "scripted",
@@ -144,7 +178,16 @@ const nightWithSalDrawn = async (set: FileSet) => {
           while (k >= path.ticks[leg]!) k -= path.ticks[leg++]!;
           // Only this leg's two ends are asked for: each asking is a reading of the drawn skin.
           const stop = (i: number): Vec3 => (i === 0 ? ([...hand.wrist.p] as Vec3) : path!.points[i - 1]!());
-          hand.wrist = { p: along(stop(leg), stop(leg + 1), (k + 1) / path.ticks[leg]!), q: hand.wrist.q };
+          let to = along(stop(leg), stop(leg + 1), (k + 1) / path.ticks[leg]!);
+          // A hand is not thrown about by the head it follows: the led wrist steps no more than LED_STEP_M a tick
+          // (Sal's drawn head moves up to 42 mm in one tick, which would be 2.5 m a second, a slap's speed).
+          if (ledWas) {
+            const step = Math.hypot(to[0] - ledWas[0], to[1] - ledWas[1], to[2] - ledWas[2]);
+            if (step > LED_STEP_M) to = along(ledWas, to, LED_STEP_M / step);
+            mostStep = Math.max(mostStep, Math.min(step, LED_STEP_M));
+          }
+          ledWas = to;
+          hand.wrist = { p: to, q: hand.wrist.q };
         }
       }
       n++;
@@ -180,7 +223,7 @@ const nightWithSalDrawn = async (set: FileSet) => {
     return { said, heldBack, nearestMm, mms, onSal: said.filter((x) => x.event.endsWith(".sal")) };
   };
   const leadByPath = (points: (() => Vec3)[], ticks: number[], hold: number) => { path = { from: n, points, ticks, hold }; return 2 * ticks.reduce((a, b) => a + b, 0) + hold; };
-  return { night, world, draw, head, play, leadByPath, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
+  return { night, world, draw, head, play, leadByPath, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
 };
 
 const mm = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
@@ -239,7 +282,7 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
     // While the hand rests (the 40 ticks after the 170 of the way there) he goes on sitting as he sits: the nearest and the furthest the skin came to the hand.
     const rest = got.mms.slice(170, 170 + REST_TICKS);
     const restMm = { least: Math.min(...rest), most: Math.max(...rest) };
-    const told = `${set}, the ${place} of Sal's drawn head ${at3(at.toArray())}, the real wrist led to ${mmOff} mm off it ${at3(to)}: while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; its nearest in the whole lead ${got.nearestMm.toFixed(0)} mm; held back by Sal (blockedBy.man) on ${got.heldBack} ticks; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.tick}, the hand ${s.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
+    const told = `${set}, the ${place} of Sal's drawn head ${at3(at.toArray())}, the real wrist led to ${mmOff} mm off it ${at3(to)}: while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; its nearest in the whole lead ${got.nearestMm.toFixed(0)} mm; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${got.heldBack} ticks; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.tick}, the hand ${s.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
     return { got, told, restMm };
   };
@@ -249,11 +292,20 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
   // world.men.Sal.head, which stands 195 mm from the drawn head's middle). Each is marked NOT MET (B2949) with what
   // was measured, and its mark is struck in the commit that aims the zones at world.men.Sal.headDrawn.
   const NOT_MET: Record<string, string> = {
+    "rough crown 20": "nothing said; the skin 19 to 23 mm from the resting hand",
     "rough temple 20": "nothing said; the skin 17 to 20 mm from the resting hand",
-    "film crown 20": "nothing said; the skin 19 to 28 mm from the resting hand",
+    "film crown 20": "nothing said; the skin 19 to 23 mm from the resting hand",
     "film temple 20": "nothing said; the skin 16 to 20 mm from the resting hand",
-    "rough crown 150": "hands.pat.sal said with the hand 150 mm from the drawn skin (Sal held it back on 6 ticks)",
   };
+  // TWO ROWS CHANGED COLOUR Dec 7, 2026, 5:37 PM MT (clock read) by two mends of this file's own lead, the shop's
+  // files untouched: the led wrist held to LED_STEP_M a tick, and the crown found in the head's own axes.
+  //   rough crown 20: was green, said as hands.slap.sal (Sal held the hand back on 19 ticks: the lead went into
+  //     his head, see the crown above); seen failing plain 5:37 PM, nothing said, the skin 19 to 23 mm from the
+  //     resting hand, held back on 0 ticks. Marked with the other three under the lead's word of 4:43 PM ("Commit
+  //     all twelve with the red ones marked NOT MET (B2949)").
+  //   rough crown 150: was marked (hands.pat.sal said, held back on 6 ticks: the lead went through his head);
+  //     passes plain, nothing said, the skin 149 to 152 mm from the resting hand, never nearer than 149 mm. Its
+  //     mark is struck.
   const row = (set: FileSet, place: (typeof PLACES)[number], mmOff: number, name: string, fn: () => Promise<void>) => {
     const why = NOT_MET[`${set} ${place} ${mmOff}`];
     if (why) it.fails(`${name}: NOT MET (B2949): ${why}`, fn);
