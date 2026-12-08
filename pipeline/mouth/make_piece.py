@@ -131,6 +131,11 @@ UPPER_BACK_EDGE_DEPTH = None
 # `--upperEdgeEven` (Vince's trial VT59): the upper teeth's biting edges stand at their list's own y, without the 0.28 mm each way that every tooth's edge
 # is given below, so that with `--upperEdgeLean` two neighbours' leant edges meet. The scatter's numbers are still drawn, so nothing else moves.
 UPPER_EDGE_EVEN = False
+# `--lowerGumMid <n>` (B3411 (2), Sal's trials GM1 with 1 and GM2 with 2; for the three men alike when carried): on film the lower gum's section gets n more
+# points evenly between its two necks (under the teeth's roots), so that no edge of the gum's under face runs the tooth's whole depth: jawOpen moves the
+# lower gum's front more than its back, and an edge 11.3 mm long parted its two ends 3.15 mm on Sal's film at the lower lip (pieceedge.py, bar 3.0 mm).
+# Rough's section is not changed. Without the option the piece is built as it was.
+LOWER_GUM_MID = 0
 # `--upperSide lateral:8.0,canine:9.1,premolar1:9.3,molar1:11.95` (B3333 (2), Vince's trial VT60): the upper row's side teeth by name with their widths
 # along the row, the central kept as it is; a tooth not named is left out of the row (here premolar2), so that fewer, wider teeth stand on the same arc
 # (the widths' sum with the gaps is the six teeth's: 38.35 + 5 gaps of 0.35 against 38.0 + 6). `--upperCrown` and `--upperEdgeY` then want one number a
@@ -292,10 +297,13 @@ def gum(mesh, arch, teeth, upper, tier):
         sect = [(2.2, top + up * 1.5), (2.5, top - up * 3.5), (0.9, neck), (-d - 0.9, neck + up * 0.6), (-d - 3.2, top - up * 3.0), (-d - 5.5, top + up * 2.0)]
         if tier == "rough":
             sect = [sect[0], sect[2], sect[3], sect[5]]
+        mid = LOWER_GUM_MID and tier == "film" and not upper
+        if mid:
+            n = LOWER_GUM_MID; sect = sect[:3] + [(sect[2][0] + (sect[3][0] - sect[2][0]) * q / (n + 1), sect[2][1] + (sect[3][1] - sect[2][1]) * q / (n + 1)) for q in range(1, n + 1)] + sect[3:]
         pts = [p0 + nor * a + np.array([0, y, 0]) for a, y in sect]
         cols = []
         for k, (a, y) in enumerate(sect):
-            edge = k in ((2, 3) if tier == "film" else (1, 2))
+            edge = k in ((tuple(range(2, 4 + (LOWER_GUM_MID if mid else 0)))) if tier == "film" else (1, 2))
             c = GUM_EDGE if (edge and between) else GUM
             cols.append(c * shade_depth(pts[k][2]) * (0.8 if a < -d else 1.0))
         rows.append(mesh.add(pts, 4, np.array(cols), jaw))
@@ -523,7 +531,7 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH, UPPER_EDGE_EVEN, UP_LEFT_OUT
+    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH, UPPER_EDGE_EVEN, UP_LEFT_OUT, LOWER_GUM_MID
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
@@ -548,6 +556,8 @@ def main():
         i = argv.index("--upperCrown"); hs = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
         assert len(hs) == len(UP_TEETH), "--upperCrown wants one height a tooth of a side"
         UP_TEETH = [t[:2] + (h,) + t[3:] for t, h in zip(UP_TEETH, hs)]
+    if "--lowerGumMid" in argv:
+        i = argv.index("--lowerGumMid"); LOWER_GUM_MID = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:]; assert 1 <= LOWER_GUM_MID <= 3
     if "--upperEdgeEven" in argv:
         argv = [x for x in argv if x != "--upperEdgeEven"]; UPPER_EDGE_EVEN = True
     if "--upperBackEdgeDepth" in argv:

@@ -1450,3 +1450,33 @@ triangles to split them all), rough 197 (627 triangles: 875 to 1,502, over the c
 `siplip.py <head.glb>...`: the points the sip-glass test takes as the lower lip (moved by mouthRollLower over half the greatest
 move), by part: 093b2f614's film as named 717 (skin 287, the piece it came with 430); fitted 273 (skin 258, hollow 15).
 `laytree.sh` no longer writes or reads under out/, references/, node_modules/, .tools/ of the laid tree (links to the clone's).
+
+## B3411 (2): sip-glass's nearest point; the lower gum's split (GM1, GM2); B3395 (4) by parts (Dec 8, 2:17 AM)
+
+`sipnear.sh <dir of a pair>` runs a copy of tests/scene.sal.sip-glass.test.ts with one print added (made by hand in the laid tree, removed
+after; the test file is not touched) on the laid tree's fitted pair and then on the pair of the named folder. MEASURED on fff6b674e's
+tree, film, sip.3 (bar 2.0 mm): the nearest lower lip point is the same skin point on every pair (index 5875, _PART 0, at rest -5.1,
+-84.2, 56.0 mm), never a point of the piece.
+
+| pair | lower lip set | nearest rim-to-lower-lip |
+|---|---|---|
+| the join's tip 6eaf8e27e (the fit of 9795b812) | skin 258 + piece 15 | 1.737 mm |
+| 093b2f614 as named (unfitted) | skin 287 + the older piece in it 430 | 1.895 |
+| 093b2f614 fitted (fff6b674e) | skin 258 + piece 15 | 2.018 |
+| 5b5c4448c fitted | skin 258 + piece 15 | 2.018 |
+| 093b2f614 fitted, the piece's points without their roll moves (`noroll.py`, a print's aid, no fit) | skin 258 | 1.898 |
+
+The 15 lower and 33 of the 35 upper points of the piece in the lips' sets are the band's rim points, each standing on a skin point of
+the lip's inner rim with that point's own move (`siplip.py`, `sipmean.py`): the lips' reader (holds.tool.ts) counts those rim points
+twice. They cannot be moved back without opening the band from the lip.
+
+`--lowerGumMid <n>` (make_piece.py): n more points between the lower gum's two necks on film. MEASURED on 5b5c4448c's film by
+`pieceedge.py` (the lip's box, bar 3.0 mm): no option 3.29 mm RED (2 edges); GM1 (n 1) 3.04 RED (1 edge, 6.5 mm long); GM2 (n 2)
+2.83 GREEN, the piece 4,231 to 4,339 triangles, the head 49,396, 0 points through flesh over 16 faces. Rough's piece is the same
+file with and without the option (sha256 f0c6d5d66c3f); without the option both tiers are built as they were (film 85ce9740a96f).
+The join's tip pair reads 2.92 (film) and 2.65 (rough), GREEN; 5b5c4448c's rough fit reads 6.50 RED on one hollow edge 8.4 mm long.
+
+`stairparts.py <name> <tree> <teeth still | copy>`: the rise of the upper row's lower edge from the front pair's middle to the left end,
+by the teeth's own edges and by the steps between them. MEASURED: the copy rises 20.3 px, 2 percent of it by steps; its teeth's own
+edges slope 0.10 (front tooth), 0.24 (the next), 0.60 (the third). VT58 from his face's front: front tooth 0.01, the next 0.09, the
+third 0.53 (film) and 0.77 (rough), then steps back of 1.4 and 5.4 px (film), 5.0 and 12.3 px (rough).
