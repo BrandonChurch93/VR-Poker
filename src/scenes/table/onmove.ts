@@ -94,7 +94,7 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
   }
   if (!on) return named <= move.first ? on : aloneFrom(move, named);
   const { steps } = on;
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const movesFirst = cut !== null && cut < steps.touch ? cut : steps.touch;
   if (named <= movesFirst) return on;
   const ridesUntil = cut === null ? steps.letGo : cut;
@@ -168,7 +168,7 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
   else {
     // It turns as it goes, the turns of its way with it, and a card shows the face it lands on.
-    const leaves = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : steps.letGo;
+    const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
     const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
     const e = 1 - (1 - u) * (1 - u);
     q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
