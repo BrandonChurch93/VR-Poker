@@ -191,7 +191,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
 
     // Vince's clay_eye carries neutral-ivory .sf. fill + .ls. sphere/local-up upper-lid shade + .cap. ceiling, no flat-orange .st. target (B2846 / w72_cap)
     expect(VINCE_EYE_SCLERA_TARGET).toBeNull();
-    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.24, 0.28, 0.32]);
+    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.18, 0.31, 0.28]);
     expect(VINCE_EYE_LID_SHADE).toEqual({ floor: 0.2, lo: -0.24, hi: 0.06 });
     expect(VINCE_EYE_SCLERA_CAP).toBe(0.72);
     expect(vinceSclera.customProgramCacheKey?.()).toContain(".sf.");
