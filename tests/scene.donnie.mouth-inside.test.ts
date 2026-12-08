@@ -90,14 +90,27 @@ const peak = (): Record<string, number> => {
 const ACROSS = new Float32Array(W * H);
 /** At each px of the cell last drawn, how far the normal the file gives its points there (the one the light is reckoned with) lies across the picture. */
 const POINTS_ACROSS = new Float32Array(W * H);
+/** At each px of the cell last drawn, the light reckoned on the normal the file gives its points there: his three lamps of LAMPS, each by its strength, the cosine of the normal to it and one over its distance squared (no cone, no shadow, no bounce). */
+const LIT = new Float32Array(W * H);
+/** The page's own lamps on Donnie as a still's record of the seat's page gives them (rough, his laugh): place in the room (m) and strength; his top, his fill, the table's lamp. */
+const LAMPS = [[0.76, 2.51, 0, 6.2], [-0.25, 1.27, 0, 1.88], [0, 1.61, 0, 4.1074]] as const;
 const SLIT_PAINT = 0.9;
 const SLIT_ACROSS = 0.7;
-// The slits' row (B3067 (5)). What draws them was read on the page's own picture: with every point of his upper teeth given one normal
-// the dark columns between the teeth go (rough 17 to 0, film 6 to 0 at the laugh, close), with one paint they mostly stay. So the row
-// reads the normals: a column is a slit's where the points' normals lie over SLIT_NORMALS_OVER_FACES further across the picture than
-// the faces they stand on. Both numbers are their builder's proposal from the tree of 86c3a2746; the lead sets the bar.
+// The slits' rows (B3067 (5), B3074 (2)).
+// (a) The lead's bar (B3074 (2)): no run of SLIT_RUN or more columns inside his upper row, at the laugh's peak from the seat, whose
+// points' normals lie over SLIT_NORMALS_OVER_FACES further across the picture than the faces they stand on. Its source: reader ka7 on
+// sheet m110 counts dark slits 5 px or taller: the copy 0; rough 3, 2, 2; film 0, 0, 0. If a later sheet shows a slit on film that
+// a reader sees, the 3 becomes 2 (his word).
+// (b) His lamps reckoned on those normals (LIT), a second row whose two numbers SLIT_LIT and SLIT_ENDS are their builder's proposal
+// and the lead's to set. Why it stands beside (a): on the page's own picture (rough, the laugh, close; columns of the upper row
+// under 0.8 of the row's light) the head as built shows 17, one normal on every point 0, and each point given the normal of its own
+// front faces 26: the teeth at the picture's right face away from his lamps, and where a normal turns from them the page draws
+// the tooth dark. That last kind stands at pass in (a) (runs of 1, 2, 1, 2 columns) and is the darkest of all here (27 columns).
+// (b) orders six kinds as the page does, with the same noughts: page 26, 17, 7, 0, 0, 0; (b) 27, 22, 15, 0, 0, 0.
 const SLIT_NORMALS_OVER_FACES = 0.3;
-const SLIT_RUN = 2;
+const SLIT_RUN = 3;
+const SLIT_LIT = 0.25;
+const SLIT_ENDS = 4;
 type Row = { px: number; columns: number; first: number; last: number; centre: number; tallest: number };
 const rowOf = (part: Uint8Array, which: number): Row => {
   const perColumn = new Int32Array(W);
@@ -250,6 +263,11 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
             ACROSS[i] = acrossShare;
             const gx = w0 * wnor[a * 3]! + w1 * wnor[b * 3]! + w2 * wnor[c * 3]!, gy = w0 * wnor[a * 3 + 1]! + w1 * wnor[b * 3 + 1]! + w2 * wnor[c * 3 + 1]!, gz = w0 * wnor[a * 3 + 2]! + w1 * wnor[b * 3 + 2]! + w2 * wnor[c * 3 + 2]!;
             POINTS_ACROSS[i] = given ? Math.abs(gx * ce[0]! + gy * ce[1]! + gz * ce[2]!) / (Math.hypot(gx, gy, gz) || 1) : acrossShare;
+            const gl = Math.hypot(gx, gy, gz) || 1;
+            const wx = w0 * wpos[a * 3]! + w1 * wpos[b * 3]! + w2 * wpos[c * 3]!, wy = w0 * wpos[a * 3 + 1]! + w1 * wpos[b * 3 + 1]! + w2 * wpos[c * 3 + 1]!, wz = w0 * wpos[a * 3 + 2]! + w1 * wpos[b * 3 + 2]! + w2 * wpos[c * 3 + 2]!;
+            let lit = 0;
+            if (given) for (const [lx, ly, lz, strength] of LAMPS) { const dx = lx - wx, dy = ly - wy, dz = lz - wz; const d = Math.hypot(dx, dy, dz) || 1; lit += (strength * Math.max(0, (gx * dx + gy * dy + gz * dz) / (gl * d))) / (d * d); }
+            LIT[i] = lit;
           }
         }
       }
@@ -364,25 +382,43 @@ describe("what fills Donnie's open mouth at his laugh's peak, from the seat in t
       console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, laugh's peak, the reading of the slits (no bar): upper row columns ${x0} to ${x1} (${n}); the row's paint as light ${rowPaint.toFixed(3)} (median of its px). Painted no more than ${SLIT_PAINT} of that, inside the row: ${dark.filter(inner).length} runs, ${dark.filter(inner).reduce((t, r) => t + r.to - r.from + 1, 0)} columns: ${dark.filter(inner).map(say).join("; ") || "none"}. At the row's ends: the picture's left ${endLeft ? say(endLeft) : "none"}; the picture's right ${endRight ? say(endRight) : "none"}. Faces lying more than ${SLIT_ACROSS} across the picture in over half of a column's px: ${across.filter(inner).length} runs inside the row, widths ${across.filter(inner).map((r) => r.to - r.from + 1).join(",") || "none"} at ${across.filter(inner).map((r) => x0 + r.from).join(",") || "none"}; at the ends ${across.filter((r) => !inner(r)).map((r) => r.to - r.from + 1).join(" and ") || "none"} columns. Notches of 2 px or more in the lower edge against the 3 columns at each side: ${notches.length}${notches.length ? `: ${notches.join(", ")}` : ""}`);
       expect(n).toBeGreaterThan(12);
     }, 120_000);
-    it(`${set}: inside his upper row at his laugh's peak from the seat, no run of ${SLIT_RUN} or more columns has its points' own normals lying over ${SLIT_NORMALS_OVER_FACES} further across the picture than the faces they stand on (B3067 (5): the slits between his teeth are drawn by those normals)`, async () => {
+    it(`${set}: inside his upper row at his laugh's peak from the seat, no run of ${SLIT_RUN} or more columns has its points' own normals lying over ${SLIT_NORMALS_OVER_FACES} further across the picture than the faces they stand on (B3074 (2), the lead's bar: the slits between his teeth)`, async () => {
       const { part } = await cell(set, "seat");
       const med = (a: number[]): number => { const b = [...a].sort((p, q) => p - q); return b.length ? b[b.length >> 1]! : 0; };
-      const over: number[] = []; let columns = 0, worst = 0;
+      const over: number[] = []; let columns = 0;
       for (let x = 0; x < W; x++) {
         const points: number[] = [], faces: number[] = [];
         for (let y = 0; y < H; y++) if (part[y * W + x] === 1) { points.push(POINTS_ACROSS[y * W + x]!); faces.push(ACROSS[y * W + x]!); }
         if (!points.length) continue;
         columns++;
-        const further = med(points) - med(faces);
-        if (further > worst) worst = further;
-        if (further > SLIT_NORMALS_OVER_FACES) over.push(x);
+        if (med(points) - med(faces) > SLIT_NORMALS_OVER_FACES) over.push(x);
       }
-      const runs: { from: number; to: number }[] = [];
-      for (const x of over) { if (runs.length && runs[runs.length - 1]!.to === x - 1) runs[runs.length - 1]!.to = x; else runs.push({ from: x, to: x }); }
-      const long = runs.filter((r) => r.to - r.from + 1 >= SLIT_RUN);
-      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, laugh's peak, the slits by the points' normals: ${columns} columns of upper teeth; ${over.length} columns where the normals lie over ${SLIT_NORMALS_OVER_FACES} further across than their faces, in ${runs.length} runs: ${runs.map((r) => `${r.from}+${r.to - r.from + 1}`).join(" ") || "none"}; runs of ${SLIT_RUN} or more: ${long.length} holding ${long.reduce((t, r) => t + r.to - r.from + 1, 0)} columns; the furthest ${worst.toFixed(2)}`);
+      const runs: [number, number][] = [];
+      for (const x of over) { if (runs.length && runs[runs.length - 1]![1] === x - 1) runs[runs.length - 1]![1] = x; else runs.push([x, x]); }
+      const say = (r: [number, number][]): string => r.map(([a, b]) => `${a}+${b - a + 1}`).join(" ") || "none";
+      const long = runs.filter(([a, b]) => b - a + 1 >= SLIT_RUN);
+      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, laugh's peak, the slits by the normals against their faces (the lead's bar): ${columns} columns of upper teeth; ${over.length} columns over ${SLIT_NORMALS_OVER_FACES}, in ${runs.length} runs: ${say(runs)}; runs of ${SLIT_RUN} or more: ${long.length} (${say(long)})`);
       expect(columns).toBeGreaterThan(12);
-      expect(long.map((r) => `${r.from}+${r.to - r.from + 1}`)).toEqual([]);
+      expect(say(long)).toBe("none");
+    }, 120_000);
+    it(`${set}: inside his upper row at his laugh's peak from the seat (the ${SLIT_ENDS} columns at each end left out), no column is lit under ${SLIT_LIT} of the row's median by his three lamps, reckoned on the normals the file gives its points (B3067 (5): the slits between his teeth; its builder's proposal, the lead's to set)`, async () => {
+      const { part, paint } = await cell(set, "seat");
+      const med = (a: number[]): number => { const b = [...a].sort((p, q) => p - q); return b.length ? b[b.length >> 1]! : 0; };
+      const at: number[] = [], lit: number[] = [], further: number[] = [];
+      for (let x = 0; x < W; x++) {
+        const points: number[] = [], faces: number[] = []; let t = 0;
+        for (let y = 0; y < H; y++) if (part[y * W + x] === 1) { t += paint[y * W + x]! * LIT[y * W + x]!; points.push(POINTS_ACROSS[y * W + x]!); faces.push(ACROSS[y * W + x]!); }
+        if (!points.length) continue;
+        at.push(x); lit.push(t / points.length); further.push(med(points) - med(faces));
+      }
+      const row = med(lit);
+      const inside = (k: number): boolean => k >= SLIT_ENDS && k < at.length - SLIT_ENDS;
+      const under = (share: number): number[] => at.filter((_, k) => inside(k) && lit[k]! < share * row);
+      const runsOf = (xs: number[]): string => { const out: [number, number][] = []; for (const x of xs) { if (out.length && out[out.length - 1]![1] === x - 1) out[out.length - 1]![1] = x; else out.push([x, x]); } return out.map(([a, b]) => `${a}+${b - a + 1}`).join(" ") || "none"; };
+      const dark = under(SLIT_LIT);
+      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, laugh's peak, the slits by his lamps on the points' normals: ${at.length} columns of upper teeth, ${at.filter((_, k) => inside(k)).length} inside; lit under ${SLIT_LIT} of the row's median: ${dark.length} columns (${runsOf(dark)}); under 0.15: ${under(0.15).length}; under 0.35: ${under(0.35).length}; under 0.5: ${under(0.5).length}; under 0.7: ${under(0.7).length}. No bar: columns whose normals lie over ${SLIT_NORMALS_OVER_FACES} further across the picture than their faces: ${at.filter((_, k) => further[k]! > SLIT_NORMALS_OVER_FACES).length}`);
+      expect(at.length).toBeGreaterThan(12);
+      expect(dark.length, `columns lit under ${SLIT_LIT} of the row's median: ${runsOf(dark)}`).toBe(0);
     }, 120_000);
     it(`${set}: his tongue holds no less than ${TONGUE_SHARE_BAR} of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)`, async () => {
       const { inside: n, jawOpen } = await reading();
