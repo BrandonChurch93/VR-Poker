@@ -1316,3 +1316,11 @@ slots rough 1 -> 1 (under Lum 90: 36 % -> 7 %), film 2 -> 0; dark at the corner 
 at most 10; my cut reads higher than the readers did); upper row's median Lum rough 176 -> 182 (copy 168, within 10:
 NOT MET by 4), film 180 -> 181 (NOT MET by 3). Px over 8 apart from VT50: 2,341 rough, 1,463 film (2,214 and 1,339 on
 the upper row). Sheet by lot: b3269_backteeth_sheet.png sha256 09ec84af...; key with the lead alone.
+
+Sal LT4 (B3159 (2), the lower strip's height at the laugh) = fitB + rough.lowerRowUpAtJawOpenMm 3.8 and nothing else,
+rough alone, on his head of 69909600a (no later head named to me): blob b28bd569, 0 points through the flesh over 16
+faces, 11,709 triangles, piece 875. MEASURED at D2.10 frame 9 on merge 31's tree b09bcdfe5 (ltread.py), 13.3 degrees
+upright: strip 564 px, 89 columns, tallest 10, median 7 px (LT3 at 5.0: 921 px, 104 columns, tallest 13, median 10;
+LT2 at 2.0: 151 px, tallest 4; the reader's count on the approved sheet's copy: 160 wide, median 7). 26.3 degrees
+upright: 198 px, 49 columns, median 4. NOT MET: the strip's width (89 against 160) and its seat in the lip's dip.
+Sheet by lot: b3159_strip_sheet.png sha256 3e9437fd...; key with the lead alone.
