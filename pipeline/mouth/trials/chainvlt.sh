@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainvl.sh <name>: a trial of Vince on the pair of 85191cf93: the fit pipeline/mouth/trials/vince.<name>.json on both tiers (fitvin3.sh), then the stills of
 # chainvr.sh (the game's room on b29's view, plain and mask; the bench's front view, plain and mask), then the rows tplace.py and vlow.py and lowgeo.py.
 n=$1; TIERS=${2:-rough film}; W=/home/user/workspace/VR-Poker

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # salpic.sh <out name> <tick> <label=dir of sal-head.<tier>.glb> ...: B2753: Sal's laugh on the game's own page over merge 31 (/tmp/wt26; proof.mjs --line F1.03
 # --ticks <tick>; the page's laugh is driven by proof.mjs's own sound, which at tick 136 gives the jaw 1.000, hold 1.000 and shake -0.974 that F1.03's own sound
 # gives there: peakcmp.ts), views front (13.3 degrees upright) and seat (the seat's eye, 26.3 degrees upright), both tiers, each head named served in place of the

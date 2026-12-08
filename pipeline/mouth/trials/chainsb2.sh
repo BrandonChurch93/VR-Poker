@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainsb2.sh <lot> [tiers]: Sal's bar 1 (B2139 (4), box cut at the lips B2438 (1)) on a lot fitted over the pair of 231c197cb (/tmp/sal231f/<lot>), one draw a
 # tier: the four faces from the seat (26.3 degrees upright), the front (13.3 degrees upright) and both three-quarter views from 0.6 m laid by his own face
 # (faceLeft34Near, faceRight34Near: 40 degrees to each side of his face, aimed at his upper teeth's middle in the room, [-0.0003, 1.1795, -0.6449] by the trace

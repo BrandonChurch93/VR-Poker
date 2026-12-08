@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainvr.sh <name> <fit dir>: B2566 (3), (4): the stills for Vince's rows on a kind whose fit stands in <fit dir>: for each tier the laugh's peak in the game's room
 # on b29's view (13.3 degrees upright; vb29.sh) plain and as the part mask (maskhead.py on the head, the faces driven by the game), and on the bench's front view
 # (13.3 degrees upright; vbench.sh, plain and mask). Stills in /tmp/mouth-proof/vb29/<name>, /tmp/mouth-proof/vb29/<name>mask, /tmp/mouth-proof/vbench/<name>.

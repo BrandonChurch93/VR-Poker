@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # t16r.sh <lot> <tier>: one lot of Sal's on one tier: fit (pair 9b9243fd7), stills, rows; run through slot.sh between two steps of q30.sh
 n=$1; t=$2; T=/tmp/mouth-proof/sal33/tongue
 /tmp/mi/fitsal9.sh /tmp/sal33/$n /tmp/mi/sal.$n.json $t | sed "s/^/$n fit /"

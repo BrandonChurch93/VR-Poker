@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # straces.sh <fit dir> <out dir> <tier:face:points> ...: Sal: the plain bake of a face traced from the front (13.3 degrees upright; rough from the seat and both three-quarter views too) over the trace tree (B2139 (3))
 D=$1; O=$2; shift 2; W=/home/user/workspace/VR-Poker; mkdir -p $O $D/b
 for x in "$@"; do IFS=: read t f n <<< "$x"; /tmp/mi/guard.sh || exit 1

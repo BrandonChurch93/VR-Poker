@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # v34.sh <name> [tiers]: a paint-only trial of Vince on the pair of 85191cf93: fit trials/vince.<name>.json (fitvin3.sh), the laugh's still on b29's view plain
 # (vb29.sh; the mask is VT28's, the points do not move), then openread.py.
 n=$1; TIERS=${2:-rough film}; W=/home/user/workspace/VR-Poker

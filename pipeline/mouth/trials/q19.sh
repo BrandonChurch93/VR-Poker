@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q19.sh: after q18b.sh: Vince's trials WS5 and WS6 on rough (fit, C5.05's row, the row split by part)
 while [ ! -f /tmp/mi/q18.done ]; do sleep 5; done
 for n in WS5 WS6; do

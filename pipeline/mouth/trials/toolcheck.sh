@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # toolcheck.sh <man> <readAt commit> <from commit>: B3056 (1)(a): the trials' fit_mouth.py and make_piece.py laid over the join's pipeline/mouth (73c7af6b8, in
 # /tmp/jt), run on a man's inputs as the join holds them and as tests/pipeline.mouth.bytes.test.ts builds him (fit_mouth.py with no --piece, then teeth_nodes.py
 # when his fit names teethNodes); prints each file's sha256 beside the record's `out` in pipeline/mouth/built/bytes.json.

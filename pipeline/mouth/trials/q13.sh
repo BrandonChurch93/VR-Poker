@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q13.sh: after q12.sh and before q8.sh: Sal's trial T10 on rough (fit, stills, rows), then the knobs-off check again (WN's rough bytes)
 while [ ! -f /tmp/mi/q12.done ]; do sleep 5; done
 /tmp/mi/guard.sh || exit 1

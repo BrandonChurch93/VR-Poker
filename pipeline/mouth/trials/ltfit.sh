@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # ltfit.sh <name> <rough.lowerRowUpAtJawOpenMm> [plain]: B3126 (6), Sal's lower teeth at the laugh: fitB (fit/sal.json on his rough of 69909600a) with that one
 # number changed, rough alone, into /tmp/salLT/<name>; then the part mask (and with "plain" the plain still) at D2.10 frame 9 on the game's own take, close 13.3
 # and seat 26.3 degrees upright, and the lower row's px seen beside the upper row's.

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # sipnear.sh <unfitted dir>: B3411 (2)(b): which lower lip point stands nearest the glass's rim in tests/scene.sal.sip-glass.test.ts's first row, on the laid
 # tree /tmp/wt231 (the commit in /tmp/mi/inhand.commit) with its fitted pair and then with the head's own unfitted pair put in for the run. The test file is
 # not touched: a copy of it with one print added (tests/zz.sipnear.test.ts, made by hand in that tree, never committed) is run and then removed by the caller.

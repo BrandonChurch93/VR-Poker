@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q17.sh: after q16.sh: B2237 (3), the bench's flag --noChain on Vince's WN rough, the smile: faceLeft34 and seat, drawn without the flag, with it, and without it
 # again (the control); chainrow.py reads the three
 while [ ! -f /tmp/mi/q16.done ]; do sleep 5; done

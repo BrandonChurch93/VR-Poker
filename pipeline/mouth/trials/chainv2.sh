@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainv2.sh (B2413 (1), (2)): after chain6: Vince's laugh on b29's view in the game's room, the plain still and the part mask, rough then film, with the
 # fitted heads as they stand (before the turn of the tongue's normals); then the bench's plain bake of the laugh on film (the trace for vtongue.py).
 while [ ! -f /tmp/mi/chain6.done ]; do sleep 3; done

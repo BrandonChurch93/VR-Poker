@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vring3.sh <name> '<wallsIn json for rough>': Vince rough, fit H on a291090d plus wallsIn; the green probe from seat (26.3), front (13.3) and the near view at laugh, widest speech, smile
 n=$1; W=/home/user/workspace/VR-Poker; D=/tmp/vin33/$n; O=/tmp/mouth-proof/vin33/$n; mkdir -p $D $O
 python3 - "$2" $D/fit.json <<'P'

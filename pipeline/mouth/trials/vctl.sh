@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vctl.sh: Vince's film control for the probe (B2364 (5)): the probe's shell on film (/tmp/vin85/WNf/b/probe.geo.glb), faceLeft34, the widest speech, with the
 # mouth's piece given no area (pieceout.py, first piece row 38937 by firstrow.py), drawn as the film probe still was (trace30.mjs, 24524 points); the green px
 # are counted beside the film probe still's own. Run through slot.sh.

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vm31.sh <fit dir> <stills dir> <views> <faces...>: Vince rough, a head as it lies in <fit dir>: the far sheet and the blue body, no trace
 D=$1; O=$2; v=$3; shift 3; W=/home/user/workspace/VR-Poker; mkdir -p $O $D/b
 for f in "$@"; do /tmp/mi/guard.sh || exit 1

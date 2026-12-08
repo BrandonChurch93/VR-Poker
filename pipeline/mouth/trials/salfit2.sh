@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # salfit2.sh <dir> <head's commit>: Sal's head pair of that commit (already written to <dir>/in) with the mouth's inside fitted as fit/sal.json says (L4, fitB), by
 # build.sh's own two lines with the trials' tool, into <dir>/out, with the fit's reports beside.
 cd /home/user/workspace/VR-Poker; here=pipeline/mouth; D=$1; H=$2

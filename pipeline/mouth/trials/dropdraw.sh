@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # dropdraw.sh <label> <head.glb>: one rough draw of a /tmp head at D2.10 frame 9 (close 13.3 and seat 26.3 degrees upright) and the wedge box's dark px beside c5af93eaa's.
 l=$1; h=$2; d=/tmp/mouth-proof/b2952/$l; mkdir -p $d
 /tmp/mi/slot.sh bash -c "cd /tmp/wt26 && node pipeline/mouth/proof.mjs --man Sal --tiers rough --views front,seat --take D2.10 --frames 9 --head $h --out $d > /tmp/mouth-proof/b2952/log.$l.txt 2>&1 || echo FAILED $l" | rg -v "guard ok"

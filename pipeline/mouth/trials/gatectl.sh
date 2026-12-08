@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # gatectl.sh <name> <dir of the unfitted pair> <files...>: the control of gateinhand.sh for the files that failed on the fitted pair: the same tree in /tmp/wt231
 # with the head's own unfitted pair put in for the run, Sal's head's rows first, then the named files (project unit; no browser file); the tip's fitted pair is
 # put back after and checked by blob. No test file is touched.

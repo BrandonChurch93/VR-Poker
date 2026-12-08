@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # v6.sh <tier> <kind's name> <head glb or -> <cut|nocut>: B2434 (6), b29's reading drawn again: Vince at rest and at the laugh's peak on b29's view (preset
 # hand.before-draw, seed 1987, 1280 x 720, the seat's eye [0, 1.25, 0.898] on [-0.827, 1.26, 0], 13.3 degrees upright, line C6.21) in the light's own tree
 # (/tmp/wtlight, a thin clone of agent/b2388-vince-mouth-box at 2ed3193b5), with the head named served in place of the tree's (or the tree's own pair with -),

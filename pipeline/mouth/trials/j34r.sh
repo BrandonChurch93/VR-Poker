@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # j34r.sh <lot> <tier> <fit json> <piece dir or -> [plain]: one lot of Sal on the reconciled pair of 402ebbc50 (/tmp/sal402; B2364 (7)), one tier: fit, the plain
 # stills of the laugh and the widest speech from the front (13.3 degrees upright) and the seat (26.3), and, unless the fifth word is "plain", the part mask, the
 # mask with no tongue and the rows. Fits in /tmp/sal402f/<lot>, stills in /tmp/mouth-proof/sal402/tongue/<lot>. Run through slot.sh.

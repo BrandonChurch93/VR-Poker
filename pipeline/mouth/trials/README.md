@@ -1480,3 +1480,24 @@ The join's tip pair reads 2.92 (film) and 2.65 (rough), GREEN; 5b5c4448c's rough
 by the teeth's own edges and by the steps between them. MEASURED: the copy rises 20.3 px, 2 percent of it by steps; its teeth's own
 edges slope 0.10 (front tooth), 0.24 (the next), 0.60 (the third). VT58 from his face's front: front tooth 0.01, the next 0.09, the
 third 0.53 (film) and 0.77 (rough), then steps back of 1.4 and 5.4 px (film), 5.0 and 12.3 px (rough).
+
+## B3428: the count from his face's front; the approved folder's guard; links out of the scratch trees (Dec 8, 2:22 AM)
+
+`countrow.py <name> <tree> <seat's teeth still> <face's-front teeth still>` reads the bar of 3 from his face's front and prints the
+seat's count in the same row as a number with no bar. MEASURED (the light's tree f214057cc, his switch off, pair 85191cf9's head):
+VT58 RED on both tiers (4 left and 3 right from his face's front, the fourth 40 px on rough and 69 on film; 5 from the seat); VT59
+rough GREEN (3 and 3; 5 from the seat; film not drawn from the front); VT60 GREEN on both tiers (3 and 3; 4 from the seat). NOT MET
+by name from the seat stays in the row's text until two readers have read the face's-front sheet. `vfront.sh <kind>` draws a kind
+plain from his face's front (vl4.sh with VLEYE) into /tmp/mouth-proof/vl4/<kind>F_<fov>/ for vlsheet.py.
+
+The approved folder (B3428 (3)): `approvedguard.py`, installed as usercustomize.py in this builder's Python user site folder, stops
+every python3 `open` of a path that resolves under references/approved, a link included; every shell tool of this folder now stops on
+its second line when an argument resolves there. The four scratch trees (/tmp/wt231, /tmp/wtL, /tmp/wt26, /tmp/wt31v) held links to
+the clone's references, .tools, node_modules, audio folders, pipeline/look (three of them) and out (wt231): the references links are
+removed from all four and wt231's out is now a folder of its own (the laid commit's out/ by `git archive`), so no tool of this
+builder reaches references/ or out/ of the clone through a scratch tree. The page will not start without them (its startup check,
+src/core/validate.ts through tools/lib/facts.mjs, asks whether each approved picture's file exists; MEASURED 2:21 AM: 8 draws
+failed with "the approved picture ... is missing"), so the three trees that draw or test (wtL, wt26, wt231) now link `references`
+to /tmp/aptree/references: a copy of references/approved taken from git's objects (`git archive HEAD references | tar -x`, 15 OK
+against the manifest, set read-only), not from the clone's working files. Still walked through links, read only: node_modules and
+.tools (vitest, tsc, the page's server), audio, pipeline/look.

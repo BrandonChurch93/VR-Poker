@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainvc.sh <name>: B2566 (5): a kind fitted in /tmp/vin85/<name> drawn in the light's own tree with the light's cut (v6.sh ... cut: /tmp/wtlight, a thin clone
 # of agent/b2388-vince-mouth-box at 2ed3193b5, Vince's mouthBox as the cut left it), b29's view, 13.3 degrees upright, rest and the laugh's peak, both tiers,
 # plain and as the part mask (maskhead.py). Stills in /tmp/mouth-proof/v6/<name>cut and /tmp/mouth-proof/v6/<name>cutmask. Then rows A to D and SHARE on the

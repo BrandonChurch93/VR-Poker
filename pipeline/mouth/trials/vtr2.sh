@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vtr2.sh <fit name> <faces...>: Vince rough trial <name>: plain bakes traced from frontNear, front and seat; the probe's bake kept beside for the shell's own places
 n=$1; shift; W=/home/user/workspace/VR-Poker; D=/tmp/vin33/$n; O=/tmp/mouth-proof/vin33/$n/trace; mkdir -p $O $D/b
 for f in "$@"; do

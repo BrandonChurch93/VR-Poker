@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # st4.sh <name> <fit json>: a Sal tongue trial on the pair 9b9243fd7: first T3's rough fitted again with today's fit_mouth.py (the bytes must be T3's), then the trial's
 # two tiers, then plain and mask stills of the widest speech and the laugh (ttrial.sh), then the tongue's lum (tlum.py)
 n=$1; fj=$2; W=/home/user/workspace/VR-Poker

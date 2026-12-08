@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vteeth.sh <name> <tiers>: B3333 (2): the still of a fitted Vince (/tmp/vin85/<name>/) with every upper tooth but the front pair in a flat colour of its own
 # (MASKTEETH=1 maskhead.py), drawn as the part mask is (the light's tree /tmp/wtL, his switch off, 13.3 degrees upright, the laugh's peak, the seat's eye), into
 # /tmp/mouth-proof/vl4/<name>teeth_13.3/; then countrow.py's line. One draw at a time through slot.sh.

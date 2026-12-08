@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vb29s.sh <tier> <head glb> <name>: vb29.sh's draw from the same eye at 26.3 degrees upright (the seat at 3x, B1821), stills in /tmp/mouth-proof/vb29/<name>seat/.
 t=$1; g=$2; n=$3; O=/tmp/mouth-proof/vb29/${n}seat; mkdir -p $O
 /tmp/mi/guard.sh || exit 1

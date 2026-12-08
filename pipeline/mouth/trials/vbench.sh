@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vbench.sh <tier> <fit dir> <name> [mask's name]: B2413 (1), Vince's laugh on the bench's plain bake at 13.3 degrees upright (faceFront, --noChain, the game
 # at rest, the laugh baked in by bake.py): the plain still, the part mask's still (drawn here unless the fourth word names a lot whose mask is used: a lot
 # with the same positions), and the row of vshare.py. Stills in /tmp/mouth-proof/vbench/<name>/. Run through slot.sh.

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # v37.sh <name> <tiers> [fovs] [mask: 1|0]: a shape trial of Vince drawn on the light's tree /tmp/wtL (f214057cc, his switch off): the plain stills at each fov
 # (vl4.sh; /tmp/mouth-proof/vl4/<name>_<fov>/), the part mask's still at 13.3 degrees (maskhead.py; /tmp/mouth-proof/vl4/<name>mask_13.3/), then vlow.py's read.
 # The fit is /tmp/vin85/<name>/ (fitvin3.sh). One draw at a time through slot.sh.

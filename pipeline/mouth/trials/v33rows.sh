@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # v33rows.sh <name>: the stills of chainvrt.sh for a fitted trial of Vince (room plain and mask, bench plain and mask, both tiers), the seat's still at 26.3 degrees
 # upright, then the rows: hollowred.py (B3080 (3)) and chainvlt.sh's (vlow, tplace, vshare, lowgeo), and the fit's own counts.
 n=$1; W=/home/user/workspace/VR-Poker

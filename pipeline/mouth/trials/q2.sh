@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q2.sh: after vwnf.sh: (A) the far sheet's control on film (a cut of 30 in the piece, front, widest speech); (B) two more draws of the shell probe on rough WA for
 # the lone px (B2139 (5)); (C) Sal's T3 traced for B2139 (3); (D) Sal's tongue trial T4 (st4.sh)
 while [ ! -f /tmp/mi/vwnf.done ]; do sleep 5; done

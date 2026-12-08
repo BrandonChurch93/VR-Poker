@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # ttrial.sh <name> <tier> <faces...>: Sal's tongue trial <name> (fit in /tmp/sal33/<name>), over merge 31 (/tmp/wt26): plain and part mask, front 13.3 and seat 26.3 degrees upright
 # SALD and SALO, when set, name another pair's fits and stills (j34r.sh)
 n=$1; t=$2; shift 2; cd /tmp/wt26; W=/home/user/workspace/VR-Poker; D=${SALD:-/tmp/sal33}/$n; O=${SALO:-/tmp/mouth-proof/sal33/tongue}/$n; mkdir -p $D/b $O

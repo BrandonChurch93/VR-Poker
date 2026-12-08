@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # salrows.sh <fit dir> <out name> [tiers]: B2715: Sal's upper row at the peak of each of his laughing rows that has a sound on the join (salpeaks.ts: the tick
 # after the row's start at which the jaw's drive of the game's own laughSoundAt is highest), on the game's own page over merge 31 (/tmp/wt26; proof.mjs --line
 # --ticks, the game drives the face and the head's pitch), the view named front (13.3 degrees upright), the head as the part mask (maskhead.py). uprow1.py reads

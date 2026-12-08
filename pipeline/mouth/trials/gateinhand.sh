@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # gateinhand.sh <name> <dir of an unfitted pair | ->: bar 7 for Sal in /tmp/wt231 with a tip laid there by files (the tip is in /tmp/mi/inhand.commit; no git
 # checkout is used in that tree: its HEAD is an older commit). The faces' files, the talk's mouth file and Sal's scene files in the project `unit`, leaving
 # out every file of the config's BROWSER_TESTS and every *.browser.test.ts (B2057 (4): no browser file). "-" reads the tree as laid (the fitted pair); a dir

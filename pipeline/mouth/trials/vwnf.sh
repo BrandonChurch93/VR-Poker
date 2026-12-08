@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vwnf.sh: trial WN's film file fitted, then bar 1's rows on film (far sheet + blue body, four views), then WN's two rough rows not yet drawn
 /tmp/mi/guard.sh || exit 1
 /tmp/mi/fitvin2.sh /tmp/vin33/WNf /tmp/mi/vince.WN.json film

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vdraws.sh <tier> <draw numbers...>: Vince on the pair of 85191cf93, the far sheet with the blue body, one draw of three a number (queue 30's own step E and G,
 # run alone after the queue was stopped by B2330 (6)): four faces, the seat and the three face views, each face under guard.sh. One job at a time: it waits while slot.busy stands.
 export VFLAGS="--faceTurn -35.8 --faceAim -0.7352,1.2257,0.0768"; export PFLAGS="--noChain"   # as queue 30 set them; without them the three face views are not the face's (the first run of draw 2, 2:35 AM, lacked them and was thrown away)

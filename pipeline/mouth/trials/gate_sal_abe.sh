@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 cd /tmp/wt26
 echo "tree $(git rev-parse HEAD) + sal film $(sha256sum public/assets/men/sal-head.film.glb | cut -c1-16) rough $(sha256sum public/assets/men/sal-head.rough.glb | cut -c1-16)"
 git status --short | grep -v "^D " | grep -v "^??"

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vang.sh <name> <tier> <degrees...>: B3395 (1), by parts: Vince's laugh's peak (the fit /tmp/vin85/<name>/) drawn with each upper tooth in its own flat colour
 # (MASKTEETH=1 maskhead.py) from eyes that stand round his mouth: the seat's eye (0, 1.25, 0.898; aim -0.827, 1.26, 0) turned about the aim by each number of
 # degrees toward his left (0 = the seat's own line), at the seat's height and VANGD metres from the aim (default the seat's 1.2208), 13.3 degrees upright at the

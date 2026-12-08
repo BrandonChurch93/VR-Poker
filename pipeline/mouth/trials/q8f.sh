@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q8f.sh: q8e.sh's step (b) alone (the probes are done: q8.film.done), with a gate before each tier of each draw: while /tmp/mi/hold.draw stands the next
 # tier's draw waits, so that a lot of Sal's can be drawn between two of them (one thing at a time). Three draws of the far sheet + blue body, seat and the
 # three face views, rough and film, four faces, --noChain; then the stills' sha256 side by side.

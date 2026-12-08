@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vb70.sh <tier> <head glb> <name>: B2483 (2), Vince's laugh's peak from the seat at the seat's own field of view: vb29.sh's view (preset hand.before-draw,
 # seed 1987, 1280 x 720, the seat's eye [0, 1.25, 0.898] on [-0.827, 1.26, 0], line C6.21, the voice at its peak) at 70 degrees upright in place of 13.3,
 # over merge 31, the head named served in place of the tree's. The still goes to /tmp/mouth-proof/vb70/<name>/. Run through slot.sh.

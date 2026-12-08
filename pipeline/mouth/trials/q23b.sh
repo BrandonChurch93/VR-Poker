@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q23b.sh (q23.sh with Vince's measure WS7 added before the hold is let go): runs between q8e.sh's probes and its draws (hold.q8b): (1) the byte check of fit_mouth.py with the knobs width, dome and rise not named:
 # Vince's WN on rough must come out sha256 0bda7f1d... and Sal's T12 on rough bced3470... again; (2) Sal's trial T15 (the tongue's top: groove to the
 # last ring, the ring's upper points lifted in an arch, rise 3.0) on rough: fit, stills, rows.

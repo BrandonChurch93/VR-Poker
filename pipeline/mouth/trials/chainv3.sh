@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainv3.sh (B2413 (1)): after chainv2: the row before the turn on the bench (rough, film); the fit VT1 (the tongue's normals toward the back of the mouth)
 # on both tiers; the row after the turn in the game's room on b29's view and on the bench (plain stills; the masks of before, the positions being the same).
 while [ ! -f /tmp/mi/chainv2.done ]; do sleep 3; done

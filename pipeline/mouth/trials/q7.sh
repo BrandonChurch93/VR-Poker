@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q7.sh: after q8.sh: B2178 (3), three draws: Vince's trial WN on the face views drawn a second and a third time (far sheet + blue body), the traces of the first
 # draw used (a link); then the stills' sha256 of the three draws side by side
 while [ ! -f /tmp/mi/q8.done ]; do sleep 5; done

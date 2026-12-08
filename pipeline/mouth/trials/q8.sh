@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q8.sh: after q9.sh's rough part: Vince's trial WN, what bar 1 (B2139 (4), B2178 (1), (3)) still wants on the face views: (a) film smile and rest with the far sheet and the blue
 # body; (b) the shell probe (bake.py --probe) at the seat and the three face views, rough then film, the four faces: its px stand beside the bar's rows
 while [ ! -f /tmp/mi/q9.rough.done ]; do sleep 5; done

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chain7v.sh: bar 7 again on the mended pair VT3m (VT3 with the piece's tangents square and extras.skinBehindTheLips numbered again), then Vince's head's own
 # test file alone with its whole output, on VT3m and on the control (the unfitted pair of 85191cf93). One thing at a time, each through slot.sh.
 V=/tmp/vin85

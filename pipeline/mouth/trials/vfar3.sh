@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vfar3.sh <tier> <fit dir> <stills dir> <head's points> <views> <faces...>: Vince: per face the plain bake traced, then the far green sheet, over merge 31; one line a still at the end
 t=$1; D=$2; O=$3; n=$4; v=$5; shift 5; W=/home/user/workspace/VR-Poker; mkdir -p $O/trace $O/far0 $D/b
 first=$([ $t = film ] && echo 22155 || echo 5657)

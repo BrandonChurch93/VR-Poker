@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # sal124.sh <fit dir> <out name> [tick] [tiers]: B2666 (4): Sal at his own line F1.03, the laugh at tick 124 after its start (the game drives the face and the head's
 # pitch; proof.mjs --head --faces laugh --ticks 124), the view named front (the eye along his facing at the seat's distance, 13.3 degrees upright), over merge 31
 # (/tmp/wt26). Four stills a tier: the fitted head as it is (plain), the same with the lips' skin left out (nolips.py), and both again as the part mask

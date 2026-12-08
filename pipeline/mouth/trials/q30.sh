@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q30.sh (B2283 (1): Vince is fitted and read on the pair of 85191cf93 from now; q8e.sh, q8f.sh and q23b.sh, on merge 31's heads, were stopped):
 #  A  the byte check of fit_mouth.py with width, dome, rise not named (Vince WN on merge 31's rough head must come out sha256 0bda7f1d..., Sal T12 rough bced3470...)
 #     and Sal's T15 on rough (fit, stills, rows);

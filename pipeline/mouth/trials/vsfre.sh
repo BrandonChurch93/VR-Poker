@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vsfre.sh <tier> <fit dir> <stills dir of one draw>: Vince's bar 1 read again from the stills and traces that stand (no draw): farcount.py with the box cut at
 # the lips (B2438 (1)); sfre.sh for Vince's names (faces aaWidest laugh smile rest; views seat faceFront faceLeft34 faceRight34).
 t=$1; D=$2; O=$3

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q11.sh: after q9.sh's rough part and before q8.sh: (a) fit_mouth.py with the three new knobs off gives WN's rough bytes again (sha256 0bda7f1d...);
 # (b) Sal's trial T8 on rough (T6 + tongueFlat + tongueGroove, tongueShade out): fit, plain and mask stills of the laugh and the widest speech, the rows;
 # (c) Vince's trial WS on rough (WN + tongueSpread): fit, then the row of B2008 (4) on C5.05 (c505.sh)

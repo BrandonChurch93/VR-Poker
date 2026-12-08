@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # c505.sh <name> <vince rough head.glb>: the row of B2008 (4) on a trial head: the head laid into the scratch tree /tmp/wt31v (merge 31) as Vince's rough head,
 # frames 54..57 of C5.05 from the sound's owner's eye (tools/_count_c505.mjs), plain and then as the part mask (maskhead.py); merge 31's own head is put back after.
 n=$1; g=$2; T=/tmp/wt31v; H=$T/public/assets/men/vince-head.rough.glb; O=/tmp/mouth-proof/vin31/$n; mkdir -p $O

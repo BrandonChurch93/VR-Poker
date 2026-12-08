@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # hx.sh <name> <film head file>: a film head file of Vince's head's builder (outside git) with VT34's fit, as his base c was read (/tmp/vin85/hc): the fit, the part
 # mask, his paint (lip_crest_paint.py, his tool), the three stills at 13.3 degrees upright on the light's tree f214057cc (his switch off), then redpatch.py's line.
 n=$1; src=$2; o=/tmp/vin85/h$n; mkdir -p $o; cp $src $o/in.film.glb; cd /home/user/workspace/VR-Poker

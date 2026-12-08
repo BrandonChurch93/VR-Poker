@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q8e.sh (q8d.sh without its step (0), which is done: q8.0.done; q8d was stopped by me at its first probe run on a misreading of the names of q17's stills): (in the place of q8.sh, q7.sh): Vince's trial WN, bar 1 (B2139 (4), B2178 (1), (3)) with B2237 (3)'s flag: the bench's face views are drawn without the
 # lamp's pull chain (--noChain), the seat of the same run with it. (0) the flag's own check on one rough run; (a) the shell probe at the seat and the three
 # face views, rough then film, four faces; (b) three draws of the far sheet + blue body on seat and face views, rough and film, four faces; the stills' sha256 side by side.

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # j231.sh <lot> <tier> <fit json>: B2434 (4), B2483 (5): one lot of Sal on the pair of 231c197cb (/tmp/sal231, read out of git), one tier: the fit with P12's
 # piece (/tmp/pieceR: make_piece.py --tongueRound --tongueGroove), then the plain still and the part mask of the laugh and the widest speech from the front
 # (13.3 degrees upright) and the seat (26.3) on the bench (ttrial.sh), then the lower row (lowrow.py) and the same in mm from the file (lowgeo.py).

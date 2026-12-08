@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # wedge2.sh <label> <rough head glb> ...pairs: B3011 (3): the part mask (maskhead.py) and the plain still of a rough head at D2.10's frame 9 on the game's own take,
 # close 13.3 and seat 26.3 degrees upright, into /tmp/mouth-proof/b2952/<label>mask and <label>.
 O=/tmp/mouth-proof/b2952

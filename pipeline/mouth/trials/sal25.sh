@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # sal25.sh <fit dir> <out name> [tiers]: B2666 (4): Sal's upper row against his upper lip at mouthUpperUp 0.1183 and at 0.5, level and with the head pitched 25
 # degrees down. The fit's laugh with jawOpen 0.4435 and mouthUpperUpLeft/Right as named is baked into the head (bake.py --mix; the game left at rest), then the
 # baked head is drawn over merge 31 (/tmp/wt26) from faceFrontNear (level, the eye 0.6 m from the upper teeth's middle, the picture the size of the 13.3 degree view from the seat's distance) and from

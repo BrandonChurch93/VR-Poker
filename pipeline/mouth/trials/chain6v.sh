@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chain6v.sh: after Vince's film draw (chainv5.sh): B2434 (5)'s bar 7 (the fitted pair VT3 and the control with the unfitted pair of 85191cf93, on merge 31's
 # tree), B2483 (2)'s four stills from the seat at 70 degrees (no turn and VT3, both tiers), B2438 (3)'s control (VT3 film with the material's specular share
 # at 0, on b29's view). One thing at a time, each through slot.sh.

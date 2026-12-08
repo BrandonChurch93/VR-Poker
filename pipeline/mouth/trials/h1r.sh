@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # h1r.sh <lot> <tier>: one lot of Sal's hollow on one tier (B2296 (4)): fit on the pair 9b9243fd7 with the standing piece, plain and mask stills of the widest
 # speech and the laugh from the front and the seat, then the hollow's and the gum's rows (rootrow.py) and the parts' lum (plum.py); run through slot.sh
 n=$1; t=$2; T=/tmp/mouth-proof/sal33/tongue

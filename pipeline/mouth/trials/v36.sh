@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # v36.sh <name> <tiers> [fovs]: a paint trial of Vince read on the light's tree /tmp/wtL (f214057cc, his switch off): fit (fitvin3.sh), stills (vl4.sh), openread.py.
 n=$1; TIERS=${2:-film}; FOVS=${3:-13.3}; W=/home/user/workspace/VR-Poker
 /tmp/mi/fitvin3.sh /tmp/vin85/$n $W/pipeline/mouth/trials/vince.$n.json $TIERS

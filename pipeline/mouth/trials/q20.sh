@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q20.sh: after q19.sh: Sal's trial T13 (T12 with film's own hollow floor and tongue colour): rough fitted to see its bytes stand as T12's, then film fitted, drawn and read
 while [ ! -f /tmp/mi/q19.done ]; do sleep 5; done
 D=/tmp/mouth-proof/sal33/tongue; n=T13

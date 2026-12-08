@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # q3b.sh: after q2.sh: Donnie's rough head of merge 31 traced at rest from the four old views (B2178 (2): where the eye stands by his face); then Vince's trial WN
 # on the face views (far sheet + blue body), rough four faces, film widest speech and laugh; then C5.05's row on WN
 while [ ! -f /tmp/mi/q2.done ]; do sleep 5; done

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # fitvin3.sh <outdir> <fit json> <tiers...> : Vince's pair of 85191cf93 (B2283 (1); /tmp/vin85: pipeline/heads/vince/tripo/built/ of that commit, film blob 94558afb, rough blob f12b7c71) fitted into outdir
 o=$1; fj=$2; shift 2; cd /home/user/workspace/VR-Poker; mkdir -p $o
 # a trial's recipe may name options of make_piece.py (`pieceOptions`, as build.sh reads them): the piece is then made into the trial's folder and handed to the fit

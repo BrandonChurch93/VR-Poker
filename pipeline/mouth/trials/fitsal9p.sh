@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # fitsal9p.sh <outdir> <fit json> <piece dir> <tiers...> : Sal's pair of 9b9243fd7 (/tmp/sal9b) fitted with a trial fit and a trial piece (make_piece.py <piece dir> --tongueRound)
 o=$1; fj=$2; pd=$3; shift 3; cd /home/user/workspace/VR-Poker; mkdir -p $o
 for t in "$@"; do

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # laytree.sh <commit>: lays a commit's files into /tmp/wt231 by files (no git checkout there: its HEAD is an older commit and the tree holds only what the
 # tests read, for the disk). The files that differ between the tip laid before (/tmp/mi/inhand.commit) and the named commit are written or taken away; then
 # every file on disk there that the named commit holds is read back by blob, and the count of files that differ is printed (0 wanted). The tree's out/,

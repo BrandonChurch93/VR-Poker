@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chain9.sh (B2434 (3)): the kind with P12T3's tongue and P12H's hollow (P12T3H) on rough, then on film: fit, plain stills, the laugh's mask, the tongue's
 # row (tt.sh), then the hollow's share under lum 12 (hshare.py) and the hollow's older row (rootrow.py), from the front and from the seat.
 while pgrep -f trace30.mjs > /dev/null; do sleep 2; done; rm -f /tmp/mi/slot.busy /tmp/mi/hold.draw

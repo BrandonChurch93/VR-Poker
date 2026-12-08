@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # sface.sh <tier> <fit dir> <stills dir> <views> <faces...>: Sal, bar 1 as ruled in B2139 (4) (vface3.sh made over for Sal; no --faceTurn, his head stands by
 # his seat's facing): per face one still a view with the far green sheet round the head (bake.py --far) and the body painted unlit blue (body_probe.py
 # --colour 0,0,1), over merge 31; the plain bake is traced where no trace of that face and view stands yet; farcount.py reads green over the piece's picture

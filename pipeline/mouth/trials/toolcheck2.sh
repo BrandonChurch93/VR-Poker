@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # toolcheck2.sh: B3056 (1)(b): in /tmp/jt (the join's pipeline/mouth of 73c7af6b8 with fit_mouth_first.py beside its tool and Sal's recipe naming it), Sal built
 # again from the pair of 5e7c5e7b2 by the tool his recipe names, as tests/pipeline.mouth.bytes.test.ts builds him; each sha256 beside the landed file's.
 W=/home/user/workspace/VR-Poker; cd /tmp/jt; mkdir -p o; tool=$(python3 -c "import json; print(json.load(open('pipeline/mouth/fit/sal.json')).get('tool','fit_mouth.py'))")

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # wedge.sh <label> <dir of sal-head.rough.glb>: B3011 (3), the black wedge by parts: D2.10's frame 9 on the game's own take, rough, close 13.3 and seat 26.3 degrees
 # upright, of the part mask (maskhead.py) and of the mask with every all-skin triangle left out (MASKNOSKIN=1: the piece alone), into /tmp/mouth-proof/b2952/<label>mask and <label>noskin.
 l=$1; D=$2; O=/tmp/mouth-proof/b2952

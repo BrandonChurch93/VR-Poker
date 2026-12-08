@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # b2952.sh <label=dir of sal-head.<tier>.glb> ...: B2952 (2): Sal on the page over merge 31 (/tmp/wt26), each head named served in place of the tree's, both tiers:
 # the smile (proof.mjs --faces smile: the game's own face code, the laugh's action with no sound), the laugh's peak on the game's own take (F1.03 frame 124) and
 # D2.10's frame 9 on the game's own take; views front (13.3 degrees upright) and seat (the seat's eye, 26.3 degrees upright). One draw at a time through slot.sh.

@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # vaa.sh <kind> ...: B2964 (iii): the widest spoken shape (the recipe's face aaWidest: viseme_aa 1.0 with jawOpen 0.749) of a Vince trial on the bench's plain
 # bake, faceFront, 13.3 degrees upright, --noChain, both tiers: bake.py bakes the face in, the game at rest draws it. Stills /tmp/mouth-proof/vbench/<kind>/
 # vince_<tier>_faceFront13.3_aaWidest.png. One draw at a time through slot.sh.

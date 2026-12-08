@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # gate231.sh <name> <film glb | -> <rough glb | ->: bar 7 for Sal on the pair of 231c197cb, read in that commit's own tree (/tmp/wt231, a sparse worktree
 # without audio/music, audio/sfx, audio/voice, pipeline/look, references and out, which are links to the clone's): tsc, then the faces' files, the talk's
 # mouth file and Sal's scene files in the project `unit`, leaving out every file that starts a browser (B2057 (4): the files of the config's BROWSER_TESTS

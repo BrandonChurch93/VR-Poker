@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # toolgate.sh: B3056 (1)(d) in /tmp/wt231 (the commit of /tmp/mi/inhand.commit laid there by files): B446's line (tsc, the three whole-night files),
 # then tests/pipeline.mouth.bytes alone, with its count and time.
 rm -f /tmp/mi/b446.done; bash /tmp/mi/b446.sh

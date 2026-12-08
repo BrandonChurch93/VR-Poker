@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # chainvt.sh <name> <wait-for marker>: a trial of Vince's tongue's turn (B2413 (1)): the fit /tmp/mi/vince.<name>.json on both tiers, then for each tier the row in
 # the game's room on b29's view (vshare.py over the mask of before, the positions being the same) and on the bench's plain bake.
 n=$1; while [ ! -f $2 ]; do sleep 3; done

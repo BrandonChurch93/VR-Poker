@@ -1,4 +1,5 @@
 #!/bin/bash
+for a in "$@"; do case "$(realpath -m -- "$a" 2>/dev/null)/" in */references/approved/*) echo "STOPPED: $a resolves under references/approved (B3428 (3)); copy it to /tmp and name the copy"; exit 9;; esac; done
 # fitsalP.sh <outdir> [fit json] : a pair of Sal's head (env SALIN: the folder of the pair; SALFROM: its commit) fitted into outdir, both tiers.
 # Mended at B2861 (2): the fit's `pieceOptions` (fit/sal.json or the fit json named) are handed to make_piece.py and the piece made is handed to
 # fit_mouth.py with --piece, as build.sh does. Until this mend no --piece was handed, so every kind of the L series was fitted with the piece of no option.
