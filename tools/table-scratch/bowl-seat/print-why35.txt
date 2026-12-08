@@ -1,0 +1,238 @@
+Print for the lead's B3937 (2), Dec 8, 2026, read 12:03 PM MT on agent/blender-table-seat 8d21e79f. night.later, seed 1987.
+The hand led straight from its rest to the bowl's opening in 35, 50 and 25 ticks, stays 40 ticks closed, and is led back the same way.
+ZZ4: every tick on which the cigar box moves or a row names it (the first 40 such ticks of each way).
+ZZ5: every tick of the hand's way on which the grip point is within 200 mm, flat, of the box's middle.
+Ticks count from the tick the reach begins, from 0. Not alone-timed; no ms. Headset: UNKNOWN. No bar and no row.
+
+ZZ4 == straight from its rest in 35 ticks: rest (0.140, 0.825, 0.520) to (0.823, 0.797, 0.977); the box stood at (0.717, 0.765, 0.697), the bowl at (0.816, 0.765, 0.896); the box's middle came nearest the bowl's axis 222 mm on tick 25; hit rows that name the bowl: none
+ZZ4 35: tick 82: box (0.698, 0.765, 0.685) where "table" 1.35 m/s, its middle 242 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.660, 0.791, 0.791); rows: none
+ZZ4 35: tick 83: box (0.680, 0.765, 0.672) where "table" 1.35 m/s, its middle 262 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.640, 0.792, 0.778); rows: none
+ZZ4 35: tick 84: box (0.661, 0.765, 0.660) where "table" 1.35 m/s, its middle 283 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.621, 0.793, 0.765); rows: none
+ZZ4 35: tick 85: box (0.642, 0.765, 0.647) where "table" 1.35 m/s, its middle 304 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.601, 0.794, 0.752); rows: none
+ZZ4 35: tick 86: box (0.624, 0.765, 0.635) where "table" 1.35 m/s, its middle 325 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.582, 0.795, 0.739); rows: none
+ZZ4 35: tick 87: box (0.606, 0.765, 0.623) where "table" 1.27 m/s, its middle 345 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.562, 0.795, 0.726); rows: none
+ZZ4 35: tick 88: box (0.590, 0.765, 0.612) where "table" 1.18 m/s, its middle 363 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.543, 0.796, 0.713); rows: none
+ZZ4 35: tick 89: box (0.574, 0.765, 0.602) where "table" 1.10 m/s, its middle 381 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.523, 0.797, 0.700); rows: none
+ZZ4 35: tick 90: box (0.560, 0.765, 0.592) where "table" 1.02 m/s, its middle 397 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.504, 0.798, 0.687); rows: none
+ZZ4 35: tick 91: box (0.547, 0.765, 0.583) where "table" 0.94 m/s, its middle 412 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.484, 0.799, 0.674); rows: none
+ZZ4 35: tick 92: box (0.535, 0.765, 0.575) where "air" 0.88 m/s, its middle 426 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.465, 0.799, 0.661); rows: none
+ZZ4 35: tick 93: box (0.523, 0.765, 0.567) where "air" 0.88 m/s, its middle 440 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.445, 0.800, 0.648); rows: none
+ZZ4 35: tick 94: box (0.511, 0.765, 0.559) where "air" 0.88 m/s, its middle 455 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.426, 0.801, 0.635); rows: none
+ZZ4 35: tick 95: box (0.499, 0.765, 0.551) where "air" 0.88 m/s, its middle 469 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.406, 0.802, 0.622); rows: none
+ZZ4 35: tick 96: box (0.487, 0.765, 0.543) where "air" 0.88 m/s, its middle 483 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.387, 0.803, 0.609); rows: none
+ZZ4 35: tick 97: box (0.474, 0.765, 0.535) where "air" 0.88 m/s, its middle 497 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.367, 0.803, 0.596); rows: none
+ZZ4 35: tick 98: box (0.462, 0.765, 0.526) where "air" 0.88 m/s, its middle 512 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.348, 0.804, 0.582); rows: none
+ZZ4 35: tick 99: box (0.450, 0.765, 0.518) where "air" 0.88 m/s, its middle 526 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.328, 0.805, 0.569); rows: none
+ZZ4 35: tick 100: box (0.438, 0.765, 0.510) where "air" 0.88 m/s, its middle 540 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.308, 0.806, 0.556); rows: none
+ZZ4 35: tick 101: box (0.435, 0.765, 0.513) where "air" 0.24 m/s, its middle 540 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.289, 0.807, 0.543); rows: hit cigar_box on table 0.88
+ZZ4 35: tick 102: box (0.434, 0.765, 0.518) where "air" 0.32 m/s, its middle 537 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.269, 0.807, 0.530); rows: none
+ZZ4 35: tick 103: box (0.434, 0.765, 0.524) where "air" 0.32 m/s, its middle 534 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.250, 0.808, 0.517); rows: none
+ZZ4 35: tick 104: box (0.433, 0.765, 0.529) where "air" 0.32 m/s, its middle 531 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.230, 0.809, 0.504); rows: none
+ZZ4 35: tick 105: box (0.432, 0.765, 0.534) where "air" 0.32 m/s, its middle 528 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.211, 0.810, 0.491); rows: none
+ZZ4 35: tick 106: box (0.432, 0.765, 0.539) where "air" 0.32 m/s, its middle 525 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.191, 0.811, 0.478); rows: none
+ZZ4 35: tick 107: box (0.431, 0.765, 0.544) where "air" 0.32 m/s, its middle 522 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.172, 0.811, 0.465); rows: none
+ZZ4 35: tick 108: box (0.426, 0.765, 0.550) where "air" 0.43 m/s, its middle 522 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.152, 0.812, 0.452); rows: none
+ZZ4 35: tick 109: box (0.421, 0.765, 0.555) where "air" 0.43 m/s, its middle 522 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 110: box (0.416, 0.765, 0.560) where "air" 0.43 m/s, its middle 522 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 111: box (0.411, 0.765, 0.565) where "air" 0.43 m/s, its middle 523 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 112: box (0.406, 0.765, 0.571) where "air" 0.43 m/s, its middle 524 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 113: box (0.401, 0.765, 0.576) where "air" 0.43 m/s, its middle 524 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 114: box (0.396, 0.764, 0.581) where "air" 0.44 m/s, its middle 525 mm from the bowl's axis, -1 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 115: box (0.391, 0.761, 0.586) where "air" 0.48 m/s, its middle 526 mm from the bowl's axis, -4 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 116: box (0.386, 0.755, 0.591) where "air" 0.57 m/s, its middle 527 mm from the bowl's axis, -10 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 117: box (0.381, 0.746, 0.597) where "air" 0.69 m/s, its middle 528 mm from the bowl's axis, -19 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 118: box (0.376, 0.734, 0.602) where "air" 0.82 m/s, its middle 529 mm from the bowl's axis, -31 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 119: box (0.371, 0.720, 0.607) where "air" 0.96 m/s, its middle 531 mm from the bowl's axis, -45 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 120: box (0.366, 0.703, 0.612) where "air" 1.11 m/s, its middle 532 mm from the bowl's axis, -62 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: tick 121: box (0.361, 0.683, 0.617) where "air" 1.26 m/s, its middle 534 mm from the bowl's axis, -82 mm over the bowl's middle; grip point (0.133, 0.813, 0.439); rows: none
+ZZ4 35: (63 lines in all)
+ZZ5 35: tick 19: the grip point 194 mm flat from the box's middle, the grip point's height 0.7970, less palmBelowM 0.7720, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 20: the grip point 175 mm flat from the box's middle, the grip point's height 0.7962, less palmBelowM 0.7712, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 21: the grip point 157 mm flat from the box's middle, the grip point's height 0.7954, less palmBelowM 0.7704, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 22: the grip point 142 mm flat from the box's middle, the grip point's height 0.7946, less palmBelowM 0.7696, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 23: the grip point 128 mm flat from the box's middle, the grip point's height 0.7938, less palmBelowM 0.7688, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 24: the grip point 118 mm flat from the box's middle, the grip point's height 0.7930, less palmBelowM 0.7680, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 25: the grip point 112 mm flat from the box's middle, the grip point's height 0.7922, less palmBelowM 0.7672, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 26: the grip point 110 mm flat from the box's middle, the grip point's height 0.7914, less palmBelowM 0.7664, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 27: the grip point 114 mm flat from the box's middle, the grip point's height 0.7906, less palmBelowM 0.7656, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 28: the grip point 122 mm flat from the box's middle, the grip point's height 0.7898, less palmBelowM 0.7648, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 29: the grip point 134 mm flat from the box's middle, the grip point's height 0.7890, less palmBelowM 0.7640, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 30: the grip point 148 mm flat from the box's middle, the grip point's height 0.7882, less palmBelowM 0.7632, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 31: the grip point 165 mm flat from the box's middle, the grip point's height 0.7874, less palmBelowM 0.7624, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 32: the grip point 183 mm flat from the box's middle, the grip point's height 0.7866, less palmBelowM 0.7616, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 76: the grip point 183 mm flat from the box's middle, the grip point's height 0.7866, less palmBelowM 0.7616, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 77: the grip point 165 mm flat from the box's middle, the grip point's height 0.7874, less palmBelowM 0.7624, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 78: the grip point 148 mm flat from the box's middle, the grip point's height 0.7882, less palmBelowM 0.7632, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 79: the grip point 134 mm flat from the box's middle, the grip point's height 0.7890, less palmBelowM 0.7640, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 80: the grip point 122 mm flat from the box's middle, the grip point's height 0.7898, less palmBelowM 0.7648, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 81: the grip point 114 mm flat from the box's middle, the grip point's height 0.7906, less palmBelowM 0.7656, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 35: tick 82: the grip point 114 mm flat from the box's middle, the grip point's height 0.7914, less palmBelowM 0.7664, the box's top 0.7900; hand holds null; box moved this tick 22.5 mm
+ZZ5 35: tick 83: the grip point 113 mm flat from the box's middle, the grip point's height 0.7922, less palmBelowM 0.7672, the box's top 0.7900; hand holds null; box moved this tick 22.5 mm
+ZZ5 35: tick 84: the grip point 113 mm flat from the box's middle, the grip point's height 0.7930, less palmBelowM 0.7680, the box's top 0.7900; hand holds null; box moved this tick 22.5 mm
+ZZ5 35: tick 85: the grip point 113 mm flat from the box's middle, the grip point's height 0.7938, less palmBelowM 0.7688, the box's top 0.7900; hand holds null; box moved this tick 22.5 mm
+ZZ5 35: tick 86: the grip point 113 mm flat from the box's middle, the grip point's height 0.7946, less palmBelowM 0.7696, the box's top 0.7900; hand holds null; box moved this tick 22.5 mm
+ZZ5 35: tick 87: the grip point 112 mm flat from the box's middle, the grip point's height 0.7954, less palmBelowM 0.7704, the box's top 0.7900; hand holds null; box moved this tick 21.1 mm
+ZZ5 35: tick 88: the grip point 112 mm flat from the box's middle, the grip point's height 0.7962, less palmBelowM 0.7712, the box's top 0.7900; hand holds null; box moved this tick 19.7 mm
+ZZ5 35: tick 89: the grip point 111 mm flat from the box's middle, the grip point's height 0.7970, less palmBelowM 0.7720, the box's top 0.7900; hand holds null; box moved this tick 18.4 mm
+ZZ5 35: tick 90: the grip point 110 mm flat from the box's middle, the grip point's height 0.7978, less palmBelowM 0.7728, the box's top 0.7900; hand holds null; box moved this tick 17.0 mm
+ZZ5 35: tick 91: the grip point 110 mm flat from the box's middle, the grip point's height 0.7986, less palmBelowM 0.7736, the box's top 0.7900; hand holds null; box moved this tick 15.7 mm
+ZZ5 35: tick 92: the grip point 111 mm flat from the box's middle, the grip point's height 0.7994, less palmBelowM 0.7744, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 93: the grip point 112 mm flat from the box's middle, the grip point's height 0.8002, less palmBelowM 0.7752, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 94: the grip point 114 mm flat from the box's middle, the grip point's height 0.8010, less palmBelowM 0.7760, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 95: the grip point 117 mm flat from the box's middle, the grip point's height 0.8019, less palmBelowM 0.7769, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 96: the grip point 120 mm flat from the box's middle, the grip point's height 0.8027, less palmBelowM 0.7777, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 97: the grip point 123 mm flat from the box's middle, the grip point's height 0.8035, less palmBelowM 0.7785, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 98: the grip point 128 mm flat from the box's middle, the grip point's height 0.8043, less palmBelowM 0.7793, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 99: the grip point 132 mm flat from the box's middle, the grip point's height 0.8051, less palmBelowM 0.7801, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 100: the grip point 137 mm flat from the box's middle, the grip point's height 0.8059, less palmBelowM 0.7809, the box's top 0.7900; hand holds null; box moved this tick 14.6 mm
+ZZ5 35: tick 101: the grip point 149 mm flat from the box's middle, the grip point's height 0.8067, less palmBelowM 0.7817, the box's top 0.7900; hand holds null; box moved this tick 4.0 mm
+ZZ5 35: tick 102: the grip point 165 mm flat from the box's middle, the grip point's height 0.8075, less palmBelowM 0.7825, the box's top 0.7900; hand holds null; box moved this tick 5.3 mm
+ZZ5 35: tick 103: the grip point 184 mm flat from the box's middle, the grip point's height 0.8083, less palmBelowM 0.7833, the box's top 0.7900; hand holds null; box moved this tick 5.3 mm
+ZZ4 == straight from its rest in 50 ticks: rest (0.140, 0.825, 0.520) to (0.823, 0.797, 0.977); the box stood at (0.717, 0.765, 0.697), the bowl at (0.816, 0.765, 0.896); the box's middle came nearest the bowl's axis 136 mm on tick 44; hit rows that name the bowl: 43:cigar_box on peanut_bowl 0.54
+ZZ4 50: tick 36: box (0.730, 0.765, 0.706) where "table" 0.93 m/s, its middle 209 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.638, 0.792, 0.777); rows: none
+ZZ4 50: tick 37: box (0.743, 0.765, 0.714) where "table" 0.93 m/s, its middle 196 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.652, 0.792, 0.786); rows: none
+ZZ4 50: tick 38: box (0.755, 0.765, 0.723) where "table" 0.93 m/s, its middle 184 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.666, 0.791, 0.795); rows: none
+ZZ4 50: tick 39: box (0.768, 0.765, 0.731) where "table" 0.93 m/s, its middle 171 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.679, 0.791, 0.805); rows: none
+ZZ4 50: tick 40: box (0.781, 0.765, 0.740) where "table" 0.93 m/s, its middle 160 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.693, 0.790, 0.814); rows: none
+ZZ4 50: tick 41: box (0.794, 0.765, 0.748) where "table" 0.93 m/s, its middle 149 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.707, 0.789, 0.823); rows: none
+ZZ4 50: tick 42: box (0.807, 0.765, 0.757) where "table" 0.93 m/s, its middle 139 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.720, 0.789, 0.832); rows: none
+ZZ4 50: tick 43: box (0.819, 0.765, 0.760) where "table" 0.77 m/s, its middle 136 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.734, 0.788, 0.841); rows: hit cigar_box on peanut_bowl 0.54
+ZZ4 50: tick 44: box (0.833, 0.765, 0.761) where "table" 0.80 m/s, its middle 136 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.748, 0.788, 0.850); rows: none
+ZZ4 50: tick 45: box (0.845, 0.765, 0.760) where "table" 0.73 m/s, its middle 139 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.761, 0.787, 0.859); rows: none
+ZZ4 50: tick 46: box (0.856, 0.765, 0.759) where "table" 0.65 m/s, its middle 143 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.775, 0.787, 0.869); rows: none
+ZZ4 50: tick 47: box (0.865, 0.765, 0.758) where "table" 0.57 m/s, its middle 147 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.789, 0.786, 0.878); rows: none
+ZZ4 50: tick 48: box (0.873, 0.765, 0.757) where "table" 0.49 m/s, its middle 150 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.802, 0.786, 0.887); rows: none
+ZZ4 50: tick 49: box (0.880, 0.765, 0.756) where "table" 0.41 m/s, its middle 154 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: tick 50: box (0.885, 0.765, 0.756) where "table" 0.32 m/s, its middle 156 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: tick 51: box (0.889, 0.765, 0.755) where "table" 0.24 m/s, its middle 159 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: tick 52: box (0.892, 0.765, 0.755) where "table" 0.16 m/s, its middle 160 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: tick 53: box (0.893, 0.765, 0.755) where "table" 0.08 m/s, its middle 161 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: tick 54: box (0.893, 0.765, 0.755) where "table" 0.01 m/s, its middle 161 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 50: (19 lines in all)
+ZZ5 50: tick 28: the grip point 188 mm flat from the box's middle, the grip point's height 0.7968, less palmBelowM 0.7718, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 29: the grip point 175 mm flat from the box's middle, the grip point's height 0.7962, less palmBelowM 0.7712, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 30: the grip point 163 mm flat from the box's middle, the grip point's height 0.7957, less palmBelowM 0.7707, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 31: the grip point 151 mm flat from the box's middle, the grip point's height 0.7951, less palmBelowM 0.7701, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 32: the grip point 140 mm flat from the box's middle, the grip point's height 0.7945, less palmBelowM 0.7695, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 33: the grip point 131 mm flat from the box's middle, the grip point's height 0.7940, less palmBelowM 0.7690, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 34: the grip point 123 mm flat from the box's middle, the grip point's height 0.7934, less palmBelowM 0.7684, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 35: the grip point 116 mm flat from the box's middle, the grip point's height 0.7929, less palmBelowM 0.7679, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 36: the grip point 116 mm flat from the box's middle, the grip point's height 0.7923, less palmBelowM 0.7673, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 37: the grip point 116 mm flat from the box's middle, the grip point's height 0.7917, less palmBelowM 0.7667, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 38: the grip point 115 mm flat from the box's middle, the grip point's height 0.7912, less palmBelowM 0.7662, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 39: the grip point 115 mm flat from the box's middle, the grip point's height 0.7906, less palmBelowM 0.7656, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 40: the grip point 115 mm flat from the box's middle, the grip point's height 0.7901, less palmBelowM 0.7651, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 41: the grip point 115 mm flat from the box's middle, the grip point's height 0.7895, less palmBelowM 0.7645, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 42: the grip point 114 mm flat from the box's middle, the grip point's height 0.7889, less palmBelowM 0.7639, the box's top 0.7900; hand holds null; box moved this tick 15.4 mm
+ZZ5 50: tick 43: the grip point 118 mm flat from the box's middle, the grip point's height 0.7884, less palmBelowM 0.7634, the box's top 0.7900; hand holds null; box moved this tick 12.9 mm
+ZZ5 50: tick 44: the grip point 123 mm flat from the box's middle, the grip point's height 0.7878, less palmBelowM 0.7628, the box's top 0.7900; hand holds null; box moved this tick 13.4 mm
+ZZ5 50: tick 45: the grip point 130 mm flat from the box's middle, the grip point's height 0.7872, less palmBelowM 0.7622, the box's top 0.7900; hand holds null; box moved this tick 12.2 mm
+ZZ5 50: tick 46: the grip point 136 mm flat from the box's middle, the grip point's height 0.7867, less palmBelowM 0.7617, the box's top 0.7900; hand holds null; box moved this tick 10.8 mm
+ZZ5 50: tick 47: the grip point 142 mm flat from the box's middle, the grip point's height 0.7861, less palmBelowM 0.7611, the box's top 0.7900; hand holds null; box moved this tick 9.5 mm
+ZZ5 50: tick 48: the grip point 148 mm flat from the box's middle, the grip point's height 0.7856, less palmBelowM 0.7606, the box's top 0.7900; hand holds null; box moved this tick 8.1 mm
+ZZ5 50: tick 49: the grip point 154 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 6.8 mm
+ZZ5 50: tick 50: the grip point 156 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 5.4 mm
+ZZ5 50: tick 51: the grip point 159 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 4.0 mm
+ZZ5 50: tick 52: the grip point 160 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 2.7 mm
+ZZ5 50: tick 53: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 1.3 mm
+ZZ5 50: tick 54: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.1 mm
+ZZ5 50: tick 55: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 56: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 57: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 58: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 59: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 60: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 61: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 62: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 63: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 64: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 65: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 66: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 67: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 68: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 69: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 70: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 71: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 72: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 73: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 74: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 75: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 76: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 77: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 78: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 79: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 80: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 81: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 82: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 83: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 84: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 85: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 86: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 87: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 88: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 89: the grip point 161 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds peanut.0; box moved this tick 0.0 mm
+ZZ5 50: tick 90: the grip point 160 mm flat from the box's middle, the grip point's height 0.7856, less palmBelowM 0.7606, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 91: the grip point 161 mm flat from the box's middle, the grip point's height 0.7861, less palmBelowM 0.7611, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 92: the grip point 164 mm flat from the box's middle, the grip point's height 0.7867, less palmBelowM 0.7617, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 93: the grip point 168 mm flat from the box's middle, the grip point's height 0.7872, less palmBelowM 0.7622, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 94: the grip point 174 mm flat from the box's middle, the grip point's height 0.7878, less palmBelowM 0.7628, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 95: the grip point 181 mm flat from the box's middle, the grip point's height 0.7884, less palmBelowM 0.7634, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 96: the grip point 189 mm flat from the box's middle, the grip point's height 0.7889, less palmBelowM 0.7639, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 50: tick 97: the grip point 199 mm flat from the box's middle, the grip point's height 0.7895, less palmBelowM 0.7645, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ4 == straight from its rest in 25 ticks: rest (0.140, 0.825, 0.520) to (0.823, 0.797, 0.977); the box stood at (0.717, 0.765, 0.697), the bowl at (0.816, 0.765, 0.896); the box's middle came nearest the bowl's axis 135 mm on tick 21; hit rows that name the bowl: 21:cigar_box on peanut_bowl 0.97
+ZZ4 25: tick 18: box (0.743, 0.765, 0.715) where "table" 1.91 m/s, its middle 195 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.652, 0.792, 0.786); rows: none
+ZZ4 25: tick 19: box (0.770, 0.765, 0.732) where "table" 1.91 m/s, its middle 170 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.679, 0.791, 0.805); rows: none
+ZZ4 25: tick 20: box (0.796, 0.765, 0.750) where "table" 1.91 m/s, its middle 147 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.707, 0.789, 0.823); rows: none
+ZZ4 25: tick 21: box (0.823, 0.765, 0.765) where "table" 1.82 m/s, its middle 135 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.734, 0.788, 0.841); rows: hit cigar_box on peanut_bowl 0.97
+ZZ4 25: tick 22: box (0.849, 0.765, 0.772) where "table" 1.61 m/s, its middle 145 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.761, 0.787, 0.859); rows: none
+ZZ4 25: tick 23: box (0.873, 0.765, 0.779) where "table" 1.53 m/s, its middle 156 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.789, 0.786, 0.878); rows: none
+ZZ4 25: tick 24: box (0.896, 0.765, 0.786) where "table" 1.45 m/s, its middle 167 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 25: box (0.918, 0.765, 0.792) where "table" 1.36 m/s, its middle 177 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 26: box (0.939, 0.765, 0.799) where "air" 1.30 m/s, its middle 188 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 27: box (0.960, 0.765, 0.805) where "air" 1.30 m/s, its middle 198 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 28: box (0.981, 0.765, 0.811) where "air" 1.30 m/s, its middle 209 mm from the bowl's axis, 1 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 29: box (1.002, 0.764, 0.817) where "air" 1.30 m/s, its middle 219 mm from the bowl's axis, 3 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 30: box (1.022, 0.761, 0.823) where "air" 1.32 m/s, its middle 230 mm from the bowl's axis, 6 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 31: box (1.043, 0.755, 0.829) where "air" 1.35 m/s, its middle 240 mm from the bowl's axis, 9 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 32: box (1.064, 0.746, 0.835) where "air" 1.40 m/s, its middle 251 mm from the bowl's axis, 12 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 33: box (1.085, 0.734, 0.841) where "air" 1.47 m/s, its middle 262 mm from the bowl's axis, 14 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 34: box (1.105, 0.720, 0.847) where "air" 1.56 m/s, its middle 272 mm from the bowl's axis, 17 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 35: box (1.126, 0.703, 0.853) where "air" 1.65 m/s, its middle 283 mm from the bowl's axis, 20 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 36: box (1.147, 0.683, 0.859) where "air" 1.76 m/s, its middle 294 mm from the bowl's axis, 22 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 37: box (1.168, 0.661, 0.865) where "air" 1.87 m/s, its middle 304 mm from the bowl's axis, 25 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 38: box (1.189, 0.636, 0.871) where "air" 1.99 m/s, its middle 315 mm from the bowl's axis, 28 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 39: box (1.209, 0.608, 0.877) where "air" 2.12 m/s, its middle 326 mm from the bowl's axis, 31 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 40: box (1.230, 0.577, 0.883) where "air" 2.25 m/s, its middle 337 mm from the bowl's axis, 33 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 41: box (1.251, 0.544, 0.889) where "air" 2.39 m/s, its middle 347 mm from the bowl's axis, 36 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 42: box (1.271, 0.507, 0.895) where "air" 2.52 m/s, its middle 358 mm from the bowl's axis, 39 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 43: box (1.292, 0.469, 0.901) where "air" 2.67 m/s, its middle 369 mm from the bowl's axis, 42 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 44: box (1.313, 0.427, 0.907) where "air" 2.81 m/s, its middle 380 mm from the bowl's axis, 44 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 45: box (1.334, 0.383, 0.913) where "air" 2.96 m/s, its middle 390 mm from the bowl's axis, 47 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 46: box (1.354, 0.336, 0.919) where "air" 3.10 m/s, its middle 401 mm from the bowl's axis, 50 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 47: box (1.375, 0.286, 0.926) where "air" 3.25 m/s, its middle 412 mm from the bowl's axis, 52 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 48: box (1.396, 0.234, 0.932) where "air" 3.40 m/s, its middle 423 mm from the bowl's axis, 55 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 49: box (1.416, 0.178, 0.938) where "air" 3.55 m/s, its middle 434 mm from the bowl's axis, 58 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 50: box (1.437, 0.121, 0.944) where "air" 3.71 m/s, its middle 444 mm from the bowl's axis, 61 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 51: box (1.458, 0.060, 0.950) where "air" 3.86 m/s, its middle 454 mm from the bowl's axis, 33 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 52: box (1.477, 0.026, 0.955) where "air" 2.39 m/s, its middle 461 mm from the bowl's axis, -5 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: landed cigar_box on floor 3.84
+ZZ4 25: tick 53: box (1.494, 0.027, 0.960) where "air" 1.03 m/s, its middle 470 mm from the bowl's axis, -6 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 54: box (1.510, 0.025, 0.965) where "air" 1.04 m/s, its middle 478 mm from the bowl's axis, -6 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 55: box (1.527, 0.025, 0.970) where "floor" 1.01 m/s, its middle 487 mm from the bowl's axis, -3 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: left_table cigar_box on floor 0.99
+ZZ4 25: tick 56: box (1.541, 0.025, 0.974) where "floor" 0.93 m/s, its middle 495 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: tick 57: box (1.555, 0.025, 0.978) where "floor" 0.85 m/s, its middle 501 mm from the bowl's axis, 0 mm over the bowl's middle; grip point (0.816, 0.785, 0.896); rows: none
+ZZ4 25: (50 lines in all)
+ZZ5 25: tick 14: the grip point 175 mm flat from the box's middle, the grip point's height 0.7962, less palmBelowM 0.7712, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 25: tick 15: the grip point 151 mm flat from the box's middle, the grip point's height 0.7951, less palmBelowM 0.7701, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 25: tick 16: the grip point 131 mm flat from the box's middle, the grip point's height 0.7940, less palmBelowM 0.7690, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 25: tick 17: the grip point 116 mm flat from the box's middle, the grip point's height 0.7929, less palmBelowM 0.7679, the box's top 0.7900; hand holds null; box moved this tick 0.0 mm
+ZZ5 25: tick 18: the grip point 116 mm flat from the box's middle, the grip point's height 0.7917, less palmBelowM 0.7667, the box's top 0.7900; hand holds null; box moved this tick 31.9 mm
+ZZ5 25: tick 19: the grip point 116 mm flat from the box's middle, the grip point's height 0.7906, less palmBelowM 0.7656, the box's top 0.7900; hand holds null; box moved this tick 31.9 mm
+ZZ5 25: tick 20: the grip point 115 mm flat from the box's middle, the grip point's height 0.7895, less palmBelowM 0.7645, the box's top 0.7900; hand holds null; box moved this tick 31.9 mm
+ZZ5 25: tick 21: the grip point 117 mm flat from the box's middle, the grip point's height 0.7884, less palmBelowM 0.7634, the box's top 0.7900; hand holds null; box moved this tick 30.4 mm
+ZZ5 25: tick 22: the grip point 123 mm flat from the box's middle, the grip point's height 0.7872, less palmBelowM 0.7622, the box's top 0.7900; hand holds null; box moved this tick 26.8 mm
+ZZ5 25: tick 23: the grip point 130 mm flat from the box's middle, the grip point's height 0.7861, less palmBelowM 0.7611, the box's top 0.7900; hand holds null; box moved this tick 25.4 mm
+ZZ5 25: tick 24: the grip point 136 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 24.1 mm
+ZZ5 25: tick 25: the grip point 145 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 22.7 mm
+ZZ5 25: tick 26: the grip point 157 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 21.7 mm
+ZZ5 25: tick 27: the grip point 170 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 21.7 mm
+ZZ5 25: tick 28: the grip point 185 mm flat from the box's middle, the grip point's height 0.7850, less palmBelowM 0.7600, the box's top 0.7900; hand holds null; box moved this tick 21.7 mm
