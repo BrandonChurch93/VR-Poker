@@ -1975,3 +1975,20 @@ So in these stills: the black wedge is the inside's lining (part 5), all but 1 o
 px inside the corners' span are 83 to 224 on the picture's left and rough, 471 to 513 at the picture's right on film (the strip beside the wedge's
 outer end). VT58's film shows MORE black at the corners than the base (1,479 and 1,061 px against 56 and 547): NOT MET against the readers' copy
 (a soft dark brown wedge, 1 px black), and it is the piece's.
+
+## The dots on my fit's trial VT58 (Vince's far frame, rough), and three leave-outs, one triangle each (8:47 AM MT, Dec 8)
+fardots.sh / fardots2.sh (the flat pair: the part mask's head against the same with the piece emptied; seed 2, tick 3,998, night.open, eye
+0,1.25,0.898, mouth at 768,461, 13.3 degrees, 1,280 by 720; tree /tmp/wt26, b09bcdfe5), read by fardots_any.py. One page at a time, about 30 s each;
+no still was read while a page drew. MEASURED:
+| head (rough) | the opening | the piece shows | dots | where (the mask's colour there) |
+|---|---|---|---|---|
+| the join's f12b7c71 (drawn earlier, read again) | 5,663 px | 4,757 px in 9 joined pieces | 9 | as listed above |
+| VT58 (9a849a58), my fit | 5,676 | 4,803 in 3 | 2 | 388,529 (220,202,202: the lining's white, one sample of four); 645,604 (196,201,178: the lower row's green, one of four) |
+| Fa = VT58 with triangle 9808 (lower row) emptied | 5,676 | 4,803 in 3 | 2 | the same two |
+| Fb = VT58 with triangle 9809 (lower row) emptied | 5,676 | 4,802 in 2 | 1 | 388,529 |
+| Fc = VT58 with triangle 10226 (lining) emptied | 5,676 | 4,802 in 2 | 1 | 645,604 |
+NOT MET on VT58: 2 dots against 0. Each dot is one triangle's: 9809 (vedgeon.py: 0.050 px thin in the picture, 14.7 px long, faces the eye, 0.071 px
+from sample 1's place, 21.9 mm behind the skin at its nearest point, its depth running 131 mm a px) and 10226 (lining; vdotwho.py: it wins 6 of 64
+grid points in the px, 14.9 to 16.9 mm behind the skin; vedgeon.py names it not thin within half a px of a sample's place in my pose). 9808 beside
+9809 (0.068 px thin, 0.037 px from the same sample's place) is not the cause: emptied alone it changes nothing. emptytri.py's heads are for the
+draw alone, never a mend; the nomask still is VT58's for all three (the piece is all empty there).
