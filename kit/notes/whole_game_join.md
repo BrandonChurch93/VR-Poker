@@ -4303,3 +4303,24 @@ Reads of the nine on 6189dcc7, MEASURED since 11:23, each one command:
 - B446's three: 5 of 5 (82.42 s), 12 of 12 (90.51 s), 6 of 6 (68.71 s).
 - browser, alone: scene.sal.b2617-laugh-eye-opening.browser 3 passed, 1 failed of 4 (89.10 s): film eyeR 23.3%, eyeL 28.4% against [16.0%, 26.0%] (by name; on e568d02a 28.8% and 33.8%). page.b3635-reload 1 passed, 1 failed of 2 (171.01 s): film 63.29 s against 5 s (by name); rough 4.86 s (passed this read; red by name on time, the page's builder's five reads 4.46 to 5.17 s).
 - The lead's B3869 (4), MEASURED on 6189dcc7 (the first mouth's 127892bc in it): scene.sal.lid-rim.browser stays red, the same numbers (blink_half eyeL rough 189.5 against film 174.2 + 15, +15.3): not turned. faces.sal-laugh-eye-arch film: green (eyeL share 0.752 against >= 0.65, sag/w 0.036 against <= 0.05; on e568d02a 0.634 and 0.062): turned green.
+
+### Heartbeat, clock read 12:11:11 PM MT, Dec 8
+
+PUSHED 11:48 AM, MEASURED: agent/whole-game-upper = 6189dcc729475ea2d1216fefb7b10e18e972128c (tree 5e7b4fb4594fcabdf429889dba8e46cb5bf4f048), the nine links over c833bf2b, a WORK TIP. Marks 46. Mails (1435) to the lead, (1436) to (1444) to the readers and the owners.
+
+Reads on 6189dcc7 since 11:42, MEASURED, browser, alone:
+- tests/scene.sal.b2611-brow-holes.browser 3 passed, 1 failed of 4 (216.09 s): the mark out of date ("Expect test to fail"; seat70 rough d210 salR 5 of 98 px).
+- tests/world.vince.mouthbox 1 passed, 1 failed of 2 (109.50 s): film laugh 8,949 dark px against <= 3,500 (rest 782); rough rest 1,484, laugh 3,085. ON NO LIST; mover UNKNOWN, between 2e3f4fe7 (2 of 2) and e568d02a; the bisect is first in the new chain (the lead's B3943: not named before its mover is known; the tip stays no base).
+
+The lead's B3906, the read of 5d31a462 (the first mouth's 6281d427 on the side branch), MEASURED, one command, browser, 7 files, 873.13 s: 16 passed, 2 expected, 6 failed of 24. Every printed number is the one on 6189dcc7: lid rim +15.3 (rough 189.5 against film 174.2 + 15); eye arch 6 of 6 (film eyeL share 0.752, sag/w 0.036); Vince's white film d 7.2; Donnie's white 2; Sal's film white 1 of 1; b2617 film eyeR 23.3%, eyeL 28.4%; b2611 the mark. Lid rim over 15: 6281d427 is DROPPED (not laid again). The lead's B3959 (1): before the drop is final, the sha256 of the head files the page's server gives on 5d31a462 is printed beside the tree's (queued, P36).
+
+On 8a51cdfb (the sound's 113a7c84), MEASURED: tsc 0; one command, unit, tests/livesound. tests/sound. tests/page.defer-load, 92 files, 1,299 of 1,299, 391.03 s.
+
+Local over 2a5611b4, MEASURED, each its own link, trailer once:
+- efd8ddfc703d96e0eda6c594fe5b0784694bccac = the table's 8d21e79f (the bowl's seat; named 12:01 PM with tsc 0 on its merge with 6189dcc7 and the three 77.82 / 84.43 / 67.84 s). Three files. reccheck 0 differ. Marks 45.
+- 9d21e2872c83094a4abe7ebdf2eea219b93579b6 = the men's dee28196 (refused 12:02 PM for lack of tsc on the merge; taken 12:05 PM when it came: tsc 0 on tree 66ab4b01; the three 81 / 93 / 73 s). Four files; src/scenes/sal/built/man.ts is record-named: reccheck differs 1; the record's tool is queued on it (P37), its commit is the join's own.
+Named and not yet laid (it goes over the record's commit): the shop's 6071c18709208bb3847fecd99e840257d1a80d4d (eight commits over 0bc46851; tsc 0 on its merge with 6189dcc7; the three 82.07 / 92.68 / 69.49 s).
+Not laid, by the lead's B3959 (3): the sound's b45517e2 (until his scratch merge on 6189dcc7 prints the join's own values; seed 3 written by no hand before his line).
+
+The chain: F (n25) ended by hand at 12:09:36 PM at the seam after the sound's set (an old insert held every new insert out); G (n26) begun: the mouth box's mover first, then the same links in the same order.
+STATED by the readers: third reader, browser whole on 6189dcc7 since 11:50:55 AM (61 files); back reader, unit whole on 6189dcc7 since 12:03:01 PM (tests/table.throwman red by name so far).
