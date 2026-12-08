@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """jaw_side_less.py: a TRIAL builder. The jaw's side behind the chin keeps only a share of jawOpen's and viseme_aa's move (numpy, glbedit).
 
-    python3 jaw_side_less.py --tier rough --glb donnie-head.rough.glb --out TRIAL.glb [--keeps 0.5] [--z0 20] [--z1 35] [--of yz] [--x0 X --x1 X] [--y0 -100 --y1 -110] [--report r.json]
+    python3 jaw_side_less.py --tier rough --glb donnie-head.rough.glb --out TRIAL.glb [--keeps 0.5] [--z0 20] [--z1 35] [--of y|yz|xyz] [--x0 X --x1 X] [--y0 -100 --y1 -110] [--report r.json]
 
 WHY (the lead, B3485 (2)): the chin row's px (chin_before_neck.py) are the jacket's draws standing before the head's triangles at rest y -145
 to -125 on the jaw's side, which viseme_aa 1 with jawOpen 0.749 lowers 38 to 45 mm (chin_px_by_part.py). One trial is offered: this one.
@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbedit
 ap = argparse.ArgumentParser(); ap.add_argument('--tier', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--report', default='')
-ap.add_argument('--keeps', type=float, default=0.5); ap.add_argument('--z0', type=float, default=20.0); ap.add_argument('--z1', type=float, default=35.0); ap.add_argument('--of', default='yz', choices=['y', 'yz']); ap.add_argument('--y0', type=float, default=-100.0); ap.add_argument('--y1', type=float, default=-110.0); ap.add_argument('--x0', type=float); ap.add_argument('--x1', type=float); a = ap.parse_args()
+ap.add_argument('--keeps', type=float, default=0.5); ap.add_argument('--z0', type=float, default=20.0); ap.add_argument('--z1', type=float, default=35.0); ap.add_argument('--of', default='yz', choices=['y', 'yz', 'xyz']); ap.add_argument('--y0', type=float, default=-100.0); ap.add_argument('--y1', type=float, default=-110.0); ap.add_argument('--x0', type=float); ap.add_argument('--x1', type=float); a = ap.parse_args()
 for p in (a.glb, a.out): assert '/references/' not in os.path.abspath(p)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); H = os.path.dirname(os.path.abspath(__file__))
 J, B = glbedit.load(a.glb); B = bytearray(B); m = glbedit.read(J, B, 'head'); names = list(m['names']); T = np.asarray(m['T'])
@@ -30,7 +30,7 @@ node = next(n for n in J['nodes'] if 'mesh' in n and J['meshes'][n['mesh']]['nam
 part = np.asarray(m['part']).reshape(-1).round().astype(int) if m.get('part') is not None else np.zeros(len(P), int)
 own = json.load(open(os.path.join(H, 'donnie-head.%s.json' % a.tier)))['fit']['linings']['trianglesThatOwnTexels']; lining = np.zeros(len(P), bool); lining[np.unique(T[own:])] = True
 keep = 1 - (1 - a.keeps) * (1 - np.clip((P[:, 2] - a.z0) / (a.z1 - a.z0), 0, 1)) * np.clip((a.y0 - P[:, 1]) / (a.y0 - a.y1), 0, 1) * (np.clip((np.abs(P[:, 0]) - a.x0) / (a.x1 - a.x0), 0, 1) if a.x0 is not None else 1); keep[lining | (part == 6)] = 1.0
-me = next(x for x in J['meshes'] if x['name'] == 'head'); pr = me['primitives'][0]; cols = [1] if a.of == 'y' else [1, 2]; S0 = np.asarray(m['S'], np.float64).copy(); said = {}
+me = next(x for x in J['meshes'] if x['name'] == 'head'); pr = me['primitives'][0]; cols = [1] if a.of == 'y' else [1, 2] if a.of == 'yz' else [0, 1, 2]; S0 = np.asarray(m['S'], np.float64).copy(); said = {}
 for nme in ('jawOpen', 'viseme_aa'):
     acc = J['accessors'][pr['targets'][names.index(nme)]['POSITION']]; sp = acc['sparse']; assert acc['componentType'] == 5126 and 'bufferView' not in acc and sp['indices']['componentType'] in (5123, 5125)
     vi = J['bufferViews'][sp['indices']['bufferView']]; vv = J['bufferViews'][sp['values']['bufferView']]; n = sp['count']; it = {5123: np.uint16, 5125: np.uint32}[sp['indices']['componentType']]

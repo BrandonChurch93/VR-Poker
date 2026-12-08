@@ -1137,15 +1137,15 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n26.film.laugh.png",
-     "sha256": "350ca53e28ee0532c78d71768f029cd210923fd5e10312fc646e4716c8eda083"
+     "sha256": "465071303d43acaa1f44ab95bd8d6febbada8109e13293a5f008a46c9b023d69"
     },
     "marked": {
      "still": "wb26.film.laugh.png",
-     "sha256": "d9bf9503ef56317be152a555bc73e10e5cbf52ac29bbe533bec661ba35e81e4a"
+     "sha256": "d79067134dc3bd8e7fa8d9f549d708792a35a82079d85f0f924a8f3ea730119f"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -1405,20 +1405,20 @@
      ]
     }
    },
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "13.3": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n13.film.laugh.png",
-     "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+     "sha256": "d239313c8d039f9f05ac9bbc2c2d5eb7f78c7806e980403152c2c48ae48f3350"
     },
     "marked": {
      "still": "wb13.film.laugh.png",
-     "sha256": "7d0da585b3ed687a211d3ee9742278f7f022a35ec9dedc13849c1b08b4834fff"
+     "sha256": "580f62894486417e07cf553cd339cdd770adaae385d33a05a4a5787c22236fc8"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -1449,7 +1449,7 @@
     "stepPx": 1.3,
     "nearPx": 4,
     "darkL": 12,
-    "markedColouredPxNotJoinedToAnEyeAndLeftOut": 18,
+    "markedColouredPxNotJoinedToAnEyeAndLeftOut": 16,
     "lampsHighlightPxTakenAsBall": 0,
     "eyesFromThePicturesLeft": [
      {
@@ -1672,15 +1672,15 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n26ss.film.laugh.png",
-     "sha256": "6ad1a355a70128473094934b3dd57752b753bd63f58d830f63e9918739e14e6d"
+     "sha256": "300a570a80bd3196804d16eb1942500c60b6c7ab46e451892d976aaee9d21f33"
     },
     "marked": {
      "still": "wb26ss.film.laugh.png",
-     "sha256": "19ea450fd5c5cfc0953b7b7d2a2243de525ae97948499be03e9f4da6fcc01cb1"
+     "sha256": "b5b65c4f21f808cf549f50d3e9c7ae36dbac9fac1cf9c3bea43094dffd97ef20"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -1943,15 +1943,15 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n13ss.film.laugh.png",
-     "sha256": "7c6c7facef0b38373e597583dbfc01382beb53fc84ba8b1ff7523021ea839dde"
+     "sha256": "534796ba406f2fc0d62022a738f17536338e25f610df7333350fe572a9420c51"
     },
     "marked": {
      "still": "wb13ss.film.laugh.png",
-     "sha256": "345b397ecbbb19d445f4c66dd918868c0d41f7d13fbeafadc03c13c4d6c8c5f7"
+     "sha256": "b2ba4be6379fb5b4f301aaa9520478c7765302fec22ae998861ed47aee7ee66e"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -1982,7 +1982,7 @@
     "stepPx": 1.3,
     "nearPx": 4,
     "darkL": 12,
-    "markedColouredPxNotJoinedToAnEyeAndLeftOut": 14,
+    "markedColouredPxNotJoinedToAnEyeAndLeftOut": 12,
     "lampsHighlightPxTakenAsBall": 0,
     "eyesFromThePicturesLeft": [
      {
