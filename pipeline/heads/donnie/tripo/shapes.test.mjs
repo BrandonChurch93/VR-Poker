@@ -2500,3 +2500,28 @@ describe("Donnie's head draw at jawOpen 1: no vertices that stand on one place a
     });
   }
 });
+
+/**
+ * B3406 (2), the row first: the dark line above the tooth tops at the laugh's peak on the join, by what each px is. The second mouth's
+ * masks say the dark over the tooth tops is the head's skin; the copy of F3 shows no line. line_px_by_part_row.py puts this folder's
+ * rough head file through the join's own mouth fit, takes the line's dark px as line_above_the_tooth_tops.py counts them on a still
+ * of the fitted file from the seat (26.3 handed to setCamera, 1600x900) on each drawer, names each px by the triangle the page draws
+ * there (trace_box.py: the nearest triangle that faces the camera) and writes line_px_on_the_join_by_part.json. Counted here: the
+ * line's px that lie on the head's skin (the triangles of the draw head whose three vertices carry _PART 0: the head as it was
+ * handed to the fit). The px on the fitted mouth's piece (its gums, inside, tongue) are said and are not this row's. The bar is the
+ * copy's: 0 px, on both drawers. The row does not say how the mouth looks.
+ */
+describe("Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2))", () => {
+  const file = `${DIR}/line_px_on_the_join_by_part.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const d of ["gl", "ss"]) {
+    it(`rough, fitted by the join's mouth fit, 26.3 from the seat, drawer ${d}: 0 px of the line above the tooth tops lie on the head's skin, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+      const e = (doc.drawers ?? {})[d];
+      expect(e && doc.rawSha256 === own, `no reading of this rough head file (sha256 ${own.slice(0, 8)}) in line_px_on_the_join_by_part.json`).toBeTruthy();
+      const skin = e.pxByKind["the head's skin"] ?? 0;
+      console.log(`donnie tripo head, rough, sha256 ${own.slice(0, 8)}, fitted ${doc.fittedSha256.slice(0, 8)} on the join's tree ${doc.joinsTree.slice(0, 8)}, drawer ${d}, the laugh's peak: the line holds ${e.linesDarkPx} dark px in ${e.columnsWithALine} of ${e.columnsWithATeethsTop} columns; by kind ${JSON.stringify(e.pxByKind)}; on the head's skin ${skin} px (dark by its own colour ${e.theHeadsSkin.darkByItsOwnColourPx}, by the light ${e.theHeadsSkin.darkByTheLightPx}); bar 0 px`);
+      expect(skin, `${skin} px of the line lie on the head's skin`).toBe(0);
+    });
+  }
+});
