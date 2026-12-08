@@ -3,17 +3,20 @@
 // the 10 deg eye comfort cap, instead of leaving a 16.7 deg sidelong eye turn on a still head.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { HEAD_NUMBERS_STATED, lookAtTick } from "../src/faces/live";
+import { HEAD_NUMBERS_STATED, HEAD_SHARE_BY_MAN, lookAtTick } from "../src/faces/live";
 import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
 import { worldWith } from "./faces.helpers";
 
 const SEAT_EYE: [number, number, number] = [0, 1.32, 0.9];
 const DEG = 180 / Math.PI;
 
-describe("B3190 (2) / m134: headShare 0.80 and eyeComfortDegrees.yaw 10 on look at You", () => {
-  it("config holds headShare 0.80 and eyeComfortDegrees.yaw 10", () => {
-    expect(config.faces.live.headShare).toBe(0.8);
-    expect(config.faces.live.eyeComfortDegrees.yaw).toBe(10);
+describe("B3190 (2) / B3271 (2)(a) / m134: Donnie headShare 0.80 & eyeComfortYaw 10; Sal/Vince keep config 0.60 / 22", () => {
+  it("holds Donnie per-man share 0.80 / 10 deg while config default stays 0.60 / 22 deg for Sal and Vince", () => {
+    expect(HEAD_SHARE_BY_MAN.Donnie).toEqual({ headShare: 0.8, eyeComfortYawDeg: 10 });
+    expect(HEAD_SHARE_BY_MAN.Sal).toBeUndefined();
+    expect(HEAD_SHARE_BY_MAN.Vince).toBeUndefined();
+    expect(config.faces.live.headShare).toBe(0.6);
+    expect(config.faces.live.eyeComfortDegrees.yaw).toBe(22);
   });
 
   it("Donnie looking at You turns his head >= 10 deg and keeps eye yaw <= 10 deg", () => {
