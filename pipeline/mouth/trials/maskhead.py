@@ -17,6 +17,24 @@ def acc(i):
 part = acc(pr['attributes']['_PART']).ravel().round().astype(int); I = acc(pr['indices']).reshape(-1, 3).astype(np.uint32); n = len(part)
 pal = np.array([[128, 128, 128], [255, 0, 0], [0, 255, 0], [255, 255, 0], [255, 0, 255], [255, 255, 255], [255, 128, 0], [128, 0, 255]], np.uint8)  # 6 orange, 7 purple: parts a head's builder adds beyond the mouth's five
 colA = np.concatenate([pal[part], np.full((n, 1), 255, np.uint8)], 1)
+if __import__('os').environ.get('MASKTEETH') == '1':
+    # B3333 (2), the count of teeth: every upper tooth (a joined piece of part 1's triangles) but the front pair takes a flat colour of its own, in the row's
+    # order by x at rest, so that a still tells one tooth's px from its neighbour's; the front pair stays red. The colours are printed.
+    P = acc(pr['attributes']['POSITION']); T = I[(part[I] == 1).all(1)]; par = np.arange(n)
+    def find(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    for a, b, c in T:
+        ra = find(a); par[find(b)] = ra; par[find(c)] = ra
+    groups = {}
+    for i in np.unique(T): groups.setdefault(find(i), []).append(i)
+    order = sorted(groups.values(), key=lambda ix: P[ix][:, 0].mean()); mid = sorted(range(len(order)), key=lambda k: abs(P[order[k]][:, 0].mean()))[:2]
+    tones = [[0, 0, 255], [255, 128, 0], [128, 0, 255], [0, 128, 128], [0, 96, 0], [128, 64, 0], [0, 0, 128], [128, 128, 0], [128, 255, 0], [0, 128, 255], [255, 128, 192], [64, 64, 64], [128, 0, 0], [0, 255, 128]]
+    k = 0
+    for j, ix in enumerate(order):
+        if j in mid: continue
+        colA[ix, :3] = tones[k % len(tones)]; k += 1
+    print(json.dumps({'upperTeeth': len(order), 'frontPairAt': sorted(mid), 'xOfEach': [round(float(P[ix][:, 0].mean()), 1) for ix in order]}))
 colB = np.tile(np.array([0, 255, 255, 255], np.uint8), (n, 1))
 skin = (part[I] == 0).all(1); flip = I[skin][:, [0, 2, 1]].copy()
 def add(data, target=None):

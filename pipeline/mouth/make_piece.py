@@ -128,6 +128,15 @@ UPPER_BACK_EDGE = None
 # canine's is 0.20). MEASURED on VT56's film piece from 46 degrees to the side: a back tooth's edge ring is 5 to 6 mm deep, its lowest corner draws the
 # tooth's whole lower line level (within 1 mm) and the lean of `--upperEdgeLean` shows only as a stair of 1.3 to 2.3 mm at each gap.
 UPPER_BACK_EDGE_DEPTH = None
+# `--upperEdgeEven` (Vince's trial VT59): the upper teeth's biting edges stand at their list's own y, without the 0.28 mm each way that every tooth's edge
+# is given below, so that with `--upperEdgeLean` two neighbours' leant edges meet. The scatter's numbers are still drawn, so nothing else moves.
+UPPER_EDGE_EVEN = False
+# `--upperSide lateral:8.0,canine:9.1,premolar1:9.3,molar1:11.95` (B3333 (2), Vince's trial VT60): the upper row's side teeth by name with their widths
+# along the row, the central kept as it is; a tooth not named is left out of the row (here premolar2), so that fewer, wider teeth stand on the same arc
+# (the widths' sum with the gaps is the six teeth's: 38.35 + 5 gaps of 0.35 against 38.0 + 6). `--upperCrown` and `--upperEdgeY` then want one number a
+# tooth that is left. UP_LEFT_OUT holds (place in the row, the tooth) of each tooth left out: build() makes it into a mesh that is thrown away, so the
+# other teeth's small scatter is drawn as it was and nothing else moves. Without the option the piece is point for point as it was.
+UP_LEFT_OUT = []
 # `--lowerEdgeY -0.1,0.7,1.3,1.0,1.1,1.2` (B3003 (2), Vince's lower row: "the lower row's top line evened and bowed with the lip"): the biting edge's y of
 # the lower row's six teeth a side, the central first, in place of LO_TEETH's own (1.6, 1.5, 1.7, 1.0, 1.1, 1.2: a level line), and each lower crown leant
 # along the line through its neighbours' edges (y more by the slope times the place along the row), so that the tops make one line and not a stair. The gum
@@ -158,7 +167,7 @@ ROUGH_ROWS = {"incisor": [0, 3, 5], "canine": [0, 2, 5], "premolar": [0, 3, 5], 
 def tooth(mesh, arch, s, spec, upper, tier, rng, front):
     name, w, h, d, kind, edge_y = spec
     # small differences, the same every build
-    w = w * (1 + rng.uniform(-0.035, 0.035)); h = h * (1 + rng.uniform(-0.05, 0.04)); edge_y = edge_y + rng.uniform(-0.28, 0.28)
+    w = w * (1 + rng.uniform(-0.035, 0.035)); h = h * (1 + rng.uniform(-0.05, 0.04)); edge_y = edge_y + rng.uniform(-0.28, 0.28) * (0.0 if upper and UPPER_EDGE_EVEN else 1.0)
     yaw = math.radians(rng.uniform(-4.5, 4.5)); lean = math.radians(rng.uniform(-2.5, 2.5)); push = rng.uniform(-0.3, 0.25)
     tint = 1 + rng.uniform(-0.04, 0.03)
     p0, tan, nor = arch.at(s)
@@ -490,6 +499,8 @@ def build(tier):
         runs, _ = row_runs(teeth)
         for side in (1, -1):
             for i, spec in enumerate(teeth):
+                for at, gone in (UP_LEFT_OUT if upper else []):
+                    if at == i: tooth(Mesh(), arch, side * runs[i], gone, upper, tier, rng, front=i < 3)  # `--upperSide`: a tooth left out still draws its scatter
                 tooth(mesh, arch, side * runs[i], spec, upper, tier, rng, front=i < 3)
         gum(mesh, arch, teeth, upper, tier)
     tongue(mesh, tier)
@@ -512,13 +523,22 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH
+    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH, UPPER_EDGE_EVEN, UP_LEFT_OUT
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
     # follows. Without the option the piece is built point for point as it was.
     # `--upperSecondMolar` (B3269 (2), Vince's trial VT54): the upper row is one tooth longer a side, a second molar behind the first, so that the row's end
     # stands nearer the lip's corner from the seat's eye; `--upperEdgeY` then wants seven numbers. Without the option the piece is built as it was.
+    if "--upperSide" in argv:
+        i = argv.index("--upperSide"); named = dict((k, float(w)) for k, w in (x.split(":") for x in argv[i + 1].split(","))); argv = argv[:i] + argv[i + 2:]
+        assert all(k in [t[0] for t in UP_TEETH[1:]] for k in named), "--upperSide names side teeth of the upper row"
+        kept = []
+        for t in UP_TEETH:
+            if t[0] == "central" or t[0] in named: kept.append(t[:1] + (named.get(t[0], t[1]),) + t[2:])
+            else: UP_LEFT_OUT.append((len(kept), t))
+        assert all(at < len(kept) for at, _ in UP_LEFT_OUT), "--upperSide keeps the last tooth of the row"
+        UP_TEETH = kept
     if "--upperSecondMolar" in argv:
         argv = [x for x in argv if x != "--upperSecondMolar"]; UP_TEETH = UP_TEETH + [("molar2", 9.5, 7.0, 10.4, "molar", 1.2)]
     # `--upperCrown 10.6,9.2,10.2,7.8,6.4,5.2` (B3299 (4), Vince's trial VT56): the crown's height of each upper tooth of a side, the central first, in place
@@ -528,6 +548,8 @@ def main():
         i = argv.index("--upperCrown"); hs = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
         assert len(hs) == len(UP_TEETH), "--upperCrown wants one height a tooth of a side"
         UP_TEETH = [t[:2] + (h,) + t[3:] for t, h in zip(UP_TEETH, hs)]
+    if "--upperEdgeEven" in argv:
+        argv = [x for x in argv if x != "--upperEdgeEven"]; UPPER_EDGE_EVEN = True
     if "--upperBackEdgeDepth" in argv:
         i = argv.index("--upperBackEdgeDepth"); UPPER_BACK_EDGE_DEPTH = float(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
     if "--upperBackEdge" in argv:

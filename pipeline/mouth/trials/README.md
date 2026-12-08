@@ -1376,3 +1376,37 @@ hx.sh <name> <film file> (in place of hn.sh): a film head file of Vince's head's
 base c. His p (blob a453dce3): fitted blob e90d5403, 0 points through the flesh over 11 faces, redpatch 102 px = skin 9
 + hollow 93 as on c and n; topstrip.py 0 px on p against 178 on c.
 Sheet by lot: b3261_step_sheet.png; key with the lead alone.
+
+B3333 (the last stair; the count), 1:00 to 1:53 AM MT, the light's tree f214057cc, his switch off, 13.3 degrees upright.
+VT59 = VT58 + the upper teeth's edges without the piece's scatter of 0.28 mm each way (make_piece.py --upperEdgeEven;
+  the scatter's numbers are still drawn, the option-less piece is byte for byte as it was): rough 5b5224f3, film
+  d8df3438; 0 points through the flesh over 11 faces. Step 12 / 12 (bar 8; VT58 14 / 16); left end over middle 0.37 /
+  0.23; last tooth's Lum 107 / 114; slots 1 / 0; upper row's median Lum 179 / 176 (rough 1 over the bar's edge);
+  right rise 0.023 / 0.028; middle 0.133 / 0.140; dark at the corner 68 / 77. The one stair stands where it stood
+  (film 475 to 482 between x 516 and 520). On the piece, seen 46 degrees to the side, each back tooth's lower line
+  falls 1.3 to 2.1 mm along the tooth and drops 0.6 to 1.2 mm more at the gap: the tooth's rounded corner lifts the
+  last tenth of its line. The lead takes VT59 as the base of the count's trial (B3372).
+countrow.py, vteeth.sh, maskhead.py with MASKTEETH=1: the count's row. Every upper tooth but the front pair is drawn in
+  a flat colour of its own; a tooth shows at 40 px or more of the 13.3 still (this builder's floor); at most 3 left of
+  the front pair (B3333 (2); the readers count 2 to 3 in the copy).
+  VT59: 5 / 5 RED (px on rough 176, 321, 702, 1,149, 1,147; film 120, 249, 544, 838, 1,075).
+VT60 = VT59 with four side teeth a side in place of five, wider on the same arc (make_piece.py --upperSide
+  lateral:8.0,canine:9.1,premolar1:9.3,molar1:11.95; the second premolar left out; its scatter still drawn, so the
+  front pair and the lower row are point for point VT59's): rough ec2eeee4, film b6a75813; 0 points through the flesh
+  over 11 faces; 10,266 / 42,911 triangles, piece 812 / 3,974. Count 4 / 4, RED (px on rough 237, 630, 1,202, 1,390;
+  film 171, 508, 867, 1,271). Step 12 / 14; left end over middle 0.38 / 0.23; last tooth's Lum 106 / 115; slots 0 / 1;
+  median Lum 179 / 174; right rise 0.029 / 0.028; middle 0.134 / 0.141; dark at the corner 67 / 77.
+Sheets by lot: b3333_stair_sheet.png (VT58, VT59: not sent to readers, B3372), b3333_count_sheet.png (VT59, VT60);
+keys with the lead alone.
+
+B3333, Sal's head's pair of 093b2f614 fitted (L4, fitB; salfit.sh): film blob 06ca0cb9, rough blob d4618c54; 0 points
+through the flesh over 16 faces; piece 875 / 4,231. Control: b776c2a7d's rough by today's tool gives c5af93eaa's blob
+5912e508. Commit fff6b674e (parents the join's tip 6eaf8e27e, c5af93eaa, 093b2f614; fifteen files), laid by files in
+/tmp/wt231 (laytree.sh). B446's line: tsc exit 0; table.dealjoin 5, shop.economy-stress 12, hands.playthrough 6
+passed. The faces' files (gateinhand.sh, 111 files): 8 failed, 487 passed, 15 expected fail; the control with his
+unfitted pair (gatectl.sh, the seven failing files): 6 fail there too. Two fail with the fit and pass without it:
+scene.sal.lip-rim B1705 (3)(a) film 3.15 mm against 3.0 (lipedge.py: the test's box takes in 411 points of the lower
+teeth and 18 of the lower gum; the one edge over is a gum's, its ends 11 mm apart) and scene.sal.sip-glass film sip.3
+2.018 mm against 2.0. NOT named. His pair of 5b5c4448c fitted (salfit2.sh): film blob 668902eb, rough blob 76069b3c;
+0 points through the flesh over 16 faces; by lipedge.py his unfitted pair reads 5.14 mm (14 edges over) on film and
+8.19 mm (27) on rough, and the gum's edge with the fit 3.29 mm.
