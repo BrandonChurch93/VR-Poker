@@ -386,17 +386,35 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
   const mm = `${LET_GO.standClearM * 1000} mm`;
+  const tallQ: [number, number, number, number] = [NaN, NaN, NaN, NaN];
+  let tallOnSide = false;
+  let tall = 0;
   const clear = (atRest = false): string | null => {
     const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
-    AHEAD_TALLY.talls++;
-    const under = copy.p[1] - halfTallOf(copy);
+    // How tall it is as it is turned: halfTallOf reads its kind, its turn and whether it lies on its side, and
+    // nothing else. Worked out when one of those is new; else the number of the tick before, which is the same.
+    const cq = copy.q;
+    const onSide = copy.data?.tip === true;
+    if (!(cq[0] === tallQ[0] && cq[1] === tallQ[1] && cq[2] === tallQ[2] && cq[3] === tallQ[3] && onSide === tallOnSide)) {
+      tallQ[0] = cq[0];
+      tallQ[1] = cq[1];
+      tallQ[2] = cq[2];
+      tallQ[3] = cq[3];
+      tallOnSide = onSide;
+      AHEAD_TALLY.talls++;
+      tall = halfTallOf(copy);
+    }
+    const under = copy.p[1] - tall;
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => hyp2(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
     if (atRest ? !whole() : hyp2(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
+      // clearBy says whether clearanceAt's least gap is under the margin, the same answer on every asking, and
+      // asks an outline only where the thing's circle cannot tell (clearanceAt asked the first standing thing's
+      // outline on every tick, whatever its circle said).
       const gaps = outlineGaps;
-      const near = clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM;
+      const near = !clearBy(st, copy.p[0], copy.p[2], r, LET_GO.standClearM, under);
       AHEAD_TALLY.gaps += outlineGaps - gaps;
       if (near) {
         // Which one: read only now that the fall is refused.
