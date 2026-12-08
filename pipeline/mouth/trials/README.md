@@ -2002,7 +2002,7 @@ one page at a time, read after the last page ended. MEASURED (fardots_any.py; pi
 | 3,998 | 5,676 | 4,803 in 3 | 2 | 388,529 (lining); 645,604 (lower row) |
 | 4,010 | 83 | 36 in 9 | 21 | 541,516 (upper row's red, one of four); 20 px of the lining's white in one slanted column from 394,536 to 400,588 |
 | 4,030 | 1,057 | 535 in 3 | 2 | 541,515 (upper row); 669,571 (220,176,201) |
-NOT MET at all four ticks. The dots move with the frame: no px is a dot at two of the ticks but 541,515/516; with the mouth nearly shut (tick
-4,010) there are most. So leaving out the triangle behind a dot (E2's kind; Fb and Fc above) clears that frame's dot and not the next frame's:
+NOT MET at all four ticks. The dots move with the frame: no px is a dot at two of the ticks (541,516 at tick 4,010 and 541,515 at tick 4,030 are
+neighbours, as are 644,607 and 645,604); with the mouth nearly shut (tick 4,010) there are most. So leaving out the triangle behind a dot (E2's kind; Fb and Fc above) clears that frame's dot and not the next frame's:
 STATED, from four frames. What the piece's make can change is how many of its triangles stand edge-on behind skin at a sample's place; what lets
 one sample through (the drawer's rule) is still UNKNOWN.
