@@ -502,7 +502,12 @@ export const applyItemUseAction = (
     case "flare":
       recovery.room.flareLitUntilTick = tick + secondsToTicks(c.shop.flareBurnSeconds, c);
       sounds.push({ id: "flare.strike", tick, source: "flare" });
-      sounds.push({ id: "flare.burn", tick, source: "flare" });
+      // A loop of the list (sound/sounds.json: "while the flare burns"): one voice under one key, asked for once
+      // while it burns (the lead's B3537 (3)); the engine stops it when the flare is out (stopFlareBurn).
+      if (!recovery.room.flareBurnSounding) {
+        recovery.room.flareBurnSounding = true;
+        sounds.push({ id: "flare.burn", tick, source: "flare", key: FLARE_BURN_KEY, loop: true });
+      }
       notes.push("nothing_catches_fire");
       return { events: [{ event: "use.flare.strike" }], sounds, notes };
 
@@ -599,6 +604,15 @@ export const applyItemUseAction = (
     default:
       return { events: [], sounds, notes };
   }
+};
+
+/** The key of the flare's one burning voice. */
+export const FLARE_BURN_KEY = "flare.burn";
+/** The flare's voice ends: a stop row under its key, once, if it sounds. Asked by the engine when the flare is out (burnt down, put out, gone from the room) or the night begins anew. */
+export const stopFlareBurn = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.flareBurnSounding) return;
+  recovery.room.flareBurnSounding = false;
+  sounds.push({ id: "flare.burn", tick, source: "flare", action: "stop", key: FLARE_BURN_KEY });
 };
 
 /** The key of the clippers' one running voice: one for the clippers, not one a man (the lead's B3517 (5)). */

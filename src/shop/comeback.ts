@@ -70,6 +70,8 @@ export interface RoomTransientState {
   extinguisherBlasting: boolean;
   /** The clippers' one voice (clip.buzz) is asked for and not yet stopped: src/shop/items.ts, the lead's B3517 (5). */
   clippersRunning: boolean;
+  /** The flare's one voice (flare.burn) is asked for and not yet stopped (the lead's B3537 (3)). */
+  flareBurnSounding: boolean;
   prints: CameraPrint[];
   nextPrintSeq: number;
   lastCameraFlashTick: number | null;
@@ -128,6 +130,7 @@ export const createRecoveryState = (): RecoveryState => ({
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
+    flareBurnSounding: false,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
@@ -310,6 +313,7 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
+    flareBurnSounding: false,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,

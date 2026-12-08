@@ -43,4 +43,46 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
     expect(ended[1]!.tick, toldEnded).toBeGreaterThan(ended[0]!.tick);
   });
+
+  // THE FLARE'S BURN (the lead's B3537 (3): "what the list names a loop is one looped voice with a key, and a stop row
+  // when its source stops"; sound/sounds.json, flare.burn: kind loop, "while the flare burns").
+  const FLARE_ENDS = [
+    ["it burns out (config.shop.flareBurnSeconds)", "out"],
+    ["the extinguisher puts it out", "blast"],
+    ["the night begins anew (the engine's onNewNight)", "night"],
+  ] as const;
+  it.each(FLARE_ENDS)("flare.burn: one play row with loop and a key while the flare burns, and a stop row under that key when %s", (_name, way) => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    const rowsNow = () => world.sound.events.slice(logBefore).filter((e) => e.id === "flare.burn").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const tell = (rows: ReturnType<typeof rowsNow>) => rows.map((r) => `flare.burn ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no flare.burn row";
+    shop.useItem({ item: "flare", kind: "strike" });
+    night.engine.step(RUN_TICKS);
+    const running = rowsNow();
+    const toldRunning = `${RUN_TICKS} ticks after the strike, in the sound's log: ${tell(running)}`;
+    expect(running.map((r) => r.action), toldRunning).toEqual(["play"]);
+    expect(running[0]!.loop, toldRunning).toBe(true);
+    expect(typeof running[0]!.key, toldRunning).toBe("string");
+    const burnTicks = Math.round(night.engine.ctx.config.shop.flareBurnSeconds * night.engine.ctx.config.clock.tickHz);
+    if (way === "out") night.engine.step(burnTicks);
+    else if (way === "blast") {
+      shop.useItem({ item: "extinguisher", kind: "pull_pin" });
+      shop.useItem({ item: "extinguisher", kind: "squeeze", men: [] });
+      shop.useItem({ item: "extinguisher", kind: "release" });
+      night.engine.step(RUN_TICKS);
+    } else {
+      shop.onNewNight();
+      night.engine.step(RUN_TICKS);
+    }
+    const ended = rowsNow();
+    const toldEnded = `after ${way === "out" ? `${burnTicks} ticks more (the burn's whole time)` : way === "blast" ? "the extinguisher's squeeze" : "onNewNight"}, in the sound's log: ${tell(ended)}`;
+    console.log(`MEASURED (${way}) ${toldEnded}`);
+    expect(ended.map((r) => r.action), toldEnded).toEqual(["play", "stop"]);
+    expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
+    if (way === "out") expect(ended[1]!.tick, `${toldEnded}; the burn's time is ${burnTicks} ticks`).toBeLessThanOrEqual(burnTicks + 2);
+  });
 });
