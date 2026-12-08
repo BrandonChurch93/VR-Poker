@@ -3,26 +3,29 @@
 A trial by places (lead's B3157 (3): the upper lip over the upper teeth), made on a pair that is already built, in
 jawOpen's move alone. Why: the head's shapes carry places and no facings, so the page shades a moved point by its rest
 facing; the upper lip's underside (the rows between the line's own points and the lip's crest) faces down at rest, and
-in the laugh it stands open to the seat over the teeth and draws dark. The step: with the laugh's face laid (presets.json's
-laugh with jawOpen at laughJawOpen), every point of the upper lip's skin before the line (it does not go with the jaw:
-jawOpen's move not under jawUnderM) that stands over the lip's own lowest edge at its own x comes down, by height alone
-(the head's y), onto a new height. The lowest edge is the line's own points' height, or where the lip's skin hangs
-under them (no more than hangMostM) that height, read at every binM across the mouth as the least height there of
-the edges between two points of that skin: the heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the
-crest's + spanM go to leaveM to the crest's + spanM, and above that nothing moves; a point that faces down (its rest
-facing's y under facingYOver, standing under crestMostM) goes no higher than leaveM. The crest is the points that face
-forward and share a triangle with a point that faces down or with the line's own; the crest's height at an x is read
-between them across the mouth, and is no more than crestMostM. So the rows that face forward come down to stand at the
-line's level, and the rows that face down lie as a shelf behind them. Toward each end of the line the step fades to nothing over cornerFadeM. The move is written into
-jawOpen's list times its share, so it is whole at jawOpen 1 / share. The line's own points stay. Places are taken as
-one across a seam. No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes
-(the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not
-in jawOpen's list stays and is counted.
+in the laugh it stands open to the seat over the teeth and draws dark. The step is read on the seat's own picture
+(across and up from an eye at seatYawDeg, seatPitchDeg to the head: the fit of a stand-in to the laugh's still), with
+the laugh's face laid (presets.json's laugh with jawOpen at laughJawOpen). Every point of the upper lip's skin before
+the line (it does not go with the jaw: jawOpen's move not under jawUnderM) that stands over the lip's own lowest edge
+at its own place across comes down, by the head's y alone, onto a new height on that picture. The lowest edge is the
+line's own points' height, or where the lip's skin hangs under them (no more than hangMostM) that height, read at
+every binM across the mouth as the least height there of the edges between two points of that skin or from one of
+them to one of the line's own. The heights from
+0 to the crest's go to 0 to leaveM, the heights from the crest's to the crest's + spanM go to leaveM to the crest's +
+spanM, and above that nothing moves; a point that faces down (its rest facing's y under facingYOver, standing under
+crestMostM) goes no higher than leaveM. The crest is the points that face forward and share a triangle with a point
+that faces down or with the line's own; the crest's height at a place across is read between them, and is no more
+than crestMostM. So the rows that face forward come down to stand at the lip's lowest edge as the seat sees it, and
+the rows that face down lie as a shelf behind them. Toward each end of the line the step fades to nothing over
+cornerFadeM. The move is written into jawOpen's list times its share, so it is whole at jawOpen 1 / share. The line's
+own points stay. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel
+changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text
+are left as they were). A point that is not in jawOpen's list stays and is counted.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -53,25 +56,28 @@ def one(src, dst):
     for i in np.nonzero(part == 0)[0]: grp[i] = key.setdefault(tuple(np.round(P[i] * 1e6).astype(np.int64)), i)
     sbg = np.zeros(n, bool); np.logical_or.at(sbg, grp, sb); G = grp[tris[(part[tris] == 0).all(1)]]; mixed = G[sbg[G].any(1) & ~sbg[G].all(1)]
     line = np.zeros(n, bool); line[mixed.ravel()] = True; line &= sbg; jaw = J[:, 1] < C["jawUnderM"]
-    L = np.nonzero(line & ~jaw)[0]; L = L[np.argsort(P[L, 0])]; x0, x1 = P[L, 0].min(), P[L, 0].max()
-    h = Q[:, 1] - np.interp(P[:, 0], P[L, 0], Q[L, 1])                                              # height over the line's own points at the point's own x, the laugh laid
+    # the seat's eye: across (sx) and up (sv) on its picture, the laugh laid; a move by the head's y moves sv by uy and sx by nothing
+    ya, pa = np.radians([C["seatYawDeg"], C["seatPitchDeg"]]); v = np.array([np.sin(ya) * np.cos(pa), np.sin(pa), np.cos(ya) * np.cos(pa)]); r = np.cross([0, 1, 0], v); r /= np.linalg.norm(r); u = np.cross(v, r)
+    sx = Q @ r; sv = Q @ u; uy = u[1]
+    L = np.nonzero(line & ~jaw)[0]; L = L[np.argsort(sx[L])]; x0, x1 = sx[L].min(), sx[L].max()
+    h = sv - np.interp(sx, sx[L], sv[L])                                                            # height over the line's own points on the seat's picture
     # the lip's own lowest edge: where its skin hangs under the line's own points (no more than hangMostM), heights are read from there
-    low = (part == 0) & ~jaw[grp] & (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > C["frontZOverM"]); hang = low & ~sbg[grp] & (h <= 0) & (h > -C["hangMostM"])
-    xs = np.arange(x0, x1 + C["binM"], C["binM"]); base = np.zeros(len(xs)); okp = low & ~sbg[grp] & (h > -C["hangMostM"])
+    low = (part == 0) & ~jaw[grp] & (sx > x0) & (sx < x1) & (P[:, 2] > C["frontZOverM"])
+    xs = np.arange(x0, x1 + C["binM"], C["binM"]); base = np.zeros(len(xs)); okp = low & ~sbg[grp] & (h > -C["hangMostM"]); lineg = np.zeros(n, bool); np.logical_or.at(lineg, grp, line & low)
     for i, j in np.unique(np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1), axis=0):
-        if not (okp[i] and okp[j]) or (h[i] >= 0 and h[j] >= 0) or P[i, 0] == P[j, 0]: continue
-        (xa, ha), (xb, hb) = sorted(((P[i, 0], h[i]), (P[j, 0], h[j]))); k0, k1 = np.searchsorted(xs, [xa, xb]); base[k0:k1] = np.minimum(base[k0:k1], ha + (hb - ha) * (xs[k0:k1] - xa) / (xb - xa))
-    hl = h.copy(); h = h - np.interp(P[:, 0], xs, base)
+        if not ((okp[i] or lineg[i]) and (okp[j] or lineg[j])) or (h[i] >= 0 and h[j] >= 0) or sx[i] == sx[j]: continue
+        (xa, ha), (xb, hb) = sorted(((sx[i], h[i]), (sx[j], h[j]))); k0, k1 = np.searchsorted(xs, [xa, xb]); base[k0:k1] = np.minimum(base[k0:k1], ha + (hb - ha) * (xs[k0:k1] - xa) / (xb - xa))
+    hl = h.copy(); h = h - np.interp(sx, xs, base)
     lip = low & ~sbg[grp] & (h > 0) & (hl > -C["hangMostM"])
     # the crest: the points that face forward and share a triangle with a point that faces down or with the line's own
     fwd = lip & (N[:, 1] >= C["facingYOver"]); down = (lip & ~fwd & (h < C["crestMostM"])) | (line & low) | (sbg[grp] & low)
     fg = np.zeros(n, bool); np.logical_or.at(fg, grp, fwd); dg = np.zeros(n, bool); np.logical_or.at(dg, grp, down); fg &= ~dg
     first = np.zeros(n, bool); first[G[fg[G].any(1) & dg[G].any(1)].ravel()] = True; first &= fg & (h > 0) & (h < C["crestMostM"])
-    F = np.nonzero(first)[0]; F = F[np.argsort(P[F, 0])]; hc = np.clip(np.interp(P[:, 0], P[F, 0], h[F]), C["leaveM"], C["crestMostM"])
+    F = np.nonzero(first)[0]; F = F[np.argsort(sx[F])]; hc = np.clip(np.interp(sx, sx[F], h[F]), C["leaveM"], C["crestMostM"])
     top = hc + C["spanM"]; shelf = C["leaveM"] * np.minimum(h / hc, 1.0)
     new = np.where(dg[grp] | (h <= hc), shelf, C["leaveM"] + (h - hc) * (top - C["leaveM"]) / (top - hc))
-    fade = np.clip(np.minimum(P[:, 0] - x0, x1 - P[:, 0]) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
-    dy = np.where(lip & (h < top), (new - h) * fade, 0.0); dy = dy[grp] * (part == 0)                # copies go with their place
+    fade = np.clip(np.minimum(sx - x0, x1 - sx) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
+    dy = np.where(lip & (h < top), (new - h) * fade / uy, 0.0); dy = dy[grp] * (part == 0)           # copies go with their place
     want = np.abs(dy) > 1e-9; mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
     open(dst, "wb").write(bytes(raw))
     under = mv & (dg[grp] | (h <= hc))
