@@ -587,7 +587,7 @@ def main():
     # byte for byte as it was (tests/pipeline.mouth.bytes.test.ts).
     ur = fit.get("upperRow")
     if ur:
-        sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
+        sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float); ends_back = None
         V[upper_rows, 0] *= float(ur.get("x", 1.0))
         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
         # rootsByTier {tier: {"fromMm": y, "k": k}}: on that tier the row's heights over y (the piece's own millimetres
@@ -624,10 +624,22 @@ def main():
             if ac and isinstance(ac.get("upMm"), (list, tuple)):
                 y_now = y_now + np.where(V[upper_rows, 0] < 0, float(ac["upMm"][0]), float(ac["upMm"][1])) * tu
             elif ac and ac.get("upMm"): y_now = y_now + float(ac["upMm"]) * tu
+            # "across"."ends" {"fromMm": x, "toMm": x', "upMm": [a, b], "backMm": [a, b], "power": p} (B3215 (4)(a)): a second
+            # ramp for the row's last teeth alone, 0 at x and whole at x' (the p-th power of the way between): the row and
+            # its gum stand upMm higher there, so that the end teeth show shorter under the lip, and backMm further back
+            # (toward the throat), so that they stand in behind the mouth's corner. One number is both sides; [a, b] is a
+            # where the piece's x is under 0 and b at the other side (fromMm, toMm and power may be [a, b] as well). A fit without "ends" is left byte for byte as it was.
+            en = ac.get("ends") if ac else None
+            if en:
+                both = lambda v: np.where(V[upper_rows, 0] < 0, float(v[0]), float(v[1])) if isinstance(v, (list, tuple)) else float(v)
+                te = np.clip((np.abs(V[upper_rows, 0]) - both(en["fromMm"])) / np.maximum(1e-9, both(en["toMm"]) - both(en["fromMm"])), 0.0, 1.0) ** both(en.get("power", 1.0))
+                if en.get("upMm"): y_now = y_now + both(en["upMm"]) * te
+                if en.get("backMm"): ends_back = both(en["backMm"]) * te
             V[upper_rows, 1] = y_now + sh[1] + up0
             report["upperRowRoots"] = {"tier": a.tier, **rb, "pointsOver": int(over.sum()), "ofTheRowAndItsGum": int(upper_rows.sum())}
             if ac: report["upperRowRoots"]["rowAcrossMm"] = [round(float(V[upper_rows, 0].min()), 2), round(float(V[upper_rows, 0].max()), 2)]
         V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
+        if ends_back is not None: V[upper_rows, 2] -= ends_back
         report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
@@ -1288,6 +1300,22 @@ def main():
             assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
             pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
             report["teethLift"] = lift
+        # teethLightAfterLift (B3215 (4)(b)): one number a tier, within 0 to 1, times the teeth's colour AFTER the lift, so
+        # that the rows can stand darker as a whole (the copy's row reads a mean Lum of 155) with the lift's even tone
+        # kept; teethLight, which comes before the lift, is taken back by it. {"1": upper, "2": lower} gives each row its
+        # own, whole or under a tier's name. A fit without it is left byte for byte as it was.
+        tal = fit.get("teethLightAfterLift")
+        if tal is not None:
+            if isinstance(tal, dict) and a.tier in tal: tal = tal[a.tier]
+            if isinstance(tal, dict) and ("1" in tal or "2" in tal):
+                said = {}
+                for prt in (1, 2):
+                    tv = float(tal.get(str(prt), 1.0)); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+                    pc[tooth & (pp_all == prt)] *= tv; said[str(prt)] = tv
+                report["teethLightAfterLift"] = said
+            elif not isinstance(tal, dict):
+                tv = float(tal); assert 0.0 < tv <= 1.0, "teethLightAfterLift is within 0 to 1"
+                pc[tooth] *= tv; report["teethLightAfterLift"] = tv
         # teethBackShade {"from": z, "to": z, "gain": g [, "lower": g]}: the teeth darken toward the back of the arch as a
         # mouth's own do (the readers on Sal's m1 and my eye on Vince's trial: "white blocks at the right end of the
         # lower row"). z is the piece's own millimetres (0 at the front teeth, about -35 at the last); a tooth's colour
@@ -1299,7 +1327,13 @@ def main():
             zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
             pt = np.concatenate([pp, np.zeros(L, int)])
             t_ = np.clip((float(tb["from"]) - zp) / (float(tb["from"]) - float(tb["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
-            gn = np.where(pt == 2, float(tb.get("lower", tb["gain"])), float(tb["gain"]))
+            # "gain" [a, b] (B3215 (4)(a)): a where the piece's x is under 0 (the picture's left), b at the other side
+            if isinstance(tb["gain"], (list, tuple)):
+                xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)])
+                g_side = np.where(xp < 0, float(tb["gain"][0]), float(tb["gain"][1]))
+                gn = np.where(pt == 2, float(tb["lower"]) if "lower" in tb else g_side, g_side)
+            else:
+                gn = np.where(pt == 2, float(tb.get("lower", tb["gain"])), float(tb["gain"]))
             assert 0.0 < gn.min() and gn.max() <= 1.0
             pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
             report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
