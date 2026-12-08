@@ -1,0 +1,40 @@
+{
+  "made": "Dec 7, 2026, 7:10 PM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "6d8b31c30056b3ec0bf25d6be72427d1509ee436",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the watch brought up by the W key in live play, one still from the eyes",
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "format": "1360x765",
+  "raised": {
+    "took": true,
+    "ticks": 48,
+    "tick": 4962,
+    "watchUp": true,
+    "helpOpen": false,
+    "leftWrist": [
+      0.0699982,
+      1.059998,
+      0.6679988
+    ],
+    "rightWrist": [
+      0.1376148,
+      0.8698117,
+      0.3770796
+    ]
+  },
+  "commitFull": "6d8b31c30056b3ec0bf25d6be72427d1509ee436",
+  "changes": 0,
+  "savedAs": "the still, saved again as JPEG quality 90"
+}
