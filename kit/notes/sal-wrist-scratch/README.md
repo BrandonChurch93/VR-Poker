@@ -1,0 +1,63 @@
+# Sal's wrist builder: scratch tools (the lead's B3599, B3626 (2))
+
+Put here on Dec 8, 2026 so they do not live on one machine alone. NONE of these is a row. None is read by
+`tsc` (its `include` is src, tools, tests) or by vitest (its unit list is `tests/**/*.test.ts` and
+`pipeline/**/*.test.mjs`). No logs, no pictures, nothing of references/approved.
+
+How a scratch test is used: copy `zz.<name>.test.ts` into `tests/`, run it alone
+(`FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run --project unit tests/zz.<name>`),
+and take it out of `tests/` again before any commit or proof. Some read a hook on `globalThis` that a `*_hook.py`
+or `*.hook*.diff` here lays into `src/scenes/sal/built/man.ts` or `sip.ts`; the hook is reverted after the read
+(`git checkout -- <file>`) and never committed. A scratch number is a scratch number: a proof handed to the
+lead is drawn from a committed tree with nothing changed and nothing untracked in it (kit/addenda/015).
+
+## The walk home of a cut sip (B3352 to B3626), on agent/sal-body-wholestep-on-inhand
+
+- `zz.seeds8.test.ts`: the reading of tests/scene.sal.walkhome-cutters row 6 on any seeds, cut steps and cutters.
+  Env: `SEEDS` (default 1 to 9 and 1987), `CUT_LO` / `CUT_HI` (the sip's cut steps), `ONLY` (cutters, from 0),
+  `SIPS` (1, 2, 3), `NEAR=<mm>` (print every step that far beyond the cutter's own), `TRACE`. `ZZA`, `ZZP`,
+  `ZZLO`/`ZZHI`, `ZZW`, `HELD`, `FORCE_AT`/`FORCE_TO` act only with the hooks of `guard.hook*.diff` laid.
+  About 0.16 s a cut point; one test body, so it prints at its end.
+- `sum.py`, `sum2.py`, `dist.py`: sum its `SEEDS8` lines (`python3 sum2.py <name> <log>`).
+- `rank.py`, `rank2.py`, `rank3.py`: rank its `NEAR` lines by different steps (the table of NEAREST in
+  tests/scene.sal.walkhome-seeds was made with `rank3.py`).
+- `sweep2b.sh`, `sweep2c.sh`, `sweep3.sh`, `sweep4.sh`: the forced-share sweeps of the dropped forms and of the
+  steps form (B3439, B3456, B3475).
+- `guard.hook*.diff`: the trial forms of the push's grip weight by hook (flat 0.16 and 0.12, the share ramps
+  over 0.2 and 0.1, the steps form). Only the steps form went in, as code: `mend_steps.py`, `mend_steps.diff`
+  (commit 3b4851e5). `mend_share.py` is the dropped 0.1 form.
+- `nearrow.py`: lays the row that holds the nearest steps by name (commit 6557eab4).
+- `zz.nshare.test.ts`: on the nights of seeds 2, 1987, 3, the share the last guard takes on each drawn step
+  (needs a `__zzN` hook that is in no file here any more; kept for its loop).
+- `zz.ncount.test.ts` with `ncount_hook.py`: the exact count of drawn steps the steps form changes on those
+  nights (each step drawn with the form off and on): 12, 20 and 16 steps, hand_L alone, 20.1 mm at most.
+
+## The draw's cost (B3321, B3371)
+
+- `zz.cost.test.ts`, `zz.cost2.test.ts`: sal.draw's ms a tick before and after the first won stack.
+- `zz.cost3.test.ts` with `cost3_hook.py`: the whole night by the count of won stacks standing, the worst
+  1,000 ticks in a row, and (PARTS=1) the draw's eight sections and the sip rig's and wrist guard's calls.
+- `zz.wonscan.test.ts`: how many won stacks stand in his place over a night, engine alone.
+- `zz.servecost.test.ts`: the serve's cost.
+
+## The gate
+
+- `b446.sh`: B446's three files one at a time (tests/table.dealjoin, tests/shop.economy-stress,
+  tests/hands.playthrough), run on a local merge of my tip with the join's pushed top.
+- `closure.py <rev> <test file> <files...>`: whether a test file's imports reach the named files at a commit
+  (used to answer whether my commits can touch tests/men.pacestep and tests/men.siprelease).
+
+## Older work on this line (kept as it was; read the file's head before use)
+
+- Step A and step B of the draw on whole steps (B2905, B3224 to B3293): `stepA.onpace*.diff`,
+  `won-mend.stepA.diff`, `stepB.py`, `stepB.scratch.diff`, `stepB2.scratch.diff` (step B stays a saved scratch,
+  B3293), `stepmend.py`, `stepmend.diff`, `pace*.py`, `pace*.scratch.diff`, `money-mend.road2.diff`.
+- The elbow rows: `elbow5.row*.diff`, `elbow-dbg.patch`, `zz.elbow*.test.ts`.
+- Trials not taken: `man.spread*.patch` (B2804, the spread), `man.trial.patch`, `mend.b2798.patch`,
+  `system.holdback.patch`, `parts.hook.diff`.
+- `gen.py`, `row.work.ts`, `old.row.ts`: the making of tests/scene.sal.body-wholestep's rows.
+- The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
+  reachbegin, starts, still, tick, unseen, vince, donnie, ...).
+- `importers.txt`, `warp.fn.txt`: notes.
+
+Not put here: whole trial copies of man.ts (four files, about 490 kB), which are states of dropped roads.

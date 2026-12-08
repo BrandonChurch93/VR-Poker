@@ -1,0 +1,91 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index b004151f7..422522457 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -26,7 +26,7 @@ import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type C
+ import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+ import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
+ import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
+-import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
++import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+ import { makeHeadFit } from "./headfit";
+ import { plainName } from "./wear";
+ import { makeWristGuard } from "./wrist";
+@@ -2231,8 +2231,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+     if (!servePlan) {
+-      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
+-      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
++      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
++      // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
++      // goes on his body's whole steps alone.
++      const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
++      const way =
++        moneyWay.length === 0
++          ? moneyWay
++          : moneyWay
++              .filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))
++              .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
++              .filter((m) => m.share > 0)
++              .sort((x, y) => y.share - x.share);
+       if (way.length === 0 || clearBones.length === 0) {
+         if (sipRig.clearRightStandingProps(safeWorld)) {
+           wristGuard.apply();
+diff --git a/src/scenes/sal/built/moneyway.ts b/src/scenes/sal/built/moneyway.ts
+index 0f46a09fe..febe6c92e 100644
+--- a/src/scenes/sal/built/moneyway.ts
++++ b/src/scenes/sal/built/moneyway.ts
+@@ -37,6 +37,9 @@ export interface MoneyOnWay {
+   /** How much of it is read, 0 to 1: coming 0 at the tick its path begins and 1 at its end; leaving 1 and 0. */
+   share: number;
+   coming: boolean;
++  /** The first and the last tick of its path. */
++  t0: number;
++  end: number;
+ }
+ 
+ const num = (v: unknown): number => (typeof v === "number" ? v : Number.NaN);
+@@ -67,6 +70,8 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
+         q: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)],
+         share: 1 - (tick - t0) / (end - t0),
+         coming: false,
++        t0,
++        end,
+       });
+     }
+   }
+@@ -79,7 +84,7 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
+       const at = pathAt(laid, t, end);
+       if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[1]) || !Number.isFinite(at.p[2])) continue;
+       const t0 = num(t.data.pathT0);
+-      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true });
++      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true, t0, end });
+       const k = laid.indexOf(t);
+       if (k >= 0) laid[k] = { ...t, p: at.p, q: at.q, where: "table", data: { ...t.data, path: false } };
+     }
+@@ -87,6 +92,24 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
+   return out ?? NONE;
+ };
+ 
++/**
++ * A WAY'S SHARE AS HIS BODY STEPS (the lead's B3224 (2), B3246 (2); Dec 7, 2026). The clear swivels his right
++ * elbow by a thing's share, and a share that goes on every tick moves his elbow on every tick (MEASURED 5.70,
++ * 11.03 and 12.56 mm in one off-step tick, seeds 2, 1987 and 3: the swivel's change, the lift 0 to 0.5 mm of it).
++ * His body does not move between its whole steps (B2864), so the clear reads the share as it stood on his body's
++ * last whole step, and so that his arm has given way BEFORE the thing lands it reads the way as done on his last
++ * whole step at or before the way's end: 0 until his first whole step after the way begins, 1 from his last
++ * whole step at or before its end, evenly between (a leaving thing: 1 down to 0). It changes on his whole steps
++ * alone. `last`: his body's last whole step at or before the tick drawn; `lastOfEnd`: the same for the way's
++ * end. A way with no whole step of his after its first tick is read by the tick, as before.
++ * A closed form of the way and the two ticks: nothing is kept between two drawings.
++ */
++export const moneyShareByStep = (m: MoneyOnWay, last: number, lastOfEnd: number): number => {
++  if (!(lastOfEnd > m.t0)) return m.share;
++  const done = Math.min(1, Math.max(0, (last - m.t0) / (lastOfEnd - m.t0)));
++  return m.coming ? done : 1 - done;
++};
++
+ /**
+  * The top the lift reads: the standing money's top (`standing`, `moneyTopInSalsPlace`; 0 with none), or higher the
+  * top of a thing on its way, laid by its share over what stands (over the felt, `feltY`, with nothing standing):

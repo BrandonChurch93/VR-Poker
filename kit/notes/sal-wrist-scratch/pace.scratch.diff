@@ -1,0 +1,102 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index b004151f7..d8a170a71 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -483,6 +483,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+   const _clearWas = [0, 0, 0, 0, 0, 0];
+   const _clearNow = [0, 0, 0, 0, 0, 0];
+   const _clearMix = [0, 0, 0, 0, 0, 0];
++  // SCRATCH (the lead's B3224 (3)): the swivel's change paced per tick. Not for a commit as it stands.
++  const _zzEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
++  const ZZ_PACE = _zzEnv.ZZ_PACE ?? "";
++  const ZZ_CAP = Number(_zzEnv.ZZ_CAP ?? 0.01);
++  const _paceCur = { tick: Number.NaN, sw1: 0, sw2: 0, t1: 0, t2: 0 };
++  const _pacePrev = { tick: Number.NaN, sw1: 0, sw2: 0, t1: 0, t2: 0 };
+   /**
+    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
+    * plane until the wrist is as far from the shoulder as the target, then the whole arm is swung about the
+@@ -2233,7 +2239,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     if (!servePlan) {
+       // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
+       const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
+-      if (way.length === 0 || clearBones.length === 0) {
++      const zzPaced = ZZ_PACE !== "" && clearBones.length > 0;
++      if (zzPaced) {
++        if (safeTick === _paceCur.tick + 1) Object.assign(_pacePrev, _paceCur);
++        else if (safeTick !== _paceCur.tick) _pacePrev.tick = Number.NaN;
++        _paceCur.tick = safeTick;
++        _paceCur.sw1 = 0; _paceCur.sw2 = 0; _paceCur.t1 = 0; _paceCur.t2 = 0;
++      }
++      if ((way.length === 0 && !zzPaced) || clearBones.length === 0) {
+         if (sipRig.clearRightStandingProps(safeWorld)) {
+           wristGuard.apply();
+           sipRig.clearRightStandingProps(safeWorld);
+@@ -2279,6 +2292,40 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             _clearWas[k] = _clearNow[k]!;
+           }
+         }
++        // SCRATCH: the pace. The unpaced numbers are the target; the swivels laid go from the tick before's by ZZ_CAP
++        // at the most on an off-step tick. "cap": on a whole step they follow the target's change and close the
++        // rest by ZZ_CAP; "step": on a whole step they are the target's.
++        let zzPacing = false;
++        if (zzPaced) {
++          const t1 = _clearMix[0]! > 0 ? _clearMix[1]! : 0;
++          const t2 = _clearMix[3]! > 0 ? _clearMix[4]! : 0;
++          _paceCur.t1 = t1; _paceCur.t2 = t2;
++          if (_pacePrev.tick === safeTick - 1) {
++            const off = sinceBodyStep(safeTick, s.actionSince, k) > 0;
++            const pace = (want: number, last: number, lastWant: number): number => {
++              if (off) return Math.min(last + ZZ_CAP, Math.max(last - ZZ_CAP, want));
++              if (ZZ_PACE === "step") return want;
++              const follow = last + (want - lastWant);
++              return Math.min(1, Math.max(0, Math.min(follow + ZZ_CAP, Math.max(follow - ZZ_CAP, want))));
++            };
++            const g1 = pace(t1, _pacePrev.sw1, _pacePrev.t1);
++            const g2 = pace(t2, _pacePrev.sw2, _pacePrev.t2);
++            if (Math.abs(g1 - t1) > 1e-12 || Math.abs(g2 - t2) > 1e-12) {
++              zzPacing = true;
++              // a clear that was laid the tick before and is asked no more is kept while its swivel goes back
++              if (!(_clearMix[0]! > 0) && g1 > 0) { _clearMix[0] = 1; _clearMix[2] = 0; }
++              if (!(_clearMix[3]! > 0) && g2 > 0) { _clearMix[3] = 1; _clearMix[5] = 0; }
++              _clearMix[1] = g1;
++              _clearMix[4] = g2;
++              for (let kk = 0; kk < 6; kk++) _clearWas[kk] = _clearMix[kk]!;
++            }
++          }
++          _paceCur.sw1 = _clearMix[0]! > 0 ? _clearMix[1]! : 0;
++          _paceCur.sw2 = _clearMix[3]! > 0 ? _clearMix[4]! : 0;
++        }
++        if (way.length === 0 && !zzPacing) {
++          if (_clearWas[0]! > 0) liftBlendClearance("R");
++        } else {
+         // Lays six numbers on the pose as it came; the last word is whether his arm then stands in a standing thing.
+         const lay = (m: readonly number[], t: number): boolean => {
+           came();
+@@ -2296,7 +2343,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         // his piles, and as it is lifted his arm goes into one and out of it again more than once. Then the mix is
+         // taken toward the answer with every thing on a way read whole, which is clear of them, as far as the
+         // first sixteenth of that way at which no point stands in a standing thing's box, and three halvings back.
+-        if (lay(_clearMix, 0)) {
++        const zzIn = lay(_clearMix, 0);
++        if (zzIn && !zzPacing) {
+           let lo = 0;
+           let hi = 1;
+           for (let step = 1; step <= CLEAR_GUARD_STEPS; step++) {
+@@ -2310,12 +2358,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             else hi = mid;
+           }
+           lay(_clearMix, hi);
++          if (zzPaced) {
++            _paceCur.sw1 = _clearMix[0]! > 0 || _clearWas[0]! > 0 ? Math.min(1, Math.max(0, _clearMix[1]! + (_clearWas[1]! - _clearMix[1]!) * hi)) : 0;
++            _paceCur.sw2 = _clearMix[3]! > 0 || _clearWas[3]! > 0 ? Math.min(1, Math.max(0, _clearMix[4]! + (_clearWas[4]! - _clearMix[4]!) * hi)) : 0;
++          }
+         }
+         if (Math.max(_clearMix[0]!, _clearWas[0]!) > 0) {
+           liftBlendClearance("R");
+           for (let b = 0; b < standingLeft; b++) clearBones[b]!.quaternion.copy(clearPoses[n + b]!);
+           for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
+         }
++        }
+       }
+     }
+     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.

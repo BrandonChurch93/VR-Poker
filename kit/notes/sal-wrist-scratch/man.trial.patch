@@ -1,0 +1,62 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 586b887f6..cd51d5d98 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1326,10 +1326,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             // The start that cut the named sip: his way out of the sip is the walk home, mixed in below.
+             if (named && curStart <= homingCutAt) break;
+             const curCigar = cigar[curNow.name];
+-            const blendSteps =
++            let blendSteps =
+               curNow.as === "PLAYS" && curCigar && clips.get(curNow.name)?.steps === curCigar.steps
+                 ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
+                 : TRANSITION_BLEND_STEPS;
++            const youngIdleSip = !!process.env.MIX_TRIAL && hi === 0 && !!SIP_GLASS_WINDOWS[curNow.name] && history[0]!.action === "idle" && !!history[1] && (curStart - history[0]!.since) / k < Number(process.env.MIX_YOUNG ?? 4);
++            if (youngIdleSip) blendSteps = Number(process.env.MIX_TRIAL);
+             const elapsed = Math.floor((curTick - curStart) / k);
+             if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
+             const prev = beforeNowAt(history[hi]!, curStart - k);
+@@ -1622,6 +1624,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         }
+       }
+       mixPoses(null);
++      (globalThis as any).__dbg?.("1 the mix (each pose kept out of the glass before it is mixed)", (root.updateMatrixWorld(true), reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())));
++      (globalThis as any).__dbgs?.(`chain ${blendChain.map((l) => `${l.pose.name}@${l.pose.step} w ${l.weight.toFixed(3)}`).join(" over ")} over base ${blendBase!.name}@${blendBase!.step}; shed L ${(reachArms[0]!.shed.length() * 1000).toFixed(1)} mm; cutReachShare ${cutReachShare().toFixed(3)}`);
+       const w0 = blendChain[0]!.weight;
+       const bell = 4 * w0 * (1 - w0);
+       // The half was read with the glass's guard on the far side. Where a cut sip's reaching pose still holds
+@@ -1633,6 +1637,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
+         reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
+       }
++      (globalThis as any).__dbg?.("2 the bell's lay-on of the half's guards", (root.updateMatrixWorld(true), reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())));
+       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
+       const moneyCarried = moneyCarry.y > 1e-4 && !!rightArm.hand;
+       if (moneyCarried) {
+@@ -1671,6 +1676,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       }
+     }
+     root.updateMatrixWorld(true);
++    (globalThis as any).__dbg?.("3 the lift out of the felt (the action's end)", (root.updateMatrixWorld(true), reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())));
+     order.push("action");
+     // 1b. Sal's shop serve (B368) & take-off (B931 (1)): compute target & lean from
+     // `(world.shop.serve | world.shop.takeOff, world.things, tick)` and apply the forward spine lean
+@@ -1913,7 +1919,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       now.step < sipRowNow.back &&
+       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
+     if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
+-      const towardGrip: boolean | number = sipRowNow ? true : cutReachShare();
++      const towardGrip: boolean | number = process.env.GRIP_TRIAL && sipRowNow && blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true ? blendChain[0]!.weight : (globalThis as any).__grip !== undefined && sipRowNow ? (globalThis as any).__grip : sipRowNow ? true : cutReachShare();
++      (globalThis as any).__dbg?.("4 before the standing glass's guard", (root.updateMatrixWorld(true), reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())));
++      (globalThis as any).__dbgs?.(`guard's side toward the grip: ${towardGrip}`);
+       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+       const leftHand = reachArms[0]!.hand;
+       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+@@ -1939,6 +1947,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         }
+       }
+     }
++    (globalThis as any).__dbg?.("5 after the standing glass's guard", (root.updateMatrixWorld(true), reachArms[0]!.hand!.getWorldPosition(new THREE.Vector3())));
+     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+     if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
+       wristGuard.apply();

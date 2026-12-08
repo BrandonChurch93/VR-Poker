@@ -1,0 +1,43 @@
+diff --git a/tests/scene.sal.body-wholestep.test.ts b/tests/scene.sal.body-wholestep.test.ts
+index c646b1894..cae57e672 100644
+--- a/tests/scene.sal.body-wholestep.test.ts
++++ b/tests/scene.sal.body-wholestep.test.ts
+@@ -62,6 +62,11 @@
+ //     53,055, 89,971 and 75,418): a row beside it, at pass as it stands.
+ //     The box rows read his arm again on a tick his elbow moved with his hold standing (they did not before this
+ //     commit; MEASURED the same with it: a point inside on 0 ticks, least room 2.89, 0.10 and 1.46 mm).
++//     THE ELBOW'S OWN BAR (the lead's B3224 (2), Dec 7, 2026): "on the money's ticks the elbow moves no more than
++//     5 mm in a tick, the hold's own bar, since a jump of 12 mm at the elbow in one tick shows at the seat as a
++//     jerk of the sleeve. A trial bar: a row red first on your tip (red at 5.70, 11.03, 12.56 mm), named NOT MET
++//     until a mend passes it." By parts (MEASURED 9:39 PM MT, one tick a seed): the move is the clear's swivel
++//     (held at the tick before's it leaves 0.01, 0.33 and 0.81 mm); the lift 0 to 0.5 mm of it.
+ //     THE STACKS HE HAS WON (the lead's B3077 (2), B3123): a stack won from another man keeps that man's id and
+ //     stands in his stacks' place; the clear reads `stack.Sal.*` alone. The row reads them where the table DRAWS
+ //     them (`drawnOnMove`, his hand's steps registered as on the page), not where the world has them: a stack on
+@@ -347,7 +352,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
+       e.ticks++;
+       if (elbowMm > HOLD_MOST_MM) {
+         e.over++;
+-        if (elbowMm > 5) e.over5++;
++        if (elbowMm > MONEY_MOST_MM) e.over5++;
+         else if (elbowMm >= 1) e.over1++;
+         if (e.first.length < 6) e.first.push(`${elbowMm.toFixed(2)} mm at ${where}`);
+       }
+@@ -643,6 +648,17 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
+       limit,
+     );
+ 
++    it(
++      `night.first seed ${seed}: his right elbow's move in one off-step tick that is the money's is no larger than ${MONEY_MOST_MM} mm (the lead's B3224 (2): the hold's own bar; a trial bar)`,
++      async () => {
++        const n = await nightOf(seed);
++        const e = n.elbow.money;
++        expect(e.ticks, "the money's off-step ticks read").toBeGreaterThan(0);
++        expect(e.over5, `the money's off-step ticks his right elbow moved over ${MONEY_MOST_MM} mm on; the largest: ${e.most.toFixed(2)} mm at ${e.where}`).toBe(0);
++      },
++      limit,
++    );
++
+     it(
+       `night.first seed ${seed}: his right elbow goes no further than ${HOLD_MOST_MM} mm on every off-step tick that is not the money's (B2864: his body does not move between its whole steps)`,
+       async () => {

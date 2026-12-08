@@ -1,0 +1,33 @@
+diff --git a/src/scenes/sal/puppet/system.ts b/src/scenes/sal/puppet/system.ts
+index 8de71c5e1..3c8f94073 100644
+--- a/src/scenes/sal/puppet/system.ts
++++ b/src/scenes/sal/puppet/system.ts
+@@ -887,6 +887,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+     // ---- his idle business, when nothing of the game is his to do ----
+     if (s.action === "idle" && T >= s.nextBusinessAt) {
+       const stream = ctx.random.stream(`${ch.unit}.business`);
++      const hbKept = stream.save();
++      let hbHeld = false;
+       const hisTurn = view?.turn === me;
+       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
+       if (!hisTurn && !dealing && s.lineId === null) {
+@@ -898,10 +900,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+           roll -= weights[i];
+           if (roll < 0) break;
+         }
+-        if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
++        const hbMode = (globalThis as unknown as { process?: { env: Record<string, string | undefined> } }).process?.env.HB;
++        const hbAge = T - s.actionSince;
++        if (ch.unit === "sal" && pick?.action === "sip" && hbMode && (hbMode === "1" ? hbAge > 0 && hbAge < 2 * k : hbAge < 2 * k)) {
++          stream.load(hbKept);
++          hbHeld = true;
++          console.log(`HELD seed ${world.seed} T ${T} idle age ${hbAge / k} steps`);
++        } else if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
+       }
++      if (!hbHeld) {
+       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
+       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
++      }
+     }
+     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
+     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.

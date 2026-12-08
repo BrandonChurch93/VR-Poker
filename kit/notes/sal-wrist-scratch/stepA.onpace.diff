@@ -1,0 +1,89 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 422522457..ce958045c 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2239,7 +2239,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         moneyWay.length === 0
+           ? moneyWay
+           : moneyWay
+-              .filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))
++              .filter((m) => m.id === "roll.Sal.0" || m.kind === "stack")
+               .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
+               .filter((m) => m.share > 0)
+               .sort((x, y) => y.share - x.share);
+diff --git a/src/scenes/sal/built/sip.ts b/src/scenes/sal/built/sip.ts
+index 7a161216b..be01849f2 100644
+--- a/src/scenes/sal/built/sip.ts
++++ b/src/scenes/sal/built/sip.ts
+@@ -12,6 +12,7 @@ import { kindOf } from "../../table/kinds";
+ import { TABLE } from "../../table/layout";
+ import { START_FILL } from "../../table/setup";
+ import type { Clip } from "./man";
++import { SALS_PLACE } from "./moneyway";
+ 
+ export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
+ 
+@@ -144,7 +145,7 @@ export interface SipRig {
+    * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
+    * it was, to the last bit.
+    */
+-  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
++  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+   /**
+    * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
+    * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
+@@ -1268,7 +1269,7 @@ export const makeSipRig = (
+       handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+       upperR.updateMatrixWorld(true);
+     },
+-    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
++    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+       if (did) {
+         did.pl = -1;
+         did.lift = 0;
+@@ -1317,7 +1318,9 @@ export const makeSipRig = (
+           if (py + rollHY > maxY) maxY = py + rollHY;
+           if (pz - rollR < minZ) minZ = pz - rollR;
+           if (pz + rollR > maxZ) maxZ = pz + rollR;
+-        } else if (t.id.startsWith("stack.Sal.")) {
++        } else if (t.id.startsWith("stack.Sal.") || (t.kind === "stack" && t.p[0] >= SALS_PLACE.x0 && t.p[0] <= SALS_PLACE.x1 && t.p[2] >= SALS_PLACE.z0 && t.p[2] <= SALS_PLACE.z1)) {
++          // A stack of his wherever it stands, and a stack he has won (it keeps the other man's id) standing in
++          // his stacks' place (the lead's B3077 (2), B3169 (3)).
+           const px = t.p[0], py = t.p[1], pz = t.p[2];
+           if (
+             aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||
+diff --git a/tests/scene.sal.body-wholestep.test.ts b/tests/scene.sal.body-wholestep.test.ts
+index 7973c3e03..501ca9b9f 100644
+--- a/tests/scene.sal.body-wholestep.test.ts
++++ b/tests/scene.sal.body-wholestep.test.ts
+@@ -295,10 +295,11 @@ const readNight = async (seed: number): Promise<NightRead> => {
+     if (r.first.length < 8) r.first.push(said);
+   };
+   // What the clear reads of the table (sip.ts, clearRightStandingProps): his roll and his stacks standing on it.
++  const clearReads = (t: { id: string; kind: string; p: readonly number[] }): boolean => t.id === "roll.Sal.0" || t.id.startsWith("stack.Sal.") || (t.kind === "stack" && inHisPlace({ id: t.id, p: t.p, q: [] }));
+   const standing = (): Map<string, Standing> => {
+     const m = new Map<string, Standing>();
+     for (const t of world.things.list) {
+-      if (!t || t.where !== "table" || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
++      if (!t || t.where !== "table" || !clearReads(t)) continue;
+       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] });
+     }
+     return m;
+@@ -322,7 +323,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
+   const all = (): Map<string, Standing> => {
+     const m = new Map<string, Standing>();
+     for (const t of world.things.list) {
+-      if (!t || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
++      if (!t || (!clearReads(t) && !wasAll.has(t.id))) continue;
+       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [] });
+     }
+     return m;
+@@ -343,7 +344,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
+     const top = moneyTopWithWay(moneyTopInSalsPlace(world), way, config.seat.tableHeightM);
+     const topMm = (top - topWas) * 1000;
+     // The clear's part of the way: a stack of his or his roll on it, on this tick or the one before.
+-    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal.")).length;
++    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.kind === "stack").length;
+     const set = standing();
+     const allNow = all();
+     man.drawAt(world, world.tick);

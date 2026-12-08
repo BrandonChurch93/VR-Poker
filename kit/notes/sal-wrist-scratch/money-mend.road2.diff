@@ -1,0 +1,445 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 291eaa943..b004151f7 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -25,7 +25,8 @@ import puffSteps from "./puff.json";
+ import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
+ import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+ import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
+-import { makeSipRig, SIP_LIPS_WINDOWS, sipLipsWeight } from "./sip";
++import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
++import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+ import { makeHeadFit } from "./headfit";
+ import { plainName } from "./wear";
+ import { makeWristGuard } from "./wrist";
+@@ -471,6 +472,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     at: new THREE.Vector3(),
+     shed: new THREE.Vector3(),
+   }));
++  /** The bones the clear of his right arm out of his money may turn (B1344 (3); the wrist guard after it may turn the left arm's), and their turns kept within one draw (B2905 (A)). Kept by no draw. */
++  const clearBones = reachArms.flatMap((arm) => (arm.upper && arm.fore && arm.hand ? [arm.upper, arm.fore, arm.hand] : []));
++  const clearPoses: THREE.Quaternion[] = [];
++  /** The mixed clear's guard (B2905 (A)): his arm may stand this deep in a standing thing's box with the clear's 2.5 mm about it, which is 0.1 mm short of the thing's own box. */
++  const CLEAR_GUARD_M = RIGHT_CLEAR_CUSHION_M - 0.0001;
++  const CLEAR_GUARD_STEPS = 16;
++  const _clearDid: RightClear = { pl: -1, lift: 0, pen: 0 };
++  const _clearSeen: RightClear = { pl: -1, lift: 0, pen: 0, only: true };
++  const _clearWas = [0, 0, 0, 0, 0, 0];
++  const _clearNow = [0, 0, 0, 0, 0, 0];
++  const _clearMix = [0, 0, 0, 0, 0, 0];
+   /**
+    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
+    * plane until the wrist is as far from the shoulder as the target, then the whole arm is swung about the
+@@ -508,6 +520,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     upper.quaternion.copy(_rParent.invert()).multiply(_rQ).multiply(_rNow);
+     upper.updateWorldMatrix(false, true);
+   };
++  /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
++  let salMoneyShare = 1;
+   const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1): void => {
+     root.updateMatrixWorld(true);
+     for (const { side, arm, probes, tips } of blendArms) {
+@@ -530,7 +544,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             const dz = z < -0.46 ? -0.46 - z : z > -0.12 ? z - -0.12 : 0;
+             const edgeDist = Math.hypot(dx, dz);
+             if (edgeDist < 0.1) {
+-              stackW = (1 - smoothstep01(edgeDist / 0.1)) * stackShare;
++              stackW = (1 - smoothstep01(edgeDist / 0.1)) * stackShare * salMoneyShare;
+               const stackTop = top + (salStacksTopY - top) * stackW;
+               if (stackTop > top) top = stackTop;
+             }
+@@ -1487,7 +1501,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
+     let salStacksTopY = 0;
+     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
+-    if (!touchesMoney || restRightNow > 0) salStacksTopY = moneyTopInSalsPlace(safeWorld);
++    // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
++    // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
++    // its share of the path's ticks. With none on a way the top is the standing money's, as it was.
++    const moneyWay = moneyOnWay((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
++    salMoneyShare = 1;
++    if (!touchesMoney || restRightNow > 0) {
++      const standingTop = moneyTopInSalsPlace(safeWorld);
++      salStacksTopY = moneyTopWithWay(standingTop, moneyWay, feltY);
++      salMoneyShare = moneyLiftShare(standingTop, moneyWay, feltY);
++      // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
++      if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
++    }
+     if (blendBase && blendChain.length > 0) {
+       const base = blendBase;
+       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
+@@ -2205,10 +2230,93 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       root.updateMatrixWorld(true);
+     }
+     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+-    if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
+-      wristGuard.apply();
+-      sipRig.clearRightStandingProps(safeWorld);
+-      liftBlendClearance("R");
++    if (!servePlan) {
++      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
++      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
++      if (way.length === 0 || clearBones.length === 0) {
++        if (sipRig.clearRightStandingProps(safeWorld)) {
++          wristGuard.apply();
++          sipRig.clearRightStandingProps(safeWorld);
++          liftBlendClearance("R");
++        }
++      } else {
++        // The clear's answer is a whole one (it swivels his elbow, or lifts his hand by steps of 6 and 8 mm, until
++        // no point is in a box), so a thing on a way is not half read by a smaller box. Its answer is two numbers,
++        // the swivel and the lift, and it is asked twice with the wrist guard between: his arm is asked clear of
++        // the standing things, then of those and each thing on a way in turn, from the pose as it came each time,
++        // and each turn's change of the numbers is laid on by that thing's share. The mixed numbers are then laid
++        // on the pose as it came. A share of 0 changes nothing and a share of 1 is the thing standing; his hand's
++        // lift goes as the shares go, so a stack that asks 60 mm of lift moves his hold 2 mm a tick over 30 ticks.
++        const n = clearBones.length;
++        while (clearPoses.length < n * 2) clearPoses.push(new THREE.Quaternion());
++        for (let b = 0; b < n; b++) clearPoses[b]!.copy(clearBones[b]!.quaternion); // as the pose came
++        const came = (): void => {
++          for (let b = 0; b < n; b++) clearBones[b]!.quaternion.copy(clearPoses[b]!);
++          for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
++        };
++        // mix: [have, swivel, lift] of the first asking, then of the second; `was` the turn before.
++        const ask = (onWay: readonly MoneyOnWay[] | undefined, into: number[]): void => {
++          into.fill(0);
++          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
++          into[0] = 1;
++          into[1] = Math.max(0, _clearDid.pl);
++          into[2] = _clearDid.lift;
++          wristGuard.apply();
++          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
++          into[3] = 1;
++          into[4] = Math.max(0, _clearDid.pl);
++          into[5] = _clearDid.lift;
++        };
++        ask(undefined, _clearWas);
++        const standingLeft = n / 2; // his left arm's three bones come first: kept as the standing things leave them
++        for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
++        for (let k = 0; k < 6; k++) _clearMix[k] = _clearWas[k]!;
++        for (let i = 0; i < way.length; i++) {
++          came();
++          ask(way.slice(0, i + 1), _clearNow);
++          for (let k = 0; k < 6; k++) {
++            _clearMix[k] = _clearMix[k]! + (_clearNow[k]! - _clearWas[k]!) * way[i]!.share;
++            _clearWas[k] = _clearNow[k]!;
++          }
++        }
++        // Lays six numbers on the pose as it came; the last word is whether his arm then stands in a standing thing.
++        const lay = (m: readonly number[], t: number): boolean => {
++          came();
++          const at = (k: number): number => m[k]! + (_clearWas[k]! - m[k]!) * t;
++          const have1 = Math.min(1, Math.max(0, at(0)));
++          if (!(have1 > 0)) return false;
++          const have2 = Math.min(1, Math.max(0, at(3)));
++          sipRig.poseRightClear(Math.min(1, Math.max(0, at(1))), Math.max(0, at(2)), have1);
++          wristGuard.apply();
++          if (have2 > 0) sipRig.poseRightClear(Math.min(1, Math.max(0, at(4))), Math.max(0, at(5)), have2);
++          sipRig.clearRightStandingProps(safeWorld, undefined, _clearSeen);
++          return _clearSeen.pen > CLEAR_GUARD_M;
++        };
++        // Numbers between two answers that are each clear of the standing things may not be: the hand is among
++        // his piles, and as it is lifted his arm goes into one and out of it again more than once. Then the mix is
++        // taken toward the answer with every thing on a way read whole, which is clear of them, as far as the
++        // first sixteenth of that way at which no point stands in a standing thing's box, and three halvings back.
++        if (lay(_clearMix, 0)) {
++          let lo = 0;
++          let hi = 1;
++          for (let step = 1; step <= CLEAR_GUARD_STEPS; step++) {
++            hi = step / CLEAR_GUARD_STEPS;
++            if (!lay(_clearMix, hi)) break;
++            lo = hi;
++          }
++          for (let iter = 0; iter < 3; iter++) {
++            const mid = (lo + hi) * 0.5;
++            if (lay(_clearMix, mid)) lo = mid;
++            else hi = mid;
++          }
++          lay(_clearMix, hi);
++        }
++        if (Math.max(_clearMix[0]!, _clearWas[0]!) > 0) {
++          liftBlendClearance("R");
++          for (let b = 0; b < standingLeft; b++) clearBones[b]!.quaternion.copy(clearPoses[n + b]!);
++          for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
++        }
++      }
+     }
+     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
+     // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
+diff --git a/src/scenes/sal/built/moneyway.ts b/src/scenes/sal/built/moneyway.ts
+new file mode 100644
+index 000000000..0f46a09fe
+--- /dev/null
++++ b/src/scenes/sal/built/moneyway.ts
+@@ -0,0 +1,117 @@
++// SAL'S MONEY ON ITS WAY (the lead's B2905 (A), B2926 (1); Dec 7, 2026).
++//
++// His right hand is kept out of his money by two rules: the lift over the money's top in his stacks' place
++// (man.ts, `liftBlendClearance`, by `moneyTopInSalsPlace`) and the clear of his forearm, cuff and hand out of each
++// standing stack's box (sip.ts, `clearRightStandingProps`, B1344 (3)). Both read the world's things on the tick
++// drawn, and a thing of the world stands or it does not: on the tick a stack landed the clear met it whole
++// (MEASURED 17.61, 8.50 and 68.55 mm of his right hold in one tick: seed 2 tick 28,701, seed 1987 ticks 104,195
++// and 104,207), and on the tick money left his place the lift let go whole (42.29 mm at seed 3 tick 57,555,
++// 33.69 mm at seed 1987 tick 80,255; and 4 to 6 mm for one stack's height on 4, 37 and 23 ticks of seeds 2,
++// 1987 and 3).
++//
++// The rule: a stack or roll of his is read FROM THE TICK ITS PATH BEGINS, AT THE PLACE IT WILL STAND, by a share
++// that goes evenly from 0 to 1 over the path's ticks, so his hand has given way before the stack lands; and money
++// that leaves his place is read where it stood by a share that goes evenly from 1 to 0 over its path's ticks, so
++// the hold comes down over those ticks and not on the first.
++//
++// A closed form of the world's things and the tick: nothing is kept between two drawings. The place a thing will
++// stand is the table's own (`pathAt` at the path's end), with the things that land before it laid first, as the
++// table lays them (a stack lands on the stacks under its place).
++import type { Quat, Thing, Vec3 } from "../../../core/world";
++import { pathAt, pathEnd } from "../../table/cards";
++
++/** His stacks' place on the table, in the room (man.ts, `moneyTopInSalsPlace` and `liftBlendClearance` read the same box). */
++export const SALS_PLACE = { x0: -0.45, x1: -0.04, z0: -0.46, z1: -0.12 } as const;
++const inPlace = (x: number, z: number): boolean => x >= SALS_PLACE.x0 && x <= SALS_PLACE.x1 && z >= SALS_PLACE.z0 && z <= SALS_PLACE.z1;
++const isMoney = (kind: string): boolean => kind === "stack" || kind === "roll" || kind === "bill";
++/** What `moneyTopInSalsPlace` keeps over a thing's middle, metres. */
++export const moneyTopOver = (kind: string): number => (kind === "roll" ? 0.052 : 0.032);
++
++/** A thing of his money on a way to or from his place, as it is read on a tick. */
++export interface MoneyOnWay {
++  id: string;
++  kind: string;
++  /** Where it will stand (coming) or where it stood (leaving), and how it is turned there. */
++  p: Vec3;
++  q: Quat;
++  /** How much of it is read, 0 to 1: coming 0 at the tick its path begins and 1 at its end; leaving 1 and 0. */
++  share: number;
++  coming: boolean;
++}
++
++const num = (v: unknown): number => (typeof v === "number" ? v : Number.NaN);
++const NONE: readonly MoneyOnWay[] = [];
++
++/**
++ * The money on a way to or from his place at `tick`. Empty (the same array) with none: the caller then draws as
++ * the code stood, to the last bit. A leaving thing is read from the tick the world takes it off the table
++ * (`where` no longer "table"; until then it stands and is read as standing).
++ */
++export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): readonly MoneyOnWay[] => {
++  if (!list) return NONE;
++  let coming: Thing[] | null = null;
++  let out: MoneyOnWay[] | null = null;
++  for (let i = 0; i < list.length; i++) {
++    const t = list[i];
++    if (!t || !t.data || t.data.path !== true || t.heldBy !== null || !isMoney(t.kind)) continue;
++    const t0 = num(t.data.pathT0);
++    const end = pathEnd(t);
++    if (!(end > t0) || tick < t0 || tick > end) continue;
++    if (inPlace(num(t.data.toX), num(t.data.toZ)) && t.data.pathThen !== "away") (coming ??= []).push(t);
++    else if (t.where !== "table" && inPlace(num(t.data.fromX), num(t.data.fromZ)) && Number.isFinite(num(t.data.fromY))) {
++      const yaw = t.kind === "roll" ? 0 : Number.isFinite(num(t.data.fromYaw)) ? num(t.data.fromYaw) : 0;
++      (out ??= []).push({
++        id: t.id,
++        kind: t.kind,
++        p: [num(t.data.fromX), num(t.data.fromY), num(t.data.fromZ)],
++        q: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)],
++        share: 1 - (tick - t0) / (end - t0),
++        coming: false,
++      });
++    }
++  }
++  if (coming) {
++    // Laid in the order they land: each lands on what lies under its place then.
++    coming.sort((a, b) => pathEnd(a) - pathEnd(b));
++    const laid = list.slice();
++    for (const t of coming) {
++      const end = pathEnd(t);
++      const at = pathAt(laid, t, end);
++      if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[1]) || !Number.isFinite(at.p[2])) continue;
++      const t0 = num(t.data.pathT0);
++      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true });
++      const k = laid.indexOf(t);
++      if (k >= 0) laid[k] = { ...t, p: at.p, q: at.q, where: "table", data: { ...t.data, path: false } };
++    }
++  }
++  return out ?? NONE;
++};
++
++/**
++ * The top the lift reads: the standing money's top (`standing`, `moneyTopInSalsPlace`; 0 with none), or higher the
++ * top of a thing on its way, laid by its share over what stands (over the felt, `feltY`, with nothing standing):
++ * one stack coming onto a pile raises the top by its own height over its path's ticks, and one that left lets it
++ * down by as much.
++ */
++export const moneyTopWithWay = (standing: number, onWay: readonly MoneyOnWay[], feltY: number): number => {
++  const base = standing > feltY ? standing : feltY;
++  let top = standing;
++  for (const m of onWay) {
++    const y = base + (m.p[1] + moneyTopOver(m.kind) - base) * m.share;
++    if (y > base && y > top) top = y;
++  }
++  return top;
++};
++
++/**
++ * How much of the lift over his money there is, 0 to 1: 1 with money standing in his place (`standing` over the
++ * felt), and with none standing the largest share of a thing on a way, so that the room the lift keeps over his
++ * money (30 mm more than over the bare felt) comes and goes over a path's ticks with the last stack to leave and
++ * the first to come, and not in one tick. With nothing standing and nothing on a way it is 1 and the top is 0.
++ */
++export const moneyLiftShare = (standing: number, onWay: readonly MoneyOnWay[], feltY: number): number => {
++  if (standing > feltY || onWay.length === 0) return 1;
++  let share = 0;
++  for (const m of onWay) if (m.share > share) share = m.share;
++  return share;
++};
+diff --git a/src/scenes/sal/built/sip.ts b/src/scenes/sal/built/sip.ts
+index c47afc2b3..7a161216b 100644
+--- a/src/scenes/sal/built/sip.ts
++++ b/src/scenes/sal/built/sip.ts
+@@ -139,7 +139,33 @@ export interface SipRig {
+    */
+   clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
+   /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+-  clearRightStandingProps(world: SipWorld): boolean;
++  /**
++   * `onWay` (the lead's B2905 (A); moneyway.ts): stacks of his and his roll that do not stand on the table on this
++   * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
++   * it was, to the last bit.
++   */
++  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
++  /**
++   * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
++   * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
++   * world. `have` in 0 to 1 is how much of a clear there is at all: at 1 the arm is the clear's own, and under 1 the
++   * elbow is swivelled back about the line from shoulder to hand toward where it came, the hand staying where the
++   * lift put it, so that with `lift` 0 and `have` near 0 the arm is as it came. `have` 0 does nothing.
++   */
++  poseRightClear(pl: number, lift: number, have: number): void;
++}
++
++/** The cushion the clear of his right arm keeps about a thing's own box, in metres (B1344 (3)). */
++export const RIGHT_CLEAR_CUSHION_M = 0.0025;
++
++/** What a clear of his right arm did: `pl` the elbow's swivel in 0 to 1 (under 0: nothing was done), `lift` the hand's lift in metres. */
++export interface RightClear {
++  pl: number;
++  lift: number;
++  /** How deep his arm stood in a thing's box (the box with the clear's 2.5 mm about it) as the clear found it, in metres; 0 with none. */
++  pen: number;
++  /** Set to have the clear only measure `pen` and turn nothing. */
++  only?: boolean;
+ }
+ 
+ const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
+@@ -394,6 +420,13 @@ const _qHandOrig = new THREE.Quaternion();
+ const _qUpperOrig = new THREE.Quaternion();
+ const _qForeOrig = new THREE.Quaternion();
+ const _qHandLocalOrig = new THREE.Quaternion();
++const _pClearEl = new THREE.Vector3();
++const _vClearAxis = new THREE.Vector3();
++const _vClearWas = new THREE.Vector3();
++const _vClearNow = new THREE.Vector3();
++const _vClearCross = new THREE.Vector3();
++const _qClearTurn = new THREE.Quaternion();
++const _qClearNow = new THREE.Quaternion();
+ 
+ /** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
+ export const makeSipRig = (
+@@ -1202,7 +1235,45 @@ export const makeSipRig = (
+       solveLeftArm(_vTargetHandP);
+       upper.updateMatrixWorld(true);
+     },
+-    clearRightStandingProps(world: SipWorld): boolean {
++    poseRightClear(pl: number, lift: number, have: number): void {
++      if (!upperR || !foreR || !handR || !(have > 0)) return;
++      upperR.getWorldPosition(_pSh);
++      foreR.getWorldPosition(_pClearEl);
++      handR.getWorldPosition(_pHandOrig);
++      handR.getWorldQuaternion(_qHandOrig);
++      _vTargetHandP.copy(_pHandOrig);
++      _vTargetHandP.y += lift;
++      solveRightArm(_vTargetHandP, pl);
++      upperR.updateMatrixWorld(true);
++      if (have < 1) {
++        // The swivel back: the elbow as it came and as it is solved, each seen across the line from shoulder to hand.
++        handR.getWorldPosition(_vClearAxis).sub(_pSh);
++        if (_vClearAxis.lengthSq() > 1e-8) {
++          _vClearAxis.normalize();
++          _vClearWas.subVectors(_pClearEl, _pSh);
++          _vClearWas.addScaledVector(_vClearAxis, -_vClearWas.dot(_vClearAxis));
++          foreR.getWorldPosition(_vClearNow).sub(_pSh);
++          _vClearNow.addScaledVector(_vClearAxis, -_vClearNow.dot(_vClearAxis));
++          if (_vClearWas.lengthSq() > 1e-8 && _vClearNow.lengthSq() > 1e-8) {
++            const angle = Math.atan2(_vClearAxis.dot(_vClearCross.crossVectors(_vClearNow, _vClearWas)), _vClearNow.dot(_vClearWas));
++            _qClearTurn.setFromAxisAngle(_vClearAxis, angle * (1 - have));
++            upperR.parent!.getWorldQuaternion(_qParent);
++            upperR.getWorldQuaternion(_qClearNow);
++            upperR.quaternion.copy(_qParent).invert().multiply(_qClearTurn).multiply(_qClearNow);
++            upperR.updateMatrixWorld(true);
++          }
++        }
++      }
++      handR.parent!.getWorldQuaternion(_qParent);
++      handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
++      upperR.updateMatrixWorld(true);
++    },
++    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
++      if (did) {
++        did.pl = -1;
++        did.lift = 0;
++        did.pen = 0;
++      }
+       if (!upperR || !foreR || !handR || handRPacks.length === 0) return false;
+       const list = world.things?.list;
+       if (!list) return false;
+@@ -1213,7 +1284,7 @@ export const makeSipRig = (
+       const aMinY = _aabbScratch[2]!, aMaxY = _aabbScratch[3]!;
+       const aMinZ = _aabbScratch[4]!, aMaxZ = _aabbScratch[5]!;
+ 
+-      const MARGIN = 0.0025; // 2.5 mm safety cushion outside physical prop bounds
++      const MARGIN = RIGHT_CLEAR_CUSHION_M; // 2.5 mm safety cushion outside physical prop bounds
+       const rollR = ROLL_RAD + MARGIN;
+       const rollHY = ROLL_HALF_H + MARGIN;
+       const stackHX = STACK_HALF_X + MARGIN;
+@@ -1227,9 +1298,11 @@ export const makeSipRig = (
+       let minY = Infinity, maxY = -Infinity;
+       let minZ = Infinity, maxZ = -Infinity;
+ 
+-      for (let i = 0; i < list.length; i++) {
+-        const t = list[i]!;
+-        if (t.where !== "table") continue;
++      const nStanding = list.length;
++      const nAll = nStanding + (onWay ? onWay.length : 0);
++      for (let i = 0; i < nAll; i++) {
++        const t = (i < nStanding ? list[i]! : onWay![i - nStanding]!) as Thing;
++        if (i < nStanding && t.where !== "table") continue;
+         if (t.id === "roll.Sal.0") {
+           const px = t.p[0], py = t.p[1], pz = t.p[2];
+           if (
+@@ -1351,6 +1424,10 @@ export const makeSipRig = (
+ 
+       const initPen = measurePen();
+       if (initPen <= 0) return false;
++      if (did) {
++        did.pen = initPen;
++        if (did.only) return true;
++      }
+ 
+       // Save original right-arm pose & exact hand_R world pose so Stage 1 keeps hand_R at 0.00 mm drift.
+       _qUpperOrig.copy(upperR.quaternion);
+@@ -1381,6 +1458,7 @@ export const makeSipRig = (
+           else lo = mid;
+         }
+         applySwivel(hi);
++        if (did) did.pl = hi;
+         return true;
+       }
+ 
+@@ -1397,6 +1475,10 @@ export const makeSipRig = (
+         handR.parent!.getWorldQuaternion(_qParent);
+         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+         upperR.updateMatrixWorld(true);
++        if (did) {
++          did.pl = 1.0;
++          did.lift = lift;
++        }
+         if (measurePen() <= 0) break;
+         lift += 0.008;
+       }

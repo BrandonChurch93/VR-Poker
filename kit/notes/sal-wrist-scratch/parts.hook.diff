@@ -1,0 +1,36 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 4b7ff01d7..e62e35c0e 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1969,8 +1969,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         eR.updateMatrixWorld(true);
+       }
+     }
+-    if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now, quietShapes)) {
++    const ZZ: Set<string> = (globalThis as any).__zzOff ?? new Set<string>();
++    const zzDid = { sip: false, glass: false, glassAsked: false };
++    (globalThis as any).__zzDid = zzDid;
++    if (!ZZ.has("sip") && !servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now, quietShapes)) {
+       order.push("sip");
++      zzDid.sip = true;
+     }
+     if (!servePlan && !play) {
+       if (cutSipEase && (!cutSipEase.alone || cutSipEase.eased !== undefined)) {
+@@ -1996,7 +2000,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       now.step > sipRowNow.grab &&
+       now.step < sipRowNow.back &&
+       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
+-    if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
++    if (!ZZ.has("glass") && !servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
++      zzDid.glassAsked = true;
+       // B2798: where a sip begun out of an idle is mixed with nothing cut, the side is turned toward the grip by the
+       // sip's share of the mix (the newest share), not in full on the sip's first tick: in full it carried his left
+       // wrist 98 mm round the glass in one step while the mix alone moved it 2.6 mm (Report 67). Out of an idle
+@@ -2012,6 +2017,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         leftHand!.getWorldPosition(glassFrom);
+       }
+       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
++        zzDid.glass = true;
+         wristGuard.apply();
+         sipRig.clearStandingGlass(safeWorld, towardGrip);
+         liftBlendClearance("L");

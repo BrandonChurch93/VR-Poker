@@ -1,0 +1,132 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 4b7ff01d7..b12b861df 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -8,6 +8,7 @@
+ //   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance
+ // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
+ // (the face on its own step), so frames may be drawn in any order and twice.
++import spreadRecord from "./record.seated.film.json";
+ import * as THREE from "three";
+ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+ import type { ShopServe, Thing } from "../../../core/world";
+@@ -542,7 +543,98 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+   };
+ 
++  // SCRATCH TRIAL (B2774 (3)), in memory only: each step of a file is shown at a place of the same file no more
++  // than SPREAD steps from its own. The count of steps and every tick stay.
++  const SPREAD = Number(process.env.SPREAD ?? 0);
++  const SPREAD_CAP = Number(process.env.SPREAD_CAP ?? 60) / 1000;
++  const buildWarp = (n: number, sample: (step: number, r: THREE.Vector3, l: THREE.Vector3) => void, spread: number, capM: number, pins: ReadonlySet<number> = new Set()): { w: Float32Array; cap: number } => {
++    const PIN_TOL = Number(process.env.SPREAD_PIN_TOL ?? 1);
++    const w = new Float32Array(n);
++    for (let i = 0; i < n; i++) w[i] = i;
++    if (spread <= 0 || n < 3) return { w, cap: capM };
++    const K = 4, m = (n - 1) * K + 1;
++    const Sf = new Float64Array(m);
++    const pr = new THREE.Vector3(), pl = new THREE.Vector3(), cr = new THREE.Vector3(), cl = new THREE.Vector3();
++    for (let f = 0; f < m; f++) {
++      sample(f / K, cr, cl);
++      if (f > 0) Sf[f] = Sf[f - 1]! + Math.max(cr.distanceTo(pr), cl.distanceTo(pl));
++      pr.copy(cr);
++      pl.copy(cl);
++    }
++    const at = (j: number): number => Sf[Math.min(Math.max(j, 0), n - 1) * K]!;
++    const end = Sf[m - 1]!;
++    const low = (j: number): number => (j >= n - 1 ? end : at(j - (pins.has(j) ? Math.min(PIN_TOL, spread) : spread)));
++    const high = (j: number): number => (j >= n - 1 ? end : at(j + (pins.has(j) ? Math.min(PIN_TOL, spread) : spread)));
++    const feasible = (cap: number): boolean => {
++      let lo = 0, hi = 0;
++      for (let j = 1; j < n; j++) {
++        lo = Math.max(low(j), lo);
++        hi = Math.min(high(j), hi + cap);
++        if (lo > hi + 1e-9) return false;
++      }
++      return true;
++    };
++    let cap = capM;
++    if (!feasible(cap)) {
++      let a = capM, b = capM;
++      for (let j = 1; j < n; j++) b = Math.max(b, at(j) - at(j - 1));
++      for (let it = 0; it < 30; it++) {
++        const mid = (a + b) / 2;
++        if (feasible(mid)) b = mid;
++        else a = mid;
++      }
++      cap = b;
++    }
++    const need = new Float64Array(n);
++    need[n - 1] = end;
++    for (let j = n - 2; j >= 0; j--) need[j] = Math.max(low(j), need[j + 1]! - cap);
++    let v = 0;
++    for (let j = 1; j < n; j++) {
++      const l = Math.max(need[j]!, v);
++      const h = Math.min(high(j), v + cap);
++      v = l > h ? l : Math.min(Math.max(at(j), l), h);
++      if (Math.abs(v - at(j)) < 1e-7) continue;
++      let f = 0;
++      while (f < m - 1 && Sf[f + 1]! <= v + 1e-9) f++;
++      let fa = f;
++      while (fa > 0 && Sf[fa - 1]! >= v - 1e-9) fa--;
++      if (Sf[f]! >= v - 1e-9) w[j] = Math.min(Math.max(j, fa / K), f / K);
++      else w[j] = f >= m - 1 ? n - 1 : (f + (v - Sf[f]!) / (Sf[f + 1]! - Sf[f]!)) / K;
++    }
++    return { w, cap };
++  };
++  const warpOf = new Map<string, Float32Array>();
++  const warpFor = (name: string): Float32Array | null => {
++    const had = warpOf.get(name);
++    if (had) return had;
++    const clip = clips.get(name);
++    const hr = root.getObjectByName("hand_R");
++    const hl = root.getObjectByName("hand_L");
++    if (!clip || !hr || !hl) return null;
++    const pins = new Set<number>();
++    if (process.env.SPREAD_PIN === "1") {
++      const perf = ((spreadRecord as unknown as { actions: { performances: Record<string, unknown>[] } }).actions.performances.find((x) => x.name === name) ?? null) as Record<string, any> | null;
++      if (perf) {
++        for (const st of (perf.held ?? []) as number[]) pins.add(st);
++        for (const key of ["cardLeaves", "handsMeetThePile", "cardsDown", "cardsUp"]) for (const c of (perf[key] ?? []) as { step: number }[]) pins.add(c.step);
++        if (perf.cigar) for (const key of ["close", "away", "back", "leaves"]) if (perf.cigar[key]?.step !== undefined) pins.add(perf.cigar[key].step as number);
++      }
++      const g = SIP_GLASS_WINDOWS[name];
++      if (g) { pins.add(g.grab); pins.add(g.back); }
++    }
++    const out = buildWarp(clip.steps, (st, r, l) => { poseRawFile(name, st); root.updateMatrixWorld(true); hr.getWorldPosition(r); hl.getWorldPosition(l); }, SPREAD, SPREAD_CAP, pins);
++    warpOf.set(name, out.w);
++    ((globalThis as unknown as { __spreadWarps?: Map<string, { w: Float32Array; cap: number }> }).__spreadWarps ??= new Map()).set(name, out);
++    return out.w;
++  };
+   const poseRaw = (name: string, step: number): void => {
++    if (SPREAD > 0 && Number.isInteger(step)) {
++      const w = warpFor(name);
++      if (w && w.length > 0) step = w[Math.min(Math.max(step, 0), w.length - 1)]!;
++    }
++    poseRawFile(name, step);
++  };
++  const poseRawFile = (name: string, step: number): void => {
+     for (let i = 0; i < bones.length; i++) {
+       const o = bones[i]!;
+       const r = rest[i]!;
+@@ -819,13 +911,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+   const pose = (name: string, step: number): void => {
+     if (disposed) return;
+     poseRaw(name, step);
+-    wristGuard.apply();
+-    headFit.apply(name, step);
+-    restRightHandOnRail(name, step);
++    const SK = process.env.SPREAD_SKIP ?? "";
++    if (!SK.includes("g")) wristGuard.apply();
++    if (!SK.includes("h")) headFit.apply(name, step);
++    if (!SK.includes("r")) restRightHandOnRail(name, step);
+     clearSip3HandCross(name, step);
+-    applySipGrip?.(name, step);
+-    wristGuard.apply();
+-    liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
++    if (!SK.includes("s")) applySipGrip?.(name, step);
++    if (!SK.includes("g")) wristGuard.apply();
++    if (!SK.includes("l")) liftBlendClearance(undefined, 0, restRightWeightAt(name, step));
+   };
+   const sipRig = makeSipRig(root, body, head, clips, pose);
+   applySipGrip = (name, step) => sipRig.applySipGrip(name, step);

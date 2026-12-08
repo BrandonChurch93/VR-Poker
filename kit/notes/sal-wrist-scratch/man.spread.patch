@@ -1,0 +1,90 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 586b887f6..2902535fb 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -523,7 +523,85 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+   };
+ 
++  // SCRATCH TRIAL (B2774 (3)), in memory only: each step of a file is shown at a place of the same file no more
++  // than SPREAD steps from its own. The count of steps and every tick stay.
++  const SPREAD = Number(process.env.SPREAD ?? 0);
++  const SPREAD_CAP = Number(process.env.SPREAD_CAP ?? 60) / 1000;
++  const buildWarp = (n: number, sample: (step: number, r: THREE.Vector3, l: THREE.Vector3) => void, spread: number, capM: number): { w: Float32Array; cap: number } => {
++    const w = new Float32Array(n);
++    for (let i = 0; i < n; i++) w[i] = i;
++    if (spread <= 0 || n < 3) return { w, cap: capM };
++    const K = 4, m = (n - 1) * K + 1;
++    const Sf = new Float64Array(m);
++    const pr = new THREE.Vector3(), pl = new THREE.Vector3(), cr = new THREE.Vector3(), cl = new THREE.Vector3();
++    for (let f = 0; f < m; f++) {
++      sample(f / K, cr, cl);
++      if (f > 0) Sf[f] = Sf[f - 1]! + Math.max(cr.distanceTo(pr), cl.distanceTo(pl));
++      pr.copy(cr);
++      pl.copy(cl);
++    }
++    const at = (j: number): number => Sf[Math.min(Math.max(j, 0), n - 1) * K]!;
++    const end = Sf[m - 1]!;
++    const low = (j: number): number => (j >= n - 1 ? end : at(j - spread));
++    const high = (j: number): number => (j >= n - 1 ? end : at(j + spread));
++    const feasible = (cap: number): boolean => {
++      let lo = 0, hi = 0;
++      for (let j = 1; j < n; j++) {
++        lo = Math.max(low(j), lo);
++        hi = Math.min(high(j), hi + cap);
++        if (lo > hi + 1e-9) return false;
++      }
++      return true;
++    };
++    let cap = capM;
++    if (!feasible(cap)) {
++      let a = capM, b = capM;
++      for (let j = 1; j < n; j++) b = Math.max(b, at(j) - at(j - 1));
++      for (let it = 0; it < 30; it++) {
++        const mid = (a + b) / 2;
++        if (feasible(mid)) b = mid;
++        else a = mid;
++      }
++      cap = b;
++    }
++    const need = new Float64Array(n);
++    need[n - 1] = end;
++    for (let j = n - 2; j >= 0; j--) need[j] = Math.max(low(j), need[j + 1]! - cap);
++    let v = 0;
++    for (let j = 1; j < n; j++) {
++      const l = Math.max(need[j]!, v);
++      const h = Math.min(high(j), v + cap);
++      v = l > h ? l : Math.min(Math.max(at(j), l), h);
++      if (Math.abs(v - at(j)) < 1e-7) continue;
++      let f = 0;
++      while (f < m - 1 && Sf[f + 1]! <= v + 1e-9) f++;
++      let fa = f;
++      while (fa > 0 && Sf[fa - 1]! >= v - 1e-9) fa--;
++      if (Sf[f]! >= v - 1e-9) w[j] = Math.min(Math.max(j, fa / K), f / K);
++      else w[j] = f >= m - 1 ? n - 1 : (f + (v - Sf[f]!) / (Sf[f + 1]! - Sf[f]!)) / K;
++    }
++    return { w, cap };
++  };
++  const warpOf = new Map<string, Float32Array>();
++  const warpFor = (name: string): Float32Array | null => {
++    const had = warpOf.get(name);
++    if (had) return had;
++    const clip = clips.get(name);
++    const hr = root.getObjectByName("hand_R");
++    const hl = root.getObjectByName("hand_L");
++    if (!clip || !hr || !hl) return null;
++    const out = buildWarp(clip.steps, (st, r, l) => { poseRawFile(name, st); root.updateMatrixWorld(true); hr.getWorldPosition(r); hl.getWorldPosition(l); }, SPREAD, SPREAD_CAP);
++    warpOf.set(name, out.w);
++    return out.w;
++  };
+   const poseRaw = (name: string, step: number): void => {
++    if (SPREAD > 0 && Number.isInteger(step)) {
++      const w = warpFor(name);
++      if (w && w.length > 0) step = w[Math.min(Math.max(step, 0), w.length - 1)]!;
++    }
++    poseRawFile(name, step);
++  };
++  const poseRawFile = (name: string, step: number): void => {
+     for (let i = 0; i < bones.length; i++) {
+       const o = bones[i]!;
+       const r = rest[i]!;

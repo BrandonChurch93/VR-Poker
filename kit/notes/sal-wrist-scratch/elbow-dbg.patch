@@ -1,0 +1,28 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index b004151f7..b79c749eb 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1513,6 +1513,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
+       if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
+     }
++    { const dbg = (globalThis as any).__salClearDbg; if (dbg) { if (dbg.top) { salStacksTopY = dbg.top[0]; salMoneyShare = dbg.top[1]; } dbg.topOut = [salStacksTopY, salMoneyShare]; dbg.mixOut = null; dbg.t = -1; } }
+     if (blendBase && blendChain.length > 0) {
+       const base = blendBase;
+       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
+@@ -2279,6 +2280,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             _clearWas[k] = _clearNow[k]!;
+           }
+         }
++        { const dbg = (globalThis as any).__salClearDbg; if (dbg) { dbg.mixOut = [..._clearMix]; dbg.wholeOut = [..._clearWas]; dbg.way = way.map((m) => `${m.id} ${m.share.toFixed(3)}`); if (dbg.mix) for (let k = 0; k < 6; k++) if (dbg.mix[k] !== undefined && dbg.mix[k] !== null) _clearMix[k] = dbg.mix[k]; dbg.t = 0; } }
+         // Lays six numbers on the pose as it came; the last word is whether his arm then stands in a standing thing.
+         const lay = (m: readonly number[], t: number): boolean => {
+           came();
+@@ -2310,6 +2312,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+             else hi = mid;
+           }
+           lay(_clearMix, hi);
++          { const dbg = (globalThis as any).__salClearDbg; if (dbg) dbg.t = hi; }
+         }
+         if (Math.max(_clearMix[0]!, _clearWas[0]!) > 0) {
+           liftBlendClearance("R");

@@ -1,0 +1,60 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 07433e132..f55857f8d 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -2204,6 +2204,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         root.updateMatrixWorld(true);
+         leftHand!.getWorldPosition(glassFrom);
+       }
++      const zzH = (globalThis as any).__zzH as any[] | undefined;
++      if (zzH && leftHand) {
++        root.updateMatrixWorld(true);
++        zzH.push({ at: "before the guard", p: leftHand.getWorldPosition(new THREE.Vector3()).toArray(), towardGrip, carry: glassCarry.toArray(), chain: blendChain.map((b) => `${b.pose.name}@${b.pose.step}:${b.weight.toFixed(3)}`), base: blendBase ? `${blendBase.name}@${blendBase.step}` : null, now: `${now.name}@${now.step}`, mixTopElapsed, mixTopSteps });
++        (globalThis as any).__zzG?.push({ mark: "final guard" });
++      }
+       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+         wristGuard.apply();
+         sipRig.clearStandingGlass(safeWorld, towardGrip);
+@@ -2222,6 +2228,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         }
+       }
+     }
++    {
++      const zzH = (globalThis as any).__zzH as any[] | undefined;
++      const lh = reachArms[0]!.hand;
++      if (zzH && lh) {
++        root.updateMatrixWorld(true);
++        zzH.push({ at: "after the guard", p: lh.getWorldPosition(new THREE.Vector3()).toArray() });
++      }
++    }
+     if (stepRead) {
+       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
+       chest.quaternion.copy(_chestLiveQ);
+diff --git a/src/scenes/sal/built/sip.ts b/src/scenes/sal/built/sip.ts
+index 5dea7888c..e6c9fda57 100644
+--- a/src/scenes/sal/built/sip.ts
++++ b/src/scenes/sal/built/sip.ts
+@@ -1039,6 +1039,7 @@ export const makeSipRig = (
+ 
+       measure();
+       if (maxIn <= 1e-4) return false;
++      (globalThis as any).__zzG?.push({ stage: 0, inMm: maxIn * 1000, gripShare });
+ 
+       hand.getWorldPosition(_pHandOrig);
+       hand.getWorldQuaternion(_qHandOrig);
+@@ -1092,6 +1093,7 @@ export const makeSipRig = (
+           hand.parent!.getWorldQuaternion(_qParent);
+           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+           upper.updateMatrixWorld(true);
++          (globalThis as any).__zzG?.push({ stage: 1, lift: hi, gripShare });
+           return true;
+         }
+         // Restore before Stage 2.
+@@ -1182,6 +1184,7 @@ export const makeSipRig = (
+         hand.quaternion.copy(_qParent).invert().multiply(_qBone);
+         upper.updateMatrixWorld(true);
+       }
++      (globalThis as any).__zzG?.push({ stage: 2, gripShare, dir: [pushDirX, pushDirY, pushDirZ], pole: stage2Pole, nearDx, nearDz });
+       return true;
+     },
+     clearGlassOnRelease(world, weight, eased) {

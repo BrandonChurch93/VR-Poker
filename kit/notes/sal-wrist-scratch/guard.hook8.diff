@@ -1,0 +1,145 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index 07433e132..497dc3336 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1483,7 +1483,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+      * steps. 0 in a sip's own pose (the guard there is the sip's), in a walk home, and with no such pose in
+      * the mix: the code as it stood.
+      */
+-    const cutReachShare = (newest: number | null = null): number => {
++    const cutReachShare0 = (newest: number | null = null): number => {
+       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return 0;
+       if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return 0;
+       const reaching = (p: Now): boolean => {
+@@ -1497,6 +1497,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       }
+       return reaching(blendBase) ? share : 0;
+     };
++    const cutReachShare = (newest: number | null = null): number => {
++      const sh = cutReachShare0(newest);
++      const zzF = (globalThis as any).__zzForce as { at: number; to: number } | undefined;
++      return zzF && Math.abs(sh - zzF.at) < 0.03 ? zzF.to : sh;
++    };
+     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
+     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
+     let salStacksTopY = 0;
+@@ -2197,6 +2202,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
+       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
+       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
++      { const zzN = (globalThis as any).__zzN as any[] | undefined; if (zzN && typeof towardGrip === "number" && towardGrip > 0 && towardGrip < 1) zzN.push([sipMixed ? "sip out of idle" : "cut reach", towardGrip]); }
+       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+       const leftHand = reachArms[0]!.hand;
+       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+@@ -2204,6 +2210,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         root.updateMatrixWorld(true);
+         leftHand!.getWorldPosition(glassFrom);
+       }
++      const zzH = (globalThis as any).__zzH as any[] | undefined;
++      if (zzH && leftHand) {
++        root.updateMatrixWorld(true);
++        zzH.push({ at: "before the guard", p: leftHand.getWorldPosition(new THREE.Vector3()).toArray(), towardGrip, carry: glassCarry.toArray(), chain: blendChain.map((b) => `${b.pose.name}@${b.pose.step}:${b.weight.toFixed(3)}`), base: blendBase ? `${blendBase.name}@${blendBase.step}` : null, now: `${now.name}@${now.step}`, mixTopElapsed, mixTopSteps });
++        (globalThis as any).__zzG?.push({ mark: "final guard" });
++      }
+       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+         wristGuard.apply();
+         sipRig.clearStandingGlass(safeWorld, towardGrip);
+@@ -2222,6 +2234,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         }
+       }
+     }
++    {
++      const zzH = (globalThis as any).__zzH as any[] | undefined;
++      const lh = reachArms[0]!.hand;
++      if (zzH && lh) {
++        root.updateMatrixWorld(true);
++        zzH.push({ at: "after the guard", p: lh.getWorldPosition(new THREE.Vector3()).toArray() });
++      }
++    }
+     if (stepRead) {
+       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
+       chest.quaternion.copy(_chestLiveQ);
+diff --git a/src/scenes/sal/built/sip.ts b/src/scenes/sal/built/sip.ts
+index 5dea7888c..6d3a3ff36 100644
+--- a/src/scenes/sal/built/sip.ts
++++ b/src/scenes/sal/built/sip.ts
+@@ -1039,6 +1039,7 @@ export const makeSipRig = (
+ 
+       measure();
+       if (maxIn <= 1e-4) return false;
++      (globalThis as any).__zzG?.push({ stage: 0, inMm: maxIn * 1000, gripShare });
+ 
+       hand.getWorldPosition(_pHandOrig);
+       hand.getWorldQuaternion(_qHandOrig);
+@@ -1092,6 +1093,7 @@ export const makeSipRig = (
+           hand.parent!.getWorldQuaternion(_qParent);
+           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+           upper.updateMatrixWorld(true);
++          (globalThis as any).__zzG?.push({ stage: 1, lift: hi, gripShare });
+           return true;
+         }
+         // Restore before Stage 2.
+@@ -1136,7 +1138,11 @@ export const makeSipRig = (
+         const py0 = uReach;
+         const pz0 = -Math.SQRT1_2 * (1 - uReach);
+         const pn = Math.hypot(px0, py0, pz0) || 1;
+-        const gm = gripShare * u;
++        const zzA = (globalThis as any).__zzA as number | undefined;
++        (globalThis as any).__zzShare = gripShare;
++        const zzLo = (globalThis as any).__zzLo as number | undefined;
++        const zzP = ((globalThis as any).__zzP as number | undefined) ?? 0;
++        const gm = zzA === undefined ? gripShare * u : gripShare * Math.max(0, Math.min(1, (nearDx + 0.04 + (zzA - 0.04) * (zzLo !== undefined ? Math.max(0, Math.min(1, (gripShare - zzLo) / (((globalThis as any).__zzHi as number) - zzLo))) : Math.pow(gripShare, zzP))) / (((globalThis as any).__zzW as number | undefined) ?? 0.12)));
+         const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
+         const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
+         const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
+@@ -1166,6 +1172,11 @@ export const makeSipRig = (
+         stage2Pole = 0.65 * uReach;
+       }
+ 
++      const zzTrim = (globalThis as any).__zzTrim === true && ((globalThis as any).__zzTrimAll === true || (gripShare > 0 && gripShare < 1));
++      const zzLo = new THREE.Vector3();
++      const zzHi = new THREE.Vector3();
++      const zzQ = new THREE.Quaternion();
++      let zzPushed = false;
+       for (let iter = 0; iter < 12; iter++) {
+         if (iter > 0) measure();
+         if (maxIn <= 1e-4) break;
+@@ -1177,11 +1188,38 @@ export const makeSipRig = (
+         _vTargetHandP.x += pushDirX * push;
+         _vTargetHandP.y += pushDirY * push;
+         _vTargetHandP.z += pushDirZ * push;
++        zzLo.copy(_pHand);
++        zzQ.copy(_qBone);
++        zzPushed = true;
+         solveLeftArm(_vTargetHandP, stage2Pole);
+         hand.parent!.getWorldQuaternion(_qParent);
+         hand.quaternion.copy(_qParent).invert().multiply(_qBone);
+         upper.updateMatrixWorld(true);
+       }
++      if (zzTrim && zzPushed) {
++        measure();
++        if (maxIn <= 1e-4) {
++          hand.getWorldPosition(zzHi);
++          const lo = zzLo.clone();
++          const hi = zzHi.clone();
++          const mid = new THREE.Vector3();
++          for (let b = 0; b < 4; b++) {
++            mid.copy(lo).lerp(hi, 0.5);
++            solveLeftArm(mid, stage2Pole);
++            hand.parent!.getWorldQuaternion(_qParent);
++            hand.quaternion.copy(_qParent).invert().multiply(zzQ);
++            upper.updateMatrixWorld(true);
++            measure();
++            if (maxIn <= 1e-4) hi.copy(mid);
++            else lo.copy(mid);
++          }
++          solveLeftArm(hi, stage2Pole);
++          hand.parent!.getWorldQuaternion(_qParent);
++          hand.quaternion.copy(_qParent).invert().multiply(zzQ);
++          upper.updateMatrixWorld(true);
++        }
++      }
++      (globalThis as any).__zzG?.push({ stage: 2, gripShare, dir: [pushDirX, pushDirY, pushDirZ], pole: stage2Pole, nearDx, nearDz });
+       return true;
+     },
+     clearGlassOnRelease(world, weight, eased) {
