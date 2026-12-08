@@ -171,7 +171,17 @@ const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 const FIST_INDEX_SHORT = 0.25;
 /** A fist: the last three fingers closed and the index curled in with them. A pinch, whose index stays out on the thumb, is not one. */
 const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
-const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
+/**
+ * A POINTING HAND IS NOT A CLOSED HAND (the lead's B3415, 4). The last three fingers curled in, the index out straight
+ * and no pinch is the hand that presses the watch's button (CURLS.point, index 0); it closes on nothing and takes
+ * nothing. MEASURED before this on the join's tree: the right hand pressing the watch read as closed, and the top
+ * card of the fan in the left hand, 25.1 mm from its grip point (the reach is 42 mm), went over to it.
+ * POINT_INDEX_MOST is how far the index may be curled and the hand still point: the scripted hand coming from rest
+ * has it at 0.09 when the last three pass the fist's bar; a controller's squeeze alone holds it at 0.75.
+ */
+const POINT_INDEX_MOST = 0.15;
+const isPointing = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch < T.grabPinch && fistOf(h.curl) >= T.grabFist && h.curl[1] <= POINT_INDEX_MOST;
+const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || (fistOf(h.curl) >= T.grabFist && !isPointing(h));
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
 const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
