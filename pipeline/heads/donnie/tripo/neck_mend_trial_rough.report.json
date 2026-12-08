@@ -1,0 +1,37 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/shape_moves_from_another_file.py",
+ "read": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+  "bytes": 3550244
+ },
+ "other": {
+  "file": "c.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5"
+ },
+ "whereDiffers": {
+  "file": "b.glb",
+  "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4"
+ },
+ "onlyXUnderMm": -10.0,
+ "onlyXOverMm": -20.0,
+ "shapes": {
+  "jawOpen": {
+   "verticesTaken": 1,
+   "farthestMm": 2.68,
+   "restXMm": [
+    -13.0,
+    -13.0
+   ],
+   "vertices": [
+    3167
+   ]
+  }
+ },
+ "restPlacesMoved": 0,
+ "wrote": {
+  "file": "/tmp/m1/M1.rough.glb",
+  "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+  "bytes": 3550244
+ }
+}
