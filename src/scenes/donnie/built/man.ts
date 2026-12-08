@@ -7,10 +7,11 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import type { ManState } from "../../../core/world";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
@@ -261,7 +262,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // 1. Action pose resets every bone and writes the STEP performance frame.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
-    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now, () => enteredOf(s, k, names)) : now;
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now, (of) => enteredOf(of ?? s, k, names)) : now;
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
@@ -348,6 +349,66 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The look's turn of the shoulders paced after a change of action (src/scenes/men/drawn.ts, `shouldersBandAt`):
     // where it stood on the step before the action's first, read as that step was drawn (in a sip: before the
     // sip's taking-off, which is laid on the paced turn).
+    // The turn an action's pace is paced from: where the look's turn of the shoulders stood on the step before the
+    // action's first, read as that step was drawn (the comments in the block below). Leaves the bones on `drawn`.
+    const paceBeforeOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean): number => {
+      const was = entered.from;
+      const cameIn = enteredBeforeOf(st, k, names);
+      let paceWas: Pace | null = null;
+      if (cameIn) {
+        const wasSip = was.as === "PLAYS" && sips.has(was.name);
+        poseDrawn(cameIn.before);
+        root.updateMatrixWorld(true);
+        const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+        paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+      }
+      poseDrawn(was);
+      root.updateMatrixWorld(true);
+      const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+      poseDrawn(drawn);
+      root.updateMatrixWorld(true);
+      return before;
+    };
+    // A WALK-OUT BEFORE THE GRAB (the lead's B2978 (1), Dec 7, 2026: "on a walk-out before the grab the turn keeps
+    // the sip's own taking-off by the clip's step it is walked back over, so the turn retraces its own way"). A sip
+    // cut on its way up is walked back down its own steps (src/scenes/men/sip.ts, `wayHomeOf`); on a walked step
+    // below the grab the look's turn of the shoulders is drawn as the sip going up drew that clip's step: paced
+    // from the turn the SIP was paced from, by the band of that clip's step, the taking-off of that clip's step
+    // laid on it (src/scenes/vince/built/man.ts says what was MEASURED before this).
+    // Answers undefined where `d` is no such step (the pace is then the action's own, as before); null where the
+    // sip's own pace is not known (nothing is paced). Leaves the bones on `drawn`.
+    const walkOutPaceOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, d: Readonly<Now>): Pace | null | undefined => {
+      const was = entered.from;
+      const row = d.as === "PLAYS" ? sips.get(d.name) : undefined;
+      if (!row || entered.step <= 0 || was.as !== "PLAYS" || was.name !== d.name || !(d.step < was.step) || !(d.step < row.grab)) return undefined;
+      // A SECOND START ON THE WALK (try 2 of B2978 (1), Dec 7, 2026): the sip's own pace is read from the slice as
+      // the sip's FIRST cutter had it. Read from a later start's slice (try 1), `enteredBeforeOf` answered how he
+      // came into the first CUTTER, not into the sip, and the walk's next step was paced from another turn:
+      // MEASURED tests/men.sipcuts, Vince, sip.1 cut by "call" then "laugh": 67 second starts with a wrist step
+      // over 60 mm, the longest 88.8 mm, against 26 and 75.8 mm without this mend.
+      // Which start the walked sip is: the latest sip of `befores` that was drawn at all. A sip begun on another
+      // sip's walk and cut before that walk's end was never drawn (its clip is joined after the walk,
+      // `lateOfStart`), and the walk under the start that cut it is still the earlier sip's.
+      let sipAt = -1;
+      for (let j = 0; st.befores && j < st.befores.length && sipAt < 0; j++) {
+        const b = st.befores[j]!;
+        if (b.action !== "sip") continue;
+        const late = lateOfStart(st, b.since, k, names);
+        if (late !== null && b.since + late < (j === 0 ? st.actionSince : st.befores[j - 1]!.since)) sipAt = j;
+      }
+      const first = sipAt > 0 ? st.befores[sipAt - 1]! : null;
+      const stSip: Readonly<ManState> = first ? { ...st, action: first.action, variant: first.variant, actionSince: first.since, lineAtStart: first.line, lineSinceAtStart: first.lineSince, before: st.befores[sipAt]!, befores: st.befores.slice(sipAt), beforesLong: st.beforesLong ? st.beforesLong.filter((b) => b.since < first.since) : st.beforesLong } : st;
+      const cameIn = enteredBeforeOf(stSip, k, names);
+      if (!cameIn) return null;
+      poseDrawn(cameIn.before);
+      root.updateMatrixWorld(true);
+      const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+      const before = faceOf(at, 0).shoulders.yaw;
+      poseDrawn(drawn);
+      root.updateMatrixWorld(true);
+      const band = shouldersBandAt(d.step + 1);
+      return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
+    };
     let pace: Pace | null = null;
     if (!o.face && !o.play) {
       const band = shouldersBandAt(Math.floor((tick - s.actionSince) / k) + 1);
@@ -369,22 +430,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // ends on. Read with the taking-off of the cut's step, the rest was paced from the sip's share of the
         // turn again on the first step after the walk (tests/men.sipcuthome, the last row: his left wrist
         // 114.4 mm at 20.0 degrees, sip.2 cut after step 28, drawn step 6 of the way).
-        const was = entered.from;
-        const cameIn = enteredBeforeOf(s, k, names);
-        let paceWas: Pace | null = null;
-        if (cameIn) {
-          const wasSip = was.as === "PLAYS" && sips.has(was.name);
-          poseDrawn(cameIn.before);
-          root.updateMatrixWorld(true);
-          const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
-          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
-        }
-        poseDrawn(was);
-        root.updateMatrixWorld(true);
-        const before = faceOf(lookTickBefore(s), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
-        poseDrawn(drawn);
-        root.updateMatrixWorld(true);
-        pace = { before, band, sip };
+        const out = walkOutPaceOf(s, entered, now);
+        pace = out !== undefined ? out : { before: paceBeforeOf(s, entered, sip), band, sip };
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);
@@ -431,14 +478,34 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
     // Its way in is paced from where the hand was on the step before the action's first: that pose with the look's
     // turn of the shoulders as it stood then, and this drawing's breath.
+    let cameOf: Readonly<ManState> = s;
     const reached =
       man.reach && !o.play
         ? man.reach.apply(
             world as ThingsOf,
             s,
             now,
-            () => enteredOf(s, k, names),
+            (of) => enteredOf((cameOf = of ?? s), k, names),
             (d) => {
+              // A clip joined at its own first step after a sip's steps home (the lead's B2813 (2) (a), B2906): the
+              // way in starts from the walk's last step as it was DRAWN, on its own tick, with the pace and the
+              // taking-off that tick laid on the turn. Read with the turn of the tick before the action, the way's
+              // start stood off the hand as drawn and the first step of the way took the difference
+              // (tests/men.moneyhand: Donnie's wrist 63.4 mm onto push-a-bet.2 step 0, the same step as it is 36.5 mm).
+              const cameIn = o.face ? null : enteredOf(cameOf, k, names);
+              const walked = cameIn && cameIn.step > 0 && cameIn.before.name === d.name && cameIn.before.step === d.step ? cameIn : null;
+              const walkTick = walked ? cameOf.actionSince + walked.step * k - 1 : -1;
+              // the state of that tick is known: this action's own, or the push's whose clip is still drawn under his rest
+              const known = walked !== null && walkTick < tick && (cameOf === s || walkTick < s.actionSince);
+              let walkPace: Pace | null = null;
+              if (walked && known) {
+                const band = shouldersBandAt(walked.step);
+                const sipWas = d.as === "PLAYS" && sips.has(d.name);
+                // (the walk's last step below the grab: as it was drawn, by the sip's own pace, B2978 (1))
+                const out = walkOutPaceOf(cameOf, walked, d);
+                if (out !== undefined) walkPace = out;
+                else if (band < SHOULDERS_BAND_MOST_RAD) walkPace = { before: paceBeforeOf(cameOf, walked, sipWas), band, sip: sipWas };
+              }
               poseDrawn(d);
               // The look's turn of the shoulders as it stood before the action's first step (the lead's B1586 (1)),
               // read on the pose of that step: with this drawing's turn a look that eases while the hand goes in
@@ -446,7 +513,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               let yaw = face.shoulders.yaw;
               if (!o.face) {
                 root.updateMatrixWorld(true);
-                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
@@ -539,6 +606,7 @@ export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): v
  * giver with the table (`registerReach`) so the stacks go with the hand.
  */
 export const reachDonnie = (man: BuiltDonnie, c: ShowcaseConfig): Reach | null => {
-  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE);
+  const k = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
+  man.reach = makeReach(man, "Donnie", c, (action, variant) => playedFor(action, variant, man.names).name, "", HOME_PERFORMANCE, (s, since) => lateOfStart(s, since, k, man.names), (s, since) => drawnCutOfStart(s, since, k, man.names));
   return man.reach;
 };
