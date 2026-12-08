@@ -47,6 +47,12 @@ export interface HeadDrawn {
   readonly q?: Readonly<Quat>;
   readonly halfM?: Readonly<Vec3>;
   readonly radiusM: number;
+  /**
+   * His head as it is drawn on the tick AFTER the world's tick (the lead's B2972 (2), Sal's second's mail of 5:44 PM
+   * MT Dec 7, 2026): the hands step before the men, so on their step this is the head they meet. Optional: where
+   * it is not written, p and q are read.
+   */
+  readonly next?: { readonly p: Readonly<Vec3>; readonly q?: Readonly<Quat> };
 }
 
 const finite = (v: unknown, n: number): boolean => {
@@ -61,6 +67,12 @@ export const headDrawnKind = (made: HeadDrawn | undefined | null): "egg" | "ball
   if (finite(made.q, 4) && finite(made.halfM, 3) && made.halfM![0] > 0 && made.halfM![1] > 0 && made.halfM![2] > 0) return "egg";
   return Number.isFinite(made.radiusM) && made.radiusM > 0 ? "ball" : null;
 };
+
+/** Where the hands' step reads the head's middle: headDrawn.next.p when it is written and finite, else headDrawn.p. */
+export const headDrawnMiddle = (made: HeadDrawn): Readonly<Vec3> => (made.next && finite(made.next.p, 3) ? made.next.p : made.p);
+
+/** The turn the hands' step reads: headDrawn.next.q when next.p and it are written and finite, else headDrawn.q. */
+export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => (made.next && finite(made.next.p, 3) && finite(made.next.q, 4) ? made.next.q : made.q);
 
 /** The row's headDrawn, when it is written in either form. */
 export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {
