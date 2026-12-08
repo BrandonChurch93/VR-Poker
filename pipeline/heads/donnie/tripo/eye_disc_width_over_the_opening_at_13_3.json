@@ -223,7 +223,228 @@
    }
   }
  },
- "trials": {},
+ "trials": {
+  "rough_dark_to_26.5_ramp_to_76": {
+   "gl": {
+    "still": {
+     "file": "I76.rough.13.png",
+     "sha256": "1d55049cd90f24bc594ba31b0ed0f501a7f166dacb5f340ac656b577bdc922e3",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "c3ba45f635d7aa030c387ab9ca23b48514e63a6957f46c857c56fd23968e1732",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": "laughPeakA62f",
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     }
+    },
+    "eyes": {
+     "left": {
+      "discWidthPx": 71,
+      "discHeightPx": 31,
+      "openingWidthPx": 104,
+      "openingHeightPx": 38,
+      "discWidthOverOpeningWidth": 0.683,
+      "darkOverOpening": 0.567,
+      "whiteLeftOfTheDiscOverWidth": 0.317,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "discWidthPx": 87,
+      "discHeightPx": 29,
+      "openingWidthPx": 116,
+      "openingHeightPx": 36,
+      "discWidthOverOpeningWidth": 0.75,
+      "darkOverOpening": 0.639,
+      "whiteLeftOfTheDiscOverWidth": 0.25,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "I76.rough.13.ss.png",
+     "sha256": "0ebbfc0608220ca3cd03250da66161dab3657553850ca1e60f4ffc1bf10a0deb",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "c3ba45f635d7aa030c387ab9ca23b48514e63a6957f46c857c56fd23968e1732",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": "laughPeakA62f",
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     }
+    },
+    "eyes": {
+     "left": {
+      "discWidthPx": 71,
+      "discHeightPx": 31,
+      "openingWidthPx": 103,
+      "openingHeightPx": 38,
+      "discWidthOverOpeningWidth": 0.689,
+      "darkOverOpening": 0.568,
+      "whiteLeftOfTheDiscOverWidth": 0.32,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "discWidthPx": 87,
+      "discHeightPx": 29,
+      "openingWidthPx": 115,
+      "openingHeightPx": 36,
+      "discWidthOverOpeningWidth": 0.757,
+      "darkOverOpening": 0.64,
+      "whiteLeftOfTheDiscOverWidth": 0.243,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  },
+  "film_dark_from_19.5_to_26.5_ramp_to_53_one_colour": {
+   "gl": {
+    "still": {
+     "file": "J53.film.13.png",
+     "sha256": "126c791c90bf3b033b00f19db2e433af0f589463b3cd2c6fb3d373e29b4e7edf",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "24c69927c9206a4c8d8c4721eb0c8662dc50584eae48163d02c4cb08f7979097",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": "laughPeakA62f",
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     }
+    },
+    "eyes": {
+     "left": {
+      "discWidthPx": 66,
+      "discHeightPx": 26,
+      "openingWidthPx": 97,
+      "openingHeightPx": 29,
+      "discWidthOverOpeningWidth": 0.68,
+      "darkOverOpening": 0.651,
+      "whiteLeftOfTheDiscOverWidth": 0.34,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "discWidthPx": 81,
+      "discHeightPx": 30,
+      "openingWidthPx": 106,
+      "openingHeightPx": 34,
+      "discWidthOverOpeningWidth": 0.764,
+      "darkOverOpening": 0.692,
+      "whiteLeftOfTheDiscOverWidth": 0.198,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "J53.film.13.ss.png",
+     "sha256": "19be86b6c5c4ff189373f57256efcb71d3351eb86ddc828a6941a19e4e5669e3",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "24c69927c9206a4c8d8c4721eb0c8662dc50584eae48163d02c4cb08f7979097",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": "laughPeakA62f",
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     }
+    },
+    "eyes": {
+     "left": {
+      "discWidthPx": 66,
+      "discHeightPx": 26,
+      "openingWidthPx": 97,
+      "openingHeightPx": 29,
+      "discWidthOverOpeningWidth": 0.68,
+      "darkOverOpening": 0.648,
+      "whiteLeftOfTheDiscOverWidth": 0.34,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "discWidthPx": 81,
+      "discHeightPx": 30,
+      "openingWidthPx": 106,
+      "openingHeightPx": 34,
+      "discWidthOverOpeningWidth": 0.764,
+      "darkOverOpening": 0.692,
+      "whiteLeftOfTheDiscOverWidth": 0.198,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  }
+ },
  "tool": "pipeline/heads/donnie/tripo/disc_width_over_the_opening_row.py",
  "reader": "pipeline/heads/donnie/tripo/dark_over_the_opening.py",
  "what": "each eye at the laugh's peak from the seat (place 0,1.25,0.898, aim 0.827,1.26,0), the look held on the player, 13.3 handed to setCamera, 1600x900: the dark disc's width over the opening's width, by dark_over_the_opening.py; beside it the copy of F3's laugh face by the same reader at its own size. left and right are the picture's.",
