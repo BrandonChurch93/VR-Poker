@@ -123,9 +123,10 @@ export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
  * NOT A WALL (the lead's B3861 (1): "a bowl that stands like a wall under a hard throw is not taken"): a
  * thing that meets it faster than `holdsUnder` knocks it out of its seat: that meeting is solved by weight
  * as any two things', and the bowl, moving, is in no seat until it lies still at its place again. The number
- * is between the two MEASURED in a night (night.later, seed 1987): the cigar box pushed into it by the hand
- * that reaches gives it 0.37 m/s at most; the slowest of the hands' unit's tosses that meet it, the
- * lighter's, meets it at 0.93 m/s (the ashtray's at 1.16, and the bowl with no seat goes 89.8 mm).
+ * is between two meetings MEASURED in a night (night.later, seed 1987) by their hit rows' speed: the cigar
+ * box pushed into it by the hand that reaches meets it at 0.54 m/s (and gave the bowl with no seat 0.37 m/s
+ * at most); the slowest of the hands' unit's tosses that meet it, the lighter's, meets it at 0.93 m/s (the
+ * ashtray's at 1.16, and the bowl with no seat goes 89.8 mm). The room under 0.6 is 0.06 m/s.
  *
  * PUT BACK BY HAND (B3861 (1)): no hand sets a bowl down within 5 mm. The bowl standing free on the side
  * table no farther than `takesM` from its place, and going no faster than `slideSpeed` (it is not on a way of
