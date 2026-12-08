@@ -295,7 +295,7 @@
   "across": {
    "fromMm": 8,
    "toMm": 18,
-   "upMm": 3.0
+   "upMm": 1.5
   },
   "pointsOver": 116,
   "ofTheRowAndItsGum": 206,
@@ -322,7 +322,7 @@
     "across": {
      "fromMm": 8,
      "toMm": 18,
-     "upMm": 3.0
+     "upMm": 1.5
     }
    }
   }
@@ -783,10 +783,10 @@
    "points": 0
   },
   "jawOpen1": {
-   "points": 82,
-   "pointsBySteepRays": 82,
+   "points": 81,
+   "pointsBySteepRays": 81,
    "byPart": {
-    "1": 1,
+    "1": 0,
     "2": 19,
     "3": 62
    },
@@ -798,8 +798,8 @@
      -62.6
     ],
     [
-     20.2,
-     11.7,
+     16.9,
+     7.2,
      -10.0
     ]
    ]
@@ -833,32 +833,13 @@
    "points": 0
   },
   "frown": {
-   "points": 1,
-   "pointsBySteepRays": 1,
-   "byPart": {
-    "1": 1,
-    "2": 0,
-    "3": 0
-   },
-   "farthestFromASoftPointMm": 5.69,
-   "boxInThePieceMm": [
-    [
-     20.2,
-     11.7,
-     -11.4
-    ],
-    [
-     20.2,
-     11.7,
-     -11.4
-    ]
-   ]
+   "points": 0
   },
   "aaWidest": {
-   "points": 216,
-   "pointsBySteepRays": 216,
+   "points": 217,
+   "pointsBySteepRays": 217,
    "byPart": {
-    "1": 1,
+    "1": 2,
     "2": 153,
     "3": 62
    },
@@ -871,7 +852,7 @@
     ],
     [
      25.0,
-     11.7,
+     7.2,
      -2.4
     ]
    ]
