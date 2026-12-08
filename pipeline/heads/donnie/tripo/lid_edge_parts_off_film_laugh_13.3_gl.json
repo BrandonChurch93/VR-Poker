@@ -1,0 +1,170 @@
+{
+ "what": "B3007 (2): the lower lid's edge under the dark part of the ball at his laugh's peak, film, 13.3 from the seat, gl, 1280x720, the still's box 430,235 to 869,334, columns 90-134 and 319-362 of the box (lid_level_runs.py, the reader ka7's rule), with one part off at a time on copies of the landed film under /tmp (lid_edge_parts_off.py: the head's points within 34 mm of a ball's middle) and, for the lid's shape, the landed film at the laugh's mix with cheekSquintLeft and cheekSquintRight at 0. Rows 30-52 of the box; for the shape off, whose edge stands lower, rows 30-64 (the landed film on rows 30-64 is beside it). The copy of F3 in the same box: half tone in 44 of 45 and 44 of 44 columns, mean Lum step over one px 34.4 and 62.0. The stills' tree is the scratch commit b08c7556 with 10,790 files held out by skip-worktree. The light: no file of that tree carries a box round the eyes that a still can be drawn without (grep); what the light makes of the picture on each side of the edge is read in lid_edge_by_parts_film_laugh_13.3_gl_eye_at_the_pictures_left.json.",
+ "readings": {
+  "landed": {
+   "says": "the landed film, rows 30-64",
+   "picture": {
+    "file": "n13.film.laugh.png",
+    "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+   },
+   "rows": [
+    30,
+    64
+   ],
+   "eyes": [
+    {
+     "columnsWithAHalfTone": 17,
+     "columnsWithAnEdge": 45,
+     "longestLevelRunPx": 8,
+     "meanLumStepOverOnePx": 142.8,
+     "edgeYFromTo": [
+      43,
+      51
+     ]
+    },
+    {
+     "columnsWithAHalfTone": 18,
+     "columnsWithAnEdge": 44,
+     "longestLevelRunPx": 17,
+     "meanLumStepOverOnePx": 132.6,
+     "edgeYFromTo": [
+      44,
+      64
+     ]
+    }
+   ]
+  },
+  "normals": {
+   "says": "normals made again from the faces at rest",
+   "picture": {
+    "file": "normals.n13.png",
+    "sha256": "d682dbac5c099df4fc3930e947a412120b548e30a75ff04f6758a18d2af08a74"
+   },
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columnsWithAHalfTone": 16,
+     "columnsWithAnEdge": 45,
+     "longestLevelRunPx": 8,
+     "meanLumStepOverOnePx": 142.2,
+     "edgeYFromTo": [
+      43,
+      51
+     ]
+    },
+    {
+     "columnsWithAHalfTone": 16,
+     "columnsWithAnEdge": 44,
+     "longestLevelRunPx": 21,
+     "meanLumStepOverOnePx": 144.9,
+     "edgeYFromTo": [
+      44,
+      48
+     ]
+    }
+   ]
+  },
+  "picture": {
+   "says": "the colour picture brought to one texel",
+   "picture": {
+    "file": "picture.n13.png",
+    "sha256": "80100831288d5f1791c825be7d6c5885fd1bd7fdacf732a2c5e5ada546f500c8"
+   },
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columnsWithAHalfTone": 23,
+     "columnsWithAnEdge": 45,
+     "longestLevelRunPx": 8,
+     "meanLumStepOverOnePx": 144.0,
+     "edgeYFromTo": [
+      43,
+      51
+     ]
+    },
+    {
+     "columnsWithAHalfTone": 16,
+     "columnsWithAnEdge": 44,
+     "longestLevelRunPx": 16,
+     "meanLumStepOverOnePx": 134.0,
+     "edgeYFromTo": [
+      44,
+      48
+     ]
+    }
+   ]
+  },
+  "paint": {
+   "says": "COLOR_0 set to 1",
+   "picture": {
+    "file": "paint.n13.png",
+    "sha256": "3b84f0dfac6a75c2903a37c8e9314945bcac2704a084934e4f0c1a62a50c5f54"
+   },
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columnsWithAHalfTone": 17,
+     "columnsWithAnEdge": 45,
+     "longestLevelRunPx": 8,
+     "meanLumStepOverOnePx": 142.8,
+     "edgeYFromTo": [
+      43,
+      51
+     ]
+    },
+    {
+     "columnsWithAHalfTone": 16,
+     "columnsWithAnEdge": 44,
+     "longestLevelRunPx": 21,
+     "meanLumStepOverOnePx": 144.3,
+     "edgeYFromTo": [
+      44,
+      48
+     ]
+    }
+   ]
+  },
+  "shape": {
+   "says": "cheekSquint 0, rows 30-64",
+   "picture": {
+    "file": "shape.n13.png",
+    "sha256": "f74ddce993dc7c8a476e0e139c4d0e6dbce1762c5bf6e836ac3f32abbeeac717"
+   },
+   "rows": [
+    30,
+    64
+   ],
+   "eyes": [
+    {
+     "columnsWithAHalfTone": 21,
+     "columnsWithAnEdge": 45,
+     "longestLevelRunPx": 8,
+     "meanLumStepOverOnePx": 125.7,
+     "edgeYFromTo": [
+      46,
+      58
+     ]
+    },
+    {
+     "columnsWithAHalfTone": 20,
+     "columnsWithAnEdge": 44,
+     "longestLevelRunPx": 7,
+     "meanLumStepOverOnePx": 127.8,
+     "edgeYFromTo": [
+      44,
+      56
+     ]
+    }
+   ]
+  }
+ }
+}
