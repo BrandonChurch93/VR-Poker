@@ -628,6 +628,36 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         expect(g64.missRDeg, `${tier} Vince tick64 R miss deg`).toBeLessThanOrEqual(2);
       });
 
+      // B3234 (3) & B3278 (1): With the look held on the seat (You), each disc's mirror-symmetric place
+      // in its opening (noseL = sharePicL - 0.5, noseR = 0.5 - sharePicR) must agree between the two eyes
+      // within <= 0.06 of opening width (no one-sided sidelong drift), and Donnie's discs must each sit
+      // within <= 0.06 of their opening middle.
+      it(`Donnie (${tier}): two eyes' disc places in their openings agree within <= 0.06 and sit near center with look on You (B3234 (3), B3278 (1))`, () => {
+        const sharePicL = (donnie.picLeft.discMid - donnie.picLeft.openLeft) / Math.max(1, donnie.picLeft.openW);
+        const sharePicR = (donnie.picRight.discMid - donnie.picRight.openLeft) / Math.max(1, donnie.picRight.openW);
+        const noseL = sharePicL - 0.5;
+        const noseR = 0.5 - sharePicR;
+        const asym = Math.abs(noseL - noseR);
+        console.log(
+          `MEASURED B3234 (3) Donnie ${tier} (look on You): sharePicL=${sharePicL.toFixed(3)} (noseL=${noseL.toFixed(3)}) | sharePicR=${sharePicR.toFixed(3)} (noseR=${noseR.toFixed(3)}) | asym=${asym.toFixed(3)} (bar <= 0.060)`,
+        );
+        expect(asym, `${tier} Donnie |noseL - noseR| (B3234 (3))`).toBeLessThanOrEqual(0.06);
+        expect(Math.abs(sharePicL - 0.5), `${tier} Donnie |sharePicL - 0.5| (B3278 (1))`).toBeLessThanOrEqual(0.06);
+        expect(Math.abs(sharePicR - 0.5), `${tier} Donnie |sharePicR - 0.5| (B3278 (1))`).toBeLessThanOrEqual(0.06);
+      });
+
+      it(`Vince (${tier}): two eyes' mirror-symmetric disc places in their openings agree within <= 0.06 with look on You (B3234 (3))`, () => {
+        const sharePicL = (vinceLook64.picLeft.discMid - vinceLook64.picLeft.openLeft) / Math.max(1, vinceLook64.picLeft.openW);
+        const sharePicR = (vinceLook64.picRight.discMid - vinceLook64.picRight.openLeft) / Math.max(1, vinceLook64.picRight.openW);
+        const noseL = sharePicL - 0.5;
+        const noseR = 0.5 - sharePicR;
+        const asym = Math.abs(noseL - noseR);
+        console.log(
+          `MEASURED B3234 (3) Vince ${tier} tick=64 (look on You): sharePicL=${sharePicL.toFixed(3)} (noseL=${noseL.toFixed(3)}) | sharePicR=${sharePicR.toFixed(3)} (noseR=${noseR.toFixed(3)}) | asym=${asym.toFixed(3)} (bar <= 0.060)`,
+        );
+        expect(asym, `${tier} Vince |noseL - noseR| (B3234 (3))`).toBeLessThanOrEqual(0.06);
+      });
+
       // B3107: NOT MET — Vince's two eyes looking at You disagree horizontally: picR(L) disc sits toward the nose
       // relative to picL(R). Built (MEASURED, tick=64): rough picL=0.483 vs picR=0.363 (diff 0.120);
       // film picL=0.477 vs picR=0.380 (diff 0.097) vs bar <= 0.050. Split between Vince's head/socket 3/4 geometry

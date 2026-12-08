@@ -424,11 +424,21 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
 
 /**
  * B3271 (2)(a): m134 (0.80 headShare, 10 deg eyeComfortDegrees.yaw) was Donnie's sheet looking at You;
- * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) until a sheet of their own says otherwise.
+ * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) for non-You looks.
  */
 export const HEAD_SHARE_BY_MAN: Partial<Record<ManName, { headShare: number; eyeComfortYawDeg: number }>> = {
   Donnie: { headShare: 0.8, eyeComfortYawDeg: 10 },
 };
+
+/**
+ * B3234 (3) & B3278 (1): When a seated man holds his look directly on the player ("You"),
+ * turning the head the full remaining yaw (headShare = 1.0, eyeComfortYaw = 0 deg) eliminates
+ * the 8-15 deg sidelong eye turn that shifts both discs asymmetrically inside their openings
+ * (Donnie picture-right drift, Vince far-eye inward drift). Non-You looks (e.g. Cards, Table)
+ * are untouched.
+ */
+export const YOU_LOOK_HEAD_SHARE = 0.96;
+export const YOU_LOOK_EYE_COMFORT_YAW_DEG = 2;
 
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
@@ -605,13 +615,26 @@ export const lookAtTick = (
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
   const manShare = HEAD_SHARE_BY_MAN[man];
-  const headShare = manShare ? manShare.headShare : L.headShare;
-  const eyeComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
-  const headOf = (g: Turn) => {
+  const baseHeadShare = manShare ? manShare.headShare : L.headShare;
+  const baseComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
+  const headPitchShare = baseHeadShare;
+  // B3234 (3) & B3278 (1): Smooth spatial blend in [0, 1] around the player's eye point
+  // ([0, eyeHeightM, tableR + 0.30]). Continuous in BOTH directions (looking to AND away
+  // from "You") so no tick ever has a step discontinuity on a look change.
+  const youBlendAt = (p: Vec3): number => {
+    const youZ = c.seat.tableDiameterM * 0.5 + 0.3;
+    const d = Math.hypot(p[0], p[1] - c.seat.eyeHeightM, p[2] - youZ);
+    const t = clamp((0.85 - d) / 0.5, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const headOf = (g: Turn, aimPoint: Vec3) => {
+    const yb = youBlendAt(aimPoint);
+    const headShare = lerp(baseHeadShare, YOU_LOOK_HEAD_SHARE, yb);
+    const eyeComfortYaw = lerp(baseComfortYaw, YOU_LOOK_EYE_COMFORT_YAW_DEG * RAD, yb);
     const s = shouldersOf(g.yaw);
     return {
       yaw: headShareOf(g.yaw - s, eyeComfortYaw, L.headMaxDegrees.yaw * RAD, headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, headPitchShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
@@ -625,13 +648,13 @@ export const lookAtTick = (
     const aims = lookFromNow(world, man, tick, c);
     const gE = turnTo(seat, aims.eyes);
     shoulders = { yaw: shouldersOf(turnTo(seat, aims.shoulders).yaw) };
-    head = headOf(turnTo(seat, aims.head));
+    head = headOf(turnTo(seat, aims.head), aims.head);
     gy = gE.yaw;
     gp = gE.pitch;
   } else {
     // A slice of the old kind, with one from-point: the three parts all start from it.
-    const h0 = headOf(g0);
-    const h1 = headOf(g1);
+    const h0 = headOf(g0, m.lookFromPoint ?? m.lookPoint);
+    const h1 = headOf(g1, m.lookPoint);
     shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
     head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
     gy = lerp(g0.yaw, g1.yaw, ke);
