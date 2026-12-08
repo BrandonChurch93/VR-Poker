@@ -4,7 +4,7 @@
 // then writes dist/packs/manifest.json and a Cache Storage Service Worker (dist/sw.js) so a cold load
 // stays under 60 requests and a second load serves >= 90% of bytes from cache.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const MAX_AUDIO_PACK_BYTES = 8 * 1024 * 1024; // 8 MB (< 10 MB budgets.site.largestFileMb)
@@ -224,9 +224,9 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     facesLaterRel = `packs/faces-later.${sha8(laterBuf)}.json`;
     writeFileSync(join(distDir, facesLaterRel), laterBuf);
 
-    // Remove unpacked duplicates from dist/ so dist/ stays lean.
-    for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) rmSync(file);
-    for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) rmSync(file);
+    // B3687 (2): the single files stay in dist/ beside the packs (faces/*.json, faces/index.json and the
+    // audio/opus/**/*.json sidecars), as the .ogg files do below: the page before the packs asks for them by
+    // those paths, and a visitor may have it open across a publish. This page reads them from the packs.
   }
 
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
@@ -316,7 +316,9 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;
     writeFileSync(join(distDir, audioIndexRel), indexBuf);
-    for (const file of oggFiles) rmSync(file);
+    // B3663 (2): the .ogg files stay where they are, as single files beside the packs. The page before the
+    // packs asks for every sound singly under audio/opus/, and a visitor may have it open across a publish;
+    // this page reads a sound from its pack and asks for the single file only when the pack does not give it.
   }
 
   const sizes = {};
