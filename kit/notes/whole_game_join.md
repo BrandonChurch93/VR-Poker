@@ -3842,3 +3842,17 @@ Readers (STATED): back reader's unit whole on 4170468e began 11:57:31 PM; third 
 - Queued on the lays: tsc, the importers of the touched files, tests/men. whole on 8285611b (58 files: 54 unit, 4 nights), tests/men.headturn on f46038e3 and again on 8285611b (the highest pin 0.2860 rad against 0.30), tests/table.firstcall alone, tests/world.hand.skin.seat and tests/world.sal.bodymask alone.
 - The chain is on 6eaf8e27 (the page's f96193d6): tests/page.opaquesort alone being read; 6eaf8e27 is pushed when its reads end.
 - Pushed tip unchanged: agent/whole-game-inhand b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18. next21 unchanged 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+
+### Heartbeat, clock read 12:41:15 AM MT (Dec 8): the record made again on the wrist's step A; the table's dfabc233 and the shop's ad5177c1 laid; 6eaf8e27's reads
+
+- The film record made again by command on 8de17338 (`node tools/record-film-lab.mjs` in the thin worktree, 12:20:52 to 12:25:19 AM, exit 0): 03cdb4becf8ca211eed9bca34054d2dc63709905. Moved: src/scenes/sal/built/man.ts 80f4e71f935c… -> 1aac5d7ef11c…; no number moved (MEASURED by a walk of the old and new json).
+- Laid over it, local, not pushed:
+  - e411099db5e9a4f4138076f8eefc03e9e87e7785: the table's dfabc233 (named 12:38 AM with its line; 2c960203 the row first, dfabc233 the mend; 3 files, +217 -35). Marks 46 lines in 21 files.
+  - cbd14848e2fe30b5bd8b6d635f25d8662207422c: the shop's ad5177c1 (named 12:40 AM with its line, the lead's B3301 (1); 2 files, +134 -13; the mark of B2818 (2) struck by him). Marks by `git grep -n -E '\b(it|test)\.fails' -- tests` less comment lines: 45 lines in 21 files (MEASURED).
+- REFUSED: Donnie's head builder's agent/head-donnie 533dd94a (no B446 line; the lead's B2458). STATED by the lead (B3311): it comes as a branch of his own over b932b68c with only that head file and its row red first, with tsc and the three long files; laid then.
+- NOT to be laid until named (STATED by Sal's second 12:36 AM and the lead): Sal's second's 94ecea4e..5ddf5f91 (tests/scene.sal.head-nod 0 of 6 on a merge with b932b68c, 3.09 degrees against 1.50; the wrist's 9fd54abb holds the shoulders' turn at the body's whole step and his sum does not).
+- STATED by the men's builder (12:37 AM): three test-only commits to come over 0e6bacd9 with 14 rows marked as expected to fail (7 in tests/men.pacestep, 5 in tests/men.facereads, 2 in tests/men.reach); not laid without the lead's word naming the marks.
+- Rows on 6eaf8e27 (MEASURED, browser project, each step alone in the chain): tests/page.opaquesort 1 file, 5 of 5, 636.87 s (film rows 259,736 ms and 261,741 ms; rough 85,600 ms and 26,479 ms; read beside the record tool from 12:20:52 to 12:25:19 AM, so not alone for those minutes); four page files (prebake, seatpress, settier, soundlist) 4 files, 10 of 10, 324.59 s; tests/engine.headset 1 file, 8 of 8, 386.68 s. tests/join.shaderconsole being read.
+- Readers (STATED): the back reader's unit whole on 4170468e at 204 files, no failed row, at 12:27:50 AM; the third reader's browser whole on e9c312cb at 29 of 51 files, 2 failed rows, both named (whole-blink, collar), at 12:37:13 AM.
+- STATED by the lead (12:39 AM): tests/faces.shapes-left-out red on e9c312cb is Sal's head's builder's. On my line it passed 3 of 3 on 165230fc (the mend eec824de; MEASURED 11:37 PM in a unit read of 54 files), which is under the pushed b932b68c.
+- Pushed tip unchanged: agent/whole-game-inhand b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18.
