@@ -1,0 +1,465 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_of_a_box_by_part.py over trace_box.py; dark_px_of_a_box.py; eye_rows.py; ring_and_middle_at_the_copys_size.py",
+ "what": "B3247 (4), the eye's dark size, by the part that carries it. His laugh's peak (laughPeakA62f), 26.3 from the seat, 1600x900. The picture's left eye is the draw eyeball_R. Nothing here is a row; the row reads eye_ring_and_middle_at_the_copys_size.json.",
+ "darkIs": "r under 115 and g under 95 of 255",
+ "boxesOfTheRow": "left=721,384,756,406;right=864,384,900,406",
+ "boxesTraced": "left=706,370,771,420;right=849,370,915,420 (each holds the whole disc; so darkPx here is of the larger box)",
+ "copyOfF3": {
+  "darkPxOfTheBox": {
+   "left": 491,
+   "right": 499
+  },
+  "widestRowPx": {
+   "left": 32,
+   "right": 34
+  },
+  "tallestColumnPx": {
+   "left": 18,
+   "right": 18
+  },
+  "radiusPxByTheLightsReader": {
+   "left": 16.1,
+   "right": 16.3
+  },
+  "aWholeDiscOfThatRadiusPx": {
+   "left": 814,
+   "right": 835
+  },
+  "note": "a copy cannot be traced: which of its px are the disc's is UNKNOWN; the whole disc is reckoned from the radius the light's reader fits"
+ },
+ "landed": {
+  "rough": {
+   "headSha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+   "still": "/tmp/w4n/s/rough.laugh.png (gl)",
+   "byPart": {
+    "left": {
+     "trace": "trw.landed.rough.left.json",
+     "pxRead": 3250,
+     "eyeballDraws": [
+      "eyeball_R"
+     ],
+     "darkPx": 276,
+     "parts": {
+      "head": {
+       "px": 2824,
+       "dark": 58
+      },
+      "white": {
+       "px": 131,
+       "dark": 0
+      },
+      "disc": {
+       "px": 286,
+       "dark": 218
+      },
+      "discsEdge": {
+       "px": 9,
+       "dark": 0
+      }
+     },
+     "discBehindTheHead": {
+      "px": 380,
+      "dark": 37,
+      "aboveTheSeenDiscsMiddleRow": 184,
+      "atOrBelowIt": 196,
+      "medianMmBehindTheSkin": 2.73
+     },
+     "discInThePicture": 666,
+     "discsSeenShare": 0.429
+    },
+    "right": {
+     "trace": "trw.landed.rough.right.json",
+     "pxRead": 3300,
+     "eyeballDraws": [
+      "eyeball_L"
+     ],
+     "darkPx": 339,
+     "parts": {
+      "head": {
+       "px": 2808,
+       "dark": 61
+      },
+      "white": {
+       "px": 141,
+       "dark": 0
+      },
+      "disc": {
+       "px": 345,
+       "dark": 278
+      },
+      "discsEdge": {
+       "px": 6,
+       "dark": 0
+      }
+     },
+     "discBehindTheHead": {
+      "px": 366,
+      "dark": 20,
+      "aboveTheSeenDiscsMiddleRow": 212,
+      "atOrBelowIt": 154,
+      "medianMmBehindTheSkin": 1.48
+     },
+     "discInThePicture": 711,
+     "discsSeenShare": 0.485
+    }
+   },
+   "darkOfTheRowsBox": {
+    "left": {
+     "darkPx": 259,
+     "widestRowPx": 27,
+     "tallestColumnPx": 16
+    },
+    "right": {
+     "darkPx": 304,
+     "widestRowPx": 30,
+     "tallestColumnPx": 14
+    }
+   }
+  },
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "still": "/tmp/fr/s/film.laugh.png (gl)",
+   "byPart": {
+    "left": {
+     "trace": "trw.landed.film.left.json",
+     "pxRead": 3250,
+     "eyeballDraws": [
+      "eyeball_R"
+     ],
+     "darkPx": 223,
+     "parts": {
+      "head": {
+       "px": 2867,
+       "dark": 45
+      },
+      "white": {
+       "px": 123,
+       "dark": 0
+      },
+      "discsEdge": {
+       "px": 3,
+       "dark": 0
+      },
+      "disc": {
+       "px": 257,
+       "dark": 178
+      }
+     },
+     "discBehindTheHead": {
+      "px": 451,
+      "dark": 21,
+      "aboveTheSeenDiscsMiddleRow": 200,
+      "atOrBelowIt": 251,
+      "medianMmBehindTheSkin": 3.44
+     },
+     "discInThePicture": 708,
+     "discsSeenShare": 0.363
+    },
+    "right": {
+     "trace": "trw.landed.film.right.json",
+     "pxRead": 3300,
+     "eyeballDraws": [
+      "eyeball_L"
+     ],
+     "darkPx": 346,
+     "parts": {
+      "head": {
+       "px": 2812,
+       "dark": 75
+      },
+      "white": {
+       "px": 143,
+       "dark": 1
+      },
+      "disc": {
+       "px": 341,
+       "dark": 270
+      },
+      "discsEdge": {
+       "px": 4,
+       "dark": 0
+      }
+     },
+     "discBehindTheHead": {
+      "px": 396,
+      "dark": 14,
+      "aboveTheSeenDiscsMiddleRow": 214,
+      "atOrBelowIt": 182,
+      "medianMmBehindTheSkin": 2.57
+     },
+     "discInThePicture": 737,
+     "discsSeenShare": 0.463
+    }
+   },
+   "darkOfTheRowsBox": {
+    "left": {
+     "darkPx": 205,
+     "widestRowPx": 27,
+     "tallestColumnPx": 12
+    },
+    "right": {
+     "darkPx": 288,
+     "widestRowPx": 29,
+     "tallestColumnPx": 14
+    }
+   }
+  }
+ },
+ "lidsByEyeRowsPy": {
+  "what": "eye_rows.py, the laugh of faces_of_the_tests.json, straight from the front, at its 0.5 mm step; B1231's bars: ratio 0.495 to 0.695 of the rest opening, lower rise 0.17 or more, upper drop 0.27 or less, lower not less than upper",
+  "rough": {
+   "L": {
+    "restMm": 12.5,
+    "ratio": 0.6,
+    "lowerRise": 0.24,
+    "upperDrop": 0.16
+   },
+   "R": {
+    "restMm": 13.0,
+    "ratio": 0.577,
+    "lowerRise": 0.269,
+    "upperDrop": 0.154
+   }
+  },
+  "film": {
+   "L": {
+    "restMm": 13.0,
+    "ratio": 0.577,
+    "lowerRise": 0.231,
+    "upperDrop": 0.192
+   },
+   "R": {
+    "restMm": 13.0,
+    "ratio": 0.577,
+    "lowerRise": 0.231,
+    "upperDrop": 0.192
+   }
+  },
+  "stepOfTheReaderAsAPartOfRest": "0.5 mm of 12.5 to 13 mm = 0.038 to 0.040: the next two steps up are 0.615 to 0.64 and 0.654 to 0.68; the third is over the bar"
+ },
+ "trialNotLanded": {
+  "name": "D",
+  "tool": "ball_bulge_rings_take_the_discs_colour.py (defaults: --disc-to 20.5 --down-to 23.6)",
+  "changes": "COLOR_0 of the two eyeballs: the rings of the bulge's slope beyond the painted disc take the disc's last ring's colour; no point moved; the paint at rest changes",
+  "rough": {
+   "base": "the landed rough",
+   "headSha256": "64543948d9c7881ff631b33af1a784eee0c5f4e0f3bf1cd9088c50ad4e8004c1",
+   "bytes": 3550244,
+   "pointsWhoseColourChanged": {
+    "eyeball_L": 24,
+    "eyeball_R": 12
+   },
+   "byPartGl": {
+    "left": {
+     "trace": "trw.rough.L.json",
+     "pxRead": 3250,
+     "eyeballDraws": [
+      "eyeball_R"
+     ],
+     "darkPx": 288,
+     "parts": {
+      "head": {
+       "px": 2824,
+       "dark": 58
+      },
+      "white": {
+       "px": 131,
+       "dark": 0
+      },
+      "disc": {
+       "px": 286,
+       "dark": 229
+      },
+      "discsEdge": {
+       "px": 9,
+       "dark": 1
+      }
+     },
+     "discBehindTheHead": {
+      "px": 380,
+      "dark": 37,
+      "aboveTheSeenDiscsMiddleRow": 184,
+      "atOrBelowIt": 196,
+      "medianMmBehindTheSkin": 2.73
+     },
+     "discInThePicture": 666,
+     "discsSeenShare": 0.429
+    },
+    "right": {
+     "trace": "trw.rough.R.json",
+     "pxRead": 3300,
+     "eyeballDraws": [
+      "eyeball_L"
+     ],
+     "darkPx": 354,
+     "parts": {
+      "head": {
+       "px": 2808,
+       "dark": 61
+      },
+      "white": {
+       "px": 141,
+       "dark": 0
+      },
+      "disc": {
+       "px": 345,
+       "dark": 292
+      },
+      "discsEdge": {
+       "px": 6,
+       "dark": 1
+      }
+     },
+     "discBehindTheHead": {
+      "px": 366,
+      "dark": 20,
+      "aboveTheSeenDiscsMiddleRow": 212,
+      "atOrBelowIt": 154,
+      "medianMmBehindTheSkin": 1.48
+     },
+     "discInThePicture": 711,
+     "discsSeenShare": 0.485
+    }
+   },
+   "darkOfTheRowsBox": {
+    "gl": {
+     "left": {
+      "darkPx": 271,
+      "widestRowPx": 28,
+      "tallestColumnPx": 16
+     },
+     "right": {
+      "darkPx": 319,
+      "widestRowPx": 31,
+      "tallestColumnPx": 14
+     }
+    },
+    "ss": {
+     "left": {
+      "darkPx": 270,
+      "widestRowPx": 28,
+      "tallestColumnPx": 16
+     },
+     "right": {
+      "darkPx": 321,
+      "widestRowPx": 31,
+      "tallestColumnPx": 14
+     }
+    }
+   },
+   "ringMiddleLumRingOverLumStepL": {
+    "gl": {
+     "left": [
+      33.7,
+      13.8,
+      6.6
+     ],
+     "right": [
+      26.3,
+      14.2,
+      7.0
+     ]
+    },
+    "ss": {
+     "left": [
+      34.1,
+      13.6,
+      6.5
+     ],
+     "right": [
+      26.3,
+      14.1,
+      6.9
+     ]
+    }
+   },
+   "atRestGl": {
+    "box": "left=716,378,761,410;right=859,378,905,410",
+    "darkPx": {
+     "left": 439,
+     "right": 536
+    },
+    "tallestColumnPx": {
+     "left": 20,
+     "right": 23
+    },
+    "widestRowPx": {
+     "left": 30,
+     "right": 30
+    },
+    "sameBoxAtTheLaugh": {
+     "darkPx": {
+      "left": 272,
+      "right": 326
+     }
+    }
+   }
+  },
+  "film": {
+   "base": "the film twin of m51 (sha256 3cda7ed3beb86b9c170aee7e8da6ab8c351f32a7827abe040ff8242dd6593967, not landed)",
+   "headSha256": "072ca396d5e256ebb8553cf0a775b27a39203de4003b045ebc33256a4d1deea5",
+   "bytes": 9906040,
+   "pointsWhoseColourChanged": {
+    "eyeball_L": 120,
+    "eyeball_R": 72
+   },
+   "darkOfTheRowsBox": {
+    "gl": {
+     "left": {
+      "darkPx": 227,
+      "widestRowPx": 29,
+      "tallestColumnPx": 14
+     },
+     "right": {
+      "darkPx": 297,
+      "widestRowPx": 30,
+      "tallestColumnPx": 13
+     }
+    },
+    "ss": {
+     "left": {
+      "darkPx": 227,
+      "widestRowPx": 29,
+      "tallestColumnPx": 14
+     },
+     "right": {
+      "darkPx": 298,
+      "widestRowPx": 30,
+      "tallestColumnPx": 13
+     }
+    }
+   },
+   "theBasesDarkPxGl": {
+    "left": 222,
+    "right": 284
+   },
+   "ringMiddleLumRingOverLumStepL": {
+    "gl": {
+     "left": [
+      35.7,
+      13.0,
+      6.2
+     ],
+     "right": [
+      26.9,
+      14.5,
+      7.0
+     ]
+    },
+    "ss": {
+     "left": [
+      35.7,
+      13.1,
+      6.2
+     ],
+     "right": [
+      26.9,
+      14.5,
+      7.1
+     ]
+    }
+   }
+  }
+ },
+ "whatItDoesNotSay": "how the eye looks; why a disc's px is not dark (a light's glint or the paint); which px of the copy are its disc's"
+}
