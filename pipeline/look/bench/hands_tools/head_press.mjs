@@ -56,6 +56,10 @@ const seatOnly = a.flag("views", "all") === "seat";
 // the wrist went, how many steps it took and how far his head's solid moved and turned over them. The left hand
 // stays where it was.
 const armOff = a.flag("arm", "on") === "off";
+// --time <n>: a print. After the still from the seat, the same still is drawn n times more and each one's time on
+// this machine's drawer is read in the page (performance.now around window.vrPoker.still, the picture's packing
+// included), with the page's own count of draws and triangles after the last (<name>_seat_time.json).
+const timeN = Math.max(0, Math.round(Number(a.flag("time", "0")) || 0));
 const lightsOne = a.flag("lights", "all") === "one";
 // --lights cast: a print. After the still from the seat, the same tick drawn with only world.light.lamp seen, four
 // times: every shape casting as the page has it, no shape casting, only the player's own shapes casting (a mesh
@@ -245,6 +249,18 @@ try {
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${name}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${name}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+    if (timeN > 0) {
+      const timed = await page.evaluate((n) => {
+        const ms = [];
+        for (let i = 0; i < n; i++) { const t = performance.now(); window.vrPoker.still("eyes"); ms.push(performance.now() - t); }
+        const c = window.vrPoker.stats?.();
+        return { ms, cost: c ? { calls: c.calls, triangles: c.triangles, samples: c.samples } : null };
+      }, timeN);
+      const sorted = [...timed.ms].sort((x, y) => x - y);
+      const middle = sorted[sorted.length >> 1];
+      writeFileSync(`${out}/${name}_seat_time.json`, JSON.stringify({ ...made, what: `${what}; the still from the eyes in the seat drawn ${timeN} times more, each timed in the page`, tier, preset, seed, man, format: "1360x765", ms: timed.ms.map((x) => Math.round(x * 10) / 10), middleMs: Math.round(middle * 10) / 10, cost: timed.cost }, null, 1));
+      console.log(`${tier} ${man} ${place}: the seat's still drawn ${timeN} times more: ${timed.ms.map((x) => x.toFixed(0)).join(", ")} ms (middle ${middle.toFixed(0)}); ${timed.cost ? `${timed.cost.calls} draws, ${timed.cost.triangles} triangles, ${timed.cost.samples} samples by the page's own count` : "the page hands out no count of draws"}`);
+    }
     if (lightsCast) {
       // a print (the lead's B3944 (1)): which shapes cast the lamp's shade on the sleeve; nothing of the page's code
       // is changed, and every light and every shape's casting is put back
