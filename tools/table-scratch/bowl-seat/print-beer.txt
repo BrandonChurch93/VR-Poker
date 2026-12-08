@@ -216,9 +216,15 @@ READ OF IT
 - Led level or straight to the beer's middle, the open hand's ball (45 mm) pushes the standing beer ahead of it
   from 75 mm off its axis. Whether the hand then has it turns on how long after it is there the hand closes
   (part 3): the beer is held when the closing comes while it is within reach, and is not held at 40 and 90 ticks.
-- After the hand stops, the beer that was pushed onto the house card (at (0.005, 0.286)) slides off it at
-  0.30 m/s (OFF_THE_CARD.speed) back along its way, through the place of the still open hand's grip point, and
-  stops 84.1 mm on the player's side of where it stood (part 4). No row asks this. No mend made.
+- CORRECTED (1:33 PM MT, probe zz_beer6: zz_beer4 with the thing's data printed). The beer was not pushed
+  onto the house card: as the roll's row lays a thing, at (0.1, 0.3), it already stands over the card's east
+  edge (house card at (0.005, 0.286), 0.19 x 0.125; the beer's radius 0.03) and lies asleep there. Woken by the
+  push, once the hand has stopped it slides off the card (its data: offX 0.1, offZ 0.384, offHead true,
+  offCardM to 0.135 and 0.163) at 0.30 m/s (OFF_THE_CARD.speed), through the place of the still open hand's
+  grip point, and stops 84.1 mm on the player's side of where it stood (part 4). So the "held" of parts 2 and
+  3 at 0, 5 and 10 ticks after the closing is the slide bringing it back into the closed hand, and part 3 is
+  no clean read of a level reach: it is to be read again at a place clear of the card. No row asks this. No
+  mend made.
 - From over it the hand moves it 0.0 mm, has it on the closing tick, and each bringing down gives one struck
   row on "rail" at the hand's speed (part 5). This is the row added to tests/table.struck.test.ts.
 - At 1.2 m/s level the open hand tips the beer, the glass and the whiskey bottle over (least upright 0.00).

@@ -1,0 +1,40 @@
+THE GROUP AND THE THREE WHOLE-NIGHT FILES ON 495c825fbfba2263971d1ca7e08069bbf29b16db, nothing else running (Dec 8, 2026, MT). MEASURED in Node. Headset: UNKNOWN.
+(495c825f holds the row of 441c11f0 and notes over it; no code of src differs from afd1e8c8.)
+G start 13:33:50 load 0.23 head 495c825fbfba2263971d1ca7e08069bbf29b16db
+G end 13:45:45 load 4.57
+table.dealjoin start 13:45:45 load 4.57
+table.dealjoin end 13:47:06 load 2.08
+shop.economy-stress start 13:47:06 load 2.08
+shop.economy-stress end 13:48:35 load 1.37
+hands.playthrough start 13:48:35 load 1.37
+hands.playthrough end 13:49:50 load 1.30
+
+npx vitest run --project unit --project nights tests/table.
+     × lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him o
+     × the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick 134ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1724ms
+     × on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 3090ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: leaning, through his seat's axis at 1.1 m, 20 mm a tick: ticks behind: expected 22 to be less than or equal to 20
+AssertionError: upright, through his seat's axis at 1.1 m, 20 mm a tick: ticks with a place of the box in his post under his shoulders: expected 32 to be +0 // Object.is equality
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+AssertionError: through his seat's axis at 0.9 m, 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.058683066044622 to be less than or equal to 0.05
+ Test Files  1 failed | 78 passed (79)
+      Tests  4 failed | 1008 passed | 1 expected fail (1013)
+   Duration  714.38s (transform 12.33s, setup 0ms, import 60.53s, tests 2023.21s, environment 8ms)
+by V8's sampling in Node the pass made 5.94 MB, 0.06 MB of them in blockersOf's own frame (the bar: under 0.1). Headset: UNKNOWN.
+
+tests/table.dealjoin, alone
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  79.11s (transform 1.77s, setup 0ms, import 2.27s, tests 76.53s, environment 0ms)
+
+tests/shop.economy-stress, alone
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  88.90s (transform 2.06s, setup 0ms, import 2.61s, tests 86.10s, environment 0ms)
+
+tests/hands.playthrough, alone
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  73.18s (transform 2.19s, setup 0ms, import 2.77s, tests 70.16s, environment 0ms)
