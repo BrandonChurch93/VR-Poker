@@ -319,6 +319,13 @@ const headMeets = (hd: Readonly<HeadSolid>, x: number, z: number, under: number,
 const HEAD_TRIES = 4;
 /** In the head by less than this much of the cut's own measure is not in it (a tenth of a millimetre and less). */
 const HEAD_SLACK = 1e-3;
+/**
+ * A held thing put out of a head is put this far past the place headMeets gives (the lead's B3267 (3), Dec 7,
+ * 2026: "A held thing is put out of a head 0.25 mm past the skin"). At that place itself the head's skin stood
+ * inside the thing's outline by up to 0.16 mm (tests/table.throwman, 576 places): "in the head" is read with
+ * HEAD_SLACK, and the cut grown by the thing's radius is not the skin's own offset between the cut's axes.
+ */
+const HELD_PAST_M = 0.00025;
 
 /** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
 export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly Readonly<HeadSolid>[] = NO_HEADS): string | null => {
@@ -343,12 +350,18 @@ const FAR = 0.13;
 export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
+  PILE_TALLY.holds++;
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
   const d2 = dx * dx + dz * dz;
   if (kind.shape === "disc") return d2 <= (kind.size[0] / 2) ** 2;
   // Inside the circle that fits in the box: held, however the box is turned.
   const least = Math.min(kind.size[0], kind.size[2]) / 2;
   if (d2 <= least * least) return true;
+  // Past the box's own corner: not held, however the box is turned. (Turned, the place is as far from the
+  // middle as before but for the last bits of the sum, and a place inside the box is no farther than its
+  // corner; the hair of one part in a thousand million is wider than those bits, so the answer is the same.)
+  if (d2 > ((kind.size[0] * kind.size[0] + kind.size[2] * kind.size[2]) / 4) * (1 + 1e-9)) return false;
+  PILE_TALLY.turns++;
   const yaw = yawOf(g.q);
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
@@ -368,9 +381,10 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUn
  * whoever measures; the table reads neither. `edgeWalks` and `edgeThings`: the same count of the walk a falling
  * piece makes for a standing thing's edge to come down on (movePiece). `sameAsks`: how often, in a fall played
  * ahead, the rule was asked at the very place (x, z) it was last asked at; `sameLooks`: how often of those it
- * looked through the things again.
+ * looked through the things again. `holds`: how often a lying thing's outline was asked whether it holds a
+ * place (footprintHolds); `turns`: how often of those the thing's turn was worked out for it.
  */
-export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0 };
+export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, holds: 0, turns: 0 };
 /** No place: `pileAt` asks of a place the thing is not at yet. */
 const NOT_THERE_YET = 1e9;
 /** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
@@ -419,6 +433,16 @@ let coverSelfAt = 0;
 // the list once, the first time a piece of the fall asks.
 const edgeList: Thing[] = [];
 let edgeRead = false;
+// Of those, a piece can come down on the ones whose circle reaches its own: `edgeNear` holds, in the list's
+// order, the standing things whose middle lies within the piece's radius, their own and EDGE_NEAR_REACH_M of
+// (edgeNearX, edgeNearZ) along x and along z, and a piece of that radius or less within EDGE_NEAR_REACH_M of
+// there walks that. A thing left out is farther from the piece than their two radii, so movePiece passes it
+// by either way (its test of the two circles), and no test before that one does more than pass a thing by.
+const EDGE_NEAR_REACH_M = 0.06;
+const edgeNear: Thing[] = [];
+let edgeNearX = NaN;
+let edgeNearZ = NaN;
+let edgeNearR = NaN;
 /** A fall of `copy` is played ahead on `list` from here on; nothing else of the list moves until `aheadEnds`. */
 export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   nearOf = copy;
@@ -431,6 +455,10 @@ export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   coverList.length = 0;
   edgeList.length = 0;
   edgeRead = false;
+  edgeNear.length = 0;
+  edgeNearX = NaN;
+  edgeNearZ = NaN;
+  edgeNearR = NaN;
 };
 /** The fall is played: the pile's rule and the falling piece walk the whole list again. */
 export const aheadEnds = (): void => {
@@ -440,9 +468,16 @@ export const aheadEnds = (): void => {
   coverList.length = 0;
   edgeList.length = 0;
   edgeRead = false;
+  edgeNear.length = 0;
+  edgeNearX = NaN;
+  edgeNearZ = NaN;
+  edgeNearR = NaN;
 };
-/** The list a falling piece of `self` walks for an edge to come down on: the standing things, while its fall is played ahead; else the list. */
-const edgesFor = (list: readonly Thing[], self: Thing): readonly Thing[] => {
+/**
+ * The list a falling piece of `self`, `r` wide at (x, z), walks for an edge to come down on: the standing
+ * things near it, while its fall is played ahead; else the list.
+ */
+const edgesFor = (list: readonly Thing[], self: Thing, x: number, z: number, r: number): readonly Thing[] => {
   if (self !== nearOf || list !== nearFrom) return list;
   if (!edgeRead) {
     // The one walk of the whole list (counted as one). The tests are movePiece's own, all but the place's.
@@ -456,7 +491,24 @@ const edgesFor = (list: readonly Thing[], self: Thing): readonly Thing[] => {
     }
     edgeRead = true;
   }
-  return edgeList;
+  // A place or a radius that is not a number is held against every standing thing, as before.
+  if (!Number.isFinite(x) || !Number.isFinite(z) || !Number.isFinite(r)) return edgeList;
+  if (!(Math.abs(x - edgeNearX) <= EDGE_NEAR_REACH_M && Math.abs(z - edgeNearZ) <= EDGE_NEAR_REACH_M && r <= edgeNearR)) {
+    // Read anew about this place, from the standing things (counted as one walk of them).
+    PILE_TALLY.edgeWalks++;
+    PILE_TALLY.edgeThings += edgeList.length;
+    edgeNearX = x;
+    edgeNearZ = z;
+    edgeNearR = r;
+    edgeNear.length = 0;
+    for (let i = 0; i < edgeList.length; i++) {
+      const g = edgeList[i];
+      const most = r + radiusOf(g) + EDGE_NEAR_REACH_M + 1e-9;
+      // Left out only when it is farther for sure: a thing whose place or radius is not a number stays in.
+      if (!(Math.abs(g.p[0] - x) > most || Math.abs(g.p[2] - z) > most)) edgeNear.push(g);
+    }
+  }
+  return edgeNear;
 };
 /** The things near (x, z), a place of finite numbers, for the copy whose fall is played ahead (asked by pileAhead alone). */
 const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): readonly Thing[] => {
@@ -611,9 +663,13 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   if (!headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) return false;
   let sx = x;
   let sz = z;
+  let nx = 0;
+  let nz = 0;
   for (let i = 0; i < HEAD_TRIES; i++) {
     sx = HEAD_OUT[0];
     sz = HEAD_OUT[1];
+    nx = HEAD_OUT[2];
+    nz = HEAD_OUT[3];
     if (!headMeets(hd, sx, sz, y - half, y + half, radius, HEAD_SLACK)) break;
   }
   let lift = Infinity;
@@ -628,12 +684,12 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   }
   if (lift < hyp2(sx - x, sz - z) && y + lift + half <= ROOM.ceiling) {
     HELD_OUT[0] = x;
-    HELD_OUT[1] = y + lift;
+    HELD_OUT[1] = y + lift + HELD_PAST_M;
     HELD_OUT[2] = z;
   } else {
-    HELD_OUT[0] = sx;
+    HELD_OUT[0] = sx + nx * HELD_PAST_M;
     HELD_OUT[1] = y;
-    HELD_OUT[2] = sz;
+    HELD_OUT[2] = sz + nz * HELD_PAST_M;
   }
   return true;
 };
@@ -730,7 +786,35 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
  * when the hand goes faster than half of that: then by `gain` times the hand's own step, so that it comes
  * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
  */
-export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
+export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14, postPace: 1.15, sideHeldM: 0.072 } as const;
+/** heldRound's: is the thing at (x, y, z) in this head, with each of its `parts` (three numbers a part, from its own middle) read as the thing's own outline there. */
+const partsMeet = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
+  if (parts === null) return headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK);
+  for (let k = 0; k < parts.length; k += 3) {
+    if (headMeets(hd, x + parts[k], z + parts[k + 2], y + parts[k + 1] - half, y + parts[k + 1] + half, radius, HEAD_SLACK)) return true;
+  }
+  return false;
+};
+/** heldRound's: is the thing at (x, y, z), or one of its `parts`, in this man's post: under `top` (his shoulders with his head said, else at every height), nearer his seat's axis than his post and its own radius, as `keepOut` reads it. */
+const partsInPost = (m: { readonly x: number; readonly z: number; readonly r: number }, top: number, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
+  if (parts === null) return y - half < top - POST_TOP_SLACK && hyp2(x - m.x, z - m.z) < m.r + radius;
+  for (let k = 0; k < parts.length; k += 3) {
+    if (y + parts[k + 1] - half < top - POST_TOP_SLACK && hyp2(x + parts[k] - m.x, z + parts[k + 2] - m.z) < m.r + radius) return true;
+  }
+  return false;
+};
+const PART_AT: Vec3 = [0, 0, 0];
+/** heldRound's: is the thing at `p`, and each of its `parts`, in no solid. */
+const partsClear = (p: Readonly<Vec3>, half: number, radius: number, heads: readonly Readonly<HeadSolid>[], parts: readonly number[] | null): boolean => {
+  if (parts === null) return insideASolid(p as Vec3, half, radius, heads) === null;
+  for (let k = 0; k < parts.length; k += 3) {
+    PART_AT[0] = p[0] + parts[k];
+    PART_AT[1] = p[1] + parts[k + 1];
+    PART_AT[2] = p[2] + parts[k + 2];
+    if (insideASolid(PART_AT, half, radius, heads) !== null) return false;
+  }
+  return true;
+};
 /**
  * A HELD THING GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3112, Dec 7, 2026). `keepOut` puts a held
  * thing out at the nearest side of where the hand is: as the hand passes the head's middle the nearest side is
@@ -740,33 +824,56 @@ export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
  * the shorter way. With `lagging` (it went so on the tick before and is not yet at `out`) and no head between,
  * it goes straight toward `out`. `stepM` in a tick at the most (queries.ts, carry: HELD_ROUND). `out` is
  * written anew and true given back; else `out` is left as it is. Nothing is made here.
+ * With `parts` (the fan's cards: three numbers a part, from the thing's own middle), the thing is all of them,
+ * each with the outline `half` and `radius`: it is in a head, or in a solid, where one of them is.
+ * AND ROUND HIS POST UNDER HIS SHOULDERS (Dec 8, 2026): under his shoulders a man is his post, and the hand
+ * through his seat's axis put the thing at the post's far side in one tick as it did at his head (the fan
+ * 441.8 to 608.8 mm, tests/table.throwman). The same is done at his post, round his seat's axis; a head is
+ * read first. His post is wider than his head and the way round it longer: round his post it goes by
+ * `postPace` times `stepM`. And a side once taken is held: with `sits` (where the hand has the thing, before it
+ * is kept out) within `sideHeldM` of his seat's axis, seen from above, where the nearest side swings round
+ * from tick to tick, it goes on the way `side` says (1 or -1: the way it went round his post on the tick
+ * before; 0 for none) and does not turn back. Given back: 0 when `out` is left as it is; 2 or 3 when it went
+ * round a post, the one way or the other (the caller keeps it as `side` 1 or -1); 1 else.
  */
-export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number): boolean => {
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null, sits: Readonly<Vec3> | null = null, side = 0): 0 | 1 | 2 | 3 => {
   const ox = out[0];
   const oy = out[1];
   const oz = out[2];
   const far = hyp2(ox - was[0], oz - was[2]);
-  if (!(far > stepM)) return false;
+  if (!(far > stepM)) return 0;
   const heads = headSolidsOf(headsSaid);
   const level = Math.abs(oy - was[1]) <= stepM;
   const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
+  // The lowest and the highest of its parts' middles, from its own, and the farthest seen from above.
+  let low = 0;
+  let high = 0;
+  let reach = 0;
+  if (parts !== null) {
+    for (let k = 0; k < parts.length; k += 3) {
+      if (parts[k + 1] < low) low = parts[k + 1];
+      if (parts[k + 1] > high) high = parts[k + 1];
+      const r = hyp2(parts[k], parts[k + 2]);
+      if (r > reach) reach = r;
+    }
+  }
   for (let i = 0; level && i < heads.length; i++) {
     const hd = heads[i];
     if (!hd.on) continue;
     // The middle of the head's level cut nearest its own middle, of the heights the thing reaches.
     let ym = 0;
-    if (oy - half - hd.y > 0) ym = oy - half - hd.y;
-    else if (oy + half - hd.y < 0) ym = oy + half - hd.y;
+    if (oy + low - half - hd.y > 0) ym = oy + low - half - hd.y;
+    else if (oy + high + half - hd.y < 0) ym = oy + high + half - hd.y;
     const cx = hd.x + hd.c * ym * hd.k1 - hd.s * ym * hd.k2;
     const cz = hd.z + hd.s * ym * hd.k1 + hd.c * ym * hd.k2;
     const dWas = hyp2(was[0] - cx, was[2] - cz);
     if (!(dWas > 1e-6)) continue;
     // It was at this head's skin: one step nearer the cut's middle it is in the head.
     const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
-    if (!headMeets(hd, was[0] + (cx - was[0]) * near, was[2] + (cz - was[2]) * near, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    if (!partsMeet(hd, was[0] + (cx - was[0]) * near, oy, was[2] + (cz - was[2]) * near, half, radius, parts)) continue;
     // And the straight way to where it is put goes through this head.
     let through = false;
-    for (let k = 1; k < n && !through; k++) through = headMeets(hd, was[0] + ((ox - was[0]) * k) / n, was[2] + ((oz - was[2]) * k) / n, oy - half, oy + half, radius, HEAD_SLACK);
+    for (let k = 1; k < n && !through; k++) through = partsMeet(hd, was[0] + ((ox - was[0]) * k) / n, oy, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
     if (!through) continue;
     const a0 = Math.atan2(was[2] - cz, was[0] - cx);
     let turn = Math.atan2(oz - cz, ox - cx) - a0;
@@ -778,31 +885,71 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     const ux = Math.cos(a0 + turn);
     const uz = Math.sin(a0 + turn);
     let lo = 0;
-    let hi = hd.a + radius + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
-    if (headMeets(hd, cx + ux * hi, cz + uz * hi, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    let hi = hd.a + radius + reach + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    if (partsMeet(hd, cx + ux * hi, oy, cz + uz * hi, half, radius, parts)) continue;
     for (let k = 0; k < HELD_ROUND.halvings; k++) {
       const mid = (lo + hi) / 2;
-      if (headMeets(hd, cx + ux * mid, cz + uz * mid, oy - half, oy + half, radius, HEAD_SLACK)) lo = mid;
+      if (partsMeet(hd, cx + ux * mid, oy, cz + uz * mid, half, radius, parts)) lo = mid;
       else hi = mid;
     }
     out[0] = cx + ux * hi;
     out[2] = cz + uz * hi;
     // In his post, another head, a wall or a top there: as `keepOut` put it.
-    if (insideASolid(out, half, radius, heads) === null) return true;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
     out[0] = ox;
     out[2] = oz;
-    return false;
+    return 0;
   }
-  if (!lagging) return false;
-  // Round his head and not yet in the hand: straight on toward it.
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    // His post goes up to his shoulders with his head said, else to every height (keepOut).
+    const top = i < heads.length && heads[i].on ? heads[i].y - heads[i].up : Infinity;
+    const dWas = hyp2(was[0] - m.x, was[2] - m.z);
+    if (!(dWas > 1e-6)) continue;
+    // It was at his post's side: one step nearer his seat's axis it is in the post.
+    const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
+    if (!partsInPost(m, top, was[0] + (m.x - was[0]) * near, oy, was[2] + (m.z - was[2]) * near, half, radius, parts)) continue;
+    // And the straight way to where it is put goes through his post.
+    let through = false;
+    for (let k = 1; k < n && !through; k++) through = partsInPost(m, top, was[0] + ((ox - was[0]) * k) / n, oy, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
+    if (!through) continue;
+    const a0 = Math.atan2(was[2] - m.z, was[0] - m.x);
+    let turn = Math.atan2(oz - m.z, ox - m.x) - a0;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    else if (turn <= -Math.PI) turn += 2 * Math.PI;
+    // The side taken is held while the hand is at his seat's axis.
+    if (side !== 0 && sits !== null && turn * side < 0 && hyp2(sits[0] - m.x, sits[2] - m.z) <= HELD_ROUND.sideHeldM) turn += side * 2 * Math.PI;
+    const way = turn < 0 ? 3 : 2;
+    const most = (stepM * HELD_ROUND.postPace) / dWas;
+    if (turn > most) turn = most;
+    else if (turn < -most) turn = -most;
+    const ux = Math.cos(a0 + turn);
+    const uz = Math.sin(a0 + turn);
+    let lo = 0;
+    let hi = m.r + radius + reach + HELD_ROUND.stepM;
+    for (let k = 0; k < HELD_ROUND.halvings; k++) {
+      const mid = (lo + hi) / 2;
+      if (partsInPost(m, top, m.x + ux * mid, oy, m.z + uz * mid, half, radius, parts)) lo = mid;
+      else hi = mid;
+    }
+    out[0] = m.x + ux * hi;
+    out[2] = m.z + uz * hi;
+    // In a head, a wall or a top there: as `keepOut` put it.
+    if (partsClear(out, half, radius, heads, parts)) return way;
+    out[0] = ox;
+    out[2] = oz;
+    return 0;
+  }
+  if (!lagging) return 0;
+  // Round his head or his post and not yet in the hand: straight on toward it.
   out[0] = was[0] + ((ox - was[0]) * stepM) / far;
   out[2] = was[2] + ((oz - was[2]) * stepM) / far;
   out[1] = was[1] + ((oy - was[1]) * stepM) / far;
-  if (insideASolid(out, half, radius, heads) === null) return true;
+  if (partsClear(out, half, radius, heads, parts)) return 1;
   out[0] = ox;
   out[1] = oy;
   out[2] = oz;
-  return false;
+  return 0;
 };
 
 // ---- making and waking ----
@@ -1221,7 +1368,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       oz = ox !== 0 ? 0 : least === outZ0 ? -1 : 1;
       onWhat = name;
     }
-    const list = nearOf === null ? things.list : edgesFor(things.list, t);
+    const list = nearOf === null ? things.list : edgesFor(things.list, t, x, z, r);
     PILE_TALLY.edgeWalks++;
     PILE_TALLY.edgeThings += list.length;
     for (let i = 0; i < list.length; i++) {
@@ -2385,6 +2532,115 @@ export const stepAlone = (list: Thing[], copy: Thing, clock: ClockNumbers): bool
     return true;
   }
   return false;
+};
+
+// ---- the tops a fall played ahead can meet (for stepAloneInAir) ----
+// Read from the list once a fall, while nothing but the copy moves: of every thing that stands or lies on the
+// table or the floor, its middle seen from above, how far it reaches from there however it is turned (half
+// its box's diagonal, or its radius as a falling piece takes it for an edge, whichever is the more), and its
+// top as it stands now (upright or on its side, whichever is the taller). Four numbers a thing in one kept
+// array; it holds nothing of the game.
+let topsOf = new Float64Array(0);
+let topsN = 0;
+/** The tops under the whole table: the rail's and the two side spots'. */
+const TOPS_FLOOR = Math.max(TABLE.feltY + TABLE.railRise, SIDE_TABLE.top, CRATE.top);
+/** Reads the tops of `list` for the fall of `copy` (see above). */
+export const topsBegin = (list: readonly Thing[], copy: Thing): void => {
+  if (topsOf.length < list.length * 4) topsOf = new Float64Array(list.length * 4);
+  topsN = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === copy || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p) || !hasKind(g.kind)) continue;
+    const kind = KINDS[g.kind]!;
+    const size = kind.size;
+    topsOf[topsN] = g.p[0];
+    topsOf[topsN + 1] = g.p[2];
+    topsOf[topsN + 2] = Math.max(hyp3(size[0], size[1], size[2]) / 2, plainRadius(kind));
+    topsOf[topsN + 3] = g.p[1] + (size[0] > size[1] ? size[0] : size[1]) / 2;
+    topsN += 4;
+  }
+};
+/** The highest top within `reach` of (x, z), seen from above, of the tops read by `topsBegin`; the rail's and the side spots' at the least. */
+const highestTopNear = (x: number, z: number, reach: number): number => {
+  let top = TOPS_FLOOR;
+  for (let i = 0; i < topsN; i += 4) {
+    const up = topsOf[i + 3];
+    if (up <= top) continue;
+    const far = reach + topsOf[i + 2];
+    const dx = x - topsOf[i];
+    if (dx > far || dx < -far) continue;
+    const dz = z - topsOf[i + 1];
+    if (dz > far || dz < -far) continue;
+    top = up;
+  }
+  return top;
+};
+/** How far over the highest top a thing's underside is at the least for a tick of it to be stepped in the air alone. */
+const IN_AIR_OVER_M = 0.001;
+/**
+ * ONE TICK OF A THING ALONE THAT CAN MEET NOTHING IN IT (the lead's B3331 (2), Dec 8, 2026: "the in-air stretch
+ * of a fall played ahead is worked out ... (no engine tick until the first touch)"). The very sums of
+ * `stepAlone` for a thing in the air, in the same order, without the reads that find what it meets: the top
+ * under it, the men, the table's side, the side spots, the pile's rule and the edges. So where it comes to is
+ * the same to the last bit. False, and nothing done, when the tick may meet something; `stepAlone` steps it then:
+ *   - its underside, less all it can fall in the tick, is not IN_AIR_OVER_M over the highest top it can reach
+ *     in the tick seen from above (topsBegin, highestTopNear), or its top, with all it can rise, would reach
+ *     the ceiling;
+ *   - seen from above it could reach a wall or a man's post in the tick;
+ *   - it carries what a step takes off or reads first: the card's lift (`up`), a way off the card (`offX`), an
+ *     edge it stood on (`edge`); or a number of it is not finite.
+ */
+export const stepAloneInAir = (copy: Thing, clock: ClockNumbers): boolean => {
+  const d = copy.data;
+  if (!d || "up" in d || typeof d.offX === "number" || (typeof d.edge === "string" && d.edge !== "")) return false;
+  if (isBadPos(copy.p) || isBadQuat(copy.q) || isBadVec3(copy.v) || isBadVec3(copy.w)) return false;
+  const kind = kindOf(copy.kind);
+  const half = halfOf(copy);
+  const r = radiusOf(copy);
+  const dt = 1 / clock.tickHz;
+  const vy = copy.v[1];
+  // All it can fall in the tick: its speed down now and what the fall adds in the tick, each over the whole tick.
+  const fall = (vy < 0 ? -vy : 0) * dt + SIM.gravity * dt * dt;
+  if (!(copy.p[1] + half + (vy > 0 ? vy : 0) * dt < ROOM.ceiling - IN_AIR_OVER_M)) return false;
+  // All it can go sideways in the tick (the air only slows it).
+  const side = hyp2(copy.v[0], copy.v[2]) * dt + IN_AIR_OVER_M;
+  const x0 = copy.p[0];
+  const z0 = copy.p[2];
+  if (!(copy.p[1] - half - fall > highestTopNear(x0, z0, r + side) + IN_AIR_OVER_M)) return false;
+  if (!(x0 - side > ROOM.x0 + r && x0 + side < ROOM.x1 - r && z0 - side > ROOM.z0 + r && z0 + side < ROOM.z1 - r)) return false;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    if (!(hyp2(x0 - m.x, z0 - m.z) - side > m.r + r)) return false;
+  }
+  const t = copy;
+  const h = 1 / (clock.tickHz * clock.physicsSubsteps);
+  for (let s = 0; s < clock.physicsSubsteps; s++) {
+    // stepOne, in the air.
+    t.v[1] -= SIM.gravity * h;
+    const keep = Math.max(0, 1 - kind.air * h);
+    t.v[0] *= keep;
+    t.v[2] *= keep;
+    if (kind.flat && t.v[1] < 0) t.v[1] *= Math.max(0, 1 - kind.air * 2 * h);
+    const wn = hyp3(t.w[0], t.w[1], t.w[2]);
+    if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
+    t.v = clampVelocity(t.v, t.data.letGo === true ? SIM.letGoSpeed : SIM.maxSpeed);
+    const dx = t.v[0] * h;
+    const dy = t.v[1] * h;
+    const dz = t.v[2] * h;
+    const far = hyp3(dx, dy, dz);
+    if (!Number.isFinite(far) || far === 0) continue;
+    const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
+    // movePiece, meeting nothing.
+    for (let i = 0; i < pieces; i++) {
+      t.p[0] = t.p[0] + t.v[0] * h / pieces;
+      t.p[2] = t.p[2] + t.v[2] * h / pieces;
+      t.p[1] = t.p[1] + t.v[1] * h / pieces;
+    }
+  }
+  // stepAlone's end: in the air, not slow.
+  copy.where = "air";
+  copy.data.rest = 0;
+  return true;
 };
 
 /** Throws or drops a thing: free, awake, with this speed and spin. */
