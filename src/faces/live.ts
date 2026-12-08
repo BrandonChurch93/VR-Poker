@@ -813,10 +813,13 @@ export const laughEnvelope = (tick: number, since: number, until: number, easeTi
 export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
   Vince: {
     hold: {
-      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
+      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown.
       mouthSmileLeft: 1.00,
       mouthSmileRight: 1.00,
-      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse) with jawOpen 0.324.
+      // B3234 (1) / m141: V1 working laugh widens corners via mouthStretch 0.45 (mouthDimple kept off shapesLeftOut).
+      mouthStretchLeft: 0.45,
+      mouthStretchRight: 0.45,
+      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse).
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.37,
@@ -834,13 +837,12 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1633 (3): Vince laugh peak jawOpen 0.50 (raised from 0.324 per B1633 blind read) with eyeSquint 0.57.
-      jawOpen: 0.50,
-      // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
-      mouthLowerDownLeft: 0.50,
-      mouthLowerDownRight: 0.50,
-      mouthUpperUpLeft: 0.16,
-      mouthUpperUpRight: 0.16,
+      // B3234 (1) / m141: V1 working laugh (jawOpen 0.50 -> 0.28, mouthLowerDown 0.50 -> 0.20, mouthUpperUp 0.16 -> 0.14).
+      jawOpen: 0.28,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.14,
+      mouthUpperUpRight: 0.14,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.20,

@@ -324,7 +324,7 @@ describe("body laugh on the face (B534 / B538)", () => {
     }
   });
 
-  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse when his laugh sound plays (B551 / B582)", () => {
+  it("opens Vince's mouth visibly on his body laugh pulse when his laugh sound plays (B551 / B582 / B3234 (1))", () => {
     const w = worldWith(1987, "Vince", null, 0);
     addSpeaking(w, "Vince", "D2.r04", since, until);
     w.men.Vince.action = "laugh";
@@ -339,9 +339,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
-    // B1633 (3): Vince peak jawOpen raised to 0.50 (superseding B1493 (4) 0.25 and B1580 (7)(b) 0.324).
-    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.55);
+    // B3234 (1) / m141: Vince peak jawOpen lowered 0.50 -> 0.28 (V1 working laugh); at body open=0.18 pulse gives 0.2117.
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.18);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.32);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
