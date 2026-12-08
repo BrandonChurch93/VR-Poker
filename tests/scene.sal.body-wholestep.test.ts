@@ -121,7 +121,7 @@ interface NightRead {
   /** Right hold, the clear's set changed with the top unchanged: printed, counted; the money rows'. */
   bySet: string[];
   /** Every off-step tick of the money's on which his right hold moved over 0.01 mm: the move, mm, and where. */
-  money: { mm: number; where: string; /** The tick is the money's by what the table DRAWS too (B3161 (3)). */ drawn: boolean }[];
+  money: { mm: number; where: string; /** The tick is the money's by what the table DRAWS too (B3161 (3)). */ drawn: boolean; /** Every thing on a way his hand reads on the tick is hidden by the table, and nothing standing changed, in the world or drawn (B3206 (3)). */ hiddenWay: boolean }[];
   /** Left hold, over 0.01 mm, standing with the talk of the tick before. */
   byTalk: string[];
   /** The points of his right forearm, cuff and hand inside a standing stack's box of his, on every tick drawn. */
@@ -236,6 +236,12 @@ const readNight = async (seed: number): Promise<NightRead> => {
   // draws on a move on this tick (`drawnOnMove` gives a place: waiting for his hand, riding it, going, or landed
   // before the world's thing is at rest), not hidden: a stack of his, his roll, or a stack whose drawn place,
   // world's place, place before the move or way's end is in his stacks' place. `set`: what of it is drawn standing.
+  // A thing of his money the table draws where the world has it (`drawnOnMove` gives none: no stamp, as his roll,
+  // or no steps) is drawn moving on a tick its place differs from the tick before's, and is counted too (the
+  // lead's B3206 (3), B3230 (1): MEASURED 9:58 to 10:03 PM MT by a scratch: on seed 3, ticks 57,557 to 57,575, his
+  // hand comes down as roll.Sal.0 is drawn leaving, 5 to 16 mm a tick; this row had counted those 15 ticks as
+  // "nothing of his money drawn on a move", and 3 of seed 1987 on which his ante stack.Sal.20 is drawn moving).
+  const drawnAtWas = new Map<string, string>();
   const drawnStanding = (): { won: Standing[]; own: Standing[]; sig: string; onMove: number; set: string } => {
     const won: Standing[] = [], own: Standing[] = [];
     let sig = "", onMove = 0, set = "";
@@ -248,7 +254,10 @@ const readNight = async (seed: number): Promise<NightRead> => {
         const at = dr ? dr.p : t.p;
         const d = t.data ?? {};
         const his = t.id === "roll.Sal.0" || t.id.startsWith("stack.Sal.") || inPlaceXZ(at[0], at[2]) || inPlaceXZ(t.p[0], t.p[2]) || inPlaceXZ(Number(d.mvFx), Number(d.mvFz)) || (d.path === true && inPlaceXZ(Number(d.toX), Number(d.toZ)));
-        if (his && dr && !dr.hidden) onMove++;
+        const key = `${at[0]},${at[1]},${at[2]}`;
+        const movedAsWorld = !dr && drawnAtWas.has(t.id) && drawnAtWas.get(t.id) !== key;
+        drawnAtWas.set(t.id, key);
+        if (his && (dr ? !dr.hidden : movedAsWorld)) onMove++;
         if (his && (dr ? !dr.hidden && (dr.part === "stands" || dr.part === "landed") : standsWorld)) set += `${t.id}:${at[0].toFixed(5)},${at[1].toFixed(5)},${at[2].toFixed(5)};`;
       }
       if (t.kind !== "stack") continue;
@@ -338,6 +347,13 @@ const readNight = async (seed: number): Promise<NightRead> => {
     const clears = sets.length > 0 || clearWay > 0 || clearWayWas > 0;
     const drawn = drawnStanding();
     const drawnMoney = drawn.onMove > 0 || drawnOnMoveWas > 0 || drawn.set !== drawnSetWas;
+    // Every thing on a way his hand reads on this tick (the lift's and the clear's: `moneyOnWay`) is hidden by the
+    // table, and nothing standing changed, in the world (what the clear reads) or drawn.
+    const hiddenWay = way.length > 0 && sets.length === 0 && drawn.set === drawnSetWas && way.every((m) => {
+      const t = world.things.list.find((x) => x && x.id === m.id);
+      const dr = t ? drawnOnMove(world, t, world.tick) : null;
+      return !!dr && dr.hidden;
+    });
     drawnOnMoveWas = drawn.onMove;
     drawnSetWas = drawn.set;
     if (has && offStep) {
@@ -362,7 +378,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
       if (mm > HOLD_MOST_MM) {
         const up = (at.y - wasR.y) * 1000;
         const side = Math.hypot(at.x - wasR.x, at.z - wasR.z) * 1000;
-        if (topMm !== 0 || clears) out.money.push({ mm, where, drawn: drawnMoney });
+        if (topMm !== 0 || clears) out.money.push({ mm, where, drawn: drawnMoney, hiddenWay });
         if (topMm !== 0 && !clears && Math.abs(up) <= Math.abs(topMm) + UP_OVER_TOP_MM) {
           out.byTop.push(`${where}: the move ${mm.toFixed(2)} mm, the top's change ${topMm.toFixed(2)} mm, along up ${up.toFixed(2)} mm (share ${(up / mm).toFixed(3)}), sideways ${side.toFixed(2)} mm`);
         } else if (clears) {
@@ -655,14 +671,15 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
     );
 
     it(
-      `night.first seed ${seed}: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn on a move, on the tick or the one before, or what is drawn standing of it changed) is no larger than ${MONEY_MOST_MM} mm (B3161 (2), (3)); the world's telling is printed beside it and is not the bar`,
+      `night.first seed ${seed}: his right hold's move in one off-step tick that is the money's as the table DRAWS it (a thing of his money drawn moving, by his hand's steps or where the world has it on its way, on the tick or the one before, or what is drawn standing of it changed) is no larger than ${MONEY_MOST_MM} mm (B3161 (2), (3)); the world's telling is printed beside it and is not the bar`,
       async () => {
         const n = await nightOf(seed);
         const seen = n.money.filter((m) => m.drawn);
         const unseen = n.money.filter((m) => !m.drawn).sort((a, b) => b.mm - a.mm);
+        const hid = n.money.filter((m) => m.hiddenWay).sort((a, b) => b.mm - a.mm);
         const over = seen.filter((m) => m.mm > MONEY_MOST_MM).sort((a, b) => b.mm - a.mm);
         const most = seen.reduce<(typeof seen)[number] | null>((m, x) => (!m || x.mm > m.mm ? x : m), null);
-        console.log(`BODY WHOLESTEP seed ${seed}, the money's off-step ticks his right hold moved on, told by what the table DRAWS: ${seen.length} of the world's ${n.money.length}; the largest ${most ? `${most.mm.toFixed(2)} mm at ${most.where}` : "none"}; over ${MONEY_MOST_MM} mm: ${over.length}. His hold moved for the world's money with nothing of his money drawn on a move and nothing drawn standing changed (a reading, no bar): ${unseen.length} ticks${unseen.length ? `, over 1 mm ${unseen.filter((m) => m.mm > 1).length}, the largest ${unseen[0]!.mm.toFixed(2)} mm at ${unseen[0]!.where}; the first: ${n.money.filter((m) => !m.drawn).slice(0, 6).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
+        console.log(`BODY WHOLESTEP seed ${seed}, the money's off-step ticks his right hold moved on, told by what the table DRAWS: ${seen.length} of the world's ${n.money.length}; the largest ${most ? `${most.mm.toFixed(2)} mm at ${most.where}` : "none"}; over ${MONEY_MOST_MM} mm: ${over.length}. The world's money ticks his hold moved on that this telling does not count (nothing of his money drawn moving on the tick or the one before, and nothing drawn standing changed; a reading, no bar): ${unseen.length} ticks${unseen.length ? `, over 1 mm ${unseen.filter((m) => m.mm > 1).length}, the largest ${unseen[0]!.mm.toFixed(2)} mm at ${unseen[0]!.where}; the first: ${n.money.filter((m) => !m.drawn).slice(0, 6).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}. His hold moved on a tick on which every thing on a way his hand reads is hidden by the table and nothing standing changed, in the world or drawn (a reading, no bar; such a tick may be counted above for another thing drawn moving): ${hid.length} ticks${hid.length ? `, over 1 mm ${hid.filter((m) => m.mm > 1).length}, the largest ${hid[0]!.mm.toFixed(2)} mm at ${hid[0]!.where}; the first: ${n.money.filter((m) => m.hiddenWay).slice(0, 6).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
         expect(seen.length, "the drawn money's ticks read").toBeGreaterThan(0);
         expect(over.length, `the drawn money's off-step ticks his right hold went over ${MONEY_MOST_MM} mm on; the largest: ${over[0] ? `${over[0].mm.toFixed(2)} mm at ${over[0].where}` : "none"}`).toBe(0);
       },
