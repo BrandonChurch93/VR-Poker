@@ -719,7 +719,17 @@ export const headTopOnLeg = (headsSaid: HeadsSaid, ax: number, ay: number, az: n
   }
   return top;
 };
-export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
+/**
+ * A held thing at a man's post, under a hand that jitters at his seat's axis (the lead's B3705 (3) and B3724 (1)):
+ * the side of his post a thing is put out to is the side the hand is on from his axis, and a hand within a few
+ * millimetres of the axis is on a new side on every tick, so the thing went round and round his post (MEASURED:
+ * 3.95 whole rounds in 120 ticks of a hand within 5 mm of Vince's axis). With `now` given (where the thing is),
+ * a hand nearer his axis than `nearAxisM` puts it out on the side the thing is on already. `carry` gives `now`
+ * only on a tick in which the hand's own step is under `stillStepM`: a jitter is small steps; a sweep through
+ * his axis is not held (its ticks behind and its end are as they were).
+ */
+export const HELD_AT_AXIS = { nearAxisM: 0.01, stillStepM: 0.015 } as const;
+export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID, now?: Readonly<Vec3>): Vec3 => {
   const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;
   const py = Array.isArray(p) ? p[1] : NaN;
@@ -738,8 +748,16 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
     if (hd === null || y - half < hd.y - hd.up - POST_TOP_SLACK) {
       const d = hyp2(x - m.x, z - m.z);
       if (d < m.r + radius) {
-        const nx = d > 1e-9 ? (x - m.x) / d : 0;
-        const nz = d > 1e-9 ? (z - m.z) / d : 1;
+        let nx = d > 1e-9 ? (x - m.x) / d : 0;
+        let nz = d > 1e-9 ? (z - m.z) / d : 1;
+        // The hand at his seat's axis (HELD_AT_AXIS): the side the thing is on now, not the hand's.
+        if (now !== undefined && d < HELD_AT_AXIS.nearAxisM) {
+          const dn = hyp2(now[0] - m.x, now[2] - m.z);
+          if (dn > 1e-6) {
+            nx = (now[0] - m.x) / dn;
+            nz = (now[2] - m.z) / dn;
+          }
+        }
         x = m.x + nx * (m.r + radius);
         z = m.z + nz * (m.r + radius);
       }
