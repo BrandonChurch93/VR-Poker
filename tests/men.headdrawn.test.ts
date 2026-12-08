@@ -1,0 +1,248 @@
+// world.men.Vince.headDrawn AND world.men.Donnie.headDrawn STAND WHERE EACH MAN'S HEAD IS DRAWN (the lead's
+// B2943 (2), B2948, B3017 (4), B3338 (1) and B3369; Dec 7 and 8, 2026).
+//
+// The hands' head ball, the shop's clippers and aim and the table's fan have to read where a built man's head IS.
+// The slice they had, world.men.<man>.head, is the stand-in puppet's head (src/scenes/sal/puppet/system.ts), not
+// the pose the built man is drawn with. Sal has the second slice, headDrawn { p, q, halfM, radiusM, next }, from
+// Sal's second (src/scenes/sal/puppet/drawnhead.ts; tests/scene.sal.head-slice.test.ts). These are Vince's and
+// Donnie's.
+//
+// THE DRAWN HEAD'S MIDDLE (B2948): the middle of the box of the drawn head's skin (the meshes head and hair; no
+// neck's skirt is marked in these two head files), read here from the head file of the tier that is drawn, in the
+// head root's own axes, and carried by the head's root as the built man is drawn on the tick.
+// THE GAME'S PAGE DRAWS THE FACE SMOOTH (src/scenes/<man>/built/index.ts: `stepped` false), so the men are drawn
+// smooth here and the slice is read AS THE WORLD HOLDS IT. The built men here are given the baked faces of their
+// lines from disk, as the page's are.
+//
+// THE BARS, said before anything was measured (the lead's B843 (2): not tuned toward):
+//   1. (B2943 (2)) on both tiers, every tick from 1 to 400 of night.later, seed 1987: `p` within 30 mm of the drawn
+//      head's middle; the slice's largest move in one tick no more than the drawn head's largest plus 5 mm; `q`
+//      within the turn that moves the crown 20 mm (Sal's row's bar for the turn); `next`, read on the tick before,
+//      within 30 mm on every tick on which no action of his starts (on a tick his state changes the state of the
+//      tick before cannot know it: those ticks are printed, with no bar).
+//   2. (B2948) every tick of the whole nights of seeds 2, 1987 and 3 (night.first, rough, the sound's list read,
+//      B810): `p` within 15 mm of the drawn head's middle; the slice's largest move in one tick no more than the
+//      drawn head's own largest.
+import { execFileSync } from "node:child_process";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { repoPath } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps } from "../src/scenes/table/handsteps";
+import { readTheList } from "../src/sound/testing/listread";
+import { MEN, seatMen, type Man, type Seated, type Tier } from "./men.reach.helpers";
+
+const WITHIN_400_M = 0.03;
+const MOVE_OVER_400_M = 0.005;
+const CROWN_WITHIN_M = 0.02;
+const WITHIN_NIGHT_M = 0.015;
+const mm = (m: number): string => (m * 1000).toFixed(1);
+
+type Read = { p: number[]; q: number[]; halfM: number[]; radiusM: number; next?: { p: number[]; q: number[] } };
+type BuiltHead = { root: THREE.Object3D; stepped: boolean; head: { root: THREE.Object3D }; drawAt(world: World, tick: number): unknown };
+
+/** The file of a man's part with its blob as git names it (the lead's B1774 (3), B1854 (3)). */
+const fileOf = (who: Man, part: "body" | "head", tier: Tier): string => {
+  const file = `public/assets/men/${who.toLowerCase()}-${part}.${tier}.glb`;
+  return `${file} blob ${execFileSync("git", ["hash-object", repoPath(...file.split("/"))], { encoding: "utf8" }).trim()}`;
+};
+
+/** The middle and the half height of the box of the head's skin in the head root's own axes, from the head as it was loaded. */
+const boxOf = (man: BuiltHead): { middle: THREE.Vector3; halfY: number } => {
+  man.root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  const p = new THREE.Vector3();
+  man.head.root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || (mesh.name !== "head" && mesh.name !== "hair")) return;
+    const skirt = typeof mesh.userData?.skirtBelowY === "number" ? (mesh.userData.skirtBelowY as number) : -Infinity;
+    const at = mesh.geometry.getAttribute("position");
+    for (let i = 0; i < at.count; i++) {
+      p.fromBufferAttribute(at as THREE.BufferAttribute, i);
+      if (p.y < skirt) continue;
+      box.expandByPoint(man.head.root.worldToLocal(mesh.localToWorld(p)));
+    }
+  });
+  return { middle: box.getCenter(new THREE.Vector3()), halfY: box.getSize(new THREE.Vector3()).y / 2 };
+};
+
+const seats = new Map<Tier, Promise<{ seated: Seated; box: Record<Man, { middle: THREE.Vector3; halfY: number }> }>>();
+/** Both men from the files of a tier, on their seats, drawn smooth as the game's page draws them, and each head's box. */
+const seatOf = (tier: Tier) => {
+  let made = seats.get(tier);
+  if (!made) {
+    made = (async () => {
+      const seated = await seatMen(tier);
+      const box = {} as Record<Man, { middle: THREE.Vector3; halfY: number }>;
+      for (const who of MEN) {
+        const man = seated.men[who] as unknown as BuiltHead;
+        box[who] = boxOf(man);
+        man.stepped = false;
+      }
+      return { seated, box };
+    })();
+    seats.set(tier, made);
+  }
+  return made;
+};
+
+interface Sum {
+  ticks: number;
+  /** Ticks on which the world held no headDrawn for him. */
+  none: number;
+  over: number;
+  far: number;
+  farAt: number;
+  mean: number;
+  moveSlice: number;
+  moveSliceAt: number;
+  moveDrawn: number;
+  moveDrawnAt: number;
+  crown: number;
+  crownAt: number;
+  /** `next` read on the tick before: on the ticks no action of his starts, and on the ticks one starts. */
+  nextTicks: number;
+  nextFar: number;
+  nextFarAt: number;
+  nextOver: number;
+  startTicks: number;
+  startFar: number;
+  startFarAt: number;
+  startOver: number;
+  /** The old slice (`head`, the stand-in's): how far it stands from the drawn head's middle. */
+  oldMean: number;
+  oldFar: number;
+}
+
+/** A night stepped tick by tick; on every tick each man is drawn and the world's slice of his head read against the drawn head. */
+const readNight = async (tier: Tier, preset: string, seed: number, ticks: number | undefined, within: number): Promise<{ over: boolean; endTick: number; of: Record<Man, Sum> }> => {
+  const { seated, box } = await seatOf(tier);
+  forgetNoSteps();
+  seated.enter();
+  await readTheList();
+  const night = startNight({ preset: preset as never, seed, mode: "capture", ...(ticks === undefined ? { autoplay: true } : {}) });
+  const world = (): World => night.engine.world as World;
+  const of = {} as Record<Man, Sum>;
+  for (const who of MEN) of[who] = { ticks: 0, none: 0, over: 0, far: 0, farAt: -1, mean: 0, moveSlice: 0, moveSliceAt: -1, moveDrawn: 0, moveDrawnAt: -1, crown: 0, crownAt: -1, nextTicks: 0, nextFar: 0, nextFarAt: -1, nextOver: 0, startTicks: 0, startFar: 0, startFarAt: -1, startOver: 0, oldMean: 0, oldFar: 0 };
+  const sliceWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
+  const drawnWas: Record<Man, THREE.Vector3 | null> = { Vince: null, Donnie: null };
+  const nextWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
+  const sinceWas: Record<Man, number> = { Vince: -1, Donnie: -1 };
+  const middle = new THREE.Vector3(), crown = new THREE.Vector3(), up = new THREE.Vector3(), turn = new THREE.Quaternion(), q = new THREE.Quaternion();
+  const until = ticks === undefined ? 400000 : ticks;
+  for (let n = 0; n < until && !world().game.over; n++) {
+    night.engine.step(1);
+    const w = world();
+    for (const who of MEN) {
+      const s = of[who];
+      const man = seated.men[who] as unknown as BuiltHead;
+      man.drawAt(w, w.tick);
+      man.root.updateMatrixWorld(true);
+      man.head.root.localToWorld(middle.copy(box[who].middle));
+      s.ticks++;
+      const state = w.men[who] as unknown as { head?: number[]; headDrawn?: Read; actionSince: number };
+      if (state.head) {
+        const d = Math.hypot(state.head[0]! - middle.x, state.head[1]! - middle.y, state.head[2]! - middle.z);
+        s.oldMean += d;
+        s.oldFar = Math.max(s.oldFar, d);
+      }
+      if (drawnWas[who]) {
+        const d = drawnWas[who]!.distanceTo(middle);
+        if (d > s.moveDrawn) { s.moveDrawn = d; s.moveDrawnAt = w.tick; }
+      }
+      drawnWas[who] = (drawnWas[who] ?? new THREE.Vector3()).copy(middle);
+      const read = state.headDrawn;
+      if (!read) {
+        s.none++;
+        sliceWas[who] = null;
+        nextWas[who] = null;
+        sinceWas[who] = state.actionSince;
+        continue;
+      }
+      const p = read.p;
+      const d = Math.hypot(p[0]! - middle.x, p[1]! - middle.y, p[2]! - middle.z);
+      s.mean += d;
+      if (d > within) s.over++;
+      if (d > s.far) { s.far = d; s.farAt = w.tick; }
+      if (sliceWas[who]) {
+        const was = sliceWas[who]!;
+        const moved = Math.hypot(p[0]! - was[0]!, p[1]! - was[1]!, p[2]! - was[2]!);
+        if (moved > s.moveSlice) { s.moveSlice = moved; s.moveSliceAt = w.tick; }
+      }
+      sliceWas[who] = [p[0]!, p[1]!, p[2]!];
+      // The turn: how far the crown (the top of the box, over its middle) is carried off by the slice's turn against the drawn head's.
+      man.head.root.getWorldQuaternion(turn);
+      crown.set(0, box[who].halfY, 0).applyQuaternion(turn);
+      up.set(0, box[who].halfY, 0).applyQuaternion(q.set(read.q[0]!, read.q[1]!, read.q[2]!, read.q[3]!));
+      const c = crown.distanceTo(up);
+      if (c > s.crown) { s.crown = c; s.crownAt = w.tick; }
+      // `next` as it was read on the tick before, against the head drawn on this tick.
+      const nx = nextWas[who];
+      if (nx) {
+        const dn = Math.hypot(nx[0]! - middle.x, nx[1]! - middle.y, nx[2]! - middle.z);
+        if (state.actionSince === w.tick && sinceWas[who] !== state.actionSince) {
+          s.startTicks++;
+          if (dn > within) s.startOver++;
+          if (dn > s.startFar) { s.startFar = dn; s.startFarAt = w.tick; }
+        } else {
+          s.nextTicks++;
+          if (dn > within) s.nextOver++;
+          if (dn > s.nextFar) { s.nextFar = dn; s.nextFarAt = w.tick; }
+        }
+      }
+      sinceWas[who] = state.actionSince;
+      const next = read.next;
+      nextWas[who] = next ? [next.p[0]!, next.p[1]!, next.p[2]!] : null;
+    }
+  }
+  seated.leave();
+  for (const who of MEN) {
+    of[who].mean /= Math.max(1, of[who].ticks - of[who].none);
+    of[who].oldMean /= Math.max(1, of[who].ticks);
+  }
+  return { over: world().game.over, endTick: world().tick, of };
+};
+
+const saidOf = (who: Man, tier: Tier, s: Sum, within: number): string =>
+  `MEASURED ${who}, ${tier} (${fileOf(who, "head", tier)}; ${fileOf(who, "body", tier)}), ${s.ticks} ticks: world.men.${who}.headDrawn ` +
+  (s.none === s.ticks
+    ? `IS NOT THERE on ${s.none} of ${s.ticks} ticks`
+    : `p a mean ${mm(s.mean)} mm from the drawn head's middle, ${mm(s.far)} mm at the most (tick ${s.farAt}), over ${mm(within)} mm on ${s.over} ticks${s.none > 0 ? `, not there on ${s.none}` : ""}; its largest move in a tick ${mm(s.moveSlice)} mm (tick ${s.moveSliceAt}), the drawn head's ${mm(s.moveDrawn)} mm (tick ${s.moveDrawnAt}); ` +
+      `q carries the crown ${mm(s.crown)} mm off the drawn head's at the most (tick ${s.crownAt}); next, read the tick before: ${mm(s.nextFar)} mm at the most (tick ${s.nextFarAt}), over ${mm(within)} mm on ${s.nextOver} of ${s.nextTicks} ticks no action of his starts on; on the ${s.startTicks} ticks one starts ${mm(s.startFar)} mm at the most (tick ${s.startFarAt}), over on ${s.startOver}`) +
+  `. The old slice (head, the stand-in's): a mean ${mm(s.oldMean)} mm from it, ${mm(s.oldFar)} mm at the most.`;
+
+describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369)", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`ticks 1 to 400 of night.later, seed 1987, ${tier}, drawn smooth as the game's page draws: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts`, async () => {
+      const night = await readNight(tier, "night.later", 1987, 400, WITHIN_400_M);
+      for (const who of MEN) console.log(saidOf(who, tier, night.of[who], WITHIN_400_M));
+      for (const who of MEN) {
+        const s = night.of[who];
+        expect(s.ticks, `${who}: the ticks read`).toBe(400);
+        expect(s.none, `${who}: ticks on which world.men.${who}.headDrawn is not there`).toBe(0);
+        expect(s.over, `${who}: ticks p stands over 30 mm from the drawn head's middle (the most ${mm(s.far)} mm, tick ${s.farAt})`).toBe(0);
+        expect(s.moveSlice, `${who}: the slice's largest move in a tick (tick ${s.moveSliceAt}) against the drawn head's ${mm(s.moveDrawn)} mm plus 5 mm`).toBeLessThanOrEqual(s.moveDrawn + MOVE_OVER_400_M);
+        expect(s.crown, `${who}: the crown carried off by q (tick ${s.crownAt})`).toBeLessThanOrEqual(CROWN_WITHIN_M);
+        expect(s.nextOver, `${who}: ticks no action starts on with next over 30 mm (the most ${mm(s.nextFar)} mm, tick ${s.nextFarAt})`).toBe(0);
+      }
+    }, 240_000);
+  }
+
+  for (const seed of [2, 1987, 3]) {
+    it(`every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, the largest move in a tick no more than the drawn head's own`, async () => {
+      const t0 = performance.now();
+      const night = await readNight("rough", "night.first", seed, undefined, WITHIN_NIGHT_M);
+      console.log(`MEASURED night.first seed ${seed}, rough, list read: ${night.over ? "over" : "NOT over"} at tick ${night.endTick}, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+      for (const who of MEN) console.log(saidOf(who, "rough", night.of[who], WITHIN_NIGHT_M));
+      expect(night.over, "the night is over").toBe(true);
+      for (const who of MEN) {
+        const s = night.of[who];
+        expect(s.none, `${who}: ticks on which world.men.${who}.headDrawn is not there`).toBe(0);
+        expect(s.over, `${who}: ticks p stands over 15 mm from the drawn head's middle (the most ${mm(s.far)} mm, tick ${s.farAt})`).toBe(0);
+        expect(s.moveSlice, `${who}: the slice's largest move in a tick (tick ${s.moveSliceAt}) against the drawn head's own ${mm(s.moveDrawn)} mm (tick ${s.moveDrawnAt})`).toBeLessThanOrEqual(s.moveDrawn);
+      }
+    }, 900_000);
+  }
+});
