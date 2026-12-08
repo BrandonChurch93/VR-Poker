@@ -1910,3 +1910,45 @@ colour of the part mask's still. Of the px so named the skin's, these are furthe
 may hold a share of the piece): base rough 20, 13, 5; base film 22, 62, 17; VT58 rough 1, 1, 1; VT58 film 1, 62, 18 (front, seat13, seat26). With
 those counted against the skin, the skin's share of the dark px is 0.92 to 1.00 in the 12 cells (least: base rough front, 639 of 692), not 0.95 to
 1.00 as the line above says.
+
+## B3762: a seventh row red on the line by e07e3969, Sal's smile's lids (8:37 AM MT, Dec 8)
+RED BY NAME, beside the eight and the lip-step row: tests/faces.smile-scowl.test.ts, 'Sal smile widens mouth, lifts corners & cheeks, narrows lids,
+and keeps jaw closed': "Sal film smile eye L ratio 0.808 outside [0.536, 0.736]". With it tests/faces.laugh-squeeze.test.ts, "Sal film L lid ratio
+0.769 outside [0.536, 0.736]" (one of the six). Both came red onto the line with e07e3969 (the fit of Sal's head's pair of 8739fea96).
+
+MEASURED (`npx vitest run --project unit tests/faces.smile-scowl.test.ts tests/faces.laugh-squeeze.test.ts`, 9 rows, about 4 s a run, one run
+each, on a scratch tree laid with fbc3cc5d's files, NOT the line's tip f4a01da7; only Sal's two head files changed between runs; the tree's own
+pair put back after, blobs 9347f9cd film and 83ab2495 rough):
+| Sal's pair in the tree | failed | film smile, eye L / R (lower lid's rise L / R) | film laugh, eye L / R |
+|---|---|---|---|
+| the pair before on the line (ede9e074, 8a93a493: the fit of 5e7c5e7b2) | 0 | 0.538 / 0.577 (0.577 / 0.654) | 0.538 / 0.538 |
+| 5429ff370's pair as its builder made it, no fit (492ce9b5, 25b4b53f) | 1 (laugh R 0.500 under 0.536) | 0.538 / 0.538 (0.577 / 0.692) | 0.538 / 0.500 |
+| 8739fea96's pair as its builder made it, no fit (915682a6, 25b4b53f) | 2 | 0.808 / 0.808 (0.308 / 0.423) | 0.769 / 0.731 |
+| my fit of 8739fea96's pair, e07e3969's (9347f9cd, 83ab2495) | 2 | 0.808 / 0.808 (0.308 / 0.423) | 0.769 / 0.731 |
+| the pair on agent/sal-b3499-join-pair's tip 666da0a81 (d7c68fa3, 777d5409; 1028e496e's, "not for join" by its message), no fit | 2 | 0.885 / 0.885 (0.308 / 0.423) | 0.846 / 0.808 |
+The smile's right eye reads 0.808 too; the row stops at the left eye's line and so names the left alone.
+
+(1) What differs at the lids (sallids.py; the lids' points: skin points within 22 mm across and 16 mm up or down of the eye's centre and no more
+than 15 mm behind it; points taken by number, the two fitted files hold the same 26,221 and 6,525 points with the same _PART):
+- Film, my pair against the pair before, left eye, 816 points: rest place differs at 41 (greatest 3.978 mm); shapes that differ, 5 of 68:
+  mouthSmileLeft 220 points, greatest 4.914 mm (the shape's greatest step at the lids 7.109 mm before, 3.705 mm now); cheekSquintLeft 405 points,
+  3.476 mm (5.595 to 3.487); browDownLeft 600 points, 2.440 mm; eyeBlinkLeft 176 points, 1.511 mm; mouthSmileRight 2 points, 0.060 mm.
+  Right eye, 820 points: rest place differs at 46 (4.650 mm); mouthSmileRight 266 points, 5.903 mm (8.443 to 4.504); browDownRight 590, 2.327 mm;
+  cheekSquintRight 205, 1.848 mm; eyeBlinkRight 53, 1.545 mm; mouthSmileLeft 3, 0.132 mm. sal_laughUpperLip (new in my pair's head) moves 0 lid
+  points.
+- Rough, the same pair of files, left eye, 704 points: rest place differs at 17 (4.205 mm); shapes that differ, 2 of 68: browDownLeft 522 points,
+  2.111 mm; eyeBlinkLeft 261 points, 0.840 mm. Right eye, 715 points: rest 24 (4.558 mm); browDownRight 528, 2.150 mm; eyeBlinkRight 50, 1.327 mm.
+  mouthSmile and cheekSquint do not differ at the rough's lids (the rough smile reads 0.625 / 0.542 on my pair).
+- Film, 8739fea96's head against 5429ff370's, both as their builder made them (37,534 points, by number): rest place differs at 0 points of the
+  whole skin; at the left lids mouthSmileLeft 201 points, greatest 3.484 mm (7.080 to 3.705) and cheekSquintLeft 386 points, 2.204 mm (4.540 to
+  3.487); at the right lids mouthSmileRight 254 points, 4.123 mm (8.443 to 4.504). No other shape differs at the lids.
+(2) Does the fit move a lid's point (saltwins.py: for each skin point in the eyes' boxes, a skin point of the other file with the same rest place
+and the same step in all 69 shapes, to 0.0005 mm): 8739fea96's head against my fitted pair, film: left 818 of 818 and right 823 of 823 have a
+twin, both ways; rough: 704 of 704 and 715 of 715, both ways. The fit moves no lid's point on either tier. (Points of the whole skin without a
+twin: film 1,296 of the head's 24,784 and 369 of the fitted's 23,855; rough 220 and 206; none of them in the eyes' boxes. Where on the skin they
+lie is not printed here.)
+So: the lids are not moved by the fit, and my pair was not cut from an older head than the pair before; it was cut from a newer one (8739fea96,
+the one pair its builder named for the join under B3499, over 5e7c5e7b2 of the pair before). What takes the film's lower lid's rise in the smile
+from 0.577 to 0.308 is in 8739fea96's own film file: the steps of mouthSmileLeft, mouthSmileRight and cheekSquintLeft at the lids, about halved
+against 5429ff370's. A fit made again on 8739fea96 gives the same bytes; the newer pair on that branch reads further out (0.885). No pair is made
+and none is named to the joiner: B3762 (2)'s two cases both read no, and a mend of the lids' steps is a change in Sal's head's file, not the fit's.
