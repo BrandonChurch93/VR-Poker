@@ -1,0 +1,41 @@
+{
+  "made": "Dec 7, 2026, 10:23 PM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "3522050c16dcd2c80d92da78c6a996ff2e40d4ce",
+  "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the watch brought up by the W key in live play, one still from the eyes",
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "format": "1360x765",
+  "raised": {
+    "took": true,
+    "ticks": 48,
+    "tick": 4565,
+    "watchUp": true,
+    "helpOpen": false,
+    "leftWrist": [
+      0.0699982,
+      1.059998,
+      0.6679988
+    ],
+    "rightWrist": [
+      0.1376148,
+      0.8698117,
+      0.3770796
+    ]
+  },
+  "commitFull": "3522050c16dcd2c80d92da78c6a996ff2e40d4ce",
+  "changes": 0,
+  "savedAs": "the still, saved again as JPEG quality 90",
+  "tree": "agent/blender-hands-read-sal-h: agent/blender-hands-read-sal-g (the hands with Sal's second's a12e5c7c) and the two watch commits 6cfa6877 and b5c14ea7 picked onto it"
+}
