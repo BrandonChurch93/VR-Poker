@@ -25,6 +25,7 @@ import type { Quat, Thing, Vec3, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
 import { SEATS } from "../scenes/table/layout";
 import { groundAt } from "../scenes/table/things";
+import { MAX_DRAWN_THINGS } from "./things";
 
 /** The shop's word of a launched rocket. */
 export interface ShopRocket {
@@ -257,7 +258,9 @@ export const placeRocketInList = (list: Thing[], rocket: ShopRocket | null, tick
   for (const t of all) {
     if (!t || t.id !== rocket.thing) continue;
     if (t.where !== "away") return false;
-    list.push(drawn(t));
+    // The cap on what the shop draws holds (MAX_DRAWN_THINGS): in a full list the rocket takes the last place.
+    if (list.length >= MAX_DRAWN_THINGS) list[list.length - 1] = drawn(t);
+    else list.push(drawn(t));
     return true;
   }
   return false;
