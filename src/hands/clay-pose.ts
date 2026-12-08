@@ -726,7 +726,7 @@ export function poseClayHand(
         bone.matrixAutoUpdate = true;
         return;
       }
-      // the piece drawn longer along the sleeve's line from the elbow (sleeve.ts, upperStretch): a point of the built
+      // the piece drawn longer along the sleeve's line from the elbow (sleeve.ts, ArmAim.stretch): a point of the built
       // sleeve at z up the arm goes to forearmM + (z - forearmM) * stretch before the pose turns it. The bone's own
       // place, turn and size cannot say that (the line is not one of its axes), so its matrix is written here.
       const turn = part.restQ.clone().set(q[0], q[1], q[2], q[3]);
