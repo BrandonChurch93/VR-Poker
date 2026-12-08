@@ -99,8 +99,14 @@
 //   12:56 PM  film 63.31 s  rough 4.86 s   row file from 95a79816 merged with the upper line's 51255446 (not
 //             pushed), built folder from the upper line's 0d14b368
 //   1:14 PM   film 68.92 s  rough 5.17 s   row file and built folder from the upper line's dfd75a58
-//   So film reads 63.31 to 68.92 s in nine reads, over 60 s in every one; rough reads 3.57 to 5.95 s in thirteen,
-//   on both sides of 5 s.
+//   3:45 PM   film 62.94 s  rough 4.49 s   row file from e0043d8a, in the browser page group read whole (that
+//             read ended 3:45:01 PM); built folder of 2:24:04 PM from agent/page-brand (only tests differ in the
+//             commits after it)
+//   4:56 PM   film 60.94 s  rough 4.79 s   row file from 45a9c125 with B4225's lines below already in the head
+//             and these two lines not yet (comments only), the same built folder; the file alone, 1 failed |
+//             1 passed (2), 169.39 s, ended 4:56:58 PM
+//   So film reads 60.94 to 68.92 s in eleven reads, over 60 s in every one; rough reads 3.57 to 5.95 s in
+//   fifteen, on both sides of 5 s. (Before 3:45 PM this line said 63.31 to 68.92 s in nine and thirteen.)
 // EVERY READ OF THIS FILE ON A CLOUD MACHINE WITH A TESLA T4 CARD (MEASURED; one job each; the launcher outside
 // the repo as said above; drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)" unless said):
 //   12:00 PM  three runs, 2 failed (2) each: the launcher's own --enable-features line, no WebGL2, not drawn
@@ -115,6 +121,33 @@
 //   NOT this file: the row's steps outside it (above) read rough 5.34 s once on the card in the first job;
 //   that one stays UNKNOWN by name and has not come again.
 //   Any other machine, any other card, a headed browser, a headset: UNKNOWN.
+//
+// B4225 (2): THE FILM RELOAD PHASE BY PHASE ON SOFTWARE DRAWING. One read, MEASURED Dec 8, 2026, 4:46:00 to
+// 4:52:21 PM MT, alone on the builder's machine (load 0.23 before), the folder built from agent/page-brand at
+// 2:24:04 PM (only tests differ between that build and 45a9c125), Chrome for Testing at 1280x720,
+// ?tier=film&seed=7&sw=0 behind a no-store server, seated 2 s, then reloaded. NOT this file: the row's steps
+// in a script outside the repo that also times the page's own calls. Drawer "ANGLE (Google, Vulkan 1.3.0
+// (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)". Seconds from the reload being asked:
+//   before the new document is taken   0 to 64.17 s: the document's ask is at the server at 0.10 s and the
+//             document is whole at 0.10 s; the commit is at 64.17 s; meanwhile the drawer process used 227.56 s
+//             of processor and the page's process 3.33 s. No page file is asked for in this part.
+//   fetch     64.35 to 80.75 s, 53 files, 125.57 MB; the script, shapes and pictures (32 files, 87.86 MB of
+//             js, glb, webp) are in by 65.15 s; the six sound packs (26.40 MB) run on to 80.75 s
+//   parse     pictures decoded 65.08 to 68.07 s (138 decodes); sound decoded 65.88 to 80.85 s (499 decodes);
+//             10.68 s of script on the page thread between the commit and Sit offered
+//   upload    pictures 65.28 to 79.73 s (499 calls, 1.16 s on the page thread); shapes 69.20 to 79.73 s
+//             (1,177 calls, 0.02 s); 99 programs made 69.31 to 79.73 s, the page waiting 8.83 s in all on the
+//             drawer for their results (longest single wait 1.29 s)
+//   first frame   the page's first frame tick 64.35 s; its first draw call 69.41 s (5.24 s after the commit);
+//             Sit offered 80.82 s (16.65 s after the commit). When the first picture reached the screen:
+//             UNKNOWN (the page thread cannot see it; no picture was taken).
+//   So the bar of this file (ask to commit) is on the first part only; fetch, parse, upload and first frame
+//   together are the 16.65 s after it. The first load of the same run offered Sit at 35.71 s; an earlier run
+//   on an older folder read 20.07 s; that difference is not looked into.
+// WHOSE BAR THE 5 s IS. It was written on the builder's machine before any mend (above). A search for
+// "reload" in kit/ and config/ at 45a9c125 finds no budget for it (two unrelated lines in kit/PROGRESS.md), so
+// it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
+// on film in any read above. A headset: UNKNOWN. The bar does not move.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
