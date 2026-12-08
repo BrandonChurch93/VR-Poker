@@ -1791,6 +1791,21 @@ const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Qu
   return at ? { at, q } : null;
 };
 
+/**
+ * Whether a place on the felt is under a man's drawn head, for a thing `r` wide and `tall` half high: read from
+ * the felt to the head's own top (UNDER_HEAD), as a leg straight down onto the place goes.
+ */
+const isUnderAHead = (heads: HeadsSaid | undefined, x: number, z: number, r: number, tall: number): boolean => {
+  if (heads === undefined) return false;
+  // First by the head's middle alone: farther from it, flat, than its longest half size and the thing's reach, no part of it is over the place.
+  let near = false;
+  for (let i = 0; i < heads.length && !near; i++) {
+    const h = heads[i];
+    if (!h || !h.p || !h.halfM) continue;
+    near = hyp2(x - h.p[0], z - h.p[2]) < Math.max(h.halfM[0], h.halfM[1], h.halfM[2]) + r + LET_GO.manClearM;
+  }
+  return near && headTopOnLeg(heads, x, TABLE.feltY + tall, z, x, UNDER_HEAD.topM, z, tall, r, UNDER_HEAD.stepM) !== -Infinity;
+};
 /** The glass let go: upright on that tick, down to the felt under the hand, and on from there, on the felt, to the nearest free place if that one is not free. */
 const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
   t.data.tip = false;
@@ -1803,17 +1818,7 @@ const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
   // glass through his head, so the glass does not go down there but on the nearest place that is not under one.
   // Read from the felt to the head's own top, as wide and as tall as the glass stands.
   const tall = halfOf(ghostAt(t, [t.p[0], t.p[2]], up));
-  const underAHead = (x: number, z: number): boolean => {
-    if (heads === undefined) return false;
-    // First by the head's middle alone: farther from it, flat, than its longest half size and the glass's reach, no part of it is over the place.
-    let near = false;
-    for (let i = 0; i < heads.length && !near; i++) {
-      const h = heads[i];
-      if (!h || !h.p || !h.halfM) continue;
-      near = hyp2(x - h.p[0], z - h.p[2]) < Math.max(h.halfM[0], h.halfM[1], h.halfM[2]) + r + LET_GO.manClearM;
-    }
-    return near && headTopOnLeg(heads, x, TABLE.feltY + tall, z, x, UNDER_HEAD.topM, z, tall, r, UNDER_HEAD.stepM) !== -Infinity;
-  };
+  const underAHead = (x: number, z: number): boolean => isUnderAHead(heads, x, z, r, tall);
   // Under the hand, on the felt.
   let down: Flat = [t.p[0], t.p[2]];
   const far = hyp2(down[0], down[1]);
@@ -1947,10 +1952,23 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
  * of the five let-go things keeps the rule of the rest (stepLetGoRest) as after any let-go. False, with
  * nothing written, when `to` is not on the felt.
  */
-export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat, heads?: HeadsSaid): boolean => {
-  if (!t || !hasKind(t.kind) || !Number.isFinite(to[0]) || !Number.isFinite(to[1]) || groundAt(to[0], to[1]).name !== "felt") return false;
+export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, heads?: HeadsSaid): boolean => {
+  if (!t || !hasKind(t.kind) || !Number.isFinite(asked[0]) || !Number.isFinite(asked[1]) || groundAt(asked[0], asked[1]).name !== "felt") return false;
   const list = things.list;
   const endQ = qUnit(q);
+  // THE LEG DOWN ONTO A PLACE UNDER A HEAD (the lead's B3172 (6), Dec 7, 2026). The leg straight down onto a place
+  // under a man's drawn head goes through his head. As your glass is not stood under one (glassDown): the thing
+  // is sent to the nearest free place that is not under a head. With no such place, to the place asked.
+  let to: Flat = asked;
+  if (heads) {
+    const lying = ghostAt(t, asked, endQ);
+    const wide = turnBetween(qUnit(t.q), endQ) > 1 ? hyp3(kindOf(t.kind).size[0], kindOf(t.kind).size[1], kindOf(t.kind).size[2]) / 2 : Math.max(reachOf(t), reachOf(lying));
+    const tall = halfOf(lying);
+    if (isUnderAHead(heads, asked[0], asked[1], wide, tall)) {
+      const free = freeGridPlaceNear(list, t, endQ, asked, Infinity, (x, z) => !isUnderAHead(heads, x, z, wide, tall));
+      if (free) to = free;
+    }
+  }
   const ghost = ghostAt(t, to, endQ);
   const turns = turnBetween(qUnit(t.q), endQ) > 1;
   const size = kindOf(t.kind).size;
@@ -2001,8 +2019,8 @@ export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat, heads?:
     for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);
     const turnOn = pts.length - 1;
     if (high > endY + 1e-6) pts.push([to[0], endY, to[1], 0]);
-    // Whether it meets a head before its leg down. (The leg down onto a place under a head is not handled here:
-    // no place aside mends it, so it is not what sends the thing aside.)
+    // Whether it meets a head before its leg down. (The leg down onto a place under a head is not what sends the
+    // thing aside: no place aside mends it. The place itself is chosen above so that it is not under one.)
     const down = heads !== undefined && high > endY + 1e-6 && headTopOnLeg(heads, to[0], high, to[1], to[0], endY, to[1], hh, hr, LET_GO.sampleM) !== -Infinity;
     return { pts, turnOn, meets: heads !== undefined && wayMeetsAHead(heads, [sx, sy, sz], down ? pts.slice(0, -1) : pts, hh, hr) };
   };
