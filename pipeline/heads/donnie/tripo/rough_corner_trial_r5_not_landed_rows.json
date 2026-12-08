@@ -1,0 +1,433 @@
+{
+ "what": "B2966 (the 54 px): trial r5 of rough under /tmp, NOT landed, named to no one = trial r1 (sha256 c94718d92d850da14b2e9db5bfb6181ba4a8142effe15069864d82cf80e92496) with points_ride_with_points.py --pairs 6551:6476;6536:6476;2803:6545 --shapes all; sha256 fe3867bf7894925c1f93e18562ff05c660d708778238ac741f4546152302e783, 3,543,180 B. Read by box_px_what.py on gl, 26.3, 1600x900; boxes laugh 700,515,885,615, widest 700,560,885,695, jaw1 700,555,885,725.",
+ "tool": {
+  "named": [
+   {
+    "point": 6551,
+    "pointsAtItsPlace": [
+     6551
+    ],
+    "ridesWith": 6476,
+    "standsFromItAtRestMm": 0.29,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -0.23,
+     -0.13,
+     -3.22
+    ]
+   },
+   {
+    "point": 6536,
+    "pointsAtItsPlace": [
+     6536
+    ],
+    "ridesWith": 6476,
+    "standsFromItAtRestMm": 1.04,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     0.27,
+     -0.94,
+     -4.11
+    ]
+   },
+   {
+    "point": 2803,
+    "pointsAtItsPlace": [
+     859,
+     2803,
+     2852
+    ],
+    "ridesWith": 6545,
+    "standsFromItAtRestMm": 0.69,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -0.08,
+     -0.8,
+     -1.28
+    ]
+   }
+  ],
+  "pointsAtRestMoved": 0
+ },
+ "shapesWhoseBytesChanged": 38,
+ "r5": {
+  "laugh": {
+   "px": 33,
+   "groups": [
+    {
+     "px": 9,
+     "box": [
+      726,
+      533,
+      729,
+      539
+     ]
+    },
+    {
+     "px": 6,
+     "box": [
+      730,
+      543,
+      733,
+      548
+     ]
+    },
+    {
+     "px": 6,
+     "box": [
+      735,
+      552,
+      738,
+      557
+     ]
+    },
+    {
+     "px": 5,
+     "box": [
+      773,
+      590,
+      778,
+      592
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      836,
+      525,
+      840,
+      526
+     ]
+    },
+    {
+     "px": 3,
+     "box": [
+      784,
+      593,
+      787,
+      594
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 5,
+   "rowsWithTheMostPx": {
+    "3800": 6,
+    "3769": 4,
+    "3796": 4,
+    "1131": 4,
+    "3799": 3,
+    "1113": 3,
+    "1130": 3,
+    "3911": 2
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2071,
+    "the skin": 347,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   }
+  },
+  "widest": {
+   "px": 61,
+   "groups": [
+    {
+     "px": 23,
+     "box": [
+      750,
+      578,
+      758,
+      588
+     ]
+    },
+    {
+     "px": 15,
+     "box": [
+      754,
+      607,
+      758,
+      617
+     ]
+    },
+    {
+     "px": 12,
+     "box": [
+      755,
+      619,
+      761,
+      623
+     ]
+    },
+    {
+     "px": 8,
+     "box": [
+      758,
+      589,
+      759,
+      597
+     ]
+    },
+    {
+     "px": 3,
+     "box": [
+      779,
+      631,
+      782,
+      632
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 6,
+   "rowsWithTheMostPx": {
+    "3778": 13,
+    "2887": 9,
+    "1082": 6,
+    "3769": 6,
+    "3781": 6,
+    "6381": 4,
+    "3822": 4,
+    "3882": 2
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 3857,
+    "the head's own lining": 1526,
+    "the skin": 735,
+    "no triangle": 206,
+    "a skin row from under the skin at rest, no skin close behind": 16
+   }
+  },
+  "jaw1": {
+   "px": 25,
+   "groups": [
+    {
+     "px": 8,
+     "box": [
+      754,
+      595,
+      758,
+      599
+     ]
+    },
+    {
+     "px": 7,
+     "box": [
+      752,
+      590,
+      754,
+      595
+     ]
+    },
+    {
+     "px": 5,
+     "box": [
+      778,
+      607,
+      783,
+      608
+     ]
+    },
+    {
+     "px": 5,
+     "box": [
+      784,
+      608,
+      788,
+      610
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 8,
+   "rowsWithTheMostPx": {
+    "3778": 9,
+    "1131": 5,
+    "1130": 3,
+    "3803": 2,
+    "1132": 2,
+    "3788": 1,
+    "3787": 1,
+    "6390": 1
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2974,
+    "the skin": 1071,
+    "the head's own lining": 1020,
+    "no triangle": 300,
+    "a pair's row": 17,
+    "a skin row from under the skin at rest, no skin close behind": 1,
+    "a row that lies under the skin at rest": 1
+   }
+  }
+ },
+ "r1": {
+  "laugh": {
+   "px": 33,
+   "groups": [
+    {
+     "px": 12,
+     "box": [
+      730,
+      543,
+      736,
+      553
+     ]
+    },
+    {
+     "px": 9,
+     "box": [
+      726,
+      533,
+      729,
+      539
+     ]
+    },
+    {
+     "px": 5,
+     "box": [
+      773,
+      590,
+      778,
+      592
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      836,
+      525,
+      840,
+      526
+     ]
+    },
+    {
+     "px": 3,
+     "box": [
+      784,
+      593,
+      787,
+      594
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 7,
+   "rowsWithTheMostPx": {
+    "3800": 6,
+    "3799": 6,
+    "3769": 4,
+    "3796": 4,
+    "1131": 4,
+    "1130": 3,
+    "3911": 2,
+    "3912": 2
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2067,
+    "the skin": 347,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   }
+  },
+  "widest": {
+   "px": 54,
+   "groups": [
+    {
+     "px": 23,
+     "box": [
+      750,
+      578,
+      758,
+      588
+     ]
+    },
+    {
+     "px": 12,
+     "box": [
+      755,
+      619,
+      761,
+      623
+     ]
+    },
+    {
+     "px": 8,
+     "box": [
+      758,
+      589,
+      759,
+      597
+     ]
+    },
+    {
+     "px": 8,
+     "box": [
+      754,
+      613,
+      758,
+      617
+     ]
+    },
+    {
+     "px": 3,
+     "box": [
+      779,
+      631,
+      782,
+      632
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 6,
+   "rowsWithTheMostPx": {
+    "2887": 9,
+    "1082": 6,
+    "3769": 6,
+    "3781": 6,
+    "3778": 6,
+    "3822": 4,
+    "6381": 4,
+    "3882": 2
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 3857,
+    "the head's own lining": 1522,
+    "the skin": 735,
+    "no triangle": 206,
+    "a skin row from under the skin at rest, no skin close behind": 16
+   }
+  },
+  "jaw1": {
+   "px": 10,
+   "groups": [
+    {
+     "px": 5,
+     "box": [
+      778,
+      607,
+      783,
+      608
+     ]
+    },
+    {
+     "px": 5,
+     "box": [
+      784,
+      608,
+      788,
+      610
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 9,
+   "rowsWithTheMostPx": {
+    "1131": 5,
+    "1130": 3,
+    "1132": 2
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2974,
+    "the skin": 1071,
+    "the head's own lining": 1024,
+    "no triangle": 300,
+    "a pair's row": 17,
+    "a skin row from under the skin at rest, no skin close behind": 1,
+    "a row that lies under the skin at rest": 1
+   }
+  }
+ },
+ "read": "r5 against r1, skin drawn inside the opening: laugh 33 against 33 px (the 12 px group is two groups of 6), widest 61 against 54, jaw1 25 against 10. Not kept. r1 stands as the nearest reached on the laugh (33 px against the candidate's 54); the bar is 0 px."
+}
