@@ -86,10 +86,12 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
       await page.evaluate(() => document.querySelector<HTMLButtonElement>("#sit")!.click());
       await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
       await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
+      // The machine, in the page's own words (the graphics driver's name: "SwiftShader" is software drawing, no graphics card).
+      const machine = await page.evaluate(() => String((window as unknown as { vrPoker: { info(): { renderer?: unknown } } }).vrPoker.info().renderer ?? "unknown"));
       const t1 = Date.now();
       await page.reload({ waitUntil: "commit", timeout: 300_000 });
       const commit = (Date.now() - t1) / 1000;
-      console.info(`B3635 (4) ${tier}: Sit offered ${sitOffered.toFixed(2)} s after the address; reload of the seated page committed after ${commit.toFixed(2)} s (bar ${BAR_S} s)`);
+      console.info(`B3635 (4) ${tier}: Sit offered ${sitOffered.toFixed(2)} s after the address; reload of the seated page committed after ${commit.toFixed(2)} s (bar ${BAR_S} s); drawn by: ${machine}`);
       return commit;
     } finally {
       await context.close();
