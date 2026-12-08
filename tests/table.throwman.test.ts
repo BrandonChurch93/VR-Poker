@@ -542,8 +542,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // ticks. Read at a slow and at a fast hand, and with the hand going on 1.0 m past his head without a stop.
   // "Behind": not where `keepOut` alone puts it for the hand's place on that tick (where it was put before the
   // going round). "Clear": the hand's own place is in no solid on that tick.
-  /** The camera is taken over the felt and carried through the middle of the drawn head and `past` on, `speed` a tick, then 60 ticks at rest. */
-  const carriedPast = (d: Drawn, speed: number, past: number) => {
+  /** The camera is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const carriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const kind = "camera";
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -566,8 +566,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] };
     };
     const from = OVER_FELT;
-    const len = far3(from, d.p);
-    const to: Vec3 = [d.p[0] + ((d.p[0] - from[0]) * past) / len, d.p[1] + ((d.p[1] - from[1]) * past) / len, d.p[2] + ((d.p[2] - from[2]) * past) / len];
+    const len = far3(from, via);
+    const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     hand(from);
     world.hands.right.pinch = 1;
     world.hands.right.holds = t.id;
@@ -595,7 +595,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         clearMost = Math.max(clearMost, off);
       }
     }
-    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at) };
+    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9 };
   };
   it("carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end", () => {
     const lines: string[] = [];
@@ -617,6 +617,30 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
       expect(g.clearTicks, `${said}: ticks away from a hand that is clear of his head`).toBeLessThanOrEqual(8);
       expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // A HELD THING THROUGH HIS POST UNDER HIS SHOULDERS (the table's list, Dec 8, 2026). Under his shoulders a man
+  // is his post, and a held thing's way round (heldRound) went round heads only: the hand through his seat's
+  // axis put the thing at the post's far side in one tick. The bars are the row's above, at his head.
+  it("carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof carriedPast> }[] = [];
+    for (const h of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = carriedPast(UPRIGHT, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks; away from a hand clear of him on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED a camera held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.most, `${said}: its largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+      expect(g.offMost, `${said}: from the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
     }
   }, 60000);
 
