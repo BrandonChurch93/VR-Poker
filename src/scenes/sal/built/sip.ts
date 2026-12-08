@@ -1357,7 +1357,12 @@ export const makeSipRig = (
         _stackInvPool[si]!.set(s.q[0], s.q[1], s.q[2], s.q[3]).invert();
       }
 
-      const measurePen = (): number => {
+      // How deep the deepest point of his right arm's skin stands in the roll or a stack. `anyIn`: what a try
+      // of the elbow or of the lift asks, which is only whether any point is still inside; it gets the first
+      // one found, and no more points are placed. The tries that found him still in measured every point to
+      // the end for a depth nobody read (the lead's B3371, B3712: 0.238 ms a draw in the dearest 1,000 ticks
+      // of seed 2's night, film). The first measure of a call is made whole: its depth is `did.pen`.
+      const measurePen = (anyIn = false): number => {
         let maxPen = 0;
         for (let pi = 0; pi < handRPacks.length; pi++) {
           const p = handRPacks[pi]!;
@@ -1414,6 +1419,7 @@ export const makeSipRig = (
                 const penR = rollR - Math.hypot(_vLocalProp.x, _vLocalProp.z);
                 if (penR > 0) {
                   const pen = penY < penR ? penY : penR;
+                  if (anyIn) return pen;
                   if (pen > maxPen) maxPen = pen;
                 }
               }
@@ -1429,6 +1435,7 @@ export const makeSipRig = (
               const qz = stackHZ - Math.abs(_vLocalProp.z);
               if (qz <= 0) continue;
               const pen = qx < qy ? (qx < qz ? qx : qz) : (qy < qz ? qy : qz);
+              if (anyIn) return pen;
               if (pen > maxPen) maxPen = pen;
             }
           }
@@ -1459,7 +1466,7 @@ export const makeSipRig = (
         handR.parent!.getWorldQuaternion(_qParent);
         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
         upperR.updateMatrixWorld(true);
-        return measurePen();
+        return measurePen(true);
       };
 
       // Stage 1: minimal elbow swivel keeping hand_R at exact original world pose (0.00 mm drift).
@@ -1493,7 +1500,7 @@ export const makeSipRig = (
           did.pl = 1.0;
           did.lift = lift;
         }
-        if (measurePen() <= 0) break;
+        if (measurePen(true) <= 0) break;
         lift += 0.008;
       }
       return true;
