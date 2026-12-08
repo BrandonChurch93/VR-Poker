@@ -1732,3 +1732,25 @@ the stick. The bench's page is not the row's (the row opens `mode=capture&line=F
 page). What the stills do show: the fitted pair's part still has 0 px of the lower row in the picture; along the read columns the lowest opening px are the
 hollow's (part 5) or the stick's unlit underside, and the px under them are skin. The two pairs' edges differ by at most 1 px outside columns 298 to 311,
 and there by up to 9 px: the unfitted pair has tooth-coloured px of its piece lying on the lip beside the stick, the fitted pair has none.
+
+## B3571 (5), B3677 (2): the leaving-out trial for Vince's nine dots (7:35 AM MT, Dec 8)
+
+Tools: `vdotwho.py <head> x,y ...` (the piece's front-facing triangles behind a px of the far frame, by this file's own depth buffer, 64 points a px);
+`vdiff.py <name> ...` (vrow.sh's six rough laugh stills of a trial against the base's, px by px; env VDOT for a dot's 3 by 3 in the flat pair).
+Heads: the head in hand at the joiner's tip fbc3cc5d (rough blob f12b7c71) as is; E2 = it with triangle 11914 emptied; E3 = it with 11914 and the 11
+triangles vdotwho.py names behind the 4 single px emptied (9767, 9768, 9756, 12197, 12622, 10957, 10959, 9870, 8862, 9876, 10570), each by
+`bigtris.py --empty --only`. Draws on the page over b09bcdfe5 (/tmp/wt26), rough, one at a time, load under 4.
+
+MEASURED. `bigtris.py --part 1 --min 8 --list`: 11914 (points 5915, 5906, 5898) is no band of the gum: it is the outer face, root to near the crown,
+of one tooth of the upper row (the fourth from his left end); the upper row is 818 triangles in 16 joined teeth, the gum 525, the hollow 804.
+The dots in the flat pair are single blended px on the skin's grey (208,191,191): the sliver's 5 read (221,175,175), toward the upper row's red; 671,443,
+654,594 and 627,635 read (220,202,202), toward the hollow's white; 383,497 reads (220,176,201), toward the gum's colour.
+vdotwho.py: at all 9 px its own depth buffer finds skin at 64 of 64 points (the piece 10 to 80 mm behind): this file does not reproduce the dots, so the
+skin's gap that lets them show is UNKNOWN (the pose is the one STATED by Vince's head's builder, not read off the page).
+Far frame (seed 2, tick 3,998, night.open, eye 0,1.25,0.898, 13.3 degrees, 1,280 by 720, mouth at 768,461), flat pair, the opening 5,463 px each time:
+as is 9 dots (the same 9 px as on b09's own rough 9d975468); E2 4 dots (671,443; 383,497; 654,594; 627,635); E3 1 dot (654,594, still (220,202,202):
+a triangle vdotwho.py does not name).
+The 0 px bar (the laugh, rough, front 13.3, seat 13.3, seat 26.3; plain and mask; against /tmp/mouth-proof/vrow/base): E2 0 px differ in all six
+stills; E3 362 px differ (front 149 and 149, seat13 24 and 24, seat26 8 and 8), at his right end of the upper row.
+So: leaving out 11914 clears 5 of the 9 within the 0 px bar; the 4 single px are not cleared within it (E3 is over the bar and still leaves 1).
+Dots on Vince: NOT MET (9 as is; 4 with 11914 left out, a trial, not a mend). Which of E3's 11 an eye sees is UNKNOWN (one trial, not eleven).
