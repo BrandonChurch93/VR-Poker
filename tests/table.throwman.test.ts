@@ -409,13 +409,15 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       worst = Math.max(worst, most);
       lines.push(`${kind} ${(most * 1000).toFixed(1)} mm (over 1.0 m ${(got.over * 1000).toFixed(1)} mm, lower ${(got.low * 1000).toFixed(1)} mm)`);
     }
-    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; NOT MET (B3006 (2)), the bar 50 mm: ${lines.join("; ")}`);
+    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; the bar 50 mm (the bar as it stood, B3006 (2)): ${lines.join("; ")}`);
     expect(worst, "the largest sideways step in a tick at any height").toBeLessThanOrEqual(0.05);
   };
-  it.fails("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+  // TRIAL (B3042 (3), Dec 7, 2026): with a thing stopped on an edge it comes down on (things.ts, movePiece) the
+  // two rows read met (upright 25.8 mm, leaning 27.9 mm), so their marks "NOT MET (B3006 (2))" are struck here.
+  it("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
     atEveryHeight("upright", UPRIGHT);
   }, 60000);
-  it.fails("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+  it("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
     atEveryHeight("leaning", LEANING);
   }, 60000);
 
