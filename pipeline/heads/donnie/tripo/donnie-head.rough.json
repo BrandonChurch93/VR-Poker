@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3542804,
- "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+ "bytes": 3550240,
+ "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -9138,6 +9138,445 @@
      }
     }
    }
+  }
+ },
+ "liningBandsNormalsAtTheLaugh": {
+  "says": "B3247 (1): the rough file's lining band over the tooth tops at the laugh, by lining_normals_at_a_mix.py --own-rim --rows-the-eye-sees on the rough file of sha256 22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5 (the same step as film's): the rim's points get their own copies for the lining's rows, with a normal turned toward the seat's eye at the laugh's mix; no point moved, no skin row changed, no point of a skin row changed (by the tool's report below)",
+  "readSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "report": {
+   "tool": "pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py",
+   "read": {
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   },
+   "written": {
+    "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+    "bytes": 3550240
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "rimBoxMm": [
+    -36.0,
+    -92.0,
+    20.0,
+    36.0,
+    -85.0,
+    36.0
+   ],
+   "rimNormalYUnder": -0.5,
+   "k": 1.0,
+   "eyeMm": [
+    333.7,
+    -46.3,
+    1115.1
+   ],
+   "onlyRowsTheEyeSees": true,
+   "bandsRowsWoundAwayFromTheEye": [
+    7633,
+    7648,
+    7650,
+    7654
+   ],
+   "rimPoints": 13,
+   "rimsXFromToMm": [
+    -23.7,
+    24.6
+   ],
+   "bandsRows": [
+    7632,
+    7633,
+    7635,
+    7648,
+    7650,
+    7651,
+    7652,
+    7654,
+    7936,
+    7937,
+    7944,
+    7947,
+    7948,
+    7949,
+    7950,
+    7955,
+    7956,
+    7957
+   ],
+   "firstRingPoints": 4,
+   "pointsWhoseNormalChanged": 4,
+   "pointsOfTheHeadsDrawBefore": 6664,
+   "pointsAdded": 13,
+   "pointsOfASkinRowChanged": 0,
+   "pointsMoved": 0,
+   "skinRowsChanged": 0,
+   "otherDrawsArraysReadTheSame": 28,
+   "picturesBytesTheSame": true,
+   "points": [
+    {
+     "point": 3158,
+     "atRestMm": [
+      -17.0,
+      -88.7,
+      27.6
+     ],
+     "normalBefore": [
+      0.084,
+      -0.989,
+      -0.125
+     ],
+     "normalAfter": [
+      -0.503,
+      -0.382,
+      0.775
+     ],
+     "turnedDeg": 76.2,
+     "rowsRoundIt": 5,
+     "normalAfterTowardTheEye": 0.567
+    },
+    {
+     "point": 3160,
+     "atRestMm": [
+      2.2,
+      -89.2,
+      31.1
+     ],
+     "normalBefore": [
+      0.04,
+      -0.983,
+      -0.177
+     ],
+     "normalAfter": [
+      0.145,
+      0.12,
+      0.982
+     ],
+     "turnedDeg": 106.6,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.985
+    },
+    {
+     "point": 3161,
+     "atRestMm": [
+      -7.9,
+      -88.8,
+      30.2
+     ],
+     "normalBefore": [
+      -0.024,
+      -1.0,
+      -0.002
+     ],
+     "normalAfter": [
+      -0.205,
+      0.047,
+      0.978
+     ],
+     "turnedDeg": 92.5,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.869
+    },
+    {
+     "point": 3171,
+     "atRestMm": [
+      16.1,
+      -88.5,
+      28.8
+     ],
+     "normalBefore": [
+      -0.019,
+      -0.998,
+      -0.055
+     ],
+     "normalAfter": [
+      0.35,
+      -0.608,
+      0.712
+     ],
+     "turnedDeg": 55.8,
+     "rowsRoundIt": 6,
+     "normalAfterTowardTheEye": 0.763
+    }
+   ],
+   "rimsOwnCopies": [
+    {
+     "point": 6664,
+     "copyOf": 732,
+     "atRestMm": [
+      24.6,
+      -89.1,
+      25.0
+     ],
+     "normalOfThePointItCopies": [
+      -0.114,
+      -0.992,
+      0.057
+     ],
+     "normal": [
+      0.555,
+      -0.682,
+      0.477
+     ],
+     "awayDeg": 50.2,
+     "normalTowardTheEye": 0.587,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6665,
+     "copyOf": 743,
+     "atRestMm": [
+      -23.7,
+      -89.4,
+      25.1
+     ],
+     "normalOfThePointItCopies": [
+      0.095,
+      -0.993,
+      0.074
+     ],
+     "normal": [
+      -0.555,
+      0.217,
+      0.803
+     ],
+     "awayDeg": 102.1,
+     "normalTowardTheEye": 0.588,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6666,
+     "copyOf": 799,
+     "atRestMm": [
+      -19.2,
+      -88.7,
+      27.4
+     ],
+     "normalOfThePointItCopies": [
+      -0.129,
+      -0.87,
+      0.475
+     ],
+     "normal": [
+      -0.549,
+      0.231,
+      0.803
+     ],
+     "awayDeg": 75.4,
+     "normalTowardTheEye": 0.594,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6667,
+     "copyOf": 844,
+     "atRestMm": [
+      16.4,
+      -87.9,
+      29.5
+     ],
+     "normalOfThePointItCopies": [
+      0.096,
+      -0.92,
+      0.379
+     ],
+     "normal": [
+      0.214,
+      0.03,
+      0.976
+     ],
+     "awayDeg": 68.7,
+     "normalTowardTheEye": 0.998,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 6668,
+     "copyOf": 860,
+     "atRestMm": [
+      -11.7,
+      -88.1,
+      30.3
+     ],
+     "normalOfThePointItCopies": [
+      -0.102,
+      -0.921,
+      0.375
+     ],
+     "normal": [
+      -0.311,
+      -0.197,
+      0.93
+     ],
+     "awayDeg": 55.8,
+     "normalTowardTheEye": 0.782,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 6669,
+     "copyOf": 979,
+     "atRestMm": [
+      0.0,
+      -88.7,
+      31.7
+     ],
+     "normalOfThePointItCopies": [
+      0.016,
+      -0.932,
+      0.362
+     ],
+     "normal": [
+      -0.014,
+      0.377,
+      0.926
+     ],
+     "awayDeg": 90.9,
+     "normalTowardTheEye": 0.892,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 6670,
+     "copyOf": 2827,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 6671,
+     "copyOf": 6475,
+     "atRestMm": [
+      8.2,
+      -88.3,
+      30.6
+     ],
+     "normalOfThePointItCopies": [
+      0.056,
+      -0.927,
+      0.371
+     ],
+     "normal": [
+      0.02,
+      0.68,
+      0.733
+     ],
+     "awayDeg": 110.9,
+     "normalTowardTheEye": 0.727,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6672,
+     "copyOf": 6489,
+     "atRestMm": [
+      -5.8,
+      -88.4,
+      31.0
+     ],
+     "normalOfThePointItCopies": [
+      -0.043,
+      -0.928,
+      0.369
+     ],
+     "normal": [
+      -0.062,
+      0.491,
+      0.869
+     ],
+     "awayDeg": 97.6,
+     "normalTowardTheEye": 0.823,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6673,
+     "copyOf": 6525,
+     "atRestMm": [
+      20.5,
+      -88.5,
+      27.2
+     ],
+     "normalOfThePointItCopies": [
+      -0.009,
+      -0.975,
+      0.223
+     ],
+     "normal": [
+      0.484,
+      -0.801,
+      0.352
+     ],
+     "awayDeg": 31.2,
+     "normalTowardTheEye": 0.447,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6674,
+     "copyOf": 6539,
+     "atRestMm": [
+      -15.4,
+      -88.4,
+      28.8
+     ],
+     "normalOfThePointItCopies": [
+      -0.116,
+      -0.897,
+      0.426
+     ],
+     "normal": [
+      -0.537,
+      -0.223,
+      0.813
+     ],
+     "awayDeg": 52.5,
+     "normalTowardTheEye": 0.598,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6675,
+     "copyOf": 6647,
+     "atRestMm": [
+      18.5,
+      -88.2,
+      28.4
+     ],
+     "normalOfThePointItCopies": [
+      0.043,
+      -0.952,
+      0.303
+     ],
+     "normal": [
+      0.489,
+      -0.735,
+      0.471
+     ],
+     "awayDeg": 30.3,
+     "normalTowardTheEye": 0.565,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 6676,
+     "copyOf": 6648,
+     "atRestMm": [
+      22.6,
+      -88.8,
+      26.1
+     ],
+     "normalOfThePointItCopies": [
+      -0.062,
+      -0.988,
+      0.141
+     ],
+     "normal": [
+      0.567,
+      -0.659,
+      0.494
+     ],
+     "awayDeg": 46.7,
+     "normalTowardTheEye": 0.609,
+     "rowsRoundIt": 2
+    }
+   ]
   }
  }
 }
