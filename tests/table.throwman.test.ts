@@ -273,6 +273,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(Math.abs(got.seat - got.r.post), "from his post and its own radius").toBeLessThanOrEqual(0.01);
   });
 
+  // (The lead's B2970 (2), 5:11 PM MT: "it is put out along the ellipsoid's own normal at the place where it
+  // would enter, so from above it stops on the head. By this it never moves more than 50 mm in a tick, and it
+  // is never drawn more than 10 mm inside the solid. If the solver cannot hold all three at once, take your
+  // (c). Rows first, seen red.")
   // A THING THAT COMES DOWN ON HIM. Over his head's underside a man is his head alone, so a thing can come
   // down on his crown or on his shoulders (the post's top) from above. It is not put out sideways in one
   // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops there, it is said hit on him
@@ -283,13 +287,15 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const lowest = gapTo(d, [0, 9, 0], 0, 0).low;
     // The head seen from above, in 7,381 points of its skin: a fall line nearer one of them than the thing's radius comes down on it.
     const shadow: [number, number][] = [];
+    const skin: Vec3[] = [];
     for (let i = 0; i <= 60; i++) for (let j = 0; j < 121; j++) {
       const lat = -Math.PI / 2 + (Math.PI * i) / 60;
       const lon = (2 * Math.PI * j) / 121;
       const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
       shadow.push([d.p[0] + q[0], d.p[2] + q[2]]);
+      skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
     }
-    let falls = 0, over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
+    let falls = 0, up = 0, upAt = "", inHead = 0, inHeadAt = "", over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
     for (let ix = -4; ix <= 8; ix++) for (let iz = -4; iz <= 4; iz++) {
       const world: World = emptyWorld(config, config.seed);
       const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -314,11 +320,24 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       let px = t.p[0], pz = t.p[2], hit = 0, hits = 0;
       for (let i = 0; i < 240; i++) {
         const wasUnder = t.p[1] - half;
+        const wasY = t.p[1];
         step();
         for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { hits++; if (hit === 0) hit = h.speed; }
         const side = Math.sqrt((t.p[0] - px) ** 2 + (t.p[2] - pz) ** 2);
         const at = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`;
         if (wasUnder > OVER_TABLE) { if (side > over) { over = side; overAt = at; } } else if (side > low) { low = side; lowAt = at; }
+        if (t.p[1] - wasY > up) { up = t.p[1] - wasY; upAt = at; }
+        // How deep the head's skin stands in the thing at the end of the tick (7,381 points of it).
+        if (Math.abs(t.p[1] - d.p[1]) < 0.5 && Math.abs(t.p[0] - d.p[0]) < 0.5 && Math.abs(t.p[2] - d.p[2]) < 0.5) {
+          for (const q of skin) {
+            const dy = half - Math.abs(q[1] - t.p[1]);
+            if (dy <= inHead) continue;
+            const flat = r - Math.sqrt((q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2);
+            if (flat <= inHead) continue;
+            inHead = Math.min(dy, flat);
+            inHeadAt = at;
+          }
+        }
         px = t.p[0];
         pz = t.p[2];
         const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
@@ -330,7 +349,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       if (off) { clear++; if (hit > 0) clearSaid++; }
       if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
     }
-    return { falls, over, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+    return { falls, up, inHead, over, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
   };
   const comesDown = (name: string, d: Drawn) => {
     const lines: string[] = [];
@@ -345,7 +364,9 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         expect(got.least, `${kind}: the least speed of those hit rows`).toBeGreaterThan(2);
         expect(got.rows, `${kind}: hit rows on him in one fall`).toBeLessThanOrEqual(2);
         expect(got.clearSaid, `${kind}: falls clear of him said hit on Vince`).toBe(0);
-        expect(got.deepest, `${kind}: under his head's underside while over his post`).toBeLessThanOrEqual(0.03);
+        expect(got.up, `${kind}: the largest step up in a tick`).toBeLessThanOrEqual(0.05);
+        expect(got.inHead, `${kind}: his head's skin in the thing at a tick's end (B2970 (2): never more than 10 mm inside the solid)`).toBeLessThanOrEqual(0.01);
+        expect(got.deepest, `${kind}: under his head's underside while over his post (B2970 (2))`).toBeLessThanOrEqual(0.01);
         expect(got.inPost, `${kind}: at rest within his post`).toBe(0);
       });
     }
