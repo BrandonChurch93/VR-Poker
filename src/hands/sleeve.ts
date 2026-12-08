@@ -198,7 +198,22 @@ export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = con
   const a = norm(toElbow), b = norm(toShoulder);
   const mixed: Vec3 = [a[0] + (b[0] - a[0]) * far, a[1] + (b[1] - a[1]) * far, a[2] + (b[2] - a[2]) * far];
   if (len(mixed) < 1e-6) return solved;
-  const line = norm(mixed);
+  let line = norm(mixed);
+  // The elbow's height on the way over (the lead's B3318, 3): the bar under the eyes (SLEEVE.elbowBelowEyesM) rises
+  // by the reach's share times the gap up to the line's own height at the elbow, and the elbow is held at or under
+  // it. The two lines are mixed as lines and made a forearm long again, which lifts an elbow that stands above its
+  // wrist (MEASURED on the row's 20,000 wrists before this: 581 over that bar, by 68.0 mm at the most). Such an
+  // elbow is turned down, in the upright plane of its own line, onto the bar; under a bar more than a forearm below
+  // the wrist the forearm hangs straight down, which is where the turn ends, so the elbow does not jump as the bar
+  // comes into the forearm's reach.
+  const base = c.seat.eyeHeightM - SLEEVE.elbowBelowEyesM;
+  const bar = base + far * Math.max(0, wrist.p[1] + b[1] * SLEEVE.forearmM - base);
+  const up = Math.max(-1, (bar - wrist.p[1]) / SLEEVE.forearmM);
+  const flat = Math.hypot(line[0], line[2]);
+  if (line[1] > up && flat > 1e-9) {
+    const r = Math.sqrt(Math.max(0, 1 - up * up)) / flat;
+    line = [line[0] * r, up, line[2] * r];
+  }
   const elbow: Vec3 = [wrist.p[0] + line[0] * SLEEVE.forearmM, wrist.p[1] + line[1] * SLEEVE.forearmM, wrist.p[2] + line[2] * SLEEVE.forearmM];
   const handX = rot(wrist.q, [1, 0, 0]);
   return { ...solved, elbow, side: Math.abs(Math.asin(Math.max(-1, Math.min(1, dot(handX, line))))) };
