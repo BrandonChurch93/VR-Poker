@@ -18,14 +18,20 @@
 // drawn: the men's slices and the talk's are read on every tick. What the face does from the talk alone is NOT read
 // here.
 //
-// VINCE, SINCE THE LEAD'S B4063 (Dec 8, 2026): A READING, NO BAR. His one row of REACTIVE_LAUGH_ROWS, F1.17, ships as
-// its cue D2.r04, and the take is a breath, not a laugh (the sound's owner's measure, his B4057 line: 0.740 s, one
-// level pulse, 0 voiced frames of 61; B1549 keeps a row a laugh at 2 or more voiced pulses). The lead: "D2.r04
-// (F1.17) is a breath ... if you hold none [no breath act], the row plays on the face's one beat alone and no act
-// is built now." So the script's cue said with no laugh of the game under it has no laugh in the body, by rule,
-// and the bar of this file is not asked of him: his sayings are printed with the same counts, and the row holds
-// only that at least one is read. The laughs of the GAME that say the row still run under it (his action the
-// laugh, begun by the game, not by the row): counted in the print, named to the lead, ruled by nobody yet.
+// VINCE, SINCE THE LEAD'S B4063 AND B4069 (2) (Dec 8, 2026). His one row of REACTIVE_LAUGH_ROWS, F1.17, ships as its
+// cue D2.r04, and the take is a breath, not a laugh (the sound's owner's measure, his B4057 line: 0.740 s, one level
+// pulse, 0 voiced frames of 61; B1549 keeps a row a laugh at 2 or more voiced pulses). The row is out of the table of
+// beats and has no act: "if you hold none [no breath act], the row plays on the face's one beat alone and no act is
+// built now" (B4063). The bar STAYS A BAR for him (B4069 (2): "under a said breath of his the body is not at rest ...
+// Vince's three rows go in the expected class by name: the breath act is not built. So the file reads 0 failed and
+// the gap is printed on every run"). What the body has under his row while no breath act is built is the GAME's own
+// laugh, where the game began one and said the row; the script's cue said with no laugh of the game under it has
+// him at rest.
+// THE EXPECTED CLASS, BY NAME: the row of seed 1987, where the script's cue (D2.r04 from tick 33,685, said under
+// Donnie's D2.78) has him at rest on 43 of its 43 ticks. ONE row, not three: MEASURED on this tree, on seeds 2 and 3
+// every saying of the row (3 and 4) is under the game's own laugh on 43 of 43 ticks, so those two rows meet the bar
+// as it stands, and a row marked expected that passes is red. They are held to the bar plainly. All three move to
+// the breath's own bar (chest and head travel, one pulse) when the breath act is built (B4069 (4)).
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -41,6 +47,8 @@ const SEEDS = [1987, 2, 3] as const;
 const MEN = ["Vince", "Sal", "Donnie"] as const;
 type Man = (typeof MEN)[number];
 const STILL_MOST = 0;
+/** The seeds whose row of Vince is in the expected class (the lead's B4069 (2)): the breath act is not built, and the script's cue is said to him at rest. */
+const VINCE_BREATH_AT_REST: ReadonlySet<number> = new Set([1987]);
 const VINCE_ROWS = new Set<string>(REACTIVE_LAUGH_ROWS.Vince);
 for (const [id, row] of LINE) {
   const sound = (row as { sound_id?: string }).sound_id;
@@ -94,7 +102,8 @@ describe("B3772 (2): a laugh row that is said has the body's laugh under it (nig
       for (const man of MEN) expect(n.rows.filter((r) => r.man === man && r.heard).length, man).toBeGreaterThan(0);
     }, 240_000);
     for (const man of MEN) {
-      it(man === "Vince" ? `seed ${seed}, Vince: A READING, NO BAR (B4063: his one row, F1.17 as its cue D2.r04, is a breath and the body lays no laugh of the row's under it): his sayings of it are printed with the ticks his action is the laugh under them, and at least one is read` : `seed ${seed}, ${man}: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than ${STILL_MOST}`, async () => {
+      const expected = man === "Vince" && VINCE_BREATH_AT_REST.has(seed);
+      (expected ? it.fails : it)(man === "Vince" ? `seed ${seed}, Vince: said rows of his breath (F1.17 as its cue D2.r04) with the body at rest under them (0 ticks of his action the laugh): no more than ${STILL_MOST}${expected ? " [EXPECTED TO FAIL, B4069 (2): the breath act is not built; the script's cue is said to him at rest]" : ""}` : `seed ${seed}, ${man}: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than ${STILL_MOST}`, async () => {
         const n = await nightOf(seed);
         const mine = n.rows.filter((r) => r.man === man);
         const heard = mine.filter((r) => r.heard);
@@ -106,8 +115,7 @@ describe("B3772 (2): a laugh row that is said has the body's laugh under it (nig
           `MEASURED seed ${seed} (the night's end at tick ${n.tick}) ${man}: laugh rows said ${mine.length}, heard ${heard.length} (begun with no file ${mine.length - heard.length}, cut ${heard.filter((r) => r.cut !== null).length}); with 0 ticks of the body's laugh under them ${still.length}; with his action the laugh on 0 ticks ${noAct.length}; of the heard rows' ${ticks} ticks: his action the laugh ${share((r) => r.act)} %, a laugh laid over ${share((r) => r.laid)} %` +
             heard.map((r) => `\n  ${said(r)}`).join(""),
         );
-        if (man === "Vince") expect(heard.length, "sayings of his row read (an empty read is red)").toBeGreaterThan(0);
-        else expect(still.length, still.map(said).join(" | ")).toBeLessThanOrEqual(STILL_MOST);
+        expect(still.length, still.map(said).join(" | ")).toBeLessThanOrEqual(STILL_MOST);
       }, 240_000);
     }
   }
