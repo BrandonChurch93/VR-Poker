@@ -1,5 +1,5 @@
 {
- "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
+ "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\". `notes` (the lead's ruling B2384 (3), Dec 7, 2026): the lines the lead ruled to be written in PLAYED.md, each with its `ruling` and ending on it; the tool prints them as they stand here, under a heading of their own, and reads none of them from the code.",
  "entries": [
   {
    "id": "street.car_pass",
@@ -823,6 +823,16 @@
    "says": "the man's hand",
    "holds": "every action",
    "why": "the row says \"the man's hand\" and \"a man catches what was thrown\": an action of a man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
+  }
+ ],
+ "notes": [
+  {
+   "ruling": "B2359 (3)",
+   "line": "C1.03 (Vince, \"Pace yourself.\"): the game's list holds no voice file for it; when it plays no file sounds, it lasts its silent length and its caption is shared out over that time by characters (B2359 (3))."
+  },
+  {
+   "ruling": "B2359 (7)",
+   "line": "A line whose file is not on the site: a wait on it costs its whole bound once a press (B2359 (7))."
   }
  ]
 }

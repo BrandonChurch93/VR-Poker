@@ -35,6 +35,8 @@ export interface MenSkinGradeSpec {
   readonly grade: readonly [number, number, number];
   readonly roughMin: number;
   readonly feltStrength: number;
+  /** Optional film-tier feltStrength override (B2802: Vince film 0.205 clears +12 over-disc floor). */
+  readonly feltStrengthFilm?: number;
   readonly feltLo: number;
   readonly feltHi: number;
   readonly shadowHi: number;
@@ -50,9 +52,33 @@ export interface MenSkinGradeSpec {
 /** B1576 (6) / B1615 (2) / B1801 (4): lamp-scaled warm indirect fill on Sal's brow-to-lid skin band (0.24 + 0.12 = 0.36). */
 export const SAL_BROW_BAND_STRENGTH = 0.36;
 
-/** B1724 (1)-(2): lamp-scaled indirect fill on Vince's brow-to-lid socket band (both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than orange-red. */
-export const VINCE_BROW_BAND_STRENGTH = 0.25;
+/** B1724 (1)-(2) / B2765 (2) / B2802: lamp-scaled indirect fill on Vince's brow-to-lid socket band (0.42x of 0.25 = 0.105, both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than orange-red. */
+export const VINCE_BROW_BAND_STRENGTH = 0.105;
 export const VINCE_BROW_BAND_TINT: readonly [number, number, number] = [0.455, 1.138, 1.23];
+
+/** B2765 (2) / B2802 floors for Vince's upper-lid fold and brow band across rough and film tiers. */
+export const VINCE_LID_FOLD_FLOORS = {
+  maxPctSkinUnderLum15: 2.0,
+  minBrowLowerOutlineStep: 50,
+  minLumOverDisc: 12,
+} as const;
+
+export const checkVinceLidFoldFloors = (m: {
+  pctSkinUnderLum15: number;
+  browLowerOutlineStep?: number;
+  minLumOverDisc: number;
+}): string[] => {
+  const failed: string[] = [];
+  if (m.pctSkinUnderLum15 > VINCE_LID_FOLD_FLOORS.maxPctSkinUnderLum15) failed.push("fold_lt15");
+  if (
+    m.browLowerOutlineStep !== undefined &&
+    m.browLowerOutlineStep < VINCE_LID_FOLD_FLOORS.minBrowLowerOutlineStep
+  ) {
+    failed.push("brow_step");
+  }
+  if (m.minLumOverDisc < VINCE_LID_FOLD_FLOORS.minLumOverDisc) failed.push("over_disc");
+  return failed;
+};
 
 /** B1761 (2): lamp-scaled shade-modulated indirect fill on Donnie's brow-to-lid socket band (both tiers), skin-matched tint so hue stays within 2 deg of cheek. */
 export const DONNIE_BROW_BAND_STRENGTH = 0.12;
@@ -81,7 +107,8 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   vince: {
     grade: [0.54, 0.76, 0.86],
     roughMin: 0.95,
-    feltStrength: 0.31,
+    feltStrength: 0.161,
+    feltStrengthFilm: 0.205,
     feltLo: -0.24,
     feltHi: 0.52,
     shadowHi: 0.36,
@@ -194,26 +221,62 @@ export interface EyePointUniforms {
  * Lifted from 0.85 to 3.0 so the catchlight clears >= 235 lum on the dark disc
  * on both tiers while leaving every pixel outside the eyes unchanged.
  */
-export const EYE_SPEC_KNEE = 3.0;
+export const EYE_SPEC_KNEE = 3.60;
 
 /**
- * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6) / B1570 (3)).
- * Lifts Vince's eye whites to V1's target with zero new draws and zero new lights;
+ * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6) / B2808 / B2846 w72_cap 4/4).
+ * Neutral ivory fill with no flat-orange target so sclera keeps natural shading and 0 px over 235;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
-/** Linear diffuse radiance target `[R, G, B]` for Vince's shade-gated sclera fill (B1570 (3)): backs off as direct+indirect light rises so rest, laugh, and room.v1 t33 all stay within 12/ch of V1 and <= 17/ch apart with 0 px at 255 on both tiers. */
-export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80, 0.28, 0.145];
+export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.24, 0.28, 0.32];
+/** B2808 / B2846 (1): Vince uses neutral ivory lamp-scaled sclera fill + sphere/local-up upper-lid shade + diffuse ceiling with no flat-orange target. */
+export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
+/** B2765 (3) / B2808 / B2846 (1) w72_cap (4/4): upper-lid overhang shade on Vince's eyeball sphere via smooth sphere vector `wBall` and eyeball-local `+Y`. */
+export const VINCE_EYE_LID_SHADE = {
+  floor: 0.2,
+  lo: -0.24,
+  hi: 0.06,
+} as const;
+/** B2846 (1): linear diffuse ceiling on Vince's sclera (`directDiffuse + indirectDiffuse`) so 0 px exceed R 235 on both tiers without touching `directSpecular`. */
+export const VINCE_EYE_SCLERA_CAP = 0.72;
+/** B2765 (3) / B2808 / B2846 (1) floors for Vince's eye whites on both tiers (13.3 and 26.3 deg). */
+export const VINCE_EYE_WHITE_FLOORS = {
+  minLidShadeDrop: 25,
+  maxPxOver235: 0,
+  maxFlatPlateFrac: 0.3,
+  maxNoseStripDrop: 25,
+  maxFarUnderNear: 25,
+} as const;
+
+export const checkVinceEyeWhiteFloors = (m: {
+  lidShadeDrop: number;
+  pxOver235: number;
+  flatPlateFrac: number;
+  noseStripDrop?: number;
+  farUnderNear?: number;
+}): string[] => {
+  const failed: string[] = [];
+  if (m.lidShadeDrop < VINCE_EYE_WHITE_FLOORS.minLidShadeDrop) failed.push("lid_drop");
+  if (m.pxOver235 > VINCE_EYE_WHITE_FLOORS.maxPxOver235) failed.push("over_235");
+  if (m.flatPlateFrac > VINCE_EYE_WHITE_FLOORS.maxFlatPlateFrac) failed.push("flat_plate");
+  if (m.noseStripDrop !== undefined && m.noseStripDrop > VINCE_EYE_WHITE_FLOORS.maxNoseStripDrop) {
+    failed.push("nose_strip");
+  }
+  if (m.farUnderNear !== undefined && m.farUnderNear > VINCE_EYE_WHITE_FLOORS.maxFarUnderNear) {
+    failed.push("far_eye");
+  }
+  return failed;
+};
 
 /**
  * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).
  * Lifts Sal's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
-export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
-/** Linear diffuse radiance target `[R, G, B]` for Sal's shade-gated sclera fill (B1424 (3)): backs off as direct+indirect light rises so rest, laugh, and turns all stay within 12 of V1 with 0 px at 255 on both tiers. */
-export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0.40, 0.225];
+export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.28, 0.28, 0.25];
+/** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
+export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 
 /**
  * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
@@ -261,6 +324,8 @@ export const injectEyePointShader = (
   scleraTarget: readonly [number, number, number] | null = null,
   scleraPull = false,
   donnieShade: readonly [number, number] | null = null,
+  lidShade: { readonly floor: number; readonly lo: number; readonly hi: number } | null = null,
+  scleraCap = 0,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -322,10 +387,30 @@ export const injectEyePointShader = (
     : scleraFill
       ? [
           "  if ( uEyeLamp > 0.0 ) {",
-          "    float wSclera = smoothstep( 0.24, 0.38, diffuseColor.g );",
+          `    float wSclera = smoothstep( ${lidShade ? "0.18, 0.32" : "0.24, 0.38"}, diffuseColor.g );`,
           "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
-          "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+          `    float wSpecHold = 1.0 - smoothstep( ${lidShade ? "0.45, 0.75" : "0.05, 0.25"}, wEyeSpecPeak );`,
           `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
+          ...(lidShade
+            ? [
+                "    vec3 wUpV = normalize( ( modelViewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );",
+                "    vec3 wLidN = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
+                "    float wUpN = dot( wLidN, wUpV );",
+                `    float wLidShade = mix( 1.0, ${lidShade.floor.toFixed(4)}, smoothstep( ${lidShade.lo.toFixed(4)}, ${lidShade.hi.toFixed(4)}, wUpN ) );`,
+                "    float wMul = mix( 1.0, wLidShade, wSclera );",
+                "    reflectedLight.directDiffuse *= wMul;",
+                "    reflectedLight.indirectDiffuse *= wMul;",
+              ]
+            : []),
+          ...(scleraCap > 0
+            ? [
+                "    vec3 wScleraSum = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
+                "    float wSumMax = max( wScleraSum.r, max( wScleraSum.g, wScleraSum.b ) );",
+                `    float wCap = mix( 1.0, min( 1.0, ${scleraCap.toFixed(4)} / max( wSumMax, 0.0001 ) ), wSclera );`,
+                "    reflectedLight.directDiffuse *= wCap;",
+                "    reflectedLight.indirectDiffuse *= wCap;",
+              ]
+            : []),
           "  }",
         ]
       : [];
@@ -345,7 +430,11 @@ export const injectEyePointShader = (
     "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
     "    float wLean = dot( wHalf, wForward );",
     "    if ( wLean > 0.0 ) {",
-    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
+    "      vec3 wTan = wHalf - wLean * wForward;",
+    "      float wTanLen = length( wTan );",
+    "      vec3 wHalfCap = ( wTanLen > 0.42 ) ? normalize( wForward * sqrt( 1.0 - 0.42 * 0.42 ) + ( wTan / wTanLen ) * 0.42 ) : wHalf;",
+    "      float wLeanCap = dot( wHalfCap, wForward );",
+    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLeanCap * wLeanCap - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLeanCap ) * wHalfCap + ${keep.toFixed(6)} * wForward;`,
     "      vec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
     "      vec3 wCornea = wBall - wAt + wHalf;",
     "      wCornea /= max( length( wCornea ), 0.0001 );",
@@ -426,7 +515,7 @@ export const tagBuiltEyes = (
             : underDonnie && mat.name === "donnie_clay_eye"
               ? DONNIE_EYE_SCLERA_FILL
               : null;
-    const scleraTarget =
+    const scleraTarget: readonly [number, number, number] | null =
       underVince && mat.name === "clay_eye"
         ? VINCE_EYE_SCLERA_TARGET
         : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
@@ -434,13 +523,21 @@ export const tagBuiltEyes = (
           : underDonnie && mat.name === "donnie_clay_eye"
             ? DONNIE_EYE_SCLERA_TARGET
             : null;
-    const scleraPull = underVince && mat.name === "clay_eye";
+    const scleraPull = false;
     const donnieShade: readonly [number, number] | null =
       underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
+    const lidShade = underVince && mat.name === "clay_eye" ? VINCE_EYE_LID_SHADE : null;
+    const scleraCap = underVince && mat.name === "clay_eye" ? VINCE_EYE_SCLERA_CAP : 0;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
+    const targetKey = (t: readonly [number, number, number] | null): string =>
+      t
+        ? `.st.${t[0].toFixed(3)}.${t[1].toFixed(3)}.${t[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}`
+        : "";
+    const lidShadeKey = lidShade ? `.ls.${lidShade.floor.toFixed(2)}.${lidShade.lo.toFixed(2)}.${lidShade.hi.toFixed(2)}` : "";
+    const capKey = scleraCap > 0 ? `.cap.${scleraCap.toFixed(2)}` : "";
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${targetKey(scleraTarget)}${lidShadeKey}${capKey}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -457,6 +554,8 @@ export const tagBuiltEyes = (
         scleraTarget,
         scleraPull,
         donnieShade,
+        lidShade,
+        scleraCap,
       );
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
@@ -757,6 +856,47 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     spot.distance = 0;
     spot.intensity = spec.strength * scale;
   };
+  // What each man's top light's shadow map holds (the lead's B2425 (2), Dec 7, 2026): his own head and body and
+  // the things on the table (`table`'s `every <kind>` shapes: his glass at his lips shades him), and nothing else.
+  // three walks every caster for every casting light and culls by the eye's layers, so the others are left out of
+  // a top map in the shape's own shadow hooks, as the far table's caster does it (src/scenes/table/farcast.ts):
+  // after the shape's own hook before, the range is set past its end when the shadow camera is another man's top
+  // light's (three then makes no draw), and put back before the shape's own hook after. The lamp's map and the
+  // eye's own culling are not touched. Only asked for while the top lights cast (film, the lamp on).
+  const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+  const topMapHook = new WeakMap<THREE.Object3D, THREE.Object3D["onBeforeShadow"]>();
+  const holdTopMaps = (): void => {
+    let rootObj: THREE.Object3D = parent;
+    while (rootObj.parent) rootObj = rootObj.parent;
+    rootObj.traverse((o) => {
+      if (!(o as THREE.Mesh).isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
+      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+      let own: SeatName | null = null;
+      for (let cur: THREE.Object3D | null = o; cur && own === null; cur = cur.parent) {
+        if (cur.name.startsWith("every ") && cur.parent?.name === "table") return;
+        own = SEAT_NAMES.find((seat) => cur!.name === `${seat}.built`) ?? null;
+      }
+      const before = o.onBeforeShadow;
+      const after = o.onAfterShadow;
+      let kept: [THREE.BufferGeometry, number, number] | null = null;
+      const hook: THREE.Object3D["onBeforeShadow"] = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+        before.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+        const seat = topMapSeat.get(shadowCamera);
+        if (seat === undefined || seat === own) return;
+        kept = [geometry, geometry.drawRange.start, geometry.drawRange.count];
+        geometry.setDrawRange((geometry.index ? geometry.index.count : geometry.attributes.position.count) + 3, 0);
+      };
+      o.onBeforeShadow = hook;
+      o.onAfterShadow = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+        if (kept) {
+          kept[0].setDrawRange(kept[1], kept[2]);
+          kept = null;
+        }
+        after.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+      };
+      topMapHook.set(o, hook);
+    });
+  };
   const set = (now: LightsNow, frame: FrameInfo): void => {
     const live = liveStrengths(now);
     const dx = now.bulb[0] - now.pivot[0];
@@ -798,6 +938,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       men[seat].top.castShadow = menCast;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
+    if (menCast) holdTopMaps();
     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
       ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
       : g.neon.reachM;
@@ -985,10 +1126,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
           const skinGradeOn = !MEN_GRADE_OFF;
+          const headFeltStrength =
+            frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+              ? skinSpec.feltStrengthFilm
+              : skinSpec.feltStrength;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1073,11 +1218,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 `roughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
               );
             }
+            const headFeltExpr =
+              manKey === "vince"
+                ? `mix(0.310, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+                : headFeltStrength.toFixed(3);
             fs = injectBlockOnce(
               fs,
               "#include <lights_fragment_end>",
               "world.lights:headSkinLight",
-              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${skinSpec.feltStrength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
+              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
             );
             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
               fs = fs.replace(

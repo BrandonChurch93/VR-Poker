@@ -197,6 +197,23 @@ describe("when a man is asked whether he carries his glass: in his sip, and on h
     expect(mayCarryGlass({ action: "call", actionSince: 500, cut: true, cutOf: { action: "sip" } }, 500 + home, home)).toBe(true);
     expect(mayCarryGlass({ action: "call", actionSince: 500, cut: true, cutOf: { action: "sip" } }, 500 + home + 1, home)).toBe(false);
   });
+
+  it("he is asked while the puppet says he homes out of a sip, though the sip has left the starts before him", () => {
+    // The lead's B2748 and the table's builder's mail of 12:41 PM MT, Dec 7, 2026 (tests/scene.sal.walkhome-table,
+    // sal.action.sip.2 cut at step 33: 79.8 mm in a drawn step). `befores` ends at a start that ran 9 puppet steps
+    // or more, so in his rest after a cutter of 13 steps the sip is gone from it; the puppet's `homing` (Sal's, 40
+    // puppet steps from the cut) is then the one key that still names the sip. The puppet's own count bounds it:
+    // the way home's ticks do not, and what he plays still decides.
+    const home = 176;
+    const sip = { action: "sip", variant: 1, since: 868, line: null, lineSince: 0, cutAt: 1000 };
+    const rest = { action: "idle", actionSince: 1052, cut: false, cutOf: null, befores: [{ action: "call the ante", since: 1000 }], homing: sip };
+    expect(mayCarryGlass(rest, 1052, home)).toBe(true);
+    expect(mayCarryGlass(rest, 1052 + home + 1, home)).toBe(true);
+    // Homing out of something else, or out of nothing: as it was.
+    expect(mayCarryGlass({ ...rest, homing: { ...sip, action: "puff his cigar" } }, 1052, home)).toBe(false);
+    expect(mayCarryGlass({ ...rest, homing: null }, 1052, home)).toBe(false);
+    expect(mayCarryGlass({ action: rest.action, actionSince: rest.actionSince, cut: rest.cut, cutOf: rest.cutOf, befores: rest.befores }, 1052, home)).toBe(false);
+  });
 });
 
 describe("how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed", () => {

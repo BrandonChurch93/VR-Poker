@@ -2,19 +2,19 @@
  "id": "A6.53",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.96,
+ "frames": 119,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.53.timing.passed",
+  "file": "public/audio/opus/voice/A6.53.json",
+  "sha": "3be8bb34d503ec3f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Raise",
    "sounds": "R EY1 Z",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.322
+   "start": 0.101,
+   "end": 0.424
   },
   {
    "word": "Sorry",
    "sounds": "S AA1 R IY0",
    "from": "dictionary",
-   "start": 0.418,
-   "end": 0.66
+   "start": 1.071,
+   "end": 1.394
   },
   {
    "word": "kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.757,
-   "end": 0.902
+   "start": 1.475,
+   "end": 1.697
   }
  ],
  "sounds": [
@@ -46,80 +46,80 @@
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.127
+   "start": 0.039,
+   "end": 0.164
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.127,
-   "end": 0.255
+   "start": 0.164,
+   "end": 0.334
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.255,
-   "end": 0.322
+   "start": 0.334,
+   "end": 0.424
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.418,
-   "end": 0.475
+   "start": 1.009,
+   "end": 1.147
   },
   {
    "word": 1,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.475,
-   "end": 0.56
+   "start": 1.147,
+   "end": 1.261
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.56,
-   "end": 0.6
+   "start": 1.261,
+   "end": 1.314
   },
   {
    "word": 1,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.6,
-   "end": 0.66
+   "start": 1.314,
+   "end": 1.394
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.757,
-   "end": 0.792
+   "start": 1.475,
+   "end": 1.529
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.792,
-   "end": 0.867
+   "start": 1.529,
+   "end": 1.643
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.867,
-   "end": 0.902
+   "start": 1.643,
+   "end": 1.697
   }
  ],
  "closures": 0,
@@ -140,5 +140,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.53.wav"
 }

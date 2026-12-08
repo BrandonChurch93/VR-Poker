@@ -1,0 +1,408 @@
+{
+ "id": "H2.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "H2.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H2.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bold, then pleading] And I'll do it again... please don't make me do it again.",
+ "scene": {
+  "file": "audio/voice/source/H2.08.take1.wav",
+  "start": 0,
+  "end": 3.5
+ },
+ "seconds": 3.5,
+ "words": {
+  "start": 0.147,
+  "end": 3.6
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "A",
+   "start": 0.08,
+   "end": 0.101
+  },
+  {
+   "c": "n",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "d",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "I",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "'",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "l",
+   "start": 0.241,
+   "end": 0.322
+  },
+  {
+   "c": "l",
+   "start": 0.322,
+   "end": 0.342
+  },
+  {
+   "c": " ",
+   "start": 0.342,
+   "end": 0.422
+  },
+  {
+   "c": "d",
+   "start": 0.422,
+   "end": 0.503
+  },
+  {
+   "c": "o",
+   "start": 0.503,
+   "end": 0.543
+  },
+  {
+   "c": " ",
+   "start": 0.543,
+   "end": 0.624
+  },
+  {
+   "c": "i",
+   "start": 0.624,
+   "end": 0.644
+  },
+  {
+   "c": "t",
+   "start": 0.644,
+   "end": 0.664
+  },
+  {
+   "c": " ",
+   "start": 0.664,
+   "end": 0.724
+  },
+  {
+   "c": "a",
+   "start": 0.724,
+   "end": 0.784
+  },
+  {
+   "c": "g",
+   "start": 0.784,
+   "end": 0.885
+  },
+  {
+   "c": "a",
+   "start": 0.885,
+   "end": 0.925
+  },
+  {
+   "c": "i",
+   "start": 0.925,
+   "end": 0.966
+  },
+  {
+   "c": "n",
+   "start": 0.966,
+   "end": 1.006
+  },
+  {
+   "c": ".",
+   "start": 1.006,
+   "end": 1.006
+  },
+  {
+   "c": ".",
+   "start": 1.006,
+   "end": 1.006
+  },
+  {
+   "c": ".",
+   "start": 1.006,
+   "end": 1.006
+  },
+  {
+   "c": " ",
+   "start": 1.006,
+   "end": 1.67
+  },
+  {
+   "c": "p",
+   "start": 1.67,
+   "end": 1.79
+  },
+  {
+   "c": "l",
+   "start": 1.79,
+   "end": 1.891
+  },
+  {
+   "c": "e",
+   "start": 1.891,
+   "end": 1.951
+  },
+  {
+   "c": "a",
+   "start": 1.951,
+   "end": 1.991
+  },
+  {
+   "c": "s",
+   "start": 1.991,
+   "end": 2.032
+  },
+  {
+   "c": "e",
+   "start": 2.032,
+   "end": 2.052
+  },
+  {
+   "c": " ",
+   "start": 2.052,
+   "end": 2.132
+  },
+  {
+   "c": "d",
+   "start": 2.132,
+   "end": 2.193
+  },
+  {
+   "c": "o",
+   "start": 2.193,
+   "end": 2.213
+  },
+  {
+   "c": "n",
+   "start": 2.213,
+   "end": 2.253
+  },
+  {
+   "c": "'",
+   "start": 2.253,
+   "end": 2.293
+  },
+  {
+   "c": "t",
+   "start": 2.293,
+   "end": 2.313
+  },
+  {
+   "c": " ",
+   "start": 2.313,
+   "end": 2.374
+  },
+  {
+   "c": "m",
+   "start": 2.374,
+   "end": 2.414
+  },
+  {
+   "c": "a",
+   "start": 2.414,
+   "end": 2.454
+  },
+  {
+   "c": "k",
+   "start": 2.454,
+   "end": 2.474
+  },
+  {
+   "c": "e",
+   "start": 2.474,
+   "end": 2.514
+  },
+  {
+   "c": " ",
+   "start": 2.514,
+   "end": 2.555
+  },
+  {
+   "c": "m",
+   "start": 2.555,
+   "end": 2.595
+  },
+  {
+   "c": "e",
+   "start": 2.595,
+   "end": 2.615
+  },
+  {
+   "c": " ",
+   "start": 2.615,
+   "end": 2.695
+  },
+  {
+   "c": "d",
+   "start": 2.695,
+   "end": 2.776
+  },
+  {
+   "c": "o",
+   "start": 2.776,
+   "end": 2.796
+  },
+  {
+   "c": " ",
+   "start": 2.796,
+   "end": 2.876
+  },
+  {
+   "c": "i",
+   "start": 2.876,
+   "end": 2.897
+  },
+  {
+   "c": "t",
+   "start": 2.897,
+   "end": 2.917
+  },
+  {
+   "c": " ",
+   "start": 2.917,
+   "end": 2.977
+  },
+  {
+   "c": "a",
+   "start": 2.977,
+   "end": 3.017
+  },
+  {
+   "c": "g",
+   "start": 3.017,
+   "end": 3.118
+  },
+  {
+   "c": "a",
+   "start": 3.118,
+   "end": 3.138
+  },
+  {
+   "c": "i",
+   "start": 3.138,
+   "end": 3.178
+  },
+  {
+   "c": "n",
+   "start": 3.178,
+   "end": 3.339
+  },
+  {
+   "c": ".",
+   "start": 3.339,
+   "end": 3.339
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "And",
+   "start": 0.08,
+   "end": 0.141
+  },
+  {
+   "w": "I'll",
+   "start": 0.181,
+   "end": 0.342
+  },
+  {
+   "w": "do",
+   "start": 0.422,
+   "end": 0.543
+  },
+  {
+   "w": "it",
+   "start": 0.624,
+   "end": 0.664
+  },
+  {
+   "w": "again...",
+   "start": 0.724,
+   "end": 1.006
+  },
+  {
+   "w": "please",
+   "start": 1.67,
+   "end": 2.052
+  },
+  {
+   "w": "don't",
+   "start": 2.132,
+   "end": 2.313
+  },
+  {
+   "w": "make",
+   "start": 2.374,
+   "end": 2.514
+  },
+  {
+   "w": "me",
+   "start": 2.555,
+   "end": 2.615
+  },
+  {
+   "w": "do",
+   "start": 2.695,
+   "end": 2.796
+  },
+  {
+   "w": "it",
+   "start": 2.876,
+   "end": 2.917
+  },
+  {
+   "w": "again.",
+   "start": 2.977,
+   "end": 3.339
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "dbbc9377f84f3459",
+  "sound": {
+   "from": 0.03,
+   "to": 3.38
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "again...",
+    "by": 0.156,
+    "timing": 0.88,
+    "tool": 0.724
+   },
+   "end": {
+    "w": "again...",
+    "by": 0.114,
+    "timing": 1.12,
+    "tool": 1.006
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

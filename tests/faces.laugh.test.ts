@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { ManName } from "../src/game/events";
 import { faceAt, isMouthShape, laughEnvelope, liveOf, readPerformance, valuesAt } from "../src/faces";
+import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
 import type { Performance } from "../src/faces";
 import { SAL } from "../src/scenes/sal/character";
 import { VINCE } from "../src/scenes/vince/character";
@@ -187,10 +188,11 @@ describe("body laugh on the face (B534 / B538)", () => {
         stepped: false,
         body: { smile: 1, laugh: { since, until: until + 30, open: 0.9 } },
       });
-      // Sound's face file owns the mouth
+      // Sound's face file owns the mouth (Sal & Donnie spoken jawOpen scaled by 0.62 per B2443 (1) / B2152 (4)).
       expect(beatFace.layers.mouth).toBe("line");
       const fileVals = valuesAt(perf, beatFrame);
-      expect(beatFace.shapes.jawOpen).toBeCloseTo(fileVals.jawOpen ?? 0, 4);
+      const jawScale = man === "Sal" ? SAL_SPEECH_JAW_SCALE : man === "Donnie" ? 0.62 : 1;
+      expect(beatFace.shapes.jawOpen).toBeCloseTo((fileVals.jawOpen ?? 0) * jawScale, 4);
       // B1580 (1): Sal lifts lower lids (eyeSquintLeft 0.425, eyeSquintRight 0.350) at laugh beats; Vince & Donnie squeeze on beats.
       if (man === "Sal") {
         expect(beatFace.shapes.eyeSquintLeft ?? 0).toBeGreaterThanOrEqual(0.35);

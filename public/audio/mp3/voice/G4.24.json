@@ -1,0 +1,328 @@
+{
+ "id": "G4.24",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G4.24",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.24.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[teeth chattering, hurt] W-w-what did I do? I didn't do anything!",
+ "scene": {
+  "file": "audio/voice/source/G4.24.take1.remake.wav",
+  "start": 0,
+  "end": 4.08
+ },
+ "seconds": 4.08,
+ "words": {
+  "start": 0.704,
+  "end": 4.24
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.643,
+   "end": 0.643
+  },
+  {
+   "c": "W",
+   "start": 0.643,
+   "end": 0.844
+  },
+  {
+   "c": "-",
+   "start": 0.844,
+   "end": 0.844
+  },
+  {
+   "c": "w",
+   "start": 0.844,
+   "end": 1.226
+  },
+  {
+   "c": "-",
+   "start": 1.226,
+   "end": 1.226
+  },
+  {
+   "c": "w",
+   "start": 1.226,
+   "end": 1.246
+  },
+  {
+   "c": "h",
+   "start": 1.246,
+   "end": 1.306
+  },
+  {
+   "c": "a",
+   "start": 1.306,
+   "end": 1.327
+  },
+  {
+   "c": "t",
+   "start": 1.327,
+   "end": 1.347
+  },
+  {
+   "c": " ",
+   "start": 1.347,
+   "end": 1.387
+  },
+  {
+   "c": "d",
+   "start": 1.387,
+   "end": 1.427
+  },
+  {
+   "c": "i",
+   "start": 1.427,
+   "end": 1.467
+  },
+  {
+   "c": "d",
+   "start": 1.467,
+   "end": 1.487
+  },
+  {
+   "c": " ",
+   "start": 1.487,
+   "end": 1.568
+  },
+  {
+   "c": "I",
+   "start": 1.568,
+   "end": 1.588
+  },
+  {
+   "c": " ",
+   "start": 1.588,
+   "end": 1.708
+  },
+  {
+   "c": "d",
+   "start": 1.708,
+   "end": 1.849
+  },
+  {
+   "c": "o",
+   "start": 1.849,
+   "end": 1.889
+  },
+  {
+   "c": "?",
+   "start": 1.889,
+   "end": 1.889
+  },
+  {
+   "c": " ",
+   "start": 1.889,
+   "end": 2.693
+  },
+  {
+   "c": "I",
+   "start": 2.693,
+   "end": 2.713
+  },
+  {
+   "c": " ",
+   "start": 2.713,
+   "end": 2.774
+  },
+  {
+   "c": "d",
+   "start": 2.774,
+   "end": 2.834
+  },
+  {
+   "c": "i",
+   "start": 2.834,
+   "end": 2.854
+  },
+  {
+   "c": "d",
+   "start": 2.854,
+   "end": 2.914
+  },
+  {
+   "c": "n",
+   "start": 2.914,
+   "end": 2.954
+  },
+  {
+   "c": "'",
+   "start": 2.954,
+   "end": 2.975
+  },
+  {
+   "c": "t",
+   "start": 2.975,
+   "end": 2.995
+  },
+  {
+   "c": " ",
+   "start": 2.995,
+   "end": 3.075
+  },
+  {
+   "c": "d",
+   "start": 3.075,
+   "end": 3.135
+  },
+  {
+   "c": "o",
+   "start": 3.135,
+   "end": 3.176
+  },
+  {
+   "c": " ",
+   "start": 3.176,
+   "end": 3.336
+  },
+  {
+   "c": "a",
+   "start": 3.336,
+   "end": 3.356
+  },
+  {
+   "c": "n",
+   "start": 3.356,
+   "end": 3.437
+  },
+  {
+   "c": "y",
+   "start": 3.437,
+   "end": 3.557
+  },
+  {
+   "c": "t",
+   "start": 3.557,
+   "end": 3.578
+  },
+  {
+   "c": "h",
+   "start": 3.578,
+   "end": 3.678
+  },
+  {
+   "c": "i",
+   "start": 3.678,
+   "end": 3.698
+  },
+  {
+   "c": "n",
+   "start": 3.698,
+   "end": 3.758
+  },
+  {
+   "c": "g",
+   "start": 3.758,
+   "end": 3.899
+  },
+  {
+   "c": "!",
+   "start": 3.899,
+   "end": 3.899
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "ruledTake": {
+  "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+  "take": "G4.24.take1.remake",
+  "why": "the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike",
+  "missed": "the words heard in each cut file are the row's own words (speech-to-text, two hearings)",
+  "heard": "The row \"W-w-what did I do? I didn't do anything!\"; small.en wrote \"What did I do? I didn't do anything!\"; medium.en wrote \"What did I do? I didn't do anything!\"",
+  "ledgerRow": "Dec 5, 2026, 2:36:28 PM MT",
+  "sha256": "eab4fd223375d545",
+  "note": "Both takes of this row missed a check of its words and no third take is bought. The lead placed the row from this take, listen-first; the ledger's verdict of the take stands as written and nothing was charged. Nobody in the build has heard it: UNKNOWN which words are said."
+ },
+ "wordTimes": [
+  {
+   "w": "W-w-what",
+   "start": 0.643,
+   "end": 1.347
+  },
+  {
+   "w": "did",
+   "start": 1.387,
+   "end": 1.487
+  },
+  {
+   "w": "I",
+   "start": 1.568,
+   "end": 1.588
+  },
+  {
+   "w": "do?",
+   "start": 1.708,
+   "end": 1.889
+  },
+  {
+   "w": "I",
+   "start": 2.693,
+   "end": 2.713
+  },
+  {
+   "w": "didn't",
+   "start": 2.774,
+   "end": 2.995
+  },
+  {
+   "w": "do",
+   "start": 3.075,
+   "end": 3.176
+  },
+  {
+   "w": "anything!",
+   "start": 3.336,
+   "end": 3.899
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "eab4fd223375d545",
+  "sound": {
+   "from": 0.02,
+   "to": 3.96
+  },
+  "firstWordAfterSound": 0.623,
+  "soundOutsideWords": {
+   "before": {
+    "start": 0.02,
+    "end": 0.643,
+    "sounds": 0.513,
+    "loudest": {
+     "at": 0.37,
+     "dbUnderPeak": 1
+    }
+   },
+   "seconds": 0.5,
+   "rule": "the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: a field for a sound after the row's last word, and for a sound before the first word of a row whose script asks for no wordless sound there, so that a mouth made from it carries a pulse while the file sounds outside the row's words",
+   "unknown": "what the sound is stays UNKNOWN to the build (a breath, a word drawn out, a sound of the room): nobody heard it; no word time is moved by this field",
+   "note": "MEASURED: the file sounds and no word of the row is placed there. `after` runs from the end of the row's last word to the end of the file's last sounding slice; `before` from the start of the file's first sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless sound at its start. A stretch is written when it is longer than `seconds`; `sounds` is how much of it sounds, in seconds (slices of 0.01 s within 40 dB of the file's peak); `loudest` is the stretch's loudest slice: `at` its start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under the file's own peak."
+  },
+  "movedBy": {
+   "start": {
+    "w": "anything!",
+    "by": 0.184,
+    "timing": 3.52,
+    "tool": 3.336
+   },
+   "end": {
+    "w": "do?",
+    "by": 0.191,
+    "timing": 2.08,
+    "tool": 1.889
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

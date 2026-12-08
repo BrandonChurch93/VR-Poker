@@ -10,11 +10,14 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -251,6 +254,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
+    const rowWorld = faceRowWorld(world, "Donnie");
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
@@ -268,7 +272,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken off.
     // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
     // first (below).
-    const faceOf = (at: number, offNow: number): Face => {
+    type Pace = { before: number; band: number; sip: boolean };
+    const eased = (f: Face, offNow: number, pace: Pace | null): Face =>
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+    const faceOf = (at: number, offNow: number, pace: Pace | null = null): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -288,14 +295,14 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
       const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
-      const read = (): Face =>
+      const faceOf = (w: Readonly<typeof world>): Face =>
         faceAt({
           man: "Donnie",
-          world,
+          world: w,
           tick: at,
           config: c,
-          performance: options.lines?.get(s.lineId) ?? null,
-          lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+          performance: options.lines?.get(w.men.Donnie.lineId) ?? null,
+          lastPerformance: options.lines?.get(w.men.Donnie.lastLineId) ?? null,
           seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
           body: {
             puff: told.puff,
@@ -306,7 +313,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           stepped: man.stepped,
           head: head?.numbers,
         });
-      face = lookEased(read(), offNow);
+      // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
+      // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+      const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+      face = eased(read(), offNow, pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -331,11 +341,64 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         body.head.quaternion.copy(_keepHead);
         chest.quaternion.copy(_keepChest);
         root.updateMatrixWorld(true);
-        face = lookEased(read(), offNow);
+        face = eased(read(), offNow, pace);
       }
       return face;
     };
-    const face = o.face ?? faceOf(tick, off);
+    // The look's turn of the shoulders paced after a change of action (src/scenes/men/drawn.ts, `shouldersBandAt`):
+    // where it stood on the step before the action's first, read as that step was drawn (in a sip: before the
+    // sip's taking-off, which is laid on the paced turn).
+    let pace: Pace | null = null;
+    if (!o.face && !o.play) {
+      const band = shouldersBandAt(Math.floor((tick - s.actionSince) / k) + 1);
+      const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
+      if (entered) {
+        const sip = now.as === "PLAYS" && sips.has(now.name);
+        // Read on the pose of that step, not on the pose of the step being drawn (the lead's B2500 (2);
+        // tests/men.pacebefore, Vince's sip): on the action's later poses the faces' reader answered for the tick
+        // before it with a turn that tick never had. The step being drawn is written again after.
+        // A cut out of an action whose own pace was still on (the lead's B2527 (2); tests/men.pacebefore, the
+        // second row, Vince's): that step was itself drawn with a pace, so it is read with that action's pace
+        // laid on it (its own `before` on its own entered pose, its band at the step of the cut, a sip's
+        // taking-off as the sip laid it), one level deep and no deeper (`enteredBeforeAt`).
+        // The pose of that step is `from`, the step before the action's first tick: after a cut sip `before` is
+        // the end of the sip's own steps home, steps later (tests/men.sipcuthome).
+        // After a cut sip that is walked home by its own steps (`entered.step` over 0) the turn is read before
+        // the sip's taking-off on every step of the action, as it is while those steps are drawn: the steps home
+        // give the taking-off back and leave none, so the rest that follows them is paced from the turn the walk
+        // ends on. Read with the taking-off of the cut's step, the rest was paced from the sip's share of the
+        // turn again on the first step after the walk (tests/men.sipcuthome, the last row: his left wrist
+        // 114.4 mm at 20.0 degrees, sip.2 cut after step 28, drawn step 6 of the way).
+        const was = entered.from;
+        const cameIn = enteredBeforeOf(s, k, names);
+        let paceWas: Pace | null = null;
+        if (cameIn) {
+          const wasSip = was.as === "PLAYS" && sips.has(was.name);
+          poseDrawn(cameIn.before);
+          root.updateMatrixWorld(true);
+          const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
+          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        }
+        poseDrawn(was);
+        root.updateMatrixWorld(true);
+        const before = faceOf(lookTickBefore(s), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+        poseDrawn(drawn);
+        root.updateMatrixWorld(true);
+        pace = { before, band, sip };
+      }
+    }
+    let face = o.face ?? faceOf(tick, off, pace);
+    // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
+    // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
+    // they stand where they were drawn on his body's last step, so his hold goes on his body's steps alone
+    // (src/scenes/men/lookhold.ts; tests/table.fansteps: no way goes on while his hold steps).
+    if (!o.face && !o.play) {
+      const gone = sinceBodyStep(tick, s.actionSince, k);
+      if (gone > 0 && cardOnWay(world, "Donnie")) {
+        const yaw = faceOf(tick - gone, off, pace).shoulders.yaw;
+        face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
+      }
+    }
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).

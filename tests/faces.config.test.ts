@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B2177 (1) look head-ease lengthening with turn size above 50 deg in src/faces/live.ts.
-// Previous pin (B2125 (4)): { faces: 32400, bytes: 62450748, sha256: "31f080849babf2c8060b65986ad93ba819f20deec926d88f9698336a59d6f865" }.
-const BEFORE = { faces: 32400, bytes: 62449080, sha256: "02a7810bd58ebef3314a2ec9f7afb33c17df68728c866aeb93aaa511e3a087e6" };
+// Re-pinned for Vince EYE_LATERAL_TURN_BY_MAN.Vince.in = 21 deg (was 18 deg in f86a86d2f) so Vince looking at the player stays < 1 deg in tests/scene.men.heads.test.ts.
+// Previous pin (B2869 (1)): { faces: 32400, bytes: 62466237, sha256: "260cc01214e7824a66a8e74d82bf3d3b3751e5fbbf39aab79f3add0506b3d33b" }.
+const BEFORE = { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

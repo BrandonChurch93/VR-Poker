@@ -108,6 +108,17 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
   blinkShutAt: { left: 1, right: 1 },
 };
 
+/**
+ * B2869 (1): Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from each
+ * man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
+ * of the horizontal lid opening at their widest glances. Vertical bounds (up/down) are untouched.
+ */
+export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
+  Sal: { in: 25, out: 29 },
+  Vince: { in: 21, out: 25 },
+  Donnie: { in: 20, out: 22 },
+};
+
 const RAD = Math.PI / 180;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -562,10 +573,13 @@ export const lookAtTick = (
   const still = (m?.tells ?? []).some((t) => L.stillTells.includes(t));
   const dart = still ? { yaw: 0, pitch: 0 } : dartAt(world.seed, man, tick, c);
   const lim = numbers.eyeTurnDegrees;
+  const lat = EYE_LATERAL_TURN_BY_MAN[man];
+  const limIn = Math.min(lim.in, lat.in);
+  const limOut = Math.min(lim.out, lat.out);
   const eyeOf = (yaw: number, pitch: number, left: boolean): Turn => {
     // Yaw to his left is "out" for the left eye and "in" for the right.
     const outward = left ? yaw > 0 : yaw < 0;
-    const top = (outward ? lim.out : lim.in) * RAD * L.eyeUse;
+    const top = (outward ? limOut : limIn) * RAD * L.eyeUse;
     return { yaw: clamp(yaw, -top, top), pitch: clamp(pitch, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse) };
   };
   if (!m || !seat || !m.lookPoint) {

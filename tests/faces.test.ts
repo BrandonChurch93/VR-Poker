@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { config, shapeNames } from "../src/core/config";
 import { closedAt, curveAt, digitsOf, faceAt, framesOfDigits, isMouthShape, phaseOf, pickSteps, readPerformance, shownFrame, stepCount, stepSpan } from "../src/faces";
+import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
 import type { Performance } from "../src/faces";
 import { HZ, PER, SEAT, STEP_HZ, TICKS_PER_STEP, TOP, row, rowJson, seededRow, worldWith } from "./faces.helpers";
 
@@ -93,7 +94,8 @@ describe("stepping without losing the words", () => {
           // so the line plays from tick === start and holds each step for TICKS_PER_STEP ticks.
           if (face.line.state !== "playing") throw new Error(`${p.id}: tick ${tick} is ${face.line.state}`);
           for (const name of names) {
-            const want = curveAt(p, name, face.line.frame) ?? 0;
+            const raw = curveAt(p, name, face.line.frame) ?? 0;
+            const want = name === "jawOpen" && raw > 0 ? raw * SAL_SPEECH_JAW_SCALE : raw;
             if (Math.abs(face.shapes[name]! - want) > 1e-9) throw new Error(`${p.id} tick ${tick}: ${name} is ${face.shapes[name]}, the file's frame ${face.line.frame} has ${want}`);
           }
           const lineStep = Math.floor((tick - start) / TICKS_PER_STEP);
@@ -144,9 +146,9 @@ describe("a line that is cut off, over, or has no file", () => {
   it("stops on the resting mouth of the last frame within one step, never open", () => {
     for (let start = 40; start < 40 + TICKS_PER_STEP; start++) {
       const world = worldWith(3, "Sal", p, start);
-      // The mouth is open in the middle of the line.
+      // The mouth is open in the middle of the line (B2443 (1): Sal spoken jawOpen scaled by 0.62).
       const before = faceAt({ man: "Sal", world, tick: start + 59, config, performance: p, lastPerformance: p });
-      expect(before.shapes.jawOpen).toBeGreaterThan(0.5);
+      expect(before.shapes.jawOpen).toBeGreaterThan(0.5 * SAL_SPEECH_JAW_SCALE);
       // The scene clears lineId on its puppet step, which is a line of the step grid.
       const cutAt = Math.ceil((start + 60) / TICKS_PER_STEP) * TICKS_PER_STEP;
       world.men.Sal.lineId = null;

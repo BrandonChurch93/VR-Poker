@@ -132,7 +132,11 @@ export interface Thing {
 }
 /** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
 export interface ThingHappening {
-  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt";
+  what:
+    | "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt"
+    | "eaten" // the player ate it: `id` the thing (a peanut), `at` his mouth, `speed` 0, `on` "You" (the lead's B2860 (3), Dec 7, 2026)
+    | "struck" // a thing in the player's hand met a solid: `id` the thing, `at` where they met, `speed` the hand's there, `on` the solid ("rail")
+    | "grabbed"; // the player's hand closed on a man's own thing, which stays his: `id` the thing, `at` its place, `speed` 0, `on` the man's name
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
   id: string;
   at: Vec3;
@@ -304,9 +308,13 @@ export interface ManState {
   before: Before | null;
   /**
    * The starts before the action he is doing now, newest first, each in `before`'s shape: `befores[0]` is
-   * `before`. It holds every start whose `since` is less than 9 puppet steps (the stand-in's longest eased
-   * move at a cut, `CUT_MOVE_MOST_SECONDS`) before `actionSince`, and the one before those, where the chain
-   * ends. For a drawer that eases out of a row: when an action starts inside the ease of the start before,
+   * `before`. It holds a start for as long as the start over it began before its own mix was whole: the list
+   * goes down from the newest until a start that had run 9 puppet steps or more (the stand-in's longest
+   * eased move at a cut, `CUT_MOVE_MOST_SECONDS`) when the next one began (the newest: by `actionSince`),
+   * which is kept, and there the chain ends; 16 starts at the most: the rule keeps the newest 16 starts,
+   * lets the oldest go, and no step throws (`beforesAfterStart` of src/scenes/sal/puppet/system.ts, the
+   * lead's B2622 (1); till Dec 7, 2026: every start under 9
+   * puppet steps before `actionSince` and the one before those, always the head of this list). For a drawer that eases out of a row: when an action starts inside the ease of the start before,
    * it finds from this list the rows he was still easing out of, and keeps no history of its own (asked by
    * the scene's third owner, Dec 2, 2026, 2:45 PM MT). Written with `before`, on the same starts; empty
    * until his first start. The stand-in does not read it.
@@ -325,6 +333,20 @@ export interface ManState {
    * cut tick. `cut`, `cutOf`, `before` and `befores` are written as before. The stand-in does not read it.
    */
   homing?: (Before & { cutAt: number }) | null;
+  /**
+   * As `befores`, kept longer: every start whose `since` is less than 43 puppet steps (`BEFORES_LONG_STEPS`: the
+   * 34 steps the built men's pace of the look's turn of the shoulders lasts after a change of action,
+   * src/scenes/men/drawn.ts `shouldersBandAt`, and the 9 of `befores`) before `actionSince`, and the one before
+   * those, where the chain ends; and on past that one for as long as `befores` goes (a chain of starts each
+   * under 9 steps after the one under it that reaches back past the 43, a player's knocking: the lead's B2650
+   * (2), tests/men.beforeshead), so it is never the shorter of the two. `befores` is its head, entry for entry. For a drawer that reads how a step of
+   * the action BEFORE this one was drawn while that action's own pace was still on: every start `befores` held
+   * when that action began is in this list on every such cut, and the drawer keeps no history of its own (the
+   * lead's B2549 (3), Dec 7, 2026).
+   * `befores` and its 9 steps are as they were: what reads `befores` reads the same list. Written with `before`,
+   * on the same starts; empty until his first start. The stand-in does not read it.
+   */
+  beforesLong: Before[];
   /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
@@ -399,6 +421,16 @@ export interface ManState {
   startledAt?: number | null;
   /** The line he said last (a row of script/lines.json), kept after it ends or is cut. Null until he has said one. */
   lastLineId?: string | null;
+  /**
+   * The row his FACE plays, with its first and last tick, written by the men's system alone (the lead's B2279 (2),
+   * Dec 7, 2026): taken up on the tick his step first reads the play in the world's talk, between two puppet
+   * steps too; `lineId`, `lineSince` and `lineUntil` stay his body's and keep the puppet step. The two differ on
+   * the 1 to 3 ticks between that tick and his next puppet step and nowhere else. Read through
+   * src/scenes/men/facerow.ts. Optional: a state without them is read as `lineId`, `lineSince`, `lineUntil`.
+   */
+  faceLineId?: string | null;
+  faceLineSince?: number;
+  faceLineUntil?: number;
 }
 export type MenSlice = Record<ManName, ManState>;
 
@@ -916,6 +948,7 @@ const stillMan = (): ManState => ({
   lineSinceAtStart: 0,
   before: null,
   befores: [],
+  beforesLong: [],
   idlePick: 0,
   cards: "none",
   lineUntil: 0,
@@ -938,6 +971,11 @@ const stillMan = (): ManState => ({
   awaits: [],
   startledAt: null,
   lastLineId: null,
+  // His face's row (B2279 (2)): here from his first tick, so the keys of his slice stand in one order whenever a
+  // row is first taken up (tests/men.test, the two texts with and without his places; tests/scene.sal.slice-keys).
+  faceLineId: null,
+  faceLineSince: 0,
+  faceLineUntil: 0,
 });
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */

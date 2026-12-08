@@ -1,0 +1,378 @@
+{
+ "id": "G4.21",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G4.21",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.21.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, a little proud] The extinguisher I sell at cost. I call it insurance.",
+ "scene": {
+  "file": "audio/voice/source/G4.21.take1.wav",
+  "start": 0.02,
+  "end": 3.76
+ },
+ "seconds": 3.74,
+ "words": {
+  "start": 0.06,
+  "end": 3.82
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "x",
+   "start": 0.241,
+   "end": 0.382
+  },
+  {
+   "c": "t",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "c": "i",
+   "start": 0.462,
+   "end": 0.483
+  },
+  {
+   "c": "n",
+   "start": 0.483,
+   "end": 0.523
+  },
+  {
+   "c": "g",
+   "start": 0.523,
+   "end": 0.563
+  },
+  {
+   "c": "u",
+   "start": 0.563,
+   "end": 0.603
+  },
+  {
+   "c": "i",
+   "start": 0.603,
+   "end": 0.643
+  },
+  {
+   "c": "s",
+   "start": 0.643,
+   "end": 0.684
+  },
+  {
+   "c": "h",
+   "start": 0.684,
+   "end": 0.784
+  },
+  {
+   "c": "e",
+   "start": 0.784,
+   "end": 0.824
+  },
+  {
+   "c": "r",
+   "start": 0.824,
+   "end": 0.845
+  },
+  {
+   "c": " ",
+   "start": 0.845,
+   "end": 0.985
+  },
+  {
+   "c": "I",
+   "start": 0.985,
+   "end": 1.005
+  },
+  {
+   "c": " ",
+   "start": 1.005,
+   "end": 1.106
+  },
+  {
+   "c": "s",
+   "start": 1.106,
+   "end": 1.206
+  },
+  {
+   "c": "e",
+   "start": 1.206,
+   "end": 1.227
+  },
+  {
+   "c": "l",
+   "start": 1.227,
+   "end": 1.287
+  },
+  {
+   "c": "l",
+   "start": 1.287,
+   "end": 1.307
+  },
+  {
+   "c": " ",
+   "start": 1.307,
+   "end": 1.387
+  },
+  {
+   "c": "a",
+   "start": 1.387,
+   "end": 1.408
+  },
+  {
+   "c": "t",
+   "start": 1.408,
+   "end": 1.448
+  },
+  {
+   "c": " ",
+   "start": 1.448,
+   "end": 1.548
+  },
+  {
+   "c": "c",
+   "start": 1.548,
+   "end": 1.729
+  },
+  {
+   "c": "o",
+   "start": 1.729,
+   "end": 1.79
+  },
+  {
+   "c": "s",
+   "start": 1.79,
+   "end": 1.87
+  },
+  {
+   "c": "t",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": ".",
+   "start": 1.91,
+   "end": 1.91
+  },
+  {
+   "c": " ",
+   "start": 1.91,
+   "end": 2.473
+  },
+  {
+   "c": "I",
+   "start": 2.473,
+   "end": 2.493
+  },
+  {
+   "c": " ",
+   "start": 2.493,
+   "end": 2.594
+  },
+  {
+   "c": "c",
+   "start": 2.594,
+   "end": 2.654
+  },
+  {
+   "c": "a",
+   "start": 2.654,
+   "end": 2.694
+  },
+  {
+   "c": "l",
+   "start": 2.694,
+   "end": 2.755
+  },
+  {
+   "c": "l",
+   "start": 2.755,
+   "end": 2.775
+  },
+  {
+   "c": " ",
+   "start": 2.775,
+   "end": 2.855
+  },
+  {
+   "c": "i",
+   "start": 2.855,
+   "end": 2.895
+  },
+  {
+   "c": "t",
+   "start": 2.895,
+   "end": 2.916
+  },
+  {
+   "c": " ",
+   "start": 2.916,
+   "end": 2.976
+  },
+  {
+   "c": "i",
+   "start": 2.976,
+   "end": 2.996
+  },
+  {
+   "c": "n",
+   "start": 2.996,
+   "end": 3.117
+  },
+  {
+   "c": "s",
+   "start": 3.117,
+   "end": 3.237
+  },
+  {
+   "c": "u",
+   "start": 3.237,
+   "end": 3.298
+  },
+  {
+   "c": "r",
+   "start": 3.298,
+   "end": 3.398
+  },
+  {
+   "c": "a",
+   "start": 3.398,
+   "end": 3.418
+  },
+  {
+   "c": "n",
+   "start": 3.418,
+   "end": 3.479
+  },
+  {
+   "c": "c",
+   "start": 3.479,
+   "end": 3.499
+  },
+  {
+   "c": "e",
+   "start": 3.499,
+   "end": 3.519
+  },
+  {
+   "c": ".",
+   "start": 3.519,
+   "end": 3.519
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.06,
+   "end": 0.141
+  },
+  {
+   "w": "extinguisher",
+   "start": 0.221,
+   "end": 0.845
+  },
+  {
+   "w": "I",
+   "start": 0.985,
+   "end": 1.005
+  },
+  {
+   "w": "sell",
+   "start": 1.106,
+   "end": 1.307
+  },
+  {
+   "w": "at",
+   "start": 1.387,
+   "end": 1.448
+  },
+  {
+   "w": "cost.",
+   "start": 1.548,
+   "end": 1.91
+  },
+  {
+   "w": "I",
+   "start": 2.473,
+   "end": 2.493
+  },
+  {
+   "w": "call",
+   "start": 2.594,
+   "end": 2.775
+  },
+  {
+   "w": "it",
+   "start": 2.855,
+   "end": 2.916
+  },
+  {
+   "w": "insurance.",
+   "start": 2.976,
+   "end": 3.519
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3734ea2767487d81",
+  "sound": {
+   "from": 0.03,
+   "to": 3.68
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "insurance.",
+    "by": 0.244,
+    "timing": 3.22,
+    "tool": 2.976
+   },
+   "end": {
+    "w": "call",
+    "by": 0.075,
+    "timing": 2.7,
+    "tool": 2.775
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

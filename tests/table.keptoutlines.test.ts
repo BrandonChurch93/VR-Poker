@@ -22,11 +22,16 @@
  *     reading from there on, so nothing is kept. Every 10 ticks from there on every thing's place, turn, where
  *     and holder in the two nights are held equal to the last bit, and every answer of the calls from there on
  *     is held equal to the last bit to the first night's (where the outlines were kept all night).
+ * (e) what blockersOf keeps from call to call beside the outlines (the 21 fixed places as blockers, and the
+ *     outline around a pile on the kept outline of the pile's first thing; tests/table.steady-alloc, the
+ *     fifteenth row): on seed 2's night blockersOf is asked twice after every 25 ticks, then a third time with
+ *     the map emptied, and every blocker of the second answer is held equal to the last bit to the third's.
  */
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { Thing } from "../src/core/world";
 import { KEPT_OUTLINES, footprintOf, freePlaceNear, type KeptOutline } from "../src/scenes/table";
+import { blockersOf } from "../src/scenes/table/landing";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
@@ -36,6 +41,8 @@ const TO_M = 1e-12;
 const IDS = ["keys", "roll.You.0", "glass.You", "whiskey_bottle", "ashtray"];
 /** One call after each this many ticks. */
 const CALL_EVERY = 5;
+/** blockersOf is read after each this many ticks, in (e). */
+const PILE_EVERY = 25;
 const CALLED_AT: [number, number][] = [[0.44, 0], [-0.12, 0.3], [0.05, -0.2], [0, 0.09], [-0.3, 0.2], [0.24, 0.33], [-0.44, -0.11]];
 
 /** How far the kept outline is from the one made now, metres (Infinity: not the same count of points). */
@@ -159,4 +166,45 @@ describe("the kept outlines (the lead's B1881, 1)", () => {
       expect(answersDiffer, `answers that differ; the first: ${firstOff}`).toBe(0);
     });
   }
+
+  it(`seed ${SEEDS[1]}: (e) what blockersOf keeps from call to call (the fixed places, the outline around a pile) is what it makes anew, to the last bit`, () => {
+    const seed = SEEDS[1]!;
+    const night = startNight({ preset: "hand.whole", seed });
+    let readings = 0;
+    let blockers = 0;
+    let keptObjects = 0;
+    let differing = 0;
+    let first = "";
+    for (let t = PILE_EVERY; t <= TICKS; t += PILE_EVERY) {
+      night.engine.step(PILE_EVERY);
+      const list = night.engine.world.things.list;
+      const before = blockersOf(list, false);
+      // The second call is given what the first kept; then the map is emptied and all of it is made anew.
+      const kept = blockersOf(list, false);
+      KEPT_OUTLINES.epoch++;
+      const fresh = blockersOf(list, false);
+      readings++;
+      blockers += kept.length;
+      if (kept.length !== fresh.length) {
+        differing++;
+        if (!first) first = `tick ${t}: ${kept.length} kept against ${fresh.length} made anew`;
+        continue;
+      }
+      for (let n = 0; n < kept.length; n++) {
+        const a = kept[n]!;
+        const b = fresh[n]!;
+        if (a === before[n]) keptObjects++;
+        let same = a.what === b.what && a.poly.length === b.poly.length && Object.is(a.c[0], b.c[0]) && Object.is(a.c[1], b.c[1]) && Object.is(a.r, b.r);
+        for (let i = 0; same && i < a.poly.length; i++) same = Object.is(a.poly[i]![0], b.poly[i]![0]) && Object.is(a.poly[i]![1], b.poly[i]![1]);
+        if (!same) {
+          differing++;
+          if (!first) first = `tick ${t}, ${a.what}`;
+        }
+      }
+    }
+    console.log(`MEASURED seed ${seed}, hand.whole, ${TICKS} ticks, blockersOf asked three times after every ${PILE_EVERY} ticks (twice, then with the map emptied): ${readings} readings, ${blockers} blockers held against the ones made anew, ${keptObjects} of them the very object the call before gave; differing ${differing}${first ? ` (the first: ${first})` : ""}.`);
+    expect(readings, "readings").toBe(Math.floor(TICKS / PILE_EVERY));
+    expect(blockers, "blockers held against the ones made anew").toBeGreaterThan(10000);
+    expect(differing, `blockers kept that differ from the ones made anew; the first: ${first}`).toBe(0);
+  });
 });

@@ -1,0 +1,478 @@
+{
+ "id": "G5.15",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G5.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.15.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[casual, then smug] Whose deal is it... mine, it's always mine. I just wanted to do that.",
+ "scene": {
+  "file": "audio/voice/source/G5.15.take1.wav",
+  "start": 0.04,
+  "end": 4.8
+ },
+ "seconds": 4.76,
+ "words": {
+  "start": 0.113,
+  "end": 4.84
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.141
+  },
+  {
+   "c": "o",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "s",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.301
+  },
+  {
+   "c": "d",
+   "start": 0.301,
+   "end": 0.402
+  },
+  {
+   "c": "e",
+   "start": 0.402,
+   "end": 0.462
+  },
+  {
+   "c": "a",
+   "start": 0.462,
+   "end": 0.502
+  },
+  {
+   "c": "l",
+   "start": 0.502,
+   "end": 0.542
+  },
+  {
+   "c": " ",
+   "start": 0.542,
+   "end": 0.663
+  },
+  {
+   "c": "i",
+   "start": 0.663,
+   "end": 0.703
+  },
+  {
+   "c": "s",
+   "start": 0.703,
+   "end": 0.743
+  },
+  {
+   "c": " ",
+   "start": 0.743,
+   "end": 0.844
+  },
+  {
+   "c": "i",
+   "start": 0.844,
+   "end": 0.884
+  },
+  {
+   "c": "t",
+   "start": 0.884,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": ".",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": " ",
+   "start": 0.904,
+   "end": 1.346
+  },
+  {
+   "c": "m",
+   "start": 1.346,
+   "end": 1.567
+  },
+  {
+   "c": "i",
+   "start": 1.567,
+   "end": 1.607
+  },
+  {
+   "c": "n",
+   "start": 1.607,
+   "end": 1.667
+  },
+  {
+   "c": "e",
+   "start": 1.667,
+   "end": 1.687
+  },
+  {
+   "c": ",",
+   "start": 1.687,
+   "end": 1.687
+  },
+  {
+   "c": " ",
+   "start": 1.687,
+   "end": 1.988
+  },
+  {
+   "c": "i",
+   "start": 1.988,
+   "end": 2.008
+  },
+  {
+   "c": "t",
+   "start": 2.008,
+   "end": 2.049
+  },
+  {
+   "c": "'",
+   "start": 2.049,
+   "end": 2.089
+  },
+  {
+   "c": "s",
+   "start": 2.089,
+   "end": 2.109
+  },
+  {
+   "c": " ",
+   "start": 2.109,
+   "end": 2.229
+  },
+  {
+   "c": "a",
+   "start": 2.229,
+   "end": 2.249
+  },
+  {
+   "c": "l",
+   "start": 2.249,
+   "end": 2.37
+  },
+  {
+   "c": "w",
+   "start": 2.37,
+   "end": 2.43
+  },
+  {
+   "c": "a",
+   "start": 2.43,
+   "end": 2.45
+  },
+  {
+   "c": "y",
+   "start": 2.45,
+   "end": 2.511
+  },
+  {
+   "c": "s",
+   "start": 2.511,
+   "end": 2.551
+  },
+  {
+   "c": " ",
+   "start": 2.551,
+   "end": 2.671
+  },
+  {
+   "c": "m",
+   "start": 2.671,
+   "end": 2.832
+  },
+  {
+   "c": "i",
+   "start": 2.832,
+   "end": 2.872
+  },
+  {
+   "c": "n",
+   "start": 2.872,
+   "end": 2.912
+  },
+  {
+   "c": "e",
+   "start": 2.912,
+   "end": 2.952
+  },
+  {
+   "c": ".",
+   "start": 2.952,
+   "end": 2.952
+  },
+  {
+   "c": " ",
+   "start": 2.952,
+   "end": 3.434
+  },
+  {
+   "c": "I",
+   "start": 3.434,
+   "end": 3.475
+  },
+  {
+   "c": " ",
+   "start": 3.475,
+   "end": 3.555
+  },
+  {
+   "c": "j",
+   "start": 3.555,
+   "end": 3.615
+  },
+  {
+   "c": "u",
+   "start": 3.615,
+   "end": 3.635
+  },
+  {
+   "c": "s",
+   "start": 3.635,
+   "end": 3.675
+  },
+  {
+   "c": "t",
+   "start": 3.675,
+   "end": 3.716
+  },
+  {
+   "c": " ",
+   "start": 3.716,
+   "end": 3.756
+  },
+  {
+   "c": "w",
+   "start": 3.756,
+   "end": 3.816
+  },
+  {
+   "c": "a",
+   "start": 3.816,
+   "end": 3.836
+  },
+  {
+   "c": "n",
+   "start": 3.836,
+   "end": 3.896
+  },
+  {
+   "c": "t",
+   "start": 3.896,
+   "end": 3.957
+  },
+  {
+   "c": "e",
+   "start": 3.957,
+   "end": 3.977
+  },
+  {
+   "c": "d",
+   "start": 3.977,
+   "end": 3.997
+  },
+  {
+   "c": " ",
+   "start": 3.997,
+   "end": 4.057
+  },
+  {
+   "c": "t",
+   "start": 4.057,
+   "end": 4.097
+  },
+  {
+   "c": "o",
+   "start": 4.097,
+   "end": 4.117
+  },
+  {
+   "c": " ",
+   "start": 4.117,
+   "end": 4.198
+  },
+  {
+   "c": "d",
+   "start": 4.198,
+   "end": 4.278
+  },
+  {
+   "c": "o",
+   "start": 4.278,
+   "end": 4.298
+  },
+  {
+   "c": " ",
+   "start": 4.298,
+   "end": 4.398
+  },
+  {
+   "c": "t",
+   "start": 4.398,
+   "end": 4.419
+  },
+  {
+   "c": "h",
+   "start": 4.419,
+   "end": 4.519
+  },
+  {
+   "c": "a",
+   "start": 4.519,
+   "end": 4.559
+  },
+  {
+   "c": "t",
+   "start": 4.559,
+   "end": 4.639
+  },
+  {
+   "c": ".",
+   "start": 4.639,
+   "end": 4.639
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Whose",
+   "start": 0.04,
+   "end": 0.241
+  },
+  {
+   "w": "deal",
+   "start": 0.301,
+   "end": 0.542
+  },
+  {
+   "w": "is",
+   "start": 0.663,
+   "end": 0.743
+  },
+  {
+   "w": "it...",
+   "start": 0.844,
+   "end": 0.904
+  },
+  {
+   "w": "mine,",
+   "start": 1.346,
+   "end": 1.687
+  },
+  {
+   "w": "it's",
+   "start": 1.988,
+   "end": 2.109
+  },
+  {
+   "w": "always",
+   "start": 2.229,
+   "end": 2.551
+  },
+  {
+   "w": "mine.",
+   "start": 2.671,
+   "end": 2.952
+  },
+  {
+   "w": "I",
+   "start": 3.434,
+   "end": 3.475
+  },
+  {
+   "w": "just",
+   "start": 3.555,
+   "end": 3.716
+  },
+  {
+   "w": "wanted",
+   "start": 3.756,
+   "end": 3.997
+  },
+  {
+   "w": "to",
+   "start": 4.057,
+   "end": 4.117
+  },
+  {
+   "w": "do",
+   "start": 4.198,
+   "end": 4.298
+  },
+  {
+   "w": "that.",
+   "start": 4.398,
+   "end": 4.639
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e8558a5410d7cd2f",
+  "sound": {
+   "from": 0.03,
+   "to": 4.64
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "deal",
+    "by": 0.099,
+    "timing": 0.4,
+    "tool": 0.301
+   },
+   "end": {
+    "w": "mine.",
+    "by": 0.368,
+    "timing": 3.32,
+    "tool": 2.952
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

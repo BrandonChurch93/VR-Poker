@@ -50,6 +50,11 @@ export const SIM = {
    * the house card "lies on the player's side of the table".
    */
   railSlipSpeed: 0.3,
+  /**
+   * A thing that has come down on a man's head or shoulders goes off him sideways at this speed, m/s (20 mm
+   * a tick at 60 Hz), and does not fall while it is on him (movePiece, "it came down on him").
+   */
+  offManSpeed: 1.2,
   /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
   impactCooldownTicks: 3,
   /**
@@ -137,8 +142,8 @@ export const groundAt = (x: number, z: number): Ground => {
   if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
   return { y: 0, name: "floor" };
 };
-/** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move. */
-const groundYAt = (x: number, z: number): number => {
+/** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move, and for letgo.ts's standingFor, which asks for every flat thing on the table. */
+export const groundYAt = (x: number, z: number): number => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return TABLE.feltY;
   if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
@@ -148,13 +153,186 @@ const groundYAt = (x: number, z: number): number => {
 };
 export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius }));
 
+/**
+ * A MAN'S HEAD, TO A THING IN FLIGHT, IS HIS DRAWN HEAD (the lead's B2921 (2), B2948 and B2950, Dec 7, 2026:
+ * "world.men.<man>.headDrawn = { p, q, halfM } ... p the middle of the drawn skin on the tick, q the drawn
+ * head's turn, halfM the half sizes in the head's own axes. Not a ball"; "The post below head height stays.";
+ * "the step hands them a small read-only list of the three men's head places, so the solid stays a function
+ * of what it is given").
+ * `headsOf` reads the three rows once a tick into the list the step hands to `stepFreeThings` (three places,
+ * no sum); nothing below reads the world. On a tick with a free thing awake, and on no other, the three are
+ * made into their shapes (`headSolidsOf`). A row whose man carries no such slice, or one that is no number, is off:
+ * his solid is then the post at every height, as it always was. With a row on, to a thing in flight
+ * (`movePiece`) his solid is the post for a thing whose underside is under the head's underside, and the
+ * head for a thing that reaches into the head's heights. To a thing held in the player's hand (`keepOut` as
+ * queries.ts's `carry` calls it with the step's list, and `insideASolid` with the shapes) it is the same two:
+ * the post under his shoulders, the head over them; dipped into the head from above by no more than
+ * `SIM.dipM` it lies on the head, else it is outside the head's nearest side (`outOfHead`). To a thing laid,
+ * to a card of the fan in the hand (cards.ts), and to a thing sent on a way it is still the post at every
+ * height (`keepOut` with no list, letgo.ts's ways round a man).
+ *
+ * The head is the ellipsoid of those half sizes, turned by q about p. A thing is, as everywhere in this
+ * file, an upright round thing. Cut level at a height y over its middle the ellipsoid is one ellipse (`a`,
+ * `b`, turned by `c`, `s`), made smaller by sqrt(1 - y²/up²) and moved by y times (`k1`, `k2`) in the
+ * ellipse's own axes: the thing is held against the cut it is deepest in, of those its heights reach, and
+ * is put out of that cut, made wider by the thing's own radius, along the line from the cut's middle.
+ * The rows are three, written in place: nothing is made on a tick.
+ */
+export type HeadDrawn = { readonly p: Vec3; readonly q: Quat; readonly halfM: Vec3; readonly radiusM?: number };
+export type HeadSolid = { name: string; on: boolean; x: number; y: number; z: number; up: number; a: number; b: number; c: number; s: number; k1: number; k2: number; ky: number };
+const headRow = (name: string): HeadSolid => ({ name, on: false, x: 0, y: 0, z: 0, up: 0, a: 0, b: 0, c: 1, s: 0, k1: 0, k2: 0, ky: 0 });
+/** The list while no head is said: every man is his post. */
+export const NO_HEADS: readonly Readonly<HeadSolid>[] = [];
+const NO_HEADS_SAID: readonly (HeadDrawn | undefined)[] = [];
+const HEAD_ROWS: HeadSolid[] = MEN_SOLIDS.map((m) => headRow(m.name));
+/** Writes one row from a drawn head; off when a number of it is none or a half size is not over nothing. */
+const sayHead = (row: HeadSolid, d: HeadDrawn | undefined): void => {
+  row.on = false;
+  if (!d || !d.p || !d.q || !d.halfM) return;
+  const qx = d.q[0], qy = d.q[1], qz = d.q[2], qw = d.q[3];
+  const n = qx * qx + qy * qy + qz * qz + qw * qw;
+  const hx = d.halfM[0], hy = d.halfM[1], hz = d.halfM[2];
+  if (!(n > 1e-12) || !(hx > 1e-6) || !(hy > 1e-6) || !(hz > 1e-6) || !Number.isFinite(n + hx + hy + hz + d.p[0] + d.p[1] + d.p[2])) return;
+  const k = 2 / n;
+  // The turn's rows, and the ellipsoid's shape in the room's axes: B = R diag(h²) Rᵀ.
+  const r00 = 1 - k * (qy * qy + qz * qz), r01 = k * (qx * qy - qz * qw), r02 = k * (qx * qz + qy * qw);
+  const r10 = k * (qx * qy + qz * qw), r11 = 1 - k * (qx * qx + qz * qz), r12 = k * (qy * qz - qx * qw);
+  const r20 = k * (qx * qz - qy * qw), r21 = k * (qy * qz + qx * qw), r22 = 1 - k * (qx * qx + qy * qy);
+  const x2 = hx * hx, y2 = hy * hy, z2 = hz * hz;
+  const bxx = r00 * r00 * x2 + r01 * r01 * y2 + r02 * r02 * z2;
+  const byy = r10 * r10 * x2 + r11 * r11 * y2 + r12 * r12 * z2;
+  const bzz = r20 * r20 * x2 + r21 * r21 * y2 + r22 * r22 * z2;
+  const bxy = r00 * r10 * x2 + r01 * r11 * y2 + r02 * r12 * z2;
+  const byz = r10 * r20 * x2 + r11 * r21 * y2 + r12 * r22 * z2;
+  const bxz = r00 * r20 * x2 + r01 * r21 * y2 + r02 * r22 * z2;
+  if (!(byy > 1e-12)) return;
+  // The level cut through its middle, and how the cuts' middles lean with height.
+  const cxx = bxx - (bxy * bxy) / byy;
+  const czz = bzz - (byz * byz) / byy;
+  const cxz = bxz - (bxy * byz) / byy;
+  const mid = (cxx + czz) / 2;
+  const dif = (cxx - czz) / 2;
+  const far = Math.sqrt(dif * dif + cxz * cxz);
+  const l1 = mid + far;
+  const l2 = mid - far;
+  if (!(l2 > 1e-12)) return;
+  // The longer axis of that cut, seen from above (the wider of the two ways to write it is taken).
+  let c = 1;
+  let s = 0;
+  if (far > 1e-15) {
+    const ax = dif >= 0 ? dif + far : cxz;
+    const az = dif >= 0 ? cxz : far - dif;
+    const an = hyp2(ax, az);
+    c = ax / an;
+    s = az / an;
+  }
+  const kx = bxy / byy;
+  const kz = byz / byy;
+  row.x = d.p[0];
+  row.y = d.p[1];
+  row.z = d.p[2];
+  row.up = Math.sqrt(byy);
+  row.a = Math.sqrt(l1);
+  row.b = Math.sqrt(l2);
+  row.c = c;
+  row.s = s;
+  row.k1 = c * kx + s * kz;
+  row.k2 = -s * kx + c * kz;
+  row.ky = (row.k1 * row.k1) / l1 + (row.k2 * row.k2) / l2 + 1 / byy;
+  row.on = true;
+};
+/** The three men's drawn heads as the world says them on this tick, in the order of MEN_SOLIDS; none where a man has none. */
+export type HeadsSaid = readonly (HeadDrawn | undefined)[];
+const HEADS_SAID: (HeadDrawn | undefined)[] = MEN_SOLIDS.map(() => undefined);
+/** The list the step hands on: read from `men.<man>.headDrawn` into the table's own three places, which are given back. */
+export const headsOf = (men: object | null | undefined): HeadsSaid => {
+  const by = men as { readonly [name: string]: { readonly headDrawn?: HeadDrawn } | undefined } | null | undefined;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) HEADS_SAID[i] = by ? by[MEN_SOLIDS[i].name]?.headDrawn : undefined;
+  return HEADS_SAID;
+};
+/** The heads' shapes for one step of the free things, written into the table's own three rows; with no head given, none. */
+const headSolidsOf = (heads: HeadsSaid): readonly Readonly<HeadSolid>[] => {
+  if (heads.length === 0) return NO_HEADS;
+  for (let i = 0; i < HEAD_ROWS.length; i++) sayHead(HEAD_ROWS[i], heads[i]);
+  return HEAD_ROWS;
+};
+/**
+ * Where `headMeets` puts the thing, seen from above, and which way is out: x, z, nx, nz; and how far the
+ * head's own normal there goes up for one of that way out (so the normal is (nx, up, nz), not yet of length 1).
+ */
+const HEAD_OUT: [number, number, number, number, number] = [0, 0, 0, 1, 0];
+/** A thing whose underside is this little under the top of a man's post is still on it, not in it. */
+const POST_TOP_SLACK = 1e-6;
+/** How often the height at which a falling thing meets a head is halved: a piece of 20 mm to 0.3 mm. */
+const HEAD_HALVINGS = 6;
+/**
+ * True when an upright round thing (`r` wide from its middle at (x, z), from `under` to `over` high) is in
+ * the head by more than `slack` of the cut's own measure; then HEAD_OUT says where it is put, out of it.
+ */
+const headMeets = (hd: Readonly<HeadSolid>, x: number, z: number, under: number, over: number, r: number, slack: number): boolean => {
+  let y0 = under - hd.y;
+  let y1 = over - hd.y;
+  if (y1 <= -hd.up || y0 >= hd.up) return false;
+  if (y0 < -hd.up) y0 = -hd.up;
+  if (y1 > hd.up) y1 = hd.up;
+  const ex = x - hd.x;
+  const ez = z - hd.z;
+  const u1 = hd.c * ex + hd.s * ez;
+  const u2 = -hd.s * ex + hd.c * ez;
+  const a2 = hd.a * hd.a;
+  const b2 = hd.b * hd.b;
+  // The height at which its upright line is deepest in the head, of those it reaches.
+  let y = ((u1 * hd.k1) / a2 + (u2 * hd.k2) / b2) / hd.ky;
+  if (y < y0) y = y0;
+  if (y > y1) y = y1;
+  const f = Math.sqrt(Math.max(0, 1 - (y * y) / (hd.up * hd.up)));
+  const af = hd.a * f + r;
+  const bf = hd.b * f + r;
+  if (!(af > 1e-9) || !(bf > 1e-9)) return false;
+  const w1 = u1 - y * hd.k1;
+  const w2 = u2 - y * hd.k2;
+  const e = (w1 * w1) / (af * af) + (w2 * w2) / (bf * bf);
+  if (!(e < 1 - slack)) return false;
+  let o1 = 0;
+  let o2 = bf;
+  if (e > 1e-18) {
+    const out = 1 / Math.sqrt(e);
+    o1 = w1 * out;
+    o2 = w2 * out;
+  }
+  let n1 = o1 / (af * af);
+  let n2 = o2 / (bf * bf);
+  const nn = hyp2(n1, n2);
+  n1 /= nn;
+  n2 /= nn;
+  const g1 = y * hd.k1 + o1;
+  const g2 = y * hd.k2 + o2;
+  HEAD_OUT[0] = hd.x + hd.c * g1 - hd.s * g2;
+  HEAD_OUT[1] = hd.z + hd.s * g1 + hd.c * g2;
+  HEAD_OUT[2] = hd.c * n1 - hd.s * n2;
+  HEAD_OUT[3] = hd.s * n1 + hd.c * n2;
+  // The skin goes out along (n1, n2) by k.n * y + f(y) * h, h the cut's reach that way: its slope is the normal's rise.
+  HEAD_OUT[4] = (Math.sqrt(a2 * n1 * n1 + b2 * n2 * n2) * y) / (hd.up * hd.up * Math.max(f, 1e-6)) - (hd.k1 * n1 + hd.k2 * n2);
+  return true;
+};
+/** How often a thing is put out of a leaning head in one piece of its way: the cut it is deepest in moves as it is put out. */
+const HEAD_TRIES = 4;
+/** In the head by less than this much of the cut's own measure is not in it (a tenth of a millimetre and less). */
+const HEAD_SLACK = 1e-3;
+
 /** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
-export const insideASolid = (p: Vec3, half: number, radius = 0): string | null => {
+export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly Readonly<HeadSolid>[] = NO_HEADS): string | null => {
   const under = p[1] - half;
   const tol = 1e-5;
   if (under < groundAt(p[0], p[2]).y - tol) return groundAt(p[0], p[2]).name;
   if (p[0] < ROOM.x0 - tol || p[0] > ROOM.x1 + tol || p[2] < ROOM.z0 - tol || p[2] > ROOM.z1 + tol || p[1] + half > ROOM.ceiling + tol) return "wall";
-  for (const m of MEN_SOLIDS) if (hyp2(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    // With his head given he is his post under his shoulders only, and his head over them.
+    if ((hd === null || under < hd.y - hd.up - POST_TOP_SLACK) && hyp2(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+    if (hd !== null && headMeets(hd, p[0], p[2], under, p[1] + half, radius, HEAD_SLACK)) return m.name;
+  }
   return null;
 };
 
@@ -262,7 +440,50 @@ export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(li
  * Where a thing in a hand may be: the hand goes where the player's own hand goes, but what it holds stays
  * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
  */
-export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
+/** How often the lift onto a head is halved: `SIM.dipM` to half a millimetre. */
+const LIFT_HALVINGS = 8;
+/** A held thing still in a man after his post and his head have each put it out: it goes out from his seat's axis by this much a try. */
+const OUT_OF_MAN_STEP = 0.02;
+const OUT_OF_MAN_TRIES = 40;
+/** Where `outOfHead` puts the held thing: x, y, z. */
+const HELD_OUT: [number, number, number] = [0, 0, 0];
+/**
+ * A held thing in a man's head (B2950 (1), B2970 (4)): as with a top, the nearer way out. Dipped into the head
+ * from above by no more than `SIM.dipM`, and that lift shorter than the way out of his side, it lies on his
+ * head; else it is outside the head's nearest side. False when it was not in the head at all.
+ */
+const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number): boolean => {
+  if (!headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) return false;
+  let sx = x;
+  let sz = z;
+  for (let i = 0; i < HEAD_TRIES; i++) {
+    sx = HEAD_OUT[0];
+    sz = HEAD_OUT[1];
+    if (!headMeets(hd, sx, sz, y - half, y + half, radius, HEAD_SLACK)) break;
+  }
+  let lift = Infinity;
+  if (!headMeets(hd, x, z, y - half + SIM.dipM, y + half + SIM.dipM, radius, HEAD_SLACK)) {
+    let lo = 0;
+    lift = SIM.dipM;
+    for (let i = 0; i < LIFT_HALVINGS; i++) {
+      const mid = (lo + lift) / 2;
+      if (headMeets(hd, x, z, y - half + mid, y + half + mid, radius, HEAD_SLACK)) lo = mid;
+      else lift = mid;
+    }
+  }
+  if (lift < hyp2(sx - x, sz - z) && y + lift + half <= ROOM.ceiling) {
+    HELD_OUT[0] = x;
+    HELD_OUT[1] = y + lift;
+    HELD_OUT[2] = z;
+  } else {
+    HELD_OUT[0] = sx;
+    HELD_OUT[1] = y;
+    HELD_OUT[2] = sz;
+  }
+  return true;
+};
+export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
+  const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;
   const py = Array.isArray(p) ? p[1] : NaN;
   const pz = Array.isArray(p) ? p[2] : NaN;
@@ -272,13 +493,37 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
   x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
   y = Math.min(ROOM.ceiling - half, Math.max(half, y));
-  for (const m of MEN_SOLIDS) {
-    const d = hyp2(x - m.x, z - m.z);
-    if (d < m.r + radius) {
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    // With no head given he is his post at every height. With his head given, to a held thing as to a free one
+    // (stepOne), he is his post under his shoulders only and his head over them.
+    if (hd === null || y - half < hd.y - hd.up - POST_TOP_SLACK) {
+      const d = hyp2(x - m.x, z - m.z);
+      if (d < m.r + radius) {
+        const nx = d > 1e-9 ? (x - m.x) / d : 0;
+        const nz = d > 1e-9 ? (z - m.z) / d : 1;
+        x = m.x + nx * (m.r + radius);
+        z = m.z + nz * (m.r + radius);
+      }
+    }
+    if (hd !== null && outOfHead(hd, x, y, z, half, radius)) {
+      x = HELD_OUT[0];
+      y = HELD_OUT[1];
+      z = HELD_OUT[2];
+      // Put out of his head it may stand in his post, or in his head yet (a leaning head's deepest cut moves): then out from his seat's axis.
+      let d = hyp2(x - m.x, z - m.z);
       const nx = d > 1e-9 ? (x - m.x) / d : 0;
       const nz = d > 1e-9 ? (z - m.z) / d : 1;
-      x = m.x + nx * (m.r + radius);
-      z = m.z + nz * (m.r + radius);
+      for (let k = 0; k < OUT_OF_MAN_TRIES; k++) {
+        const inPost = y - half < hd.y - hd.up - POST_TOP_SLACK && d < m.r + radius - 1e-9;
+        if (!inPost && !headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) break;
+        d += OUT_OF_MAN_STEP;
+        x = m.x + nx * d;
+        z = m.z + nz * d;
+      }
+      x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
+      z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
     }
   }
   const cx = x;
@@ -294,7 +539,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       x = nx * (TABLE.radius + radius + 1e-6);
       z = nz * (TABLE.radius + radius + 1e-6);
       // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
-      if (insideASolid([x, y, z], half, radius) !== null) { x = cx; z = cz; y = ground.y + half; }
+      if (insideASolid([x, y, z], half, radius, heads) !== null) { x = cx; z = cz; y = ground.y + half; }
     } else y = ground.y + half;
   }
   return [x, y, z];
@@ -426,7 +671,7 @@ const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
 };
 
 /** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
-const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick?: number) => {
+const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick: number | undefined, heads: readonly Readonly<HeadSolid>[]) => {
   const half = halfOf(t);
   const r = radiusOf(t);
   const under = t.p[1] - half;
@@ -435,6 +680,9 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   let x = px + dx;
   let z = pz + dz;
   let touched: string | null = null;
+  // The man it met in this piece, if any: the hit row names him though the table's side or a side spot was met
+  // after him in the same piece (he sits a hand's breadth from the table's edge; the lead's B2817 (6)).
+  let touchedMan: string | null = null;
   const speed = hyp2(t.v[0], t.v[2]);
 
   // The walls.
@@ -443,18 +691,84 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   if (z < ROOM.z0 + r) { z = ROOM.z0 + r; bounceOff(t, 0, 1, SIM.wallBounce); touched = "wall"; }
   if (z > ROOM.z1 - r) { z = ROOM.z1 - r; bounceOff(t, 0, -1, SIM.wallBounce); touched = "wall"; }
 
-  // The men: upright solids, floor to ceiling.
-  for (const m of MEN_SOLIDS) {
-    const ex = x - m.x;
-    const ez = z - m.z;
-    const d = hyp2(ex, ez);
-    if (d < m.r + r) {
-      const nx = d > 1e-9 ? ex / d : 0;
-      const nz = d > 1e-9 ? ez / d : 1;
-      x = m.x + nx * (m.r + r);
-      z = m.z + nz * (m.r + r);
-      bounceOff(t, nx, nz, SIM.wallBounce);
-      touched = m.name;
+  // The men: upright solids, floor to ceiling; a man whose head is said for the tick (HeadSolid) is the post
+  // to a thing whose underside is under his head's, and his head to a thing that reaches into its heights.
+  //
+  // IT CAME DOWN ON HIM: over his head's underside such a man is his head alone, so a thing can come down on
+  // his crown, or beside his head on his shoulders (the post's top), and stand in his solid at the start of
+  // a piece (so can one his head has moved into). It is not put out of him in one piece: its fall stops, it
+  // is said hit on him with the speed it had, and it goes off him sideways at SIM.offManSpeed.
+  let onMan = -1;
+  let fellOn = 0;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    const post = !hd || under < hd.y - hd.up - POST_TOP_SLACK;
+    if (hd) {
+      let on = false;
+      let ox = 0;
+      let oz = 1;
+      if (post) {
+        const sx = px - m.x;
+        const sz = pz - m.z;
+        const sd = hyp2(sx, sz);
+        if (sd < m.r + r - 1e-9) {
+          on = true;
+          if (sd > 1e-9) {
+            ox = sx / sd;
+            oz = sz / sd;
+          }
+        }
+      }
+      if (!on && headMeets(hd, px, pz, under, under + 2 * half, r, HEAD_SLACK)) {
+        on = true;
+        ox = HEAD_OUT[2];
+        oz = HEAD_OUT[3];
+      }
+      if (on) {
+        // Of this piece's own way, what goes into him is left out; from here it goes out of him.
+        const into = (x - px) * ox + (z - pz) * oz;
+        if (into < 0) {
+          x -= into * ox;
+          z -= into * oz;
+        }
+        const out = t.v[0] * ox + t.v[2] * oz;
+        if (out < SIM.offManSpeed) {
+          t.v[0] += (SIM.offManSpeed - out) * ox;
+          t.v[2] += (SIM.offManSpeed - out) * oz;
+        }
+        if (t.v[1] < 0) {
+          fellOn = -t.v[1];
+          t.v[1] = 0;
+        }
+        onMan = i;
+        touched = m.name;
+        touchedMan = m.name;
+        continue;
+      }
+    }
+    if (post) {
+      const ex = x - m.x;
+      const ez = z - m.z;
+      const d = hyp2(ex, ez);
+      if (d < m.r + r) {
+        const nx = d > 1e-9 ? ex / d : 0;
+        const nz = d > 1e-9 ? ez / d : 1;
+        x = m.x + nx * (m.r + r);
+        z = m.z + nz * (m.r + r);
+        bounceOff(t, nx, nz, SIM.wallBounce);
+        touched = m.name;
+        touchedMan = m.name;
+      }
+    }
+    if (hd) {
+      for (let n = 0; n < HEAD_TRIES && headMeets(hd, x, z, under, under + 2 * half, r, 0); n++) {
+        x = HEAD_OUT[0];
+        z = HEAD_OUT[1];
+        bounceOff(t, HEAD_OUT[2], HEAD_OUT[3], SIM.wallBounce);
+        touched = m.name;
+        touchedMan = m.name;
+      }
     }
   }
 
@@ -498,8 +812,13 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
 
   // Pushed out of one solid it may not land in another (a man sits a hand's breadth from the table's edge):
   // then it stays where it was, seen from above.
-  for (const m of MEN_SOLIDS) {
-    if (hyp2(x - m.x, z - m.z) < m.r + r - 1e-9) {
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    // (Not the man it came down on: it is on its way off him.)
+    if (i === onMan) continue;
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    const inPost = (!hd || under < hd.y - hd.up - POST_TOP_SLACK) && hyp2(x - m.x, z - m.z) < m.r + r - 1e-9;
+    if (inPost || (hd && headMeets(hd, x, z, under, under + 2 * half, r, HEAD_SLACK))) {
       x = px;
       z = pz;
       t.v[0] = 0;
@@ -523,7 +842,74 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   t.p[0] = x;
   t.p[2] = z;
   top += pileUnder(things.list, t);
-  let y = t.p[1] + dy;
+  // On a man it does not fall (it may still go up).
+  let y = t.p[1] + (onMan >= 0 && dy < 0 ? 0 : dy);
+  // IT COMES DOWN ONTO A HEAD (the lead's B2970 (2)): a thing clear of him at the piece's start whose fall
+  // would take it into his head, or into his shoulders beside it (the post's top), stops at the height where
+  // it meets him, the height halved down to 0.3 mm. What of its speed goes into him along the head's own
+  // normal there is taken away, it is said hit on him, and it goes off him by that normal (at SIM.railSlipSpeed at the least, seen from
+  // above). It is never moved up or sideways by this.
+  let cameOn = -1;
+  let cameSpeed = 0;
+  if (onMan < 0 && dy < 0) {
+    for (let i = 0; i < heads.length && i < MEN_SOLIDS.length; i++) {
+      const hd = heads[i];
+      if (!hd.on) continue;
+      const m = MEN_SOLIDS[i];
+      const postTop = hd.y - hd.up;
+      let stop = -Infinity;
+      let nx = 0;
+      let ny = 1;
+      let nz = 0;
+      const ex = x - m.x;
+      const ez = z - m.z;
+      const d = hyp2(ex, ez);
+      if (under >= postTop - POST_TOP_SLACK && y - half < postTop && d < m.r + r - 1e-9) {
+        stop = postTop;
+        if (d > 1e-9) { nx = ex / d; nz = ez / d; } else nz = 1;
+        // (Straight up; nx, nz say only which way off him.)
+        ny = Infinity;
+      }
+      if (headMeets(hd, x, z, y - half, y + half, r, 0)) {
+        let lo = y - half;
+        let hi = under;
+        let ox = HEAD_OUT[2];
+        let oy = HEAD_OUT[4];
+        let oz = HEAD_OUT[3];
+        for (let n = 0; n < HEAD_HALVINGS; n++) {
+          const mid = (lo + hi) / 2;
+          if (headMeets(hd, x, z, mid, mid + 2 * half, r, 0)) {
+            lo = mid;
+            ox = HEAD_OUT[2];
+            oy = HEAD_OUT[4];
+            oz = HEAD_OUT[3];
+          } else hi = mid;
+        }
+        if (hi > stop) { stop = hi; nx = ox; ny = oy; nz = oz; }
+      }
+      if (stop === -Infinity) continue;
+      y = stop + half;
+      // The normal, of length 1.
+      const flat = ny === Infinity ? 0 : 1 / Math.sqrt(1 + ny * ny);
+      const rise = ny === Infinity ? 1 : ny * flat;
+      const vn = (t.v[0] * nx + t.v[2] * nz) * flat + t.v[1] * rise;
+      if (vn < 0) {
+        if (-vn > SIM.bounceMin && cameSpeed === 0) cameSpeed = hyp3(t.v[0], t.v[1], t.v[2]);
+        // (It does not bounce on him: what of its speed went into him is gone, the rest it keeps.)
+        t.v[0] -= vn * nx * flat;
+        t.v[1] -= vn * rise;
+        t.v[2] -= vn * nz * flat;
+      }
+      // It does not stay on him: off him at the rail's slip speed at the least (under SIM.bounceMin, so what it
+      // meets by the slip alone is not said hit).
+      const out = t.v[0] * nx + t.v[2] * nz;
+      if (out < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - out) * nx;
+        t.v[2] += (SIM.railSlipSpeed - out) * nz;
+      }
+      cameOn = i;
+    }
+  }
   if (y - half <= top) {
     y = top + half;
     const fall = -t.v[1];
@@ -544,7 +930,19 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touched, tick);
+  // On a man it is said hit when it comes down on him, with the speed it came with, and not again while it goes off him.
+  // It lies on him when it came down on him in this tick or the one before (plain state on the thing).
+  const lay = cameOn >= 0 && tick !== undefined && typeof t.data.cameTick === "number" && tick - t.data.cameTick <= 1;
+  if (cameOn >= 0 && tick !== undefined) t.data.cameTick = tick;
+  if (cameSpeed > 0) {
+    sayImpact(things, t, "hit", q3(t.p), cameSpeed, MEN_SOLIDS[cameOn].name, tick);
+    touched = MEN_SOLIDS[cameOn].name;
+  } else if (onMan >= 0) {
+    if (fellOn > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), hyp2(speed, fellOn), MEN_SOLIDS[onMan].name, tick);
+  } else if (touched && speed > SIM.bounceMin && !(lay && touchedMan === MEN_SOLIDS[cameOn].name)) {
+    // (Lying on a man and going off him, what it meets of him sideways is not said hit again.)
+    sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
+  }
   return touched;
 };
 
@@ -1263,7 +1661,7 @@ const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): v
   }
 };
 
-const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
+const stepOne = (things: ThingsSlice, t: Thing, h: number, tick: number | undefined, heads: readonly Readonly<HeadSolid>[]) => {
   // What the card raised it by after its last step comes off first (liftOverCard): the step is the same with no card.
   dropUp(t);
   if (!hasKind(t.kind)) return;
@@ -1345,13 +1743,13 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   const far = hyp3(dx, dy, dz);
   if (!Number.isFinite(far) || far === 0) return;
   const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
-  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick);
+  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick, heads);
 };
 
 /** Two things nearer than this to touching are apart: a millionth of a millimetre. */
 const TOUCHING_M = 1e-9;
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
-const pushApart = (things: ThingsSlice, tick?: number) => {
+const pushApart = (things: ThingsSlice, tick: number | undefined, heads: readonly Readonly<HeadSolid>[]) => {
   // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
   // free, so the pairs are the same pairs in the same order as over the whole list.
   const list = things.list.filter((t) => isFree(t) && !isFlat(t));
@@ -1392,8 +1790,8 @@ const pushApart = (things: ThingsSlice, tick?: number) => {
       const shareA = mb / (ma + mb);
       wake(a);
       wake(b);
-      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick);
-      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick);
+      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick, heads);
+      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick, heads);
     }
   }
 };
@@ -1530,13 +1928,15 @@ const isFreeSleeper = (flags: number): boolean => {
 export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
 
 /** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
-export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number) => {
+export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number, headsSaid: HeadsSaid = NO_HEADS_SAID) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
   let awake = false;
   for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
   if (awake) {
+    // The men's heads of this tick, made into their shapes once, for the things that move in it.
+    const heads = headSolidsOf(headsSaid);
     const stepped: Thing[] = [];
     const went = new Map<Thing, readonly [number, number]>();
     for (const card of lyingCards(list)) {
@@ -1548,8 +1948,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       }
     }
     for (let s = 0; s < clock.physicsSubsteps; s++) {
-      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h, tick);
-      pushApart(things, tick);
+      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h, tick, heads);
+      pushApart(things, tick, heads);
     }
     for (const t of list) {
       if (!isFree(t) || t.asleep) continue;
@@ -1629,7 +2029,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
 export const stepAlone = (list: Thing[], copy: Thing, clock: ClockNumbers): boolean => {
   const scratch = { list, made: {}, happened: [] } as unknown as ThingsSlice;
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
-  for (let s = 0; s < clock.physicsSubsteps; s++) stepOne(scratch, copy, h);
+  for (let s = 0; s < clock.physicsSubsteps; s++) stepOne(scratch, copy, h, undefined, NO_HEADS);
   const ground = groundAt(copy.p[0], copy.p[2]);
   const on = undersideOf(copy) <= supportOf(list, copy) + SIM.eps;
   copy.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";

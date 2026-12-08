@@ -28,6 +28,8 @@ const HAND_FILM_INPUTS = [
   "src/world/materials.ts",
   "src/hands/built.ts",
   "src/hands/sleeve.ts",
+  // B2583 (2): a change of the film focus (src/capture/focus.ts) asks for a new record.
+  "src/capture/focus.ts",
 ] as const;
 
 interface FilmHandRecord {

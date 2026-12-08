@@ -1,0 +1,467 @@
+{
+ "id": "G5.02",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G5.m01",
+ "take": "rest.G5.m01.take1.fourth",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[nervous, speeding up] Then why's he looking at me? Uncle Sal, why is he looking at me?",
+ "scene": {
+  "file": "audio/voice/source/rest.G5.m01.take1.fourth.wav",
+  "start": 3.74,
+  "end": 7.03
+ },
+ "seconds": 3.29,
+ "words": {
+  "start": 0.02,
+  "end": 3.38
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.04
+  },
+  {
+   "c": "h",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "e",
+   "start": 0.08,
+   "end": 0.12
+  },
+  {
+   "c": "n",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.16
+  },
+  {
+   "c": "w",
+   "start": 0.16,
+   "end": 0.225
+  },
+  {
+   "c": "h",
+   "start": 0.225,
+   "end": 0.29
+  },
+  {
+   "c": "y",
+   "start": 0.29,
+   "end": 0.355
+  },
+  {
+   "c": "'",
+   "start": 0.355,
+   "end": 0.355
+  },
+  {
+   "c": "s",
+   "start": 0.355,
+   "end": 0.42
+  },
+  {
+   "c": " ",
+   "start": 0.42,
+   "end": 0.42
+  },
+  {
+   "c": "h",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": "e",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": " ",
+   "start": 0.5,
+   "end": 0.5
+  },
+  {
+   "c": "l",
+   "start": 0.5,
+   "end": 0.526
+  },
+  {
+   "c": "o",
+   "start": 0.526,
+   "end": 0.551
+  },
+  {
+   "c": "o",
+   "start": 0.551,
+   "end": 0.577
+  },
+  {
+   "c": "k",
+   "start": 0.577,
+   "end": 0.603
+  },
+  {
+   "c": "i",
+   "start": 0.603,
+   "end": 0.629
+  },
+  {
+   "c": "n",
+   "start": 0.629,
+   "end": 0.654
+  },
+  {
+   "c": "g",
+   "start": 0.654,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.68
+  },
+  {
+   "c": "a",
+   "start": 0.68,
+   "end": 0.77
+  },
+  {
+   "c": "t",
+   "start": 0.77,
+   "end": 0.86
+  },
+  {
+   "c": " ",
+   "start": 0.86,
+   "end": 0.86
+  },
+  {
+   "c": "m",
+   "start": 0.86,
+   "end": 0.98
+  },
+  {
+   "c": "e",
+   "start": 0.98,
+   "end": 1.1
+  },
+  {
+   "c": "?",
+   "start": 1.1,
+   "end": 1.1
+  },
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.54
+  },
+  {
+   "c": "U",
+   "start": 1.54,
+   "end": 1.568
+  },
+  {
+   "c": "n",
+   "start": 1.568,
+   "end": 1.596
+  },
+  {
+   "c": "c",
+   "start": 1.596,
+   "end": 1.624
+  },
+  {
+   "c": "l",
+   "start": 1.624,
+   "end": 1.652
+  },
+  {
+   "c": "e",
+   "start": 1.652,
+   "end": 1.68
+  },
+  {
+   "c": " ",
+   "start": 1.68,
+   "end": 1.68
+  },
+  {
+   "c": "S",
+   "start": 1.68,
+   "end": 1.773
+  },
+  {
+   "c": "a",
+   "start": 1.773,
+   "end": 1.867
+  },
+  {
+   "c": "l",
+   "start": 1.867,
+   "end": 1.96
+  },
+  {
+   "c": ",",
+   "start": 1.96,
+   "end": 1.96
+  },
+  {
+   "c": " ",
+   "start": 1.96,
+   "end": 2.1
+  },
+  {
+   "c": "w",
+   "start": 2.1,
+   "end": 2.14
+  },
+  {
+   "c": "h",
+   "start": 2.14,
+   "end": 2.18
+  },
+  {
+   "c": "y",
+   "start": 2.18,
+   "end": 2.22
+  },
+  {
+   "c": " ",
+   "start": 2.22,
+   "end": 2.22
+  },
+  {
+   "c": "i",
+   "start": 2.22,
+   "end": 2.28
+  },
+  {
+   "c": "s",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "c": " ",
+   "start": 2.34,
+   "end": 2.34
+  },
+  {
+   "c": "h",
+   "start": 2.34,
+   "end": 2.39
+  },
+  {
+   "c": "e",
+   "start": 2.39,
+   "end": 2.44
+  },
+  {
+   "c": " ",
+   "start": 2.44,
+   "end": 2.44
+  },
+  {
+   "c": "l",
+   "start": 2.44,
+   "end": 2.466
+  },
+  {
+   "c": "o",
+   "start": 2.466,
+   "end": 2.491
+  },
+  {
+   "c": "o",
+   "start": 2.491,
+   "end": 2.517
+  },
+  {
+   "c": "k",
+   "start": 2.517,
+   "end": 2.543
+  },
+  {
+   "c": "i",
+   "start": 2.543,
+   "end": 2.569
+  },
+  {
+   "c": "n",
+   "start": 2.569,
+   "end": 2.594
+  },
+  {
+   "c": "g",
+   "start": 2.594,
+   "end": 2.62
+  },
+  {
+   "c": " ",
+   "start": 2.62,
+   "end": 2.62
+  },
+  {
+   "c": "a",
+   "start": 2.62,
+   "end": 2.73
+  },
+  {
+   "c": "t",
+   "start": 2.73,
+   "end": 2.84
+  },
+  {
+   "c": " ",
+   "start": 2.84,
+   "end": 2.84
+  },
+  {
+   "c": "m",
+   "start": 2.84,
+   "end": 2.95
+  },
+  {
+   "c": "e",
+   "start": 2.95,
+   "end": 3.06
+  },
+  {
+   "c": "?",
+   "start": 3.06,
+   "end": 3.06
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Then",
+   "start": 0.03,
+   "end": 0.16
+  },
+  {
+   "w": "why's",
+   "start": 0.16,
+   "end": 0.42
+  },
+  {
+   "w": "he",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "w": "looking",
+   "start": 0.5,
+   "end": 0.68
+  },
+  {
+   "w": "at",
+   "start": 0.68,
+   "end": 0.86
+  },
+  {
+   "w": "me?",
+   "start": 0.86,
+   "end": 1.1
+  },
+  {
+   "w": "Uncle",
+   "start": 1.54,
+   "end": 1.68
+  },
+  {
+   "w": "Sal,",
+   "start": 1.68,
+   "end": 1.96
+  },
+  {
+   "w": "why",
+   "start": 2.1,
+   "end": 2.22
+  },
+  {
+   "w": "is",
+   "start": 2.22,
+   "end": 2.34
+  },
+  {
+   "w": "he",
+   "start": 2.34,
+   "end": 2.44
+  },
+  {
+   "w": "looking",
+   "start": 2.44,
+   "end": 2.62
+  },
+  {
+   "w": "at",
+   "start": 2.62,
+   "end": 2.84
+  },
+  {
+   "w": "me?",
+   "start": 2.84,
+   "end": 3.06
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"me?\" (score 0, at 3.109 to 3.15 s): its own score for the word is under 0.1; its 14 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "b47fe4dcd1573edd",
+  "sound": {
+   "from": 0.03,
+   "to": 3.17
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "at",
+    "by": 0.2,
+    "timing": 2.82,
+    "tool": 2.62
+   },
+   "end": {
+    "w": "looking",
+    "by": 0.12,
+    "timing": 2.74,
+    "tool": 2.62
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Then",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

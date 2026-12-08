@@ -1,0 +1,147 @@
+{
+ "man": "Vince",
+ "scale": 1.84,
+ "origin": [
+  -0.001,
+  -0.1108,
+  0.0506
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
+ "lowerFollowsLip": 0.0,
+ "seat": {
+  "yawDegrees": -46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Vince's mouth [-0.859,1.23,0]; he faces +x, so the eye is 46 degrees to his right"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.5,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  },
+  "smile": {
+   "mouthSmileLeft": 0.65,
+   "mouthSmileRight": 0.65,
+   "cheekSquintLeft": 0.42,
+   "cheekSquintRight": 0.42,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2,
+   "browOuterUpLeft": 0.1,
+   "browOuterUpRight": 0.1,
+   "browInnerUp": 0.08
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  },
+  "laughGame": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.324,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  }
+ },
+ "keepInHead": true,
+ "giveBackClosingAtJawOpen": 0.5,
+ "film": {
+  "teethLight": 1.0
+ },
+ "rough": {
+  "teethLight": 1.0
+ },
+ "rings": {
+  "cornerTurns": 0.1,
+  "backMm": 2.0,
+  "inMm": 0.5,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "widen": true,
+  "shutWhereNoRoom": true
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   -0.4,
+   1.0
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5
+  }
+ },
+ "hollowGain": 1.6,
+ "hollowFloor": [
+  0.07,
+  0.0175,
+  0.015
+ ],
+ "facesFrom": {
+  "laugh": "src/faces/live.ts LAUGH_MIX_BY_MAN.Vince hold + pulse at merge 25 (219d1e6a), with jawOpen 0.50 as the readers' cells of C6.21 at ticks 80 and 92 have it (B1653); laughGame is the same with the mix's own jawOpen 0.324"
+ },
+ "gumDepth": {
+  "lower": 0.55
+ },
+ "teethBackShade": {
+  "from": -10,
+  "to": -28,
+  "gain": 0.6,
+  "lower": 0.4
+ },
+ "archBackNarrow": {
+  "from": -6,
+  "to": -30,
+  "by": 0.16
+ },
+ "normalsUp": {
+  "1": 40
+ },
+ "normalsUpNote": "B1738 (3), B1773 (4). A turn of the light on the row, not of the teeth: the upper row's normals are turned 40 degrees toward up about the ear-to-ear axis; no point of a tooth moves and no stored colour changes (the two rows' stored colours differ by 2 levels; the dark was in the light). MEASURED on scratch stills of the game over merge 25, C6.21, seat at 3x, head 69630091, rows masked by paint: the lower row's mean lightness less the upper row's, ticks 80 / 92: before the turn rough +58.4 / +56.2 and film (trial D) +59.4 / +55.8; with it rough +6.9 / +6.3 and film -15.2 / -16.1. F2's laughing face (a copy, its pale px read): 9.0. Bar, two-sided: 24.0 each way.",
+ "archBackNarrowNote": "Trial E (B1752 (1)): the room-making's farthest tooth with it: film 1.6 mm (aaWidest), rough 2.35 mm (viseme_O, viseme_U) against 3.0; without it (trial D) 5.6 and 3.85.",
+ "lowerBackSink": {
+  "fromZ": -8,
+  "toZ": -20,
+  "mm": 6
+ },
+ "trial": "Trial H of Dec 6 2026, fitted on Vince's pair 0299cc1f (agent/head-vince; pipeline/heads/vince/tripo/built/vince-head.rough.glb blob 6f7531c8, film blob 5d6be501): named to no merge (B1864 (2): the pair is not settled; merge 30 keeps a291090d). It is fit/vince.json with one knob more, lowerBackSink (the lower row's back teeth, from z -8 to z -20 mm, sink up to 6 mm). MEASURED on scratch stills over merge 25, seat at 26.3 degrees, frontNear / right34Near / left34Wide from 0.6 m: film, green probe 0 px in 16 of 16 stills; rough, 0 in 13 of 16 (the laugh from the seat 3 px, the laugh from frontNear 11, the widest speech from frontNear 53: at each of those px the nearest drawn triangle faces the eye (hollow's wall rows 10228, 10274, 10226, 10200; skin rows 4037, 1537, 1539 for the seat's 3) with the probe's shell 0.9 to 1.1 mm behind it, and with the rough tier drawn at 1 sample a px all three stills read 0). Triangles: rough 10,302 (piece 848), film 43,171 (piece 4,234). Through the flesh 0 points in the fit's faces on both tiers. The room-making's farthest tooth: film 1.6 mm, rough 2.35 mm. Readers of sheet v6 (mo2, ka7; B1864 (1)): H carries no grey block on the lower row where F and D do."
+}

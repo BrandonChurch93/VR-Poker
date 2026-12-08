@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restWalk } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, rest9ChargedB2638, restWalk } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { restNow, restPlan } from "../pipeline/sound/restplan.mjs";
 
@@ -22,6 +22,7 @@ describe("scene --rest: the lines without a voice, before any call", () => {
   const now = restNow();
   type Row = { row_id: string; note: string };
   const mine = (key: string) => (now.ledger as Row[]).some((r) => isRest9Row(r) && r.row_id === key);
+  const lastTotal = () => Math.max(...(now.ledger as { running_total: string }[]).map((r) => Number(r.running_total)).filter((n) => Number.isFinite(n)));
   const walk = restWalk(now.units.filter((u: { key: string }) => !mine(u.key)), REST9.ceiling, rest9Charged(now.ledger));
 
   it("a real call is refused outside the saved credential's wrapper, and the ledger is not written", () => {
@@ -67,19 +68,30 @@ describe("scene --rest: the lines without a voice, before any call", () => {
 
   it("the plan's table counts what the ceiling still buys as the buyer's guard does: units never bought, from what is charged", () => {
     // Until Dec 5, 2026, 7:42 AM MT the table walked every unit from 0 credits and read as if the whole ceiling were still to come.
-    const { text, out } = restPlan() as { text: string; out: { insideTheCeiling: { charged: number; units: number; creditsToCome: number; endsAt: number }; boughtOnceNotKept: { units: string[] } } };
+    const { text, out } = restPlan() as { text: string; out: { insideTheCeiling: { charged: number; chargedOnB2638: number; units: number; creditsToCome: number; endsAt: number }; boughtOnceNotKept: { units: string[] } } };
     const charged = rest9Charged(now.ledger);
+    // The lead's ruling B2638, Dec 7, 2026, 10:25 AM MT (Brandon's word of 10:21 AM MST to finish the rest of the
+    // audio): its takes are held by "no call that would carry the meter past 26,400" on the whole ledger, and not by
+    // the job's ceiling. From 11:23 AM MT the job's charge with them stands over that ceiling (13,889 of 13,670).
+    // The ceiling holds what it held, every charge of the job that is not a take of B2638; the whole ledger holds
+    // his hard stop. The table says so in the same row.
+    const later = rest9ChargedB2638(now.ledger);
+    expect(later).toBeGreaterThan(0);
+    expect(out.insideTheCeiling.chargedOnB2638).toBe(later);
     const toCome = walk.buy.reduce((t: number, u: { credits: number }) => t + u.credits, 0);
     expect(out.insideTheCeiling).toMatchObject({ charged, units: walk.buy.length, creditsToCome: toCome, endsAt: walk.credits });
     expect(out.insideTheCeiling.endsAt).toBe(charged + toCome);
-    expect(out.insideTheCeiling.endsAt).toBeLessThanOrEqual(REST9.ceiling);
-    expect(text).toContain(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${charged} charged so far) | ${walk.buy.length} |`);
+    expect(out.insideTheCeiling.endsAt - later).toBeLessThanOrEqual(REST9.ceiling);
+    expect(lastTotal()).toBeLessThanOrEqual(REST9.b2638.budget);
+    expect(text).toContain(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${charged} charged so far, ${later} of it by the takes of the lead's ruling B2638, which its hard stop at ${REST9.b2638.budget} on the whole ledger holds and this ceiling does not) | ${walk.buy.length} |`);
     expect(out.boughtOnceNotKept.units).toEqual(now.units.filter((u: { key: string }) => mine(u.key)).map((u: { key: string }) => u.key));
     for (const key of out.boughtOnceNotKept.units) expect(walk.buy.some((u: { key: string }) => u.key === key)).toBe(false);
   });
 
   it("no unit of the order is planned over the job's ceiling, and every unit inside it is on eleven_v4's limit of characters", () => {
-    expect(walk.credits).toBeLessThanOrEqual(REST9.ceiling);
+    // The takes of the lead's ruling B2638 are counted apart (see the row above): his hard stop holds them.
+    expect(walk.credits - rest9ChargedB2638(now.ledger)).toBeLessThanOrEqual(REST9.ceiling);
+    expect(lastTotal()).toBeLessThanOrEqual(REST9.b2638.budget);
     for (const u of walk.buy) expect(u.characters).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
     expect(now.config.elevenlabs.voiceModel).toBe("eleven_v4");
   });

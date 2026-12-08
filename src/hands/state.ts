@@ -3,6 +3,18 @@
 import type { HandSide, Pose, Vec3, FiveFingers } from "../core/world";
 
 /** One hand's own working state. */
+/** The parts of a man a hand can be held back by. `hair` is the crown of his head, whether or not hair grows on it. */
+export type ManPart = "head" | "hair" | "face" | "shoulder" | "chest" | "arm" | "hand";
+/** One row of a hand held back by a man (HandMore.blockedBy). */
+export interface HeldBackBy {
+  man: "Sal" | "Vince" | "Donnie";
+  part: ManPart;
+  /** The speed of the wrist the source gave, metres a second, over the tick that ended here (the clay wrist is the one held back). */
+  speed: number;
+  /** "fist": the last three fingers closed and the index curled in with them, as the source gave them; "open": any other hand. */
+  hand: "fist" | "open";
+}
+
 export interface HandMore {
   /** The real hand as the source gave it this tick. The clay hand (world.hands.<side>.wrist) is solid and may lag it. */
   real: Pose;
@@ -50,6 +62,12 @@ export interface HandMore {
   lastHeld: string | null;
   /** True while the clay hand is held back by the table, a wall or a man. */
   blocked: boolean;
+  /**
+   * BY WHOM (the lead's B2816, 2): on every tick the clay hand is held back by a man, which man and where on him,
+   * how fast the wrist came and whether the hand was a fist. Null on every other tick (not held back, or held back
+   * by the table, the rail or a wall). See `heldBackBy` in system.ts for how the part is read.
+   */
+  blockedBy: HeldBackBy | null;
   /** How far the clay hand is from the real one, metres. */
   lag: number;
   /** The fingers were closed the tick before (so a grab needs a fresh close, not a hand that arrives closed). */
@@ -162,6 +180,7 @@ const hand = (wrist: Pose): HandMore => ({
   letGoAt: -1,
   lastHeld: null,
   blocked: false,
+  blockedBy: null,
   lag: 0,
   wasClosed: false,
   heightBefore: 1,

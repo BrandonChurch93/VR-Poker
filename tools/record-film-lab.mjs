@@ -31,6 +31,8 @@ const TRACKED_INPUTS = [
   "src/hands/sleeve.ts",
   "src/scenes/sal/built/man.ts",
   "src/scenes/sal/puppet/system.ts",
+  // B2583 (2): a change of the film focus (src/capture/focus.ts) asks for a new record.
+  "src/capture/focus.ts",
 ];
 
 const SAL_BOXES = {

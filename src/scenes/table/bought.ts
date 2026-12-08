@@ -49,8 +49,8 @@ export const SERVE = {
   leastTicks: 2,
   /** The things of one order (two dice, three darts) are set down side by side this far apart (ruling B380, 3: at least 5 mm). */
   besideM: 0.008,
-  /** How full a bought glass and a bought bottle are. */
-  fill: { glass: START_FILL.glass, whiskey_bottle: 1 } as Record<string, number>,
+  /** How full a bought glass, a bought bottle and a bought beer are (the beer: the lead's B2817 (5), Dec 7, 2026). */
+  fill: { glass: START_FILL.glass, whiskey_bottle: 1, beer_bottle: 1 } as Record<string, number>,
 } as const;
 
 /** The ids of the things one order is made as: the first is the order's own name. */

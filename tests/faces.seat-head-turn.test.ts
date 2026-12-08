@@ -16,11 +16,12 @@
 import fs from "node:fs";
 import { resolve } from "node:path";
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { HEAD_NUMBERS_STATED, faceAt, liveOf, lookAtTick, turnTo } from "../src/faces";
 import type { Seat } from "../src/faces";
 import { readPerformance, valuesAt } from "../src/faces/performance";
@@ -41,6 +42,10 @@ const restSeatOf = (man: ManName): Seat => ({
   eyes: plainSeatedHead(man, config) as Vec3,
   forward: frameOf(man, config).f as Vec3,
   up: [0, 1, 0],
+});
+
+beforeAll(async () => {
+  await readTheList();
 });
 
 /** True when the trunk sits in its rest facing (within 1 deg of frameOf(man, config).f in XZ). */
@@ -277,7 +282,61 @@ describe("B1868: seat-relative head turn cap and dual-iris visibility", () => {
     expect(Math.abs(look.head.yaw)).toBeLessThanOrEqual(headMaxRad + 1e-4);
   });
 
-  it("Row 2: in every non-blink voiced frame of C6.21 and F1.33 from the seat [0, 1.32, 0.90] at 70 deg (1x) on rough, both of the speaker's irises are in the picture (>= 1 px)", () => {
+  it("Row 2: in every non-blink voiced frame of C6.21 and F1.33 from the seat [0, 1.32, 0.90] at 70 deg (1x) on rough, every eye in view (bare >= 5 px) shows >= 1 px of iris (else 'hidden by the pose')", () => {
+    const MIN_BARE_PX = 5;
+    const checkEyeVisibility = (
+      reader: ReturnType<typeof loadHeadPictureReader>,
+      speaker: ManName,
+      shapes: Record<string, number>,
+      totalYaw: number,
+      headPitch: number,
+      eyes: { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } },
+      label: string,
+    ) => {
+      const bare = countVisibleIrisPxFromSeat(reader, speaker, FOV_1X_DEG, {}, totalYaw, headPitch, eyes);
+      const actual = countVisibleIrisPxFromSeat(reader, speaker, FOV_1X_DEG, shapes, totalYaw, headPitch, eyes);
+      const hidden: string[] = [];
+      const failed: string[] = [];
+      for (const side of ["L", "R"] as const) {
+        if (bare[side] < MIN_BARE_PX) {
+          hidden.push(`${label} ${side}: hidden by the pose (bare=${bare[side]} px < ${MIN_BARE_PX})`);
+        } else if (actual[side] < 1) {
+          failed.push(`${label} ${side}: actual=${actual[side]} px < 1 (bare=${bare[side]} px)`);
+        }
+      }
+      return { bare, actual, hidden, failed };
+    };
+
+    // B2766 (2): Proof that the row catches a lid shut over an eye that is in view (bare >= 5 px).
+    {
+      const vinceReader = loadHeadPictureReader(resolve("public/assets/men/vince-head.rough.glb"));
+      const shut = checkEyeVisibility(
+        vinceReader,
+        "Vince",
+        { eyeBlinkLeft: 1, eyeBlinkRight: 1 },
+        -30 * RAD,
+        3.88 * RAD,
+        { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } },
+        "shut-lid proof Vince",
+      );
+      expect(shut.bare.L).toBeGreaterThanOrEqual(MIN_BARE_PX);
+      expect(shut.bare.R).toBeGreaterThanOrEqual(MIN_BARE_PX);
+      expect(shut.failed.length, `expected shut lid over in-view eye to fail: ${JSON.stringify(shut)}`).toBeGreaterThanOrEqual(1);
+
+      // And proof that an eye hidden behind the nose at +8.73 deg (bare < 5 px) writes "hidden by the pose" and does not fail.
+      const behindNose = checkEyeVisibility(
+        vinceReader,
+        "Vince",
+        {},
+        8.73 * RAD,
+        4.27 * RAD,
+        { left: { yaw: 28.8 * RAD, pitch: 0 }, right: { yaw: 27.0 * RAD, pitch: 0 } },
+        "C6.21 f55 lookAt=Sal Vince",
+      );
+      expect(behindNose.hidden.some((s) => s.includes("hidden by the pose"))).toBe(true);
+      expect(behindNose.failed).toEqual([]);
+    }
+
     for (const [line, speaker] of [
       ["C6.21", "Vince"],
       ["F1.33", "Donnie"],
@@ -289,9 +348,9 @@ describe("B1868: seat-relative head turn cap and dual-iris visibility", () => {
       const frames30 = Math.floor(perf.frames / 2);
       const seat = restSeatOf(speaker);
 
-      let minFarIris = Infinity;
-      let minFarFrame = -1;
       let checked = 0;
+      const hiddenNotes: string[] = [];
+      const failures: string[] = [];
       for (let frame = 0; frame < frames30; frame++) {
         const tick = frame * 2;
         const pv = valuesAt(perf, tick);
@@ -300,15 +359,23 @@ describe("B1868: seat-relative head turn cap and dual-iris visibility", () => {
         const isVoiced = (pv.jawOpen ?? 0) > 0.02 || (face.shapes.jawOpen ?? 0) > 0.02;
         if (!isVoiced || face.blink >= 0.1) continue;
         checked++;
-        const px = countVisibleIrisPxFromSeat(reader, speaker, FOV_1X_DEG, face.shapes, face.head.yaw + face.shoulders.yaw, face.head.pitch, face.eyes);
-        const far = Math.min(px.L, px.R);
-        if (far < minFarIris) {
-          minFarIris = far;
-          minFarFrame = frame;
-        }
+        const r = checkEyeVisibility(
+          reader,
+          speaker,
+          face.shapes,
+          face.head.yaw + face.shoulders.yaw,
+          face.head.pitch,
+          face.eyes,
+          `${line} ${speaker} f${frame}`,
+        );
+        hiddenNotes.push(...r.hidden);
+        failures.push(...r.failed);
+      }
+      if (hiddenNotes.length > 0) {
+        console.log(`MEASURED B2766 (2) ${line} ${speaker}: ${hiddenNotes.slice(0, 6).join("; ")}${hiddenNotes.length > 6 ? ` (+${hiddenNotes.length - 6} more)` : ""}`);
       }
       expect(checked).toBeGreaterThan(20);
-      expect(minFarIris, `${line} ${speaker} min far iris px at frame ${minFarFrame}`).toBeGreaterThanOrEqual(1);
+      expect(failures, failures.join("; ")).toEqual([]);
     }
   });
 });
