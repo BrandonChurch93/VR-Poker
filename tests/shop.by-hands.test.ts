@@ -1498,11 +1498,12 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
   // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
   // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
   // say where it landed (its builder's print of Dec 8, 9:47 AM MT, P1 and P4), so the row takes the peanut and lets
-  // it go the table's way now (the lead's B3816 (3b)) and what is not met is the shop's own. SEEN FAILING so, with
-  // this mark off, Dec 8, 2026, 11:51 AM MT: "the peanut landed in Sal's glass and the shop did not send
+  // it go the table's way now (the lead's B3816 (3b)) and what was not met was the shop's own: "the shop does not
+  // hear the table's row landed on glass.Sal". SEEN FAILING so, with the mark off, Dec 8, 2026, 11:51 AM MT: "the peanut landed in Sal's glass and the shop did not send
   // peanut.in_glass alone. The left hand held the peanut 97 of 180 ticks at the take and 90 of 90 while it was led
-  // over the glass; the table's rows for it: landed on glass.Sal; glass.Sal counts 1; the shop heard: nothing".
-  it.fails("a peanut is taken out of the bowl by a closed hand, led over Sal's glass and let go: peanut.in_glass is sent, once, and nothing else: NOT MET (B2793): the shop does not hear the table's row landed on glass.Sal (the lead's B3816 (3b))", () => {
+  // over the glass; the table's rows for it: landed on glass.Sal; glass.Sal counts 1; the shop heard: nothing". The
+  // shop hears the row now (src/shop/hears.ts, peanutsInGlassHeard) and the row is plain.
+  it("a peanut is taken out of the bowl by a closed hand, led over Sal's glass and let go: peanut.in_glass is sent, once, and nothing else", () => {
     const { n, ids } = peanutOutOfTheBowl();
     expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
     const got = letGoOverSalsGlass(n, ids[0]!);
@@ -1510,9 +1511,9 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
     expect(got.heard.filter(onAMan).concat(got.heard.filter((e) => e.startsWith("peanut."))), `the peanut landed in Sal's glass and the shop did not send peanut.in_glass alone. ${got.said}`).toEqual(["peanut.in_glass"]);
   });
 
-  // THE TABLE'S PART OF THE PEANUT IN SAL'S GLASS, held by itself: the marked row above is an expected failure, and
-  // an expected failure passes whatever fails in it. This row is plain and says a peanut was made, taken, and landed
-  // in the glass by the table's own row and count.
+  // THE TABLE'S PART OF THE PEANUT IN SAL'S GLASS, held by itself (written while the row above was an expected
+  // failure, which passes whatever fails in it): a peanut was made, taken, and landed in the glass by the table's
+  // own row and count.
   it("a peanut out of the bowl, let go over Sal's glass: the table makes the peanut, writes its own row, landed on glass.Sal, and the glass counts 1", () => {
     const { n, ids } = peanutOutOfTheBowl();
     expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);

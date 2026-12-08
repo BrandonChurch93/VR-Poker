@@ -31,7 +31,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { grabsHeard, newWorkMemory, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { grabsHeard, newWorkMemory, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -63,7 +63,7 @@ export interface RefusedShopPress {
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
 export interface HeardByHands {
   readonly tick: number;
-  readonly by: "throw" | "work" | "pour" | "touch" | "grab" | "strike";
+  readonly by: "throw" | "work" | "pour" | "touch" | "grab" | "strike" | "land";
   /** A use as "<item>.<kind>", a hand on a man as "<kind>.<man>". */
   readonly what: string;
 }
@@ -669,6 +669,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           const use: ItemUseAction = { item: "quarters", kind: "crack_roll" };
           note("strike", use);
           engine.useItem(use, { uid: loose.uid, kind: loose.itemId });
+        }
+        // A peanut that landed in a man's glass: the table's own row "landed" on the glass. The peanut is the
+        // table's (out of the bowl that stands on the table, not a thing bought from Sal), so nothing bought is asked
+        // for: the use raises the talk's own name for Sal's glass and nothing for the other two (src/shop/items.ts).
+        for (const landed of peanutsInGlassHeard(world)) {
+          const use: ItemUseAction = { item: "peanuts", kind: "in_glass", man: landed.man };
+          note("land", use);
+          engine.useItem(use, null);
         }
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
         for (const { man, act } of poursHeard(world, workMemory)) {

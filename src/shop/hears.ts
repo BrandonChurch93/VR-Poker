@@ -117,6 +117,36 @@ export const strikesHeard = (world: Readonly<World>): HeardStrike[] => {
   return out;
 };
 
+// ---- a peanut that landed in a man's glass (the talk's row C6.m05) ----
+
+/** A peanut that landed in a man's own glass: the peanut's id in world.things and the man whose glass it is. */
+export interface HeardInGlass {
+  readonly thing: string;
+  readonly man: ManName;
+}
+
+/**
+ * The peanuts that landed in a man's glass on this tick (the lead's B3816 (3b), Dec 8, 2026): every row of
+ * world.things.happened that says a thing of kind "peanut" landed, what "landed", on the id of a glass whose owner
+ * is one of the three men (src/scenes/table/peanut.ts, IN A GLASS: free, not going up, at the mouth of a glass that
+ * stands open; the glass counts it and the peanut is sent away). The table writes one row for one peanut; the shop
+ * adds no bar of its own. A peanut that landed anywhere else (the felt, the player's own glass) is not heard here.
+ */
+export const peanutsInGlassHeard = (world: Readonly<World>): HeardInGlass[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardInGlass[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "landed" || typeof row.on !== "string") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "peanut") continue;
+    const glass = world.things.list.find((t) => t.id === row.on);
+    const man = glass ? mansGlass(glass) : null;
+    if (man === null || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, man });
+  }
+  return out;
+};
+
 // ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
 //
 // The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is
