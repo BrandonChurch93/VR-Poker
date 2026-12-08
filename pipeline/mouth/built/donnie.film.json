@@ -2,8 +2,8 @@
  "man": "donnie",
  "tier": "film",
  "in": "donnie-head.film.glb",
- "inSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
- "inFromCommit": "3304148b57c0cf70b13e25ef9ce30968404528e8",
+ "inSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+ "inFromCommit": "5c3baf6e413d7b27391390f055bde31c43fd45d7",
  "liningByRows": {
   "rows": [
    [
@@ -374,9 +374,9 @@
   ]
  },
  "jaw": {
-  "pointsRiding": 668,
-  "turnDegreesAtJawOpen1": 4.37,
-  "fitRmsMm": 9.001,
+  "pointsRiding": 639,
+  "turnDegreesAtJawOpen1": 4.18,
+  "fitRmsMm": 8.998,
   "chinStepMm": [
    -0.32,
    -36.6,
@@ -436,56 +436,56 @@
   "nearestToothOrGumToNeckMm": 7.1,
   "backwardStepsBent": {
    "jawOpen": [
-    646,
-    20.76
+    656,
+    20.88
    ],
    "viseme_TH": [
-    410,
-    7.64
+    416,
+    7.68
    ],
    "viseme_DD": [
-    155,
-    3.07
+    157,
+    3.09
    ],
    "viseme_kk": [
-    230,
-    4.99
+    231,
+    5.02
    ],
    "viseme_CH": [
-    142,
-    2.87
+    146,
+    2.89
    ],
    "viseme_SS": [
     76,
-    0.66
+    0.67
    ],
    "viseme_nn": [
-    113,
-    1.98
+    115,
+    2.0
    ],
    "viseme_RR": [
-    159,
-    3.0
+    160,
+    3.02
    ],
    "viseme_aa": [
-    1089,
-    12.85
+    1109,
+    12.93
    ],
    "viseme_E": [
-    299,
-    6.04
+    303,
+    6.08
    ],
    "viseme_I": [
-    131,
-    2.23
+    132,
+    2.24
    ],
    "viseme_O": [
-    566,
-    8.7
+    575,
+    8.75
    ],
    "viseme_U": [
     166,
-    3.03
+    3.05
    ]
   }
  },
@@ -576,13 +576,6 @@
    "points": 3,
    "farthestMm": 2.0
   },
-  "viseme_aa": {
-   "into": "viseme_aa",
-   "placesOutBefore": 6,
-   "placesOutAfter": 4,
-   "points": 8,
-   "farthestMm": 6.0
-  },
   "viseme_E": {
    "into": "viseme_E",
    "placesOutBefore": 3,
@@ -611,25 +604,11 @@
    "points": 8,
    "farthestMm": 2.0
   },
-  "face laugh": {
-   "into": "mouthSmileLeft",
-   "placesOutBefore": 2,
-   "placesOutAfter": 0,
-   "points": 4,
-   "farthestMm": 1.0
-  },
-  "face aa": {
-   "into": "viseme_aa",
-   "placesOutBefore": 4,
-   "placesOutAfter": 0,
-   "points": 5,
-   "farthestMm": 4.0
-  },
   "face aaWidest": {
    "into": "jawOpen",
-   "placesOutBefore": 6,
+   "placesOutBefore": 4,
    "placesOutAfter": 0,
-   "points": 11,
+   "points": 8,
    "farthestMm": 1.0
   }
  },
@@ -682,12 +661,6 @@
    "farthestMm": 3.0,
    "notBroughtIn": 0
   },
-  "viseme_aa": {
-   "into": "viseme_aa",
-   "points": 2,
-   "farthestMm": 9.0,
-   "notBroughtIn": 0
-  },
   "viseme_E": {
    "into": "viseme_E",
    "points": 6,
@@ -726,7 +699,7 @@
   },
   "face aaWidest": {
    "into": "jawOpen",
-   "points": 8,
+   "points": 6,
    "farthestMm": 5.5,
    "notBroughtIn": 0
   }
@@ -933,14 +906,14 @@
   },
   "face laugh": {
    "into": "mouthSmileLeft",
-   "points": 3,
+   "points": 4,
    "farthestMm": 1.35,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 1.35,
-   "gumPoints": 3
+   "gumPoints": 4
   },
   "face jawOpen1": {
    "into": "jawOpen",
@@ -994,7 +967,7 @@
     0.07
    ],
    "jawOpen": [
-    36,
+    37,
     25,
     1.47
    ],
@@ -1044,7 +1017,7 @@
     0.22
    ],
    "viseme_SS": [
-    7,
+    8,
     2,
     0.2
    ],
@@ -1062,8 +1035,8 @@
   "facesPushed": {
    "laugh": [
     "jawOpen",
-    21,
-    8,
+    24,
+    9,
     2.62
    ],
    "smile": [
@@ -1074,9 +1047,9 @@
    ],
    "aaWidest": [
     "jawOpen",
-    46,
-    11,
-    0.02
+    49,
+    14,
+    4.8
    ]
   },
   "pairsLeftOutOfOrderForTheNecksSake": {
@@ -1216,7 +1189,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7759556,
+  "bytes": 7759532,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,

@@ -274,3 +274,20 @@ The head pair is still that of 3304148b. The head's builder names a newer pair (
 NOT MET, by name: no upper teeth are seen at the widest speech shape on either tier (the lead's look at
 s56, 3:00 PM MT); the dark band between the upper lip and the teeth; the slits between rough's end teeth;
 the end teeth as tall as the middle ones; the tongue. No reader has seen this kind.
+
+
+## The side branch's pair on the head pair of 5c3baf6e4 (Dec 7, 2026, 5:27 PM MT)
+
+STATED by the lead (B2929 (5), B2961 (1)): no named pair of Donnie's head came by 4:40 PM MT, so the side
+branch's commit builds on rough 22389dbba176... and film e4ee031d87e2..., the bytes agent/head-donnie
+holds at 5c3baf6e413d7b27391390f055bde31c43fd45d7, and keeps the knob `oldInsideColourOff`.
+
+MEASURED (`pipeline/mouth/build.sh donnie 5c3baf6e413d7b27391390f055bde31c43fd45d7`, then `sha256sum`;
+the tool and the fit are this line's, the ones of ca0c64e49 of agent/mouth-inside, unchanged): film
+313ed1042b94..., 7,731,280 B; rough 7beaf510240a..., 3,481,760 B. A second build with the same tool in
+/tmp gave the same two sha256. `built/bytes.json` names this pair; where the paragraphs above name the
+pair of 3304148b they tell of the files this line held before this commit.
+
+The fit's numbers were set on the pair of 3304148b and are not set again here. Rough's roots knob of
+88881a5ba of agent/mouth-inside is not in this fit: it is with the readers (sheet s60) and is named to
+the joiner after them (B2961 (3)).
