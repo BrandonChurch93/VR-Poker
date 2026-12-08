@@ -1,0 +1,185 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/skin_inside_the_opening_on_the_fitted.py",
+ "what": "B2488 (3)'s count (the skin drawn inside the opening, runs of at most 10 px, groups of 3 px or more) read on this folder's rough head file put through the join's own mouth fit (tree 34b2992a, public/assets/men/donnie-head.rough.glb there, byte for byte), from the seat, 26.3 handed to setCamera, 1600x900",
+ "rawSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "joinsTree": "34b2992a2beac29ed20b29956b20907c9faa6899",
+ "faces": {
+  "jaw1": {
+   "gl": {
+    "still": {
+     "file": "rough.jaw1.png",
+     "sha256": "e3e758cefb527ceb5c0371b776080f2ab74b553dc72b7950326a2c0aa8bd038b"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "face": "jawOpen 1",
+    "box": [
+     700,
+     555,
+     880,
+     720
+    ],
+    "pxByKind": {
+     "no triangle": 2154,
+     "the skin": 23151,
+     "the mouth's piece": 4395
+    },
+    "theOpening": {
+     "box": [
+      749,
+      555,
+      851,
+      611
+     ],
+     "px": 4384,
+     "otherPiecesPx": 11
+    },
+    "skinDrawnInsideTheOpening": {
+     "runsOfAtMostPx": 10,
+     "groupsOfAtLeastPx": 3,
+     "px": 0,
+     "pxInSmallerGroupsNotCounted": 0,
+     "groups": [],
+     "meanColour": null,
+     "trianglesWithTheMostPx": {},
+     "pxByRunsOfAtMostPx": {
+      "6": 0,
+      "10": 0,
+      "14": 0
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.jaw1.ss.png",
+     "sha256": "fe499cc9c12ee96c135da61c9d3ab8c33f841814ab56808af3d965a7b6842f4f"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "face": "jawOpen 1",
+    "box": [
+     700,
+     555,
+     880,
+     720
+    ],
+    "pxByKind": {
+     "no triangle": 2154,
+     "the skin": 23151,
+     "the mouth's piece": 4395
+    },
+    "theOpening": {
+     "box": [
+      749,
+      555,
+      851,
+      611
+     ],
+     "px": 4384,
+     "otherPiecesPx": 11
+    },
+    "skinDrawnInsideTheOpening": {
+     "runsOfAtMostPx": 10,
+     "groupsOfAtLeastPx": 3,
+     "px": 0,
+     "pxInSmallerGroupsNotCounted": 0,
+     "groups": [],
+     "meanColour": null,
+     "trianglesWithTheMostPx": {},
+     "pxByRunsOfAtMostPx": {
+      "6": 0,
+      "10": 0,
+      "14": 0
+     }
+    }
+   }
+  },
+  "widest": {
+   "gl": {
+    "still": {
+     "file": "rough.widest.png",
+     "sha256": "77f17d910d165cdd099a467ee108fda6dba52131198d1feebd87d9b3c344923c"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "face": "widest speech",
+    "box": [
+     705,
+     555,
+     875,
+     670
+    ],
+    "pxByKind": {
+     "no triangle": 143,
+     "the skin": 13093,
+     "the mouth's piece": 6314
+    },
+    "theOpening": {
+     "box": [
+      754,
+      555,
+      852,
+      636
+     ],
+     "px": 6308,
+     "otherPiecesPx": 6
+    },
+    "skinDrawnInsideTheOpening": {
+     "runsOfAtMostPx": 10,
+     "groupsOfAtLeastPx": 3,
+     "px": 0,
+     "pxInSmallerGroupsNotCounted": 0,
+     "groups": [],
+     "meanColour": null,
+     "trianglesWithTheMostPx": {},
+     "pxByRunsOfAtMostPx": {
+      "6": 0,
+      "10": 0,
+      "14": 11
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.widest.ss.png",
+     "sha256": "a401b135f625644159ea44e991c4f68fd0461c3234440dc2d125b424837034ba"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "face": "widest speech",
+    "box": [
+     705,
+     555,
+     875,
+     670
+    ],
+    "pxByKind": {
+     "no triangle": 143,
+     "the skin": 13093,
+     "the mouth's piece": 6314
+    },
+    "theOpening": {
+     "box": [
+      754,
+      555,
+      852,
+      636
+     ],
+     "px": 6308,
+     "otherPiecesPx": 6
+    },
+    "skinDrawnInsideTheOpening": {
+     "runsOfAtMostPx": 10,
+     "groupsOfAtLeastPx": 3,
+     "px": 0,
+     "pxInSmallerGroupsNotCounted": 0,
+     "groups": [],
+     "meanColour": null,
+     "trianglesWithTheMostPx": {},
+     "pxByRunsOfAtMostPx": {
+      "6": 0,
+      "10": 0,
+      "14": 11
+     }
+    }
+   }
+  }
+ },
+ "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+}
