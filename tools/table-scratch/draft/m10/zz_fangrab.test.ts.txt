@@ -1,0 +1,30 @@
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { spotOf } from "../src/scenes/table/cards";
+
+it("probe", () => {
+  const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+  const world: World = n.engine.world;
+  const seen = new Set<string>();
+  const sip = new Set<string>();
+  for (let i = 0; i < 9000 && (seen.size < 3 || sip.size < 3); i++) {
+    n.engine.step(1);
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      if (!seen.has(man)) {
+        const c = world.things.list.find((t) => t.kind === "card" && t.data.seat === man && spotOf(t) === "fan" && !t.data.path);
+        if (c) {
+          seen.add(man);
+          console.log(`PROBE tick ${world.tick} ${man} fan card ${c.id}: p (${c.p.map((v) => v.toFixed(3)).join(", ")}) heldBy ${String(c.heldBy)} owner ${String(c.owner)} where ${c.where} seat ${String(c.data.seat)}`);
+        }
+      }
+      const st = (world as unknown as Record<string, { action?: string }>)[man.toLowerCase()];
+      if (!sip.has(man) && st && st.action === "sip") {
+        sip.add(man);
+        const g = world.things.list.find((t) => t.id === `glass.${man}`)!;
+        console.log(`PROBE tick ${world.tick} ${man} sips: glass p (${g.p.map((v) => v.toFixed(3)).join(", ")}) heldBy ${String(g.heldBy)} where ${g.where} owner ${String(g.owner)} asleep ${g.asleep}`);
+      }
+    }
+  }
+  console.log(`PROBE keys of world: ${Object.keys(world).join(", ")}`);
+});

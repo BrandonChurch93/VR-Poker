@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { BOUGHT, TAKE_WAY, footprintOf, gapBetween, hold, isLetGoThing, kindOf, release, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const buy = (uid: string, item: string): Thing[] => {
+    world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 };
+    step(slideTicks + 2);
+    world.shop.serve = null;
+    world.shop.bought.push({ uid, item, tick: tick - 1 });
+    step(90);
+    return world.things.list.filter((t) => t.data?.bought === uid);
+  };
+  const name = (id: string): number => { world.shop.takeOff = { thing: id, since: tick }; return tick; };
+  return { world, step, buy, name, tick: () => tick };
+};
+const topOf = (t: Thing): number => t.p[1] + kindOf(t.kind).size[1] / 2;
+describe("e", () => {
+  it("rows", () => {
+    for (const item of Object.keys(BOUGHT)) {
+      for (const what of ["stack", "keys", "glass", "roll"]) {
+        const row: string[] = [];
+        for (const taken of [false, true]) {
+          const n = night();
+          n.step(3);
+          const got = n.buy("bought.1", item);
+          const t = got[0];
+          if (!t || t.where !== "table") { row.push("none"); continue; }
+          const g = n.world.things.list.find((x) => isLetGoThing(x) && x.where === "table" && !x.data.bought && (what === "stack" ? x.kind.startsWith("stack") && x.owner === "You" : x.kind.startsWith(what)));
+          if (!g) { row.push("no " + what); continue; }
+          const rest: Vec3 = [t.p[0], t.p[1], t.p[2]];
+          const poly = footprintOf(t);
+          if (taken) n.name(t.id);
+          n.step(TAKE_WAY.touchTicks + 2);
+          const ok = hold(n.world.things, g.id, "right", { p: [t.p[0], topOf(t) + 0.05, t.p[2]], q: [0, 0, 0, 1] });
+          g.p = [t.p[0], topOf(t) + 0.03 + kindOf(g.kind).size[1] / 2, t.p[2]];
+          release(n.world.things, g.id, [0, 0, 0]);
+          let least = Infinity;
+          let lowIn = Infinity;
+          for (let k = TAKE_WAY.touchTicks + 2; k < TAKE_WAY.liftTicks; k++) {
+            n.step(1);
+            const gap = gapBetween(poly, footprintOf(g));
+            least = Math.min(least, gap);
+            if (gap <= 0) lowIn = Math.min(lowIn, g.p[1] - kindOf(g.kind).size[1] / 2 - topOf(t));
+          }
+          const at60: Vec3 = [g.p[0], g.p[1], g.p[2]];
+          n.step(200);
+          row.push(`${taken ? "taken" : "plain"}: ${ok ? "" : "NOT HELD "}${g.id} at +60 (${at60.map((v) => (v * 1000).toFixed(1)).join(", ")}) gap ${(gapBetween(poly, footprintOf({ ...g, p: at60 } as Thing)) * 1000).toFixed(1)}, least gap ${(least * 1000).toFixed(1)} mm, lowest while over it ${(lowIn * 1000).toFixed(1)} mm over its top; end (${g.p.map((v) => (v * 1000).toFixed(1)).join(", ")}) ${g.where}`);
+        }
+        console.log(`ROW ${item} / ${what}: ${row.join(" | ")}`);
+      }
+    }
+    expect(1).toBe(1);
+  });
+});

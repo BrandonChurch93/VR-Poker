@@ -1,0 +1,64 @@
+import { describe, it } from "vitest";
+import { config } from "../src/core/config";
+import type { Quat, Vec3 } from "../src/core/world";
+import { SEATS, TABLE } from "../src/scenes/table";
+import { KINDS, qAxis, qMul } from "../src/scenes/table/kinds";
+import { startNight } from "../src/capture/worldtake";
+
+type Drawn = { p: Vec3; q: Quat; halfM: Vec3 };
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const ix = w * v[0] + y * v[2] - z * v[1], iy = w * v[1] + z * v[0] - x * v[2], iz = w * v[2] + x * v[1] - y * v[0], iw = -x * v[0] - y * v[1] - z * v[2];
+  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+};
+/** The lowest point of the head's skin whose place seen from above is within `r` of the table's middle; Infinity when none is. */
+const lowestOver = (d: Drawn, r: number): number => {
+  let low = Infinity;
+  for (let i = 0; i <= 40; i++) {
+    const lat = -Math.PI / 2 + (Math.PI * i) / 40;
+    for (let j = 0; j < 80; j++) {
+      const lon = (2 * Math.PI * j) / 80;
+      const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      const x = d.p[0] + q[0], y = d.p[1] + q[1], z = d.p[2] + q[2];
+      if (x * x + z * z <= r * r && y < low) low = y;
+    }
+  }
+  return low;
+};
+const FELT_R = TABLE.radius - 0.083;
+describe("zz", () => {
+  it("rest1", () => {
+    const out: string[] = [];
+    const tall = Object.entries(KINDS).map(([name, k]) => [name, k.size[1], Math.sqrt(k.size[0] ** 2 + k.size[1] ** 2 + k.size[2] ** 2)] as const).sort((a, b) => b[1] - a[1]);
+    out.push(`felt at ${TABLE.feltY} m, rail ${TABLE.railRise} m over it; table's radius ${TABLE.radius}, felt's ${FELT_R.toFixed(3)}`);
+    out.push(`kinds by height (m; ball across): ${tall.slice(0, 12).map(([n, h, b]) => `${n} ${h.toFixed(3)} (${b.toFixed(3)})`).join(", ")}`);
+    out.push(`the five let go: ${["glass", "roll", "keys", "house_card", "ranking_card"].map((n) => `${n} ${KINDS[n]!.size.map((v) => v.toFixed(3)).join(" x ")}`).join("; ")}`);
+    const HALF: Vec3 = [0.137, 0.1892, 0.1687];
+    const SEAT = SEATS.Vince.at;
+    const ACROSS = qAxis([0, 1, 0], Math.PI / 2) as Quat;
+    const LEAN: Drawn = { p: [SEAT[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEAT[1] + 0.296 * SEATS.Vince.facing[1]], q: qMul(qAxis([0, 0, 1], (-25 * Math.PI) / 180), ACROSS) as Quat, halfM: HALF };
+    out.push(`the rows' leaning head (said by hand): lowest skin over the felt ${lowestOver(LEAN, FELT_R).toFixed(3)} m, over the table ${lowestOver(LEAN, TABLE.radius).toFixed(3)} m`);
+    for (const preset of ["hand.before-draw"]) {
+      const n = startNight({ preset, seed: config.seed, mode: "capture", autoplay: true });
+      const world = n.engine.world;
+      const low: Record<string, [number, number, number, number]> = {};
+      const T = 7200;
+      for (let i = 0; i < T; i++) {
+        n.engine.step(1);
+        for (const man of ["Sal", "Vince", "Donnie"] as const) {
+          const d = (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+          if (!d) continue;
+          const a = (low[man] ??= [Infinity, Infinity, 0, Infinity]);
+          const f = lowestOver(d, FELT_R), t = lowestOver(d, TABLE.radius);
+          if (f < a[0]) a[0] = f;
+          if (t < a[1]) a[1] = t;
+          a[2]++;
+          const far = Math.sqrt(d.p[0] ** 2 + d.p[2] ** 2);
+          if (far < a[3]) a[3] = far;
+        }
+      }
+      out.push(`night ${preset}, seed ${config.seed}, played by itself, ${T} ticks: lowest skin over the felt / over the table / ticks said / head's middle nearest the table's middle: ${Object.entries(low).map(([m, a]) => `${m} ${a[0].toFixed(3)} / ${a[1].toFixed(3)} / ${a[2]} / ${a[3].toFixed(3)}`).join("; ")}`);
+    }
+    console.log("ZZREST1\n" + out.join("\n"));
+  }, 600000);
+});

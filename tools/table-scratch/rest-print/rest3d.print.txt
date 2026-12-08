@@ -1,0 +1,25 @@
+ZZREST3
+the night's heads at their lowest over the table (7200 ticks, seed 1987): Sal 0.932 m, middle (-0.003, 1.149, -0.605), half (0.164, 0.243, 0.182), ticks with skin over the table under 1.17 m: 7180; Vince 1.172 m, middle (-0.700, 1.297, -0.001), half (0.137, 0.190, 0.156), ticks with skin over the table under 1.17 m: 0; Donnie 1.276 m, middle (0.755, 1.252, -0.016), half (0.128, 0.198, 0.142), ticks with skin over the table under 1.17 m: 0
+the rows' leaning heads
+  keys: 36 places, 20 went on by the rest step, highest top 0.812 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a beer_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.030 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a beer_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a whiskey_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.080 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a whiskey_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.180 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.5 of the way home: 36 places, 20 went on by the rest step, highest top 1.138 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.5 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+the night's heads at their lowest
+  keys: 36 places, 20 went on by the rest step, highest top 0.812 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a beer_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.030 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a beer_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a whiskey_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.080 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a whiskey_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.180 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.5 of the way home: 36 places, 20 went on by the rest step, highest top 1.138 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.5 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+

@@ -797,6 +797,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   /** B3216 (2) / m143: cone-outside directional overhead-bulb key on raised player-hand skin only. */
   const uHandBulbPos = { value: new THREE.Vector3(0, 1.61, 0) };
   const HAND_FAN_KEY_GAIN = 3.0;
+  /** B3876 / m258 (2/2 readers: m2, ka7): cone-outside directional overhead-bulb key on player denim sleeves/cuffs. */
+  const HAND_CUFF_KEY_GAIN = 4.5;
   const HAND_FILL_STRENGTH = 0.38;
   const headFeltSeen = new WeakSet<THREE.Material>();
   let headFeltTaggedCount = 0;
@@ -1100,6 +1102,21 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             "  }",
             "}",
           ].join("\n");
+          const cuffKeyGlsl = [
+            "if (hfShadow > 0.001) {",
+            "  float wCCos = dot(normalize(vHandWorldPos - uHandBulbPos), vec3(0.0, -1.0, 0.0));",
+            "  float wCConeOut = smoothstep(0.82, 0.72, wCCos);",
+            "  float wCGate = hfShadow * wCConeOut;",
+            "  if (wCGate > 0.001) {",
+            "    vec3 wCBulbV = (viewMatrix * vec4(uHandBulbPos, 1.0)).xyz;",
+            "    vec3 wCL = normalize(wCBulbV - geometryPosition);",
+            "    float wCNdL = dot(geometryNormal, wCL);",
+            "    float wCDiff = pow(clamp((wCNdL + 0.14) / 1.14, 0.0, 1.0), 1.35);",
+            `    vec3 wCKey = uHandFillColor * vec3(0.96, 1.04, 1.18) * ${HAND_CUFF_KEY_GAIN.toFixed(4)};`,
+            "    reflectedLight.directDiffuse += diffuseColor.rgb * (wCKey * wCDiff * wCGate);",
+            "  }",
+            "}",
+          ].join("\n");
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
@@ -1152,6 +1169,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
     vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
     reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+    ${cuffKeyGlsl}
   } else {
     reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));
     if (vHandPart < 0.5) {
@@ -1162,7 +1180,19 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               );
               shader.fragmentShader = fs;
             } else if (isCuff) {
-              let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", ["uniform vec3 uHandFillColor;"]);
+              let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", ["varying vec3 vHandWorldPos;"]);
+              vs = injectBlockOnce(
+                vs,
+                "#include <worldpos_vertex>",
+                "world.lights:handCuffWP",
+                "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+              );
+              shader.vertexShader = vs;
+              let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+                "uniform vec3 uHandFillColor;",
+                "uniform vec3 uHandBulbPos;",
+                "varying vec3 vHandWorldPos;",
+              ]);
               fs = injectBlockOnce(
                 fs,
                 "#include <map_fragment>",
@@ -1182,6 +1212,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
   vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
   reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+  ${cuffKeyGlsl}
 }`,
               );
               shader.fragmentShader = fs;
@@ -1380,11 +1411,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             const vinceMouthSnippet = vinceMouthOn
               ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
               : "";
+            const salUpperLipSnippet =
+              manKey === "sal"
+                ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ulCorner);\n    float ulY = smoothstep(ulYLo, ulYLoIn, vHeadRestPos.y) * smoothstep(-0.060, -0.068, vHeadRestPos.y);\n    float ulZ = smoothstep(0.020, 0.048, vHeadRestPos.z);\n    float ulDown = smoothstep(-0.15, -0.58, hfN.y);\n    float ulGain = mix(0.340, 1.0, ulCorner);\n    float ulMask = ulX * ulY * ulZ * ulDown * hfShadow * ulGain;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.45, 0.39, 0.35) * uHeadFeltLamp * ulMask;\n  }`
+                : "";
             fs = injectBlockOnce(
               fs,
               "#include <lights_fragment_end>",
               "world.lights:headSkinLight",
-              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieHairSnippet}${vinceMouthSnippet}\n}`,
+              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}\n}`,
             );
             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
               fs = fs.replace(

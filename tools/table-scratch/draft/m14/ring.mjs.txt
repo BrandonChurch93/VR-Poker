@@ -1,0 +1,22 @@
+const hyp2=(a,b)=>Math.sqrt(a*a+b*b);
+let seed=12345; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0; return seed/4294967296;};
+let bad=0, none=0;
+for(let trial=0;trial<40000;trial++){
+  const g=0.01, n=12+Math.floor(rnd()*30); const dens=rnd()<0.3?0.002:rnd();
+  const ok=new Set(); for(let ix=-n;ix<=n;ix++)for(let iz=-n;iz<=n;iz++) if(rnd()<dens) ok.add(ix*1000+iz);
+  // sometimes exactly on grid points / mid points for ties
+  const m=rnd(); let dx=(rnd()*2-1)*n*g, dz=(rnd()*2-1)*n*g;
+  if(m<0.3){dx=Math.round(dx/g)*g; dz=Math.round(dz/g)*g;} else if(m<0.5){dx=(Math.round(dx/g)+0.5)*g; dz=Math.round(dz/g)*g;} else if(m<0.6){dx=(Math.round(dx/g)+0.5)*g; dz=(Math.round(dz/g)+0.5)*g;}
+  const down=[dx,dz];
+  let best=null, least=Infinity;
+  for(let ix=-n;ix<=n;ix++)for(let iz=-n;iz<=n;iz++){const x=ix*g,z=iz*g;const d=hyp2(x-down[0],z-down[1]); if(d>=least||!ok.has(ix*1000+iz))continue; least=d;best=[x,z];}
+  let bx=0,bz=0,l2=Infinity; const cx=Math.round(down[0]/g), cz=Math.round(down[1]/g);
+  for(let k=0;k<=2*n+1&&(k-1)*g<=l2;k++){
+    for(let ix=cx-k;ix<=cx+k;ix++){ if(ix<-n||ix>n)continue; const edge=ix===cx-k||ix===cx+k;
+      for(let iz=cz-k;iz<=cz+k;iz+=edge||k===0?1:2*k){ if(iz<-n||iz>n)continue; const x=ix*g,z=iz*g; const d=hyp2(x-down[0],z-down[1]);
+        if(d>l2||(d===l2&&(ix>bx||(ix===bx&&iz>=bz))))continue; if(!ok.has(ix*1000+iz))continue; l2=d;bx=ix;bz=iz; }}}
+  const b2=l2<Infinity?[bx*g,bz*g]:null;
+  if(best===null) none++;
+  if((best===null)!==(b2===null)||(best&&(best[0]!==b2[0]||best[1]!==b2[1]))) { bad++; if(bad<4) console.log('DIFF',down,best,b2,least,l2); }
+}
+console.log('trials 40000, differ', bad, 'none free', none);

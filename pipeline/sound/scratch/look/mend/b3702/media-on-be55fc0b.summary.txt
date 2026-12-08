@@ -1,0 +1,4 @@
+tests/tools.media on be55fc0bcfcd2a04026481039d47e52fb6da1de8, 7:41:33 to 7:42:16 AM MT, Dec 8: vitest exit 0
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Duration  42.25s (transform 270ms, setup 0ms, import 338ms, tests 41.73s, environment 0ms)

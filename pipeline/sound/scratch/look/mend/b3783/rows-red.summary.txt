@@ -1,0 +1,8 @@
+     × the same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample 11ms
+     × makes the same man's next line wait for a held line by its lag: held nine ticks, the next starts nine ticks behind the night at its own first sample, and is counted as waiting for a line, not for a file 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, 1, undefined, +0, +0 ] to deeply equal [ 1, +0, 1, +0, +0 ]
+AssertionError: expected [ 1, undefined ] to deeply equal [ +0, 1 ]
+ Test Files  2 failed (2)
+      Tests  2 failed | 51 passed (53)
+   Duration  1.73s (transform 652ms, setup 0ms, import 873ms, tests 1.27s, environment 0ms)

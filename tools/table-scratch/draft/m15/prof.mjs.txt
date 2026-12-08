@@ -1,0 +1,19 @@
+import fs from "fs";
+const f = fs.readdirSync("/tmp/prof").filter((n) => n.endsWith(".cpuprofile")).map((n) => "/tmp/prof/" + n).sort((a, b) => fs.statSync(b).size - fs.statSync(a).size)[0];
+const p = JSON.parse(fs.readFileSync(f, "utf8"));
+const byId = new Map(p.nodes.map((n) => [n.id, n]));
+const self = new Map();
+const dt = p.timeDeltas;
+for (let i = 0; i < p.samples.length; i++) self.set(p.samples[i], (self.get(p.samples[i]) ?? 0) + dt[i]);
+const root = process.argv[2] ?? "stepAlone";
+const agg = new Map();
+let total = 0;
+const walk = (n, inside) => {
+  const name = n.callFrame.functionName || "(anon)";
+  const here = inside || name === root;
+  if (here) { const k = `${name} ${n.callFrame.url.split("/").pop()}:${n.callFrame.lineNumber + 1}`; const s = self.get(n.id) ?? 0; agg.set(k, (agg.get(k) ?? 0) + s); total += s; }
+  for (const c of n.children ?? []) walk(byId.get(c), here);
+};
+walk(p.nodes[0], false);
+console.log(f, "under", root, "total ms", (total / 1000).toFixed(1));
+for (const [k, v] of [...agg].sort((a, b) => b[1] - a[1]).slice(0, 28)) console.log((v / 1000).toFixed(2).padStart(8), ((100 * v) / total).toFixed(1).padStart(5) + "%", k);
