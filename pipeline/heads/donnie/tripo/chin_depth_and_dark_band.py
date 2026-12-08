@@ -28,7 +28,8 @@ The reader's rules, as this tool does them (the same in every cell):
          1.5 px for this one test) falls more than 3 under its own highest so far. The band: the joined rows round the darkest row whose Lum is under halfway
          between the darkest row and the shoulder. Its height over W. (On the reader's cells the shoulder is
          the chin's brightest row; on the copy it is the roll just over the crease. One rule gives both of
-         his numbers: see "againstTheReader" in the reading.)
+         his numbers, MEASURED on the copy (0.035 W; his 0.035) and on the pair's film laugh (0.09 to
+         0.10 W; his row 12, 0.10 to 0.11).)
 Numbers are written as numbers or null; nothing here says pass or fail.
 """
 import argparse, hashlib, json, os, subprocess, sys
