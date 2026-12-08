@@ -27,9 +27,30 @@ const walkFiles = (dir, pred) => {
   return out;
 };
 
-const swSource = (cacheName) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
+const swSource = (cacheName, entry) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const CACHE_PREFIX = "vr-poker-";
+// B3573 (2): the script this build's index.html names. When an index.html fetched here does not name it, the
+// folder on the host is a later one and this worker is still in charge of that load. It then empties its own
+// bucket, reads the later bucket's name out of the later sw.js, and for as long as it is in charge answers
+// from the server alone, writing each answer into the later bucket: no file of the older folder reaches the
+// later page, and the later worker finds its bucket filled. If the later name cannot be read it answers
+// nothing itself (the browser asks the server). An index.html that names this script again ends it.
+const ENTRY = ${JSON.stringify(entry)};
+const ASIDE = "-";
+let later = "";
+const isDocument = (url) => url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+const bucket = () => caches.open(later || CACHE_NAME);
+const laterName = async () => {
+  try {
+    const res = await fetch(new URL("./sw.js", self.location.href), { cache: "no-store" });
+    const found = res.ok ? (await res.text()).match(/const CACHE_NAME = "([^"]+)";/) : null;
+    if (found && found[1].startsWith(CACHE_PREFIX) && found[1] !== CACHE_NAME) return found[1];
+  } catch (e) {
+    // no later sw.js to be read now
+  }
+  return ASIDE;
+};
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -59,14 +80,24 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (later === ASIDE && !isDocument(url)) return;
 
   if (isNetworkFirst(url)) {
     event.respondWith(
       fetch(req)
-        .then((res) => {
+        .then(async (res) => {
           if (res && res.ok) {
+            if (ENTRY && isDocument(url)) {
+              if ((await res.clone().text()).includes(ENTRY)) {
+                later = "";
+              } else {
+                await caches.delete(CACHE_NAME);
+                later = await laterName();
+                if (later === ASIDE) return res;
+              }
+            }
             const copy = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)));
+            event.waitUntil(bucket().then((c) => c.put(req, copy)));
           }
           return res;
         })
@@ -76,7 +107,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    bucket().then(async (cache) => {
       const hit = await cache.match(req);
       if (hit) return hit;
       const res = await fetch(req);
@@ -296,7 +327,9 @@ export const packDistAssets = ({ distDir, commitSha }) => {
 
   // 3. Write dist/sw.js with commit-scoped cache name.
   const cacheName = `vr-poker-${(commitSha || "dev").slice(0, 12)}`;
-  writeFileSync(join(distDir, "sw.js"), swSource(cacheName));
+  // B3573 (2): the script's name as index.html writes it ("" if there is none: the worker then never looks).
+  const entry = existsSync(indexHtmlPath) ? (readFileSync(indexHtmlPath, "utf8").match(/src="\.\/(assets\/index-[^"]+\.js)"/)?.[1] ?? "") : "";
+  writeFileSync(join(distDir, "sw.js"), swSource(cacheName, entry));
 
   return {
     facesRel,

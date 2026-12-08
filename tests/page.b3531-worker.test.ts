@@ -21,6 +21,16 @@
 // packs/manifest.json, lobby-still.json and the script; the script under another name and index.html
 // pointing at it (the older name answers 404, as on the host after a publish); audio/manifest.json with one
 // byte more at its end (still the same JSON).
+// Dec 8, 2026, 5:09 AM MT, with the mend of B3573 (2): sw.js now names its script, so the later folder's
+// sw.js carries the later script's name too, as a build of a later commit would. No bar above is touched.
+//
+// A CORRECTION, kept here by the lead's B3579 (5). My mail of Dec 8, 4:47 AM MT gave the second opening as
+// "5 answers, 1.64 MB, 50 of 54 from the store": a smudged read (the probe asked every path again from inside
+// the page after the first load, which put the script into the bucket). Read without that, here and outside:
+// the second opening asked the server for 6 paths, the sixth the script (3.96 MB); the third for 5. The same
+// mail's megabytes for builds with a worker (31.84 and 31.85 MB rough, 75.75 MB film) were under-counted
+// (answers the worker gave were left out); by the server's own count a first load is 55 answers and
+// 76.6 MB on rough, 131.68 MB on film (the folder of 8559124d, 4:49-4:55 AM MT).
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createServer, type Server } from "node:http";
@@ -239,7 +249,8 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     const newJs = "/assets/index-b3531nxt.js";
     const swap = (rel: string) => Buffer.from(readFileSync(resolve(distDir, rel), "utf8").split(commitA).join(commitB));
     const next = new Map<string, Buffer | null>();
-    next.set("/sw.js", swap("sw.js"));
+    // sw.js names its script since B3573 (2); a later build's worker names the later script.
+    next.set("/sw.js", Buffer.from(swap("sw.js").toString("utf8").split(m[1]).join(newJs.slice(1))));
     next.set("/packs/manifest.json", swap("packs/manifest.json"));
     next.set("/lobby-still.json", swap("lobby-still.json"));
     next.set(newJs, swap(m[1]));
