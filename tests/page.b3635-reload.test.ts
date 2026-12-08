@@ -52,6 +52,30 @@
 // drawing) it read 4.46 s (the file's read ended 8:56 AM), 5.17 s (ended 10:08 AM), and alone three times at 10:36 to 10:38 AM MT with
 // the machine's load 0.93 to 0.99 before each: 4.60 s (passed), 5.05 s and 5.14 s (failed). The bar of 5 s
 // is not moved and no time-out is lengthened; the title now says so.
+//
+// THIS FILE ITSELF ON THE CARD (B3976, B3997; MEASURED Dec 8, 2026, 12:33 to 12:38 PM MT). Until now the titles
+// gave the card's reads as "outside this file" (the row's steps, written again in another language). Now
+// they give this file's own runs, and each number in a title names its machine:
+//   the builder's machine: the cloud machine these rows are built on, no graphics card, drawer "ANGLE
+//     (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)". Film
+//     64.56 to 66.66 s in this file (red every time); rough as said above.
+//   a cloud machine with a Tesla T4 card: one job, this file run by vitest, unchanged, on a folder built
+//     from this line merged with the upper line's 6189dcc7. tools/lib/browser.mjs was not changed either:
+//     a launcher outside the repo, named by VRPOKER_BROWSER (tools/lib/paths.mjs), took
+//     --use-angle=swiftshader and --enable-unsafe-swiftshader out of the flags and put the card's in.
+//     2 passed (2) in all six runs:
+//       --use-angle=vulkan --enable-gpu, the repo's browser build 1255, three runs: film 0.31, 0.40,
+//         0.25 s; rough 0.10, 0.08, 0.14 s; drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4
+//         (0x00001EB8)), NVIDIA)"
+//       the same flags, the headless shell of build 1255, one run: film 0.08 s; rough 0.03 s
+//       the same flags, the headless shell of build 1148, one run: film 0.44 s; rough 0.37 s
+//       --use-angle=gl-egl --enable-gpu, build 1255, one run: film 0.19 s; rough 0.09 s; drawer "ANGLE
+//         (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)"
+//   A run before those (12:00 PM MT) fell 2 failed (2) at "window.vrPoker.seated is not a function": the
+//   launcher had also added --enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE, with which that
+//   browser gave no WebGL2 ("This browser cannot draw the game: WebGL2 is not available."). On that
+//   failure the page leaves Sit down enabled, so this file's wait for Sit passes and seated() is not there.
+//   Any other machine, any other card, a headed browser, a headset: UNKNOWN (none was read by me).
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -138,11 +162,11 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     }
   };
 
-  it("film: the reload of a seated page is committed within 5 s (red here: software drawing, 16 drawings a picture; on a Tesla T4 card 0.17 to 0.22 s in four reads outside this file; other cards UNKNOWN)", async () => {
+  it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine, software drawing: 64.56 to 66.66 s; on a cloud machine with a Tesla T4 card this file read 0.08 to 0.44 s in six runs; other cards UNKNOWN)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 
-  it("rough: the reload of a seated page is committed within 5 s (red by name here on software drawing: 4.60, 5.05 and 5.14 s against 5 s in three reads alone; on a Tesla T4 card 0.09 to 0.18 s in three reloads outside this file; other cards UNKNOWN)", async () => {
+  it("rough: the reload of a seated page is committed within 5 s (red by name on the builder's machine, software drawing: 4.60, 5.05 and 5.14 s against 5 s in three reads alone; on a cloud machine with a Tesla T4 card this file read 0.03 to 0.37 s in six runs; other cards UNKNOWN)", async () => {
     expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 });
