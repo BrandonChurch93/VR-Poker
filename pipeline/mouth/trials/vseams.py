@@ -33,3 +33,18 @@ def dist(q, E):
     E = np.array(E); a = S[E[:, 0]]; b = S[E[:, 1]]; ab = b - a; t = np.clip(((q - a) * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-12), 0, 1); return float(np.linalg.norm(a + t[:, None] * ab - q, axis=1).min())
 for a in argv[2:]:
     x, y = [int(v) for v in a.split(',')]; q = np.array([x + 0.5, y + 0.5]); print(f"px {x},{y}: to the nearest edge with an end that comes apart {dist(q, badE):.2f} px; to the nearest open edge {dist(q, openE):.2f} px; to the nearest skin edge {dist(q, allE):.2f} px")
+# B3718 (2): at each px named, the skin triangles that stand at its middle and the nearest skin edge: the triangles that share it once the doubles are
+# joined, whether its ends are doubled points (a seam), and whether another skin point lies on it between its ends at rest (a T-join). And over the
+# whole skin: how many edges hold a T-join.
+A_, B_, C_ = S[Fs[:, 0]], S[Fs[:, 1]], S[Fs[:, 2]]; cnt = {k: len(v) for k, v in key.items()}; nd = lambda i: cnt[tuple(np.round(R[i] * 1e6).astype(np.int64))]
+places = np.array([R[v[0]] for v in key.values()]); pid = np.array([v[0] for v in key.values()])
+def tjoin(a, b):
+    ab = R[b] - R[a]; L2 = (ab * ab).sum(); t = ((places - R[a]) @ ab) / L2; d = np.linalg.norm(places - (R[a] + t[:, None] * ab), axis=1); m = (t > 1e-4) & (t < 1 - 1e-4) & (d < 2e-6); return pid[m].tolist()
+tj = sum(1 for e, v in edges.items() if tjoin(*v[0])); print(f"skin edges with another skin point on them between their ends at rest (T-joins): {tj} of {len(edges)}")
+depthS = V[:, 2]
+for a in argv[2:]:
+    x, y = [int(v) for v in a.split(',')]; q = np.array([x + 0.5, y + 0.5]); d = (B_[:, 1] - C_[:, 1]) * (A_[:, 0] - C_[:, 0]) + (C_[:, 0] - B_[:, 0]) * (A_[:, 1] - C_[:, 1]); ok = np.abs(d) > 1e-12; dd = np.where(ok, d, 1)
+    w0 = ((B_[:, 1] - C_[:, 1]) * (q[0] - C_[:, 0]) + (C_[:, 0] - B_[:, 0]) * (q[1] - C_[:, 1])) / dd; w1 = ((C_[:, 1] - A_[:, 1]) * (q[0] - C_[:, 0]) + (A_[:, 0] - C_[:, 0]) * (q[1] - C_[:, 1])) / dd; w2 = 1 - w0 - w1
+    hit = np.nonzero(ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0))[0]; z = [(1 / (w0[t] / depthS[Fs[t, 0]] + w1[t] / depthS[Fs[t, 1]] + w2[t] / depthS[Fs[t, 2]]), t) for t in hit]; z.sort()
+    E = np.array(allE); ea = S[E[:, 0]]; eb = S[E[:, 1]]; ab = eb - ea; tt = np.clip(((q - ea) * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-12), 0, 1); dist_ = np.linalg.norm(ea + tt[:, None] * ab - q, axis=1); i = int(dist_.argmin()); e0, e1 = E[i]; sh = edges[(min(rep[e0], rep[e1]), max(rep[e0], rep[e1]))]
+    print(f"px {x},{y}: skin triangles at its middle, nearest first: " + ", ".join(f"{Fs[t].tolist()} at {zz * 1000:.1f} mm ({'faces the eye' if d[t] < 0 else 'faces away'})" for zz, t in z[:3]) + f" | nearest skin edge {int(e0)}-{int(e1)} at {dist_[i]:.2f} px, {np.linalg.norm(ea[i] - eb[i]):.1f} px long: shared by {len(sh)} triangles; points at its ends' places {nd(e0)} and {nd(e1)} ({'a seam' if nd(e0) > 1 and nd(e1) > 1 else 'no seam'}); T-join {'yes ' + str(tjoin(e0, e1)) if tjoin(e0, e1) else 'no'}")

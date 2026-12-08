@@ -1768,3 +1768,25 @@ px, the page shows it at 4,757 px, both 4,608, this file only 0, the page only 1
 ends at it; the 9 dots stand 4 to 70 px from the nearest open edge of the skin. So by these prints the skin is whole at the dots' px in this file's
 drawing and the piece stands 10 to 80 mm behind it, while the page (rough, with its many-sample edges) shows the piece there at about one sample of the
 px: why is UNKNOWN.
+
+### B3718 (2): the skin at the 4 single px; and the open-mouth far ticks of Sal and Donnie (7:54 AM MT, Dec 8)
+
+`vseams.py` now also prints, at each px named, the skin triangles at its middle and the nearest skin edge (how many triangles share it once the doubles
+are joined, whether its ends are doubled points, whether another skin point lies on it between its ends at rest), and the T-joins of the whole skin.
+MEASURED on the head in hand (f12b7c71), the seat's eye: T-joins 3 of 10,201 skin edges, none at the 4 px. 671,443: skin [755, 57, 495] faces the
+eye at 1,114.7 mm; nearest skin edge 0.78 px off, shared by 2 triangles, no doubled ends, no T-join. 383,497: skin [102, 763, 171] at 1,107.9 mm; edge
+1.11 px off, 2 triangles, no seam, no T-join. 654,594: skin [1865, 1690, 1695] at 1,135.0 mm; edge 0.06 px off, 2 triangles, no seam, no T-join.
+627,635: skin [3, 2, 185] at 1,134.3 mm; the nearest skin edge is 3.48 px off (the px stands inside one triangle), 2 triangles, no seam, no T-join.
+So by this file's reading there is no seam and no T-join at the 4 px, and one of them is not at an edge at all: the crack is NOT FOUND, and nothing
+goes to Vince's head's builder on it. This file reads the file, not the page's drawing: what the page does at those samples stays UNKNOWN.
+`vcentre.py` (a guess put to the numbers: a triangle of the piece that covers a sample but not the px's middle, read by its plane at the middle):
+names 2 of the page's 9 at 4 by 4 points a px with 5 the page does not show, and 1 of 9 at 8 by 8 with 23 it does not show. The guess does not hold.
+One thing it and E3 agree on: at 654,594 the hollow's triangle there is 9867, not the 9870 that E3 left out (E3's dot stayed).
+
+`far_ticks.mjs --seed 2 --preset night.open --to 9000` (one page, no still): the lines spoken to tick 9,000 are Donnie E3.04 12 to 130, Sal A1.06 130 to
+324, A1.10 684 to 824, A1.11 1,224 to 1,362, D5.01 2,562 to 2,785, Vince D5.08 3,985 to 4,132. `fardots.sh` and `fardots2.sh` take the tick from env
+FARTICK. MEASURED (flat pair, rough, the seat's eye, 13.3 degrees, mouth's point at 640,400, each line's middle tick):
+Sal, tick 227, head 83ab2495 (the head in hand at the tip, the fitted rough): the opening 3,836 px, the piece shows at 3,146 px, dots 0: MET.
+Donnie, tick 71, head 51bc21b5 (this branch's fitted rough; the tip's f233a81f holds his teeth as two meshes of their own and no parts 1 and 2, which
+these tools do not read): the opening 7,161 px, the piece shows at 6,189 px, dots 9 (389,348 to 389,351; 449,452; 458,454; 465,456; 467,456;
+472,457): NOT MET. SEEN on the paint: the five stand in a line on his chin under the lower lip.
