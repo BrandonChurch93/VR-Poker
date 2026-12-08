@@ -1,0 +1,35 @@
+{
+ "made": "Dec 8, 2026, 2:41 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "847b44d82361543a7d53e4d46f57f27300e49359",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:40:60:-60:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); the still from the eyes in the seat drawn 5 times more, each timed in the page",
+ "tier": "film",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "ms": [
+  168249.6,
+  83063.4,
+  81757.1,
+  82956.4,
+  83420.4
+ ],
+ "middleMs": 83063.4,
+ "cost": {
+  "calls": 4641,
+  "triangles": 27556770,
+  "samples": 16
+ }
+}
