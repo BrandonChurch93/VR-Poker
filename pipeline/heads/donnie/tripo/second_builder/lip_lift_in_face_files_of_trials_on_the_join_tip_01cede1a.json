@@ -1,0 +1,141 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_lift_in_face_files.py",
+ "says": "B4181: what each trial of the upper lip's middle asks in Donnie's face files as they stand on the join's tip. The trials are outside the tree; none is landed. Nothing is judged.",
+ "facesFolder": "/dev/shm/x/tip/public/faces",
+ "facesOf": "the join's tip 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8, public/faces by git archive into a folder outside the tree",
+ "donnieFiles": 189,
+ "donnieFilesWithoutCurves": 0,
+ "keysInDonnieFiles": [
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthFunnel",
+  "mouthLeft",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthPucker",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_CH",
+  "viseme_DD",
+  "viseme_E",
+  "viseme_FF",
+  "viseme_I",
+  "viseme_O",
+  "viseme_PP",
+  "viseme_RR",
+  "viseme_SS",
+  "viseme_TH",
+  "viseme_U",
+  "viseme_aa",
+  "viseme_kk",
+  "viseme_nn"
+ ],
+ "filesCarrying": {
+  "mouthLowerDownLeft": 0,
+  "mouthLowerDownRight": 0,
+  "mouthUpperUpLeft": 0,
+  "mouthUpperUpRight": 0,
+  "mouthSmileLeft": 107,
+  "jawOpen": 186
+ },
+ "filesWithSmileOver0_3": 37,
+ "checkout": {
+  "commit": "7e23fe7efbf3a98ed67def9099f1c1dea56ccdda",
+  "changes": 0
+ },
+ "kinds": {
+  "x1": {
+   "smileMm": 6.9,
+   "downMm": 0.0,
+   "filesLiftedOver1Mm": 85,
+   "filesLiftedOver3Mm": 27,
+   "filesLoweredOver1Mm": 0,
+   "most": {
+    "mm": 5.52,
+    "file": "C10.r01",
+    "frame": 57,
+    "smile": 0.8,
+    "mouthLowerDown": 0.0,
+    "jawOpen": 0.451
+   }
+  },
+  "x2": {
+   "smileMm": 8.0,
+   "downMm": 8.0,
+   "filesLiftedOver1Mm": 85,
+   "filesLiftedOver3Mm": 28,
+   "filesLoweredOver1Mm": 0,
+   "most": {
+    "mm": 6.4,
+    "file": "C10.r01",
+    "frame": 57,
+    "smile": 0.8,
+    "mouthLowerDown": 0.0,
+    "jawOpen": 0.451
+   }
+  },
+  "x3": {
+   "smileMm": 9.0,
+   "downMm": 0.0,
+   "filesLiftedOver1Mm": 88,
+   "filesLiftedOver3Mm": 29,
+   "filesLoweredOver1Mm": 0,
+   "most": {
+    "mm": 7.2,
+    "file": "C10.r01",
+    "frame": 57,
+    "smile": 0.8,
+    "mouthLowerDown": 0.0,
+    "jawOpen": 0.451
+   }
+  },
+  "x5": {
+   "smileMm": 9.0,
+   "downMm": 9.0,
+   "filesLiftedOver1Mm": 88,
+   "filesLiftedOver3Mm": 29,
+   "filesLoweredOver1Mm": 0,
+   "most": {
+    "mm": 7.2,
+    "file": "C10.r01",
+    "frame": 57,
+    "smile": 0.8,
+    "mouthLowerDown": 0.0,
+    "jawOpen": 0.451
+   }
+  },
+  "x6": {
+   "smileMm": 14.0,
+   "downMm": 14.0,
+   "filesLiftedOver1Mm": 99,
+   "filesLiftedOver3Mm": 40,
+   "filesLoweredOver1Mm": 0,
+   "most": {
+    "mm": 11.2,
+    "file": "C10.r01",
+    "frame": 57,
+    "smile": 0.8,
+    "mouthLowerDown": 0.0,
+    "jawOpen": 0.451
+   }
+  }
+ }
+}
