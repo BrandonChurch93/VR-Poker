@@ -58,6 +58,13 @@ export const SLEEVE = {
    */
   cuffM: 0.06,
   /**
+   * The cloth's cut on a far reach (the lead's B3710, 2; B3721, 2: a trial): from a wrist this far from its shoulder,
+   * metres, the sleeve's cloth is drawn shorter (the arm's two bones, 0.30 + 0.26), and from cutGoneM on nothing but
+   * the hand and the cuff is drawn (the two bones and the 0.46 m of cloth past the cuff). sleeveDrawnM.
+   */
+  cutFromM: 0.56,
+  cutGoneM: 1.02,
+  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -570,12 +577,14 @@ export const sleeveEnd = (wrist: Pose, forearm: Pose, n = 24): { middle: Vec3; r
 export const reachOf = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number => len(sub(wrist.p, shoulderFor(side, wrist, c)));
 /**
  * Up to how far from the wrist the sleeve's cloth is drawn for this wrist, metres (the lead's B3710, 2 b and c: a
- * trial). A wrist no farther from its shoulder than the arm's two bones: the whole built sleeve. Past that the cloth
- * is drawn shorter by as much as the wrist stands past the two bones, and never shorter than the cuff: an arm of
- * 0.56 m has no cloth to show beyond its own length. The hand and the cuff are drawn as they are at every reach.
+ * trial). A wrist no farther from its shoulder than SLEEVE.cutFromM: the whole built sleeve. Past that the cloth is
+ * drawn shorter, evenly with the reach, down to the cuff alone at SLEEVE.cutGoneM: an arm has no cloth to show
+ * beyond its own length. The hand and the cuff are drawn as they are at every reach.
  */
-export const sleeveDrawnM = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number =>
-  Math.max(SLEEVE.cuffM, Math.min(SLEEVE.endM, SLEEVE.endM - Math.max(0, reachOf(side, wrist, c) - (SLEEVE.upperArmM + SLEEVE.forearmM))));
+export const sleeveDrawnM = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number => {
+  const past = Math.max(0, Math.min(1, (reachOf(side, wrist, c) - SLEEVE.cutFromM) / (SLEEVE.cutGoneM - SLEEVE.cutFromM)));
+  return SLEEVE.endM - (SLEEVE.endM - SLEEVE.cuffM) * past;
+};
 
 export const sleeveThin = (z: number): number => Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
 
