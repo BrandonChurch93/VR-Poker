@@ -14,6 +14,9 @@ import { makeWorldTake, worldAt } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Ctx, FrameInfo, Stage, Thing, Vec3, World } from "../src/core/world";
 import { headDrawnAt as donnieHeadAt } from "../src/scenes/donnie/built/headdrawn";
+import { buildFanRotorGeometry } from "../src/scenes/room/fan";
+import { fan, lamp, shell } from "../src/scenes/room/layout";
+import { solidById, solids } from "../src/scenes/room/solids";
 import { headDrawnAt as salHeadAt } from "../src/scenes/sal/built/headdrawn";
 import { KINDS } from "../src/scenes/table/kinds";
 import { headDrawnAt as vinceHeadAt } from "../src/scenes/vince/built/headdrawn";
@@ -176,5 +179,120 @@ describe("the bottle rocket's path keeps clear of every man's head (B3774 (3))",
     console.log(`MEASURED ${told}`);
     expect(flew, `${told}; the path's own word moved the rocket more than its length on this many ticks`).toBeGreaterThan(0);
     for (const l of Object.values(least)) expect(l.m, told).toBeGreaterThanOrEqual(LEAST_CLEAR_M);
+  });
+});
+
+// THE PATH KEEPS CLEAR OF THE ROOM (the lead's B3785 (2), Dec 8, 2026: "the rocket's solid over its whole flight
+// against the lamp's shade and cord, the fan's blades at any turn, the ceiling and the walls. Print the least clear
+// distance and its tick for each; the row keeps each at or over 0.10 m"; and his B3812 (2), the same day: "0.10 m to
+// the shade, both cords, the fan's ring, the ceiling, the four walls and every big solid of the room's solids.ts on
+// every tick of the flight but the landing on the floor ... The flight ends before the bead curtain's plane"). The
+// rocket's solid is the rod of the row above. The room's own words are read, none written again: the shade is the
+// room's solid lamp.shade (src/scenes/room/solids.ts); the lamp's chain runs from the shade's top to where it is
+// fixed to the ceiling and its pull cord from the handle's foot to the rim, both at rest and as lines; the fan's
+// ring is what the drawn rotor's irons and blades sweep at any turn (parts 2 and 3 of buildFanRotorGeometry, the
+// wider of the two tiers); the ceiling and the four walls are the shell's inner faces (the back wall's is the bead
+// curtain's plane too, across the doorway); the big solids are the room's solids of kind "big", each as its box.
+// The floor holds no bar: it lands on it.
+// SEEN FAILING Dec 8, 2026, 9:38:04 AM MT on af11a26b (the heading into the gap between Sal and Vince), with the
+// big solids printed beside the row and not yet held: the left wall -32.8 mm on tick 530; and through
+// kegs.back.left.2 from tick 503, crates.back.1.2 on 518 and crates.back.1.1 on 519.
+describe("the bottle rocket's path keeps clear of the room (B3785 (2), B3812 (2))", () => {
+  type Q4 = readonly [number, number, number, number];
+  const LEAST_CLEAR_M = 0.1;
+  const turned = (q: Q4, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const cx = y * v[2] - z * v[1];
+    const cy = z * v[0] - x * v[2];
+    const cz = x * v[1] - y * v[0];
+    return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+  };
+  const toLine = (p: Vec3, a: Vec3, b: Vec3): number => {
+    const ab: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1] + (p[2] - a[2]) * ab[2]) / (ab[0] ** 2 + ab[1] ** 2 + ab[2] ** 2)));
+    return Math.hypot(p[0] - a[0] - ab[0] * t, p[1] - a[1] - ab[1] * t, p[2] - a[2] - ab[2] * t);
+  };
+  const toBox = (p: Vec3, b: { min: Vec3; max: Vec3 }): number => Math.hypot(Math.max(0, b.min[0] - p[0], p[0] - b.max[0]), Math.max(0, b.min[1] - p[1], p[1] - b.max[1]), Math.max(0, b.min[2] - p[2], p[2] - b.max[2]));
+  it("in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.10 m to the lamp's shade, its chain, its pull cord, the fan's ring, the ceiling, a wall or a big solid of the room, and it ends before the bead curtain's plane", () => {
+    const ring = { r0: Infinity, r1: 0, y0: Infinity, y1: -Infinity };
+    for (const tier of ["rough", "film"] as const) {
+      const rotor = buildFanRotorGeometry(tier);
+      const at = rotor.getAttribute("position");
+      const part = rotor.getAttribute("aFanPart");
+      for (let i = 0; i < at.count; i++) {
+        if (part.getX(i) !== 2 && part.getX(i) !== 3) continue;
+        const r = Math.hypot(at.getX(i), at.getZ(i));
+        ring.r0 = Math.min(ring.r0, r);
+        ring.r1 = Math.max(ring.r1, r);
+        ring.y0 = Math.min(ring.y0, at.getY(i));
+        ring.y1 = Math.max(ring.y1, at.getY(i));
+      }
+      rotor.dispose();
+    }
+    const shade = solidById("lamp.shade")!;
+    const shadeTop: Vec3 = [lamp.pivot[0], lamp.drawn.rimY + lamp.drawn.shadeHigh, lamp.pivot[2]];
+    const pullFoot: Vec3 = [lamp.pull.x, lamp.rimY - lamp.pull.below - lamp.pull.handleHigh / 2, lamp.pull.z];
+    const held: Record<string, (p: Vec3) => number> = {
+      "the lamp's shade": (p) => toBox(p, shade),
+      "the lamp's chain": (p) => toLine(p, shadeTop, lamp.pivot),
+      "the lamp's pull cord": (p) => toLine(p, pullFoot, [lamp.pull.x, lamp.drawn.rimY, lamp.pull.z]),
+      "the fan's ring": (p) => {
+        const r = Math.hypot(p[0] - fan.hub[0], p[2] - fan.hub[2]);
+        const y = p[1] - fan.hub[1];
+        return Math.hypot(Math.max(0, ring.r0 - r, r - ring.r1), Math.max(0, ring.y0 - y, y - ring.y1));
+      },
+      "the ceiling": (p) => shell.ceiling - p[1],
+      "the left wall": (p) => p[0] - shell.xLeft,
+      "the right wall": (p) => shell.xRight - p[0],
+      "the back wall": (p) => p[2] - shell.zBack,
+      "the outside wall": (p) => shell.zOutside - p[2],
+    };
+    const big: Record<string, (p: Vec3) => number> = {};
+    for (const solid of solids) if (solid.kind === "big") big[solid.id] = (p) => toBox(p, solid);
+    const beads = solidById("beads")!;
+    const ticks = SHOP_GAGS[GAG]!.seconds * config.clock.tickHz;
+    const take = makeWorldTake({ preset: presetOfGag(GAG), ticks });
+    const since = take.sound.find((row) => row.id === "rocket.launch")!.tick - take.startTick;
+    const until = since + Math.round(skitterSeconds() * config.clock.tickHz);
+    const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+    const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
+    const least: Record<string, { m: number; tick: number }> = {};
+    const leastBig: Record<string, { m: number; tick: number; first: number | null }> = {};
+    let flew = 0;
+    let beforeBeads = Infinity;
+    let lands: Vec3 = [NaN, NaN, NaN];
+    for (let t = since; t <= until; t++) {
+      const world = worldAt(take, t);
+      const said = shopRocketOf(world);
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
+      if (said && far(pose.p, thing.p) > 2 * half) flew += 1;
+      const axis = turned(pose.q as Q4, [1, 0, 0]);
+      const along: Vec3[] = [];
+      for (let i = 0; i <= 280; i++) {
+        const s = -half + (2 * half * i) / 280;
+        along.push([pose.p[0] + axis[0] * s, pose.p[1] + axis[1] * s, pose.p[2] + axis[2] * s]);
+      }
+      for (const [name, f] of Object.entries(held)) {
+        const near = Math.min(...along.map(f)) - thick;
+        if (!least[name] || near < least[name].m) least[name] = { m: near, tick: t };
+      }
+      for (const [name, f] of Object.entries(big)) {
+        const near = Math.min(...along.map(f)) - thick;
+        const was = leastBig[name];
+        if (!was || near < was.m) leastBig[name] = { m: near, tick: t, first: was?.first ?? (near < LEAST_CLEAR_M ? t : null) };
+        else if (was.first === null && near < LEAST_CLEAR_M) was.first = t;
+      }
+      beforeBeads = Math.min(beforeBeads, Math.min(...along.map((p) => p[2])) - thick - beads.max[2]);
+      if (t === until) lands = pose.p;
+    }
+    const mm = (m: number) => (m * 1000).toFixed(1);
+    const bigs = Object.entries(leastBig).sort((a, b) => a[1].m - b[1].m);
+    const under = bigs.filter(([, l]) => l.first !== null).sort((a, b) => a[1].first! - b[1].first!);
+    const told = `launch on tick ${since}, read to tick ${until}; the least clear distance from the rocket's solid: ${Object.entries(least).sort((a, b) => a[1].m - b[1].m).map(([name, l]) => `${name} ${mm(l.m)} mm on tick ${l.tick} (launch + ${l.tick - since})`).join("; ")}; the nearest three of the room's ${bigs.length} big solids: ${bigs.slice(0, 3).map(([name, l]) => `${name} ${mm(l.m)} mm on tick ${l.tick}`).join("; ")}; the big solids it comes under ${LEAST_CLEAR_M * 1000} mm of: ${under.map(([name, l]) => `${name} from tick ${l.first} (launch + ${l.first! - since}), least ${mm(l.m)} mm on tick ${l.tick}`).join("; ") || "none"}; it lands with its middle at (${lands.map((v) => v.toFixed(3)).join(", ")}), its solid ${mm(beforeBeads)} mm before the bead curtain's plane at the nearest; the bar ${LEAST_CLEAR_M * 1000} mm`;
+    console.log(`MEASURED ${told}`);
+    expect(flew, `${told}; the path's own word moved the rocket more than its length on this many ticks`).toBeGreaterThan(0);
+    for (const l of [...Object.values(least), ...Object.values(leastBig)]) expect(l.m, told).toBeGreaterThanOrEqual(LEAST_CLEAR_M);
+    expect(beforeBeads, told).toBeGreaterThan(0);
   });
 });
