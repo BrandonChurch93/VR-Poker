@@ -72,6 +72,16 @@ export const SLEEVE = {
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
   elbowOwnSideM: 0.02,
+  /**
+   * TRIAL, not for landing (the lead's B3666 (2)). A wrist that stands more than a forearm above the level the elbow is
+   * held under (elbowBelowEyesM) leaves that rule no place it can be met: the elbow was then put straight down from the
+   * wrist, and the sleeve hung down in front of what the hand was on (Sal's face, the hand on his crown: 262 and 264
+   * of the thinned stretch's 264 points in the box of his head). From that height on, over highEaseM of the wrist's
+   * rise, the forearm goes over to the line toward the elbow by the seat swung out to highOutM from the middle, so
+   * the arm comes in from the player's own side. Below that height nothing is changed.
+   */
+  highOutM: 1.1,
+  highEaseM: 0.15,
 } as const;
 
 /**
@@ -212,7 +222,13 @@ export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = con
       x = Math.max(-room, Math.min(room, x));
     }
     const z = fore * Math.sqrt(Math.max(0, F * F - x * x - y * y));
-    return [wrist.p[0] + x, wrist.p[1] + y, wrist.p[2] + z];
+    const over = wrist.p[1] - F - top;
+    if (!(over > 0)) return [wrist.p[0] + x, wrist.p[1] + y, wrist.p[2] + z];
+    // the rule cannot be met by any elbow: over to the line toward the seat's elbow swung out (SLEEVE.highOutM)
+    const k = smooth(over / SLEEVE.highEaseM);
+    const to = norm(sub([sx * SLEEVE.highOutM + lean[0], seat[1], seat[2]], wrist.p));
+    const line = norm([(x / F) * (1 - k) + to[0] * k, (y / F) * (1 - k) + to[1] * k, (z / F) * (1 - k) + to[2] * k]);
+    return [wrist.p[0] + line[0] * F, wrist.p[1] + line[1] * F, wrist.p[2] + line[2] * F];
   };
   /** A forearm's length from the wrist along the line to a place. */
   const toward = (e: Vec3): Vec3 => add3(wrist.p, norm(sub(e, wrist.p)), F);
