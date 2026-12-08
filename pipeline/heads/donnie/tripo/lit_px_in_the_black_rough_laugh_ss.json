@@ -12,8 +12,8 @@
   615
  ],
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -72,22 +72,22 @@
  },
  "draws": [
   {
-   "file": "d2.laugh.ss1.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
-   "counted": 17
+   "file": "rough.laugh.ss.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
+   "counted": 19
   },
   {
-   "file": "d2.laugh.ss2.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
-   "counted": 17
+   "file": "rough.laugh.ss.b.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
+   "counted": 19
   },
   {
-   "file": "d2.laugh.ss3.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
-   "counted": 17
+   "file": "rough.laugh.ss.c.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
+   "counted": 19
   }
  ],
- "pxInAtLeastTwoDrawsOfThree": 17,
+ "pxInAtLeastTwoDrawsOfThree": 19,
  "pxInOneDrawOnly": 0,
  "groups": [
   {
@@ -295,6 +295,41 @@
        182,
        135,
        93
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    792,
+    516,
+    793,
+    517
+   ],
+   "pxAt": [
+    {
+     "at": [
+      792,
+      516
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       123,
+       48,
+       38
+      ],
+      [
+       123,
+       48,
+       38
+      ],
+      [
+       123,
+       48,
+       38
       ]
      ]
     }
@@ -669,6 +704,41 @@
        222,
        143,
        109
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    878,
+    539,
+    879,
+    540
+   ],
+   "pxAt": [
+    {
+     "at": [
+      878,
+      539
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       225,
+       149,
+       115
+      ],
+      [
+       225,
+       149,
+       115
+      ],
+      [
+       225,
+       149,
+       115
       ]
      ]
     }

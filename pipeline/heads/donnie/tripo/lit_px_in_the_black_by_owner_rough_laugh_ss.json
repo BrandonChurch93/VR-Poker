@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_in_the_black_rough_laugh_ss.json",
-  "sha256": "283e725e548983c612ab74eea7ae0fe3279031257c2eff2a2b45858bab7a8e54"
+  "sha256": "ed3309cdb96f0d4064bcec414d7f4486c92ecbe764f0f8c6cd3e57046cafe24b"
  },
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -17,19 +17,19 @@
   615
  ],
  "still": {
-  "file": "d2.laugh.ss1.png",
-  "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58"
+  "file": "rough.laugh.ss.png",
+  "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
  },
  "check": {
   "eyeball_L": {
    "pupilsMiddlePutThroughTheCameraPx": [
-    881.5,
+    881.6,
     395.4
    ],
    "stillsColourThere": [
-    1,
-    0,
-    0
+    32,
+    16,
+    15
    ]
   },
   "eyeball_R": {
@@ -38,14 +38,14 @@
     398.2
    ],
    "stillsColourThere": [
-    20,
-    13,
-    8
+    48,
+    30,
+    25
    ]
   }
  },
- "pxHeldInTwoDrawsOfThree": 17,
- "theHeadFiles": 3,
+ "pxHeldInTwoDrawsOfThree": 19,
+ "theHeadFiles": 5,
  "theMouthsOwnDraw": 8,
  "besideTheMouthsDraw": 6,
  "metNoTriangle": 0,
@@ -178,6 +178,21 @@
     308,
     838
    ]
+  },
+  {
+   "at": [
+    792,
+    516
+   ],
+   "owner": "head",
+   "draw": "head",
+   "triangleRow": 3785,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": []
   },
   {
    "at": [
@@ -364,6 +379,21 @@
    "at": [
     874,
     543
+   ],
+   "owner": "head",
+   "draw": "head",
+   "triangleRow": 2920,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": []
+  },
+  {
+   "at": [
+    878,
+    539
    ],
    "owner": "head",
    "draw": "head",

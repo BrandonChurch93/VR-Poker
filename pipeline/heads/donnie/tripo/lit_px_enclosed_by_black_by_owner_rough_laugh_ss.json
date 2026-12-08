@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_enclosed_by_black_rough_laugh_ss.json",
-  "sha256": "6cbba5cb820a88fb0aff55b086f5437962694a484018931ba00b138455bd32ac"
+  "sha256": "a970ec8b9f32bac4b9381b84c70f5e060555aefa753338c7ee8fd5623a12292f"
  },
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -17,19 +17,19 @@
   710
  ],
  "still": {
-  "file": "d2.laugh.ss1.png",
-  "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58"
+  "file": "rough.laugh.ss.png",
+  "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
  },
  "check": {
   "eyeball_L": {
    "pupilsMiddlePutThroughTheCameraPx": [
-    881.5,
+    881.6,
     395.4
    ],
    "stillsColourThere": [
-    1,
-    0,
-    0
+    32,
+    16,
+    15
    ]
   },
   "eyeball_R": {
@@ -38,9 +38,9 @@
     398.2
    ],
    "stillsColourThere": [
-    20,
-    13,
-    8
+    48,
+    30,
+    25
    ]
   }
  },

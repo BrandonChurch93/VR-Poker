@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_enclosed_by_black_rough_laugh_gl.json",
-  "sha256": "1d0a6b011cd7509bababf733683bb383511b5e352ba814902a144ccc71570544"
+  "sha256": "7b9fdefc504188a06a9753c14e492d6a9c2285dfc16db2cf19461e859693e723"
  },
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/tmp/m2/M2.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "gl",
@@ -17,8 +17,8 @@
   710
  ],
  "still": {
-  "file": "d2.laugh.gl1.png",
-  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
  },
  "check": "no px is held: nothing was traced",
  "pxHeldInTwoDrawsOfThree": 0,

@@ -13,8 +13,8 @@
   710
  ],
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/tmp/m2/M2.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "gl",
@@ -73,25 +73,25 @@
  },
  "draws": [
   {
-   "file": "d2.laugh.gl1.png",
-   "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+   "file": "rough.laugh.png",
+   "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
    "islandsPx": 0,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "d2.laugh.gl2.png",
-   "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+   "file": "rough.laugh.b.png",
+   "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
    "islandsPx": 0,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "d2.laugh.gl3.png",
-   "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+   "file": "rough.laugh.c.png",
+   "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
    "islandsPx": 0,
    "joinedByACornerAlonePx": 0
   }
  ],
- "blackPxOfTheBoxInTheFirstDraw": 5370,
+ "blackPxOfTheBoxInTheFirstDraw": 5428,
  "pxInAtLeastTwoDrawsOfThree": 0,
  "pxInOneDrawOnly": 0,
  "groups": [],

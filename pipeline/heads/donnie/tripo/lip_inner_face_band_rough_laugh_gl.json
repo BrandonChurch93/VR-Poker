@@ -2,15 +2,15 @@
  "tool": "pipeline/heads/donnie/tripo/lip_inner_face_band.py",
  "trace": {
   "file": "tr.rough.laugh.json",
-  "sha256": "7f7246b0a11c5f510e226a84122a12365111b4bdc81b19b337a0cfa523f88002"
+  "sha256": "dc5165127ad72e79fe1545119c6efa535f95b4ee165deeb7018e4756de1ac690"
  },
  "still": {
-  "file": "rough.laugh.gl.png",
-  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
  },
  "head": {
   "file": "donnie-head.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "tier": "rough"
  },
  "tier": "rough",
@@ -208,61 +208,54 @@
  "rowsThatOwnTexels": 7241,
  "columnsOverTheUpperTeeth": 116,
  "columnsWhoseRunLeavesTheBoxBeforeTheSkinNotCounted": 0,
- "columnsWithABand": 95,
- "bandPx": 217,
+ "columnsWithABand": 18,
+ "bandPx": 22,
  "bandPxByKind": {
-  "the head's own lining": 217
+  "the head's own lining": 22
  },
- "bandPxOfTheHeadFilesOwn": 217,
- "columnsWithTheHeadFilesOwnInTheBand": 95,
+ "bandPxOfTheHeadFilesOwn": 22,
+ "columnsWithTheHeadFilesOwnInTheBand": 18,
  "heightPx": {
-  "middle": 2.0,
+  "middle": 0.0,
   "most": 5,
   "columnsByHeight": {
-   "0": 21,
-   "1": 20,
-   "2": 31,
-   "3": 42,
-   "4": 1,
+   "0": 98,
+   "1": 17,
    "5": 1
   }
  },
  "heightPxOfTheHeadFilesOwn": {
-  "middle": 2.0,
+  "middle": 0.0,
   "most": 5,
   "columnsByHeight": {
-   "0": 21,
-   "1": 20,
-   "2": 31,
-   "3": 42,
-   "4": 1,
+   "0": 98,
+   "1": 17,
    "5": 1
   }
  },
  "headsRowsWithTheMostPx": {
-  "7957": 53,
-  "7955": 42,
-  "7651": 29,
-  "7652": 27,
-  "7956": 21,
-  "7944": 15,
-  "7635": 9,
-  "7950": 7
+  "7952": 11,
+  "8907": 4,
+  "7650": 3,
+  "8910": 1,
+  "7636": 1,
+  "7655": 1,
+  "7657": 1
  },
  "meanColourByKind": {
   "the head's own lining": [
-   77.6,
-   32.3,
-   21.5
+   116.1,
+   70.1,
+   47.7
   ]
  },
  "meanLumByKind": {
-  "the head's own lining": 41.2
+  "the head's own lining": 78.3
  },
  "bandsBox": [
   747,
-  524,
-  863,
-  532
+  525,
+  833,
+  531
  ]
 }

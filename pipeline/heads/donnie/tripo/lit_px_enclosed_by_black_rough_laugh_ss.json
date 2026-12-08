@@ -13,8 +13,8 @@
   710
  ],
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -73,25 +73,25 @@
  },
  "draws": [
   {
-   "file": "d2.laugh.ss1.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "file": "rough.laugh.ss.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
    "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "d2.laugh.ss2.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "file": "rough.laugh.ss.b.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
    "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "d2.laugh.ss3.png",
-   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "file": "rough.laugh.ss.c.png",
+   "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8",
    "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   }
  ],
- "blackPxOfTheBoxInTheFirstDraw": 5309,
+ "blackPxOfTheBoxInTheFirstDraw": 5368,
  "pxInAtLeastTwoDrawsOfThree": 29,
  "pxInOneDrawOnly": 0,
  "groups": [

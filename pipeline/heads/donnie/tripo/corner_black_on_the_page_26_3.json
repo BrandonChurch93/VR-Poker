@@ -7,7 +7,7 @@
    "pose": "you+widestSpeech",
    "still": {
     "file": "donnie-head.rough.you+widestSpeech.png",
-    "sha256": "4703ee4ef8243dc8838ea46dff289c15bbb460a0bfc9c5cf25c69f58dfdc848e"
+    "sha256": "abcd3962a67d620f7e5fe9efc1c9d21ef4e1ff15568d1eefc5b7d37726cc4859"
    },
    "draw": "head",
    "rows": [
@@ -24,17 +24,17 @@
     499
    ],
    "boxPx": 943,
-   "blackPx": 422,
-   "ofThemOnTheRows": 40,
+   "blackPx": 416,
+   "ofThemOnTheRows": 39,
    "ofThemElsewhere": {
-    "mouth": 380,
+    "mouth": 375,
     "head": 2
    },
    "theRowsPx": {
     "2918": {
-     "px": 10,
-     "blackPx": 10,
-     "mm2": 24.28,
+     "px": 11,
+     "blackPx": 11,
+     "mm2": 23.99,
      "facesTheCamera": true
     },
     "2919": {
@@ -44,13 +44,13 @@
      "facesTheCamera": true
     },
     "2920": {
-     "px": 43,
-     "blackPx": 30,
-     "mm2": 110.63,
+     "px": 42,
+     "blackPx": 28,
+     "mm2": 110.22,
      "facesTheCamera": true
     }
    },
-   "mouthBagPxInTheBox": 387,
+   "mouthBagPxInTheBox": 382,
    "camera": {
     "placeM": [
      0,
@@ -70,8 +70,8 @@
    ],
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-    "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
-    "bytes": 3542804,
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "bytes": 3550244,
     "timesAsked": 1
    },
    "body": {
@@ -100,11 +100,65 @@
     "beforeTheSkinMm": null,
     "byBagRow": {},
     "skinRowsBehind": []
+   },
+   "before": {
+    "head": {
+     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+     "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+     "bytes": 3542804,
+     "timesAsked": 1
+    },
+    "still": {
+     "file": "donnie-head.rough.you+widestSpeech.png",
+     "sha256": "4703ee4ef8243dc8838ea46dff289c15bbb460a0bfc9c5cf25c69f58dfdc848e"
+    },
+    "blackPx": 422,
+    "ofThemOnTheRows": 40,
+    "ofThemElsewhere": {
+     "mouth": 380,
+     "head": 2
+    },
+    "theRowsPx": {
+     "2918": {
+      "px": 10,
+      "blackPx": 10,
+      "mm2": 24.28,
+      "facesTheCamera": true
+     },
+     "2919": {
+      "px": 1,
+      "blackPx": 0,
+      "mm2": 3.71,
+      "facesTheCamera": true
+     },
+     "2920": {
+      "px": 43,
+      "blackPx": 30,
+      "mm2": 110.63,
+      "facesTheCamera": true
+     }
+    },
+    "mouthBagPxInTheBox": 387,
+    "bagBeforeTheSkin": {
+     "bagRows": [
+      8721,
+      9163
+     ],
+     "skinRows": [
+      0,
+      7519
+     ],
+     "px": 0,
+     "blackPx": 0,
+     "beforeTheSkinMm": null,
+     "byBagRow": {},
+     "skinRowsBehind": []
+    }
    }
   }
  },
  "readAgain": {
-  "says": "B2711 (1): read again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to neck_probe.mjs by --head on the same scratch checkout b08c7556; `before` is the reading of rough sha256 205d9630 on that page, theReadingBeforeThat the one before it. Said before: read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630, from the still and dump of one run of neck_probe.mjs; rows 2918 to 2920 are still the three slivers at the left corner in this file (0.31, 0.31 and 0.61 mm2 at rest)",
+  "says": "B3437 (2): read again on rough sha256 0ede6f9a (this folder's file), handed to neck_probe.mjs by --head on the same scratch checkout b08c7556 (still and dump of one run, pose you+widestSpeech); `before` is the reading of rough sha256 fa1c1f2c on that page. Said before: B2711 (1): read again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to neck_probe.mjs by --head on the same scratch checkout b08c7556; `before` is the reading of rough sha256 205d9630 on that page, theReadingBeforeThat the one before it. Said before: read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630, from the still and dump of one run of neck_probe.mjs; rows 2918 to 2920 are still the three slivers at the left corner in this file (0.31, 0.31 and 0.61 mm2 at rest)",
   "before": {
    "ofThemOnTheRows": 40,
    "blackPx": 562,

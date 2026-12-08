@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_in_the_black_rough_laugh_gl.json",
-  "sha256": "9a9f9bb3f597fe19de94646bf159e5d6b7d90089f9f011db7159808de71995a7"
+  "sha256": "58915639961424a8070ff4791612eb99de5292960f13ba4394d5b92fdeedb2cd"
  },
  "head": {
-  "file": "/tmp/cn/d2.rough.glb",
-  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "file": "/tmp/m2/M2.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "timesAsked": 1
  },
  "drawer": "gl",
@@ -17,19 +17,19 @@
   615
  ],
  "still": {
-  "file": "d2.laugh.gl1.png",
-  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
  },
  "check": {
   "eyeball_L": {
    "pupilsMiddlePutThroughTheCameraPx": [
-    881.5,
+    881.6,
     395.4
    ],
    "stillsColourThere": [
-    1,
-    0,
-    0
+    32,
+    16,
+    15
    ]
   },
   "eyeball_R": {
@@ -38,14 +38,14 @@
     398.2
    ],
    "stillsColourThere": [
-    20,
-    13,
-    8
+    48,
+    30,
+    25
    ]
   }
  },
- "pxHeldInTwoDrawsOfThree": 4,
- "theHeadFiles": 1,
+ "pxHeldInTwoDrawsOfThree": 5,
+ "theHeadFiles": 2,
  "theMouthsOwnDraw": 2,
  "besideTheMouthsDraw": 1,
  "metNoTriangle": 0,
@@ -90,6 +90,21 @@
     1601,
     1606
    ]
+  },
+  {
+   "at": [
+    792,
+    516
+   ],
+   "owner": "head",
+   "draw": "head",
+   "triangleRow": 3785,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": []
   },
   {
    "at": [
