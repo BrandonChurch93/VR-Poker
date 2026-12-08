@@ -5,17 +5,7 @@
 // tiers): src/scenes/men/laughover.ts builds the overlay once for a body, in the first draw that lays a laugh over an
 // action, and that build poses the home pose and EVERY step of EVERY laugh clip of the body's file through the
 // caller's pose: Sal 216 poses (5 clips, 215 steps; his pose with its guards), 39.2 to 61.1 ms in the build on six
-// reads; Donnie 151 poses (6 clips, 150 steps), 1.3 to 3.2 ms. Vince's drawer did not call it then.
-//
-// THREE MEN (the lead's B4018 (1), Dec 8, 2026): Vince's row D2.r04 is in the table of beats and his drawer makes
-// the overlay as Donnie's does, so he is read here with the other two, held to the same bars (a) and (b). The
-// floors of "the read is made" (more than 40 draws, more than 100 steps of his laugh clips, more than 700 turns
-// compared) were sized on Sal's and Donnie's clips; Vince has two laugh clips (vince.action.laugh.1 and
-// vince.act.C6.21.1). No floor is invented for him: his read is held to be made where the overlay is built with
-// more than 0 steps and turns, and the counts are printed. His DRAWS have no floor: MEASURED 0 on these three
-// nights, both tiers (D2.r04 falls under no action of the game in them), so on his row (a) an empty read is not
-// let pass: with 0 draws it holds that his overlay asked poses at all (54) and every one outside the draws. His
-// laid draws are read from a made start in tests/men.laughover (D2.r04 under his look at his cards).
+// reads; Donnie 151 poses (6 clips, 150 steps), 1.3 to 3.2 ms. Vince's drawer does not call it.
 //
 // THE BARS (named in my 8:15 AM MT mail, ruled by the lead's B3754 (1); none is tuned toward):
 //   (a) no draw of a man asks the overlay for more than 2 poses. (As first named: "the home pose and the one step
@@ -48,7 +38,7 @@
 // read prints the making's ms and the count made against the count the night asks.
 //
 // The read: night.first seeds 2, 1987 and 3 (the lead's B3791 (1): "The row reads all three seeds"), each tier,
-// stepped whole; Sal, Donnie and Vince are drawn on every tick on which a laugh may be laid over (`laidOverOf` of the
+// stepped whole; Sal and Donnie are drawn on every tick on which a laugh may be laid over (`laidOverOf` of the
 // man's slice is not null), which is every draw that can touch the overlay. The
 // overlay's poses are counted where it asks them: the `pose` the drawer hands `makeLaughOver` is wrapped (the man
 // by his clips' names), and so is its `over`, for the count of laugh poses a drawer hands it to take off.
@@ -61,7 +51,7 @@ vi.mock("../src/scenes/men/laughover", async (original) => {
   return {
     ...real,
     makeLaughOver: (man: Parameters<typeof real.makeLaughOver>[0], pose: (name: string, step: number) => void, laughs: ReadonlyMap<string, number>, home: { name: string; step: number }) => {
-      const who = [...laughs.keys()].some((n) => n.startsWith("sal.")) ? "Sal" : [...laughs.keys()].some((n) => n.startsWith("vince.")) ? "Vince" : "Donnie";
+      const who = [...laughs.keys()].some((n) => n.startsWith("sal.")) ? "Sal" : "Donnie";
       const counted = (name: string, step: number): void => {
         const t = performance.now();
         pose(name, step);
@@ -105,7 +95,7 @@ const SEEDS = [2, 1987, 3] as const;
 type Seed = (typeof SEEDS)[number];
 const TIERS = ["rough", "film"] as const;
 type Tier = (typeof TIERS)[number];
-const MEN = ["Sal", "Donnie", "Vince"] as const;
+const MEN = ["Sal", "Donnie"] as const;
 type Man = (typeof MEN)[number];
 /** (a): the most poses the overlay may ask in one draw. */
 const POSES_A_DRAW_MOST = 2;
@@ -126,7 +116,6 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
       const draw: Record<Man, (w: World) => unknown> = {
         Sal: (w) => sal.drawAt(w as never, w.tick),
         Donnie: (w) => seated.men.Donnie.drawAt(w, w.tick),
-        Vince: (w) => seated.men.Vince.drawAt(w, w.tick),
       };
       const out = {} as Record<Man, Read>;
       for (const who of MEN) out[who] = { inMs: 0, asked: 0, draws: 0, built: false, most: 0, mostAt: "", mostMs: 0, all: 0, inDraws: 0, carried: "", clips: 0, steps: 0, off: 0, offAt: "", compared: 0 };
@@ -199,48 +188,29 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
 const MS: Record<Man, string> = {
   Sal: " (no bar: the whole build was in one draw, 216 poses, 39.2 to 61.1 ms on six reads; at his making now, rough 36.8 to 37.1 ms, film 39.2 to 44.8 ms)",
   Donnie: " (no bar: the whole build was in one draw, 151 poses, 1.3 to 3.2 ms on six reads; at his making now, rough 1.3 to 1.5 ms, film 2.2 to 2.3 ms)",
-  Vince: " (no bar: made at his making since B4018 (1); its poses and ms are printed by the read; with 0 draws to read, every pose asked is asked outside the draws)",
-};
-/**
- * The floors of "the read is made" (sized on Sal's and Donnie's clips). Vince: steps and turns more than 0; his
- * draws have NO floor and are printed: MEASURED Dec 8, 2026, 1:55 PM MT, 0 draws of these three nights lay his
- * overlay, both tiers (his one row of the table, D2.r04, falls under no action of the game in them; a scan of
- * the page's nights of seeds 1987 and 2 to 12 read 0 of 40 sayings under one). His row (a) below is then held
- * on what there is to read: every pose his overlay asks is asked at his making, none in a draw.
- */
-const MADE: Record<Man, { draws: number; steps: number; compared: number }> = {
-  Sal: { draws: 40, steps: 100, compared: 700 },
-  Donnie: { draws: 40, steps: 100, compared: 700 },
-  Vince: { draws: -1, steps: 0, compared: 0 },
 };
 
 /** Rows that stand red by name, by the lead's ruling, with their number: none since every step is read at the making (B3832 (1)). */
 const RED: Record<string, string> = {};
 
-for (const seed of SEEDS) describe(`B3717 (3), B3754, B3791 (1): what the laugh's overlay asks of a draw (night.first seed ${seed}, Sal, Donnie and Vince drawn on every tick where a laugh may be laid over)`, () => {
+for (const seed of SEEDS) describe(`B3717 (3), B3754, B3791 (1): what the laugh's overlay asks of a draw (night.first seed ${seed}, Sal and Donnie drawn on every tick where a laugh may be laid over)`, () => {
   for (const tier of TIERS) {
-    it(`${tier}: the read is made: the overlay is built for Sal, for Donnie and for Vince and laid on draws of Sal and of Donnie; Vince's draws are printed with no floor (0 where no row of his falls under an action of the game)`, async () => {
+    it(`${tier}: the read is made: the overlay is built for Sal and for Donnie and laid on draws of both`, async () => {
       const x = await readOf(seed, tier);
       for (const who of MEN) {
         expect(x[who].built, `${who}: the overlay was not built`).toBe(true);
-        expect(x[who].draws, `${who}: draws`).toBeGreaterThan(MADE[who].draws);
-        expect(x[who].steps, `${who}: steps of his laugh clips`).toBeGreaterThan(MADE[who].steps);
+        expect(x[who].draws, `${who}: draws`).toBeGreaterThan(40);
+        expect(x[who].steps, `${who}: steps of his laugh clips`).toBeGreaterThan(100);
       }
     }, 240_000);
     for (const who of MEN) {
       it(`${tier}, ${who}: no draw asks the overlay for more than ${POSES_A_DRAW_MOST} poses${MS[who]}${RED[`${seed} ${who}`] ?? ""}`, async () => {
         const x = await readOf(seed, tier);
         expect(x[who].most, `the most in one draw: ${x[who].mostAt}`).toBeLessThanOrEqual(POSES_A_DRAW_MOST);
-        // An empty read does not pass: with no draw to read (Vince on these nights) the row holds that his
-        // overlay asked its poses at all and asked every one of them outside the draws.
-        if (x[who].draws === 0) {
-          expect(x[who].all, `${who}: poses asked in all`).toBeGreaterThan(0);
-          expect(x[who].inDraws, `${who}: poses asked in draws`).toBe(0);
-        }
       }, 240_000);
       it(`${tier}, ${who}: the trunk's turns the overlay keeps are the whole build's bit for bit, every clip and step`, async () => {
         const x = await readOf(seed, tier);
-        expect(x[who].compared).toBeGreaterThan(MADE[who].compared);
+        expect(x[who].compared).toBeGreaterThan(700);
         expect(x[who].off, `turns off: the first ${x[who].offAt}`).toBe(0);
       }, 240_000);
     }

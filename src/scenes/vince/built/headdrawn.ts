@@ -10,11 +10,7 @@ import { makeHeadSum, type HeadSummed, type HeadSumOptions, type HeadTable } fro
 import { VINCE } from "../character";
 import arms from "./arms.json";
 import table from "./head.json";
-import { ACT_OF_LINE, BOOK, CLIP_NAMES, HOME_PERFORMANCE, playedFor } from "./played";
-
-// The clips a laugh of his plays (his man.ts, `isLaughClip`: the puppet's laugh and the acts of the lines whose act is the laugh).
-const LAUGH_CLIPS = "vince.action.laugh.";
-const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `vince.act.${line}.1`));
+import { BOOK, CLIP_NAMES, playedFor } from "./played";
 
 export const HEAD_SUM = makeHeadSum({
   man: "Vince",
@@ -28,13 +24,6 @@ export const HEAD_SUM = makeHeadSum({
   kept: true,
   breath: "own",
   cardHold: false,
-  // The laugh laid over the action he is in, as his man.ts gives it to `laidOverOf` (his since the lead's B4018 (1): D2.r04 is in the table of beats).
-  laughOver: {
-    home: HOME_PERFORMANCE,
-    isLaugh: (name) => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name),
-    clipOf: (variant, was, k) =>
-      (was && was.line !== undefined && was.lineSince !== undefined ? BOOK.nameOf({ action: was.action, variant: was.variant, since: was.since, line: was.line, lineSince: was.lineSince }, k, CLIP_NAMES) : null) ?? playedFor("laugh", variant, CLIP_NAMES).name,
-  },
 });
 
 /** The half sizes of his head's box and the least of them: the same on every tick. */
