@@ -14,11 +14,11 @@
      "weights": {},
      "lipsEdgeYmm": -89.22,
      "lipsEdgeMovedFromRestMm": 0.0,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 39.77,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     },
     "A6.79 frame 171": {
      "weights": {
@@ -33,11 +33,11 @@
      },
      "lipsEdgeYmm": -89.74,
      "lipsEdgeMovedFromRestMm": -0.52,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 40.03,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     },
     "A6.79 frame 99": {
      "weights": {
@@ -52,11 +52,11 @@
      },
      "lipsEdgeYmm": -89.74,
      "lipsEdgeMovedFromRestMm": -0.52,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 40.03,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     },
     "A6.79 frame 128": {
      "weights": {
@@ -72,11 +72,11 @@
      },
      "lipsEdgeYmm": -89.84,
      "lipsEdgeMovedFromRestMm": -0.62,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 40.01,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     },
     "A6.79 frame 119": {
      "weights": {
@@ -89,11 +89,11 @@
      },
      "lipsEdgeYmm": -90.99,
      "lipsEdgeMovedFromRestMm": -1.76,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 39.76,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     },
     "laughPeakA62f": {
      "weights": {
@@ -112,11 +112,11 @@
      },
      "lipsEdgeYmm": -80.25,
      "lipsEdgeMovedFromRestMm": 8.97,
-     "rowsTipsYmm": NaN,
-     "rowsTopYmm": NaN,
-     "rowsForemostZmm": NaN,
+     "rowsTipsYmm": null,
+     "rowsTopYmm": null,
+     "rowsForemostZmm": null,
      "lipsForemostZmm": 36.53,
-     "rowHangsBelowTheLipsEdgeMm": NaN
+     "rowHangsBelowTheLipsEdgeMm": null
     }
    }
   },

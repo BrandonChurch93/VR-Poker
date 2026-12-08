@@ -34,4 +34,8 @@ for s in a.files:
         e['faces'][fn] = dict(weights=f, lipsEdgeYmm=round(edge, 2), lipsEdgeMovedFromRestMm=round(edge - float(Ph[lip][:, 1].min()), 2), rowsTipsYmm=round(tips, 2), rowsTopYmm=round(float(T[:, 1].max()), 2), rowsForemostZmm=round(float(T[:, 2].max()), 2), lipsForemostZmm=round(float(H[:, 2].max()), 2), rowHangsBelowTheLipsEdgeMm=round(edge - tips, 2))
         print(nm, e['sha256'][:8], fn, '| lip edge y', e['faces'][fn]['lipsEdgeYmm'], '(moved', e['faces'][fn]['lipsEdgeMovedFromRestMm'], ') | row tips y', e['faces'][fn]['rowsTipsYmm'], 'top', e['faces'][fn]['rowsTopYmm'], '| row hangs below the edge', e['faces'][fn]['rowHangsBelowTheLipsEdgeMm'], 'mm')
     doc['files'][nm] = e
-if a.out: json.dump(doc, open(a.out, 'w'), indent=1)
+def clean(o):  # a file with no draw of the upper row has no number for it: null in the file, never NaN (NaN is not JSON)
+    if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, list): return [clean(v) for v in o]
+    return None if isinstance(o, float) and o != o else o
+if a.out: json.dump(clean(doc), open(a.out, 'w'), indent=1, allow_nan=False)
