@@ -233,11 +233,17 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
       rmSync(join(tmpRoot, oldJsRel));
       writeFileSync(join(tmpRoot, "index.html"), htmlA.split(oldJsRel).join(newJsRel));
 
-      // Update sw.js CACHE_NAME to commitB
-      const swText = readFileSync(join(tmpRoot, "sw.js"), "utf8").replace(
-        /const CACHE_NAME = "[^"]+";/,
-        `const CACHE_NAME = "vr-poker-${commitB.slice(0, 12)}";`,
-      );
+      // Update sw.js CACHE_NAME to commitB, and the script it names to the later folder's script.
+      // B3839 (2): since f0750ca1 the build writes the folder's own script name into sw.js (const ENTRY) and
+      // the worker asks for that script once when it is first in charge. This hand-made later folder kept
+      // the older name in its sw.js while the older script is taken out of it, so its worker asked for a
+      // file no built folder's worker names: 404, "57 requests (1 failed)" on the upper line from 479f95d0
+      // on. A built folder's sw.js names the script its index.html names; the hand-made one now does too.
+      // The bars below are as they were: no failed request, and the older script is never asked for.
+      const swText = readFileSync(join(tmpRoot, "sw.js"), "utf8")
+        .replace(/const CACHE_NAME = "[^"]+";/, `const CACHE_NAME = "vr-poker-${commitB.slice(0, 12)}";`)
+        .split(oldJsRel)
+        .join(newJsRel);
       writeFileSync(join(tmpRoot, "sw.js"), swText);
 
       // Symlink unchanged heavy asset directories (models, baked, audio) into tmpRoot so Build B is complete

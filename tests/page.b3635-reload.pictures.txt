@@ -4,7 +4,11 @@ Written Dec 8, 2026, 8:26 AM MT.
 
 THE MACHINE. One machine, software drawing, no graphics card:
 ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver).
-Whether a machine with a graphics card shows these seconds: UNKNOWN (none was read).
+On a graphics card (MEASURED Dec 8, 2026, 9:34 to 10:04 AM MT; a cloud machine's Tesla T4, headless Chrome with
+--use-angle=vulkan, the same built folder, ?sw=0, 1280x720; the page names its drawer "ANGLE (NVIDIA, Vulkan
+1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)"): a seated film page is given 341 pictures in 12 s (gap between
+pictures: median 16.6 ms, ninetieth 132.0 ms, most 224.1 ms), 16 samples, 289 draws and 1,714,771 triangles a
+sample; rough 712 pictures in 12 s (median 16.7 ms). Any other card, a headed browser, a headset: UNKNOWN.
 
 HOW A PICTURE WAS TIMED. One page, seated, left alone, ?sw=0, seed 7, window 1280x720, the folder built from
 e5b8b02b (agent/page-fifth-mend). The page is given its animation frames in a burst when a picture is done;
