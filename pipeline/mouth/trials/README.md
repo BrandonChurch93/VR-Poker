@@ -1790,3 +1790,21 @@ Sal, tick 227, head 83ab2495 (the head in hand at the tip, the fitted rough): th
 Donnie, tick 71, head 51bc21b5 (this branch's fitted rough; the tip's f233a81f holds his teeth as two meshes of their own and no parts 1 and 2, which
 these tools do not read): the opening 7,161 px, the piece shows at 6,189 px, dots 9 (389,348 to 389,351; 449,452; 458,454; 465,456; 467,456;
 472,457): NOT MET. SEEN on the paint: the five stand in a line on his chin under the lower lip.
+
+### The dots under the film tier's sampling: the same rough heads, eyes and ticks (8:03 AM MT, Dec 8)
+
+`fardots.sh` and `fardots2.sh` take the tier from env FARTIER and the stills to draw from FARKINDS; the head named is handed to the page as that tier's
+head, so the rough head can be drawn with the film tier's sampling. By config/showcase.json the rough tier draws 4 samples a px in one pass (the
+drawer's own many-sample edges) and the film tier 16 passes, each jittered across the px, the lens and the shutter. The bench's browser draws with ANGLE
+on SwiftShader (tools/lib/browser.mjs). `dotsat.py` reads a pair at px named and lists the joined pieces where it differs; `fardots_any.py` counts dots
+on any pair (on Vince's rough pair it finds the same 9).
+MEASURED, flat pair (mask against the mask without the piece), 1,280 by 720, 13.3 degrees, the seat's eye:
+Vince, tick 3,998, rough head f12b7c71 at the film tier: at all 9 px of the rough pair's dots both stills read the skin's (208,191,191), greatest
+difference in each 3 by 3: 0. The pair differs in 2 joined pieces: the opening (4,820 px, x 528 to 676, y 509 to 562) and 290 px at the picture's
+bottom edge (x 348 to 382, y 707 to 719). SEEN: that second piece is the knit of his body's cloth, not the head.
+Donnie, tick 71, rough head 51bc21b5 at the film tier: at all 9 px of his rough pair's dots the two stills are the same, greatest difference in each
+3 by 3: 0. The pair differs in 1 joined piece, the opening (6,249 px).
+So the dots stand in the rough tier's 4-sample drawing and not in the film tier's 16 jittered passes of the same heads at the same eyes and ticks
+(one hit in 16 would move the skin's green from 191 to about 186; none is there). With the skin whole at those px by vseams.py, the dots are not
+found in the heads' files; they are made where the bench's drawer lays its 4 samples on triangles of the piece. Why it does is UNKNOWN, and whether
+a headset's drawer does the same is UNKNOWN (no headset on this machine). The row as written (rough, the far frame) stays NOT MET: Vince 9, Donnie 9.
