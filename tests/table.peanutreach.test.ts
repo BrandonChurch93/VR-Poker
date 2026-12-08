@@ -447,7 +447,16 @@ describe("the bowl taken and put back by the player's hand (B3871, 1)", () => {
 // takes the unseated bowl along"). The same take and bringing back as the row above; on the tick the hand opens
 // it is not lifted but led level west at once, 5, 10, 20 and 60 mm a tick, 0.4 m in all. The bar is the row
 // above's own (in its seat, no farther than BOWL_SEAT.nearM from its place), read 240 ticks after the hand
-// opens; it comes from no picture (proposed to the lead Dec 8, 2026, 12:04 PM MT).
+// opens; it comes from no picture (proposed to the lead Dec 8, 2026, 12:04 PM MT; taken by his B3960 (1): "let go
+// within 40 mm of its seat and the hand led level away at once at 5, 10, 20 and 60 mm a tick, the bowl ends in
+// its seat after 240 ticks").
+// MEASURED when the row was written, red (d9aabc45, Dec 8, 2026, 12:06 PM MT): from 30 mm off, at 5, 10, 20, 60 mm
+// a tick: 3.7 mm seated, 48.0, 68.8, 181.5 mm, the last three never seated; at its place: 3.3, 3.4, 4.3 mm seated
+// and, at 60 mm a tick, 151.5 mm, never seated.
+// What sends it (MEASURED 12:07 PM MT, tools/table-scratch/bowl-seat/print-along.txt): no push. The hand moves on
+// the tick it opens, and what a hand lets go leaves with the mean of its last four ticks (queries.ts, throwOf):
+// a quarter of the hand's speed, 0.15 m/s at 10 mm a tick and 0.90 m/s at 60. With one tick between the opening
+// and the leaving the bowl is let go with no speed and ends seated at both.
 const LEVEL_LEAVES_MM = [5, 10, 20, 60] as const;
 const LEVEL_AFTER_TICKS = 240;
 describe("the open hand led level away from the bowl it put back (B3937, 4)", () => {
