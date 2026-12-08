@@ -3,7 +3,8 @@
 // clip tool mixes it BEFORE its own gain. Each row is said alone by the take's `line` at tick 0 of night.later,
 // seed 1987 (makeWorldTake of src/capture/worldtake.ts, the list read first: readTheList), for round(file
 // seconds * 60) ticks, and mixed by mixTake of tools/mix.mjs: the same code the clip tool runs. Nothing is drawn.
-// usage (in the clone): node pipeline/sound/reports/levels/count.mjs OUT.jsonl [--only id,id] [--part k/n] [--check] [--kept-ticks] [--wav]
+// usage (in the clone): node pipeline/sound/reports/levels/count.mjs OUT.jsonl [--only id,id] [--part k/n] [--check] [--kept-ticks] [--wav] [--shipped]
+// --shipped (the lead's B2933 (3)): the mix reads every row from the list's shipped file, the file the page plays.
 // --check and --kept-ticks read the page-made takes kept under /tmp/look/mend/tt24/keep/ when they are there (Test Talk 24).
 // The table and the summary of the records: sum.mjs beside this file.
 import { createHash } from "node:crypto";
@@ -57,7 +58,8 @@ for (const id of ids) {
     row.linesInTheTake = ev.filter((r) => r.action === "play").map((r) => `${r.id}@${r.tick - (take.startTick ?? 0)}`);
     row.standIns = take.standIns ?? null;
     if (!mine) throw new Error("the take holds no play row of the line");
-    const m = mixTake(take, cfg, {});
+    const m = mixTake(take, cfg, { shipped: process.argv.includes("--shipped") });
+    row.mixedFrom = m.mixedFrom;
     const s = m.stats;
     const g = s.programGainDb;
     const key = `line|${id}|${mine.take}`;

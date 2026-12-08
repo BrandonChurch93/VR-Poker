@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
-//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--chunk N]
+//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N]
 //                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
@@ -10,7 +10,9 @@
 //   - the frame count is the length times the rate (clock.captureFps), checked before a frame is drawn and
 //     again on the finished file;
 //   - the sound is the offline mix of the same stretch of the take (tools/mix.mjs); with no sound file yet the
-//     clip carries silence, and the record lists what was skipped;
+//     clip carries silence, and the record lists what was skipped. --shipped (the lead's B2933 (3)): the mix reads
+//     every row from the list's shipped file, the file the page plays; without it, from the source files. The
+//     record's sound.mixedFrom names which, and sound.roads counts the sounds by the road each took;
 //   - H.264 in MP4 with AAC sound, 4:2:0, the index at the front: playable on a phone;
 //   - free disk is checked against work.freeDiskGb before each chunk, and a chunk's frames are deleted once
 //     the chunk is encoded and its frame count checked;
@@ -32,14 +34,14 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { mountainTime } from "./lib/paths.mjs";
-import { mixTake } from "./mix.mjs";
+import { mixTake, roadsOf } from "./mix.mjs";
 import { RATE } from "./lib/mixer.mjs";
 import { holdPeak } from "./lib/cardvideo.mjs";
 
 // The name under which a kept take is served to the page, beside the site.
 export const HANDED_TAKE = "clip-take.json";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--shipped] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -430,7 +432,7 @@ const status = (name) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh", "shipped"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
@@ -489,7 +491,7 @@ const run = async (argv) => {
   const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
   // What was asked. A clip that was stopped carries on only for the same asking, from the site and the take
   // it began with; what the pictures are made of is the built site, kept by its hash.
-  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
+  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), ...(o.shipped ? { shipped: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
   let state = readState(dir);
   const save = () => writeJson(join(dir, "clip.state.json"), state);
   if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
@@ -691,7 +693,7 @@ const run = async (argv) => {
     await close();
 
     // The sound: the mix of the same stretch of the same take.
-    const m = mixTake(take, cfg, { sounds, fromTick: plan.fromTick, ticks: plan.ticks });
+    const m = mixTake(take, cfg, { sounds, fromTick: plan.fromTick, ticks: plan.ticks, shipped: !!o.shipped });
     const wav = join(dir, "sound.wav");
     // The limit is the finished file's (Decision B49): the sound is tried through the coder and the one gain of
     // the whole clip lowered until the true peak read back holds. No limiter.
@@ -720,7 +722,7 @@ const run = async (argv) => {
       view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done), letters: plateWordsOf(state.done, spokenOf) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
-      sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
+      sound: { mixCode, mixedFrom: m.mixedFrom, roads: roadsOf(m.used), mix: cfg.mix, stats: m.stats, levelRule: m.rule,
         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
     });
@@ -728,6 +730,7 @@ const run = async (argv) => {
     save();
     const missing = new Set(m.skipped.map((k) => `${k.kind} ${k.id}`)).size;
     console.log(`Clip: ${shown(out)}, ${p.video.frames} frames = ${plan.seconds} s x ${fps}, ${format.width}x${format.height}, ${p.video.codec} ${p.video.pixFmt} with ${p.audio.codec}, ${(statSync(out).size / 1e6).toFixed(2)} MB; take ${take.preset} seed ${take.seed} (${takeSha256.slice(0, 12)}), view ${view}, tier ${tier}${usedAgain ? `; ${usedAgain} chunks used again` : ""}; ${seconds(started).toFixed(1)} s this run.`);
+    console.log(`Sound mixed from ${m.mixedFrom}.`);
     console.log(m.stats.silent ? `Sound: silence${missing ? `, ${missing} sounds have no file yet (in the record)` : ", the take has no sound"}.` : `Sound: ${m.stats.played} played, ${m.stats.skipped} skipped for a missing file; ${m.stats.lufs} LUFS, true peak ${m.stats.truePeakDb} dB over the whole take.`);
     return 0;
   } catch (e) {

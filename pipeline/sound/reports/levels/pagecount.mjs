@@ -27,11 +27,14 @@ const { truePeakDb, levelLufs, RATE } = await import(R.href + "tools/lib/mixer.m
 const { decode } = await import(R.href + "tools/lib/loader.mjs");
 const { config, at } = await import(R.href + "tools/lib/paths.mjs");
 const out = process.argv[2];
-if (!out) { console.error("usage: pagecount.mjs OUT.jsonl [--speakers Vince,Donnie] [--only id,id] [--part k/n]"); process.exit(2); }
+if (!out) { console.error("usage: pagecount.mjs OUT.jsonl [--speakers Vince,Donnie] [--only id,id] [--part k/n] [--voice-alone]"); process.exit(2); }
 const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : null; };
 const speakers = (arg("speakers") ?? "Vince,Donnie").split(",");
 const only = arg("only")?.split(",") ?? null;
 const part = arg("part")?.split("/").map(Number) ?? null;
+// --voice-alone (the lead, 4:49 PM MT, Dec 7, 2026: the split by cause): the take keeps its lines and loses every
+// other sound row (the beds, the radio, the fan), so the render is the voice with its place and its room and nothing under it.
+const alone = process.argv.includes("--voice-alone");
 const cfg = config();
 const { readTheList } = await fromSrc("sound", "testing", "listread.ts");
 const read = await readTheList();
@@ -105,6 +108,11 @@ try {
       const take = makeWorldTake({ preset: "night.later", seed: cfg.seed, line: id, ticks, cards: null, gag: null, captions: true });
       const lines = (take.sound ?? []).filter((r) => r.kind === "line" && r.action === "play").map((r) => `${r.id}@${r.tick - (take.startTick ?? 0)}`);
       if (!lines.some((l) => l.startsWith(`${id}@`))) throw new Error("the take holds no play row of the line");
+      if (alone) {
+        const keep = take.sound.map((r) => r.kind === "line");
+        take.soundCount = take.soundCount.map(([t, n]) => [t, keep.slice(0, n).filter(Boolean).length]);
+        take.sound = take.sound.filter((_, i) => keep[i]);
+      }
       writeFileSync(join(takes, name), worldTakeText(take));
       let no, yes;
       try {
@@ -143,7 +151,7 @@ try {
       const outAtTop = Math.abs(yes.ch[a.side][Math.min(n - 1, a.n + best.lag)]);
       const sy = yes.a.stats ?? {};
       Object.assign(row, {
-        ticks, linesInTheTake: lines, files: no.a.files, started: no.a.stats?.started ?? null, notOnList: no.a.notOnList?.length ?? null, notFetched: no.a.notFetched?.length ?? null,
+        ticks, voiceAlone: alone, linesInTheTake: lines, files: no.a.files, started: no.a.stats?.started ?? null, notOnList: no.a.notOnList?.length ?? null, notFetched: no.a.notFetched?.length ?? null,
         noGuard: { truePeakDb: fix(truePeakDb(no.ch)), lufs: fix(levelLufs(no.ch).lufs ?? levelLufs(no.ch), 2), highestSampleDb: fix(db(a.v)), atSeconds: fix(a.n / RATE, 4), ear: a.side === 0 ? "left" : "right" },
         guard: { truePeakDb: fix(truePeakDb(yes.ch)), highestSampleDb: fix(db(b.v)), atSeconds: fix(b.n / RATE, 4), ear: b.side === 0 ? "left" : "right", limiterOnThePage: sy.limiter ?? null, holds: sy.guardHolds ?? null, heldSeconds: sy.guardHeldSeconds ?? null, deepestDb: sy.guardDeepestDb ?? null },
         guardInNode: {
