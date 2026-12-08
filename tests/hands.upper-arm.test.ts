@@ -26,7 +26,7 @@ import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { cross, dist, dot, norm, rot, sub } from "../src/hands/math";
 import { captureClayHandRest } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveEnd, sleeveSampleShare, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAim, armEnd, elbowFor, shoulderFor, shoulderOf, sleeveAim, sleeveEnd, sleeveSampleShare, sleeveThin, sleeveThinDrawn, sleeveThinLevel } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [1987, 2, 5, 9];
@@ -205,9 +205,16 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
     expect(noShutter).toEqual({ rough: 0, film: 0 });
   });
 
-  it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight", () => {
+  // PAST THE REACH (the lead's B3845 (2), Dec 8, 2026; this row's last check moved): until then the end of the straight
+  // sleeve stood where the built sleeve's end is, 0.52 m from the wrist, whatever the reach, and with the wrist far out
+  // over the felt it stood in mid air in the seat's picture (tests/hands.sleeve-far.test.ts). Now: the sleeve still
+  // runs straight, and its whole cloth (up to where it begins to thin, SLEEVE.endM - SLEEVE.thinM as built) ends as
+  // far from the wrist as the built 0.42 m and the wrist's way past the arm's reach, and 0.10 m more once the wrist
+  // is 0.20 m past the reach (a smooth step between): 0.04 m short of the shoulder's distance from there on. The
+  // piece above the elbow is drawn longer by one factor, so the thinned cloth and the cap lie past that.
+  it("inside the arm's reach the cloth's elbow is the solved one and the piece ends on the line to the shoulder, 0.04 m short of it; past the reach the sleeve runs straight and its whole cloth ends 0.42 m from the wrist and the wrist's way past the reach, and 0.10 m more from 0.20 m past the reach on", () => {
     const random = createRandom(7).stream("upper-arm");
-    let inside = 0, past = 0, mostTurn = 0, onCircle = 0;
+    let inside = 0, past = 0, mostTurn = 0, onCircle = 0, pastOver = 0;
     for (let i = 0; i < 20_000; i++) {
       const side: HandSide = i % 2 ? "left" : "right";
       const S = shoulderOf(side);
@@ -237,13 +244,32 @@ describe("the upper-arm piece: from the solved elbow to the shoulder (B732, 3)",
         mostTurn = Math.max(mostTurn, deg(Math.acos(Math.max(-1, Math.min(1, dot(norm(sub(e.elbow, wrist.p)), line))))));
       } else if (e.lifted <= 0) {
         past++;
-        expect(dist(end.middle, sleeveEnd(wrist, sleeveAim(side, wrist)).middle), `${where}: past the reach, the end off the straight sleeve's`).toBeLessThanOrEqual(1e-6);
+        // the straight sleeve's line: from the wrist through the straight sleeve's own end
+        const straightEnd = sleeveEnd(wrist, sleeveAim(side, wrist)).middle;
+        const line = norm(sub(straightEnd, [wrist.p[0], wrist.p[1], wrist.p[2]]));
+        const offLine = (p: Vec3): number => {
+          const d = sub(p, [wrist.p[0], wrist.p[1], wrist.p[2]]);
+          const along = dot(d, line);
+          return dist(d, [line[0] * along, line[1] * along, line[2] * along]);
+        };
+        const whole = armEnd(side, wrist, config, 24, SLEEVE.endM - SLEEVE.thinM).middle;
+        expect(offLine(end.middle), `${where}: past the reach, the end off the straight sleeve's line`).toBeLessThanOrEqual(1e-6);
+        expect(offLine(whole), `${where}: past the reach, the whole cloth's end off the straight sleeve's line`).toBeLessThanOrEqual(1e-6);
+        const over = Math.max(0, dist(wrist.p as Vec3, shoulderFor(side, wrist)) - REACH);
+        const step = Math.min(1, over / 0.2);
+        const wholeAt = SLEEVE.endM - SLEEVE.thinM + over + 0.1 * step * step * (3 - 2 * step);
+        expect(Math.abs(dot(sub(whole, [wrist.p[0], wrist.p[1], wrist.p[2]]), line) - wholeAt), `${where}: past the reach (${over.toFixed(3)} m past), how far the whole cloth's end is from the wrist against ${wholeAt.toFixed(3)} m`).toBeLessThanOrEqual(1e-6);
+        // the piece above the elbow is longer by one factor: the cap as far past the elbow as the built piece, times it
+        const factor = (wholeAt - SLEEVE.forearmM) / (SLEEVE.endM - SLEEVE.thinM - SLEEVE.forearmM);
+        expect(Math.abs(dot(sub(end.middle, [wrist.p[0], wrist.p[1], wrist.p[2]]), line) - (SLEEVE.forearmM + (SLEEVE.endM - SLEEVE.forearmM) * factor)), `${where}: past the reach, how far the cap is from the wrist`).toBeLessThanOrEqual(1e-6);
+        if (over > 0) pastOver++;
       }
     }
     console.log(`[upper-arm] 20,000 wrists 0.12 to 0.80 m from the shoulder, turned any way: ${inside} inside the reach (the piece on the line to the shoulder, ${onCircle} of them ending 0.04 m short of it, the most turn at the elbow ${mostTurn.toFixed(1)} degrees), ${past} past it (straight)`);
     expect(inside).toBeGreaterThan(5000);
     expect(onCircle).toBeGreaterThan(3000);
     expect(past).toBeGreaterThan(1000);
+    expect(pastOver, "wrists read past the arm's reach").toBeGreaterThan(1000);
   });
 
   it("at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of the upper arm's end cap inside the seat's frame at 4:3, 16:9 and 21:9", { timeout: 120_000 }, () => {

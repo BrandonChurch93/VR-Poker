@@ -25,12 +25,23 @@
 // HELD HERE, the bar as the lead wrote it: 0 see-through sleeve in the picture; the sleeve is solid to the picture's
 // edge. Read as: no point of the thinned stretch (a ring each 10 mm from SLEEVE.endM - SLEEVE.thinM to SLEEVE.endM)
 // of the reaching arm's sleeve is in the picture.
+// THE THIRD ROW, THE SLEEVE AS IT IS DRAWN (added with the mend's rows, 10:58 AM MT): the two rows above read the
+// sleeve from src/hands/sleeve.ts (armEnd). The page draws it by the bones of the hand's file (src/hands/clay-pose.ts,
+// poseClayHand: the bone named "upper-arm"). Held: at the press at P5, with the rough tier's right hand posed as the
+// page poses it, the ring of the built sleeve where its cloth begins to thin (24 points, SLEEVE.endM - SLEEVE.thinM
+// up the built arm), carried by that bone, has no point in the seat's picture, and its middle lies where armEnd reads
+// it, to 1e-6 m.
 // What this file does not read: whether a solid thing stands between the eyes and the sleeve's end (the lead's "or
 // ends behind a solid thing"); a row for that is written when a mend takes that road.
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Quat, Vec3, World } from "../src/core/world";
+import { captureClayHandRest, poseClayHand } from "../src/hands/clay-pose";
 import { qConj, rot } from "../src/hands/math";
 import { SLEEVE, armEnd, shoulderOf, type ArmPose } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
@@ -130,5 +141,53 @@ describe("the sleeve's end at the night's own farthest reach, from the seat (the
       `[sleeve-far] the press at P5: eyes at (${eye.p.map((x) => x.toFixed(3)).join(", ")}); of ${points} points of the thinned stretch ${inPicture} in the seat's picture${inPicture ? ` (x ${box.x0.toFixed(3)} to ${box.x1.toFixed(3)}, y ${box.y0.toFixed(3)} to ${box.y1.toFixed(3)}; the frame runs -1 to 1)` : ""}; the end cap's middle at x ${capAt.x.toFixed(3)}, y ${capAt.y.toFixed(3)}, ${far(cap.middle, eye.p).toFixed(3)} m from the eyes, ${far(cap.middle, wrist.p).toFixed(3)} m from the wrist`,
     );
     expect(inPicture, "points of the sleeve's thinned stretch in the seat's picture at the press").toBe(0);
+  });
+  it("the same press, the rough tier's right hand posed as the page poses it: the ring where the built sleeve's cloth begins to thin, carried by the bone named upper-arm, has no point in the seat's picture and its middle lies where armEnd reads it", async () => {
+    const g = globalThis as Record<string, unknown>;
+    const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
+    g.window = globalThis;
+    g.self = globalThis;
+    g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+    try {
+      const head = { c: [-0.003364989763992519, 1.176147396332648, -0.6450213140422332] as Vec3, q: [0.19191220546393908, 0.000910070333826499, -0.0001779616159976018, 0.9814116595474182] as Quat, half: [0.1643, 0.2429, 0.1821] as Vec3 };
+      const wrist: ArmPose = {
+        p: [0.07800439130794048, 1.2544922159921648, -0.45064587525848954],
+        q: [0.6379769604268616, 0.15705188129224912, -0.2538988665680705, 0.7098277749584874],
+        heads: [{ c: head.c, r: Math.max(...head.half), q: head.q, half: head.half }],
+      };
+      const seat = shoulderOf("right", config);
+      const eye: Eye = { p: [0, config.seat.eyeHeightM, seat[2]], q: [PAGE_EYES_TURN[0], PAGE_EYES_TURN[1], PAGE_EYES_TURN[2], PAGE_EYES_TURN[3]] };
+      const buf = fs.readFileSync(path.resolve(process.cwd(), "public/models/hands/right-hand.rough.glb"));
+      const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
+      const rig = captureClayHandRest(root);
+      // the bone's own rest, in the hand's frame, before it is posed: a built point v of the sleeve is restInverse v in the bone
+      const bone = rig.upperArm!.bone;
+      root.position.set(0, 0, 0);
+      root.quaternion.set(0, 0, 0, 1);
+      root.updateMatrixWorld(true);
+      const restInverse = bone.matrixWorld.clone().invert();
+      poseClayHand(rig, "right", wrist, 0, [0, 0, 0, 0, 0]);
+      root.updateMatrixWorld(true);
+      const z = SLEEVE.endM - SLEEVE.thinM;
+      const drawn = (v: Vec3): Vec3 => {
+        const p = new THREE.Vector3(v[0], v[1], v[2]).applyMatrix4(restInverse).applyMatrix4(bone.matrixWorld);
+        return [p.x, p.y, p.z];
+      };
+      let inPicture = 0;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * 2 * Math.PI;
+        if (shows(inFrame(eye, drawn([Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, z])))) inPicture++;
+      }
+      const middle = drawn([0, 0, z]);
+      const read = armEnd("right", wrist, config, 24, z, []).middle;
+      const at = inFrame(eye, middle);
+      console.log(`[sleeve-far] the press at P5, the rough right hand as posed: the ring where the cloth begins to thin, by the bone: ${inPicture} of 24 points in the seat's picture; its middle ${far(middle, wrist.p).toFixed(3)} m from the wrist at x ${at.x.toFixed(3)}, y ${at.y.toFixed(3)}, ${far(middle, read).toExponential(2)} m from where armEnd reads it; the bone's scale (${bone.scale.toArray().map((x) => x.toFixed(3)).join(", ")})`);
+      expect(far(middle, read), "the ring's middle by the bone, off armEnd's, metres").toBeLessThanOrEqual(1e-6);
+      expect(inPicture, "points of the ring where the cloth begins to thin, as drawn, in the seat's picture at the press").toBe(0);
+    } finally {
+      g.window = had.window;
+      g.self = had.self;
+      g.createImageBitmap = had.createImageBitmap;
+    }
   });
 });
