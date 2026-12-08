@@ -29,6 +29,9 @@ import {
   sinceBodyStep,
   withShouldersHeld,
 } from "../../men/lookhold";
+import { salSipGlassRow } from "../../table/glass";
+import { kindOf as thingKindOf } from "../../table/kinds";
+import { START_FILL } from "../../table/setup";
 import { SAL } from "../character";
 import { faceBodyOf, frameOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
@@ -106,7 +109,7 @@ const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 
 /** The 13 numbers of a pose; a step that is a fraction (a cut sip's walk home) lies between its two steps. */
-const rowOf = (p: Now): number[] => {
+const bareRowOf = (p: Now): number[] => {
   const all = CLIPS[p.name] ?? CLIPS[Object.keys(CLIPS)[0]!]!;
   const most = all.length / STEP - 1;
   const at = Math.max(0, Math.min(most, Number.isFinite(p.step) ? p.step : 0));
@@ -119,6 +122,75 @@ const rowOf = (p: Now): number[] => {
       all[lo * STEP + i]! + (all[hi * STEP + i]! - all[lo * STEP + i]!) * u,
     );
   return out;
+};
+/**
+ * THE SIP TIPS HIS HEAD BACK (sip.ts, `apply`: "gentle natural head tilt-back for low fills ... so the nose clears
+ * the upper rim"): with the glass at his lips the drawer turns the head's bone about its own +x by
+ * -max(0, (theta - 0.70) * 0.45) * w, theta the glass's tilt for its fill and w the lips' weight at the step.
+ * MEASURED without it (tests/scene.sal.head-slice.test.ts, B2972 (2)): the sum stood 22.5 mm in front of the
+ * drawn head at the lips (night.later seed 1987, sal.action.sip.2 step 38; seed 3, sal.action.sip.3 step 28),
+ * its turn 6.39 degrees short. The two functions below are sip.ts's `sipTiltForFill` and `sipLipsWeight` (that
+ * file loads three.js); the row holds them equal.
+ */
+const GLASS_KIND = thingKindOf("glass");
+const GLASS_TALL = GLASS_KIND.size[1];
+const GLASS_PLAIN_RAD = (GLASS_KIND.size[0] / 2) * 0.78;
+export const sipTiltOf = (fill: number): number => {
+  const f = Math.max(
+    0.05,
+    Math.min(0.98, Number.isFinite(fill) ? fill : START_FILL.glass),
+  );
+  return Math.max(
+    0.05,
+    Math.atan2(GLASS_TALL * (1 - f), GLASS_PLAIN_RAD) - 0.002,
+  );
+};
+export const sipLipsWeightOf = (name: string, step: number): number => {
+  const w = HEAD_DRAWN_LIPS[name];
+  if (!w) return 0;
+  if (step <= w.liftStart || step >= w.lowerEnd) return 0;
+  if (step >= w.holdStart && step <= w.holdEnd) return 1;
+  const ramp = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t);
+  if (step < w.holdStart)
+    return ramp((step - w.liftStart) / (w.holdStart - w.liftStart));
+  return 1 - ramp((step - w.holdEnd) / (w.lowerEnd - w.holdEnd));
+};
+/** The world the sum reads: the face's, and the things for his glass's fill (left out: no tilt, as the drawer). */
+export type HeadDrawnWorld = Readonly<FaceWorld> & {
+  things?: {
+    list?: readonly {
+      id: string;
+      where?: string;
+      data?: Readonly<Record<string, unknown>>;
+    }[];
+  };
+};
+/** Radians the sip tips the head back at this pose; 0 where the drawer's rig does nothing. */
+export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now): number => {
+  if (p.as !== "PLAYS") return 0;
+  const w = sipLipsWeightOf(p.name, p.step);
+  if (w <= 0) return 0;
+  const row = salSipGlassRow(p, stepsOf(p.name));
+  if (!row || p.step <= row.grab || p.step >= row.back) return 0;
+  const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
+  if (!glass || glass.where !== "table" || glass.data?.on !== "felt") return 0;
+  const rawFill = Number(glass.data?.fill);
+  const back =
+    Math.max(
+      0,
+      (sipTiltOf(Number.isFinite(rawFill) ? rawFill : START_FILL.glass) - 0.7) *
+        0.45,
+    ) * w;
+  return back > 1e-4 ? back : 0;
+};
+/** A pose's 13 numbers with the head's bone turned back about its own +x. */
+const tilted = (row: number[], back: number): number[] => {
+  if (back === 0) return row;
+  const q = qMul(
+    [row[9]!, row[10]!, row[11]!, row[12]!],
+    qAbout([1, 0, 0], -back),
+  );
+  return [...row.slice(0, 9), q[0], q[1], q[2], q[3]];
 };
 /** `to` laid over `from` by `w`: the places straight, the head's turn the short way. */
 const mixRows = (from: number[], to: number[], w: number): number[] => {
@@ -243,7 +315,11 @@ export interface HeadDrawn {
   p: Vec3;
   /** The drawn head's turn in the room (x, y, z, w): his head's own axes (+z his forward, +y up, +x his left) laid by it. */
   q: [number, number, number, number];
-  /** The three half sizes of the skin's box in the head's own axes, read once from the head's file (headsteps.json). */
+  /**
+   * The ellipsoid's three half sizes along the head's own axes, read once from the head's file (headsteps.json):
+   * the skin's box's across and up, and in z half the depth of the skull (the skin at and above the eyes; the
+   * nose's tip stands outside), so that it stands within 20 mm of the skin at the brow and the nape (B2948).
+   */
   halfM: Vec3;
   /** The least of the three, for a reader that wants a ball. */
   radiusM: number;
@@ -268,7 +344,7 @@ const UP: Vec3 = [0, 1, 0];
  * `world` is the whole world (the face player reads who he looks at).
  */
 export const headDrawnAt = (
-  world: Readonly<FaceWorld>,
+  world: HeadDrawnWorld,
   tick: number,
   c: ShowcaseConfig,
   o: HeadDrawnOptions = {},
@@ -276,6 +352,9 @@ export const headDrawnAt = (
   const s = world.men.Sal;
   const plan = o.plan ?? headPlanAt(s, tick, c);
   // 1. The pose.
+  // Each pose is laid with the sip's own tilt of the head before the poses are mixed, as the drawer lays them.
+  const rowOf = (p: Now): number[] =>
+    tilted(bareRowOf(p), sipHeadBackOf(world, p));
   let row = rowOf(plan.now);
   let look = lookOf(plan.now);
   let shoulderLook = shoulderLookOf(plan.now);
@@ -455,4 +534,32 @@ export const headDrawnAt = (
     halfM: [HALF[0], HALF[1], HALF[2]],
     radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
   };
+};
+
+/**
+ * `headDrawn.next` (the lead's B2972 (2)): his head as it is drawn on the tick AFTER `tick`, summed from the state
+ * of `tick` (what a system that steps before the men has to read on its step to that tick).
+ *
+ * It is `headDrawnAt` asked for the tick after, but for one case. Where the state says his action is over on the
+ * tick after, the men's step starts another there (at the least "idle"), and the drawer holds the pose he is in
+ * for that tick with 0.02 of the new one laid over it; the old state alone says "home" at once. MEASURED before
+ * this case (tests/scene.sal.head-slice.test.ts, B2972 (2), night.later seeds 2, 1987 and 3): next stood 29.0 to
+ * 150.1 mm from the drawn head on 8 of the 42 ticks a new action starts (a lean back's end the most), where the
+ * head of the tick before stood 0.4 to 3.7 mm from it. So there the pose of `tick` is held, with the face of the
+ * tick after.
+ */
+export const headDrawnNextAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): HeadDrawn => {
+  const s = world.men.Sal;
+  const over = s.action !== "idle" && tick + 1 >= s.actionUntil;
+  return headDrawnAt(
+    world,
+    tick + 1,
+    c,
+    over && !o.plan ? { ...o, plan: headPlanAt(s, tick, c) } : o,
+  );
 };
