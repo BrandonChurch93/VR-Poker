@@ -75,7 +75,9 @@ lead is drawn from a committed tree with nothing changed and nothing untracked i
   and counts inside clearStandingGlass and clearRightStandingProps in sip.ts: each measure by what asks it and
   whether it finds him in, the solves, the tree updates, the stages. `mend_pen.py` is the edit that became
   cf5d986b. `cost6_hook.py` with `zz.left.test.ts`: whether the left's measure after the arm is put back
-  before stage 2 returns the first measure's two numbers again (not yet read).
+  before stage 2 returns the first measure's two numbers again (read: it does on every call of the three
+  nights, 21,128 / 36,542 / 30,900 calls on seeds 2 / 1987 / 3, none differing). `mend_left1.py` and
+  `mend_left2.py` are the edits that became d0896015 and 92cc00cd.
 - The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
   reachbegin, starts, still, tick, unseen, vince, donnie, ...).
 - `importers.txt`, `warp.fn.txt`: notes.
