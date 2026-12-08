@@ -11,7 +11,7 @@ import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import glassSteps from "../sal/built/glass.json";
-import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
+import { type HeadsSaid, clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -586,12 +586,13 @@ export const fanStepOf = (seat: SeatName): number => (seat === "You" ? FAN.playe
 export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 
 /** A seat's cards go into his fan and are posed at `hold`. For the player `hold` comes from his hand each tick. */
-export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy: Thing["heldBy"] = null) => {
+export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy: Thing["heldBy"] = null, heads?: HeadsSaid) => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
   cards.forEach((t, i) => {
     const pose = fanCardPose(hold, i, cards.length, fanStepOf(seat));
-    // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid.
-    t.p = keepOut(pose.p, CARD_LONG / 2, CARD_LONG / 2);
+    // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid; with the men's
+    // drawn heads handed on (the player's hand, queries.ts's carry) a man is his head over his shoulders.
+    t.p = keepOut(pose.p, CARD_LONG / 2, CARD_LONG / 2, heads);
     t.q = pose.q;
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
