@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9990032,
-    "sha256": "83bc1db7703f7eeafa4c9f8e514bdeca47ef5ac8819dcb7875ccc61b638c066b",
+    "bytes": 9990576,
+    "sha256": "2ffa98d65fc4a93221f63a385de6a90cca1fa3de79c9a693e8c65f034c890e7e",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -1820,6 +1820,131 @@
       "lipsLineYMm": -105.0
      }
     },
+    "creaseFloor": {
+     "ticks": [
+      "4868",
+      "4980"
+     ],
+     "eyes": {
+      "left": {
+       "held on the player": {
+        "hisCreaseColumns": 305,
+        "pointsRead": 202,
+        "leastPxForNoSideToCrossTheLine": 9.0,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 28,
+        "ofThemStoodOffTheLine": 2,
+        "pointsOnTheWallsMoved": 29,
+        "ofPointsWithinWallPx": 63,
+        "movedMostMm": 4.61
+       },
+       "at his cards": {
+        "notRead": "his own band holds 67 columns with a step through this lens (the nose's bridge stands before it), as lid_steps.py leaves it unbound"
+       }
+      },
+      "right": {
+       "held on the player": {
+        "hisCreaseColumns": 355,
+        "pointsRead": 261,
+        "leastPxForNoSideToCrossTheLine": 8.0,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 40,
+        "ofThemStoodOffTheLine": 6,
+        "pointsOnTheWallsMoved": 34,
+        "ofPointsWithinWallPx": 79,
+        "movedMostMm": 9.43
+       },
+       "at his cards": {
+        "hisCreaseColumns": 337,
+        "pointsRead": 51,
+        "leastPxForNoSideToCrossTheLine": 6.0,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 6,
+        "ofThemStoodOffTheLine": 0,
+        "pointsOnTheWallsMoved": 4,
+        "ofPointsWithinWallPx": 19,
+        "movedMostMm": 3.68
+       }
+      }
+     },
+     "pointsMoved": 141,
+     "ofThemPointsOfTheFile": 141,
+     "movedMostMm": 9.43,
+     "putBackForATriangleNewlyFacingAgainstHisSurface": {
+      "points": 0,
+      "rounds": 0,
+      "suchTrianglesBeforeThePutBack": 17,
+      "left": 17
+     },
+     "trianglesWithAMovedPoint": 435,
+     "ofThemFacingAgainstHisSurface": {
+      "before": 76,
+      "after": 43,
+      "mm2Before": 176.38,
+      "mm2After": 198.63
+     },
+     "trianglesWhoseFacingTurnsOverAgainstTheirOwnBefore": 53,
+     "skinTrianglesUnder0_05Mm2": {
+      "before": 508,
+      "after": 516
+     },
+     "slidForATriangleTurnedInALook": {
+      "pointsSlid": 5,
+      "slides": [
+       {
+        "px": [
+         0,
+         1
+        ],
+        "mm": 0.38,
+        "lens": "held on the player"
+       },
+       {
+        "px": [
+         1,
+         3
+        ],
+        "mm": 0.76,
+        "lens": "held on the player"
+       },
+       {
+        "px": [
+         1,
+         0
+        ],
+        "mm": 0.24,
+        "lens": "held on the player"
+       },
+       {
+        "px": [
+         1,
+         1
+        ],
+        "mm": 0.38,
+        "lens": "held on the player"
+       },
+       {
+        "px": [
+         1,
+         3
+        ],
+        "mm": 0.52,
+        "lens": "held on the player"
+       }
+      ],
+      "rounds": 1,
+      "trianglesNoSlideMended": 0,
+      "turnedInALookAfter": 0
+     },
+     "putBackForATriangleTurnedInALook": {
+      "points": 0,
+      "rounds": 0,
+      "suchTrianglesBeforeThePutBack": 7,
+      "left": 0,
+      "turnedInALookBeforeTheStep": 0
+     },
+     "pointsOfTheLaidNetMoved": 141
+    },
     "shapes": {
      "names": 68,
      "tornEdges": {},
@@ -1868,36 +1993,36 @@
     "headPoints": 28273,
     "headTriangles": 50600,
     "colourPicture": 2048,
-    "colourBytes": 365686,
+    "colourBytes": 365762,
     "normalPicture": 2048,
-    "normalBytes": 1176251,
+    "normalBytes": 1176721,
     "roughnessPicture": 512,
-    "roughnessBytes": 163177,
+    "roughnessBytes": 163173,
     "drawnTimesAsWide": 2,
     "hairNormal": null,
     "texelsDrawn": 10119849,
     "texelsInTheEyeOpeningsOrBehindTheLips": 118905,
-    "texelsLeftFlat": 179162,
+    "texelsLeftFlat": 179337,
     "grooveStraightIn": {
-     "texelsOverTheGroove": 22352,
-     "ofThoseTakenStraightIn": 22352,
-     "deepestMm": 4.6,
-     "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 15112,
-     "texelsShownWithNoFrame": 0,
-     "texelsShownTurnedOverAndLeftFlat": 548
+     "texelsOverTheGroove": 4246,
+     "ofThoseTakenStraightIn": 4246,
+     "deepestMm": 5.4,
+     "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 15156,
+     "texelsShownWithNoFrame": 285,
+     "texelsShownTurnedOverAndLeftFlat": 202
     },
     "texelsOfTheNeckUnderTheCut": 531291,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 3.73,
-      "p95": 23.61
+      "middle": 3.71,
+      "p95": 22.87
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
       "middle": 0.71,
-      "p95": 3.66,
+      "p95": 3.64,
       "most": 177.58,
-      "read": 685848
+      "read": 685808
      },
      "hisRoughnessMean": 0.3714,
      "hisMetalMean": 0.0766
@@ -1906,12 +2031,12 @@
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 15,
      "ofThoseWhollyOfTheHair": 12,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 341
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 364
     },
     "lipFold": {
      "first": {
-      "placesWithCopies": 2008,
-      "copiesReadWithTheirPoint": 2331,
+      "placesWithCopies": 2012,
+      "copiesReadWithTheirPoint": 2335,
       "foldPoints": 460,
       "edgePoints": 77,
       "pointsUnderTheEdge": 295,
@@ -1979,8 +2104,8 @@
      "again": [
       {
        "fold": {
-        "placesWithCopies": 2008,
-        "copiesReadWithTheirPoint": 2331,
+        "placesWithCopies": 2012,
+        "copiesReadWithTheirPoint": 2335,
         "foldPoints": 460,
         "edgePoints": 77,
         "pointsUnderTheEdge": 114,
@@ -2103,8 +2228,8 @@
       },
       {
        "fold": {
-        "placesWithCopies": 2008,
-        "copiesReadWithTheirPoint": 2331,
+        "placesWithCopies": 2012,
+        "copiesReadWithTheirPoint": 2335,
         "foldPoints": 460,
         "edgePoints": 77,
         "pointsUnderTheEdge": 45,
@@ -2264,8 +2389,8 @@
     },
     "lowerLipFold": {
      "first": {
-      "placesWithCopies": 2008,
-      "copiesReadWithTheirPoint": 2331,
+      "placesWithCopies": 2012,
+      "copiesReadWithTheirPoint": 2335,
       "foldPoints": 213,
       "edgePoints": 63,
       "pointsUnderTheEdge": 159,
@@ -2358,8 +2483,8 @@
        },
        "pointsTheTuckMoved": 0,
        "fold": {
-        "placesWithCopies": 2008,
-        "copiesReadWithTheirPoint": 2331,
+        "placesWithCopies": 2012,
+        "copiesReadWithTheirPoint": 2335,
         "foldPoints": 213,
         "edgePoints": 63,
         "pointsUnderTheEdge": 73,
@@ -2452,8 +2577,8 @@
        },
        "pointsTheTuckMoved": 0,
        "fold": {
-        "placesWithCopies": 2008,
-        "copiesReadWithTheirPoint": 2331,
+        "placesWithCopies": 2012,
+        "copiesReadWithTheirPoint": 2335,
         "foldPoints": 213,
         "edgePoints": 63,
         "pointsUnderTheEdge": 57,
@@ -2711,8 +2836,8 @@
     "speechFolds": {
      "viseme_aa": {
       "upper": {
-       "placesWithCopies": 2008,
-       "copiesReadWithTheirPoint": 2331,
+       "placesWithCopies": 2012,
+       "copiesReadWithTheirPoint": 2335,
        "foldPoints": 460,
        "edgePoints": 77,
        "pointsUnderTheEdge": 312,
@@ -2738,8 +2863,8 @@
        }
       },
       "lower": {
-       "placesWithCopies": 2008,
-       "copiesReadWithTheirPoint": 2331,
+       "placesWithCopies": 2012,
+       "copiesReadWithTheirPoint": 2335,
        "foldPoints": 213,
        "edgePoints": 63,
        "pointsUnderTheEdge": 171,
@@ -3106,8 +3231,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3523356,
-    "sha256": "342d75e9fadccc73158f2cc22c61ea6151958b18e7e221002f329e48cb30196c",
+    "bytes": 3523836,
+    "sha256": "8368c30430507fb6f95b98b6a803614267ffeed4502471504370dd53ae135207",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -4153,6 +4278,90 @@
       "lipsLineYMm": -105.0
      }
     },
+    "creaseFloor": {
+     "ticks": [
+      "4868",
+      "4980"
+     ],
+     "eyes": {
+      "left": {
+       "held on the player": {
+        "hisCreaseColumns": 305,
+        "pointsRead": 58,
+        "leastPxForNoSideToCrossTheLine": 8.5,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 14,
+        "ofThemStoodOffTheLine": 2,
+        "pointsOnTheWallsMoved": 8,
+        "ofPointsWithinWallPx": 12,
+        "movedMostMm": 4.76
+       },
+       "at his cards": {
+        "notRead": "his own band holds 67 columns with a step through this lens (the nose's bridge stands before it), as lid_steps.py leaves it unbound"
+       }
+      },
+      "right": {
+       "held on the player": {
+        "hisCreaseColumns": 355,
+        "pointsRead": 63,
+        "leastPxForNoSideToCrossTheLine": 9.5,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 18,
+        "ofThemStoodOffTheLine": 4,
+        "pointsOnTheWallsMoved": 9,
+        "ofPointsWithinWallPx": 16,
+        "movedMostMm": 9.5
+       },
+       "at his cards": {
+        "hisCreaseColumns": 337,
+        "pointsRead": 6,
+        "leastPxForNoSideToCrossTheLine": 4.0,
+        "sidesStillCrossing": 0,
+        "pointsToTheFloor": 1,
+        "ofThemStoodOffTheLine": 0,
+        "pointsOnTheWallsMoved": 2,
+        "ofPointsWithinWallPx": 3,
+        "movedMostMm": 2.45
+       }
+      }
+     },
+     "pointsMoved": 52,
+     "ofThemPointsOfTheFile": 52,
+     "movedMostMm": 9.5,
+     "putBackForATriangleNewlyFacingAgainstHisSurface": {
+      "points": 0,
+      "rounds": 0,
+      "suchTrianglesBeforeThePutBack": 4,
+      "left": 4
+     },
+     "trianglesWithAMovedPoint": 174,
+     "ofThemFacingAgainstHisSurface": {
+      "before": 34,
+      "after": 13,
+      "mm2Before": 368.17,
+      "mm2After": 146.37
+     },
+     "trianglesWhoseFacingTurnsOverAgainstTheirOwnBefore": 24,
+     "skinTrianglesUnder0_05Mm2": {
+      "before": 0,
+      "after": 2
+     },
+     "slidForATriangleTurnedInALook": {
+      "pointsSlid": 0,
+      "slides": [],
+      "rounds": 0,
+      "trianglesNoSlideMended": 0,
+      "turnedInALookAfter": 0
+     },
+     "putBackForATriangleTurnedInALook": {
+      "points": 0,
+      "rounds": 0,
+      "suchTrianglesBeforeThePutBack": 0,
+      "left": 0,
+      "turnedInALookBeforeTheStep": 0
+     },
+     "pointsOfTheLaidNetMoved": 52
+    },
     "shapes": {
      "names": 68,
      "tornEdges": {},
@@ -4252,36 +4461,36 @@
     "headPoints": 7405,
     "headTriangles": 12646,
     "colourPicture": 1024,
-    "colourBytes": 114474,
+    "colourBytes": 114500,
     "normalPicture": 1024,
-    "normalBytes": 1144044,
+    "normalBytes": 1144500,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
     "texelsDrawn": 4912979,
     "texelsInTheEyeOpeningsOrBehindTheLips": 49775,
-    "texelsLeftFlat": 65853,
+    "texelsLeftFlat": 67173,
     "grooveStraightIn": {
-     "texelsOverTheGroove": 38961,
-     "ofThoseTakenStraightIn": 38961,
+     "texelsOverTheGroove": 19735,
+     "ofThoseTakenStraightIn": 19735,
      "deepestMm": 3.7,
-     "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 18218,
+     "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 17745,
      "texelsShownWithNoFrame": 0,
-     "texelsShownTurnedOverAndLeftFlat": 212
+     "texelsShownTurnedOverAndLeftFlat": 198
     },
     "texelsOfTheNeckUnderTheCut": 195194,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 6.52,
-      "p95": 32.77
+      "middle": 6.47,
+      "p95": 32.34
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
       "middle": 0.36,
-      "p95": 2.24,
+      "p95": 2.26,
       "most": 104.71,
-      "read": 419760
+      "read": 419643
      },
      "hisRoughnessMean": 0.3716,
      "hisMetalMean": 0.077
@@ -4290,12 +4499,12 @@
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 25,
      "ofThoseWhollyOfTheHair": 15,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 243
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 246
     },
     "lipFold": {
      "first": {
-      "placesWithCopies": 649,
-      "copiesReadWithTheirPoint": 763,
+      "placesWithCopies": 650,
+      "copiesReadWithTheirPoint": 764,
       "foldPoints": 70,
       "edgePoints": 20,
       "pointsUnderTheEdge": 61,
@@ -4363,8 +4572,8 @@
      "again": [
       {
        "fold": {
-        "placesWithCopies": 649,
-        "copiesReadWithTheirPoint": 763,
+        "placesWithCopies": 650,
+        "copiesReadWithTheirPoint": 764,
         "foldPoints": 70,
         "edgePoints": 20,
         "pointsUnderTheEdge": 25,
@@ -4487,8 +4696,8 @@
       },
       {
        "fold": {
-        "placesWithCopies": 649,
-        "copiesReadWithTheirPoint": 763,
+        "placesWithCopies": 650,
+        "copiesReadWithTheirPoint": 764,
         "foldPoints": 70,
         "edgePoints": 20,
         "pointsUnderTheEdge": 22,
@@ -4648,8 +4857,8 @@
     },
     "lowerLipFold": {
      "first": {
-      "placesWithCopies": 649,
-      "copiesReadWithTheirPoint": 763,
+      "placesWithCopies": 650,
+      "copiesReadWithTheirPoint": 764,
       "foldPoints": 36,
       "edgePoints": 14,
       "pointsUnderTheEdge": 36,
@@ -4742,8 +4951,8 @@
        },
        "pointsTheTuckMoved": 0,
        "fold": {
-        "placesWithCopies": 649,
-        "copiesReadWithTheirPoint": 763,
+        "placesWithCopies": 650,
+        "copiesReadWithTheirPoint": 764,
         "foldPoints": 36,
         "edgePoints": 14,
         "pointsUnderTheEdge": 22,
@@ -4836,8 +5045,8 @@
        },
        "pointsTheTuckMoved": 0,
        "fold": {
-        "placesWithCopies": 649,
-        "copiesReadWithTheirPoint": 763,
+        "placesWithCopies": 650,
+        "copiesReadWithTheirPoint": 764,
         "foldPoints": 36,
         "edgePoints": 14,
         "pointsUnderTheEdge": 19,
@@ -5095,8 +5304,8 @@
     "speechFolds": {
      "viseme_aa": {
       "upper": {
-       "placesWithCopies": 649,
-       "copiesReadWithTheirPoint": 763,
+       "placesWithCopies": 650,
+       "copiesReadWithTheirPoint": 764,
        "foldPoints": 70,
        "edgePoints": 20,
        "pointsUnderTheEdge": 59,
@@ -5122,8 +5331,8 @@
        }
       },
       "lower": {
-       "placesWithCopies": 649,
-       "copiesReadWithTheirPoint": 763,
+       "placesWithCopies": 650,
+       "copiesReadWithTheirPoint": 764,
        "foldPoints": 36,
        "edgePoints": 14,
        "pointsUnderTheEdge": 36,
