@@ -2648,3 +2648,51 @@ describe("Donnie's rough head on the join at the laugh's peak: no px of the dark
     });
   }
 });
+
+/**
+ * The lead's 6:23 AM mail of Dec 8 (reader ty8 on sheet m223): the chin's depth and the dark band on the chin's underside go on the
+ * list, each as a row red first by the reader's boxes. chin_depth_and_dark_band.py reads, by ty8's own rules, a still of the raw head
+ * file at his laugh's peak from the seat (26.3 handed to setCamera, 1600x900, the chin's cut of m223: 600,520 to 1040,760) and a copy
+ * of F3 at m223's box (F3 is the laugh, so the laugh is set beside it, not a spoken frame), and writes
+ * chin_depth_and_dark_band_at_the_laugh_<tier>.json.
+ *   the depth  the chin's lowest point less the lower lip's lower edge, over the mouth's width W.
+ *   the fold   the darkest row between the chin's brightest row and the chin's lower edge, over the chin's brightest row (Lum). The
+ *              band's HEIGHT is not held here: the reader's rule for the cells and his rule for the copy are two rules (by the cells'
+ *              rule the copy's band is 0.535 W, by the copy's rule 0.035 W), so only the Lum ratio is like for like.
+ * THE BARS ARE THE SECOND BUILDER'S OFFER, written before any mend, for the lead to take or to set otherwise: the reader says his
+ * ratios hold to 0.02 in the close rows, and two readings stand in each comparison, so 0.04: the depth at most the copy's + 0.04, the
+ * fold at least the copy's - 0.04. By parts (chin_band_lit_and_unlit.py, film): the band's px are the head's skin, their paint as
+ * light as the pad's (unlit lum 160 against 166), lit at 0.52 of unlit against 1.13 on the pad: the fold's row is dark as lit, so
+ * its mend may not be the head's. Both rows stand on both drawers and must be of this very head file. They do not say how he looks.
+ */
+describe("Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8)", () => {
+  for (const tier of ["film", "rough"]) {
+    const file = `${DIR}/chin_depth_and_dark_band_at_the_laugh_${tier}.json`;
+    const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+    for (const d of ["gl", "ss"]) {
+      const read = () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const s = doc?.stills?.[`${tier}_laugh_${d}`];
+        expect(s && s.head?.sha256 === own, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) on drawer ${d} in ${file}`).toBeTruthy();
+        expect(s.drawerAsked).toBe(d);
+        expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+        expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+        expect(doc.box).toEqual([600, 520, 1040, 760]);
+        expect(doc.copy.sha256).toBe("0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff");
+        expect(doc.copy.box).toEqual([1589, 493, 2029, 733]);
+        expect(typeof s.reading.depthOverW, `the reader read no chin: ${s.reading.why}`).toBe("number");
+        return { own, r: s.reading, c: doc.copy.reading };
+      };
+      it(`${tier}, drawer ${d}: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file`, () => {
+        const { own, r, c } = read();
+        console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, drawer ${d}, the laugh's peak: W ${r.W} px, the chin's depth ${r.depthPx} px = ${r.depthOverW} W; the copy's ${c.depthOverW} W (bar: at most ${(c.depthOverW + 0.04).toFixed(3)})`);
+        expect(r.depthOverW).toBeLessThanOrEqual(c.depthOverW + 0.04);
+      });
+      it(`${tier}, drawer ${d}: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file`, () => {
+        const { own, r, c } = read();
+        console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, drawer ${d}, the laugh's peak: the fold's darkest row lum ${r.foldDarkestRow[1]} over the chin's brightest ${r.chinBrightestRow[1]} = ${r.foldOverBrightest}; the copy's ${c.foldOverBrightest} (bar: at least ${(c.foldOverBrightest - 0.04).toFixed(3)})`);
+        expect(r.foldOverBrightest).toBeGreaterThanOrEqual(c.foldOverBrightest - 0.04);
+      });
+    }
+  }
+});
