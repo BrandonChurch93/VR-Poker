@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { pageFacts } from "./tools/lib/facts.mjs";
@@ -12,6 +13,38 @@ const facts = (): Plugin => {
     load: (loaded) => (loaded === "\0" + id ? `export default ${JSON.stringify(pageFacts())};` : null),
   };
 };
+
+// B3343 (2): THE BUILT PAGE TAKES FROM config/showcase.json ONLY WHAT IT READS. The page's script took in the
+// whole file, and with it strings no code of the page reads, which then stood in the script of the built folder
+// for anyone who opens the page's source: `manager.chat` (the address of a chat) and `repo.sharedRulesNote` (which
+// names a file of the kit). The keys below are left out of the file as the BUILD reads it; config/showcase.json
+// itself is unchanged, and the tools and the tests, which read it from disk or outside a build, see all of it.
+// A key goes on this list only when no code under src/ reads its VALUE. tests/page.b3343-brandstrings.test.ts holds it.
+// A key the page's startup check asks to be THERE (src/core/required-keys.json; `manager.chat` is one) stays, with
+// the words below in place of its value: the check on the page is of presence alone, and the value itself is
+// checked on disk by the build's first step (tools/build.mjs, "Config: valid with what is on disk") before this runs.
+const NOT_FOR_THE_PAGE = ["manager.chat", "repo.sharedRulesNote"];
+const LEFT_OUT = "left out of the built page (vite.config.ts, pageConfig)";
+const requiredOnThePage = (): string[] => (JSON.parse(readFileSync(new URL("./src/core/required-keys.json", import.meta.url), "utf8")) as { keys: string[] }).keys;
+const pageConfig = (): Plugin => ({
+  name: "vr-poker-page-config",
+  apply: "build",
+  enforce: "pre",
+  transform(code, id) {
+    if (!id.split("?")[0].replace(/\\/g, "/").endsWith("/config/showcase.json")) return null;
+    const whole = JSON.parse(code) as Record<string, unknown>;
+    const required = requiredOnThePage();
+    for (const dotted of NOT_FOR_THE_PAGE) {
+      const keys = dotted.split(".");
+      let at: Record<string, unknown> | undefined = whole;
+      for (const key of keys.slice(0, -1)) at = at && typeof at[key] === "object" && at[key] !== null ? (at[key] as Record<string, unknown>) : undefined;
+      if (!at || !(keys[keys.length - 1] in at)) this.error(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
+      if (required.includes(dotted)) at[keys[keys.length - 1]] = LEFT_OUT;
+      else delete at[keys[keys.length - 1]];
+    }
+    return { code: JSON.stringify(whole), map: null };
+  },
+});
 
 // Tests that launch headless Chromium (via tools/lib/browser.mjs or tools/lib/page.mjs).
 // Software WebGL (SwiftShader) saturates every CPU core when multiple browsers run side by side
@@ -182,7 +215,7 @@ export default defineConfig({
   root: ".",
   base: "./",
   publicDir: "public",
-  plugins: [facts()],
+  plugins: [facts(), pageConfig()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
