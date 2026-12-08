@@ -29,7 +29,7 @@ import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { SHOP_ITEMS } from "../src/shop/catalog";
-import { FLIGHT_SECONDS, MUSTACHE_REACH_M, throwsHeard } from "../src/shop/hears";
+import { CLIPPERS_CUT_REACH_M, FLIGHT_SECONDS, MUSTACHE_REACH_M, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
@@ -302,7 +302,14 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     // A forearm short of his face, on the line from the player's own head.
     const head = world.hands.head.p;
     const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    const at: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    const short: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    // The clippers alone are run where the row says, "through his hair": 0.15 m over the middle of his built head.
+    // The place a forearm short of his face is 266 mm from that middle (STATED Dec 8, 2026: reckoned from the two
+    // places, (-0.686, 1.250, 0.181) and (-0.864, 1.349, 0.009), not from a run), further than CLIPPERS_CUT_REACH_M,
+    // and since the lead's B3301 (4) clippers that are only near a man cut nothing: SEEN FAILING there 12:44 AM MT
+    // with the mend in, "the clippers did nothing at the table … the shop heard: nothing".
+    const middle = world.men.Vince.head;
+    const at: Vec3 = item === "clippers" && middle ? [middle[0], middle[1] + 0.15, middle[2]] : short;
     n.leadAndWork("left", at, 40, 90);
     const got = play(n, 300, id, "left");
     const quartersMade = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
@@ -418,6 +425,71 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     console.log(`MEASURED ${told}`);
     expect(on.heard.filter(onAMan), told).toEqual([]);
     expect(cuts.map((c) => c.split(" ")[0]), told).toContain("use.clippers.mustache.donnie");
+  });
+  // NO CUT BEFORE THE BLADE IS AT THE HAIR (the lead's B3301 (4), Dec 8, 2026: "a cut that sounds before the blade is
+  // at the hair is a thing he did not do"). The clippers are switched on once over the player's own lap, then led,
+  // no finger moved, to a place given from the middle of the man's built head, and back.
+  const CUT_AT_HAIR_BAR_M = 0.19;
+  const runningClippersTo = (man: Man, off: Vec3) => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const head = world.hands.head.p;
+    n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    const on = play(n, 2 * 30 + 30 + 10, id, "left");
+    const middle = world.men[man].head;
+    expect(middle, `world.men.${man}.head`).toBeDefined();
+    const to: Vec3 = [middle![0] + off[0], middle![1] + off[1], middle![2] + off[2]];
+    n.leadTo("left", to, 60, 60);
+    const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    let seen = night.set.shop.dispatchedEvents().length;
+    const cuts: { event: string; tick: number; fromHairM: number; fromMouthM: number | null; fromEyesM: number }[] = [];
+    let nearest = Infinity;
+    for (let k = 0; k < 2 * 60 + 60 + 60; k++) {
+      night.engine.step(1);
+      const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
+      const fromHairM = far(p, world.men[man].head!);
+      nearest = Math.min(nearest, fromHairM);
+      const all = night.set.shop.dispatchedEvents();
+      for (const e of all.slice(seen)) {
+        if (!e.event.startsWith("use.clippers.")) continue;
+        const mouth = world.men[man].mouth;
+        cuts.push({ event: e.event, tick: k + 1, fromHairM, fromMouthM: mouth ? far(p, mouth) : null, fromEyesM: far(p, eyesOf(world, man)) });
+      }
+      seen = all.length;
+    }
+    const mm = (m: number) => (m * 1000).toFixed(0);
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in 60 ticks to (${to.map((v) => v.toFixed(3)).join(", ")}), (${off.join(", ")}) from the middle of ${man}'s built head, and back; the clippers came at nearest ${mm(nearest)} mm from that middle; CLIPPERS_CUT_REACH_M ${CLIPPERS_CUT_REACH_M}; the shop heard: ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}, the clippers ${mm(c.fromHairM)} mm from the middle of his built head${c.fromMouthM === null ? "" : `, ${mm(c.fromMouthM)} mm from his mouth`} and ${mm(c.fromEyesM)} mm from his eyes of the layout`).join("; ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    return { on, cuts, nearest, told };
+  };
+  // SEEN FAILING Dec 8, 2026, 12:44 AM MT, each man, before the mend: a cut was heard when the clippers came within
+  // HEAD_REACH_M (0.4 m) of his eyes of the layout, 442 mm (Donnie), 416 mm (Vince) and 399 mm (Sal) from the middle
+  // of his built head. After: 183, 180 and 183 mm.
+  // The reach is held on both sides: SEEN FAILING Dec 8, 2026, 12:56 AM MT with CLIPPERS_BLADE_M tried at 0.3 (a
+  // cut further off than the row's bar) and at -0.1 (the clippers never within the reach: no cut).
+  it.each([
+    ["Donnie", "use.clippers.mullet.donnie"],
+    ["Vince", "use.clippers.hair.vince"],
+    ["Sal", "use.clippers.sides.sal"],
+  ] as const)("running clippers brought over %s's head cut nothing until they are within CLIPPERS_CUT_REACH_M of his hair, and then cut it once: %s (his hair a STAND-IN: the middle of his built head, world.men.<man>.head, B3301 (4))", (man, event) => {
+    const got = runningClippersTo(man, [0, 0.15, 0]);
+    expect(got.on.heard.filter(onAMan), got.told).toEqual([]);
+    expect(got.nearest, got.told).toBeLessThanOrEqual(CLIPPERS_CUT_REACH_M);
+    expect(got.cuts.map((c) => c.event), got.told).toEqual([event]);
+    // The row's own bar, so that the row does not pass at every value of the shop's reach: at a cut the middle of
+    // the clippers is no further from his hair than the ball of a head (0.13 m) plus the blade (0.06 m).
+    expect(got.cuts.every((c) => c.fromHairM <= CUT_AT_HAIR_BAR_M), `${got.told}; the row's bar ${CUT_AT_HAIR_BAR_M} m`).toBe(true);
   });
   // The guard of the reach: SEEN FAILING Dec 7, 2026, 11:05 PM MT with MUSTACHE_REACH_M tried at 0.25 (the clippers
   // 168 mm from his mouth: the mustache, not the mullet).

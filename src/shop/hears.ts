@@ -135,7 +135,7 @@ export interface WorkMemory {
   on: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
   at: Map<string, ManName | null>;
-  /** The zone of the man the running clippers were last at, by the thing: a cut is heard when they come to his mustache. */
+  /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
   zoneAt: Map<string, ClippersZone>;
   /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
   poured: Set<string>;
@@ -176,6 +176,12 @@ export const newWorkMemory = (): WorkMemory => ({
  * builder Dec 8, 12:18 AM MT). When it is given the number follows the head, old to new written here.
  */
 export const MUSTACHE_REACH_M = 0.1;
+
+/** The place of a man's hair, a STAND-IN (CLIPPERS_CUT_REACH_M): the middle of his built head, or the layout's eyes for a man with no body. */
+const hairOf = (world: Readonly<World>, man: ManName): readonly number[] => {
+  const head = world.men?.[man]?.head;
+  return isPlace(head) ? head : eyesOf(man);
+};
 
 /**
  * The part of a man's hair the clippers find (src/shop/items.ts, resolveClippersCut). Donnie's is read from where
@@ -281,12 +287,15 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
         }
         {
-          // A cut is heard when the clippers are switched on at a man, when they come to him running, and when,
-          // running, they come from another part of him to his mustache (zoneOf).
+          // A cut is heard when running clippers are AT HIS HAIR (within CLIPPERS_CUT_REACH_M of it, or at Donnie's
+          // mustache) and are switched on there, come there running, or come, running, from another part of him to
+          // his mustache (zoneOf). Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const zone = man !== null ? zoneOf(man, world, here) : null;
-          const toMustache = zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
-          if (man !== null && zone !== null && mem.on.has(id) && (worked || came || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
-          if (zone !== null) mem.zoneAt.set(id, zone);
+          const atHair = man !== null && zone !== null && (zone === "mustache" || dist(here, hairOf(world, man)) <= CLIPPERS_CUT_REACH_M);
+          const cameToHair = atHair && !mem.zoneAt.has(id);
+          const toMustache = atHair && zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
+          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
+          if (atHair && zone !== null) mem.zoneAt.set(id, zone);
           else mem.zoneAt.delete(id);
         }
         break;
@@ -370,6 +379,23 @@ const eyesHeight = (world: Readonly<World>, man: ManName): number => {
  * tests/shop.by-hands.test.ts pass with this out. src/shop/HEARS.md has the table of these constants.
  */
 export const HEAD_TOUCH_M = 0.13;
+/**
+ * THE CLIPPERS' BLADE, metres from the middle of the clippers to the far edge of the blade: MEASURED from
+ * src/shop/props3d.ts, buildClippers (the blade's box stands at z 0.050 and is 0.018 deep: 0.059).
+ */
+export const CLIPPERS_BLADE_M = 0.06;
+/**
+ * HOW NEAR A MAN'S HAIR running clippers cut it, metres, from the middle of the clippers to the place of his hair
+ * (the lead's B3301 (4), Dec 8, 2026: "no cut is heard until the blade is within reach of the hair it cuts on the
+ * head as drawn"). A sum, not a bare number: the ball of a head (HEAD_TOUCH_M) plus the blade (CLIPPERS_BLADE_M).
+ * The place of his hair is a STAND-IN today: the middle of his built head (world.men.<man>.head; the layout's eyes
+ * for a man with no body), until the head's builder gives the box of the hair in the head's frame and the men's
+ * builder writes where the head is drawn (asked of both Dec 8, 12:18 and 12:28 AM MT; UNKNOWN when).
+ * MEASURED Dec 8, 2026, 12:42 AM MT (night by hands, running clippers led over each man's head): a cut was heard
+ * 442 mm (Donnie), 416 mm (Vince) and 399 mm (Sal) from the middle of the built head, on the way in; the clippers
+ * then came as near as 78, 130 and 85 mm.
+ */
+export const CLIPPERS_CUT_REACH_M = HEAD_TOUCH_M + CLIPPERS_BLADE_M;
 /** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
 export const REST_HAND_MPS = 0.1;
 /** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
