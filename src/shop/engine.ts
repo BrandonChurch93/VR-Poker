@@ -1017,7 +1017,11 @@ export class ShopEngine {
     // the table already reads (world.shop.gone; src/scenes/table/bought.ts sets a thing that is in no hand
     // away). From then the rocket is no thing of the table's: no hand can take it, and it is drawn by the shop's
     // word alone (src/shop/rocket.ts, placeRocketInList). A rocket that is in a hand at the launch is left there
-    // by the table's rule for `gone`; that is the table's to read by a new word, asked of its builder.
+    // by the table's rule for `gone`; for that one the shop says a second word on the same step,
+    // world.shop.usedUp: the ids of the things this step's `gone` takes even from a hand (the table reads it in
+    // stepBought, its builder's cd132732). Said on that one step and absent on every other. Not yet a field of
+    // ShopSlice (the engine's owner's file).
+    let usedUp: string | null = null;
     const launched = this.recovery.room.rocketLaunchedAtTick;
     if (launched === null) {
       this.rocketShown = null;
@@ -1033,10 +1037,16 @@ export class ShopEngine {
           if (t.id !== uid || t.where === "away") continue;
           this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
         }
-        if (this.rocketShown !== null) this.gone.push(uid);
+        if (this.rocketShown !== null) {
+          this.gone.push(uid);
+          usedUp = uid;
+        }
       }
     }
     shop.gone = keptEmpty(this.gone, shop.gone);
+    const withUsedUp = shop as typeof shop & { usedUp?: string[] };
+    if (usedUp !== null) withUsedUp.usedUp = [usedUp];
+    else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
     shop.held = keptRows(this.nowHeld, held, shop.held);
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     this.plateTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
