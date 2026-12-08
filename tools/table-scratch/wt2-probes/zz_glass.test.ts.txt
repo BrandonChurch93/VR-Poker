@@ -1,0 +1,54 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "glass" && g.owner === "You") as Thing;
+  const o = HAND.gripOffset;
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  (globalThis as any).__gd = null;
+  const t0 = performance.now();
+  go(1);
+  const ms = performance.now() - t0;
+  return { ms, gd: (globalThis as any).__gd as Record<string, number> | null };
+};
+it("the glass's let-go tick by parts", () => {
+  const places: [number, Vec3][] = [];
+  for (let idx = 0; idx < 576; idx++) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    places.push([idx, [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)]]);
+  }
+  const rows: { idx: number; ms: number; gd: Record<string, number> | null }[] = [];
+  const best = new Map<number, { idx: number; ms: number; gd: Record<string, number> | null }>();
+  for (let warm = 0; warm < 5; warm++) for (const [idx, from] of places) {
+    const a = run(from);
+    if (warm < 2) continue;
+    const b = best.get(idx);
+    if (!b || a.ms < b.ms) best.set(idx, { idx, ...a });
+  }
+  rows.push(...best.values());
+  const med = (k: string) => { const v = rows.map((r) => (r.gd ? r.gd[k]! : 0)).sort((x, y) => x - y); return (1000 * v[288]!).toFixed(0); };
+  console.log("MED parts us: " + ["st", "ring", "lifted", "lies", "free", "slide", "lifted2", "start"].map((k) => `${k} ${med(k)}`).join(", "));
+  rows.sort((x, y) => y.ms - x.ms);
+  const f = (v: number) => (1000 * v).toFixed(0);
+  const line = (r: (typeof rows)[number]) => `place ${r.idx}: tick ${r.ms.toFixed(2)} ms; ` + (r.gd ? `in glassDown ${f(r.gd.st + r.gd.ring + r.gd.lifted + r.gd.lies + r.gd.free + r.gd.slide + r.gd.lifted2 + r.gd.start)} us: standing ${f(r.gd.st)}, rings ${f(r.gd.ring)} (${r.gd.cells} cells), lifted way ${f(r.gd.lifted)}, lies free ${f(r.gd.lies)}, free place ${f(r.gd.free)}, slide way ${f(r.gd.slide)}, lifted again ${f(r.gd.lifted2)}, start ${f(r.gd.start)}` : "no glassDown");
+  console.log("ZZG\n" + rows.slice(0, 6).map(line).join("\n") + `\nSUM 576 let-goes of the glass: tick median ${rows[288]!.ms.toFixed(2)} slowest ${rows[0]!.ms.toFixed(2)} ms, over 2.0 ms ${rows.filter((r) => r.ms > 2).length}`);
+}, 900000);

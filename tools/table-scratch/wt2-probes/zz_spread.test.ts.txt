@@ -1,0 +1,70 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+import { AHEAD_TALLY, LET_GO_TRIAL } from "../src/scenes/table/letgo";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3, step: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const f0 = AHEAD_TALLY.falls;
+  const t0 = performance.now();
+  go(1);
+  const ms = performance.now() - t0;
+  const falls = AHEAD_TALLY.falls - f0;
+  const rule = String(t.data.letGoRule ?? "");
+  const v = Math.hypot(t.v[0], t.v[1], t.v[2]);
+  let most = 0;
+  let mostMs = 0;
+  let hang = 0;
+  const p0: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  let hungMm = 0;
+  for (let i = 0; i < 400; i++) {
+    const owed = t.data.letGoOwed !== undefined;
+    const f1 = AHEAD_TALLY.falls;
+    const t1 = performance.now();
+    go(1);
+    if (i < 12) mostMs = Math.max(mostMs, performance.now() - t1);
+    if (i < 12) most = Math.max(most, AHEAD_TALLY.falls - f1);
+    if (owed) { hang++; hungMm = Math.max(hungMm, 1000 * Math.hypot(t.p[0] - p0[0], t.p[1] - p0[1], t.p[2] - p0[2])); }
+  }
+  return { end: [t.p[0], t.p[1], t.p[2]] as Vec3, asleep: t.asleep, where: t.where, hang, hungMm, ms, falls, rule: rule.slice(0, 70), way: Boolean(t.data.path) || typeof t.data.goN === "number", v, most, mostMs };
+};
+it("the spread against the six at once", () => {
+  const places: [string, Vec3][] = [];
+  for (const idx of [566, 563, 0, 397, 564, 146]) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    places.push([`place ${idx}`, [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)]]);
+  }
+  const out: string[] = [];
+  for (let warm = 0; warm < 2; warm++) for (const [name, from] of places) for (const [how, step] of [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]] as [string, Vec3][]) {
+    LET_GO_TRIAL.spread = false;
+    const a = run(from, step);
+    LET_GO_TRIAL.spread = true;
+    const b = run(from, step);
+    LET_GO_TRIAL.spread = false;
+    const d = 1000 * Math.hypot(a.end[0] - b.end[0], a.end[1] - b.end[1], a.end[2] - b.end[2]);
+    if (warm) out.push(`${name}, hand ${how}: OFF ${a.falls} falls ${a.ms.toFixed(2)} ms, later most ${a.most} falls ${a.mostMs.toFixed(2)} ms | ON ${b.falls} falls ${b.ms.toFixed(2)} ms, later most ${b.most} falls ${b.mostMs.toFixed(2)} ms, hung ${b.hang} ticks moving ${b.hungMm.toFixed(2)} mm | ends ${d.toFixed(3)} mm apart, asleep ${a.asleep}/${b.asleep}, ${a.where}/${b.where}`);
+  }
+  console.log("ZZS\n" + out.join("\n"));
+}, 600000);

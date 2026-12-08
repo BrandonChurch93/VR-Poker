@@ -1,0 +1,15 @@
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { SHOWS_TALLY } from "../src/scenes/table";
+
+it("pushes shown early, a whole night", () => {
+  const out: string[] = [];
+  for (const seed of [2, 1987, 3]) {
+    SHOWS_TALLY.early = 0; SHOWS_TALLY.pushes = 0; SHOWS_TALLY.behind = {};
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    let ticks = 0;
+    while (!n.engine.world.game.over && ticks < 200000) { n.engine.step(1); ticks++; }
+    out.push(`seed ${seed}: ${ticks} ticks, over ${n.engine.world.game.over}; a man's pushes said by the game ${SHOWS_TALLY.pushes}, shown on the game's tick ${SHOWS_TALLY.early}; behind another happening ${JSON.stringify(SHOWS_TALLY.behind)}`);
+  }
+  console.log("ZZSHOWS\n" + out.join("\n"));
+}, 3600000);

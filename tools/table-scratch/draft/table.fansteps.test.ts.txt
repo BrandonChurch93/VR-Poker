@@ -1,0 +1,139 @@
+// A CARD GOES BETWEEN A MAN'S ROW AND HIS HAND OVER TICKS, NOT IN ONE (the lead's rulings B528, B753 (2) and
+// B785 (4), Dec 5, 2026). One whole night (`night.first`, seed 2, the made-up player playing the player's
+// moves) is stepped tick by tick on the rough tier, the headset's; at every tick the three built men and the
+// table are drawn, and for every card of a man's fan (the spot "fan") the place the table draws it at (its row
+// of the one instanced mesh `every card`) is read against the place it was drawn at on the tick before. The
+// step is counted by the action the man is doing.
+// What is held: no card of a fan steps 100 mm or more in a tick, and the steps over 60 mm of the night are few
+// (a card in a hand moves with the hand, and a puppet's hand moves in steps of its own: those are not the
+// table's). Before `carryFan` drew the way over FAN_WAY_TICKS ticks, every laying down and taking up was one
+// step of the whole way from the row to the hand (about 340 mm for Sal).
+// No browser and nothing rendered: the scene's own objects are read, as tests/join.oneglass.test.ts reads them.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { FAN_WAY_TICKS } from "../src/scenes/table/cards";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar (B785, 4): the largest step of the night is under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** The steps over 60 mm a whole night may keep, all three men together: a hand's own steps with the fan in it. */
+const OVER_MOST = 150;
+
+describe("a card of a man's fan goes between his row and his hand over ticks (B528, B785 4)", () => {
+  it(`rough, the whole night of seed ${SEED}: no card of a fan steps ${LARGEST_UNDER_M * 1000} mm or more in a tick, and the steps over ${STEP_MOST_M * 1000} mm are ${OVER_MOST} or fewer`, async () => {
+    expect(FAN_WAY_TICKS).toBeGreaterThanOrEqual(6);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    stage.scene.add(root);
+    const noStandIn = (): never => {
+      throw new Error("a stand-in was asked for: the built files did not load");
+    };
+    const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+    const vince = await builtVince({
+      standIn: noStandIn,
+      load: async () => {
+        const body = await parseGlb(bodyFile("vince"));
+        return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+      },
+    })(VINCE, stage, ctx);
+    const donnie = await builtDonnie({
+      standIn: noStandIn,
+      load: async () => {
+        const body = await parseGlb(bodyFile("donnie"));
+        return joinDonnie({ config, body: body.scene, animations: body.animations });
+      },
+    })(DONNIE, stage, ctx);
+    expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+    await tableSystem.build!(stage, ctx);
+    try {
+      let every: THREE.InstancedMesh | null = null;
+      root.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+      });
+      expect(every, "the table's one mesh of cards").not.toBeNull();
+      const cards = every! as THREE.InstancedMesh;
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      let before = new Map<string, [number, number, number]>();
+      const over: Record<Man, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const byAction = new Map<string, number>();
+      let largest = 0;
+      let largestAt = "";
+      let ticks = 0;
+      let steps = 0;
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "rough", diagnostic: "none", captions: false };
+        sal.draw(world, f);
+        vince.draw(world, f);
+        donnie.draw(world, f);
+        tableSystem.draw!(world, f);
+        ticks += 1;
+        const fanOf = new Map<string, Man>();
+        for (const t of world.things.list) if (t.kind === "card" && t.data.spot === "fan" && (MEN as readonly string[]).includes(String(t.data.seat))) fanOf.set(t.id, t.data.seat as Man);
+        const now = new Map<string, [number, number, number]>();
+        if (fanOf.size > 0) {
+          const rows = cards.userData.rows as string[];
+          for (let r = 0; r < cards.count; r++) {
+            const man = fanOf.get(rows[r] ?? "");
+            if (!man) continue;
+            cards.getMatrixAt(r, m);
+            const e = m.elements;
+            const at: [number, number, number] = [e[12]!, e[13]!, e[14]!];
+            now.set(rows[r]!, at);
+            const was = before.get(rows[r]!);
+            if (!was) continue;
+            const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+            steps += 1;
+            if (d > STEP_MOST_M) {
+              over[man] += 1;
+              const key = `${man}: ${world.men[man].action}`;
+              byAction.set(key, (byAction.get(key) ?? 0) + 1);
+            }
+            if (d > largest) {
+              largest = d;
+              largestAt = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
+            }
+          }
+        }
+        before = now;
+      }
+      expect(world.game.over, "the night was played to its end").toBe(true);
+      const all = over.Sal + over.Vince + over.Donnie;
+      console.log(
+        `MEASURED rough, seed ${SEED}, ${ticks} ticks, ${steps} steps of fan cards: over ${STEP_MOST_M * 1000} mm ${all} (Sal ${over.Sal}, Vince ${over.Vince}, Donnie ${over.Donnie}); the largest ${(largest * 1000).toFixed(1)} mm at ${largestAt}; by action: ${[...byAction.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join("; ") || "none"}`,
+      );
+      expect(largest, `the largest step, at ${largestAt}`).toBeLessThan(LARGEST_UNDER_M);
+      expect(all, "steps over 60 mm").toBeLessThanOrEqual(OVER_MOST);
+    } finally {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    }
+  }, 600000);
+});

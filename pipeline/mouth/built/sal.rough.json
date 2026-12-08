@@ -3,7 +3,7 @@
  "tier": "rough",
  "in": "sal-head.rough.glb",
  "inSha256": "0388439a2d868e758b7623bfad61a8bfaeba13949fe1492a7826848300ee9189",
- "inFromCommit": "8739fea9679ddf7cab8d99bc18bfed069ec419d9",
+ "inFromCommit": "7649f817d48a383de5c8d375863e1e8e5d64c7d4",
  "before": {
   "triangles": 12366,
   "points": 6975,
