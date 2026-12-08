@@ -25,6 +25,39 @@ def stats(op, up, lo):
     return dict(W=W, w=w, r=w / W, cols=len(lx), pieces=pc, mid=((lx[0] + lx[-1]) / 2 - xs[0]) / W, tall=int(lo.sum(0).max()), lo=int(lo.sum()), up=int(up.sum()))
 def painted(a, op, up, lo, box):
     p = (a * 0.45).astype(np.uint8); p[op] = (30, 40, 110); p[up] = (255, 255, 255); p[lo] = (255, 220, 40); return Image.fromarray(p).crop(box)
+def extra(lum, sat, a, opn, up, lo, inop=None):
+    """B3660 (2), ty8's four on m227, one count for the copy and the cells (lum, sat, a: the lit picture; opn: the opening; up, lo: the rows; inop: px that may be
+    counted as pink, None = any): SAW = the upper row's lower edge (its lowest px in each column): the greatest step between neighbour columns and the RMS off the
+    best 2nd-degree curve, each over the mouth's width; STRIP = in the middle 40 percent of the upper row's span, the dark px (Lum under 60) in the 0.05 mouth-widths
+    straight above the upper row's top px, median over the columns, over the row's median height there; PINK = px between the dark's lowest px and the lower row's
+    top (the opening's foot where no lower row stands in the column) that are not dark (Lum 60 or more), not tooth (saturation 0.30 or more) and red-led
+    (R over G and over B), over the opening's px."""
+    xs = np.nonzero(opn.any(0))[0]; W = int(xs[-1] - xs[0] + 1); ux = np.nonzero(up.any(0))[0]; out = dict(W=W, step=None, rms=None, strip=None, striph=None, pink=None, pinkpx=0)
+    if len(ux) >= 8:
+        yb = np.array([np.nonzero(up[:, x])[0].max() for x in ux], float); nb = np.diff(ux) == 1
+        out['step'] = float(np.abs(np.diff(yb))[nb].max()) / W if nb.any() else None
+        c = np.polyfit(ux - ux.mean(), yb, 2); out['rms'] = float(np.sqrt(np.mean((np.polyval(c, ux - ux.mean()) - yb) ** 2))) / W
+        x0, x1 = ux[0] + 0.3 * (ux[-1] - ux[0]), ux[0] + 0.7 * (ux[-1] - ux[0]); runs = []; hs = []
+        for x in ux[(ux >= x0) & (ux <= x1)]:
+            ys = np.nonzero(up[:, x])[0]; win = max(3, int(round(0.05 * W))); y0 = max(ys.min() - win, 0)  # a first form counted only a run standing straight on the row's top px and read 0 everywhere: 1 to 3 lit px of the piece lie between
+            runs.append(int((lum[y0:ys.min(), x] < 60).sum())); hs.append(len(ys))
+        if runs: out['strip'] = float(np.median(runs)); out['striph'] = float(np.median(runs)) / max(float(np.median(hs)), 1)
+    dk = (lum < 60) & opn; l, n = ndi.label(dk); pink = np.zeros_like(opn)
+    if n:
+        o = l == (int(np.argmax(ndi.sum(dk, l, range(1, n + 1)))) + 1); ok = (lum >= 60) & (sat >= 0.30) & (a[..., 0] > a[..., 1]) & (a[..., 0] > a[..., 2]) & ~up & ~lo
+        if inop is not None: ok &= inop
+        for x in xs:
+            d = np.nonzero(o[:, x])[0]
+            if not len(d): continue
+            ly = np.nonzero(lo[:, x])[0]; ly = ly[ly > d.max()]
+            if len(ly): y1 = ly.min()
+            elif inop is not None: oy = np.nonzero(opn[:, x])[0]; y1 = oy.max() + 1
+            else: continue
+            pink[d.max() + 1:y1, x] = ok[d.max() + 1:y1, x]
+    out['pinkpx'] = int(pink.sum()); out['pink'] = out['pinkpx'] / max(int((opn | pink).sum()), 1); return out
+def xline(name, e, mid):
+    f = lambda v, p='%.4f': 'none' if v is None else p % v
+    return f"{name} MORE: lower row's middle along the mouth {f(mid, '%.3f')}; SAW greatest step {f(e['step'])} of the mouth's width, RMS off the curve {f(e['rms'])}; STRIP of dark on the upper row {f(e['strip'], '%.1f')} px = {f(e['striph'], '%.3f')} of the row's height; PINK between the dark and the lower row {e['pinkpx']} px = {f(e['pink'], '%.3f')} of the opening"
 def copy():
     a = np.asarray(Image.open('/tmp/apcopy/F2.png').convert('RGB').crop((1650, 480, 1940, 648))).astype(float); mx = a.max(2); mn = a.min(2); sat = (mx - mn) / np.maximum(mx, 1); lum = a @ [0.299, 0.587, 0.114]
     box = np.zeros(lum.shape, bool); box[50:126, 60:236] = True  # f2rows.py's box of the mouth in the crop (the crop also holds his collar and the wall, pale too)
@@ -39,7 +72,7 @@ def copy():
     lo[:, 195:] = False; l2, n2 = ndi.label(lo)  # f2rows.py's: the pick's columns from x 195 on are left out of the lower row (its lit side reads as tooth)
     for i in range(1, n2 + 1):
         if (l2 == i).sum() < 40: lo[l2 == i] = False
-    op = o | up | lo; return stats(op, up, lo), painted(a, op, up, lo, (0, 0, a.shape[1], a.shape[0]))
+    op = o | up | lo; return stats(op, up, lo), painted(a, op, up, lo, (0, 0, a.shape[1], a.shape[0])), extra(lum, sat, a, op, up, lo)
 def cell(f, fp):
     a = np.asarray(Image.open(f).convert('RGB')).astype(float); pl = np.asarray(Image.open(fp).convert('RGB')).astype(float)
     head = np.abs(a - pl).max(2) > 10  # the head is drawn flat in the mask's still; the room, the pick, the collar and the eyes are the same px in both
@@ -63,26 +96,35 @@ def cell(f, fp):
     # B3645 (2), the teeth's colour told apart from the width: each row's median saturation and Lum on the lit still under the part mask's own px (rule: the copy's, under 0.30)
     col = dict(su=float(np.median(satp[up & op])) if (up & op).any() else None, sl=float(np.median(satp[lo])) if lo.any() else None, lu=float(np.median(lump[up & op])) if (up & op).any() else None, ll=float(np.median(lump[lo])) if lo.any() else None,
                fu=float((satp[up & op] < 0.30).mean()) if (up & op).any() else None, fl=float(((satp[lo] < 0.30) & (lump[lo] > 110)).mean()) if lo.any() else None)
-    return stats(op, up & op, lo), painted(a, op, up & op, lo, box), (int(op.sum()), box), stats(op, cu, cl), painted(pl, np.zeros_like(op), cu, cl, box), int(tooth.sum()), col
+    sk = head & skin; sk[:max(box[1] - 60, 0)] = False; sk[box[3] + 60:] = False; sk[:, :max(box[0] - 60, 0)] = False; sk[:, box[2] + 60:] = False
+    col['lskin'] = float(np.median(lump[up & op]) / np.percentile(lump[sk], 99)) if (up & op).any() and sk.any() else None  # the upper row's Lum over the brightest skin near the mouth (99th percentile)
+    ex = extra(lump, satp, pl, op, up & op, cl if cl.any() else lo, op); ex['midc'] = stats(op, cu, cl)['mid']
+    return stats(op, up & op, lo), painted(a, op, up & op, lo, box), (int(op.sum()), box), stats(op, cu, cl), painted(pl, np.zeros_like(op), cu, cl, box), int(tooth.sum()), col, ex
 SKIN = np.array([float(v) for v in __import__('os').environ.get('VWSKIN', '207,193,193').split(',')]); SKINR = float(__import__('os').environ.get('VWSKINR', '12'))
 def line(name, s): return f"{name}: the mouth {s['W']} px wide; the lower row {s['w']} px wide ({s['cols']} columns hold it, {s['pieces']} joined pieces, tallest column {s['tall']} px, {s['lo']} px; upper row {s['up']} px); its middle at {'none' if s['mid'] is None else '%.3f' % s['mid']} of the mouth's width; LOWER ROW'S WIDTH OVER THE MOUTH'S {s['r']:.3f}"
-c, refp = copy(); print(line('copy of F2', c)); lo_b, hi_b = 0.8 * c['r'], 1.2 * c['r']; print(f"bar: {lo_b:.3f} to {hi_b:.3f} (the copy's {c['r']:.3f} within 20 percent)"); bad = 0; badc = 0; rows = []
+c, refp, cex = copy(); print(line('copy of F2', c)); print(xline('copy of F2', cex, c['mid'])); lo_b, hi_b = 0.8 * c['r'], 1.2 * c['r']; print(f"bar: {lo_b:.3f} to {hi_b:.3f} (the copy's {c['r']:.3f} within 20 percent)"); bad = 0; badc = 0; more = dict(place=0, saw=0, pink=0, strip=0); rows = []
 VIEWS = __import__('os').environ.get('VWVIEWS', 'front').split(',')
 for t in ('rough', 'film'):
   for v in VIEWS:
     row = []
     for k in kinds:
-        name, d = k.split('='); s, p, (n, box), sc, pc, nt, col = cell(f"{d}/vince_{t}_{v}_mask.png", f"{d}/vince_{t}_{v}_plain.png"); ok = lo_b <= sc['r'] <= hi_b; row.append(pc); row.append(p)
+        name, d = k.split('='); s, p, (n, box), sc, pc, nt, col, ex = cell(f"{d}/vince_{t}_{v}_mask.png", f"{d}/vince_{t}_{v}_plain.png"); ok = lo_b <= sc['r'] <= hi_b; row.append(pc); row.append(p)
         print(line(f"{t} {v} {name.lstrip('+')} BY COLOUR", sc) + f"; tooth-coloured px in the opening {nt}" + ('' if not name.startswith('+') else ('  in the bar' if ok else '  OUTSIDE the bar')))
         print(line(f"{t} {v} {name.lstrip('+')} by part (holds no row)", s) + f"; the opening {n} px, box {tuple(int(q) for q in box)}")
         if name.startswith('+') and not ok: bad += 1
         f3 = lambda v: 'none' if v is None else '%.3f' % v; okc = col['sl'] is not None and col['sl'] < 0.30; oku = col['su'] is not None and col['su'] < 0.30
         print(f"{t} {v} {name.lstrip('+')} TEETH'S COLOUR under the part mask (rule: saturation under 0.30): upper row median saturation {f3(col['su'])} (Lum {f3(col['lu'])}; {f3(col['fu'])} of its px under 0.30){'' if oku else ' OVER'}; lower row median saturation {f3(col['sl'])} (Lum {f3(col['ll'])}; {f3(col['fl'])} of its px pass the copy's tooth rule){'' if okc else ' OVER'}" + ('' if not name.startswith('+') else ('  UPPER ROW in the rule' if oku else '  UPPER ROW OUTSIDE the rule')))
-        if name.startswith('+') and not oku: badc += 1  # the row is held on the upper row's median (B3645 (2)); the lower row's is printed beside it
+        print(xline(f"{t} {v} {name.lstrip('+')}", ex, ex['midc']) + f"; upper row's Lum over the brightest skin near the mouth {f3(col['lskin'])}")
+        if name.startswith('+') and not oku: badc += 1
+        if name.startswith('+'):  # B3660 (2): each of ty8's finds is a row only where the base reads outside; bars: the copy's own number within 20 percent (place, pink), at most 1.2 times the copy's (saw, strip)
+            bp = ex['midc'] is None or not (0.8 * c['mid'] <= ex['midc'] <= 1.2 * c['mid']); bs = ex['rms'] is None or ex['rms'] > 1.2 * cex['rms'] or ex['step'] > 1.2 * cex['step']
+            bk = ex['pink'] is None or not (0.8 * cex['pink'] <= ex['pink'] <= 1.2 * cex['pink']); bd = ex['striph'] is not None and ex['striph'] > max(1.2 * (cex['striph'] or 0), 0.05)
+            more['place'] += bp; more['saw'] += bs; more['pink'] += bk; more['strip'] += bd
+            print(f"   held: place {'OUTSIDE' if bp else 'in'} ({0.8 * c['mid']:.3f} to {1.2 * c['mid']:.3f}); saw {'OVER' if bs else 'in'} (RMS at most {1.2 * cex['rms']:.4f}, step at most {1.2 * cex['step']:.4f}); pink {'OUTSIDE' if bk else 'in'} ({0.8 * cex['pink']:.3f} to {1.2 * cex['pink']:.3f}); strip {'OVER' if bd else 'in'} (at most 0.05 of the row's height where the copy reads 0)")  # the row is held on the upper row's median (B3645 (2)); the lower row's is printed beside it
     rows.append(row)
 CW, CH = 420, 240; Wd = Image.new('RGB', (CW * (2 * len(kinds) + 1), CH * len(rows)), (0, 0, 0))
 def fit(p): p = p.copy(); p.thumbnail((CW - 8, CH - 8), Image.LANCZOS); return p
 for r, row in enumerate(rows):
     Wd.paste(fit(refp.resize((refp.width * 2, refp.height * 2), Image.LANCZOS)), (4, r * CH + 4))
     for i, p in enumerate(row): Wd.paste(fit(p.resize((p.width * 2, p.height * 2), Image.LANCZOS)), (CW * (i + 1) + 4, r * CH + 4))
-Wd.save(paint); print(paint, Wd.size); print(f'ROWS: width by colour {bad} held cells outside; teeth\'s colour {badc} held cells outside'); sys.exit(1 if (bad or badc) else 0)
+Wd.save(paint); print(paint, Wd.size); print(f'ROWS: width by colour {bad} held cells outside; teeth\'s colour {badc}; place {more["place"]}; saw-line {more["saw"]}; pink {more["pink"]}; dark strip {more["strip"]}'); sys.exit(1 if (bad or badc or any(more.values())) else 0)

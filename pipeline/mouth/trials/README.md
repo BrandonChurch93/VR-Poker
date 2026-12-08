@@ -1702,3 +1702,33 @@ The lower-lip-step row (B3660 (1); tests/scene.sal.lower-lip-step.browser.test.t
 The row is red without the fit (every shot outside both bars in all three reads). The fit moves it: film F1.03 10 to 12 and film D2.10 10 to 14 px on
 e07e39699's own files, rough 12 to 11 and 13 to 13. Between e07e39699 and fbc3cc5d, with the same pair, only film F1.03 moves (12 to 10; its 1-column step 5
 to 3). The lay's message of e07e39699 did not name this row: it had not been read there (a fault of that message).
+
+## B3660 (2) and B3677 (2), (3): four prints on Vince, the lip-step's px (7:16 AM MT, 8 December)
+
+Vince, ty8's four finds on m227, each a print first by `vwidth.py`'s MORE line (`VWVIEWS=front,seat13,seat26 python3 vwidth.py <paint> +base=<dir> VT58=<dir>`;
+stills of `vrow.sh`, laugh, 1,080 px; nothing new drawn). Bars are my choice, the cheapest to undo: the copy's own number within 20 percent (place, pink),
+at most 1.2 times the copy's (saw-line), at most 0.05 of the upper row's height (dark strip, where the copy reads 0). MEASURED, rough front / seat 13.3 /
+seat 26.3, then film the same:
+
+| print | copy of F2 | base | VT58 |
+| --- | --- | --- | --- |
+| lower row's middle along the mouth | 0.470 | none / 0.799 / 0.759; none / 0.746 / 0.811 | 0.518 / 0.636 / 0.641; 0.517 / 0.725 / 0.724 |
+| saw-line: RMS of the upper row's lower edge off a 2nd-degree curve, of the mouth's width | 0.0067 | 0.0150 / 0.0125 / 0.0126; 0.0169 / 0.0156 / 0.0154 | 0.0156 / 0.0126 / 0.0126; 0.0146 / 0.0141 / 0.0148 |
+| saw-line: greatest step between neighbour columns | 0.0432 | 0.056 / 0.052 / 0.048; 0.073 / 0.067 / 0.070 | 0.0625 / 0.041 / 0.041; 0.073 / 0.063 / 0.063 |
+| pink between the dark and the lower row, of the opening | 0.096 | 0.008 / 0.023 / 0.025; 0.008 / 0.021 / 0.022 | 0.139 / 0.126 / 0.134; 0.167 / 0.149 / 0.155 |
+| dark strip above the upper row, of the row's height (px) | 0 | 0.28 (7) / 0.26 (7) / 0.23 (3); 0.565 (13) / 0.50 (13) / 0.50 (6) | 0.19 (6) / 0.22 (7) / 0.19 (3); 0.41 (12) / 0.42 (13) / 0.40 (6) |
+
+Each of the four reads outside its bar in 6 of the base's 6 cells, so each is a row, red on the base by name (`vwidth.py` ends 1 and prints
+`ROWS: ... place 6; saw-line 6; pink 6; dark strip 6`). VT58 is outside too on the saw-line (6 of 6), the dark strip (6 of 6), the pink (6 of 6, over
+where the base is under) and the place at the four seat cells. The dark strip: a first form of the count (a dark run standing straight on the row's top px)
+read 0 everywhere, because 1 to 3 lit px of the piece lie between; the count now takes every px under Lum 60 in the 0.05 mouth-widths above the row's top.
+By the column profiles the dark px are for the most part the upper lip's own skin in shade, not the piece: whose it is to mend is not settled by this print.
+
+B3677 (3), film D2.10 f9, which px make the greatest 1-column step (the row's own run: 10 on the unfitted pair, 16 on the fitted). `llsdraw.sh` draws
+Sal with `proof_seed.mjs` (proof.mjs with `--seed` and the view `rowcam`: the row's camera, the seat's eye aimed 65 mm under the eyeballs' middle, 13.3
+degrees) at 480 px, the fitted pair, the unfitted pair and the fitted pair by part; `llsprint.py` (`LLSROW=1`) reads the row's own columns and rows by the
+row's own rule. NOT REPRODUCED: both pairs read a greatest step of 6 px (fitted between columns 312 and 313, unfitted 311 and 312), where the lip climbs to
+the stick. The bench's page is not the row's (the row opens `mode=capture&line=F1.03&dart=0` at 640 wide and takes F1.03 f124 before D2.10 on the same
+page). What the stills do show: the fitted pair's part still has 0 px of the lower row in the picture; along the read columns the lowest opening px are the
+hollow's (part 5) or the stick's unlit underside, and the px under them are skin. The two pairs' edges differ by at most 1 px outside columns 298 to 311,
+and there by up to 9 px: the unfitted pair has tooth-coloured px of its piece lying on the lip beside the stick, the fitted pair has none.
