@@ -83,7 +83,11 @@ export interface HandSteps {
 /** A scene's giver: the steps of its man's hand for a move, or null when it has none for it. */
 export type StepsGiver = (move: Readonly<HandMove>) => HandSteps | null;
 
-/** TUNING. The limits the lead's rulings set (B528 3 and 5), and the pace of a thing that goes on from a hand or alone. */
+/**
+ * TUNING. The limits the lead's rulings set (B528 3 and 5), and the pace of a thing that goes on from a hand or alone.
+ * `aloneLeastSeconds` (0.2 s, 12 ticks at 60 a second) is no ruling's number: it is the table's builder's own design
+ * choice of Dec 5, 2026 (commit 0bbfa2628), so said by the lead's B3021 (2) of Dec 7, 2026.
+ */
 export const STEPS = {
   /** No thing goes further than this in one tick after the hand let it go, in metres. */
   stepMostM: 0.06,
@@ -91,7 +95,11 @@ export const STEPS = {
   touchMostM: 0.03,
   /** A thing that goes on from the hand slows to a stop; its first tick's step is this, in metres (under `stepMostM`). */
   goFirstStepM: 0.05,
-  /** A thing whose man's action was cut before the hand had it goes alone, in a slide of this long or longer, in seconds. */
+  /**
+   * A thing whose man's action was cut before the hand let it go goes alone, in a slide of this long or longer, in
+   * seconds. A design choice of Dec 5, 2026, not a ruling's number (above). A cut named on the let-go tick itself
+   * is no cut before the let go (B3021 (1)).
+   */
   aloneLeastSeconds: 0.2,
   /** A thing that goes alone with a way from a hand still on it (`HandMove.ride`) starts no slower than this, in metres a tick. */
   goLeastFirstStepM: 0.01,
@@ -282,10 +290,11 @@ const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => sub(move.fr
  *   after the let go it goes to its landing place, slowing, its longest step `goFirstStepM`;
  *   and if his action was cut (`move.cutAt`) before the let go, it goes alone from where it was on that tick,
  *   in a slide of `aloneLeastSeconds` or longer.
+ *   A cut on the let-go tick itself is no cut before it: the hand had the thing to its let go.
  * `tickHz` is the clock's (config.clock.tickHz).
  */
 export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: number, tickHz: number): { p: Vec3; part: MovePart } => {
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const ridesUntil = cut === null ? steps.letGo : cut;
   if (tick < steps.touch && (cut === null || tick < cut)) return { p: [move.from[0], move.from[1], move.from[2]], part: "stands" };
   if (tick <= ridesUntil && tick >= steps.touch) return { p: add(steps.holdAt(tick), inHold(move, steps)), part: "rides" };
@@ -301,7 +310,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
 
 /** The tick on which the thing lands (for the sound; the lead's B528, 4). */
 export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz: number): number => {
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
   return leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
