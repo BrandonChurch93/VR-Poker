@@ -568,6 +568,14 @@ def main():
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
         V[upper_rows] += np.array(fit["upperShiftMm"], float)
+    # upperShiftMmByTier {tier: [x, y, z]}: on that tier alone the upper row and its gum go that much further, the
+    # piece's own millimetres, on top of upperShiftMm (B4178 (4)(ii): a head whose film lip stands lower over the row
+    # than its rough lip does). The scale of `upperRow` is taken about the biting edge where both shifts leave it.
+    # A fit without the knob, or a tier it does not name, is left byte for byte as it was.
+    ust = (fit.get("upperShiftMmByTier") or {}).get(a.tier)
+    if ust is not None:
+        V[upper_rows] += np.array(ust, float)
+        report["upperShiftMmByTier"] = {a.tier: list(ust)}
     # tongueWide {"x": k, "upMm": u, "fromZ": z}: the tongue alone (part 3), in the piece's own frame, k times as wide
     # about its middle line and u mm up, both eased in over 6 mm behind the piece's z `fromZ` (without `fromZ`: the
     # whole tongue). A value one man's fit names, for a head whose rows stand wider than the piece's tongue fills
@@ -588,6 +596,8 @@ def main():
     ur = fit.get("upperRow")
     if ur:
         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float); ends_back = None
+        if ust is not None:
+            sh = sh + np.array(ust, float)
         V[upper_rows, 0] *= float(ur.get("x", 1.0))
         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
         y_base = V[:, 1].copy()                                  # the heights before the roots' and the ends' knobs, for `edgeByTier` alone
