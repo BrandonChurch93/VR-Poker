@@ -1,0 +1,25 @@
+tree 1e60236be50932a377c79d49006faa11847bb8fd config: "headShare": 0.8 differs:  M config/showcase.json  7:35:54 AM
+{"out":"/tmp/s78/st/g1_film_laugh_seat26.3.png","errors":0,"served":1}
+g1 film laugh seat26.3 7:36:28 AM
+{"out":"/tmp/s78/st/g1_film_spoken_seat26.3.png","errors":0,"served":1}
+g1 film spoken seat26.3 7:37:00 AM
+{"out":"/tmp/s78/st/t2_film_laugh_seat26.3.png","errors":0,"served":1}
+t2 film laugh seat26.3 7:37:34 AM
+{"out":"/tmp/s78/st/t2_film_spoken_seat26.3.png","errors":0,"served":1}
+t2 film spoken seat26.3 7:38:07 AM
+{"out":"/tmp/s78/st/g1_film_laugh_seat70.png","errors":0,"served":1}
+g1 film laugh seat70 7:38:44 AM
+{"out":"/tmp/s78/st/g1_film_spoken_seat70.png","errors":0,"served":1}
+g1 film spoken seat70 7:39:20 AM
+{"out":"/tmp/s78/st/t2_film_laugh_seat70.png","errors":0,"served":1}
+t2 film laugh seat70 7:39:56 AM
+{"out":"/tmp/s78/st/t2_film_spoken_seat70.png","errors":0,"served":1}
+t2 film spoken seat70 7:40:32 AM
+{"out":"/tmp/s78/st/g1_film_laugh_front26.3.png","errors":0,"served":1}
+g1 film laugh front26.3 7:41:04 AM
+{"out":"/tmp/s78/st/g1_film_spoken_front26.3.png","errors":0,"served":1}
+g1 film spoken front26.3 7:41:35 AM
+{"out":"/tmp/s78/st/t2_film_laugh_front26.3.png","errors":0,"served":1}
+t2 film laugh front26.3 7:42:07 AM
+{"out":"/tmp/s78/st/t2_film_spoken_front26.3.png","errors":0,"served":1}
+t2 film spoken front26.3 7:42:40 AM

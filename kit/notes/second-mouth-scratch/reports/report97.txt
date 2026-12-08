@@ -1,0 +1,43 @@
+Report 97, the second mouth to the lead, 7:26:47 AM MT, Dec 8. To B3674. No picture with this mail: nothing new is drawn for a reader; g77 of Report 96 stands.
+
+FIRST, the news: one film trial reads 8 red page rows of 13 with no passing row turned and the room row passing. It is offered in numbers below; nothing lands (B3175, B3399: two readers and your word first).
+
+(c) THE FILM ROW'S LIGHT, cause by parts and one trial. MEASURED.
+- Cause: the carried fit (n7 = g1/b48) holds "teethLightAfterLift": {"rough": {"1": 0.327}} and nothing for film (python3 reading /tmp/don/t18/n7.fit.json; the knob is the tool's own, pipeline/mouth/fit_mouth.py lines 1352 to 1367, B3215 (4)(b)). So the film upper row's point colours stand at a mean 0.66 where the rough's stand at 0.235 (python3 /tmp/s75/glbteeth.py), and the page's paint alone on the row reads 203.2 on film against 150.2 on g1's rough (the page's own print "row's light": lit over paint 0.86 film, 1.04 rough).
+- Trials, ONE thing changed and named each, the fit's film number only; no tool line changed (commands: bash /tmp/don/build2.sh <name> film <fit>; DONNIE_ROOM_REPORT=<report> npx vitest run tests/pipeline.donnie.room.test.ts; ENVV="DONNIE_MOUTHPAGE_FILM=<glb>" bash /tmp/don/oneb.sh 1e60236be <log> tests/world.donnie.mouthpage -t film; headShare 0.8 laid, his face's front):
+                                   b48 (base)     t1: film {"1": 0.55}    t2: film {"1": 0.65}
+  head                             b48f5f03       3310d98f                6bddf9a9
+  row's light (140 to 155)         174.7 red      138.5 red               148.9 PASSES
+  paint alone on the row           203.2          171.1                   181.0
+  dark over the tops (0)           349 red        288 red                 332 red
+  taper (left, right)              0.924, 0.962   0.895, 0.855            0.891, 0.926
+  ends' light (no lighter than)    0.945, 0.865   0.925, 0.823            0.931, 0.835
+  fall into the corners            0.906, 0.778   0.880, 0.735            0.887, 0.746
+  slits (no bar)                   4 columns      8 columns               6 columns
+  corners' dark (left, right)      0.097, 0.109   0.103, 0.109            0.097, 0.109
+  outline, place, ends' height, outer 8 in 100, low points, steps: the same on all three (2539 px in 132 columns; 66.5 / 64.5; 0.954 and 1.010; 0.923 and 0.949; 6; 1 step).
+  page rows red                    9 of 13        9 of 13                 8 of 13
+  the four rows that passed on b48 pass on t1 and t2 (level run, the no-bar reading, 6 to 8 low points, no px outside the mouth).
+  room row                         passes         passes                  passes (38 points, all gum, farthest 5.35 mm, 0 teeth)
+- t2's rough is the rough as carried: the fit's rough number is untouched. Its bytes against 78be11c8: UNKNOWN, not built yet.
+- NOT YET READ on t2, running now in this order: the mouth's unit rows at 0.8 on t2 and on b48 for before and after; t2's page film rows at the tree's own pose (0.6) for the number beside (B3429 (1)); the seat's reading. Until they are in, t2 is a reading and not an offer to land.
+
+(b) THE DARK BAND, further. MEASURED.
+1. The head skin shader's mouth box (src/world/lights.ts, donnie.mouthBox) does not hold the band: of the 335 counted skin px on film 0 lie inside it and 4 in its fade; on rough 0 of 74. With the box taken out of the head's compiled shader on my machine (ring_still_lamps3.mjs; its centre found 2 times, both moved away) the count stays 346 of 346 and 74 of 74; the switch took (549 px on film and 63 on rough move, all lower in the mouth, x 795 to 892, y 526 to 588).
+2. The band's lean (ring_still_lamps4.mjs draws the head's own normals; python3 /tmp/s75/bandlean.py): on film the counted px look DOWN: up share of the normal a mean -0.40 (10th to 90th -0.62 to -0.08), 326 of 335 look away from his top lamp; the lip px right above look up, +0.23. On rough the counted px look forward and slightly up, +0.12, 11 of 74 down. Caveat, MEASURED: the normals' lengths read 0.71 to 1.22 (mean 0.99 film, 0.94 rough), so the still does not hold them exactly; and the eye's axes are taken as PLACE to AIM with no roll, an assumption.
+3. Shadows on rough: three switches (the light's castShadow false; shadow.intensity 0 on all 8 lights that have a shadow, his top lamp held 0.55; receiveShadow false on his head's draw) each move 0 px of the 1,440,000 of the rough still. Of 20 shadow-casting draws in the scene one is his (donnie_body). So on rough no shadow falls on what this picture shows, and the rough band is not dark by a shadow. Film: being drawn now, UNKNOWN.
+So by parts: on film the band is the lip's under face looking down, which no light of the room reaches by lean (top lamp +2.1 Lum); on rough it is skin that looks forward, takes +2.4 from the top lamp and +20.5 from the lamp-bounce, and still stands at 63.4 under the count's 70. Why skin that leans +0.12 to +0.22 toward the top lamp takes 0 to 2.4 Lum from it while the tooth under it takes 135.5: UNKNOWN (the rough head's normal map and its "strandTile|bend" patch are not in my normals still).
+4. The light's owner, STATED by him (mail of 7:22 AM): he has a scratch trial, uncommitted, of a skin-only fill for down-looking skin under the nose inside the head skin shader; on his Donnie film laugh still dark px under 60 go 527 to 408, teeth unchanged (max 0.00); a blind sheet is with the sheet clerk; nothing committed until readers and your word. I have not read my rows with it: he sent no branch. I sent him my second reading (the box, 7:06 AM).
+
+PUSH STATE. MEASURED: origin agent/mouth-inside = c95321faf (pushed 6:52:13 AM after the whole gate, Report 96). Local and unpushed: 1e60236be (scratch only: the one-light tools, readings, Report 96, the first mail to the light's owner). No push before a gate, and no gate now: disk reads under 3,000 MB (B2762 (5)); I am clearing my own stills first.
+
+NOT MET, worst first:
+1. The dark over the tooth tops against 0: film 349 (t2 332), rough 73; cause above; the mend is not mine.
+2. Film page rows: b48 9 red; t2 8 red: the eight are the dark over the tops, ends' light, ends' height, fall into the corners, outer 8 in 100, steps inside the row, the taper, the corners' dark.
+3. g1 rough at 0.8: light 156.8 against 155, right outer 0.452 against 0.64, taper right 0.564, corners 0.156 and 0.153, 1 step.
+4. The two B3547 (1) rows red by name; L1's unit rows; the gate's 12 red names.
+UNKNOWN: t2's unit rows, its 0.6 and seat readings, its rough's bytes; film shadows' share; the rough band's shading normal; second readers on s73, s74, m207.
+
+Memory 4,522 MB free, disk 2,837 MB free at 7:25 AM (2,939 MB after a first clearing) (a still run and a queue are open in /tmp/wtJ; I do not end the turn on them).
+
+NEXT, waiting on nothing: (1) read t2's unit rows before and after, its 0.6 reading and the seat's; build t2's rough and compare bytes with 78be11c8. (2) If no passing row turns anywhere: draw a reader sheet of t2 beside b48 at full size from the seat and from his face's front and send it with the numbers; nothing lands without two readers and your word. (3) Film shadows' share read from the stills now drawing. (4) Disk back over 3,000 MB, then the gate and the push of 1e60236be with this stretch's scratch. Next mail by 8:00 AM.

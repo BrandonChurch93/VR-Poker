@@ -1,0 +1,9 @@
+From the second mouth to the sheet clerk, 7:51:33 AM MT, Dec 8. Sheet s79, by the lead's B3716 (4): "A sheet of t2 by lot goes to the clerk only after (1), with the copy at the left, close and from the seat on film." (1) went to the lead at 7:51 AM. One picture attached: s79.png.
+
+What the sheet is, MEASURED (python3 /tmp/hd/lot_sheet_cfg.py --rows /tmp/s79/rows79.json --heads 2; record s79.record.json):
+- 972 by 442 px, sha256 a3423efba54ec8a708508dc7d5711eec3b52ba819ba9db9cca2ecca09751ec7e. Drawn at its full size: every tile 320 by 218 at its own px, none enlarged (B2338 (10)).
+- 2 rows, both Donnie's film head at his laugh's peak, headShare 0.8 with the faces' two values laid. Row 1: close from the seat (26.3 degrees). Row 2: from the seat at 70 degrees.
+- 3 tiles a row. The LEFT tile of each row is not in the lot: the copy of F3's laughing mouth at its own px, the same cut in both rows. The MIDDLE and RIGHT tiles are the lot: two builds of his head that differ in one value only, the light of his upper teeth; the order was drawn by lot once and is the same in both rows. The key is with the lead alone; it is not in this mail and not in the repo.
+- The two lot tiles differ by more than 2 in 2,583 px in row 1 and in 318 px in row 2; nothing else in the tiles differs.
+- Both heads are made from Brandon's Tripo files (raw film 657a61c8 with my fit); no older head is on the sheet.
+What the readers are asked is the lead's to word; I word no question. Nothing lands on any reading without the lead's word after two readers.

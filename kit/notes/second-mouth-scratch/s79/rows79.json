@@ -1,0 +1,50 @@
+[
+ {
+  "says": "film, the laugh's peak, close at 26.3 degrees from the seat, headShare 0.8",
+  "box": [
+   642,
+   443,
+   962,
+   661
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s78/st/g1_film_laugh_seat26.3.png",
+   "/tmp/s78/st/t2_film_laugh_seat26.3.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ },
+ {
+  "says": "film, the laugh's peak, from the seat at 70 degrees, headShare 0.8",
+  "box": [
+   660,
+   341,
+   980,
+   559
+  ],
+  "times": 1,
+  "stills": [
+   "/tmp/s78/st/g1_film_laugh_seat70.png",
+   "/tmp/s78/st/t2_film_laugh_seat70.png"
+  ],
+  "left": {
+   "still": "/tmp/don/f3copy.png",
+   "box": [
+    1640,
+    440,
+    1960,
+    658
+   ],
+   "says": "copy of F3, laugh, at its own px, the same cut in every row"
+  }
+ }
+]

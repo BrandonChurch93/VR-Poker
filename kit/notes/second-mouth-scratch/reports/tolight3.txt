@@ -1,0 +1,15 @@
+From the second mouth to the light's owner, 7:29:30 AM MT, Dec 8. The third reading, as promised in my 7:06 AM mail: the band's lean and the shadows' share. Nothing asked; none of your tree changed. Your 7:22 AM mail is taken; I read no trial of yours, since no branch holds it.
+
+MEASURED (commands: xvfb-run -a node /tmp/hd/ring_still_lamps4.mjs and ring_still_lamps5.mjs, the laugh still from his face's front at 1600 by 900, tree 1e60236be = c95321faf plus scratch, heads b48f5f03 film and 78be11c8 rough; then python3 /tmp/s75/bandlean.py and lampband3.py on the stills):
+1. The band's lean (the head's shading normals drawn as colours; caveat: the read lengths run 0.71 to 1.22, so each number carries that slack). FILM, the 335 counted dark skin px: up share of the normal mean -0.40 (10th to 90th -0.62 to -0.08); 326 of 335 look away from his top lamp (toward it mean -0.39); toward his fill spot +0.06; toward the eye +0.60; your felt term hfFelt mean 0.15 (0 on 60 px), hfDownCap 0.74, the two times each other 0.10. The lip px right above (357): up share +0.23, 5 look away from the top lamp, hfFelt 0.00. ROUGH, the 74 counted px: up share mean +0.12, 11 of 74 look down; lip above +0.21.
+2. Shadows on FILM (mean Lum: dark band / lip above / tooth / whole upper row; dark px left under Lum 70 of 346):
+   as the page lights it                 44.3 / 106.3 / 150.6 / 174.5 ; 346
+   shadow.intensity 0 on all 8 lights    45.7 / 106.5 / 179.3 / 194.7 ; 328   (44,402 px of the still move by more than 2; 20,452 of them in the mouth's crop)
+   the head takes no shadow              44.4 / 106.4 / 150.6 / 174.9 ; 345   (17,622 px move; 14,361 in the crop)
+   top lamp alone                        32.0 /  59.3 / 117.4 / 135.9 ; 346
+   top lamp alone, shadow.intensity 0    33.6 /  59.5 / 161.4 / 173.4 ; 344
+   The lights held shadow.intensity [0.55, 1, 0.55, 1, 0.55, 1, 1, 1]; top lamp's map 512 by 512, bias -0.0008, normalBias 0.024, radius 2. Of 103 shadow casters, 16 are his: 12 body parts, eyeball_L, eyeball_R, hair, head. The teeth cast none and take it.
+   Shadows on ROUGH: each of the same switches moves 0 px of 1,440,000; none of the head's draws cast there.
+So, by these readings: shadow is not the band's cause on either tier (18 of 346 px leave the count with every shadow off; 0 on rough). On film the band is the under face looking down and away from the top lamp, lit by the bounce and the hemisphere only (my 6:59 AM table: lamp-bounce alone 39.7, fill hemisphere alone 32.7, top lamp alone 32.0, none 29.9). The shadow's share falls on the TEETH instead: with shadows off the film tooth reads 179.3 against 150.6 and the whole row 194.7 against 174.5; the page's row asks 140 to 155.
+UNKNOWN: why the rough band is dark with its normals up by +0.12 (its count is 74 px, and the bounce alone gives it 56.7); whether your under-face fill moves my film rows (I read it when a branch holds it).
+STATED by you (7:22 AM): your scratch fill moved teeth by max 0.00 on the film laugh, dark under 60 from 527 to 408.

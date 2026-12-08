@@ -1,0 +1,113 @@
+SCRATCH readings of the one-light stills v3 to v5 (ring_still_lamps3.mjs to 5.mjs; tree 1e60236be; heads b48f5f03 film, 78be11c8 rough), written 7:32:01 AM MT Dec 8
+== python3 /tmp/s75/lampband3.py /tmp/s77/v3_g1_film.png
+/tmp/s77/v3_g1_film.png: row 2540 px in 132 columns; dark over the tops 346 px in 119 columns; by parts: {'skin': 335, 'upper teeth': 11}
+                                   dark band lip above     tooth whole row   (mean Lum; px 346, 357, 354, 2540)
+as the page lights it                   44.3     106.3     150.6     174.5
+the head shader's mouth box on the dark band's skin px (335): inside it (grade and felt light wholly out) 0, in its fade 4, outside 331; mean share left out 0.00
+the head shader's mouth box on the lip above's skin px (357): inside it (grade and felt light wholly out) 0, in its fade 0, outside 357; mean share left out 0.00
+all-again                               44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+all-top-noshadow                        44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+nobox-both                              44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+nobox-felt-only                         44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+nobox-grade-only                        44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+none-noglow                             29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+none                                    29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+top-donnie-noshadow                     32.0      59.3     117.4     135.9   dark px left under Lum 70: 346
+== python3 /tmp/s75/lampband3.py /tmp/s77/v3_g1_rough.png
+/tmp/s77/v3_g1_rough.png: row 1816 px in 113 columns; dark over the tops 74 px in 51 columns; by parts: {'skin': 74}
+                                   dark band lip above     tooth whole row   (mean Lum; px 74, 153, 150, 1816)
+as the page lights it                   63.4      83.6     155.4     156.8
+the head shader's mouth box on the dark band's skin px (74): inside it (grade and felt light wholly out) 0, in its fade 0, outside 74; mean share left out 0.00
+the head shader's mouth box on the lip above's skin px (153): inside it (grade and felt light wholly out) 0, in its fade 0, outside 153; mean share left out 0.00
+all-again                               63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+all-top-noshadow                        63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-both                              63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-felt-only                         63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-grade-only                        63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+none-noglow                             36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+none                                    36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+top-donnie-noshadow                     38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+== python3 /tmp/s75/lampband3.py /tmp/s77/v5_g1_film.png
+/tmp/s77/v5_g1_film.png: row 2540 px in 132 columns; dark over the tops 346 px in 119 columns; by parts: {'skin': 335, 'upper teeth': 11}
+                                   dark band lip above     tooth whole row   (mean Lum; px 346, 357, 354, 2540)
+as the page lights it                   44.3     106.3     150.6     174.5
+the head shader's mouth box on the dark band's skin px (335): inside it (grade and felt light wholly out) 0, in its fade 4, outside 331; mean share left out 0.00
+the head shader's mouth box on the lip above's skin px (357): inside it (grade and felt light wholly out) 0, in its fade 0, outside 357; mean share left out 0.00
+all-again                               44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+all-shadow0                             45.7     106.5     179.3     194.7   dark px left under Lum 70: 328
+all-top-noshadow                        44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+head-takes-no-shadow                    44.4     106.4     150.6     174.9   dark px left under Lum 70: 345
+nobox-both                              44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+nobox-felt-only                         44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+nobox-grade-only                        44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+none-noglow                             29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+none                                    29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+normals                                114.8     172.2     205.8     206.6   dark px left under Lum 70: 0
+top-donnie-head-takes-no-shadow         32.1      59.4     117.4     136.4   dark px left under Lum 70: 346
+top-donnie-noshadow                     32.0      59.3     117.4     135.9   dark px left under Lum 70: 346
+top-donnie-shadow0                      33.6      59.5     161.4     173.4   dark px left under Lum 70: 344
+world_light_fill                        32.7      63.2      15.7      25.2   dark px left under Lum 70: 346
+world_light_lamp-bounce                 39.7      97.1      74.6     105.8   dark px left under Lum 70: 346
+world_light_lamp                        29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-fill-donnie             30.3      53.9       2.4       8.0   dark px left under Lum 70: 346
+world_light_man-fill-sal                29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-fill-vince              29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-top-donnie              32.0      59.3     117.4     135.9   dark px left under Lum 70: 346
+world_light_man-top-sal                 29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-top-vince               29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_neon                        29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+== python3 /tmp/s75/lampband3.py /tmp/s77/v5_g1_rough.png
+/tmp/s77/v5_g1_rough.png: row 1816 px in 113 columns; dark over the tops 74 px in 51 columns; by parts: {'skin': 74}
+                                   dark band lip above     tooth whole row   (mean Lum; px 74, 153, 150, 1816)
+as the page lights it                   63.4      83.6     155.4     156.8
+the head shader's mouth box on the dark band's skin px (74): inside it (grade and felt light wholly out) 0, in its fade 0, outside 74; mean share left out 0.00
+the head shader's mouth box on the lip above's skin px (153): inside it (grade and felt light wholly out) 0, in its fade 0, outside 153; mean share left out 0.00
+all-again                               63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+all-shadow0                             63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+all-top-noshadow                        63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+head-takes-no-shadow                    63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-both                              63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-felt-only                         63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+nobox-grade-only                        63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+none-noglow                             36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+none                                    36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+normals                                160.1     169.2     208.2     209.3   dark px left under Lum 70: 0
+top-donnie-head-takes-no-shadow         38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+top-donnie-noshadow                     38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+top-donnie-shadow0                      38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+world_light_fill                        40.9      56.0       9.6       9.1   dark px left under Lum 70: 74
+world_light_lamp-bounce                 56.7      78.3      52.7      56.6   dark px left under Lum 70: 74
+world_light_lamp                        36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-fill-donnie             37.1      50.2       2.5       1.9   dark px left under Lum 70: 74
+world_light_man-fill-sal                36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-fill-vince              36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-top-donnie              38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+world_light_man-top-sal                 36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-top-vince               36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_neon                        36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+== python3 /tmp/s75/bandlean.py /tmp/s77/v4_g1_film.png
+normals read as stored: length mean 0.992, from 0.714 to 1.218
+  dark band (335 skin px):
+    up share of the normal: mean -0.40, median -0.48, 10th to 90th -0.62 to -0.08; px that look down (under 0) 326
+    toward his top lamp: mean -0.39, median -0.47, 10th to 90th -0.62 to -0.07; px that look away from it (0 or under) 326
+    toward his fill spot: mean +0.06, median +0.03, 10th to 90th -0.02 to +0.20; toward the eye: mean +0.60, median +0.57, 10th to 90th +0.50 to +0.74
+    toward the felt's point: mean +0.28, median +0.30, 10th to 90th +0.13 to +0.38; hfFelt mean +0.15, median +0.13, 10th to 90th +0.00 to +0.37; px where hfFelt is 0: 60; hfDownCap mean +0.74, median +0.68, 10th to 90th +0.55 to +0.99; the two times each other mean +0.10, median +0.10, 10th to 90th +0.00 to +0.21
+  lip above (357 skin px):
+    up share of the normal: mean +0.23, median +0.26, 10th to 90th +0.08 to +0.32; px that look down (under 0) 7
+    toward his top lamp: mean +0.24, median +0.26, 10th to 90th +0.10 to +0.33; px that look away from it (0 or under) 5
+    toward his fill spot: mean +0.19, median +0.18, 10th to 90th +0.08 to +0.34; toward the eye: mean +0.74, median +0.72, 10th to 90th +0.66 to +0.85
+    toward the felt's point: mean +0.04, median -0.01, 10th to 90th -0.08 to +0.22; hfFelt mean +0.00, median +0.00, 10th to 90th +0.00 to +0.01; px where hfFelt is 0: 297; hfDownCap mean +1.00, median +1.00, 10th to 90th +1.00 to +1.00; the two times each other mean +0.00, median +0.00, 10th to 90th +0.00 to +0.01
+normals read sRGB taken back: length mean 0.760, from 0.288 to 1.098
+== python3 /tmp/s75/bandlean.py /tmp/s77/v4_g1_rough.png
+normals read as stored: length mean 0.937, from 0.672 to 1.173
+  dark band (74 skin px):
+    up share of the normal: mean +0.12, median +0.11, 10th to 90th -0.02 to +0.23; px that look down (under 0) 11
+    toward his top lamp: mean +0.12, median +0.12, 10th to 90th -0.01 to +0.23; px that look away from it (0 or under) 11
+    toward his fill spot: mean +0.16, median +0.17, 10th to 90th +0.01 to +0.30; toward the eye: mean +0.72, median +0.74, 10th to 90th +0.60 to +0.82
+    toward the felt's point: mean +0.07, median +0.09, 10th to 90th -0.13 to +0.21; hfFelt mean +0.00, median +0.00, 10th to 90th +0.00 to +0.00; px where hfFelt is 0: 63; hfDownCap mean +1.00, median +1.00, 10th to 90th +1.00 to +1.00; the two times each other mean +0.00, median +0.00, 10th to 90th +0.00 to +0.00
+  lip above (153 skin px):
+    up share of the normal: mean +0.21, median +0.21, 10th to 90th +0.13 to +0.28; px that look down (under 0) 0
+    toward his top lamp: mean +0.22, median +0.22, 10th to 90th +0.14 to +0.28; px that look away from it (0 or under) 0
+    toward his fill spot: mean +0.20, median +0.21, 10th to 90th +0.08 to +0.30; toward the eye: mean +0.74, median +0.75, 10th to 90th +0.66 to +0.82
+    toward the felt's point: mean +0.05, median +0.04, 10th to 90th -0.07 to +0.19; hfFelt mean +0.00, median +0.00, 10th to 90th +0.00 to +0.00; px where hfFelt is 0: 146; hfDownCap mean +1.00, median +1.00, 10th to 90th +1.00 to +1.00; the two times each other mean +0.00, median +0.00, 10th to 90th +0.00 to +0.00
+normals read sRGB taken back: length mean 0.616, from 0.449 to 0.882
