@@ -2853,6 +2853,54 @@ describe("Donnie's upper lip's edge does not hang under the line between the mou
 });
 
 /**
+ * B4220 (2) and (4), row first: sound F1.32 frame 23 (jawOpen 0.384, mouthSmile 0.765, cheekSquint 0.922, mouthLowerDown 0), 26.3
+ * handed to setCamera, from the seat. Blind readers x2 and w2 on sheet m302 and y2 and x1 on sheet m306 (film): the trial x2, which
+ * lifts the lip's middle with mouthSmile and takes the lift off mouthLowerDown, mends the laugh's hold and at this frame arches the
+ * lip's edge over the teeth (-0.062 to -0.072 W by their rules where the pair as it stands reads -0.007 to +0.003 and the copy -0.016
+ * to -0.021); three of the four have the pair as it stands nearest the copy there (STATED by the readers, as the lead gives it). No
+ * face file of Donnie's carries mouthLowerDown, so a lift that rides on mouthSmile shows whole in every smiling frame of his files.
+ * second_builder/lip_edge_bow.py reads the bow on the head as the join's fit lays the mouth's piece into it, by the rule of the row
+ * above (the head's own points put where the still's record says they stood). THE BARS ARE THE LEAD'S: the values of the pair as it
+ * stood when the row was written (film ecafd11e, rough 0ede6f9a), by the second builder's own count, and a file's bow must stand
+ * within 0.01 W of them: film gl +0.032 W, rough gl +0.027 W (second_builder/lip_edge_bow_at_sound_f132_frame_23_of_trials.json; the
+ * trials there, none landed: x1 -0.027 and -0.033, x2 -0.037 and -0.043, x6 -0.088 and -0.096, each red on this row). The ss bars are
+ * not written: ss was not drawn when the row was written, so the ss rows are red by absence until the pair as it stood is read on ss
+ * and its two numbers are written here before any other file's. The row must be of the fitted file of this very head file. It does
+ * not say how the lip looks. The readers' other count at this frame (the bare lip over the teeth at the middle) has no reader here.
+ */
+describe("Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stood on ecafd11e and 0ede6f9a (B4220 (2), (4))", () => {
+  const file = `${DIR}/lip_edge_bow_at_sound_f132_frame_23_fitted.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  const BARS = { film: { gl: 0.032, ss: null }, rough: { gl: 0.027, ss: null } };
+  for (const tier of ["film", "rough"]) {
+    for (const d of ["gl", "ss"]) {
+      it(`${tier}, sound F1.32 frame 23, 26.3 handed to setCamera, drawer ${d}: the lip's edge at the mouth's middle stands within 0.01 W of where it stood on the pair ecafd11e and 0ede6f9a, read on this head file's fitted file`, () => {
+        const bar = BARS[tier][d];
+        expect(typeof bar, `no bar for ${tier} on drawer ${d}: the pair as it stood is not read on ${d} yet`).toBe("number");
+        expect(doc, `no ${file}`).toBeTruthy();
+        const rec = `${DIR}/fitted_by_the_joins_fit_${tier}.json`;
+        expect(existsSync(rec), `no ${rec}`).toBe(true);
+        const f = JSON.parse(readFileSync(rec, "utf8"));
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        expect(f.raw.sha256, `the fitted file is made from this folder's ${tier} head`).toBe(own);
+        const s = doc.stills?.[`${tier}_f132_${d}`];
+        expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
+        expect(s.drawerAsked).toBe(d);
+        expect(s.camera.fovDeg).toBe(26.3);
+        expect(s.face.shapes).toEqual({ eyeSquintLeft: 0.192, eyeSquintRight: 0.192, jawOpen: 0.384, mouthSmileLeft: 0.765, mouthSmileRight: 0.765, browInnerUp: 0.478, browOuterUpLeft: 0.573, browOuterUpRight: 0.573, cheekSquintLeft: 0.922, cheekSquintRight: 0.922 });
+        expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+        expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+        expect([doc.upMm, doc.downMm, doc.jawMm]).toEqual([25, 6, 3]);
+        const r = s.reading;
+        expect(typeof r.bowOverW, `the reader read no edge: ${r.why}`).toBe("number");
+        console.log(`donnie tripo head, ${tier} fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, sound F1.32 frame 23: W ${r.W} px, the edge at ${JSON.stringify(r.edgePx)}, ${r.bowPx} px = ${r.bowOverW} W under the corner line; as it stood ${bar} W (bar: within 0.01 W of it)`);
+        expect(Math.abs(r.bowOverW - bar)).toBeLessThanOrEqual(0.01 + 1e-9);
+      });
+    }
+  }
+});
+
+/**
  * B4151 (2), rows first: the lead asks, before any sheet of the trials for B4096 (1), for a row on the hold's mm under the corner
  * line (5.67 mm on the film ecafd11e) and for a row that PINS the laugh's peak edge where it stands, so that a trial which meets the
  * hold by lifting the lip in mouthSmile alone (x1: the peak's foot 6.90 mm higher) is red on it by name.
