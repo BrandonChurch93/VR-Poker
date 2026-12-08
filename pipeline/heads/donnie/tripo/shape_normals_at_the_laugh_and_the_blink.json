@@ -4,8 +4,8 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-   "points": 15723,
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "points": 15756,
    "skinPoints": 10898,
    "skinTriangles": 18675,
    "boxMm": [
@@ -133,8 +133,8 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
-   "points": 6664,
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "points": 6677,
    "skinPoints": 4346,
    "skinTriangles": 7241,
    "boxMm": [
@@ -176,23 +176,23 @@
      "largestTurnOfTheSurfaceDeg": 152.1,
      "allOfTheHead": {
       "pointsTheFaceMoves": 3691,
-      "offOver5Deg": 1974,
-      "offOver10Deg": 1426,
-      "offOver20Deg": 779,
-      "offOver30Deg": 442,
+      "offOver5Deg": 1975,
+      "offOver10Deg": 1437,
+      "offOver20Deg": 781,
+      "offOver30Deg": 447,
       "largestOffDeg": 152.1,
-      "meanOffDeg": 12.59,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 33156.8
+      "meanOffDeg": 12.66,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 33034.4
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
-      "offOver5Deg": 427,
-      "offOver10Deg": 385,
-      "offOver20Deg": 274,
-      "offOver30Deg": 172,
-      "largestOffDeg": 120.4,
-      "meanOffDeg": 27.89,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6156.8
+      "offOver5Deg": 428,
+      "offOver10Deg": 396,
+      "offOver20Deg": 276,
+      "offOver30Deg": 177,
+      "largestOffDeg": 116.9,
+      "meanOffDeg": 28.45,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6034.4
      }
     },
     "blink": {
@@ -238,23 +238,23 @@
      "largestTurnOfTheSurfaceDeg": 172.4,
      "allOfTheHead": {
       "pointsTheFaceMoves": 2996,
-      "offOver5Deg": 1506,
-      "offOver10Deg": 1096,
-      "offOver20Deg": 602,
-      "offOver30Deg": 363,
+      "offOver5Deg": 1505,
+      "offOver10Deg": 1099,
+      "offOver20Deg": 606,
+      "offOver30Deg": 365,
       "largestOffDeg": 172.1,
-      "meanOffDeg": 13.53,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 53127.9
+      "meanOffDeg": 13.49,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 53173.2
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
-      "offOver5Deg": 442,
-      "offOver10Deg": 411,
-      "offOver20Deg": 344,
-      "offOver30Deg": 248,
+      "offOver5Deg": 441,
+      "offOver10Deg": 414,
+      "offOver20Deg": 348,
+      "offOver30Deg": 250,
       "largestOffDeg": 172.1,
-      "meanOffDeg": 45.05,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 7033.3
+      "meanOffDeg": 44.78,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 7078.6
      }
     }
    }

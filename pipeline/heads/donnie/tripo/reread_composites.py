@@ -16,7 +16,7 @@ doubled_rows_cover.py trace_box.py's trace of a box of the laugh's still of this
 doubled_rows_cover.py's --eye-from-record (the seat's camera put into the head's frame)."""
 import argparse, json, os, subprocess, sys, hashlib
 ap = argparse.ArgumentParser(); ap.add_argument('--old-film', required=True); ap.add_argument('--old-rough', required=True); ap.add_argument('--record', required=True)
-ap.add_argument('--work', required=True); ap.add_argument('--write', action='store_true'); ap.add_argument('--pairs-trace', default=''); a = ap.parse_args()
+ap.add_argument('--work', required=True); ap.add_argument('--write', action='store_true'); ap.add_argument('--pairs-trace', default=''); ap.add_argument('--rest-heights', action='store_true'); a = ap.parse_args()
 TR = dict(kv.split('=') for kv in a.pairs_trace.split(',') if kv)
 D = os.path.dirname(os.path.abspath(__file__)); os.makedirs(a.work, exist_ok=True); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 OLD = dict(film=a.old_film, rough=a.old_rough); NEW = {t: os.path.join(D, 'donnie-head.%s.glb' % t) for t in OLD}
@@ -55,6 +55,8 @@ for name, f in [('lips', 'lips_bands_along_the_skin.json'), ('pairs', 'doubled_p
             def part(old, new, w):
                 for k, v in old.items():
                     if k == 'heightAsPartOfTheMustachesWidth': new[k] = round(new['heightMm'] / w, 4)
+                    elif a.rest_heights and k == 'restHeightMm': new[k] = round(abs(new['restYMm'][0] - new['restYMm'][1]), 2)   # --rest-heights: the two rest keys the json carries beside lip_profile.py's, by their rule (the span of restYMm; over the mustache's rest width)
+                    elif a.rest_heights and k == 'restHeightAsPartOfTheMustachesWidth': new[k] = round(round(abs(new['restYMm'][0] - new['restYMm'][1]), 2) / w, 4)
                     elif isinstance(v, dict) and isinstance(new.get(k), dict): part(v, new[k], w)
             part(e, res['new'], e['mustacheRestWidthMm']); part(e, res['old'], e['mustacheRestWidthMm'])
         back = diffs({k: v for k, v in e.items() if k in res['old']}, res['old']); moved = diffs(res['old'], res['new'])
