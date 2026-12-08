@@ -164,8 +164,12 @@ export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({
  * made into their shapes (`headSolidsOf`). A row whose man carries no such slice, or one that is no number, is off:
  * his solid is then the post at every height, as it always was. With a row on, to a thing in flight
  * (`movePiece`) his solid is the post for a thing whose underside is under the head's underside, and the
- * head for a thing that reaches into the head's heights. To a thing held, laid or sent on a way it is still
- * the post at every height (`keepOut`, `insideASolid`, letgo.ts's ways round a man).
+ * head for a thing that reaches into the head's heights. To a thing held in the player's hand (`keepOut` as
+ * queries.ts's `carry` calls it with the step's list, and `insideASolid` with the shapes) it is the same two:
+ * the post under his shoulders, the head over them; dipped into the head from above by no more than
+ * `SIM.dipM` it lies on the head, else it is outside the head's nearest side (`outOfHead`). To a thing laid,
+ * to a card of the fan in the hand (cards.ts), and to a thing sent on a way it is still the post at every
+ * height (`keepOut` with no list, letgo.ts's ways round a man).
  *
  * The head is the ellipsoid of those half sizes, turned by q about p. A thing is, as everywhere in this
  * file, an upright round thing. Cut level at a height y over its middle the ellipsoid is one ellipse (`a`,
@@ -317,12 +321,18 @@ const HEAD_TRIES = 4;
 const HEAD_SLACK = 1e-3;
 
 /** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
-export const insideASolid = (p: Vec3, half: number, radius = 0): string | null => {
+export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly Readonly<HeadSolid>[] = NO_HEADS): string | null => {
   const under = p[1] - half;
   const tol = 1e-5;
   if (under < groundAt(p[0], p[2]).y - tol) return groundAt(p[0], p[2]).name;
   if (p[0] < ROOM.x0 - tol || p[0] > ROOM.x1 + tol || p[2] < ROOM.z0 - tol || p[2] > ROOM.z1 + tol || p[1] + half > ROOM.ceiling + tol) return "wall";
-  for (const m of MEN_SOLIDS) if (hyp2(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    // With his head given he is his post under his shoulders only, and his head over them.
+    if ((hd === null || under < hd.y - hd.up - POST_TOP_SLACK) && hyp2(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+    if (hd !== null && headMeets(hd, p[0], p[2], under, p[1] + half, radius, HEAD_SLACK)) return m.name;
+  }
   return null;
 };
 
@@ -430,7 +440,50 @@ export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(li
  * Where a thing in a hand may be: the hand goes where the player's own hand goes, but what it holds stays
  * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
  */
-export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
+/** How often the lift onto a head is halved: `SIM.dipM` to half a millimetre. */
+const LIFT_HALVINGS = 8;
+/** A held thing still in a man after his post and his head have each put it out: it goes out from his seat's axis by this much a try. */
+const OUT_OF_MAN_STEP = 0.02;
+const OUT_OF_MAN_TRIES = 40;
+/** Where `outOfHead` puts the held thing: x, y, z. */
+const HELD_OUT: [number, number, number] = [0, 0, 0];
+/**
+ * A held thing in a man's head (B2950 (1), B2970 (4)): as with a top, the nearer way out. Dipped into the head
+ * from above by no more than `SIM.dipM`, and that lift shorter than the way out of his side, it lies on his
+ * head; else it is outside the head's nearest side. False when it was not in the head at all.
+ */
+const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number): boolean => {
+  if (!headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) return false;
+  let sx = x;
+  let sz = z;
+  for (let i = 0; i < HEAD_TRIES; i++) {
+    sx = HEAD_OUT[0];
+    sz = HEAD_OUT[1];
+    if (!headMeets(hd, sx, sz, y - half, y + half, radius, HEAD_SLACK)) break;
+  }
+  let lift = Infinity;
+  if (!headMeets(hd, x, z, y - half + SIM.dipM, y + half + SIM.dipM, radius, HEAD_SLACK)) {
+    let lo = 0;
+    lift = SIM.dipM;
+    for (let i = 0; i < LIFT_HALVINGS; i++) {
+      const mid = (lo + lift) / 2;
+      if (headMeets(hd, x, z, y - half + mid, y + half + mid, radius, HEAD_SLACK)) lo = mid;
+      else lift = mid;
+    }
+  }
+  if (lift < hyp2(sx - x, sz - z) && y + lift + half <= ROOM.ceiling) {
+    HELD_OUT[0] = x;
+    HELD_OUT[1] = y + lift;
+    HELD_OUT[2] = z;
+  } else {
+    HELD_OUT[0] = sx;
+    HELD_OUT[1] = y;
+    HELD_OUT[2] = sz;
+  }
+  return true;
+};
+export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
+  const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;
   const py = Array.isArray(p) ? p[1] : NaN;
   const pz = Array.isArray(p) ? p[2] : NaN;
@@ -440,13 +493,37 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
   x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
   y = Math.min(ROOM.ceiling - half, Math.max(half, y));
-  for (const m of MEN_SOLIDS) {
-    const d = hyp2(x - m.x, z - m.z);
-    if (d < m.r + radius) {
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    const hd = i < heads.length && heads[i].on ? heads[i] : null;
+    // With no head given he is his post at every height. With his head given, to a held thing as to a free one
+    // (stepOne), he is his post under his shoulders only and his head over them.
+    if (hd === null || y - half < hd.y - hd.up - POST_TOP_SLACK) {
+      const d = hyp2(x - m.x, z - m.z);
+      if (d < m.r + radius) {
+        const nx = d > 1e-9 ? (x - m.x) / d : 0;
+        const nz = d > 1e-9 ? (z - m.z) / d : 1;
+        x = m.x + nx * (m.r + radius);
+        z = m.z + nz * (m.r + radius);
+      }
+    }
+    if (hd !== null && outOfHead(hd, x, y, z, half, radius)) {
+      x = HELD_OUT[0];
+      y = HELD_OUT[1];
+      z = HELD_OUT[2];
+      // Put out of his head it may stand in his post, or in his head yet (a leaning head's deepest cut moves): then out from his seat's axis.
+      let d = hyp2(x - m.x, z - m.z);
       const nx = d > 1e-9 ? (x - m.x) / d : 0;
       const nz = d > 1e-9 ? (z - m.z) / d : 1;
-      x = m.x + nx * (m.r + radius);
-      z = m.z + nz * (m.r + radius);
+      for (let k = 0; k < OUT_OF_MAN_TRIES; k++) {
+        const inPost = y - half < hd.y - hd.up - POST_TOP_SLACK && d < m.r + radius - 1e-9;
+        if (!inPost && !headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) break;
+        d += OUT_OF_MAN_STEP;
+        x = m.x + nx * d;
+        z = m.z + nz * d;
+      }
+      x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
+      z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
     }
   }
   const cx = x;
@@ -462,7 +539,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       x = nx * (TABLE.radius + radius + 1e-6);
       z = nz * (TABLE.radius + radius + 1e-6);
       // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
-      if (insideASolid([x, y, z], half, radius) !== null) { x = cx; z = cz; y = ground.y + half; }
+      if (insideASolid([x, y, z], half, radius, heads) !== null) { x = cx; z = cz; y = ground.y + half; }
     } else y = ground.y + half;
   }
   return [x, y, z];
