@@ -2,7 +2,7 @@
 """fold_at_corner_print.py: where does a fold of the skin at a mouth corner come from, the file as it came or a shape? (reads only; numpy)
 
     python3 -B second_builder/fold_at_corner_print.py --glb donnie-head.film.glb --tris "1556,1701,1611;1470,1611,1612"
-        --eye -0.677,-0.008,0.736 [--line public/faces/E3.04.json --frames 60,71] [--tripo HIS.glb] [--out r.json]
+        --eye -0.677,-0.008,0.736 [--line public/faces/E3.04.json --frames 60,71|all] [--tripo HIS.glb] [--out r.json]
 
 WHY (the lead, B4077 (1); the second mouth's Report 114): at the far frame's tick 71 two skin triangles at his right mouth corner that
 share one point lie as two sheets 0.18 mm apart on the eye's line, one with its back to the eye.
@@ -10,7 +10,9 @@ WHAT IT PRINTS for each triangle of --tris (three point rows of the draw `head`)
 frame), the normal's dot with --eye (the way from the head to the eye, in the head's frame AT REST: the seat's line, no look laid; over 0
 faces the eye), then every
 shape alone at weight 1 that turns a face normal by 20 degrees or more or brings its dot with --eye under 0, and the frames of --line
-with every curve of the line laid by its byte over 255 (shapes the file does not carry are named and left out).
+with every curve of the line laid by its byte over 255 (shapes the file does not carry are named and left out); with --frames all
+only the frames where a triangle has its back to the eye are kept, and for each frame the shapes are named that, taken out alone,
+leave every triangle facing the eye.
 It lays no look, no bone and no mouth's piece: a facing here is the file's and the shapes' alone. It judges nothing and mends nothing."""
 import argparse, json, os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import glbio
@@ -35,12 +37,16 @@ if a.tripo:
 if a.line:
     import base64; L = json.load(open(a.line)); cur = {q: (base64.b64decode(v) if isinstance(v, str) else bytes([v]) * L['frames']) for q, v in L['curves'].items()}   # a number is one byte held the whole line (as chin_px_by_part.py reads it)
     rep['line'] = {'id': L['id'], 'frames': []}
-    for f in [int(x) for x in a.frames.split(',') if x]:
+    for f in (range(L['frames']) if a.frames == 'all' else [int(x) for x in a.frames.split(',') if x]):
         w = {nm: (v[f] / 255.0) for nm, v in cur.items() if f < len(v) and v[f]}; Q = P.copy(); left = []
         for nm, x in w.items():
             if nm in names: Q += x * S[names.index(nm)]
             else: left.append(nm)
         ns = [nrm(Q, t) for t in tris]
-        rep['line']['frames'].append({'frame': f, 'weights': {nm: round(x, 3) for nm, x in w.items()}, 'notInTheFile': left, 'dotEye': [round(float(n @ eye), 3) for n in ns], 'turnedDeg': [round(ang(n0, n), 1) for n0, n in zip(rest, ns)], 'angleBetweenTheTwoDeg': round(ang(ns[0], ns[1]), 1) if len(ns) == 2 else None})
+        if a.frames == 'all' and min(float(n @ eye) for n in ns) >= 0: continue          # with all, only the frames where a triangle has its back to the eye are kept
+        back = {}                                                                         # each shape of the frame taken out alone: does every triangle then face the eye?
+        for nm, x in w.items():
+            if nm in names: back[nm] = [round(float(nrm(Q - x * S[names.index(nm)], t) @ eye), 3) for t in tris]
+        rep['line']['frames'].append({'frame': f, 'weights': {nm: round(x, 3) for nm, x in w.items()}, 'notInTheFile': left, 'dotEye': [round(float(n @ eye), 3) for n in ns], 'turnedDeg': [round(ang(n0, n), 1) for n0, n in zip(rest, ns)], 'angleBetweenTheTwoDeg': round(ang(ns[0], ns[1]), 1) if len(ns) == 2 else None, 'dotEyeWithOneShapeTakenOut': {nm: v for nm, v in back.items() if min(v) >= 0}})
 print(json.dumps(rep, indent=1)[:6000])
 if a.out: json.dump(rep, open(a.out, 'w'), indent=1)
