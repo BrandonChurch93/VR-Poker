@@ -41,6 +41,23 @@ const ASIDE = "-";
 let later = "";
 const isDocument = (url) => url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
 const bucket = () => caches.open(later || CACHE_NAME);
+// B3579 (1): on a first visit the document fetches the script before any worker is in charge, so the script
+// is in no bucket and the second visit would ask the server for it again. Once this worker is in charge (its
+// first fetch event, never the install's or the activation's wait) it asks for its own script one time, if
+// its bucket does not hold it, and keeps the answer. The ask is a plain one (the browser's own HTTP cache may
+// answer it where the host allows). A failed ask changes nothing and shows the visitor nothing.
+let askedForOwnScript = false;
+const ownScript = async () => {
+  try {
+    const url = new URL("./" + ENTRY, self.location.href).href;
+    const cache = await caches.open(CACHE_NAME);
+    if (await cache.match(url)) return;
+    const res = await fetch(url);
+    if (res && res.ok) await cache.put(url, res);
+  } catch (e) {
+    // as it was before: the second visit asks the server for the script
+  }
+};
 const laterName = async () => {
   try {
     const res = await fetch(new URL("./sw.js", self.location.href), { cache: "no-store" });
@@ -81,6 +98,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (later === ASIDE && !isDocument(url)) return;
+  if (ENTRY && !later && !askedForOwnScript && !isDocument(url)) {
+    askedForOwnScript = true;
+    event.waitUntil(ownScript());
+  }
 
   if (isNetworkFirst(url)) {
     event.respondWith(
