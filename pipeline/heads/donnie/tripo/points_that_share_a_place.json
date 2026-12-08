@@ -110,7 +110,7 @@
    }
   },
   "donnie-head.rough.glb": {
-   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
    "draws": {
     "eyeball_L": {
      "points": 110,
@@ -142,7 +142,7 @@
      "splitSinceBefore": null,
      "inShapes": {
       "shapes": 57,
-      "setsCarriedApartOver001Mm": 30,
+      "setsCarriedApartOver001Mm": 29,
       "worst": {
        "apartMm": 6.3985,
        "shape": "eyeBlinkLeft",

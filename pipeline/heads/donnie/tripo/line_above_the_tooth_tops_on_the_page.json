@@ -270,11 +270,11 @@
    }
   },
   "rough": {
-   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
    "gl": {
     "still": {
      "file": "rough.laugh.png",
-     "sha256": "972ff256764277eebd968d5be00ba702d0018a46381ecd46cdba670c437b4130"
+     "sha256": "a7b21df24826663d5f805bea2ddd955d793163b433135e7f0ca8f53b95527a28"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -371,7 +371,7 @@
    "ss": {
     "still": {
      "file": "rough.laugh.ss.png",
-     "sha256": "e6bd7d9ab320dde76d1e89ea7a143059ba8f28a20a6d6973bef001840bc08068"
+     "sha256": "58e684d9d73f2e58579d30fa4a9c0bfbe5e2fad2cd2d11181de3b3b26a7b7c67"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",

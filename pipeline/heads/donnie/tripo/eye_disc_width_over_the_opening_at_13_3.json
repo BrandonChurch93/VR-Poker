@@ -1,18 +1,18 @@
 {
  "tiers": {
   "rough": {
-   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
    "gl": {
     "still": {
      "file": "rough.laugh.13.png",
-     "sha256": "f0d291670f35c9d27db85b8bf419dea9ba4760eb75a8575f6f57726bacf76332",
+     "sha256": "6bf845257f19af209d07fec30836453203f24d61708c0615db18afe8cd1f31ad",
      "px": [
       1600,
       900
      ]
     },
     "record": {
-     "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+     "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
      "tier": "rough",
      "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -59,14 +59,14 @@
    "ss": {
     "still": {
      "file": "rough.laugh.13.ss.png",
-     "sha256": "1107067b89cf7baad0e888f9f16ec8ddb1c04d8ef3a4d16018b638217c049a04",
+     "sha256": "a51bd1e52fc1e9804bfd163ac5d395f4120a01f69f31d468d47c93cb46dcf99e",
      "px": [
       1600,
       900
      ]
     },
     "record": {
-     "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+     "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
      "tier": "rough",
      "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",

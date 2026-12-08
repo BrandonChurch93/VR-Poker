@@ -20,7 +20,7 @@
  "unit": "mm in the head's frame, degrees",
  "heads": {
   "named.rough": {
-   "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
    "file": "donnie-head.rough.glb",
    "eyes": {
     "eyeball_L": {
