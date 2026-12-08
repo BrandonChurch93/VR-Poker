@@ -3477,3 +3477,15 @@ index ebfc977bf..d8d55575a 100644
    progressExpected = 0;
    progressRoomFrac = 0;
 ```
+
+### Line at 8:58 PM MT, Dec 7 (clock read 8:57:59 PM in its own step)
+
+- MEASURED: `agent/whole-game-inhand` is b1456bc09e55552c183dfa30a35bbeff60ebc4eb (pushed 8:41 PM): the page's e2da083c with b265155b over 4e5e30f7. Not a join tip. Mailed to the back reader and the third reader as the tip the three projects are read whole on (B3066 (4)).
+- MEASURED on b1456bc0: `npx tsc --noEmit` exit 0; `npx vitest run --project unit <9 files>`: 97 of 97, 78.68 s; `npm run build` exit 0, dist 231 MB; `--project browser tests/engine.headset.test`: 8 of 8, 383.46 s; `--project browser tests/page.b2821`: 2 of 2, 117.76 s; `--project browser <8 page files>`: 41 of 41, 970.05 s. The made files made again by command on it: no tracked file moved.
+- MEASURED on e84bdcc5 (the shop's acc674b1, local): tsc exit 0; `--project unit tests/shop.touch-again tests/shop.print`: 2 files, 41 rows, 38 passed, 3 expected failures, 3.63 s.
+- MEASURED on 8c67a2b8 (the table's 13356a1e with 5544fe23, local): tsc exit 0; `--project unit <9 files>`: 63 of 63, 403.41 s; `--project nights <3 files>`: 17 of 17, 92.07 s.
+- MEASURED: the local line after a9fa4617, real merges, not pushed: fc2693c0 (shop's e7ef2395), e7ee80c8 (second mouth's 46ea2cdb), 5c1724ca (table's 91515967), 46b4cc61 (table's 636b35ab), 52c291ad (table's 2cdf8102), 94a857f2 (Sal's head's ad069335 by 822cafe7), 4b993947 (page's 9124e3af with 2008f551 by 8d8078d7), b791a865 (shop's fbfe709d by eefc57cd), ce8eb2fe (faces' 5a88fa0b), e9c312cb (faces' f9d99b42), 88dfb866 (light's 3ddfc329), 01db10ac (wrist's 2eb762b2 with 46d68c99), db818f55 (wrist's 1f03a20c). Marks on db818f55: 43 lines in 19 files. The record is owed on db818f55.
+- The wrist's 1f03a20c (the lead's B3152 (1)): the three new expected-failure rows are one `it.fails(` line (tests/scene.sal.body-wholestep.test.ts line 528) in a loop over the three seeds; the title: "night.first seed <seed>: his right elbow goes no further than <HOLD_MOST_MM> mm on an off-step tick that is the money's: NOT MET (B3098 (5)): a reading; ...".
+- Named and not laid: Sal's second's 80f8c892 (waits his whole Sal set's counts, B3138 (c)); the hands' 215f6f6a with 89b0df38 (B2971 (6) hold); the wrist's 8668431f (two new marks, waits the lead's word).
+- B3152 (4), src/scenes/men/lips.measured.json: nothing made; on be27df5d, b1456bc0 and the local tip its four `head` values equal the sha256 of the four head files of the same tree (Vince rough b4e389f5, film 4aeed55d; Donnie rough df17e536, film db9ba1f1); 96aeaba8 is in no file of the local tip outside public/. Asked of the lead which tree and pair he names (1051).
+- UNKNOWN: the three projects whole on any tip after be27df5d.
