@@ -11,6 +11,9 @@ box: its px, how many are under --dark as lit and how many not, the least and mo
 alone) at those px, the rest y of its three points, and THE CHANGES: along each picture row, the places where two neighbour px
 BOTH drawn by that one triangle stand on different sides of --dark. For the skin's front px: how many have a lining triangle
 within --near mm behind them on the ray.
+MENDED Dec 8: on a file the join's fit has laid the mouth in, the fit's piece stands in the head's own draw with _PART 3, 4 or
+5 at the end of its triangle rows; such a px was named the head's own lining and is now named the mouth's piece with its part.
+The rows listed are those of the head's own lining AND of the mouth's piece, each with its kind. No px count changes.
 What it cannot say: why the paint is light or dark there (the picture's own px are not opened), or any other face or camera.
 It changes nothing and judges nothing."""
 import argparse, collections, hashlib, json, os
@@ -24,6 +27,8 @@ def kind(p):
     r = p.get('drawnByThatRule') or {}
     if not r: return 'none'
     if r['draw'] == 'head':
+        pp = sorted({int(q) for q in r.get('parts') or [0]})
+        if pp and all(q in (3, 4, 5) for q in pp): return "the mouth's piece laid by the join's fit, part " + ' and '.join(str(q) for q in pp)
         if r['triangleRow'] >= own: return "the head's own lining"
         return "the skin's front" if r.get('faces') == 'front' else "the skin's back"
     return 'the upper teeth' if r['draw'] == 'teeth_upper' else 'other'
@@ -33,8 +38,8 @@ for (x, y), p in sorted(P.items()):
     if k == "the skin's front":
         b = p.get('behindIt') or []
         if b and b[0].get('draw') == 'head' and b[0].get('triangleRow', 0) >= own and b[0].get('mmBehindTheNearest', 1e9) <= a.near: nearSkin += 1
-    if k != "the head's own lining": continue
-    o = rows.setdefault(r['triangleRow'], dict(px=0, underDarkAsLit=0, notUnderDarkAsLit=0, paintLum=[], restYMm=[q[1] for q in r['pointsAtRestMm']], changesAlongTheRows=0, changesAt=[]))
+    if k != "the head's own lining" and not k.startswith("the mouth's piece"): continue
+    o = rows.setdefault(r['triangleRow'], dict(kind=k, px=0, underDarkAsLit=0, notUnderDarkAsLit=0, paintLum=[], restYMm=[q[1] for q in r['pointsAtRestMm']], changesAlongTheRows=0, changesAt=[]))
     o['px'] += 1; d = lum(p['colour']) < a.dark; o['underDarkAsLit' if d else 'notUnderDarkAsLit'] += 1
     c = r.get('coloursOfTheHeadsOwnPictureThere')
     if c: o['paintLum'].append(lum(c))

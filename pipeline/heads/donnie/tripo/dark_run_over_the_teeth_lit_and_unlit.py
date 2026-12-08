@@ -17,7 +17,12 @@ No light, no shadow and no tone step is in it: it is the paint alone, not what a
 SAID for the band, for the dark run above the band, and for both together, by kind: px, the lit colour's mean and lum (least,
 middle, most), the unlit paint's mean and lum (middle), lit lum over unlit lum (middle), how the triangle faces (facesTheCamera
 middle, leansUpDeg middle; under 0 it faces down), and what stands next behind it on the ray (draw, mm behind, middle). For measure, the same of every other px of the box
-that the skin's front draws (the mustache's paint is among them)."""
+that the skin's front draws (the mustache's paint is among them).
+MENDED Dec 8 (second builder): on a file the join's fit has laid the mouth in, the fit's piece stands in the head's own draw at the
+END of its triangle rows with _PART 3, 4 or 5, so the rule "a row at or over trianglesThatOwnTexels is the head's own lining" named
+the mouth's piece the head's lining (every such px of the fitted traces read till now). A px of the head's draw whose three points
+are all of part 3, 4 or 5 is now named the mouth's piece, with its part. On a raw head file no point of the head's draw has those
+parts, so nothing it says of a raw file changes. No px count changes; a name does."""
 import argparse, collections, hashlib, json, os, statistics, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +36,8 @@ def kind(p):
     r = p.get('drawnByThatRule') or {}
     if not r: return 'no triangle'
     if r['draw'] == 'head':
+        pp = sorted({int(q) for q in r.get('parts') or [0]})
+        if pp and all(q in (3, 4, 5) for q in pp): return "the mouth's piece laid by the join's fit, part " + ' and '.join(str(q) for q in pp)
         if r['triangleRow'] >= own: return "the head's own lining"
         return 'the skin' if r.get('faces') == 'front' else "the skin's back"
     if r['draw'] == 'teeth_upper' or (r['draw'] == 'mouth' and all(q == 1 for q in r.get('parts') or [0])): return 'the upper teeth'
