@@ -3769,3 +3769,29 @@ Red by name on the pushed tip e9c312cb: tests/faces.shapes-left-out (B3189); tes
 The chain (pid 12238 alive at 11:30 PM) is in the browser rows of 3a6a9a2a, then reads 26d451c2, 165230fc, 368cc775, b0483ddf and the record's commit, then each link in order. Free disk 3,401 MB (`df -m`).
 
 Not done: the push of the record's commit 4170468e waits for those rows. Nothing goes to main or a page folder.
+
+## Heartbeat, 11:49 PM MT (clock read in its own step before this was written)
+
+Pushed side branch `agent/whole-game-inhand` is still e9c312cb5aa4df32c433a9ab2a457c89555c01d0. The record's commit 4170468e waits for its last row (tests/world.hand.fan-skin.browser alone).
+
+A failed row found (MEASURED): on b0483ddf (the lay of the light's dee41950 with c276b841; tsc exit 0), `npx vitest run --project unit` on the 20 unit files that import src/world/lights.ts: 82 rows, 80 passed, 2 failed, 76.78 s. Failed: tests/world.handnames "tags all 10 film hand meshes (fill + cuff lift without _part) and both rough hand meshes" and tests/world.heldcards "tags film-tier hand fill meshes and denim cuff meshes without touching exempt meshes". Both ask the cache key for 'handFillV1'; c276b841 writes 'handFillV2' in src/world/lights.ts. Both files and the source are the light's: nothing mended by the joiner; the light told in mail 1108, the lead in mail 1109. Red by name, owner the light, on 4170468e and every link over it.
+
+Rows read since 11:30 PM (MEASURED, by the chain, tsc exit 0 on each tree):
+- 3a6a9a2a browser alone: tests/faces.downward-head-cap 4 of 4, 37.87 s; tests/faces.eye-disc-drawn 10 rows, 5 passed and 5 expected to fail, 137.86 s; tests/world.vince.eyewhite 6 of 6, 111.13 s.
+- 26d451c2 (light 078f4657): unit, 2 files, 11 of 11, 0.60 s.
+- 165230fc (faces eec824de): unit, 54 files, 239 rows: 231 passed, 8 expected to fail, 0 failed, 187.83 s; tests/faces.shapes-left-out 3 of 3 there.
+- 368cc775 (wrist 9400e85d): unit, 4 files, 47 rows: 41 passed, 6 expected to fail, 0 failed, 439.30 s.
+
+Local line, not pushed, five commits more than the 11:30 PM note (each named to the joiner with its B446 line; none in the lead's B3283; flagged in mail 1109):
+- 19. 6d0b925f0d2a97119be405c69d649a3e3cdc2178: the light's 596962f5 (Vince's mouth-inside switch; src/world/lights.ts; new tests/world.vince.mouth-inside.browser).
+- 20. d7612f6a54b6dfa4e4a277bc85494d9410a35995: the page's 2f9f4683 (tools/pack-assets.mjs).
+- 21. b42c6e67d5186bd78c94435af91d9abd9bb80b72: the page's 1d82b6ec (portraits after the first draw; new tests/page.b3198-portraits).
+- 22. d5b63eedfa96832d641adeb089c36b2089d2b957: Sal's second's 275d0563 (serve trial 2fb91c22 and his record commit); one conflict, pipeline/look/film-lab-record.json, two sha lines, taken as the line's side.
+- 23. 0e90b1b3c7ca947d6152814e3f6534baba1eeba6: the record made again by `node tools/record-film-lab.mjs` on 22 (exit 0, 11:40:32 to 11:44:10 PM). sha256 rows moved: src/world/lights.ts 583ba5025b60… -> bee97d79ef34…; src/scenes/sal/built/man.ts 3579e90ddb1e… -> 80f4e71f935c…; src/scenes/sal/puppet/system.ts 61f6265fa930… -> 414579904218…. No number moved.
+Mark lines on 0e90b1b3 by `git grep -n -E '\b(it|test)\.fails' -- tests` less comment lines: 46 lines in 21 files (MEASURED).
+
+Not laid: the sound's b2d30d88 (sent as news without the B446 line; told in mail 1107).
+
+STATED by others: the page's builder read tests/ui.placer-budget alone on e9c312cb, 2 of 2, 7.40 s, seed 2 worsts 3.191, 6.079, 1.085 ms. Sal's second read tests/hands.playthrough on his scratch merge with e9c312cb at 51.34 to 52.88 s over 7 runs, 3 over the bar of 51.8 s. Neither read by the joiner yet.
+
+The chain (pid 12238 alive at 11:49 PM) is on the record's commit, then reads each link in order.
