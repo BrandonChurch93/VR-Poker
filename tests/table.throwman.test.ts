@@ -573,7 +573,41 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     world.hands.right.holds = t.id;
     step(20);
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
-    const half = Math.max(kindOf(kind).size[0], kindOf(kind).size[1]) / 2;
+    // The camera's own half height, from its shape (the lead's B3592 (2)): it does not tip, and held it is kept
+    // out as high as it is. Read with the larger of its width and height, as this was (0.060 m against 0.0475 m),
+    // beside a leaning head the test's own keepOut stood 1.2 to 22.3 mm from the game's on 11 to 18 ticks, and
+    // those ticks were counted as behind.
+    const half = kindOf(kind).size[1] / 2;
+    // THE WHOLE BOX (B3592 (2)): the camera as it is drawn, its width and depth as well as its height, turned as
+    // the thing is: 7 by 5 by 7 places through it, each read against his head's ellipsoid and against his post
+    // under his shoulders (the lowest of his head; SEATS.Vince.solidRadius about his seat's axis).
+    const size = kindOf(kind).size;
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    const up = Math.sqrt([0, 1, 2].reduce((sum, k) => sum + (turned(d.q, [k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0])[1] * d.halfM[k]) ** 2, 0));
+    const shoulders = d.p[1] - up;
+    let boxInHead = 0;
+    let boxInPost = 0;
+    let boxHeadLeast = Infinity;
+    let boxPostDeep = 0;
+    const box = () => {
+      let head = false;
+      let post = false;
+      for (let a = 0; a < 7; a++) for (let b = 0; b < 5; b++) for (let c = 0; c < 7; c++) {
+        const own = turned(t.q as Quat, [(a / 6 - 0.5) * size[0], (b / 4 - 0.5) * size[1], (c / 6 - 0.5) * size[2]]);
+        const at: Vec3 = [t.p[0] + own[0], t.p[1] + own[1], t.p[2] + own[2]];
+        const h = turned(inv, [at[0] - d.p[0], at[1] - d.p[1], at[2] - d.p[2]]);
+        const of = Math.sqrt((h[0] / d.halfM[0]) ** 2 + (h[1] / d.halfM[1]) ** 2 + (h[2] / d.halfM[2]) ** 2);
+        boxHeadLeast = Math.min(boxHeadLeast, of);
+        if (of < 1 - 1e-9) head = true;
+        const deep = SEATS.Vince.solidRadius - Math.sqrt((at[0] - SEAT[0]) ** 2 + (at[2] - SEAT[1]) ** 2);
+        if (at[1] < shoulders - 1e-6 && deep > 1e-6) {
+          post = true;
+          boxPostDeep = Math.max(boxPostDeep, deep);
+        }
+      }
+      if (head) boxInHead++;
+      if (post) boxInPost++;
+    };
     let most = 0;
     let behind = 0;
     let clearTicks = 0;
@@ -586,6 +620,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       step(1);
       most = Math.max(most, far3(t.p, was));
       was = [t.p[0], t.p[1], t.p[2]];
+      box();
       const alone = keepOut(at, half, radiusOf(t), headsOf(world.men));
       const off = far3(t.p, at);
       offMost = Math.max(offMost, off);
@@ -595,7 +630,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         clearMost = Math.max(clearMost, off);
       }
     }
-    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9 };
+    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9, ticks: n + 60, boxInHead, boxInPost, boxHeadLeast, boxPostDeep };
   };
   it("carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end", () => {
     const lines: string[] = [];
@@ -671,6 +706,28 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
       expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
       if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // THE CAMERA'S WHOLE BOX (the lead's B3592 (2), Dec 8, 2026: "the camera's whole box, its width as well as its
+  // height, is inside his head or his shoulders on 0 ticks, at the four paces, under the leaning and the upright
+  // head"). The same carries as the row above. The game keeps a held camera out as a round outline of its own
+  // radius and half height; here the box it is drawn as is read.
+  it("the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; g: ReturnType<typeof carriedPast> }[] = [];
+    for (const [name, d, h] of SHOULDER_CARRIES) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = carriedPast(d, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `${name}, through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, g });
+        lines.push(`${said}: ${g.ticks} ticks; a place of the box in his head on ${g.boxInHead} ticks, the nearest ${g.boxHeadLeast.toFixed(3)} of the way from his head's middle to its skin; in his post under his shoulders on ${g.boxInPost} ticks, ${(g.boxPostDeep * 1000).toFixed(1)} mm inside it at the most`);
+      }
+    }
+    console.log(`MEASURED the camera's whole box (${kindOf("camera").size.join(" x ")} m, 7 x 5 x 7 places through it), held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, g } of got) {
+      expect(g.boxInHead, `${said}: ticks with a place of the box in his head`).toBe(0);
+      expect(g.boxInPost, `${said}: ticks with a place of the box in his post under his shoulders`).toBe(0);
     }
   }, 60000);
 
