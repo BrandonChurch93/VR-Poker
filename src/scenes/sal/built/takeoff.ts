@@ -39,6 +39,21 @@ const MAX_TAKEOFF_LEAN_RAD = (25 * Math.PI) / 180;
  * 28 and 432.5 mm at 29: 27 is the most that bound lets through. `MAX_LEAN_RAD` of ./serve.ts is the same.
  */
 const MAX_TAKEOFF_TOUCH_LEAN_RAD = (27 * Math.PI) / 180;
+/**
+ * C, A TRIAL (the lead's B3795 (3)): at a take-off's touch his chest turns about his own upright, the reaching
+ * shoulder forward, as his lean goes from 20 degrees to the touch's bound; 4 degrees at the most. It is laid
+ * where the face's turn of his shoulders is laid (./man.ts `yawOnTop`) and summed where that is summed
+ * (./headdrawn.ts), so his head as drawn and as summed are one. A serve has none.
+ */
+const TAKE_OFF_TRUNK_YAW_RAD = (4 * Math.PI) / 180;
+const TAKE_OFF_TRUNK_YAW_FROM_RAD = (20 * Math.PI) / 180;
+/** The turn of his chest about his upright for a take-off's lean, radians; under 0 turns his left shoulder forward. */
+export const takeOffTrunkYawRad = (leanRad: number, side: ServeSide): number => {
+  const span = MAX_TAKEOFF_TOUCH_LEAN_RAD - TAKE_OFF_TRUNK_YAW_FROM_RAD;
+  if (!(span > 0) || !Number.isFinite(leanRad)) return 0;
+  const over = smoothstep01(clamp((leanRad - TAKE_OFF_TRUNK_YAW_FROM_RAD) / span, 0, 1));
+  return (side === "L" ? -1 : 1) * TAKE_OFF_TRUNK_YAW_RAD * over;
+};
 const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
 const SAL_GLASS_TOP_Y = 0.835;
 const SAL_GLASS_CLEAR_R = 0.088;
@@ -467,6 +482,13 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
   };
 };
 
+/** The side of the hand that takes the thing, as the tracker's snapshot has it (where the thing stood when named). */
+export const takeOffSideOf = (takeOff: ShopTakeOff, things: readonly Thing[] | undefined): ServeSide => {
+  const live = findThing(things, takeOff.thing);
+  const d = live?.data;
+  const x = d && d.takeSince === takeOff.since && typeof d.takeX === "number" && Number.isFinite(d.takeX) ? d.takeX : live ? live.p[0] : 0.16;
+  return x < 0 ? "R" : "L";
+};
 /**
  * B3174 (3): THE TAKE-OFF'S LEAN FROM THE WORLD ALONE, for the sum of where his head is drawn
  * (./headdrawn.ts), which holds no tracker. What the tracker keeps from draw to draw is found again in the world:

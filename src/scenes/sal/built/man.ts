@@ -23,8 +23,8 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";
-import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
+import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
 import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
@@ -1882,6 +1882,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
     let isTakeOffPlan = false;
+    // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
+    let takeYaw = 0;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -1915,6 +1917,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // A take-off's lean is its own; else the lean of a serve another action has cut, on its way out.
         leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
+      if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
@@ -2228,7 +2231,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestPoseQ.copy(chest.quaternion);
       _chestPoseP.copy(chest.position);
     }
-    yawOnTop(chest, face.shoulders.yaw);
+    yawOnTop(chest, face.shoulders.yaw + takeYaw);
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
@@ -2239,7 +2242,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestLiveP.copy(chest.position);
       chest.quaternion.copy(_chestPoseQ);
       chest.position.copy(_chestPoseP);
-      yawOnTop(chest, face.shoulders.yaw);
+      yawOnTop(chest, face.shoulders.yaw + takeYaw);
       const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
       const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
