@@ -22,7 +22,7 @@ import { KINDS } from "../src/scenes/table/kinds";
 import { groundAt } from "../src/scenes/table/things";
 import { headDrawnAt as vinceHeadAt } from "../src/scenes/vince/built/headdrawn";
 import { buildShopScene } from "../src/shop/draw3d";
-import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
+import { presetOfGag, SHOP_GAGS, usePress } from "../src/shop/gags";
 import type { HouseCardState } from "../src/shop/menu";
 import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
 import { middleOfModel } from "./shop.things-helper";
@@ -393,5 +393,58 @@ describe("the bottle rocket's axis turns no more than 10 degrees in a tick as it
     const told = `launch on tick ${since}; the axis's turn from one tick to the next, ticks ${since + FROM} to ${since + TO}: the most ${most.deg.toFixed(1)} degrees on tick ${most.tick} (launch + ${most.tick - since}); over ${MOST_TURN_DEG.toFixed(1)} degrees on ${over.length} ticks: ${over.map((x) => `${x.deg.toFixed(1)} on tick ${x.tick}`).join(", ") || "none"}; from launch + 24 on: ${turns.filter((x) => x.tick >= since + 24).map((x) => x.deg.toFixed(1)).join(", ")}`;
     expect(turns).toHaveLength(TO - FROM + 1);
     expect(over.map((x) => x.tick), told).toEqual([]);
+  });
+});
+
+// AND NOT FROM THE FLOOR EITHER (found by the shop on Dec 8, 2026, while counting the worst case of the lead's B4000
+// (2c); "a fault becomes a row, seen failing first"). Every row above reads the gag's take, where the rocket lies on
+// the felt. In a night where the flare lies on the felt already, Sal serves the rocket to the floor by the seat, and
+// the launch press is taken there. The path starts where the rocket lay, so it runs under the table and comes up
+// through the table's top. The measure is that of the row "never under the table's top" (B3834 (2)): the table's
+// top is the table's own word (groundAt), the rocket's solid is the rod, and no point of it that is over the felt or
+// the rail may be under that top, from the launch to the flight's end.
+describe("the bottle rocket launched from the floor never goes under the table's top", () => {
+  type Q4 = readonly [number, number, number, number];
+  const turned = (q: Q4, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const cx = y * v[2] - z * v[1];
+    const cy = z * v[0] - x * v[2];
+    const cz = x * v[1] - y * v[0];
+    return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+  };
+  it("in a night that has the flare on the felt, a rocket bought, served to the floor and launched there: from the launch to the flight's end no point of the rocket's solid that is over the felt or the rail is under that top", () => {
+    /** The press of the launch: well after Sal has served the rocket (tick 412 of this take, MEASURED). */
+    const PRESS = 700;
+    const take = makeWorldTake({ preset: "shop.flare", ticks: 960, script: [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    const lay = worldAt(take, PRESS - 1).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
+    expect(lay, "the rocket is in the room before the press").toBeTruthy();
+    const said = shopRocketOf(worldAt(take, PRESS + 1));
+    expect(said, `the launch is taken; the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}`).not.toBeNull();
+    expect(lay!.where, "this row is for a rocket that lies by the floor").toBe("floor");
+    const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+    const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
+    let least = { m: Infinity, tick: -1, on: "" };
+    const under: number[] = [];
+    for (let t = said!.since; t <= said!.until; t++) {
+      const pose = rocketPoseAt(said!, t);
+      const axis = turned(pose.q as Q4, [1, 0, 0]);
+      let low = Infinity;
+      let on = "";
+      for (let i = 0; i <= 280; i++) {
+        const s = -half + (2 * half * i) / 280;
+        const at: Vec3 = [pose.p[0] + axis[0] * s, pose.p[1] + axis[1] * s, pose.p[2] + axis[2] * s];
+        const ground = groundAt(at[0], at[2]);
+        if (ground.name !== "felt" && ground.name !== "rail") continue;
+        if (at[1] - thick - ground.y < low) {
+          low = at[1] - thick - ground.y;
+          on = ground.name;
+        }
+      }
+      if (low < least.m) least = { m: low, tick: t, on };
+      if (low < -1e-6) under.push(t);
+    }
+    const told = `the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}; launch on tick ${said!.since}, flight to tick ${said!.until}; ticks with a point of its solid under the table's top while over the table: ${under.length}${under.length ? ` (launch + ${under[0] - said!.since} to launch + ${under[under.length - 1] - said!.since})` : ""}; the lowest ${(least.m * 1000).toFixed(1)} mm against the top of the ${least.on} on tick ${least.tick} (launch + ${least.tick - said!.since})`;
+    console.log(`MEASURED ${told}`);
+    expect(under, told).toEqual([]);
   });
 });
