@@ -1,0 +1,53 @@
+// Scratch probe (never a row): a hand that arrives inside a thing beside a card; where the thing goes after.
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, isFlat, kindOf, radiusOf, halfOf, system, thingById } from "../src/scenes/table";
+const clock = clockNumbers();
+const makeWorld = (seed = config.seed) => {
+  const world = emptyWorld(config, seed);
+  const ctx: Ctx = { config, random: createRandom(seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  return { world, things: world.things, ctx, step };
+};
+const setHand = (world: World, side: HandSide, grip: Vec3) => {
+  const o = HAND.gripOffset;
+  world.hands[side].wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+  world.hands[side].holds = null;
+};
+const reachOf = (t: Thing) => HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
+const far = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+describe("zz arr", () => {
+  it("prints", () => {
+    for (const [id, stepM, way] of [["ashtray", 0.085, 0.2], ["dice.0", 0.05, 2 * Math.PI / 4 + 0.2 + Math.PI / 4], ["dice.0", 0.05, 4 * Math.PI / 4 + 0.2]] as [string, number, number][]) {
+      const { world, things, step } = makeWorld();
+      const t = thingById(things, id)!;
+      const start: Vec3 = [t.p[0], t.p[1], t.p[2]];
+      const reach = reachOf(t);
+      const y = t.p[1] + halfOf(t) + 0.005;
+      const at: Vec3 = [start[0] - Math.cos(way) * reach * 0.33, y, start[2] - Math.sin(way) * reach * 0.33];
+      const from: Vec3 = [at[0] - Math.cos(way) * stepM, y, at[2] - Math.sin(way) * stepM];
+      setHand(world, "left", [1.5, 1.2, 1.5]);
+      setHand(world, "right", from);
+      step(1);
+      setHand(world, "right", at);
+      const rows: string[] = [];
+      let slept = -1;
+      let least = Infinity;
+      for (let k = 0; k < 200; k++) {
+        step(1);
+        const d = far(t.p, at);
+        if (k > 0) least = Math.min(least, d);
+        if (slept < 0 && t.asleep) slept = k;
+        if (k < 8 || k % 8 === 0 || (slept === k)) rows.push(`  tick ${k}: at (${t.p[0].toFixed(4)}, ${t.p[2].toFixed(4)}), ${(d * 1000).toFixed(1)} mm from the hand, v (${t.v[0].toFixed(2)}, ${t.v[2].toFixed(2)}), off ${typeof t.data.offX === "number" ? `(${t.data.offX.toFixed(4)}, ${(t.data.offZ as number).toFixed(4)})` : "-"} head ${t.data.offHead === true} gone ${Number(t.data.offCardM ?? 0).toFixed(3)} asleep ${t.asleep}`);
+        if (slept >= 0 && k > slept + 2) break;
+      }
+      const hc = thingById(things, "house_card")!;
+      const rc = thingById(things, "ranking_card")!;
+      console.log(`ZZ60 ${id} (radius ${(radiusOf(t) * 1000).toFixed(1)} mm, reach ${(reach * 1000).toFixed(1)}) at (${start[0].toFixed(4)}, ${start[2].toFixed(4)}), hand arrives at (${at[0].toFixed(4)}, ${at[2].toFixed(4)}) from ${stepM} m, way ${way.toFixed(2)}; house card (${hc.p[0].toFixed(3)}, ${hc.p[2].toFixed(3)}), ranking card (${rc.p[0].toFixed(3)}, ${rc.p[2].toFixed(3)}): asleep at tick ${slept}; ends ${(far(t.p, start) * 1000).toFixed(1)} mm from its start, ${(far(t.p, at) * 1000).toFixed(1)} mm from the hand; nearest the hand after tick 0: ${(least * 1000).toFixed(1)} mm\n${rows.join("\n")}`);
+    }
+  });
+});

@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+ ✓  unit  tests/table.serve.places.test.ts (56 tests) 9926ms
+     ✓ lighter: the list in the file is the list its maker makes now  2191ms
+     ✓ glass: the list in the file is the list its maker makes now  347ms
+     ✓ beer: the list in the file is the list its maker makes now  434ms
+     ✓ dice: the list in the file is the list its maker makes now  1517ms
+     ✓ darts: the list in the file is the list its maker makes now  576ms
+     ✓ ball: the list in the file is the list its maker makes now  416ms
+     ✓ quarters: the list in the file is the list its maker makes now  402ms
+     ✓ hairspray: the list in the file is the list its maker makes now  409ms
+     ✓ flare: the list in the file is the list its maker makes now  499ms
+     ✓ bottle_rocket: the list in the file is the list its maker makes now  410ms
+     ✓ clippers: the list in the file is the list its maker makes now  384ms
+     ✓ tonic: the list in the file is the list its maker makes now  849ms
+
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Start at  22:24:55
+   Duration  10.93s (transform 655ms, setup 0ms, import 828ms, tests 9.93s, environment 0ms)
+

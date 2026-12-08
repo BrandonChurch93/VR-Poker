@@ -1,0 +1,46 @@
+import { describe, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { orderKind, serveCarry, serveSide, serveStart } from "../src/scenes/table/bought";
+import { comeDownOf, firstClear, landingFor, roomAt, shapeAt } from "../src/scenes/table/landing";
+
+describe("zz nightjoint", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const keep = new Map<string, number>();
+    const NIGHTS: [string, number][] = [["hand.draw", 1], ["hand.deal", 1]];
+    for (const [x, y] of [["flare", "bottle_rocket"], ["bottle_rocket", "flare"]] as const) {
+      for (const [preset, seed] of NIGHTS) {
+        const take = makeWorldTake({ preset, seed, ticks: 600, script: [{ tick: 20, presses: [`shop.buy:${x}`] }] } as never);
+        let made = -1;
+        for (let t = 0; t <= 600 && made < 0; t++) if ((worldAt(take, t).things.list as Thing[]).some((q) => q.kind === x)) made = t;
+        const L = worldAt(take, made - 1).things.list as Thing[];
+        const xk = orderKind(x)!, yk = orderKind(y)!;
+        const rows: { room: number; s: string; key: string }[] = [];
+        let clear = 0;
+        for (let xi = -36; xi <= 36; xi++) for (let zi = -10; zi <= 26; zi++) for (const deg of [0, 90, 45, 135, 15, 30, 60, 75, 105, 120, 150, 165]) {
+          const at: [number, number] = [xi / 100, zi / 100];
+          const yaw = (deg * Math.PI) / 180;
+          const from = (p: readonly number[]) => serveStart(xk, serveSide(p[0]!));
+          const bare = roomAt([], xk, at, yaw, from(at));
+          if (!(bare > 0.002)) continue;
+          const cr = serveCarry(xk) as unknown as { reaches?: (a: readonly number[], d: readonly number[], y: number) => boolean };
+          if (cr.reaches && !cr.reaches(at, comeDownOf(from(at), at), yaw)) continue;
+          const c = firstClear(L, xk, [{ at, yaw, room: bare }], from).landing;
+          if (!c) continue;
+          clear++;
+          const on = landingFor(L, yk, serveCarry(yk), [shapeAt(xk, at[0], at[1], yaw)]);
+          if (on.on !== "felt") continue;
+          const key = `${x} (${at[0]}, ${at[1]}) yaw ${deg}`;
+          keep.set(key, (keep.get(key) ?? 0) + 1);
+          rows.push({ room: c.room, key, s: `(${at[0]}, ${at[1]}) yaw ${deg} room ${(c.room * 1000).toFixed(1)} -> ${y} (${on.at[0].toFixed(2)}, ${on.at[1].toFixed(2)}) yaw ${Math.round((on.yaw * 180) / Math.PI)} room ${(on.room * 1000).toFixed(1)}` });
+        }
+        rows.sort((p, q) => q.room - p.room);
+        out.push(`${x} first, ${preset} seed ${seed}, tick ${made - 1}: ${clear} places clear for the ${x}; ${rows.length} of them leave the ${y} a felt place; roomiest: ${rows.slice(0, 5).map((r) => r.s).join(" | ")}`);
+      }
+      const all = [...keep.entries()].filter(([k, n]) => k.startsWith(x) && n === NIGHTS.length - 1 || n === NIGHTS.length).map(([k, n]) => `${k} in ${n}`);
+      out.push(`${x} first: places that leave the ${y} a felt place in ${NIGHTS.length - 1} or more of the ${NIGHTS.length} nights: ${all.filter((k) => k.startsWith(x)).join("; ") || "none"}`);
+    }
+    console.log(out.join("\n"));
+  }, 900000);
+});

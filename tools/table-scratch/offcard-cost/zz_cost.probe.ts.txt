@@ -1,0 +1,69 @@
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { TABLE, gripPointOf, kindOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const hz = clock.tickHz;
+const NO_TURN: Quat = [0, 0, 0, 1];
+const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)]! : NaN; };
+describe("zz cost", () => {
+  it("print", () => {
+    const kind = "beer_bottle";
+    const half = kindOf(kind).size[1] / 2;
+    const lay: Vec3 = [0.1, TABLE.feltY + half, 0.3];
+    const aim: Vec3 = [lay[0], lay[1] + 0.01, lay[2]];
+    const points: Vec3[] = [[aim[0], aim[1], aim[2] + 0.25], aim];
+    const out: string[] = [];
+    for (const pace of [0.2, 0.6]) {
+      const push: number[] = [], search: number[] = [], rest: number[] = [], slow: number[] = [];
+      for (let run = 0; run < 40; run++) {
+        const world: World = emptyWorld(config, config.seed);
+        const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+        const hands = handsSystem(tablePort);
+        hands.init?.(world, ctx);
+        system.init?.(world, ctx);
+        let wrist: Vec3 = [0.3, 1.1, 0.75];
+        let beer: Thing | null = null;
+        let at = 0, stopped = -1, found = false, slowest = 0;
+        let was: Vec3 = [0, 0, 0];
+        const p: number[] = [], r: number[] = [];
+        let s = NaN;
+        for (let tick = 0; tick < 900; tick++) {
+          world.tick = tick;
+          if (tick === 3) beer = makeThing(world.things, kind, lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "beer" } });
+          const inputs = stillInputs(tick, config);
+          const gp = gripPointOf({ p: wrist, q: NO_TURN });
+          if (tick >= 10 && stopped < 0) {
+            const want = points[at]!;
+            const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+            const k = Math.min(1, pace / hz / Math.max(Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2), 1e-9));
+            wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+            if (k >= 1 && ++at >= points.length) stopped = tick;
+          }
+          inputs.hands.right = { tracked: true, wrist: { p: wrist, q: NO_TURN }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null };
+          hands.step(world, inputs, tick, ctx);
+          if (beer) was = [beer.p[0], beer.p[1], beer.p[2]];
+          const t0 = performance.now();
+          system.step(world, inputs, tick, ctx);
+          const ms = performance.now() - t0;
+          if (tick < 10) continue;
+          slowest = Math.max(slowest, ms);
+          const b = beer!;
+          const has = "offCardM" in b.data;
+          if (has && !found) { found = true; s = ms; }
+          else if (!found && (b.p[0] !== was[0] || b.p[2] !== was[2])) p.push(ms);
+          else r.push(ms);
+          if (stopped >= 0 && tick > stopped + 120) break;
+        }
+        if (run < 10) continue;
+        push.push(med(p)); if (!Number.isNaN(s)) search.push(s); rest.push(med(r)); slow.push(slowest);
+      }
+      out.push(`ZZ70 ${pace} m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand ${med(push).toFixed(4)}; the tick it finds its way off the card ${med(search).toFixed(4)} (median), ${Math.max(...search).toFixed(4)} (most), ${search.length} runs; the median tick of the rest ${med(rest).toFixed(4)}; the slowest tick of a run ${med(slow).toFixed(4)} (median), ${Math.max(...slow).toFixed(4)} (most)`);
+    }
+    console.log(out.join("\n"));
+  }, 300000);
+});

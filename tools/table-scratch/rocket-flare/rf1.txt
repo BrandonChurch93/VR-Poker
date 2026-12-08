@@ -1,0 +1,22 @@
+night.later 1 [flare then bottle_rocket]: bottle_rocket made tick 402; lying before: flare table (0.200, 0.160); choice floor (0.352, 0.860) tried 8; places [blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(keys 0.0), blocked(whiskey_bottle 0.0), blocked(ashtray 0.0), blocked(house_card 0.0)]; search floor (0.352, 0.860) yaw 90 room 0.0; at 1200 floor (0.352, 0.020, 0.860)
+night.later 1 [bottle_rocket then flare]: flare made tick 402; lying before: bottle_rocket table (0.200, 0.140); choice floor (0.352, 0.860) tried 11; places [blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(stack.Vince.0 0.0), blocked(whiskey_bottle 0.0), blocked(bought.1 0.0), blocked(ashtray 0.0), blocked(stack.Vince.0 0.0), blocked(dice.0 0.0)]; search floor (0.352, 0.860) yaw 90 room 0.0; at 1200 floor (0.352, 0.019, 0.860)
+night.later 1 [bottle_rocket]: bottle_rocket made tick 192; lying before: none; choice felt (0.200, 0.140) tried 1; places [clear, clear, clear, clear, blocked(keys 0.0), blocked(whiskey_bottle 0.0), blocked(ashtray 0.0), blocked(house_card 0.0)]; search felt (0.200, 0.140) yaw 105 room 12.0; at 1200 table (0.200, 0.760, 0.140)
+hand.ante 1 [flare then bottle_rocket]: bottle_rocket made tick 505; lying before: flare table (0.200, 0.160); choice floor (0.352, 0.860) tried 8; places [blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(keys 0.0), blocked(whiskey_bottle 0.0), blocked(ashtray 0.0), blocked(house_card 0.0)]; search floor (0.352, 0.860) yaw 90 room 0.0; at 1200 floor (0.352, 0.020, 0.860)
+hand.ante 1 [bottle_rocket then flare]: flare made tick 505; lying before: bottle_rocket table (0.200, 0.140); choice floor (0.352, 0.860) tried 11; places [blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(bought.1 0.0), blocked(stack.Vince.0 0.0), blocked(whiskey_bottle 0.0), blocked(bought.1 0.0), blocked(ashtray 0.0), blocked(stack.Vince.0 0.0), blocked(dice.0 0.0)]; search floor (0.352, 0.860) yaw 90 room 0.0; at 1200 floor (0.352, 0.019, 0.860)
+hand.ante 1 [bottle_rocket]: bottle_rocket made tick 192; lying before: none; choice felt (0.200, 0.140) tried 1; places [clear, clear, clear, clear, blocked(keys 0.0), blocked(whiskey_bottle 0.0), blocked(ashtray 0.0), blocked(house_card 0.0)]; search felt (0.200, 0.140) yaw 105 room 12.0; at 1200 table (0.200, 0.760, 0.140)
+ms 6662
+T's table, rocket alone: {"on":"felt","at":[0.2,0.14],"yaw":1.833,"gap":0.012,"nearest":"glass.You","room":0.012,"down":[0.199,0.07],"arc":0.091}
+T's table, the flare on its place 1 (0.2, 0.16) yaw 105 [clear on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+T's table, the flare on its place 2 (0.18, 0.15) yaw 90 [clear on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+T's table, the flare on its place 3 (0.17, 0.07) yaw 90 [clear on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+T's table, the flare on its place 4 (0.17, 0.15) yaw 90 [clear on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+T's table, the flare on its place 5 (0.25, 0.16) yaw 90 [clear on T]: the rocket's search felt (0.180, 0.150) yaw 90 room 9.4 gap 10.0
+T's table, the flare on its place 6 (-0.32, 0.15) yaw 150 [blocked on T]: the rocket's search felt (0.200, 0.140) yaw 105 room 12.0 gap 12.0
+T's table, the flare on its place 7 (0.36, 0.17) yaw 60 [blocked on T]: the rocket's search felt (0.200, 0.140) yaw 105 room 12.0 gap 12.0
+T's table, the flare on its place 8 (0.22, 0.16) yaw 30 [blocked on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+T's table, the flare on its place 9 (-0.17, 0.15) yaw 135 [blocked on T]: the rocket's search felt (0.200, 0.140) yaw 105 room 12.0 gap 12.0
+T's table, the flare on its place 10 (-0.36, 0.06) yaw 165 [blocked on T]: the rocket's search felt (0.200, 0.140) yaw 105 room 12.0 gap 12.0
+T's table, the flare on its place 11 (0.14, 0.14) yaw 45 [blocked on T]: the rocket's search floor (0.352, 0.860) yaw 90 room 0.0 gap 97.0
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  9.53s (transform 1.99s, setup 0ms, import 2.54s, tests 6.80s, environment 0ms)

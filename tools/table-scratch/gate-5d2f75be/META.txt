@@ -1,0 +1,12 @@
+G start 15:26:34 load 0.29 head 5d2f75be5542b370c74d5ab4c71e75f7dc8f90b1
+G end 15:39:08 load 4.14
+tsc start 15:39:08 load 4.14 head 923a605524bc743e6d797a5d8202c36c71801e7f
+tsc lines 0 end 15:39:13
+Mplaces start 15:39:13 load 3.97 head 923a605524bc743e6d797a5d8202c36c71801e7f
+Mplaces end 15:39:25 load 3.31
+dealjoin start 15:39:25 load 3.31 head 923a605524bc743e6d797a5d8202c36c71801e7f
+dealjoin end 15:40:52 load 1.68
+economy start 15:40:52 load 1.68 head 923a605524bc743e6d797a5d8202c36c71801e7f
+economy end 15:42:28 load 1.37
+playthrough start 15:42:28 load 1.37 head 923a605524bc743e6d797a5d8202c36c71801e7f
+playthrough end 15:43:41 load 1.32

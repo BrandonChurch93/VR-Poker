@@ -1,0 +1,58 @@
+import { describe, it } from "vitest";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { orderChoice, orderKind, serveCarry, serveStart, serveSide, servePlacesOf } from "../src/scenes/table/bought";
+import { blockersOf, firstClear, gapBetween, landingFor, roomAt, shapeAt, footprintOf } from "../src/scenes/table/landing";
+import { emptyWorld, type Thing } from "../src/core/world";
+import { config } from "../src/core/config";
+import { setPictureT } from "../src/scenes/table/setup";
+
+const f = (v: number) => v.toFixed(3);
+describe("zz rocket and flare", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const t0 = Date.now();
+    const run = (preset: string, seed: number, script: { tick: number; presses: string[] }[], want: string) => {
+      const take = makeWorldTake({ preset, seed, ticks: 1200, script } as never);
+      let first = -1;
+      for (let t = 0; t <= 1200; t++) if ((worldAt(take, t).things.list as Thing[]).some((x) => x.kind === want)) { first = t; break; }
+      if (first < 0) return `${preset} ${seed}: no ${want} made`;
+      const list = worldAt(take, first - 1).things.list as Thing[];
+      const kind = orderKind(want)!;
+      const places = servePlacesOf(want);
+      const says = places.map((pl) => {
+        const one = firstClear(list, kind, [pl], (at) => serveStart(kind, serveSide(at[0])));
+        if (one.landing) return "clear";
+        // what is nearest its outline there
+        const poly = shapeAt(kind, pl.at[0], pl.at[1], pl.yaw);
+        let best = 9, who = "";
+        for (const b of blockersOf(list, true)) { const g = gapBetween(poly, b.poly as never); if (g < best) { best = g; who = b.what; } }
+        return `blocked(${who} ${(best * 1000).toFixed(1)})`;
+      });
+      const ch = orderChoice(list, want)!;
+      const s = landingFor(list, kind, serveCarry(kind));
+      const end = worldAt(take, 1200).things.list as Thing[];
+      const e = end.find((x) => x.kind === want);
+      const others = list.filter((x) => x.kind === "flare" || x.kind === "bottle_rocket").map((x) => `${x.kind} ${x.where} (${f(x.p[0])}, ${f(x.p[2])})`).join("; ");
+      return `${preset} ${seed} [${script.map((x) => x.presses[0]!.split(":")[1]).join(" then ")}]: ${want} made tick ${first}; lying before: ${others || "none"}; choice ${ch.landing.on} (${f(ch.landing.at[0])}, ${f(ch.landing.at[1])}) tried ${ch.tried}; places [${says.join(", ")}]; search ${s.on} (${f(s.at[0])}, ${f(s.at[1])}) yaw ${Math.round((s.yaw * 180) / Math.PI)} room ${(s.room * 1000).toFixed(1)}; at 1200 ${e ? `${e.where} (${f(e.p[0])}, ${f(e.p[1])}, ${f(e.p[2])})` : "none"}`;
+    };
+    for (const preset of ["night.later", "hand.ante"]) {
+      out.push(run(preset, 1, [{ tick: 20, presses: ["shop.buy:flare"] }, { tick: 40, presses: ["shop.buy:bottle_rocket"] }], "bottle_rocket"));
+      out.push(run(preset, 1, [{ tick: 20, presses: ["shop.buy:bottle_rocket"] }, { tick: 40, presses: ["shop.buy:flare"] }], "flare"));
+      out.push(run(preset, 1, [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }], "bottle_rocket"));
+    }
+    out.push(`ms ${Date.now() - t0}`);
+    // T's table: the rocket's search with the flare on its first place, and the roomiest places by turn
+    const w = emptyWorld(config, config.seed);
+    setPictureT(w.things);
+    const onT = w.things.list;
+    const rk = orderKind("bottle_rocket")!, fk = orderKind("flare")!;
+    const fp = servePlacesOf("flare");
+    out.push(`T's table, rocket alone: ${JSON.stringify(landingFor(onT, rk, serveCarry(rk)), (k, v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v)).slice(0, 300)}`);
+    for (let n = 0; n < fp.length; n++) {
+      const l = landingFor(onT, rk, serveCarry(rk), [shapeAt(fk, fp[n]!.at[0], fp[n]!.at[1], fp[n]!.yaw)]);
+      const clearT = firstClear(onT, fk, [fp[n]!], (at) => serveStart(fk, serveSide(at[0]))).landing ? "clear on T" : "blocked on T";
+      out.push(`T's table, the flare on its place ${n + 1} (${fp[n]!.at[0]}, ${fp[n]!.at[1]}) yaw ${Math.round((fp[n]!.yaw * 180) / Math.PI)} [${clearT}]: the rocket's search ${l.on} (${f(l.at[0])}, ${f(l.at[1])}) yaw ${Math.round((l.yaw * 180) / Math.PI)} room ${(l.room * 1000).toFixed(1)} gap ${((l as never as { gap: number }).gap * 1000).toFixed(1)}`);
+    }
+    console.log(out.join("\n"));
+  }, 600000);
+});

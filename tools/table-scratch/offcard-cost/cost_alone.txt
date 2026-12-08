@@ -1,0 +1,16 @@
+NEW (tip's src = 5caa14b7's) load 0.59 15:04:19
+ZZ70 0.2 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1611; the tick it finds its way off the card 0.6028 (median), 1.5770 (most), 30 runs; the median tick of the rest 0.0438; the slowest tick of a run 0.6353 (median), 20.6691 (most)
+ZZ70 0.6 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1516; the tick it finds its way off the card 0.6662 (median), 1.6558 (most), 30 runs; the median tick of the rest 0.0257; the slowest tick of a run 0.6829 (median), 1.6558 (most)
+      Tests  1 passed (1)
+OLD (e80ef87a's two files) load 0.63 15:04:27
+ZZ70 0.2 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1581; the tick it finds its way off the card 1.0477 (median), 2.9596 (most), 30 runs; the median tick of the rest 0.0448; the slowest tick of a run 1.0529 (median), 2.9596 (most)
+ZZ70 0.6 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1610; the tick it finds its way off the card 0.9935 (median), 1.5345 (most), 30 runs; the median tick of the rest 0.0432; the slowest tick of a run 1.0092 (median), 1.5345 (most)
+      Tests  1 passed (1)
+NEW again load 0.68 15:04:34
+ZZ70 0.2 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1709; the tick it finds its way off the card 0.6398 (median), 0.9649 (most), 30 runs; the median tick of the rest 0.0453; the slowest tick of a run 0.6627 (median), 12.6643 (most)
+ZZ70 0.6 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.3220; the tick it finds its way off the card 1.1114 (median), 2.1889 (most), 30 runs; the median tick of the rest 0.0468; the slowest tick of a run 1.1188 (median), 2.1889 (most)
+      Tests  1 passed (1)
+OLD again load 1.03 15:04:42
+ZZ70 0.2 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1591; the tick it finds its way off the card 1.0545 (median), 2.5416 (most), 30 runs; the median tick of the rest 0.0448; the slowest tick of a run 1.0563 (median), 11.6920 (most)
+ZZ70 0.6 m/s, 30 runs after 10 warm ones, the table's step alone, ms: the median tick while the beer moves under the hand 0.1574; the tick it finds its way off the card 1.0081 (median), 1.8838 (most), 30 runs; the median tick of the rest 0.0428; the slowest tick of a run 1.0081 (median), 1.8838 (most)
+      Tests  1 passed (1)

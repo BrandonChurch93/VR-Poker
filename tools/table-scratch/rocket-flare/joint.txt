@@ -1,0 +1,14 @@
+flare first: 7309 places tried, 110 clear on T's table and with the rows lying, 10 of them leave the bottle_rocket a felt place on both:
+  flare at (0.22, 0.18) yaw 90 room on T 8.2: bottle_rocket on T (0.17, 0.13) yaw 90 room 8.7; with the rows (0.17, 0.13) yaw 90 room 8.7
+  flare at (0.23, 0.18) yaw 90 room on T 8.2: bottle_rocket on T (0.18, 0.15) yaw 90 room 9.4; with the rows (0.18, 0.15) yaw 90 room 9.4
+  flare at (0.24, 0.18) yaw 90 room on T 8.2: bottle_rocket on T (0.18, 0.15) yaw 90 room 9.4; with the rows (0.18, 0.15) yaw 90 room 9.4
+  flare at (0.25, 0.18) yaw 90 room on T 8.2: bottle_rocket on T (0.18, 0.15) yaw 90 room 9.4; with the rows (0.18, 0.15) yaw 90 room 9.4
+  flare at (0.24, 0.18) yaw 75 room on T 7.7: bottle_rocket on T (0.17, 0.11) yaw 90 room 8.7; with the rows (0.17, 0.11) yaw 90 room 8.7
+  flare at (0.25, 0.18) yaw 75 room on T 7.5: bottle_rocket on T (0.18, 0.11) yaw 90 room 9.3; with the rows (0.18, 0.11) yaw 90 room 9.3
+  flare at (0.26, 0.18) yaw 75 room on T 5.1: bottle_rocket on T (0.18, 0.15) yaw 90 room 9.4; with the rows (0.18, 0.15) yaw 90 room 9.4
+  flare at (0.24, 0.18) yaw 105 room on T 2.2: bottle_rocket on T (0.17, 0.15) yaw 90 room 3.6; with the rows (0.17, 0.15) yaw 90 room 3.6
+bottle_rocket first: 4173 places tried, 16 clear on T's table and with the rows lying, 0 of them leave the flare a felt place on both:
+ms 4491
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  5.33s (transform 498ms, setup 0ms, import 582ms, tests 4.53s, environment 0ms)

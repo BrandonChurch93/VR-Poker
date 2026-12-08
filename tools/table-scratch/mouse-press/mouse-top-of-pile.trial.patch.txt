@@ -1,0 +1,23 @@
+diff --git a/src/hands/sources/mouse.ts b/src/hands/sources/mouse.ts
+index d552c3932..90993deb4 100644
+--- a/src/hands/sources/mouse.ts
++++ b/src/hands/sources/mouse.ts
+@@ -341,6 +341,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
+       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
+       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
+     }
++    // SCRATCH TRIAL (the table's, never committed): a press on a stack of his pile takes the top stack of that pile.
++    if (best) {
++      const money = port.playerMoney(world);
++      if (money.some((m) => m.id === best!.shape.id)) {
++        let top = best.shape;
++        for (const o of everything(world)) {
++          if (o.where !== "table" || !money.some((m) => m.id === o.id)) continue;
++          if (Math.hypot(o.p[0] - best.shape.p[0], o.p[2] - best.shape.p[2]) < best.shape.radius && o.p[1] > top.p[1] + 1e-6) top = o;
++        }
++        return top;
++      }
++    }
+     return best ? best.shape : null;
+   };
+ 

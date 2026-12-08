@@ -1,0 +1,38 @@
+import { describe, it } from "vitest";
+import { orderKind, serveCarry, serveStart, serveSide, servePlacesOf } from "../src/scenes/table/bought";
+import { firstClear, landingFor, shapeAt } from "../src/scenes/table/landing";
+import { emptyWorld } from "../src/core/world";
+import { config } from "../src/core/config";
+import { setPictureT } from "../src/scenes/table/setup";
+import { BOUGHT } from "../src/scenes/table";
+
+describe("zz pairs", () => {
+  it("print", () => {
+    const items = Object.keys(BOUGHT).filter((i) => orderKind(i));
+    const out: string[] = [];
+    const t0 = Date.now();
+    const w = emptyWorld(config, config.seed);
+    setPictureT(w.things);
+    const onT = w.things.list;
+    for (const x of items) {
+      const xk = orderKind(x)!;
+      const rows: string[] = [];
+      let n = 0;
+      for (const pl of servePlacesOf(x)) {
+        n++;
+        if (!firstClear(onT, xk, [pl], (at) => serveStart(xk, serveSide(at[0]))).landing) continue;
+        const also = [shapeAt(xk, pl.at[0], pl.at[1], pl.yaw)];
+        const none: string[] = [];
+        for (const y of items) {
+          const yk = orderKind(y)!;
+          if (y === "boombox") continue;
+          if (landingFor(onT, yk, serveCarry(yk), also).on !== "felt") none.push(y);
+        }
+        rows.push(`  place ${n} (${pl.at[0]}, ${pl.at[1]}) yaw ${Math.round((pl.yaw * 180) / Math.PI)}: ${none.length} of 17 find no felt place after it${none.length ? ` [${none.join(", ")}]` : ""}`);
+      }
+      out.push(`${x}:\n${rows.join("\n")}`);
+    }
+    out.push(`ms ${Date.now() - t0}`);
+    console.log(out.join("\n"));
+  }, 900000);
+});

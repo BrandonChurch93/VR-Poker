@@ -1,0 +1,24 @@
+hand.draw [[20,"flare"]]: flare made on tick 236
+    start (0.191, 0.859, -0.525); lifted for: card.7 (card, air, at 0.249, 0.740, -0.058) asks Infinity (plain 0.094)
+  place (0.25, 0.16) yaw 90 room 9.5: come-down (0.244, 0.090); arc Infinity against 0.45; nearest of what it sweeps: whiskey_bottle (whiskey_bottle, table, at 0.328, 0.880, 0.199) 12.1 mm; card.7 (card, air, at 0.249, 0.740, -0.058) 16.0 mm; glass.You (glass, table, at 0.238, 0.782, 0.328) 28.2 mm
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.2, 0.16) yaw 105 room 20.5: come-down (0.199, 0.090); arc 0.094 against 0.45; nearest of what it sweeps: card.7 (card, air, at 0.249, 0.740, -0.058) 19.4 mm
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.18, 0.15) yaw 90 room 10.3: come-down (0.181, 0.080); arc 0.093 against 0.45; nearest of what it sweeps: card.7 (card, air, at 0.249, 0.740, -0.058) 7.3 mm; dice.1 (die, table, at 0.131, 0.748, 0.145) 19.7 mm; card.27 (card, table, at 0.255, 0.740, -0.073) 23.6 mm
+hand.draw [[20,"bottle_rocket"],[40,"flare"]]: flare made on tick 466
+    start (0.191, 0.859, -0.525); lifted for: card.7 (card, table, at 0.255, 0.740, -0.051) asks Infinity (plain 0.094)
+  place (0.25, 0.16) yaw 90 room 9.5: come-down (0.244, 0.090); arc Infinity against 0.45; nearest of what it sweeps: card.7 (card, table, at 0.255, 0.740, -0.051) 9.5 mm; whiskey_bottle (whiskey_bottle, table, at 0.328, 0.880, 0.199) 12.1 mm; bought.1 (bottle_rocket, table, at 0.180, 0.760, 0.150) 25.0 mm; glass.You (glass, table, at 0.238, 0.782, 0.328) 28.2 mm
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.2, 0.16) yaw 105 room 20.5: come-down (0.199, 0.090); arc 0.094 against 0.45; nearest of what it sweeps: bought.1 (bottle_rocket, table, at 0.180, 0.760, 0.150) 0.0 mm; card.7 (card, table, at 0.255, 0.740, -0.051) 20.5 mm
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.18, 0.15) yaw 90 room 10.3: come-down (0.181, 0.080); arc 0.093 against 0.45; nearest of what it sweeps: bought.1 (bottle_rocket, table, at 0.180, 0.760, 0.150) 0.0 mm; card.7 (card, table, at 0.255, 0.740, -0.051) 10.4 mm; dice.1 (die, table, at 0.131, 0.748, 0.145) 19.7 mm; card.27 (card, table, at 0.255, 0.740, -0.073) 23.6 mm
+hand.deal [[20,"flare"]]: flare made on tick 441
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.25, 0.16) yaw 90 room 9.5: come-down (0.244, 0.090); arc 0.094 against 0.45; nearest of what it sweeps: whiskey_bottle (whiskey_bottle, table, at 0.328, 0.880, 0.199) 12.1 mm; glass.You (glass, table, at 0.238, 0.782, 0.328) 28.2 mm
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.2, 0.16) yaw 105 room 20.5: come-down (0.199, 0.090); arc 0.094 against 0.45; nearest of what it sweeps: 
+    start (0.191, 0.859, -0.525); lifted for: nothing
+  place (0.18, 0.15) yaw 90 room 10.3: come-down (0.181, 0.080); arc 0.093 against 0.45; nearest of what it sweeps: dice.1 (die, table, at 0.131, 0.748, 0.145) 19.7 mm
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  9.76s (transform 2.36s, setup 0ms, import 3.04s, tests 6.53s, environment 0ms)

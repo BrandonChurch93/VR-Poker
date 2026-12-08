@@ -1,0 +1,26 @@
+ ❯  unit  tests/table.throwman.test.ts (40 tests | 4 failed) 55646ms
+     × lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear 153ms
+     × the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no place of the box is in his head and none in his post under his shoulders on any tick 162ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 2082ms
+     × on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 3420ms
+  ON THE FELT at tick 1200: the rocket alone 9 of 10; the rocket after the flare 6 of 10; the flare after the rocket 6 of 10 (printed, not asked)
+ ❯  unit  tests/table.rocketflare.test.ts (1 test | 1 failed) 62088ms
+     × ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed 62086ms
+ ❯  unit  tests/table.mousepress.test.ts (1 test | 1 failed) 10300ms
+     × night.later, seed 1987, each of the player's fifteen stacks pressed in turn and the button kept down: before a hand holds a stack of that pile no thing but the stack it takes lies more than 1 mm from where the night with no press has it (that stack no more than 10 mm), and a hand holds one within 300 ticks; from the hold to 300 ticks after the button no thing outside a hand lies more than 1 mm off in the table's plane and none lies on its side 10299ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: stack.You.0: before the hold, the farthest another thing (stack.You.10) lay from its place in the night with no press, metres: expected 0.11358192366459338 to be less than or equal to 0.001
+ ❯ tests/table.mousepress.test.ts:154:165
+AssertionError: hand.draw seed 1: where the rocket bought after the flare lies at tick 1200 (alone: the felt): expected 'floor' to be 'felt' // Object.is equality
+ ❯ tests/table.rocketflare.test.ts:75:161
+AssertionError: leaning, through his seat's axis at 1.1 m, 20 mm a tick: ticks behind: expected 22 to be less than or equal to 20
+ ❯ tests/table.throwman.test.ts:718:49
+AssertionError: upright, through his seat's axis at 1.1 m, 20 mm a tick: ticks with a place of the box in his post under his shoulders: expected 32 to be +0 // Object.is equality
+ ❯ tests/table.throwman.test.ts:742:101
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1092:75
+AssertionError: through his seat's axis at 0.9 m, 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.058683066044622 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1117:75
+ Test Files  3 failed | 79 passed (82)
+      Tests  6 failed | 1009 passed | 1 expected fail (1016)
+   Duration  753.07s (transform 27.91s, setup 0ms, import 78.40s, tests 2122.97s, environment 8ms)

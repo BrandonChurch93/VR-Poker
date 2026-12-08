@@ -1,0 +1,82 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/table.landing.test.ts > a thing's outline is the hull of its eight corners turned by qTurn, to the last bit > for every kind in 40 turns
+MEASURED 37 kinds in 40 turns each: 1074 outlines read corner by corner against qTurn's, 406 round ones by their count of corners.
+
+stdout | tests/table.landing.test.ts > a thing's outline written into kept lists is footprintOf's, to the last bit > for every kind in 40 turns: the same numbers in the same order, in the one kept list
+MEASURED 37 kinds in 40 turns each: 1480 outlines written into one set of kept lists and read number by number against footprintOf's, 0 off by any bit; 406 of them round.
+
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for 60,000 drawn pairs of outlines
+MEASURED 60000 drawn pairs of outlines, each asked both ways about: 120000 gaps read against the steps written out, 0 off by any bit; 22177 of the first askings 0 (touching, crossing, one in the other), 28446 apart, 9377 without end, 0 not a number; 1146 pairs with a number without end, a NaN or a zero put in.
+
+stdout | tests/table.landing.test.ts > gapBetween gives the gap its written-out steps give, to the last bit > for every pair of kinds standing and lying at drawn places: the things' own outlines
+MEASURED 37 kinds by 37 kinds, 6 places each: 8214 gaps between things' outlines read against the steps written out, 0 off by any bit; 4197 of them 0.
+
+stdout | tests/table.landing.test.ts > hullOf gives the outline its written-out steps give: the same points in the same order > for 20,000 drawn sets of 0 to 128 points
+MEASURED hullOf against its written-out steps: 20,000 sets of 0 to 128 points, 102,114 corners (the most in one outline 18), 0 sets not the same points in the same order; the list handed in is left as it was and is not the list given back
+
+ ✓  unit  tests/table.landing.test.ts (24 tests) 1779ms
+     ✓ for 60,000 drawn pairs of outlines  512ms
+stdout | tests/table.bought.spread.test.ts > the count of places a tick may look at (config.table.serve.placesTriedMost) > with a thing lying on every place of its list an order looks at every place and no more, and goes by the floor
+MEASURED, places looked at with every place of the list taken (the most a tick can look at; the count allowed is 20): lighter 19, whiskey_bottle 10, glass 15, beer 20, dice 20, peanuts 6, darts 15, ball 18, quarters 17, camera 4, boombox 0, hairspray 18, flare 11, firecrackers 6, bottle_rocket 8, extinguisher 8, clippers 11, tonic 17
+
+stdout | tests/table.bought.spread.test.ts > the worst tick of a serve (config.table.serve.searchTickMsMost) > every order of the menu: no tick from the first tick of the order to the ticks after the things are made is over the limit, and the slide's tick looks at no more places than the count
+MEASURED on the build machine (Headset: UNKNOWN), the worst tick of a serve, ms: lighter 0.88, whiskey_bottle 0.85, peanuts 0.75, dice 0.69, glass 0.66, extinguisher 0.65, darts 0.64, quarters 0.63, ball 0.63, bottle_rocket 0.63, beer 0.63, hairspray 0.62, clippers 0.61, flare 0.60, camera 0.58, tonic 0.58, firecrackers 0.58, boombox 0.51
+MEASURED, places looked at on the slide's tick at the start of a night: lighter 1, whiskey_bottle 1, glass 1, beer 1, dice 1, peanuts 1, darts 1, ball 1, quarters 1, camera 1, boombox 0, hairspray 1, flare 1, firecrackers 1, bottle_rocket 1, extinguisher 1, clippers 1, tonic 1
+
+stdout | tests/table.bought.spread.test.ts > a thing moved by hand on each of the last 76 ticks before the slide (ruling B371, 4) > lighter: the worst tick is under the limit, and the slide's tick looks at no more places than the count
+MEASURED on the build machine (Headset: UNKNOWN), lighter with a thing moved on each of the last 76 ticks: worst tick 0.61 ms, 2 place(s) looked at, on the felt
+
+ ✓  unit  tests/table.bought.test.ts (27 tests) 1640ms
+     ✓ nothing is made while Sal takes the price or reaches under; the thing is made as the slide begins  512ms
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ✓  unit  tests/table.serve.promises.test.ts (140 tests) 1834ms
+stdout | tests/table.bought.spread.test.ts > a played night > each serve of the night lands on the place of the table as the slide starts, looking at no more places than the count
+MEASURED, a played night's serves: {"bought.1":{"item":"flare","tried":1,"on":"felt","made":1,"betsWhileSalReached":0},"bought.2":{"item":"darts","tried":2,"on":"felt","made":3,"betsWhileSalReached":0},"bought.3":{"item":"dice","tried":3,"on":"felt","made":2,"betsWhileSalReached":2}}
+
+ ✓  unit  tests/table.bought.spread.test.ts (79 tests) 11076ms
+     ✓ with a thing lying on every place of its list an order looks at every place and no more, and goes by the floor  585ms
+     ✓ every order of the menu: no tick from the first tick of the order to the ticks after the things are made is over the limit, and the slide's tick looks at no more places than the count  978ms
+     ✓ lighter: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  485ms
+     ✓ whiskey_bottle: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  392ms
+     ✓ glass: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  415ms
+     ✓ beer: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  372ms
+     ✓ dice: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  362ms
+     ✓ peanuts: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  333ms
+     ✓ darts: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  360ms
+     ✓ ball: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  557ms
+     ✓ quarters: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  428ms
+     ✓ camera: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  370ms
+     ✓ boombox: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  381ms
+     ✓ hairspray: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  476ms
+     ✓ flare: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  319ms
+     ✓ firecrackers: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  318ms
+     ✓ bottle_rocket: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  321ms
+     ✓ extinguisher: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  374ms
+     ✓ clippers: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  336ms
+     ✓ tonic: a world cut on any of those ticks, or on the slide's own tick, and played on makes the same things at the same places  480ms
+     ✓ each serve of the night lands on the place of the table as the slide starts, looking at no more places than the count  919ms
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes
+MEASURED over 60 tables (seeds 1 to 10, ticks 600, 1200, 1800, 2400, 3000, 3600): 8020 clear places and taken places weighed, 0 of them reached by a lifted arc, 0 of those over the top of what it clears plus 50 mm
+
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > a place that only a higher arc reaches is out for that thing, and the next place of the list is taken
+MEASURED over 60 tables: 213 places that only a higher arc reaches; after 154 of them a later place of the list is taken
+
+ ✓  unit  tests/table.serve.arcs.test.ts (4 tests) 7329ms
+     ✓ in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes  2838ms
+     ✓ a place that only a higher arc reaches is out for that thing, and the next place of the list is taken  4484ms
+
+ Test Files  5 passed (5)
+      Tests  274 passed (274)
+   Start at  22:22:16
+   Duration  21.71s (transform 5.17s, setup 0ms, import 20.22s, tests 23.66s, environment 1ms)
+

@@ -1,0 +1,140 @@
+lighter:
+  place 1 (0.23, 0.12) yaw 30: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 2 (-0.17, 0.04) yaw 90: 0 of 17 find no felt place after it
+  place 3 (0.17, 0.07) yaw 90: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 4 (-0.22, 0.09) yaw 75: 0 of 17 find no felt place after it
+  place 5 (0.23, 0.09) yaw 30: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 6 (0.29, 0.11) yaw 105: 1 of 17 find no felt place after it [peanuts]
+  place 7 (0.15, 0.02) yaw 75: 1 of 17 find no felt place after it [bottle_rocket]
+  place 8 (-0.2, 0.01) yaw 90: 0 of 17 find no felt place after it
+  place 9 (-0.14, 0.07) yaw 90: 0 of 17 find no felt place after it
+  place 10 (0.19, 0.03) yaw 105: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 18 (0.21, 0.11) yaw 15: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 19 (-0.22, 0.1) yaw 75: 0 of 17 find no felt place after it
+whiskey_bottle:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 3 (0.26, 0.11) yaw 0: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 6 (0.21, 0.15) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+glass:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 0: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 4 (0.26, 0.1) yaw 0: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.09) yaw 0: 6 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 6 (-0.18, 0.07) yaw 0: 0 of 17 find no felt place after it
+  place 10 (0.2, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+beer:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 4 (0.26, 0.1) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.09) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 6 (-0.18, 0.07) yaw 0: 0 of 17 find no felt place after it
+  place 7 (0.17, 0.07) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 8 (-0.17, 0) yaw 0: 0 of 17 find no felt place after it
+  place 9 (0.27, 0.09) yaw 0: 3 of 17 find no felt place after it [peanuts, camera, extinguisher]
+  place 10 (0.17, 0) yaw 0: 3 of 17 find no felt place after it [peanuts, camera, bottle_rocket]
+  place 14 (0.25, 0.14) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 18 (0.17, 0.12) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 19 (0.16, 0.09) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+dice:
+  place 1 (0.18, 0.09) yaw 120: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 2 (0.17, 0.09) yaw 90: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 3 (-0.17, 0.05) yaw 90: 0 of 17 find no felt place after it
+  place 4 (0.25, 0.1) yaw 30: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.01) yaw 90: 3 of 17 find no felt place after it [peanuts, camera, bottle_rocket]
+  place 6 (-0.17, -0.01) yaw 0: 0 of 17 find no felt place after it
+  place 7 (-0.22, 0.1) yaw 75: 0 of 17 find no felt place after it
+  place 8 (0.22, 0.08) yaw 30: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 9 (0.19, 0.04) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 10 (0.19, -0.01) yaw 90: 1 of 17 find no felt place after it [bottle_rocket]
+  place 11 (0.29, 0.09) yaw 105: 0 of 17 find no felt place after it
+  place 12 (0.14, 0.08) yaw 90: 0 of 17 find no felt place after it
+  place 13 (0.14, 0.03) yaw 90: 0 of 17 find no felt place after it
+peanuts:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 4 (0.21, 0.14) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 6 (0.22, 0.15) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+darts:
+  place 1 (0.22, 0.15) yaw 0: 7 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.25, 0.15) yaw 165: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher, clippers]
+  place 3 (0.17, 0.05) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 4 (0.16, 0.05) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 5 (0.16, 0.06) yaw 165: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 6 (-0.18, 0.04) yaw 0: 0 of 17 find no felt place after it
+  place 10 (0.22, 0.14) yaw 120: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+ball:
+  place 1 (0.24, 0.12) yaw 0: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 4 (0.26, 0.1) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.09) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 6 (-0.18, 0.07) yaw 0: 0 of 17 find no felt place after it
+  place 7 (0.17, 0.08) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 8 (-0.17, 0) yaw 0: 0 of 17 find no felt place after it
+  place 9 (0.17, 0.01) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 14 (0.19, 0.11) yaw 0: 7 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+quarters:
+  place 1 (0.25, 0.12) yaw 0: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 0: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 4 (0.26, 0.1) yaw 0: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.09) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 6 (-0.18, 0.07) yaw 0: 0 of 17 find no felt place after it
+  place 7 (0.17, 0.01) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 12 (0.19, 0.11) yaw 0: 7 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 16 (-0.17, 0.07) yaw 0: 0 of 17 find no felt place after it
+camera:
+  place 1 (0.21, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 4 (0.21, 0.15) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+boombox:
+hairspray:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.26, 0.12) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 4 (0.26, 0.1) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 5 (0.17, 0.09) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 6 (-0.18, 0.07) yaw 0: 0 of 17 find no felt place after it
+  place 7 (0.17, 0.07) yaw 0: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 8 (-0.17, 0) yaw 0: 0 of 17 find no felt place after it
+  place 9 (0.27, 0.09) yaw 0: 3 of 17 find no felt place after it [peanuts, camera, extinguisher]
+  place 10 (0.17, 0) yaw 0: 3 of 17 find no felt place after it [peanuts, camera, bottle_rocket]
+  place 14 (0.26, 0.14) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 17 (0.18, 0.1) yaw 0: 6 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher, clippers]
+flare:
+  place 1 (0.2, 0.16) yaw 105: 7 of 17 find no felt place after it [peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.18, 0.15) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 3 (0.17, 0.07) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 4 (0.17, 0.15) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 5 (0.25, 0.16) yaw 90: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+firecrackers:
+  place 1 (0.21, 0.15) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 6 (0.22, 0.16) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+bottle_rocket:
+  place 1 (0.2, 0.14) yaw 105: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.18, 0.15) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 3 (0.17, 0.15) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 4 (0.17, 0.13) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+extinguisher:
+  place 1 (0.22, 0.13) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 8 (0.22, 0.15) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+clippers:
+  place 1 (0.22, 0.16) yaw 0: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.25, 0.16) yaw 165: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher, clippers]
+  place 9 (0.2, 0.15) yaw 15: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+tonic:
+  place 1 (0.22, 0.14) yaw 75: 8 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, flare, firecrackers, bottle_rocket, extinguisher, clippers]
+  place 2 (0.26, 0.11) yaw 90: 4 of 17 find no felt place after it [peanuts, camera, firecrackers, extinguisher]
+  place 3 (0.26, 0.11) yaw 105: 5 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher]
+  place 4 (-0.17, 0.06) yaw 90: 0 of 17 find no felt place after it
+  place 5 (0.17, 0.06) yaw 90: 5 of 17 find no felt place after it [peanuts, camera, firecrackers, bottle_rocket, extinguisher]
+  place 6 (-0.17, 0) yaw 0: 0 of 17 find no felt place after it
+  place 7 (0.17, 0) yaw 0: 4 of 17 find no felt place after it [peanuts, camera, bottle_rocket, extinguisher]
+  place 8 (0.27, 0.08) yaw 0: 3 of 17 find no felt place after it [peanuts, camera, extinguisher]
+  place 12 (0.23, 0.14) yaw 90: 6 of 17 find no felt place after it [whiskey_bottle, peanuts, camera, firecrackers, extinguisher, clippers]
+  place 16 (-0.17, 0.05) yaw 90: 0 of 17 find no felt place after it
+ms 23318
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  24.33s (transform 678ms, setup 0ms, import 828ms, tests 23.33s, environment 0ms)

@@ -1,0 +1,33 @@
+ZZ60 ashtray (radius 69.0 mm, reach 114.0) at (-0.1520, 0.1820), hand arrives at (-0.1889, 0.1745) from 0.085 m, way 0.20; house card (0.005, 0.286), ranking card (0.000, 0.161): asleep at tick 20; ends 0.7 mm from its start, 38.3 mm from the hand; nearest the hand after tick 0: 38.3 mm
+  tick 0: at (-0.1405, 0.1843), 49.3 mm from the hand, v (0.67, 0.14), off - head false gone 0.000 asleep false
+  tick 1: at (-0.1304, 0.1864), 59.7 mm from the hand, v (0.59, 0.12), off - head false gone 0.000 asleep false
+  tick 2: at (-0.1216, 0.1882), 68.7 mm from the hand, v (0.51, 0.10), off - head false gone 0.000 asleep false
+  tick 3: at (-0.1141, 0.1897), 76.3 mm from the hand, v (0.43, 0.09), off - head false gone 0.000 asleep false
+  tick 4: at (-0.1080, 0.1909), 82.5 mm from the hand, v (0.35, 0.07), off - head false gone 0.000 asleep false
+  tick 5: at (-0.1079, 0.1909), 82.7 mm from the hand, v (-0.29, -0.06), off (-0.1514, 0.1821) head true gone 0.003 asleep false
+  tick 6: at (-0.1128, 0.1900), 77.7 mm from the hand, v (-0.29, -0.06), off (-0.1514, 0.1821) head true gone 0.007 asleep false
+  tick 7: at (-0.1177, 0.1890), 72.7 mm from the hand, v (-0.29, -0.06), off (-0.1514, 0.1821) head true gone 0.013 asleep false
+  tick 8: at (-0.1226, 0.1880), 67.7 mm from the hand, v (-0.29, -0.06), off (-0.1514, 0.1821) head true gone 0.018 asleep false
+  tick 16: at (-0.1514, 0.1821), 38.3 mm from the hand, v (0.00, 0.00), off - head true gone 0.047 asleep false
+  tick 20: at (-0.1514, 0.1821), 38.3 mm from the hand, v (0.00, 0.00), off - head false gone 0.000 asleep true
+ZZ60 dice.0 (radius 8.0 mm, reach 53.0) at (0.0880, 0.1580), hand arrives at (0.1026, 0.1483) from 0.05 m, way 2.56; house card (0.005, 0.286), ranking card (0.000, 0.161): asleep at tick 8; ends 1.2 mm from its start, 18.7 mm from the hand; nearest the hand after tick 0: 18.7 mm
+  tick 0: at (0.0837, 0.1609), 22.7 mm from the hand, v (-0.25, 0.16), off - head false gone 0.000 asleep false
+  tick 1: at (0.0839, 0.1607), 22.4 mm from the hand, v (0.25, -0.17), off (0.0870, 0.1587) head true gone 0.003 asleep false
+  tick 2: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.12, -0.08), off (0.0870, 0.1587) head true gone 0.006 asleep false
+  tick 3: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 4: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 5: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 6: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 7: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 8: at (0.0870, 0.1587), 18.7 mm from the hand, v (0.00, 0.00), off - head false gone 0.000 asleep true
+ZZ60 dice.0 (radius 8.0 mm, reach 53.0) at (0.0880, 0.1580), hand arrives at (0.1051, 0.1615) from 0.05 m, way 3.34; house card (0.005, 0.286), ranking card (0.000, 0.161): asleep at tick 8; ends 1.1 mm from its start, 18.5 mm from the hand; nearest the hand after tick 0: 18.5 mm
+  tick 0: at (0.0829, 0.1570), 22.7 mm from the hand, v (-0.29, -0.06), off - head false gone 0.000 asleep false
+  tick 1: at (0.0832, 0.1570), 22.4 mm from the hand, v (0.29, 0.06), off (0.0870, 0.1578) head true gone 0.003 asleep false
+  tick 2: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.16, 0.03), off (0.0870, 0.1578) head true gone 0.006 asleep false
+  tick 3: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 4: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 5: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 6: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 7: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head true gone 0.006 asleep false
+  tick 8: at (0.0870, 0.1578), 18.5 mm from the hand, v (0.00, 0.00), off - head false gone 0.000 asleep true
+      Tests  1 passed (1)

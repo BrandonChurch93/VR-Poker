@@ -1,0 +1,89 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+ ❯  unit  tests/table.serve.places.test.ts (56 tests | 2 failed | 54 skipped) 120ms
+     ↓ has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost
+     ↓ lighter: the list in the file is the list its maker makes now
+     ↓ whiskey_bottle: the list in the file is the list its maker makes now
+     ↓ glass: the list in the file is the list its maker makes now
+     ↓ beer: the list in the file is the list its maker makes now
+     ↓ dice: the list in the file is the list its maker makes now
+     ↓ peanuts: the list in the file is the list its maker makes now
+     ↓ darts: the list in the file is the list its maker makes now
+     ↓ ball: the list in the file is the list its maker makes now
+     ↓ quarters: the list in the file is the list its maker makes now
+     ↓ camera: the list in the file is the list its maker makes now
+     ↓ boombox: the list in the file is the list its maker makes now
+     ↓ hairspray: the list in the file is the list its maker makes now
+     ↓ flare: the list in the file is the list its maker makes now
+     ↓ firecrackers: the list in the file is the list its maker makes now
+     ↓ bottle_rocket: the list in the file is the list its maker makes now
+     ↓ extinguisher: the list in the file is the list its maker makes now
+     ↓ clippers: the list in the file is the list its maker makes now
+     ↓ tonic: the list in the file is the list its maker makes now
+     ↓ the file is written as the maker writes it
+     × flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 76ms
+     × bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 42ms
+     ↓ lighter: on T's table the first place is the place the whole search finds
+     ↓ whiskey_bottle: on T's table the first place is the place the whole search finds
+     ↓ glass: on T's table the first place is the place the whole search finds
+     ↓ beer: on T's table the first place is the place the whole search finds
+     ↓ dice: on T's table the first place is the place the whole search finds
+     ↓ peanuts: on T's table the first place is the place the whole search finds
+     ↓ darts: on T's table the first place is the place the whole search finds
+     ↓ ball: on T's table the first place is the place the whole search finds
+     ↓ quarters: on T's table the first place is the place the whole search finds
+     ↓ camera: on T's table the first place is the place the whole search finds
+     ↓ boombox: on T's table the first place is the place the whole search finds
+     ↓ hairspray: on T's table the first place is the place the whole search finds
+     ↓ firecrackers: on T's table the first place is the place the whole search finds
+     ↓ extinguisher: on T's table the first place is the place the whole search finds
+     ↓ clippers: on T's table the first place is the place the whole search finds
+     ↓ tonic: on T's table the first place is the place the whole search finds
+     ↓ lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+     ↓ tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does
+ FAIL   unit  tests/table.serve.places.test.ts > the places of the lists, measured one by one > bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/table.serve.places.test.ts:68:31
+     66|     });
+     67|     const roomOnT = (p: { at: Flat; yaw: number }) => roomAt(onT, kind…
+     68|     expect(leaves(places[0])).toBe(true);
+       |                               ^
+     69|     const first = roomOnT(places[0]);
+     70|     expect(first).toBeGreaterThanOrEqual(LANDING.clearLeastM);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 54 skipped (56)
+   Start at  22:25:07
+   Duration  1.24s (transform 659ms, setup 0ms, import 840ms, tests 120ms, environment 0ms)
+

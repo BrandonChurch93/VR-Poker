@@ -1,0 +1,60 @@
+MEASURED the rocket and the flare, 10 nights of the shop's ninety:
+  night.first seed 1:
+    the rocket alone: made on tick 393; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 662, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 662, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  night.later seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.ante seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 505, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 505, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.deal seed 1:
+    the rocket alone: made on tick 441; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 671, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 671, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.before-draw seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.draw seed 1:
+    the rocket alone: made on tick 236; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.after-draw seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.pot seed 1:
+    the rocket alone: made on tick 192; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 402, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 402, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 1:
+    the rocket alone: made on tick 236; its 8 places [clear; clear; clear; clear; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the felt at (0.200, 0.760, 0.140)
+    the rocket after the flare: made on tick 466, the flare lies on the felt at (0.200, 0.160); its 8 places [under bought.1; under bought.1; under bought.1; under bought.1; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the felt at (0.200, 0.140); its 11 places [under bought.1; under bought.1; under bought.1; under bought.1; under bought.1; under stack.Vince.0; under whiskey_bottle; under bought.1; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.352, 0.019, 0.860)
+  hand.showdown seed 5:
+    the rocket alone: made on tick 236; its 8 places [under stack.Donnie.6; blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.352, 0.020, 0.860)
+    the rocket after the flare: made on tick 466, the flare lies on the floor at (0.352, 0.860); its 8 places [under stack.Donnie.6; blocked, nearest stack.Donnie.6 1.6 mm; under stack.Donnie.6; under stack.Donnie.6; under keys; under whiskey_bottle; under ashtray; under house_card]; at tick 1200 on the floor at (0.280, 0.020, 0.870)
+    the flare after the rocket: made on tick 466, the bottle_rocket lies on the floor at (0.352, 0.860); its 11 places [blocked, nearest stack.Sal.8 23.8 mm; blocked, nearest stack.Donnie.6 11.4 mm; under stack.Donnie.6; blocked, nearest dice.1 9.7 mm; blocked, nearest whiskey_bottle 12.1 mm; under stack.Vince.0; under whiskey_bottle; blocked, nearest stack.Donnie.0 21.0 mm; under ashtray; under stack.Vince.0; under dice.0]; at tick 1200 on the floor at (0.280, 0.019, 0.870)
+  ON THE FELT at tick 1200: the rocket alone 9 of 10; the rocket after the flare 0 of 10; the flare after the rocket 0 of 10 (printed, not asked)
+ ❯  unit  tests/table.rocketflare.test.ts (1 test | 1 failed) 55192ms
+     × ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed 55190ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/table.rocketflare.test.ts > the rocket bought after the flare gets a felt place where the rocket bought alone gets one (B4071 (2)) > ten of the shop's nights (seed 1 of his nine presets, and hand.showdown seed 5), the flare bought on tick 20 and the rocket on tick 40: at tick 1200 the rocket lies on the felt on every night where the rocket bought alone does; the reverse order printed
+AssertionError: night.first seed 1: where the rocket bought after the flare lies at tick 1200 (alone: the felt): expected 'floor' to be 'felt' // Object.is equality
+Expected: "felt"
+Received: "floor"
+ ❯ tests/table.rocketflare.test.ts:75:161
+     73|     );
+     74|     expect(count("alone"), "the nights where the rocket bought alone l…
+     75|     for (const r of read) if (r.alone === "felt") expect(r.after, `${r…
+       |                                                                                                                                                                 ^
+     76|   }, 240000);
+     77| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Duration  58.21s (transform 2.21s, setup 0ms, import 2.82s, tests 55.19s, environment 0ms)

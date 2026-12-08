@@ -1,0 +1,20 @@
+  stack.You.0 (7 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthes
+  stack.You.1 (6 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.2 (6 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthes
+  stack.You.3 (5 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.4 (5 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthes
+  stack.You.5 (4 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.6 (4 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthes
+  stack.You.7 (3 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.8 (3 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthes
+  stack.You.9 (2 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.10 (2 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthe
+  stack.You.11 (1 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.12 (1 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 6.3 mm at most from its place in the night with no press (stack.You.14, tick 12 from the button); 300 ticks after the button the farthe
+  stack.You.13 (0 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+  stack.You.14 (0 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most from its place in the night with no press; 300 ticks after the button the farthest lies 0.0 mm from it, flat
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: stack.You.0: before the hold, the farthest another thing (stack.You.14) lay from its place in the night with no press, metres: expected 0.006326977627643385 to be less than or equal to 0.001
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Duration  11.20s (transform 1.76s, setup 0ms, import 2.23s, tests 8.78s, environment 0ms)

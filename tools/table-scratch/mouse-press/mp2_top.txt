@@ -1,0 +1,18 @@
+  OWN 6.3 stack.You.0 (7 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.1 (6 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.2 (6 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.3 (5 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.4 (5 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.5 (4 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.6 (4 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.7 (3 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.8 (3 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.9 (2 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.10 (2 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.11 (1 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.12 (1 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 0.0 stack.You.13 (0 over it): stack.You.13 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+  OWN 6.3 stack.You.14 (0 over it): stack.You.14 in the left hand 16 ticks after the button; before that another thing lay 0.0 mm at most 
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  11.31s (transform 1.93s, setup 0ms, import 2.44s, tests 8.70s, environment 0ms)
