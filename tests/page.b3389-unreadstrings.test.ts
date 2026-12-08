@@ -177,6 +177,11 @@ describe("B3389 (a): the built script carries no string value of the config that
     const byGroup = new Map<string, Set<string>>();
     for (const s of unread) { const g = s.path.split(".")[0]; byGroup.set(g, (byGroup.get(g) ?? new Set()).add(keyOf(s.path))); }
     console.info(`B3389 (a) MEASURED: ${files.length} files of the page's script; tsc over the copy printed ${tscLines} errors, ${read.size} keys read through the type, ${under.size} paths read whole; ${all.length} string values on disk (${all.reduce((n, s) => n + s.value.length, 0)} characters), read by the page's code ${all.filter((s) => isRead(s.path)).length}; carried by the build ${carried.length} (${carried.reduce((n, s) => n + s.value.length, 0)} characters); carried and not read ${unread.length} (${unread.reduce((n, s) => n + s.value.length, 0)} characters) in ${byGroup.size} groups`);
+    // What the row calls read only because it cannot tell (an object handed on whole, or a path in quotes), and the notes among it: still carried.
+    const byType = carried.filter((s) => read.has(s.path) || read.has(keyOf(s.path)));
+    const cautious = carried.filter((s) => isRead(s.path) && !byType.includes(s));
+    const notes = [...new Set(cautious.filter((s) => /note|words/i.test(s.path.split(".").filter((part) => !/^\d+$/.test(part)).pop() as string)).map((s) => keyOf(s.path).replace(/\.\d+(?=\.|$)/g, ".*")))];
+    console.info(`B3389 (a) MEASURED: of the ${carried.length} carried, read through the type ${byType.length}; counted as read because the row cannot tell ${cautious.length} (${cautious.reduce((n, s) => n + s.value.length, 0)} characters); of those, keys named note or words ${notes.length}: ${notes.join(", ")}`);
     for (const [group, keys] of byGroup) console.info(`B3389 (a) carried and not read, ${group} (${keys.size}): ${[...keys].join(", ")}`);
     expect(unread.map((s) => s.path)).toEqual([]);
   });
