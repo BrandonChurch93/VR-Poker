@@ -178,17 +178,17 @@
    }
   },
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-   "markedCopySha256": "ec153b165b1a5ee033da2c6e6883dc85cf11705924f22d8485b535a1977b53fb",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "markedCopySha256": "ef5cd4c4c8e5d0f0cac916277e1a808fe22bfcc02fc8f9510a139ec70677aa7e",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "look": {
     "named": {
      "still": "n17.film.png",
-     "sha256": "c22e39d51565e922ceae73a5e5021de337cb49967a2098e131fc84de7dd0b81c"
+     "sha256": "dc0b429813c3ba7df4f9e0ae674ac9158f9ccd21f6f7abc2ef6f9399a4097824"
     },
     "marked": {
      "still": "mk17.film.png",
-     "sha256": "0a8d29dc3bc9bc48b72fad4ea7c275476c02a9a26a5824f6439517e4d07c21a3"
+     "sha256": "9c84d8a2bf1eec6d9d32c3a40c0fd4f1d2f9a205ba4ee8bc5eb7981b63fae9ec"
     },
     "camera": {
      "placeM": [
@@ -278,7 +278,7 @@
    "cards": {
     "marked": {
      "still": "mk.film.rest.png",
-     "sha256": "766f2a085cf063b9addc238420a914b76833adb2fc31d8a515448c6c5df97462"
+     "sha256": "45f143484424182f9eeca7ad24a43419d4caafa748832547cecb765de50b0110"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {

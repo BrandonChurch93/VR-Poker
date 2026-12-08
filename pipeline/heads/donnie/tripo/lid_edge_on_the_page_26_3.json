@@ -3,21 +3,21 @@
  "what": "the lids at 26.3 degrees upright from the seat (the number 26.3 handed to setCamera, 3.0 times): the look held on the player, the look at his cards at frame 33, and eyeBlink 1; the page's own eye shapes at the two looks",
  "tiers": {
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-   "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
    "held": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n26.film.png",
-     "sha256": "b0b390c3323f6d08dd7a52d071797fe4b79efe1bfbf8113018accbe8beb8a2a5"
+     "sha256": "700f21eb1fe8c035eaa139c8f162c3b211a4c81db3bce095a0731080fe172610"
     },
     "marked": {
      "still": "wb26.film.png",
-     "sha256": "ea0c07df5f4665cdfbb501fdfd0efe2518b0dd8e58af9b940bb7ff4020c3de57"
+     "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -76,11 +76,10 @@
        ]
       },
       "crossed": {
-       "columns": 1,
-       "px": 4,
-       "atColumns": [
-        585
-       ]
+       "columns": 0,
+       "px": 0,
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 4
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 31,
@@ -92,7 +91,7 @@
         "greatestPx": 3.5,
         "atColumn": 585
        },
-       "crossedPx": 4
+       "crossedPx": 0
       },
       "darkBeside": {
        "px": 4,
@@ -137,11 +136,10 @@
        "stepColumns": []
       },
       "crossed": {
-       "columns": 1,
-       "px": 3,
-       "atColumns": [
-        693
-       ]
+       "columns": 0,
+       "px": 0,
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 3
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 39,
@@ -153,7 +151,7 @@
         "greatestPx": 3.0,
         "atColumn": 693
        },
-       "crossedPx": 3
+       "crossedPx": 0
       },
       "darkBeside": {
        "px": 2,
@@ -208,7 +206,8 @@
         "atColumns": [
          588,
          591
-        ]
+        ],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 32,
@@ -254,7 +253,8 @@
          696,
          699,
          700
-        ]
+        ],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 41,
@@ -286,15 +286,15 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "named.film.rest.png",
-     "sha256": "2004a79b7e0db4f789698666a3b8331b0d84a0753e8a180c8fc6ddcb149bd5f1"
+     "sha256": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91be58"
     },
     "marked": {
      "still": "wb.film.rest.png",
-     "sha256": "67702b8b7b528dd47acf347e8a09b0fa8800c2fb2dfbbcf7cb9032365fa9e411"
+     "sha256": "4a490269d0d650bbe271442d476d0de71f0bb0f1fa86a17d50dcf50e01951047"
     },
     "tier": "film",
-    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -342,7 +342,8 @@
       "crossed": {
        "columns": 0,
        "px": 0,
-       "atColumns": []
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 0
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 9,
@@ -396,7 +397,8 @@
       "crossed": {
        "columns": 0,
        "px": 0,
-       "atColumns": []
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 0
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 26,
@@ -456,7 +458,8 @@
        "crossed": {
         "columns": 0,
         "px": 0,
-        "atColumns": []
+        "atColumns": [],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 10,
@@ -497,7 +500,8 @@
        "crossed": {
         "columns": 0,
         "px": 0,
-        "atColumns": []
+        "atColumns": [],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 28,
@@ -528,11 +532,11 @@
    "blink": {
     "named": {
      "still": "named.film.blink.png",
-     "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+     "sha256": "9022f75d019deae0528a8e3e815df1e2b23d2087980565c983f42b7934506d4e"
     },
     "marked": {
      "still": "wb.film.blink.png",
-     "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+     "sha256": "9022f75d019deae0528a8e3e815df1e2b23d2087980565c983f42b7934506d4e"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {

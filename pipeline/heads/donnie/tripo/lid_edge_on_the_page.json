@@ -6,15 +6,15 @@
    "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
    "named": {
     "still": "n17.film.png",
-    "sha256": "c22e39d51565e922ceae73a5e5021de337cb49967a2098e131fc84de7dd0b81c"
+    "sha256": "dc0b429813c3ba7df4f9e0ae674ac9158f9ccd21f6f7abc2ef6f9399a4097824"
    },
    "marked": {
     "still": "wb17.film.png",
-    "sha256": "dfb07eb318253a1b9588233b36be53bf9fba8da66ebe55d8c9ad5e23f9de38e0"
+    "sha256": "f44dc7074e7b84386b3dafc865a85b3c55766380c424d7d7602366b9bc96f763"
    },
    "tier": "film",
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
-   "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "camera": {
     "placeM": [
@@ -70,13 +70,10 @@
       "stepColumns": []
      },
      "crossed": {
-      "columns": 3,
-      "px": 16,
-      "atColumns": [
-       554,
-       555,
-       569
-      ]
+      "columns": 0,
+      "px": 0,
+      "atColumns": [],
+      "pxOfTheHighlightsRimLeftOut": 16
      },
      "twoPxInsideTheEnds": {
       "columnsRead": 52,
@@ -88,7 +85,7 @@
        "greatestPx": 5.5,
        "atColumn": 555
       },
-      "crossedPx": 16
+      "crossedPx": 0
      },
      "darkBeside": {
       "px": 12,
@@ -128,12 +125,10 @@
       "stepColumns": []
      },
      "crossed": {
-      "columns": 2,
-      "px": 3,
-      "atColumns": [
-       723,
-       738
-      ]
+      "columns": 0,
+      "px": 0,
+      "atColumns": [],
+      "pxOfTheHighlightsRimLeftOut": 3
      },
      "twoPxInsideTheEnds": {
       "columnsRead": 65,
@@ -145,7 +140,7 @@
        "greatestPx": 4.5,
        "atColumn": 723
       },
-      "crossedPx": 3
+      "crossedPx": 0
      },
      "darkBeside": {
       "px": 4,
@@ -198,7 +193,8 @@
       "crossed": {
        "columns": 0,
        "px": 0,
-       "atColumns": []
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 0
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 54,
@@ -247,7 +243,8 @@
         732,
         733,
         734
-       ]
+       ],
+       "pxOfTheHighlightsRimLeftOut": 0
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 66,
