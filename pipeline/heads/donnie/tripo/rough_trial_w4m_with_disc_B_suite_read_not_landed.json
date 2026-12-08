@@ -464,7 +464,7 @@
  },
  "theLowerLipsRim": {
   "row": "lower lip's top rim at the laugh (B2338 (8)) rough",
-  "w4mB": "AssertionError: expected 0.094 to be greater than or equal to 0.095",
+  "w4mB": "AssertionError: expected 219.7 to be less than or equal to 219",
   "says": "as on w4 (Lum 219.7 against 219): the two cheek shapes and the five colours do not carry it"
  },
  "sheet": {
