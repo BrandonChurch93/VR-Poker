@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_feet.test.ts > zz > feet
+ZZFEET
+  pivotM 0.0450: by arithmetic 0.010; the table alone: feet 0.039 of a card's width in the fan's own plane, 0.019 as the seat's eyes have it (the middle card 0.515 m off), the middles 0.870, the tops 1.729; a night, the made-up player: 0.039 in the plane; as the eyes have it 0.002 to 0.227 over 1261 ticks held, the middle of them 0.027 (first tick 2903: 0.031, 0.634 m off)
+  pivotM 0.0500: by arithmetic 0.106; the table alone: feet 0.113 of a card's width in the fan's own plane, 0.104 as the seat's eyes have it (the middle card 0.513 m off), the middles 0.966, the tops 1.825; a night, the made-up player: 0.113 in the plane; as the eyes have it 0.053 to 0.241 over 1261 ticks held, the middle of them 0.123 (first tick 2903: 0.116, 0.634 m off)
+  pivotM 0.0543: by arithmetic 0.189; the table alone: feet 0.193 of a card's width in the fan's own plane, 0.184 as the seat's eyes have it (the middle card 0.512 m off), the middles 1.049, the tops 1.908; a night, the made-up player: 0.193 in the plane; as the eyes have it 0.116 to 0.260 over 1261 ticks held, the middle of them 0.208 (first tick 2903: 0.202, 0.634 m off)
+  pivotM 0.0580: by arithmetic 0.261; the table alone: feet 0.263 of a card's width in the fan's own plane, 0.252 as the seat's eyes have it (the middle card 0.510 m off), the middles 1.121, the tops 1.980; a night, the made-up player: 0.263 in the plane; as the eyes have it 0.187 to 0.290 over 1261 ticks held, the middle of them 0.282 (first tick 2903: 0.278, 0.634 m off)
+  pivotM 0.0616: by arithmetic 0.330; the table alone: feet 0.332 of a card's width in the fan's own plane, 0.319 as the seat's eyes have it (the middle card 0.509 m off), the middles 1.190, the tops 2.049; a night, the made-up player: 0.332 in the plane; as the eyes have it 0.260 to 0.360 over 1261 ticks held, the middle of them 0.354 (first tick 2903: 0.351, 0.634 m off)
+  pivotM 0.0650: by arithmetic 0.396; the table alone: feet 0.398 of a card's width in the fan's own plane, 0.382 as the seat's eyes have it (the middle card 0.508 m off), the middles 1.256, the tops 2.115; a night, the made-up player: 0.398 in the plane; as the eyes have it 0.310 to 0.428 over 1261 ticks held, the middle of them 0.422 (first tick 2903: 0.421, 0.634 m off)
+  pivotM 0.0700: by arithmetic 0.492; the table alone: feet 0.494 of a card's width in the fan's own plane, 0.475 as the seat's eyes have it (the middle card 0.506 m off), the middles 1.352, the tops 2.211; a night, the made-up player: 0.494 in the plane; as the eyes have it 0.354 to 0.528 over 1261 ticks held, the middle of them 0.522 (first tick 2903: 0.524, 0.634 m off)
+  pivotM 0.0750: by arithmetic 0.589; the table alone: feet 0.590 of a card's width in the fan's own plane, 0.568 as the seat's eyes have it (the middle card 0.505 m off), the middles 1.449, the tops 2.308; a night, the made-up player: 0.590 in the plane; as the eyes have it 0.386 to 0.629 over 1261 ticks held, the middle of them 0.622 (first tick 2903: 0.627, 0.634 m off)
+  pivotM 0.0800: by arithmetic 0.686; the table alone: feet 0.687 of a card's width in the fan's own plane, 0.661 as the seat's eyes have it (the middle card 0.503 m off), the middles 1.545, the tops 2.404; a night, the made-up player: 0.687 in the plane; as the eyes have it 0.419 to 0.731 over 1261 ticks held, the middle of them 0.722 (first tick 2903: 0.731, 0.634 m off)
+  pivotM 0.0850: by arithmetic 0.782; the table alone: feet 0.783 of a card's width in the fan's own plane, 0.754 as the seat's eyes have it (the middle card 0.501 m off), the middles 1.642, the tops 2.501; a night, the made-up player: 0.783 in the plane; as the eyes have it 0.450 to 0.834 over 1261 ticks held, the middle of them 0.822 (first tick 2903: 0.834, 0.634 m off)
+  pivotM 0.0900: by arithmetic 0.879; the table alone: feet 0.879 of a card's width in the fan's own plane, 0.847 as the seat's eyes have it (the middle card 0.500 m off), the middles 1.738, the tops 2.598; a night, the made-up player: 0.879 in the plane; as the eyes have it 0.481 to 0.938 over 1261 ticks held, the middle of them 0.922 (first tick 2903: 0.938, 0.634 m off)
+
+ ✓  unit  tests/zz_feet.test.ts (1 test) 50217ms
+     ✓ feet  50215ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:14:26
+   Duration  53.26s (transform 2.23s, setup 0ms, import 2.85s, tests 50.22s, environment 0ms)
+
