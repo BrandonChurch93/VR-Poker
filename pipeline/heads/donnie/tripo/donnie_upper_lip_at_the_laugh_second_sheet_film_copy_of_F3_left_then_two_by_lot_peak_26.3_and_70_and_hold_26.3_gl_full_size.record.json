@@ -1,0 +1,552 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lot_sheet.py",
+ "says": "film alone, each head file as the join's fit lays the mouth in it: the pair in hand and one trial that is not landed, two columns by lot; rows: the laugh at its peak at 26.3 and at 70, the laugh's hold at 26.3; a copy of F3's laughing face at the left",
+ "notForReaders": false,
+ "sheet": "donnie_upper_lip_at_the_laugh_second_sheet_film_copy_of_F3_left_then_two_by_lot_peak_26.3_and_70_and_hold_26.3_gl_full_size.png",
+ "sha256": "da6775cb504a83ddbe02de63d7ca9de6bb8e0ee1d919d207162a253afbd875d3",
+ "px": [
+  1332,
+  732
+ ],
+ "columns": 2,
+ "columnsOrder": "drawn by lot once, the same in every row; the key is not in the repo",
+ "rowsTopToBottom": [
+  {
+   "says": "film, the laugh at its peak (laughPeakA62f: {\"jawOpen\": 0.6, \"mouthSmileLeft\": 1.0, \"mouthSmileRight\": 1.0, \"cheekSquintLeft\": 0.75, \"cheekSquintRight\": 0.75, \"mouthLowerDownLeft\": 1.0, \"mouthLowerDownRight\": 1.0, \"mouthUpperUpLeft\": 0.25, \"mouthUpperUpRight\": 0.25, \"browOuterUpLeft\": 0.34, \"browOuterUpRight\": 0.38, \"browInnerUp\": 0.36}), each head file as the join's fit lays the mouth in it, 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the mouth, cut 580,440 to 1020,680",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    580,
+    440,
+    1020,
+    680
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh at its own size, not this angle",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1580,
+     400,
+     2020,
+     640
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  },
+  {
+   "says": "film, the laugh at its peak (laughPeakA62f), each head file as the join's fit lays the mouth in it, 70 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the head and the collar, cut 587,330 to 1027,570",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "box": [
+    587,
+    330,
+    1027,
+    570
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh at its own size, not this angle",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1580,
+     400,
+     2020,
+     640
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  },
+  {
+   "says": "film, the laugh's hold between its bursts ({\"mouthSmileLeft\": 0.75, \"mouthSmileRight\": 0.75, \"cheekSquintLeft\": 0.5, \"cheekSquintRight\": 0.5, \"mouthLowerDownLeft\": 0.4, \"mouthLowerDownRight\": 0.4, \"browOuterUpLeft\": 0.34, \"browOuterUpRight\": 0.38, \"browInnerUp\": 0.36}), each head file as the join's fit lays the mouth in it, 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the mouth, cut 580,440 to 1020,680",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    580,
+    440,
+    1020,
+    680
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh at its own size, not this angle",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1580,
+     400,
+     2020,
+     640
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "lightsByRow": {
+  "film, film, the laugh at its peak (laughPeakA62f: {\"jawOpen\": 0.6, \"mouthSmileLeft\": 1.0, \"mouthSmileRight\": 1.0, \"cheekSquintLeft\": 0.75, \"cheekSquintRight\": 0.75, \"mouthLowerDownLeft\": 1.0, \"mouthLowerDownRight\": 1.0, \"mouthUpperUpLeft\": 0.25, \"mouthUpperUpRight\": 0.25, \"browOuterUpLeft\": 0.34, \"browOuterUpRight\": 0.38, \"browInnerUp\": 0.36}), each head file as the join's fit lays the mouth in it, 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the mouth, cut 580,440 to 1020,680": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, the laugh at its peak (laughPeakA62f), each head file as the join's fit lays the mouth in it, 70 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the head and the collar, cut 587,330 to 1027,570": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "film, film, the laugh's hold between its bursts ({\"mouthSmileLeft\": 0.75, \"mouthSmileRight\": 0.75, \"cheekSquintLeft\": 0.5, \"cheekSquintRight\": 0.5, \"mouthLowerDownLeft\": 0.4, \"mouthLowerDownRight\": 0.4, \"browOuterUpLeft\": 0.34, \"browOuterUpRight\": 0.38, \"browInnerUp\": 0.36}), each head file as the join's fit lays the mouth in it, 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the mouth, cut 580,440 to 1020,680": [
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     -0.007,
+     1.61,
+     -0.027
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ]
+ },
+ "lightsSay": "each row is one frame of the page and its cells stand in one light; the film tier's lamp sways, so its place differs from one row's frame to the next and is written row by row",
+ "headFilesDrawnSortedSha256": [
+  "0b429b75365f88bd3f056ee9e87b61c473cd07506a4e615420cee641cf47bbb2",
+  "2bce70721747be1d1fdecfeb6596f27ed541d273ee29d80a6007c258805a701e"
+ ],
+ "keySha256": "72b452ba15b12aa1bf7a248b23e9fd75727d0158bc65c0aed6e7217272a16926"
+}
