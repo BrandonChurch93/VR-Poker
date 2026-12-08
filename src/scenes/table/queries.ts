@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -775,7 +775,8 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   const uz = mz / moved;
   const pushed: string[] = [];
   for (const t of things.list) {
-    if (!isFree(t) || t.where === "air") continue;
+    // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
+    if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
