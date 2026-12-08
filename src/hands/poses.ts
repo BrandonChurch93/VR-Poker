@@ -105,7 +105,7 @@ export const FAN_UP = {
   lookNear: 0.987,
   /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
   lookBackDeg: { left: 30, right: 25 },
-  lookLeanDeg: { left: 25, right: 14 },
+  lookLeanDeg: { left: 40, right: 14 },
   /** The faces turned this far from the line to the eyes, away from the table's middle, degrees: at 0 the man across on the other side has them at 0.21 to 0.23 (the table calls 0.2 shown), at 15 at 0.07. */
   lookAwayDeg: 15,
   show: { out: 0.3, above: 0.41, z: 0.6 },
