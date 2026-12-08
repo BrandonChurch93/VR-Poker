@@ -36,7 +36,8 @@ import { DONNIE_HEAD_NODE_Z_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, throwsHear
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
 /** `via`: the wrist goes by this place on the way there and on the way back, half of `ticks` on each leg. */
-interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean; once?: boolean; via?: Vec3 }
+/** `shake`: while it stays, the wrist goes from `to` to `shake.to` and back, `shake.ticks` ticks each way, at one speed. */
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean; once?: boolean; via?: Vec3; shake?: { to: Vec3; ticks: number } }
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -76,6 +77,14 @@ const nightByHands = (press: string | null) => {
         const b: readonly number[] = via && u <= 0.5 ? via : lead.to;
         const w = via ? (u <= 0.5 ? u * 2 : (u - 0.5) * 2) : u;
         hand.wrist = { p: [a[0]! + (b[0]! - a[0]!) * w, a[1]! + (b[1]! - a[1]!) * w, a[2]! + (b[2]! - a[2]!) * w], q };
+        if (lead.shake && k >= lead.ticks && k < lead.ticks + lead.hold) {
+          const j = k - lead.ticks;
+          const out = Math.floor(j / lead.shake.ticks) % 2 === 0;
+          const f = ((j % lead.shake.ticks) + 1) / lead.shake.ticks;
+          const c = out ? lead.to : lead.shake.to;
+          const d = out ? lead.shake.to : lead.to;
+          hand.wrist = { p: [c[0] + (d[0] - c[0]) * f, c[1] + (d[1] - c[1]) * f, c[2] + (d[2] - c[2]) * f], q };
+        }
       }
       n++;
       return inputs;
@@ -89,6 +98,8 @@ const nightByHands = (press: string | null) => {
     leadRight: (to: Vec3, ticks: number, hold: number, fist = false) => (lead = { side: "right", from: n, ticks, hold, to, work: false, fist }),
     /** A wrist led to a place and back, the fingers left as the source has them. */
     leadTo: (side: HandSide, to: Vec3, ticks: number, hold: number, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: false, via }),
+    /** A wrist led to a place, shaken between it and another while it stays, and led back. */
+    leadAndShake: (side: HandSide, to: Vec3, ticks: number, hold: number, shake: { to: Vec3; ticks: number }) => (lead = { side, from: n, ticks, hold, to, work: false, shake }),
     /** A wrist led slowly to a place, the hand closed while it stays there, opened, and led back. */
     leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false, close: true }),
     /** The hand that holds a thing is led to the place and works the thing there. */
@@ -170,6 +181,12 @@ const inDonniesNode = (world: World, p: readonly number[]): Vec3 => {
 const outOfDonniesMustache = (world: World, p: readonly number[]): number => {
   const n = inDonniesNode(world, p);
   return Math.hypot(...n.map((v, i) => Math.max(DONNIE_MUSTACHE.min[i]! - v, 0, v - DONNIE_MUSTACHE.max[i]!)));
+};
+
+/** How far past the box of his mustache a place of the room is on the axis where it is furthest past it, metres (0 inside it). */
+const pastDonniesMustache = (world: World, p: readonly number[]): number => {
+  const n = inDonniesNode(world, p);
+  return Math.max(...n.map((v, i) => Math.max(DONNIE_MUSTACHE.min[i]! - v, 0, v - DONNIE_MUSTACHE.max[i]!)));
 };
 
 /** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
@@ -517,6 +534,79 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(on.heard.filter(onAMan), told).toEqual([]);
     expect(cuts.map((c) => c.event), told).toContain("use.clippers.mustache.donnie");
     expect(cuts.filter((c) => c.event === "use.clippers.mustache.donnie").every((c) => c.outM <= CUT_AT_MUSTACHE_BAR_M), `${told}; the row's bar ${CUT_AT_MUSTACHE_BAR_M} m`).toBe(true);
+  });
+  // A HAND THAT SHAKES ON THE EDGE (the lead's B3482, Dec 8, 2026: "running clippers that cross the edge between his
+  // mustache and his mullet six times in 30 ticks; print how many buzzes are raised and their spacing in ticks
+  // beside the page's own rule for raising one sound again"). The edge is the top of the box of his mustache grown
+  // by the row's own 0.06 m; the clippers are led to SHAKE_M under it, before his face, and shaken to SHAKE_M over
+  // it and back three times, 5 ticks each way. THE PAGE HOLDS NO RULE FOR RAISING THIS SOUND AGAIN (STATED Dec 8,
+  // 2026, by reading kit/12-SOUND.md, kit/13-SHOP.md and sound/sounds.json: clip.buzz is a row of kind `loop`,
+  // "while the clippers run", and clip.cut a `loop`, "while the clippers are in hair"; neither page gives a gap
+  // between two raisings of one sound; kit/11-TALK.md's rule 7, talk.betweenCausesSeconds, is of lines, not of
+  // sounds). So the count of buzzes is PRINTED and holds no bar. What the row holds: its own premise (six
+  // crossings inside 30 ticks by its own measure), each part cut once and no more, and nothing else heard of the
+  // clippers but use.clippers.skin.donnie.
+  it("running clippers shaken across the edge between Donnie's mustache and his mullet six times in 30 ticks cut each part once; the buzzes after are counted and printed (no bar: the page holds no rule for raising clip.buzz again)", () => {
+    const SHAKE_M = 0.03;
+    const LEG_TICKS = 5;
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const head = world.hands.head.p;
+    n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    const on = play(n, 2 * 30 + 30 + 10, id, "left");
+    const edgeY = DONNIE_MUSTACHE.max[1] + CUT_AT_MUSTACHE_BAR_M;
+    const under = onDrawnHead(world, "Donnie", donnieOwn([UNDER_NOSE[0], edgeY - SHAKE_M, UNDER_NOSE[2]]));
+    const over = onDrawnHead(world, "Donnie", donnieOwn([UNDER_NOSE[0], edgeY + SHAKE_M, UNDER_NOSE[2]]));
+    const COME = 60;
+    n.leadAndShake("left", wristFor(world, under), COME, 6 * LEG_TICKS, { to: wristFor(world, over), ticks: LEG_TICKS });
+    let seen = night.set.shop.dispatchedEvents().length;
+    const soundsBefore = night.set.shop.engine().sounds.length;
+    const tickBefore = world.tick;
+    const said: { event: string; tick: number }[] = [];
+    /** The lead's ticks on which the clippers, by the row's own measure, went from at his mustache to not at it or back. */
+    const crossings: number[] = [];
+    let was: boolean | null = null;
+    let lowY = Infinity;
+    let highY = -Infinity;
+    for (let k = 0; k < 2 * COME + 6 * LEG_TICKS + 60; k++) {
+      night.engine.step(1);
+      const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
+      const shaken = k >= COME - 1 && k < COME + 6 * LEG_TICKS + LEG_TICKS;
+      if (shaken) {
+        const at = pastDonniesMustache(world, p) <= CUT_AT_MUSTACHE_BAR_M;
+        const y = inDonniesNode(world, p)[1];
+        lowY = Math.min(lowY, y);
+        highY = Math.max(highY, y);
+        if (was !== null && at !== was) crossings.push(k + 1);
+        was = at;
+      }
+      const all = night.set.shop.dispatchedEvents();
+      for (const e of all.slice(seen)) if (e.event.startsWith("use.clippers.")) said.push({ event: e.event, tick: k + 1 });
+      seen = all.length;
+    }
+    const rang = night.set.shop.engine().sounds.slice(soundsBefore).filter((x) => x.id === "clip.buzz" || x.id === "clip.cut").map((x) => ({ id: x.id, source: x.source, tick: x.tick - tickBefore }));
+    const buzzes = rang.filter((x) => x.id === "clip.buzz" && x.source === "Donnie").map((x) => x.tick);
+    const spacing = buzzes.slice(1).map((t, i) => t - buzzes[i]!);
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${COME} ticks to ${mm(SHAKE_M)} mm under the edge (the top of his mustache's box and ${CUT_AT_MUSTACHE_BAR_M} m), shaken to ${mm(SHAKE_M)} mm over it and back three times, ${LEG_TICKS} ticks each way, and led back; the clippers went from y ${mm(lowY)} to ${mm(highY)} mm of his head's own file (the edge at ${mm(edgeY)}); by the row's own measure they crossed the edge on the lead's ticks ${crossings.join(", ") || "none"}; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}`).join(", ") || "nothing"}; the sounds it asked for: ${rang.map((x) => `${x.id} from ${x.source} on tick ${x.tick}`).join(", ") || "none"}; BUZZES from Donnie: ${buzzes.length}${spacing.length ? `, the gaps between them ${spacing.join(", ")} ticks` : ""}; the page holds no rule for raising clip.buzz again (kit/12-SOUND.md, kit/13-SHOP.md, sound/sounds.json: a loop, "while the clippers run"), so no bar`;
+    console.log(`MEASURED ${told}`);
+    expect(on.heard.filter(onAMan), told).toEqual([]);
+    expect(crossings.length, told).toBe(6);
+    expect(crossings[5]! - crossings[0]!, told).toBeLessThanOrEqual(30);
+    const events = said.map((x) => x.event);
+    expect(events.filter((e) => e === "use.clippers.mustache.donnie").length, told).toBe(1);
+    expect(events.filter((e) => e === "use.clippers.mullet.donnie").length, told).toBe(1);
+    expect(events.filter((e) => e !== "use.clippers.mustache.donnie" && e !== "use.clippers.mullet.donnie" && e !== "use.clippers.skin.donnie"), told).toEqual([]);
   });
   // NO CUT BEFORE THE BLADE IS AT THE HAIR (the lead's B3301 (4), Dec 8, 2026: "a cut that sounds before the blade is
   // at the hair is a thing he did not do"). The clippers are switched on once over the player's own lap, then led,
