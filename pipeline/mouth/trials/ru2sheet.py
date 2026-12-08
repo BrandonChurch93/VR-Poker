@@ -13,6 +13,8 @@ c6 = tuple(int(v) for v in os.environ.get('RU2CROP6', '390,475').split(',')); c3
 CROPS = {'seat6': (c6[0], c6[1], c6[0] + 600, c6[1] + 270), 'seat': (c3[0], c3[1], c3[0] + 300, c3[1] + 135)}
 POSES = [('the laugh\'s peak, close', 'seat6', 'F1.03_f124'), ('the laugh\'s peak, from the seat', 'seat', 'F1.03_f124'), ('rest, close', 'seat6', 'rest'), ('the smile, close', 'seat6', 'smile'), ('the widest speech shape, close', 'seat6', 'speechWidest')]
 if os.environ.get('RU2ROWS'): POSES = [POSES[int(i)] for i in os.environ['RU2ROWS'].split(',')]  # B3951: a sheet of some of the poses (0 the laugh close .. 4 the widest speech)
+# the page's face stills stand elsewhere in the frame than the take's (the head's own pose): each has its own crop, the same on every kind (env RU2CROP_<still>)
+OWN = {k: (lambda c: (c[0], c[1], c[0] + 600, c[1] + 270))(tuple(int(v) for v in os.environ.get('RU2CROP_' + k, d).split(','))) for k, d in (('rest', '190,555'), ('smile', '160,395'), ('speechWidest', '110,595'))}
 rows = [(t, n, v, s) for t in ('film', 'rough') for n, v, s in POSES]
 CW, CH, M, G = 600, 270, 44, 12
 FOOT = os.environ.get('RU2FOOT', ''); W = Image.new('RGB', (M + (len(kinds) + 1) * (CW + G) + M - G, M + len(rows) * (CH + G) + M - G + 50), (24, 24, 28)); dr = ImageDraw.Draw(W)
@@ -26,7 +28,7 @@ for r, (t, n, v, s) in enumerate(rows):
     W.paste(ref, (M + (CW - rw) // 2, y))
     order = kinds[:]; rng.shuffle(order); line = []
     for i, k in enumerate(order):
-        p = f'{D}/{k}/sal_{t}_{v}_{s}.png'; im = Image.open(p).convert('RGB').crop(CROPS[v])
+        p = f'{D}/{k}/sal_{t}_{v}_{s}.png'; im = Image.open(p).convert('RGB').crop(OWN.get(s, CROPS[v]))
         if im.size != (CW, CH): im = im.resize((CW, CH), Image.LANCZOS)
         W.paste(im, (M + (i + 1) * (CW + G), y)); line.append(f"{LET[i]} = {k} ({p}, sha256 {hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]})")
     key.append(f"row {r + 1}: {t}, {n}: " + '; '.join(line))

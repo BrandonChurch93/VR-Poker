@@ -2578,3 +2578,11 @@ tooth hangs a step lower). 3, the pointed last upper tooth by the cigar, stands 
 TOOLS: `lowstrip.py` now takes `--half <mm>` (the columns' half width; default 45, Vince's upper row runs to -51.6 / +49.2), `--raises`, `--step`;
 `ru2draw.sh` (one draw step; env RU2SET), `ru2chain.sh` / `p9chain.sh` (the chains; stop at the first FAILED), `ru2sheet.py` (the sheet by lot; env RU2ROWS,
 RU2FOOT, RU2CROP6, RU2CROP3; the key goes to its own file, never on the sheet).
+
+THE SHEETS (12:29 PM MT; to the clerk for two readers; the keys go to the clerk and the lead alone and are not written here): sheet 1 on p9's pose, 10 rows
+(`RU2CROP_rest=220,580 RU2CROP_smile=200,420 RU2CROP_speechWidest=170,625 ru2sheet.py p9sheet.png key.txt <stills>/p9 stands ru3`; sha256
+f616809f855e2d89…); sheet 2 on the pose of dafddb6ae, the laugh rows alone (`RU2ROWS=0,1 … <stills>/ru2 stands ru2`; sha256 e85d9b3ed06daa05…; its rest /
+smile / speech stills carried the caption bar and were removed). The page's face stills (rest, smile, the baked widest speech) stand elsewhere in the frame
+than the take's, so each has its own crop in ru2sheet.py. MEASURED on those stills, as it stands against RU3, px differing by over 8 in the mouth crop
+(162,000 px): rest 0 / 0 (film / rough), smile 0 / 0, widest speech 202 / 0. SEEN at the smile: the upper row alone under the upper lip, no lower teeth in
+either build on either tier (cellshare.py cannot split the rows there: it painted part of the upper row as lower; its smile numbers are not used).
