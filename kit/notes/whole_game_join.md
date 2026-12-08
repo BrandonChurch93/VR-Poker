@@ -4224,3 +4224,36 @@ Labels: MEASURED by the joiner unless marked STATED or UNKNOWN.
 - MEASURED by the back reader on e568d02a: tests/faces.sal-laugh-eye-arch film row red (eyeL share 0.634 against 0.65, sag/w 0.062 against 0.05); on no list; mover UNKNOWN; my read alone on 5dd2e808 at 5:11 AM was green (share 0.851).
 - MEASURED, local over c833bf2b: 0651d4b1, 13608f18, 1dee7d3b, 97c82197, 9fdbc70f, 6c540572, 34f855bc, 2c772e2f, 6189dcc7 (money.drop as one link), 8a51cdfbd533c8f08666b63f6925a778ddd14f4c (the sound's 113a7c84; src/sound/player.ts resolved as its owner writes it; PLAYED.md made again, `--check` exit 0; tsc exit 0 on its tree), af4280c7039602546ebdfe9cbd2e3569e3884cbd (Sal's second's 2b803ae4, last). Reccheck 15 named 0 differ on the last two; marks 46. The superseded local lay 155045bb is kept on wg-n5-keep2.
 - Running: lid-rim and eye-arch alone on c7098923 and be55fc0b; then the nine links' reads on 6189dcc7; then the sound's and the take-off's.
+
+### Heartbeat, clock read 10:48:08 AM MT, Dec 8
+
+#### RED BY NAME on `agent/whole-game-upper` (pushed top c833bf2beb31279b5edf9b7c5c72fa9a3e8e1ea9), as the lead's words stand at this clock read
+
+Each line: file, rows, the last numbers MEASURED on the line (or STATED with who), the mover where one is named.
+
+- tests/men.headcost, 4 rows (B3737 (1); the bar stays 0, no pin moved).
+- tests/men.pacestep, 2 rows.
+- tests/table.throwman, 1 row (Donnie's night row).
+- tests/faces.smile-scowl, 1 row, Sal's smile: film eye L 0.808 against 0.736 (MEASURED on c833bf2b). Mover c7098923 (B3761 (1)).
+- tests/faces.laugh-shapes "Sal hits B1230 (1)", 1 row, and tests/faces.laugh-squeeze "Sal (F1.03)", 1 row: film L lid ratio 0.769 against 0.736 (MEASURED on c833bf2b) (B3821 (3)).
+- tests/head.sal-b2814-l75-lid-split, 1 row: film R arch -4.04 against -1.0 (MEASURED on c833bf2b).
+- tests/head.sal-b2960c-laugh-undereye-patches, 1 row: 12 dark points (MEASURED on c833bf2b).
+- tests/scene.sal.lid-edge-and-glint 1, tests/scene.sal.lip-rim 2, tests/scene.sal.rough-lid-dots-and-crease 1 (the first mouth's rows, B3821 (3)).
+- tests/scene.sal.lower-lip-step.browser, 1 row.
+- tests/scene.sal.b707-sip-look, 1 row: 16 against under 16. Mover 8285611b (the men's 0e6bacd9).
+- tests/scene.donnie.mouth-inside, film, 1 row.
+- tests/world.donnie.eyewhite, 2 rows.
+- tests/world.vince.eyewhite, film, 1 row: L 41 px d 7.2 against 6 (MEASURED on e568d02a and on the local 6189dcc7). Mover f46038e35c16ad4a23b1c14d3bd3074136cdfa68 (lay of the faces' 2bad8517; B3841 (1); the mend is the light's).
+- tests/page.b2821, 1 row: upgrade 57 requests, 1 failed (the old main script, 404). Mover 479f95d09bec9f8c1dc6992653947e4369c5af97 (lay of the page's f0750ca1; MEASURED by the third reader twice, green on 9686c028). On the list until the page's d56e55e3 is laid (B3858 (1)).
+- tests/scene.sal.lid-rim.browser, 1 row: blink_half eyeL rough 189.5 against film 174.2 + 15 (diff +15.3). Mover c70989236a5b4ec4378df2211b2017188307f71c (lay of the first mouth's e07e3969); green on be55fc0b (+7.5), each read alone (B3869 (1), (2)). MEASURED still red with the same numbers on the local 6189dcc7, which holds the first mouth's 127892bc.
+- tests/faces.sal-laugh-eye-arch, film, 1 row: eyeL share 0.6338 against 0.65 (sag/w 0.062 against 0.05). Mover c7098923; green on be55fc0b (0.851, 0.019) (B3869 (2)). MEASURED green on the local 6189dcc7 (eyeL share 0.752, sag/w 0.036).
+- the sleeve-reach rows 262 / 264 (B3668).
+- tests/page.b3635-reload, film case (comes with the page's 1c8484f2, local): 66.66 s against 5 s, STATED by its builder.
+- Left the list: tests/faces.vince-laugh-v1, green on c833bf2b (gap 0.2455 IOD against the cap 0.283), MEASURED.
+
+ON NO LIST, mover UNKNOWN: tests/scene.sal.b2617-laugh-eye-opening.browser, film row (MEASURED by the back reader on e568d02a: mid height 28.8% R and 33.8% L against [16.0%, 26.0%]); tests/page.b3635-reload, rough case (STATED red by its builder: 4.60, 5.05, 5.14 s against 5 s; comes with a local link, not on the pushed top).
+
+#### Reads of the nine local links on 6189dcc7, MEASURED so far
+
+- tsc exit 0; tests/world.hand.skin.seat 3 of 3 (nights, 19.25 s); tests/world.sal.bodymask 4 of 4 (browser, 24.14 s).
+- `npx vitest run --project browser` on 5 files (tests/scene.sal.lid-rim.browser, tests/world.vince.eyewhite, tests/world.donnie.eyewhite, tests/scene.sal.eyewhite-film.browser, tests/faces.sal-laugh-eye-arch), 555.11 s: 2 files passed, 3 failed; 16 rows: 10 passed, 4 failed, 2 expected. The 4 failed are all on the list above (lid-rim 1, world.vince.eyewhite film 1, world.donnie.eyewhite 2).
