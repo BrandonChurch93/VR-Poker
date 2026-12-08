@@ -105,16 +105,27 @@ export const sipRowOf = (hold: readonly HoldPose[]): SipRow | null => {
  * the lips or on the way down he lowers as the clip does. Every step is a step of the clip beside the one
  * before it, so the glass never moves faster than in a whole sip.
  */
+/**
+ * A CUT SIP IS WALKED OUT (the lead's B2623 (1), laid by his B2679 (2) and B2708, Dec 7, 2026; written by the
+ * holds' builder, laid on this file by the men's builder). After
+ * the glass stands (and from a cut before the grab) the hand goes on along the clip's own steps away from the glass,
+ * this many at the most, or to the clip's end: Donnie's whole way out (5 or 6 steps), Vince's to the step his hand
+ * is at rest on (11 after `back`, to step 1 before the grab). MEASURED by him Dec 7 on 319aebc1 with his trial of
+ * src/scenes/men/drawn.ts, rough, yaw 0, cuts by every game and react action with a point of the hand more than
+ * 2 mm inside the standing glass: Vince 1,109 of 7,828 with 7 steps, 748 with 9, 462 with 10, 0 with 11.
+ */
+export const OUT_MOST_STEPS = 11;
 export const wayHomeOf = (row: Readonly<SipRow>, step: number): number[] | null => {
-  if (step <= row.grab || step >= row.back) return null;
+  const lo = Math.max(0, row.grab - OUT_MOST_STEPS), hi = Math.min(row.steps - 1, row.back + OUT_MOST_STEPS);
+  if (step <= lo || step >= hi) return null;
   const out: number[] = [];
-  if (step < row.top) for (let s = step - 1; s >= row.grab; s--) out.push(s);
-  else for (let s = Math.max(step, row.lowers) + 1; s <= row.back; s++) out.push(s);
+  if (step < row.top) for (let s = step - 1; s >= lo; s--) out.push(s);
+  else for (let s = Math.max(step, row.lowers) + 1; s <= hi; s++) out.push(s);
   return out;
 };
 
 /** The most drawn steps any way home of a sip takes. */
-export const longestWayHome = (row: Readonly<SipRow>): number => Math.max(row.top - 1 - row.grab, row.back - row.lowers);
+export const longestWayHome = (row: Readonly<SipRow>): number => Math.max(row.top - 1 - row.grab + row.grab - Math.max(0, row.grab - OUT_MOST_STEPS), row.back - row.lowers + Math.min(row.steps - 1, row.back + OUT_MOST_STEPS) - row.back);
 
 /**
  * THE WAY TO REST OF A SIP THAT HIS REST CUTS (the lead's rulings B1027 (4), "the clips' own steps home", B1123

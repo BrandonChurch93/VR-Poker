@@ -36,6 +36,20 @@ type Over = { stepsOver: number; longestMm: number };
 type Wrist = Over & { beforeGrab: Over; between: Over; afterBack: Over; rest: Over };
 type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: Wrist; L: Wrist; hand: Part; forearmAndCuff: Part; reads0: boolean };
 const ROWS: Row[] = [];
+// CUT BY ANOTHER ACTION, `--cuts` (the lead's B2577 (3) and B2590, Dec 7, 2026). The rows above cut a sip by his rest
+// alone. The game cuts a sip by any action of kind "game" or "react" (src/scenes/sal/puppet/system.ts: "by the game,
+// by a reaction, by a line of his"), and then the hand walks the sip's own steps to the glass's place only
+// (`wayHomeOf`, src/scenes/men/sip.ts) before the action's poses are mixed in. With `--cuts`, at the look nearest a
+// shoulders' yaw of 0 alone: every sip cut after each of its steps by every action of the list and each variant,
+// CUT_STEPS drawn steps read after each cut; on every drawn step the glass stands at its place (`holdsGlassAt` false)
+// and the hold is within 250 mm of it, the hand's points against the glass (B1161: more than 2 mm inside its wall or
+// its hollow). `gameAndReact` is the bar's count; `business` (his idle business, which starts only when he is free)
+// is read the same way and printed apart. Written to and checked against src/scenes/men/sipcuts.rows.json.
+type CutCount = { cuts: number; cutsInside: number; drawnStepsInside: number; drawnStepsInWall: number; drawnStepsInHollow: number; deepestMm: number; deepestAt: string };
+type CutRow = { man: string; tier: string; lookDegrees: number; yawAtRest: number; gameAndReact: CutCount; business: CutCount; byAction: Record<string, { kind: string; cuts: number; cutsInside: number; deepestMm: number }>; reads0: boolean };
+const CUTS: CutRow[] = [];
+const CUTS_MODE = process.argv.includes("--cuts");
+const CUT_STEPS = 24;
 const BODIES: Record<string, string> = {};
 const r1 = (x: number): number => Math.round(x * 10) / 10;
 const main = async () => {
@@ -51,6 +65,20 @@ const main = async () => {
   if ((write || check) && (arg("--tier") || only.length || dir)) throw new Error("--write and --check read both men on both tiers from the tree's bodies: no --tier, --man or --dir with them");
   for (const tier of arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) await read(T, tree, tier, only, dir);
   if (!write && !check) return;
+  if (CUTS_MODE) {
+    const out = {
+      about: "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --cuts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256), at the look nearest a shoulders' yaw of 0: every sip cut after each step by every action and variant of the list, `drawnStepsRead` drawn steps read after each cut; the hand's points more than `insideMm` mm inside the standing glass's wall or hollow. `gameAndReact` is what can cut a sip; `business` is printed apart.",
+      insideMm: 2, drawnStepsRead: CUT_STEPS, bodies: BODIES, rows: CUTS,
+    };
+    const file = `${T}/scenes/men/sipcuts.rows.json`;
+    const text = `${JSON.stringify(out, null, 1)}\n`;
+    const said = `${file.replace(`${tree}/`, "")}: ${CUTS.length} rows; cuts by game and react with a point inside ${CUTS.map((r) => `${r.man} ${r.tier} ${r.gameAndReact.cutsInside} of ${r.gameAndReact.cuts}`).join(", ")}`;
+    if (write) { writeFileSync(file, text); console.log(`written ${said}`); return; }
+    const same = readFileSync(file, "utf8") === text;
+    console.log(`${same ? "same" : "DIFFERS"}  ${said}`);
+    if (!same) process.exitCode = 1;
+    return;
+  }
   // the band: from the row nearest 0 outward on each side while every row reads 0 on both tiers; null where the row nearest 0 reads
   const bandBy = (man: string, is0: (r: Row) => boolean): unknown => {
     const yaws = [...new Set(ROWS.filter((r) => r.man === man).map((r) => r.yawAtRest))].sort((a, b) => a - b);
@@ -87,6 +115,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
   const { joinDonnie, seatDonnie } = await import(`${T}/scenes/donnie/built/man`);
   const { longestWayToRest } = await import(`${T}/scenes/men/sip`);
   const { ACTIONS } = await import(`${T}/scenes/sal/puppet/actions`);
+  const { holdsGlassAt } = await import(`${T}/scenes/men/holds`);
   const { readTheList } = await import(`${T}/sound/testing/listread`);
   const { headOf } = await import(`${T}/faces/head`);
   const { kindOf } = await import(`${T}/scenes/table/kinds`);
@@ -97,7 +126,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
   const handed = bound?.heldLookPoint ? "handed through heldLookPoint, as the puppet hands it" : "written raw (this tree has no src/scenes/men/lookbound.ts)";
   const k = config.clock.tickHz / config.clock.puppetStepHz;
   const BAR = 60, IN_MM = 2, NEAR = 0.25, ARM_NEAR = 0.55;
-  const WANT = [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20];
+  const WANT = CUTS_MODE ? [0] : [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20];
   await readTheList();
 
   // the glass as the page draws it (the night tool's drawnGlassOf, wallOf, wallAt, hgWhere)
@@ -238,9 +267,55 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     console.log(`${who} ${tier}: the look's point ${handed}`);
     console.log(`${who} ${tier}: glass.${who} stands with its middle at ${thing.p.map((x: number) => x.toFixed(4)).join(", ")}; hand ${count(parts.hand)} points, forearm and cuff ${count(parts.arm)} points; the look's shoulders' yaw at rest in the test's own world ${yawWas.toFixed(1)} degrees; over a round of looks ${Math.min(...yaws).toFixed(1)} to ${Math.max(...yaws).toFixed(1)} degrees`);
     Object.assign(s, asWas);
+    const readCuts = (pick: { deg: number; yaw: number }): void => {
+      const none = (): CutCount => ({ cuts: 0, cutsInside: 0, drawnStepsInside: 0, drawnStepsInWall: 0, drawnStepsInHollow: 0, deepestMm: 0, deepestAt: "" });
+      const sum = { gameAndReact: none(), business: none() };
+      const byAction: CutRow["byAction"] = {};
+      for (const [name, row] of man.sips as Map<string, any>) {
+        const short = name.replace(`${low}.action.`, "");
+        const sip = { action: "sip", variant: variantOf(name, man.sips.size), since: T0, line: null, lineSince: 0 };
+        const whole = () => write({ action: "sip", variant: sip.variant, actionSince: T0, actionUntil: T0 + row.steps * k, before: rest, befores: [rest], cut: false, cutOf: null });
+        for (const action of Object.keys(ACTIONS)) {
+          const kind = String(ACTIONS[action].kind);
+          if (action === "sip" || (kind !== "game" && kind !== "react" && kind !== "business")) continue;
+          const c = kind === "business" ? sum.business : sum.gameAndReact;
+          const a = (byAction[action] ??= { kind, cuts: 0, cutsInside: 0, deepestMm: 0 });
+          for (let v = 0; v < (ACTIONS[action].variants ?? 1); v++) for (let last = 0; last < row.steps - 1; last++) {
+            const since = T0 + (last + 1) * k;
+            whole(); at(T0 + last * k);
+            let hit = false;
+            for (let e = 0; e < CUT_STEPS; e++) {
+              write({ action, variant: v, actionSince: since, actionUntil: since + 60 * k, before: sip, befores: [sip, rest], cut: true, cutOf: sip });
+              at(since + e * k);
+              if (holdsGlassAt(who, shown.now, man.clips.get(shown.now.name)?.steps)) continue;
+              if (holdR.getWorldPosition(holdP).distanceTo(mid) > NEAR) continue;
+              const g = against("hand");
+              if (!g.wall && !g.hollow) continue;
+              hit = true;
+              c.drawnStepsInside++;
+              if (g.wall) c.drawnStepsInWall++;
+              if (g.hollow) c.drawnStepsInHollow++;
+              if (r1(g.mm) > c.deepestMm) { c.deepestMm = r1(g.mm); c.deepestAt = `${short} cut after step ${last} by ${action}.${v}, drawn step ${e + 1} after the cut, ${g.bone}`; }
+              a.deepestMm = Math.max(a.deepestMm, r1(g.mm));
+            }
+            c.cuts++; a.cuts++;
+            if (hit) { c.cutsInside++; a.cutsInside++; }
+          }
+        }
+      }
+      BODIES[`${low}-body.${tier}.glb`] = createHash("sha256").update(readFileSync(`${dirOf(low)}/${low}-body.${tier}.glb`)).digest("hex");
+      CUTS.push({ man: who, tier, lookDegrees: pick.deg, yawAtRest: r1(pick.yaw), gameAndReact: sum.gameAndReact, business: sum.business, byAction, reads0: sum.gameAndReact.cutsInside === 0 });
+      const said = (c: CutCount) => `${c.cutsInside} of ${c.cuts} cuts with a point of the hand more than ${IN_MM} mm inside the standing glass; drawn steps so ${c.drawnStepsInside} (its wall at ${c.drawnStepsInWall}, its hollow at ${c.drawnStepsInHollow}); the deepest ${c.deepestMm.toFixed(1)} mm${c.deepestAt ? ` (${c.deepestAt})` : ""}`;
+      console.log(`${who} ${tier} look ${pick.deg} degrees round, the shoulders' yaw at rest ${pick.yaw.toFixed(1)}: a sip cut by another action, ${CUT_STEPS} drawn steps read after each cut`);
+      console.log(`  game and react: ${said(sum.gameAndReact)}`);
+      console.log(`  business, printed apart: ${said(sum.business)}`);
+      const reading = Object.entries(byAction).filter(([, x]) => x.cutsInside > 0);
+      console.log(`  actions that read: ${reading.length} of ${Object.keys(byAction).length}${reading.length ? `: ${reading.map(([n, x]) => `${n} ${x.cutsInside} of ${x.cuts} (${x.deepestMm.toFixed(1)} mm)`).join("; ")}` : ""}`);
+    };
     for (const want of WANT) {
       const pick = scan.reduce((a, x) => (Math.abs(x.yaw - want) < Math.abs(a.yaw - want) ? x : a));
       lookAt(pick.deg);
+      if (CUTS_MODE) { readCuts(pick); continue; }
       const over: Record<"R" | "L", string[]> = { R: [], L: [] };
       const worst: Record<"R" | "L", { mm: number; where: string }> = { R: { mm: 0, where: "" }, L: { mm: 0, where: "" } };
       const hg = { hand: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] }, arm: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] } };
