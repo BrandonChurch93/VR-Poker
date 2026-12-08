@@ -1560,3 +1560,33 @@ column; front depth buffer, 0.5 mm a px, the recipe's laugh):
 for each 1 mm of knob; the rough's row starts 1.3 mm lower. UH's film is U6's film and UH's rough is U5's rough, byte for byte (blobs
 f14de916, aa5e04ea). Recipes: sal.U1.json to sal.U6.json, sal.UL.json, sal.UH.json. `up3sheet.py` lays the readers' sheet (a copy of F1 at
 the left, three kinds by lot in every row, the key to a file alone); sheet up3 (base, UL, UH; sha256 begins 49244a7bc26df931) is outside the tree.
+
+## B3571 (2): Sal's lower row on the game's take, counted by B2434 (4)'s bar (5:09 AM MT, Dec 8)
+
+`up3count.py <paint.png> name=dir ...` reads the stills of `saltake.sh` (F1.03, frame 124, list read; tree b09bcdfe5, head 8739fea96) and a /tmp copy of
+F1's laughing mouth by one mask and paints the mask beside each cell (white upper teeth, yellow lower teeth, blue the opening's dark). A tooth cell:
+saturation under 0.40, lightness over 60, hue over 22 degrees (the lip's rim reads hue 17, the teeth 26 to 30), in a joined piece of 12 px or more
+touching the opening's dark grown by 3 px, inside the dark's columns (the cigar's ring is left out). The bar: 0.15 to 0.35, the lower strip over the
+upper strip, each the median px a column over the columns where both rows show. A leading `+` marks a kind that is held to the bar (exit 1 outside).
+MEASURED (the copy 0.231 from 64 of its 87 upper columns); knob = film / rough mm over the base recipe's lowerRowUpAtJawOpenMm (-10.0 / -9.5):
+
+| kind | rough front 13.3 | rough seat 26.3 | film front 13.3 | film seat 26.3 |
+|---|---|---|---|---|
+| base | none (0 lower px) | none (0 lower px) | 0.054 (8 columns) | 0.231 (23 columns) |
+| UA +5 / +10 | 0.103 | 0.231 | 0.107 | 0.308 |
+| UC +6.5 / +12 | 0.194 (55 of 241) | 0.259 (34 of 119) | 0.214 (48 of 269) | 0.400 (34 of 129) |
+| UB +8.5 / +13.5 | 0.226 (69 of 241) | 0.286 (43 of 119) | 0.304 (72 of 269) | 0.462 (40 of 129) |
+| UL +21.5 / +27.5 | 0.730 | 0.929 | 0.679 | 0.846 |
+| UH +26 / +29.5 | 0.871 | 1.071 | 1.000 | 1.231 |
+
+Red first: the base is outside in 3 of 4 cells. Rough is in the bar from both views by UC and UB; film by no kind drawn (UA under at the front, UC and
+UB over from the seat). SEEN on the painted masks: the copy's lower strip sits under the middle of the upper row; UA, UC and UB show it at the cigar's
+end only. UA, UB, UC: 0 points through flesh on 16 faces, each tier (fit logs). Recipes: sal.UA.json, sal.UB.json, sal.UC.json. Sheet up4 (base, UC,
+UB; sha256 begins ad7df069c47824ad) is outside the tree.
+
+`bakeshape.py <in.glb> <out.glb> shape=weight ...` (B3571 (3)) makes a /tmp copy of a head that shows named shapes at fixed weights whatever the page
+sets: weight x the shape's steps added to the base, the shape's own steps set to 0. Only for draws to be counted, never a head to land.
+
+`emptytri.py <in.glb> <out.glb> <triangle>` (B3532 (1)) empties one triangle of the head's skin part for a draw. MEASURED on the page over b09bcdfe5
+(far_frame.mjs, rough, seed 2, tick 3,998, night.open, eye 0,1.25,0.898, 13.3 degrees, 1,280 by 720): Vince's rough as is against triangle 11914
+emptied: 5 px differ (579,447; 580,458; 581,469; 581,470; 582,480), 0 at 70 degrees.
