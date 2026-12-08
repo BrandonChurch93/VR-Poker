@@ -95,14 +95,14 @@ const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: 
 };
 /** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
 export const FAN_UP = {
-  look: { out: 0.25, above: 0.24, z: 0.52 },
+  look: { out: 0.1925, above: 0.2906, z: 0.6074 },
   /**
    * While the other hand draws a card from it the fan is held nearer: this share of the way out from the seat's eyes
    * along the line of sight to its place at the look, so it stands at the same place in the seat's picture, and the
    * other hand's wrist comes to any of its cards within 0.50 m of its own shoulder (ruling B732, 2: at 1 the pinch
    * point is 0.654 m from that shoulder and the hand is 0.09 m long from the wrist to the pinch).
    */
-  lookNear: 0.76,
+  lookNear: 0.987,
   /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
   lookBackDeg: { left: 30, right: 25 },
   lookLeanDeg: { left: 25, right: 14 },
