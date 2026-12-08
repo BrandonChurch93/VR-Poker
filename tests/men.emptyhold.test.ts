@@ -33,7 +33,21 @@
 //   Donnie, yaw 20.0:  0 over the bar; over 60 mm on 12672 of 24992, the longest 88.6 mm, the whole sip's own 88.5 mm.
 // So with the hand empty the point goes over 60 mm on the whole sip itself, for both men: those steps are the
 // clips' own (the men's builder's files) and pass this row's bar by the "own step plus 1.0 mm" clause alone. What
-// is red is what a cut adds on top: Vince, yaw 0. Its cause is not read here.
+// is red is what a cut adds on top: Vince, yaw 0.
+//
+// THE LEAD'S RULING (B3245, Dec 7): no bar of its own on the whole, uncut sips (nothing is drawn at that point with
+// the hand empty, and the wrist's rows cover the hand); this row stays as written, an expected fail by name for
+// Vince at yaw 0, ranked under the four NOT MET rows of tests/men.moneyfar.test.ts.
+//
+// WHAT MOVES ON THE RED STEPS. MEASURED by a scratch dump of this stage on 2b726f5f (Vince rough; no commit): the
+// whole sip.2 at yaw 0 turns the shoulders from 0.000 to -5.360 degrees on steps 40 to 44 and back at about 1.2
+// degrees a step on steps 46 to 49. Cut after step 42, the turn goes on to -7.513 by drawn step 3 and comes back
+// at 0.250 degrees a step (the look's band) on drawn steps 4 to 8, the sip's steps 46 to 50: the hold's point's
+// step there 57.38, 59.20, 60.47, 60.35, 59.19 mm against the whole sip's 52.67, 54.25, 55.25, 54.90, 57.25. All
+// 1364 steps over the bar lie where the turn moved 0.25 degrees and the whole sip's own turn on that step is 1.09
+// to 1.20 degrees. So the turn moves less than the sip's own there, not more. A count with the band at 0 reads 0
+// over the bar, but only because the whole sip then has no turn and its own steps grow (over 60 mm on 14256 drawn
+// steps against 4972): a count, not a proof, and no mend. kit/notes/men_glass_holds.md has the rows.
 //
 // THE ROWS. One bar row a man, tier and look, red by name where it is NOT MET (an expected fail, never a failing
 // row); before each, one row a sip and a kind of cutter that reads its cuts (the lead's B2996 (b): long rows are
