@@ -407,6 +407,12 @@ let nearZ = NaN;
 /** The place (x, z) the pile's rule was last asked at in this fall. */
 let askedX = NaN;
 let askedZ = NaN;
+// What covers the place last asked at: the flat things of `nearList` that lie (in no hand, on the table or the
+// floor, on no way unless they stand yet) and whose outline holds (askedX, askedZ), in the list's own order.
+// None of that changes with the height asked at, nor while the fall is played; so the rule asked again at that
+// place reads these and looks through no others. `coverSelfAt`: how many of them come before the copy in the list.
+const coverList: Thing[] = [];
+let coverSelfAt = 0;
 // The other walk of a tick played ahead is a falling piece's, for a standing thing's edge to come down on
 // (movePiece). What it can come down on is the same things through the whole fall: those not flat that lie on
 // the table or the floor, in no hand and on no way. `edgeList` holds them in the list's own order, read from
@@ -422,6 +428,7 @@ export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   askedX = NaN;
   askedZ = NaN;
   nearList.length = 0;
+  coverList.length = 0;
   edgeList.length = 0;
   edgeRead = false;
 };
@@ -430,6 +437,7 @@ export const aheadEnds = (): void => {
   nearOf = null;
   nearFrom = null;
   nearList.length = 0;
+  coverList.length = 0;
   edgeList.length = 0;
   edgeRead = false;
 };
@@ -450,11 +458,9 @@ const edgesFor = (list: readonly Thing[], self: Thing): readonly Thing[] => {
   }
   return edgeList;
 };
-/** The list the pile's rule walks for `self` at (x, z): the things near, while its fall is played ahead; else the list. */
+/** The things near (x, z), a place of finite numbers, for the copy whose fall is played ahead (asked by pileAhead alone). */
 const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): readonly Thing[] => {
-  if (self !== nearOf || list !== nearFrom) return list;
   if (Math.abs(x - nearX) <= NEAR_REACH_M && Math.abs(z - nearZ) <= NEAR_REACH_M) return nearList;
-  if (!Number.isFinite(x) || !Number.isFinite(z)) return list;
   // Read anew about this place (the one walk of the whole list; counted as one).
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
@@ -468,16 +474,64 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
   }
   return nearList;
 };
-const pileUnderAt = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
-  const list = nearOf === null ? all : nearTo(all, self, x, z);
-  if (nearOf !== null && self === nearOf && all === nearFrom) {
-    if (x === askedX && z === askedZ) {
-      PILE_TALLY.sameAsks++;
-      PILE_TALLY.sameLooks++;
+/**
+ * The pile's rule for the copy whose fall is played ahead, at a place of finite numbers. It is `pileUnderAt`'s
+ * rule test for test: the tests that do not read the height asked at (is it the copy; has it a place; is it
+ * within FAR; does it lie; is it flat; does its outline hold the place) are made once for a place, and those
+ * that do are made at each asking, of what passed, in the list's order. Every test only passes a thing by,
+ * so the things that pass them all, and the order they are met in, are pileUnderAt's. That the two give one
+ * number to the last bit, and one fall tick for tick, is held by two rows of tests/table.letgo.test.ts.
+ */
+const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
+  PILE_TALLY.walks++;
+  if (x === askedX && z === askedZ) {
+    PILE_TALLY.sameAsks++;
+  } else {
+    const list = nearTo(all, self, x, z);
+    PILE_TALLY.things += list.length;
+    coverList.length = 0;
+    coverSelfAt = 0;
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (g === self) {
+        coverSelfAt = coverList.length;
+        continue;
+      }
+      if (!g || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+      const dx = x - g.p[0];
+      if (dx > FAR || dx < -FAR) continue;
+      const dz = z - g.p[2];
+      if (dz > FAR || dz < -FAR) continue;
+      if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
+      const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
+      if (!kind || !kind.flat) continue;
+      if (footprintHolds(g, x, z, kind)) coverList.push(g);
     }
     askedX = x;
     askedZ = z;
   }
+  PILE_TALLY.things += coverList.length;
+  let top = -Infinity;
+  const here = y !== NOT_THERE_YET;
+  pileThing = undefined;
+  for (let k = 0; k < coverList.length; k++) {
+    const g = coverList[k];
+    if (here && isLow(g.kind) && !g.data?.path) continue;
+    const gy = here ? baseY(g) : g.p[1];
+    if (gy > y) continue;
+    const kind = KINDS[g.kind]!;
+    const gTop = gy + kind.size[1] / 2;
+    if (!(gTop > top)) continue;
+    if (here && isLow(self.kind) && gy - kind.size[1] / 2 >= y - KINDS[self.kind]!.size[1] / 2 - 1e-6) continue;
+    // Two at the very same height: the earlier of the list is the lower.
+    if (gy === y && k >= coverSelfAt) continue;
+    top = gTop;
+    pileThing = g;
+  }
+  return Math.max(0, top - groundYAt(x, z));
+};
+const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
+  if (nearOf !== null && self === nearOf && list === nearFrom && Number.isFinite(x) && Number.isFinite(z)) return pileAhead(list, self, x, y, z);
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
   let top = -Infinity;

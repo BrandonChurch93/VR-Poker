@@ -455,7 +455,7 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     expect(asks, "times asked at the place last asked at").toBeGreaterThan(100);
     expect(looks, "times of those the rule looked through the things again").toBe(0);
   });
-  it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at four heights", () => {
+  it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place", () => {
     const { world } = night();
     let asked = 0;
     let held = 0;
@@ -477,11 +477,15 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
         const before = PILE_TALLY.things;
         if (near) aheadBegins(list, copy);
         try {
-          for (const [x, z] of way) for (const y of [t.p[1], t.p[1] + 0.0005, t.p[1] + 0.02, 1.4]) {
-            copy.p[0] = x;
-            copy.p[1] = y;
-            copy.p[2] = z;
-            out.push(pileUnder(list, copy), pileAt(list, copy, x + 0.003, z - 0.002));
+          for (const [x, z] of way) {
+            // Six heights at one place, one after the other (asked again at the place last asked at), then a place beside it, twice.
+            for (const y of [t.p[1], t.p[1] + 0.0005, t.p[1] + 0.02, 1.4, t.p[1] - 0.0003, TABLE.feltY + 0.0004]) {
+              copy.p[0] = x;
+              copy.p[1] = y;
+              copy.p[2] = z;
+              out.push(pileUnder(list, copy));
+            }
+            out.push(pileAt(list, copy, x + 0.003, z - 0.002), pileAt(list, copy, x + 0.003, z - 0.002));
           }
         } finally {
           aheadEnds();
