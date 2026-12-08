@@ -71,8 +71,8 @@ const WITHIN_NIGHT_M = 0.015;
 /** The lead's B3525 (2): over the ticks of a line he says, the sum within this of the drawn head's point. 0.05 mm. */
 const LINE_WITHIN_M = 0.00005;
 const mm = (m: number): string => (m * 1000).toFixed(1);
-/** A move, to the hundredth of a millimetre: the two largest moves are held against each other. */
-const mm2 = (m: number): string => (m * 1000).toFixed(2);
+/** A move, to the thousandth of a millimetre: the two largest moves are held against each other (the lead's B3435: "no number is rounded to pass"). */
+const mm2 = (m: number): string => (m * 1000).toFixed(3);
 /** To the thousandth of a millimetre: the line bar is 0.05 mm (the lead's B3435: "no number is rounded to pass"). */
 const mm3 = (m: number): string => (m * 1000).toFixed(3);
 
@@ -341,11 +341,15 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
   //   2. Donnie: his laugh laid over the action he is in (src/scenes/men/laughover.ts). MEASURED seed 2, ticks 4331 to
   //      4359: a laugh laid whole under the line D1.r02, the sum 41.4 to 53.0 mm off; on tick 4360, the laugh over, 1.4 mm.
   //      NOW: the sum lays the laugh's turns of spine_1, spine_2 and chest (src/scenes/men/headsum.ts, `standOver`).
-  // THE MOVE ROW, NOT MET (B3413, B3435), MEASURED 2:14 to 2:31 AM MT, the slice's largest move in a tick against the
-  // drawn head's own largest, both on the same tick:
-  //   seed 2:    Vince 29.72 against 29.69 mm (tick 33592), 0.03 mm over; Donnie 41.82 against 41.88 mm (tick 4360).
-  //   seed 1987: Vince 50.81 against 50.74 mm (tick 35200), 0.07 mm over; Donnie 31.72 against 31.73 mm (tick 38952).
-  //   seed 3:    Vince 50.80 against 50.74 mm (tick 50784), 0.07 mm over; Donnie 27.36 against 27.36 mm (tick 27864).
+  // THE MOVE ROW, NOT MET (B3413, B3435, B3455 (1)), the slice's largest move in a tick against the drawn head's own
+  // largest, both on the same tick. MEASURED 5:23 to 5:40 AM MT, Dec 8, 2026, with the line's nods, lifts and beats
+  // in the sum (the mend of B3525 (2)), on a scratch of that mend before its commit:
+  //   seed 2:    Vince 29.724 against 29.694 mm (tick 33592), over; Donnie 41.855 against 41.879 mm (tick 4360).
+  //   seed 1987: Vince 50.812 against 50.745 mm (tick 35200), over; Donnie 31.725 against 31.732 mm (tick 38952).
+  //   seed 3:    Vince 50.805 against 50.737 mm (tick 50784), over; Donnie 27.344 against 27.359 mm (tick 27864).
+  // Vince is over on all three, Donnie on none. BEFORE that mend (2:14 to 2:36 AM MT): Vince 29.72 against 29.69,
+  // 50.81 against 50.74, 50.80 against 50.74; Donnie 41.82 against 41.88, 31.72 against 31.73, and on seed 3
+  // 27.364 against 27.359 mm, 0.005 mm over.
   // Its cause, MEASURED on seed 2's tick 33592 (2:28 AM MT): head.json holds the FILM head's box, whose middle stands
   // 1.14 mm from the rough head's that this row reads; the point of the drawn rough head where the film box's middle
   // is moves 29.729 mm on that tick, the slice 29.724 mm, the rough head's own middle 29.694 mm.
@@ -365,6 +369,8 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
     }
     return read;
   };
+  /** The move row's numbers in its own text (the lead's B3455 (1)), as MEASURED above with the mend of B3525 (2). */
+  const MOVE_OVER: Record<number, string> = { 2: "Vince 29.724 against 29.694 mm", 1987: "Vince 50.812 against 50.745 mm", 3: "Vince 50.805 against 50.737 mm" };
   for (const seed of [2, 1987, 3]) {
     it(`every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn`, async () => {
       const night = await nightOf(seed);
@@ -377,7 +383,7 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
       }
     }, 900_000);
 
-    it.fails(`NOT MET (B3413, B3435): the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own`, async () => {
+    it.fails(`NOT MET (B3413, B3435, B3455 (1); read on the line: ${MOVE_OVER[seed]}): the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own`, async () => {
       const night = await nightOf(seed);
       for (const who of MEN) {
         const s = night.of[who];
