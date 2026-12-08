@@ -4,11 +4,11 @@
  "what": "at the laugh's peak from the seat (place 0,1.25,0.898, aim 0.827,1.26,0, the look held on the player), 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the run of px under Lum 40 right above it (the band). Counted: the columns that hold a band of 1 px or more, and the band's px.",
  "tiers": {
   "film": {
-   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
    "gl": {
     "still": {
      "file": "film.laugh.png",
-     "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61"
+     "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867"
     },
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -44,20 +44,20 @@
      },
      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
     },
-    "columnsWithATeethsTop": 137,
+    "columnsWithATeethsTop": 139,
     "columnsLeftOutForARunOverTheReach": 0,
     "columnsWithABand": 0,
     "bandPx": 0,
     "bandsGreatestHeightPx": 0,
     "bandsMedianHeightPx": 0.0,
     "bandsMeanLum": null,
-    "lumOfThe3PxAboveTheToothsTop": 100.1,
+    "lumOfThe3PxAboveTheToothsTop": 95.5,
     "columnsWithABandAtX": []
    },
    "ss": {
     "still": {
      "file": "film.laugh.ss.png",
-     "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f"
+     "sha256": "c15e9f9b499a3f166652c4544c14e847fb2b692cd2066b0c9a92c57d94f93a80"
     },
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -93,14 +93,14 @@
      },
      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
     },
-    "columnsWithATeethsTop": 134,
+    "columnsWithATeethsTop": 135,
     "columnsLeftOutForARunOverTheReach": 0,
     "columnsWithABand": 0,
     "bandPx": 0,
     "bandsGreatestHeightPx": 0,
     "bandsMedianHeightPx": 0.0,
     "bandsMeanLum": null,
-    "lumOfThe3PxAboveTheToothsTop": 100.8,
+    "lumOfThe3PxAboveTheToothsTop": 95.7,
     "columnsWithABandAtX": []
    }
   },
