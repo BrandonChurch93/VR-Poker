@@ -523,7 +523,15 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   /** Starts a row's file now. `lateTicks`: how far into it the night already is. */
-  const begin = (row: SoundEvent, lateTicks: number): boolean => {
+  /**
+   * Starts a row. `lateTicks`: how far the night is past the row's own tick. `fromFirstSample` (THE TRIAL of the
+   * lead's B3745 (2), Dec 8, 2026; on the sound's branch alone until he rules): a LINE that was held for its
+   * decode starts at its row's own first sample when the decode lands, and runs behind the night by the hold, so
+   * that no sound of its head is lost (tests/livesound.heldlines.test.ts). The night does not move: the mouth, the
+   * caption and every row stay on the night's ticks, and a stop row or the same man's next line ends the voice
+   * on the night's tick. A line whose decode lands after the night is past its file's end is not started, as before.
+   */
+  const begin = (row: SoundEvent, lateTicks: number, fromFirstSample = false): boolean => {
     const found = pieceOf(row);
     if (found === "unknown") {
       counts.unknown++;
@@ -578,7 +586,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (bus !== "beds") unplaced.connect(feeds[bus]);
 
     const now = audio.currentTime;
-    const into = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
+    // The place in the file the night has come to, and the place the row starts at.
+    const behind = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
+    const into = fromFirstSample && !row.loop ? (row.offsetTicks / clock.tickHz) * row.rate : behind;
     let offset = into;
     let endsAt = Infinity;
     if (row.loop) {
@@ -590,9 +600,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       source.loopEnd = loop ? to : 0;
       offset = from + (to > from ? into % (to - from) : 0);
     } else {
-      if (into >= buffer.duration) {
+      if (behind >= buffer.duration) {
         for (const n of [source, ...nodes]) n.disconnect();
-        countLate(row, "past the file's end", into, buffer.duration);
+        countLate(row, "past the file's end", behind, buffer.duration);
         return true;
       }
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
@@ -639,7 +649,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     }
     if (begin(row, late ? lateTicks : 0)) return;
     // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
-    // held and started when it is here, at the place in the file the night has come to by then.
+    // held and started when it is here: a loop or a piece of music at the place in the file the night has
+    // come to by then; a line at its own first sample (the trial of B3745 (2), see `begin`).
     if (row.key !== null && (long || typeof loader.demand === "function") && canCome(row)) {
       // Held under its own key, so that its stop row and its change rows reach it while it waits. A sound
       // under a key that is no loop (the shop's blast, as its row is written) is held so too: held under a
@@ -768,7 +779,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
           countLate(row, "came too late", ((row.offsetTicks + waitedTicks) / clock.tickHz) * row.rate, null);
           continue;
         }
-        if (begin(row, isOnDemand ? 0 : waitedTicks)) waiting.delete(key);
+        // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
+        // joins the night at the place it has come to, as before.
+        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line")) waiting.delete(key);
         else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);

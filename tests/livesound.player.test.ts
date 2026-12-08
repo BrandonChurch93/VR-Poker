@@ -322,7 +322,9 @@ describe("the pieces and the loops", () => {
     expect(whole.connected).toBe(false);
     expect(sound.parts().player?.sounding()).not.toContain("line:Sal");
   });
-  it("holds a line that is fetched and not decoded, decodes it, and starts it where the night has come to", async () => {
+  // THE TRIAL of the lead's B3745 (2) (Dec 8, 2026): before it this row ended "and starts it where the night has come
+  // to" and read nine ticks into the file. If the trial is taken back, this row goes back with it.
+  it("holds a line that is fetched and not decoded, decodes it, and starts it at its own first sample", async () => {
     // Room for one decoded line of 1.5 s (0.27 MB at 48 kHz, one channel): the two others stay as they came.
     // (No music on this made-up site: the line is the one thing that can be held.)
     const { audio, sound, night } = await page({ music: [] }, true, 0.3);
@@ -344,8 +346,8 @@ describe("the pieces and the loops", () => {
     expect(loader?.stats().decodedLineMegabytes).toBeLessThanOrEqual(0.3);
     sound.system.draw?.(world, { ...live, tick: 110, frame: -1 });
     const [line] = startsOf(audio, 1.5);
-    // Said on tick 100, started on the frame of tick 110: nine ticks into its file, never from its top.
-    expect(line.started?.offset).toBeCloseTo(9 / hz, 9);
+    // Said on tick 100, started on the frame of tick 110: from its top, nine ticks behind the night.
+    expect(line.started?.offset).toBe(0);
     expect(sound.parts().player?.stats().waitingForFile).toBe(0);
     // The log holds the line on the tick it was said, as it does with every file loaded.
     expect(world.sound.events.find((e) => e.id === "A1.02")?.tick).toBe(100);

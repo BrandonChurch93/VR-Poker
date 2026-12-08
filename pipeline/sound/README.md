@@ -52,3 +52,13 @@ Such a row is also listed for its level ("his ear settles the levels at Review s
 
 - A music piece's `source` in `public/audio/manifest.json` (`record.music[]`) names the mp3 as it came, before the match to `music.matchLufs`. The gain that was laid on it is `record.music[].gainDb`; the numbers of the file that ships are under `record.music[].files`.
 - The forced aligner's one-line install fails on a fresh machine; the steps that worked are in the comments of `pipeline/sound/align/requirements.txt`. Without the aligner and the speech-to-text tool on the machine, do not run the whole `ship`: it would mark the 76 voice rows' timing as not checked. `ship --id <row>` and `ship --music` do not need them.
+
+## A find, not a row: a sound 0.3 m off one ear (the lead's B3702 (2))
+
+Written Dec 8, 2026, 7:41 AM MT by the ninth owner. MEASURED with `node src/sound/testing/takepeak.mjs` on the shipped files; prints in `pipeline/sound/scratch/look/mend/b3654/prints-left03.txt`. The ship's line is `mix.truePeakMaxDb`, -1 dB, read on a file. The bar at the ear is the page's own limit of M41, -0.1 dB, not the ship's.
+
+- `rocket.launch.1` and `rocket.skitter.1` started on the same tick at one place, the head 0.3 m away, the place straight off the LEFT ear: -0.98 dB true peak through the guard (1 hold, deepest 0.63 dB), -0.14 dB with no guard. Straight off the right ear: -3.09 dB, 0 holds. At 0.901 m, 0.5 m and 0.3 m on the line from the seat's eye to the rocket's place in the gag: -3.57 dB, 0 holds.
+- `rocket.launch.1` alone off the left ear at 0.3 m: -0.94 dB with the guard, -0.09 dB without.
+- Files shipped long before, alone at that same place: `camera.shot` -0.96 dB with the guard, +0.26 dB without; `glass.tip` -1.00 dB with, +1.06 dB without; `rocket.skitter` -2.16 dB; `beer.crate` -7.16 dB.
+- All 26 runs of the tool ended with exit 0. With the guard on, no run read over -0.94 dB, under the page's limit of -0.1 dB. With no guard, two of the files shipped long before read over 0 dB (above).
+- Nothing was changed for it: no level, place or guard setting moves without the lead's word (K1, B2991). How any of it is heard: UNKNOWN. Where a player's head is in the live game: UNKNOWN.
