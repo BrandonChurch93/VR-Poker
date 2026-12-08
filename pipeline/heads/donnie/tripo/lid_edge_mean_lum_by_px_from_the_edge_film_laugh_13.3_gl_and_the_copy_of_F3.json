@@ -1,0 +1,221 @@
+{
+ "what": "B3007 (2): the mean Lum of the px from 2 over the lower lid's edge px (-2) to 6 under it (+6) at his laugh's peak, by lid_level_runs.py (the edge's px is 0: the lowest px under Lum 120). The copy of F3 is read at the cell's size (cut 1656,331 to 1937,394 brought to 440x100, Lanczos; columns 90-134 and 319-362, rows 30-52) and at its own px (columns 58-86 and 205-232, rows 19-34); the stills are film at 13.3 from the seat, gl, 1280x720, box 430,235 to 869,334, columns 90-134 and 319-362, rows 30-52: the landed film (sha256 e4ee031d) and trial p1 under /tmp (lid_rim_paint.py --times 0.6 --next 0.85, sha256 6d31402f; it changes the skin's paint at rest and is named to no one). First eye of each pair is the one at the picture's left.",
+ "readings": {
+  "copyOfF3AtTheCellsSize": {
+   "picture": {
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+   },
+   "cell": "1656,331,1937,394",
+   "scaledTo": "440,100",
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAHalfTone": 44,
+     "columnsWithAnEdge": 45,
+     "meanLumStepOverOnePx": 34.4,
+     "meanLumByPxFromTheEdge": {
+      "-2": 64.2,
+      "-1": 59.1,
+      "+0": 66.5,
+      "+1": 100.9,
+      "+2": 147.7,
+      "+3": 180.0,
+      "+4": 182.1,
+      "+5": 174.5,
+      "+6": 174.5
+     }
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAHalfTone": 44,
+     "columnsWithAnEdge": 44,
+     "meanLumStepOverOnePx": 62.0,
+     "meanLumByPxFromTheEdge": {
+      "-2": 40.3,
+      "-1": 41.5,
+      "+0": 77.6,
+      "+1": 139.6,
+      "+2": 183.2,
+      "+3": 181.0,
+      "+4": 169.7,
+      "+5": 168.5,
+      "+6": 163.9
+     }
+    }
+   ]
+  },
+  "copyOfF3AtItsOwnPx": {
+   "picture": {
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+   },
+   "cell": "1656,331,1937,394",
+   "scaledTo": null,
+   "rows": [
+    19,
+    34
+   ],
+   "eyes": [
+    {
+     "columns": [
+      58,
+      86
+     ],
+     "columnsWithAHalfTone": 28,
+     "columnsWithAnEdge": 29,
+     "meanLumStepOverOnePx": 80.3,
+     "meanLumByPxFromTheEdge": {
+      "-2": 63.9,
+      "-1": 59.6,
+      "+0": 86.7,
+      "+1": 167.0,
+      "+2": 178.5,
+      "+3": 175.3,
+      "+4": 171.1,
+      "+5": 167.6,
+      "+6": 163.0
+     }
+    },
+    {
+     "columns": [
+      205,
+      232
+     ],
+     "columnsWithAHalfTone": 28,
+     "columnsWithAnEdge": 28,
+     "meanLumStepOverOnePx": 91.6,
+     "meanLumByPxFromTheEdge": {
+      "-2": 50.8,
+      "-1": 40.9,
+      "+0": 79.5,
+      "+1": 171.1,
+      "+2": 174.8,
+      "+3": 168.7,
+      "+4": 162.5,
+      "+5": 158.7,
+      "+6": 157.0
+     }
+    }
+   ]
+  },
+  "landedFilm": {
+   "picture": {
+    "file": "n13.film.laugh.png",
+    "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAHalfTone": 17,
+     "columnsWithAnEdge": 45,
+     "meanLumStepOverOnePx": 142.8,
+     "meanLumByPxFromTheEdge": {
+      "-2": 25.2,
+      "-1": 23.4,
+      "+0": 48.8,
+      "+1": 191.5,
+      "+2": 212.6,
+      "+3": 212.2,
+      "+4": 214.0,
+      "+5": 211.6,
+      "+6": 208.8
+     }
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAHalfTone": 17,
+     "columnsWithAnEdge": 44,
+     "meanLumStepOverOnePx": 144.3,
+     "meanLumByPxFromTheEdge": {
+      "-2": 17.4,
+      "-1": 18.2,
+      "+0": 48.1,
+      "+1": 192.3,
+      "+2": 229.9,
+      "+3": 230.2,
+      "+4": 228.6,
+      "+5": 226.3,
+      "+6": 223.9
+     }
+    }
+   ]
+  },
+  "trialP1NotLanded": {
+   "picture": {
+    "file": "p1.n13.laugh.png",
+    "sha256": "5f7dddb1f7eef651f4b06f95b0369ceb224022ccee980a50985c498505f578fa"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAHalfTone": 25,
+     "columnsWithAnEdge": 45,
+     "meanLumStepOverOnePx": 120.7,
+     "meanLumByPxFromTheEdge": {
+      "-2": 25.8,
+      "-1": 27.7,
+      "+0": 56.8,
+      "+1": 177.5,
+      "+2": 199.9,
+      "+3": 204.6,
+      "+4": 208.2,
+      "+5": 207.9,
+      "+6": 207.5
+     }
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAHalfTone": 5,
+     "columnsWithAnEdge": 44,
+     "meanLumStepOverOnePx": 141.4,
+     "meanLumByPxFromTheEdge": {
+      "-2": 17.4,
+      "-1": 18.6,
+      "+0": 63.3,
+      "+1": 204.7,
+      "+2": 223.0,
+      "+3": 225.7,
+      "+4": 225.9,
+      "+5": 224.5,
+      "+6": 222.7
+     }
+    }
+   ]
+  }
+ }
+}
