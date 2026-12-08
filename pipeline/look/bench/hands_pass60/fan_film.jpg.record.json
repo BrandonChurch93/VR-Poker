@@ -1,0 +1,70 @@
+{
+  "made": "Dec 8, 2026, 3:51 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "d1971df503b4f89990d3b01da2695a40b6e452c6",
+  "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "live play: the pointer on the player's fan, the button pressed and held, the page's key for a turn pressed 1 time(s); the still from the eyes when both wrists stand, the night then stepped on to tick 4700",
+  "tier": "film",
+  "query": {
+    "mode": "live",
+    "preset": "hand.before-draw"
+  },
+  "seedNamed": 1987,
+  "toTick": 4700,
+  "switched": true,
+  "turns": 1,
+  "reading": {
+    "fan": "fan.You",
+    "lay": [
+      0,
+      0.74015,
+      0.418
+    ],
+    "heldAt": 16,
+    "stood": 61,
+    "by": "left",
+    "tick": 4700,
+    "restTick": 4668,
+    "seed": 1987,
+    "wrists": {
+      "left": {
+        "p": [
+          -0.2798871,
+          0.9570687,
+          0.5778277
+        ],
+        "q": [
+          -0.3974702,
+          -0.0843454,
+          0.8005202,
+          0.4405346
+        ]
+      },
+      "right": {
+        "p": [
+          0.1399998,
+          0.863477,
+          0.5199998
+        ],
+        "q": [
+          0.0499302,
+          0.0442582,
+          -0.0022149,
+          0.9977692
+        ]
+      }
+    },
+    "cards": 52
+  },
+  "savedAs": "the still, saved again as JPEG quality 90"
+}

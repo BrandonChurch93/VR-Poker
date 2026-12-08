@@ -1,0 +1,21 @@
+{
+ "picture": "fan_film.jpg",
+ "frame": [
+  1360,
+  765
+ ],
+ "region": [
+  0.1,
+  0.45,
+  0.5,
+  0.98
+ ],
+ "hand_px": 56458,
+ "hand_px_inside_the_outline": 3820,
+ "outline_px": 23285,
+ "cards_white_px": 17201,
+ "cover": 0.1641,
+ "hand_median_lum": 104.8,
+ "cards_white_median_lum": 208.8,
+ "ratio": 0.5018
+}
