@@ -19,7 +19,7 @@ With an eighth word, the work of lip_crest_lit.sh on the base in hand (lead's B3
 by name against the pair before and is waited for from no trial; the same line is printed against the base in hand beside
 it), both outlines are read once more against that base, whole and (with boxes) outside and inside them, and written
 under againstTheBaseInHand with no bar of their own: no bar and no box moves."""
-import sys, json, numpy as np
+import sys, os, json, numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, binary_erosion
 CUT = (400, 330, 880, 690); BAR = 2.0
@@ -72,6 +72,6 @@ for t in ('film', 'rough'):
         if v['shiftPx'] is None or v['shiftPx'] > BAR: over.append('%s %s: %s px against %s' % (t, k, v['shiftPx'], BAR))
         if 'barPxInsideTheBoxes' in v and (v['shiftPxInsideTheBoxes'] is None or v['shiftPxInsideTheBoxes'] > v['barPxInsideTheBoxes']): over.append('%s %s inside the boxes: %s px against %s' % (t, k, v['shiftPxInsideTheBoxes'], v['barPxInsideTheBoxes']))
 rec = {'what': __doc__.split('\n', 2)[2].strip().replace('\n', ' '), 'commit': commit, 'changes': 'zero +changes' if str(changes) == '0' else '%s +changes' % changes, 'headMirrored': False, 'cutPx': CUT, 'barPx': BAR, **({'theBarIsReadOutsideTheseBoxesPx': BOXES} if BOXES else {}), **({'barsPxInsideTheBoxesByOutline': INBAR} if INBAR is not None else {}),
-       'laugh': 'starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it (eyeBlinkLeft and Right 0.0534, read from the head on the page of heads\' b09bcdfe5)', **({'theBaseInHandsWork': BASE} if BASE else {}), 'rows': rows, 'notMet': over}
+       'laugh': os.environ.get('OUTLINE_LAUGH_SAYS') or 'starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it (eyeBlinkLeft and Right 0.0534, read from the head on the page of heads\' b09bcdfe5)', **({'theBaseInHandsWork': BASE} if BASE else {}), 'rows': rows, 'notMet': over}
 json.dump(rec, open(outp, 'w'), indent=1)
 print('outline_px:', 'NOT MET: ' + '; '.join(over) if over else 'MET', {t: {k: [v['shiftPx']] + ([v['shiftPxInsideTheBoxes']] if 'shiftPxInsideTheBoxes' in v else []) for k, v in rows[t].items()} for t in rows}, {t: {k: v['againstTheBaseInHand']['shiftPxOfTheWholeOutline'] for k, v in rows[t].items()} for t in rows} if BASE else '')

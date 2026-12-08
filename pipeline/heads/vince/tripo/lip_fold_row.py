@@ -92,11 +92,11 @@ def tier(pair, work, t, spec, jaw=None, keep=None):
 
 
 def main():
-    pair, work, outp = sys.argv[1:4]; jaw = float(sys.argv[4]) if len(sys.argv) > 4 else None; spec = json.load(open(os.path.join(HERE, "lip_fold_row.json")))
+    pair, work, outp = sys.argv[1:4]; jaw = float(sys.argv[4]) if len(sys.argv) > 4 else None; spec = json.load(open(os.environ.get("LIP_FOLD_SPEC") or os.path.join(HERE, "lip_fold_row.json")))
     git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K,
-           "laid": {"shapes": spec["shapes"], "says": spec["what"], "jawOpen": spec["jawOpenSays"] if jaw is None else "%s laid in his laugh for this row, not the page's own 0.5" % jaw},
-           "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it", "pair": {}, "tiers": {}}
+           "laid": {"shapes": spec["shapes"], "says": spec["what"], "jawOpen": spec.get("jawOpenSays", "%s is what the page laid at the still" % spec["shapes"].get("jawOpen")) if jaw is None else "%s laid in his laugh for this row, not the page's own 0.5" % jaw},
+           "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of %.3f stands in it" % spec["shapes"].get("eyeBlinkLeft", 0), "theWeightsFile": os.path.basename(os.environ.get("LIP_FOLD_SPEC") or "lip_fold_row.json"), "pair": {}, "tiers": {}}
     bad = []
     for t in ("film", "rough"):
         rec["pair"][t] = subprocess.run(["git", "hash-object", "%s/vince-head.%s.glb" % (pair, t)], capture_output=True, text=True).stdout.strip()

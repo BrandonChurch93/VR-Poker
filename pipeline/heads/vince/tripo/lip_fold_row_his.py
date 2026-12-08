@@ -79,7 +79,7 @@ def tier(pair, work, t, spec, P0, I0):
 
 def main():
     pair, work, src, outp = sys.argv[1:5]; T = json.load(open(os.path.join(HERE, "tripo.json"))); assert sha(src) == T["sha256"], "not the file Brandon sent"
-    spec = json.load(open(os.path.join(HERE, "lip_fold_row.json"))); git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip(); P0, I0 = his(src, T)
+    spec = json.load(open(os.environ.get("LIP_FOLD_SPEC") or os.path.join(HERE, "lip_fold_row.json"))); git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip(); P0, I0 = his(src, T)
     rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K,
            "brandonsFile": {"sha256": T["sha256"], "inGit": False, "triangles": int(len(I0))}, "bar": "none here; lip_fold_row.py's bar of 0 pairs at the laugh's still stands where it is", "pair": {}, "tiers": {}}
     for t in ("film", "rough"):

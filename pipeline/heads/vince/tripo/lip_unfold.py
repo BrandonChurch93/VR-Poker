@@ -110,10 +110,10 @@ def one(src, dst, tier, spec):
 
 
 def main():
-    src, dst = sys.argv[1:3]; os.makedirs(dst, exist_ok=True); spec = json.load(open(os.path.join(HERE, "lip_fold_row.json")))
+    src, dst = sys.argv[1:3]; os.makedirs(dst, exist_ok=True); spec = json.load(open(os.environ.get("LIP_FOLD_SPEC") or os.path.join(HERE, "lip_fold_row.json")))
     git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     out = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "step": C, "thePlace": "the row's own: the triangles lip_fold_row.py tells show on the upper lip at the laugh's still" if WORK else "by the box of the step's numbers", "thePlacesWork": WORK,
-           "laidAtTheStill": spec["shapes"], "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it"}
+           "laidAtTheStill": spec["shapes"], "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of %.3f stands in it" % spec["shapes"].get("eyeBlinkLeft", 0), "theWeightsFile": os.path.basename(os.environ.get("LIP_FOLD_SPEC") or "lip_fold_row.json")}
     for t in ("film", "rough"): out[t] = one("%s/vince-head.%s.glb" % (src, t), "%s/vince-head.%s.glb" % (dst, t), t, spec)
     if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], "w"), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "what"}))
