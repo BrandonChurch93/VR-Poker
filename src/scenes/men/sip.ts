@@ -143,7 +143,7 @@ export const wayHomeOf = (row: Readonly<SipRow>, step: number): number[] | null 
  * (sipyaw --cuts): Vince 524 of 6,592 cuts by the game or a reaction with a point of the hand more than 2 mm
  * inside the standing glass, the deepest 31.7 mm (rough; film 524, 31.2 mm); Donnie rough 884 of 6,720, 34.8 mm.
  */
-export const MONEY_OUT_STEPS = 9;
+export const MONEY_OUT_STEPS = 11;
 export const wayToStandOf = (row: Readonly<SipRow>, step: number, more: number = MONEY_OUT_STEPS): number[] | null => {
   if (step <= row.grab || step >= row.back) return null;
   const out: number[] = [];
