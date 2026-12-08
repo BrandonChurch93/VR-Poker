@@ -15,7 +15,7 @@ q() { python3 -c "
 import json, sys
 J = json.load(open(sys.argv[1])); k = sys.argv[2]
 if k == 'faces': print(json.dumps({n: {'shapes': f['shapes'], 'eyes': {'left': {'yawToHisLeftDeg': 0.0, 'pitchDownDeg': 0.0}, 'right': {'yawToHisLeftDeg': 0.0, 'pitchDownDeg': 0.0}}, 'gameTurn': J['gameTurn'], 'aimHead': J['aimHead']} for n, f in J['faces'].items()}))
-elif k == 'stills': print(json.dumps([{'name': n, 'lit': 'lit/%s.' + n + '.at13p3.lit.png', 'paint': 'paint/%s.' + n + '.at13p3.lit.png', 'says': f['says']} for n, f in J['faces'].items()]))
+elif k == 'stills': print(json.dumps([{'name': n, 'lit': 'lit/%s.' + n + '.at13p3.lit.png', 'paint': 'paint/%s.' + n + '.at13p3.lit.png', 'says': f['says'], 'paintSkin': J['paintSkin']} for n, f in J['faces'].items()]))
 elif isinstance(J[k], list): print(','.join(str(x) for x in J[k]))
 else: print(J[k])" $J "$1"; }
 FACES="$(q faces)"; STILLS="$(q stills)"; PLACE="$(q place)"; AIM="$(q aimHead)"; PX="$(q px)"; FOV="$(q uprightDeg)"

@@ -20,7 +20,10 @@ A fifth word (lead's B3451) reads the same band on other stills of the same pair
 {"name", "lit", "paint", "says"}, lit and paint being paths under <work> with %s where the tier stands. Each still's
 rows go under "stills" by name with the same bar of 0 columns; beside them, with no bar, the px by part within upMostPx
 of the upper row's own px and, of the head's skin behind the lips there, the px at or under seamLumOver (the dark px
-behind the lip's edge).
+behind the lip's edge). A still may name "paintSkin", the colour its paint lays the skin before the line in
+(holes.mjs's paint lays it at 188, 188, 188, far_frame.sh's at whose_px.py's own); without it a reader that knows the
+other colour never finds the lip and reads no column. A tier whose reader reads 0 columns is NOT MET by name: a row
+that read nothing is not met.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -32,9 +35,9 @@ K = {"seamLumOver": W.K["seamLumOver"], "upMostPx": W.K["upMostPx"], "barColumns
 HEADS = ("theHeadsSkinBeforeTheLine", "theHeadsSkinBehindTheLips", "theHeadsSkinOnTheMouthsLoop", "theHeadsSkinSeenFromBehind")
 
 
-def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.png", whole=False):
+def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.png", whole=False, skin=None):
     A = np.asarray(Image.open(os.path.join(work, lit % t)).convert("RGB")).astype(float); P = np.asarray(Image.open(os.path.join(work, paint % t)).convert("RGB")).astype(int)
-    L = 0.2126 * A[..., 0] + 0.7152 * A[..., 1] + 0.0722 * A[..., 2]; k = W.classes(P); up = W.NAMES.index("upperTeeth"); heads = [W.NAMES.index(n) for n in HEADS]
+    L = 0.2126 * A[..., 0] + 0.7152 * A[..., 1] + 0.0722 * A[..., 2]; old = W.K["paintSkin"]; W.K["paintSkin"] = skin or old; k = W.classes(P); W.K["paintSkin"] = old; up = W.NAMES.index("upperTeeth"); heads = [W.NAMES.index(n) for n in HEADS]
     cols = np.nonzero((k == up).any(0))[0]; by = {}; own = []; teeth = []; his = 0; mixed = 0; read = 0; at = []
     for x in cols:
         ys = np.nonzero(k[:, x] == up)[0]; t0 = int(ys.min()); y = t0 - 1; run = []
@@ -66,8 +69,9 @@ def main():
         rec["reads"] = {k: v for k, v in K.items() if k not in ("fovDeg", "seed", "tick", "line")}; rec["stills"] = {}
     for st in (stills or [None]):
       for t in ("film", "rough"):
-        if st: r = tier(work, t, st["lit"], st["paint"], True); rec["stills"].setdefault(st["name"], {"says": st.get("says", ""), "lit": st["lit"], "paint": st["paint"]})[t] = r; t = st["name"] + " " + t
+        if st: r = tier(work, t, st["lit"], st["paint"], True, st.get("paintSkin")); rec["stills"].setdefault(st["name"], {"says": st.get("says", ""), "lit": st["lit"], "paint": st["paint"], **({"paintSkin": st["paintSkin"]} if st.get("paintSkin") else {})})[t] = r; t = st["name"] + " " + t
         else: r = rec[t] = tier(work, t)
+        if r["columnsRead"] == 0: bad.append("%s: the reader read 0 of %d columns of the upper row: the row is not read" % (t, r["columnsWithTheUpperRow"]))
         if r["columnsThatHoldPxOfTheHeadsOwn"] > K["barColumns"]:
             bad.append("%s: %d of %d columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (%.2f px tall on the mean, %d at the most, against teeth %.2f px tall) against 0" % (t, r["columnsThatHoldPxOfTheHeadsOwn"], r["columnsRead"], r["tallMeanPx"], r["tallGreatestPx"], r["theTeethsOwnHeightInThoseColumnsMeanPx"]))
     rec["bar"] = "0 columns on each tier"; rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)

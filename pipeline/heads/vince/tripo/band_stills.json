@@ -4,6 +4,8 @@
  "aimHead": [0.0, -0.105, 0.05],
  "uprightDeg": 13.3,
  "px": 720,
+ "paintSkin": [188, 188, 188],
+ "paintSkinSays": "the colour holes.mjs's draw gives the paint's skin before the line (MEASURED on the stills of 6a95e2c5: 188, 188, 188; far_frame.sh's draw gives 208, 191, 191); far_band_row.py reads the lip by it",
  "gameTurn": {"yawDeg": -30, "pitchDeg": 0, "neckShare": 0.4},
  "faces": {
   "speechJawOpen": {"says": "the widest jawOpen the page gives Vince in speech, 0.3843 (line C6.07, frame 14: STATED by the faces' owner, B3341), laid alone", "shapes": {"jawOpen": 0.3843}},
