@@ -1,0 +1,498 @@
+{
+ "what": "B3158 (4): trial n3 of both tiers under /tmp, NOT landed, named to no one: lining_normals_at_a_mix.py --own-rim --rows-the-eye-sees at the laugh's mix on the landed pair. No point moved, no skin row and no skin point's normal changed; the rim's points are copied for the lining's rows alone (rough 13, film 33).",
+ "trial": {
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py",
+   "read": {
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   },
+   "written": {
+    "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+    "bytes": 3550240
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "rimBoxMm": [
+    -36.0,
+    -92.0,
+    20.0,
+    36.0,
+    -85.0,
+    36.0
+   ],
+   "rimNormalYUnder": -0.5,
+   "k": 1.0,
+   "eyeMm": [
+    333.7,
+    -46.3,
+    1115.1
+   ],
+   "onlyRowsTheEyeSees": true,
+   "bandsRowsWoundAwayFromTheEye": [
+    7633,
+    7648,
+    7650,
+    7654
+   ],
+   "rimPoints": 13,
+   "rimsXFromToMm": [
+    -23.7,
+    24.6
+   ],
+   "bandsRows": [
+    7632,
+    7633,
+    7635,
+    7648,
+    7650,
+    7651,
+    7652,
+    7654,
+    7936,
+    7937,
+    7944,
+    7947,
+    7948,
+    7949,
+    7950,
+    7955,
+    7956,
+    7957
+   ],
+   "firstRingPoints": 4,
+   "pointsWhoseNormalChanged": 4,
+   "pointsOfTheHeadsDrawBefore": 6664,
+   "pointsAdded": 13,
+   "pointsOfASkinRowChanged": 0,
+   "pointsMoved": 0,
+   "skinRowsChanged": 0,
+   "otherDrawsArraysReadTheSame": 28,
+   "picturesBytesTheSame": true
+  },
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py",
+   "read": {
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "written": {
+    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "bytes": 9906040
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "rimBoxMm": [
+    -36.0,
+    -92.0,
+    20.0,
+    36.0,
+    -85.0,
+    36.0
+   ],
+   "rimNormalYUnder": -0.5,
+   "k": 1.0,
+   "eyeMm": [
+    333.7,
+    -46.3,
+    1115.1
+   ],
+   "onlyRowsTheEyeSees": true,
+   "bandsRowsWoundAwayFromTheEye": [
+    19251,
+    19252,
+    19255,
+    19258,
+    19259,
+    19264,
+    19267,
+    19766,
+    19796,
+    19822,
+    19839,
+    19840,
+    20022,
+    20023
+   ],
+   "rimPoints": 33,
+   "rimsXFromToMm": [
+    -31.8,
+    33.1
+   ],
+   "bandsRows": [
+    19251,
+    19252,
+    19255,
+    19258,
+    19259,
+    19264,
+    19265,
+    19267,
+    19293,
+    19294,
+    19317,
+    19318,
+    19319,
+    19320,
+    19362,
+    19363,
+    19381,
+    19382,
+    19413,
+    19414,
+    19427,
+    19428,
+    19527,
+    19528,
+    19535,
+    19536,
+    19736,
+    19737,
+    19750,
+    19751,
+    19752,
+    19753,
+    19756,
+    19759,
+    19760,
+    19765,
+    19766,
+    19767,
+    19794,
+    19795,
+    19796,
+    19818,
+    19819,
+    19820,
+    19821,
+    19822,
+    19839,
+    19840,
+    19852,
+    19853,
+    19868,
+    19869,
+    19902,
+    19903,
+    19916,
+    19917,
+    20018,
+    20019,
+    20022,
+    20023,
+    20025,
+    20026,
+    20238,
+    20239,
+    20251,
+    20252
+   ],
+   "firstRingPoints": 28,
+   "pointsWhoseNormalChanged": 28,
+   "pointsOfTheHeadsDrawBefore": 15723,
+   "pointsAdded": 33,
+   "pointsOfASkinRowChanged": 0,
+   "pointsMoved": 0,
+   "skinRowsChanged": 0,
+   "otherDrawsArraysReadTheSame": 61,
+   "picturesBytesTheSame": true
+  }
+ },
+ "theSecondMouthsBrowserRow": {
+  "file": "tests/world.donnie.mouthpage.test.ts",
+  "commit": "f883e76f946b3118529322d2a11866d0a3b7e677",
+  "rows": "\"TIER: no dark px stands between his lip's edge and the tops of his upper teeth\"",
+  "how": "run from a sparse scratch tree of that commit with DONNIE_MOUTHPAGE_ROUGH / DONNIE_MOUTHPAGE_FILM naming the counting copy; 1600 x 900, the seat's eye, 26.3, his laugh's peak",
+  "rough": {
+   "landed": {
+    "servedHead": {
+     "file": "landed.rough.glb",
+     "sha256": "26b8a76eb6b62b67a0955d6dbb6c88c4cce9e28897fba1107157ec6800208b5d",
+     "says": "a counting copy: the head file with the second mouth's piece laid on it by his fit_mouth.py and teeth_nodes.py at f883e76f; not a head file"
+    },
+    "upperRowColumns": 119,
+    "darkPxOverTheToothTops": 481,
+    "columns": 81,
+    "tallestRunPx": 20,
+    "aboveTheOutlinesOwnTopPx": 486,
+    "bar": 0
+   },
+   "n3": {
+    "servedHead": {
+     "file": "n3.rough.glb",
+     "sha256": "a16b63ced5d7d3cf6f7401352163916ea9896a7252797610676f8ddab8301fd5",
+     "says": "a counting copy: the head file with the second mouth's piece laid on it by his fit_mouth.py and teeth_nodes.py at f883e76f; not a head file"
+    },
+    "upperRowColumns": 119,
+    "darkPxOverTheToothTops": 108,
+    "columns": 19,
+    "tallestRunPx": 20,
+    "aboveTheOutlinesOwnTopPx": 99,
+    "bar": 0
+   }
+  },
+  "film": {
+   "landed": {
+    "servedHead": {
+     "file": "landed.film.glb",
+     "sha256": "fa919298c121588ac6dfe05e202da0d9a4fd39f2d0682c0a225d54baa121ee51",
+     "says": "a counting copy: the head file with the second mouth's piece laid on it by his fit_mouth.py and teeth_nodes.py at f883e76f; not a head file"
+    },
+    "upperRowColumns": 128,
+    "darkPxOverTheToothTops": 241,
+    "columns": 74,
+    "tallestRunPx": 16,
+    "aboveTheOutlinesOwnTopPx": 253,
+    "bar": 0
+   },
+   "n3": {
+    "servedHead": {
+     "file": "n3.film.glb",
+     "sha256": "0ba0ebb8a0e991319aeb228f4bc7d7d77571c0b0eb0ad3a362cde03641124fa0",
+     "says": "a counting copy: the head file with the second mouth's piece laid on it by his fit_mouth.py and teeth_nodes.py at f883e76f; not a head file"
+    },
+    "upperRowColumns": 128,
+    "darkPxOverTheToothTops": 241,
+    "columns": 74,
+    "tallestRunPx": 16,
+    "aboveTheOutlinesOwnTopPx": 253,
+    "bar": 0
+   }
+  }
+ },
+ "byWhatDrawsTheDarkPx": {
+  "says": "dark_over_the_tooth_tops_by_owner.py on ring_still.mjs's stills of the same counting copies in the scratch page b08c7556 (gl, 26.3, 1600x900): NOT his row's still, so the counts are not his row's. The rule counts one run right above the tooth's top: where the lining under the lip is lit, dark skin px above it are no longer in that run and are not counted, though they still stand.",
+  "rough": {
+   "landed": {
+    "tool": "pipeline/heads/donnie/tripo/dark_over_the_tooth_tops_by_owner.py",
+    "still": {
+     "file": "landedfit.rough.laugh.gl.png",
+     "sha256": "1cf5f66c7a846e7dafd144b46605b7d183ead7437d220a6a6c5c5bf7f926c750"
+    },
+    "head": {
+     "file": "landed.rough.glb",
+     "sha256": "26b8a76eb6b62b67a0955d6dbb6c88c4cce9e28897fba1107157ec6800208b5d",
+     "tier": "rough"
+    },
+    "rule": "tooth top: first px drawn by teeth_upper at Lum 90 or more; dark: px under Lum 70 in one run right above it",
+    "columnsRead": [
+     742,
+     861
+    ],
+    "columnsWithNoToothPx": 4,
+    "darkPx": 339,
+    "columnsWithDarkPx": 62,
+    "tallestRunPx": 7,
+    "darkPxByWhatDrawsThem": {
+     "a lining row": 113,
+     "a skin row": 220,
+     "the draw teeth_upper": 6
+    },
+    "skinRowsWithTheirDarkPx": {
+     "1207": 18,
+     "3944": 17,
+     "4054": 14,
+     "1261": 14,
+     "1258": 13,
+     "4058": 13,
+     "6427": 12,
+     "1188": 11,
+     "6434": 9,
+     "1135": 8,
+     "6426": 8,
+     "3782": 8,
+     "3876": 7,
+     "1179": 5,
+     "1180": 5,
+     "3874": 4,
+     "1182": 4,
+     "3833": 3,
+     "1196": 3,
+     "1194": 3,
+     "3914": 3,
+     "3909": 3,
+     "3897": 3,
+     "1092": 2,
+     "1093": 2,
+     "1077": 2,
+     "3889": 2,
+     "3888": 2,
+     "3785": 2,
+     "3886": 2,
+     "1101": 2,
+     "3922": 2,
+     "3924": 2,
+     "1174": 2,
+     "3760": 1,
+     "3875": 1,
+     "6428": 1,
+     "4055": 1,
+     "3942": 1,
+     "3911": 1,
+     "6375": 1,
+     "6369": 1,
+     "6371": 1,
+     "3896": 1
+    }
+   },
+   "n3": {
+    "tool": "pipeline/heads/donnie/tripo/dark_over_the_tooth_tops_by_owner.py",
+    "still": {
+     "file": "n3fit.rough.laugh.gl.png",
+     "sha256": "64c55d6845d23fa08c1eb9d4d6a4dc3acddc75875a601770b195f19400d1876a"
+    },
+    "head": {
+     "file": "n3.rough.glb",
+     "sha256": "a16b63ced5d7d3cf6f7401352163916ea9896a7252797610676f8ddab8301fd5",
+     "tier": "rough"
+    },
+    "rule": "tooth top: first px drawn by teeth_upper at Lum 90 or more; dark: px under Lum 70 in one run right above it",
+    "columnsRead": [
+     742,
+     861
+    ],
+    "columnsWithNoToothPx": 4,
+    "darkPx": 43,
+    "columnsWithDarkPx": 12,
+    "tallestRunPx": 5,
+    "darkPxByWhatDrawsThem": {
+     "a lining row": 3,
+     "the draw teeth_upper": 5,
+     "a skin row": 35
+    },
+    "skinRowsWithTheirDarkPx": {
+     "1188": 7,
+     "1180": 5,
+     "1182": 4,
+     "3914": 3,
+     "3909": 3,
+     "3897": 3,
+     "3922": 2,
+     "3924": 2,
+     "1174": 2,
+     "6369": 1,
+     "6371": 1,
+     "1179": 1,
+     "3896": 1
+    }
+   }
+  },
+  "film": {
+   "n3": {
+    "tool": "pipeline/heads/donnie/tripo/dark_over_the_tooth_tops_by_owner.py",
+    "still": {
+     "file": "n3fit.film.laugh.gl.png",
+     "sha256": "211e47b0ef667c132bbb6990f6a1e53fc57dcf5be54d9a5f35c345e084ef7c79"
+    },
+    "head": {
+     "file": "n3.film.glb",
+     "sha256": "0ba0ebb8a0e991319aeb228f4bc7d7d77571c0b0eb0ad3a362cde03641124fa0",
+     "tier": "film"
+    },
+    "rule": "tooth top: first px drawn by teeth_upper at Lum 90 or more; dark: px under Lum 70 in one run right above it",
+    "columnsRead": [
+     740,
+     868
+    ],
+    "columnsWithNoToothPx": 1,
+    "darkPx": 256,
+    "columnsWithDarkPx": 83,
+    "tallestRunPx": 4,
+    "darkPxByWhatDrawsThem": {
+     "a skin row": 244,
+     "a lining row": 12
+    },
+    "skinRowsWithTheirDarkPx": {
+     "9950": 14,
+     "10226": 12,
+     "10440": 11,
+     "10455": 10,
+     "10456": 10,
+     "10439": 9,
+     "10225": 8,
+     "9935": 8,
+     "9934": 8,
+     "10731": 8,
+     "10437": 6,
+     "10745": 6,
+     "10389": 6,
+     "10111": 5,
+     "9951": 5,
+     "10404": 5,
+     "10616": 5,
+     "10097": 4,
+     "10417": 4,
+     "10732": 4,
+     "10746": 4,
+     "10601": 4,
+     "10390": 4,
+     "10314": 4,
+     "10315": 4,
+     "10110": 3,
+     "9854": 3,
+     "9899": 3,
+     "9898": 3,
+     "10240": 3,
+     "10227": 3,
+     "10734": 3,
+     "10335": 3,
+     "10275": 3,
+     "10112": 2,
+     "9885": 2,
+     "10096": 2,
+     "10100": 2,
+     "10099": 2,
+     "9880": 2,
+     "10241": 2,
+     "10239": 2,
+     "9933": 2,
+     "10747": 2,
+     "10602": 2,
+     "10615": 2,
+     "10337": 2,
+     "10338": 2,
+     "10274": 2,
+     "10260": 2,
+     "10261": 2,
+     "10114": 1,
+     "9884": 1,
+     "9855": 1,
+     "10098": 1,
+     "9882": 1,
+     "9883": 1,
+     "10242": 1,
+     "9913": 1,
+     "10438": 1,
+     "10733": 1,
+     "10403": 1,
+     "10618": 1,
+     "10309": 1,
+     "10316": 1,
+     "10273": 1
+    }
+   }
+  }
+ },
+ "sheet": {
+  "record": "donnie_mouth_at_the_laugh_from_the_seat_copy_of_F3_left_then_two_by_lot_film_over_rough_26.3_gl_full_size_m49.record.json",
+  "says": "two by lot (the landed pair, n3), the key with the lead alone"
+ }
+}
