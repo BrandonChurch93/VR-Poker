@@ -7,7 +7,7 @@ import { system as donnie } from "../scenes/donnie";
 import { system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
-import { system as things } from "../scenes/table";
+import { showsSystem as tableShows, system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
 import { isFaceLineReady } from "../faces/store";
@@ -71,6 +71,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.
     shop.gives,
     game, //                                src/game (real)
+    tableShows, //                          src/scenes/table: a man's pushes shown on the game's own tick (the lead's B3421, B3483 (2))
     sal, //                                  src/scenes/sal (real)
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
