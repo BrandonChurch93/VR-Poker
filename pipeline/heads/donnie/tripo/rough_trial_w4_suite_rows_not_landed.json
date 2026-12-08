@@ -1,0 +1,58 @@
+{
+ "what": "shapes.test.mjs read with DONNIE_HEAD_DIR on a folder of links to this folder with trial w4 of rough (sha256 8619b6aed79ee0696dceb6dcc9dbc579cad9e06e69aca85923e1edc602c7d53d, under /tmp, NOT landed, named to no one) in rough's place and its six box_px_what readings; film as landed. Against the same file read on this folder as it stands.",
+ "asItStands": {
+  "failed": 153,
+  "passed": 97,
+  "expectedFail": 2,
+  "of": 252
+ },
+ "withW4": {
+  "failed": 179,
+  "passed": 71,
+  "expectedFail": 2,
+  "of": 252
+ },
+ "rowsThatFailAsItStandsAndPassWithW4": [
+  "rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  "rough, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  "rough, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
+  "rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file"
+ ],
+ "rowsThatPassAsItStandsAndFailWithW4": [
+  "is there, and it is the file its json names",
+  "rough, at rest, from the seat at 26.3 degrees upright: each end hangs no more than 0.127 of the mustache's width under the mouth's line, each tip is 0.028 of it wide or more, the middle half is no more than 0.174 high, read on this head file",
+  "rough, at rest, from the seat at 26.3 degrees upright: the lower lip's rows on the three columns are no more than 0.140 of the mustache's rest width, read on this head file",
+  "rough, at rest: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files",
+  "rough, at rest: in the head's own paint, with no light, the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+  "rough, at rest: in the head's own paint, with no light, the rim's rows are no brighter than the lip's other rows on the three columns, read on this head file",
+  "rough, at the laugh's peak, as the seat's camera sees the head: 0 doubled pairs that lie under the skin at rest stand just in front of it, read on this head file",
+  "rough, at the laugh's peak, from the seat at 26.3 degrees upright: the lower lip's rows on the three columns are no more than 0.140 of the mustache's rest width, read on this head file",
+  "rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.64 of the lip's body and no more than lum 219 on the three columns, read on this head file",
+  "rough, at the laugh's peak: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files",
+  "rough, at the laugh's peak: in the head's own paint, with no light, the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+  "rough, at the laugh's peak: in the head's own paint, with no light, the rim's rows are no brighter than the lip's other rows on the three columns, read on this head file",
+  "rough, eyeball_L, up: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+  "rough, eyeball_L: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+  "rough, eyeball_R: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+  "rough, from the seat, rest 13.3 gl: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+  "rough, from the seat, rest 17 ss: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+  "rough, from the seat, rest 26.3 gl: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+  "rough, from the seat, rest 26.3 ss: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+  "rough, the frame's own pitch, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+  "rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE in islands enclosed by the opening's black in two draws of three, read on this head file",
+  "rough, the look at his cards (frame 33), the picture's left eye 2 px inside its ends: each edge under 1.3 px from the line through its two neighbours and nothing crosses the ball, read on this head file",
+  "rough, the look at his cards, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+  "rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid",
+  "rough: (b) held on the player from the seat, 13.3 handed to setCamera: near-black px in the nose corner's box 0",
+  "rough: (b) held on the player from the seat, 26.3 handed to setCamera: near-black px in the nose corner's box 0",
+  "rough: at the laugh's peak the lower lip's painted band on the cuts x = 0, +6 and -6 mm stands no higher than 0.140 of the mustache's rest width, read on this head file",
+  "rough: at the look at the cards as the page shows it (frame 33) each eye shows both the pupil and the disc, read on this head file",
+  "rough: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his",
+  "rough: the draw head keeps 713 sets of points that share a place or more, read on this head file",
+  "rough: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file",
+  "rough: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file"
+ ],
+ "whyTheyFail": "each of them names a reading made on the landed rough (sha256 22389dbb...) or finds no reading of sha256 8619b6ae: the readings are not made on w4 yet, so what they would read is UNKNOWN"
+}
