@@ -1,10 +1,10 @@
 {
  "tool": "pipeline/heads/donnie/tripo/chin_depth_and_dark_band.py",
- "toolSha256": "ec636dd62e02607cbbf43c199c3602f015ef3fd706375013ea875f28c72840d2",
+ "toolSha256": "8c693c1490b3ebe4e4d9ce89b2dab331755383595db14ee0713dac3437a4e1b5",
  "says": "the pair in hand's film head (raw, its own mouth draws) at his laugh's peak from the seat at 26.3, the page tree's stills of the film laugh's px job; the chin's cut of sheet m223 (600,520 to 1040,760) and the copy of F3 at m223's box",
  "rules": "reader ty8's for sheet m223, as this tool's text writes them",
  "checkout": {
-  "commit": "1a1e4924244778331462067954bac3d6324baf35",
+  "commit": "0677d6f3016ff09bfa902ae6bd37fa43a44e4af7",
   "filesThatDifferFromTheCommit": 0
  },
  "copy": {
