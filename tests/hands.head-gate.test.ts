@@ -5,7 +5,7 @@
 // which no wrist comes nearer a man's eyes than 0.89 m (MEASURED here, the fifth row's print).
 //
 // THE GATE: a man's row is read on a call on which one of the player's two wrists, as it stands in the world, is
-// within HEAD_GATE_M (0.6 m) of that man's eyes of the layout. On any other call nothing of his row is read and his
+// within HEAD_GATE_M (0.76 m) of that man's eyes of the layout. On any other call nothing of his row is read and his
 // head's solid stays at its last place.
 //
 // HELD HERE:
@@ -17,7 +17,7 @@
 //      (this row passes before the gate and after it); and, a row of its own, headDrawn is asked once on a call and
 //      its next once, p and q only where next does not carry them (Sal's second, 7:56 PM MT: on his row p, q or
 //      mouth make one sum, next makes its own, halfM and radiusM none);
-//   3. the gate's edge: open 1 micrometre inside 0.6 m, shut 1 micrometre outside;
+//   3. the gate's edge: open 1 micrometre inside 0.76 m, shut 1 micrometre outside;
 //   4. a night does not begin with the last one's places: on the first call of another world, or of the same world at
 //      an earlier tick, the three heads' solids stand as they are first made (balls of the men's radii at the
 //      layout's eyes);
@@ -27,6 +27,7 @@
 // THE GATE'S REACH (the lead's B3142 (1), Dec 7, 2026). The gate must be open on every call on which a hand can
 // touch the head's solid: its reach is at least the farthest point of that solid from the man's eyes of the layout
 // plus the open hand's reach from its wrist (the farthest fingertip's ball, 0.155 m).
+//   The reach was 0.6 m up to the lead's B3142 (1) and rows 6 and 7 were seen red on it (2af1d8f8); it is 0.76 m.
 //   6. THE SERVE (night.later, seed 1987, Buy for the clippers pressed on tick 30, 600 ticks): Sal leans to the
 //      felt, and the solid the hands hold for his head goes with him where his row carries headDrawn. The solid is
 //      taken the long way from his row on every tick (the ellipsoid at headDrawn.next, else at headDrawn; the ball for
@@ -149,8 +150,8 @@ const made = async () => {
 const shown = (b: Ball) => ({ c: [...b.c], r: b.r, q: b.q ? [...b.q] : undefined, half: b.half ? [...b.half] : undefined });
 
 describe("the hands read a man's head only where a hand can reach it (the lead's B3099)", () => {
-  it("the gate is 0.6 m", () => {
-    expect(HEAD_GATE_M).toBe(0.6);
+  it("the gate is 0.76 m", () => {
+    expect(HEAD_GATE_M).toBe(0.76);
   });
 
   it("outside the gate nothing of any man's row is read and his head's solid stays at its last place; a wrist inside one man's gate opens his alone", async () => {
@@ -252,7 +253,7 @@ describe("the hands read a man's head only where a hand can reach it (the lead's
     await inside("reads");
   });
 
-  it("the gate's edge: open 1 micrometre inside 0.6 m of his eyes, shut 1 micrometre outside", async () => {
+  it("the gate's edge: open 1 micrometre inside 0.76 m of his eyes, shut 1 micrometre outside", async () => {
     const { reads, rows, put, headOf } = await made();
     put("left", AWAY);
     for (const man of HEAD_BALL_MEN) {

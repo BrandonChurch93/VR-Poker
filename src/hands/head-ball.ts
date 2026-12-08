@@ -80,8 +80,15 @@ export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => (m
  * of the layout. On any other call nothing of his row is read (world.men.<man>.headDrawn may be a sum made when it is
  * read: 0.07 to 0.08 ms a sum, MEASURED by Sal's second, against 6,000 calls on 3,000 ticks) and his head's solid
  * stays at its last place.
+ *
+ * ITS REACH, 0.76 m (the lead's B3142 (1); it was 0.6 m): the gate must be open wherever a hand can touch the head's
+ * solid, so it reaches at least the solid's farthest point from the man's eyes of the layout plus the open hand's
+ * reach from its wrist (0.1548 m). MEASURED, tests/hands.head-gate.test.ts rows 6 and 7 (night.later, seed 1987):
+ * at Sal's serve the ellipsoid at headDrawn.next lies up to 0.5964 m from his eyes of the layout, with the hand
+ * 0.7512 m; at his take-off the head as it is drawn 0.5979 m, with the hand 0.7526 m. At 0.6 m a hand could stand
+ * inside the head as it leant with the gate shut. On a plain night no wrist comes nearer a man's eyes than 0.89 m.
  */
-export const HEAD_GATE_M = 0.6;
+export const HEAD_GATE_M = 0.76;
 
 /** The row's headDrawn, when it is written in either form. */
 export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {
