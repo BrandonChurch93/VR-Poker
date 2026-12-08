@@ -34,11 +34,17 @@ own points rise only as far as rough's outline stays within 2.0 px), where over 
 collar's rise is read from the line as above, the tuck's rise is read from the crest as above and multiplied by this
 share, and each point takes the greater of the two; so the line's own points and the lip's points that face down move
 by that share of the way to the crest's edge and no further.
+face and into, where both are given (lead's B3637 and B3669 (2): the laugh that counts is the one the join draws; as
+upper_front.py's two numbers of the same names): face is every weight the page lays at the still, laid instead of
+jawOpen alone at atJawOpen, so the places are read on the face as the page draws it; into is the names of the shapes
+whose lists take the move instead of jawOpen's. A point's rise is parted among them by the size of each one's own move
+at that point and each part is divided by that shape's weight in face, so the step is whole where those shapes stand at
+face's weights, at any jawOpen. jawOpen's list stays as it is; which points go with the jaw is still read from it.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"atJawOpen": 0.28, "jawShareUnder": 0.5, "leaveM": 0.0003, "backRise": 0.2, "backPerUp": 0.0, "acrossM": 0.004, "cornerFadeM": 0.006, "riseMostM": 0.012, "tuckUnderTheCrest": False, "facingYOver": -0.2, "crestMostM": 0.012, "binM": 0.003, "frontZOverM": 0.02, "hangMostM": 0.006, "collarShare": 1.0, "theLinesOwnRiseShare": 0.0}
+C = {"atJawOpen": 0.28, "jawShareUnder": 0.5, "leaveM": 0.0003, "backRise": 0.2, "backPerUp": 0.0, "acrossM": 0.004, "cornerFadeM": 0.006, "riseMostM": 0.012, "tuckUnderTheCrest": False, "facingYOver": -0.2, "crestMostM": 0.012, "binM": 0.003, "frontZOverM": 0.02, "hangMostM": 0.006, "collarShare": 1.0, "theLinesOwnRiseShare": 0.0, "face": None, "into": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -63,7 +69,17 @@ def one(src, dst, tier):
     sbg = np.zeros(n, bool); np.logical_or.at(sbg, grp, sb); G = grp[tris[(part[tris] == 0).all(1)]]; mixed = G[sbg[G].any(1) & ~sbg[G].all(1)]
     line = np.zeros(n, bool); line[mixed.ravel()] = True; line &= sbg
     lower = line & (J[:, 1] < -0.008); upper = line & ~lower; jl_ = J[lower][:, 1].mean(); share = J[:, 1] / jl_
-    Q = P + C["atJawOpen"] * J; U = np.nonzero(upper)[0]; U = U[np.argsort(Q[U, 0])]; x0, x1 = Q[U, 0].min(), Q[U, 0].max()
+    INTO = list(C["into"] or []); assert bool(INTO) == bool(C["face"]), "face and into go together"
+    def moves(nm):
+        a_ = g["accessors"][pr["targets"][names.index(nm)]["POSITION"]]; assert "sparse" in a_ and "bufferView" not in a_, nm + "'s moves are not a sparse list: not this tool's to read"
+        s_ = a_["sparse"]; i_ = g["bufferViews"][s_["indices"]["bufferView"]]; v_ = g["bufferViews"][s_["values"]["bufferView"]]; o_ = b0 + v_.get("byteOffset", 0) + s_["values"].get("byteOffset", 0)
+        x_ = np.frombuffer(bytes(raw), DT[s_["indices"]["componentType"]], s_["count"], b0 + i_.get("byteOffset", 0) + s_["indices"].get("byteOffset", 0)).astype(int); D_ = np.zeros((n, 3)); D_[x_] = np.frombuffer(bytes(raw), "<f4", s_["count"] * 3, o_).reshape(-1, 3); return x_, D_, o_
+    if INTO:
+        assert "jawOpen" not in INTO and all(float(C["face"].get(k, 0)) > 0 for k in INTO), "a shape in into stands at 0 in face"; Q = P.copy()
+        for k, w in C["face"].items():
+            if k in names and w: Q = Q + float(w) * moves(k)[1]
+    else: Q = P + C["atJawOpen"] * J
+    U = np.nonzero(upper)[0]; U = U[np.argsort(Q[U, 0])]; x0, x1 = Q[U, 0].min(), Q[U, 0].max()
     col = sbg[grp] & (part == 0) & ~line[grp] & (share[grp] < C["jawShareUnder"]) & (Q[:, 0] > x0) & (Q[:, 0] < x1)
     # the bound: the greatest height of the upper line's own points within acrossM, and the line's depth at the place across
     xs = Q[:, 0]; top = np.array([Q[U, 1][np.abs(Q[U, 0] - x) <= C["acrossM"]].max() if (np.abs(Q[U, 0] - x) <= C["acrossM"]).any() else np.interp(x, Q[U, 0], Q[U, 1]) for x in xs[col]])
@@ -86,12 +102,19 @@ def one(src, dst, tier):
         r_ = np.zeros(n); r_[c_] = np.clip(b_ - Q[c_, 1], 0.0, C["riseMostM"]) * fade * k_; rg = np.zeros(n); np.maximum.at(rg, grp, r_); return rg[grp] * (part == 0)       # copies go with their place
     if BOTH: rise = np.maximum(risen(colW, boundW, CS) * (sbg[grp] & ~line[grp]), risen(col, bound, LS) * ((sbg[grp] & ~line[grp]) | col)); col = colW
     else: rise = risen(col, bound, 1.0 if TUCK else CS) * ((sbg[grp] & ~line[grp]) | (col if TUCK else False))
-    want = rise > 1e-9; mv = want & (slot >= 0)
-    val[slot[mv], 1] += (rise[mv] / C["atJawOpen"]).astype("<f4"); val[slot[mv], 2] -= (C["backPerUp"] * rise[mv] / C["atJawOpen"]).astype("<f4")
-    raw[o:o + val.nbytes] = val.astype("<f4").tobytes(); open(dst, "wb").write(bytes(raw))
+    want = rise > 1e-9
+    if INTO:
+        ls = [moves(k) for k in INTO]; size = np.array([np.linalg.norm(l[1], axis=1) * np.isin(np.arange(n), l[0]) for l in ls]); mv = want & (size.sum(0) > 0); part_ = size / np.where(size.sum(0) > 0, size.sum(0), 1.0)
+        for k, (ixk, Dk, ok), pk in zip(INTO, ls, part_):
+            vk = Dk[ixk].astype("<f4"); up = np.where(mv[ixk], rise[ixk] * pk[ixk] / float(C["face"][k]), 0.0); vk[:, 1] += up.astype("<f4"); vk[:, 2] -= (C["backPerUp"] * up).astype("<f4"); raw[ok:ok + vk.nbytes] = vk.tobytes()
+    else:
+        mv = want & (slot >= 0)
+        val[slot[mv], 1] += (rise[mv] / C["atJawOpen"]).astype("<f4"); val[slot[mv], 2] -= (C["backPerUp"] * rise[mv] / C["atJawOpen"]).astype("<f4")
+        raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
+    open(dst, "wb").write(bytes(raw))
     uc, ut = (col, top) if TUCK else (colW, topW); under = np.zeros(n); under[uc] = np.maximum(ut - Q[uc, 1], 0.0)
     return {**crest, "theUpperLinesOwnPlaces": int(len(U)), "collarShare": CS, "theLinesOwnRiseShare": LS, "pointsOfTheCollarRead": int(col.sum()), "ofThemUnderTheLineAtAtJawOpen": int((under > 0).sum()), "greatestHangUnderTheLineM": float(under.max()),
-            "pointsMoved": int(mv.sum()), "pointsNotInJawOpensListThatStay": int((want & (slot < 0)).sum()), "greatestRiseWithTheStepWholeM": float(rise[mv].max()) if mv.any() else 0.0, "meanRiseM": float(rise[mv].mean()) if mv.any() else 0.0,
+            "pointsMoved": int(mv.sum()), "pointsNotInJawOpensListThatStay": int((want & ~mv).sum()), "greatestRiseWithTheStepWholeM": float(rise[mv].max()) if mv.any() else 0.0, "meanRiseM": float(rise[mv].mean()) if mv.any() else 0.0,
             "theLinesOwnPointsMoved": int((mv & line).sum()), "pointsOfTheSkinBeforeTheLineMoved": int((mv & ~sbg[grp]).sum()), "ofThemThatFaceForward": int((mv & ~sbg[grp] & (N[:, 1] >= C["facingYOver"])).sum()), "coloursChanged": 0, "restPlacesMoved": 0,
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip() for p in (src, dst)], "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
 
