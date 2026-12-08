@@ -779,17 +779,43 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(worstMeets, "ticks with his skin inside the keys' outline").toBe(0);
   }, 60000);
 
-  // A WAY'S LEGS UP AND DOWN, AND THE GLASS'S WAY, AGAINST HIS HEAD (the lead's B3132, (c), Dec 7, 2026). The
-  // felt reaches under Vince's leaning head (its middle 0.56 m from the table's middle; the felt's edge at
-  // 0.517 m). A thing sent to a named place (index.ts: more.right.sentTo) from under the head's bulge had its
-  // level stretch lifted over the head and went straight up to it, through the head; your own glass, let go,
-  // went down under the hand on a way that was handed no heads. Read on every tick of the 240 after the let-go,
-  // as wayHome reads it: is the thing's middle in his head, and does his head's skin come inside its round
-  // outline. (Not read here: the leg down onto a place under his head.)
-  const sentWay = (d: Drawn, kind: "keys" | "glass", from: Vec3, to: readonly [number, number] | null) => {
+  // A WAY'S LEG UP, AND THE GLASS'S WAY, AGAINST THE THREE MEN'S HEADS (the lead's B3132 (c), B3167 (4), Dec 7,
+  // 2026). Each man's head is said leaning as Vince's is above (0.296 m before his seat's axis at 1.283 m, bowed
+  // 25 degrees toward the table): the felt reaches under it (its middle 0.56 m from the table's middle; the
+  // felt's edge at 0.517 m). All three heads are said in every world here. A thing sent to a named place
+  // (index.ts: more.right.sentTo) from under a head's bulge had its level stretch lifted over the head and went
+  // straight up to it, through the head; your own glass, let go, went down under the hand on a way that was
+  // handed no heads. Read on every tick of the 240 after the let-go, as wayHome reads it and against each of the
+  // three heads: is the thing's middle in a head, and does a head's skin come inside its round outline. The
+  // places are written by Vince's seat (ahead: toward the table's middle; right: his own right) and turned
+  // about the table's middle to each man's. (Not read here: the leg down onto a place under a head.)
+  const MEN3 = ["Sal", "Vince", "Donnie"] as const;
+  /** The turn about the table's middle that carries Vince's seat to this man's. */
+  const turnTo = (man: (typeof MEN3)[number]) => Math.atan2(-SEATS[man].facing[1], SEATS[man].facing[0]);
+  const flatTurned = (a: number, x: number, z: number): [number, number] => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
+  const leaningOf = (man: (typeof MEN3)[number]): Drawn => {
+    const a = turnTo(man);
+    const at = flatTurned(a, LEANING.p[0], LEANING.p[2]);
+    return { p: [at[0], LEANING.p[1], at[1]], q: qMul(qAxis([0, 1, 0], a), LEANING.q), halfM: HALF, radiusM: HALF[0] };
+  };
+  const HEADS3 = MEN3.map((man) => leaningOf(man));
+  const SKINS3 = HEADS3.map((d) => {
+    const skin: Vec3[] = [];
+    for (let i = 0; i <= 60; i++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      for (let j = 0; j < 120; j++) {
+        const lon = (2 * Math.PI * j) / 120;
+        const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+        skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+      }
+    }
+    return skin;
+  });
+  /** `off` from the middle of `man`'s leaning head and `to` on the felt are written by Vince's seat and turned to the man's. */
+  const sentWay = (man: (typeof MEN3)[number], kind: "keys" | "glass", off: Vec3, to: readonly [number, number] | null) => {
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
-    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    MEN3.forEach((name, k) => ((world.men[name] as unknown as { headDrawn?: Drawn }).headDrawn = HEADS3[k]));
     system.init(world, ctx);
     let tick = 0;
     const step = (n = 1) => {
@@ -799,6 +825,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       }
     };
     step(3);
+    const a = turnTo(man);
+    const mid = HEADS3[MEN3.indexOf(man)]!.p;
+    const by = flatTurned(a, off[0], off[2]);
+    const from: Vec3 = [mid[0] + by[0], off[1], mid[2] + by[1]];
     const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
     const o = HAND.gripOffset;
     world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
@@ -809,17 +839,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     world.hands.right.pinch = 0;
     world.hands.right.holds = null;
     const more = world.hands.more.right as unknown as { sentTo?: unknown };
-    if (to) more.sentTo = { id: t.id, at: [to[0], to[1]], tick };
-    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
-    const skin: Vec3[] = [];
-    for (let i = 0; i <= 60; i++) {
-      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
-      for (let j = 0; j < 120; j++) {
-        const lon = (2 * Math.PI * j) / 120;
-        const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
-        skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
-      }
-    }
+    if (to) more.sentTo = { id: t.id, at: flatTurned(a, to[0], to[1]), tick };
     let inHead = 0;
     let meets = 0;
     let onWay = 0;
@@ -830,37 +850,50 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       if (t.data.path) onWay++;
       const half = halfOf(t);
       const r = radiusOf(t);
-      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
-      const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
-      deepest = Math.min(deepest, at);
-      const mid = at < 1;
-      if (mid) inHead++;
-      if (mid || skin.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) meets++;
+      let mid1 = false;
+      let skin1 = false;
+      for (let k = 0; k < HEADS3.length; k++) {
+        const d = HEADS3[k]!;
+        const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+        const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+        deepest = Math.min(deepest, at);
+        if (at < 1) mid1 = true;
+        else if (!skin1 && at < 3 && SKINS3[k]!.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) skin1 = true;
+      }
+      if (mid1) inHead++;
+      if (mid1 || skin1) meets++;
     }
     return { inHead, meets, onWay, deepest, held, end: [t.p[0], t.p[1], t.p[2]] as Vec3, heldBy: far3(held, from) };
   };
-  it("the keys sent from under his leaning head's bulge, and your glass let go behind and over his head: no tick with its middle in his head and none with his skin inside its outline", () => {
-    const P = LEANING.p;
-    const cases: [string, "keys" | "glass", Vec3, readonly [number, number] | null][] = [
-      ["the keys held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle", "keys", [P[0] - 0.05, 1.1, P[2] + 0.1], [0, 0.1]],
-      ["the keys held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle", "keys", [P[0] - 0.05, 1.1, P[2] - 0.1], [0, 0.1]],
-      ["the keys held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front", "keys", [P[0], 1.1, P[2] + 0.1], [-0.42, -0.1]],
-      ["your glass let go 0.25 m behind his head's middle, at 1.30 m", "glass", [P[0] - 0.25, 1.3, P[2]], null],
-      ["your glass let go 0.30 m behind his head's middle and 0.15 m to its right, at 1.30 m", "glass", [P[0] - 0.3, 1.3, P[2] + 0.15], null],
-      ["your glass let go over his head's top, at 1.55 m", "glass", [P[0], 1.55, P[2]], null],
-    ];
+  const readWays = (said: string, kind: "keys" | "glass", cases: readonly (readonly [string, Vec3, readonly [number, number] | null])[]) => {
     const lines: string[] = [];
-    const got = cases.map(([name, kind, from, to]) => {
-      const g = sentWay(LEANING, kind, from, to);
-      lines.push(`${name}: held at (${g.held.map((v) => v.toFixed(3)).join(", ")}), ${(g.heldBy * 1000).toFixed(1)} mm from where the hand was; ${g.onWay} ticks on a way, ${g.inHead} with its middle in his head, ${g.meets} with his skin in its outline, the deepest ${g.deepest.toFixed(2)} of the way from his head's middle to its skin; it ends at (${g.end.map((v) => v.toFixed(3)).join(", ")})`);
-      return { name, g };
-    });
-    console.log(`MEASURED ways against Vince's leaning head (its middle at (${P.map((v) => v.toFixed(3)).join(", ")})), on each of the 240 ticks after the let-go:\n  ${lines.join("\n  ")}`);
+    const got: { name: string; g: ReturnType<typeof sentWay> }[] = [];
+    for (const man of MEN3) for (const [what, off, to] of cases) {
+      const name = `${man}: ${what}`;
+      const g = sentWay(man, kind, off, to);
+      lines.push(`${name}: held at (${g.held.map((v) => v.toFixed(3)).join(", ")}), ${(g.heldBy * 1000).toFixed(1)} mm from where the hand was; ${g.onWay} ticks on a way, ${g.inHead} with its middle in a head, ${g.meets} with a head's skin in its outline, the deepest ${g.deepest.toFixed(2)} of the way from a head's middle to its skin; it ends at (${g.end.map((v) => v.toFixed(3)).join(", ")})`);
+      got.push({ name, g });
+    }
+    console.log(`MEASURED ${said}, against the three men's leaning heads (their middles at ${HEADS3.map((d, k) => `${MEN3[k]} (${d.p.map((v) => v.toFixed(3)).join(", ")})`).join(", ")}), on each of the 240 ticks after the let-go:\n  ${lines.join("\n  ")}`);
     for (const { name, g } of got) {
       expect(g.onWay, `${name}: ticks on a way`).toBeGreaterThan(0);
-      expect(g.inHead, `${name}: ticks with its middle in his head`).toBe(0);
-      expect(g.meets, `${name}: ticks with his skin inside its outline`).toBe(0);
+      expect(g.inHead, `${name}: ticks with its middle in a head`).toBe(0);
+      expect(g.meets, `${name}: ticks with a head's skin inside its outline`).toBe(0);
     }
+  };
+  it("(c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline", () => {
+    readWays("your glass's way down", "glass", [
+      ["let go 0.25 m behind his head's middle, at 1.30 m", [-0.25, 1.3, 0], null],
+      ["let go 0.30 m behind his head's middle and 0.15 m to its right, at 1.30 m", [-0.3, 1.3, 0.15], null],
+      ["let go over his head's top, at 1.55 m", [0, 1.55, 0], null],
+    ]);
+  }, 60000);
+  it("(c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline", () => {
+    readWays("the sent keys' way", "keys", [
+      ["held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle", [-0.05, 1.1, 0.1], [0, 0.1]],
+      ["held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle", [-0.05, 1.1, -0.1], [0, 0.1]],
+      ["held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front", [0, 1.1, 0.1], [-0.42, -0.1]],
+    ]);
   }, 60000);
 
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
