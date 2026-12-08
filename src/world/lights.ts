@@ -862,6 +862,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let donnieHairTaggedCount = 0;
   let donnieHairScanCalls = 0;
   const salHandSeen = new WeakSet<THREE.Material>();
+  const salJacketSeen = new WeakSet<THREE.Material>();
+  let salJacketTagged = false;
   let salHandTaggedCount = 0;
   let salHandScanCalls = 0;
   const uSalHandTint = { value: 0 };
@@ -1460,6 +1462,59 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       uSalRimColor.value.set(0.24 * ns, 0.05 * ns, 1.0 * ns);
     } else {
       uSalRimColor.value.set(0, 0, 0);
+    }
+    // B4101 / m289 (2/2 readers: tz4, ty8): shadow-gated felt-bounce on Sal's jacket (j048), independent of skin-grade toggle.
+    if (!salJacketTagged && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || o.name !== "sal_jacket") return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || salJacketSeen.has(mat)) continue;
+          salJacketSeen.add(mat);
+          salJacketTagged = true;
+          const prevC = mat.onBeforeCompile;
+          const prevK = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevK ? prevK() : ""}|salJacketBounceV1:0.48`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevC?.(shader, renderer);
+            shader.uniforms.uSalJacketLamp = uHeadFeltLamp;
+            let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+              "varying vec3 vSalJWorldPos;",
+              "varying vec3 vSalJWorldNormal;",
+            ]);
+            vs = injectBlockOnce(
+              vs,
+              "#include <worldpos_vertex>",
+              "world.lights:salJacketV",
+              "vSalJWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvSalJWorldNormal = normalize(mat3(modelMatrix) * objectNormal);",
+            );
+            shader.vertexShader = vs;
+            let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+              "uniform vec3 uSalJacketLamp;",
+              "varying vec3 vSalJWorldPos;",
+              "varying vec3 vSalJWorldNormal;",
+            ]);
+            fs = injectBlockOnce(
+              fs,
+              "#include <lights_fragment_end>",
+              "world.lights:salJacketLight",
+              `{
+  vec3 sjN = normalize(vSalJWorldNormal);
+  vec3 sjToFelt = normalize(vec3(0.0, 0.72, 0.0) - vSalJWorldPos);
+  float sjFelt = smoothstep(-0.35, 0.45, dot(sjN, sjToFelt));
+  float sjDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+  float sjShadow = smoothstep(0.08, 0.01, sjDirectY);
+  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uSalJacketLamp * vec3(1.05, 0.88, 1.02) * 0.4800) * (sjShadow * (0.25 + 0.75 * sjFelt));
+}`,
+            );
+            shader.fragmentShader = fs;
+          };
+          mat.needsUpdate = true;
+        }
+      });
     }
     if (!MEN_GRADE_OFF && salHandTaggedCount < 6 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
