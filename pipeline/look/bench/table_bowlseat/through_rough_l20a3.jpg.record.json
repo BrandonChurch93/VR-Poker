@@ -1,0 +1,112 @@
+{
+ "commit": "19f546590be832d64b1bb3284bb03caa4d9bf770",
+ "sheetMadeAt": "19f546590be832d64b1bb3284bb03caa4d9bf770",
+ "what": "the hand in the opening of the bowl of peanuts: four stills of one tick, boxes at their own size; both and bowl above, hand and none below",
+ "madeBy": [
+  "pipeline/look/bench/table_bowlseat/through.mjs",
+  "pipeline/look/bench/table_bowlseat/through.py"
+ ],
+ "tier": "rough",
+ "samples": 4,
+ "preset": "night.later",
+ "seed": 1987,
+ "tick": 243,
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.816,
+   0.765,
+   0.896
+  ],
+  "fov": 30
+ },
+ "captions": "off",
+ "leaveMmATick": 20,
+ "leaveTicks": 3,
+ "box": [
+  400,
+  160,
+  880,
+  560
+ ],
+ "thresholdOf255": 32,
+ "counts": {
+  "theBowlsPx": 12492,
+  "theHandsPx": 59255,
+  "bothTheHandsAndTheBowlsPx": 10566,
+  "ofThoseShowTheHand": 10492,
+  "ofThoseShowTheBowl": 8,
+  "ofThoseShowNeither": 0,
+  "ofThoseNotTold": 66
+ },
+ "world": {
+  "both": {
+   "bowlOffMm": 0,
+   "bowlWhere": "table",
+   "handHolds": null,
+   "heldTicks": 0,
+   "wrist": [
+    0.756,
+    0.805,
+    0.976
+   ]
+  },
+  "bowl": {
+   "bowlOffMm": 0,
+   "bowlWhere": "table",
+   "handHolds": null,
+   "heldTicks": 0,
+   "wrist": [
+    0.18,
+    0.7758043,
+    0.42
+   ]
+  },
+  "hand": {
+   "bowlOffMm": 675.6031027694255,
+   "bowlWhere": "table",
+   "handHolds": null,
+   "heldTicks": 70,
+   "wrist": [
+    0.756,
+    0.805,
+    0.976
+   ]
+  },
+  "none": {
+   "bowlOffMm": 675.6031027694255,
+   "bowlWhere": "table",
+   "handHolds": null,
+   "heldTicks": 70,
+   "wrist": [
+    0.18,
+    0.7758043,
+    0.42
+   ]
+  }
+ },
+ "stills": {
+  "both": {
+   "sha256": "86435dfb03b150edfa18c19df7f85efc957b1c50384b2ffa9f8a7f8ecd77dccb",
+   "bytes": 1201420
+  },
+  "bowl": {
+   "sha256": "6bb7781037cb7aa747209af20ccbdc79bf145d03f89bb6b232378309e2b17ed9",
+   "bytes": 1038492
+  },
+  "hand": {
+   "sha256": "23508850117030742e479247cdd489bf25196b57680c96fa93fd599753139f64",
+   "bytes": 1199344
+  },
+  "none": {
+   "sha256": "f4107c210723569648c67b00ec6d374cdf0b336ab3b27c0dfeb6edcf946242d1",
+   "bytes": 1023838
+  }
+ },
+ "jpegQuality": 90,
+ "headset": "UNKNOWN"
+}
