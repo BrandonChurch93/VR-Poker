@@ -1,0 +1,117 @@
+{
+ "made": "Dec 8, 2026, 8:41 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "cd442bcd9b43e936734a475bc73bfdf0e8f3ca64",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:30:30:-90:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); one still from the eyes in the seat",
+ "tier": "film",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "pat:30:30:-90:20",
+  "tick": 420,
+  "ticksLed": 20,
+  "ticksHeld": 399,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.0035074443784477148,
+    1.2105418060019493,
+    -0.7082110095426059
+   ],
+   "q": [
+    0.05516778324864847,
+    0.0007889337836834757,
+    -4.359012508216824e-05,
+    0.9984767855963483
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  },
+  "askedWrist": [
+   0.12047077838480223,
+   1.350619771579068,
+   -0.6032457944605858
+  ],
+  "askedWristTurn": [
+   0.5599987355599538,
+   0.5653169442814224,
+   -0.13036136342097876,
+   0.5914592831350199
+  ],
+  "rightWrist": [
+   0.127499,
+   1.3540547,
+   -0.5987387
+  ],
+  "rightWristTurn": [
+   0.5599987,
+   0.5653169,
+   -0.1303614,
+   0.5914593
+  ],
+  "pat": {
+   "fwdDeg": 30,
+   "sideDeg": 30,
+   "turnDeg": -90,
+   "heelDeg": 20
+  },
+  "wristFromAskedM": 0.009028207618675123,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "hair",
+   "speed": 0.0356513,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.0701303238261525,
+   1.3885742938810428,
+   -0.606657386498295
+  ],
+  "closeCamera": {
+   "place": [
+    -0.10432922650221801,
+    1.1982148491685536,
+    -0.23811003932567526
+   ],
+   "aim": [
+    0.0701303238261525,
+    1.3885742938810428,
+    -0.606657386498295
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    -0.2589767402830525,
+    1.6954637323168278,
+    -0.6039347168546805
+   ],
+   "aim": [
+    0.0701303238261525,
+    1.3885742938810428,
+    -0.606657386498295
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "commitFull": "cd442bcd9b43e936734a475bc73bfdf0e8f3ca64",
+ "changesBeforeAndAfterTheRun": 0,
+ "file": "pat_p1_film_seat.jpg",
+ "from": "the PNG the tool wrote, saved as JPEG quality 90, nothing else done to it"
+}
