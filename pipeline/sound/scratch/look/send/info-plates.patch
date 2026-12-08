@@ -1,0 +1,121 @@
+diff --git a/src/capture/api.ts b/src/capture/api.ts
+index 66ac5ad46..bb1726a8d 100644
+--- a/src/capture/api.ts
++++ b/src/capture/api.ts
+@@ -21,6 +21,7 @@ import { lensForEyes } from "./focus";
+ import type { Card } from "../game/events";
+ import { buildGameScene, type GameScene } from "./gamescene";
+ import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
++import { platesIn } from "./plates";
+ import { tierScenes } from "./tierscenes";
+ import { builtState } from "../scenes/sal/built";
+ import { menDrawn } from "../scenes/sal/puppet/limit";
+@@ -167,6 +168,8 @@ export const createStage = (o: StageOptions) => {
+   let worldTake: WorldTake | null = null;
+   let remembered = false;
+   let gameScene: GameScene | null = null;
++  /** `info().plates`: set by every capture frame's draw; null before the first. */
++  let platesDrawn: number | null = null;
+   /** What info() says of the men of the scene in use (B208, 4c). */
+   let gameMen: Record<string, ManInfo> | null = null;
+   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
+@@ -294,6 +297,8 @@ export const createStage = (o: StageOptions) => {
+     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+     g.draw(world, { ...info, wristsBefore: game.wristsBefore });
++    // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
++    platesDrawn = platesIn(g.scene);
+     let unpaint = g.paint(diagnostic);
+     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+     sampler.setSize(width, height);
+@@ -514,6 +519,8 @@ export const createStage = (o: StageOptions) => {
+       puppetStepHz: clock.puppetStepHz,
+       faceStepHz: clock.faceStepHz,
+       captions,
++      /** How many plates of the page's words the last capture frame was drawn with (src/capture/plates.ts); null before any. */
++      plates: platesDrawn,
+       diagnostic,
+       diagnostics,
+       versions: { three: THREE.REVISION, sdk: facts.sdk },
+diff --git a/src/capture/plates.ts b/src/capture/plates.ts
+new file mode 100644
+index 000000000..cd42f9779
+--- /dev/null
++++ b/src/capture/plates.ts
+@@ -0,0 +1,29 @@
++/**
++ * `info().plates`: how many plates of the page's words (the in-world captions) the scene is drawn with, read
++ * from the scene itself after a capture frame's draw: the sheets named `ui.caption.<man>` (src/ui/words3d.ts)
++ * that are seen, with every group above them seen. A plate's body (`ui.caption.<man>.body`) is not a second
++ * plate. Null: there is no scene to read, so it was not read (never 0 for that).
++ *
++ * Why: the recorder (tools/clip.mjs) wrote captions: false for a take drawn with a plate in the frame, since it
++ * knew only its own switch (the lead's B1730 (1)). With this count it names the frames that hold a plate.
++ * On the rough tier the sheet is a proxy whose `visible` the words' draw sets the same way.
++ */
++interface Seen {
++  readonly name: string;
++  readonly visible: boolean;
++  readonly children: readonly Seen[];
++}
++
++const PLATE = /^ui\.caption\.[^.]+$/;
++
++export const platesIn = (root: Seen | null | undefined): number | null => {
++  if (!root) return null;
++  let n = 0;
++  const walk = (o: Seen): void => {
++    if (!o.visible) return;
++    if (PLATE.test(o.name)) n++;
++    for (const child of o.children) walk(child);
++  };
++  walk(root);
++  return n;
++};
+diff --git a/tests/capture.plates.test.ts b/tests/capture.plates.test.ts
+new file mode 100644
+index 000000000..407085689
+--- /dev/null
++++ b/tests/capture.plates.test.ts
+@@ -0,0 +1,41 @@
++import { describe, expect, it } from "vitest";
++import * as THREE from "three";
++import { platesIn } from "../src/capture/plates";
++
++// The record of a clip says which frames hold a plate of the page's words (the lead's B1730 (1), B1735 (4)).
++// MEASURED before this row: Sal, D2.10, frames 76 to 104 were drawn with a plate's lower edge across the top
++// while the record said captions: false. info().plates is this count, read from the scene after a capture frame.
++const sheet = (name: string, visible: boolean) => {
++  const o = new THREE.Object3D();
++  o.name = name;
++  o.visible = visible;
++  return o;
++};
++
++describe("platesIn: the plates of the page's words that a scene is drawn with", () => {
++  it("counts the caption sheets that are seen, by their names ui.caption.<man>", () => {
++    const root = new THREE.Group();
++    const ui = new THREE.Group();
++    root.add(ui);
++    ui.add(sheet("ui.caption.Sal", true), sheet("ui.caption.Vince", false), sheet("ui.caption.Donnie", true));
++    expect(platesIn(root)).toBe(2);
++  });
++  it("a plate's body, the hand's name and every other sheet are not plates", () => {
++    const root = new THREE.Group();
++    root.add(sheet("ui.caption.Sal.body", true), sheet("ui.handName", true), sheet("ui.captionX", true), sheet("", true));
++    expect(platesIn(root)).toBe(0);
++  });
++  it("a sheet under a group that is not seen is not drawn, so it is not counted", () => {
++    const root = new THREE.Group();
++    const ui = new THREE.Group();
++    ui.visible = false;
++    root.add(ui);
++    ui.add(sheet("ui.caption.Sal", true));
++    expect(platesIn(root)).toBe(0);
++    ui.visible = true;
++    expect(platesIn(root)).toBe(1);
++  });
++  it("no scene: null, which says it was not read (never 0)", () => {
++    expect(platesIn(null)).toBeNull();
++  });
++});
