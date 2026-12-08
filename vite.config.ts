@@ -148,6 +148,8 @@ const BROWSER_TESTS = [
   "tests/scene.sal.eyewhite-film.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
+  // tests/scene.sal.lower-lip-step.browser (Sal's head, B3372): listed at the lay of the first mouth's e07e3969 by the lead's B3366 and B3372.
+  "tests/scene.sal.lower-lip-step.browser.test.ts",
   // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
   "tests/scene.sal.blink-slit.browser.test.ts",
   "tests/scene.sal.closed-lid-colour.browser.test.ts",
