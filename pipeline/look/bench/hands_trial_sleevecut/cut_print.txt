@@ -1,0 +1,32 @@
+THE SLEEVE'S CUT, A PRINT (the lead's B3710 (2 b)). Nothing drawn is changed by this file.
+Read on ab811a290868f418f26244274c9777d2a3947a51 (the tree of 1727ac1d with the row 4434cf77), Dec 8, 2026, 7:52 AM MT.
+Tool: pipeline/look/bench/hands_tools/sleeve_cut_print.test.ts.txt (copy to tests/zz_cut.test.ts; CUT=none|H|S npx vitest run --project unit tests/zz_cut.test.ts).
+
+TODAY (read in src/hands/sleeve.ts): the thinned stretch does not hang on the reach. It is the built sleeve's last
+0.10 m (SLEEVE.thinM) of 0.52 m (SLEEVE.endM), from 0.42 m up the sleeve from the wrist, the same at every reach.
+The reach = how far the wrist stands from its shoulder (shoulderFor, the lean in). The arm's two bones span
+0.30 + 0.26 = 0.56 m (SLEEVE.upperArmM, forearmM); past it elbowFor gives up the solved elbow.
+
+TWO KINDS OF CUT, both leave the hand and the cuff (the cloth to SLEEVE.cuffM 0.06 m from the wrist) as they are:
+  kind H: the cloth is drawn to 0.52 - (reach - 0.56) m from the wrist, no nearer than the cuff's rim. Sets in at a
+          reach of 0.56 m; nothing but hand and cuff is left from a reach of 1.02 m. The cloth stays joined to the cuff.
+  kind S: a point of cloth is drawn only if it stands within 0.56 m of the shoulder. Sets in at the same 0.56 m.
+
+THE CROWN'S PRESS (seed 1987, held tick 399; 1128 points of the built sleeve past the cuff; the same record of the
+browser on the film and the rough tier, so one reading stands for both):
+  [sleeve-cut kind none] seed 1987, held tick 399 (as node has it, the solid an ellipsoid): of 1128 points of the built sleeve past the cuff 1104 are drawn: 1022 in the seat's picture, 949 in the box of his head (x -0.100 to 0.096, y 0.435 to 0.970), 920 above his brow line (y 0.719); the elbow at -0.003, 1.146, -0.539, 0.054 m below the eyes' height
+  [sleeve-cut kind none] seed 1987, held tick 399 (his head and the wrist as drawn in the browser): of 1128 points of the built sleeve past the cuff 1104 are drawn: 1085 in the seat's picture, 1061 in the box of his head (x -0.076 to 0.120, y 0.449 to 0.978), 607 above his brow line (y 0.730); the elbow at 0.068, 1.148, -0.533, 0.052 m below the eyes' height
+  [sleeve-cut kind H] seed 1987, held tick 399 (as node has it, the solid an ellipsoid): of 1128 points of the built sleeve past the cuff 0 are drawn: 0 in the seat's picture, 0 in the box of his head (x -0.100 to 0.096, y 0.435 to 0.970), 0 above his brow line (y 0.719); the elbow at -0.003, 1.146, -0.539, 0.054 m below the eyes' height
+  [sleeve-cut kind H] seed 1987, held tick 399 (his head and the wrist as drawn in the browser): of 1128 points of the built sleeve past the cuff 0 are drawn: 0 in the seat's picture, 0 in the box of his head (x -0.076 to 0.120, y 0.449 to 0.978), 0 above his brow line (y 0.730); the elbow at 0.068, 1.148, -0.533, 0.052 m below the eyes' height
+  [sleeve-cut kind S] seed 1987, held tick 399 (as node has it, the solid an ellipsoid): of 1128 points of the built sleeve past the cuff 0 are drawn: 0 in the seat's picture, 0 in the box of his head (x -0.100 to 0.096, y 0.435 to 0.970), 0 above his brow line (y 0.719); the elbow at -0.003, 1.146, -0.539, 0.054 m below the eyes' height
+  [sleeve-cut kind S] seed 1987, held tick 399 (his head and the wrist as drawn in the browser): of 1128 points of the built sleeve past the cuff 0 are drawn: 0 in the seat's picture, 0 in the box of his head (x -0.076 to 0.120, y 0.449 to 0.978), 0 above his brow line (y 0.730); the elbow at 0.068, 1.148, -0.533, 0.052 m below the eyes' height
+
+A NIGHT (the made-up player's night hand.whole, 9300 ticks; night.later moves no hand of the player's: farthest 0.548 m):
+  [sleeve-cut nights] hand.whole seed 1987, 9300 ticks; ticks with the wrist farther from its shoulder than 0.56 | 0.62 | 0.71 | 1.02 m: left 275 | 205 | 173 | 0; right 56 | 51 | 43 | 0; either 331 | 256 | 216 | 0; farthest left 0.849 m (tick 7317), right 0.808 m (tick 5329)
+  [sleeve-cut nights] hand.whole seed 2, 9300 ticks; ticks with the wrist farther from its shoulder than 0.56 | 0.62 | 0.71 | 1.02 m: left 384 | 310 | 259 | 0; right 0 | 0 | 0 | 0; either 384 | 310 | 259 | 0; farthest left 0.849 m (tick 7660), right 0.475 m (tick 5787)
+  [sleeve-cut nights] hand.whole seed 3, 9300 ticks; ticks with the wrist farther from its shoulder than 0.56 | 0.62 | 0.71 | 1.02 m: left 649 | 494 | 411 | 0; right 0 | 0 | 0 | 0; either 649 | 494 | 411 | 0; farthest left 0.845 m (tick 1899), right 0.462 m (tick 4052)
+
+WHAT THE NUMBERS SAY: at the crown's press the reach is 1.485 m (as drawn) / 1.499 m (by node), past 1.02 m, so both
+kinds leave 0 points of sleeve past the cuff: a hand and a cuff alone at his crown. In a night the left wrist stands
+past 0.56 m on 275 / 384 / 649 ticks of 9300 (seeds 1987 / 2 / 3), farthest 0.849 m: kind H would draw the left
+sleeve there down to 0.231 m. The elbow's row (B650 (2)) is not mended by a cut: 0.052 / 0.054 m below the eyes.
