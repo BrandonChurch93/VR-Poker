@@ -191,11 +191,26 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
   return p;
 };
 
+const isValidAudioIndex = (idx: unknown): idx is AudioPackIndex =>
+  Boolean(
+    idx &&
+      typeof idx === "object" &&
+      (idx as AudioPackIndex).v === 1 &&
+      Array.isArray((idx as AudioPackIndex).packs) &&
+      (idx as AudioPackIndex).entries &&
+      typeof (idx as AudioPackIndex).entries === "object" &&
+      !Array.isArray((idx as AudioPackIndex).entries),
+  );
+
 const getAudioIndex = (base: string): Promise<AudioPackIndex | null> => {
   const b = normBase(base);
   const hit = audioIndexCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then((m) => (m?.audioIndex ? fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`, true) : null));
+  const p = getPackManifest(b).then(async (m) => {
+    if (!m?.audioIndex) return null;
+    const raw = await fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`, true);
+    return isValidAudioIndex(raw) ? raw : null;
+  });
   audioIndexCache.set(b, p);
   return p;
 };
@@ -227,9 +242,9 @@ export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null>
   if (!key) return null;
   const base = baseFromUrl(url);
   const index = await getAudioIndex(base);
-  if (!index) return null;
+  if (!isValidAudioIndex(index)) return null;
   const entry = index.entries[key];
-  if (!entry) return null;
+  if (!Array.isArray(entry) || entry.length < 3) return null;
   const [packIdx, offset, length] = entry;
   const packRel = index.packs[packIdx];
   if (!packRel) return null;
