@@ -17,12 +17,21 @@
 //       to the island's top is within 1 row of the vertex's own; one tile is 256 rows); the hand's program has the tile's lookup BEFORE the sheet's own, so that a block
 //       another hand puts in after the sheet's lookup (the light's grade of the cuff, src/world/lights.ts) is done to
 //       the tile's colour too, and both
-//       uniforms are the rig's; at a far press the stretch handed to the program is the arm's own;
+//       uniforms are the rig's; at a far press the stretch handed to the program is the arm's to the power 1 - SLEEVE_TILE_PULL;
 //   (d) with no tile handed in the rough hand names no such rule and its program is not touched; the film hand
 //       names none with a tile handed in (it is not the one-mesh hand);
-//   (e) built.ts asks for the tile once for the rough tier, by its name, and not at all for the film tier; a tile
-//       that does not load is an error thrown by name.
+//   (e) built.ts asks for the tile once for each tier, by the tier's own name; a tile that does not load is an
+//       error thrown by name.
+//   (f) THE FILM TIER (the lead's B3944 (3), B4032 (1)): its tile is 1024 x 512 of the film sleeve's own colour
+//       picture, cut inside its plain rows (18 to 820: none of the pale rows at the picture's ends, none of the cuff
+//       band's rows, none of the thread rows 843-844, 858-859, 987-988, 1001-1002), and it tiles as (b) asks;
+//   (g) the film right hand given the film tile names the rule on the sleeve's own material and on no other; the
+//       program is given no `_part` (the film sleeve's mesh has none); the line's row is the mesh's own on the
+//       forearm; the stretch handed to the program is the arm's to the power 1 - SLEEVE_TILE_PULL on both tiers.
 // The stills of the trial are in pipeline/look/bench/hands_trial_roughtile/. No bar of another test is moved.
+// RESTATED with the film tier, rows of this trial's own: (c) "the stretch handed to the program is the arm's own"
+// is now "the arm's to the power 1 - SLEEVE_TILE_PULL" (the tile is pulled along by the rest: sleeve.ts says why);
+// (e) "not at all for the film tier" is now "once for each tier, by its own name".
 import fs from "node:fs";
 import path from "node:path";
 import { inflateSync } from "node:zlib";
@@ -33,7 +42,7 @@ import { config } from "../src/core/config";
 import type { Quat, Stage, Vec3 } from "../src/core/world";
 import { loadBuiltHands } from "../src/hands/built";
 import { captureClayHandRest, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_TILE, SLEEVE_TILE_GLSL, armAim, type ArmPose } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_TILE, SLEEVE_TILE_FILM, SLEEVE_TILE_GLSL, SLEEVE_TILE_PULL, armAim, sleeveTileStretch, type ArmPose, type SleeveTileOf } from "../src/hands/sleeve";
 
 type Picture = { width: number; height: number; rgb: Uint8Array };
 const decodePng = (buf: Buffer): Picture => {
@@ -85,6 +94,35 @@ const lum = (p: Picture, x: number, y: number): number => { const i = (y * p.wid
 /** The cut's rule, as pipeline/blender/hands/cut_sleeve_tile.py holds it. */
 const FADE = 48;
 const PLAIN_ROWS = [240, 650] as const;
+const FILM_PLAIN_ROWS = [18, 820] as const;
+const FILM_THREAD_ROWS = [843, 844, 858, 859, 987, 988, 1001, 1002] as const;
+/** The worst px of a tile off what its sheet's rows give by the cut's rule, of 255. */
+const offTheSheet = (tile: Picture, sheet: Picture, of: SleeveTileOf): number => {
+  const [w, h] = of.px;
+  let worst = 0;
+  for (let y = 0; y < h; y++) {
+    const k = y - (h - FADE);
+    const mix = k >= 0 ? (k + 1) / (FADE + 1) : 0;
+    for (let x = 0; x < w; x++) {
+      for (let c = 0; c < 3; c++) {
+        const own = sheet.rgb[((of.firstRow + y) * sheet.width + of.firstColumn + x) * 3 + c]!;
+        const up = k >= 0 ? sheet.rgb[((of.firstRow - FADE + k) * sheet.width + of.firstColumn + x) * 3 + c]! : own;
+        worst = Math.max(worst, Math.abs(tile.rgb[(y * w + x) * 3 + c]! - (own * (1 - mix) + up * mix)));
+      }
+    }
+  }
+  return worst;
+};
+/** The mean step of Lum across a tile's two joins and between neighbours inside it. */
+const joinsOf = (tile: Picture) => {
+  const { width: w, height: h } = tile;
+  const rowStep = (a: number, b: number): number => { let sum = 0; for (let x = 0; x < w; x++) sum += Math.abs(lum(tile, x, a) - lum(tile, x, b)); return sum / w; };
+  const colStep = (a: number, b: number): number => { let sum = 0; for (let y = 0; y < h; y++) sum += Math.abs(lum(tile, a, y) - lum(tile, b, y)); return sum / h; };
+  let rowsMost = 0, rowsMean = 0, colsMost = 0, colsMean = 0;
+  for (let y = 0; y + 1 < h; y++) { const d = rowStep(y, y + 1); rowsMost = Math.max(rowsMost, d); rowsMean += d / (h - 1); }
+  for (let x = 0; x + 1 < w; x++) { const d = colStep(x, x + 1); colsMost = Math.max(colsMost, d); colsMean += d / (w - 1); }
+  return { rowJoin: rowStep(h - 1, 0), colJoin: colStep(w - 1, 0), rowsMost, rowsMean, colsMost, colsMean };
+};
 const ROWS_OFF_MOST = 1;
 
 const fromDisk = async (tier: "film" | "rough") => {
@@ -201,7 +239,7 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       const gradeAt = program.fragmentShader.indexOf("// a grade");
       console.log(
         `[sleeve-tile] (c) the sheet's place along the forearm by the mesh: v = ${named!.v0.toFixed(4)} + (${named!.perM.toFixed(4)}) a metre; at the island's top, ${topM.toFixed(4)} m up the arm: row ${rowAtTop.toFixed(1)} (the island's top row ${PLAIN_ROWS[0]}); over ${read} vertices of the forearm's sleeve the line is at most ${rowsOff.toFixed(2)} rows off the vertex's own; ` +
-          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)}; the tile's lookup ${lookupAt >= 0 && lookupAt < sheetAt ? "stands before" : "is not before"} the sheet's own, and a block put in after the sheet's lookup ${lookupAt >= 0 && lookupAt < gradeAt ? "comes after the tile's" : "does not come after the tile's"}`,
+          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)} (the arm's to the power ${(1 - SLEEVE_TILE_PULL).toFixed(2)}); the tile's lookup ${lookupAt >= 0 && lookupAt < sheetAt ? "stands before" : "is not before"} the sheet's own, and a block put in after the sheet's lookup ${lookupAt >= 0 && lookupAt < gradeAt ? "comes after the tile's" : "does not come after the tile's"}`,
       );
       expect(read, "vertices of the forearm's sleeve read").toBeGreaterThan(500);
       expect(rowsOff, "the line's row off a vertex's own, rows of the sheet").toBeLessThanOrEqual(ROWS_OFF_MOST);
@@ -215,7 +253,9 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
       expect(program.uniforms[SLEEVE_TILE_GLSL.stretchUniform], "the program's stretch is the rig's").toBe(named!.stretch);
       expect(stretch, "the arm's stretch at the press").toBeGreaterThan(1);
-      expect(named!.stretch.value, "the stretch handed to the program").toBeCloseTo(stretch, 9);
+      expect(named!.stretch.value, "the stretch handed to the program: the arm's to the power 1 - SLEEVE_TILE_PULL").toBeCloseTo(Math.pow(stretch, 1 - SLEEVE_TILE_PULL), 9);
+      expect(sleeveTileStretch(1), "inside the reach nothing is pulled or laid again").toBe(1);
+      expect(sleeveTileStretch(0.8), "a piece not drawn longer").toBe(1);
     });
   });
 
@@ -233,7 +273,7 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
     });
   });
 
-  it("(e) built.ts asks for the tile once for the rough tier, by its name, and not for the film tier; a tile that does not load is an error by name", async () => {
+  it("(e) built.ts asks for the tile once for each tier, by the tier's own name; a tile that does not load is an error by name", async () => {
     await withWindow(async () => {
       const stageOf = (tier: "film" | "rough") => ({ root: new THREE.Group(), scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: () => {} }) as unknown as Stage;
       const hand = async (url: string) => {
@@ -244,14 +284,86 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       const tile = aTile();
       const rough = await loadBuiltHands(stageOf("rough"), hand, async (url) => (asked.push(url), tile));
       const askedRough = asked.slice();
-      const film = await loadBuiltHands(stageOf("film"), hand, async (url) => (asked.push(url), aTile()));
+      const filmTile = aTile();
+      const film = await loadBuiltHands(stageOf("film"), hand, async (url) => (asked.push(url), filmTile));
       console.log(`[sleeve-tile] (e) asked for on the rough tier: ${askedRough.join(", ") || "nothing"}; more on the film tier: ${asked.length - askedRough.length}; the tile as set up: wrap ${tile.wrapS === THREE.RepeatWrapping && tile.wrapT === THREE.RepeatWrapping ? "round both ways" : "not round"}, rows from the ${tile.flipY ? "bottom" : "top"}, ${tile.colorSpace}`);
       expect(askedRough, "what built.ts asked for on the rough tier").toEqual([`/${SLEEVE_TILE.file}`]);
-      expect(asked.length, "what built.ts asked for on both tiers").toBe(1);
+      expect(asked, "what built.ts asked for on both tiers").toEqual([`/${SLEEVE_TILE.file}`, `/${SLEEVE_TILE_FILM.file}`]);
+      expect(filmTile.name, "the film tile's name").toBe("hands.sleeve-tile.film");
+      expect(filmTile.wrapS === THREE.RepeatWrapping && filmTile.wrapT === THREE.RepeatWrapping && filmTile.flipY === false && filmTile.colorSpace === THREE.SRGBColorSpace, "the film tile goes round both ways, rows from the top, sRGB").toBe(true);
       expect(tile.wrapS === THREE.RepeatWrapping && tile.wrapT === THREE.RepeatWrapping && tile.flipY === false && tile.colorSpace === THREE.SRGBColorSpace, "the tile goes round both ways, rows from the top, sRGB").toBe(true);
       rough?.dispose();
       film?.dispose();
       await expect(loadBuiltHands(stageOf("rough"), hand, async () => { throw new Error("404"); })).rejects.toThrow(/the rough sleeve's tile did not load \(\/models\/hands\/sleeve-tile\.rough\.png\): 404/);
+      await expect(loadBuiltHands(stageOf("film"), hand, async () => { throw new Error("404"); })).rejects.toThrow(/the film sleeve's tile did not load \(\/models\/hands\/sleeve-tile\.film\.png\): 404/);
+    });
+  });
+
+  it("(f) the film tier's tile is the film sleeve's own plain cloth, with none of the cuff band's rows or thread rows, and it tiles", () => {
+    const file = path.resolve(process.cwd(), "public", SLEEVE_TILE_FILM.file);
+    const tile = decodePng(fs.readFileSync(file));
+    const sheet = sheetOf("right-hand.film.glb", "denim_color");
+    const [w, h] = SLEEVE_TILE_FILM.px;
+    const firstRead = SLEEVE_TILE_FILM.firstRow - FADE, lastRead = SLEEVE_TILE_FILM.firstRow + h - 1;
+    const worst = offTheSheet(tile, sheet, SLEEVE_TILE_FILM);
+    const j = joinsOf(tile);
+    // thread px by the sheet's own colour: redder than blue. The sheet's thread rows hold hundreds; the tile none.
+    const warm = (p: Picture, y: number): number => { let n = 0; for (let x = 0; x < p.width; x++) { const i = (y * p.width + x) * 3; if (p.rgb[i]! > p.rgb[i + 2]! * 1.05 && p.rgb[i]! > 110) n++; } return n; };
+    let tileWarm = 0;
+    for (let y = 0; y < h; y++) tileWarm = Math.max(tileWarm, warm(tile, y));
+    const sheetWarm = Math.min(...FILM_THREAD_ROWS.map((y) => warm(sheet, y)));
+    console.log(`[sleeve-tile] (f) film: the tile ${tile.width} x ${tile.height}, ${fs.statSync(file).size} bytes; rows ${firstRead} to ${lastRead} of the sheet ${sheet.width} x ${sheet.height} (plain rows ${FILM_PLAIN_ROWS[0]} to ${FILM_PLAIN_ROWS[1]}); worst px off the cut's rule ${worst.toFixed(2)} of 255; thread px in a row: the tile's most ${tileWarm}, the sheet's thread rows' least ${sheetWarm}; ` +
+      `the mean step of Lum: last row to first ${j.rowJoin.toFixed(1)}, inside ${j.rowsMean.toFixed(1)} in the mean and ${j.rowsMost.toFixed(1)} at the most; last column to first ${j.colJoin.toFixed(1)}, inside ${j.colsMean.toFixed(1)} and ${j.colsMost.toFixed(1)}`);
+    expect([tile.width, tile.height], "the tile's size").toEqual([w, h]);
+    expect([sheet.width, sheet.height], "the sheet's size").toEqual([...SLEEVE_TILE_FILM.sheetPx]);
+    expect(firstRead, "the first row of the sheet that the tile reads").toBeGreaterThanOrEqual(FILM_PLAIN_ROWS[0]);
+    expect(lastRead, "the last row of the sheet that the tile reads").toBeLessThanOrEqual(FILM_PLAIN_ROWS[1]);
+    expect(worst, "the worst px off what the sheet's rows give, of 255").toBeLessThanOrEqual(1);
+    expect(sheetWarm, "thread px in each of the sheet's thread rows (the reading finds thread where it is)").toBeGreaterThan(300);
+    expect(tileWarm, "thread px in any row of the tile").toBe(0);
+    expect(j.rowJoin, "the step across the join of the rows, against the largest step between neighbouring rows inside").toBeLessThanOrEqual(j.rowsMost);
+    expect(j.colJoin, "the step across the join of the columns, against the largest step between neighbouring columns inside").toBeLessThanOrEqual(j.colsMost);
+  });
+
+  it("(g) the film right hand given the film tile names the rule on the sleeve's own material alone, with no `_part` in its program, at the mesh's own place along the forearm", async () => {
+    await withWindow(async () => {
+      const root = await fromDisk("film");
+      const tile = aTile();
+      const rig: ClayHandRig = captureClayHandRest(root, { sleeveTile: tile, sleeveTileOf: SLEEVE_TILE_FILM });
+      const named = rig.sleeveTile;
+      expect(named, "the film hand's rig names the rule (sleeveTile)").toBeDefined();
+      let cloth: THREE.Material | undefined, others = 0, rowsOff = 0, read = 0;
+      root.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh || /_shadow/i.test(mesh.name)) return;
+        for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+          if (SLEEVE.weaveAgain.test(m.name)) {
+            cloth = m;
+            const at = mesh.geometry.getAttribute("position"), uv = mesh.geometry.getAttribute("uv");
+            for (let i = 0; i < at.count; i++) {
+              const z = at.getZ(i);
+              if (z < 0.06 || z > 0.25) continue;
+              read++;
+              rowsOff = Math.max(rowsOff, Math.abs(named!.v0 + named!.perM * z - uv.getY(i)) * SLEEVE_TILE_FILM.sheetPx[1]);
+            }
+          } else if ((m.userData as { sleeveTile?: number }).sleeveTile !== undefined) others++;
+        }
+      });
+      expect(cloth, "the film sleeve's own material").toBeDefined();
+      const program = blank();
+      (cloth!.onBeforeCompile as unknown as (s: Program, r: unknown) => void)(program, null);
+      const ribsAMetre = Math.abs(named!.perM) * 134;
+      console.log(`[sleeve-tile] (g) film: the sheet's place along the forearm by the mesh: v = ${named!.v0.toFixed(4)} + (${named!.perM.toFixed(4)}) a metre (${ribsAMetre.toFixed(0)} ribs a metre); over ${read} vertices from 0.06 to 0.25 m the line is at most ${rowsOff.toFixed(2)} rows off; materials other than the cloth's given the rule: ${others}; the program ${program.vertexShader.includes("_part") ? "names" : "does not name"} _part`);
+      expect(read, "vertices of the film forearm's sleeve read").toBeGreaterThan(300);
+      expect(rowsOff, "the line's row off a vertex's own, rows of the sheet").toBeLessThanOrEqual(ROWS_OFF_MOST);
+      expect(named!.perM, "the sheet's rows run up the sheet as the arm goes up").toBeLessThan(0);
+      expect(others, "materials other than the cloth's that were given the rule").toBe(0);
+      expect(program.vertexShader.includes("_part"), "the film program names _part").toBe(false);
+      expect(program.vertexShader.includes(`uniform float ${SLEEVE_TILE_GLSL.stretchUniform};`) && program.vertexShader.includes("vSleeveTile = vec3("), "the vertex program carries the tile's place").toBe(true);
+      expect(program.vertexShader.includes(`* ${SLEEVE_TILE_FILM.sheetPx[1].toFixed(1)} - ${SLEEVE_TILE_FILM.firstRow.toFixed(1)} ) / ${SLEEVE_TILE_FILM.px[1].toFixed(1)}`), "the tile's rows are the film cut's").toBe(true);
+      expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup stands before the sheet's own").toBeLessThan(program.fragmentShader.indexOf("#include <map_fragment>"));
+      expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup in the fragment program").toBeGreaterThanOrEqual(0);
+      expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
     });
   });
 });

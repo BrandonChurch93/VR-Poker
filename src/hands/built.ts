@@ -11,7 +11,7 @@ import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose,
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
 import { REACH } from "./reach";
-import { SLEEVE_SHUTTER, SLEEVE_TILE, sleeveSampleShare, type ArmPose, type SleeveHead } from "./sleeve";
+import { SLEEVE_SHUTTER, SLEEVE_TILE, SLEEVE_TILE_FILM, sleeveSampleShare, type ArmPose, type SleeveHead, type SleeveTileOf } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
@@ -94,15 +94,15 @@ export const shareHandSheets = (from: ClayHandRig["root"], to: ClayHandRig["root
  * the sheet's colour picture is (rows from the top, sRGB, smaller copies made). A tile that does not load is an error
  * thrown by name, as a hand's file is.
  */
-const loadSleeveTile = async (base: string, load: (url: string) => Promise<Texture>): Promise<Texture> => {
-  const url = `${base}${SLEEVE_TILE.file}`;
+const loadSleeveTile = async (base: string, load: (url: string) => Promise<Texture>, of: SleeveTileOf, tier: string): Promise<Texture> => {
+  const url = `${base}${of.file}`;
   let tile: Texture;
   try {
     tile = await load(url);
   } catch (cause) {
-    throw new Error(`hands: the rough sleeve's tile did not load (${url}): ${cause instanceof Error ? cause.message : String(cause)}. No stand-in is drawn for it.`);
+    throw new Error(`hands: the ${tier} sleeve's tile did not load (${url}): ${cause instanceof Error ? cause.message : String(cause)}. No stand-in is drawn for it.`);
   }
-  tile.name = "hands.sleeve-tile.rough";
+  tile.name = `hands.sleeve-tile.${tier}`;
   tile.flipY = false;
   tile.wrapS = tile.wrapT = RepeatWrapping;
   tile.colorSpace = SRGBColorSpace;
@@ -143,8 +143,10 @@ export const loadBuiltHands = async (
   // (a picture is decoded by the page: where a test stands in for the network with `load` alone and there is no page
   // to decode one, no tile is asked for and the sleeve is the sheet's; a test of the tile hands in `loadTile`)
   const tileLoader = loadTile ?? (typeof document !== "undefined" ? (url: string) => new TextureLoader().loadAsync(url) : undefined);
-  const sleeveTile = stage.tier !== "film" && tileLoader ? await loadSleeveTile(base, tileLoader) : undefined;
-  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!, sleeveTile ? { sleeveTile } : {})])) as Record<HandSide, ClayHandRig>;
+  // (the film tier has a tile of its own, of its own cloth's plain rows: sleeve.ts, SLEEVE_TILE_FILM)
+  const sleeveTileOf: SleeveTileOf = stage.tier === "film" ? SLEEVE_TILE_FILM : SLEEVE_TILE;
+  const sleeveTile = tileLoader ? await loadSleeveTile(base, tileLoader, sleeveTileOf, stage.tier === "film" ? "film" : "rough") : undefined;
+  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!, sleeveTile ? { sleeveTile, sleeveTileOf } : {})])) as Record<HandSide, ClayHandRig>;
   stage.root.add(rigs.left.root, rigs.right.root);
   let disposed = false;
   return {

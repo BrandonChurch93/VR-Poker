@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, SLEEVE_TILE, SLEEVE_TILE_GLSL, SLEEVE_WEAVE_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, SLEEVE_TILE, SLEEVE_TILE_GLSL, SLEEVE_WEAVE_GLSL, armAimDrawn, sleeveTileStretch, type ArmPose, type SleeveTileOf } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -202,7 +202,7 @@ export function isRoughHand(root: THREE.Object3D): boolean {
   return rough;
 }
 
-export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean; sleeveTile?: THREE.Texture } = {}): ClayHandRig {
+export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean; sleeveTile?: THREE.Texture; sleeveTileOf?: SleeveTileOf } = {}): ClayHandRig {
   const rough = isRoughHand(root);
   foldShadowHand(root);
   const smallShadows = opts.smallShadows ?? !rough;
@@ -237,7 +237,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   thinSleeveEnd(root);
   const weave = weaveAgain(root);
   if (weave) rig.sleeveWeave = weave;
-  const tiled = opts.sleeveTile ? tileAgain(root, opts.sleeveTile) : null;
+  const tiled = opts.sleeveTile ? tileAgain(root, opts.sleeveTile, opts.sleeveTileOf ?? SLEEVE_TILE) : null;
   if (tiled) rig.sleeveTile = tiled;
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
@@ -349,7 +349,7 @@ function weaveAgain(root: THREE.Object3D): ClayHandRig["sleeveWeave"] | null {
  * read from the mesh itself: the straight line through the forearm's sleeve vertices (their second picture place
  * against their metres up the arm, least squares). Null where the hand is not the one-mesh hand.
  */
-function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["sleeveTile"] | null {
+function tileAgain(root: THREE.Object3D, tile: THREE.Texture, of: SleeveTileOf): ClayHandRig["sleeveTile"] | null {
   const stretch = { value: 1 };
   const held = { value: tile };
   let out: ClayHandRig["sleeveTile"] | null = null;
@@ -359,12 +359,16 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["slee
     const place = geo?.getAttribute?.("position") as THREE.BufferAttribute | undefined;
     const uv = geo?.getAttribute?.("uv") as THREE.BufferAttribute | undefined;
     const part = geo?.getAttribute?.("_part") as THREE.BufferAttribute | undefined;
-    if (!place || !uv || !part || SHADOW_HAND.test(mesh.name)) return;
+    if (!place || !uv || SHADOW_HAND.test(mesh.name)) return;
+    // the one-mesh hand's sleeve is the vertices of its part; a sleeve that is a mesh of its own (no part named for
+    // the tile) is the mesh whose material is the cloth's (sleeve.ts, SLEEVE.weaveAgain)
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (of.part === null ? !!part || !materials.some((m) => ARM.weaveAgain.test((m as { name?: string } | undefined)?.name ?? "")) : !part) return;
     // the forearm's sleeve: above the cuff's band and below the elbow's blend
     let n = 0, sz = 0, sv = 0, szz = 0, szv = 0;
     for (let i = 0; i < place.count; i++) {
       const z = place.getZ(i);
-      if (Math.round(part.getX(i)) !== SLEEVE_TILE.part || !(z > SLEEVE_TILE_FOREARM[0]) || !(z < SLEEVE_TILE_FOREARM[1])) continue;
+      if ((part && Math.round(part.getX(i)) !== of.part) || !(z > SLEEVE_TILE_FOREARM[0]) || !(z < SLEEVE_TILE_FOREARM[1])) continue;
       const v = uv.getY(i);
       n++; sz += z; sv += v; szz += z * z; szv += z * v;
     }
@@ -372,7 +376,7 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["slee
     if (n < 8 || !(spread > 1e-9)) return;
     const perM = (n * szv - sz * sv) / spread;
     const v0 = (sv - perM * sz) / n;
-    for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+    for (const one of materials) {
       const m = one as unknown as (Compiled & { name?: string }) | undefined;
       if (!m || m.userData?.sleeveTile !== undefined) continue;
       const before = m.onBeforeCompile;
@@ -385,13 +389,13 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["slee
         (shader.uniforms ??= {})[SLEEVE_TILE_GLSL.stretchUniform] = stretch;
         shader.uniforms[SLEEVE_TILE_GLSL.tileUniform] = held;
         shader.vertexShader = shader.vertexShader
-          .replace(MAIN, `${SLEEVE_TILE_GLSL.vertexHead}\n${MAIN}`)
-          .replace(SLEEVE_TILE_GLSL.after, `${SLEEVE_TILE_GLSL.after}\n\t${SLEEVE_TILE_GLSL.vertexBody(v0, perM)}`);
+          .replace(MAIN, `${SLEEVE_TILE_GLSL.vertexHead(of)}\n${MAIN}`)
+          .replace(SLEEVE_TILE_GLSL.after, `${SLEEVE_TILE_GLSL.after}\n\t${SLEEVE_TILE_GLSL.vertexBody(v0, perM, of)}`);
         shader.fragmentShader = shader.fragmentShader
           .replace(MAIN, `${SLEEVE_TILE_GLSL.fragmentHead}\n${MAIN}`)
           .replace(SLEEVE_TILE_GLSL.fragmentBefore, `${SLEEVE_TILE_GLSL.fragmentBody}\n\t${SLEEVE_TILE_GLSL.fragmentBefore}`);
       };
-      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${v0.toFixed(6)}.${perM.toFixed(6)}`;
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${of.file}.${v0.toFixed(6)}.${perM.toFixed(6)}`;
       m.userData = m.userData ?? {};
       m.userData.sleeveTile = perM;
       m.needsUpdate = true;
@@ -875,7 +879,7 @@ export function poseClayHand(
     // past the arm's reach the piece above the elbow is drawn longer along the arm's line (sleeve.ts, SLEEVE.farShortM)
     if (rig.upperArm?.restS) stretchUpTheArm(rig.upperArm.bone, rig.upperArm.restQ, rig.upperArm.restS, arm ? arm.stretch : 1);
     if (rig.sleeveWeave) rig.sleeveWeave.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
-    if (rig.sleeveTile) rig.sleeveTile.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
+    if (rig.sleeveTile) rig.sleeveTile.stretch.value = arm ? sleeveTileStretch(arm.stretch) : 1;
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;

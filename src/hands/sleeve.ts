@@ -731,8 +731,43 @@ export const SLEEVE_TILE = {
   fromM: 0.24,
   toM: 0.27,
   /** `_part` of the cuff's and the sleeve's vertices (clay-pose.ts, HAND_PART.cuff). */
-  part: 1,
+  part: 1 as number | null,
 } as const;
+/**
+ * The same trial for the film tier (the lead's B3944 (3), B4032 (1)): the film sleeve is a mesh of its own with its
+ * own pictures (1024 square, the sleeve from edge to edge, 94 ribs round and 134 down), which SLEEVE.weaveAgain lays
+ * again along the longer piece, and with them the cuff band's rows: MEASURED on the colour picture, thread in rows
+ * 843-844, 858-859, 987-988 and 1001-1002, the band's dark rows from 821, and pale rows 0-17 and 1008-1023, all of
+ * which come round once a picture. The tile is 512 rows of the plain cloth between them (rows 256 to 767: 67 ribs),
+ * the whole width. Only the colour is tiled (B4032 (1)): the normal and the roughness stay the sheet's, laid again.
+ * The film sleeve's mesh has no `_part`: every vertex of it is cloth, so the tile's share goes by the place up the
+ * arm alone.
+ */
+export const SLEEVE_TILE_FILM = {
+  file: "models/hands/sleeve-tile.film.png",
+  px: [1024, 512] as const,
+  sheetPx: [1024, 1024] as const,
+  firstColumn: 0,
+  firstRow: 256,
+  fromM: SLEEVE_TILE.fromM,
+  toM: SLEEVE_TILE.toM,
+  part: null as number | null,
+} as const;
+export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
+/**
+ * How the tile is laid along the piece above the elbow where it is drawn longer (armAim's `stretch`): the piece is
+ * `stretch` times its built length, and the tile is pulled along by stretch ^ SLEEVE_TILE_PULL and laid again by the
+ * rest, stretch ^ (1 - SLEEVE_TILE_PULL). With 0 the tile is laid again at the rate the sheet is built with and at
+ * the far press the weave's lines stand nearly across the sleeve in the seat's picture, because the piece runs away
+ * from the eye (RECKONED from the still's own depths at the trial press place, stretch 7.548: film's 94 ribs round and
+ * 468 a drawn metre, 78, 77, 74, 68, 58 degrees off the length band by band from the far end, 63 over the whole piece;
+ * H5's copy reads 39 to 43, lines 0.017 to 0.021 of the sleeve's width apart). With 0.5 the ribs are 170 a drawn metre
+ * there: film reckons 40 degrees over the whole piece and 0.019 to 0.024 of the width, rough (120 ribs round) 33
+ * degrees (48, 46, 43, 40, 28 by band) and 0.017 to 0.021. Inside the reach the stretch is 1 and nothing is pulled.
+ */
+export const SLEEVE_TILE_PULL = 0.5;
+/** What the hand's program is handed for a piece drawn `stretch` times its built length (1 inside the reach). */
+export const sleeveTileStretch = (stretch: number): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - SLEEVE_TILE_PULL) : 1);
 /**
  * What the rough hand's program is given for the tile. `v0` and `perM` are the sheet's place along the arm as the
  * mesh's forearm lays it: v = v0 + perM * (metres up the arm).
@@ -749,13 +784,13 @@ export const SLEEVE_TILE_GLSL = {
    * piece's Lum 48.5 with the sheet, 62.3 with the tile). The cost is the sheet read once more: 2 lookups more a px.
    */
   fragmentBefore: "#include <map_fragment>",
-  vertexHead: ["attribute float _part;", "uniform float uSleeveTileStretch;", "varying vec3 vSleeveTile;"].join("\n"),
-  vertexBody: (v0: number, perM: number): string =>
+  vertexHead: (of: SleeveTileOf = SLEEVE_TILE): string => [...(of.part === null ? [] : ["attribute float _part;"]), "uniform float uSleeveTileStretch;", "varying vec3 vSleeveTile;"].join("\n"),
+  vertexBody: (v0: number, perM: number, of: SleeveTileOf = SLEEVE_TILE): string =>
     [
       `float sleeveTileUp = position.z + ( uSleeveTileStretch - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} );`,
-      `vSleeveTile = vec3( ( uv.x * ${SLEEVE_TILE.sheetPx[0].toFixed(1)} - ${SLEEVE_TILE.firstColumn.toFixed(1)} ) / ${SLEEVE_TILE.px[0].toFixed(1)}, ` +
-        `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${SLEEVE_TILE.sheetPx[1].toFixed(1)} - ${SLEEVE_TILE.firstRow.toFixed(1)} ) / ${SLEEVE_TILE.px[1].toFixed(1)}, ` +
-        `( abs( _part - ${SLEEVE_TILE.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * smoothstep( ${SLEEVE_TILE.fromM.toFixed(4)}, ${SLEEVE_TILE.toM.toFixed(4)}, position.z ) );`,
+      `vSleeveTile = vec3( ( uv.x * ${of.sheetPx[0].toFixed(1)} - ${of.firstColumn.toFixed(1)} ) / ${of.px[0].toFixed(1)}, ` +
+        `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${of.sheetPx[1].toFixed(1)} - ${of.firstRow.toFixed(1)} ) / ${of.px[1].toFixed(1)}, ` +
+        `${of.part === null ? "" : `( abs( _part - ${of.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * `}smoothstep( ${of.fromM.toFixed(4)}, ${of.toM.toFixed(4)}, position.z ) );`,
     ].join("\n\t"),
   fragmentHead: ["uniform sampler2D uSleeveTile;", "varying vec3 vSleeveTile;"].join("\n"),
   // the lookups stand on every px of the material, outside any branch on a varying (a lookup inside one has no sure

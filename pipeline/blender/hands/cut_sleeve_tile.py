@@ -3,7 +3,7 @@
 A TRIAL (the lead's B3977 (4), B4001 (5)): the rough tier's tile of plain denim, cut from the rough sheet's own colour
 picture as the right hand's file holds it. No Blender: the picture is read out of the .glb.
 
-  python3 pipeline/blender/hands/cut_sleeve_tile.py [--check]
+  python3 pipeline/blender/hands/cut_sleeve_tile.py [--tier rough|film] [--check]
 
 The sleeve's island on the sheet (1280 x 768) is 512 px wide (columns 736 to 1247, the whole of the weave's width: 120
 ribs) and 512 rows high (rows 240 to 751), with the cuff's band and its thread rows in rows 651 to 751. The weave's
@@ -25,13 +25,18 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
-GLB = ROOT / "public/models/hands/right-hand.rough.glb"
-OUT = ROOT / "public/models/hands/sleeve-tile.rough.png"
-SHEET = "rough_sheet_colour"
-X0, W = 736, 512      # the island's columns
-R0, ROWS = 300, 256   # the cut's first row and its height: 67 ribs
+# tier: the hand's file, the tile's file, the sheet's name and size, the cut's columns and rows, the sheet's rows of
+# plain cloth. Film (the lead's B3944 (3)): the sleeve's own colour picture, 1024 square, 94 ribs round and 134 down,
+# so 512 rows hold 67 ribs; plain cloth lies between the pale rows 0-17 and the cuff band's dark rows from 821.
+TIERS = {
+    "rough": ("right-hand.rough.glb", "sleeve-tile.rough.png", "rough_sheet_colour", (1280, 768), 736, 512, 300, 256, (240, 650)),
+    "film": ("right-hand.film.glb", "sleeve-tile.film.png", "denim_color", (1024, 1024), 0, 1024, 256, 512, (18, 820)),
+}
+TIER = sys.argv[sys.argv.index("--tier") + 1] if "--tier" in sys.argv else "rough"
+_glb, _out, SHEET, SHEET_PX, X0, W, R0, ROWS, PLAIN = TIERS[TIER]
+GLB = ROOT / "public/models/hands" / _glb
+OUT = ROOT / "public/models/hands" / _out
 FADE = 48             # rows mixed at the cut's end, toward rows R0 - FADE .. R0 - 1
-PLAIN = (240, 650)    # the island's rows of plain cloth (above the cuff's band)
 
 
 def sheet():
@@ -48,7 +53,7 @@ def sheet():
 
 
 def cut(s):
-    assert s.shape[:2] == (768, 1280), s.shape
+    assert s.shape[:2] == (SHEET_PX[1], SHEET_PX[0]), s.shape
     assert R0 - FADE >= PLAIN[0] and R0 + ROWS <= PLAIN[1]
     a = s[R0:R0 + ROWS, X0:X0 + W].astype(np.float64)
     # the rows that would follow on from the sheet above the cut, FADE of them: rows R0 - FADE .. R0 - 1
