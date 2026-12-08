@@ -1,0 +1,1174 @@
+{
+ "what": "B3037: one trial under /tmp, NOT landed, named to no one: cheekSquintLeft and cheekSquintRight take, in the band 9.5 to 36 mm under each ball's middle and 22 mm to each side, the smooth fill of their moves from round the band (shape_moves_spread_under_the_lid.py). No rest vertex, normal, colour or other shape changed (glb_rows_diff.py).",
+ "trial": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/shape_moves_spread_under_the_lid.py",
+   "read": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "bandUnderEachBallsMiddleMm": {
+    "from": 9.5,
+    "to": 36.0,
+    "halfWidth": 22.0
+   },
+   "k": 1.0,
+   "sweeps": 600,
+   "placesInTheBand": {
+    "eyeball_L": 141,
+    "eyeball_R": 145
+   },
+   "shapes": {
+    "cheekSquintLeft": {
+     "placesGivenANewMove": 286,
+     "mostAddedMoveMm": 3.89,
+     "meanAddedMoveMm": 0.739
+    },
+    "cheekSquintRight": {
+     "placesGivenANewMove": 286,
+     "mostAddedMoveMm": 4.1,
+     "meanAddedMoveMm": 0.76
+    }
+   },
+   "shapesWhoseBytesChanged": [
+    "cheekSquintLeft",
+    "cheekSquintRight"
+   ],
+   "pointsAtRestMoved": 0,
+   "wrote": {
+    "file": "s2.film.glb",
+    "sha256": "59e75d71243145a1aefd5c703cef233e831806bf8caf2a39c1ef90783b65e1dc",
+    "bytes": 9887980
+   },
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/shape_moves_spread_under_the_lid.py",
+   "read": {
+    "file": "donnie-head.rough.glb",
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   },
+   "bandUnderEachBallsMiddleMm": {
+    "from": 9.5,
+    "to": 36.0,
+    "halfWidth": 22.0
+   },
+   "k": 1.0,
+   "sweeps": 600,
+   "placesInTheBand": {
+    "eyeball_L": 50,
+    "eyeball_R": 37
+   },
+   "shapes": {
+    "cheekSquintLeft": {
+     "placesGivenANewMove": 87,
+     "mostAddedMoveMm": 3.54,
+     "meanAddedMoveMm": 1.089
+    },
+    "cheekSquintRight": {
+     "placesGivenANewMove": 87,
+     "mostAddedMoveMm": 4.59,
+     "meanAddedMoveMm": 0.798
+    }
+   },
+   "shapesWhoseBytesChanged": [
+    "cheekSquintLeft",
+    "cheekSquintRight"
+   ],
+   "pointsAtRestMoved": 0,
+   "wrote": {
+    "file": "s2.rough.glb",
+    "sha256": "2a3f45fbd8c69196319edd96f39db62818aca35fc75eea245c7c98dd3e9ec764",
+    "bytes": 3543924
+   },
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  }
+ },
+ "rowsTurnedAtTheLaugh": {
+  "landed_film": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 280,
+     "rowsTurnedMoreThanThat": 58,
+     "theirAreaAtTheMixMm2": 198.85,
+     "rowsTurnedOver": 27,
+     "mostTurnedDeg": 163.7,
+     "bandsHeightMm": {
+      "atRest": 28.17,
+      "atTheMix": 25.02
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 257,
+     "rowsTurnedMoreThanThat": 37,
+     "theirAreaAtTheMixMm2": 99.9,
+     "rowsTurnedOver": 15,
+     "mostTurnedDeg": 168.9,
+     "bandsHeightMm": {
+      "atRest": 27.95,
+      "atTheMix": 24.04
+     }
+    }
+   }
+  },
+  "trial_film": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "s2.film.glb",
+    "sha256": "59e75d71243145a1aefd5c703cef233e831806bf8caf2a39c1ef90783b65e1dc",
+    "bytes": 9887980
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 280,
+     "rowsTurnedMoreThanThat": 35,
+     "theirAreaAtTheMixMm2": 34.03,
+     "rowsTurnedOver": 16,
+     "mostTurnedDeg": 153.6,
+     "bandsHeightMm": {
+      "atRest": 28.17,
+      "atTheMix": 25.12
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 257,
+     "rowsTurnedMoreThanThat": 13,
+     "theirAreaAtTheMixMm2": 9.31,
+     "rowsTurnedOver": 7,
+     "mostTurnedDeg": 170.5,
+     "bandsHeightMm": {
+      "atRest": 27.95,
+      "atTheMix": 24.28
+     }
+    }
+   }
+  },
+  "landed_rough": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "donnie-head.rough.glb",
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 103,
+     "rowsTurnedMoreThanThat": 22,
+     "theirAreaAtTheMixMm2": 123.78,
+     "rowsTurnedOver": 3,
+     "mostTurnedDeg": 159.0,
+     "bandsHeightMm": {
+      "atRest": 29.47,
+      "atTheMix": 22.26
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 80,
+     "rowsTurnedMoreThanThat": 10,
+     "theirAreaAtTheMixMm2": 51.6,
+     "rowsTurnedOver": 2,
+     "mostTurnedDeg": 101.8,
+     "bandsHeightMm": {
+      "atRest": 29.01,
+      "atTheMix": 26.19
+     }
+    }
+   }
+  },
+  "trial_rough": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "s2.rough.glb",
+    "sha256": "2a3f45fbd8c69196319edd96f39db62818aca35fc75eea245c7c98dd3e9ec764",
+    "bytes": 3543924
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 103,
+     "rowsTurnedMoreThanThat": 10,
+     "theirAreaAtTheMixMm2": 17.45,
+     "rowsTurnedOver": 4,
+     "mostTurnedDeg": 110.1,
+     "bandsHeightMm": {
+      "atRest": 29.47,
+      "atTheMix": 22.26
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 80,
+     "rowsTurnedMoreThanThat": 2,
+     "theirAreaAtTheMixMm2": 3.5,
+     "rowsTurnedOver": 0,
+     "mostTurnedDeg": 68.8,
+     "bandsHeightMm": {
+      "atRest": 29.01,
+      "atTheMix": 26.19
+     }
+    }
+   }
+  }
+ },
+ "rollAtTheLaugh_13.3_gl_1280x720_cell_430,235,869,420": {
+  "landed_film": {
+   "tool": "pipeline/heads/donnie/tripo/roll_under_the_lid.py",
+   "bar": null,
+   "picture": {
+    "file": "laugh.png",
+    "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c",
+    "cell": "430,235,869,420"
+   },
+   "pxOfThisPictureToOnePxOfThePagesStill": 1.0,
+   "rows": [
+    30,
+    62
+   ],
+   "lumUnder": 120.0,
+   "reachPx": 60,
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "columnsRead": 45,
+     "rollLum": {
+      "mean": 220.0,
+      "middle": 219.3
+     },
+     "foldLum": {
+      "mean": 127.8,
+      "middle": 130.8
+     },
+     "rollsHeightPx": {
+      "mean": 24.1,
+      "middle": 24.0
+     },
+     "riseOver2Px": {
+      "mean": 76.0,
+      "middle": 78.1
+     },
+     "riseOver4Px": {
+      "mean": 79.8,
+      "middle": 78.5
+     },
+     "lightestAfterTheFold": {
+      "mean": 213.6,
+      "middle": 213.5
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 2.7,
+      "middle": 3.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      48.8,
+      191.5,
+      212.6,
+      212.2,
+      214.0,
+      211.6,
+      208.8,
+      206.4,
+      205.6,
+      205.1,
+      204.5,
+      202.3,
+      198.5,
+      193.6,
+      186.4,
+      177.2,
+      167.6,
+      158.7,
+      152.7,
+      146.9,
+      141.5,
+      139.1,
+      137.0,
+      135.5,
+      141.6,
+      164.2,
+      184.8,
+      188.4,
+      190.9,
+      195.6,
+      199.9,
+      206.4,
+      207.8,
+      207.8,
+      207.7,
+      207.6,
+      207.6,
+      207.8,
+      207.6,
+      207.4,
+      207.2,
+      207.4,
+      207.7,
+      208.2,
+      208.8,
+      209.2,
+      209.6,
+      210.1,
+      210.4,
+      210.3,
+      210.3,
+      210.1,
+      209.7,
+      208.9,
+      208.2,
+      207.2,
+      206.3,
+      205.1,
+      204.1,
+      202.9,
+      201.4
+     ]
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "columnsRead": 44,
+     "rollLum": {
+      "mean": 231.7,
+      "middle": 231.8
+     },
+     "foldLum": {
+      "mean": 121.3,
+      "middle": 124.8
+     },
+     "rollsHeightPx": {
+      "mean": 23.8,
+      "middle": 24.0
+     },
+     "riseOver2Px": {
+      "mean": 77.6,
+      "middle": 75.8
+     },
+     "riseOver4Px": {
+      "mean": 85.6,
+      "middle": 81.9
+     },
+     "lightestAfterTheFold": {
+      "mean": 208.1,
+      "middle": 207.9
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 2.5,
+      "middle": 2.5
+     },
+     "meanLumByPxUnderTheEdge": [
+      48.1,
+      192.3,
+      229.9,
+      230.2,
+      228.6,
+      226.3,
+      223.9,
+      221.0,
+      217.7,
+      214.7,
+      212.2,
+      210.5,
+      206.8,
+      201.0,
+      198.1,
+      192.8,
+      185.0,
+      174.1,
+      162.3,
+      147.4,
+      134.8,
+      130.3,
+      128.0,
+      127.0,
+      136.2,
+      154.5,
+      183.7,
+      203.1,
+      206.9,
+      207.1,
+      205.9,
+      203.7,
+      200.6,
+      197.1,
+      195.3,
+      194.4,
+      193.9,
+      193.6,
+      193.6,
+      193.9,
+      194.3,
+      194.6,
+      194.9,
+      195.8,
+      196.8,
+      197.0,
+      197.3,
+      197.7,
+      198.0,
+      197.8,
+      196.8,
+      195.2,
+      193.5,
+      191.9,
+      189.8,
+      187.7,
+      185.3,
+      183.8,
+      183.1,
+      182.3,
+      180.5
+     ]
+    }
+   ]
+  },
+  "trial_film": {
+   "tool": "pipeline/heads/donnie/tripo/roll_under_the_lid.py",
+   "bar": null,
+   "picture": {
+    "file": "s2.laugh.13.png",
+    "sha256": "a8740d59ee2a3ee31c52d42be51a5bf021fd0d84fe3cfe3bc94ff80c17a412f6",
+    "cell": "430,235,869,420"
+   },
+   "pxOfThisPictureToOnePxOfThePagesStill": 1.0,
+   "rows": [
+    30,
+    62
+   ],
+   "lumUnder": 120.0,
+   "reachPx": 60,
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "columnsRead": 45,
+     "rollLum": {
+      "mean": 220.0,
+      "middle": 219.3
+     },
+     "foldLum": {
+      "mean": 128.9,
+      "middle": 130.8
+     },
+     "rollsHeightPx": {
+      "mean": 22.0,
+      "middle": 22.0
+     },
+     "riseOver2Px": {
+      "mean": 77.9,
+      "middle": 82.4
+     },
+     "riseOver4Px": {
+      "mean": 83.5,
+      "middle": 87.5
+     },
+     "lightestAfterTheFold": {
+      "mean": 217.0,
+      "middle": 217.7
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 3.7,
+      "middle": 3.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      48.8,
+      191.5,
+      212.6,
+      212.1,
+      213.5,
+      211.0,
+      208.0,
+      205.4,
+      204.6,
+      203.8,
+      202.7,
+      198.3,
+      192.4,
+      184.2,
+      174.0,
+      164.4,
+      156.4,
+      149.1,
+      142.4,
+      138.8,
+      137.0,
+      137.2,
+      138.1,
+      141.8,
+      159.5,
+      182.7,
+      193.4,
+      198.6,
+      200.7,
+      205.2,
+      208.7,
+      208.5,
+      208.3,
+      208.0,
+      207.1,
+      206.9,
+      206.8,
+      206.6,
+      206.5,
+      206.4,
+      206.4,
+      206.7,
+      207.1,
+      207.5,
+      208.2,
+      209.0,
+      209.5,
+      209.6,
+      209.6,
+      209.9,
+      210.2,
+      210.2,
+      210.0,
+      209.7,
+      209.2,
+      208.4,
+      207.6,
+      206.4,
+      205.2,
+      204.1,
+      202.8
+     ]
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "columnsRead": 43,
+     "rollLum": {
+      "mean": 229.4,
+      "middle": 232.5
+     },
+     "foldLum": {
+      "mean": 126.2,
+      "middle": 123.0
+     },
+     "rollsHeightPx": {
+      "mean": 25.6,
+      "middle": 23.0
+     },
+     "riseOver2Px": {
+      "mean": 57.9,
+      "middle": 64.2
+     },
+     "riseOver4Px": {
+      "mean": 72.9,
+      "middle": 79.4
+     },
+     "lightestAfterTheFold": {
+      "mean": 205.0,
+      "middle": 207.8
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 5.0,
+      "middle": 5.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      60.5,
+      184.2,
+      209.4,
+      211.2,
+      210.6,
+      209.4,
+      211.0,
+      213.9,
+      211.9,
+      209.0,
+      206.0,
+      202.2,
+      197.5,
+      191.9,
+      183.5,
+      170.3,
+      153.7,
+      144.6,
+      142.5,
+      140.7,
+      138.4,
+      135.3,
+      131.8,
+      130.7,
+      133.9,
+      145.7,
+      173.1,
+      193.9,
+      202.8,
+      205.0,
+      205.1,
+      204.2,
+      202.7,
+      200.4,
+      197.9,
+      196.2,
+      195.2,
+      193.8,
+      192.0,
+      191.0,
+      191.5,
+      192.6,
+      193.2,
+      192.9,
+      192.6,
+      192.5,
+      192.8,
+      193.5,
+      194.1,
+      194.4,
+      194.7,
+      194.3,
+      193.0,
+      190.9,
+      188.5,
+      187.1,
+      186.0,
+      184.9,
+      183.1,
+      181.5,
+      179.9
+     ]
+    }
+   ]
+  },
+  "landed_rough": {
+   "tool": "pipeline/heads/donnie/tripo/roll_under_the_lid.py",
+   "bar": null,
+   "picture": {
+    "file": "landed.rough.laugh.13.png",
+    "sha256": "64f2ec7059b5f3ae63455f0afbe8b1cbcd2f53ede16bf14b706b7b1fd55ec5c6",
+    "cell": "430,235,869,420"
+   },
+   "pxOfThisPictureToOnePxOfThePagesStill": 1.0,
+   "rows": [
+    30,
+    62
+   ],
+   "lumUnder": 120.0,
+   "reachPx": 60,
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "columnsRead": 43,
+     "rollLum": {
+      "mean": 229.9,
+      "middle": 230.0
+     },
+     "foldLum": {
+      "mean": 131.1,
+      "middle": 131.8
+     },
+     "rollsHeightPx": {
+      "mean": 19.2,
+      "middle": 20.0
+     },
+     "riseOver2Px": {
+      "mean": 88.6,
+      "middle": 89.0
+     },
+     "riseOver4Px": {
+      "mean": 84.9,
+      "middle": 85.2
+     },
+     "lightestAfterTheFold": {
+      "mean": 221.4,
+      "middle": 222.2
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 2.0,
+      "middle": 2.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      28.5,
+      209.2,
+      225.9,
+      226.3,
+      226.2,
+      223.6,
+      219.4,
+      214.2,
+      211.0,
+      209.0,
+      206.0,
+      201.8,
+      195.7,
+      188.5,
+      179.3,
+      166.8,
+      156.0,
+      150.7,
+      159.6,
+      164.1,
+      163.6,
+      175.9,
+      204.0,
+      214.4,
+      212.3,
+      208.6,
+      207.2,
+      208.0,
+      209.3,
+      209.0,
+      209.2,
+      208.7,
+      208.2,
+      208.0,
+      207.9,
+      208.0,
+      208.2,
+      208.6,
+      209.0,
+      209.5,
+      209.9,
+      210.3,
+      210.5,
+      210.4,
+      210.2,
+      209.8,
+      209.5,
+      209.1,
+      208.6,
+      207.9,
+      207.1,
+      206.1,
+      205.1,
+      204.2,
+      203.6,
+      202.5,
+      201.0,
+      199.4,
+      197.4,
+      195.5,
+      193.8
+     ]
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "columnsRead": 44,
+     "rollLum": {
+      "mean": 228.4,
+      "middle": 230.9
+     },
+     "foldLum": {
+      "mean": 121.1,
+      "middle": 122.5
+     },
+     "rollsHeightPx": {
+      "mean": 24.1,
+      "middle": 22.0
+     },
+     "riseOver2Px": {
+      "mean": 68.5,
+      "middle": 73.1
+     },
+     "riseOver4Px": {
+      "mean": 81.6,
+      "middle": 83.4
+     },
+     "lightestAfterTheFold": {
+      "mean": 205.5,
+      "middle": 208.2
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 4.0,
+      "middle": 4.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      32.3,
+      196.3,
+      210.3,
+      210.1,
+      210.2,
+      210.5,
+      212.9,
+      214.0,
+      211.2,
+      207.7,
+      204.0,
+      199.7,
+      193.3,
+      186.8,
+      180.0,
+      170.0,
+      160.5,
+      149.2,
+      140.2,
+      138.3,
+      139.0,
+      139.0,
+      139.0,
+      144.8,
+      153.2,
+      175.1,
+      198.5,
+      205.3,
+      204.0,
+      201.4,
+      198.3,
+      195.6,
+      193.7,
+      192.2,
+      193.0,
+      194.1,
+      193.2,
+      192.2,
+      192.0,
+      192.9,
+      193.7,
+      194.3,
+      194.9,
+      194.8,
+      194.0,
+      192.6,
+      191.4,
+      190.4,
+      187.5,
+      184.7,
+      184.7,
+      185.0,
+      184.2,
+      183.3,
+      183.9,
+      183.5,
+      182.6,
+      182.8,
+      184.2,
+      185.2,
+      185.8
+     ]
+    }
+   ]
+  },
+  "trial_rough": {
+   "tool": "pipeline/heads/donnie/tripo/roll_under_the_lid.py",
+   "bar": null,
+   "picture": {
+    "file": "s2.rough.laugh.13.png",
+    "sha256": "ba815e4e590b461d23fde6446b0e991b175bfde901887b42edbd8e60f7a7f170",
+    "cell": "430,235,869,420"
+   },
+   "pxOfThisPictureToOnePxOfThePagesStill": 1.0,
+   "rows": [
+    30,
+    62
+   ],
+   "lumUnder": 120.0,
+   "reachPx": 60,
+   "eyes": [
+    {
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "columnsRead": 42,
+     "rollLum": {
+      "mean": 230.0,
+      "middle": 230.0
+     },
+     "foldLum": {
+      "mean": 129.4,
+      "middle": 130.7
+     },
+     "rollsHeightPx": {
+      "mean": 20.2,
+      "middle": 22.0
+     },
+     "riseOver2Px": {
+      "mean": 90.6,
+      "middle": 91.0
+     },
+     "riseOver4Px": {
+      "mean": 90.9,
+      "middle": 91.4
+     },
+     "lightestAfterTheFold": {
+      "mean": 222.6,
+      "middle": 223.2
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 2.2,
+      "middle": 2.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      28.5,
+      209.2,
+      225.9,
+      226.3,
+      226.2,
+      223.6,
+      219.4,
+      214.2,
+      210.8,
+      208.4,
+      204.6,
+      199.0,
+      189.4,
+      178.5,
+      163.5,
+      152.8,
+      149.7,
+      155.4,
+      162.3,
+      164.0,
+      163.2,
+      165.8,
+      166.7,
+      173.7,
+      201.2,
+      215.2,
+      215.0,
+      212.1,
+      209.4,
+      208.6,
+      208.3,
+      207.5,
+      207.1,
+      206.9,
+      206.9,
+      207.0,
+      206.8,
+      206.7,
+      207.0,
+      207.6,
+      208.4,
+      209.0,
+      209.7,
+      210.0,
+      210.0,
+      210.0,
+      209.9,
+      209.9,
+      209.7,
+      209.3,
+      209.0,
+      208.3,
+      207.4,
+      206.3,
+      205.2,
+      204.1,
+      203.1,
+      201.8,
+      200.0,
+      198.1,
+      195.9
+     ]
+    },
+    {
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "columnsRead": 44,
+     "rollLum": {
+      "mean": 229.2,
+      "middle": 231.9
+     },
+     "foldLum": {
+      "mean": 122.4,
+      "middle": 123.6
+     },
+     "rollsHeightPx": {
+      "mean": 24.0,
+      "middle": 22.0
+     },
+     "riseOver2Px": {
+      "mean": 62.8,
+      "middle": 66.8
+     },
+     "riseOver4Px": {
+      "mean": 77.7,
+      "middle": 83.3
+     },
+     "lightestAfterTheFold": {
+      "mean": 206.1,
+      "middle": 208.5
+     },
+     "pxOfTheClimbTo0.8": {
+      "mean": 5.1,
+      "middle": 5.0
+     },
+     "meanLumByPxUnderTheEdge": [
+      32.8,
+      196.8,
+      211.5,
+      211.0,
+      209.2,
+      205.8,
+      200.8,
+      198.1,
+      199.7,
+      199.7,
+      193.8,
+      185.9,
+      178.6,
+      169.1,
+      157.1,
+      147.4,
+      141.5,
+      139.2,
+      136.8,
+      133.9,
+      131.2,
+      131.6,
+      133.1,
+      138.6,
+      144.9,
+      154.6,
+      180.5,
+      200.9,
+      205.6,
+      206.4,
+      204.6,
+      201.9,
+      199.2,
+      197.0,
+      195.5,
+      193.6,
+      192.3,
+      192.9,
+      193.4,
+      192.5,
+      192.2,
+      192.5,
+      193.7,
+      195.1,
+      195.5,
+      195.0,
+      194.7,
+      193.9,
+      192.0,
+      188.9,
+      185.9,
+      185.2,
+      185.5,
+      184.2,
+      183.6,
+      184.2,
+      183.9,
+      183.3,
+      183.8,
+      184.8,
+      185.4
+     ]
+    }
+   ]
+  }
+ },
+ "lowerLidsEdgeAtTheLaugh_film": "lid_level_runs.py, cell 430,235,869,334, rows 30,52: edge y 43..51 and 44..48 on both; half-tone columns 17 of 45, 17 of 44 landed against 17 of 45, 16 of 44 trial",
+ "sheet": {
+  "name": "donnie_eyes_at_the_laugh_from_the_seat_copy_of_F3_left_then_two_by_lot_film_over_rough_13.3_gl_full_size_m43.png",
+  "keyTo": "the lead alone"
+ }
+}
