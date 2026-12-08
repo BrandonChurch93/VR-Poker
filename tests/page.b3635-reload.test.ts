@@ -76,6 +76,45 @@
 //   browser gave no WebGL2 ("This browser cannot draw the game: WebGL2 is not available."). On that
 //   failure the page leaves Sit down enabled, so this file's wait for Sit passes and seated() is not there.
 //   Any other machine, any other card, a headed browser, a headset: UNKNOWN (none was read by me).
+//
+// THE TITLES CARRY NO READ'S NUMBER FROM HERE (B4014 (1), Dec 8, 2026, 1:14 PM MT). CORRECTION: the film title
+// said "64.56 to 66.66 s" and the block above "Film 64.56 to 66.66 s in this file (red every time)". This file
+// had read 67.55 s before that (6:39 AM) and read 63.31 s after it (12:56 PM); a number in a title is out of
+// date with the next read. The titles now give the class of each machine's reads only, and every read of this
+// file is listed here with its tree and the time it ended (MT, Dec 8, 2026). No bar moves, no time-out is
+// lengthened, no mark is added.
+// EVERY READ OF THIS FILE ON THE BUILDER'S MACHINE (software drawing, no graphics card; MEASURED; "tree" is the
+// commit the row file and the built folder are from; where the hash was not written down at the read it says so):
+//   6:39 AM   film 67.55 s  rough 4.61 s   agent/page-brand, the row's first read; hash not written down
+//   6:53 AM   film 65.40 s  rough 3.57 s   on the upper line (the read's file is named for it); hash not written down
+//   6:57 AM   film 65.61 s  rough 4.56 s   agent/page-brand; hash not written down
+//   8:56 AM   film 66.66 s  rough 4.46 s   agent/page-brand at or beside 1c8484f2; hash not written down
+//   10:08 AM  film 64.56 s  rough 5.17 s   agent/page-brand, before b2ffd380; hash not written down
+//   10:36 AM  rough alone 4.60 s; 10:37 AM rough alone 5.05 s; 10:38 AM rough alone 5.14 s   agent/page-brand;
+//             hash not written down
+//   11:19 AM  film 66.30 s  rough 4.71 s   agent/page-brand 34209cd1
+//   11:27 AM  film 66.15 s  rough 4.82 s   34209cd1 merged with the upper line's c833bf2b (not pushed)
+//   11:38 AM  rough 5.95 s, through a launcher that passes the flags on unchanged; the film number of that
+//             read was not kept; the same tree, hash not written down
+//   12:56 PM  film 63.31 s  rough 4.86 s   row file from 95a79816 merged with the upper line's 51255446 (not
+//             pushed), built folder from the upper line's 0d14b368
+//   1:14 PM   film 68.92 s  rough 5.17 s   row file and built folder from the upper line's dfd75a58
+//   So film reads 63.31 to 68.92 s in nine reads, over 60 s in every one; rough reads 3.57 to 5.95 s in thirteen,
+//   on both sides of 5 s.
+// EVERY READ OF THIS FILE ON A CLOUD MACHINE WITH A TESLA T4 CARD (MEASURED; one job each; the launcher outside
+// the repo as said above; drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)" unless said):
+//   12:00 PM  three runs, 2 failed (2) each: the launcher's own --enable-features line, no WebGL2, not drawn
+//             by the card (said above). Folder from 34209cd1 merged with the upper line's 6189dcc7.
+//   12:33 to 12:38 PM  six runs, 2 passed (2) each, the same folder: film 0.31, 0.40, 0.25, 0.08, 0.44,
+//             0.19 s; rough 0.10, 0.08, 0.14, 0.03, 0.37, 0.09 s (by flag set above)
+//   12:48 to 12:50 PM  three runs, 2 passed (2) each, row file and folder from the upper line's 0d14b368:
+//             film 0.26, 0.29, 0.33 s; rough 0.05, 0.06, 0.06 s
+//   1:06 to 1:08 PM    three runs, 2 passed (2) each, row file and folder from the upper line's dfd75a58:
+//             film 0.28, 0.45, 0.35 s; rough 0.09, 0.07, 0.20 s
+//   So, drawn by the card, film reads 0.08 to 0.45 s and rough 0.03 to 0.37 s in twelve runs of this file.
+//   NOT this file: the row's steps outside it (above) read rough 5.34 s once on the card in the first job;
+//   that one stays UNKNOWN by name and has not come again.
+//   Any other machine, any other card, a headed browser, a headset: UNKNOWN.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -162,11 +201,11 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     }
   };
 
-  it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine, software drawing: 64.56 to 66.66 s; on a cloud machine with a Tesla T4 card this file read 0.08 to 0.44 s in six runs; other cards UNKNOWN)", async () => {
+  it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 
-  it("rough: the reload of a seated page is committed within 5 s (red by name on the builder's machine, software drawing: 4.60, 5.05 and 5.14 s against 5 s in three reads alone; on a cloud machine with a Tesla T4 card this file read 0.03 to 0.37 s in six runs; other cards UNKNOWN)", async () => {
+  it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 });
