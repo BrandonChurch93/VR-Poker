@@ -1,5 +1,9 @@
 // A LOOP'S ROWS IN A NIGHT'S LOG (B3520 (2), after the read of B3507).
 //
+// The four beds are read for loop and key alone; no stop row is asked of a bed (the lead's B3535 (2)).
+// The rule is read by the list's kind, not by the id: what the list names a loop is one looped voice with a key,
+// and a stop row when its source stops (the lead's B3535 (3)).
+//
 // A list item of kind "loop" (sound/sounds.json, through src/sound/book.ts) is one voice that runs until it is
 // stopped. The live player (src/sound/player.ts) holds one voice under one key, loops it only when the row says
 // `loop`, and ends it only at a stop row under that key. A play row of a loop written with no `loop` plays the file
@@ -9,8 +13,8 @@
 // So over a night's log:
 //   (a) every play row of a list item of kind loop carries `loop` and a key;
 //   (b) a stop row under that key follows it before the night ends.
-// The beds (BED_IDS of src/sound/book.ts) are read by (a) alone: the room's system opens them at the night's start
-// and they sound to its last tick, so no stop row of theirs is in a night's log.
+// The beds are BED_IDS of src/sound/book.ts: the room's system opens them at the night's start and they sound to
+// its last tick, so no stop row of theirs is in a night's log.
 //
 // The nights read are the shop's 125 gags, each a whole night of its own preset from sitting down
 // (src/shop/gags.ts; played as tests/shop.gags.test.ts plays them), since the shop is who writes loops by hand.
