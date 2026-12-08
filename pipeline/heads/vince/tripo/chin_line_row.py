@@ -14,8 +14,9 @@ light the greatest after it; a column whose climb between the two is under "leas
 column: the rows the climb takes from a tenth to nine tenths of its way, over the width (theClimbsRows); and the
 steepest step between two rows of the still's own Lum (not smoothed) on that way, as a share of the climb, times the
 width (theSteepestStep: how many times the whole climb would fit into the width at that step). The row gives the median
-over the columns. Bars: theClimbsRows at least the copy's own and theSteepestStep at most the copy's own, both read
-here the same way. Writes "zero +changes" only when git status is empty.
+over the columns. Bars (lead's B4205 (2)): the copy's two figures with a fifth of room on the far side: theClimbsRows
+over the width at least 0.0612 (the copy 0.0765) and theSteepestStep at most 32.0 (the copy 26.7). The copy is read
+here the same way and its own two figures stand at the row's head. Writes "zero +changes" only when git status is empty.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -50,13 +51,15 @@ def both(work, png):
     try: return LL.copy(png), {t: LL.pair(work, t) for t in ("film", "rough")}
     finally: LL.read = keep
 
+BARS = {"theClimbsRowsOverTheWidthAtLeast": 0.0612, "theSteepestStepAtMost": 32.0, "ruledBy": "the lead's B4205 (2): the copy's 0.0765 and 26.7 with a fifth of room on the far side"}
 
 if __name__ == "__main__":
     work, png, outp = sys.argv[1:4]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip(); cp, tiers = both(work, png)
     rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K, "theCopy": cp, "tiers": tiers}
-    rec["bars"] = None if cp is None else {"theClimbsRowsOverTheWidthAtLeast": cp["theClimbsRowsOverTheWidth"], "theSteepestStepAtMost": cp["theSteepestStep"]}
-    rec["met"] = {t: bool(cp and x and x["theClimbsRowsOverTheWidth"] >= cp["theClimbsRowsOverTheWidth"] and x["theSteepestStep"] <= cp["theSteepestStep"]) for t, x in tiers.items()}
+    rec["bars"] = dict(BARS); rec["theCopysOwn"] = None if cp is None else {"theClimbsRowsOverTheWidth": cp["theClimbsRowsOverTheWidth"], "theSteepestStep": cp["theSteepestStep"]}
+    rec["met"] = {t: bool(x and x["theClimbsRowsOverTheWidth"] >= BARS["theClimbsRowsOverTheWidthAtLeast"] and x["theSteepestStep"] <= BARS["theSteepestStepAtMost"]) for t, x in tiers.items()}
     json.dump(rec, open(outp, "w"), indent=1)
+    print("chin_line_row: the copy's own", json.dumps(rec["theCopysOwn"]), "; bars", json.dumps(BARS))
     for k in ("film", "rough"): print("chin_line_row", k, "MET" if rec["met"][k] else "NOT MET", json.dumps({a: b for a, b in (tiers[k] or {}).items() if a != "byColumn"}))
     print("chin_line_row the copy", json.dumps({a: b for a, b in (cp or {}).items() if a != "byColumn"})); print("chin_line_row the copy by column [x, floor row, light row, climb, rows, step]", json.dumps((cp or {}).get("byColumn")))
     sys.exit(0 if all(rec["met"].values()) else 1)
