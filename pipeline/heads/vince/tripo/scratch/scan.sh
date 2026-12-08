@@ -1,0 +1,1 @@
+cd /dev/shm/vh/g2 && node pipeline/mouth/turn_scan.mjs --mode far --tier film --head /tmp/vh/fl/sh/s/vince-head.film.glb --out /tmp/vh/rr/turn_scan.2ac.json --from 3940 --to 4140 > /tmp/vh/rr/turn_scan.log 2>&1; rm -f /dev/shm/vh/g2/pipeline/mouth/turn_scan.mjs; touch /tmp/vh/rr/scan_done
