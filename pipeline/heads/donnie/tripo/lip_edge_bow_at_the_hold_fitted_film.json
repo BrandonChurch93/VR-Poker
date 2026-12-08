@@ -1,0 +1,264 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_edge_bow.py",
+ "toolSha256": "3d53a9cf54d3b946d5e24c6901e21596ad8c4cdec8797774ff3839b0e1581da2",
+ "says": "B4096 (1): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners, at the laugh's hold between its bursts, 26.3 handed to setCamera, from the seat, on the film head as the join's fit lays the mouth's piece into it (fitted 2da45963 of the film head ecafd11e), llvmpipe and SwiftShader, 1600x900; the copy of F3 by the px rule beside. Nothing is judged.",
+ "rules": "the second builder's, on the head's own points put where the still's record says they stood, as this tool's text writes them; the readers' own rule is not in hand",
+ "checkout": {
+  "commit": "6caf2d816b859dfad19788f9440fd29ef5159d1c",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "upMm": 25.0,
+ "downMm": 6.0,
+ "jawMm": 3.0,
+ "stills": {
+  "film_hold_gl": {
+   "still": "w7F.film.hold.png",
+   "sha256": "f1f20bc1ec740fb2ad2a8e8d292df8b9365398f0f6c775e17c45148da77d7fb7",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "shapesSetOnHowManyMeshes": {
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "loopPoints": 92,
+    "cornersPoints": [
+     2111,
+     2342
+    ],
+    "cornersAtRestMm": [
+     [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     [
+      37.4,
+      -91.0,
+      16.6
+     ]
+    ],
+    "cornersPx": [
+     [
+      721.5,
+      526.9
+     ],
+     [
+      873.1,
+      525.4
+     ]
+    ],
+    "W": 151.6,
+    "midpointPxX": 797.3,
+    "cornerLinePxYAtTheMidpoint": 526.1,
+    "upperLipPointsRead": 6,
+    "edgesPoint": 4349,
+    "edgesPointAtRestMm": [
+     3.0,
+     -89.6,
+     32.3
+    ],
+    "edgePx": [
+     793.2,
+     538.2
+    ],
+    "jawOpenMovesTheEdgesPointDownMm": 1.64,
+    "bowPx": 12.0,
+    "bowOverW": 0.079
+   }
+  },
+  "film_hold_ss": {
+   "still": "w7F.film.hold.ss.png",
+   "sha256": "287d59327e84e3dd2d3b83c686f53f4024ee71b0a1219d136f52e867f6c85a2f",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "ss",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "shapesSetOnHowManyMeshes": {
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "loopPoints": 92,
+    "cornersPoints": [
+     2111,
+     2342
+    ],
+    "cornersAtRestMm": [
+     [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     [
+      37.4,
+      -91.0,
+      16.6
+     ]
+    ],
+    "cornersPx": [
+     [
+      721.5,
+      526.9
+     ],
+     [
+      873.1,
+      525.4
+     ]
+    ],
+    "W": 151.6,
+    "midpointPxX": 797.3,
+    "cornerLinePxYAtTheMidpoint": 526.1,
+    "upperLipPointsRead": 6,
+    "edgesPoint": 4349,
+    "edgesPointAtRestMm": [
+     3.0,
+     -89.6,
+     32.3
+    ],
+    "edgePx": [
+     793.2,
+     538.2
+    ],
+    "jawOpenMovesTheEdgesPointDownMm": 1.64,
+    "bowPx": 12.0,
+    "bowOverW": 0.079
+   }
+  }
+ },
+ "copy": {
+  "still": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "cell": [
+   1580,
+   400,
+   2020,
+   640
+  ],
+  "seed": [
+   1796,
+   525
+  ],
+  "rule": "the px rule of this tool's text (the copy has no points)",
+  "reading": {
+   "W": 168,
+   "cornerColumns": [
+    133,
+    300
+   ],
+   "cornerRows": [
+    99.2,
+    102.0
+   ],
+   "edgeRowAtTheMiddle": 101.0,
+   "bowPx": 0.4,
+   "bowOverW": 0.002
+  }
+ }
+}
