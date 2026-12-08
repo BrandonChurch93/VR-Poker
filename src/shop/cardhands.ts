@@ -78,6 +78,8 @@ export const tapPose = (side: HandSide, point: Vec3, normal: Vec3, off: number):
 
 /** Seconds of each part of a line. */
 const T = { reach: 0.55, down: 0.25, close: 0.2, settle: 0.45, lift: 0.7, toTap: 0.45, press: 0.14, hold: 0.1, back: 0.25, lower: 0.7, open: 0.2, rest: 0.5 } as const;
+/** The script's rest time, in seconds: how long a hand, and the eyes, take from where the world has them to the script's own. */
+export const CARD_HANDS_REST_SECONDS: number = T.rest;
 
 export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: ShowcaseConfig = defaultConfig, startTick = 0): CardHands => {
   const hz = c.clock.tickHz;
@@ -103,8 +105,15 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
   let begun = false;
   const settle: Record<HandSide, { from: HandPose; tick: number } | null> = { left: null, right: null };
   const settleTicks = ticks(T.rest);
+  // THE EYES TOO (the lead's B3706 (1)): the script's gaze was its own from the first tick, so the head turned
+  // 10.8 degrees on a take's tick 1. The head begins at the world's head and goes to the script's gaze over the
+  // same rest time, eased the same way; the gaze itself is not changed.
+  let headFrom: Quat | null = null;
+  let headTick = 0;
   const begin = (world: Readonly<World>): void => {
     begun = true;
+    const q = world.hands?.head?.q;
+    if (q && Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3])) headFrom = [q[0], q[1], q[2], q[3]];
     for (const side of ["left", "right"] as const) {
       const h = world.hands?.[side];
       if (!h || !h.tracked) continue;
@@ -271,8 +280,10 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
         advance(world);
         settleOn();
         look(world);
+        if (headFrom !== null && ++headTick >= settleTicks) headFrom = null;
       }
-      inputs.head = { p: eyes, q: qFacing(norm(sub(gaze, eyes)), [0, -1, 0]) };
+      const gazed = qFacing(norm(sub(gaze, eyes)), [0, -1, 0]);
+      inputs.head = { p: eyes, q: headFrom !== null ? qSlerp(headFrom, gazed, smooth(clamp01(headTick / settleTicks))) : gazed };
       inputs.hands.left = inputOf("left");
       inputs.hands.right = inputOf("right");
       return inputs;
