@@ -51,3 +51,7 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   same on the second drawer (ss), fitted pair and fitted trial u2.
 - mouth_page_row_a_on_the_second_roll_tuck_trial_film.log.txt: the
   second mouth's page row a read here on fitted trial u2.
+- FINDS_ON_THE_PAIR.md: what blind readers name on the pair in hand
+  that no row holds yet (B3786 (4)).
+- gates_on_trial_u2.log.txt: the gate on fitted trial u2 (film; the
+  rough is the pair's own), by gate_on_trial_named.sh.
