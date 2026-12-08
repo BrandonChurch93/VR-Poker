@@ -1,0 +1,212 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_under_the_lip_by_part.py",
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "foldsBoxMm": [
+  -60,
+  60,
+  -155,
+  -125,
+  0,
+  40
+ ],
+ "joinsMouthBoxMm": [
+  -48.0,
+  -116.0,
+  -5.0,
+  48.0,
+  -66.0,
+  45.0
+ ],
+ "tiers": {
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "rowsThatOwnTexels": 18675,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 93,
+      "areaAtRestMm2": 148.4
+     },
+     "theHeadsOwnLining": {
+      "triangles": 66,
+      "areaAtRestMm2": 109.9,
+      "insideTheJoinsMouthBox": 49
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 10,
+      "areaAtRestMm2": 18.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 17,
+      "areaAtRestMm2": 20.3,
+      "insideTheJoinsMouthBox": 6,
+      "boxAtRestMm": [
+       [
+        -36.9,
+        -119.2,
+        -15.8
+       ],
+       [
+        37.0,
+        -90.5,
+        23.9
+       ]
+      ],
+      "byHeightMm": {
+       "-120 to -110": 11,
+       "-100 to -90": 6
+      },
+      "behindTheHeadsOriginZUnder0": 11,
+      "rows": [
+       9821,
+       18647
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 646,
+      "areaAtRestMm2": 2078.2
+     },
+     "theHeadsOwnLining": {
+      "triangles": 458,
+      "areaAtRestMm2": 1376.9,
+      "insideTheJoinsMouthBox": 244
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 87,
+      "areaAtRestMm2": 491.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 101,
+      "areaAtRestMm2": 210.1,
+      "insideTheJoinsMouthBox": 69,
+      "boxAtRestMm": [
+       [
+        -39.4,
+        -161.0,
+        -17.2
+       ],
+       [
+        43.2,
+        -85.0,
+        31.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 1,
+       "-160 to -150": 1,
+       "-130 to -120": 6,
+       "-120 to -110": 25,
+       "-110 to -100": 1,
+       "-100 to -90": 54,
+       "-90 to -80": 13
+      },
+      "behindTheHeadsOriginZUnder0": 25,
+      "rows": [
+       1217,
+       18653
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "rowsThatOwnTexels": 7241,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 44,
+      "areaAtRestMm2": 96.8
+     },
+     "theHeadsOwnLining": {
+      "triangles": 17,
+      "areaAtRestMm2": 78.4,
+      "insideTheJoinsMouthBox": 15
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 0,
+      "areaAtRestMm2": 0.0
+     },
+     "theRestOfTheSkin": {
+      "triangles": 27,
+      "areaAtRestMm2": 18.4,
+      "insideTheJoinsMouthBox": 27,
+      "boxAtRestMm": [
+       [
+        -35.2,
+        -95.5,
+        14.9
+       ],
+       [
+        41.0,
+        -89.4,
+        31.4
+       ]
+      ],
+      "byHeightMm": {
+       "-100 to -90": 20,
+       "-90 to -80": 7
+      },
+      "behindTheHeadsOriginZUnder0": 0,
+      "rows": [
+       1095,
+       6399
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 146,
+      "areaAtRestMm2": 782.1
+     },
+     "theHeadsOwnLining": {
+      "triangles": 27,
+      "areaAtRestMm2": 258.0,
+      "insideTheJoinsMouthBox": 23
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 4,
+      "areaAtRestMm2": 69.5
+     },
+     "theRestOfTheSkin": {
+      "triangles": 115,
+      "areaAtRestMm2": 454.6,
+      "insideTheJoinsMouthBox": 110,
+      "boxAtRestMm": [
+       [
+        -37.8,
+        -161.3,
+        3.5
+       ],
+       [
+        38.1,
+        -84.6,
+        30.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 2,
+       "-160 to -150": 3,
+       "-100 to -90": 72,
+       "-90 to -80": 38
+      },
+      "behindTheHeadsOriginZUnder0": 0,
+      "rows": [
+       273,
+       6458
+      ]
+     }
+    }
+   }
+  }
+ }
+}
