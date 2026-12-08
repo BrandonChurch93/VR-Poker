@@ -15,6 +15,7 @@ import type { Card, SeatName } from "../src/game/events";
 import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
 import { startNight } from "../src/capture/worldtake";
+import { scriptedSource, type ScriptRow } from "../src/core/inputs";
 
 const clock = clockNumbers();
 const hz = clock.tickHz;
@@ -794,6 +795,95 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
     }
   }, 60000);
+
+  // THE SAME ON THE NIGHT'S OWN TICK (the lead's B3331 (1), Dec 8, 2026: "when it is pushed you read it in the
+  // fan's mend, with a row on the page's own tick"). The rows above say his head to the table by hand. Here
+  // nothing is said by hand: a night of the page's own systems (startNight, the preset hand.before-draw, the
+  // seed of the config, nobody playing for the player), the right hand by a script of inputs: to the player's
+  // row, the fan taken by name, lifted to over the felt, then carried at `speed` a tick through the middle of
+  // Vince's head where world.men.Vince.headDrawn says it on the tick the carry begins, and `past` on. Each tick
+  // is read against the head the world says on that tick.
+  const fanInNight = (speed: number, past: number) => {
+    const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
+    const world = n.engine.world;
+    const head = (): Drawn | undefined => (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn;
+    const d0 = head();
+    if (!d0) return { said: false, n: 0, held: false, most: 0, mostAt: -1, inHead: 0, ticks: 0, headMoved: 0, off: Infinity, least: Infinity };
+    const p0: Vec3 = [d0.p[0], d0.p[1], d0.p[2]];
+    const o = HAND.gripOffset;
+    const t0 = world.tick;
+    const LEAD = 80;
+    const from: Vec3 = [-0.2, 1.3, 0.25];
+    const len = far3(from, p0);
+    const to: Vec3 = [p0[0] + ((p0[0] - from[0]) * past) / len, p0[1] + ((p0[1] - from[1]) * past) / len, p0[2] + ((p0[2] - from[2]) * past) / len];
+    const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
+    const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+    const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
+    const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
+    const rows: ScriptRow[] = [];
+    const hand = (tick: number, p: Vec3) => rows.push({ tick: t0 + tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: FAN_ID } });
+    const between = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    hand(0, at0);
+    for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
+    for (let i = 1; i <= steps; i++) hand(LEAD + i, between(from, to, i / steps));
+    n.setSource(scriptedSource(rows, config));
+    const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    let was: Vec3 | null = null;
+    let most = 0;
+    let mostAt = -1;
+    let inHead = 0;
+    let held = false;
+    let headMoved = 0;
+    let least = Infinity;
+    let cards = 0;
+    for (let i = 1; i <= LEAD + steps + 60; i++) {
+      n.engine.step(1);
+      const c = fan();
+      const m = c[Math.floor(c.length / 2)];
+      const d = head();
+      if (world.hands.right.holds === FAN_ID) held = true;
+      if (!m || !d) { was = null; continue; }
+      cards = c.length;
+      if (was && i > LEAD + 1) {
+        const st = far3(m.p, was);
+        if (st > most) { most = st; mostAt = i; }
+      }
+      was = [m.p[0], m.p[1], m.p[2]];
+      if (i <= LEAD) continue;
+      headMoved = Math.max(headMoved, far3(d.p, p0));
+      const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+      let inNow = false;
+      for (const t of c) {
+        const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+        const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+        least = Math.min(least, at);
+        if (at < 1) inNow = true;
+      }
+      if (inNow) inHead++;
+    }
+    const c = fan();
+    const m = c[Math.floor(c.length / 2)];
+    const end = between(from, to, 1);
+    return { said: true, n: cards, held, most, mostAt, inHead, ticks: LEAD + steps + 60, headMoved, off: m ? far3(m.p, end) : Infinity, least };
+  };
+  it("on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanInNight> }[] = [];
+    for (const speed of [0.02, 0.04]) {
+      const g = fanInNight(speed, 0.35);
+      const said = `${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past`;
+      got.push({ said, speed, g });
+      lines.push(`${said}: his head said ${g.said}; the fan in the hand ${g.held}, ${g.n} cards; ${g.ticks} ticks; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script); a card's middle in his head on ${g.inHead} ticks, the nearest ${g.least.toFixed(3)} of the way from his head's middle to its skin; his head's middle moved ${(g.headMoved * 1000).toFixed(1)} mm at the most from where the carry was aimed`);
+    }
+    console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of Vince's head as the world says it:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.said, `${said}: the world says Vince's drawn head`).toBe(true);
+      expect(g.held, `${said}: the fan is in the hand`).toBe(true);
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 120000);
 
   // LETGO'S WAYS AGAINST HIS HEAD (the lead's B3042 (4), B3065 (4)). A thing one of the five lets go where no
   // fall is let goes to its home on a computed way (letgo.ts, liftedWay): straight, or up, level and down, round
