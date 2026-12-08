@@ -1,24 +1,35 @@
-// B3208 (3) (the lead, Dec 7, 2026, 9:42 PM MT): A TAKE-OFF CALLED OFF BEFORE THE TOUCH. A row red by name; no mend here.
+// B3208 (3) (the lead, Dec 7, 2026, 9:42 PM MT): A TAKE-OFF CALLED OFF BEFORE THE TOUCH.
 //
 // When world.shop.takeOff goes back to null before Sal's hand has touched the thing (the take-off's first 48
 // ticks), src/scenes/sal/built/takeoff.ts says his reach runs backward from where the hand is to its rest "at
 // <= 60 mm/tick", and his trunk's lean with it (the tracker's `rewind`; its own row is in
-// tests/scene.sal.takeoff.test.ts, asked of the tracker alone). The drawer (./man.ts) asks the tracker only
-// while world.shop.takeOff names a thing, so on the tick the take-off is called off it asks nothing: no plan,
-// no lean, and his hand and his trunk are at rest on that tick (MEASURED by this file, printed).
+// tests/scene.sal.takeoff.test.ts, asked of the tracker alone).
+//
+// AS THIS FILE WAS FIRST WRITTEN (e91cbc36, red by name, no mend): the drawer (./man.ts) asked the tracker only
+// while world.shop.takeOff named a thing, so on the tick of the call it asked nothing: no plan, no lean, his hand
+// and his trunk at rest in one tick (MEASURED there: his hand 540.6 mm, his crown 253.2 mm in the one tick).
+// THE MEND (the lead's B3291 (2), Dec 8, 2026): the drawer asks the tracker for as long as the tracker holds a
+// run back (`held`), and the sum of where his head is drawn is given the take-off his own step last saw named
+// (src/scenes/sal/index.ts, headdrawn.ts `takeOffRunBackOf`), from which it finds the same run back.
 //
 // THE STAGE: night.later seed 1987, the clippers bought on tick 30, the bought thing named for the take-off
 // after 600 ticks and the take-off called off at its age CALLED_OFF_AGE (before the touch at 48); both tiers,
-// drawn as the game draws.
+// drawn as the game draws. The field is written after each step of the night, as the shop writes it: the shop
+// steps after the men (src/core/world.ts, SYSTEM_ORDER).
 //
 // THE ROWS, each tier:
-//  1. the read: on every tick from the call until the reach would have run back (CALLED_OFF_AGE ticks),
+//  1. the read: on every tick from the call until the reach has run back (CALLED_OFF_AGE ticks),
 //     world.men.Sal.headDrawn.p stands within 10 mm of the middle of the box of the drawn head's skin (the bar
-//     of tests/scene.sal.head-takeoff.test.ts). The sum holds no run back; neither does the drawer.
+//     of tests/scene.sal.head-takeoff.test.ts).
 //  2. RED BY NAME, his hand: from the call on, the hold of the reaching hand steps no further in one tick than
-//     takeoff.ts's own 60 mm.
-//  3. RED BY NAME, his crown: from the call on, the drawn crown steps no further in one tick than it did on the
-//     reach out before the call (the bar is read by the row: a reach run backward is no faster than the reach).
+//     takeoff.ts's own 60 mm. STILL RED with the run back drawn: one step of 83.7 mm, into the age the run back
+//     has come down to the reach's age 3, the same step the reach OUT makes into its age 4 (83.5 mm; both
+//     printed). It is not the tracker's: the hand goes 82 mm up or down in that one tick, where the arm's own
+//     guard over Sal's glass (src/scenes/sal/built/serve.ts `applyArm`: a target within SAL_GLASS_CLEAR_R + 0.06
+//     of his glass and under its top + 0.08 is set to its top + 0.08) takes hold of the target or lets it go.
+//     No bar is moved; the mend of that guard is not in this file's commit.
+//  3. his crown: from the call on, the drawn crown steps no further in one tick than it did on the reach out
+//     before the call (the bar is read by the row: a reach run backward is no faster than the reach).
 // The ticks before the call and the 60 ticks after the run back are read beside row 1, no bar.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
@@ -226,7 +237,7 @@ describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
         const s = await of(tier);
         expect(
           s.handBack[0],
-          `${tier}: his reaching hand's largest step from the call on (${mm(s.handBack[0])} mm into age ${s.handBack[1]}; on the reach out ${mm(s.handOut[0])} mm into age ${s.handOut[1]})`,
+          `${tier}: his reaching hand's largest step from the call on (${mm(s.handBack[0])} mm into age ${s.handBack[1]}; on the reach out ${mm(s.handOut[0])} mm into age ${s.handOut[1]}). RED BY NAME: where the two are the same step, it is the arm's guard over Sal's glass (serve.ts applyArm) taking or leaving the target in one tick, on the reach out as on the run back`,
         ).toBeLessThanOrEqual(HAND_STEP_M);
       }, 300_000);
       it(`${tier}: from the call on his drawn crown steps no further in one tick than on the reach out`, async () => {

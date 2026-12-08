@@ -1745,7 +1745,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         leanRad = served.leanRad;
       } else {
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
-        if (shopTakeOff) {
+        // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
+        // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
+        if (shopTakeOff || takeOffTracker.held()) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
           body.holds.R.getWorldPosition(restHoldV);
