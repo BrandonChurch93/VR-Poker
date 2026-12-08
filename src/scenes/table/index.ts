@@ -29,6 +29,7 @@ import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -422,6 +423,8 @@ export const system: System = {
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
+    // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
+    soundMoneyLanded(world, ctx);
 
     // 5. Liquids and strays.
     stepLiquids(things);
