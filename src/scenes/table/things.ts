@@ -319,6 +319,13 @@ const headMeets = (hd: Readonly<HeadSolid>, x: number, z: number, under: number,
 const HEAD_TRIES = 4;
 /** In the head by less than this much of the cut's own measure is not in it (a tenth of a millimetre and less). */
 const HEAD_SLACK = 1e-3;
+/**
+ * A held thing put out of a head is put this far past the place headMeets gives (the lead's B3267 (3), Dec 7,
+ * 2026: "A held thing is put out of a head 0.25 mm past the skin"). At that place itself the head's skin stood
+ * inside the thing's outline by up to 0.16 mm (tests/table.throwman, 576 places): "in the head" is read with
+ * HEAD_SLACK, and the cut grown by the thing's radius is not the skin's own offset between the cut's axes.
+ */
+const HELD_PAST_M = 0.00025;
 
 /** True when a point with a radius, at this height, is inside a solid: the test the 10,000 ticks are held to. */
 export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly Readonly<HeadSolid>[] = NO_HEADS): string | null => {
@@ -611,9 +618,13 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   if (!headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK)) return false;
   let sx = x;
   let sz = z;
+  let nx = 0;
+  let nz = 0;
   for (let i = 0; i < HEAD_TRIES; i++) {
     sx = HEAD_OUT[0];
     sz = HEAD_OUT[1];
+    nx = HEAD_OUT[2];
+    nz = HEAD_OUT[3];
     if (!headMeets(hd, sx, sz, y - half, y + half, radius, HEAD_SLACK)) break;
   }
   let lift = Infinity;
@@ -628,12 +639,12 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   }
   if (lift < hyp2(sx - x, sz - z) && y + lift + half <= ROOM.ceiling) {
     HELD_OUT[0] = x;
-    HELD_OUT[1] = y + lift;
+    HELD_OUT[1] = y + lift + HELD_PAST_M;
     HELD_OUT[2] = z;
   } else {
-    HELD_OUT[0] = sx;
+    HELD_OUT[0] = sx + nx * HELD_PAST_M;
     HELD_OUT[1] = y;
-    HELD_OUT[2] = sz;
+    HELD_OUT[2] = sz + nz * HELD_PAST_M;
   }
   return true;
 };
