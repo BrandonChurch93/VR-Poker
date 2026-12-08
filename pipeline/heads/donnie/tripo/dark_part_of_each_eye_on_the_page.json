@@ -672,9 +672,9 @@
      "still": "wb26.film.png",
      "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -740,7 +740,7 @@
      }
     ]
    },
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "rest_26.3_gl": {
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
@@ -751,9 +751,9 @@
      "still": "wb26gl.film.png",
      "sha256": "d59460c5753b3be8550bd5c19cb949c91dbc11e477fef606709e8ddb8097c51c"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -829,9 +829,9 @@
      "still": "wb17.film.png",
      "sha256": "f44dc7074e7b84386b3dafc865a85b3c55766380c424d7d7602366b9bc96f763"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -926,9 +926,9 @@
      "still": "wb13gl.film.png",
      "sha256": "dd090ab949213d0f9a6852b5bba368bb996987cc0d8a86881c5e0017f98e177d"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -1026,15 +1026,15 @@
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
      "still": "n26.film.laugh.png",
-     "sha256": "465071303d43acaa1f44ab95bd8d6febbada8109e13293a5f008a46c9b023d69"
+     "sha256": "476fb4a6ea35acfd3a604d54b3dcdf824805460f54d436e3d1cb0f97e6e179e8"
     },
     "marked": {
      "still": "wb26.film.laugh.png",
-     "sha256": "d79067134dc3bd8e7fa8d9f549d708792a35a82079d85f0f924a8f3ea730119f"
+     "sha256": "08b32f84aef2f0caf854f90dfc31aef0931fa963f66ba4be636dc6a545d84fdf"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -1142,15 +1142,15 @@
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
      "still": "n13.film.laugh.png",
-     "sha256": "d239313c8d039f9f05ac9bbc2c2d5eb7f78c7806e980403152c2c48ae48f3350"
+     "sha256": "220a9f0d7d328e37dba7a9e6992cdb99ec5baac483259f9e556ef0ca92cca998"
     },
     "marked": {
      "still": "wb13.film.laugh.png",
-     "sha256": "580f62894486417e07cf553cd339cdd770adaae385d33a05a4a5787c22236fc8"
+     "sha256": "bc4218ecc868bfd1941a8faad84fc75da8cec261a97c885dee0c18f768af7c76"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
@@ -1310,9 +1310,9 @@
      "still": "wbclose.film.png",
      "sha256": "e422d6c7c7904075178d57be7613c665fd611a729c158f95ce2821df54e599d8"
     },
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-    "markedCopySha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961",
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
       0,
