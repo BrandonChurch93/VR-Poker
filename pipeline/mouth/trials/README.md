@@ -2152,3 +2152,24 @@ src/faces, public/faces and the two test files; which of them moves the opening 
 FAULT of laytree.sh: the test tree's audio/sfx and audio/music are links to the clone's, and the tool's skip list names only out, references, node_modules
 and .tools; laying the join's tip wrote audio/sfx/cuts/rocket.launch.piece1.wav and audio/sfx/source/rocket.launch.take1.third.wav into the clone, untracked,
 in no commit.
+
+## B3787 (a): the offset by slope on the head's one material, no new draw: DROPPED at the first page (9:56 AM MT, Dec 8)
+One change: every drawn thing named `head` that carries the _part mark (the three men's heads; the hands carry a _part mark too and are left alone) has its
+own material's polygonOffset set on, factor 1, units 0, in the page (far_why.mjs --headpo 1); no part, no second material, no new draw. One rough page,
+Vince, the join's head as shipped (/tmp/vin85/vince-head.rough.glb, f12b7c71), tree b09bcdfe5, seed 2, tick 3,998, eye 0,1.25,0.898, mouth at 768,461,
+13.3 degrees and the same aim at 26.3 degrees (--also 26.3), bench browser; base and trial stills from the one page. hpboxes.py, px over 8 in a channel
+against the base, each px counted once, boxes set by eye on the base still. MEASURED:
+| still | whole still | eye(s), lids against ball | hairline and ear | collar's rim | lips and toothpick | outside the boxes |
+|---|---|---|---|---|---|---|
+| 13.3 degrees | 726 (greatest 139) | 130 (box 400,150 to 620,270; greatest 134) | 465 (0,0 to 330,560; 87) | 91 (0,640 to 520,720; 139) | 17 (420,440 to 820,640; 112) | 23 |
+| 26.3 degrees | 722 (greatest 248) | 97 (480,250 to 680,330; 136) | 439 (300,40 to 640,440; 248) | 113 (380,540 to 640,580; 139) | 13 (540,420 to 740,520; 136) | 60 |
+SEEN in hp_v3998.png (the px marked on the base stills): a dotted line along the hair's edge against the forehead and temple and round the ear, a run along
+the upper lid over the ball, a run where the neck meets the collar, a few px at the mouth. The bar is 0 px in each box: NOT MET in every box. By B3787 (a)
+the form is dropped; the other frames (Vince's three more ticks, Donnie's 71, Sal's laugh, the sip tops, film) were NOT drawn. Why, STATED not measured:
+the hair, the eyes' balls and the collar are drawn things of their own with no offset, so the skin pushed back by its slope loses to them along every edge
+where the skin turns away from the eye. The dots stay NOT MET by name with the cause as printed (slivers of the piece nearly edge-on at the skin); the
+second draw does not land (B3807 (4)); the road is the piece's own shape.
+A first page of this trial set the offset on the hands' materials too (the rule read `_part`, not the name); thrown away, redrawn, no number used.
+far_ticks.mjs now prints each change of a man's action: seed 2, night.open, to tick 9,000: sips at Vince 1,104-1,272, 5,348-5,480, 6,428-6,560; Sal
+4,192-4,444, 4,928-5,228, 6,332-6,564; Donnie 5,896-6,048, 7,428-7,572. No laugh line of Sal's is among the spoken lines to tick 9,000 (the six lines:
+E3.04, A1.06, A1.10, A1.11, D5.01, D5.08).

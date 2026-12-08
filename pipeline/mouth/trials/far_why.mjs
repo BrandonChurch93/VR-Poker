@@ -1,3 +1,4 @@
+// (B3787 (a): --headpo <factors>: the offset by slope on the head's own material, no part, no new draw, one still a factor; --also <lens,...>: every still at those lenses too, same aim.)
 // far_why.mjs: far_frame_man.mjs with the prints and the one-change draws of B3746 (3): the switches of the head's material as the page compiled it; --alpha1; --samples0; --split <skin's triangles>,<all triangles> [--polyoffsets 0,1,2] (B3776).
 // far_frame_man.mjs: far_frame.mjs with --man Vince|Sal|Donnie (B3571 (5): the row for all three men); the rest as below.
 // A frame of the engine's own night with a head file of Vince's given to the page in place of the tier's (lead's B2956 (3)).
@@ -45,7 +46,8 @@ try {
   Object.assign(back, { eye: from, aim, mouthPointFallsAtPx: Object.fromEntries(fovs.map((f) => [String(f), px(back.mouth, aim, f).map((v) => Math.round(v * 10) / 10)])) });
   writeFileSync(`${OUT}/${tier}.back.json`, JSON.stringify(back, null, 1));
   const shot = async (tag) => { const url = await page.evaluate((c) => { window.vrPoker.setCamera(c.from, c.aim, c.fov); return window.vrPoker.still("eyes"); }, { from, aim, fov: fovs[0] });
-    const file = `${OUT}/${man}_${tier}_cam${fovs[0]}_${tag}.png`; writeFileSync(file, pngOf(url)); console.log(file); };
+    const file = `${OUT}/${man}_${tier}_cam${fovs[0]}_${tag}.png`; writeFileSync(file, pngOf(url)); console.log(file);
+    for (const fv of flag("also") ? nums(flag("also")) : []) { const u2 = await page.evaluate((c) => { window.vrPoker.setCamera(c.from, c.aim, c.fov); return window.vrPoker.still("eyes"); }, { from, aim, fov: fv }); const f2 = `${OUT}/${man}_${tier}_cam${fv}_${tag}.png`; writeFileSync(f2, pngOf(u2)); console.log(f2); } };
   await shot(argv.includes("--samples0") ? "samples0" : "base");
   // the switches of every drawn thing that carries the head's _part mark, as the page holds them and as its program was compiled
   const sw = await page.evaluate(() => { const out = []; const rend = window.__seen.find((x) => x && x.isWebGLRenderer); const gl = rend ? rend.getContext() : null;
@@ -72,6 +74,11 @@ try {
         if (!Array.isArray(m.material)) { const a = m.material; const b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.userData = a.userData; b.name = a.name + "|piece"; m.geometry.clearGroups(); m.geometry.addGroup(0, skinT * 3, 0); m.geometry.addGroup(skinT * 3, (totT - skinT) * 3, 1); m.material = [a, b]; }
         const b = m.material[1]; b.polygonOffset = f !== 0; b.polygonOffsetFactor = f; b.polygonOffsetUnits = 0; out.push({ mesh: m.name, materials: m.material.map((x) => `${x.type} ${x.name} polygonOffset ${x.polygonOffset} factor ${x.polygonOffsetFactor} units ${x.polygonOffsetUnits}`), groups: m.geometry.groups }); }); return out; }, { skinT, totT, f });
       console.log(`split po${f}: ` + JSON.stringify(did)); await shot(`split_po${f}`); }
+  }
+  if (flag("headpo")) { // B3787 (a): no new draw: the offset by slope on the head's own material(s) as the page holds them (every drawn thing with the _part mark), units 0, one factor a still
+    for (const f of nums(flag("headpo"))) { const did = await page.evaluate(({ f }) => { const out = []; for (const sc of window.__seen.filter((x) => x && x.isScene)) sc.traverse((m) => { if (!m.isMesh || m.name !== "head" || !m.geometry || !Object.keys(m.geometry.attributes).some((k) => k.toLowerCase() === "_part")) return; // the hands carry a _part mark too: the heads alone, all three men's
+        for (const x of Array.isArray(m.material) ? m.material : [m.material]) { x.polygonOffset = f !== 0; x.polygonOffsetFactor = f; x.polygonOffsetUnits = 0; out.push({ mesh: m.name, material: `${x.type} ${x.name} polygonOffset ${x.polygonOffset} factor ${x.polygonOffsetFactor} units ${x.polygonOffsetUnits}`, groups: m.geometry.groups.length, triangles: m.geometry.index ? m.geometry.index.count / 3 : null }); } }); return out; }, { f });
+      console.log(`headpo${f}: ` + JSON.stringify(did)); await shot(`headpo${f}`); }
   }
   console.log(JSON.stringify(back));
 } finally {
