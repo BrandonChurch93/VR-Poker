@@ -132,6 +132,18 @@ def lower_slope(s):
     i = min(range(len(LOWER_EDGE_LINE)), key=lambda k: abs(LOWER_EDGE_LINE[k][0] - s))
     lo, hi = LOWER_EDGE_LINE[max(i - 1, 0)], LOWER_EDGE_LINE[min(i + 1, len(LOWER_EDGE_LINE) - 1)]
     return (hi[1] - lo[1]) / (hi[0] - lo[0])
+# `--upperEdgeLean` (B3261 (2), B3269 (2), Vince's upper row: "the edge moves in stairs", "the edge is stepped tooth by tooth with square corners"): with
+# `--upperEdgeY`, each upper crown is leant along the line through its neighbours' edges, as `--lowerEdgeY` leans the lower crowns, so that the biting
+# edges make one line and not a stair. UPPER_EDGE_LINE is that line as (run, y) pairs, the man's right end first. Without the option the piece is point
+# for point as it was.
+UPPER_EDGE_LINE = None
+
+
+def upper_slope(s):
+    """The slope (mm of y a mm of run) of the upper row's edge line at the tooth whose middle stands at run s."""
+    i = min(range(len(UPPER_EDGE_LINE)), key=lambda k: abs(UPPER_EDGE_LINE[k][0] - s))
+    lo, hi = UPPER_EDGE_LINE[max(i - 1, 0)], UPPER_EDGE_LINE[min(i + 1, len(UPPER_EDGE_LINE) - 1)]
+    return (hi[1] - lo[1]) / (hi[0] - lo[0])
 ROUGH_ROWS = {"incisor": [0, 3, 5], "canine": [0, 2, 5], "premolar": [0, 3, 5], "molar": [0, 3, 5]}
 
 
@@ -184,6 +196,8 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
             y = edge_y + up * (1 - v) * h
             if not upper and LOWER_EDGE_LINE is not None:
                 y += lower_slope(s) * la  # `--lowerEdgeY`: the crown leans along the row's edge line
+            if upper and UPPER_EDGE_LINE is not None:
+                y += upper_slope(s) * la  # `--upperEdgeLean`: the crown leans along the row's edge line
             if five and r == rows[-1] and kind == "canine" and k != 1 and not (upper and UPPER_CANINE_BLUNT):
                 y += up * 0.9  # the canine keeps its point: its corners sit higher than its middle
             lb += (1 - v) * h * math.tan(lean) * 0.5
@@ -485,7 +499,7 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE
+    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
@@ -498,6 +512,9 @@ def main():
         i = argv.index("--upperEdgeY"); ys = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
         assert len(ys) == len(UP_TEETH), "--upperEdgeY wants one y a tooth of a side"
         UP_TEETH = [t[:5] + (y,) for t, y in zip(UP_TEETH, ys)]
+        if "--upperEdgeLean" in argv:
+            argv = [x for x in argv if x != "--upperEdgeLean"]; runs, _ = row_runs(UP_TEETH)
+            UPPER_EDGE_LINE = [(-r, y) for r, y in zip(runs, ys)][::-1] + [(r, y) for r, y in zip(runs, ys)]
     if "--lowerEdgeY" in argv:
         i = argv.index("--lowerEdgeY"); ys = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
         assert len(ys) == len(LO_TEETH), "--lowerEdgeY wants one y a tooth of a side"

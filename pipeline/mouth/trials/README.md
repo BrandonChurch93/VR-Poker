@@ -1287,3 +1287,21 @@ bottom fifth Lum 188 / 200 rough, 209 / 212 film; lit 168 / 151 and 179 / 166, a
 off: the light's, not the paint's.
 Vince's head's builder's film file c (blob a748185e, outside git) with VT34's fit (out blob 6fedffcf): redpatch.py
 102 px: skin 9, hollow 93 (on 94558afb: skin 191, hollow 99).
+
+## The upper row's ends (B3261 (2), B3269 (2)): `make_piece.py --upperEdgeLean`, VT49, VT50; `stagerow.py`
+
+`--upperEdgeLean` (make_piece.py; with `--upperEdgeY`): each upper crown leant along the line through its neighbours'
+edges, as `--lowerEdgeY` leans the lower crowns. Without the option the piece is point for point as it was (MEASURED:
+an option-less build's two npz files carry built/'s sha256). `stagerow.py` holds the lead's six stage bars read this
+builder's own way (the readers' cuts may differ). Under the light's tree f214057cc, his switch off, 13.3 degrees
+(middle height over width at most 0.12; left end's height over the middle's at most 0.60; rise to the right at least
+0.06; greatest step at most 8 px at the sheet's size; last tooth's mean Lum at least 75; dark at the corner at most 10):
+- VT47 (the working kind): rough 0.130, 1.03, 0.025, 10, 25, 102; film 0.140, 0.79, 0.021, 14, 58, 86: 0 of 6 GREEN.
+- `vince.VT49.json` = VT47 + `--upperEdgeLean` (one change; rough blob d36c6b4e, film 24352d6e): rough 0.130, 1.03,
+  0.027, 8, 25, 102; film 0.136, 0.84, 0.023, 12, 58, 84. Px over 8 apart from VT47: 536 / 514.
+- `vince.VT50.json` = VT49 + the three back teeth a side higher, edge list 0, 0.35, 0.9, 2.0, 3.4, 5.0 (one change;
+  rough blob 36a8f7c2, film 25a11aca): rough 0.132, 0.77, 0.023, 10, 27, 104; film 0.136, 0.58 (GREEN), 0.023, 16,
+  58, 88. Px over 8 apart from VT49: 636 / 782.
+All three: 0 points through the flesh over 11 faces; 10,302 / 43,171 triangles. NOT MET: the rise to the right does
+not move with the back teeth (at 0.88 to 0.93 of the row's width the seat's eye sees the far side's front teeth); the
+last tooth's Lum and the dark at the corner are the light on the back teeth, not their shape.
