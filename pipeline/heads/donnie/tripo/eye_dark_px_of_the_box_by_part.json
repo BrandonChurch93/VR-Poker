@@ -461,5 +461,295 @@
    }
   }
  },
- "whatItDoesNotSay": "how the eye looks; why a disc's px is not dark (a light's glint or the paint); which px of the copy are its disc's"
+ "whatItDoesNotSay": "how the eye looks; why a disc's px is not dark (a light's glint or the paint); which px of the copy are its disc's",
+ "trialENotLanded": {
+  "name": "E",
+  "tool": "cheek_squint_lids_to_a_part_of_rest.py --laugh-up 0.155 --laugh-low 0.19, on trial D's pair",
+  "changes": "the POSITION moves of cheekSquintLeft and cheekSquintRight of the draw head (the lids close less in the laugh, inside B1231's bars); nothing at rest",
+  "rough": {
+   "headSha256": "9df176bb9fecfa8db6c6a09f49526e7e8729eba7821aafda88300a2d3edd7c64",
+   "bytes": 3550240,
+   "lids": {
+    "L": {
+     "partOfTheBlinkUpperLid": -0.0233,
+     "partOfTheBlinkLowerLid": -0.1067,
+     "pointsWhoseMoveChanged": 695,
+     "mostChangeMm": 0.883,
+     "notInTheShapesListLeftAsTheyAre": {
+      "points": 0,
+      "greatestChangeLeftOutMm": 0.0
+     },
+     "laughAt05mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.64,
+      "lowerRise": 0.2,
+      "upperDrop": 0.16,
+      "shape": 1.062,
+      "shapeAtBallWidths": 0.039
+     },
+     "laughAt01mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6538,
+      "lowerRise": 0.1923,
+      "upperDrop": 0.1538
+     },
+     "smileAt05mm": {
+      "restOpenMm": 12.5,
+      "ratio": 0.8,
+      "lowerRise": 0.12,
+      "upperDrop": 0.08,
+      "shape": 1.0,
+      "shapeAtBallWidths": -0.035
+     }
+    },
+    "R": {
+     "partOfTheBlinkUpperLid": -0.0199,
+     "partOfTheBlinkLowerLid": -0.1305,
+     "pointsWhoseMoveChanged": 706,
+     "mostChangeMm": 1.349,
+     "notInTheShapesListLeftAsTheyAre": {
+      "points": 0,
+      "greatestChangeLeftOutMm": 0.0
+     },
+     "laughAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6538,
+      "lowerRise": 0.1923,
+      "upperDrop": 0.1538,
+      "shape": 1.0,
+      "shapeAtBallWidths": -0.088
+     },
+     "laughAt01mm": {
+      "restOpenMm": 13.1,
+      "ratio": 0.6565,
+      "lowerRise": 0.1908,
+      "upperDrop": 0.1527
+     },
+     "smileAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.7308,
+      "lowerRise": 0.1538,
+      "upperDrop": 0.1154,
+      "shape": 1.105,
+      "shapeAtBallWidths": -0.077
+     }
+    }
+   },
+   "darkOfTheRowsBox": {
+    "gl": {
+     "left": {
+      "darkPx": 287,
+      "widestRowPx": 28,
+      "tallestColumnPx": 16
+     },
+     "right": {
+      "darkPx": 349,
+      "widestRowPx": 30,
+      "tallestColumnPx": 16
+     }
+    },
+    "ss": {
+     "left": {
+      "darkPx": 283,
+      "widestRowPx": 28,
+      "tallestColumnPx": 16
+     },
+     "right": {
+      "darkPx": 347,
+      "widestRowPx": 30,
+      "tallestColumnPx": 15
+     }
+    }
+   },
+   "ringMiddleLumRingOverLumStepL": {
+    "gl": {
+     "left": [
+      33.1,
+      12.7,
+      6.1
+     ],
+     "right": [
+      26.3,
+      14.4,
+      7.1
+     ]
+    },
+    "ss": {
+     "left": [
+      33.3,
+      12.3,
+      6.0
+     ],
+     "right": [
+      26.3,
+      14.3,
+      7.0
+     ]
+    }
+   }
+  },
+  "film": {
+   "headSha256": "452c198f3a1111aebd101b4169b1cba0259e70f8cbd8e092ec30ad6ae08bb567",
+   "bytes": 9906040,
+   "lids": {
+    "L": {
+     "partOfTheBlinkUpperLid": -0.0221,
+     "partOfTheBlinkLowerLid": -0.1365,
+     "pointsWhoseMoveChanged": 1468,
+     "mostChangeMm": 1.162,
+     "notInTheShapesListLeftAsTheyAre": {
+      "points": 64,
+      "greatestChangeLeftOutMm": 0.0008
+     },
+     "laughAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6538,
+      "lowerRise": 0.1923,
+      "upperDrop": 0.1538,
+      "shape": 1.059,
+      "shapeAtBallWidths": 0.051
+     },
+     "laughAt01mm": {
+      "restOpenMm": 13.3,
+      "ratio": 0.6541,
+      "lowerRise": 0.188,
+      "upperDrop": 0.1579
+     },
+     "smileAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.7692,
+      "lowerRise": 0.1154,
+      "upperDrop": 0.1154,
+      "shape": 1.05,
+      "shapeAtBallWidths": 0.018
+     }
+    },
+    "R": {
+     "partOfTheBlinkUpperLid": -0.0221,
+     "partOfTheBlinkLowerLid": -0.1092,
+     "pointsWhoseMoveChanged": 1536,
+     "mostChangeMm": 1.101,
+     "notInTheShapesListLeftAsTheyAre": {
+      "points": 90,
+      "greatestChangeLeftOutMm": 0.0002
+     },
+     "laughAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.6154,
+      "lowerRise": 0.1923,
+      "upperDrop": 0.1923,
+      "shape": 1.062,
+      "shapeAtBallWidths": 0.008
+     },
+     "laughAt01mm": {
+      "restOpenMm": 13.3,
+      "ratio": 0.6541,
+      "lowerRise": 0.188,
+      "upperDrop": 0.1579
+     },
+     "smileAt05mm": {
+      "restOpenMm": 13.0,
+      "ratio": 0.8077,
+      "lowerRise": 0.0769,
+      "upperDrop": 0.1154,
+      "shape": 1.0,
+      "shapeAtBallWidths": -0.003
+     }
+    }
+   },
+   "darkOfTheRowsBox": {
+    "gl": {
+     "left": {
+      "darkPx": 244,
+      "widestRowPx": 29,
+      "tallestColumnPx": 15
+     },
+     "right": {
+      "darkPx": 317,
+      "widestRowPx": 30,
+      "tallestColumnPx": 15
+     }
+    },
+    "ss": {
+     "left": {
+      "darkPx": 245,
+      "widestRowPx": 29,
+      "tallestColumnPx": 15
+     },
+     "right": {
+      "darkPx": 318,
+      "widestRowPx": 30,
+      "tallestColumnPx": 15
+     }
+    }
+   },
+   "ringMiddleLumRingOverLumStepL": {
+    "gl": {
+     "left": [
+      34.0,
+      14.4,
+      6.8
+     ],
+     "right": [
+      26.5,
+      13.9,
+      6.8
+     ]
+    },
+    "ss": {
+     "left": [
+      34.0,
+      14.8,
+      7.0
+     ],
+     "right": [
+      26.8,
+      13.6,
+      6.7
+     ]
+    }
+   }
+  },
+  "suite": {
+   "how": "shapes.test.mjs with the trial pair in a copy of the folder",
+   "repo": "219 failed, 43 passed of 262 (before the two rows of a4b5b83f)",
+   "trial": "239 failed, 25 passed of 264",
+   "flips": "18 rows passed -> failed: 16 name a reading of the landed sha256 that is not read on the trial; 2 are the hue row on film (60.52 degrees, bar 5: the film twin's disc, as the landed rough's)"
+  },
+  "edgesFromTheSeatRoughGl": {
+   "what": "trace_box.py: in every third picture column the first and the last row the eyeball mesh draws; rest, D and E",
+   "restOpeningPxAtTheMiddle": "20 to 21",
+   "laughD": "13",
+   "laughE": "14",
+   "upperDropPx": "2 to 3 at the middle; 4 at x 742 to 751 (the picture's left eye); 5 to 6 at x 886 to 892 (the right eye)",
+   "lowerRisePx": "D 5 to 7, E 4 to 5"
+  }
+ },
+ "copyOfF3sRestFace": {
+  "boxes": "left=486,340,542,382;right=645,340,701,382",
+  "darkPx": {
+   "left": 608,
+   "right": 694
+  },
+  "widestRowPx": {
+   "left": 30,
+   "right": 35
+  },
+  "tallestColumnPx": {
+   "left": 25,
+   "right": 25
+  },
+  "sameSizeBoxOnItsLaughingFace": {
+   "boxes": "left=1694,336,1750,378;right=1845,336,1901,378",
+   "darkPx": {
+    "left": 496,
+    "right": 585
+   },
+   "tallestColumnPx": {
+    "left": 18,
+    "right": 18
+   }
+  },
+  "note": "the copy's faces look straight out of the picture; the stills are from the seat, the head turned. In these wider boxes the dark px hold lash and corner px beside the disc."
+ }
 }
