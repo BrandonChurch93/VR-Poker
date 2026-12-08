@@ -18,6 +18,8 @@ The ones in use on Dec 8, 2026:
 - `look/mend/b3507/proof2.sh` (and 3, 4): the B446 proof on a scratch merge.
 - `look/mend/tt23/gate5-*.sh`: the whole gate's run. Not to be run without the lead's GO (B3223 (5)).
 - `look/mend/b3593/print.mjs`: the print of B3593 (2), from the shipped files.
+- `look/mend/b3745/clip.mjs`: makes the held-lines clip for Brandon's ear from the shipped files; `tails.mjs`: the first count of the cut tails.
+- `look/mend/b3771/`: the lead's B3771. `heldlines-trial-b3771.txt`, `heldlines-tail.txt`, `heldlines-row2.txt`: the tool's prints on the trial, after the tail's change and after the row's want. `*-edit.py`: the edits as they were made, in order (model, tool, test, player, demand; later, row, row-demand). `proof-b446.sh` and `proof-on-upper-f4a01da7.txt`: B446's proof on a scratch merge with the upper line; `resolve.py`: the one conflict's resolution. `moneydrop.patch`: the three files that follow the table's call of `money.drop`, with the moved pins (not on this branch: see the hand-over). `mix.*.txt`: the two gags through `tools/mix.mjs`. `handover-build.py`: how the hand-over's section was put together. The `.summary.txt` files are vitest's own lines of a red or green run.
 
 A path inside a script is the path on that machine (`/tmp/look/...`, `/home/user/workspace/VR-Poker`).
 No key and no credential is in any of them (searched by word before the commit).

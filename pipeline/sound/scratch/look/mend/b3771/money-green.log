@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1422ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  324ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  315ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 627 lines on the list, 627 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2501ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2149ms
+
+ Test Files  2 passed (2)
+      Tests  40 passed (40)
+   Start at  15:57:37
+   Duration  3.20s (transform 513ms, setup 0ms, import 635ms, tests 3.92s, environment 0ms)
+
