@@ -119,7 +119,8 @@ describe("the face with the look's turn taken off by side", () => {
 });
 
 // THE CALL IN VINCE'S DRAWER, BY THE BODIES' ROWS (the lead's B1674 (2)). The file is the tool's reading of every sip
-// whole and cut after each step at 13 turns of the look's shoulders, held to the tree by
+// whole and cut after each step at 15 asked turns of the look's shoulders (9 different yaws a man; 13 asked and 8
+// yaws, 26 rows of his, until the lead's B2979 (2) added Vince's -17 and Donnie's 19), held to the tree by
 // `npx tsx src/scenes/men/sipyaw.tool.ts --check`; this row reads the file and walks nothing. It fails on the men's
 // drawer without the call of `lookOffsAt(sips, now, SIP_EASE_PLUS.Vince)`: film, +20.0 degrees, 8 reads in the hollow.
 describe("Vince's hand against his standing glass at every turn of the look (src/scenes/men/sipyaw.rows.json)", () => {
@@ -128,7 +129,7 @@ describe("Vince's hand against his standing glass at every turn of the look (src
   const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { insideMm: number; rows: YawRow[] };
   it("no point of his hand more than 2 mm inside the glass, its wall or its hollow, on either tier, from -20 to +20 degrees", () => {
     const his = file.rows.filter((r) => r.man === "Vince");
-    expect(his.length).toBe(26);
+    expect(his.length).toBe(30);
     expect(file.insideMm).toBe(2);
     const reading = his.filter((r) => r.hand.readsInWall + r.hand.readsInHollow > 0 || r.hand.deepestMm > file.insideMm);
     expect(reading.map((r) => `${r.tier} ${r.yawAtRest}: ${r.hand.readsInWall} in the wall, ${r.hand.readsInHollow} in the hollow, deepest ${r.hand.deepestMm} mm`)).toEqual([]);
