@@ -2705,3 +2705,21 @@ NOT MET by name, 7 degrees drawn: film's width by cellshare (0.667 / 0.664 again
 0.25); by tz4's rules film's width (0.97: the strip's box runs the upper row's whole width, in two parts with a gap) and its greatest height (0.44);
 rough's width and px at both cameras and its height at the close cell. SEEN on the drawn film cells: two pale parts with a gap between, one lying on
 the lip's edge at the mouth's left, one thin at the right; rough shows one short sliver.
+
+THE TRACE BY PART MASKS (B4002; `k4trace.py`; f7bf99f0d's pair painted by maskloop.py, k4's pose, the take's close cell, 1:38 PM MT). MEASURED, px of
+the lit still's box by the id still's colour:
+
+| thing (tz4's number) | tier | box in the still | what the px are | whose |
+|---|---|---|---|---|
+| ragged red flaps at the left corner (5) | film | 475,530,540,575 | red 413 px: skin from before 320, skin from behind 21, hollow 13, other 59 | the head's lips |
+| dark slivers at the left corner (5) | film | same | dark 2,148 px: hollow 1,188, skin from before 841, upper row 16, other 102 | the piece's lining in the dark between the lip's flaps, and the head's lip in shade |
+| the same corner | rough | 475,525,540,575 | red 171: skin from before 75, hollow 64, skin from behind 22; dark 2,280: hollow 1,510, skin from before 677 | as film |
+| red and dark along the upper lip's edge (5) | film | 590,520,800,545 | dark 3,003: skin from before 2,455, skin from behind 468; red 1,364: skin from before 1,226, skin from behind 125; no px of the piece but the upper row's 405 | the head's lip (its underside in shade; 719 px where its skin faces away) |
+| the same edge | rough | 590,515,800,545 | dark 3,554: skin from before 3,031, skin from behind 466; red 732: skin from before 686 | the head's lip |
+| the dark red gash on the lower lip's upper edge (6) | film | 675,623,725,640 | dark 372: hollow 352; red 300: skin from before 266; lower row 0 | a dip of the head's lip crest, the piece's lining dark behind it |
+| the same | rough | same | dark 245: hollow 245; red 78: skin from before 52 | as film |
+| the upper row broken into pieces (7) | rough | columns x569-573 and x735-739 (cell x179-183, x345-349) | the id shows upper row there (97 and 135 px); lit they are Lum 93 to 99 with G at 0.77 of R, under his 0.78 | the piece's rough upper row: faces turned from the light. Of the rough row's 6,770 px 2,006 are not pale by his rule; film 199 of 5,335 |
+| the pointed last upper tooth before the cigar | film | 775,535,815,585 | upper row 748 px, other (the cigar) 813, skin from before 329, skin from behind 110 | the piece's tooth, cut on a slant by the cigar in front of it |
+
+Where the head's skin faces away (cyan in the id still) the game draws no skin; what shows there is what lies behind, and this trace does not say
+what that is (UNKNOWN). Only the rough upper row's shaded faces are the piece's own among these; nothing was mended.
