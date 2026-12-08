@@ -26,13 +26,17 @@
 // is led in LEAD ticks to PRESS_M inside the ellipsoid's skin at that place and pressed there, the place following
 // the drawn head each tick, for TICKS ticks. On every one of them, no tick left out, the nearest point of the solid
 // hand (its wrist, palm, tips and knuckles, each with its own radius) stands
-//   (i)  within WITHIN_M of the skin of the ellipsoid round the drawn head OF THE TICK BEFORE: the hands step
-//        before the men (src/core/systems.ts), so the tick before's is the one the hands can know;
+//   (i)  within WITHIN_M of the skin of the ellipsoid of the TICK BEFORE, as headDrawn's own sum gave it: the
+//        hands step before the men (src/core/systems.ts), so the tick before's is the one the hands can know,
+//        and this is what the hands can promise. Where the row carries headDrawn.next { p, q } (B2972, 2: the
+//        head as drawn one tick on, summed by the man's own system), the tick before's next is that sum: it is
+//        what the leaf reads (src/hands/table-port.ts), and the row's print says on how many ticks it was read;
 //   (ii) never more than INSIDE_M inside the ellipsoid round the drawn head of THE SAME tick: the cost of that
 //        order, as a number. (Sal's drawn head moves up to 52 mm in one tick; when that is mended, B2951 (2),
 //        INSIDE_M comes down to 20 mm.)
 //
-// A READING, NOT A BAR: how far the ellipsoid's skin stands from the drawn meshes' outermost face along each of
+// TWO READINGS, NOT BARS: the same as (i) against the ellipsoid carried by the drawn head of the tick before
+// (what the slice's own distance from the draw adds); and how far the ellipsoid's skin stands from the drawn meshes' outermost face along each of
 // the three places' lines (a ray from outside toward the middle, at rest): a head is not an ellipsoid.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -206,7 +210,7 @@ const pressed = (drawnMan: Drawn, man: Man, place: Place) => {
   night.engine.step(LEAD);
   draw();
   // headDrawn by name, when his row carries it: put once into the head root's own axes
-  type Made = { p: Vec3; q?: [number, number, number, number]; halfM?: Vec3; radiusM: number };
+  type Made = { p: Vec3; q?: [number, number, number, number]; halfM?: Vec3; radiusM: number; next?: { p: Vec3; q?: [number, number, number, number] } };
   const first = (world.men[man] as unknown as { headDrawn?: Made }).headDrawn;
   const named = first !== undefined;
   const form = first ? (first.q && first.halfM ? "p, q, halfM" : "p and radiusM alone") : "none";
@@ -235,18 +239,33 @@ const pressed = (drawnMan: Drawn, man: Man, place: Place) => {
   const scratch = new THREE.Vector3();
   const back = new THREE.Quaternion();
   let offBefore = 0;
+  let offDrawn = 0;
+  let farDrawn = 0;
+  const sum: Egg | null = egg ? { c: new THREE.Vector3(), q: new THREE.Quaternion(), half: new THREE.Vector3() } : null;
   let out = 0;
   let outTick = 0;
   let inn = 0;
   let innTick = 0;
-  let sum = 0;
+  let total = 0;
   let deep = 0;
   let deepTick = 0;
   let overDeep = 0;
   let byHim = 0;
+  let nextRead = 0;
   for (let i = 0; i < TICKS; i++) {
     before.c.copy(now.c);
     before.q.copy(now.q);
+    // headDrawn's own sum as it stands before the step: the one the hands read on this tick
+    const made = (world.men[man] as unknown as { headDrawn?: Made }).headDrawn;
+    if (sum && made?.q && made.halfM) {
+      // headDrawn.next (B2972, 2), where it is written: the head one tick on, which the leaf reads in their place
+      const np = made.next && made.next.p.every((v) => Number.isFinite(v)) ? made.next.p : made.p;
+      const nq = made.next && np === made.next.p && made.next.q && made.next.q.every((v) => Number.isFinite(v)) ? made.next.q : made.q;
+      if (np !== made.p) nextRead++;
+      sum.c.set(np[0], np[1], np[2]);
+      sum.q.set(nq[0], nq[1], nq[2], nq[3]).normalize();
+      sum.half.set(made.halfM[0], made.halfM[1], made.halfM[2]);
+    }
     night.engine.step(1);
     draw();
     const more = (world.hands as unknown as { more: HandsMore }).more.right;
@@ -261,19 +280,23 @@ const pressed = (drawnMan: Drawn, man: Man, place: Place) => {
       ...pts.knuckles.map((c) => ({ c, r: HAND.knuckleRadius })),
     ];
     let gapBefore = Infinity;
+    let gapDrawn = Infinity;
     let gapNow = Infinity;
     for (const b of balls) {
-      gapBefore = Math.min(gapBefore, farFromSkin(before, b.c, scratch, back) - b.r);
+      gapBefore = Math.min(gapBefore, farFromSkin(sum ?? before, b.c, scratch, back) - b.r);
+      gapDrawn = Math.min(gapDrawn, farFromSkin(before, b.c, scratch, back) - b.r);
       gapNow = Math.min(gapNow, farFromSkin(now, b.c, scratch, back) - b.r);
     }
-    sum += Math.abs(gapBefore);
+    if (Math.abs(gapDrawn) > WITHIN_M) offDrawn++;
+    farDrawn = Math.max(farDrawn, Math.abs(gapDrawn));
+    total += Math.abs(gapBefore);
     if (Math.abs(gapBefore) > WITHIN_M) offBefore++;
     if (gapBefore > out) [out, outTick] = [gapBefore, world.tick];
     if (-gapBefore > inn) [inn, innTick] = [-gapBefore, world.tick];
     if (-gapNow > deep) [deep, deepTick] = [-gapNow, world.tick];
     if (-gapNow > INSIDE_M) overDeep++;
   }
-  return { r, egg, offBefore, out, outTick, inn, innTick, mean: sum / TICKS, deep, deepTick, overDeep, byHim, named, form, ownOff, skinGap, half: [now.half.x, now.half.y, now.half.z] };
+  return { r, egg, offBefore, out, outTick, inn, innTick, mean: total / TICKS, offDrawn, farDrawn, deep, deepTick, overDeep, byHim, nextRead, named, form, ownOff, skinGap, half: [now.half.x, now.half.y, now.half.z] };
 };
 
 const onDisk = (tier: Tier): boolean => builtOnDisk(tier);
@@ -281,7 +304,7 @@ const onDisk = (tier: Tier): boolean => builtOnDisk(tier);
 describe.skipIf(!onDisk("rough") || !onDisk("film"))("a hand pressed at a man's head as it is drawn (night.later, seed 1987)", () => {
   for (const tier of ["rough", "film"] as const) {
     for (const place of PLACES) {
-      it(`${tier}, the ${place}: on every one of 400 ticks within 10 mm of the skin of the ellipsoid round the drawn head of the tick before, and never over 30 mm inside the same tick's (the men's necks in their boxes, Sal's out)`, { timeout: 120_000 }, async () => {
+      it(`${tier}, the ${place}: on every one of 400 ticks within 10 mm of the skin of headDrawn's ellipsoid of the tick before, and never over 30 mm inside the ellipsoid round the drawn head of the same tick (the men's necks in their boxes, Sal's out)`, { timeout: 120_000 }, async () => {
         await readTheList();
         const rows: { man: Man; g: ReturnType<typeof pressed> }[] = [];
         for (const man of MEN) rows.push({ man, g: pressed(await join(man, tier), man, place) });
@@ -289,16 +312,16 @@ describe.skipIf(!onDisk("rough") || !onDisk("film"))("a hand pressed at a man's 
           console.log(
             `[head-drawn] ${tier} ${man} ${place}: headDrawn ${g.named ? `is written (${g.form}), ${mm(g.ownOff)} mm from the box's middle` : "is not written: read against the ellipsoid in the box, the solid on the old slice"}; ` +
               `half sizes ${g.half.map((v) => v.toFixed(4)).join(", ")} m, the hands' solid ${g.egg ? "an ellipsoid" : `a ball of ${g.r.toFixed(4)} m`}; of ${TICKS} ticks pressed, ` +
-              `(i) over ${WITHIN_M * 1000} mm from the skin of the tick before's on ${g.offBefore} (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick}, mean ${mm(g.mean)} mm); ` +
+              `(i) over ${WITHIN_M * 1000} mm from the skin of the tick before's${g.egg ? " as its own sum gave it" : ""} (headDrawn.next read on ${g.nextRead} of ${TICKS}) on ${g.offBefore} (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick}, mean ${mm(g.mean)} mm); ` +
               `(ii) over ${INSIDE_M * 1000} mm inside the same tick's on ${g.overDeep} (most ${mm(g.deep)} mm at tick ${g.deepTick}); held back by him on ${g.byHim}; ` +
-              `a reading: the ellipsoid's skin stands ${mm(g.skinGap)} mm outside the drawn meshes' outermost face on this line` +
+              `readings: against the ellipsoid carried by the drawn head of the tick before, over ${WITHIN_M * 1000} mm on ${g.offDrawn}, most ${mm(g.farDrawn)} mm; the ellipsoid's skin stands ${mm(g.skinGap)} mm outside the drawn meshes' outermost face on this line` +
               `: ${g.offBefore === 0 && g.overDeep === 0 && g.named && g.egg && g.ownOff <= OWN_M ? "MET" : "NOT MET"}`,
           );
         for (const { man, g } of rows) expect(g.named, `${tier} ${man}: world.men.${man}.headDrawn is written (NOT MET until the men's commits)`).toBe(true);
         for (const { man, g } of rows) expect(g.egg, `${tier} ${man}: headDrawn carries q and halfM and the hands' solid is the ellipsoid (it carries ${g.form})`).toBe(true);
         for (const { man, g } of rows) expect(g.ownOff, `${tier} ${man}: headDrawn.p from the middle of the box of his head's points, metres`).toBeLessThanOrEqual(OWN_M);
         for (const { man, g } of rows)
-          expect(g.offBefore, `${tier} ${man} ${place} (i): ticks of ${TICKS} on which the pressed hand's nearest point is over ${WITHIN_M * 1000} mm from the skin of the ellipsoid round his drawn head of the tick before (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick})`).toBe(0);
+          expect(g.offBefore, `${tier} ${man} ${place} (i): ticks of ${TICKS} on which the pressed hand's nearest point is over ${WITHIN_M * 1000} mm from the skin of the ellipsoid of the tick before as headDrawn's own sum gave it (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick})`).toBe(0);
         for (const { man, g } of rows)
           expect(g.overDeep, `${tier} ${man} ${place} (ii): ticks of ${TICKS} on which it is over ${INSIDE_M * 1000} mm inside the ellipsoid round his drawn head of the same tick (most ${mm(g.deep)} mm at tick ${g.deepTick})`).toBe(0);
       });
