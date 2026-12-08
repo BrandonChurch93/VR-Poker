@@ -7,8 +7,8 @@ in the laugh it stands open to the seat over the teeth and draws dark. The step:
 laugh with jawOpen at laughJawOpen), every point of the upper lip's skin before the line (it does not go with the jaw:
 jawOpen's move not under jawUnderM) that stands over the lip's own lowest edge at its own x comes down, by height alone
 (the head's y), onto a new height. The lowest edge is the line's own points' height, or where the lip's skin hangs
-under them (no more than hangMostM; the least in bins of binM, an empty bin read between its neighbours, smoothed) that
-height: the heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the
+under them (no more than hangMostM) that height, read at every binM across the mouth as the least height there of
+the edges between two points of that skin: the heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the
 crest's + spanM go to leaveM to the crest's + spanM, and above that nothing moves; a point that faces down (its rest
 facing's y under facingYOver, standing under crestMostM) goes no higher than leaveM. The crest is the points that face
 forward and share a triangle with a point that faces down or with the line's own; the crest's height at an x is read
@@ -22,7 +22,7 @@ A fourth word is a JSON of a trial's own numbers, laid over the ones below and w
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.003}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -57,9 +57,11 @@ def one(src, dst):
     h = Q[:, 1] - np.interp(P[:, 0], P[L, 0], Q[L, 1])                                              # height over the line's own points at the point's own x, the laugh laid
     # the lip's own lowest edge: where its skin hangs under the line's own points (no more than hangMostM), heights are read from there
     low = (part == 0) & ~jaw[grp] & (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > C["frontZOverM"]); hang = low & ~sbg[grp] & (h <= 0) & (h > -C["hangMostM"])
-    edges = np.arange(x0, x1 + C["binM"], C["binM"]); base = np.array([h[hang & (P[:, 0] >= a) & (P[:, 0] < b)].min(initial=np.inf) for a, b in zip(edges[:-1], edges[1:])]); ok = np.isfinite(base); base = np.interp(np.arange(len(base)), np.nonzero(ok)[0], base[ok]) if ok.any() else np.zeros(len(base))
-    base = np.convolve(np.pad(base, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
-    hl = h.copy(); h = h - np.interp(P[:, 0], (edges[:-1] + edges[1:]) / 2, base)
+    xs = np.arange(x0, x1 + C["binM"], C["binM"]); base = np.zeros(len(xs)); okp = low & ~sbg[grp] & (h > -C["hangMostM"])
+    for i, j in np.unique(np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1), axis=0):
+        if not (okp[i] and okp[j]) or (h[i] >= 0 and h[j] >= 0) or P[i, 0] == P[j, 0]: continue
+        (xa, ha), (xb, hb) = sorted(((P[i, 0], h[i]), (P[j, 0], h[j]))); k0, k1 = np.searchsorted(xs, [xa, xb]); base[k0:k1] = np.minimum(base[k0:k1], ha + (hb - ha) * (xs[k0:k1] - xa) / (xb - xa))
+    hl = h.copy(); h = h - np.interp(P[:, 0], xs, base)
     lip = low & ~sbg[grp] & (h > 0) & (hl > -C["hangMostM"])
     # the crest: the points that face forward and share a triangle with a point that faces down or with the line's own
     fwd = lip & (N[:, 1] >= C["facingYOver"]); down = (lip & ~fwd & (h < C["crestMostM"])) | (line & low) | (sbg[grp] & low)
