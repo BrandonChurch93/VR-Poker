@@ -74,6 +74,8 @@ const cardOf = (t: Thing): PlayerCard => ({
   pastLine: isPastLineOf("You", flat(t.p)),
   atRest: t.asleep && !t.data.path,
 });
+/** The long way's own memory of each world's heads: the tick of the last call and each man's head as last read (the gate, below). */
+const headsSeen = new WeakMap<object, { tick: number; last: Partial<Record<string, Solid>> }>();
 const was = {
   layout: (): TableLayout => ({
     feltY: TABLE.feltY,
@@ -156,9 +158,27 @@ const was = {
   // as ruled, written out from the men's own names: at world.men.<man>.headDrawn when his row carries it, else
   // at world.men.<man>.head, the layout's eyes for a man with no row, with the radius of his head (Sal's built head's half width; Vince's and Donnie's the men's own head
   // radius, a stand-in). The body's ball and the walls are as at 19f46519.
+  // THE GATE (the lead's B3099, Dec 7, 2026): a man's row is read only on a call on which one of the two wrists, as
+  // it stands in the world, is within 0.6 m of his eyes of the layout; on any other call his head's solid is the
+  // one of the last call that read it in this world (a world not seen before, or seen at a later tick, begins with
+  // the ball of his radius at the layout's eyes). Written out here from the ruling's own words.
   solids: (world: Readonly<World>): Solid[] => [
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
+      let seen = headsSeen.get(world);
+      if (!seen || world.tick < seen.tick) headsSeen.set(world, (seen = { tick: world.tick, last: {} }));
+      seen.tick = world.tick;
+      const body: Solid = { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 };
+      const within = (["left", "right"] as const).some((side) => {
+        const w = world.hands[side].wrist.p;
+        return Math.hypot(w[0] - e[0], w[1] - e[1], w[2] - e[2]) <= 0.6;
+      });
+      if (!within) {
+        const last =
+          seen.last[name] ??
+          ({ kind: "ball", name: `${name}.head`, c: [e[0], e[1], e[2]], r: name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head } as Solid);
+        return [structuredClone(last), body];
+      }
       // (B2942, B2948: world.men.<man>.headDrawn { p, q, halfM } by that name when the man's row carries it, an
       // ellipsoid, radiusM beside them as the least half size; p and radiusM alone, a ball.)
       // (B2972, 2: headDrawn.next { p, q }, where it is written and finite, is the head one tick on and is read in
@@ -176,15 +196,9 @@ const was = {
       const turned: { q?: [number, number, number, number]; half?: [number, number, number] } = egg
         ? { q: ql > 1e-9 ? [eq![0] / ql, eq![1] / ql, eq![2] / ql, eq![3] / ql] : [0, 0, 0, 1], half: [egg.halfM![0], egg.halfM![1], egg.halfM![2]] }
         : {};
-      return [
-        { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r, ...turned },
-        {
-          kind: "ball",
-          name: `${name}.body`,
-          c: [e[0], e[1] - 0.35, e[2]],
-          r: 0.22,
-        },
-      ];
+      const head: Solid = { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r, ...turned };
+      seen.last[name] = structuredClone(head);
+      return [head, body];
     }),
     {
       kind: "room",

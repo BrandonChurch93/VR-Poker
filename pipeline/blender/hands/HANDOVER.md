@@ -203,3 +203,23 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
   not moved 1 mm before the hold. Not the grip table, not the size against the span, not the table's hand-off.
 - Next: the row first (tests/hands.take-standing.test.ts), then the mend in src/hands/sources/scripted.ts, the roll's,
   the keys' and the stacks' takes left as they are (the player's script's ticks).
+
+## 8:00 PM MT, Dec 7: the heads' gate (the lead's B3099)
+
+- The port's solids read a man's row (headDrawn, head) only on a call on which one of the two wrists, as it stands in
+  the world, is within HEAD_GATE_M (0.6 m, src/hands/head-ball.ts) of his eyes of the layout; else his head's solid
+  stays at its last place. Rows: tests/hands.head-gate.test.ts (seven). The reading is readHeadDrawn (head-ball.ts):
+  headDrawn asked once a call, next once, p and q only where next does not carry them (Sal's second, 7:56 PM: on his
+  row p, q or mouth make one sum, next its own, halfM and radiusM none; a take does not carry headDrawn, a row that
+  reads a take calls his headDrawnOf(world, tick) or withSalHeadDrawn).
+- The last place is the port's own memory, not the world's: on another world, or the same world at an earlier tick,
+  the heads' solids go back to balls of the men's radii at the layout's eyes.
+- NOT CLOSED, said to the lead: Sal's eyes of the layout are [0, 1.1218, -0.859]; his built head's middle at rest is
+  0.181 m from them and world.men.Sal.head stood 0.369 m from them at tick 3000 of night.later (MEASURED), so the
+  near skin of a head that leans to the table can stand nearer the seat than a hand's reach inside 0.6 m: a hand can
+  come to the drawn head before the gate opens. The number that closes it is to be read on Sal's second's tip.
+- The hem's trial (hA: HEM_GROOVE_IN_HEIGHT 0, HEM_FOOT_FALL 0.5, SLEEVE_UNDER_HEM_SLOPE 0.03, the rings flat), tried
+  from the seat, not a proof: fall 3.0, 2.6, 2.1, 3.1 px (film left, right, rough left, right; bar 1.8), width 5.5,
+  4.0, 5.0, 5.0 (guard 6.9). The standing files by the same tool on pass 58 and 59's stills: fall 2.8, 6.4, 4.8, 5.9;
+  width 8.0, 5.5, 7.0, 4.5. The trial's patch: /tmp/wp/h60/trial.patch (not in the tree).
+

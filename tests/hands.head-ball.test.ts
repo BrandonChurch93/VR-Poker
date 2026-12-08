@@ -126,9 +126,16 @@ describe("a hand led to the top of a man's head", () => {
     const night = startNight({ preset: "night.later", seed: 1987 });
     night.engine.step(60);
     const world = night.engine.world;
-    const solids = tablePort.solids(world);
     for (const man of HEAD_BALL_MEN) {
-      const ball = solids.find((s) => s.name === `${man}.head`);
+      // the port reads a man's head only with a wrist within HEAD_GATE_M of his eyes of the layout (the lead's
+      // B3099; tests/hands.head-gate.test.ts): the right wrist is put 0.3 m from them, toward the seat
+      const e = tablePort.layout(world).menEyes[man];
+      const seat = world.hands.right.wrist.p;
+      const d = Math.hypot(seat[0] - e[0], seat[1] - e[1], seat[2] - e[2]);
+      const was = world.hands.right.wrist;
+      world.hands.right.wrist = { p: [e[0] + ((seat[0] - e[0]) / d) * 0.3, e[1] + ((seat[1] - e[1]) / d) * 0.3, e[2] + ((seat[2] - e[2]) / d) * 0.3], q: was.q };
+      const ball = tablePort.solids(world).find((s) => s.name === `${man}.head`);
+      world.hands.right.wrist = was;
       expect(ball?.kind, `${man}: a ball`).toBe("ball");
       if (ball?.kind !== "ball") continue;
       const head = world.men[man]?.head;

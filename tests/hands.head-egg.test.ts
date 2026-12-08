@@ -142,6 +142,10 @@ describe("a man's head as an ellipsoid", () => {
     night.engine.step(5);
     const world = night.engine.world;
     const row = world.men.Sal as unknown as { headDrawn?: unknown; head?: Vec3 };
+    // the port reads a man's head only with a wrist within HEAD_GATE_M of his eyes of the layout (the lead's B3099;
+    // tests/hands.head-gate.test.ts): the right wrist is put 0.3 m in front of Sal's
+    const eyes = tablePort.layout(world).menEyes.Sal;
+    world.hands.right.wrist = { p: [eyes[0], eyes[1], eyes[2] + 0.3], q: world.hands.right.wrist.q };
     const head = () => tablePort.solids(world).find((s) => s.name === "Sal.head") as Extract<Solid, { kind: "ball" }>;
     expect(headDrawnKind(row.headDrawn as never), "this tree's Sal writes no headDrawn of his own here, or the row below reads his").toBeDefined();
     const was = row.headDrawn;
