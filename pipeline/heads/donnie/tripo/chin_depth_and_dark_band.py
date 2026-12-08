@@ -31,6 +31,10 @@ The reader's rules, as this tool does them (the same in every cell):
          the chin's brightest row; on the copy it is the roll just over the crease. One rule gives both of
          his numbers, MEASURED on the copy (0.035 W; his 0.035) and on the pair's film laugh (0.09 to
          0.10 W; his row 12, 0.10 to 0.11).)
+  bandByTheChinsBrightestRow: the same joined rows with halfway taken between the darkest row and the chin's
+         brightest row (the reader's own words for his cells). It is written beside the band, because the
+         shoulder's walk can stop short of the brightest row (it does on the rough laugh) and because on the
+         copy this second rule runs on down the neck: the two rules are not one, and each is said.
 Numbers are written as numbers or null; nothing here says pass or fail.
 """
 import argparse, hashlib, json, os, subprocess, sys
@@ -171,7 +175,15 @@ def read(a, kind):
         ya -= 1
     while yb + 1 < h and bl[yb + 1] < half:
         yb += 1
+    half2 = (dark + float(bl[bright_y])) / 2
+    yc = yd = dark_y
+    while yc - 1 >= 0 and bl[yc - 1] < half2:
+        yc -= 1
+    while yd + 1 < h and bl[yd + 1] < half2:
+        yd += 1
     return {
+        'bandByTheChinsBrightestRow': {'halfway': round(half2, 1), 'rowsFromTo': [int(yc), int(yd)], 'px': int(yd - yc + 1),
+                                       'overW': round((yd - yc + 1) / W, 3)},
         'W': W, 'insideXFromTo': [x0, x1], 'xm': xm, 'insideYAtXmFromTo': [top, foot],
         'lipUpperEdgeY': lip_up, 'lipLowerEdgeY': lip_low, 'lipLeastGOverR': round(least, 3),
         'lowerLipHeightOverW': round((lip_low - lip_up + 1) / W, 3),
