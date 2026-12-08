@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/head_press.mjs --out <folder> [--tier rough] [--man Sal] [--preset night.later] [--seed 1987] [--hold 40]
+// node pipeline/look/bench/hands_tools/head_press.mjs --out <folder> [--tier rough] [--man Sal] [--preset night.later] [--seed 1987] [--hold 40] [--places crown,temple,nape]
 // The page's own code: the right wrist is led by scripted inputs (the page's own vrPoker.hands) to a place 30 mm
 // inside the skin of the ellipsoid world.men.<man>.headDrawn, at the crown, at the temple on the seat's side and at
 // the nape, as tests/hands.head-drawn.test.ts leads it (20 ticks to get there, the place following headDrawn as
@@ -24,6 +24,7 @@ const man = a.flag("man", "Sal");
 const preset = a.flag("preset", "night.later");
 const seed = Number(a.flag("seed", "1987"));
 const hold = Number(a.flag("hold", "40"));
+const places = a.flag("places", "crown,temple,nape").split(",");
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
@@ -109,7 +110,7 @@ try {
   const fresh = await press(page, "crown", false);
   if (fresh.error) throw new Error(fresh.error);
   let n = 0;
-  for (const place of ["crown", "temple", "nape"]) {
+  for (const place of places) {
     const got = await press(page, place, true);
     if (got.error) throw new Error(got.error);
     const sameAsFresh = place === "crown" ? got.rightWrist.every((x, i) => Math.abs(x - fresh.rightWrist[i]) < 1e-9) && got.tick === fresh.tick : undefined;
