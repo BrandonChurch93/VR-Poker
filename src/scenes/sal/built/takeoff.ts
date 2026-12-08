@@ -411,3 +411,61 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
     },
   };
 };
+
+/**
+ * B3174 (3): THE TAKE-OFF'S LEAN FROM THE WORLD ALONE, for the sum of where his head is drawn
+ * (./headdrawn.ts), which holds no tracker. What the tracker keeps from draw to draw is found again in the world:
+ *   - where the thing stood (`restP`): the thing's own place while it lies there (it does not move before
+ *     since + 60), and from the touch on what the table keeps on it (data.takeX, takeY, takeZ; table/takeoff.ts);
+ *   - the last carry (`lastCarryTarget`, `lastCarryLeanRad`, read on the way back from since + 196): the plan of
+ *     age 195 asked of the thing where it now is. The table leaves the thing where it was when it went away, a
+ *     tick further on its way than the drawer saw it on age 195 (MEASURED in tests/scene.sal.head-takeoff.test.ts
+ *     with the rest: the row's number holds it).
+ * NOT here: the reach run backward after a take-off called off before the touch (the tracker's `rewind`): once
+ * world.shop.takeOff is null the world does not say that there was one, nor when it began.
+ * Radians; 0 where the drawer's tracker gives no plan.
+ */
+export const takeOffLeanAt = (
+  takeOff: ShopTakeOff | null | undefined,
+  things: readonly Thing[] | undefined,
+  tick: number,
+  restShoulder: Record<ServeSide, Vec3>,
+  palmReachM: number,
+): number => {
+  if (!takeOff || typeof takeOff.thing !== "string" || !Number.isFinite(takeOff.since) || !Number.isFinite(tick)) return 0;
+  const age = tick - takeOff.since;
+  if (age < 0 || age >= TAKE_OFF_TICKS.rest) return 0;
+  const live = findThing(things, takeOff.thing);
+  const d = live?.data;
+  const kept: Vec3 | null =
+    d && d.takeSince === takeOff.since && [d.takeX, d.takeY, d.takeZ].every((v) => typeof v === "number" && Number.isFinite(v))
+      ? [Number(d.takeX), Number(d.takeY), Number(d.takeZ)]
+      : null;
+  const gone = live !== null && live.where === "away";
+  const restP: Vec3 = kept ?? (live ? [live.p[0], live.p[1], live.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32]);
+  const restQ: Quat = live ? [live.q[0], live.q[1], live.q[2], live.q[3]] : [0, 0, 0, 1];
+  const snap: TakeOffSnapshot = {
+    thingId: takeOff.thing,
+    since: takeOff.since,
+    kindName: live ? live.kind : "glass",
+    side: restP[0] < 0 ? "R" : "L",
+    restP,
+    restQ,
+    lastAge: age,
+  };
+  // The hand's rest is asked for by the plan's targets alone, not by its lean.
+  const restHold = restShoulder;
+  if (age >= TAKE_OFF_TICKS.away && live) {
+    // The way back: from the last carry, which the drawer kept of age 195 with the thing in his hand. A thing
+    // that is away is asked as where it was left; where it stood is no longer kept, and is not asked for here.
+    const seen = gone ? ({ ...live, where: "table" } as Thing) : live;
+    const from: TakeOffSnapshot = gone && !kept ? { ...snap, restP: [live.p[0], live.p[1] + 1, live.p[2]] } : snap;
+    const last = takeOffPlanAtAge(from, seen, TAKE_OFF_TICKS.away - 1, restShoulder, restHold, palmReachM);
+    if (last) {
+      snap.lastCarryTarget = [last.target[0], last.target[1], last.target[2]];
+      snap.lastCarryLeanRad = last.leanRad;
+    }
+  }
+  const plan = takeOffPlanAtAge(snap, live, age, restShoulder, restHold, palmReachM);
+  return plan ? plan.leanRad : 0;
+};
