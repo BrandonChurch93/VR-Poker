@@ -622,11 +622,24 @@ export const lookAtTick = (
   // B3234 (3) & B3278 (1): Smooth spatial blend in [0, 1] around the player's eye point
   // ([0, eyeHeightM, tableR + 0.30]). Continuous in BOTH directions (looking to AND away
   // from "You") so no tick ever has a step discontinuity on a look change.
+  // B3577 (1): During a sip, ease the extra You head-yaw share smoothly to 0.5 over the first
+  // 16 ticks (1 -> 0.5) and back over the final 16 ticks (0.5 -> 1) so the extra share never
+  // stacks onto a sip's fast release steps (keeping every release step < 0.24 rad), while the
+  // 0.5 floor guarantees even an early cut sip stays well below the 0.1047 rad/tick look bound
+  // and steady-state non-sip You looks stay 100% unchanged.
+  const sipYouScale = (() => {
+    if (m.action !== "sip") return 1;
+    const rampTicks = 16;
+    const fromStart = clamp(1 - (tick - m.actionSince) / rampTicks, 0, 1);
+    const toEnd = clamp(1 - (m.actionUntil - tick) / rampTicks, 0, 1);
+    const s = Math.max(fromStart, toEnd);
+    return 0.5 + 0.5 * s * s * (3 - 2 * s);
+  })();
   const youBlendAt = (p: Vec3): number => {
     const youZ = c.seat.tableDiameterM * 0.5 + 0.3;
     const d = Math.hypot(p[0], p[1] - c.seat.eyeHeightM, p[2] - youZ);
     const t = clamp((0.85 - d) / 0.5, 0, 1);
-    return t * t * (3 - 2 * t);
+    return t * t * (3 - 2 * t) * sipYouScale;
   };
   const headOf = (g: Turn, aimPoint: Vec3) => {
     const yb = youBlendAt(aimPoint);
