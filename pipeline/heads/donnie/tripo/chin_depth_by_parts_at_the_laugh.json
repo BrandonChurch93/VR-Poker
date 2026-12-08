@@ -1,0 +1,573 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_depth_by_parts.py",
+ "face": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25
+ },
+ "bandMm": 12.0,
+ "heads": {
+  "film": {
+   "file": "donnie-head.film.glb",
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "shapesNotInTheFile": [],
+   "marks": {
+    "lipLowerEdge": {
+     "points": 42,
+     "atRest": [
+      1.03,
+      -105.48,
+      25.72
+     ],
+     "inTheFace": [
+      1.11,
+      -134.0,
+      8.82
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -0.84,
+       -25.37,
+       -12.26
+      ],
+      "mouthSmileLeft": [
+       0.82,
+       3.08,
+       -1.51
+      ],
+      "mouthSmileRight": [
+       0.15,
+       2.65,
+       -1.2
+      ],
+      "cheekSquintLeft": [
+       0.03,
+       -0.06,
+       -0.12
+      ],
+      "cheekSquintRight": [
+       -0.0,
+       -0.05,
+       -0.09
+      ],
+      "mouthLowerDownLeft": [
+       0.11,
+       -4.67,
+       -0.9
+      ],
+      "mouthLowerDownRight": [
+       -0.2,
+       -4.16,
+       -0.81
+      ]
+     }
+    },
+    "padFront": {
+     "points": 40,
+     "atRest": [
+      -0.26,
+      -133.09,
+      26.44
+     ],
+     "inTheFace": [
+      -0.68,
+      -156.63,
+      5.97
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -0.24,
+       -23.26,
+       -19.51
+      ],
+      "mouthSmileLeft": [
+       0.14,
+       2.16,
+       0.19
+      ],
+      "mouthSmileRight": [
+       -0.17,
+       2.24,
+       0.19
+      ],
+      "cheekSquintLeft": [
+       0.02,
+       -0.03,
+       0.13
+      ],
+      "cheekSquintRight": [
+       -0.01,
+       -0.03,
+       0.13
+      ],
+      "mouthLowerDownLeft": [
+       0.05,
+       -2.29,
+       -0.8
+      ],
+      "mouthLowerDownRight": [
+       -0.21,
+       -2.37,
+       -0.81
+      ]
+     }
+    },
+    "bandTop": {
+     "points": 8,
+     "atRest": [
+      0.41,
+      -160.09,
+      8.69
+     ],
+     "inTheFace": [
+      0.49,
+      -182.55,
+      4.03
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       0.05,
+       -24.05,
+       -8.0
+      ],
+      "mouthSmileLeft": [
+       0.02,
+       0.86,
+       1.22
+      ],
+      "mouthSmileRight": [
+       -0.0,
+       0.87,
+       1.22
+      ],
+      "cheekSquintLeft": [
+       0.0,
+       -0.1,
+       0.45
+      ],
+      "cheekSquintRight": [
+       0.01,
+       -0.1,
+       0.45
+      ]
+     }
+    },
+    "edge": {
+     "points": 3,
+     "atRest": [
+      0.36,
+      -169.85,
+      -13.55
+     ],
+     "inTheFace": [
+      0.41,
+      -185.57,
+      -14.7
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       0.04,
+       -18.69,
+       -2.65
+      ],
+      "mouthSmileLeft": [
+       -0.03,
+       1.33,
+       0.43
+      ],
+      "mouthSmileRight": [
+       0.03,
+       1.33,
+       0.43
+      ],
+      "cheekSquintLeft": [
+       -0.03,
+       0.13,
+       0.32
+      ],
+      "cheekSquintRight": [
+       0.03,
+       0.13,
+       0.32
+      ]
+     }
+    },
+    "edgeLow": {
+     "points": 3,
+     "atRest": [
+      0.26,
+      -183.82,
+      -22.14
+     ],
+     "inTheFace": [
+      0.3,
+      -194.57,
+      -22.91
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       0.02,
+       -12.96,
+       -1.42
+      ],
+      "mouthSmileLeft": [
+       -0.02,
+       0.99,
+       0.12
+      ],
+      "mouthSmileRight": [
+       0.03,
+       0.99,
+       0.12
+      ],
+      "cheekSquintLeft": [
+       -0.02,
+       0.1,
+       0.2
+      ],
+      "cheekSquintRight": [
+       0.02,
+       0.1,
+       0.2
+      ]
+     }
+    },
+    "cornerLeft": {
+     "points": 12,
+     "atRest": [
+      34.87,
+      -90.22,
+      14.41
+     ],
+     "inTheFace": [
+      46.62,
+      -79.49,
+      -6.5
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -1.16,
+       -10.83,
+       -8.01
+      ],
+      "mouthSmileLeft": [
+       12.09,
+       20.94,
+       -11.39
+      ],
+      "cheekSquintLeft": [
+       0.83,
+       1.0,
+       -1.17
+      ],
+      "mouthLowerDownLeft": [
+       0.08,
+       -1.8,
+       -0.1
+      ],
+      "mouthUpperUpLeft": [
+       -0.08,
+       1.42,
+       -0.25
+      ]
+     }
+    },
+    "cornerRight": {
+     "points": 12,
+     "atRest": [
+      -36.15,
+      -89.13,
+      15.38
+     ],
+     "inTheFace": [
+      -52.88,
+      -77.48,
+      -2.25
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       1.51,
+       -9.15,
+       -7.64
+      ],
+      "mouthSmileRight": [
+       -16.49,
+       18.59,
+       -8.33
+      ],
+      "cheekSquintRight": [
+       -1.64,
+       1.24,
+       -1.26
+      ],
+      "mouthLowerDownRight": [
+       0.45,
+       -1.08,
+       -0.68
+      ],
+      "mouthUpperUpRight": [
+       -0.57,
+       2.06,
+       0.28
+      ]
+     }
+    }
+   },
+   "betweenTheCornersInX": {
+    "atRest": 71.02,
+    "inTheFace": 99.5
+   },
+   "lipLowerEdgeToEdgeInY": {
+    "atRest": 64.37,
+    "inTheFace": 51.57
+   },
+   "lipLowerEdgeToEdgeInZ": {
+    "atRest": 39.27,
+    "inTheFace": 23.52
+   }
+  },
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "shapesNotInTheFile": [],
+   "marks": {
+    "lipLowerEdge": {
+     "points": 4,
+     "atRest": [
+      -0.22,
+      -103.76,
+      31.09
+     ],
+     "inTheFace": [
+      -0.61,
+      -131.67,
+      18.07
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -0.15,
+       -24.61,
+       -10.92
+      ],
+      "mouthSmileLeft": [
+       0.21,
+       2.61,
+       -0.17
+      ],
+      "mouthSmileRight": [
+       -0.35,
+       2.7,
+       -0.31
+      ],
+      "cheekSquintLeft": [
+       0.01,
+       -0.07,
+       -0.06
+      ],
+      "cheekSquintRight": [
+       -0.02,
+       -0.08,
+       -0.07
+      ],
+      "mouthLowerDownLeft": [
+       0.27,
+       -4.21,
+       -0.72
+      ],
+      "mouthLowerDownRight": [
+       -0.37,
+       -4.32,
+       -0.76
+      ]
+     }
+    },
+    "padFront": {
+     "points": 9,
+     "atRest": [
+      -0.28,
+      -126.92,
+      26.34
+     ],
+     "inTheFace": [
+      -0.69,
+      -150.06,
+      6.65
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -0.5,
+       -22.16,
+       -17.94
+      ],
+      "mouthSmileLeft": [
+       0.16,
+       2.52,
+       -0.03
+      ],
+      "mouthSmileRight": [
+       -0.04,
+       2.51,
+       -0.0
+      ],
+      "cheekSquintLeft": [
+       0.01,
+       -0.03,
+       0.07
+      ],
+      "cheekSquintRight": [
+       -0.01,
+       -0.02,
+       0.07
+      ],
+      "mouthLowerDownLeft": [
+       0.07,
+       -3.11,
+       -0.94
+      ],
+      "mouthLowerDownRight": [
+       -0.1,
+       -2.9,
+       -0.93
+      ]
+     }
+    },
+    "bandTop": {
+     "points": 4,
+     "atRest": [
+      -0.06,
+      -160.58,
+      7.93
+     ],
+     "inTheFace": [
+      0.05,
+      -183.82,
+      2.55
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       0.13,
+       -25.53,
+       -8.61
+      ],
+      "mouthSmileLeft": [
+       0.0,
+       1.14,
+       1.16
+      ],
+      "mouthSmileRight": [
+       -0.02,
+       1.12,
+       1.17
+      ],
+      "cheekSquintLeft": [
+       -0.0,
+       -0.01,
+       0.47
+      ],
+      "cheekSquintRight": [
+       0.01,
+       -0.02,
+       0.48
+      ]
+     }
+    },
+    "edge": {
+     "points": 0
+    },
+    "edgeLow": {
+     "points": 0
+    },
+    "cornerLeft": {
+     "points": 12,
+     "atRest": [
+      36.98,
+      -89.08,
+      12.59
+     ],
+     "inTheFace": [
+      49.73,
+      -77.46,
+      -5.48
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       -0.77,
+       -11.38,
+       -8.39
+      ],
+      "mouthSmileLeft": [
+       12.8,
+       21.37,
+       -8.22
+      ],
+      "cheekSquintLeft": [
+       0.92,
+       1.23,
+       -1.13
+      ],
+      "mouthLowerDownLeft": [
+       -0.12,
+       -1.51,
+       -0.51
+      ],
+      "mouthUpperUpLeft": [
+       -0.06,
+       1.91,
+       0.17
+      ]
+     }
+    },
+    "cornerRight": {
+     "points": 12,
+     "atRest": [
+      -35.98,
+      -90.62,
+      10.72
+     ],
+     "inTheFace": [
+      -50.98,
+      -83.05,
+      -8.54
+     ],
+     "stepByShape": {
+      "jawOpen": [
+       0.66,
+       -11.28,
+       -8.18
+      ],
+      "mouthSmileRight": [
+       -14.31,
+       17.98,
+       -9.49
+      ],
+      "cheekSquintRight": [
+       -1.2,
+       0.9,
+       -1.14
+      ],
+      "mouthLowerDownRight": [
+       0.08,
+       -1.25,
+       -0.7
+      ],
+      "mouthUpperUpRight": [
+       -0.23,
+       1.22,
+       0.25
+      ]
+     }
+    }
+   },
+   "betweenTheCornersInX": {
+    "atRest": 72.96,
+    "inTheFace": 100.71
+   }
+  }
+ }
+}
