@@ -10,7 +10,7 @@ import { eggDepth } from "./egg";
 import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
-import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
+import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
@@ -171,6 +171,18 @@ const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 const FIST_INDEX_SHORT = 0.25;
 /** A fist: the last three fingers closed and the index curled in with them. A pinch, whose index stays out on the thumb, is not one. */
 const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
+/**
+ * A hand given by its joints whose index tip lies this near the palm's middle, metres, or nearer, does not pinch: it
+ * is a fist, whose thumb's tip lies by its index's tip, so that a tracked hand's source reads a pinch on it (ruling
+ * B3462). MEASURED on the hands' own joints, shut: a whole fist 34.6 mm (pinch read 0.83), a pinch with the rest loose
+ * and one with the rest curled in 48.9 mm each; the bar lies midway. A hand with no joints (a controller) is not asked.
+ * It binds only where a pinch alone takes (a card out of the fan the other hand holds). On the way shut a fist passes
+ * through a half-closed hand that is a loose pinch (63.5 mm against 67.0 mm at half): that hand is not told apart.
+ * A real hand's sizes on a headset: UNKNOWN.
+ */
+const PINCH_INDEX_OUT_M = 0.0417;
+const indexInAtPalm = (side: HandSide, h: Pick<HandInput, "wrist" | "joints">): boolean =>
+  h.joints !== null && h.joints.length >= 25 * 7 && dist(jointPlace(h.joints, JOINT["index-finger-tip"]), toRoom(h.wrist, palmPointLocal(side))) <= PINCH_INDEX_OUT_M;
 const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
@@ -448,6 +460,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (wants !== "" && s.id !== wants) return false;
           // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
           if (mansOwn(s)) return false;
+          // A CARD OUT OF THE FAN THE OTHER HAND HOLDS is drawn by a pinch of thumb and index (ruling B650, 3), and by
+          // nothing else: a hand closed by its last three fingers alone (a pointing hand come to press the watch on
+          // the wrist that holds the fan, a fist carried by) takes none. MEASURED on the join's tree, whose table
+          // offers the fan's cards to the other hand: with the fan's hold of 7f9c3ea0 the top card lies 25.1 mm from
+          // the pressing hand's grip point (the reach is 42 mm) and the pointing hand took it
+          // (tests/hands.twohand.test.ts, "right did not accidentally grab a card while tapping watch").
+          // A tracked whole fist reads a pinch too: it is told by its index tip in at the palm (PINCH_INDEX_OUT_M).
+          if (wants === "" && s.where === "hand" && s.kind === "card" && (inPinch < T.grabPinch || indexInAtPalm(side, input))) return false;
           if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;

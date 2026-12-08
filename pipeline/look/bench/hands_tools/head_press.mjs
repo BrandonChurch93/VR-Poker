@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // node pipeline/look/bench/hands_tools/head_press.mjs --out <folder> [--tier rough] [--man Sal] [--preset night.later] [--seed 1987] [--hold 40] [--places crown,temple,nape]
-// (--places takes brow too: on the seat's side of his crown, half way round the skin from the crown toward the seat,
-// the palm laid on the skin there and the fingers up it; not in the list unless named.)
+// (--places takes two more, not in the list unless named, each with the palm laid on the skin and the fingers up it:
+//  forehead: on the seat's side of his crown, half way round the skin from the crown toward the seat. It was named
+//    "brow" until the lead's B3356 (e); the old name is still read and means this place, and its stills are named
+//    forehead_*.
+//  face: on the front of his head (the side away from the nape), --face-up degrees round the skin from the front
+//    toward the crown (10 unless said): his eyebrows and the bridge of his nose, the lead's B3356 (e).)
 // The page's own code: the right wrist is led by scripted inputs (the page's own vrPoker.hands) to a place 30 mm
 // inside the skin of the ellipsoid world.men.<man>.headDrawn, at the crown, at the temple on the seat's side and at
 // the nape, as tests/hands.head-drawn.test.ts leads it (20 ticks to get there, the place following headDrawn as
@@ -26,14 +30,15 @@ const man = a.flag("man", "Sal");
 const preset = a.flag("preset", "night.later");
 const seed = Number(a.flag("seed", "1987"));
 const hold = Number(a.flag("hold", "40"));
-const places = a.flag("places", "crown,temple,nape").split(",");
+const places = a.flag("places", "crown,temple,nape").split(",").map((p) => (p === "brow" ? "forehead" : p));
+const faceUpDeg = Number(a.flag("face-up", "10"));
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
 
 /** In the page: the night from its start, the wrist led to the place and held; returns the numbers and the close camera. */
 const press = async (page, place, again) =>
-  page.evaluate(async ({ place, again, man, seed, preset, hold }) => {
+  page.evaluate(async ({ place, again, man, seed, preset, hold, faceUpDeg }) => {
     const LEAD = 20, PRESS_M = 0.03, SEAT = [0, 1.3, 0.9], CLOSE_M = 0.45;
     const v = window.vrPoker;
     await v.ready;
@@ -59,19 +64,25 @@ const press = async (page, place, again) =>
     const rest = [0, 1, 2].filter((i) => i !== crown);
     const nape = most(outward, rest);
     const temple = rest.find((i) => i !== nape);
-    const axis = place === "crown" || place === "brow" ? crown : place === "nape" ? nape : temple;
-    const sign = Math.sign(dot(axes[axis], place === "crown" || place === "brow" ? up : place === "nape" ? outward : seat)) || 1;
-    // the brow: on the seat's side of his crown, half way round the skin from the crown toward the seat (the lead's
+    const axis = place === "crown" || place === "forehead" ? crown : place === "nape" || place === "face" ? nape : temple;
+    const sign = Math.sign(dot(axes[axis], place === "crown" || place === "forehead" ? up : place === "nape" ? outward : place === "face" ? [-outward[0], 0, -outward[2]] : seat)) || 1;
+    // the forehead: on the seat's side of his crown, half way round the skin from the crown toward the seat (the lead's
     // B3258, 2b), the palm laid on the skin there and the fingers up it, so the back of the hand faces the seat
-    const brow = place === "brow";
+    const brow = place === "forehead";
+    // the face: on the front of his head, faceUpDeg round the skin from the front toward the crown (the lead's B3356, e)
+    const face = place === "face";
+    const crownSign = Math.sign(dot(axes[crown], up)) || 1;
+    const faceUp = (faceUpDeg * Math.PI) / 180;
     const fore = most(seat, rest);
     const foreSign = Math.sign(dot(axes[fore], seat)) || 1;
-    const own = [0, 1, 2].map((i) => (i === axis ? sign : brow && i === fore ? foreSign : 0)).map((x) => (brow ? x * Math.SQRT1_2 : x));
+    const own = face
+      ? [0, 1, 2].map((i) => (i === axis ? sign * Math.cos(faceUp) : i === crown ? crownSign * Math.sin(faceUp) : 0))
+      : [0, 1, 2].map((i) => (i === axis ? sign : brow && i === fore ? foreSign : 0)).map((x) => (brow ? x * Math.SQRT1_2 : x));
     // the skin's point on that line, and the skin's own way out there, in the room
     const skinOf = (hd, inM = 0) => { const at = rot(hd.q, own.map((x, i) => x * hd.halfM[i])); const far = Math.hypot(...at); return [0, 1, 2].map((i) => hd.p[i] + at[i] * (1 - inM / far)); };
     const lineOf = (hd) => unit(rot(hd.q, own.map((x, i) => x / hd.halfM[i])));
     const start = [...w.hands.right.wrist.p];
-    // the wrist's turn: as the hand came, or for the brow the back of the hand out along the skin's way out and the fingers up the skin
+    // the wrist's turn: as the hand came, or for the forehead and the face the back of the hand out along the skin's way out and the fingers up the skin
     const turnOf = (hd) => {
       const out = lineOf(hd), k = dot(up, out), f = unit([up[0] - out[0] * k, up[1] - out[1] * k, up[2] - out[2] * k]);
       const z = [-f[0], -f[1], -f[2]], y = out, x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]];
@@ -83,7 +94,7 @@ const press = async (page, place, again) =>
       else { const r = Math.sqrt(1 + z[2] - x[0] - y[1]) * 2; qq = [(z[0] + x[2]) / r, (z[1] + y[2]) / r, r / 4, (x[1] - y[0]) / r]; }
       return qq;
     };
-    const q = brow ? turnOf(h) : w.hands.right.wrist.q;
+    const q = brow || face ? turnOf(h) : w.hands.right.wrist.q;
     let to = start;
     for (let n = 0; n < LEAD + hold; n++) {
       h = head();
@@ -123,7 +134,7 @@ const press = async (page, place, again) =>
       closeCamera: { place: [skin[0] + across[0] * CLOSE_M, skin[1] + across[1] * CLOSE_M, skin[2] + across[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
       roundCamera: { place: [skin[0] + round[0] * CLOSE_M, skin[1] + round[1] * CLOSE_M, skin[2] + round[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
     };
-  }, { place, again, man, seed, preset, hold });
+  }, { place, again, man, seed, preset, hold, faceUpDeg });
 
 let code = 0;
 const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed) } });
@@ -135,7 +146,7 @@ try {
     const got = await press(page, place, true);
     if (got.error) throw new Error(got.error);
     const sameAsFresh = place === "crown" ? got.rightWrist.every((x, i) => Math.abs(x - fresh.rightWrist[i]) < 1e-9) && got.tick === fresh.tick : undefined;
-    const what = `the right wrist led by scripted inputs to 30 mm inside the skin of world.men.${man}.headDrawn's ellipsoid at the ${place}${place === "brow" ? " (half way round the skin from the crown toward the seat; the wrist turned so the palm lies on the skin and the fingers point up it)" : ""} and held there`;
+    const what = `the right wrist led by scripted inputs to 30 mm inside the skin of world.men.${man}.headDrawn's ellipsoid at the ${place}${place === "forehead" ? " (half way round the skin from the crown toward the seat; the wrist turned so the palm lies on the skin and the fingers point up it)" : place === "face" ? ` (on the front of his head, ${faceUpDeg} degrees round the skin from the front toward the crown; the wrist turned so the palm lies on the skin and the fingers point up it)` : ""} and held there`;
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${place}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${place}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
