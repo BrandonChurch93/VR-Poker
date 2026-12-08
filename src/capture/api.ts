@@ -209,6 +209,8 @@ export const createStage = (o: StageOptions) => {
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
+  /** True once after a headset session ends so the single post-session idle frame drains before teardown (B2931). */
+  let drainNextIdle = false;
   /** True while async shader pre-compilation is running so the live loop does not draw concurrently (B2523 (2)). */
   let compiling = false;
   const markIdleDirty = () => {
@@ -496,6 +498,7 @@ export const createStage = (o: StageOptions) => {
           return;
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
+        if (headset && !session) return;
         if (session) {
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
           const world = night?.engine.world;
@@ -558,6 +561,10 @@ export const createStage = (o: StageOptions) => {
             draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           }
           if (frozenIdle) {
+            if (drainNextIdle) {
+              drainNextIdle = false;
+              if (!contextHold.lost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+            }
             idleDrawn = true;
             lastLiveDrawEnd = null;
           } else if (!o.continuousIdle && !o.syncLiveFrames) {
@@ -862,6 +869,7 @@ export const createStage = (o: StageOptions) => {
             // Drain any pending stereo GPU commands before returning to flat-screen rendering or teardown.
             if (!contextHold.lost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
             // The session's end is the player standing up: the ticks stop (the page is told through onHeadsetEnd).
+            drainNextIdle = true;
             api.stand();
             o.onHeadsetEnd?.();
           },
@@ -908,6 +916,7 @@ export const createStage = (o: StageOptions) => {
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
       seated = o.mode !== "live";
+      if (o.mode === "live") stepped = false;
       markIdleDirty();
     },
     /** Has "Sit down" been pressed (always true outside live play). */
