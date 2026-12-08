@@ -572,9 +572,16 @@ export const makeReach = (
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false;
+    const firstTick = world.tick === s.actionSince;
     for (const t of world.things?.list ?? []) {
       const d = t?.data;
-      if (!d || d.mvSeat !== seat || d.mvSince !== s.actionSince || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
+      if (!d || d.mvSeat !== seat || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
+      // THE ACTION'S FIRST TICK (TRIAL, the lead's B3063 (3), Dec 7, 2026): the table writes `mvSince` on the tick
+      // after his action begins, but the stamp itself lies on the stack from the tick the table shows the move
+      // (`mvFirst`: its place, its top), and a stamp with no `mvSince` is given to the action he is doing on the
+      // table's next step (src/scenes/table/handsteps.ts, `stampMen`). So on the action's first tick his stacks
+      // that carry a stamp and no `mvSince` are this action's, and the way's first share is drawn on that tick.
+      if (d.mvSince !== s.actionSince && !(firstTick && typeof d.mvSince !== "number" && typeof d.mvFirst === "number")) continue;
       any = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
