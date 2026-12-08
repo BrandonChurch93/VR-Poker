@@ -787,6 +787,26 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
  * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
  */
 export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
+/** heldRound's: is the thing at (x, y, z) in this head, with each of its `parts` (three numbers a part, from its own middle) read as the thing's own outline there. */
+const partsMeet = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
+  if (parts === null) return headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK);
+  for (let k = 0; k < parts.length; k += 3) {
+    if (headMeets(hd, x + parts[k], z + parts[k + 2], y + parts[k + 1] - half, y + parts[k + 1] + half, radius, HEAD_SLACK)) return true;
+  }
+  return false;
+};
+const PART_AT: Vec3 = [0, 0, 0];
+/** heldRound's: is the thing at `p`, and each of its `parts`, in no solid. */
+const partsClear = (p: Readonly<Vec3>, half: number, radius: number, heads: readonly Readonly<HeadSolid>[], parts: readonly number[] | null): boolean => {
+  if (parts === null) return insideASolid(p as Vec3, half, radius, heads) === null;
+  for (let k = 0; k < parts.length; k += 3) {
+    PART_AT[0] = p[0] + parts[k];
+    PART_AT[1] = p[1] + parts[k + 1];
+    PART_AT[2] = p[2] + parts[k + 2];
+    if (insideASolid(PART_AT, half, radius, heads) !== null) return false;
+  }
+  return true;
+};
 /**
  * A HELD THING GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3112, Dec 7, 2026). `keepOut` puts a held
  * thing out at the nearest side of where the hand is: as the hand passes the head's middle the nearest side is
@@ -796,8 +816,10 @@ export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
  * the shorter way. With `lagging` (it went so on the tick before and is not yet at `out`) and no head between,
  * it goes straight toward `out`. `stepM` in a tick at the most (queries.ts, carry: HELD_ROUND). `out` is
  * written anew and true given back; else `out` is left as it is. Nothing is made here.
+ * With `parts` (the fan's cards: three numbers a part, from the thing's own middle), the thing is all of them,
+ * each with the outline `half` and `radius`: it is in a head, or in a solid, where one of them is.
  */
-export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number): boolean => {
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null): boolean => {
   const ox = out[0];
   const oy = out[1];
   const oz = out[2];
@@ -806,23 +828,35 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
   const heads = headSolidsOf(headsSaid);
   const level = Math.abs(oy - was[1]) <= stepM;
   const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
+  // The lowest and the highest of its parts' middles, from its own, and the farthest seen from above.
+  let low = 0;
+  let high = 0;
+  let reach = 0;
+  if (parts !== null) {
+    for (let k = 0; k < parts.length; k += 3) {
+      if (parts[k + 1] < low) low = parts[k + 1];
+      if (parts[k + 1] > high) high = parts[k + 1];
+      const r = hyp2(parts[k], parts[k + 2]);
+      if (r > reach) reach = r;
+    }
+  }
   for (let i = 0; level && i < heads.length; i++) {
     const hd = heads[i];
     if (!hd.on) continue;
     // The middle of the head's level cut nearest its own middle, of the heights the thing reaches.
     let ym = 0;
-    if (oy - half - hd.y > 0) ym = oy - half - hd.y;
-    else if (oy + half - hd.y < 0) ym = oy + half - hd.y;
+    if (oy + low - half - hd.y > 0) ym = oy + low - half - hd.y;
+    else if (oy + high + half - hd.y < 0) ym = oy + high + half - hd.y;
     const cx = hd.x + hd.c * ym * hd.k1 - hd.s * ym * hd.k2;
     const cz = hd.z + hd.s * ym * hd.k1 + hd.c * ym * hd.k2;
     const dWas = hyp2(was[0] - cx, was[2] - cz);
     if (!(dWas > 1e-6)) continue;
     // It was at this head's skin: one step nearer the cut's middle it is in the head.
     const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
-    if (!headMeets(hd, was[0] + (cx - was[0]) * near, was[2] + (cz - was[2]) * near, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    if (!partsMeet(hd, was[0] + (cx - was[0]) * near, oy, was[2] + (cz - was[2]) * near, half, radius, parts)) continue;
     // And the straight way to where it is put goes through this head.
     let through = false;
-    for (let k = 1; k < n && !through; k++) through = headMeets(hd, was[0] + ((ox - was[0]) * k) / n, was[2] + ((oz - was[2]) * k) / n, oy - half, oy + half, radius, HEAD_SLACK);
+    for (let k = 1; k < n && !through; k++) through = partsMeet(hd, was[0] + ((ox - was[0]) * k) / n, oy, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
     if (!through) continue;
     const a0 = Math.atan2(was[2] - cz, was[0] - cx);
     let turn = Math.atan2(oz - cz, ox - cx) - a0;
@@ -834,17 +868,17 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     const ux = Math.cos(a0 + turn);
     const uz = Math.sin(a0 + turn);
     let lo = 0;
-    let hi = hd.a + radius + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
-    if (headMeets(hd, cx + ux * hi, cz + uz * hi, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    let hi = hd.a + radius + reach + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    if (partsMeet(hd, cx + ux * hi, oy, cz + uz * hi, half, radius, parts)) continue;
     for (let k = 0; k < HELD_ROUND.halvings; k++) {
       const mid = (lo + hi) / 2;
-      if (headMeets(hd, cx + ux * mid, cz + uz * mid, oy - half, oy + half, radius, HEAD_SLACK)) lo = mid;
+      if (partsMeet(hd, cx + ux * mid, oy, cz + uz * mid, half, radius, parts)) lo = mid;
       else hi = mid;
     }
     out[0] = cx + ux * hi;
     out[2] = cz + uz * hi;
     // In his post, another head, a wall or a top there: as `keepOut` put it.
-    if (insideASolid(out, half, radius, heads) === null) return true;
+    if (partsClear(out, half, radius, heads, parts)) return true;
     out[0] = ox;
     out[2] = oz;
     return false;
@@ -854,7 +888,7 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
   out[0] = was[0] + ((ox - was[0]) * stepM) / far;
   out[2] = was[2] + ((oz - was[2]) * stepM) / far;
   out[1] = was[1] + ((oy - was[1]) * stepM) / far;
-  if (insideASolid(out, half, radius, heads) === null) return true;
+  if (partsClear(out, half, radius, heads, parts)) return true;
   out[0] = ox;
   out[1] = oy;
   out[2] = oz;
