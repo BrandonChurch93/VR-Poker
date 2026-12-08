@@ -14,12 +14,15 @@ Each turned triangle is put under ONE part, the first that holds:
   theFoldUnderTheLowerLip  a row that owns texels, middle at rest in -60..60, -155..-125, 0..40 mm (the second row's own box)
   theRestOfTheSkin    any other row that owns texels: written with its box at rest, its count by 10 mm of height, and how many stand
                       inside the join's mouth box
-Area is the triangles' at rest, mm2."""
+Area is the triangles' at rest, mm2.
+--fitted NAME=F.glb (may be given more than once): the same row's count on a head file that carries a FITTED mouth (pipeline/mouth's
+fit_mouth.py: the draw head marks _PART), by the mark of the triangle's three points: 'theHeadsSkinAsHandedToTheFit' (all 0),
+of them in the fold's box; 'theFitsPiece' (any point marked 1 to 5). Written under fitted.NAME."""
 import argparse, hashlib, json, os, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import glbedit
-ap = argparse.ArgumentParser(); ap.add_argument('--tier', action='append'); ap.add_argument('--out'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--tier', action='append'); ap.add_argument('--out'); ap.add_argument('--fitted', action='append', default=[]); a = ap.parse_args()
 FACES = [('jawOpen 0.678 alone', {'jawOpen': 0.678}), ('viseme_aa 1 with jawOpen 0.749', {'viseme_aa': 1, 'jawOpen': 0.749})]; MB = np.array([-48, -116, -5, 48, -66, 45], float)
 doc = dict(tool='pipeline/heads/donnie/tripo/turned_under_the_lip_by_part.py', rowsBoxMm=[-60, 60, -180, -75, -40, None], foldsBoxMm=[-60, 60, -155, -125, 0, 40], joinsMouthBoxMm=MB.tolist(), tiers={})
 for tier in (a.tier or ['film', 'rough']):
@@ -42,4 +45,16 @@ for tier in (a.tier or ['film', 'rough']):
                                          behindTheHeadsOriginZUnder0=int((q[:, 2] < 0).sum()), rows=[int(row[rest].min()), int(row[rest].max())])
         out['faces'][name] = r; print(tier, out['headSha256'][:8], name, '| turned', r['turnedInTheRowsBox']['triangles'], '| lining', r['theHeadsOwnLining']['triangles'], '(in the join\'s mouth box %d)' % r['theHeadsOwnLining']['insideTheJoinsMouthBox'], '| fold', r['theFoldUnderTheLowerLip']['triangles'], '| rest of the skin', r['theRestOfTheSkin']['triangles'], json.dumps({k: v for k, v in r['theRestOfTheSkin'].items() if k not in ('triangles', 'areaAtRestMm2')}))
     doc['tiers'][tier] = out
+for spec in a.fitted:
+    name, p = spec.split('=', 1); J, B = glbedit.load(p); m = glbedit.read(J, B, 'head'); P = np.asarray(m['P'], np.float64); T = np.asarray(m['T']); names = list(m['names']); S = np.asarray(m['S'], np.float64)
+    tr = np.array(next(n for n in J['nodes'] if 'mesh' in n and J['meshes'][n['mesh']]['name'] == 'head').get('translation') or [0, 0, 0], float); part = np.asarray(m['part']).reshape(-1).round().astype(int)
+    skinT = (part[T] != 6).all(1); mid = (P[T].mean(1) + tr) * 1000; box = skinT & (np.abs(mid[:, 0]) <= 60) & (mid[:, 1] >= -180) & (mid[:, 1] < -75) & (mid[:, 2] > -40)
+    nrm = lambda X: np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]); n0 = nrm(P); area = np.linalg.norm(n0, axis=1) / 2 * 1e6; say = lambda k: dict(triangles=int(k.sum()), areaAtRestMm2=round(float(area[k].sum()), 1))
+    fold = (np.abs(mid[:, 0]) <= 60) & (mid[:, 1] >= -155) & (mid[:, 1] < -125) & (mid[:, 2] > 0) & (mid[:, 2] <= 40); head0 = (part[T] == 0).all(1); out = dict(file=os.path.basename(p), sha256=hashlib.sha256(open(p, 'rb').read()).hexdigest(), trianglesOfTheDrawHead=int(len(T)), faces={})
+    for fname, face in FACES:
+        Q = P.copy()
+        for k, w in face.items(): Q += w * S[names.index(k)]
+        t = box & ((n0 * nrm(Q)).sum(1) < 0); out['faces'][fname] = dict(turnedInTheRowsBox=say(t), theHeadsSkinAsHandedToTheFit=dict(say(t & head0), inTheFoldsBox=int((t & head0 & fold).sum())), theFitsPiece=say(t & ~head0))
+        print('fitted', name, out['sha256'][:8], fname, '| turned', int(t.sum()), '| the head\'s skin as handed to the fit', int((t & head0).sum()), '(fold %d)' % int((t & head0 & fold).sum()), '| the fit\'s piece', int((t & ~head0).sum()))
+    doc.setdefault('fitted', {})[name] = out
 if a.out: json.dump(doc, open(a.out, 'w'), indent=1)
