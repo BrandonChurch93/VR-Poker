@@ -3341,3 +3341,139 @@ All MEASURED unless marked. (This heartbeat is 12 minutes late: the last was 6:4
 - Named and not laid, waiting: the page's 8d8078d7 (src/core/packs.ts, the lead's word asked), Sal's second's 80f8c892 (the lead's word asked), the table's 636b35ab and the shop's eefc57cd (after the record), the hands' 215f6f6a (B2971 (6) hold; 6 rows red by design). Refused by B446 and named again with the line: Sal's head's ad069335.
 - MEASURED by the third reader on be27df5d: tests/page.opaquesort film id-swap row fell on a closed browser at 128,628 ms; he reads it alone at his group's end.
 - UNKNOWN: the three projects whole on any tip after be27df5d.
+
+### Line at 8:35 PM MT, Dec 7 (clock read 8:35:08 PM in its own step)
+
+- MEASURED: `agent/whole-game-inhand` is 4e5e30f7f590476340746ff425890920aaa4c00b (no push since 8:14 PM). Not a join tip.
+- MEASURED on b1456bc0 (the page's e2da083c, local): `npx tsc --noEmit` exit 0; `npx vitest run --project unit <9 files>`: 97 of 97, 78.68 s; `npm run build` exit 0, dist 231 MB; `--project browser tests/engine.headset.test`: 1 file, 8 of 8, 383.46 s; `--project browser tests/page.b2821`: 1 file, 2 of 2, 117.76 s; the last browser run (8 page files) is going.
+- The lead's B3138: (a) Sal's head's ad069335: lay; (b) the page's 8d8078d7 with src/core/packs.ts: lay, its hunk printed here; (c) Sal's second's 80f8c892: not yet (his whole Sal set's counts, and my line on src/core/world.ts and package.json, sent in (1044)); (d) the table's 636b35ab: lay; (e) the hands' 215f6f6a: not laid; (f) the faces' 5a88fa0b: not laid until his B446 line.
+- MEASURED: the local line in the lead's order after 5c1724ca (the table's 91515967), real merges, not pushed: 46b4cc61 (the table's 636b35ab), 43886f05 (Sal's head's ad069335 by 822cafe7), 24a2fe1e (the page's 9124e3af with 2008f551 by 8d8078d7), 82cccbc2 (the shop's fbfe709d by eefc57cd), 99fae6f1 (the light's 3ddfc329), ef4ccc04 (the wrist's 2eb762b2 with 46d68c99). Marks on ef4ccc04: 41 lines in 19 files. The record is owed on ef4ccc04. Dropped orders, never pushed: cc31bc7a, 362ae138, 018682d9, b365cacc.
+- Asked of the lead (1044): his word on the three new marks of the wrist's 1f03a20c.
+
+The hunk of src/core/packs.ts that the page's 9124e3af with 2008f551 brings (B3138 (b)), by `git diff 43886f05 24a2fe1e -- src/core/packs.ts` (the lay's first parent against the lay):
+
+```diff
+diff --git a/src/core/packs.ts b/src/core/packs.ts
+index ebfc977bf..d8d55575a 100644
+--- a/src/core/packs.ts
++++ b/src/core/packs.ts
+@@ -40,6 +40,11 @@ const manifestCache = new Map<string, Promise<PackManifest | null>>();
+ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
+ const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
+ const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
++// B2939 (i): Track how many entries belong to each pack and which keys have been handed out,
++// so a pack's ArrayBuffer is released once all of its files have been handed out.
++const audioPackTotalEntries = new Map<string, number>();
++const audioPackServedKeys = new Map<string, Set<string>>();
++let releaseCompletedPacks = true;
+ 
+ // B2881 (2) + B2907 (2a): Monotonic whole-wait progress (0..50 bytes/models, 50..100 clips decoded).
+ let progressReceived = 0;
+@@ -191,11 +196,39 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
+   return p;
+ };
+ 
++const isValidAudioIndex = (idx: unknown): idx is AudioPackIndex =>
++  Boolean(
++    idx &&
++      typeof idx === "object" &&
++      (idx as AudioPackIndex).v === 1 &&
++      Array.isArray((idx as AudioPackIndex).packs) &&
++      (idx as AudioPackIndex).entries &&
++      typeof (idx as AudioPackIndex).entries === "object" &&
++      !Array.isArray((idx as AudioPackIndex).entries),
++  );
++
+ const getAudioIndex = (base: string): Promise<AudioPackIndex | null> => {
+   const b = normBase(base);
+   const hit = audioIndexCache.get(b);
+   if (hit) return hit;
+-  const p = getPackManifest(b).then((m) => (m?.audioIndex ? fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`, true) : null));
++  const p = getPackManifest(b).then(async (m) => {
++    if (!m?.audioIndex) return null;
++    const raw = await fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`, true);
++    if (!isValidAudioIndex(raw)) return null;
++    // Count how many distinct entries belong to each pack URL so completed packs can be released (B2939 (i)).
++    const counts = new Map<number, number>();
++    for (const entry of Object.values(raw.entries)) {
++      if (Array.isArray(entry) && entry.length >= 3) {
++        const idx = entry[0];
++        counts.set(idx, (counts.get(idx) ?? 0) + 1);
++      }
++    }
++    for (const [idx, count] of counts) {
++      const packRel = raw.packs[idx];
++      if (packRel) audioPackTotalEntries.set(`${b}${packRel}`, count);
++    }
++    return raw;
++  });
+   audioIndexCache.set(b, p);
+   return p;
+ };
+@@ -207,7 +240,9 @@ const getAudioPackBuf = (packUrl: string): Promise<ArrayBuffer | null> => {
+     .then(async (res) => {
+       if (!res.ok || (res.headers.get("content-type") ?? "").startsWith("text/html")) return null;
+       const bytes = await readResponseBytes(res);
+-      return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
++      return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
++        ? (bytes.buffer as ArrayBuffer)
++        : (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
+     })
+     .catch(() => null);
+   audioPackBufCache.set(packUrl, p);
+@@ -227,15 +262,40 @@ export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null>
+   if (!key) return null;
+   const base = baseFromUrl(url);
+   const index = await getAudioIndex(base);
+-  if (!index) return null;
++  if (!isValidAudioIndex(index)) return null;
+   const entry = index.entries[key];
+-  if (!entry) return null;
++  if (!Array.isArray(entry) || entry.length < 3) return null;
+   const [packIdx, offset, length] = entry;
+   const packRel = index.packs[packIdx];
+   if (!packRel) return null;
+-  const buf = await getAudioPackBuf(`${base}${packRel}`);
++  const packUrl = `${base}${packRel}`;
++  const buf = await getAudioPackBuf(packUrl);
+   if (!buf || offset + length > buf.byteLength) return null;
+-  return buf.slice(offset, offset + length);
++  const slice = buf.slice(offset, offset + length);
++  if (releaseCompletedPacks) {
++    const total = audioPackTotalEntries.get(packUrl) ?? 0;
++    if (total > 0) {
++      let served = audioPackServedKeys.get(packUrl);
++      if (!served) {
++        served = new Set<string>();
++        audioPackServedKeys.set(packUrl, served);
++      }
++      served.add(key);
++      if (served.size >= total) {
++        audioPackBufCache.delete(packUrl);
++        audioPackServedKeys.delete(packUrl);
++      }
++    }
++  }
++  return slice;
++};
++
++/** Number of audio pack ArrayBuffers currently retained in memory (for tests / B2939 (i)). */
++export const getRetainedAudioPackCount = (): number => audioPackBufCache.size;
++
++/** Enables or disables releasing completed audio pack buffers (for tests / A/B measurement). */
++export const setReleaseCompletedPacks = (enabled: boolean): void => {
++  releaseCompletedPacks = enabled;
+ };
+ 
+ /** Clears in-memory pack caches (for tests). */
+@@ -244,6 +304,9 @@ export const resetPackCaches = (): void => {
+   facesPackCache.clear();
+   audioIndexCache.clear();
+   audioPackBufCache.clear();
++  audioPackTotalEntries.clear();
++  audioPackServedKeys.clear();
++  releaseCompletedPacks = true;
+   progressReceived = 0;
+   progressExpected = 0;
+   progressRoomFrac = 0;
+```
