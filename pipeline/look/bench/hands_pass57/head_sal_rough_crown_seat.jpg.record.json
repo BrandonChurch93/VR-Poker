@@ -1,0 +1,99 @@
+{
+ "made": "Dec 7, 2026, 5:20 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "d8bdc9cadd70b3b811e69dd6071d52b8c3edfbd7",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to 30 mm inside the skin of world.men.Sal.headDrawn's ellipsoid at the crown and held there; one still from the eyes in the seat",
+ "tier": "rough",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "sameAsOnTheFreshPage": true,
+ "pressed": {
+  "place": "crown",
+  "tick": 61,
+  "ticksLed": 20,
+  "ticksHeld": 40,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.0035,
+    1.2237,
+    -0.7082
+   ],
+   "q": [
+    0.0552,
+    0.0008,
+    0,
+    0.9985
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1995
+   ]
+  },
+  "askedWrist": [
+   -0.003481196672,
+   1.435213200465,
+   -0.6847310962400001
+  ],
+  "rightWrist": [
+   -0.0034762,
+   1.4908612,
+   -0.6785576
+  ],
+  "wristFromAskedM": 0.05598939125440996,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "hair",
+   "speed": 0.006,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   -0.003478547072,
+   1.465131875965,
+   -0.68142406424
+  ],
+  "closeCamera": {
+   "place": [
+    -0.0024943032992235615,
+    1.4155286183631208,
+    -0.23416737273111116
+   ],
+   "aim": [
+    -0.003478547072,
+    1.465131875965,
+    -0.68142406424
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    0.44652037479861717,
+    1.465200868330963,
+    -0.682406690992935
+   ],
+   "aim": [
+    -0.003478547072,
+    1.465131875965,
+    -0.68142406424
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "commitFull": "d8bdc9cadd70b3b811e69dd6071d52b8c3edfbd7",
+ "changes": 0,
+ "savedAs": "the still, saved again as JPEG quality 90"
+}
