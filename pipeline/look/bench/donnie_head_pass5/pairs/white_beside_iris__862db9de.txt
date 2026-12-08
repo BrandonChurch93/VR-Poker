@@ -1,0 +1,7 @@
+white_beside_iris.py (mended after the proofs' commit: the iris's row is not sought in the top rows of its dark run) on the 3x eye pictures of 862db9de and on F3's two tiles cut at the same 3x frame (copies under /tmp). F3's laugh, picture right: the tool finds no white (0); not a reading.
+F3_rest_eyes_at_3x.png iris 107 px at row 152: outer white 28 px = 0.26 iris, inner white 26 px = 0.24 iris | iris 110 px at row 152: outer white 36 px = 0.33 iris, inner white 28 px = 0.25 iris
+F3_laugh_eyes_at_3x.png iris 115 px at row 156: outer white 20 px = 0.17 iris, inner white 0 px = 0.00 iris | iris 117 px at row 155: outer white 0 px = 0.00 iris, inner white 15 px = 0.13 iris
+eyes_rest.png iris 110 px at row 149: outer white 35 px = 0.32 iris, inner white 42 px = 0.38 iris | iris 111 px at row 154: outer white 37 px = 0.33 iris, inner white 44 px = 0.40 iris
+eyes_laugh.png iris 111 px at row 155: outer white 31 px = 0.28 iris, inner white 37 px = 0.33 iris | iris 111 px at row 153: outer white 29 px = 0.26 iris, inner white 37 px = 0.33 iris
+eyes_page_laugh.png iris 111 px at row 154: outer white 19 px = 0.17 iris, inner white 35 px = 0.32 iris | iris 111 px at row 153: outer white 19 px = 0.17 iris, inner white 35 px = 0.32 iris
+eyes_proposed_page_laugh.png iris 111 px at row 155: outer white 34 px = 0.31 iris, inner white 39 px = 0.35 iris | iris 111 px at row 154: outer white 32 px = 0.29 iris, inner white 40 px = 0.36 iris

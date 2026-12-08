@@ -1,0 +1,560 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
+ "reading": {
+  "file": "lit_px_enclosed_by_black_rough_laugh_ss.json",
+  "sha256": "a970ec8b9f32bac4b9381b84c70f5e060555aefa753338c7ee8fd5623a12292f"
+ },
+ "head": {
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "timesAsked": 1
+ },
+ "drawer": "ss",
+ "box": [
+  640,
+  470,
+  960,
+  710
+ ],
+ "still": {
+  "file": "rough.laugh.ss.png",
+  "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
+ },
+ "check": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    881.6,
+    395.4
+   ],
+   "stillsColourThere": [
+    32,
+    16,
+    15
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    738.5,
+    398.2
+   ],
+   "stillsColourThere": [
+    48,
+    30,
+    25
+   ]
+  }
+ },
+ "pxHeldInTwoDrawsOfThree": 29,
+ "theHeadFiles": 0,
+ "theMouthsOwnDraw": 10,
+ "besideTheMouthsDraw": 19,
+ "metNoTriangle": 0,
+ "rowsOfTheMouthsDraw": [
+  259,
+  260,
+  262,
+  309,
+  310
+ ],
+ "px": [
+  {
+   "at": [
+    773,
+    561
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    773,
+    562
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    773,
+    563
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    773,
+    564
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    773,
+    565
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    773,
+    566
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8900,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    774,
+    557
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    774,
+    558
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    774,
+    559
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 309,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309
+   ]
+  },
+  {
+   "at": [
+    775,
+    553
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8902,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    310
+   ]
+  },
+  {
+   "at": [
+    775,
+    554
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8899,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309,
+    310
+   ]
+  },
+  {
+   "at": [
+    775,
+    555
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 309,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    309,
+    310
+   ]
+  },
+  {
+   "at": [
+    839,
+    546
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 260,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    840,
+    546
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    841,
+    547
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    842,
+    548
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 260,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    843,
+    548
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    844,
+    549
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    845,
+    550
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 260,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    846,
+    550
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    260
+   ]
+  },
+  {
+   "at": [
+    847,
+    551
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    259,
+    260,
+    262
+   ]
+  },
+  {
+   "at": [
+    847,
+    552
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 262,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    259,
+    260,
+    262
+   ]
+  },
+  {
+   "at": [
+    848,
+    553
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    848,
+    554
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 262,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    849,
+    556
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    849,
+    557
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 262,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    850,
+    558
+   ],
+   "owner": "besideTheMouth",
+   "draw": "head",
+   "triangleRow": 8927,
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    850,
+    559
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 262,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  },
+  {
+   "at": [
+    851,
+    561
+   ],
+   "owner": "mouth",
+   "draw": "mouth",
+   "triangleRow": 262,
+   "parts": [
+    3,
+    3,
+    3
+   ],
+   "neighboursRowsOfTheMouthsDraw": [
+    262
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "what": "B3124 / B2966: trial w3 of rough under /tmp, NOT landed, named to no one = w1 (rough_corner_trials_r14_w1_not_landed_rows.json) with added moves AT THE WIDEST SPEECH (viseme_aa 1 + jawOpen 0.749), written into viseme_aa alone by points_ride_with_points.py --added (mm in the head's frame). Picture-right is (0.958, 0, -0.287) and away from the seat's camera is (-0.2865, 0.0398, -0.9573) in the head's frame; 1 px is 0.63 mm at 26.3, 1600x900. Read by box_px_what.py on both drawers (box 700,560,885,695). Row B2686 (3) bar: 0 px.",
+ "sha256": "26492d887ae9a97c1130a7e43da94ada68b37de15bc771b881d15fd94b6fedc9",
+ "bytes": 3543180,
+ "addedAtTheWidestMm": {
+  "toPictureRight": {
+   "6614": 1.0,
+   "6512": 1.5,
+   "6544": 2.3,
+   "6611": 2.3,
+   "356": -0.65,
+   "2803": -0.5,
+   "2814": -0.7,
+   "6538": -0.7,
+   "6540": -0.7
+  },
+  "awayFromTheCamera": {
+   "742": 1.0,
+   "6604": 1.0,
+   "2809": 1.0
+  }
+ },
+ "added": "6614:0.958,0.000,-0.287;6512:1.437,0.000,-0.430;6544:2.203,0.000,-0.660;6611:2.203,0.000,-0.660;356:-0.623,0.000,0.187;2803:-0.479,0.000,0.143;2814:-0.671,0.000,0.201;6538:-0.671,0.000,0.201;6540:-0.671,0.000,0.201;742:-0.286,0.040,-0.957;6604:-0.286,0.040,-0.957;2809:-0.286,0.040,-0.957",
+ "shapesWhoseBytesChanged": [
+  "viseme_aa"
+ ],
+ "pointsAtRestMoved": 0,
+ "skinDrawnInsideTheOpening": {
+  "gl": {
+   "widest": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   }
+  },
+  "ss": {
+   "widest": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   }
+  }
+ },
+ "doubledPairsJustInFrontOfTheSkin": {
+  "widestSpeech": 0,
+  "jawOpen1": 7,
+  "laughPeak": 0
+ },
+ "note": "laugh and jaw1 not drawn for w3: viseme_aa alone differs from r14 (laugh 0 / 0, jaw1 5 / 5 on gl / ss)"
+}

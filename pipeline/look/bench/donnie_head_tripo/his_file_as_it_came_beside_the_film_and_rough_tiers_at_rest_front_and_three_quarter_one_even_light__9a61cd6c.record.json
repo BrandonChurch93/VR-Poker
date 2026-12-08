@@ -1,0 +1,717 @@
+{
+ "file": "his_file_as_it_came_beside_the_film_and_rough_tiers_at_rest_front_and_three_quarter_one_even_light__9a61cd6c.png",
+ "sha256": "fecceba87dfe2bb8f3570a3bb4f00303a4d95d1f71a8d333e02c0cc0848463b1",
+ "px": [
+  3325,
+  2120
+ ],
+ "eachFramePx": [
+  1103,
+  1024
+ ],
+ "columns": [
+  "his file as it came",
+  "film tier at rest",
+  "rough tier at rest"
+ ],
+ "rows": [
+  "from the front",
+  "three-quarter, 35 degrees"
+ ],
+ "backdrop": "plain grey 150 put behind each frame after the drawing; the drawing itself has no backdrop",
+ "writtenOnThePicture": "the three column labels only",
+ "commitLabels": [
+  "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764"
+ ],
+ "frames": {
+  "his.front": {
+   "file": "his.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+   "drawnSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedForTheCamera": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0,
+    "stepMm": 72.0
+   },
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  "his.threequarter": {
+   "file": "his.threequarter.png",
+   "view": "threequarter",
+   "turnDeg": 35.0,
+   "drawn": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+   "drawnSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedForTheCamera": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0,
+    "stepMm": 72.0
+   },
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  "film.front": {
+   "file": "film.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "drawnSha256": "180d6a20d562f63aba62eabc75af45cad734d814bfbba8b7d24b9981f7503655",
+   "points": 29836,
+   "triangles": 52724,
+   "placedForTheCamera": null,
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  "film.threequarter": {
+   "file": "film.threequarter.png",
+   "view": "threequarter",
+   "turnDeg": 35.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "drawnSha256": "180d6a20d562f63aba62eabc75af45cad734d814bfbba8b7d24b9981f7503655",
+   "points": 29836,
+   "triangles": 52724,
+   "placedForTheCamera": null,
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  "rough.front": {
+   "file": "rough.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "drawnSha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+   "points": 7294,
+   "triangles": 12694,
+   "placedForTheCamera": null,
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  "rough.threequarter": {
+   "file": "rough.threequarter.png",
+   "view": "threequarter",
+   "turnDeg": 35.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "drawnSha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6",
+   "points": 7294,
+   "triangles": 12694,
+   "placedForTheCamera": null,
+   "commit": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "changes": 0,
+   "commitLabel": "9a61cd6ca2b99c43ee8c6a7fbe8b35f8e8301764",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     560.0,
+     520.0
+    ],
+    "centreMm": [
+     0.0,
+     -40.0
+    ],
+    "px": [
+     1103,
+     1024
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  }
+ },
+ "toHisSurface": {
+  "tool": "to_his_surface.py",
+  "his": {
+   "file": "donnie_head_tripo_5b6fceb5.glb",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedBy": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0
+   },
+   "boxMm": {
+    "min": [
+     -263.5,
+     -274.7,
+     -274.1
+    ],
+    "max": [
+     265.8,
+     176.7,
+     57.9
+    ]
+   }
+  },
+  "tiers": {
+   "film": {
+    "file": "pipeline/heads/donnie/tripo/donnie-head.film.glb",
+    "points": 29836,
+    "triangles": 52724,
+    "everyPoint": {
+     "meanMm": 3.602,
+     "p95Mm": 19.309,
+     "mostMm": 78.745,
+     "theMostLiesAtMm": [
+      21.3,
+      -194.9,
+      -151.0
+     ]
+    },
+    "byDraw": {
+     "eyeball_L": {
+      "points": 434,
+      "triangles": 864,
+      "meanMm": 4.643,
+      "p95Mm": 30.394,
+      "mostMm": 41.052,
+      "theMostLiesAtMm": [
+       40.1,
+       10.3,
+       -39.2
+      ],
+      "pointsFartherThan1Mm": 174,
+      "pointsFartherThan0_1Mm": 399
+     },
+     "eyeball_R": {
+      "points": 434,
+      "triangles": 864,
+      "meanMm": 4.767,
+      "p95Mm": 30.036,
+      "mostMm": 41.447,
+      "theMostLiesAtMm": [
+       -43.2,
+       11.8,
+       -38.9
+      ],
+      "pointsFartherThan1Mm": 180,
+      "pointsFartherThan0_1Mm": 403
+     },
+     "hair": {
+      "points": 10542,
+      "triangles": 20576,
+      "meanMm": 0.114,
+      "p95Mm": 0.253,
+      "mostMm": 2.196,
+      "theMostLiesAtMm": [
+       -66.8,
+       75.1,
+       -8.7
+      ],
+      "pointsFartherThan1Mm": 163,
+      "pointsFartherThan0_1Mm": 4072
+     },
+     "head": {
+      "points": 16548,
+      "triangles": 26772,
+      "meanMm": 4.346,
+      "p95Mm": 22.079,
+      "mostMm": 78.745,
+      "theMostLiesAtMm": [
+       21.3,
+       -194.9,
+       -151.0
+      ],
+      "pointsFartherThan1Mm": 7387,
+      "pointsFartherThan0_1Mm": 8782
+     },
+     "gums": {
+      "points": 658,
+      "triangles": 1304,
+      "meanMm": 20.881,
+      "p95Mm": 42.644,
+      "mostMm": 48.14,
+      "theMostLiesAtMm": [
+       -5.7,
+       -94.3,
+       -22.4
+      ],
+      "pointsFartherThan1Mm": 658,
+      "pointsFartherThan0_1Mm": 658
+     },
+     "teeth_lower": {
+      "points": 460,
+      "triangles": 872,
+      "meanMm": 13.229,
+      "p95Mm": 17.709,
+      "mostMm": 21.427,
+      "theMostLiesAtMm": [
+       24.5,
+       -91.0,
+       -2.8
+      ],
+      "pointsFartherThan1Mm": 460,
+      "pointsFartherThan0_1Mm": 460
+     },
+     "teeth_upper": {
+      "points": 760,
+      "triangles": 1472,
+      "meanMm": 13.743,
+      "p95Mm": 21.01,
+      "mostMm": 26.593,
+      "theMostLiesAtMm": [
+       27.7,
+       -75.6,
+       -8.0
+      ],
+      "pointsFartherThan1Mm": 760,
+      "pointsFartherThan0_1Mm": 760
+     }
+    }
+   },
+   "rough": {
+    "file": "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+    "points": 7294,
+    "triangles": 12694,
+    "everyPoint": {
+     "meanMm": 4.775,
+     "p95Mm": 22.213,
+     "mostMm": 78.059,
+     "theMostLiesAtMm": [
+      21.6,
+      -193.9,
+      -151.3
+     ]
+    },
+    "byDraw": {
+     "eyeball_L": {
+      "points": 110,
+      "triangles": 216,
+      "meanMm": 7.387,
+      "p95Mm": 39.231,
+      "mostMm": 41.419,
+      "theMostLiesAtMm": [
+       40.1,
+       10.3,
+       -39.5
+      ],
+      "pointsFartherThan1Mm": 53,
+      "pointsFartherThan0_1Mm": 98
+     },
+     "eyeball_R": {
+      "points": 110,
+      "triangles": 216,
+      "meanMm": 7.415,
+      "p95Mm": 39.426,
+      "mostMm": 41.7,
+      "theMostLiesAtMm": [
+       -40.3,
+       10.6,
+       -39.3
+      ],
+      "pointsFartherThan1Mm": 54,
+      "pointsFartherThan0_1Mm": 98
+     },
+     "head": {
+      "points": 6206,
+      "triangles": 10634,
+      "meanMm": 3.107,
+      "p95Mm": 15.15,
+      "mostMm": 78.059,
+      "theMostLiesAtMm": [
+       21.6,
+       -193.9,
+       -151.3
+      ],
+      "pointsFartherThan1Mm": 1932,
+      "pointsFartherThan0_1Mm": 3569
+     },
+     "mouth": {
+      "points": 868,
+      "triangles": 1628,
+      "meanMm": 16.037,
+      "p95Mm": 25.761,
+      "mostMm": 47.485,
+      "theMostLiesAtMm": [
+       -5.2,
+       -83.7,
+       -19.8
+      ],
+      "pointsFartherThan1Mm": 868,
+      "pointsFartherThan0_1Mm": 868
+     }
+    }
+   },
+   "film_0011d5b0": {
+    "file": "/tmp/fit/film.0011d5b0.glb",
+    "points": 29877,
+    "triangles": 52724,
+    "everyPoint": {
+     "meanMm": 3.604,
+     "p95Mm": 19.302,
+     "mostMm": 78.745,
+     "theMostLiesAtMm": [
+      21.3,
+      -194.9,
+      -151.0
+     ]
+    },
+    "byDraw": {
+     "eyeball_L": {
+      "points": 434,
+      "triangles": 864,
+      "meanMm": 4.643,
+      "p95Mm": 30.394,
+      "mostMm": 41.052,
+      "theMostLiesAtMm": [
+       40.1,
+       10.3,
+       -39.2
+      ],
+      "pointsFartherThan1Mm": 174,
+      "pointsFartherThan0_1Mm": 399
+     },
+     "eyeball_R": {
+      "points": 434,
+      "triangles": 864,
+      "meanMm": 4.767,
+      "p95Mm": 30.036,
+      "mostMm": 41.447,
+      "theMostLiesAtMm": [
+       -43.2,
+       11.8,
+       -38.9
+      ],
+      "pointsFartherThan1Mm": 180,
+      "pointsFartherThan0_1Mm": 403
+     },
+     "hair": {
+      "points": 10542,
+      "triangles": 20576,
+      "meanMm": 0.114,
+      "p95Mm": 0.253,
+      "mostMm": 2.196,
+      "theMostLiesAtMm": [
+       -66.8,
+       75.1,
+       -8.7
+      ],
+      "pointsFartherThan1Mm": 163,
+      "pointsFartherThan0_1Mm": 4072
+     },
+     "head": {
+      "points": 16589,
+      "triangles": 26772,
+      "meanMm": 4.347,
+      "p95Mm": 22.004,
+      "mostMm": 78.745,
+      "theMostLiesAtMm": [
+       21.3,
+       -194.9,
+       -151.0
+      ],
+      "pointsFartherThan1Mm": 7433,
+      "pointsFartherThan0_1Mm": 8835
+     },
+     "gums": {
+      "points": 658,
+      "triangles": 1304,
+      "meanMm": 20.881,
+      "p95Mm": 42.644,
+      "mostMm": 48.14,
+      "theMostLiesAtMm": [
+       -5.7,
+       -94.3,
+       -22.4
+      ],
+      "pointsFartherThan1Mm": 658,
+      "pointsFartherThan0_1Mm": 658
+     },
+     "teeth_lower": {
+      "points": 460,
+      "triangles": 872,
+      "meanMm": 13.229,
+      "p95Mm": 17.709,
+      "mostMm": 21.427,
+      "theMostLiesAtMm": [
+       24.5,
+       -91.0,
+       -2.8
+      ],
+      "pointsFartherThan1Mm": 460,
+      "pointsFartherThan0_1Mm": 460
+     },
+     "teeth_upper": {
+      "points": 760,
+      "triangles": 1472,
+      "meanMm": 13.743,
+      "p95Mm": 21.01,
+      "mostMm": 26.593,
+      "theMostLiesAtMm": [
+       27.7,
+       -75.6,
+       -8.0
+      ],
+      "pointsFartherThan1Mm": 760,
+      "pointsFartherThan0_1Mm": 760
+     }
+    }
+   },
+   "rough_0011d5b0": {
+    "file": "/tmp/fit/rough.0011d5b0.glb",
+    "points": 7442,
+    "triangles": 12694,
+    "everyPoint": {
+     "meanMm": 4.661,
+     "p95Mm": 21.983,
+     "mostMm": 78.059,
+     "theMostLiesAtMm": [
+      21.6,
+      -193.9,
+      -151.3
+     ]
+    },
+    "byDraw": {
+     "eyeball_L": {
+      "points": 110,
+      "triangles": 216,
+      "meanMm": 7.387,
+      "p95Mm": 39.231,
+      "mostMm": 41.419,
+      "theMostLiesAtMm": [
+       40.1,
+       10.3,
+       -39.5
+      ],
+      "pointsFartherThan1Mm": 53,
+      "pointsFartherThan0_1Mm": 98
+     },
+     "eyeball_R": {
+      "points": 110,
+      "triangles": 216,
+      "meanMm": 7.415,
+      "p95Mm": 39.426,
+      "mostMm": 41.7,
+      "theMostLiesAtMm": [
+       -40.3,
+       10.6,
+       -39.3
+      ],
+      "pointsFartherThan1Mm": 54,
+      "pointsFartherThan0_1Mm": 98
+     },
+     "head": {
+      "points": 6354,
+      "triangles": 10634,
+      "meanMm": 3.012,
+      "p95Mm": 14.679,
+      "mostMm": 78.059,
+      "theMostLiesAtMm": [
+       21.6,
+       -193.9,
+       -151.3
+      ],
+      "pointsFartherThan1Mm": 1847,
+      "pointsFartherThan0_1Mm": 3584
+     },
+     "mouth": {
+      "points": 868,
+      "triangles": 1628,
+      "meanMm": 16.037,
+      "p95Mm": 25.761,
+      "mostMm": 47.485,
+      "theMostLiesAtMm": [
+       -5.2,
+       -83.7,
+       -19.8
+      ],
+      "pointsFartherThan1Mm": 868,
+      "pointsFartherThan0_1Mm": 868
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1426 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/box_px_outside_the_opening.py",
+ "reader": "pipeline/heads/donnie/tripo/box_px_what.py",
+ "kinds": [
+  "a pair's row",
+  "a row that lies under the skin at rest",
+  "the head's own lining"
+ ],
+ "readings": {
+  "rough.widest.gl": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     744,
+     555,
+     864,
+     637
+    ],
+    "px": 6731
+   },
+   "outsideTheOpening": {
+    "a pair's row": 58,
+    "a row that lies under the skin at rest": 36,
+    "the head's own lining": 78
+   },
+   "insideTheOpening": {
+    "a pair's row": 297,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 358,
+    "a row that lies under the skin at rest": 85,
+    "the head's own lining": 1971
+   },
+   "nearBlackPxBeside": 100,
+   "piecesOutside": [
+    {
+     "box": [
+      737,
+      593,
+      748,
+      612
+     ],
+     "px": 110,
+     "pxByKind": {
+      "the head's own lining": 68,
+      "a pair's row": 42
+     },
+     "nearBlackPx": 94
+    },
+    {
+     "box": [
+      737,
+      584,
+      750,
+      594
+     ],
+     "px": 49,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 33,
+      "a pair's row": 13,
+      "the head's own lining": 3
+     },
+     "nearBlackPx": 6
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      753,
+      606
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      772,
+      634,
+      775,
+      637
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a pair's row": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "rough.widest.ss": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     744,
+     555,
+     864,
+     637
+    ],
+    "px": 6731
+   },
+   "outsideTheOpening": {
+    "a pair's row": 58,
+    "a row that lies under the skin at rest": 36,
+    "the head's own lining": 78
+   },
+   "insideTheOpening": {
+    "a pair's row": 297,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 358,
+    "a row that lies under the skin at rest": 85,
+    "the head's own lining": 1971
+   },
+   "nearBlackPxBeside": 99,
+   "piecesOutside": [
+    {
+     "box": [
+      737,
+      593,
+      748,
+      612
+     ],
+     "px": 110,
+     "pxByKind": {
+      "the head's own lining": 68,
+      "a pair's row": 42
+     },
+     "nearBlackPx": 94
+    },
+    {
+     "box": [
+      737,
+      584,
+      750,
+      594
+     ],
+     "px": 49,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 33,
+      "a pair's row": 13,
+      "the head's own lining": 3
+     },
+     "nearBlackPx": 5
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      753,
+      606
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      772,
+      634,
+      775,
+      637
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a pair's row": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "rough.jaw1.gl": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4401
+   },
+   "outsideTheOpening": {
+    "a pair's row": 84,
+    "a row that lies under the skin at rest": 2,
+    "the head's own lining": 8
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1096
+   },
+   "inTheWholeBox": {
+    "a pair's row": 86,
+    "a row that lies under the skin at rest": 6,
+    "the head's own lining": 1106
+   },
+   "nearBlackPxBeside": 65,
+   "piecesOutside": [
+    {
+     "box": [
+      844,
+      580,
+      858,
+      596
+     ],
+     "px": 70,
+     "pxByKind": {
+      "a pair's row": 68,
+      "a row that lies under the skin at rest": 2
+     },
+     "nearBlackPx": 53
+    },
+    {
+     "box": [
+      741,
+      581,
+      749,
+      597
+     ],
+     "px": 24,
+     "pxByKind": {
+      "a pair's row": 16,
+      "the head's own lining": 8
+     },
+     "nearBlackPx": 12
+    }
+   ]
+  },
+  "rough.jaw1.ss": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4401
+   },
+   "outsideTheOpening": {
+    "a pair's row": 84,
+    "a row that lies under the skin at rest": 2,
+    "the head's own lining": 8
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1096
+   },
+   "inTheWholeBox": {
+    "a pair's row": 86,
+    "a row that lies under the skin at rest": 6,
+    "the head's own lining": 1106
+   },
+   "nearBlackPxBeside": 65,
+   "piecesOutside": [
+    {
+     "box": [
+      844,
+      580,
+      858,
+      596
+     ],
+     "px": 70,
+     "pxByKind": {
+      "a pair's row": 68,
+      "a row that lies under the skin at rest": 2
+     },
+     "nearBlackPx": 53
+    },
+    {
+     "box": [
+      741,
+      581,
+      749,
+      597
+     ],
+     "px": 24,
+     "pxByKind": {
+      "a pair's row": 16,
+      "the head's own lining": 8
+     },
+     "nearBlackPx": 12
+    }
+   ]
+  },
+  "c1.widest.gl": {
+   "headSha256": "ffeecfa4b471d72d86697b7ed9ec7a7d82bb4f147de4624e0c04b63b3f06b65e",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     745,
+     555,
+     852,
+     637
+    ],
+    "px": 6410
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 7
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 21,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 73,
+    "the head's own lining": 1900
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      738,
+      584,
+      750,
+      595
+     ],
+     "px": 39,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 39
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      754,
+      606
+     ],
+     "px": 6,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 6
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1.widest.ss": {
+   "headSha256": "ffeecfa4b471d72d86697b7ed9ec7a7d82bb4f147de4624e0c04b63b3f06b65e",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     745,
+     555,
+     852,
+     637
+    ],
+    "px": 6410
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 7
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 21,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 73,
+    "the head's own lining": 1900
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      738,
+      584,
+      750,
+      595
+     ],
+     "px": 39,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 39
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      754,
+      606
+     ],
+     "px": 6,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 6
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1.jaw1.gl": {
+   "headSha256": "ffeecfa4b471d72d86697b7ed9ec7a7d82bb4f147de4624e0c04b63b3f06b65e",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4386
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 15,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1081
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 19,
+    "the head's own lining": 1084
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      588,
+      752,
+      599
+     ],
+     "px": 12,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 12
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      743,
+      579,
+      745,
+      582
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1.jaw1.ss": {
+   "headSha256": "ffeecfa4b471d72d86697b7ed9ec7a7d82bb4f147de4624e0c04b63b3f06b65e",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4386
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 15,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1081
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 19,
+    "the head's own lining": 1084
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      588,
+      752,
+      599
+     ],
+     "px": 12,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 12
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      743,
+      579,
+      745,
+      582
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c2.widest.gl": {
+   "headSha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     754,
+     555,
+     852,
+     637
+    ],
+    "px": 6380
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 16,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 6,
+    "the head's own lining": 1878
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 30,
+    "the head's own lining": 1878
+   },
+   "nearBlackPxBeside": 5,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      579
+     ],
+     "px": 9,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 9
+     },
+     "nearBlackPx": 5
+    },
+    {
+     "box": [
+      749,
+      612,
+      752,
+      614
+     ],
+     "px": 4,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 4
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      741,
+      591,
+      744,
+      594
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c2.widest.ss": {
+   "headSha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     754,
+     555,
+     852,
+     637
+    ],
+    "px": 6380
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 16,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 6,
+    "the head's own lining": 1878
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 30,
+    "the head's own lining": 1878
+   },
+   "nearBlackPxBeside": 5,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      579
+     ],
+     "px": 9,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 9
+     },
+     "nearBlackPx": 5
+    },
+    {
+     "box": [
+      749,
+      612,
+      752,
+      614
+     ],
+     "px": 4,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 4
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      741,
+      591,
+      744,
+      594
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c2.jaw1.gl": {
+   "headSha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     751,
+     555,
+     851,
+     612
+    ],
+    "px": 4325
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1020
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 1022
+   },
+   "nearBlackPxBeside": 3,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      562,
+      752,
+      565
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 3
+    }
+   ]
+  },
+  "c2.jaw1.ss": {
+   "headSha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     751,
+     555,
+     851,
+     612
+    ],
+    "px": 4325
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1020
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 1022
+   },
+   "nearBlackPxBeside": 3,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      562,
+      752,
+      565
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 3
+    }
+   ]
+  },
+  "c3.widest.gl": {
+   "headSha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     753,
+     555,
+     852,
+     637
+    ],
+    "px": 6373
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 11,
+    "the head's own lining": 1864
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 26,
+    "the head's own lining": 1864
+   },
+   "nearBlackPxBeside": 5,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      579
+     ],
+     "px": 9,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 9
+     },
+     "nearBlackPx": 5
+    }
+   ]
+  },
+  "c3.widest.ss": {
+   "headSha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     753,
+     555,
+     852,
+     637
+    ],
+    "px": 6373
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 11,
+    "the head's own lining": 1864
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 26,
+    "the head's own lining": 1864
+   },
+   "nearBlackPxBeside": 5,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      579
+     ],
+     "px": 9,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 9
+     },
+     "nearBlackPx": 5
+    }
+   ]
+  },
+  "c3.jaw1.gl": {
+   "headSha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     753,
+     555,
+     851,
+     612
+    ],
+    "px": 4292
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 0,
+    "the head's own lining": 1001
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 1001
+   },
+   "nearBlackPxBeside": 3,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      562,
+      752,
+      565
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 3
+    }
+   ]
+  },
+  "c3.jaw1.ss": {
+   "headSha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     753,
+     555,
+     851,
+     612
+    ],
+    "px": 4292
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 0,
+    "the head's own lining": 1001
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 3,
+    "the head's own lining": 1001
+   },
+   "nearBlackPxBeside": 3,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      562,
+      752,
+      565
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 3
+    }
+   ]
+  },
+  "c4.widest.gl": {
+   "headSha256": "b80567fc860071fa6926f4f6d53d4bf01d058bf4439ddfaa8ce52a4662cca5b5",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     750,
+     555,
+     852,
+     637
+    ],
+    "px": 6358
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 8,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 24,
+    "the head's own lining": 1836
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 36,
+    "the head's own lining": 1836
+   },
+   "nearBlackPxBeside": 4,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      580
+     ],
+     "px": 8,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 8
+     },
+     "nearBlackPx": 4
+    }
+   ]
+  },
+  "c4.widest.ss": {
+   "headSha256": "b80567fc860071fa6926f4f6d53d4bf01d058bf4439ddfaa8ce52a4662cca5b5",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     750,
+     555,
+     852,
+     637
+    ],
+    "px": 6358
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 8,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 24,
+    "the head's own lining": 1836
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 36,
+    "the head's own lining": 1836
+   },
+   "nearBlackPxBeside": 4,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      573,
+      754,
+      580
+     ],
+     "px": 8,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 8
+     },
+     "nearBlackPx": 4
+    }
+   ]
+  },
+  "c4.jaw1.gl": {
+   "headSha256": "b80567fc860071fa6926f4f6d53d4bf01d058bf4439ddfaa8ce52a4662cca5b5",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     748,
+     555,
+     851,
+     612
+    ],
+    "px": 4259
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 0,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 959
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 959
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": []
+  },
+  "c4.jaw1.ss": {
+   "headSha256": "b80567fc860071fa6926f4f6d53d4bf01d058bf4439ddfaa8ce52a4662cca5b5",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     748,
+     555,
+     851,
+     612
+    ],
+    "px": 4259
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 0,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 959
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 9,
+    "the head's own lining": 959
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": []
+  }
+ },
+ "what": "B2529 (4), rough's corners at the widest speech (viseme_aa 1 + jawOpen 0.749) and at jawOpen 1, the look held on the player, from the seat, 26.3 degrees, on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files); gl is llvmpipe, ss is SwiftShader. 'rough' is the head file (sha256 205d9630); c1 to c4 are trial copies in /tmp, named to no one and not landed, written by rows_back.py --margin 2 (c4: 4) over the mixes of the two faces.",
+ "trials": {
+  "c1": {
+   "read": {
+    "file": "in.rough.glb",
+    "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "bytes": 3542804
+   },
+   "rows": [
+    8769,
+    8771,
+    8773,
+    8774,
+    8775,
+    8776,
+    8777,
+    8778,
+    8779,
+    8780,
+    8781,
+    8782,
+    8784,
+    8969,
+    8970,
+    8971,
+    8972,
+    8973,
+    8974,
+    8975,
+    8977,
+    9004
+   ],
+   "marginMm": 2.0,
+   "wrote": {
+    "file": "c1.rough.glb",
+    "sha256": "ffeecfa4b471d72d86697b7ed9ec7a7d82bb4f147de4624e0c04b63b3f06b65e",
+    "bytes": 3542804
+   }
+  },
+  "c2": {
+   "read": {
+    "file": "in.rough.glb",
+    "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "bytes": 3542804
+   },
+   "rows": [
+    8769,
+    8771,
+    8773,
+    8774,
+    8775,
+    8776,
+    8777,
+    8778,
+    8779,
+    8780,
+    8781,
+    8782,
+    8784,
+    8969,
+    8970,
+    8971,
+    8972,
+    8973,
+    8974,
+    8975,
+    8977,
+    9004,
+    1095,
+    2669,
+    6363,
+    3843,
+    3803,
+    1113,
+    6364,
+    3841,
+    3800,
+    1115,
+    1143,
+    1146,
+    3756,
+    3780,
+    7939
+   ],
+   "marginMm": 2.0,
+   "wrote": {
+    "file": "c2.rough.glb",
+    "sha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+    "bytes": 3542804
+   }
+  },
+  "c3": {
+   "read": {
+    "file": "c2.rough.glb",
+    "sha256": "bdd28128d65fd700fcdc2be8d5d153c4e256281871fe99877e1e295f57fed4c0",
+    "bytes": 3542804
+   },
+   "rows": [
+    8769,
+    8771,
+    8773,
+    8774,
+    8775,
+    8776,
+    8777,
+    8778,
+    8779,
+    8780,
+    8781,
+    8782,
+    8784,
+    8969,
+    8970,
+    8971,
+    8972,
+    8973,
+    8974,
+    8975,
+    8977,
+    9004,
+    1095,
+    2669,
+    6363,
+    3843,
+    3803,
+    1113,
+    6364,
+    3841,
+    3800,
+    1115,
+    1143,
+    1146,
+    3756,
+    3780,
+    7939,
+    2668,
+    1166,
+    3804,
+    3766,
+    3802,
+    1114,
+    3755,
+    7638,
+    1237,
+    3844,
+    3991,
+    7946
+   ],
+   "marginMm": 2.0,
+   "wrote": {
+    "file": "c3.rough.glb",
+    "sha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+    "bytes": 3542804
+   }
+  },
+  "c4": {
+   "read": {
+    "file": "c3.rough.glb",
+    "sha256": "0957473836baefe0228c982b3e9b6107935b1a6a465a3aa27dd5b13138b1d84a",
+    "bytes": 3542804
+   },
+   "rows": [
+    2668,
+    2669,
+    3755,
+    3756,
+    6364,
+    6363,
+    3841,
+    3843,
+    3766,
+    1083,
+    3810,
+    3809,
+    1221,
+    6457,
+    3825
+   ],
+   "marginMm": 4.0,
+   "wrote": {
+    "file": "c4.rough.glb",
+    "sha256": "b80567fc860071fa6926f4f6d53d4bf01d058bf4439ddfaa8ce52a4662cca5b5",
+    "bytes": 3542804
+   }
+  }
+ },
+ "trialsSay": {
+  "c1": "the 22 pair rows that showed beside the opening",
+  "c2": "c1 and 15 rows of the corner's web that lie under the skin at rest",
+  "c3": "c2 and a second pass over 12 more such rows",
+  "c4": "c3 and a third pass over 15 rows, margin 4 mm"
+ },
+ "atTheLaugh": "c2, c3 and c4 move points that the corner's seen skin shares; at the laugh's widest face the still of each differs from the head file's in a piece at the left edge of the opening (c2 292 px, c3 454 px, c4 493 px differ in the whole picture; the rest still differs in 0 px on all four). c1 moves no point of the seen skin."
+}

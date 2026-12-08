@@ -1,0 +1,57 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/vertex_takes_a_vertexs_move.py",
+ "read": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+  "bytes": 3550244
+ },
+ "shape": "jawOpen",
+ "pairs": [
+  {
+   "vertex": 6614,
+   "takesTheMoveOf": 6613,
+   "restMm": [
+    -28.64,
+    -90.7,
+    21.07
+   ],
+   "moveBeforeMm": [
+    -2.132,
+    -28.842,
+    -20.263
+   ],
+   "moveAfterMm": [
+    -0.658,
+    -26.813,
+    -17.163
+   ],
+   "apartBeforeMm": 3.987
+  },
+  {
+   "vertex": 3493,
+   "takesTheMoveOf": 487,
+   "restMm": [
+    2.01,
+    -89.76,
+    31.74
+   ],
+   "moveBeforeMm": [
+    -1.891,
+    -39.028,
+    -19.517
+   ],
+   "moveAfterMm": [
+    -1.891,
+    -39.028,
+    -16.999
+   ],
+   "apartBeforeMm": 2.518
+  }
+ ],
+ "restPlacesMoved": 0,
+ "wrote": {
+  "file": "/tmp/m2/M2.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ }
+}

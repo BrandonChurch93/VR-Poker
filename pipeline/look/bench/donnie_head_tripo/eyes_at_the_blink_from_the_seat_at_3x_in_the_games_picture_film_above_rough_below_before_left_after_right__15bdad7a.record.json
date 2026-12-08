@@ -1,0 +1,92 @@
+{
+ "file": "eyes_at_the_blink_from_the_seat_at_3x_in_the_games_picture_film_above_rough_below_before_left_after_right__15bdad7a.png",
+ "layout": "film above, rough below; before left, after right; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  90,
+  410,
+  510,
+  620
+ ],
+ "enlarged": 2,
+ "commit": "15bdad7a82c47720f4d77bcdf932e2c4a262094b",
+ "changes": 0,
+ "shapes": {
+  "eyeBlinkLeft": 1,
+  "eyeBlinkRight": 1
+ },
+ "panels": [
+  {
+   "tier": "film",
+   "side": "before",
+   "still": "film.blink.seat3x.game.png",
+   "stillPx": [
+    960,
+    960
+   ],
+   "headFile": "film.0011d5b0.glb",
+   "headSha256": "cfcac93e6eb487d289b3a1b129f27082411747ac272370889c8041c1e524865c"
+  },
+  {
+   "tier": "film",
+   "side": "after",
+   "still": "film.blink.seat3x.game.png",
+   "stillPx": [
+    960,
+    960
+   ],
+   "headFile": "donnie-head.film.glb",
+   "headSha256": "180d6a20d562f63aba62eabc75af45cad734d814bfbba8b7d24b9981f7503655"
+  },
+  {
+   "tier": "rough",
+   "side": "before",
+   "still": "rough.blink.seat3x.game.png",
+   "stillPx": [
+    960,
+    960
+   ],
+   "headFile": "rough.0011d5b0.glb",
+   "headSha256": "387b161d50c9db7fd6d8ce6ee36ebcf387dd198d187712a49646ec18244b341f"
+  },
+  {
+   "tier": "rough",
+   "side": "after",
+   "still": "rough.blink.seat3x.game.png",
+   "stillPx": [
+    960,
+    960
+   ],
+   "headFile": "donnie-head.rough.glb",
+   "headSha256": "7b0f7b3b34ac70f829c44698f78a41d2b092a862d3da385ab8ac3f473736b7c6"
+  }
+ ],
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4cbb511696a2bbddc16dcab6fe5566094e5f137a) with the named head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture of Donnie on his body in the room; the shapes are set on the head by the script (not played by the faces' player).",
+ "tool": "dnorm.mjs, kept outside the branch; a copy is beside these proofs (tools/)",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0.827,
+   1.26,
+   0.0
+  ],
+  "fovDeg": 17,
+  "px": [
+   960,
+   960
+  ]
+ },
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+ "sourceFile": {
+  "name": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "inGit": false
+ },
+ "before": "the two head files of 0011d5b03ebc3864f0a7be8a32bbc625c9ebcbf3, drawn by the same tool on the same page"
+}

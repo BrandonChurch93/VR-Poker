@@ -1,0 +1,1113 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+ "a": {
+  "file": "205d.rough.glb",
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "bytes": 3542804
+ },
+ "b": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "draws": {
+  "eyeball_L": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": false,
+     "pointsThatDiffer": 37,
+     "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+     ],
+     "most": 15794.0
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "eyeball_R": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": false,
+     "pointsThatDiffer": 49,
+     "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+     ],
+     "most": 15794.0
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "head": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       4
+      ],
+      [
+       6677,
+       4
+      ]
+     ]
+    },
+    "NORMAL": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       3
+      ],
+      [
+       6677,
+       3
+      ]
+     ]
+    },
+    "POSITION": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       3
+      ],
+      [
+       6677,
+       3
+      ]
+     ]
+    },
+    "TEXCOORD_0": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       2
+      ],
+      [
+       6677,
+       2
+      ]
+     ]
+    },
+    "_FLOW": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       1
+      ],
+      [
+       6677,
+       1
+      ]
+     ]
+    },
+    "_FLOWG": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       3
+      ],
+      [
+       6677,
+       3
+      ]
+     ]
+    },
+    "_PART": {
+     "equal": false,
+     "shapes": [
+      [
+       6664,
+       1
+      ],
+      [
+       6677,
+       1
+      ]
+     ]
+    },
+    "indices": {
+     "equal": false,
+     "pointsThatDiffer": 29,
+     "rows": [
+      22896,
+      22897,
+      22899,
+      22906,
+      22945,
+      22952,
+      22953,
+      22954,
+      22956,
+      22957,
+      22963,
+      23808,
+      23809,
+      23811,
+      23812,
+      23834,
+      23841,
+      23842,
+      23844,
+      23845,
+      23847,
+      23848,
+      23850,
+      23851,
+      23865,
+      23866,
+      23868,
+      23869,
+      23873
+     ],
+     "most": 5932.0
+    }
+   },
+   "shapes": {
+    "count": [
+     57,
+     57
+    ],
+    "differ": {
+     "eyeBlinkLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookDownLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookInLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookOutLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookUpLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeSquintLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeWideLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeBlinkRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookDownRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookInRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookOutRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeLookUpRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeSquintRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "eyeWideRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "jawOpen:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthFunnel:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthPucker:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthSmileLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthSmileRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthFrownLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthFrownRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthStretchLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthStretchRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthRollLower:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthRollUpper:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthShrugLower:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthShrugUpper:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthPressLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthPressRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthLowerDownLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthLowerDownRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthUpperUpLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "mouthUpperUpRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "browDownLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "browDownRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "browInnerUp:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "browOuterUpLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "browOuterUpRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "cheekSquintLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "cheekSquintRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "noseSneerLeft:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "noseSneerRight:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_PP:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_FF:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_TH:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_DD:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_kk:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_CH:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_SS:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_nn:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_RR:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_aa:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_E:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_I:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_O:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     },
+     "viseme_U:POSITION": {
+      "equal": false,
+      "shapes": [
+       [
+        6664,
+        3
+       ],
+       [
+        6677,
+        3
+       ]
+      ]
+     }
+    }
+   },
+   "shapeNamesEqual": true
+  },
+  "mouth": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "_PART": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     15,
+     15
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  }
+ },
+ "materials": {
+  "donnie_clay_eye": "equal",
+  "donnie_clay_face": "equal",
+  "donnie_clay_mouth": "equal"
+ },
+ "pictures": {
+  "a": [
+   {
+    "bytes": 445752,
+    "sha256": "383c5e5e388558e2"
+   },
+   {
+    "bytes": 899599,
+    "sha256": "6779127023e503f1"
+   },
+   {
+    "bytes": 893,
+    "sha256": "2f8a0e1fca6049c4"
+   }
+  ],
+  "b": [
+   {
+    "bytes": 445752,
+    "sha256": "383c5e5e388558e2"
+   },
+   {
+    "bytes": 899599,
+    "sha256": "6779127023e503f1"
+   },
+   {
+    "bytes": 893,
+    "sha256": "2f8a0e1fca6049c4"
+   }
+  ]
+ },
+ "picturesNoMaterialUses": {
+  "a": [],
+  "b": []
+ },
+ "nodesEqual": true,
+ "skinsEqual": true
+}

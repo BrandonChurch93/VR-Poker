@@ -1,0 +1,947 @@
+{
+ "says": "Each ball's px of lum 90 or more (the white) against the lid's skin under the ball, read by white_against_lid.py on stills of Donnie's film head at 13.3 degrees upright from the seat, the look held on the player, at rest, second drawer (llvmpipe). Read for B2319 (4). The bars are no one's: this is a reading, not a row.",
+ "readings": [
+  {
+   "what": "the join's scratch, the named film file",
+   "still": "join.film.held.13.3.gl.png",
+   "stillSha256": "f9123d42e021884170b292047ff9d05be1733753fa2f45aaa0a5e92be01450b8",
+   "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+   "pageParents": [
+    "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+   ],
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "face": {
+    "name": "rest, the look held on the place given",
+    "shapes": {}
+   },
+   "reading": {
+    "tool": "pipeline/heads/donnie/tripo/white_against_lid.py",
+    "still": "join.film.held.13.3.gl.png",
+    "stillSha256": "f9123d42e021884170b292047ff9d05be1733753fa2f45aaa0a5e92be01450b8",
+    "head": "donnie-head.film.glb",
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "checkout": {
+     "commit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "parents": [
+      "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     ],
+     "filesThatDifferFromTheCommit": 0
+    },
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "lights": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-sal",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       2.51,
+       -0.76
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-sal",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1.27,
+       0.25
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-vince",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-vince",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.lamp",
+      "strength": 4.1074,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.007,
+       1.61,
+       -0.027
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "PointLight",
+      "name": "world.light.neon",
+      "strength": 11.94,
+      "colour": "#ff3d8c",
+      "placeM": [
+       1.27,
+       1.83,
+       -2.77
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.fill",
+      "strength": 1.5,
+      "colour": "#6a5a4a",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.lamp-bounce",
+      "strength": 1.176,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       770.6,
+       272.5
+      ],
+      "stillsColourThere": [
+       1,
+       0,
+       0
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       541.6,
+       277.0
+      ],
+      "stillsColourThere": [
+       20,
+       13,
+       8
+      ]
+     }
+    },
+    "rules": {
+     "whiteIsABallsPxOfLumAtLeast": 90.0,
+     "lidIsThisManySkinPxUnderTheBall": 8
+    },
+    "balls": {
+     "eyeball_L": {
+      "boxPx": [
+       714,
+       250,
+       808,
+       310
+      ],
+      "white": {
+       "px": 1099,
+       "colour": [
+        206,
+        133,
+        105
+       ],
+       "lum": 146.3
+      },
+      "whiteAtLowerPxX": {
+       "px": 879,
+       "colour": [
+        208,
+        135,
+        107
+       ],
+       "lum": 148.6
+      },
+      "whiteAtHigherPxX": {
+       "px": 220,
+       "colour": [
+        200,
+        122,
+        94
+       ],
+       "lum": 136.9
+      },
+      "ballsPxUnderPale": 1315,
+      "lidUnderIt": {
+       "px": 648,
+       "colour": [
+        254,
+        205,
+        181
+       ],
+       "lum": 213.6
+      },
+      "whitesLumOverTheLids": 0.685,
+      "middlePxX": 760.5
+     },
+     "eyeball_R": {
+      "boxPx": [
+       486,
+       254,
+       568,
+       310
+      ],
+      "white": {
+       "px": 974,
+       "colour": [
+        205,
+        132,
+        106
+       ],
+       "lum": 145.7
+      },
+      "whiteAtLowerPxX": {
+       "px": 774,
+       "colour": [
+        207,
+        129,
+        101
+       ],
+       "lum": 143.4
+      },
+      "whiteAtHigherPxX": {
+       "px": 200,
+       "colour": [
+        195,
+        145,
+        125
+       ],
+       "lum": 154.2
+      },
+      "ballsPxUnderPale": 1063,
+      "lidUnderIt": {
+       "px": 528,
+       "colour": [
+        254,
+        204,
+        180
+       ],
+       "lum": 212.8
+      },
+      "whitesLumOverTheLids": 0.684,
+      "middlePxX": 528.5
+     }
+    }
+   }
+  },
+  {
+   "what": "the join's scratch, the lid's trial file (not landed)",
+   "still": "join.trial.film.held.13.3.gl.png",
+   "stillSha256": "919807c5b809b6aa16026881593be642efb8329f9fedc2f3440d0ab8a6174b36",
+   "pageCommit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+   "pageParents": [
+    "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+   ],
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "headSha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+   "face": {
+    "name": "rest, the look held on the place given",
+    "shapes": {}
+   },
+   "reading": {
+    "tool": "pipeline/heads/donnie/tripo/white_against_lid.py",
+    "still": "join.trial.film.held.13.3.gl.png",
+    "stillSha256": "919807c5b809b6aa16026881593be642efb8329f9fedc2f3440d0ab8a6174b36",
+    "head": "a.film.glb",
+    "headSha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+    "checkout": {
+     "commit": "338e7b9365601bf7fa727939d1049dc8f08feeaf",
+     "parents": [
+      "9077a729be6669547d0f24c4b2dd36c9172c7cdb"
+     ],
+     "filesThatDifferFromTheCommit": 0
+    },
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "lights": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-sal",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       2.51,
+       -0.76
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-sal",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1.27,
+       0.25
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-vince",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-vince",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.lamp",
+      "strength": 4.1074,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.007,
+       1.61,
+       -0.027
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "PointLight",
+      "name": "world.light.neon",
+      "strength": 11.94,
+      "colour": "#ff3d8c",
+      "placeM": [
+       1.27,
+       1.83,
+       -2.77
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.fill",
+      "strength": 1.5,
+      "colour": "#6a5a4a",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.lamp-bounce",
+      "strength": 1.176,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       770.6,
+       272.5
+      ],
+      "stillsColourThere": [
+       1,
+       0,
+       0
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       541.6,
+       277.0
+      ],
+      "stillsColourThere": [
+       20,
+       13,
+       8
+      ]
+     }
+    },
+    "rules": {
+     "whiteIsABallsPxOfLumAtLeast": 90.0,
+     "lidIsThisManySkinPxUnderTheBall": 8
+    },
+    "balls": {
+     "eyeball_L": {
+      "boxPx": [
+       714,
+       250,
+       808,
+       310
+      ],
+      "white": {
+       "px": 1099,
+       "colour": [
+        206,
+        133,
+        105
+       ],
+       "lum": 146.3
+      },
+      "whiteAtLowerPxX": {
+       "px": 879,
+       "colour": [
+        208,
+        135,
+        107
+       ],
+       "lum": 148.6
+      },
+      "whiteAtHigherPxX": {
+       "px": 220,
+       "colour": [
+        200,
+        122,
+        94
+       ],
+       "lum": 136.9
+      },
+      "ballsPxUnderPale": 1315,
+      "lidUnderIt": {
+       "px": 648,
+       "colour": [
+        254,
+        205,
+        181
+       ],
+       "lum": 213.6
+      },
+      "whitesLumOverTheLids": 0.685,
+      "middlePxX": 760.5
+     },
+     "eyeball_R": {
+      "boxPx": [
+       486,
+       254,
+       568,
+       310
+      ],
+      "white": {
+       "px": 971,
+       "colour": [
+        205,
+        132,
+        106
+       ],
+       "lum": 145.8
+      },
+      "whiteAtLowerPxX": {
+       "px": 774,
+       "colour": [
+        207,
+        129,
+        101
+       ],
+       "lum": 143.4
+      },
+      "whiteAtHigherPxX": {
+       "px": 197,
+       "colour": [
+        195,
+        146,
+        127
+       ],
+       "lum": 155.1
+      },
+      "ballsPxUnderPale": 956,
+      "lidUnderIt": {
+       "px": 536,
+       "colour": [
+        254,
+        206,
+        183
+       ],
+       "lum": 214.4
+      },
+      "whitesLumOverTheLids": 0.68,
+      "middlePxX": 528.5
+     }
+    }
+   }
+  },
+  {
+   "what": "the light's trial tree b9706f05e, the named film file",
+   "still": "whites.film.held.13.3.gl.png",
+   "stillSha256": "2353588f860cdc0fee5d2435feaeab5aedebd753eb1e8737972eb1e2dd2283d7",
+   "pageCommit": "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3",
+   "pageParents": [
+    "e7faf4d94bec3bc9baaa699ebe74f842af92a020"
+   ],
+   "filesThatDifferFromTheCommit": 0,
+   "drawerAsked": "gl",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "face": {
+    "name": "rest, the look held on the place given",
+    "shapes": {}
+   },
+   "reading": {
+    "tool": "pipeline/heads/donnie/tripo/white_against_lid.py",
+    "still": "whites.film.held.13.3.gl.png",
+    "stillSha256": "2353588f860cdc0fee5d2435feaeab5aedebd753eb1e8737972eb1e2dd2283d7",
+    "head": "donnie-head.film.glb",
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "checkout": {
+     "commit": "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3",
+     "parents": [
+      "e7faf4d94bec3bc9baaa699ebe74f842af92a020"
+     ],
+     "filesThatDifferFromTheCommit": 0
+    },
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "lights": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-sal",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       2.51,
+       -0.76
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-sal",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1.27,
+       0.25
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-vince",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-vince",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.lamp",
+      "strength": 4.1074,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.007,
+       1.61,
+       -0.027
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "PointLight",
+      "name": "world.light.neon",
+      "strength": 11.94,
+      "colour": "#ff3d8c",
+      "placeM": [
+       1.27,
+       1.83,
+       -2.77
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.fill",
+      "strength": 1.5,
+      "colour": "#6a5a4a",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "HemisphereLight",
+      "name": "world.light.lamp-bounce",
+      "strength": 1.176,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0,
+       1,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       770.6,
+       272.5
+      ],
+      "stillsColourThere": [
+       1,
+       0,
+       0
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       541.6,
+       277.0
+      ],
+      "stillsColourThere": [
+       20,
+       13,
+       8
+      ]
+     }
+    },
+    "rules": {
+     "whiteIsABallsPxOfLumAtLeast": 90.0,
+     "lidIsThisManySkinPxUnderTheBall": 8
+    },
+    "balls": {
+     "eyeball_L": {
+      "boxPx": [
+       714,
+       250,
+       808,
+       310
+      ],
+      "white": {
+       "px": 1152,
+       "colour": [
+        221,
+        185,
+        168
+       ],
+       "lum": 191.8
+      },
+      "whiteAtLowerPxX": {
+       "px": 912,
+       "colour": [
+        223,
+        189,
+        172
+       ],
+       "lum": 194.8
+      },
+      "whiteAtHigherPxX": {
+       "px": 240,
+       "colour": [
+        213,
+        173,
+        154
+       ],
+       "lum": 180.1
+      },
+      "ballsPxUnderPale": 1262,
+      "lidUnderIt": {
+       "px": 648,
+       "colour": [
+        254,
+        205,
+        182
+       ],
+       "lum": 213.9
+      },
+      "whitesLumOverTheLids": 0.897,
+      "middlePxX": 760.5
+     },
+     "eyeball_R": {
+      "boxPx": [
+       486,
+       254,
+       568,
+       310
+      ],
+      "white": {
+       "px": 1020,
+       "colour": [
+        217,
+        179,
+        162
+       ],
+       "lum": 186.1
+      },
+      "whiteAtLowerPxX": {
+       "px": 809,
+       "colour": [
+        223,
+        188,
+        172
+       ],
+       "lum": 194.4
+      },
+      "whiteAtHigherPxX": {
+       "px": 211,
+       "colour": [
+        194,
+        145,
+        126
+       ],
+       "lum": 154.2
+      },
+      "ballsPxUnderPale": 1017,
+      "lidUnderIt": {
+       "px": 528,
+       "colour": [
+        254,
+        204,
+        180
+       ],
+       "lum": 213.1
+      },
+      "whitesLumOverTheLids": 0.873,
+      "middlePxX": 528.5
+     }
+    }
+   }
+  }
+ ]
+}

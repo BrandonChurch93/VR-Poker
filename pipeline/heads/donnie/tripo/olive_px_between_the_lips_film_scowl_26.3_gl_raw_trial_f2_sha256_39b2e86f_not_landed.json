@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/olive_px_between_the_lips_by_draw.py",
+ "trace": {
+  "file": "tr.f2.film.scowl.json",
+  "sha256": "da53c081ccbb80fc800e298d441627a46da7862b4f7b22e03a22b1755fdbd1ef"
+ },
+ "still": {
+  "file": "f2.film.scowl.26.3.png",
+  "sha256": "b06299242e9c7ba6540d40185dcd5fb5fab2855ddc5b065e0d4cede2b5ebff53"
+ },
+ "head": {
+  "file": "f2.film.glb",
+  "sha256": "39b2e86f0f832843fba5d00e34c0bb50e798fef07d8d10238f4cdbe06776d875",
+  "tier": "film"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "eyeSquintLeft": 0.28,
+  "eyeSquintRight": 0.28,
+  "mouthFrownLeft": 0.82,
+  "mouthFrownRight": 0.82,
+  "mouthPressLeft": 0.25,
+  "mouthPressRight": 0.25,
+  "browDownLeft": 0.85,
+  "browDownRight": 0.85,
+  "noseSneerLeft": 0.04,
+  "noseSneerRight": 0.04,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "pupilCheck": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    881.5,
+    395.4
+   ],
+   "stillsColourThere": [
+    1,
+    0,
+    0
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    738.5,
+    398.3
+   ],
+   "stillsColourThere": [
+    20,
+    14,
+    8
+   ]
+  }
+ },
+ "tracedBox": [
+  755,
+  538,
+  826,
+  553
+ ],
+ "rowsCounted": [
+  543,
+  548
+ ],
+ "rowsThatOwnTexels": 18675,
+ "olivePx": 52,
+ "byKind": {
+  "the draw teeth_upper": {
+   "px": 50,
+   "xFromTo": [
+    764,
+    807
+   ],
+   "yFromTo": [
+    544,
+    545
+   ],
+   "litMeanColour": [
+    157.1,
+    104.5,
+    68.8
+   ],
+   "litLumMiddle": 108.4
+  },
+  "the head's own lining": {
+   "px": 2,
+   "xFromTo": [
+    780,
+    795
+   ],
+   "yFromTo": [
+    544,
+    544
+   ],
+   "litMeanColour": [
+    129.5,
+    78.5,
+    50
+   ],
+   "litLumMiddle": 87.3
+  }
+ }
+}

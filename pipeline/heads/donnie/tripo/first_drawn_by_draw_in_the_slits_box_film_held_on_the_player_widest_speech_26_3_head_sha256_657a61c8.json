@@ -1,0 +1,32 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/first_drawn_by_draw.py",
+ "pose": "you+widestSpeech",
+ "box": [
+  584,
+  492,
+  664,
+  556
+ ],
+ "pxOfTheBox": 5120,
+ "pxWithNothingOfTheDumpDrawn": 0,
+ "firstDrawnPxByDraw": {
+  "head": 4832,
+  "teeth_lower": 98,
+  "donnie_skin": 190
+ },
+ "pxWhereADrawThatIsNotTheHeadsStandsFirst": 190,
+ "ofThosePxWithTheHeadsDrawnSkinBehindWithinReach": 190,
+ "reachMm": 40.0,
+ "mmTheHeadsSkinLiesBehindQuartiles": [
+  0.0,
+  1.5,
+  2.3,
+  3.2,
+  7.7
+ ],
+ "ofThoseByDraw": {
+  "donnie_skin": 190
+ },
+ "pxWhereSkinSeenFromItsBackLiesInFrontOfWhatIsDrawn": 1283,
+ "ofThosePxWhereADrawThatIsNotTheHeadsStandsFirst": 0
+}

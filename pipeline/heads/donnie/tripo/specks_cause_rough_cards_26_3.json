@@ -1,0 +1,253 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/speck_cause.py",
+ "dump": "/tmp/turn/Sp26n/dump.rough",
+ "pose": "cardsEyes",
+ "named": {
+  "still": "donnie-head.rough.cardsEyes.png",
+  "sha256": "46b18a6704bd1a79a18accb46d94fba41909bd666f58b8091b158f5fe20e9eda"
+ },
+ "marked": {
+  "still": "rhwb.rough.cardsEyes.png",
+  "sha256": "2a181e1df57b8c2f4cdaf6549b9ef7a39bec48c8a8e13ab4fa5b02ca27a4b78b"
+ },
+ "head": {
+  "file": "/tmp/w/j2/public/assets/men/donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+  "bytes": 3417676,
+  "timesAsked": 1
+ },
+ "checkout": {
+  "commit": "53a147aefc1f5f9b47ca7ae1c2c7dde5691b0340",
+  "parents": [
+   "b3390463016da82fed78ab928ade6c3a2da2fecf",
+   "3a673d3413984d5027d6873017c9549dc2d66947"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "px": [
+  1280,
+  720
+ ],
+ "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+ "tier": "rough",
+ "boxPx": [
+  483,
+  367,
+  611,
+  408
+ ],
+ "specks": 3,
+ "at": [
+  {
+   "px": [
+    568,
+    385
+   ],
+   "rgbInTheHeadFilesStill": [
+    205,
+    158,
+    136
+   ],
+   "firstDrawn": {
+    "draw": "head",
+    "triangleRow": 2897
+   },
+   "ballAtThePixelsMiddle": true,
+   "skinAtThePixel": {
+    "triangleRow": 2897,
+    "behindTheBallMm": -8.7
+   },
+   "skinTurnedAway": {
+    "triangleRow": 7542,
+    "inFrontOfTheBallMm": 6.57
+   },
+   "shareOfThePixel": {
+    "places": 2304,
+    "meetTheBallFirst": 0
+   },
+   "nearestSkinEdge": {
+    "px": 0.36,
+    "pointRows": [
+     1997,
+     3146
+    ],
+    "trianglesOnIt": 2,
+    "open": false,
+    "endsFromTheirTwinOfTheSameRestPlaceMm": null
+   },
+   "withNoLight": {
+    "rgb": [
+     244,
+     142,
+     133
+    ],
+    "middleOf5By5": [
+     232,
+     156,
+     151
+    ]
+   }
+  },
+  {
+   "px": [
+    508,
+    396
+   ],
+   "rgbInTheHeadFilesStill": [
+    229,
+    178,
+    154
+   ],
+   "firstDrawn": {
+    "draw": "head",
+    "triangleRow": 5878
+   },
+   "ballAtThePixelsMiddle": true,
+   "skinAtThePixel": {
+    "triangleRow": 5878,
+    "behindTheBallMm": -1.25
+   },
+   "skinTurnedAway": {
+    "triangleRow": 369,
+    "inFrontOfTheBallMm": -66.16
+   },
+   "shareOfThePixel": {
+    "places": 2304,
+    "meetTheBallFirst": 0
+   },
+   "nearestSkinEdge": {
+    "px": 0.0,
+    "pointRows": [
+     934,
+     1050
+    ],
+    "trianglesOnIt": 2,
+    "open": false,
+    "endsFromTheirTwinOfTheSameRestPlaceMm": null
+   },
+   "withNoLight": {
+    "rgb": [
+     243,
+     141,
+     129
+    ],
+    "middleOf5By5": [
+     234,
+     159,
+     149
+    ]
+   }
+  },
+  {
+   "px": [
+    587,
+    398
+   ],
+   "rgbInTheHeadFilesStill": [
+    227,
+    177,
+    153
+   ],
+   "firstDrawn": {
+    "draw": "head",
+    "triangleRow": 604
+   },
+   "ballAtThePixelsMiddle": true,
+   "skinAtThePixel": {
+    "triangleRow": 604,
+    "behindTheBallMm": -10.51
+   },
+   "skinTurnedAway": {
+    "triangleRow": 1753,
+    "inFrontOfTheBallMm": -189.23
+   },
+   "shareOfThePixel": {
+    "places": 2304,
+    "meetTheBallFirst": 0
+   },
+   "nearestSkinEdge": {
+    "px": 0.47,
+    "pointRows": [
+     1324,
+     1455
+    ],
+    "trianglesOnIt": 2,
+    "open": false,
+    "endsFromTheirTwinOfTheSameRestPlaceMm": null
+   },
+   "withNoLight": {
+    "rgb": [
+     243,
+     142,
+     132
+    ],
+    "middleOf5By5": [
+     237,
+     158,
+     150
+    ]
+   }
+  }
+ ],
+ "flat": {
+  "still": "rhwb.rough.cardsEyes.png",
+  "sha256": "6d2bff81f1ed1ad778bf4c3ab676427fc789b7e1a0218c30c9c61caddc4fab23"
+ },
+ "nudged": [
+  {
+   "still": "Nud1/rhwb.rough.cardsEyes.png",
+   "sha256": "bf34df9d65f63bd8d786779e75bbc0ce4386434ebc221c4d5bbfbb9bdaed6aa7",
+   "aimM": [
+    0.827,
+    1.26,
+    0.0003
+   ],
+   "speckWithin1Px": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "still": "Nud2/rhwb.rough.cardsEyes.png",
+   "sha256": "5841b3d46833bf151cdf47359fb71773c344fde3e2738347dce9d028c162c2c2",
+   "aimM": [
+    0.827,
+    1.26,
+    0.0006
+   ],
+   "speckWithin1Px": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "still": "Nud3/rhwb.rough.cardsEyes.png",
+   "sha256": "ded0d84b4c6944cca957b59fc4bff2e4dc5ffe92ba6afc6f189d43ccd54a4d39",
+   "aimM": [
+    0.827,
+    1.2603,
+    0
+   ],
+   "speckWithin1Px": [
+    false,
+    false,
+    false
+   ]
+  }
+ ]
+}

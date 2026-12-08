@@ -1,0 +1,66 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/teeth_px_in_a_picture.py",
+ "picture": {
+  "file": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "size": [
+   2400,
+   1792
+  ]
+ },
+ "box": [
+  1740,
+  533,
+  1850,
+  566
+ ],
+ "rule": "G >= 0.72 R, B >= 0.55 R, luminance > 120; 4-joined groups",
+ "leastPx": 40,
+ "allGroupsMiddleColumn": 1788.0,
+ "pxOfAllGroups": 737,
+ "columnsOfAllGroups": [
+  1740,
+  1836
+ ],
+ "groupsFromTheTopDown": [
+  {
+   "px": 660,
+   "box": [
+    1752,
+    540,
+    1836,
+    560
+   ],
+   "middleColumn": 1791.1,
+   "widestRow": {
+    "y": 552,
+    "fromX": 1764,
+    "toX": 1832,
+    "px": 69,
+    "dipsUnder09OfItsMiddleLuminance": 3
+   },
+   "pxLeftOfAllGroupsMiddleColumn": 307,
+   "pxRightOfIt": 353
+  },
+  {
+   "px": 77,
+   "box": [
+    1740,
+    553,
+    1750,
+    565
+   ],
+   "middleColumn": 1743.3,
+   "widestRow": {
+    "y": 565,
+    "fromX": 1740,
+    "toX": 1750,
+    "px": 11,
+    "dipsUnder09OfItsMiddleLuminance": 0
+   },
+   "pxLeftOfAllGroupsMiddleColumn": 77,
+   "pxRightOfIt": 0
+  }
+ ],
+ "pxInGroupsUnderTheLeast": 2
+}

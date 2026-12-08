@@ -1,0 +1,103 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge_by_parts_from_a_trace.py",
+ "trace": {
+  "still": {
+   "file": "n13.film.laugh.png",
+   "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+  },
+  "head": {
+   "file": "donnie-head.film.glb",
+   "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "tier": "film"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 13.3
+  }
+ },
+ "columns": [
+  520,
+  564
+ ],
+ "columnsWithAnEdge": 45,
+ "lumUnder": 120.0,
+ "drawsAcrossTheEdge": {
+  "eyeball_R above, head at the edge": 33,
+  "eyeball_R above, eyeball_R at the edge": 11,
+  "head above, head at the edge": 1
+ },
+ "pxFromTheEdge": {
+  "-2": {
+   "stillsLum": 23.41,
+   "picturesLumOnHeadPx": 154.05,
+   "stillsLumOverThePicturesOnHeadPx": 0.441,
+   "normalLeansUpDeg": -33.8,
+   "facesTheCamera": 0.44,
+   "pxByDraw": {
+    "eyeball_R": 43,
+    "head": 2
+   }
+  },
+  "-1": {
+   "stillsLum": 48.79,
+   "picturesLumOnHeadPx": 78.07,
+   "stillsLumOverThePicturesOnHeadPx": 1.098,
+   "normalLeansUpDeg": 1.1,
+   "facesTheCamera": 0.46,
+   "pxByDraw": {
+    "eyeball_R": 44,
+    "head": 1
+   }
+  },
+  "+0": {
+   "stillsLum": 191.55,
+   "picturesLumOnHeadPx": 163.85,
+   "stillsLumOverThePicturesOnHeadPx": 1.24,
+   "normalLeansUpDeg": 20.16,
+   "facesTheCamera": 0.6,
+   "pxByDraw": {
+    "head": 34,
+    "eyeball_R": 11
+   }
+  },
+  "+1": {
+   "stillsLum": 212.61,
+   "picturesLumOnHeadPx": 164.06,
+   "stillsLumOverThePicturesOnHeadPx": 1.296,
+   "normalLeansUpDeg": 21.68,
+   "facesTheCamera": 0.75,
+   "pxByDraw": {
+    "head": 45
+   }
+  },
+  "+2": {
+   "stillsLum": 212.24,
+   "picturesLumOnHeadPx": 163.4,
+   "stillsLumOverThePicturesOnHeadPx": 1.299,
+   "normalLeansUpDeg": 25.87,
+   "facesTheCamera": 0.8,
+   "pxByDraw": {
+    "head": 45
+   }
+  },
+  "+3": {
+   "stillsLum": 214.07,
+   "picturesLumOnHeadPx": 164.5,
+   "stillsLumOverThePicturesOnHeadPx": 1.301,
+   "normalLeansUpDeg": 28.7,
+   "facesTheCamera": 0.83,
+   "pxByDraw": {
+    "head": 44
+   }
+  }
+ }
+}

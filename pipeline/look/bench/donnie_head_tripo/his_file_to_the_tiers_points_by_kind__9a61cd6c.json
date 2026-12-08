@@ -1,0 +1,161 @@
+{
+ "tool": "by_kind (the welded points of the head's draw as fit.py left them, each kind apart)",
+ "tiers": {
+  "film": {
+   "seenSkinOfHisFace": {
+    "points": 7004,
+    "meanMm": 0.024,
+    "p95Mm": 0.068,
+    "mostMm": 1.933,
+    "theMostLiesAtMm": [
+     62.4,
+     -4.2,
+     -2.6
+    ],
+    "fartherThan1Mm": 18,
+    "fartherThan0_1Mm": 245
+   },
+   "seenSkinUnderHisHair": {
+    "points": 1221,
+    "meanMm": 4.571,
+    "p95Mm": 5.091,
+    "mostMm": 5.453,
+    "theMostLiesAtMm": [
+     45.0,
+     126.6,
+     -15.4
+    ],
+    "fartherThan1Mm": 1199,
+    "fartherThan0_1Mm": 1221
+   },
+   "seenSkinElse_neckAndEars": {
+    "points": 1837,
+    "meanMm": 15.543,
+    "p95Mm": 52.764,
+    "mostMm": 78.745,
+    "theMostLiesAtMm": [
+     21.3,
+     -194.9,
+     -151.0
+    ],
+    "fartherThan1Mm": 1636,
+    "fartherThan0_1Mm": 1799
+   },
+   "liningNotSeenAtRest": {
+    "points": 3362,
+    "meanMm": 6.734,
+    "p95Mm": 24.062,
+    "mostMm": 41.25,
+    "theMostLiesAtMm": [
+     -3.1,
+     -89.0,
+     -11.4
+    ],
+    "fartherThan1Mm": 2711,
+    "fartherThan0_1Mm": 3277
+   },
+   "seenSkinNotUnderHairAboveMinus100Mm": {
+    "points": 7274,
+    "meanMm": 1.698,
+    "p95Mm": 10.998,
+    "mostMm": 58.168,
+    "theMostLiesAtMm": [
+     -13.3,
+     -97.5,
+     -183.8
+    ],
+    "fartherThan1Mm": 1088
+   },
+   "seenSkinNotUnderHairBelowMinus100Mm": {
+    "points": 1567,
+    "meanMm": 10.448,
+    "p95Mm": 53.795,
+    "mostMm": 78.745,
+    "theMostLiesAtMm": [
+     21.3,
+     -194.9,
+     -151.0
+    ],
+    "fartherThan1Mm": 566
+   }
+  },
+  "rough": {
+   "seenSkinOfHisFace": {
+    "points": 2203,
+    "meanMm": 0.047,
+    "p95Mm": 0.14,
+    "mostMm": 1.964,
+    "theMostLiesAtMm": [
+     62.3,
+     -4.3,
+     -2.4
+    ],
+    "fartherThan1Mm": 15,
+    "fartherThan0_1Mm": 171
+   },
+   "seenSkinUnderHisHair": {
+    "points": 599,
+    "meanMm": 4.655,
+    "p95Mm": 5.11,
+    "mostMm": 5.506,
+    "theMostLiesAtMm": [
+     102.3,
+     105.9,
+     -96.3
+    ],
+    "fartherThan1Mm": 588,
+    "fartherThan0_1Mm": 599
+   },
+   "seenSkinElse_neckAndEars": {
+    "points": 703,
+    "meanMm": 18.721,
+    "p95Mm": 58.486,
+    "mostMm": 78.059,
+    "theMostLiesAtMm": [
+     21.6,
+     -193.9,
+     -151.3
+    ],
+    "fartherThan1Mm": 608,
+    "fartherThan0_1Mm": 686
+   },
+   "liningNotSeenAtRest": {
+    "points": 573,
+    "meanMm": 1.556,
+    "p95Mm": 5.024,
+    "mostMm": 10.087,
+    "theMostLiesAtMm": [
+     -13.2,
+     -44.7,
+     26.2
+    ],
+    "fartherThan1Mm": 317,
+    "fartherThan0_1Mm": 539
+   },
+   "seenSkinNotUnderHairAboveMinus100Mm": {
+    "points": 2284,
+    "meanMm": 1.885,
+    "p95Mm": 13.388,
+    "mostMm": 51.325,
+    "theMostLiesAtMm": [
+     -12.5,
+     -91.5,
+     -190.3
+    ],
+    "fartherThan1Mm": 376
+   },
+   "seenSkinNotUnderHairBelowMinus100Mm": {
+    "points": 622,
+    "meanMm": 14.406,
+    "p95Mm": 60.23,
+    "mostMm": 78.059,
+    "theMostLiesAtMm": [
+     21.6,
+     -193.9,
+     -151.3
+    ],
+    "fartherThan1Mm": 247
+   }
+  }
+ }
+}

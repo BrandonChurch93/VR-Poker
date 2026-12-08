@@ -1,0 +1,365 @@
+{
+ "what": "shapes.test.mjs read with DONNIE_HEAD_DIR on a copy of this folder under /tmp with trial w4 of rough (sha256 8619b6aed79ee0696dceb6dcc9dbc579cad9e06e69aca85923e1edc602c7d53d, 3,543,180 B, under /tmp, NOT landed, named to no one) in rough's place, after every reading the rows of rough_trial_w4_suite_rows_not_landed.json wanted was made on w4 with this folder's readers (B3158 (1)). Film as landed. Against the same file read on this folder as it stands. No json of this folder was changed.",
+ "asItStands": {
+  "failed": 153,
+  "passedWithTheExpectedFails": 99,
+  "of": 252
+ },
+ "withW4": {
+  "failed": 146,
+  "passedWithTheExpectedFails": 106,
+  "of": 252
+ },
+ "vitestSays": {
+  "asItStands": "153 failed, 97 passed, 2 expected fail of 252",
+  "withW4": "146 failed, 104 passed, 2 expected fail of 252"
+ },
+ "theRowsThatWereUnknown": {
+  "count": 32,
+  "nowPassOnW4": 31,
+  "nowFailOnW4": [
+   " rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.64 of the lip's body and no more than lum 219 on the three columns, read on this head file"
+  ]
+ },
+ "rowsThatPassAsItStandsAndFailWithW4": [
+  {
+   "row": " rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.64 of the lip's body and no more than lum 219 on the three columns, read on this head file",
+   "says": "AssertionError: expected 219.7 to be less than or equal to 219",
+   "lowerLipsRimAtTheLaughByColumn": {
+    "middle": {
+     "x": 772,
+     "landed": {
+      "lum": 214.6,
+      "y": 591,
+      "bodyLum": 164.5,
+      "overTheBody": 1.305
+     },
+     "w4": {
+      "lum": 214.7,
+      "y": 590,
+      "bodyLum": 169.1,
+      "overTheBody": 1.27
+     }
+    },
+    "besideAtPlusX": {
+     "x": 823,
+     "landed": {
+      "lum": 217.8,
+      "y": 585,
+      "bodyLum": 171.6,
+      "overTheBody": 1.269
+     },
+     "w4": {
+      "lum": 217.7,
+      "y": 585,
+      "bodyLum": 171.6,
+      "overTheBody": 1.269
+     }
+    },
+    "besideAtMinusX": {
+     "x": 742,
+     "landed": {
+      "lum": 218.6,
+      "y": 565,
+      "bodyLum": 198.6,
+      "overTheBody": 1.101
+     },
+     "w4": {
+      "lum": 219.7,
+      "y": 565,
+      "bodyLum": 198.6,
+      "overTheBody": 1.106
+     }
+    }
+   }
+  }
+ ],
+ "rowsThatFailAsItStandsAndPassWithW4": [
+  "(b), (d); B1803) rough: the lower lid's edge steps under 2 px in every column and nothing crosses the ball, read on this head file",
+  " rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
+  " rough, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  " rough, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  " rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  " rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  " rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  " rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with black on two opposite sides in two draws of three that the HEAD FILE draws, read on this head file (the px the mouth's own draw shows, or that stand beside it, are said and are the second mouth's builder's row, B2757 (2))"
+ ],
+ "ofThemNotByW4": {
+  "row": [
+   "(b), (d); B1803) rough: the lower lid's edge steps under 2 px in every column and nothing crosses the ball, read on this head file"
+  ],
+  "why": "the two stills at 17 are the landed rough's own to the byte (n17.rough.png sha256 8ba4ad04..., wb17.rough.png sha256 0047cadb...); lid_edge.py as committed in 913a93ae7 leaves the highlight's rim out of the crossing count, and this folder's lid_edge_on_the_page.json was read before that: crossed px 10 and 8 there, 0 and 0 with 10 and 8 said as pxOfTheHighlightsRimLeftOut by the reader as it stands. The landed rough read again by the reader as it stands would give the same."
+ },
+ "litPxWithBlackOnTwoOppositeSidesByOwner": {
+  "gl": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 4,
+    "theHeadFiles": 1,
+    "theMouthsOwnDraw": 2,
+    "besideTheMouthsDraw": 1
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 3,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 2,
+    "besideTheMouthsDraw": 1
+   }
+  },
+  "ss": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 17,
+    "theHeadFiles": 3,
+    "theMouthsOwnDraw": 8,
+    "besideTheMouthsDraw": 6
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 14,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 8,
+    "besideTheMouthsDraw": 6
+   }
+  }
+ },
+ "palePxEdgingTheBlackByOwner": {
+  "gl": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 107,
+    "theHeadFiles": 64,
+    "theMouthsOwnDraw": 25,
+    "besideTheMouthsDraw": 18
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 97,
+    "theHeadFiles": 54,
+    "theMouthsOwnDraw": 25,
+    "besideTheMouthsDraw": 18
+   }
+  },
+  "ss": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 110,
+    "theHeadFiles": 70,
+    "theMouthsOwnDraw": 23,
+    "besideTheMouthsDraw": 17
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 93,
+    "theHeadFiles": 53,
+    "theMouthsOwnDraw": 23,
+    "besideTheMouthsDraw": 17
+   }
+  }
+ },
+ "litPxEnclosedByBlackByOwner": {
+  "gl": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 0,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 0,
+    "besideTheMouthsDraw": 0
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 0,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 0,
+    "besideTheMouthsDraw": 0
+   }
+  },
+  "ss": {
+   "landed": {
+    "pxHeldInTwoDrawsOfThree": 29,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 10,
+    "besideTheMouthsDraw": 19
+   },
+   "w4": {
+    "pxHeldInTwoDrawsOfThree": 29,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 10,
+    "besideTheMouthsDraw": 19
+   }
+  }
+ },
+ "rowsThatFailOnBothAndAreNotReadOnW4": {
+  "count": 18,
+  "rows": [
+   " B2902 (1)) rough, 26.3 degrees upright, drawer gl: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
+   " B2902 (1)) rough, 26.3 degrees upright, drawer ss: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
+   " B2902 (1)) rough, 13.3 degrees upright, drawer gl: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
+   " B2902 (1)) rough, 13.3 degrees upright, drawer ss: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
+   " B2902 (1)) rough against film, 26.3 degrees upright, drawer gl: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+   " B2902 (1)) rough against film, 26.3 degrees upright, drawer ss: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+   " B2902 (1)) rough against film, 13.3 degrees upright, drawer gl: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+   " B2902 (1)) rough against film, 13.3 degrees upright, drawer ss: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+   " rough, the preset's first frames (the page's nearest to rest): 0 counted px off the opening's edge in two draws of three",
+   " rough, the look at his cards: 0 counted px off the opening's edge in two draws of three",
+   " rough, at rest, 26.3 handed to the page's camera, both drawers: the skin 1 to 3 px out from the hair's edge less the skin 4 to 8 px out is 0.90 or more of his file's, read on this head file",
+   ": rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (i) the rim's lum 1, 2 and 3 px out from the hair's edge is each within 10 in 100 of his file's",
+   ": rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (ii) the far skin's lum 4 to 8 px out from the hair's edge is within 10 in 100 of his file's",
+   ": rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file (iii) the line along the edge: the lines that carry it are 0.90 or more of his share, its step is 1.10 or less of his, and the columns read under the foot are no fewer than his",
+   ": rough, at rest, 26.3 handed to the page's camera, read on this head file the wedge: the mean lum of the box 1204,746 to 1214,762 is within 10 in 100 of his file's, both drawers",
+   ": rough, at rest, 26.3 handed to the page's camera, read on this head file the dash and the bright bar beside it under the foot: the px under lum 60 in the box 1229,772 to 1247,775 and the px over lum 165 in the box 1219,772 to 1228,774 are each no more than his file's, both drawers (B2711 (2), B2807)",
+   " rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE'S OWN in the band over the upper teeth, read on this head file",
+   " 13.3 from the seat, both drawers: rough draws no more px under Lum 120 in the box 775,288 to 816,305 than film, read on this pair"
+  ],
+  "says": "each fails on the landed rough by its own number and stops on w4 at the reading's sha256: what it would read on w4 is UNKNOWN"
+ },
+ "whatW4DiffersFromTheLandedRoughIn": {
+  "drawHead": {
+   "pointsMoved": 0,
+   "normalsChanged": 0,
+   "rowsChanged": 0,
+   "uvChanged": 0,
+   "COLOR_0PointsThatDiffer": {
+    "points": 5,
+    "atRestMm": "x 25..37, y -91..-89, z 17..24",
+    "from_": "0.014,0.018,0.018",
+    "to": "1,1,1"
+   },
+   "shapesThatDifferByPointsAndMostMm": {
+    "jawOpen": [
+     39,
+     14.07
+    ],
+    "mouthSmileLeft": [
+     1,
+     0.37
+    ],
+    "mouthSmileRight": [
+     25,
+     3.82
+    ],
+    "mouthLowerDownRight": [
+     25,
+     1.71
+    ],
+    "mouthUpperUpRight": [
+     25,
+     4.21
+    ],
+    "viseme_aa": [
+     50,
+     10.54
+    ],
+    "cheekSquintLeft": [
+     229,
+     3.72
+    ],
+    "cheekSquintRight": [
+     238,
+     6.18
+    ]
+   },
+   "cheekSquintsPointsStandAtRestMm": "y -22..24 (round the eyes) and, cheekSquintRight, down to y -92"
+  },
+  "eyeballs": "same points and shapes",
+  "says": "MEASURED: w4 is w3 with one more move of jawOpen; w3 differs from w4 in jawOpen alone. From the trials' reports: w3 was made from w1 (sha256 3f790f11...), w1 from r14 (rough_corner_trials_r14_w1_not_landed_rows.json). Which trial first carried the two cheekSquint shapes' moves round the eyes and the 5 colours is UNKNOWN from the files left under /tmp: they are in w4 and are not the work on the mouth's opening."
+ },
+ "theEyesAtTheLaughOnW4": {
+  "says": "dark_part_of_each_eye.py, gl, 1280 x 720, named and whole-ball marked stills; the eyes from the picture's left",
+  "at13_3": {
+   "landed": [
+    {
+     "ballPx": 888,
+     "discPx": 310,
+     "darkPx": 439,
+     "pieces": 1
+    },
+    {
+     "ballPx": 1066,
+     "discPx": 351,
+     "darkPx": 665,
+     "pieces": 1
+    }
+   ],
+   "w4": [
+    {
+     "ballPx": 796,
+     "discPx": 274,
+     "darkPx": 412,
+     "pieces": 1
+    },
+    {
+     "ballPx": 993,
+     "discPx": 320,
+     "darkPx": 644,
+     "pieces": 2
+    }
+   ]
+  },
+  "at26_3": {
+   "landed": [
+    {
+     "ballPx": 214,
+     "discPx": 71,
+     "darkPx": 102,
+     "pieces": 1
+    },
+    {
+     "ballPx": 251,
+     "discPx": 85,
+     "darkPx": 156,
+     "pieces": 3
+    }
+   ],
+   "w4": [
+    {
+     "ballPx": 187,
+     "discPx": 57,
+     "darkPx": 93,
+     "pieces": 1
+    },
+    {
+     "ballPx": 239,
+     "discPx": 78,
+     "darkPx": 154,
+     "pieces": 2
+    }
+   ]
+  }
+ },
+ "atRest": {
+  "stillsOfW4ThatAreTheLandedRoughsOwnToTheByte": [
+   "n17",
+   "wb17",
+   "n26",
+   "wb26",
+   "n13gl",
+   "n26gl",
+   "wb13gl",
+   "wb26gl",
+   "ring (the close one)",
+   "nclose"
+  ],
+  "readingsOfTheHeadFileAloneWithNoValueChanged": [
+   "lid_paint_line_on_the_file",
+   "lid_looks_on_the_file",
+   "lid_teeth_on_the_file",
+   "disc_against_his_on_the_file",
+   "eye_opening_on_the_file",
+   "points_that_share_a_place",
+   "teeth_rows_side_to_side"
+  ],
+  "pageReadingsWithNoValueChanged": [
+   "pupil_on_the_page",
+   "ring_parted_on_the_page_26_3",
+   "eye_ring_on_the_page",
+   "nose_corner_near_black_px_on_the_page"
+  ]
+ },
+ "otherValuesThatDiffer": {
+  "chin_before_the_body_on_the_page": "8 values, each pxOfTheChinsBoxSeen, by 1 to 10 px; no counted px changed",
+  "lips_on_the_page": "rough laugh 21 values",
+  "lower_lip_on_the_page": "rough laugh 40 values",
+  "mustache_on_the_page": "rough rest 1, rough laugh 2",
+  "lower_lip_top_band_on_the_page": "rough laugh 21",
+  "lips_bands_along_the_skin": "rough 12 values, the lower lip at cut +6 mm (composed by hand in the copy: the json holds keys lip_profile.py does not write)",
+  "doubled_pairs_in_front_of_the_skin_at_the_laugh": "rough pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix 65 to 64",
+  "shape_normals_at_the_laugh_and_the_blink": "rough 20 values; in the box the mean off 27.89 to 28.21 degrees, the largest 120.4 to 111.4"
+ },
+ "stills": {
+  "page": "?mode=capture&preset=hand.before-draw&seed=1987",
+  "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

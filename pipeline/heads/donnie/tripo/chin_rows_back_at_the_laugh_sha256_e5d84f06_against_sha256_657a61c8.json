@@ -1,0 +1,316 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "bytes": 9884164
+ },
+ "b": {
+  "file": "t2.film.glb",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "bytes": 9884164
+ },
+ "draws": {
+  "eyeball_L": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "eyeball_R": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "gums": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     18,
+     18
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "hair": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "TANGENT": {
+     "equal": true
+    },
+    "TEXCOORD_0": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "head": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "TEXCOORD_0": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     67,
+     67
+    ],
+    "differ": {
+     "jawOpen:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 60,
+      "rows": [
+       8632,
+       8694,
+       8696,
+       8697,
+       8698,
+       8699,
+       8700,
+       8701,
+       8703,
+       8731,
+       8732,
+       8734,
+       8735,
+       8737,
+       8966,
+       8967,
+       10112,
+       10113,
+       10115,
+       10405,
+       10517,
+       10531,
+       10539,
+       10579,
+       10580,
+       10581,
+       10582,
+       11451,
+       11904,
+       11906,
+       11908,
+       11934,
+       11935,
+       11936,
+       11937,
+       11938,
+       11939,
+       11940,
+       11941,
+       11942
+      ],
+      "mostMm": 4.676
+     }
+    }
+   },
+   "shapeNamesEqual": true
+  },
+  "teeth_lower": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     18,
+     18
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "teeth_upper": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  }
+ },
+ "materials": {
+  "donnie_clay_eye": "equal",
+  "donnie_clay_face": "equal",
+  "donnie_clay_hair": "equal",
+  "donnie_clay_mouth": "equal",
+  "donnie_clay_teeth": "equal"
+ },
+ "pictures": {
+  "a": [
+   {
+    "bytes": 67309,
+    "sha256": "2b3010c20ae22723"
+   },
+   {
+    "bytes": 474638,
+    "sha256": "292d7e88f6d7b0a6"
+   },
+   {
+    "bytes": 469482,
+    "sha256": "b0983c35023b97fa"
+   },
+   {
+    "bytes": 1289411,
+    "sha256": "16a9c32f74950986"
+   }
+  ],
+  "b": [
+   {
+    "bytes": 67309,
+    "sha256": "2b3010c20ae22723"
+   },
+   {
+    "bytes": 474638,
+    "sha256": "292d7e88f6d7b0a6"
+   },
+   {
+    "bytes": 469482,
+    "sha256": "b0983c35023b97fa"
+   },
+   {
+    "bytes": 1289411,
+    "sha256": "16a9c32f74950986"
+   }
+  ]
+ },
+ "picturesNoMaterialUses": {
+  "a": [],
+  "b": []
+ },
+ "nodesEqual": true,
+ "skinsEqual": true
+}

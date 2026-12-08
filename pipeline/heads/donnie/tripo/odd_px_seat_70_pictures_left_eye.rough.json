@@ -1,0 +1,151 @@
+{
+ "still": "named70.rough.png",
+ "stillSha256": "aa493581ee2a0bb2383268831509025f077c476f1450e07456659cfbabd68a33",
+ "box": [
+  612,
+  336,
+  645,
+  352
+ ],
+ "greenUnderShareOfRed": 0.12,
+ "blackUnder": 12,
+ "redWithNoGreen": [
+  {
+   "x": 620,
+   "y": 344,
+   "rgb": [
+    125,
+    0,
+    3
+   ],
+   "liesOn": "the ring",
+   "eightAround": [
+    [
+     185,
+     138,
+     113
+    ],
+    [
+     193,
+     148,
+     124
+    ],
+    [
+     119,
+     47,
+     36
+    ],
+    [
+     203,
+     162,
+     137
+    ],
+    [
+     143,
+     64,
+     48
+    ],
+    [
+     171,
+     135,
+     110
+    ],
+    [
+     89,
+     28,
+     20
+    ],
+    [
+     92,
+     38,
+     27
+    ]
+   ]
+  }
+ ],
+ "nearBlack": [
+  {
+   "x": 623,
+   "y": 344,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 344,
+   "rgb": [
+    4,
+    1,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 345,
+   "rgb": [
+    5,
+    3,
+    1
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 346,
+   "rgb": [
+    2,
+    1,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 625,
+   "y": 346,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 622,
+   "y": 347,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 623,
+   "y": 347,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 347,
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  }
+ ],
+ "marked": "nwb70.rough.png",
+ "markedSha256": "ee732a934ccd8a5cfc88d469c05fff8c22e99db4056b80dd5480495579d86f3d",
+ "commit": "c12cce7a3979e7a967a2ad6e986f32fe664e1263"
+}

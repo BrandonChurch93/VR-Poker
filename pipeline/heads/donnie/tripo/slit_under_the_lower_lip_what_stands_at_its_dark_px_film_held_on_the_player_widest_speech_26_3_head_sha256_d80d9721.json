@@ -1,0 +1,105 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/slit_cause.py",
+ "still": {
+  "file": "pb2.film.you+widestSpeech.png",
+  "sha256": "fcdcec1ba1b9ef5fc67997759b59f438b2757734a28ebb187afbf93997d90c78"
+ },
+ "head": {
+  "file": "pb2.film.glb",
+  "sha256": "d80d9721874cf72a75725a414883096851d52632eb41ca7d1ea460075838a18a"
+ },
+ "pose": "you+widestSpeech",
+ "box": [
+  584,
+  492,
+  664,
+  556
+ ],
+ "darkUnder": 30,
+ "darkPx": 1,
+ "darkPxWithAHeadTriangleSeenFromItsBackInFront": 0,
+ "mmInFrontOfWhatIsDrawnQuartiles": null,
+ "seenFromTheirBackInFront": {
+  "triangles": 0,
+  "byDraw": {},
+  "turnedFromTheBasePoseDegQuartiles": null,
+  "facingTheCameraInTheBasePose": 0
+ },
+ "drawnFirstAtTheDarkPx": {
+  "triangles": 1,
+  "byDraw": {
+   "head": 1
+  },
+  "restMiddlesMm": {
+   "x": [
+    12.4,
+    12.4
+   ],
+   "y": [
+    -120.9,
+    -120.9
+   ],
+   "z": [
+    10.7,
+    10.7
+   ]
+  },
+  "headPoints": 3,
+  "downAtTheFaceMmMean": 50.2,
+  "backAtTheFaceMmMean": 28.8,
+  "backAtTheFaceMm": [
+   23.8,
+   33.6
+  ],
+  "turnedFromTheBasePoseDegQuartiles": [
+   145.3,
+   145.3,
+   145.3,
+   145.3,
+   145.3
+  ],
+  "facingTheCameraInTheBasePose": 0
+ },
+ "secondUnderTheDarkPx": {
+  "triangles": 1,
+  "byDraw": {
+   "head": 1
+  },
+  "restMiddlesMm": {
+   "x": [
+    12.1,
+    12.1
+   ],
+   "y": [
+    -117.8,
+    -117.8
+   ],
+   "z": [
+    24.1,
+    24.1
+   ]
+  },
+  "headPoints": 3,
+  "downAtTheFaceMmMean": 53.1,
+  "backAtTheFaceMmMean": 41.5,
+  "backAtTheFaceMm": [
+   39.1,
+   43.1
+  ],
+  "turnedFromTheBasePoseDegQuartiles": [
+   54.0,
+   54.0,
+   54.0,
+   54.0,
+   54.0
+  ],
+  "facingTheCameraInTheBasePose": 1
+ },
+ "mmFromFirstToSecondQuartiles": [
+  0.9,
+  0.9,
+  0.9,
+  0.9,
+  0.9
+ ]
+}

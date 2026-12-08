@@ -1,0 +1,645 @@
+{
+ "says": "A reading of the mustache on the page and on the approved sheet F3, by mustache_on_the_page.py (B2338 (9)): the colour as drawn and, on the page, of the head's own paint with no light on the same px; the height over the middle half of the width; each end's lowest row under the mouth's line and how wide the tip stands just over its lowest row. The stills are the ones lips_on_the_page.json names (ring_still.mjs from the seat at 26.3 degrees upright, the look held on the player, llvmpipe, 1600 by 900 px, the light's trial_a 4afd7ee6, the laugh's peak as the faces' a62fce9cb lays it, by hand). On the page the mustache's px are found by the trace (the head's own paint under lum 90); on F3 (a /tmp copy) by sheet_mustache.py's colour rule, the mouth's line from sheet_lip_rows.py (row 514 at rest, 501 in the laugh): the two rules are not one rule. It says nothing of how the mustache looks.",
+ "page": {
+  "checkout": {
+   "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "parents": [
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 33b25fd1 (agent/head-donnie-second 92beef09e). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "drawerAsked": [
+   "gl"
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "stillPx": [
+   1600,
+   900
+  ]
+ },
+ "sheetF3": {
+  "rest": {
+   "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+   "sheetCopySha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+   "readInBoxPx": [
+    430,
+    430,
+    780,
+    600
+   ],
+   "patchPickedBySize": 0,
+   "rule": "px under lum 125 whose red is under 45 over their blue, joined",
+   "px": 4670,
+   "boxPx": [
+    508,
+    467,
+    694,
+    533
+   ],
+   "widthPx": 187,
+   "mouthsLineY": 514,
+   "meanHeightOverTheMiddleHalfOfTheWidth": {
+    "px": 26.02,
+    "asPartOfTheWidth": 0.1392
+   },
+   "ends": {
+    "pictureLeft": {
+     "lowestY": 531,
+     "hangsUnderTheMouthsLine": {
+      "px": 17,
+      "asPartOfTheWidth": 0.0909
+     },
+     "heightAtPartsOfTheWidthInFromTheEnd": {
+      "0.03": 0.1337,
+      "0.06": 0.1283,
+      "0.10": 0.107
+     },
+     "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+      "0.02": 0.0374,
+      "0.04": 0.0481,
+      "0.06": 0.0481
+     }
+    },
+    "pictureRight": {
+     "lowestY": 533,
+     "hangsUnderTheMouthsLine": {
+      "px": 19,
+      "asPartOfTheWidth": 0.1016
+     },
+     "heightAtPartsOfTheWidthInFromTheEnd": {
+      "0.03": 0.1765,
+      "0.06": 0.1711,
+      "0.10": 0.123
+     },
+     "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+      "0.02": 0.0535,
+      "0.04": 0.0642,
+      "0.06": 0.0749
+     }
+    }
+   },
+   "pxUnderTheMouthsLine": {
+    "px": 373,
+    "asPartOfAll": 0.0799
+   },
+   "onTheSheet": {
+    "meanColour": [
+     95.3,
+     66.6,
+     61.8
+    ],
+    "lum": 72.4,
+    "greenOverRed": 0.699
+   }
+  },
+  "laugh": {
+   "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+   "sheetCopySha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+   "readInBoxPx": [
+    1640,
+    420,
+    2060,
+    640
+   ],
+   "patchPickedBySize": 1,
+   "rule": "px under lum 125 whose red is under 45 over their blue, joined",
+   "px": 4674,
+   "boxPx": [
+    1694,
+    452,
+    1905,
+    517
+   ],
+   "widthPx": 212,
+   "mouthsLineY": 501,
+   "meanHeightOverTheMiddleHalfOfTheWidth": {
+    "px": 23.14,
+    "asPartOfTheWidth": 0.1092
+   },
+   "ends": {
+    "pictureLeft": {
+     "lowestY": 513,
+     "hangsUnderTheMouthsLine": {
+      "px": 12,
+      "asPartOfTheWidth": 0.0566
+     },
+     "heightAtPartsOfTheWidthInFromTheEnd": {
+      "0.03": 0.1368,
+      "0.06": 0.0849,
+      "0.10": 0.0708
+     },
+     "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+      "0.02": 0.033,
+      "0.04": 0.0425,
+      "0.06": 0.0519
+     }
+    },
+    "pictureRight": {
+     "lowestY": 517,
+     "hangsUnderTheMouthsLine": {
+      "px": 16,
+      "asPartOfTheWidth": 0.0755
+     },
+     "heightAtPartsOfTheWidthInFromTheEnd": {
+      "0.03": 0.1934,
+      "0.06": 0.1792,
+      "0.10": 0.0849
+     },
+     "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+      "0.02": 0.0472,
+      "0.04": 0.0519,
+      "0.06": 0.0613
+     }
+    }
+   },
+   "pxUnderTheMouthsLine": {
+    "px": 267,
+    "asPartOfAll": 0.0571
+   },
+   "onTheSheet": {
+    "meanColour": [
+     85.6,
+     56.0,
+     52.3
+    ],
+    "lum": 62.0,
+    "greenOverRed": 0.654
+   }
+  }
+ },
+ "tiers": {
+  "film": {
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "rest": {
+    "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+    "still": "film.rest.png",
+    "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
+    "head": "donnie-head.film.glb",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "tracedBoxPx": [
+     629,
+     476,
+     933,
+     591
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       881.5,
+       395.4
+      ],
+      "stillsColourThere": [
+       1,
+       0,
+       0
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       738.5,
+       398.3
+      ],
+      "stillsColourThere": [
+       20,
+       14,
+       8
+      ]
+     }
+    },
+    "rule": "the head's skin whose own paint is under lum 90, the largest joined patch",
+    "pxOfThatPaintOutsideThePatch": 1,
+    "mustacheRestWidthPxByTheFile": 190.6,
+    "px": 5304,
+    "boxPx": [
+     710,
+     497,
+     888,
+     564
+    ],
+    "widthPx": 179,
+    "mouthsLineY": 545,
+    "meanHeightOverTheMiddleHalfOfTheWidth": {
+     "px": 30.19,
+     "asPartOfTheWidth": 0.1686
+    },
+    "ends": {
+     "pictureLeft": {
+      "lowestY": 560,
+      "hangsUnderTheMouthsLine": {
+       "px": 15,
+       "asPartOfTheWidth": 0.0838
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.1955,
+       "0.06": 0.1844,
+       "0.10": 0.1508
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0391,
+       "0.04": 0.0615,
+       "0.06": 0.067
+      }
+     },
+     "pictureRight": {
+      "lowestY": 564,
+      "hangsUnderTheMouthsLine": {
+       "px": 19,
+       "asPartOfTheWidth": 0.1061
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.1732,
+       "0.06": 0.1955,
+       "0.10": 0.1676
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0559,
+       "0.04": 0.0726,
+       "0.06": 0.0894
+      }
+     }
+    },
+    "pxUnderTheMouthsLine": {
+     "px": 408,
+     "asPartOfAll": 0.0769
+    },
+    "onThePage": {
+     "meanColour": [
+      66.8,
+      23.8,
+      19.9
+     ],
+     "lum": 32.6,
+     "greenOverRed": 0.355
+    },
+    "inTheHeadsOwnPaint": {
+     "meanColour": [
+      87.5,
+      48.9,
+      54.3
+     ],
+     "lum": 57.5,
+     "greenOverRed": 0.559,
+     "drawnLumOverThePaints": 0.568
+    }
+   },
+   "laugh": {
+    "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+    "still": "film.laugh.png",
+    "stillSha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
+    "head": "donnie-head.film.glb",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "tracedBoxPx": [
+     628,
+     464,
+     932,
+     579
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       881.5,
+       395.4
+      ],
+      "stillsColourThere": [
+       1,
+       0,
+       0
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       738.5,
+       398.3
+      ],
+      "stillsColourThere": [
+       20,
+       14,
+       8
+      ]
+     }
+    },
+    "rule": "the head's skin whose own paint is under lum 90, the largest joined patch",
+    "pxOfThatPaintOutsideThePatch": 1,
+    "mustacheRestWidthPxByTheFile": 190.3,
+    "px": 4856,
+    "boxPx": [
+     709,
+     487,
+     901,
+     548
+    ],
+    "widthPx": 193,
+    "mouthsLineY": 533,
+    "meanHeightOverTheMiddleHalfOfTheWidth": {
+     "px": 25.29,
+     "asPartOfTheWidth": 0.131
+    },
+    "ends": {
+     "pictureLeft": {
+      "lowestY": 545,
+      "hangsUnderTheMouthsLine": {
+       "px": 12,
+       "asPartOfTheWidth": 0.0622
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.2124,
+       "0.06": 0.1192,
+       "0.10": 0.1036
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0259,
+       "0.04": 0.0415,
+       "0.06": 0.0466
+      }
+     },
+     "pictureRight": {
+      "lowestY": 548,
+      "hangsUnderTheMouthsLine": {
+       "px": 15,
+       "asPartOfTheWidth": 0.0777
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.1865,
+       "0.06": 0.1244,
+       "0.10": 0.114
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0311,
+       "0.04": 0.0415,
+       "0.06": 0.0466
+      }
+     }
+    },
+    "pxUnderTheMouthsLine": {
+     "px": 172,
+     "asPartOfAll": 0.0354
+    },
+    "onThePage": {
+     "meanColour": [
+      72.6,
+      26.8,
+      22.4
+     ],
+     "lum": 36.2,
+     "greenOverRed": 0.368
+    },
+    "inTheHeadsOwnPaint": {
+     "meanColour": [
+      87.5,
+      48.8,
+      54.2
+     ],
+     "lum": 57.4,
+     "greenOverRed": 0.558,
+     "drawnLumOverThePaints": 0.63
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "rest": {
+    "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+    "still": "rough.rest.png",
+    "stillSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
+    "head": "donnie-head.rough.glb",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "tracedBoxPx": [
+     625,
+     477,
+     929,
+     590
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       881.6,
+       395.4
+      ],
+      "stillsColourThere": [
+       32,
+       16,
+       15
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       738.5,
+       398.2
+      ],
+      "stillsColourThere": [
+       48,
+       30,
+       25
+      ]
+     }
+    },
+    "rule": "the head's skin whose own paint is under lum 90, the largest joined patch",
+    "pxOfThatPaintOutsideThePatch": 0,
+    "mustacheRestWidthPxByTheFile": 189.5,
+    "px": 5244,
+    "boxPx": [
+     710,
+     497,
+     888,
+     564
+    ],
+    "widthPx": 179,
+    "mouthsLineY": 545,
+    "meanHeightOverTheMiddleHalfOfTheWidth": {
+     "px": 30.07,
+     "asPartOfTheWidth": 0.168
+    },
+    "ends": {
+     "pictureLeft": {
+      "lowestY": 560,
+      "hangsUnderTheMouthsLine": {
+       "px": 15,
+       "asPartOfTheWidth": 0.0838
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.1899,
+       "0.06": 0.162,
+       "0.10": 0.1453
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0503,
+       "0.04": 0.0559,
+       "0.06": 0.0615
+      }
+     },
+     "pictureRight": {
+      "lowestY": 564,
+      "hangsUnderTheMouthsLine": {
+       "px": 19,
+       "asPartOfTheWidth": 0.1061
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.1676,
+       "0.06": 0.2011,
+       "0.10": 0.162
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0559,
+       "0.04": 0.0726,
+       "0.06": 0.0894
+      }
+     }
+    },
+    "pxUnderTheMouthsLine": {
+     "px": 397,
+     "asPartOfAll": 0.0757
+    },
+    "onThePage": {
+     "meanColour": [
+      66.8,
+      23.9,
+      20.0
+     ],
+     "lum": 32.7,
+     "greenOverRed": 0.357
+    },
+    "inTheHeadsOwnPaint": {
+     "meanColour": [
+      87.6,
+      49.1,
+      54.5
+     ],
+     "lum": 57.6,
+     "greenOverRed": 0.56,
+     "drawnLumOverThePaints": 0.568
+    }
+   },
+   "laugh": {
+    "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
+    "still": "rough.laugh.png",
+    "stillSha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
+    "head": "donnie-head.rough.glb",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "tracedBoxPx": [
+     627,
+     462,
+     929,
+     575
+    ],
+    "check": {
+     "eyeball_L": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       881.6,
+       395.4
+      ],
+      "stillsColourThere": [
+       32,
+       16,
+       15
+      ]
+     },
+     "eyeball_R": {
+      "pupilsMiddlePutThroughTheCameraPx": [
+       738.5,
+       398.2
+      ],
+      "stillsColourThere": [
+       48,
+       30,
+       25
+      ]
+     }
+    },
+    "rule": "the head's skin whose own paint is under lum 90, the largest joined patch",
+    "pxOfThatPaintOutsideThePatch": 1,
+    "mustacheRestWidthPxByTheFile": 189.2,
+    "px": 5107,
+    "boxPx": [
+     710,
+     483,
+     902,
+     550
+    ],
+    "widthPx": 193,
+    "mouthsLineY": 530,
+    "meanHeightOverTheMiddleHalfOfTheWidth": {
+     "px": 26.31,
+     "asPartOfTheWidth": 0.1363
+    },
+    "ends": {
+     "pictureLeft": {
+      "lowestY": 547,
+      "hangsUnderTheMouthsLine": {
+       "px": 17,
+       "asPartOfTheWidth": 0.0881
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.2176,
+       "0.06": 0.1036,
+       "0.10": 0.1036
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0207,
+       "0.04": 0.0415,
+       "0.06": 0.0466
+      }
+     },
+     "pictureRight": {
+      "lowestY": 550,
+      "hangsUnderTheMouthsLine": {
+       "px": 20,
+       "asPartOfTheWidth": 0.1036
+      },
+      "heightAtPartsOfTheWidthInFromTheEnd": {
+       "0.03": 0.2021,
+       "0.06": 0.1347,
+       "0.10": 0.1192
+      },
+      "widthOfTheTipAtPartsOfTheWidthOverItsLowestRow": {
+       "0.02": 0.0259,
+       "0.04": 0.0415,
+       "0.06": 0.0466
+      }
+     }
+    },
+    "pxUnderTheMouthsLine": {
+     "px": 277,
+     "asPartOfAll": 0.0542
+    },
+    "onThePage": {
+     "meanColour": [
+      74.0,
+      27.4,
+      23.0
+     ],
+     "lum": 37.0,
+     "greenOverRed": 0.37
+    },
+    "inTheHeadsOwnPaint": {
+     "meanColour": [
+      87.3,
+      48.8,
+      54.3
+     ],
+     "lum": 57.3,
+     "greenOverRed": 0.559,
+     "drawnLumOverThePaints": 0.644
+    }
+   }
+  }
+ },
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout 3ee7ed3751e776af49fee0c4c0b2169c88aee51e); where `says` names the page b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, that was the page of the reading before this one"
+}

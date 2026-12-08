@@ -1,0 +1,421 @@
+{
+ "says": "A reading of the top band of the lower lip on the page, by lower_lip_top_band.py (B2419 (3)): across 0.20 of the mustache's rest width each side of the mouth's middle column, the first 4 rows of each column that show the lower lip (named by the head's own triangles and paint, as lips_on_the_page.py names them), and the lip's other rows on those columns as the body. Per tier and state: the still's colour there, the part of the px whose red is 255, the head's own paint under the same px with no light, and how far the skin there leans up. The stills are the ones lips_on_the_page.json names (from the seat at 26.3 degrees upright, 1600 by 900, llvmpipe; the laugh's peak as the faces' a62fce9cb lays it, by hand). No light is taken away in this reading; the parts of the light are read elsewhere.",
+ "page": {
+  "checkout": {
+   "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "parents": [
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 33b25fd1 (agent/head-donnie-second 92beef09e). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "drawerAsked": [
+   "gl"
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "stillPx": [
+   1600,
+   900
+  ]
+ },
+ "stillPx": [
+  1600,
+  900
+ ],
+ "tiers": {
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "head": "donnie-head.rough.glb",
+   "rest": {
+    "still": "rough.rest.png",
+    "stillSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "rules": {
+     "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
+     "halfWidthPx": 38,
+     "mustacheRestWidthPx": 189.5,
+     "middleColumnX": 777,
+     "bandRows": 4,
+     "tracedRowsY": [
+      531,
+      574
+     ],
+     "pxTraced": 3388,
+     "lipsRules": {
+      "mustachePaintLumUnder": 90.0,
+      "lipPaintRedLessGreenAtLeast": 84.0,
+      "lipsLineRestYMm": -90.2,
+      "lipsReachFromTheLineMm": 16.0,
+      "lowerLipIsCarriedDownByJawOpenAtLeastMm": 15.0,
+      "litIsThisPartOfTheSkinUnderTheLowerLip": 0.6,
+      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
+      "mustacheRestWidthMm": 111.25
+     }
+    },
+    "columnsWithTheBand": 77,
+    "columnsTraced": 77,
+    "bandsTopY": {
+     "least": 545,
+     "most": 549
+    },
+    "band": {
+     "px": 308,
+     "onTheStill": {
+      "meanColour": [
+       255.0,
+       198.0,
+       175.1
+      ],
+      "lum": 208.4,
+      "partWhoseRedIs255": 0.997,
+      "partWhoseRedIs250OrMore": 1.0,
+      "greenOverRed": 0.776
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       209.4,
+       106.9,
+       108.2
+      ],
+      "lum": 128.8,
+      "greenOverRed": 0.511
+     },
+     "leansUpDeg": {
+      "mean": 37.6,
+      "least": 22.6,
+      "most": 59.4
+     }
+    },
+    "body": {
+     "px": 1267,
+     "onTheStill": {
+      "meanColour": [
+       227.7,
+       138.1,
+       108.8
+      ],
+      "lum": 155.0,
+      "partWhoseRedIs255": 0.252,
+      "partWhoseRedIs250OrMore": 0.342,
+      "greenOverRed": 0.607
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       217.0,
+       120.0,
+       117.5
+      ],
+      "lum": 140.5,
+      "greenOverRed": 0.553
+     },
+     "leansUpDeg": {
+      "mean": 0.7,
+      "least": -50.3,
+      "most": 39.5
+     }
+    },
+    "bandOverBody": {
+     "lumOnTheStill": 1.345,
+     "lumOfThePaint": 0.917
+    }
+   },
+   "laugh": {
+    "still": "rough.laugh.png",
+    "stillSha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "rules": {
+     "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
+     "halfWidthPx": 38,
+     "mustacheRestWidthPx": 189.2,
+     "middleColumnX": 778,
+     "bandRows": 4,
+     "tracedRowsY": [
+      552,
+      620
+     ],
+     "pxTraced": 5313,
+     "lipsRules": {
+      "mustachePaintLumUnder": 90.0,
+      "lipPaintRedLessGreenAtLeast": 84.0,
+      "lipsLineRestYMm": -90.2,
+      "lipsReachFromTheLineMm": 16.0,
+      "lowerLipIsCarriedDownByJawOpenAtLeastMm": 15.0,
+      "litIsThisPartOfTheSkinUnderTheLowerLip": 0.6,
+      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
+      "mustacheRestWidthMm": 111.25
+     }
+    },
+    "columnsWithTheBand": 77,
+    "columnsTraced": 77,
+    "bandsTopY": {
+     "least": 563,
+     "most": 595
+    },
+    "band": {
+     "px": 308,
+     "onTheStill": {
+      "meanColour": [
+       255.0,
+       204.1,
+       183.0
+      ],
+      "lum": 213.4,
+      "partWhoseRedIs255": 1.0,
+      "partWhoseRedIs250OrMore": 1.0,
+      "greenOverRed": 0.8
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       209.3,
+       106.3,
+       107.6
+      ],
+      "lum": 128.3,
+      "greenOverRed": 0.508
+     },
+     "leansUpDeg": {
+      "mean": 6.1,
+      "least": -41.9,
+      "most": 42.5
+     }
+    },
+    "body": {
+     "px": 1456,
+     "onTheStill": {
+      "meanColour": [
+       239.7,
+       156.2,
+       126.4
+      ],
+      "lum": 171.8,
+      "partWhoseRedIs255": 0.416,
+      "partWhoseRedIs250OrMore": 0.473,
+      "greenOverRed": 0.652
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       216.6,
+       118.8,
+       116.4
+      ],
+      "lum": 139.4,
+      "greenOverRed": 0.549
+     },
+     "leansUpDeg": {
+      "mean": 5.4,
+      "least": -33.2,
+      "most": 59.3
+     }
+    },
+    "bandOverBody": {
+     "lumOnTheStill": 1.242,
+     "lumOfThePaint": 0.92
+    }
+   }
+  },
+  "film": {
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "head": "donnie-head.film.glb",
+   "rest": {
+    "still": "film.rest.png",
+    "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "rules": {
+     "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
+     "halfWidthPx": 38,
+     "mustacheRestWidthPx": 190.6,
+     "middleColumnX": 781,
+     "bandRows": 4,
+     "tracedRowsY": [
+      531,
+      574
+     ],
+     "pxTraced": 3388,
+     "lipsRules": {
+      "mustachePaintLumUnder": 90.0,
+      "lipPaintRedLessGreenAtLeast": 84.0,
+      "lipsLineRestYMm": -90.2,
+      "lipsReachFromTheLineMm": 16.0,
+      "lowerLipIsCarriedDownByJawOpenAtLeastMm": 15.0,
+      "litIsThisPartOfTheSkinUnderTheLowerLip": 0.6,
+      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
+      "mustacheRestWidthMm": 111.75
+     }
+    },
+    "columnsWithTheBand": 77,
+    "columnsTraced": 77,
+    "bandsTopY": {
+     "least": 546,
+     "most": 549
+    },
+    "band": {
+     "px": 308,
+     "onTheStill": {
+      "meanColour": [
+       254.7,
+       182.5,
+       157.2
+      ],
+      "lum": 196.0,
+      "partWhoseRedIs255": 0.893,
+      "partWhoseRedIs250OrMore": 0.994,
+      "greenOverRed": 0.717
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       209.7,
+       106.9,
+       108.3
+      ],
+      "lum": 128.8,
+      "greenOverRed": 0.51
+     },
+     "leansUpDeg": {
+      "mean": 36.7,
+      "least": 21.5,
+      "most": 52.1
+     }
+    },
+    "body": {
+     "px": 1236,
+     "onTheStill": {
+      "meanColour": [
+       225.5,
+       132.8,
+       103.3
+      ],
+      "lum": 150.4,
+      "partWhoseRedIs255": 0.161,
+      "partWhoseRedIs250OrMore": 0.239,
+      "greenOverRed": 0.589
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       217.4,
+       120.4,
+       117.8
+      ],
+      "lum": 140.8,
+      "greenOverRed": 0.554
+     },
+     "leansUpDeg": {
+      "mean": -1.6,
+      "least": -40.1,
+      "most": 41.1
+     }
+    },
+    "bandOverBody": {
+     "lumOnTheStill": 1.303,
+     "lumOfThePaint": 0.915
+    }
+   },
+   "laugh": {
+    "still": "film.laugh.png",
+    "stillSha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
+    "lipsFrom": "lips_on_the_page.py on that still and this head file",
+    "rules": {
+     "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
+     "halfWidthPx": 38,
+     "mustacheRestWidthPx": 190.3,
+     "middleColumnX": 780,
+     "bandRows": 4,
+     "tracedRowsY": [
+      552,
+      621
+     ],
+     "pxTraced": 5390,
+     "lipsRules": {
+      "mustachePaintLumUnder": 90.0,
+      "lipPaintRedLessGreenAtLeast": 84.0,
+      "lipsLineRestYMm": -90.2,
+      "lipsReachFromTheLineMm": 16.0,
+      "lowerLipIsCarriedDownByJawOpenAtLeastMm": 15.0,
+      "litIsThisPartOfTheSkinUnderTheLowerLip": 0.6,
+      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
+      "mustacheRestWidthMm": 111.75
+     }
+    },
+    "columnsWithTheBand": 77,
+    "columnsTraced": 77,
+    "bandsTopY": {
+     "least": 566,
+     "most": 596
+    },
+    "band": {
+     "px": 308,
+     "onTheStill": {
+      "meanColour": [
+       254.8,
+       176.3,
+       149.1
+      ],
+      "lum": 191.0,
+      "partWhoseRedIs255": 0.948,
+      "partWhoseRedIs250OrMore": 0.984,
+      "greenOverRed": 0.692
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       209.2,
+       106.4,
+       107.5
+      ],
+      "lum": 128.3,
+      "greenOverRed": 0.508
+     },
+     "leansUpDeg": {
+      "mean": 10.0,
+      "least": -32.4,
+      "most": 24.6
+     }
+    },
+    "body": {
+     "px": 1328,
+     "onTheStill": {
+      "meanColour": [
+       236.8,
+       146.0,
+       115.2
+      ],
+      "lum": 163.1,
+      "partWhoseRedIs255": 0.154,
+      "partWhoseRedIs250OrMore": 0.269,
+      "greenOverRed": 0.617
+     },
+     "theHeadsOwnPaintThere": {
+      "meanColour": [
+       217.2,
+       119.5,
+       117.0
+      ],
+      "lum": 140.1,
+      "greenOverRed": 0.55
+     },
+     "leansUpDeg": {
+      "mean": 0.9,
+      "least": -42.4,
+      "most": 51.4
+     }
+    },
+    "bandOverBody": {
+     "lumOnTheStill": 1.171,
+     "lumOfThePaint": 0.916
+    }
+   }
+  }
+ },
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout 3ee7ed3751e776af49fee0c4c0b2169c88aee51e); where `says` names the page b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, that was the page of the reading before this one"
+}

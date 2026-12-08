@@ -1,0 +1,1526 @@
+{
+ "says": "B2262 (5), the dots on the rim of the black disc. pupil_rim_pale_px.py of commit 26287eed9f1ef4294692d55041fd09243931565c on three stills, 13.3 degrees, the held look: (1) the light's builder's still of his trial fill [0.76, 0.56, 0.40] on the rough tier (his tree, rough head sha256 cb12ef97, STATED by him: setCamera([0,1.25,0.898],[0.827,1.26,0],13.3), seed 1987, tick 1260; the still came by mail and was read from a copy in /tmp); (2), (3) the named rough (sha256 70f50376) and the named film (sha256 657a61c8) on the scratch commit f09537558fc4a9799ea2203cf0bade71c09c86f4 (the faces' tip 75eaf0d8 with the landed pair; Donnie's own fill of that tree), second drawer (llvmpipe). ball_rings.py on the three head files beside them: the ring of 12 (rough) and 24 (film) points next outside the pupil's last black ring carries base colour [0.468, 0.195, 0.18] in all three files.",
+ "lightsCodeAsRead": "agent/b2252-donnie-whites-and-ring, src/world/lights.ts: the trial fill's weight is smoothstep(0.18, 0.32, diffuseColor.g) (STATED by the light's builder for b9706f05e, lines 281-294; read by me at e7faf4d94); Donnie's own fill on 75eaf0d8's line is smoothstep(0.24, 0.38, diffuseColor.g). At g 0.195 the first gives 0.032, the second 0 (worked out).",
+ "readings": {
+  "lightsBuildersTrialStill_rough": {
+   "tool": "pipeline/heads/donnie/tripo/pupil_rim_pale_px.py",
+   "still": "b2222_trialB_076_056_040_rough_13.3deg.png",
+   "stillSha256": "a00445b697d1167202b8cac11106ff7fe18342ad67659f8a8fcc8b41a16d3a45",
+   "darkUnderLuminance": 14,
+   "paleOverTheRimsMedianBy": 25,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      520,
+      255,
+      570,
+      300
+     ],
+     "blackDiscPx": 273,
+     "blackDiscsMiddlePx": [
+      541.8,
+      280.2
+     ],
+     "rimPx": 144,
+     "rimsMedianLuminance": 46.5,
+     "palePx": 40,
+     "patchesUnder6Px": 7,
+     "pxInThem": 11,
+     "patchesOf6PxOrMore": 2,
+     "patches": [
+      {
+       "px": 9,
+       "middlePx": [
+        551.7,
+        269.3
+       ],
+       "angleRoundTheDiscsMiddleDeg": 48,
+       "greatestLuminance": 110,
+       "palestPxColour": [
+        156,
+        100,
+        79
+       ]
+      },
+      {
+       "px": 2,
+       "middlePx": [
+        529.0,
+        272.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": 149,
+       "greatestLuminance": 118,
+       "palestPxColour": [
+        163,
+        109,
+        88
+       ]
+      },
+      {
+       "px": 2,
+       "middlePx": [
+        528.0,
+        276.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": 165,
+       "greatestLuminance": 101,
+       "palestPxColour": [
+        142,
+        92,
+        73
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        554.0,
+        276.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 19,
+       "greatestLuminance": 79,
+       "palestPxColour": [
+        122,
+        70,
+        54
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        554.0,
+        278.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 10,
+       "greatestLuminance": 104,
+       "palestPxColour": [
+        144,
+        96,
+        76
+       ]
+      },
+      {
+       "px": 2,
+       "middlePx": [
+        529.0,
+        280.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": -179,
+       "greatestLuminance": 108,
+       "palestPxColour": [
+        147,
+        100,
+        80
+       ]
+      },
+      {
+       "px": 2,
+       "middlePx": [
+        553.0,
+        281.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": -7,
+       "greatestLuminance": 112,
+       "palestPxColour": [
+        150,
+        104,
+        84
+       ]
+      },
+      {
+       "px": 20,
+       "middlePx": [
+        543.9,
+        288.3
+       ],
+       "angleRoundTheDiscsMiddleDeg": -75,
+       "greatestLuminance": 228,
+       "palestPxColour": [
+        255,
+        223,
+        209
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        535.0,
+        288.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -131,
+       "greatestLuminance": 74,
+       "palestPxColour": [
+        113,
+        66,
+        51
+       ]
+      }
+     ]
+    },
+    {
+     "boxPx": [
+      750,
+      250,
+      800,
+      295
+     ],
+     "blackDiscPx": 435,
+     "blackDiscsMiddlePx": [
+      771.0,
+      272.8
+     ],
+     "rimPx": 144,
+     "rimsMedianLuminance": 42.6,
+     "palePx": 33,
+     "patchesUnder6Px": 11,
+     "pxInThem": 12,
+     "patchesOf6PxOrMore": 1,
+     "patches": [
+      {
+       "px": 21,
+       "middlePx": [
+        773.5,
+        259.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": 79,
+       "greatestLuminance": 121,
+       "palestPxColour": [
+        175,
+        109,
+        87
+       ]
+      },
+      {
+       "px": 2,
+       "middlePx": [
+        782.0,
+        266.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": 30,
+       "greatestLuminance": 106,
+       "palestPxColour": [
+        147,
+        97,
+        78
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        783.0,
+        270.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 13,
+       "greatestLuminance": 97,
+       "palestPxColour": [
+        138,
+        88,
+        69
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        757.0,
+        271.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 173,
+       "greatestLuminance": 84,
+       "palestPxColour": [
+        125,
+        75,
+        57
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        757.0,
+        273.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -179,
+       "greatestLuminance": 95,
+       "palestPxColour": [
+        136,
+        86,
+        68
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        783.0,
+        274.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -6,
+       "greatestLuminance": 97,
+       "palestPxColour": [
+        137,
+        89,
+        71
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        758.0,
+        277.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -162,
+       "greatestLuminance": 106,
+       "palestPxColour": [
+        145,
+        98,
+        78
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        782.0,
+        278.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -25,
+       "greatestLuminance": 104,
+       "palestPxColour": [
+        142,
+        96,
+        77
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        765.0,
+        284.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -118,
+       "greatestLuminance": 72,
+       "palestPxColour": [
+        110,
+        64,
+        49
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        775.0,
+        284.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -70,
+       "greatestLuminance": 78,
+       "palestPxColour": [
+        116,
+        70,
+        54
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        768.0,
+        285.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -104,
+       "greatestLuminance": 105,
+       "palestPxColour": [
+        142,
+        98,
+        78
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        772.0,
+        285.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -85,
+       "greatestLuminance": 101,
+       "palestPxColour": [
+        138,
+        94,
+        75
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "namedRough_75eaf0d8": {
+   "tool": "pipeline/heads/donnie/tripo/pupil_rim_pale_px.py",
+   "still": "named.rough.held.13.3.gl.png",
+   "stillSha256": "b6656eeab29d4e9742b00668a8c2b8eec6c610c1561e384a1fea94e3da3e18a7",
+   "darkUnderLuminance": 14,
+   "paleOverTheRimsMedianBy": 25,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      526,
+      250,
+      606,
+      300
+     ],
+     "blackDiscPx": 310,
+     "blackDiscsMiddlePx": [
+      576.0,
+      280.7
+     ],
+     "rimPx": 142,
+     "rimsMedianLuminance": 34.7,
+     "palePx": 8,
+     "patchesUnder6Px": 0,
+     "pxInThem": 0,
+     "patchesOf6PxOrMore": 1,
+     "patches": [
+      {
+       "px": 8,
+       "middlePx": [
+        584.0,
+        268.5
+       ],
+       "angleRoundTheDiscsMiddleDeg": 57,
+       "greatestLuminance": 81,
+       "palestPxColour": [
+        140,
+        67,
+        49
+       ]
+      }
+     ]
+    },
+    {
+     "boxPx": [
+      762,
+      250,
+      850,
+      300
+     ],
+     "blackDiscPx": 384,
+     "blackDiscsMiddlePx": [
+      802.4,
+      274.1
+     ],
+     "rimPx": 144,
+     "rimsMedianLuminance": 36.6,
+     "palePx": 16,
+     "patchesUnder6Px": 1,
+     "pxInThem": 1,
+     "patchesOf6PxOrMore": 1,
+     "patches": [
+      {
+       "px": 15,
+       "middlePx": [
+        806.3,
+        261.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 73,
+       "greatestLuminance": 93,
+       "palestPxColour": [
+        157,
+        78,
+        58
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        788.0,
+        271.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": 168,
+       "greatestLuminance": 63,
+       "palestPxColour": [
+        109,
+        53,
+        39
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "namedFilm_75eaf0d8": {
+   "tool": "pipeline/heads/donnie/tripo/pupil_rim_pale_px.py",
+   "still": "named.film.held.13.3.gl.png",
+   "stillSha256": "73c0834a3f3bf2e944a748b7601c7aaefd86d18f5a21a9bd8113fc349f80981d",
+   "darkUnderLuminance": 14,
+   "paleOverTheRimsMedianBy": 25,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      526,
+      250,
+      606,
+      300
+     ],
+     "blackDiscPx": 319,
+     "blackDiscsMiddlePx": [
+      575.7,
+      280.8
+     ],
+     "rimPx": 147,
+     "rimsMedianLuminance": 32.0,
+     "palePx": 6,
+     "patchesUnder6Px": 2,
+     "pxInThem": 6,
+     "patchesOf6PxOrMore": 0,
+     "patches": [
+      {
+       "px": 5,
+       "middlePx": [
+        584.0,
+        268.2
+       ],
+       "angleRoundTheDiscsMiddleDeg": 56,
+       "greatestLuminance": 79,
+       "palestPxColour": [
+        139,
+        65,
+        48
+       ]
+      },
+      {
+       "px": 1,
+       "middlePx": [
+        577.0,
+        291.0
+       ],
+       "angleRoundTheDiscsMiddleDeg": -83,
+       "greatestLuminance": 67,
+       "palestPxColour": [
+        122,
+        54,
+        37
+       ]
+      }
+     ]
+    },
+    {
+     "boxPx": [
+      762,
+      250,
+      850,
+      300
+     ],
+     "blackDiscPx": 384,
+     "blackDiscsMiddlePx": [
+      802.5,
+      274.3
+     ],
+     "rimPx": 144,
+     "rimsMedianLuminance": 33.8,
+     "palePx": 13,
+     "patchesUnder6Px": 0,
+     "pxInThem": 0,
+     "patchesOf6PxOrMore": 1,
+     "patches": [
+      {
+       "px": 13,
+       "middlePx": [
+        805.5,
+        260.7
+       ],
+       "angleRoundTheDiscsMiddleDeg": 78,
+       "greatestLuminance": 92,
+       "palestPxColour": [
+        156,
+        77,
+        57
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rings": {
+  "lightsTreeRough_sha256_cb12ef97": {
+   "head": "light.rough.glb",
+   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "balls": {
+    "eyeball_L": {
+     "points": 110,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.5,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.3,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 19.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.256,
+        0.096,
+        0.095
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.8,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.45,
+       "baseColourLinear": [
+        0.459,
+        0.199,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.9,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.764,
+        0.492,
+        0.527
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.688,
+        0.397,
+        0.405
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 24.9,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.965,
+        0.855,
+        0.863
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.847,
+        0.745,
+        0.73
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 90.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    },
+    "eyeball_R": {
+     "points": 110,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.5,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.3,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 18.7,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.36,
+        0.143,
+        0.143
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.1,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.45,
+       "baseColourLinear": [
+        0.471,
+        0.198,
+        0.185
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.647,
+        0.35,
+        0.355
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.8,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.814,
+        0.693,
+        0.684
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 25.7,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.855,
+        0.73,
+        0.716
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.799,
+        0.644,
+        0.651
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 90.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    }
+   },
+   "commit": "0c0120015fb25a46ad962c166e705db4b6a5fd17"
+  },
+  "namedRough": {
+   "head": "donnie-head.rough.glb",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "balls": {
+    "eyeball_L": {
+     "points": 110,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.5,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.3,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 19.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.256,
+        0.096,
+        0.095
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.8,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.45,
+       "baseColourLinear": [
+        0.459,
+        0.199,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.9,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.764,
+        0.492,
+        0.527
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.688,
+        0.397,
+        0.405
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 24.9,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.965,
+        0.855,
+        0.863
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.847,
+        0.745,
+        0.73
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 90.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    },
+    "eyeball_R": {
+     "points": 110,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.5,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.3,
+       "points": 12,
+       "mmFromTheBallsMiddle": 25.03,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 18.7,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.36,
+        0.143,
+        0.143
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.1,
+       "points": 12,
+       "mmFromTheBallsMiddle": 24.45,
+       "baseColourLinear": [
+        0.471,
+        0.198,
+        0.185
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.6,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.647,
+        0.35,
+        0.355
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.8,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.814,
+        0.693,
+        0.684
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 25.7,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.855,
+        0.73,
+        0.716
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.799,
+        0.644,
+        0.651
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 90.0,
+       "points": 12,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    }
+   },
+   "commit": "0c0120015fb25a46ad962c166e705db4b6a5fd17"
+  },
+  "namedFilm": {
+   "head": "donnie-head.film.glb",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "balls": {
+    "eyeball_L": {
+     "points": 434,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 4.6,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.09,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.2,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 18.9,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.242,
+        0.085,
+        0.085
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.8,
+       "baseColourLinear": [
+        0.28,
+        0.108,
+        0.11
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.7,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.57,
+       "baseColourLinear": [
+        0.459,
+        0.199,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 21.1,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.45,
+       "baseColourLinear": [
+        0.486,
+        0.206,
+        0.193
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 21.9,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.13,
+       "baseColourLinear": [
+        0.624,
+        0.315,
+        0.327
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.86,
+       "baseColourLinear": [
+        0.723,
+        0.437,
+        0.469
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.9,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.771,
+        0.495,
+        0.529
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.2,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.59,
+       "baseColourLinear": [
+        0.725,
+        0.422,
+        0.438
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.8,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.54,
+       "baseColourLinear": [
+        0.703,
+        0.405,
+        0.432
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 24.1,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.872,
+        0.649,
+        0.688
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 24.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.964,
+        0.79,
+        0.81
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 25.2,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.982,
+        0.888,
+        0.888
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.847,
+        0.745,
+        0.73
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 60.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 100.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.73,
+        0.521,
+        0.503
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    },
+    "eyeball_R": {
+     "points": 434,
+     "mmLeast": 23.5,
+     "mmMost": 25.1,
+     "rings": [
+      {
+       "degOffThePupilsMiddle": 0.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 25.1,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 5.3,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.09,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 10.6,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.004,
+        0.003,
+        0.003
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 11.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 25.04,
+       "baseColourLinear": [
+        0.468,
+        0.195,
+        0.18
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 18.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.98,
+       "baseColourLinear": [
+        0.347,
+        0.136,
+        0.142
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 19.3,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.8,
+       "baseColourLinear": [
+        0.387,
+        0.158,
+        0.157
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 20.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.57,
+       "baseColourLinear": [
+        0.471,
+        0.198,
+        0.185
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 21.4,
+       "points": 24,
+       "mmFromTheBallsMiddle": 24.13,
+       "baseColourLinear": [
+        0.529,
+        0.232,
+        0.226
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 21.9,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.86,
+       "baseColourLinear": [
+        0.564,
+        0.258,
+        0.258
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 22.6,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.64,
+       "baseColourLinear": [
+        0.647,
+        0.35,
+        0.355
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.59,
+       "baseColourLinear": [
+        0.704,
+        0.411,
+        0.428
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.5,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.54,
+       "baseColourLinear": [
+        0.815,
+        0.608,
+        0.616
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 23.8,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.52,
+       "baseColourLinear": [
+        0.814,
+        0.693,
+        0.684
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 25.7,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.855,
+        0.73,
+        0.716
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 32.7,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.823,
+        0.683,
+        0.68
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 36.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.799,
+        0.644,
+        0.651
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 60.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 100.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 150.0,
+       "points": 24,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      },
+      {
+       "degOffThePupilsMiddle": 180.0,
+       "points": 1,
+       "mmFromTheBallsMiddle": 23.5,
+       "baseColourLinear": [
+        0.738,
+        0.509,
+        0.497
+       ],
+       "normalOffThePointsOwnOutwardDeg": 0.0
+      }
+     ]
+    }
+   },
+   "commit": "0c0120015fb25a46ad962c166e705db4b6a5fd17"
+  }
+ }
+}

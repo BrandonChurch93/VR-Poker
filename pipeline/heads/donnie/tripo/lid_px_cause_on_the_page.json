@@ -1,0 +1,234 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_cause.mjs",
+ "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "headServedTimes": 0,
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "px": [
+  [
+   784,
+   474
+  ],
+  [
+   632,
+   476
+  ],
+  [
+   783,
+   474
+  ]
+ ],
+ "balls": [
+  {
+   "name": "eyeball_L",
+   "material": "donnie_clay_eye",
+   "type": "MeshPhysicalMaterial",
+   "castShadow": false,
+   "receiveShadow": true,
+   "side": 2,
+   "clearcoat": 0,
+   "transmission": 0,
+   "transparent": false,
+   "renderOrder": 0
+  },
+  {
+   "name": "eyeball_R",
+   "material": "donnie_clay_eye",
+   "type": "MeshPhysicalMaterial",
+   "castShadow": false,
+   "receiveShadow": true,
+   "side": 2,
+   "clearcoat": 0,
+   "transmission": 0,
+   "transparent": false,
+   "renderOrder": 0
+  }
+ ],
+ "coloursOfEachPxInEachDrawing": {
+  "0 asItIs": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "1 ballsHidden": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    243,
+    150,
+    118
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "2 oneSample": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    243,
+    150,
+    118
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "3 ballsCastNoShadow": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "4 ballsTakeNoShadow": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "5 ballsFrontFacesOnly": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "6 ballsNoClearcoat": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "7 ballsColourNotWritten": [
+   [
+    149,
+    60,
+    43
+   ],
+   [
+    229,
+    128,
+    98
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "8 ballsDrawnFirst": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ],
+  "9 asItIs": [
+   [
+    141,
+    53,
+    39
+   ],
+   [
+    229,
+    129,
+    99
+   ],
+   [
+    174,
+    76,
+    56
+   ]
+  ]
+ }
+}

@@ -1,0 +1,666 @@
+{
+ "file": "mouth_laugh_from_the_seat_at_3x_read_at_5x_film_above_rough_below_his_file_at_rest_left_head_of_597106b6_middle_head_of_a7493b56_right.png",
+ "layout": "rows: film above, rough below; columns: Brandon's file untouched at rest | the head before | the head after; face laugh; from the seat at 3x. Film row: the film file is the same bytes (sha256 e8d939c5...) in both columns, drawn twice. Rough row: before = head of 597106b6, after = head of a7493b56; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  440,
+  520,
+  680,
+  700
+ ],
+ "enlarged": 5,
+ "commit": "66bcbc8cad82fdb7916cfded3af75639113db274",
+ "changes": 0,
+ "commitLabel": "66bcbc8cad82fdb7916cfded3af75639113db274",
+ "drawnInTheCheckoutOf": {
+  "commit": "66bcbc8cad82fdb7916cfded3af75639113db274",
+  "parents": [
+   "ff83546468776f7beecb858c893a2ef672bb948d",
+   "a7493b56305961528dba8ddabd3933a92aef8af6"
+  ],
+  "filesThatDifferedFromIt": 0
+ },
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/seat_row.py",
+  "commit": "66bcbc8cad82fdb7916cfded3af75639113db274",
+  "changes": 0
+ },
+ "lightsOfTheScene": [
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.007,
+     1.61,
+     -0.008
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ],
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ]
+ ],
+ "oneLightForEveryCell": false,
+ "cells": [
+  [
+   {
+    "still": "his.film.rest.png",
+    "stillSha256": "59167c7642e642ae2c5336f36026232b347b2706344e5f02ffb0b5641b863c32",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+     "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+     "bytes": 148755372,
+     "howItStands": "loaded untouched by three's GLTFLoader into donnie_head_mount with the built head's draws hidden (B1188)",
+     "placedBy": "the cut's own numbers, under the head file's root node donnie_head (its step kept): the irises' fronts at z +6 mm",
+     "mmAUnit": 529.262,
+     "rollDeg": -0.089,
+     "yawDeg": -0.041,
+     "originInTheFilesUnits": [
+      -0.0012,
+      0.51888,
+      0.2155
+     ],
+     "rootStepM": [
+      0,
+      0,
+      0.072
+     ]
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "h86a2d78.film.laugh.png",
+    "stillSha256": "a94732fa772ba1655e6b9016f5983f361aa1f5fe91b457974717286bba87bcdf",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "jawOpen": 0.5
+     }
+    },
+    "head": {
+     "file": "/tmp/cmp/h86a2d78.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.film.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "hair",
+     "head",
+     "gums",
+     "teeth_lower",
+     "teeth_upper"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     }
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "ha7493b56.film.laugh.png",
+    "stillSha256": "a94732fa772ba1655e6b9016f5983f361aa1f5fe91b457974717286bba87bcdf",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "jawOpen": 0.5
+     }
+    },
+    "head": {
+     "file": "/tmp/cmp/ha7493b56.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.film.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "hair",
+     "head",
+     "gums",
+     "teeth_lower",
+     "teeth_upper"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     }
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "his.rough.rest.png",
+    "stillSha256": "658b44a40332d915589ae4e91a5e2ebbbc4e22687971fb834bc2659723e2741d",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+     "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+     "bytes": 148755372,
+     "howItStands": "loaded untouched by three's GLTFLoader into donnie_head_mount with the built head's draws hidden (B1188)",
+     "placedBy": "the cut's own numbers, under the head file's root node donnie_head (its step kept): the irises' fronts at z +6 mm",
+     "mmAUnit": 529.262,
+     "rollDeg": -0.089,
+     "yawDeg": -0.041,
+     "originInTheFilesUnits": [
+      -0.0012,
+      0.51888,
+      0.2155
+     ],
+     "rootStepM": [
+      0,
+      0,
+      0.072
+     ]
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 1,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "h597106b6.rough.laugh.png",
+    "stillSha256": "d7c54e657a7d5e71f412b740f8856277b1c3d4b3fd41a30159c3f2b8069d213b",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "jawOpen": 0.5
+     }
+    },
+    "head": {
+     "file": "/tmp/cmp/h597106b6.rough.glb",
+     "sha256": "60d54dbf95de38410e766e7f9a213beff3c618fb3a4e786fbebd678c72ac9854",
+     "bytes": 3774224,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     }
+    },
+    "lightsRow": 1,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "ha7493b56.rough.laugh.png",
+    "stillSha256": "30ae8e7d0d03a7f63fd6d0f3e789ee957b870fb39d162991cacb7554f5788c3e",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "jawOpen": 0.5
+     }
+    },
+    "head": {
+     "file": "/tmp/cmp/ha7493b56.rough.glb",
+     "sha256": "b8239699ede4b820f0d1f0d12f20639828c74b31138e2c468381837849e4899d",
+     "bytes": 3775524,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     }
+    },
+    "lightsRow": 1,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ]
+ ]
+}

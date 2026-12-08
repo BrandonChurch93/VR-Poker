@@ -1,0 +1,28 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/faces_files_jaw_alone.py",
+ "jawOpenAtLeast": 0.9,
+ "everyOtherUnder": 0.1,
+ "men": {
+  "Sal": {
+   "files": 294,
+   "highestJawOpen": 0.639,
+   "inFile": "D2.10.json",
+   "framesWithJawOpenAtLeast": 0,
+   "ofThoseWithEveryOtherMouthShapeUnder": 0
+  },
+  "Vince": {
+   "files": 174,
+   "highestJawOpen": 0.486,
+   "inFile": "C6.21.json",
+   "framesWithJawOpenAtLeast": 0,
+   "ofThoseWithEveryOtherMouthShapeUnder": 0
+  },
+  "Donnie": {
+   "files": 189,
+   "highestJawOpen": 0.678,
+   "inFile": "D2.83.json",
+   "framesWithJawOpenAtLeast": 0,
+   "ofThoseWithEveryOtherMouthShapeUnder": 0
+  }
+ }
+}

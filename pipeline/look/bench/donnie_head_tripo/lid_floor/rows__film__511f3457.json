@@ -1,0 +1,911 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/floor_rows.py",
+ "darkIsLuminanceUnder": 50,
+ "rows": [
+  {
+   "still": "donnie.film.floorAsThePageGives.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "floorAsThePageGives",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "box": [
+     549,
+     388,
+     565,
+     394
+    ],
+    "openPx": 89,
+    "tallPx": 7,
+    "widePx": 17,
+    "darkPx": 81,
+    "darkShare": 0.91,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 82.1
+   }
+  },
+  {
+   "still": "donnie.film.floorCappedAt0.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "floorCappedAt0",
+   "lidFloorCap": 0,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeBlinkRight": 0
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "box": [
+     657,
+     385,
+     705,
+     399
+    ],
+    "openPx": 316,
+    "tallPx": 12,
+    "widePx": 38,
+    "darkPx": 257,
+    "darkShare": 0.813,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 104.2
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "box": [
+     545,
+     382,
+     565,
+     398
+    ],
+    "openPx": 267,
+    "tallPx": 17,
+    "widePx": 20,
+    "darkPx": 232,
+    "darkShare": 0.869,
+    "whiteAboveTheDiscPx": 10,
+    "whiteAboveTheDiscMostInOneColumnPx": 4,
+    "restsMeanLuminance": 91.7
+   }
+  },
+  {
+   "still": "donnie.film.floorCappedAt0_035.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "floorCappedAt0_035",
+   "lidFloorCap": 0.035,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "box": [
+     657,
+     385,
+     705,
+     398
+    ],
+    "openPx": 256,
+    "tallPx": 11,
+    "widePx": 32,
+    "darkPx": 219,
+    "darkShare": 0.855,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 103.9
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "box": [
+     545,
+     383,
+     565,
+     398
+    ],
+    "openPx": 251,
+    "tallPx": 16,
+    "widePx": 20,
+    "darkPx": 219,
+    "darkShare": 0.873,
+    "whiteAboveTheDiscPx": 10,
+    "whiteAboveTheDiscMostInOneColumnPx": 3,
+    "restsMeanLuminance": 84.9
+   }
+  },
+  {
+   "still": "donnie.film.floorCappedAt0_175.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "floorCappedAt0_175",
+   "lidFloorCap": 0.175,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.175,
+    "eyeBlinkRight": 0.175
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "box": [
+     660,
+     392,
+     682,
+     397
+    ],
+    "openPx": 90,
+    "tallPx": 6,
+    "widePx": 22,
+    "darkPx": 69,
+    "darkShare": 0.767,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 110.3
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "box": [
+     547,
+     385,
+     565,
+     396
+    ],
+    "openPx": 177,
+    "tallPx": 12,
+    "widePx": 18,
+    "darkPx": 167,
+    "darkShare": 0.944,
+    "whiteAboveTheDiscPx": 1,
+    "whiteAboveTheDiscMostInOneColumnPx": 1,
+    "restsMeanLuminance": 82.9
+   }
+  },
+  {
+   "still": "donnie.film.fullBlink.png",
+   "man": "donnie",
+   "tier": "film",
+   "frame": 33,
+   "cell": "fullBlink",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "headMountPitchDownDeg": 24.56,
+   "nearEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     698.5,
+     358.5
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   },
+   "farEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     584.8,
+     361.4
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   }
+  },
+  {
+   "still": "sal.film.floorAsThePageGives.png",
+   "man": "sal",
+   "tier": "film",
+   "frame": 60,
+   "cell": "floorAsThePageGives",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35
+   },
+   "headMountPitchDownDeg": 38,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     532.8,
+     360.9
+    ],
+    "box": [
+     502,
+     402,
+     553,
+     415
+    ],
+    "openPx": 288,
+    "tallPx": 9,
+    "widePx": 38,
+    "darkPx": 154,
+    "darkShare": 0.535,
+    "whiteAboveTheDiscPx": 4,
+    "whiteAboveTheDiscMostInOneColumnPx": 1,
+    "restsMeanLuminance": 104.7
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     746.5,
+     359.1
+    ],
+    "box": [
+     732,
+     409,
+     755,
+     413
+    ],
+    "openPx": 67,
+    "tallPx": 4,
+    "widePx": 20,
+    "darkPx": 46,
+    "darkShare": 0.687,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 78.2
+   }
+  },
+  {
+   "still": "sal.film.floorCappedAt0.png",
+   "man": "sal",
+   "tier": "film",
+   "frame": 60,
+   "cell": "floorCappedAt0",
+   "lidFloorCap": 0,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeBlinkRight": 0
+   },
+   "headMountPitchDownDeg": 38,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     532.8,
+     360.9
+    ],
+    "box": [
+     489,
+     388,
+     564,
+     414
+    ],
+    "openPx": 1029,
+    "tallPx": 20,
+    "widePx": 66,
+    "darkPx": 287,
+    "darkShare": 0.279,
+    "whiteAboveTheDiscPx": 190,
+    "whiteAboveTheDiscMostInOneColumnPx": 10,
+    "restsMeanLuminance": 124.3
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     746.5,
+     359.1
+    ],
+    "box": [
+     717,
+     394,
+     785,
+     411
+    ],
+    "openPx": 583,
+    "tallPx": 11,
+    "widePx": 60,
+    "darkPx": 287,
+    "darkShare": 0.492,
+    "whiteAboveTheDiscPx": 19,
+    "whiteAboveTheDiscMostInOneColumnPx": 3,
+    "restsMeanLuminance": 96.6
+   }
+  },
+  {
+   "still": "sal.film.floorCappedAt0_035.png",
+   "man": "sal",
+   "tier": "film",
+   "frame": 60,
+   "cell": "floorCappedAt0_035",
+   "lidFloorCap": 0.035,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035
+   },
+   "headMountPitchDownDeg": 38,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     532.8,
+     360.9
+    ],
+    "box": [
+     489,
+     389,
+     564,
+     414
+    ],
+    "openPx": 960,
+    "tallPx": 19,
+    "widePx": 65,
+    "darkPx": 294,
+    "darkShare": 0.306,
+    "whiteAboveTheDiscPx": 160,
+    "whiteAboveTheDiscMostInOneColumnPx": 9,
+    "restsMeanLuminance": 121.6
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     746.5,
+     359.1
+    ],
+    "box": [
+     717,
+     395,
+     784,
+     412
+    ],
+    "openPx": 533,
+    "tallPx": 11,
+    "widePx": 57,
+    "darkPx": 267,
+    "darkShare": 0.501,
+    "whiteAboveTheDiscPx": 14,
+    "whiteAboveTheDiscMostInOneColumnPx": 2,
+    "restsMeanLuminance": 94.6
+   }
+  },
+  {
+   "still": "sal.film.floorCappedAt0_175.png",
+   "man": "sal",
+   "tier": "film",
+   "frame": 60,
+   "cell": "floorCappedAt0_175",
+   "lidFloorCap": 0.175,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.175,
+    "eyeBlinkRight": 0.175
+   },
+   "headMountPitchDownDeg": 38,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     532.8,
+     360.9
+    ],
+    "box": [
+     493,
+     394,
+     560,
+     414
+    ],
+    "openPx": 644,
+    "tallPx": 14,
+    "widePx": 57,
+    "darkPx": 297,
+    "darkShare": 0.461,
+    "whiteAboveTheDiscPx": 22,
+    "whiteAboveTheDiscMostInOneColumnPx": 3,
+    "restsMeanLuminance": 111.2
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     746.5,
+     359.1
+    ],
+    "box": [
+     719,
+     398,
+     782,
+     412
+    ],
+    "openPx": 323,
+    "tallPx": 8,
+    "widePx": 42,
+    "darkPx": 174,
+    "darkShare": 0.539,
+    "whiteAboveTheDiscPx": 6,
+    "whiteAboveTheDiscMostInOneColumnPx": 1,
+    "restsMeanLuminance": 90.5
+   }
+  },
+  {
+   "still": "sal.film.fullBlink.png",
+   "man": "sal",
+   "tier": "film",
+   "frame": 60,
+   "cell": "fullBlink",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "0dbd4e4e787f44805f1712f5c909e9da57341336e39743eda2af9d03866f7833",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0.9,
+    "eyeLookDownRight": 0.9
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "headMountPitchDownDeg": 38,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     532.8,
+     360.9
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     746.5,
+     359.1
+    ],
+    "openPx": 0,
+    "tallPx": 0,
+    "darkPx": 0,
+    "darkShare": null,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0
+   }
+  },
+  {
+   "still": "vince.film.floorAsThePageGives.png",
+   "man": "vince",
+   "tier": "film",
+   "frame": 0,
+   "cell": "floorAsThePageGives",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0,
+    "eyeLookDownRight": 0
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35
+   },
+   "headMountPitchDownDeg": 14.96,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     543.9,
+     356.7
+    ],
+    "box": [
+     492,
+     356,
+     601,
+     384
+    ],
+    "openPx": 2177,
+    "tallPx": 25,
+    "widePx": 110,
+    "darkPx": 142,
+    "darkShare": 0.065,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 90.1
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     731.7,
+     363.1
+    ],
+    "box": [
+     727,
+     358,
+     789,
+     388
+    ],
+    "openPx": 1291,
+    "tallPx": 25,
+    "widePx": 61,
+    "darkPx": 389,
+    "darkShare": 0.301,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 92.0
+   }
+  },
+  {
+   "still": "vince.film.floorCappedAt0.png",
+   "man": "vince",
+   "tier": "film",
+   "frame": 0,
+   "cell": "floorCappedAt0",
+   "lidFloorCap": 0,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0,
+    "eyeLookDownRight": 0
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0,
+    "eyeBlinkRight": 0
+   },
+   "headMountPitchDownDeg": 14.96,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     543.9,
+     356.7
+    ],
+    "box": [
+     490,
+     347,
+     601,
+     384
+    ],
+    "openPx": 3098,
+    "tallPx": 38,
+    "widePx": 112,
+    "darkPx": 539,
+    "darkShare": 0.174,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 95.1
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     731.7,
+     363.1
+    ],
+    "box": [
+     726,
+     350,
+     790,
+     388
+    ],
+    "openPx": 1913,
+    "tallPx": 37,
+    "widePx": 63,
+    "darkPx": 690,
+    "darkShare": 0.361,
+    "whiteAboveTheDiscPx": 30,
+    "whiteAboveTheDiscMostInOneColumnPx": 5,
+    "restsMeanLuminance": 96.9
+   }
+  },
+  {
+   "still": "vince.film.floorCappedAt0_035.png",
+   "man": "vince",
+   "tier": "film",
+   "frame": 0,
+   "cell": "floorCappedAt0_035",
+   "lidFloorCap": 0.035,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0,
+    "eyeLookDownRight": 0
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.035,
+    "eyeBlinkRight": 0.035
+   },
+   "headMountPitchDownDeg": 14.96,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     543.9,
+     356.7
+    ],
+    "box": [
+     491,
+     348,
+     601,
+     384
+    ],
+    "openPx": 3011,
+    "tallPx": 36,
+    "widePx": 111,
+    "darkPx": 500,
+    "darkShare": 0.166,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 94.7
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     731.7,
+     363.1
+    ],
+    "box": [
+     726,
+     351,
+     790,
+     388
+    ],
+    "openPx": 1851,
+    "tallPx": 35,
+    "widePx": 63,
+    "darkPx": 666,
+    "darkShare": 0.36,
+    "whiteAboveTheDiscPx": 19,
+    "whiteAboveTheDiscMostInOneColumnPx": 4,
+    "restsMeanLuminance": 95.6
+   }
+  },
+  {
+   "still": "vince.film.floorCappedAt0_175.png",
+   "man": "vince",
+   "tier": "film",
+   "frame": 0,
+   "cell": "floorCappedAt0_175",
+   "lidFloorCap": 0.175,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0,
+    "eyeLookDownRight": 0
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 0.175,
+    "eyeBlinkRight": 0.175
+   },
+   "headMountPitchDownDeg": 14.96,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     543.9,
+     356.7
+    ],
+    "box": [
+     491,
+     352,
+     601,
+     384
+    ],
+    "openPx": 2643,
+    "tallPx": 31,
+    "widePx": 111,
+    "darkPx": 322,
+    "darkShare": 0.122,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 93.0
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     731.7,
+     363.1
+    ],
+    "box": [
+     727,
+     355,
+     790,
+     388
+    ],
+    "openPx": 1606,
+    "tallPx": 30,
+    "widePx": 62,
+    "darkPx": 551,
+    "darkShare": 0.343,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 94.4
+   }
+  },
+  {
+   "still": "vince.film.fullBlink.png",
+   "man": "vince",
+   "tier": "film",
+   "frame": 0,
+   "cell": "fullBlink",
+   "lidFloorCap": null,
+   "commit": "511f3457ce97e4940e636699432219c5a135fbd5",
+   "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+   "thePageSet": {
+    "eyeBlinkLeft": 0.35,
+    "eyeBlinkRight": 0.35,
+    "eyeLookDownLeft": 0,
+    "eyeLookDownRight": 0
+   },
+   "eyeBlinkDrawn": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "headMountPitchDownDeg": 14.96,
+   "nearEye": {
+    "ball": "eyeball_R",
+    "ballPx": [
+     543.9,
+     356.7
+    ],
+    "box": [
+     539,
+     371,
+     596,
+     385
+    ],
+    "openPx": 134,
+    "tallPx": 4,
+    "widePx": 31,
+    "darkPx": 30,
+    "darkShare": 0.224,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 80.1
+   },
+   "farEye": {
+    "ball": "eyeball_L",
+    "ballPx": [
+     731.7,
+     363.1
+    ],
+    "box": [
+     729,
+     370,
+     764,
+     387
+    ],
+    "openPx": 149,
+    "tallPx": 7,
+    "widePx": 17,
+    "darkPx": 31,
+    "darkShare": 0.208,
+    "whiteAboveTheDiscPx": 0,
+    "whiteAboveTheDiscMostInOneColumnPx": 0,
+    "restsMeanLuminance": 89.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_counted_px_row.py",
+ "says": "the page row (B2013 (2)) read on two copies whose balls are one-sided (balls_one_sided.py: only the material donnie_clay_eye doubleSided false; binary part the same), rough, the look at his cards, three draws on each drawer; trial copies, never head files",
+ "readings": {
+  "one-sided copy sha256 84f5c22a of the named rough sha256 729b8e4f, llvmpipe": {
+   "rough": {
+    "cards": {
+     "headSha256": "84f5c22a44e4cae271cf9bcbb475a104f361ee57cc23c53b6c9a8bf61c29f303",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "changedFiles": 0
+     },
+     "camera": {
+      "fovDeg": 13.3
+     },
+     "seed": 2,
+     "tick": 4555,
+     "action": "look at his cards",
+     "cut": {
+      "x": 520,
+      "y": 380,
+      "w": 340,
+      "h": 140
+     },
+     "eyeShapesThePageHadSet": null,
+     "drawer": {
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxSamples": 8
+     },
+     "draws": [
+      {
+       "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
+       "counted": 31,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 31,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 194,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
+       "counted": 31,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 31,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 194,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
+       "counted": 31,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 31,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 194,
+        "eyeball_R": 108
+       }
+      }
+     ],
+     "touchNoneInTwoDrawsOfThree": [],
+     "count": 0
+    }
+   }
+  },
+  "one-sided copy of the trial under his disc rough sha256 6951dc97, llvmpipe": {
+   "rough": {
+    "cards": {
+     "headSha256": "6d4eaa84836df2b4dc5ba79b6e557c1e2ff79b74044f52fe7200ebbf2e3463fe",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "changedFiles": 0
+     },
+     "camera": {
+      "fovDeg": 13.3
+     },
+     "seed": 2,
+     "tick": 4555,
+     "action": "look at his cards",
+     "cut": {
+      "x": 520,
+      "y": 380,
+      "w": 340,
+      "h": 140
+     },
+     "eyeShapesThePageHadSet": null,
+     "drawer": {
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxSamples": 8
+     },
+     "draws": [
+      {
+       "a4Sha256": "1a306f05c3ae40fb95128ead258926444c70c965b38e4f95d2e51a4449ef5369",
+       "counted": 30,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "1a306f05c3ae40fb95128ead258926444c70c965b38e4f95d2e51a4449ef5369",
+       "counted": 30,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "1a306f05c3ae40fb95128ead258926444c70c965b38e4f95d2e51a4449ef5369",
+       "counted": 30,
+       "countedThatTouchNoPxOfABall": [],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      }
+     ],
+     "touchNoneInTwoDrawsOfThree": [],
+     "count": 0
+    }
+   }
+  },
+  "one-sided copy sha256 84f5c22a of the named rough sha256 729b8e4f, SwiftShader": {
+   "rough": {
+    "cards": {
+     "headSha256": "84f5c22a44e4cae271cf9bcbb475a104f361ee57cc23c53b6c9a8bf61c29f303",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "changedFiles": 0
+     },
+     "camera": {
+      "fovDeg": 13.3
+     },
+     "seed": 2,
+     "tick": 4555,
+     "action": "look at his cards",
+     "cut": {
+      "x": 520,
+      "y": 380,
+      "w": 340,
+      "h": 140
+     },
+     "eyeShapesThePageHadSet": null,
+     "drawer": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxSamples": 4
+     },
+     "draws": [
+      {
+       "a4Sha256": "0cf1cadf92d4dcdb74eadbfdb8cdc95811954feb319f345d6ed83d55ce4183c0",
+       "counted": 32,
+       "countedThatTouchNoPxOfABall": [
+        [
+         632,
+         476
+        ],
+        [
+         784,
+         474
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 196,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "0cf1cadf92d4dcdb74eadbfdb8cdc95811954feb319f345d6ed83d55ce4183c0",
+       "counted": 32,
+       "countedThatTouchNoPxOfABall": [
+        [
+         632,
+         476
+        ],
+        [
+         784,
+         474
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 196,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "0cf1cadf92d4dcdb74eadbfdb8cdc95811954feb319f345d6ed83d55ce4183c0",
+       "counted": 32,
+       "countedThatTouchNoPxOfABall": [
+        [
+         632,
+         476
+        ],
+        [
+         784,
+         474
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 30,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 196,
+        "eyeball_R": 108
+       }
+      }
+     ],
+     "touchNoneInTwoDrawsOfThree": [
+      [
+       632,
+       476
+      ],
+      [
+       784,
+       474
+      ]
+     ],
+     "count": 2
+    }
+   }
+  },
+  "one-sided copy of the trial under his disc rough sha256 6951dc97, SwiftShader": {
+   "rough": {
+    "cards": {
+     "headSha256": "6d4eaa84836df2b4dc5ba79b6e557c1e2ff79b74044f52fe7200ebbf2e3463fe",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "changedFiles": 0
+     },
+     "camera": {
+      "fovDeg": 13.3
+     },
+     "seed": 2,
+     "tick": 4555,
+     "action": "look at his cards",
+     "cut": {
+      "x": 520,
+      "y": 380,
+      "w": 340,
+      "h": 140
+     },
+     "eyeShapesThePageHadSet": null,
+     "drawer": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "maxSamples": 4
+     },
+     "draws": [
+      {
+       "a4Sha256": "9129d7365c20440f773afbc6596368a9d819a8c38ade55dd510aa5ee99cf1853",
+       "counted": 27,
+       "countedThatTouchNoPxOfABall": [
+        [
+         751,
+         439
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 26,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "9129d7365c20440f773afbc6596368a9d819a8c38ade55dd510aa5ee99cf1853",
+       "counted": 27,
+       "countedThatTouchNoPxOfABall": [
+        [
+         751,
+         439
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 26,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      },
+      {
+       "a4Sha256": "9129d7365c20440f773afbc6596368a9d819a8c38ade55dd510aa5ee99cf1853",
+       "counted": 27,
+       "countedThatTouchNoPxOfABall": [
+        [
+         751,
+         439
+        ]
+       ],
+       "countedOnTheOpeningsOwnEdge": 26,
+       "openingsWholeEdgePx": {
+        "eyeball_L": 190,
+        "eyeball_R": 108
+       }
+      }
+     ],
+     "touchNoneInTwoDrawsOfThree": [
+      [
+       751,
+       439
+      ]
+     ],
+     "count": 1
+    }
+   }
+  }
+ }
+}

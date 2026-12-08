@@ -1,0 +1,1946 @@
+{
+ "what": "B2189 (3), the whites: which part of the page's light makes a px of Donnie's eye white what it is. Trial stills by light_parts_still.mjs (not proof pictures, not committed), read by light_parts_read.py. Named rough sha256 729b8e4f, llvmpipe, 13.3 handed to setCamera, look held on the player.",
+ "onThePageOf131f55d0_theSheetD7sPage": {
+  "tool": "pipeline/heads/donnie/tripo/light_parts_read.py",
+  "stills": {
+   "checkout": {
+    "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "tier": "rough",
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.rough.glb",
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "timesAsked": 1
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "lookHeldOnM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells; still of view eyes",
+   "drawerAsked": "gl",
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "lights": [
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "strength": 4.1074,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "castsShadow": true,
+     "seen": true
+    },
+    {
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "strength": 11.94,
+     "colour": "#ff3d8c",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "strength": 1.5,
+     "colour": "#6a5a4a",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "strength": 1.176,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    }
+   ],
+   "pageErrors": []
+  },
+  "px": {
+   "ballR_a": [
+    505,
+    275
+   ],
+   "ballR_b": [
+    500,
+    281
+   ],
+   "lid_under_R": [
+    515,
+    297
+   ],
+   "lid_under_L": [
+    730,
+    300
+   ]
+  },
+  "parts": {
+   "asis": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   },
+   "no_lamp": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   },
+   "no_man_top_donnie": {
+    "ballR_a": {
+     "colour": [
+      131,
+      91,
+      71
+     ],
+     "lum": 98.1,
+     "linear": [
+      0.227,
+      0.1046,
+      0.063
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      166,
+      71,
+      50
+     ],
+     "lum": 89.7,
+     "linear": [
+      0.3813,
+      0.063,
+      0.0319
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      175,
+      76,
+      55
+     ],
+     "lum": 95.5,
+     "linear": [
+      0.4287,
+      0.0723,
+      0.0382
+     ]
+    }
+   },
+   "no_man_fill_donnie": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   },
+   "no_neon": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   },
+   "no_fill": {
+    "ballR_a": {
+     "colour": [
+      127,
+      88,
+      69
+     ],
+     "lum": 94.9,
+     "linear": [
+      0.2122,
+      0.0976,
+      0.0595
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      108,
+      71,
+      55
+     ],
+     "lum": 77.7,
+     "linear": [
+      0.15,
+      0.063,
+      0.0382
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      179,
+      149
+     ],
+     "lum": 193.0,
+     "linear": [
+      1.0,
+      0.4508,
+      0.3005
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      212,
+      112,
+      84
+     ],
+     "lum": 131.2,
+     "linear": [
+      0.6584,
+      0.162,
+      0.0887
+     ]
+    }
+   },
+   "no_lamp_bounce": {
+    "ballR_a": {
+     "colour": [
+      49,
+      28,
+      20
+     ],
+     "lum": 31.9,
+     "linear": [
+      0.0307,
+      0.0116,
+      0.007
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      27,
+      12,
+      7
+     ],
+     "lum": 14.8,
+     "linear": [
+      0.011,
+      0.0037,
+      0.0021
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      251,
+      169,
+      138
+     ],
+     "lum": 184.2,
+     "linear": [
+      0.9647,
+      0.3968,
+      0.2542
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      188,
+      90,
+      66
+     ],
+     "lum": 109.1,
+     "linear": [
+      0.5029,
+      0.1022,
+      0.0545
+     ]
+    }
+   },
+   "no_shadows": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   },
+   "asis_again": {
+    "ballR_a": {
+     "colour": [
+      140,
+      97,
+      77
+     ],
+     "lum": 104.7,
+     "linear": [
+      0.2623,
+      0.1195,
+      0.0742
+     ]
+    },
+    "ballR_b": {
+     "colour": [
+      121,
+      81,
+      62
+     ],
+     "lum": 88.1,
+     "linear": [
+      0.1912,
+      0.0823,
+      0.0482
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "lum": 194.6,
+     "linear": [
+      1.0,
+      0.4621,
+      0.314
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      217,
+      116,
+      87
+     ],
+     "lum": 135.4,
+     "linear": [
+      0.6939,
+      0.1746,
+      0.0953
+     ]
+    }
+   }
+  }
+ },
+ "onTheFacesTip6f35535d": {
+  "tool": "pipeline/heads/donnie/tripo/light_parts_read.py",
+  "stills": {
+   "checkout": {
+    "commit": "6f35535dc94575ecfcab09f396ccb9253ddeb157",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "tier": "rough",
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.rough.glb",
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "timesAsked": 1
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "lookHeldOnM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells; still of view eyes",
+   "drawerAsked": "gl",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "lights": [
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "strength": 4.1074,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "castsShadow": true,
+     "seen": true
+    },
+    {
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "strength": 11.94,
+     "colour": "#ff3d8c",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "strength": 1.5,
+     "colour": "#6a5a4a",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "strength": 1.176,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    }
+   ],
+   "pageErrors": []
+  },
+  "px": {
+   "whiteR_outer": [
+    541,
+    276
+   ],
+   "whiteR_inner": [
+    598,
+    277
+   ],
+   "lid_under_R": [
+    541,
+    303
+   ],
+   "whiteL_inner": [
+    777,
+    276
+   ],
+   "whiteL_outer": [
+    836,
+    275
+   ],
+   "lid_under_L": [
+    777,
+    300
+   ]
+  },
+  "parts": {
+   "asis": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_lamp": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_man_top_donnie": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      227,
+      147,
+      111
+     ],
+     "lum": 161.4,
+     "linear": [
+      0.7682,
+      0.2918,
+      0.159
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      204,
+      116,
+      82
+     ],
+     "lum": 132.3,
+     "linear": [
+      0.6038,
+      0.1746,
+      0.0844
+     ]
+    }
+   },
+   "no_man_fill_donnie": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_neon": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_fill": {
+    "whiteR_outer": {
+     "colour": [
+      200,
+      117,
+      87
+     ],
+     "lum": 132.5,
+     "linear": [
+      0.5776,
+      0.1779,
+      0.0953
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      201,
+      118,
+      87
+     ],
+     "lum": 133.4,
+     "linear": [
+      0.5841,
+      0.1812,
+      0.0953
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      254,
+      196,
+      168
+     ],
+     "lum": 206.3,
+     "linear": [
+      0.9911,
+      0.552,
+      0.3916
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      205,
+      123,
+      93
+     ],
+     "lum": 138.3,
+     "linear": [
+      0.6105,
+      0.1981,
+      0.1095
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      206,
+      125,
+      94
+     ],
+     "lum": 140.0,
+     "linear": [
+      0.6172,
+      0.2051,
+      0.1119
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      244,
+      171,
+      136
+     ],
+     "lum": 184.0,
+     "linear": [
+      0.9047,
+      0.4072,
+      0.2462
+     ]
+    }
+   },
+   "no_lamp_bounce": {
+    "whiteR_outer": {
+     "colour": [
+      173,
+      69,
+      43
+     ],
+     "lum": 89.2,
+     "linear": [
+      0.4179,
+      0.0595,
+      0.0242
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      174,
+      70,
+      44
+     ],
+     "lum": 90.2,
+     "linear": [
+      0.4233,
+      0.0612,
+      0.0252
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      248,
+      183,
+      151
+     ],
+     "lum": 194.5,
+     "linear": [
+      0.9387,
+      0.4735,
+      0.3095
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      180,
+      76,
+      48
+     ],
+     "lum": 96.1,
+     "linear": [
+      0.4564,
+      0.0723,
+      0.0296
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      181,
+      77,
+      49
+     ],
+     "lum": 97.1,
+     "linear": [
+      0.4621,
+      0.0742,
+      0.0307
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      230,
+      149,
+      112
+     ],
+     "lum": 163.5,
+     "linear": [
+      0.7913,
+      0.3005,
+      0.162
+     ]
+    }
+   },
+   "no_shadows": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "asis_again": {
+    "whiteR_outer": {
+     "colour": [
+      205,
+      125,
+      94
+     ],
+     "lum": 139.8,
+     "linear": [
+      0.6105,
+      0.2051,
+      0.1119
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      205,
+      126,
+      95
+     ],
+     "lum": 140.6,
+     "linear": [
+      0.6105,
+      0.2086,
+      0.1144
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      209,
+      131,
+      100
+     ],
+     "lum": 145.3,
+     "linear": [
+      0.6376,
+      0.227,
+      0.1274
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      210,
+      132,
+      102
+     ],
+     "lum": 146.4,
+     "linear": [
+      0.6445,
+      0.2307,
+      0.1329
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "asis_and_sclera_fill_served_as_zero": {
+    "whiteR_outer": {
+     "colour": [
+      134,
+      96,
+      74
+     ],
+     "lum": 102.5,
+     "linear": [
+      0.2384,
+      0.117,
+      0.0685
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      133,
+      96,
+      74
+     ],
+     "lum": 102.3,
+     "linear": [
+      0.2346,
+      0.117,
+      0.0685
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      134,
+      99,
+      78
+     ],
+     "lum": 104.9,
+     "linear": [
+      0.2384,
+      0.1248,
+      0.0762
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      137,
+      101,
+      80
+     ],
+     "lum": 107.1,
+     "linear": [
+      0.2502,
+      0.1301,
+      0.0802
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_lamp_and_sclera_fill_served_as_zero": {
+    "whiteR_outer": {
+     "colour": [
+      134,
+      96,
+      74
+     ],
+     "lum": 102.5,
+     "linear": [
+      0.2384,
+      0.117,
+      0.0685
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      133,
+      96,
+      74
+     ],
+     "lum": 102.3,
+     "linear": [
+      0.2346,
+      0.117,
+      0.0685
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      134,
+      99,
+      78
+     ],
+     "lum": 104.9,
+     "linear": [
+      0.2384,
+      0.1248,
+      0.0762
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      137,
+      101,
+      80
+     ],
+     "lum": 107.1,
+     "linear": [
+      0.2502,
+      0.1301,
+      0.0802
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   },
+   "no_shadows_and_sclera_fill_served_as_zero": {
+    "whiteR_outer": {
+     "colour": [
+      134,
+      96,
+      74
+     ],
+     "lum": 102.5,
+     "linear": [
+      0.2384,
+      0.117,
+      0.0685
+     ]
+    },
+    "whiteR_inner": {
+     "colour": [
+      133,
+      96,
+      74
+     ],
+     "lum": 102.3,
+     "linear": [
+      0.2346,
+      0.117,
+      0.0685
+     ]
+    },
+    "lid_under_R": {
+     "colour": [
+      255,
+      198,
+      170
+     ],
+     "lum": 208.1,
+     "linear": [
+      1.0,
+      0.5647,
+      0.402
+     ]
+    },
+    "whiteL_inner": {
+     "colour": [
+      134,
+      99,
+      78
+     ],
+     "lum": 104.9,
+     "linear": [
+      0.2384,
+      0.1248,
+      0.0762
+     ]
+    },
+    "whiteL_outer": {
+     "colour": [
+      137,
+      101,
+      80
+     ],
+     "lum": 107.1,
+     "linear": [
+      0.2502,
+      0.1301,
+      0.0802
+     ]
+    },
+    "lid_under_L": {
+     "colour": [
+      247,
+      175,
+      140
+     ],
+     "lum": 187.8,
+     "linear": [
+      0.9301,
+      0.4287,
+      0.2623
+     ]
+    }
+   }
+  }
+ },
+ "whitesPxTheFillChangesOnTheTip": {
+  "count": 1610,
+  "blobs": [
+   {
+    "px": 547,
+    "x": [
+     526,
+     556
+    ],
+    "y": [
+     259,
+     294
+    ],
+    "medianAsIs": [
+     201,
+     118,
+     89
+    ],
+    "medianWithTheFillServedAsZero": [
+     128,
+     89,
+     69
+    ]
+   },
+   {
+    "px": 455,
+    "x": [
+     762,
+     792
+    ],
+    "y": [
+     261,
+     291
+    ],
+    "medianAsIs": [
+     205,
+     124,
+     93
+    ],
+    "medianWithTheFillServedAsZero": [
+     127,
+     91,
+     71
+    ]
+   },
+   {
+    "px": 371,
+    "x": [
+     825,
+     848
+    ],
+    "y": [
+     262,
+     288
+    ],
+    "medianAsIs": [
+     205,
+     125,
+     94
+    ],
+    "medianWithTheFillServedAsZero": [
+     129,
+     93,
+     72
+    ]
+   },
+   {
+    "px": 217,
+    "x": [
+     590,
+     606
+    ],
+    "y": [
+     265,
+     289
+    ],
+    "medianAsIs": [
+     202,
+     119,
+     89
+    ],
+    "medianWithTheFillServedAsZero": [
+     128,
+     89,
+     69
+    ]
+   }
+  ]
+ },
+ "pxOfTheWholePictureThatDifferFromAsIsOn131f55d0": {
+  "no_lamp": 0,
+  "no_man_top_donnie": 217736,
+  "no_man_fill_donnie": 88860,
+  "no_neon": 0,
+  "no_fill": 399539,
+  "no_lamp_bounce": 407356,
+  "no_shadows": 0,
+  "asis_again": 0
+ },
+ "notes": [
+  "src/world/lights.ts at 131f55d0 has no DONNIE_EYE_SCLERA_FILL (the tool stops on --no-sclera-fill there); at 6f35535d it has [0.33, 0.08, 0.035]",
+  "his file's cell in sheet d7 is drawn by his_file_sheet.py under one even white sky in Cycles, not on the page"
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_collar.py",
+ "what": "share = the chin's front minus the collar's front, forward positive, over the head's height (hair's top to the chin's lowest px); marks set by hand on the picture",
+ "rows": [
+  {
+   "name": "P3",
+   "picture": "P3.png",
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     1086.0,
+     398.0
+    ],
+    "collar": [
+     1143.0,
+     447.0
+    ],
+    "crownY": 96.0,
+    "chinLowY": 438.0
+   },
+   "chinForwardOfCollarPx": 57.0,
+   "headHeightPx": 342.0,
+   "share": 0.1667,
+   "onePxIs": 0.0029,
+   "marked": "P3.marks.png"
+  },
+  {
+   "name": "rough_as_it_sits_jacket_front_top",
+   "picture": "l1.rough.trial-body.ahead.png",
+   "sha256": "a4059a6cd8be2611a961a91629bdb939cd7331a4396d714ede6c05efe6e789f4",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     537.7,
+     460.1
+    ],
+    "collar": [
+     579.7,
+     540.5
+    ],
+    "crownY": 60.2,
+    "chinLowY": 511.0
+   },
+   "chinForwardOfCollarPx": 42.0,
+   "headHeightPx": 450.8,
+   "share": 0.0932,
+   "onePxIs": 0.0022,
+   "marked": "rough_as_it_sits_jacket_front_top.marks.png"
+  },
+  {
+   "name": "rough_as_it_sits_collar_ring_front",
+   "picture": "l1.rough.trial-body.ahead.png",
+   "sha256": "a4059a6cd8be2611a961a91629bdb939cd7331a4396d714ede6c05efe6e789f4",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     537.7,
+     460.1
+    ],
+    "collar": [
+     645.0,
+     481.2
+    ],
+    "crownY": 60.2,
+    "chinLowY": 511.0
+   },
+   "chinForwardOfCollarPx": 107.29999999999995,
+   "headHeightPx": 450.8,
+   "share": 0.238,
+   "onePxIs": 0.0022,
+   "marked": "rough_as_it_sits_collar_ring_front.marks.png"
+  },
+  {
+   "name": "rough_forward_15mm_jacket_front_top",
+   "picture": "fwd15.rough.trial-body.ahead.png",
+   "sha256": "efb9fe067c8f11d48e3b8450f0f86d58677ab1cefd8bcbc1356198d5e4867039",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     517.9,
+     470.8
+    ],
+    "collar": [
+     579.7,
+     540.5
+    ],
+    "crownY": 59.0,
+    "chinLowY": 510.0
+   },
+   "chinForwardOfCollarPx": 61.80000000000007,
+   "headHeightPx": 451.0,
+   "share": 0.137,
+   "onePxIs": 0.0022,
+   "marked": "rough_forward_15mm_jacket_front_top.marks.png"
+  },
+  {
+   "name": "rough_forward_15mm_collar_ring_front",
+   "picture": "fwd15.rough.trial-body.ahead.png",
+   "sha256": "efb9fe067c8f11d48e3b8450f0f86d58677ab1cefd8bcbc1356198d5e4867039",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     517.9,
+     470.8
+    ],
+    "collar": [
+     645.0,
+     481.2
+    ],
+    "crownY": 59.0,
+    "chinLowY": 510.0
+   },
+   "chinForwardOfCollarPx": 127.10000000000002,
+   "headHeightPx": 451.0,
+   "share": 0.2818,
+   "onePxIs": 0.0022,
+   "marked": "rough_forward_15mm_collar_ring_front.marks.png"
+  },
+  {
+   "name": "film_as_it_sits_jacket_front_top",
+   "picture": "e1.film.trial-body.ahead.png",
+   "sha256": "5a53af3c43e3b8572ba802c47235878abbc9303b41d7d026e766ceae0024f227",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     537.7,
+     467.1
+    ],
+    "collar": [
+     584.6,
+     540.2
+    ],
+    "crownY": 58.8,
+    "chinLowY": 511.0
+   },
+   "chinForwardOfCollarPx": 46.89999999999998,
+   "headHeightPx": 452.2,
+   "share": 0.1037,
+   "onePxIs": 0.0022,
+   "marked": "film_as_it_sits_jacket_front_top.marks.png"
+  },
+  {
+   "name": "film_as_it_sits_collar_ring_front",
+   "picture": "e1.film.trial-body.ahead.png",
+   "sha256": "5a53af3c43e3b8572ba802c47235878abbc9303b41d7d026e766ceae0024f227",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     537.7,
+     467.1
+    ],
+    "collar": [
+     645.7,
+     493.3
+    ],
+    "crownY": 58.8,
+    "chinLowY": 511.0
+   },
+   "chinForwardOfCollarPx": 108.0,
+   "headHeightPx": 452.2,
+   "share": 0.2388,
+   "onePxIs": 0.0022,
+   "marked": "film_as_it_sits_collar_ring_front.marks.png"
+  },
+  {
+   "name": "film_forward_15mm_jacket_front_top",
+   "picture": "fwd15.film.trial-body.ahead.png",
+   "sha256": "ec3febe7efc0928e5d3d836eb27e85c1b79f7842b7cd8f532d7fcef5fd66e03c",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     517.7,
+     468.1
+    ],
+    "collar": [
+     584.6,
+     540.2
+    ],
+    "crownY": 57.6,
+    "chinLowY": 510.0
+   },
+   "chinForwardOfCollarPx": 66.89999999999998,
+   "headHeightPx": 452.4,
+   "share": 0.1479,
+   "onePxIs": 0.0022,
+   "marked": "film_forward_15mm_jacket_front_top.marks.png"
+  },
+  {
+   "name": "film_forward_15mm_collar_ring_front",
+   "picture": "fwd15.film.trial-body.ahead.png",
+   "sha256": "ec3febe7efc0928e5d3d836eb27e85c1b79f7842b7cd8f532d7fcef5fd66e03c",
+   "faceLooks": "left",
+   "marksSetByHandPx": {
+    "chin": [
+     517.7,
+     468.1
+    ],
+    "collar": [
+     645.7,
+     493.3
+    ],
+    "crownY": 57.6,
+    "chinLowY": 510.0
+   },
+   "chinForwardOfCollarPx": 128.0,
+   "headHeightPx": 452.4,
+   "share": 0.2829,
+   "onePxIs": 0.0022,
+   "marked": "film_forward_15mm_collar_ring_front.marks.png"
+  }
+ ]
+}

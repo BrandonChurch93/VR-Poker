@@ -1,0 +1,80 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/skin_part.py",
+ "file": "/tmp/jaw/e1.film.glb",
+ "face": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "shapesNotInTheFile": [],
+ "skinTriangles": 26531,
+ "joinMm": 0.001,
+ "edgeJoinedGroups": 1919,
+ "groupsTheFaceParts": 13,
+ "greatestPartingMm": 0.088,
+ "greatestPartingAtRest": [
+  -16.69,
+  -51.97,
+  34.47
+ ],
+ "greatestPartingInFace": [
+  [
+   -16.29,
+   -52.31,
+   34.54
+  ],
+  [
+   -16.31,
+   -52.34,
+   34.46
+  ]
+ ],
+ "partingsOverHalfMm": [],
+ "partingsOverHalfMmCount": 0,
+ "openEdges": 270,
+ "openEdgesInTheBox": 116,
+ "box": [
+  60.0,
+  -180.0,
+  -60.0,
+  -40.0
+ ],
+ "openEdgesInTheBoxSpan": [
+  [
+   -36.45,
+   -66.17,
+   15.64
+  ],
+  [
+   24.97,
+   -60.01,
+   33.35
+  ]
+ ],
+ "trianglesTurnedOver": 705,
+ "turnedAreaMm2AtRest": 1574.3,
+ "turnedBoxAtRest": [
+  [
+   -108.0,
+   -203.18,
+   -94.87
+  ],
+  [
+   72.55,
+   2.38,
+   37.38
+  ]
+ ],
+ "trianglesLong": 528,
+ "longBoxAtRest": [
+  [
+   -61.39,
+   -94.89,
+   -8.91
+  ],
+  [
+   39.41,
+   2.96,
+   20.77
+  ]
+ ]
+}

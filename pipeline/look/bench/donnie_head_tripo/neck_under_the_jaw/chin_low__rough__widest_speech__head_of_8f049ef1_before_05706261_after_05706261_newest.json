@@ -1,0 +1,248 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_low.py",
+ "face": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "bandMm": 8.0,
+ "top": -110.0,
+ "foot": -168.0,
+ "backMm": -35.0,
+ "step": 6,
+ "heads": [
+  {
+   "name": "fitted",
+   "file": "/tmp/jaw/chin_8f049ef1.rough.glb",
+   "points": 6243,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 1737,
+   "lowAtRest": -167.6,
+   "lowInFace": -211.7,
+   "placeInFace": [
+    -4.13,
+    -211.7,
+    5.11
+   ],
+   "placeAtRest": [
+    -3.5,
+    -167.6,
+    30.32
+   ],
+   "frontAtRest": 43.82,
+   "frontInFace": 23.14,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.62,
+    "-20..-10": -214.63,
+    "-10..0": -215.1,
+    "0..10": -214.3,
+    "10..20": -182.74,
+    "20..30": -176.76,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "pre",
+   "file": "/tmp/jaw/chin_05706261pre.rough.glb",
+   "points": 6664,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 1027,
+   "lowAtRest": -166.76,
+   "lowInFace": -197.4,
+   "placeInFace": [
+    0.92,
+    -197.4,
+    -10.98
+   ],
+   "placeAtRest": [
+    0.64,
+    -166.76,
+    -5.32
+   ],
+   "frontAtRest": 27.22,
+   "frontInFace": -4.74,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -217.67,
+    "-20..-10": -202.54,
+    "-10..0": -167.36,
+    "0..10": null,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "post",
+   "file": "/tmp/jaw/chin_05706261.rough.glb",
+   "points": 6664,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 1027,
+   "lowAtRest": -166.76,
+   "lowInFace": -210.11,
+   "placeInFace": [
+    0.92,
+    -210.11,
+    -10.98
+   ],
+   "placeAtRest": [
+    0.64,
+    -166.76,
+    -5.32
+   ],
+   "frontAtRest": 27.22,
+   "frontInFace": -4.74,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.7,
+    "-20..-10": -211.55,
+    "-10..0": -167.36,
+    "0..10": null,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "now",
+   "file": "/tmp/jaw/l1.rough.glb",
+   "points": 6664,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 1027,
+   "lowAtRest": -166.76,
+   "lowInFace": -210.11,
+   "placeInFace": [
+    0.92,
+    -210.11,
+    -10.98
+   ],
+   "placeAtRest": [
+    0.64,
+    -166.76,
+    -5.32
+   ],
+   "frontAtRest": 27.22,
+   "frontInFace": -4.74,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.7,
+    "-20..-10": -211.55,
+    "-10..0": -167.36,
+    "0..10": null,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "later": "pre",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 14.3,
+   "lowAtRestLaterMinusEarlier": 0.84,
+   "frontInFaceLaterMinusEarlier": -27.88,
+   "frontAtRestLaterMinusEarlier": -16.6,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.95,
+    "-20..-10": 12.09,
+    "-10..0": 47.74
+   }
+  },
+  {
+   "later": "post",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 1.59,
+   "lowAtRestLaterMinusEarlier": 0.84,
+   "frontInFaceLaterMinusEarlier": -27.88,
+   "frontAtRestLaterMinusEarlier": -16.6,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -0.08,
+    "-20..-10": 3.08,
+    "-10..0": 47.74
+   }
+  },
+  {
+   "later": "post",
+   "earlier": "pre",
+   "lowInFaceLaterMinusEarlier": -12.71,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -1.03,
+    "-20..-10": -9.01,
+    "-10..0": 0.0
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 1.59,
+   "lowAtRestLaterMinusEarlier": 0.84,
+   "frontInFaceLaterMinusEarlier": -27.88,
+   "frontAtRestLaterMinusEarlier": -16.6,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -0.08,
+    "-20..-10": 3.08,
+    "-10..0": 47.74
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "pre",
+   "lowInFaceLaterMinusEarlier": -12.71,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -1.03,
+    "-20..-10": -9.01,
+    "-10..0": 0.0
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "post",
+   "lowInFaceLaterMinusEarlier": 0.0,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.0,
+    "-20..-10": 0.0,
+    "-10..0": 0.0
+   }
+  }
+ ]
+}

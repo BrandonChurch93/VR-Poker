@@ -1,0 +1,1296 @@
+{
+ "what": "The rough TRIAL tw1 under /tmp (B2711 (3)), NOT LANDED and named to no one: point_dark_twin.py gives rows 3902 and 3903 a twin of point 6511 at the end of the head draw's point list (index 6664), then points_shade_in_place.py --only-rows 3902,3903 shades points 6664, 6529 and 2863. Read at the laugh on three draws a drawer (lit_px_in_the_black.py, lit_px_by_owner.py), against the landed rough's stills at rest, at the widest speech and at jawOpen 1 (still_diff.py, the machine's gl), and by the second mouth's fit (pipeline/mouth/fit_mouth.py at e4b339b1fda58e4cf5539dda8861c25c690814d1 on agent/mouth-inside, run under /tmp) on the landed rough and on the trial.",
+ "writtenAt": {
+  "commit": "f506229319a077221bc527bfa6f3bd95ce178433"
+ },
+ "trial": {
+  "sha256": "fbcc351d5da4a40b3d9f0e21da512cab7d3c6bc03e252f0b23a61203d18795e9",
+  "bytes": 3543384,
+  "points": 7753
+ },
+ "landedRough": {
+  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20"
+ },
+ "litPxInTheBlackAtTheLaugh": {
+  "gl": {
+   "reading": {
+    "rules": {
+     "litIsLumOfAtLeast": 60.0,
+     "blackIsLumUnder": 30.0,
+     "heldInAtLeastDrawsOf3": 2
+    },
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "draws": [
+     {
+      "file": "tw1.laugh.gl1.png",
+      "sha256": "c5410bf2715f6d954d45b7a9e4d6f5c37775bde8ca37958a35c6bc8cf361f04c",
+      "counted": 3
+     },
+     {
+      "file": "tw1.laugh.gl2.png",
+      "sha256": "c5410bf2715f6d954d45b7a9e4d6f5c37775bde8ca37958a35c6bc8cf361f04c",
+      "counted": 3
+     },
+     {
+      "file": "tw1.laugh.gl3.png",
+      "sha256": "c5410bf2715f6d954d45b7a9e4d6f5c37775bde8ca37958a35c6bc8cf361f04c",
+      "counted": 3
+     }
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 3,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "px": 1,
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "pxAt": [
+       {
+        "at": [
+         761,
+         570
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          225,
+          180,
+          141
+         ],
+         [
+          225,
+          180,
+          141
+         ],
+         [
+          225,
+          180,
+          141
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "pxAt": [
+       {
+        "at": [
+         766,
+         568
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          238,
+          197,
+          163
+         ],
+         [
+          238,
+          197,
+          163
+         ],
+         [
+          238,
+          197,
+          163
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "pxAt": [
+       {
+        "at": [
+         818,
+         580
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          235,
+          193,
+          157
+         ],
+         [
+          235,
+          193,
+          157
+         ],
+         [
+          235,
+          193,
+          157
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "byOwner": {
+    "pxHeldInTwoDrawsOfThree": 3,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 2,
+    "besideTheMouthsDraw": 1,
+    "metNoTriangle": 0,
+    "rowsOfTheMouthsDraw": [
+     1283,
+     1600,
+     1601,
+     1606
+    ],
+    "px": [
+     {
+      "at": [
+       761,
+       570
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 1600,
+      "parts": [
+       2,
+       2,
+       2
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       1600
+      ]
+     },
+     {
+      "at": [
+       766,
+       568
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8899,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       1601,
+       1606
+      ]
+     },
+     {
+      "at": [
+       818,
+       580
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 1283,
+      "parts": [
+       2,
+       2,
+       2
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       243,
+       1283
+      ]
+     }
+    ]
+   }
+  },
+  "ss": {
+   "reading": {
+    "rules": {
+     "litIsLumOfAtLeast": 60.0,
+     "blackIsLumUnder": 30.0,
+     "heldInAtLeastDrawsOf3": 2
+    },
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "draws": [
+     {
+      "file": "tw1.laugh.ss1.png",
+      "sha256": "e79d5d1530dd8cfddc6681fdaa137004e818c94da3c967ea72d68b21c31a7ccf",
+      "counted": 14
+     },
+     {
+      "file": "tw1.laugh.ss2.png",
+      "sha256": "e79d5d1530dd8cfddc6681fdaa137004e818c94da3c967ea72d68b21c31a7ccf",
+      "counted": 14
+     },
+     {
+      "file": "tw1.laugh.ss3.png",
+      "sha256": "e79d5d1530dd8cfddc6681fdaa137004e818c94da3c967ea72d68b21c31a7ccf",
+      "counted": 14
+     }
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 14,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "px": 1,
+      "box": [
+       749,
+       539,
+       750,
+       540
+      ],
+      "pxAt": [
+       {
+        "at": [
+         749,
+         539
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          198,
+          151,
+          108
+         ],
+         [
+          198,
+          151,
+          108
+         ],
+         [
+          198,
+          151,
+          108
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       752,
+       543,
+       753,
+       544
+      ],
+      "pxAt": [
+       {
+        "at": [
+         752,
+         543
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          230,
+          187,
+          150
+         ],
+         [
+          230,
+          187,
+          150
+         ],
+         [
+          230,
+          187,
+          150
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       760,
+       546,
+       761,
+       547
+      ],
+      "pxAt": [
+       {
+        "at": [
+         760,
+         546
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          206,
+          158,
+          116
+         ],
+         [
+          206,
+          158,
+          116
+         ],
+         [
+          206,
+          158,
+          116
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "pxAt": [
+       {
+        "at": [
+         761,
+         570
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          224,
+          180,
+          141
+         ],
+         [
+          224,
+          180,
+          141
+         ],
+         [
+          224,
+          180,
+          141
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "pxAt": [
+       {
+        "at": [
+         766,
+         568
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          206,
+          158,
+          116
+         ],
+         [
+          206,
+          158,
+          116
+         ],
+         [
+          206,
+          158,
+          116
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       782,
+       550,
+       783,
+       551
+      ],
+      "pxAt": [
+       {
+        "at": [
+         782,
+         550
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          182,
+          135,
+          93
+         ],
+         [
+          182,
+          135,
+          93
+         ],
+         [
+          182,
+          135,
+          93
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       793,
+       550,
+       794,
+       551
+      ],
+      "pxAt": [
+       {
+        "at": [
+         793,
+         550
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          174,
+          126,
+          85
+         ],
+         [
+          174,
+          126,
+          85
+         ],
+         [
+          174,
+          126,
+          85
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       803,
+       550,
+       804,
+       551
+      ],
+      "pxAt": [
+       {
+        "at": [
+         803,
+         550
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          191,
+          143,
+          101
+         ],
+         [
+          191,
+          143,
+          101
+         ],
+         [
+          191,
+          143,
+          101
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       811,
+       547,
+       812,
+       548
+      ],
+      "pxAt": [
+       {
+        "at": [
+         811,
+         547
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          137,
+          95,
+          61
+         ],
+         [
+          137,
+          95,
+          61
+         ],
+         [
+          137,
+          95,
+          61
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "pxAt": [
+       {
+        "at": [
+         818,
+         580
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          235,
+          193,
+          157
+         ],
+         [
+          235,
+          193,
+          157
+         ],
+         [
+          235,
+          193,
+          157
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       825,
+       547,
+       826,
+       548
+      ],
+      "pxAt": [
+       {
+        "at": [
+         825,
+         547
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          187,
+          140,
+          98
+         ],
+         [
+          187,
+          140,
+          98
+         ],
+         [
+          187,
+          140,
+          98
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       837,
+       544,
+       838,
+       545
+      ],
+      "pxAt": [
+       {
+        "at": [
+         837,
+         544
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          194,
+          146,
+          104
+         ],
+         [
+          194,
+          146,
+          104
+         ],
+         [
+          194,
+          146,
+          104
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       839,
+       543,
+       840,
+       544
+      ],
+      "pxAt": [
+       {
+        "at": [
+         839,
+         543
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          181,
+          133,
+          92
+         ],
+         [
+          181,
+          133,
+          92
+         ],
+         [
+          181,
+          133,
+          92
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "px": 1,
+      "box": [
+       847,
+       540,
+       848,
+       541
+      ],
+      "pxAt": [
+       {
+        "at": [
+         847,
+         540
+        ],
+        "inDraws": 3,
+        "colours": [
+         [
+          198,
+          151,
+          108
+         ],
+         [
+          198,
+          151,
+          108
+         ],
+         [
+          198,
+          151,
+          108
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "byOwner": {
+    "pxHeldInTwoDrawsOfThree": 14,
+    "theHeadFiles": 0,
+    "theMouthsOwnDraw": 8,
+    "besideTheMouthsDraw": 6,
+    "metNoTriangle": 0,
+    "rowsOfTheMouthsDraw": [
+     240,
+     258,
+     308,
+     313,
+     320,
+     562,
+     564,
+     642,
+     643,
+     917,
+     996,
+     997,
+     1076,
+     1078,
+     1283,
+     1600,
+     1601,
+     1606
+    ],
+    "px": [
+     {
+      "at": [
+       749,
+       539
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8903,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       1076,
+       1078
+      ]
+     },
+     {
+      "at": [
+       752,
+       543
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8901,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       996,
+       997
+      ]
+     },
+     {
+      "at": [
+       760,
+       546
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 917,
+      "parts": [
+       1,
+       1,
+       1
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       916,
+       917
+      ]
+     },
+     {
+      "at": [
+       761,
+       570
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 1600,
+      "parts": [
+       2,
+       2,
+       2
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       1600
+      ]
+     },
+     {
+      "at": [
+       766,
+       568
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8899,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       1601,
+       1606
+      ]
+     },
+     {
+      "at": [
+       782,
+       550
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 308,
+      "parts": [
+       3,
+       3,
+       3
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       305,
+       307,
+       308,
+       838
+      ]
+     },
+     {
+      "at": [
+       793,
+       550
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 313,
+      "parts": [
+       3,
+       3,
+       3
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       306,
+       313,
+       314,
+       398,
+       401
+      ]
+     },
+     {
+      "at": [
+       803,
+       550
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 320,
+      "parts": [
+       3,
+       3,
+       3
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       320,
+       402
+      ]
+     },
+     {
+      "at": [
+       811,
+       547
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 240,
+      "parts": [
+       3,
+       3,
+       3
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       240,
+       248,
+       328,
+       404
+      ]
+     },
+     {
+      "at": [
+       818,
+       580
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 1283,
+      "parts": [
+       2,
+       2,
+       2
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       243,
+       1283
+      ]
+     },
+     {
+      "at": [
+       825,
+       547
+      ],
+      "owner": "mouth",
+      "draw": "mouth",
+      "triangleRow": 258,
+      "parts": [
+       3,
+       3,
+       3
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       257,
+       258,
+       482,
+       485
+      ]
+     },
+     {
+      "at": [
+       837,
+       544
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8926,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       258,
+       562
+      ]
+     },
+     {
+      "at": [
+       839,
+       543
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8926,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       562,
+       564
+      ]
+     },
+     {
+      "at": [
+       847,
+       540
+      ],
+      "owner": "besideTheMouth",
+      "draw": "head",
+      "triangleRow": 8925,
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "neighboursRowsOfTheMouthsDraw": [
+       642,
+       643
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "againstTheLandedRoughsStills": {
+  "rest": {
+   "a": "rest.gl.png",
+   "b": "tw1.rest.gl.png",
+   "px": [
+    1600,
+    900
+   ],
+   "pxOver": {
+    "8": 7,
+    "40": 2
+   },
+   "boxOfThePxOverTheFirst": [
+    832,
+    547,
+    843,
+    548
+   ],
+   "most": 79
+  },
+  "widest": {
+   "a": "widest.gl.png",
+   "b": "tw1.widest.gl.png",
+   "px": [
+    1600,
+    900
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  },
+  "jaw1": {
+   "a": "jaw1.gl.png",
+   "b": "tw1.jaw1.gl.png",
+   "px": [
+    1600,
+    900
+   ],
+   "pxOver": {
+    "8": 1,
+    "40": 1
+   },
+   "boxOfThePxOverTheFirst": [
+    843,
+    591,
+    843,
+    591
+   ],
+   "most": 160
+  }
+ },
+ "theSecondMouthsFit": {
+  "lipLoop": {
+   "landed": {
+    "points": 35,
+    "closed": true,
+    "shellsOfSkinThatHungOnTheOldInside": [
+     248
+    ],
+    "openEdgesOfTheSkin": 9,
+    "loopPointsSharedWithTheOldInside": 35,
+    "boxMm": [
+     [
+      -36.3,
+      -97.9,
+      12.8
+     ],
+     [
+      37.9,
+      -78.9,
+      30.1
+     ]
+    ],
+    "closedCracks": {
+     "tips": [],
+     "headRows": [],
+     "lengthMm": []
+    }
+   },
+   "trial": {
+    "points": 35,
+    "closed": true,
+    "shellsOfSkinThatHungOnTheOldInside": [
+     248
+    ],
+    "openEdgesOfTheSkin": 9,
+    "loopPointsSharedWithTheOldInside": 35,
+    "boxMm": [
+     [
+      -36.3,
+      -97.9,
+      12.8
+     ],
+     [
+      37.9,
+      -78.9,
+      30.1
+     ]
+    ],
+    "closedCracks": {
+     "tips": [],
+     "headRows": [],
+     "lengthMm": []
+    }
+   },
+   "same": true
+  },
+  "rings": {
+   "landed": {
+    "firstRingPointsOnTheLipsEdge": 6,
+    "farthestMoveMm": 16.8,
+    "firstRingHalfWidthMm": {
+     "before": [
+      41.2,
+      41.2
+     ],
+     "after": [
+      37.4,
+      36.4
+     ]
+    },
+    "deeperRingsWidenedBy": {
+     "hisLeft": 1.0,
+     "hisRight": 1.0
+    }
+   },
+   "trial": {
+    "firstRingPointsOnTheLipsEdge": 6,
+    "farthestMoveMm": 16.8,
+    "firstRingHalfWidthMm": {
+     "before": [
+      41.2,
+      41.2
+     ],
+     "after": [
+      37.4,
+      36.4
+     ]
+    },
+    "deeperRingsWidenedBy": {
+     "hisLeft": 1.0,
+     "hisRight": 1.0
+    }
+   },
+   "same": true
+  },
+  "everyOtherNumberOfItsReportThatDiffers": [
+   {
+    "at": "/after/bytes",
+    "landed": 3476804,
+    "trial": 3477400
+   },
+   {
+    "at": "/after/points",
+    "landed": 7080,
+    "trial": 7081
+   },
+   {
+    "at": "/before/points",
+    "landed": 6664,
+    "trial": 6665
+   },
+   {
+    "at": "/hollowsWallKeptInTheHeadByItsTriangles/face aaWidest/placesOutBefore",
+    "landed": 11,
+    "trial": 10
+   },
+   {
+    "at": "/jaw/fitRmsMm",
+    "landed": 8.285,
+    "trial": 8.279
+   },
+   {
+    "at": "/jaw/pointsRiding",
+    "landed": 387,
+    "trial": 388
+   },
+   {
+    "at": "/jaw/turnDegreesAtJawOpen1",
+    "landed": 3.0,
+    "trial": 3.01
+   },
+   {
+    "at": "/neck/backwardStepsBent/jawOpen[1]",
+    "landed": 19.0,
+    "trial": 18.99
+   },
+   {
+    "at": "/neck/backwardStepsBent/viseme_TH[0]",
+    "landed": 92,
+    "trial": 91
+   },
+   {
+    "at": "/neck/backwardStepsBent/viseme_kk[1]",
+    "landed": 4.76,
+    "trial": 4.75
+   },
+   {
+    "at": "/throughTheFlesh/aaWidest/farthestFromASoftPointMm",
+    "landed": 20.46,
+    "trial": 20.45
+   },
+   {
+    "at": "/throughTheFlesh/jawOpen1/farthestFromASoftPointMm",
+    "landed": 20.32,
+    "trial": 20.31
+   }
+  ],
+  "loopPointsOnTheLandedRoughAsItsBuilderPrintedThem": {
+   "points": 35,
+   "indicesInOrder": [
+    2813,
+    2815,
+    2817,
+    2823,
+    2825,
+    2831,
+    2833,
+    2840,
+    2838,
+    2844,
+    2846,
+    6624,
+    2848,
+    2850,
+    2849,
+    2795,
+    6616,
+    2789,
+    2790,
+    2786,
+    2791,
+    2792,
+    2787,
+    2794,
+    2793,
+    2798,
+    2796,
+    2802,
+    2804,
+    6534,
+    2805,
+    6594,
+    2808,
+    2807,
+    2810
+   ],
+   "holdsPoint6511": false,
+   "holdsPoint6529": false,
+   "holdsPoint2863": false,
+   "says": "STATED by the second mouth's builder, 1:02 PM MT: a scratch print, no reader on any branch"
+  }
+ }
+}

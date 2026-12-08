@@ -1,0 +1,70 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ball_surface_move.py",
+ "before": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+ },
+ "after": {
+  "file": "tn.rough.glb",
+  "sha256": "1015a8a80a520228b92e74f78645353366fe0664c6f68ac87daed064b1f63b82"
+ },
+ "box": "16 mm to either side and 7 mm above and below the ball's middle, seen from the front, grid 0.25 mm; the reader's own box, not read from the skin",
+ "balls": {
+  "eyeball_L": {
+   "middleMovedMm": 0.0,
+   "theNodesOwnTurnDiffersByDeg": 0.0,
+   "radiiMm": {
+    "least": 23.5,
+    "middle": 23.64,
+    "most": 25.1
+   },
+   "frontMovesOverTheBoxMm": {
+    "most": 2.44,
+    "mostIsAtMmFromTheBallsMiddle": [
+     14.0,
+     -6.75
+    ],
+    "mostSigned": -2.44,
+    "middle": 0.164,
+    "placesMovedOver": {
+     "mm0_1": 4351,
+     "mm0_25": 3332,
+     "mm0_5": 2996,
+     "of": 7353
+    }
+   },
+   "frontMovesAtTheBoxsRimMm": {
+    "most": 2.44,
+    "middle": 0.763
+   }
+  },
+  "eyeball_R": {
+   "middleMovedMm": 0.0,
+   "theNodesOwnTurnDiffersByDeg": 0.0,
+   "radiiMm": {
+    "least": 23.5,
+    "middle": 23.64,
+    "most": 25.1
+   },
+   "frontMovesOverTheBoxMm": {
+    "most": 1.82,
+    "mostIsAtMmFromTheBallsMiddle": [
+     -14.5,
+     3.0
+    ],
+    "mostSigned": -1.82,
+    "middle": 0.115,
+    "placesMovedOver": {
+     "mm0_1": 3902,
+     "mm0_25": 2950,
+     "mm0_5": 2564,
+     "of": 7353
+    }
+   },
+   "frontMovesAtTheBoxsRimMm": {
+    "most": 1.8,
+    "middle": 0.554
+   }
+  }
+ }
+}

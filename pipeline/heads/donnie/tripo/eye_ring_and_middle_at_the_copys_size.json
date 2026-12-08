@@ -1,0 +1,1283 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_and_middle_at_the_copys_size.py",
+ "bar": null,
+ "reader": {
+  "path": "pipeline/look/read_eye_ring.py",
+  "of": "origin/agent/b1515-hair-and-sal ff7d6d88ad1f72167afc6246d93afe8d8af14668",
+  "sha256": "fd8fd87a5587b156fd8b3d4c22cb6b40075880dd8b1c2f1bbe312108ba152c3d",
+  "asked": "y0 y1 x0 x1 --json, once an eye"
+ },
+ "what": "each eye's ring and dark middle by the light's reader inside a box drawn by hand round that eye's dark disc, on the copy of F3 and on the page's still of the laugh's peak from the seat (26.3 handed to setCamera, 1600 x 900, the look held on the player): the same crop and size",
+ "copyOfF3": {
+  "picture": {
+   "file": "F3.png",
+   "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+  },
+  "eyes": {
+   "left": {
+    "box": [
+     1702,
+     344,
+     1743,
+     368
+    ],
+    "ringL": 20.5,
+    "darkMiddleL": 12.8,
+    "stepL": 7.6,
+    "ringLum": 49.9,
+    "darkMiddleLum": 33.8,
+    "ringOverDarkMiddleLum": 16.0,
+    "ringRgb": [
+     72.8,
+     40.8,
+     36.3
+    ],
+    "darkMiddleRgb": [
+     49.4,
+     27.4,
+     26.2
+    ],
+    "radiusPx": 16.1,
+    "ringPx": 214,
+    "darkMiddlePx": 71,
+    "darkPxOfTheBox": 491
+   },
+   "right": {
+    "box": [
+     1854,
+     345,
+     1893,
+     366
+    ],
+    "ringL": 19.3,
+    "darkMiddleL": 10.8,
+    "stepL": 8.5,
+    "ringLum": 47.4,
+    "darkMiddleLum": 29.7,
+    "ringOverDarkMiddleLum": 17.8,
+    "ringRgb": [
+     66.6,
+     39.9,
+     35.8
+    ],
+    "darkMiddleRgb": [
+     41.1,
+     24.8,
+     24.7
+    ],
+    "radiusPx": 16.3,
+    "ringPx": 206,
+    "darkMiddlePx": 72,
+    "darkPxOfTheBox": 499
+   }
+  }
+ },
+ "stillBoxes": {
+  "left": [
+   721,
+   384,
+   756,
+   406
+  ],
+  "right": [
+   864,
+   384,
+   900,
+   406
+  ]
+ },
+ "tiers": {
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "tier": "rough",
+   "gl": {
+    "still": {
+     "file": "rough.laugh.png",
+     "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.5,
+      "darkMiddleL": 12.8,
+      "stepL": 6.8,
+      "ringLum": 47.7,
+      "darkMiddleLum": 33.6,
+      "ringOverDarkMiddleLum": 14.1,
+      "ringRgb": [
+       71.3,
+       38.3,
+       33.8
+      ],
+      "darkMiddleRgb": [
+       48.1,
+       27.8,
+       25.1
+      ],
+      "radiusPx": 13.1,
+      "ringPx": 132,
+      "darkMiddlePx": 33,
+      "darkPxOfTheBox": 259
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.0,
+      "darkMiddleL": 9.1,
+      "stepL": 6.9,
+      "ringLum": 40.3,
+      "darkMiddleLum": 26.1,
+      "ringOverDarkMiddleLum": 14.2,
+      "ringRgb": [
+       59.8,
+       32.5,
+       29.2
+      ],
+      "darkMiddleRgb": [
+       39.4,
+       20.6,
+       19.6
+      ],
+      "radiusPx": 13.8,
+      "ringPx": 112,
+      "darkMiddlePx": 52,
+      "darkPxOfTheBox": 304
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.laugh.ss.png",
+     "sha256": "b1d596271b89a3b6127ef477da67669611f59287d83a2107b5040d4f8eabfcf8"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.4,
+      "darkMiddleL": 13.0,
+      "stepL": 6.4,
+      "ringLum": 47.3,
+      "darkMiddleLum": 34.1,
+      "ringOverDarkMiddleLum": 13.2,
+      "ringRgb": [
+       70.9,
+       38.0,
+       33.6
+      ],
+      "darkMiddleRgb": [
+       48.7,
+       28.4,
+       25.5
+      ],
+      "radiusPx": 13.2,
+      "ringPx": 134,
+      "darkMiddlePx": 32,
+      "darkPxOfTheBox": 258
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.1,
+      "darkMiddleL": 9.1,
+      "stepL": 7.0,
+      "ringLum": 40.4,
+      "darkMiddleLum": 26.1,
+      "ringOverDarkMiddleLum": 14.3,
+      "ringRgb": [
+       60.0,
+       32.6,
+       29.3
+      ],
+      "darkMiddleRgb": [
+       39.5,
+       20.6,
+       19.6
+      ],
+      "radiusPx": 13.7,
+      "ringPx": 112,
+      "darkMiddlePx": 53,
+      "darkPxOfTheBox": 306
+     }
+    }
+   }
+  },
+  "film": {
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "tier": "film",
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61"
+    },
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 13.9,
+      "darkMiddleL": 1.7,
+      "stepL": 12.2,
+      "ringLum": 34.8,
+      "darkMiddleLum": 6.5,
+      "ringOverDarkMiddleLum": 28.3,
+      "ringRgb": [
+       60.2,
+       25.2,
+       17.8
+      ],
+      "darkMiddleRgb": [
+       9.4,
+       5.7,
+       3.3
+      ],
+      "radiusPx": 12.7,
+      "ringPx": 88,
+      "darkMiddlePx": 36,
+      "darkPxOfTheBox": 205
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 12.5,
+      "darkMiddleL": 0.1,
+      "stepL": 12.5,
+      "ringLum": 31.9,
+      "darkMiddleLum": 0.3,
+      "ringOverDarkMiddleLum": 31.7,
+      "ringRgb": [
+       56.5,
+       22.6,
+       15.6
+      ],
+      "darkMiddleRgb": [
+       0.5,
+       0.2,
+       0.0
+      ],
+      "radiusPx": 13.8,
+      "ringPx": 111,
+      "darkMiddlePx": 53,
+      "darkPxOfTheBox": 288
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f"
+    },
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 13.9,
+      "darkMiddleL": 1.7,
+      "stepL": 12.2,
+      "ringLum": 34.9,
+      "darkMiddleLum": 6.5,
+      "ringOverDarkMiddleLum": 28.3,
+      "ringRgb": [
+       60.4,
+       25.2,
+       17.8
+      ],
+      "darkMiddleRgb": [
+       9.4,
+       5.7,
+       3.3
+      ],
+      "radiusPx": 12.7,
+      "ringPx": 88,
+      "darkMiddlePx": 36,
+      "darkPxOfTheBox": 205
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 12.6,
+      "darkMiddleL": 0.1,
+      "stepL": 12.5,
+      "ringLum": 32.0,
+      "darkMiddleLum": 0.3,
+      "ringOverDarkMiddleLum": 31.7,
+      "ringRgb": [
+       56.6,
+       22.6,
+       15.6
+      ],
+      "darkMiddleRgb": [
+       0.6,
+       0.2,
+       0.0
+      ],
+      "radiusPx": 13.8,
+      "ringPx": 111,
+      "darkMiddlePx": 54,
+      "darkPxOfTheBox": 288
+     }
+    }
+   }
+  }
+ },
+ "trials": {
+  "filmTwinNotLanded": {
+   "headSha256": "3cda7ed3beb86b9c170aee7e8da6ab8c351f32a7827abe040ff8242dd6593967",
+   "tier": "film",
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "4ac46ad0f0b82d6ff561e313ce78eb3a48c7650eb9d61117a11dde0e202b21b9"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 20.0,
+      "darkMiddleL": 13.5,
+      "stepL": 6.5,
+      "ringLum": 48.9,
+      "darkMiddleLum": 35.1,
+      "ringOverDarkMiddleLum": 13.8,
+      "ringRgb": [
+       71.4,
+       39.9,
+       36.0
+      ],
+      "darkMiddleRgb": [
+       50.1,
+       29.1,
+       26.3
+      ],
+      "radiusPx": 13.2,
+      "ringPx": 105,
+      "darkMiddlePx": 34,
+      "darkPxOfTheBox": 222
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.5,
+      "darkMiddleL": 9.4,
+      "stepL": 7.1,
+      "ringLum": 41.3,
+      "darkMiddleLum": 26.7,
+      "ringOverDarkMiddleLum": 14.6,
+      "ringRgb": [
+       60.7,
+       33.6,
+       30.4
+      ],
+      "darkMiddleRgb": [
+       40.1,
+       21.2,
+       20.0
+      ],
+      "radiusPx": 13.9,
+      "ringPx": 110,
+      "darkMiddlePx": 53,
+      "darkPxOfTheBox": 284
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "23518c377f434bc4c4cc4d2385c5d8e39b2ebe9c81578548d7908cfc44140b9b"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 20.0,
+      "darkMiddleL": 13.5,
+      "stepL": 6.6,
+      "ringLum": 48.9,
+      "darkMiddleLum": 35.1,
+      "ringOverDarkMiddleLum": 13.8,
+      "ringRgb": [
+       71.5,
+       39.9,
+       36.0
+      ],
+      "darkMiddleRgb": [
+       50.1,
+       29.1,
+       26.3
+      ],
+      "radiusPx": 13.3,
+      "ringPx": 105,
+      "darkMiddlePx": 34,
+      "darkPxOfTheBox": 221
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.5,
+      "darkMiddleL": 9.4,
+      "stepL": 7.1,
+      "ringLum": 41.4,
+      "darkMiddleLum": 26.7,
+      "ringOverDarkMiddleLum": 14.7,
+      "ringRgb": [
+       60.8,
+       33.6,
+       30.4
+      ],
+      "darkMiddleRgb": [
+       40.1,
+       21.2,
+       20.0
+      ],
+      "radiusPx": 13.9,
+      "ringPx": 110,
+      "darkMiddlePx": 53,
+      "darkPxOfTheBox": 284
+     }
+    }
+   }
+  },
+  "filmF3sHueNotLanded": {
+   "headSha256": "50e8e695d8c5a72388fb0963a818f1b6ad7895e0577fb9b82e00adca035c029c",
+   "tier": "film",
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "29e94161f693b1828b464bbe021f861504b9d1f9b14e74a1c71e1d583f95fd19"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.5,
+      "darkMiddleL": 13.9,
+      "stepL": 5.6,
+      "ringLum": 46.9,
+      "darkMiddleLum": 35.4,
+      "ringOverDarkMiddleLum": 11.5,
+      "ringRgb": [
+       74.3,
+       37.0,
+       25.8
+      ],
+      "darkMiddleRgb": [
+       55.2,
+       28.4,
+       19.3
+      ],
+      "radiusPx": 13.1,
+      "ringPx": 95,
+      "darkMiddlePx": 33,
+      "darkPxOfTheBox": 212
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.7,
+      "darkMiddleL": 9.8,
+      "stepL": 7.0,
+      "ringLum": 41.1,
+      "darkMiddleLum": 26.8,
+      "ringOverDarkMiddleLum": 14.2,
+      "ringRgb": [
+       65.7,
+       32.2,
+       22.2
+      ],
+      "darkMiddleRgb": [
+       44.9,
+       20.3,
+       13.1
+      ],
+      "radiusPx": 13.8,
+      "ringPx": 109,
+      "darkMiddlePx": 50,
+      "darkPxOfTheBox": 282
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "b01564ba57715a1b211b042de5effba096d79b871260aa4acb59b03d30541218"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.5,
+      "darkMiddleL": 14.0,
+      "stepL": 5.5,
+      "ringLum": 46.8,
+      "darkMiddleLum": 35.5,
+      "ringOverDarkMiddleLum": 11.3,
+      "ringRgb": [
+       74.4,
+       36.9,
+       25.7
+      ],
+      "darkMiddleRgb": [
+       55.5,
+       28.5,
+       19.4
+      ],
+      "radiusPx": 13.1,
+      "ringPx": 97,
+      "darkMiddlePx": 34,
+      "darkPxOfTheBox": 211
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.9,
+      "darkMiddleL": 9.9,
+      "stepL": 7.0,
+      "ringLum": 41.4,
+      "darkMiddleLum": 27.1,
+      "ringOverDarkMiddleLum": 14.3,
+      "ringRgb": [
+       66.1,
+       32.5,
+       22.4
+      ],
+      "darkMiddleRgb": [
+       45.2,
+       20.5,
+       13.2
+      ],
+      "radiusPx": 13.9,
+      "ringPx": 109,
+      "darkMiddlePx": 52,
+      "darkPxOfTheBox": 283
+     }
+    }
+   }
+  },
+  "roughF3sHueNotLanded": {
+   "headSha256": "453e4d14a7a4dc6f8397eb5a1623edced6f42a0bb1823bf3c5c3a627a9c9e4d0",
+   "tier": "rough",
+   "gl": {
+    "still": {
+     "file": "rough.laugh.png",
+     "sha256": "852febd5fc94222207b83aeca574ed14fd4b503328001b43f1fa9d0320c24b63"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.2,
+      "darkMiddleL": 13.0,
+      "stepL": 6.2,
+      "ringLum": 46.2,
+      "darkMiddleLum": 33.6,
+      "ringOverDarkMiddleLum": 12.6,
+      "ringRgb": [
+       74.4,
+       36.0,
+       24.7
+      ],
+      "darkMiddleRgb": [
+       52.8,
+       26.8,
+       18.2
+      ],
+      "radiusPx": 12.9,
+      "ringPx": 124,
+      "darkMiddlePx": 35,
+      "darkPxOfTheBox": 249
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.6,
+      "darkMiddleL": 9.6,
+      "stepL": 7.0,
+      "ringLum": 40.8,
+      "darkMiddleLum": 26.4,
+      "ringOverDarkMiddleLum": 14.3,
+      "ringRgb": [
+       65.4,
+       31.9,
+       21.8
+      ],
+      "darkMiddleRgb": [
+       44.5,
+       19.9,
+       12.8
+      ],
+      "radiusPx": 13.8,
+      "ringPx": 112,
+      "darkMiddlePx": 51,
+      "darkPxOfTheBox": 304
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.laugh.ss.png",
+     "sha256": "d1e9018e5cf68842daba64e6399e736fe574dc787a56af8fa1e3c03b23857b6b"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "px": [
+     1600,
+     900
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       721,
+       384,
+       756,
+       406
+      ],
+      "ringL": 19.1,
+      "darkMiddleL": 13.1,
+      "stepL": 6.0,
+      "ringLum": 45.9,
+      "darkMiddleLum": 33.6,
+      "ringOverDarkMiddleLum": 12.3,
+      "ringRgb": [
+       74.0,
+       35.7,
+       24.3
+      ],
+      "darkMiddleRgb": [
+       52.8,
+       26.8,
+       18.2
+      ],
+      "radiusPx": 13.1,
+      "ringPx": 125,
+      "darkMiddlePx": 35,
+      "darkPxOfTheBox": 249
+     },
+     "right": {
+      "box": [
+       864,
+       384,
+       900,
+       406
+      ],
+      "ringL": 16.7,
+      "darkMiddleL": 9.6,
+      "stepL": 7.1,
+      "ringLum": 40.9,
+      "darkMiddleLum": 26.5,
+      "ringOverDarkMiddleLum": 14.4,
+      "ringRgb": [
+       65.6,
+       32.0,
+       21.9
+      ],
+      "darkMiddleRgb": [
+       44.6,
+       20.0,
+       12.8
+      ],
+      "radiusPx": 13.7,
+      "ringPx": 112,
+      "darkMiddlePx": 52,
+      "darkPxOfTheBox": 306
+     }
+    }
+   }
+  }
+ }
+}

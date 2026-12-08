@@ -1,0 +1,1080 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__laughing_eyes_after_5a317aaf.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__laughing_eyes_after_5a317aaf.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__laughing_eyes_after_5a317aaf.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "scowl__laughing_eyes_after_5a317aaf.png",
+   "target": "F3.png, tile F3_scowl (pixels [340, 1041, 860, 1631] of the sheet)",
+   "view": "preset_scowl",
+   "preset": "scowl",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.6,
+    "nearestOtherTileDiffers": 16.64,
+    "same": true
+   }
+  },
+  {
+   "file": "side_eye__laughing_eyes_after_5a317aaf.png",
+   "target": "F3.png, tile F3_side_eye (pixels [1540, 1048, 2054, 1631] of the sheet)",
+   "view": "preset_side_eye",
+   "preset": "sceptical side-eye",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.77,
+    "nearestOtherTileDiffers": 23.64,
+    "same": true
+   }
+  },
+  {
+   "file": "three_quarter__laughing_eyes_after_5a317aaf.png",
+   "target": null,
+   "view": "threequarter",
+   "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   }
+  }
+ ],
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "measuredOnThisCommit": {
+  "commit": "5a317aaf8ca8125db4a09e4cc15ea2404452093c",
+  "changes": 0,
+  "files": {
+   "public/assets/men/donnie-head.film.glb": "d9e9b90ee30bc3abb0f1cfabc79c938f2d93ff4572846d12741a40ec96ee073c",
+   "public/assets/men/donnie-head.rough.glb": "e6db25aec8aa3ca88b5d422aec5b9c8e450f189fb74a419bebf1f6be031478f8"
+  },
+  "eyeMap": {
+   "tool": "eye_map.py, lines 0.3 mm apart from the front; counts of lines that reach the ball before any skin, by where on the ball they land. The ball is taken as not turned: in the side-eye its own turn is not in these counts.",
+   "film": {
+    "rest eyeball_L": {
+     "iris": {
+      "lines": 2563,
+      "squareMm": 230.67
+     },
+     "white": {
+      "lines": 2243,
+      "squareMm": 201.87
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "rest eyeball_R": {
+     "iris": {
+      "lines": 2561,
+      "squareMm": 230.49
+     },
+     "white": {
+      "lines": 2245,
+      "squareMm": 202.05
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "eyeBlinkLeft=1,eyeBlinkRight=1 eyeball_L": {
+     "iris": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "white": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "eyeBlinkLeft=1,eyeBlinkRight=1 eyeball_R": {
+     "iris": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "white": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "open laugh eyeball_L": {
+     "iris": {
+      "lines": 1996,
+      "squareMm": 179.64
+     },
+     "white": {
+      "lines": 802,
+      "squareMm": 72.18
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "open laugh eyeball_R": {
+     "iris": {
+      "lines": 1978,
+      "squareMm": 178.02
+     },
+     "white": {
+      "lines": 773,
+      "squareMm": 69.57
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "scowl eyeball_L": {
+     "iris": {
+      "lines": 1788,
+      "squareMm": 160.92
+     },
+     "white": {
+      "lines": 1406,
+      "squareMm": 126.54
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "scowl eyeball_R": {
+     "iris": {
+      "lines": 1786,
+      "squareMm": 160.74
+     },
+     "white": {
+      "lines": 1406,
+      "squareMm": 126.54
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "sceptical side-eye eyeball_L": {
+     "iris": {
+      "lines": 2419,
+      "squareMm": 217.71
+     },
+     "white": {
+      "lines": 2191,
+      "squareMm": 197.19
+     },
+     "side": {
+      "lines": 34,
+      "squareMm": 3.06
+     }
+    },
+    "sceptical side-eye eyeball_R": {
+     "iris": {
+      "lines": 1752,
+      "squareMm": 157.68
+     },
+     "white": {
+      "lines": 1293,
+      "squareMm": 116.37
+     },
+     "side": {
+      "lines": 7,
+      "squareMm": 0.63
+     }
+    }
+   },
+   "rough": {
+    "rest eyeball_L": {
+     "iris": {
+      "lines": 2560,
+      "squareMm": 230.4
+     },
+     "white": {
+      "lines": 2245,
+      "squareMm": 202.05
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "rest eyeball_R": {
+     "iris": {
+      "lines": 2561,
+      "squareMm": 230.49
+     },
+     "white": {
+      "lines": 2246,
+      "squareMm": 202.14
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "eyeBlinkLeft=1,eyeBlinkRight=1 eyeball_L": {
+     "iris": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "white": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "eyeBlinkLeft=1,eyeBlinkRight=1 eyeball_R": {
+     "iris": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "white": {
+      "lines": 0,
+      "squareMm": 0.0
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "open laugh eyeball_L": {
+     "iris": {
+      "lines": 1977,
+      "squareMm": 177.93
+     },
+     "white": {
+      "lines": 724,
+      "squareMm": 65.16
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "open laugh eyeball_R": {
+     "iris": {
+      "lines": 1962,
+      "squareMm": 176.58
+     },
+     "white": {
+      "lines": 674,
+      "squareMm": 60.66
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "scowl eyeball_L": {
+     "iris": {
+      "lines": 1792,
+      "squareMm": 161.28
+     },
+     "white": {
+      "lines": 1433,
+      "squareMm": 128.97
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "scowl eyeball_R": {
+     "iris": {
+      "lines": 1791,
+      "squareMm": 161.19
+     },
+     "white": {
+      "lines": 1432,
+      "squareMm": 128.88
+     },
+     "side": {
+      "lines": 0,
+      "squareMm": 0.0
+     }
+    },
+    "sceptical side-eye eyeball_L": {
+     "iris": {
+      "lines": 2420,
+      "squareMm": 217.8
+     },
+     "white": {
+      "lines": 2194,
+      "squareMm": 197.46
+     },
+     "side": {
+      "lines": 34,
+      "squareMm": 3.06
+     }
+    },
+    "sceptical side-eye eyeball_R": {
+     "iris": {
+      "lines": 1756,
+      "squareMm": 158.04
+     },
+     "white": {
+      "lines": 1295,
+      "squareMm": 116.55
+     },
+     "side": {
+      "lines": 7,
+      "squareMm": 0.63
+     }
+    }
+   },
+   "before8af56a3e_openLaughWhiteLines": {
+    "film": [
+     1282,
+     1280
+    ]
+   }
+  },
+  "lidLines": {
+   "tool": "lid_lines.py on this KEY's rest_front and laugh pairs; the full rows are in lid_lines__*.json and the lines are drawn in lid_lines__*.png (a lower-line number counts only where the green lies on the lid)",
+   "film": {
+    "laughOverRest": {
+     "sheet": {
+      "pictureLeft": {
+       "lowerLidRiseMm": 3.86,
+       "upperLidDropMm": -0.1,
+       "width": 0.963,
+       "openingAtMiddle": 0.751,
+       "openingAtEnds": 0.834
+      },
+      "pictureRight": {
+       "lowerLidRiseMm": 4.59,
+       "upperLidDropMm": 0.35,
+       "width": 1.127,
+       "openingAtMiddle": 0.674,
+       "openingAtEnds": 0.712
+      }
+     },
+     "render": {
+      "pictureLeft": {
+       "lowerLidRiseMm": 3.68,
+       "upperLidDropMm": 0.22,
+       "width": 0.747,
+       "openingAtMiddle": 0.745,
+       "openingAtEnds": 0.718
+      },
+      "pictureRight": {
+       "lowerLidRiseMm": 3.62,
+       "upperLidDropMm": 0.29,
+       "width": 0.765,
+       "openingAtMiddle": 0.745,
+       "openingAtEnds": 0.68
+      }
+     }
+    },
+    "asAReaderMeasuresIt": {
+     "rest": {
+      "sheet": {
+       "irisToIrisPx": 184,
+       "pictureLeft": {
+        "upperArchPx": 2.11,
+        "upperArchOverIrisDistance": 0.0115,
+        "lowerArchPx": -8.15,
+        "lowerArchOverIrisDistance": -0.0443,
+        "widthPx": 82,
+        "widthOverIrisDistance": 0.446,
+        "upperArchOverWidth": 0.0257,
+        "lowerArchOverWidth": -0.0994,
+        "openingAtMiddlePx": 30.23,
+        "openingAtMiddleOverIrisDistance": 0.1643,
+        "openingAtEndsPx": [
+         25.78,
+         14.16
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 3.36,
+        "upperArchOverIrisDistance": 0.0183,
+        "lowerArchPx": -4.44,
+        "lowerArchOverIrisDistance": -0.0241,
+        "widthPx": 79,
+        "widthOverIrisDistance": 0.429,
+        "upperArchOverWidth": 0.0425,
+        "lowerArchOverWidth": -0.0562,
+        "openingAtMiddlePx": 30.31,
+        "openingAtMiddleOverIrisDistance": 0.1647,
+        "openingAtEndsPx": [
+         19.55,
+         25.48
+        ]
+       }
+      },
+      "render": {
+       "irisToIrisPx": 185,
+       "pictureLeft": {
+        "upperArchPx": 1.75,
+        "upperArchOverIrisDistance": 0.0095,
+        "lowerArchPx": -5.74,
+        "lowerArchOverIrisDistance": -0.031,
+        "widthPx": 87,
+        "widthOverIrisDistance": 0.47,
+        "upperArchOverWidth": 0.0201,
+        "lowerArchOverWidth": -0.066,
+        "openingAtMiddlePx": 30.57,
+        "openingAtMiddleOverIrisDistance": 0.1652,
+        "openingAtEndsPx": [
+         27.8,
+         18.36
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 1.34,
+        "upperArchOverIrisDistance": 0.0072,
+        "lowerArchPx": -3.19,
+        "lowerArchOverIrisDistance": -0.0172,
+        "widthPx": 85,
+        "widthOverIrisDistance": 0.459,
+        "upperArchOverWidth": 0.0158,
+        "lowerArchOverWidth": -0.0375,
+        "openingAtMiddlePx": 30.61,
+        "openingAtMiddleOverIrisDistance": 0.1655,
+        "openingAtEndsPx": [
+         25.98,
+         26.18
+        ]
+       }
+      }
+     },
+     "laugh": {
+      "sheet": {
+       "irisToIrisPx": 178,
+       "pictureLeft": {
+        "upperArchPx": 3.33,
+        "upperArchOverIrisDistance": 0.0187,
+        "lowerArchPx": -2.71,
+        "lowerArchOverIrisDistance": -0.0152,
+        "widthPx": 79,
+        "widthOverIrisDistance": 0.444,
+        "upperArchOverWidth": 0.0422,
+        "lowerArchOverWidth": -0.0343,
+        "openingAtMiddlePx": 22.7,
+        "openingAtMiddleOverIrisDistance": 0.1275,
+        "openingAtEndsPx": [
+         17.69,
+         15.62
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 2.05,
+        "upperArchOverIrisDistance": 0.0115,
+        "lowerArchPx": -2.36,
+        "lowerArchOverIrisDistance": -0.0133,
+        "widthPx": 89,
+        "widthOverIrisDistance": 0.5,
+        "upperArchOverWidth": 0.023,
+        "lowerArchOverWidth": -0.0265,
+        "openingAtMiddlePx": 20.43,
+        "openingAtMiddleOverIrisDistance": 0.1148,
+        "openingAtEndsPx": [
+         12.78,
+         19.26
+        ]
+       }
+      },
+      "render": {
+       "irisToIrisPx": 185,
+       "pictureLeft": {
+        "upperArchPx": 3.4,
+        "upperArchOverIrisDistance": 0.0184,
+        "lowerArchPx": -2.8,
+        "lowerArchOverIrisDistance": -0.0151,
+        "widthPx": 65,
+        "widthOverIrisDistance": 0.351,
+        "upperArchOverWidth": 0.0523,
+        "lowerArchOverWidth": -0.0431,
+        "openingAtMiddlePx": 22.76,
+        "openingAtMiddleOverIrisDistance": 0.123,
+        "openingAtEndsPx": [
+         15.37,
+         17.76
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 2.54,
+        "upperArchOverIrisDistance": 0.0137,
+        "lowerArchPx": -2.51,
+        "lowerArchOverIrisDistance": -0.0136,
+        "widthPx": 65,
+        "widthOverIrisDistance": 0.351,
+        "upperArchOverWidth": 0.0391,
+        "lowerArchOverWidth": -0.0386,
+        "openingAtMiddlePx": 22.79,
+        "openingAtMiddleOverIrisDistance": 0.1232,
+        "openingAtEndsPx": [
+         17.82,
+         17.65
+        ]
+       }
+      }
+     },
+     "lowerLidRiseAtTheIrisMiddle": {
+      "sheet": {
+       "pictureLeft": {
+        "px": 7.73,
+        "overIrisDistance": 0.042,
+        "mm": 3.86
+       },
+       "pictureRight": {
+        "px": 9.18,
+        "overIrisDistance": 0.0499,
+        "mm": 4.59
+       }
+      },
+      "render": {
+       "pictureLeft": {
+        "px": 7.37,
+        "overIrisDistance": 0.0398,
+        "mm": 3.68
+       },
+       "pictureRight": {
+        "px": 7.23,
+        "overIrisDistance": 0.0391,
+        "mm": 3.62
+       }
+      }
+     },
+     "note": "px as lid_lines.py reads them on the pair as drawn (each half 600 x 680); the share is of the distance between the two iris middles of that half in that face; mm are px / 2 on both halves (the render is drawn at 2 px a millimetre and the sheet's tile is set to the same eye distance). archPx over the 20 columns to each side of the iris's middle: plus bows up, minus sags."
+    }
+   },
+   "rough": {
+    "laughOverRest": {
+     "sheet": {
+      "pictureLeft": {
+       "lowerLidRiseMm": 3.86,
+       "upperLidDropMm": -0.1,
+       "width": 0.963,
+       "openingAtMiddle": 0.751,
+       "openingAtEnds": 0.834
+      },
+      "pictureRight": {
+       "lowerLidRiseMm": 4.59,
+       "upperLidDropMm": 0.35,
+       "width": 1.127,
+       "openingAtMiddle": 0.674,
+       "openingAtEnds": 0.712
+      }
+     },
+     "render": {
+      "pictureLeft": {
+       "lowerLidRiseMm": 4.12,
+       "upperLidDropMm": -0.46,
+       "width": 0.742,
+       "openingAtMiddle": 0.756,
+       "openingAtEnds": 0.664
+      },
+      "pictureRight": {
+       "lowerLidRiseMm": 3.68,
+       "upperLidDropMm": 0.19,
+       "width": 0.786,
+       "openingAtMiddle": 0.745,
+       "openingAtEnds": 0.695
+      }
+     }
+    },
+    "asAReaderMeasuresIt": {
+     "rest": {
+      "sheet": {
+       "irisToIrisPx": 184,
+       "pictureLeft": {
+        "upperArchPx": 2.11,
+        "upperArchOverIrisDistance": 0.0115,
+        "lowerArchPx": -8.15,
+        "lowerArchOverIrisDistance": -0.0443,
+        "widthPx": 82,
+        "widthOverIrisDistance": 0.446,
+        "upperArchOverWidth": 0.0257,
+        "lowerArchOverWidth": -0.0994,
+        "openingAtMiddlePx": 30.23,
+        "openingAtMiddleOverIrisDistance": 0.1643,
+        "openingAtEndsPx": [
+         25.78,
+         14.16
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 3.36,
+        "upperArchOverIrisDistance": 0.0183,
+        "lowerArchPx": -4.44,
+        "lowerArchOverIrisDistance": -0.0241,
+        "widthPx": 79,
+        "widthOverIrisDistance": 0.429,
+        "upperArchOverWidth": 0.0425,
+        "lowerArchOverWidth": -0.0562,
+        "openingAtMiddlePx": 30.31,
+        "openingAtMiddleOverIrisDistance": 0.1647,
+        "openingAtEndsPx": [
+         19.55,
+         25.48
+        ]
+       }
+      },
+      "render": {
+       "irisToIrisPx": 184,
+       "pictureLeft": {
+        "upperArchPx": 1.65,
+        "upperArchOverIrisDistance": 0.009,
+        "lowerArchPx": -5.14,
+        "lowerArchOverIrisDistance": -0.0279,
+        "widthPx": 89,
+        "widthOverIrisDistance": 0.484,
+        "upperArchOverWidth": 0.0185,
+        "lowerArchOverWidth": -0.0578,
+        "openingAtMiddlePx": 30.1,
+        "openingAtMiddleOverIrisDistance": 0.1636,
+        "openingAtEndsPx": [
+         27.77,
+         18.86
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 1.76,
+        "upperArchOverIrisDistance": 0.0096,
+        "lowerArchPx": -3.62,
+        "lowerArchOverIrisDistance": -0.0197,
+        "widthPx": 84,
+        "widthOverIrisDistance": 0.457,
+        "upperArchOverWidth": 0.021,
+        "lowerArchOverWidth": -0.0431,
+        "openingAtMiddlePx": 30.42,
+        "openingAtMiddleOverIrisDistance": 0.1653,
+        "openingAtEndsPx": [
+         24.36,
+         25.71
+        ]
+       }
+      }
+     },
+     "laugh": {
+      "sheet": {
+       "irisToIrisPx": 178,
+       "pictureLeft": {
+        "upperArchPx": 3.33,
+        "upperArchOverIrisDistance": 0.0187,
+        "lowerArchPx": -2.71,
+        "lowerArchOverIrisDistance": -0.0152,
+        "widthPx": 79,
+        "widthOverIrisDistance": 0.444,
+        "upperArchOverWidth": 0.0422,
+        "lowerArchOverWidth": -0.0343,
+        "openingAtMiddlePx": 22.7,
+        "openingAtMiddleOverIrisDistance": 0.1275,
+        "openingAtEndsPx": [
+         17.69,
+         15.62
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 2.05,
+        "upperArchOverIrisDistance": 0.0115,
+        "lowerArchPx": -2.36,
+        "lowerArchOverIrisDistance": -0.0133,
+        "widthPx": 89,
+        "widthOverIrisDistance": 0.5,
+        "upperArchOverWidth": 0.023,
+        "lowerArchOverWidth": -0.0265,
+        "openingAtMiddlePx": 20.43,
+        "openingAtMiddleOverIrisDistance": 0.1148,
+        "openingAtEndsPx": [
+         12.78,
+         19.26
+        ]
+       }
+      },
+      "render": {
+       "irisToIrisPx": 186,
+       "pictureLeft": {
+        "upperArchPx": 4.7,
+        "upperArchOverIrisDistance": 0.0253,
+        "lowerArchPx": -2.59,
+        "lowerArchOverIrisDistance": -0.0139,
+        "widthPx": 66,
+        "widthOverIrisDistance": 0.355,
+        "upperArchOverWidth": 0.0712,
+        "lowerArchOverWidth": -0.0392,
+        "openingAtMiddlePx": 22.77,
+        "openingAtMiddleOverIrisDistance": 0.1224,
+        "openingAtEndsPx": [
+         14.09,
+         16.87
+        ]
+       },
+       "pictureRight": {
+        "upperArchPx": 3.37,
+        "upperArchOverIrisDistance": 0.0181,
+        "lowerArchPx": -1.89,
+        "lowerArchOverIrisDistance": -0.0102,
+        "widthPx": 66,
+        "widthOverIrisDistance": 0.355,
+        "upperArchOverWidth": 0.0511,
+        "lowerArchOverWidth": -0.0286,
+        "openingAtMiddlePx": 22.66,
+        "openingAtMiddleOverIrisDistance": 0.1218,
+        "openingAtEndsPx": [
+         18.37,
+         16.44
+        ]
+       }
+      }
+     },
+     "lowerLidRiseAtTheIrisMiddle": {
+      "sheet": {
+       "pictureLeft": {
+        "px": 7.73,
+        "overIrisDistance": 0.042,
+        "mm": 3.86
+       },
+       "pictureRight": {
+        "px": 9.18,
+        "overIrisDistance": 0.0499,
+        "mm": 4.59
+       }
+      },
+      "render": {
+       "pictureLeft": {
+        "px": 8.24,
+        "overIrisDistance": 0.0448,
+        "mm": 4.12
+       },
+       "pictureRight": {
+        "px": 7.36,
+        "overIrisDistance": 0.04,
+        "mm": 3.68
+       }
+      }
+     },
+     "note": "px as lid_lines.py reads them on the pair as drawn (each half 600 x 680); the share is of the distance between the two iris middles of that half in that face; mm are px / 2 on both halves (the render is drawn at 2 px a millimetre and the sheet's tile is set to the same eye distance). archPx over the 20 columns to each side of the iris's middle: plus bows up, minus sags."
+    }
+   }
+  },
+  "socketAgainstCheek": {
+   "tool": "socket_cheek.py on this KEY's rest_front pair, under the proofs' light (not the room's lamp); the light builder's boxes for F3's rest tile, read on both halves",
+   "film": {
+    "sheet": {
+     "upperOverCheek": 0.589,
+     "lowerOverCheek": 1.033,
+     "meanOverCheek": 0.811
+    },
+    "render": {
+     "upperOverCheek": 0.602,
+     "lowerOverCheek": 1.229,
+     "meanOverCheek": 0.915
+    }
+   },
+   "rough": {
+    "sheet": {
+     "upperOverCheek": 0.589,
+     "lowerOverCheek": 1.033,
+     "meanOverCheek": 0.811
+    },
+    "render": {
+     "upperOverCheek": 0.679,
+     "lowerOverCheek": 1.193,
+     "meanOverCheek": 0.936
+    }
+   },
+   "statedByTheLightBuilderInTheRoom": "film head of the join's 83b22986 from the seat at 3x: upper 0.141, lower 2.024, mean 1.082; F3 0.595, 1.025, 0.810 (STATED by /root/world_light_m193, not measured here)"
+  },
+  "metrics": {
+   "files": {
+    "film": "metrics__laughing_eyes_film_5a317aaf.json",
+    "rough": "metrics__laughing_eyes_rough_5a317aaf.json"
+   },
+   "points": {
+    "film": 29628,
+    "rough": 7441
+   },
+   "bytes": {
+    "film": 9210528,
+    "rough": 2662652
+   },
+   "closeFully": {
+    "film": true,
+    "rough": true
+   },
+   "stretchOfTheShapesThatChanged": {
+    "film": {
+     "mouthSmileLeft": {
+      "worstStretch": 9.341,
+      "worstSqueeze": 0.079,
+      "stretch99": 1.782,
+      "squeeze01": 0.54,
+      "stretchedShare": 0.0721,
+      "squeezedShare": 0.0565
+     },
+     "mouthSmileRight": {
+      "worstStretch": 9.906,
+      "worstSqueeze": 0.063,
+      "stretch99": 1.782,
+      "squeeze01": 0.541,
+      "stretchedShare": 0.0721,
+      "squeezedShare": 0.0568
+     },
+     "cheekSquintLeft": {
+      "worstStretch": 17.972,
+      "worstSqueeze": 0.044,
+      "stretch99": 1.535,
+      "squeeze01": 0.47,
+      "stretchedShare": 0.034,
+      "squeezedShare": 0.047
+     },
+     "cheekSquintRight": {
+      "worstStretch": 16.185,
+      "worstSqueeze": 0.039,
+      "stretch99": 1.549,
+      "squeeze01": 0.457,
+      "stretchedShare": 0.0346,
+      "squeezedShare": 0.0473
+     }
+    },
+    "rough": {
+     "mouthSmileLeft": {
+      "worstStretch": 8.242,
+      "worstSqueeze": 0.163,
+      "stretch99": 1.625,
+      "squeeze01": 0.615,
+      "stretchedShare": 0.0501,
+      "squeezedShare": 0.0425
+     },
+     "mouthSmileRight": {
+      "worstStretch": 21.809,
+      "worstSqueeze": 0.12,
+      "stretch99": 1.652,
+      "squeeze01": 0.598,
+      "stretchedShare": 0.0501,
+      "squeezedShare": 0.0393
+     },
+     "cheekSquintLeft": {
+      "worstStretch": 4.551,
+      "worstSqueeze": 0.016,
+      "stretch99": 1.457,
+      "squeeze01": 0.488,
+      "stretchedShare": 0.0335,
+      "squeezedShare": 0.042
+     },
+     "cheekSquintRight": {
+      "worstStretch": 29.341,
+      "worstSqueeze": 0.058,
+      "stretch99": 1.475,
+      "squeeze01": 0.49,
+      "stretchedShare": 0.0324,
+      "squeezedShare": 0.0426
+     }
+    }
+   },
+   "against8af56a3e": "film: cheekSquint worst stretch 50.4 / 43.9 -> 18.0 / 16.2, squeeze01 0.525 -> 0.47 / 0.457; mouthSmile squeeze01 0.587 -> 0.54. rough: cheekSquintRight worst stretch 6.2 -> 29.3, mouthSmileRight 8.6 -> 21.8 (one triangle each), cheekSquintLeft worst squeeze 0.066 -> 0.016; one more gum point inside the mouth's lining in cheekSquintLeft (1 -> 2, 0.47 mm deep). Every other number of metrics.py is within 3 percent of 8af56a3e's."
+  },
+  "shapesThatDifferFrom8af56a3e": "film head, any point by more than 0.02 mm: mouthSmileLeft, mouthSmileRight, cheekSquintLeft, cheekSquintRight; no other (the three visemes that mix the smile are point for point the same)"
+ },
+ "otherPictures": {
+  "laugh__8af56a3e_then_5a317aaf.png": "left the film file of 8af56a3e, middle the film file of this commit, right the sheet's panel F3_laugh",
+  "rest_front__8af56a3e_then_5a317aaf.png": "the same for the rest face and F3_rest",
+  "eyes_laugh_at_3x__sheet_film_8af56a3e_film_5a317aaf_rough_5a317aaf.png": "the open laugh at 6 pixels a millimetre: top F3_laugh enlarged, then the film file of 8af56a3e, the film file of this commit, the rough file of this commit",
+  "eyes_rest_at_3x__sheet_film_8af56a3e_film_5a317aaf_rough_5a317aaf.png": "rest: top F3_rest enlarged, then the same three files",
+  "blink_at_3x__film_8af56a3e_film_5a317aaf_rough_5a317aaf.png": "both blinks at 1: the same three files, no sheet panel",
+  "blind_rest_front__5a317aaf.png, blind_rest_side__5a317aaf.png, blind_laugh__5a317aaf.png": "byte for byte the film pack pairs of this KEY under names that say nothing of the pass: sheet LEFT, build RIGHT",
+  "blind_eyes_at_3x__5a317aaf.png, blind_laughing_eyes_at_3x__5a317aaf.png": "the sheet's panel enlarged LEFT, the film file's close view RIGHT (rest; the open laugh)",
+  "lid_lines__laughing_eyes_after_5a317aaf.png, lid_lines__rough_laughing_eyes_after_5a317aaf.png": "a measuring picture, not a proof of the look: each eye enlarged 4 times with the followed lid lines in green; top row rest, bottom row laugh; sheet's two eyes then the render's two"
+ }
+}

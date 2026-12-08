@@ -1,0 +1,10 @@
+{
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. One line of that worktree is not the join's: in src/capture/api.ts it hands the scene to the measuring script. The game's own finished picture (still 33) of Donnie on his body in the room.",
+ "tool": "pipeline/heads/donnie/seat_page_measure.mjs",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {"place": [0, 1.25, 0.898], "aim": [0.827, 1.26, 0.0], "fovDeg": 17, "px": [960, 960]},
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+ "sourceFile": {"name": "donnie_head_tripo_5b6fceb5.glb", "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03", "inGit": false}
+}

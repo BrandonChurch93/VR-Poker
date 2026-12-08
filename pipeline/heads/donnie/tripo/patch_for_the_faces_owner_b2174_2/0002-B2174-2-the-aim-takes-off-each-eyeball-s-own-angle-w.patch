@@ -1,0 +1,168 @@
+From 794aad61d2fbf4ce003c3b06c9b08f7565b100ce Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 06:37:56 +0000
+Subject: [PATCH 2/2] B2174 (2): the aim takes off each eyeball's own angle
+ when a look is laid
+
+A head whose balls stand turned in its file (src/faces/heads.own.json; today Donnie alone) is
+aimed by each ball's own forward: lookAtTick hands the two angles on with the look (LookOut.eyesOwn,
+Face.eyesOwn) and applyFace takes them off before it turns the ball. The look's own angles
+(Face.eyes), their limits and the eyeLook shapes are as before, so the lids do not move by it.
+With no look laid the balls stand as the file has them. A man with no entry is aimed as before
+(Sal, Vince).
+
+tests/faces.eye-own-forward.test.ts: held on the player each ball's forward 0.00 deg off its line
+(was 6.09 and 4.45; bar 1).
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ src/faces/face.ts  |  4 +++-
+ src/faces/head.ts  | 23 +++++++++++++++++++++--
+ src/faces/live.ts  |  9 +++++++++
+ src/faces/types.ts | 11 +++++++++++
+ 4 files changed, 44 insertions(+), 3 deletions(-)
+
+diff --git a/src/faces/face.ts b/src/faces/face.ts
+index c132e7889..def6d8106 100644
+--- a/src/faces/face.ts
++++ b/src/faces/face.ts
+@@ -245,6 +245,7 @@ export const faceAt = (input: FaceInput): Face => {
+     step,
+     shapes,
+     eyes: look.eyes,
++    ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}),
+     head: { yaw: finalHeadYaw, pitch: finalPitch, roll: 0 },
+     shoulders: look.shoulders,
+     breath,
+@@ -283,7 +284,8 @@ export const reaimFaceEyes = (
+       shapes[name] = v > top ? top : v > 0 ? v : 0;
+     }
+   }
+-  return { ...face, eyes: look.eyes, shapes };
++  const { eyesOwn: _was, ...rest } = face;
++  return { ...rest, eyes: look.eyes, ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}), shapes };
+ };
+ 
+ /** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */
+diff --git a/src/faces/head.ts b/src/faces/head.ts
+index ad0ba4f4e..842b24617 100644
+--- a/src/faces/head.ts
++++ b/src/faces/head.ts
+@@ -9,6 +9,15 @@ import { roughHeadCastsNone } from "./headcast";
+ import { HEAD_NUMBERS_STATED } from "./live";
+ import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
+ import type { Face, HeadNumbers } from "./types";
++import headsOwn from "./heads.own.json";
++
++/** A head's numbers that its file does not carry (heads.own.json): each ball's own angle with no look laid. Undefined for a man with no entry. */
++export const eyeOwnDegreesOf = (man: ManName, set: "film" | "rough"): HeadNumbers["eyeOwnDegrees"] => {
++  const entry = (headsOwn as unknown as Record<string, Record<string, { eyeOwnDegrees?: HeadNumbers["eyeOwnDegrees"] }> | undefined>)[man]?.[set]?.eyeOwnDegrees;
++  if (!entry) return undefined;
++  const ok = (t: { yaw: number; pitch: number } | undefined) => !!t && Number.isFinite(t.yaw) && Number.isFinite(t.pitch);
++  return ok(entry.left) && ok(entry.right) ? { left: { yaw: entry.left.yaw, pitch: entry.left.pitch }, right: { yaw: entry.right.yaw, pitch: entry.right.pitch } } : undefined;
++};
+ 
+ export interface Head {
+   man: ManName;
+@@ -63,6 +72,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
+   const right = root.getObjectByName(PARTS.eyeRight) ?? null;
+   if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
+   const own = headNumbersOf(headNode.userData);
++  const eyeOwn = eyeOwnDegreesOf(man, set);
+   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
+   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+   return {
+@@ -74,7 +84,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
+     missing: [],
+     eyes: { left, right },
+     eyeRest: { left: left ? left.quaternion.clone() : new THREE.Quaternion(), right: right ? right.quaternion.clone() : new THREE.Quaternion() },
+-    numbers: own ?? HEAD_NUMBERS_STATED,
++    numbers: eyeOwn ? { ...(own ?? HEAD_NUMBERS_STATED), eyeOwnDegrees: eyeOwn } : own ?? HEAD_NUMBERS_STATED,
+     numbersFrom: own ? "file" : "stated",
+     own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
+   };
+@@ -89,6 +99,7 @@ export const loadHead = async (options: { man: ManName; tier: Tier; url: string
+ 
+ const turn = new THREE.Quaternion();
+ const euler = new THREE.Euler(0, 0, 0, "YXZ");
++const ownTurn = new THREE.Quaternion();
+ 
+ /** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
+ export const applyFace = (head: Head, face: Face): void => {
+@@ -109,6 +120,14 @@ export const applyFace = (head: Head, face: Face): void => {
+     const eye = head.eyes[side];
+     if (!eye) continue;
+     euler.set(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ");
+-    eye.quaternion.copy(turn.setFromEuler(euler)).multiply(head.eyeRest[side]);
++    eye.quaternion.copy(turn.setFromEuler(euler));
++    // B2174 (1): a look is laid and this ball stands turned in its file: its own angle is taken off first, so that
++    // the look turns the ball's own forward. With no look laid (`eyesOwn` not there) the ball stands as the file has it.
++    const ownAngle = face.eyesOwn?.[side];
++    if (ownAngle) {
++      euler.set(ownAngle.pitch, ownAngle.yaw, 0, "YXZ");
++      eye.quaternion.multiply(ownTurn.setFromEuler(euler).invert());
++    }
++    eye.quaternion.multiply(head.eyeRest[side]);
+   }
+ };
+diff --git a/src/faces/live.ts b/src/faces/live.ts
+index b01319def..64f8ca758 100644
+--- a/src/faces/live.ts
++++ b/src/faces/live.ts
+@@ -422,6 +422,8 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
+ 
+ export interface LookOut {
+   eyes: { left: Turn; right: Turn };
++  /** Each eyeball's own angle the aim takes off (radians); only when a look is laid and the head carries them. */
++  eyesOwn?: { left: Turn; right: Turn };
+   head: { yaw: number; pitch: number };
+   shoulders: { yaw: number };
+   point: Vec3;
+@@ -676,8 +678,15 @@ export const lookAtTick = (
+   } else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) {
+     right = eyeOf(yawR + dL, ep, false);
+   }
++  // B2174 (1): a look is laid, so each ball is aimed by its own forward: its own angle at rest goes with the
++  // look for applyFace to take off. `left` and `right` stay the turn from the head's forward (the lids follow those).
++  const ownDeg = numbers.eyeOwnDegrees;
++  const eyesOwn = ownDeg
++    ? { left: { yaw: ownDeg.left.yaw * RAD, pitch: ownDeg.left.pitch * RAD }, right: { yaw: ownDeg.right.yaw * RAD, pitch: ownDeg.right.pitch * RAD } }
++    : undefined;
+   return {
+     eyes: { left, right },
++    ...(eyesOwn ? { eyesOwn } : {}),
+     head,
+     shoulders,
+     point: [m.lookPoint[0], m.lookPoint[1], m.lookPoint[2]],
+diff --git a/src/faces/types.ts b/src/faces/types.ts
+index 7f601db4a..c0025c3e7 100644
+--- a/src/faces/types.ts
++++ b/src/faces/types.ts
+@@ -49,6 +49,11 @@ export interface HeadNumbers {
+   eyeTurnDegrees: { in: number; out: number; up: number; down: number };
+   /** The value of eyeBlinkLeft and eyeBlinkRight at which the lids meet. */
+   blinkShutAt: { left: number; right: number };
++  /**
++   * Each eyeball's own angle against the head's forward with no look laid, degrees (yaw to his left and pitch
++   * down are positive): src/faces/heads.own.json. Left out when the balls stand on the head's forward.
++   */
++  eyeOwnDegrees?: { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } };
+ }
+ 
+ /** A marked stretch of a line (pipeline/faces/FORMAT.md, section 4). Frames, both ends counted. */
+@@ -153,6 +158,12 @@ export interface Face {
+   /** Every shape name of the man, 0 up to faces.checks.maxShapeValue. */
+   shapes: Record<string, number>;
+   eyes: { left: Turn; right: Turn };
++  /**
++   * Radians: each eyeball's own angle with no look laid, which the aim takes off so that the ball's forward (not
++   * the head's) is what `eyes` turns. There only when a look is laid and the head carries the angles
++   * (`HeadNumbers.eyeOwnDegrees`); `applyFace` reads it. `eyes` and the eyeLook shapes do not change by it.
++   */
++  eyesOwn?: { left: Turn; right: Turn };
+   /** Radians from the trunk's own facing: what the scene turns the head by. Roll to his left shoulder is positive. */
+   head: { yaw: number; pitch: number; roll: number };
+   /** Radians: the share of a big look that the shoulders take. */
+-- 
+2.53.0
+

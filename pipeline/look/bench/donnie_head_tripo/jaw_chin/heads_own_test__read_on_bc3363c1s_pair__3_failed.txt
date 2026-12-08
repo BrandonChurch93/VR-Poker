@@ -1,0 +1,138 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (/tmp/jaw/olddir/donnie-head.film.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, film: 103 shapes over 8 parts read; the furthest against the old head is head mouthStretchLeft: old 14.19 mm, now 17.21 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (/tmp/jaw/olddir/donnie-head.film.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, film: eyeBlinkLeft: the lid's edge (52 points) moves at most 11.96 mm, the socket's lining (544 points) at most 10.73 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (50 points) moves at most 11.85 mm, the socket's lining (529 points) at most 11.64 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (/tmp/jaw/olddir/donnie-head.rough.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, rough: 72 shapes over 5 parts read; the furthest against the old head is head mouthStretchLeft: old 14.12 mm, now 17.13 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (/tmp/jaw/olddir/donnie-head.rough.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, rough: eyeBlinkLeft: the lid's edge (24 points) moves at most 10.12 mm, the socket's lining (225 points) at most 9.34 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (19 points) moves at most 10.14 mm, the socket's lining (227 points) at most 9.26 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's two tiers made from Brandon's file > the place the holds' reader takes between the lips stands within 1 mm on rough and film
+donnie tripo head, between the lips: film [-1.38, -90.09, 39.78] mm (upper lip 1583 points, lower 363), rough [-1.33, -90.33, 39.92] mm (upper lip 221 points, lower 65), 0.28 mm apart
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, film, the laugh's peak: the chin's underside drops 8.46 mm, the teeth's gap 15.62 mm, 0.541 of it (31 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, rough, the laugh's peak: the chin's underside drops 10.38 mm, the teeth's gap 16.09 mm, 0.645 of it (8 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head's shapes (B1605 (4), B1646 (2)) > carry positions alone: no shape of any draw has a normal entry
+donnie tripo head, rough: 72 shape entries, 57 with a normal entry
+
+ ❯  unit  pipeline/heads/donnie/tripo/shapes.test.mjs (10 tests | 3 failed) 844ms
+     ✓ is there, and it is the file its json names 41ms
+     ✓ no point of any shape moves more than 1.5 times the old head's most for that shape  330ms
+     ✓ in a blink no point of the socket's lining moves further than the lid's own edge 122ms
+     ✓ is there, and it is the file its json names 12ms
+     ✓ no point of any shape moves more than 1.5 times the old head's most for that shape 43ms
+     ✓ in a blink no point of the socket's lining moves further than the lid's own edge 21ms
+     ✓ the place the holds' reader takes between the lips stands within 1 mm on rough and film 126ms
+     × film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap 98ms
+     × rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap 40ms
+     × carry positions alone: no shape of any draw has a normal entry 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+AssertionError: expected 0.5414332620302938 to be greater than or equal to 1.035
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:235:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+AssertionError: expected 0.6450289267648971 to be greater than or equal to 1.035
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:235:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head's shapes (B1605 (4), B1646 (2)) > carry positions alone: no shape of any draw has a normal entry
+AssertionError: expected [ 'head eyeBlinkLeft', …(56) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "head eyeBlinkLeft",
++   "head eyeLookDownLeft",
++   "head eyeLookInLeft",
++   "head eyeLookOutLeft",
++   "head eyeLookUpLeft",
++   "head eyeSquintLeft",
++   "head eyeWideLeft",
++   "head eyeBlinkRight",
++   "head eyeLookDownRight",
++   "head eyeLookInRight",
++   "head eyeLookOutRight",
++   "head eyeLookUpRight",
++   "head eyeSquintRight",
++   "head eyeWideRight",
++   "head jawOpen",
++   "head mouthFunnel",
++   "head mouthPucker",
++   "head mouthLeft",
++   "head mouthSmileLeft",
++   "head mouthSmileRight",
++   "head mouthFrownLeft",
++   "head mouthFrownRight",
++   "head mouthStretchLeft",
++   "head mouthStretchRight",
++   "head mouthRollLower",
++   "head mouthRollUpper",
++   "head mouthShrugLower",
++   "head mouthShrugUpper",
++   "head mouthPressLeft",
++   "head mouthPressRight",
++   "head mouthLowerDownLeft",
++   "head mouthLowerDownRight",
++   "head mouthUpperUpLeft",
++   "head mouthUpperUpRight",
++   "head browDownLeft",
++   "head browDownRight",
++   "head browInnerUp",
++   "head browOuterUpLeft",
++   "head browOuterUpRight",
++   "head cheekSquintLeft",
++   "head cheekSquintRight",
++   "head noseSneerLeft",
++   "head noseSneerRight",
++   "head viseme_PP",
++   "head viseme_FF",
++   "head viseme_TH",
++   "head viseme_DD",
++   "head viseme_kk",
++   "head viseme_CH",
++   "head viseme_SS",
++   "head viseme_nn",
++   "head viseme_RR",
++   "head viseme_aa",
++   "head viseme_E",
++   "head viseme_I",
++   "head viseme_O",
++   "head viseme_U",
++ ]
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:256:25
+    254|     console.log(`donnie tripo head, rough: ${shapes} shape entries, ${…
+    255|     expect(shapes).toBeGreaterThan(50);
+    256|     expect(withNormals).toEqual([]);
+       |                         ^
+    257|   });
+    258| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 passed (10)
+   Start at  17:35:45
+   Duration  1.69s (transform 221ms, setup 0ms, import 244ms, tests 844ms, environment 0ms)
+

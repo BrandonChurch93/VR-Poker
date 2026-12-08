@@ -1,0 +1,76 @@
+{
+ "what": "B3311 (1), B3315 (1): the rough head file passed through pipeline/mouth/build.sh AS THE JOIN'S LINE HOLDS IT (b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18, a sparse tree of it), read by line_above_the_tooth_tops.py and band_over_the_tooth_tops.py, box 700,515,885,615, on stills by ring_still.mjs (laugh's peak, from the seat, 26.3 handed to setCamera, 1600x900). Nothing here is a row.",
+ "build": {
+  "tree": "b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18",
+  "command": "pipeline/mouth/build.sh donnie 533dd94a12e409a3e3535385b598734355a56900",
+  "roughIn": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+  "roughOut": {
+   "sha256": "93f15389da907dfbea823c77878ddb1c9781d8da301b0c17d63806c468d47490",
+   "bytes": 3489208
+  },
+  "fromMovesNoByte": "fit_mouth.py --from 3304148b57c0cf70b13e25ef9ce30968404528e8 then teeth_nodes.py writes the same sha256",
+  "otherBuild": "pipeline/mouth of 087864dfe0d2b63f624fec887f8390f82f00e2cb on the same rough wrote sha256 b1bfea9198d40d95b9c1738c73d46b7bd9ca9d5c751e090921a15361a57c8501 (line 20 / 20 of 167, line_above_the_tooth_tops_on_the_built_pair.json): the two builds write two files"
+ },
+ "theJoinsRoughAsItStands": {
+  "sha256": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb",
+  "bytes": 3469396,
+  "gl": {
+   "still": {
+    "file": "rough.laugh.png",
+    "sha256": "902573b5f9aa927e3c83ac22f08ee7aa2fbb0238b551087ffabedcc6603484aa"
+   },
+   "headSha256": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "filesThatDiffer": 0,
+   "columnsWithATeethsTop": 167,
+   "columnsWithALine": 131,
+   "linesDarkPx": 442,
+   "columnsWithABand": 28,
+   "bandPx": 159
+  },
+  "ss": {
+   "still": {
+    "file": "rough.laugh.ss.png",
+    "sha256": "41c70366b93aeb2ab704e4c3f662bc94e86027ef6a2b7ccb20cc86dd563ab21a"
+   },
+   "headSha256": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "filesThatDiffer": 0,
+   "columnsWithATeethsTop": 167,
+   "columnsWithALine": 131,
+   "linesDarkPx": 447,
+   "columnsWithABand": 31,
+   "bandPx": 176
+  }
+ },
+ "builtFrom6387c977ByTheJoinsBuild": {
+  "gl": {
+   "still": {
+    "file": "rough.laugh.png",
+    "sha256": "e2b6aef505a431c172a302cb828c0924561d7973eb58ae2108dff59d0b6bd64e"
+   },
+   "headSha256": "93f15389da907dfbea823c77878ddb1c9781d8da301b0c17d63806c468d47490",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "filesThatDiffer": 0,
+   "columnsWithATeethsTop": 167,
+   "columnsWithALine": 72,
+   "linesDarkPx": 178,
+   "columnsWithABand": 10,
+   "bandPx": 57
+  },
+  "ss": {
+   "still": {
+    "file": "rough.laugh.ss.png",
+    "sha256": "492ad6a7198f4c8ca72bb27e1345db5f0a33c00a771bf12a98c67b0ee7f57ad4"
+   },
+   "headSha256": "93f15389da907dfbea823c77878ddb1c9781d8da301b0c17d63806c468d47490",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "filesThatDiffer": 0,
+   "columnsWithATeethsTop": 167,
+   "columnsWithALine": 73,
+   "linesDarkPx": 179,
+   "columnsWithABand": 10,
+   "bandPx": 56
+  }
+ }
+}

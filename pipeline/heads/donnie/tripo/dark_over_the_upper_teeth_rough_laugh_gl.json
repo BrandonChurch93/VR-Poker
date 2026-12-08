@@ -1,0 +1,59 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_over_the_upper_teeth_in_a_picture.py",
+ "picture": {
+  "file": "rough.laugh.gl.png",
+  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+  "size": [
+   1600,
+   900
+  ]
+ },
+ "box": [
+  747,
+  480,
+  863,
+  551
+ ],
+ "rule": "tooth: G >= 0.72 R, B >= 0.55 R, luminance > 120; dark: luminance < 60 in an unbroken run going up that starts within 3 px over the tooth top; the run followed 40 px at most; darkest read within 12 px over it",
+ "columnsWithAToothTop": 111,
+ "theirSpan": [
+  749,
+  863
+ ],
+ "columnsWithADarkRun": 74,
+ "pxOfTheDarkRuns": 1030,
+ "heightPx": {
+  "middleOfTheColumnsThatHaveOne": 10.0,
+  "most": 31,
+  "columnsByHeight": {
+   "1": 2,
+   "4": 3,
+   "5": 15,
+   "6": 17,
+   "14": 2,
+   "16": 2,
+   "18": 2,
+   "19": 1,
+   "20": 2,
+   "21": 4,
+   "22": 6,
+   "23": 2,
+   "24": 3,
+   "25": 3,
+   "26": 5,
+   "27": 2,
+   "30": 2,
+   "31": 1
+  }
+ },
+ "meanColourOfTheDarkRuns": [
+  69.3,
+  22.8,
+  18.7
+ ],
+ "darkestLuminanceOverTheToothTop": {
+  "least": 5.6,
+  "middle": 21.1,
+  "most": 192.6
+ }
+}

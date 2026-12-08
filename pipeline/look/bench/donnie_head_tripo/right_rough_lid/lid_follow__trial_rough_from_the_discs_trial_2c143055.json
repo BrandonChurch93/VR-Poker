@@ -1,0 +1,152 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_follow.py",
+ "film": {
+  "file": "e1.film.glb",
+  "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92"
+ },
+ "read": {
+  "file": "e1.rough.glb",
+  "sha256": "2c1430555d6caf3097a04b486ed987d763c908005464dd4b9c7f58373d83d7b2"
+ },
+ "wrote": {
+  "file": "l1.rough.glb",
+  "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+  "bytes": 3417676
+ },
+ "shape": "eyeLookDownRight",
+ "ball": "eyeball_R",
+ "pointsOfTheRegion": 335,
+ "pointsWhoseMoveChangedOver0_05mm": 111,
+ "mostAPointsMoveChangedMm": 3.742,
+ "shapesMostMoveMm": {
+  "before": 10.195,
+  "after": 11.198,
+  "film": 10.143
+ },
+ "lagReadEachRoundMm": [
+  [
+   0.75,
+   0.0,
+   0.5,
+   1.0,
+   1.25,
+   2.0,
+   2.5,
+   2.75,
+   3.25,
+   3.25,
+   1.75,
+   2.75,
+   1.25
+  ],
+  [
+   -0.25,
+   -0.75,
+   -0.25,
+   -0.25,
+   -0.25,
+   0.25,
+   0.25,
+   0.25,
+   0.5,
+   0.0,
+   -0.75,
+   0.5,
+   0.0
+  ],
+  [
+   -0.25,
+   -0.75,
+   0.0,
+   0.0,
+   -0.25,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.25,
+   -0.75,
+   0.75,
+   0.0
+  ]
+ ],
+ "pointsMovedForwardEachRoundAndTheMostMm": [
+  [
+   34,
+   0.488
+  ],
+  [
+   34,
+   0.036
+  ],
+  [
+   18,
+   0.021
+  ]
+ ],
+ "mostAPointsMoveChangedDownMm": 3.742,
+ "mostAnyOtherShapeChanged": 0.0,
+ "pointsAtRestMovedMost": 0.0,
+ "upperLidsEdgeComesDownMm": {
+  "acrossTheEyeMmFromTheBallsMiddleColumn": [
+   -12,
+   -10,
+   -8,
+   -6,
+   -4,
+   -2,
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "film": [
+   5.75,
+   6.25,
+   7.75,
+   8.0,
+   7.5,
+   7.25,
+   6.75,
+   5.75,
+   5.5,
+   4.75,
+   4.75,
+   4.75,
+   3.0
+  ],
+  "roughBefore": [
+   5.5,
+   7.0,
+   8.0,
+   7.25,
+   6.5,
+   5.5,
+   4.25,
+   3.0,
+   2.25,
+   1.5,
+   2.75,
+   2.0,
+   1.75
+  ],
+  "roughAfter": [
+   6.0,
+   6.75,
+   7.75,
+   7.75,
+   7.5,
+   7.0,
+   6.5,
+   5.75,
+   5.25,
+   4.75,
+   5.25,
+   3.75,
+   2.75
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "file": "side_vs_P3__4e6e7ada.png",
+ "commit": "4e6e7ada7635e74552abd66a330a34e55d63e597",
+ "changes": 0,
+ "renders": [
+  {
+   "view": "side",
+   "file": "side.png",
+   "commit": "4e6e7ada7635e74552abd66a330a34e55d63e597",
+   "changes": 0,
+   "commitLabel": "4e6e7ada7635e74552abd66a330a34e55d63e597",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 12,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 230.0,
+   "cameraM": 6.0,
+   "turnDeg": 90,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0",
+   "light": {
+    "sizeM": 3.6,
+    "watts": 100,
+    "distM": 2.6,
+    "turnDeg": 18,
+    "riseDeg": 22,
+    "followsCamera": 1.0,
+    "kind": "one soft round lamp",
+    "skyStrength": 1.1,
+    "backdropGrey": 0.18
+   },
+   "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour, as the page reads it"
+  }
+ ],
+ "layout": "left: the render; right: the sheet's profile"
+}

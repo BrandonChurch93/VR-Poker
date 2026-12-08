@@ -1,0 +1,397 @@
+{
+ "file": "donnie_seat_3x_upright_angle_9_6_degrees_rest_rough_two_heads__722a66e5.png",
+ "says": "Donnie from the seat (place 0, 1.25, 0.898 m, aim 0.827, 1.26, 0), 3x = upright angle 9.6 degrees, the page's frame 33, face at rest, rough tier, body file of 2e4cedee answered to the page; two head files",
+ "cellsLeftToRight": [
+  {
+   "cell": 1,
+   "picture": "l1.rough.trial-body.rest.png",
+   "sha256": "82dc759b7b675bc30c30b5d04254ac2b3a2eef4652ec43d159f0d0b6e33fe88c",
+   "cutPx": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "scale": 1.0,
+   "drawnInTheCheckoutOf": {
+    "commit": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+    "parents": [
+     "3868d8ba8923698fc8ce122e179cd03dc7731033",
+     "77956021870c5be356a34f3487a69ff47e341a4a"
+    ],
+    "filesThatDifferedFromIt": 0
+   },
+   "tier": "rough",
+   "pose": {
+    "name": "rest",
+    "drawn": true,
+    "look": "the page's own at frame 33",
+    "bones": "the page's own at frame 33",
+    "face": {}
+   },
+   "face": {
+    "name": "rest",
+    "shapes": {}
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 17
+   },
+   "head": {
+    "file": "/tmp/jaw/l1.rough.glb",
+    "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+    "bytes": 3417676,
+    "timesAsked": 1
+   },
+   "body": {
+    "file": "/tmp/seat/body.rough.glb",
+    "sha256": "cd31fd21aa546b46fe8c634250768e0378d3e77a11da4f6f666f9d8c3314a939",
+    "is": "a TRIAL copy answered to the page's request for the body file; the men's file is not written",
+    "timesAsked": 1,
+    "theMensFile": {
+     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+     "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c"
+    }
+   },
+   "lightsOfTheScene": [
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "strength": 4.1074,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "castsShadow": true,
+     "seen": true
+    },
+    {
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "strength": 11.94,
+     "colour": "#ff3d8c",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "strength": 1.5,
+     "colour": "#6a5a4a",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "strength": 1.176,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "cell": 2,
+   "picture": "fwd15.rough.trial-body.rest.png",
+   "sha256": "938960a1e53cc8f9df936dcad17992a010ca3eb45c3ade0391f4a1efb12a6baf",
+   "cutPx": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "scale": 1.0,
+   "drawnInTheCheckoutOf": {
+    "commit": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+    "parents": [
+     "3868d8ba8923698fc8ce122e179cd03dc7731033",
+     "77956021870c5be356a34f3487a69ff47e341a4a"
+    ],
+    "filesThatDifferedFromIt": 0
+   },
+   "tier": "rough",
+   "pose": {
+    "name": "rest",
+    "drawn": true,
+    "look": "the page's own at frame 33",
+    "bones": "the page's own at frame 33",
+    "face": {}
+   },
+   "face": {
+    "name": "rest",
+    "shapes": {}
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 17
+   },
+   "head": {
+    "file": "/tmp/seat/fwd15.rough.glb",
+    "sha256": "10e1734577d12247cde0461eec08064b97ae626348e8c6d55494522f0dc52ea8",
+    "bytes": 3417676,
+    "timesAsked": 1
+   },
+   "body": {
+    "file": "/tmp/seat/body.rough.glb",
+    "sha256": "cd31fd21aa546b46fe8c634250768e0378d3e77a11da4f6f666f9d8c3314a939",
+    "is": "a TRIAL copy answered to the page's request for the body file; the men's file is not written",
+    "timesAsked": 1,
+    "theMensFile": {
+     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+     "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c"
+    }
+   },
+   "lightsOfTheScene": [
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "strength": 6.2,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "strength": 1.88,
+     "colour": "#ffe6c2",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "strength": 4.1074,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "castsShadow": true,
+     "seen": true
+    },
+    {
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "strength": 11.94,
+     "colour": "#ff3d8c",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "strength": 1.5,
+     "colour": "#6a5a4a",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    },
+    {
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "strength": 1.176,
+     "colour": "#ffe6c2",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "castsShadow": false,
+     "seen": true
+    }
+   ]
+  }
+ ],
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/lay_cells.py",
+  "commit": "bd5b2686304350e5c6ba022fc0330cb7514d04af",
+  "changes": 0
+ }
+}

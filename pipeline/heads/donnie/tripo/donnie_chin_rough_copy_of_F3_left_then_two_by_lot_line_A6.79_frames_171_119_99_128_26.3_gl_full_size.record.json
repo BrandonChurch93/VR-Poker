@@ -1,0 +1,727 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lot_sheet.py",
+ "says": "B3503 (2): the pair in hand's rough head file and one trial of the jaw's side (not landed), by lot; the key is with the lead alone",
+ "notForReaders": false,
+ "sheet": "donnie_chin_rough_copy_of_F3_left_then_two_by_lot_line_A6.79_frames_171_119_99_128_26.3_gl_full_size.png",
+ "sha256": "a2ee2f3879429c765a888a56a18bfcbec853d3fd3d552c5bffa3676d52cd644f",
+ "px": [
+  1332,
+  978
+ ],
+ "columns": 2,
+ "columnsOrder": "drawn by lot once, the same in every row; the key is not in the repo",
+ "rowsTopToBottom": [
+  {
+   "says": "rough, line A6.79 at frame 171 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.251, \"eyeWideRight\": 0.251, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.8353, \"browOuterUpLeft\": 0.2588, \"browOuterUpRight\": 0.2588, \"viseme_aa\": 1.0}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    600,
+    520,
+    1040,
+    760
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh, not this frame",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1589,
+     493,
+     2029,
+     733
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  },
+  {
+   "says": "rough, line A6.79 at frame 119 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.0902, \"eyeWideRight\": 0.0902, \"jawOpen\": 0.3412, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.5098}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    600,
+    520,
+    1040,
+    760
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh, not this frame",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1589,
+     493,
+     2029,
+     733
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  },
+  {
+   "says": "rough, line A6.79 at frame 99 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.3412, \"eyeWideRight\": 0.3412, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 1.0, \"browOuterUpLeft\": 0.4, \"browOuterUpRight\": 0.4, \"viseme_aa\": 0.9961}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    600,
+    520,
+    1040,
+    760
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh, not this frame",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1589,
+     493,
+     2029,
+     733
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  },
+  {
+   "says": "rough, line A6.79 at frame 128 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.3137, \"eyeWideRight\": 0.3137, \"jawOpen\": 0.0275, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.9569, \"browOuterUpLeft\": 0.3569, \"browOuterUpRight\": 0.3569, \"viseme_aa\": 0.9098}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    600,
+    520,
+    1040,
+    760
+   ],
+   "enlargedTimes": 1,
+   "cellPx": [
+    440,
+    240
+   ],
+   "left": {
+    "says": "a copy of F3's laughing face at its own px (not enlarged); F3 is the laugh, not this frame",
+    "still": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1589,
+     493,
+     2029,
+     733
+    ],
+    "broughtToPx": [
+     440,
+     240
+    ]
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "lightsByRow": {
+  "rough, rough, line A6.79 at frame 171 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.251, \"eyeWideRight\": 0.251, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.8353, \"browOuterUpLeft\": 0.2588, \"browOuterUpRight\": 0.2588, \"viseme_aa\": 1.0}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760": [
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "rough, rough, line A6.79 at frame 119 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.0902, \"eyeWideRight\": 0.0902, \"jawOpen\": 0.3412, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.5098}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760": [
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "rough, rough, line A6.79 at frame 99 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.3412, \"eyeWideRight\": 0.3412, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 1.0, \"browOuterUpLeft\": 0.4, \"browOuterUpRight\": 0.4, \"viseme_aa\": 0.9961}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760": [
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ],
+  "rough, rough, line A6.79 at frame 128 (public/faces/A6.79.json, each curve's byte over 255: {\"eyeWideLeft\": 0.3137, \"eyeWideRight\": 0.3137, \"jawOpen\": 0.0275, \"mouthFrownLeft\": 0.302, \"mouthFrownRight\": 0.302, \"browInnerUp\": 0.9569, \"browOuterUpLeft\": 0.3569, \"browOuterUpRight\": 0.3569, \"viseme_aa\": 0.9098}), 26.3 handed to setCamera, from the seat (0,1.25,0.898 aimed at 0.827,1.26,0), llvmpipe, 1600x900, the look held on the player, the chin and the jaw's side, cut 600,520 to 1040,760": [
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "seen": true,
+    "strength": 6.2
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "seen": true,
+    "strength": 1.88
+   },
+   {
+    "castsShadow": true,
+    "colour": "#ffe6c2",
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "seen": true,
+    "strength": 4.1074
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ff3d8c",
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "seen": true,
+    "strength": 11.94
+   },
+   {
+    "castsShadow": false,
+    "colour": "#6a5a4a",
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.5
+   },
+   {
+    "castsShadow": false,
+    "colour": "#ffe6c2",
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "seen": true,
+    "strength": 1.176
+   }
+  ]
+ },
+ "lightsSay": "each row is one frame of the page and its cells stand in one light; the film tier's lamp sways, so its place differs from one row's frame to the next and is written row by row",
+ "headFilesDrawnSortedSha256": [
+  "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "296b06e73557c93315485ed79f471a5e036da89d62bc3253991d5e7a7b3bb0f2"
+ ],
+ "keySha256": "c031b8856c06d2113395c0f18912d8d26a934f7e46476f2d9ae30249676605b9"
+}

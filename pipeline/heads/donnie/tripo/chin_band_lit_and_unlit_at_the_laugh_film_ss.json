@@ -1,0 +1,221 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_band_lit_and_unlit.py",
+ "trace": {
+  "file": "tr.film.laugh.ss.chin.json",
+  "sha256": "a0d2cbcc2e9e62c034284f24cb005a80a5e73fcb47d6b5245608064f11445fa1"
+ },
+ "reading": {
+  "file": "chin_depth_and_dark_band_at_the_laugh_film.json",
+  "sha256": "841af6ecff1aa07c7e12914d0dafa88b73a55d8e11531912c2ef9f9af7aa89fa",
+  "name": "film_laugh_ss"
+ },
+ "still": {
+  "file": "film.laugh.ss.png",
+  "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7"
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "tier": "film"
+ },
+ "tier": "film",
+ "drawer": "ss",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "laughPeakA62f",
+  "shapes": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 3,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "cellsBox": [
+  600,
+  520,
+  1040,
+  760
+ ],
+ "mouthsWidthXFromTo": [
+  127,
+  275
+ ],
+ "halfway": 141.3,
+ "bandRowsLookedAtFromTo": [
+  144,
+  194
+ ],
+ "rowsThatOwnTexels": 18675,
+ "pxNotTraced": 149,
+ "bandPx": 2622,
+ "theBand": {
+  "the skin": {
+   "px": 2622,
+   "litMeanColour": [
+    131.7,
+    80.1,
+    55.9
+   ],
+   "litLum": {
+    "least": 6.7,
+    "middle": 84.53,
+    "most": 142.4
+   },
+   "pxWithUnlitPaint": 2622,
+   "unlitMeanColour": [
+    211.3,
+    147.4,
+    139.4
+   ],
+   "unlitLumMiddle": 160.39,
+   "litLumOverUnlitLumMiddle": 0.53,
+   "facesTheCameraMiddle": 0.69,
+   "leansUpDeg": {
+    "least": -73.7,
+    "middle": -35.2,
+    "most": 14.9
+   },
+   "restYMmMiddle": -156.28,
+   "restZMmMiddle": 7.57,
+   "nextBehindOnTheRay": {
+    "head back": 2622
+   }
+  }
+ },
+ "theChinsPadForMeasure": {
+  "the skin": {
+   "px": 9558,
+   "litMeanColour": [
+    230.8,
+    170.6,
+    137.3
+   ],
+   "litLum": {
+    "least": 79.0,
+    "middle": 186.37,
+    "most": 215.0
+   },
+   "pxWithUnlitPaint": 9558,
+   "unlitMeanColour": [
+    218.6,
+    151.5,
+    142.4
+   ],
+   "unlitLumMiddle": 165.59,
+   "litLumOverUnlitLumMiddle": 1.13,
+   "facesTheCameraMiddle": 0.89,
+   "leansUpDeg": {
+    "least": -78.9,
+    "middle": 6.6,
+    "most": 75.6
+   },
+   "restYMmMiddle": -135.3,
+   "restZMmMiddle": 23.53,
+   "nextBehindOnTheRay": {
+    "head back": 9297,
+    "head front": 261
+   }
+  },
+  "no triangle": {
+   "px": 208,
+   "litMeanColour": [
+    241.1,
+    211.3,
+    193.4
+   ],
+   "litLum": {
+    "least": 180.5,
+    "middle": 220.73,
+    "most": 222.0
+   },
+   "pxWithUnlitPaint": 0,
+   "unlitMeanColour": null,
+   "unlitLumMiddle": null,
+   "litLumOverUnlitLumMiddle": null,
+   "facesTheCameraMiddle": null,
+   "leansUpDeg": null,
+   "restYMmMiddle": null,
+   "restZMmMiddle": null,
+   "nextBehindOnTheRay": {
+    "nothing": 208
+   }
+  }
+ },
+ "underTheEdgeForMeasure": {
+  "the skin": {
+   "px": 2789,
+   "litMeanColour": [
+    217.9,
+    161.7,
+    130.4
+   ],
+   "litLum": {
+    "least": 92.7,
+    "middle": 176.73,
+    "most": 202.9
+   },
+   "pxWithUnlitPaint": 2789,
+   "unlitMeanColour": [
+    208.7,
+    145.2,
+    138.4
+   ],
+   "unlitLumMiddle": 158.89,
+   "litLumOverUnlitLumMiddle": 1.11,
+   "facesTheCameraMiddle": 0.7,
+   "leansUpDeg": {
+    "least": -49.0,
+    "middle": -30.8,
+    "most": 10.2
+   },
+   "restYMmMiddle": -189.07,
+   "restZMmMiddle": -24.2,
+   "nextBehindOnTheRay": {
+    "head back": 2788,
+    "head front": 1
+   }
+  }
+ }
+}

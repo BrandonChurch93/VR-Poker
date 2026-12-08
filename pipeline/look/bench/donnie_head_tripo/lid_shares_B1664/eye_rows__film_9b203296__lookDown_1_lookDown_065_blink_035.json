@@ -1,0 +1,120 @@
+{
+ "tool": "eye_rows.py",
+ "file": "donnie-head.film.glb",
+ "rows": {
+  "lookDown1": {
+   "L": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.6923,
+     "lowerRise": -0.3077,
+     "upperDrop": 0.6154,
+     "shape": 1.278,
+     "shapeAtBallWidths": -0.068,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.7068,
+     "lowerRise": -0.3008,
+     "upperDrop": 0.594,
+     "holds": true
+    }
+   },
+   "R": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.7692,
+     "lowerRise": -0.3077,
+     "upperDrop": 0.5385,
+     "shape": 1.05,
+     "shapeAtBallWidths": -0.046,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.7895,
+     "lowerRise": -0.2932,
+     "upperDrop": 0.5038,
+     "holds": true
+    }
+   }
+  },
+  "lookDown065": {
+   "L": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.8077,
+     "lowerRise": -0.1923,
+     "upperDrop": 0.3846,
+     "shape": 1.19,
+     "shapeAtBallWidths": -0.09,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.812,
+     "lowerRise": -0.1955,
+     "upperDrop": 0.3835,
+     "holds": true
+    }
+   },
+   "R": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.8462,
+     "lowerRise": -0.1923,
+     "upperDrop": 0.3462,
+     "shape": 1.045,
+     "shapeAtBallWidths": -0.057,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.8872,
+     "lowerRise": -0.1955,
+     "upperDrop": 0.3083,
+     "holds": true
+    }
+   }
+  },
+  "blink035": {
+   "L": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.5769,
+     "lowerRise": 0.1154,
+     "upperDrop": 0.3077,
+     "shape": 1.0,
+     "shapeAtBallWidths": -0.014,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.5789,
+     "lowerRise": 0.1278,
+     "upperDrop": 0.2932,
+     "holds": true
+    }
+   },
+   "R": {
+    "at0.5mm": {
+     "restOpenMm": 13.0,
+     "ratio": 0.5769,
+     "lowerRise": 0.1154,
+     "upperDrop": 0.3077,
+     "shape": 1.0,
+     "shapeAtBallWidths": -0.122,
+     "holds": true
+    },
+    "at0.1mm": {
+     "restOpenMm": 13.3,
+     "ratio": 0.5714,
+     "lowerRise": 0.1353,
+     "upperDrop": 0.2932,
+     "holds": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "what": "B3524 (c): the holds' lips row on trial c10 (not landed): the join's own tool (npm run men:holds) run in a scratch tree of the join with the two c10 files through the join's mouth fit laid in, then the tree put back; what the tool wrote against the tree's own lips.measured.json",
+ "joinsTree": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+ "script": "/dev/shm/c1/holds.sh (outside git)",
+ "raw": {
+  "rough": "1f46bbd93241e674e29330341507a5568ce8fc74cf716507becb2a79420cb47a",
+  "film": "cf7dd04beac5c1221cfbdeb3393881c76eb8406841b312967404875c19c4ad8f"
+ },
+ "fitted": {
+  "rough": "ee5b0c665b2a7b4e1727d8a2dfaf1df93c925891ceb87d9b01c7a779b5524207",
+  "film": "f4781944d2c3af60bdc3b508dc6eb8641415f67a086c3d246ea071b7a9e41655"
+ },
+ "everyNumberSameButTheHeadsSha256": true,
+ "linesThatDiffer": {
+  "lipsMeasuredJson": 2,
+  "holdsMeasuredJson": 2,
+  "all": "the head files' sha256"
+ },
+ "lipsInHeadMm": {
+  "rough": [
+   -0.7,
+   -90.7,
+   111.9
+  ],
+  "film": [
+   0,
+   -90.8,
+   111.8
+  ],
+  "treeRough": [
+   -0.7,
+   -90.7,
+   111.9
+  ],
+  "treeFilm": [
+   0,
+   -90.8,
+   111.8
+  ]
+ }
+}

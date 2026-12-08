@@ -1,0 +1,1057 @@
+{
+ "says": "B2419 (4): what the small red-brown fleck on film's chin in the laugh is. The still is lips_on_the_page.json's film still at the laugh's peak (the light's trial_a 4afd7ee6, from the seat at 26.3 degrees upright, 1600 by 900, llvmpipe); the readers' x 173, y 159 of sheet c30's cell is about x 790, y 634 of the still (the cell is cut from x 617, y 475). The darker px there stand on y 636 from x 786 to 792 and fainter on y 637. held_px_trace.py names the triangle each px shows; triangle_at_a_mix.py says where that triangle and the chin's skin in front of it stand at rest and how far the laugh's mix carries each. Nothing is judged here.",
+ "still": {
+  "file": "film.laugh.png",
+  "sha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+  "checkout": {
+   "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+   "parents": [
+    "3e498f28da02a1ad1e475427a639589e7980c100"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "face": {
+   "name": "laughPeakA62f",
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "shapesSetOnHowManyMeshes": {
+    "jawOpen": 3,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 1,
+    "mouthUpperUpRight": 1,
+    "browInnerUp": 1,
+    "browOuterUpLeft": 1,
+    "browOuterUpRight": 1,
+    "cheekSquintLeft": 1,
+    "cheekSquintRight": 1
+   },
+   "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+  }
+ },
+ "pxTraced": [
+  {
+   "at": [
+    788,
+    636
+   ],
+   "colour": [
+    239,
+    175,
+    141
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 18674,
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1163.15,
+    "pointsAtRestMm": [
+     [
+      -1.6,
+      -113.7,
+      22.0
+     ],
+     [
+      -5.5,
+      -115.6,
+      20.8
+     ],
+     [
+      -1.7,
+      -115.6,
+      21.1
+     ]
+    ],
+    "facesTheCamera": 0.865,
+    "leansUpDeg": 13.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     199,
+     128,
+     122
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18352,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 1151,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 0.74
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22110,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.85
+    }
+   ]
+  },
+  {
+   "at": [
+    790,
+    636
+   ],
+   "colour": [
+    226,
+    154,
+    119
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 18674,
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1162.48,
+    "pointsAtRestMm": [
+     [
+      -1.6,
+      -113.7,
+      22.0
+     ],
+     [
+      -5.5,
+      -115.6,
+      20.8
+     ],
+     [
+      -1.7,
+      -115.6,
+      21.1
+     ]
+    ],
+    "facesTheCamera": 0.865,
+    "leansUpDeg": 13.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     199,
+     128,
+     122
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18352,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 1149,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 1.2
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22110,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.34
+    }
+   ]
+  },
+  {
+   "at": [
+    791,
+    636
+   ],
+   "colour": [
+    217,
+    140,
+    106
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 18674,
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1162.15,
+    "pointsAtRestMm": [
+     [
+      -1.6,
+      -113.7,
+      22.0
+     ],
+     [
+      -5.5,
+      -115.6,
+      20.8
+     ],
+     [
+      -1.7,
+      -115.6,
+      21.1
+     ]
+    ],
+    "facesTheCamera": 0.866,
+    "leansUpDeg": 13.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     199,
+     128,
+     122
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18352,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 1149,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 1.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22110,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.58
+    }
+   ]
+  },
+  {
+   "at": [
+    792,
+    636
+   ],
+   "colour": [
+    211,
+    132,
+    98
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 18674,
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1161.82,
+    "pointsAtRestMm": [
+     [
+      -1.6,
+      -113.7,
+      22.0
+     ],
+     [
+      -5.5,
+      -115.6,
+      20.8
+     ],
+     [
+      -1.7,
+      -115.6,
+      21.1
+     ]
+    ],
+    "facesTheCamera": 0.866,
+    "leansUpDeg": 13.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     199,
+     128,
+     122
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18352,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 1149,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 1.61
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22110,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.82
+    }
+   ]
+  },
+  {
+   "at": [
+    793,
+    636
+   ],
+   "colour": [
+    250,
+    197,
+    167
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 1149,
+    "points": [
+     520,
+     599,
+     522
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1163.31,
+    "pointsAtRestMm": [
+     [
+      0.3,
+      -119.9,
+      25.2
+     ],
+     [
+      -3.3,
+      -115.2,
+      24.1
+     ],
+     [
+      -3.4,
+      -120.1,
+      25.5
+     ]
+    ],
+    "facesTheCamera": 0.979,
+    "leansUpDeg": 7.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     150,
+     140
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 22111,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.23
+    },
+    {
+     "draw": "head",
+     "triangleRow": 17986,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 172.77
+    }
+   ]
+  },
+  {
+   "at": [
+    790,
+    637
+   ],
+   "colour": [
+    240,
+    178,
+    144
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 18674,
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1162.38,
+    "pointsAtRestMm": [
+     [
+      -1.6,
+      -113.7,
+      22.0
+     ],
+     [
+      -5.5,
+      -115.6,
+      20.8
+     ],
+     [
+      -1.7,
+      -115.6,
+      21.1
+     ]
+    ],
+    "facesTheCamera": 0.865,
+    "leansUpDeg": 13.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     199,
+     128,
+     122
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18352,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 1149,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 1.28
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22109,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 7.67
+    }
+   ]
+  },
+  {
+   "at": [
+    797,
+    637
+   ],
+   "colour": [
+    244,
+    184,
+    151
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 1148,
+    "points": [
+     520,
+     651,
+     599
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1162.8,
+    "pointsAtRestMm": [
+     [
+      0.3,
+      -119.9,
+      25.2
+     ],
+     [
+      0.4,
+      -115.2,
+      24.1
+     ],
+     [
+      -3.3,
+      -115.2,
+      24.1
+     ]
+    ],
+    "facesTheCamera": 0.983,
+    "leansUpDeg": 10.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     150,
+     140
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 22111,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 6.82
+    },
+    {
+     "draw": "head",
+     "triangleRow": 17940,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 173.91
+    }
+   ]
+  },
+  {
+   "at": [
+    790,
+    634
+   ],
+   "colour": [
+    250,
+    198,
+    168
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 1149,
+    "points": [
+     520,
+     599,
+     522
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1163.74,
+    "pointsAtRestMm": [
+     [
+      0.3,
+      -119.9,
+      25.2
+     ],
+     [
+      -3.3,
+      -115.2,
+      24.1
+     ],
+     [
+      -3.4,
+      -120.1,
+      25.5
+     ]
+    ],
+    "facesTheCamera": 0.978,
+    "leansUpDeg": 7.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     219,
+     149,
+     139
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 18348,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 22112,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 11.67
+    },
+    {
+     "draw": "head",
+     "triangleRow": 17986,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 173.26
+    }
+   ]
+  },
+  {
+   "at": [
+    790,
+    639
+   ],
+   "colour": [
+    250,
+    198,
+    168
+   ],
+   "drawn": {
+    "draw": "head",
+    "triangleRow": 1139,
+    "points": [
+     451,
+     520,
+     522
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1163.74,
+    "pointsAtRestMm": [
+     [
+      -4.2,
+      -124.7,
+      26.6
+     ],
+     [
+      0.3,
+      -119.9,
+      25.2
+     ],
+     [
+      -3.4,
+      -120.1,
+      25.5
+     ]
+    ],
+    "facesTheCamera": 0.964,
+    "leansUpDeg": -5.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     219,
+     149,
+     139
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 17986,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 170.59
+    }
+   ]
+  }
+ ],
+ "check": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    881.5,
+    395.4
+   ],
+   "stillsColourThere": [
+    1,
+    0,
+    0
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    738.6,
+    398.3
+   ],
+   "stillsColourThere": [
+    20,
+    14,
+    8
+   ]
+  }
+ },
+ "trianglesAtTheLaughsMix": {
+  "tool": "pipeline/heads/donnie/tripo/triangle_at_a_mix.py",
+  "head": "donnie-head.film.glb",
+  "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "pointsOfTheDraw": 15723,
+  "trianglesOfTheDraw": 26531,
+  "mix": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "rows": {
+   "18674": {
+    "points": [
+     15717,
+     15718,
+     15719
+    ],
+    "restMm": [
+     [
+      -1.64,
+      -113.66,
+      21.96
+     ],
+     [
+      -5.48,
+      -115.64,
+      20.8
+     ],
+     [
+      -1.71,
+      -115.56,
+      21.05
+     ]
+    ],
+    "movedByTheMixMm": [
+     [
+      -0.9,
+      -30.06,
+      -14.56
+     ],
+     [
+      -2.93,
+      -29.13,
+      -14.44
+     ],
+     [
+      -0.81,
+      -29.29,
+      -13.38
+     ]
+    ],
+    "atTheMixMm": [
+     [
+      -2.54,
+      -143.72,
+      7.4
+     ],
+     [
+      -8.41,
+      -144.77,
+      6.35
+     ],
+     [
+      -2.53,
+      -144.86,
+      7.67
+     ]
+    ],
+    "middleAtRestMm": [
+     -2.94,
+     -114.95,
+     21.27
+    ],
+    "middleMovedByTheMixMm": [
+     -1.55,
+     -29.5,
+     -14.13
+    ],
+    "otherTrianglesThatUseEachPoint": [
+     [],
+     [],
+     []
+    ],
+    "otherTrianglesOnTheSameThreePlacesAtRest": [
+     18352
+    ]
+   },
+   "18352": {
+    "points": [
+     8698,
+     8700,
+     8697
+    ],
+    "restMm": [
+     [
+      -1.64,
+      -113.66,
+      21.96
+     ],
+     [
+      -1.71,
+      -115.56,
+      21.05
+     ],
+     [
+      -5.48,
+      -115.64,
+      20.8
+     ]
+    ],
+    "movedByTheMixMm": [
+     [
+      -0.9,
+      -30.06,
+      -14.56
+     ],
+     [
+      -0.81,
+      -29.29,
+      -13.38
+     ],
+     [
+      -2.93,
+      -29.13,
+      -14.44
+     ]
+    ],
+    "atTheMixMm": [
+     [
+      -2.54,
+      -143.72,
+      7.4
+     ],
+     [
+      -2.53,
+      -144.86,
+      7.67
+     ],
+     [
+      -8.41,
+      -144.77,
+      6.35
+     ]
+    ],
+    "middleAtRestMm": [
+     -2.94,
+     -114.95,
+     21.27
+    ],
+    "middleMovedByTheMixMm": [
+     -1.55,
+     -29.5,
+     -14.13
+    ],
+    "otherTrianglesThatUseEachPoint": [
+     [
+      18348,
+      18353,
+      18559,
+      23723
+     ],
+     [],
+     [
+      18349,
+      18350,
+      18351,
+      18353,
+      21742
+     ]
+    ],
+    "otherTrianglesOnTheSameThreePlacesAtRest": [
+     18674
+    ]
+   },
+   "1149": {
+    "points": [
+     520,
+     599,
+     522
+    ],
+    "restMm": [
+     [
+      0.26,
+      -119.89,
+      25.25
+     ],
+     [
+      -3.32,
+      -115.23,
+      24.13
+     ],
+     [
+      -3.42,
+      -120.12,
+      25.48
+     ]
+    ],
+    "movedByTheMixMm": [
+     [
+      -0.31,
+      -25.42,
+      -19.55
+     ],
+     [
+      -1.97,
+      -26.03,
+      -18.48
+     ],
+     [
+      -2.07,
+      -25.43,
+      -19.26
+     ]
+    ],
+    "atTheMixMm": [
+     [
+      -0.05,
+      -145.31,
+      5.69
+     ],
+     [
+      -5.29,
+      -141.26,
+      5.65
+     ],
+     [
+      -5.48,
+      -145.54,
+      6.22
+     ]
+    ],
+    "middleAtRestMm": [
+     -2.16,
+     -118.41,
+     24.95
+    ],
+    "middleMovedByTheMixMm": [
+     -1.45,
+     -25.63,
+     -19.1
+    ],
+    "otherTrianglesThatUseEachPoint": [
+     [
+      1138,
+      1139,
+      1148,
+      5269,
+      5270,
+      5279,
+      5280
+     ],
+     [
+      1123,
+      1124,
+      1125,
+      1148,
+      1151
+     ],
+     [
+      1139,
+      1140,
+      1141,
+      1150,
+      1151
+     ]
+    ],
+    "otherTrianglesOnTheSameThreePlacesAtRest": []
+   },
+   "1151": {
+    "points": [
+     601,
+     522,
+     599
+    ],
+    "restMm": [
+     [
+      -6.84,
+      -114.99,
+      24.27
+     ],
+     [
+      -3.42,
+      -120.12,
+      25.48
+     ],
+     [
+      -3.32,
+      -115.23,
+      24.13
+     ]
+    ],
+    "movedByTheMixMm": [
+     [
+      -3.45,
+      -25.82,
+      -17.73
+     ],
+     [
+      -2.07,
+      -25.43,
+      -19.26
+     ],
+     [
+      -1.97,
+      -26.03,
+      -18.48
+     ]
+    ],
+    "atTheMixMm": [
+     [
+      -10.29,
+      -140.81,
+      6.54
+     ],
+     [
+      -5.48,
+      -145.54,
+      6.22
+     ],
+     [
+      -5.29,
+      -141.26,
+      5.65
+     ]
+    ],
+    "middleAtRestMm": [
+     -4.52,
+     -116.78,
+     24.63
+    ],
+    "middleMovedByTheMixMm": [
+     -2.5,
+     -25.76,
+     -18.49
+    ],
+    "otherTrianglesThatUseEachPoint": [
+     [
+      1120,
+      1121,
+      1124,
+      1150,
+      2771
+     ],
+     [
+      1139,
+      1140,
+      1141,
+      1149,
+      1150
+     ],
+     [
+      1123,
+      1124,
+      1125,
+      1148,
+      1149
+     ]
+    ],
+    "otherTrianglesOnTheSameThreePlacesAtRest": []
+   }
+  }
+ },
+ "theHeadsOwnRecord": {
+  "file": "donnie-head.film.json",
+  "turnOutDoubledRows": 3,
+  "row18352IsOneOfThem": true,
+  "trianglesThatOwnTexels": 18675,
+  "says": "row 18674 is the last row that owns texels: the copy turn_out.py made of row 18352 with the other winding, on point copies of its own"
+ }
+}

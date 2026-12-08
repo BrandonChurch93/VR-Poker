@@ -1,0 +1,463 @@
+{
+ "commit": "f165a5873fbcd69c54bb0c977ffc50a35e7d79c6",
+ "changes": 0,
+ "what": "lead's 11:55 PM, B373, B378: the rough file inside 14,000 triangles and 4 draws with the 67 names kept, one mesh saying it casts the shadow. The film tier is not touched.",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "before_80ca0bb3": {
+   "bytes": 2911552,
+   "draws": 11,
+   "triangles": 14884,
+   "points": 7940,
+   "shapeNames": 67,
+   "pictures": [
+    [
+     "donnie-hair-strands.rough",
+     [
+      256,
+      256
+     ],
+     54114
+    ],
+    [
+     "donnie-hair-strands.rough-colour",
+     [
+      256,
+      256
+     ],
+     10031
+    ],
+    [
+     "donnie-face-marks.rough",
+     [
+      512,
+      512
+     ],
+     36996
+    ],
+    [
+     "donnie-face-colour.rough",
+     [
+      512,
+      512
+     ],
+     5897
+    ],
+    [
+     "donnie-mustache-rods.rough",
+     [
+      128,
+      8
+     ],
+     564
+    ],
+    [
+     "donnie-mustache-rods.rough-colour",
+     [
+      128,
+      8
+     ],
+     874
+    ]
+   ],
+   "castsShadow": [],
+   "trianglesByMesh": {
+    "brow_L": 88,
+    "brow_R": 88,
+    "eyeball_L": 216,
+    "eyeball_R": 216,
+    "fringe": 240,
+    "gums": 1201,
+    "hair": 2049,
+    "head": 9504,
+    "mustache": 240,
+    "teeth_lower": 520,
+    "teeth_upper": 522
+   }
+  },
+  "now": {
+   "bytes": 2668168,
+   "draws": 4,
+   "triangles": 13867,
+   "points": 7441,
+   "shapeNames": 67,
+   "shapeNamesByMesh": {
+    "head": 67,
+    "mouth": 41
+   },
+   "pictures": [
+    [
+     "donnie-head.rough-marks",
+     [
+      512,
+      592
+     ],
+     41030
+    ],
+    [
+     "donnie-head.rough-colour",
+     [
+      512,
+      592
+     ],
+     9121
+    ]
+   ],
+   "castsShadow": [
+    "head"
+   ],
+   "trianglesByMesh": {
+    "eyeball_L": 216,
+    "eyeball_R": 216,
+    "head": 11673,
+    "mouth": 1762
+   },
+   "trianglesByPart": {
+    "head": 8968,
+    "teeth_upper": 434,
+    "teeth_lower": 434,
+    "gums": 894,
+    "brow_R": 88,
+    "brow_L": 88,
+    "mustache": 240,
+    "hair": 2049,
+    "fringe": 240,
+    "eyeball_L": 216,
+    "eyeball_R": 216
+   },
+   "trianglesByPartNote": "head here is the skin with the mouth's inside (8,968; 9,504 at 80ca0bb3); gums holds the tongue"
+  },
+  "film": {
+   "bytes": 9209968,
+   "sha256First16": "05f541c9f0691d3c",
+   "sameBytesAsAt80ca0bb3": true,
+   "draws": 11,
+   "triangles": 56869,
+   "points": 29628
+  },
+  "neckRingInTheRoughFile": {
+   "now": {
+    "points": 45,
+    "underEyeLineMm": [
+     219.99,
+     220.04
+    ],
+    "fromAxisMm": [
+     61.83,
+     62.16
+    ],
+    "mostMoveInAnyShapeMm": 0.033
+   },
+   "at_80ca0bb3": {
+    "points": 47,
+    "underEyeLineMm": [
+     219.99,
+     220.03
+    ],
+    "fromAxisMm": [
+     61.85,
+     62.16
+    ],
+    "mostMoveInAnyShapeMm": 0.033
+   }
+  },
+  "sliversMended": {
+   "rough": {
+    "underSquareMm": 4.0,
+    "atMmInBlendersAxes": [
+     [
+      -26.0,
+      -6.7,
+      -2.7
+     ],
+     [
+      55.8,
+      -22.8,
+      -38.3
+     ],
+     [
+      -106.6,
+      92.0,
+      -41.2
+     ],
+     [
+      -28.8,
+      18.7,
+      -123.7
+     ],
+     [
+      59.3,
+      13.5,
+      -18.5
+     ],
+     [
+      -27.7,
+      11.9,
+      -16.8
+     ],
+     [
+      35.5,
+      -26.7,
+      -93.2
+     ],
+     [
+      -106.0,
+      92.2,
+      -42.5
+     ],
+     [
+      33.9,
+      18.4,
+      -121.1
+     ],
+     [
+      -25.8,
+      -6.6,
+      -2.0
+     ],
+     [
+      59.5,
+      14.6,
+      -17.8
+     ],
+     [
+      -105.0,
+      90.4,
+      -45.5
+     ],
+     [
+      -25.4,
+      -5.7,
+      -2.9
+     ],
+     [
+      -25.3,
+      -5.4,
+      -3.5
+     ]
+    ]
+   }
+  },
+  "turnedSkinTrianglesByFileFactsRule": {
+   "rule": "skin triangles over 0.5 square mm, among triangles that face the front, turned more than 60.0 degrees from the triangles round them; the file's axes: x his left, y up, z forward, mm from the eye line's middle; the fourth number is the triangle's size in square mm",
+   "before": {
+    "rest": {
+     "triangles": 42,
+     "notTurnedAtRest": 0,
+     "squareMm": 340.9
+    },
+    "neutral": {
+     "triangles": 42,
+     "notTurnedAtRest": 0,
+     "squareMm": 340.9
+    },
+    "open laugh": {
+     "triangles": 99,
+     "notTurnedAtRest": 71,
+     "squareMm": 513.5
+    },
+    "scowl": {
+     "triangles": 71,
+     "notTurnedAtRest": 43,
+     "squareMm": 695.2
+    },
+    "sceptical side-eye": {
+     "triangles": 49,
+     "notTurnedAtRest": 26,
+     "squareMm": 479.7
+    },
+    "each shape by itself at 1, summed": {
+     "notTurnedAtRest": 510,
+     "mostIn": [
+      "cheekSquintLeft",
+      22
+     ]
+    }
+   },
+   "after": {
+    "rest": {
+     "triangles": 26,
+     "notTurnedAtRest": 0,
+     "squareMm": 86.5
+    },
+    "neutral": {
+     "triangles": 26,
+     "notTurnedAtRest": 0,
+     "squareMm": 86.5
+    },
+    "open laugh": {
+     "triangles": 82,
+     "notTurnedAtRest": 62,
+     "squareMm": 391.0
+    },
+    "scowl": {
+     "triangles": 59,
+     "notTurnedAtRest": 37,
+     "squareMm": 334.6
+    },
+    "sceptical side-eye": {
+     "triangles": 42,
+     "notTurnedAtRest": 26,
+     "squareMm": 180.7
+    },
+    "each shape by itself at 1, summed": {
+     "notTurnedAtRest": 385,
+     "mostIn": [
+      "cheekSquintLeft",
+      21
+     ]
+    }
+   }
+  },
+  "beforeAgainstAfterInTheRenders": {
+   "rule": "luminance of the two renders, each blurred by 1 px; mean difference of 255 over the whole picture; patches of 6 px and more that differ by more than 22",
+   "views": {
+    "preset_neutral": {
+     "size": [
+      600,
+      680
+     ],
+     "meanDifferenceOf255": 0.99,
+     "shareOfPixelsDifferingByMoreThan22": 0.00017,
+     "patchesOver22Of255AndOver5Px": [
+      {
+       "px": 44,
+       "col": 177,
+       "row": 287,
+       "beforeLessAfter": -32
+      },
+      {
+       "px": 24,
+       "col": 248,
+       "row": 254,
+       "beforeLessAfter": 38
+      }
+     ]
+    },
+    "preset_open_laugh": {
+     "size": [
+      600,
+      680
+     ],
+     "meanDifferenceOf255": 1.2,
+     "shareOfPixelsDifferingByMoreThan22": 0.00075,
+     "patchesOver22Of255AndOver5Px": [
+      {
+       "px": 229,
+       "col": 283,
+       "row": 464,
+       "beforeLessAfter": 28
+      },
+      {
+       "px": 30,
+       "col": 316,
+       "row": 463,
+       "beforeLessAfter": -24
+      },
+      {
+       "px": 17,
+       "col": 248,
+       "row": 254,
+       "beforeLessAfter": 34
+      },
+      {
+       "px": 9,
+       "col": 336,
+       "row": 424,
+       "beforeLessAfter": -24
+      },
+      {
+       "px": 9,
+       "col": 266,
+       "row": 480,
+       "beforeLessAfter": 31
+      }
+     ]
+    },
+    "threequarter": {
+     "size": [
+      920,
+      1040
+     ],
+     "meanDifferenceOf255": 0.69,
+     "shareOfPixelsDifferingByMoreThan22": 1e-05,
+     "patchesOver22Of255AndOver5Px": [
+      {
+       "px": 9,
+       "col": 252,
+       "row": 477,
+       "beforeLessAfter": -26
+      }
+     ]
+    },
+    "side": {
+     "size": [
+      920,
+      1040
+     ],
+     "meanDifferenceOf255": 1.08,
+     "shareOfPixelsDifferingByMoreThan22": 2e-05,
+     "patchesOver22Of255AndOver5Px": [
+      {
+       "px": 23,
+       "col": 501,
+       "row": 879,
+       "beforeLessAfter": -28
+      }
+     ]
+    },
+    "seat_neck": {
+     "size": [
+      1800,
+      1500
+     ],
+     "meanDifferenceOf255": 0.14,
+     "shareOfPixelsDifferingByMoreThan22": 1e-05,
+     "patchesOver22Of255AndOver5Px": [
+      {
+       "px": 21,
+       "col": 935,
+       "row": 288,
+       "beforeLessAfter": 31
+      }
+     ]
+    }
+   }
+  },
+  "tests": "npx vitest run --project unit pipeline/heads/donnie: 13 of 13 pass at this commit (12 at 80ca0bb3; one added)"
+ },
+ "STATED": {
+  "castShadow": "extras.castShadow on a mesh is a note for the page; glTF has no field that forces it, and nothing on the page reads it yet",
+  "roughFileOnTheBodyToday": "lead's B526: 11 draws, 14,883 triangles as drawn on the body (my count of the same file is 14,884)"
+ },
+ "UNKNOWN": {
+  "roughTierThroughSkin": "metrics.py measures passing-through, slide and stretch on the film file only; none of them is measured on the rough file, before or now",
+  "inTheBrowser": "the rough file has not been drawn by the page since the join of meshes: draws and the one picture pair are read from the file, not from a frame of the page"
+ },
+ "differsFromBefore": [
+  "one roughness for the head's draw: the hair, fringe, brows and mustache are at the skin's 0.86 where they were at 0.72",
+  "the hair's strands and the mustache's rolls are straight lines along each part in this tier (one row of each picture drawn out into a band)",
+  "the tongue is thinned to 0.6 of its triangles and the teeth to 0.10: in the laugh the mouth's floor under the upper teeth shows a pointed dark edge at the middle that was a level edge before",
+  "under his right eye at rest the dark crease of the old rough file (col 177, row 287) is lighter"
+ ]
+}

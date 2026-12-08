@@ -1,0 +1,48 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_line.py",
+ "dump": "/tmp/jaw/NGf/dump.film",
+ "pose": "you+widestSpeech",
+ "still": "/tmp/jaw/NGf/e1.film.you+widestSpeech.png",
+ "boxPx": [
+  555,
+  440,
+  700,
+  560
+ ],
+ "darkUnder": 30.0,
+ "darkPx": 1153,
+ "firstDrawn": {
+  "head": 932,
+  "donnie_jacket_rib": 221
+ },
+ "turnedInFront": 551,
+ "turnedInFrontMedianMm": 6.1,
+ "backTriangles": {
+  "base": "you",
+  "backTrianglesMet": 63,
+  "ofThemTurnedOver90": 9,
+  "byDraw": {
+   "head": 63
+  }
+ },
+ "nothing": 0,
+ "head": {
+  "file": "/tmp/jaw/e1.film.glb",
+  "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+  "bytes": 9884164,
+  "timesAsked": 1
+ },
+ "body": {
+  "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+  "sha256": "38760b9fda9c3b3ae678d07741a00f80de0f8105b45b0609ce8201f43f1acd93",
+  "is": "the men's own file as the page asks for it"
+ },
+ "checkout": {
+  "commit": "90ca084feeb1c2b03afb5c87e6c0c54c756c7cc0",
+  "parents": [
+   "da7f7d050b6a7fc8b0959b648b66de66259de7cc",
+   "80470bfa1237ec8deac1939831c3ec656a0dbf34"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ }
+}

@@ -1,0 +1,1161 @@
+{
+ "says": "B2488 (4): the mustache's px on the page with each part of the light and of the skin's material taken away for one draw, by light_parts_still.mjs (stills) and mustache_on_the_page.py --also (the same px in each still). The px are the mustache's of mustache_on_the_page.json's stills (same head files, same camera, same shapes). lum is 0.2126 R + 0.7152 G + 0.0722 B of the drawn colour, 0 to 255; the tone curve is not undone in any number here. A part whose taking away RAISES the lum takes light from the mustache; one whose taking away lowers it gives light. Nothing here says how the mustache looks.",
+ "bar": {
+  "by": "the lead, B2488 (4)",
+  "lumAtRest": 72.4,
+  "lumAtTheLaugh": 62.0,
+  "from": "F3 by mustache_on_the_page.py --sheet (a /tmp copy)",
+  "f3GreenOverRed": {
+   "rest": 0.699,
+   "laugh": 0.654
+  }
+ },
+ "tiers": {
+  "rough": {
+   "rest": {
+    "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+    "px": 5244,
+    "pxFromTheStill": {
+     "file": "rough.rest.png",
+     "sha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+     "lumThere": 32.7,
+     "note": "mustache_on_the_page.json's still, of the light's trial_a 4afd7ee6"
+    },
+    "theHeadsOwnPaint": {
+     "meanColour": [
+      87.6,
+      49.1,
+      54.5
+     ],
+     "lum": 57.6,
+     "greenOverRed": 0.56
+    },
+    "asIs": {
+     "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+     "meanColour": [
+      61.6,
+      22.2,
+      18.5
+     ],
+     "lum": 30.3,
+     "greenOverRed": 0.36,
+     "lumOverThePaints": 0.525,
+     "drawnAgainAfterEveryPartSame": true
+    },
+    "parts": [
+     {
+      "partTakenAway": "page_diagnostic_linear_no_tone_curve",
+      "stillSha256": "383586a5e56d02f79a180a92c32de9d731451fd3da47c79f98998c1c327be1e5",
+      "meanColour": [
+       75.1,
+       35.5,
+       30.9
+      ],
+      "lum": 43.6,
+      "lumLessAsIs": 13.3,
+      "greenOverRed": 0.473,
+      "lumOverThePaints": 0.756
+     },
+     {
+      "partTakenAway": "no_lamp",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_man_fill_sal",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_man_fill_vince",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_man_top_sal",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_man_top_vince",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_neon",
+      "stillSha256": "0ff84b0bf26026e93f28bb0e93f54f612e35c23646d5449e20bfc6743843a2ad",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_shadows",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_072",
+      "stillSha256": "ec3f1b47a22205e3e6c477a504be83d9c7f889e1ce52ce076d494333ca1eac84",
+      "meanColour": [
+       61.6,
+       22.2,
+       18.5
+      ],
+      "lum": 30.3,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.36,
+      "lumOverThePaints": 0.525
+     },
+     {
+      "partTakenAway": "no_man_fill_donnie",
+      "stillSha256": "848767d14a36ac7898394ff2a6e8f744d3ed8616bad97e97632a26ac023dafc2",
+      "meanColour": [
+       60.8,
+       21.8,
+       18.3
+      ],
+      "lum": 29.9,
+      "lumLessAsIs": -0.4,
+      "greenOverRed": 0.359,
+      "lumOverThePaints": 0.518
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_1",
+      "stillSha256": "cf87188a484a8226a6cb3535e3dc9546f0f602b407418b88ed798f002bca0811",
+      "meanColour": [
+       61.2,
+       21.6,
+       18.1
+      ],
+      "lum": 29.8,
+      "lumLessAsIs": -0.5,
+      "greenOverRed": 0.354,
+      "lumOverThePaints": 0.517
+     },
+     {
+      "partTakenAway": "no_fill",
+      "stillSha256": "a93ccb0be5105d843eeb9e401dee617dd52c32debd546f4bfd8d5ec3a92c258f",
+      "meanColour": [
+       58.6,
+       21.3,
+       17.7
+      ],
+      "lum": 29.0,
+      "lumLessAsIs": -1.3,
+      "greenOverRed": 0.363,
+      "lumOverThePaints": 0.503
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture",
+      "stillSha256": "fb57fd1c813b057a4d60382d80d1117c834bd6b038df626e9888501831945a19",
+      "meanColour": [
+       52.8,
+       17.4,
+       14.5
+      ],
+      "lum": 24.8,
+      "lumLessAsIs": -5.5,
+      "greenOverRed": 0.33,
+      "lumOverThePaints": 0.429
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture_no_roughness_picture_roughness_072",
+      "stillSha256": "fb57fd1c813b057a4d60382d80d1117c834bd6b038df626e9888501831945a19",
+      "meanColour": [
+       52.8,
+       17.4,
+       14.5
+      ],
+      "lum": 24.8,
+      "lumLessAsIs": -5.5,
+      "greenOverRed": 0.33,
+      "lumOverThePaints": 0.429
+     },
+     {
+      "partTakenAway": "no_lamp_bounce",
+      "stillSha256": "695c7dc7fc6736306178d1b79ba5e3fb3125ad034eac4e30a3c0729df6d9b430",
+      "meanColour": [
+       45.4,
+       17.3,
+       14.1
+      ],
+      "lum": 23.0,
+      "lumLessAsIs": -7.3,
+      "greenOverRed": 0.381,
+      "lumOverThePaints": 0.399
+     },
+     {
+      "partTakenAway": "no_man_top_donnie",
+      "stillSha256": "3b009da67a5154a5c71aa70b49f5d5b1d74cd77fee580469b78d48f5f19673d2",
+      "meanColour": [
+       27.5,
+       4.8,
+       3.9
+      ],
+      "lum": 9.5,
+      "lumLessAsIs": -20.8,
+      "greenOverRed": 0.174,
+      "lumOverThePaints": 0.166
+     },
+     {
+      "partTakenAway": "no_light_at_all",
+      "stillSha256": "ace037ae9a421ea221e05b775c1b3fb6a78fb7c475cd58d83d6af0900ad7fec5",
+      "meanColour": [
+       1.1,
+       0.1,
+       0.1
+      ],
+      "lum": 0.4,
+      "lumLessAsIs": -29.9,
+      "greenOverRed": 0.132,
+      "lumOverThePaints": 0.006
+     }
+    ],
+    "takesTheMost": "page_diagnostic_linear_no_tone_curve",
+    "givesTheMost": "no_man_top_donnie"
+   },
+   "laugh": {
+    "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+    "px": 5070,
+    "pxFromTheStill": {
+     "file": "rough.laugh.png",
+     "sha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+     "lumThere": 37.1,
+     "note": "mustache_on_the_page.json's still, of the light's trial_a 4afd7ee6"
+    },
+    "theHeadsOwnPaint": {
+     "meanColour": [
+      87.3,
+      48.7,
+      54.2
+     ],
+     "lum": 57.3,
+     "greenOverRed": 0.558
+    },
+    "asIs": {
+     "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+     "meanColour": [
+      69.2,
+      25.7,
+      21.5
+     ],
+     "lum": 34.7,
+     "greenOverRed": 0.371,
+     "lumOverThePaints": 0.604,
+     "drawnAgainAfterEveryPartSame": true
+    },
+    "parts": [
+     {
+      "partTakenAway": "page_diagnostic_linear_no_tone_curve",
+      "stillSha256": "61ea7d2669aedf14081c54446baf920d760cd7e8fcdec74250f3d7f658cd41f4",
+      "meanColour": [
+       81.0,
+       39.1,
+       34.0
+      ],
+      "lum": 47.6,
+      "lumLessAsIs": 12.9,
+      "greenOverRed": 0.482,
+      "lumOverThePaints": 0.831
+     },
+     {
+      "partTakenAway": "no_lamp",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_man_fill_sal",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_man_fill_vince",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_man_top_sal",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_man_top_vince",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_neon",
+      "stillSha256": "3a84a1a3103efce1da5ccc05282b9c015cd5ac97d2040351d35d11b63136b4bb",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_shadows",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_072",
+      "stillSha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe",
+      "meanColour": [
+       69.2,
+       25.7,
+       21.5
+      ],
+      "lum": 34.7,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.604
+     },
+     {
+      "partTakenAway": "no_man_fill_donnie",
+      "stillSha256": "f28c753d1ae4146b6f0f39ee91875e82d915fb758f3cd890c6e8a72d0810baa2",
+      "meanColour": [
+       69.1,
+       25.6,
+       21.5
+      ],
+      "lum": 34.6,
+      "lumLessAsIs": -0.1,
+      "greenOverRed": 0.371,
+      "lumOverThePaints": 0.603
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_1",
+      "stillSha256": "cb7a8a6e038de2efcfb5094fbd9a359f50ab15820ef8ee9bace198603657ed36",
+      "meanColour": [
+       68.5,
+       24.9,
+       20.9
+      ],
+      "lum": 33.9,
+      "lumLessAsIs": -0.8,
+      "greenOverRed": 0.363,
+      "lumOverThePaints": 0.591
+     },
+     {
+      "partTakenAway": "no_fill",
+      "stillSha256": "39bc869fcff2e5d184308856e4a7dc441f19a424891c331d03e7384d7542637e",
+      "meanColour": [
+       66.2,
+       24.8,
+       20.7
+      ],
+      "lum": 33.3,
+      "lumLessAsIs": -1.4,
+      "greenOverRed": 0.374,
+      "lumOverThePaints": 0.581
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture",
+      "stillSha256": "09303689018a12ea0ea5dc142f6d90e5fbefd6c6d1ad33fc3d7fd6cd6f256fa8",
+      "meanColour": [
+       58.2,
+       20.0,
+       16.7
+      ],
+      "lum": 27.9,
+      "lumLessAsIs": -6.8,
+      "greenOverRed": 0.343,
+      "lumOverThePaints": 0.486
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture_no_roughness_picture_roughness_072",
+      "stillSha256": "09303689018a12ea0ea5dc142f6d90e5fbefd6c6d1ad33fc3d7fd6cd6f256fa8",
+      "meanColour": [
+       58.2,
+       20.0,
+       16.7
+      ],
+      "lum": 27.9,
+      "lumLessAsIs": -6.8,
+      "greenOverRed": 0.343,
+      "lumOverThePaints": 0.486
+     },
+     {
+      "partTakenAway": "no_lamp_bounce",
+      "stillSha256": "6dd102122c6df5d4effa090c3009c165830012e3ad053180ee3d3921d85d3d47",
+      "meanColour": [
+       52.7,
+       20.5,
+       16.8
+      ],
+      "lum": 27.1,
+      "lumLessAsIs": -7.6,
+      "greenOverRed": 0.388,
+      "lumOverThePaints": 0.472
+     },
+     {
+      "partTakenAway": "no_man_top_donnie",
+      "stillSha256": "bbf60167242b9d4bff6352410d47fc17555e1f03f74e12a7b414f22eb3aecf69",
+      "meanColour": [
+       28.5,
+       5.0,
+       4.0
+      ],
+      "lum": 9.9,
+      "lumLessAsIs": -24.8,
+      "greenOverRed": 0.174,
+      "lumOverThePaints": 0.172
+     },
+     {
+      "partTakenAway": "no_light_at_all",
+      "stillSha256": "48505da206f9979461c7a218e3ada551f5f4dbfaa1204eb618da8ab1c7b54b86",
+      "meanColour": [
+       1.2,
+       0.2,
+       0.1
+      ],
+      "lum": 0.4,
+      "lumLessAsIs": -34.3,
+      "greenOverRed": 0.141,
+      "lumOverThePaints": 0.006
+     }
+    ],
+    "takesTheMost": "page_diagnostic_linear_no_tone_curve",
+    "givesTheMost": "no_man_top_donnie"
+   }
+  },
+  "film": {
+   "rest": {
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "px": 5304,
+    "pxFromTheStill": {
+     "file": "film.rest.png",
+     "sha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+     "lumThere": 32.6,
+     "note": "mustache_on_the_page.json's still, of the light's trial_a 4afd7ee6"
+    },
+    "theHeadsOwnPaint": {
+     "meanColour": [
+      87.5,
+      48.9,
+      54.3
+     ],
+     "lum": 57.5,
+     "greenOverRed": 0.559
+    },
+    "asIs": {
+     "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+     "meanColour": [
+      61.7,
+      21.9,
+      18.3
+     ],
+     "lum": 30.1,
+     "greenOverRed": 0.356,
+     "lumOverThePaints": 0.524,
+     "drawnAgainAfterEveryPartSame": true
+    },
+    "parts": [
+     {
+      "partTakenAway": "page_diagnostic_linear_no_tone_curve",
+      "stillSha256": "481b7d5a6d3e02db3fff0e21d02f32fd65a404cff62d39f3985527ec03798ba3",
+      "meanColour": [
+       75.4,
+       35.6,
+       30.9
+      ],
+      "lum": 43.7,
+      "lumLessAsIs": 13.6,
+      "greenOverRed": 0.471,
+      "lumOverThePaints": 0.76
+     },
+     {
+      "partTakenAway": "no_shadows",
+      "stillSha256": "1bb34ad0b951dc7d6069ed7c3c789d74bcc7002a91c14cc7210abb83f87cfe70",
+      "meanColour": [
+       62.1,
+       22.1,
+       18.5
+      ],
+      "lum": 30.4,
+      "lumLessAsIs": 0.3,
+      "greenOverRed": 0.357,
+      "lumOverThePaints": 0.529
+     },
+     {
+      "partTakenAway": "no_lamp",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_man_fill_sal",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_man_fill_vince",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_man_top_sal",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_man_top_vince",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_neon",
+      "stillSha256": "8954de828462c0426d41cccfbb788f7569b7f6f94bcbcfde7bd4827522de6d30",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_072",
+      "stillSha256": "0136c1043996c4a57cab1831d76602e406f5d9086cb27c6fb893d70e0cb676c9",
+      "meanColour": [
+       61.7,
+       21.9,
+       18.3
+      ],
+      "lum": 30.1,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.356,
+      "lumOverThePaints": 0.524
+     },
+     {
+      "partTakenAway": "no_man_fill_donnie",
+      "stillSha256": "cae7cc008188868be43bf90262235f7519a1e61ec746ca049d4593fe49e51697",
+      "meanColour": [
+       60.9,
+       21.6,
+       18.1
+      ],
+      "lum": 29.7,
+      "lumLessAsIs": -0.4,
+      "greenOverRed": 0.355,
+      "lumOverThePaints": 0.517
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_1",
+      "stillSha256": "3fc24914b43ee6e2cdbec5cbf5ba8fad4c03dc8bd2f55833de85a80daa423869",
+      "meanColour": [
+       61.3,
+       21.5,
+       18.0
+      ],
+      "lum": 29.7,
+      "lumLessAsIs": -0.4,
+      "greenOverRed": 0.351,
+      "lumOverThePaints": 0.517
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture",
+      "stillSha256": "c2222cc586abd2ec1603a59e31e7a16426a3445606a0970d7a764d1515b01365",
+      "meanColour": [
+       60.8,
+       21.4,
+       17.9
+      ],
+      "lum": 29.6,
+      "lumLessAsIs": -0.5,
+      "greenOverRed": 0.353,
+      "lumOverThePaints": 0.514
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture_no_roughness_picture_roughness_072",
+      "stillSha256": "c2222cc586abd2ec1603a59e31e7a16426a3445606a0970d7a764d1515b01365",
+      "meanColour": [
+       60.8,
+       21.4,
+       17.9
+      ],
+      "lum": 29.6,
+      "lumLessAsIs": -0.5,
+      "greenOverRed": 0.353,
+      "lumOverThePaints": 0.514
+     },
+     {
+      "partTakenAway": "no_fill",
+      "stillSha256": "96d18390689c53d7a289770bb30e0c6c30e4652e752c53e3e227725b78cb9cce",
+      "meanColour": [
+       58.6,
+       21.0,
+       17.5
+      ],
+      "lum": 28.8,
+      "lumLessAsIs": -1.3,
+      "greenOverRed": 0.359,
+      "lumOverThePaints": 0.501
+     },
+     {
+      "partTakenAway": "no_lamp_bounce",
+      "stillSha256": "e259696f2b9979d352ec82499e8b87d280084396ff2d00e271ed053fdb065d4d",
+      "meanColour": [
+       45.0,
+       16.8,
+       13.7
+      ],
+      "lum": 22.6,
+      "lumLessAsIs": -7.5,
+      "greenOverRed": 0.374,
+      "lumOverThePaints": 0.393
+     },
+     {
+      "partTakenAway": "no_man_top_donnie",
+      "stillSha256": "d4d077ba8f853cdb8cc4b7804ca0a1ca2e67cd33685107890e9695a0499d04da",
+      "meanColour": [
+       28.2,
+       5.0,
+       4.1
+      ],
+      "lum": 9.9,
+      "lumLessAsIs": -20.2,
+      "greenOverRed": 0.179,
+      "lumOverThePaints": 0.172
+     },
+     {
+      "partTakenAway": "no_light_at_all",
+      "stillSha256": "4d3ed276fed8d9d24b4df20156005dbe7aa5cae9882b2b10ad04edaaad28a713",
+      "meanColour": [
+       1.2,
+       0.2,
+       0.1
+      ],
+      "lum": 0.4,
+      "lumLessAsIs": -29.7,
+      "greenOverRed": 0.137,
+      "lumOverThePaints": 0.006
+     }
+    ],
+    "takesTheMost": "page_diagnostic_linear_no_tone_curve",
+    "givesTheMost": "no_man_top_donnie"
+   },
+   "laugh": {
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "px": 4745,
+    "pxFromTheStill": {
+     "file": "film.laugh.png",
+     "sha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+     "lumThere": 37.0,
+     "note": "mustache_on_the_page.json's still, of the light's trial_a 4afd7ee6"
+    },
+    "theHeadsOwnPaint": {
+     "meanColour": [
+      87.6,
+      48.8,
+      54.2
+     ],
+     "lum": 57.4,
+     "greenOverRed": 0.558
+    },
+    "asIs": {
+     "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+     "meanColour": [
+      68.5,
+      25.3,
+      21.1
+     ],
+     "lum": 34.2,
+     "greenOverRed": 0.369,
+     "lumOverThePaints": 0.595,
+     "drawnAgainAfterEveryPartSame": true
+    },
+    "parts": [
+     {
+      "partTakenAway": "page_diagnostic_linear_no_tone_curve",
+      "stillSha256": "3f3c9a46aebe216da6f7416261739360d16a5aa38835093d575111ad3c070efc",
+      "meanColour": [
+       80.8,
+       38.8,
+       33.6
+      ],
+      "lum": 47.3,
+      "lumLessAsIs": 13.1,
+      "greenOverRed": 0.479,
+      "lumOverThePaints": 0.824
+     },
+     {
+      "partTakenAway": "no_shadows",
+      "stillSha256": "2f33bf0aec16102162ddae3ca4a24ba52b9574884900665352632b057a609388",
+      "meanColour": [
+       70.6,
+       26.5,
+       22.1
+      ],
+      "lum": 35.6,
+      "lumLessAsIs": 1.4,
+      "greenOverRed": 0.375,
+      "lumOverThePaints": 0.619
+     },
+     {
+      "partTakenAway": "no_lamp",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_man_fill_sal",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_man_fill_vince",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_man_top_sal",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_man_top_vince",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_neon",
+      "stillSha256": "e21bcd473f491a4db211bd507c2efac427db680152285704aa6e8bc6a198f49c",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_072",
+      "stillSha256": "a790b040993edc53592ae5841380be543c807d2737c9a2e09d1fa2bd28c69677",
+      "meanColour": [
+       68.5,
+       25.3,
+       21.1
+      ],
+      "lum": 34.2,
+      "lumLessAsIs": 0.0,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.595
+     },
+     {
+      "partTakenAway": "no_man_fill_donnie",
+      "stillSha256": "8ec6e36714c9b3d5e0337bbb752fbc0fe162c05dd3195b98c8a116c968e04922",
+      "meanColour": [
+       68.4,
+       25.3,
+       21.0
+      ],
+      "lum": 34.1,
+      "lumLessAsIs": -0.1,
+      "greenOverRed": 0.369,
+      "lumOverThePaints": 0.594
+     },
+     {
+      "partTakenAway": "skin_no_roughness_picture_roughness_1",
+      "stillSha256": "3db6164416133de1802dd52512d5b2c7042e5f952c48cf51ed8c157533f3a150",
+      "meanColour": [
+       68.1,
+       24.8,
+       20.7
+      ],
+      "lum": 33.7,
+      "lumLessAsIs": -0.5,
+      "greenOverRed": 0.364,
+      "lumOverThePaints": 0.587
+     },
+     {
+      "partTakenAway": "no_fill",
+      "stillSha256": "e6b9b8eaf9148b97470008b1a84439fd3c91e6fe567aa57400d700869bf8448b",
+      "meanColour": [
+       65.4,
+       24.3,
+       20.2
+      ],
+      "lum": 32.8,
+      "lumLessAsIs": -1.4,
+      "greenOverRed": 0.372,
+      "lumOverThePaints": 0.57
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture",
+      "stillSha256": "22f9e1e4db1e9c354a9e8b80bfce480b753d7411dd99509c8c5ddf29e63a9459",
+      "meanColour": [
+       65.9,
+       23.8,
+       19.9
+      ],
+      "lum": 32.5,
+      "lumLessAsIs": -1.7,
+      "greenOverRed": 0.362,
+      "lumOverThePaints": 0.566
+     },
+     {
+      "partTakenAway": "skin_no_normal_picture_no_roughness_picture_roughness_072",
+      "stillSha256": "22f9e1e4db1e9c354a9e8b80bfce480b753d7411dd99509c8c5ddf29e63a9459",
+      "meanColour": [
+       65.9,
+       23.8,
+       19.9
+      ],
+      "lum": 32.5,
+      "lumLessAsIs": -1.7,
+      "greenOverRed": 0.362,
+      "lumOverThePaints": 0.566
+     },
+     {
+      "partTakenAway": "no_lamp_bounce",
+      "stillSha256": "b5ccc7409d186b98efafef203a0907e0dde6ad759a06515bdf65db20c09593e1",
+      "meanColour": [
+       51.3,
+       19.7,
+       16.0
+      ],
+      "lum": 26.1,
+      "lumLessAsIs": -8.1,
+      "greenOverRed": 0.383,
+      "lumOverThePaints": 0.455
+     },
+     {
+      "partTakenAway": "no_man_top_donnie",
+      "stillSha256": "f70943fc22589b4695c2c3a29cda604a21ef7d7ee27de97de94300accfc12f81",
+      "meanColour": [
+       29.8,
+       5.6,
+       4.5
+      ],
+      "lum": 10.6,
+      "lumLessAsIs": -23.6,
+      "greenOverRed": 0.187,
+      "lumOverThePaints": 0.185
+     },
+     {
+      "partTakenAway": "no_light_at_all",
+      "stillSha256": "863388fc5a8206d3702875c55feaf959a3ea895a251eeae6bd333c0c5b9d4bd1",
+      "meanColour": [
+       1.2,
+       0.2,
+       0.1
+      ],
+      "lum": 0.4,
+      "lumLessAsIs": -33.8,
+      "greenOverRed": 0.161,
+      "lumOverThePaints": 0.007
+     }
+    ],
+    "takesTheMost": "page_diagnostic_linear_no_tone_curve",
+    "givesTheMost": "no_man_top_donnie"
+   }
+  }
+ },
+ "page": {
+  "checkout": {
+   "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "holds": "the joiner's b8784816 (with fa74ecc1, 338e7b93, the heads' 77bc1ad8) merged with this branch's 3304148b; not the faces' a62fce9cb or 689a0fa4 (the laugh's peak is laid by hand), not the light's trial_a 4afd7ee6",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "lookJsonSays": {
+   "toneCurve": "aces",
+   "exposure": 1.0,
+   "gradeGain": [
+    1.13,
+    0.93,
+    0.93
+   ],
+   "gradeSaturation": 1,
+   "lampColour": "#ffe6c2"
+  },
+  "lights": [
+   {
+    "name": "world.light.man-top-sal",
+    "kind": "SpotLight",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.man-fill-sal",
+    "kind": "SpotLight",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.man-top-vince",
+    "kind": "SpotLight",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.man-fill-vince",
+    "kind": "SpotLight",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.man-top-donnie",
+    "kind": "SpotLight",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.man-fill-donnie",
+    "kind": "SpotLight",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.lamp",
+    "kind": "SpotLight",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "name": "world.light.neon",
+    "kind": "PointLight",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.fill",
+    "kind": "HemisphereLight",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "castsShadow": false
+   },
+   {
+    "name": "world.light.lamp-bounce",
+    "kind": "HemisphereLight",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   }
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "px": [
+   1600,
+   900
+  ],
+  "drawer": "gl",
+  "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells; still of view eyes",
+  "theLaugh": "jawOpen 0.6, mouthSmile 1, cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36, by hand",
+  "theLinearPart": "page_diagnostic_linear_no_tone_curve is the page's own diagnostic view 'linear' (src/capture/api.ts: the grade's tone curve read as none; exposure, gain, lift and saturation stay)"
+ },
+ "notRead": [
+  "SwiftShader (the stills are of the second drawer, ANGLE on llvmpipe, alone)",
+  "the grade's gain and the lamps' colour each taken away alone (no part of light_parts_still.mjs takes them away)",
+  "how much light the lamps' angles leave on the mustache's own normals against the skin's beside it",
+  "13.3"
+ ]
+}

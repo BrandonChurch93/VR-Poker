@@ -1,0 +1,362 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_under_the_lip_by_part.py",
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "foldsBoxMm": [
+  -60,
+  60,
+  -155,
+  -125,
+  0,
+  40
+ ],
+ "joinsMouthBoxMm": [
+  -48.0,
+  -116.0,
+  -5.0,
+  48.0,
+  -66.0,
+  45.0
+ ],
+ "tiers": {
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "rowsThatOwnTexels": 18675,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 93,
+      "areaAtRestMm2": 148.4
+     },
+     "theHeadsOwnLining": {
+      "triangles": 66,
+      "areaAtRestMm2": 109.9,
+      "insideTheJoinsMouthBox": 49
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 10,
+      "areaAtRestMm2": 18.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 17,
+      "areaAtRestMm2": 20.3,
+      "insideTheJoinsMouthBox": 6,
+      "boxAtRestMm": [
+       [
+        -36.9,
+        -119.2,
+        -15.8
+       ],
+       [
+        37.0,
+        -90.5,
+        23.9
+       ]
+      ],
+      "byHeightMm": {
+       "-120 to -110": 11,
+       "-100 to -90": 6
+      },
+      "behindTheHeadsOriginZUnder0": 11,
+      "rows": [
+       9821,
+       18647
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 646,
+      "areaAtRestMm2": 2078.2
+     },
+     "theHeadsOwnLining": {
+      "triangles": 458,
+      "areaAtRestMm2": 1376.9,
+      "insideTheJoinsMouthBox": 244
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 87,
+      "areaAtRestMm2": 491.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 101,
+      "areaAtRestMm2": 210.1,
+      "insideTheJoinsMouthBox": 69,
+      "boxAtRestMm": [
+       [
+        -39.4,
+        -161.0,
+        -17.2
+       ],
+       [
+        43.2,
+        -85.0,
+        31.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 1,
+       "-160 to -150": 1,
+       "-130 to -120": 6,
+       "-120 to -110": 25,
+       "-110 to -100": 1,
+       "-100 to -90": 54,
+       "-90 to -80": 13
+      },
+      "behindTheHeadsOriginZUnder0": 25,
+      "rows": [
+       1217,
+       18653
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "rowsThatOwnTexels": 7241,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 44,
+      "areaAtRestMm2": 96.8
+     },
+     "theHeadsOwnLining": {
+      "triangles": 17,
+      "areaAtRestMm2": 78.4,
+      "insideTheJoinsMouthBox": 15
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 0,
+      "areaAtRestMm2": 0.0
+     },
+     "theRestOfTheSkin": {
+      "triangles": 27,
+      "areaAtRestMm2": 18.4,
+      "insideTheJoinsMouthBox": 27,
+      "boxAtRestMm": [
+       [
+        -35.2,
+        -95.5,
+        14.9
+       ],
+       [
+        41.0,
+        -89.4,
+        31.4
+       ]
+      ],
+      "byHeightMm": {
+       "-100 to -90": 20,
+       "-90 to -80": 7
+      },
+      "behindTheHeadsOriginZUnder0": 0,
+      "rows": [
+       1095,
+       6399
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 146,
+      "areaAtRestMm2": 782.1
+     },
+     "theHeadsOwnLining": {
+      "triangles": 27,
+      "areaAtRestMm2": 258.0,
+      "insideTheJoinsMouthBox": 23
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 4,
+      "areaAtRestMm2": 69.5
+     },
+     "theRestOfTheSkin": {
+      "triangles": 115,
+      "areaAtRestMm2": 454.6,
+      "insideTheJoinsMouthBox": 110,
+      "boxAtRestMm": [
+       [
+        -37.8,
+        -161.3,
+        3.5
+       ],
+       [
+        38.1,
+        -84.6,
+        30.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 2,
+       "-160 to -150": 3,
+       "-100 to -90": 72,
+       "-90 to -80": 38
+      },
+      "behindTheHeadsOriginZUnder0": 0,
+      "rows": [
+       273,
+       6458
+      ]
+     }
+    }
+   }
+  }
+ },
+ "fitted": {
+  "film c79d6710 through the join's fit of 1d303751": {
+   "file": "f.film.glb",
+   "sha256": "c94968bba392b57fe9a2b606e2715b59cf103c10bcd2621e147fe05f95246019",
+   "trianglesOfTheDrawHead": 25237,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 22,
+      "areaAtRestMm2": 32.0
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 19,
+      "areaAtRestMm2": 22.5,
+      "inTheFoldsBox": 10
+     },
+     "theFitsPiece": {
+      "triangles": 3,
+      "areaAtRestMm2": 9.5
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 248,
+      "areaAtRestMm2": 1875.9
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 154,
+      "areaAtRestMm2": 634.9,
+      "inTheFoldsBox": 87
+     },
+     "theFitsPiece": {
+      "triangles": 94,
+      "areaAtRestMm2": 1241.0
+     }
+    }
+   }
+  },
+  "the join's rough 6d6ee6fb": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "trianglesOfTheDrawHead": 11840,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 46,
+      "areaAtRestMm2": 157.1
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 45,
+      "areaAtRestMm2": 63.0,
+      "inTheFoldsBox": 0
+     },
+     "theFitsPiece": {
+      "triangles": 1,
+      "areaAtRestMm2": 94.1
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 175,
+      "areaAtRestMm2": 2983.6
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 136,
+      "areaAtRestMm2": 576.5,
+      "inTheFoldsBox": 4
+     },
+     "theFitsPiece": {
+      "triangles": 39,
+      "areaAtRestMm2": 2407.1
+     }
+    }
+   }
+  },
+  "the join's film db9ba1f1": {
+   "file": "donnie-head.film.glb",
+   "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "trianglesOfTheDrawHead": 22333,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 22,
+      "areaAtRestMm2": 56.5
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 14,
+      "areaAtRestMm2": 19.3,
+      "inTheFoldsBox": 10
+     },
+     "theFitsPiece": {
+      "triangles": 8,
+      "areaAtRestMm2": 37.2
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 243,
+      "areaAtRestMm2": 1894.9
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 158,
+      "areaAtRestMm2": 648.0,
+      "inTheFoldsBox": 87
+     },
+     "theFitsPiece": {
+      "triangles": 85,
+      "areaAtRestMm2": 1246.9
+     }
+    }
+   }
+  },
+  "trial g1 rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "78be11c8468b3f31cd561e178496a393d462b29ab87f20867dceeabd9f2750fe",
+   "trianglesOfTheDrawHead": 11840,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 46,
+      "areaAtRestMm2": 157.1
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 45,
+      "areaAtRestMm2": 63.0,
+      "inTheFoldsBox": 0
+     },
+     "theFitsPiece": {
+      "triangles": 1,
+      "areaAtRestMm2": 94.1
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 175,
+      "areaAtRestMm2": 2983.6
+     },
+     "theHeadsSkinAsHandedToTheFit": {
+      "triangles": 136,
+      "areaAtRestMm2": 576.5,
+      "inTheFoldsBox": 4
+     },
+     "theFitsPiece": {
+      "triangles": 39,
+      "areaAtRestMm2": 2407.1
+     }
+    }
+   }
+  }
+ }
+}

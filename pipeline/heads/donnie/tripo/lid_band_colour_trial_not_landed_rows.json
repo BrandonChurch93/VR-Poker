@@ -1,0 +1,872 @@
+{
+ "what": "B3061 (3): one trial under /tmp, NOT landed, named to no one: the head's colour picture multiplied by 0.82 in the band of skin under each lower lid's rim (full weight to 7 mm under the rim, none from 12 mm; lid_band_colour_picture.py). It changes the skin's colour at rest (B970). No point, row, shape, normal, UV or COLOR_0 changed.",
+ "trial": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/lid_band_colour_picture.py",
+   "read": {
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02"
+   },
+   "times": 0.82,
+   "fullToMmUnderTheRim": 7.0,
+   "noneFromMmUnderTheRim": 12.0,
+   "sideMm": 4.0,
+   "eyes": {
+    "eyeball_L": {
+     "rimPoints": 24,
+     "rimsXFromToMm": [
+      28.6,
+      61.7
+     ],
+     "rimUnderTheBallsMiddleMmFromTo": [
+      3.7,
+      8.7
+     ],
+     "skinPointsWithWeight": 206,
+     "skinPointsAtFullWeight": 146
+    },
+    "eyeball_R": {
+     "rimPoints": 18,
+     "rimsXFromToMm": [
+      -61.1,
+      -31.4
+     ],
+     "rimUnderTheBallsMiddleMmFromTo": [
+      3.9,
+      7.4
+     ],
+     "skinPointsWithWeight": 159,
+     "skinPointsAtFullWeight": 70
+    }
+   },
+   "picture": {
+    "image": "donnie_clay_face-colour.film",
+    "form": "JPEG",
+    "px": [
+     2048,
+     2048
+    ],
+    "skinRowsDrawn": 618,
+    "texelsWithWeight": 34275,
+    "texelsAtFullWeight": 9986,
+    "atFullWeightBefore": {
+     "rgb": [
+      224.5,
+      141.5,
+      135.2
+     ],
+     "lum": 165.6
+    },
+    "atFullWeightAfterReadBack": {
+     "rgb": [
+      184.1,
+      116.1,
+      110.7
+     ],
+     "lum": 135.8
+    },
+    "texelsWithNoWeightThatChanged": 6434,
+    "mostChangeWhereNoWeight": 21,
+    "bytesBefore": 469482,
+    "bytesAfter": 471842
+   },
+   "changesTheSkinsColourAtRest": true,
+   "wrote": {
+    "file": "/tmp/c1/c1.film.glb",
+    "sha256": "3ac20ea6278c91b9fab4abe32d261e2b8e3286ed1a54fb63318bfe30e4734ce7",
+    "bytes": 9886528
+   }
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/lid_band_colour_picture.py",
+   "read": {
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5"
+   },
+   "times": 0.82,
+   "fullToMmUnderTheRim": 7.0,
+   "noneFromMmUnderTheRim": 12.0,
+   "sideMm": 4.0,
+   "eyes": {
+    "eyeball_L": {
+     "rimPoints": 17,
+     "rimsXFromToMm": [
+      28.6,
+      61.7
+     ],
+     "rimUnderTheBallsMiddleMmFromTo": [
+      3.9,
+      11.4
+     ],
+     "skinPointsWithWeight": 68,
+     "skinPointsAtFullWeight": 54
+    },
+    "eyeball_R": {
+     "rimPoints": 8,
+     "rimsXFromToMm": [
+      -67.4,
+      -30.9
+     ],
+     "rimUnderTheBallsMiddleMmFromTo": [
+      3.6,
+      7.1
+     ],
+     "skinPointsWithWeight": 82,
+     "skinPointsAtFullWeight": 65
+    }
+   },
+   "picture": {
+    "image": "donnie_clay_face-colour.rough",
+    "form": "PNG",
+    "px": [
+     1024,
+     1024
+    ],
+    "skinRowsDrawn": 268,
+    "texelsWithWeight": 8436,
+    "texelsAtFullWeight": 2207,
+    "atFullWeightBefore": {
+     "rgb": [
+      224.4,
+      141.1,
+      134.4
+     ],
+     "lum": 165.2
+    },
+    "atFullWeightAfterReadBack": {
+     "rgb": [
+      184.0,
+      115.6,
+      110.3
+     ],
+     "lum": 135.5
+    },
+    "texelsWithNoWeightThatChanged": 0,
+    "mostChangeWhereNoWeight": 0,
+    "bytesBefore": 445752,
+    "bytesAfter": 450100
+   },
+   "changesTheSkinsColourAtRest": true,
+   "wrote": {
+    "file": "/tmp/c1/c1.rough.glb",
+    "sha256": "41ce0158648b26cdec99f78de6f9424f22e2840d04c99b3c0bbd2b65a07d1b83",
+    "bytes": 3547152
+   }
+  }
+ },
+ "lidSkinAgainstTheWhite_atTheLaugh_13.3_gl_1280x720_cell_430,235,869,420_rows_30,52": {
+  "landed_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     251,
+     194,
+     166
+    ],
+    "lidLum": 207.8,
+    "whitePx": 30,
+    "whiteRgb": [
+     250,
+     226,
+     217
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -24.2
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     253,
+     211,
+     191
+    ],
+    "lidLum": 221.2,
+    "whitePx": 60,
+    "whiteRgb": [
+     254,
+     226,
+     214
+    ],
+    "whiteLum": 233.0,
+    "lidMinusWhiteLum": -11.8
+   }
+  ],
+  "colourTrial_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     239,
+     170,
+     137
+    ],
+    "lidLum": 186.8,
+    "whitePx": 30,
+    "whiteRgb": [
+     250,
+     226,
+     217
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -45.2
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     251,
+     195,
+     169
+    ],
+    "lidLum": 208.8,
+    "whitePx": 23,
+    "whiteRgb": [
+     252,
+     227,
+     219
+    ],
+    "whiteLum": 233.8,
+    "lidMinusWhiteLum": -25.0
+   }
+  ],
+  "edgeTrial_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     251,
+     193,
+     166
+    ],
+    "lidLum": 207.3,
+    "whitePx": 30,
+    "whiteRgb": [
+     250,
+     226,
+     217
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -24.7
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     253,
+     211,
+     191
+    ],
+    "lidLum": 221.1,
+    "whitePx": 85,
+    "whiteRgb": [
+     254,
+     226,
+     214
+    ],
+    "whiteLum": 233.1,
+    "lidMinusWhiteLum": -12.0
+   }
+  ],
+  "landed_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     253,
+     209,
+     186
+    ],
+    "lidLum": 219.5,
+    "whitePx": 43,
+    "whiteRgb": [
+     250,
+     225,
+     215
+    ],
+    "whiteLum": 231.4,
+    "lidMinusWhiteLum": -11.9
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     254,
+     212,
+     192
+    ],
+    "lidLum": 222.2,
+    "whitePx": 65,
+    "whiteRgb": [
+     254,
+     226,
+     213
+    ],
+    "whiteLum": 232.7,
+    "lidMinusWhiteLum": -10.5
+   }
+  ],
+  "colourTrial_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     249,
+     188,
+     159
+    ],
+    "lidLum": 203.0,
+    "whitePx": 35,
+    "whiteRgb": [
+     249,
+     225,
+     216
+    ],
+    "whiteLum": 231.2,
+    "lidMinusWhiteLum": -28.2
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     251,
+     195,
+     169
+    ],
+    "lidLum": 208.6,
+    "whitePx": 14,
+    "whiteRgb": [
+     251,
+     225,
+     216
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -23.4
+   }
+  ],
+  "edgeTrial_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     253,
+     209,
+     186
+    ],
+    "lidLum": 219.4,
+    "whitePx": 43,
+    "whiteRgb": [
+     250,
+     225,
+     215
+    ],
+    "whiteLum": 231.4,
+    "lidMinusWhiteLum": -12.0
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     253,
+     210,
+     189
+    ],
+    "lidLum": 220.6,
+    "whitePx": 74,
+    "whiteRgb": [
+     254,
+     226,
+     213
+    ],
+    "whiteLum": 233.0,
+    "lidMinusWhiteLum": -12.4
+   }
+  ],
+  "copyOfF3_atItsOwnPx_cell_1656,331,1937,450_rows_19,34_lid_1_to_5_px_under": [
+   {
+    "columns": [
+     58,
+     86
+    ],
+    "lidPx": 145,
+    "lidRgb": [
+     214,
+     157,
+     137
+    ],
+    "lidLum": 171.9,
+    "whitePx": 78,
+    "whiteRgb": [
+     216,
+     197,
+     188
+    ],
+    "whiteLum": 201.5,
+    "lidMinusWhiteLum": -29.6
+   },
+   {
+    "columns": [
+     205,
+     232
+    ],
+    "lidPx": 140,
+    "lidRgb": [
+     208,
+     153,
+     134
+    ],
+    "lidLum": 167.2,
+    "whitePx": 41,
+    "whiteRgb": [
+     189,
+     167,
+     159
+    ],
+    "whiteLum": 172.5,
+    "lidMinusWhiteLum": -5.3
+   }
+  ],
+  "note": "the reader's white is every light grey px in the eye's window; on these stills it may take pale lid skin with it (not parted)"
+ },
+ "rollUnderTheLid_colourTrial": {
+  "film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 45,
+    "rollLum": {
+     "mean": 201.9,
+     "middle": 202.0
+    },
+    "foldLum": {
+     "mean": 105.7,
+     "middle": 106.5
+    },
+    "rollsHeightPx": {
+     "mean": 22.0,
+     "middle": 21.0
+    },
+    "riseOver2Px": {
+     "mean": 86.7,
+     "middle": 86.5
+    },
+    "riseOver4Px": {
+     "mean": 101.3,
+     "middle": 103.6
+    },
+    "lightestAfterTheFold": {
+     "mean": 213.4,
+     "middle": 213.3
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 4.6,
+     "middle": 5.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     56.3,
+     179.1,
+     195.7,
+     192.1,
+     191.4,
+     187.3,
+     185.4,
+     182.3,
+     181.0,
+     180.1,
+     178.9,
+     176.0,
+     172.0,
+     166.4,
+     158.3,
+     148.1,
+     137.0,
+     127.2,
+     120.8,
+     114.4,
+     110.3,
+     109.8,
+     110.6,
+     114.4,
+     131.0,
+     160.9,
+     179.3,
+     183.9,
+     189.1,
+     196.4,
+     199.8,
+     206.1,
+     207.8,
+     207.8,
+     207.6,
+     207.5,
+     207.5,
+     207.7,
+     207.5,
+     207.3,
+     207.3,
+     207.5,
+     207.8,
+     208.3,
+     208.9,
+     209.3,
+     209.7,
+     210.2,
+     210.3,
+     210.3,
+     210.3,
+     210.1,
+     209.5,
+     208.7,
+     208.0,
+     207.1,
+     206.1,
+     204.9,
+     203.9,
+     202.7,
+     201.0
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 43,
+    "rollLum": {
+     "mean": 220.2,
+     "middle": 221.2
+    },
+    "foldLum": {
+     "mean": 114.7,
+     "middle": 109.8
+    },
+    "rollsHeightPx": {
+     "mean": 22.6,
+     "middle": 20.0
+    },
+    "riseOver2Px": {
+     "mean": 74.4,
+     "middle": 79.5
+    },
+    "riseOver4Px": {
+     "mean": 84.2,
+     "middle": 90.7
+    },
+    "lightestAfterTheFold": {
+     "mean": 205.6,
+     "middle": 207.4
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 6.1,
+     "middle": 6.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     58.9,
+     182.2,
+     206.4,
+     205.0,
+     203.0,
+     200.8,
+     201.5,
+     202.3,
+     198.7,
+     194.7,
+     191.8,
+     189.6,
+     185.8,
+     181.6,
+     176.4,
+     171.0,
+     163.2,
+     154.0,
+     142.2,
+     127.7,
+     119.7,
+     120.1,
+     122.0,
+     125.0,
+     135.4,
+     154.3,
+     183.3,
+     201.8,
+     205.4,
+     205.4,
+     204.3,
+     202.1,
+     199.4,
+     196.7,
+     195.3,
+     194.8,
+     193.8,
+     192.7,
+     191.9,
+     192.3,
+     193.3,
+     194.0,
+     193.6,
+     193.9,
+     194.6,
+     194.2,
+     194.3,
+     194.8,
+     195.3,
+     195.2,
+     194.6,
+     193.7,
+     192.4,
+     190.3,
+     188.2,
+     187.1,
+     185.8,
+     184.5,
+     182.7,
+     181.2,
+     179.6
+    ]
+   }
+  ],
+  "rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 32,
+    "rollLum": {
+     "mean": 218.5,
+     "middle": 219.2
+    },
+    "foldLum": {
+     "mean": 109.3,
+     "middle": 106.7
+    },
+    "rollsHeightPx": {
+     "mean": 20.4,
+     "middle": 18.0
+    },
+    "riseOver2Px": {
+     "mean": 98.3,
+     "middle": 103.0
+    },
+    "riseOver4Px": {
+     "mean": 104.2,
+     "middle": 107.2
+    },
+    "lightestAfterTheFold": {
+     "mean": 217.1,
+     "middle": 216.9
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 4.2,
+     "middle": 4.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     29.9,
+     193.7,
+     215.0,
+     212.8,
+     211.6,
+     208.1,
+     202.3,
+     195.0,
+     189.9,
+     187.4,
+     183.2,
+     178.7,
+     172.7,
+     165.8,
+     156.0,
+     144.1,
+     133.4,
+     128.7,
+     139.6,
+     147.2,
+     149.8,
+     165.4,
+     197.9,
+     210.9,
+     210.0,
+     207.0,
+     206.1,
+     207.2,
+     208.9,
+     208.6,
+     208.8,
+     208.4,
+     207.9,
+     207.7,
+     207.6,
+     207.7,
+     207.8,
+     208.1,
+     208.4,
+     208.8,
+     209.1,
+     209.3,
+     209.3,
+     209.1,
+     208.8,
+     208.4,
+     208.0,
+     207.5,
+     206.9,
+     205.9,
+     204.7,
+     203.4,
+     202.7,
+     202.2,
+     202.0,
+     201.8,
+     200.9,
+     200.0,
+     198.5,
+     196.9,
+     195.3
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 44,
+    "rollLum": {
+     "mean": 218.3,
+     "middle": 219.5
+    },
+    "foldLum": {
+     "mean": 119.1,
+     "middle": 109.2
+    },
+    "rollsHeightPx": {
+     "mean": 23.2,
+     "middle": 19.0
+    },
+    "riseOver2Px": {
+     "mean": 64.6,
+     "middle": 74.4
+    },
+    "riseOver4Px": {
+     "mean": 77.6,
+     "middle": 90.8
+    },
+    "lightestAfterTheFold": {
+     "mean": 203.7,
+     "middle": 207.1
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 7.1,
+     "middle": 8.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     34.9,
+     167.0,
+     183.8,
+     184.3,
+     184.6,
+     184.9,
+     188.4,
+     192.1,
+     192.4,
+     189.0,
+     185.9,
+     182.6,
+     178.0,
+     172.4,
+     166.1,
+     155.9,
+     146.0,
+     134.8,
+     127.9,
+     126.9,
+     128.5,
+     130.6,
+     132.8,
+     140.3,
+     148.4,
+     171.3,
+     196.2,
+     204.0,
+     203.7,
+     201.6,
+     198.7,
+     195.7,
+     193.8,
+     192.3,
+     192.3,
+     192.3,
+     190.6,
+     189.6,
+     190.1,
+     190.9,
+     191.1,
+     191.2,
+     192.4,
+     193.0,
+     192.9,
+     192.0,
+     191.4,
+     191.1,
+     189.1,
+     186.7,
+     186.3,
+     186.4,
+     185.7,
+     185.1,
+     185.1,
+     184.2,
+     183.0,
+     182.8,
+     184.0,
+     184.3,
+     184.4
+    ]
+   }
+  ]
+ },
+ "sheet": {
+  "name": "donnie_eyes_at_the_laugh_from_the_seat_copy_of_F3_left_then_three_by_lot_film_over_rough_13.3_gl_full_size_m44.png",
+  "keyTo": "the lead alone"
+ }
+}

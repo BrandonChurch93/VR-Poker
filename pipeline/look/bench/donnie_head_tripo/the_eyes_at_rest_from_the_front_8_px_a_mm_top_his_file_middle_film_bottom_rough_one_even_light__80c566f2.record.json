@@ -1,0 +1,331 @@
+{
+ "file": "the_eyes_at_rest_from_the_front_8_px_a_mm_top_his_file_middle_film_bottom_rough_one_even_light__80c566f2.png",
+ "sha256": "03fa04c1f2a29c8745d3b8d0bb9b719df2f903ecf023dd3e9bda3d9b1fa0d25e",
+ "px": [
+  1120,
+  1216
+ ],
+ "eachFramePx": [
+  1120,
+  400
+ ],
+ "cells": [
+  "his file as it came",
+  "film tier at rest",
+  "rough tier at rest"
+ ],
+ "columns": 1,
+ "backdrop": "plain grey 150 put behind each frame after the drawing; the drawing itself has no backdrop",
+ "writtenOnThePicture": "nothing",
+ "commitLabels": [
+  "80c566f238f9031a6359a164a438ec62d813651d"
+ ],
+ "light": {
+  "sky": 1.0,
+  "skyColour": [
+   1,
+   1,
+   1
+  ],
+  "lamps": 0,
+  "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+ },
+ "frames": [
+  {
+   "file": "his.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+   "drawnSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedForTheCamera": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0,
+    "stepMm": 72.0
+   },
+   "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+   "changes": 0,
+   "commitLabel": "80c566f238f9031a6359a164a438ec62d813651d",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     140.0,
+     50.0
+    ],
+    "centreMm": [
+     0.0,
+     0.0
+    ],
+    "px": [
+     1120,
+     400
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  {
+   "file": "film.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "drawnSha256": "401da3e1265d55cf558a23df609a759308ebcf6f4b6950efeea70ead04122d9b",
+   "points": 29836,
+   "triangles": 52724,
+   "placedForTheCamera": null,
+   "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+   "changes": 0,
+   "commitLabel": "80c566f238f9031a6359a164a438ec62d813651d",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     140.0,
+     50.0
+    ],
+    "centreMm": [
+     0.0,
+     0.0
+    ],
+    "px": [
+     1120,
+     400
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  },
+  {
+   "file": "rough.front.png",
+   "view": "front",
+   "turnDeg": 0.0,
+   "drawn": "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "drawnSha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160",
+   "points": 7294,
+   "triangles": 12694,
+   "placedForTheCamera": null,
+   "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+   "changes": 0,
+   "commitLabel": "80c566f238f9031a6359a164a438ec62d813651d",
+   "engine": "CYCLES",
+   "samples": 48,
+   "blender": "5.3.0",
+   "camera": {
+    "kind": "orthographic",
+    "frameMm": [
+     140.0,
+     50.0
+    ],
+    "centreMm": [
+     0.0,
+     0.0
+    ],
+    "px": [
+     1120,
+     400
+    ],
+    "turnsAboutMmBehindTheEyes": 80.0
+   },
+   "light": {
+    "sky": 1.0,
+    "skyColour": [
+     1,
+     1,
+     1
+    ],
+    "lamps": 0,
+    "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+   },
+   "addedToTheFile": "nothing"
+  }
+ ],
+ "irisRead": {
+  "tool": "iris_read.py",
+  "how": "In each frame, about each eye's middle (the middle of his painted dark disc, the same place for every frame): the iris's level is the middle luma within\n--core-mm of the middle, the white's level the middle luma in two boxes left and right of the iris; a pixel is iris when its luma is under half-way between\nthe two. The width is the longest run of iris pixels along a row, over the rows within --rows-mm of the middle. The darkness is the mean luma (0 to 255,\nRec. 709 weights on the picture's own values) over the iris pixels within 0.8 of the half width from the middle, and 1 minus it over 255.",
+  "frames": {
+   "his": {
+    "file": "his.front.png",
+    "pxAMm": 8.0,
+    "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+    "drawnSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+    "eyes": {
+     "left": {
+      "irisLevelLuma": 67.0,
+      "whiteLevelLuma": 200.3,
+      "halfWayLuma": 133.7,
+      "widthPx": 156,
+      "widthMm": 19.5,
+      "widestRowMmOverTheMiddle": -0.54,
+      "meanLuma255": 62.4,
+      "darkness": 0.7551,
+      "meanColour255": [
+       77.6,
+       57.9,
+       62.3
+      ],
+      "pixelsRead": 11670
+     },
+     "right": {
+      "irisLevelLuma": 67.9,
+      "whiteLevelLuma": 192.0,
+      "halfWayLuma": 129.9,
+      "widthPx": 156,
+      "widthMm": 19.5,
+      "widestRowMmOverTheMiddle": -0.17,
+      "meanLuma255": 62.6,
+      "darkness": 0.7545,
+      "meanColour255": [
+       79.0,
+       57.6,
+       63.4
+      ],
+      "pixelsRead": 11778
+     }
+    }
+   },
+   "film": {
+    "file": "film.front.png",
+    "pxAMm": 8.0,
+    "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+    "drawnSha256": "401da3e1265d55cf558a23df609a759308ebcf6f4b6950efeea70ead04122d9b",
+    "eyes": {
+     "left": {
+      "irisLevelLuma": 67.3,
+      "whiteLevelLuma": 198.1,
+      "halfWayLuma": 132.7,
+      "widthPx": 172,
+      "widthMm": 21.5,
+      "widestRowMmOverTheMiddle": 2.96,
+      "meanLuma255": 65.4,
+      "darkness": 0.7437,
+      "meanColour255": [
+       78.5,
+       61.4,
+       65.7
+      ],
+      "pixelsRead": 13724
+     },
+     "right": {
+      "irisLevelLuma": 68.2,
+      "whiteLevelLuma": 198.2,
+      "halfWayLuma": 133.2,
+      "widthPx": 145,
+      "widthMm": 18.12,
+      "widestRowMmOverTheMiddle": 0.83,
+      "meanLuma255": 66.5,
+      "darkness": 0.7393,
+      "meanColour255": [
+       81.5,
+       61.9,
+       67.8
+      ],
+      "pixelsRead": 10475
+     }
+    }
+   },
+   "rough": {
+    "file": "rough.front.png",
+    "pxAMm": 8.0,
+    "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+    "drawnSha256": "55a53fb8b21e52b5c577cc5be69b8513c5be13c9e483dc2d544235f2e445a160",
+    "eyes": {
+     "left": {
+      "irisLevelLuma": 66.0,
+      "whiteLevelLuma": 128.7,
+      "halfWayLuma": 97.4,
+      "widthPx": 143,
+      "widthMm": 17.88,
+      "widestRowMmOverTheMiddle": 0.33,
+      "meanLuma255": 64.5,
+      "darkness": 0.7469,
+      "meanColour255": [
+       77.0,
+       60.8,
+       65.3
+      ],
+      "pixelsRead": 9917
+     },
+     "right": {
+      "irisLevelLuma": 67.9,
+      "whiteLevelLuma": 140.5,
+      "halfWayLuma": 104.2,
+      "widthPx": 143,
+      "widthMm": 17.88,
+      "widestRowMmOverTheMiddle": -0.04,
+      "meanLuma255": 66.9,
+      "darkness": 0.7377,
+      "meanColour255": [
+       82.0,
+       62.3,
+       67.8
+      ],
+      "pixelsRead": 10080
+     }
+    }
+   }
+  },
+  "againstHis": {
+   "film": {
+    "left": {
+     "widthOverHis": 1.103,
+     "meanLumaOverHis": 1.048,
+     "darknessOverHis": 0.985,
+     "whiteLevelOverHis": 0.989
+    },
+    "right": {
+     "widthOverHis": 0.929,
+     "meanLumaOverHis": 1.062,
+     "darknessOverHis": 0.98,
+     "whiteLevelOverHis": 1.032
+    }
+   },
+   "rough": {
+    "left": {
+     "widthOverHis": 0.917,
+     "meanLumaOverHis": 1.034,
+     "darknessOverHis": 0.989,
+     "whiteLevelOverHis": 0.643
+    },
+    "right": {
+     "widthOverHis": 0.917,
+     "meanLumaOverHis": 1.069,
+     "darknessOverHis": 0.978,
+     "whiteLevelOverHis": 0.732
+    }
+   }
+  }
+ }
+}

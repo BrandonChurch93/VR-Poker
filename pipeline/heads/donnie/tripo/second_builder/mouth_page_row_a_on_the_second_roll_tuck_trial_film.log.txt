@@ -1,0 +1,9 @@
+The second mouth's page rows (tests/world.donnie.mouthpage.test.ts, agent/mouth-inside c95321fa, scratch tree /tmp/w/mi, the tree's own pose: headShare 0.6, yaw 22) on the FITTED film file of the second trial of lip_roll_tuck.py (--foot-both-sides --face-x-in 30 --face-x-out 38; not landed), fitted sha256 0b429b75365f88bd3f056ee9e87b61c473cd07506a4e615420cee641cf47bbb2. By mouth_page_row_on_a_fitted_film_head.sh. The lines that carry row a and the tests' count:
+
+mouthrow u2 head 0b429b75365f88bd3f056ee9e87b61c473cd07506a4e615420cee641cf47bbb2 tip c95321faf83dfef56c5ce473e5ec2281f7d962b4 differ 0 skip-worktree 5315 start 9:00:59 AM free 5859 MB
+vitest exit 1 416 s
+[mouthpage] film eye: his face's front, -0.2231, 1.25, 0.6227: the seat's eye turned 16.7 degrees about the aim onto his head's forward line, his look left on the seat's eye; the seat's numbers beside: not drawn in this run (film draws for 274 to 359 s of a row's 480 s; DONNIE_MOUTHPAGE_EYE=seat rea
+[mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4)): of the 214 px, by the parts' picture: upper teeth 167, skin 47; 13 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): upper teeth 27.9 and 96.1, skin 52.8 and 135.8; right above each dark run stands: skin 48
+[mouthpage] film by the node outline, the rows' own: outline 3034 px in 131 columns; level run 17 px; ends' height 0.870 and 0.883; outer 8 in 100 0.782 and 0.782; fall 0.903 and 0.783; row's light 174.2; dark over the tops 214 px in 48 columns; slits 4 columns; ends' light 0.951 and 0.912
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed | 13 skipped (26)

@@ -1,0 +1,143 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/disc_over_the_opening_print.py",
+ "from_": "eye_dark_over_the_opening_at_the_laugh.json",
+ "what": "B3322 (1): the dark disc's width and height over the opening's width and height at the laugh, left and right the picture's. Nothing here is a row.",
+ "copyOfF3": {
+  "left": {
+   "discWidthPx": 32,
+   "discHeightPx": 18,
+   "openingWidthPx": 44,
+   "openingHeightPx": 18,
+   "discWidthOverOpeningWidth": 0.727,
+   "discHeightOverOpeningHeight": 1.0
+  },
+  "right": {
+   "discWidthPx": 38,
+   "discHeightPx": 18,
+   "openingWidthPx": 53,
+   "openingHeightPx": 18,
+   "discWidthOverOpeningWidth": 0.717,
+   "discHeightOverOpeningHeight": 1.0
+  }
+ },
+ "tiers": {
+  "rough": {
+   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "gl": {
+    "left": {
+     "discWidthPx": 27,
+     "discHeightPx": 16,
+     "openingWidthPx": 51,
+     "openingHeightPx": 19,
+     "discWidthOverOpeningWidth": 0.529,
+     "discHeightOverOpeningHeight": 0.842
+    },
+    "right": {
+     "discWidthPx": 31,
+     "discHeightPx": 12,
+     "openingWidthPx": 54,
+     "openingHeightPx": 18,
+     "discWidthOverOpeningWidth": 0.574,
+     "discHeightOverOpeningHeight": 0.667
+    }
+   },
+   "ss": {
+    "left": {
+     "discWidthPx": 28,
+     "discHeightPx": 16,
+     "openingWidthPx": 51,
+     "openingHeightPx": 19,
+     "discWidthOverOpeningWidth": 0.549,
+     "discHeightOverOpeningHeight": 0.842
+    },
+    "right": {
+     "discWidthPx": 31,
+     "discHeightPx": 12,
+     "openingWidthPx": 54,
+     "openingHeightPx": 18,
+     "discWidthOverOpeningWidth": 0.574,
+     "discHeightOverOpeningHeight": 0.667
+    }
+   },
+   "wholeDiscAimOffLidsAtRest": {
+    "pngSha256": "bda33f78f530e13c7c98bab8f3477e0c870e120f1352fa0f3afabe3cbc8501d4",
+    "drawer": "gl",
+    "left": {
+     "discWidthPx": 26,
+     "discHeightPx": 20,
+     "openingWidthPx": 51,
+     "openingHeightPx": 26,
+     "discWidthOverOpeningWidth": 0.51,
+     "discHeightOverOpeningHeight": 0.769
+    },
+    "right": {
+     "discWidthPx": 28,
+     "discHeightPx": 23,
+     "openingWidthPx": 57,
+     "openingHeightPx": 26,
+     "discWidthOverOpeningWidth": 0.491,
+     "discHeightOverOpeningHeight": 0.885
+    }
+   }
+  },
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "gl": {
+    "left": {
+     "discWidthPx": 23,
+     "discHeightPx": 11,
+     "openingWidthPx": 46,
+     "openingHeightPx": 13,
+     "discWidthOverOpeningWidth": 0.5,
+     "discHeightOverOpeningHeight": 0.846
+    },
+    "right": {
+     "discWidthPx": 29,
+     "discHeightPx": 14,
+     "openingWidthPx": 48,
+     "openingHeightPx": 17,
+     "discWidthOverOpeningWidth": 0.604,
+     "discHeightOverOpeningHeight": 0.824
+    }
+   },
+   "ss": {
+    "left": {
+     "discWidthPx": 23,
+     "discHeightPx": 11,
+     "openingWidthPx": 46,
+     "openingHeightPx": 13,
+     "discWidthOverOpeningWidth": 0.5,
+     "discHeightOverOpeningHeight": 0.846
+    },
+    "right": {
+     "discWidthPx": 29,
+     "discHeightPx": 14,
+     "openingWidthPx": 48,
+     "openingHeightPx": 17,
+     "discWidthOverOpeningWidth": 0.604,
+     "discHeightOverOpeningHeight": 0.824
+    }
+   },
+   "wholeDiscAimOffLidsAtRest": {
+    "pngSha256": "ddfe02315acd5b3cae91ebfbe415592717d5bdef5c68caadcb76fcbb45ee4d6e",
+    "drawer": "gl",
+    "left": {
+     "discWidthPx": 26,
+     "discHeightPx": 19,
+     "openingWidthPx": 50,
+     "openingHeightPx": 22,
+     "discWidthOverOpeningWidth": 0.52,
+     "discHeightOverOpeningHeight": 0.864
+    },
+    "right": {
+     "discWidthPx": 28,
+     "discHeightPx": 21,
+     "openingWidthPx": 55,
+     "openingHeightPx": 22,
+     "discWidthOverOpeningWidth": 0.509,
+     "discHeightOverOpeningHeight": 0.955
+    }
+   }
+  }
+ }
+}

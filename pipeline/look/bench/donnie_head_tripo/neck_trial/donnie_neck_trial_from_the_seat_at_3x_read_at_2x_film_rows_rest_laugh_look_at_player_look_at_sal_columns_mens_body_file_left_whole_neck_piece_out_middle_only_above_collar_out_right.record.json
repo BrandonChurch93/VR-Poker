@@ -1,0 +1,2716 @@
+{
+ "file": "donnie_neck_trial_from_the_seat_at_3x_read_at_2x_film_rows_rest_laugh_look_at_player_look_at_sal_columns_mens_body_file_left_whole_neck_piece_out_middle_only_above_collar_out_right.png",
+ "layout": "tier film; rows: the page's frame 33 at rest | the same at the laugh's peak | his look at the player (yaw 24.39 to his left, pitch 2.66 down, shoulders 5.7) | his look at Sal (yaw -20.64, pitch 0.6); columns: the men's body file | a trial copy with the whole neck piece left out | a trial copy with only the neck's triangles wholly above 1.132 m left out; from the seat at 3x, aim 0.827,1.205,0.0, read at 2x; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  470,
+  400,
+  730,
+  640
+ ],
+ "enlarged": 2,
+ "commit": "fb74a860367cc4f67004324a43ec666f91a989eb",
+ "changes": 0,
+ "commitLabel": "fb74a860367cc4f67004324a43ec666f91a989eb",
+ "drawnInTheCheckoutOf": {
+  "commit": "fb74a860367cc4f67004324a43ec666f91a989eb",
+  "parents": [
+   "25c8c9ba0bbd7c7df2d4e44361b9b13027147023",
+   "0514044665ebdcefe2118d533aa67ad328539501"
+  ],
+  "filesThatDifferedFromIt": 0
+ },
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/seat_row.py",
+  "commit": "ff83546468776f7beecb858c893a2ef672bb948d",
+  "changes": 0
+ },
+ "lightsOfTheScene": [
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.007,
+     1.61,
+     -0.008
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ]
+ ],
+ "oneLightForEveryCell": true,
+ "cells": [
+  [
+   {
+    "still": "donnie-head.film.rest.png",
+    "stillSha256": "6168f5f03100beb57c472db4ca11aaa1c9412eeab9786ff004cd6c18d1db05b9",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1608,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.rest.png",
+    "stillSha256": "b5fb708f4fbe0ecd0bcb7e02bcf65f16a02717f0e38d663522da9aab62374423",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1488,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.rest.png",
+    "stillSha256": "6168f5f03100beb57c472db4ca11aaa1c9412eeab9786ff004cd6c18d1db05b9",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1548,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "donnie-head.film.laugh.png",
+    "stillSha256": "eb3895d4db15a21e7623d8d3576765be318510ed6b6e5988c93f621904577b92",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1608,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.laugh.png",
+    "stillSha256": "7d37400784f0905e9690a1217855338612bb94e39a04639ae546165c55e8e2b4",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1488,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.laugh.png",
+    "stillSha256": "eb3895d4db15a21e7623d8d3576765be318510ed6b6e5988c93f621904577b92",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "laugh",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     }
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1548,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "donnie-head.film.you.png",
+    "stillSha256": "192094ef53e87066cf9dea17a75ee66e532a19188ca16555da4580c9ed894fb9",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "you",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1608,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.you.png",
+    "stillSha256": "1b50b16588185db2e873c63884bd143e89e193be4aa7d7676eb23865b773b5ae",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "you",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1488,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.you.png",
+    "stillSha256": "c9f29c6cb441bd5aa9d1d066edb13cffcdfcdca22eb436b0a0499179a301e179",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "you",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1548,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ],
+  [
+   {
+    "still": "donnie-head.film.sal.png",
+    "stillSha256": "5792c49d7db9ebc94c8bf4f2e59be1ca3b2660aa6886339e8b96887a8bc0caa2",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "sal",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1608,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.sal.png",
+    "stillSha256": "a587ae8edcdaab2ba42a04aaa57fb02672598f24e76de5c1b3ac4a4cb459dbe4",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "sal",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1488,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "donnie-head.film.trial-body.sal.png",
+    "stillSha256": "5792c49d7db9ebc94c8bf4f2e59be1ca3b2660aa6886339e8b96887a8bc0caa2",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "film",
+    "face": {
+     "name": "sal",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/w/j2/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+     "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+     "bytes": 9912836,
+     "timesAsked": 1
+    },
+    "draws": [
+     {
+      "name": "eyeball_L",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "eyeball_R",
+      "head": true,
+      "material": "donnie_clay_eye",
+      "side": 2,
+      "pointsInTheDraw": 434,
+      "trianglesInTheDraw": 864,
+      "pointsRead": 434
+     },
+     {
+      "name": "hair",
+      "head": true,
+      "material": "donnie_clay_hair",
+      "side": 2,
+      "pointsInTheDraw": 10542,
+      "trianglesInTheDraw": 20576,
+      "pointsRead": 10542
+     },
+     {
+      "name": "head",
+      "head": true,
+      "material": "donnie_clay_face",
+      "side": 0,
+      "pointsInTheDraw": 15723,
+      "trianglesInTheDraw": 26531,
+      "pointsRead": 15723
+     },
+     {
+      "name": "gums",
+      "head": true,
+      "material": "donnie_clay_mouth",
+      "side": 2,
+      "pointsInTheDraw": 658,
+      "trianglesInTheDraw": 1304,
+      "pointsRead": 658
+     },
+     {
+      "name": "teeth_lower",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 460,
+      "trianglesInTheDraw": 872,
+      "pointsRead": 460
+     },
+     {
+      "name": "teeth_upper",
+      "head": true,
+      "material": "donnie_clay_teeth",
+      "side": 2,
+      "pointsInTheDraw": 760,
+      "trianglesInTheDraw": 1472,
+      "pointsRead": 760
+     },
+     {
+      "name": "donnie_chain",
+      "head": false,
+      "material": "donnie_metal_chain",
+      "side": 2,
+      "pointsInTheDraw": 680,
+      "trianglesInTheDraw": 1160,
+      "pointsRead": 485
+     },
+     {
+      "name": "donnie_jacket_body",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 3406,
+      "trianglesInTheDraw": 5628,
+      "pointsRead": 676
+     },
+     {
+      "name": "donnie_jacket_rib",
+      "head": false,
+      "material": "donnie_cloth_rib_black",
+      "side": 2,
+      "pointsInTheDraw": 2590,
+      "trianglesInTheDraw": 3016,
+      "pointsRead": 918
+     },
+     {
+      "name": "donnie_jeans",
+      "head": false,
+      "material": "donnie.built.denim",
+      "side": 0,
+      "pointsInTheDraw": 2970,
+      "trianglesInTheDraw": 4540,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_jeans_stitch",
+      "head": false,
+      "material": "donnie_thread_denim",
+      "side": 2,
+      "pointsInTheDraw": 440,
+      "trianglesInTheDraw": 264,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_pockets",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 316,
+      "trianglesInTheDraw": 280,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_shoes",
+      "head": false,
+      "material": "donnie_leather_sneaker",
+      "side": 2,
+      "pointsInTheDraw": 2202,
+      "trianglesInTheDraw": 1704,
+      "pointsRead": 0
+     },
+     {
+      "name": "donnie_skin",
+      "head": false,
+      "material": "donnie.built.clay",
+      "side": 0,
+      "pointsInTheDraw": 1595,
+      "trianglesInTheDraw": 1548,
+      "pointsRead": 145
+     },
+     {
+      "name": "donnie_sleeve_stripes",
+      "head": false,
+      "material": "donnie_cloth_satin_black",
+      "side": 2,
+      "pointsInTheDraw": 1916,
+      "trianglesInTheDraw": 2424,
+      "pointsRead": 316
+     },
+     {
+      "name": "donnie_sleeves",
+      "head": false,
+      "material": "donnie.built.satin",
+      "side": 0,
+      "pointsInTheDraw": 2548,
+      "trianglesInTheDraw": 4480,
+      "pointsRead": 484
+     },
+     {
+      "name": "donnie_tee",
+      "head": false,
+      "material": "donnie_cloth_tee",
+      "side": 2,
+      "pointsInTheDraw": 698,
+      "trianglesInTheDraw": 1088,
+      "pointsRead": 165
+     },
+     {
+      "name": "donnie_zipper",
+      "head": false,
+      "material": "donnie_metal_zipper",
+      "side": 2,
+      "pointsInTheDraw": 2880,
+      "trianglesInTheDraw": 2408,
+      "pointsRead": 568
+     }
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.205,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ]
+ ]
+}

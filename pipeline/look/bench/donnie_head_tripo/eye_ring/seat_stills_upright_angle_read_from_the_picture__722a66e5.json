@@ -1,0 +1,212 @@
+{
+ "what": "The upright angle of the seat stills of this bench, read from the picture by seat_angle.py (74cbdf25) on two stills of ring_still.mjs (74cbdf25) drawn in 722a66e5 with no changed file, rough, pupil_mark.py's marked copy of cb12ef97",
+ "reading": [
+  {
+   "tool": "pipeline/heads/donnie/tripo/seat_angle.py",
+   "still": "/tmp/turn/L/ang17.rough.png",
+   "numberHandedToSetCamera": 17,
+   "pxOfThePicture": [
+    1280,
+    720
+   ],
+   "pupilsMiddlesPx": [
+    [
+     563.2,
+     295.2
+    ],
+    [
+     741.5,
+     291.3
+    ]
+   ],
+   "pupilsApartPx": 178.4,
+   "ballsApartM": 0.0869,
+   "ballsDepthFromTheCameraM": 1.183,
+   "focalPx": 2532.8,
+   "uprightAngleDeg": 16.18,
+   "levelAngleDeg": 28.36,
+   "reckonedErrorShare": 0.019,
+   "timesTheSeats70DegreesUpright": 4.93
+  },
+  {
+   "tool": "pipeline/heads/donnie/tripo/seat_angle.py",
+   "still": "/tmp/turn/L/ang855.rough.png",
+   "numberHandedToSetCamera": 8.55,
+   "pxOfThePicture": [
+    1280,
+    720
+   ],
+   "pupilsMiddlesPx": [
+    [
+     486.8,
+     230.9
+    ],
+    [
+     843.4,
+     223.1
+    ]
+   ],
+   "pupilsApartPx": 356.7,
+   "ballsApartM": 0.0869,
+   "ballsDepthFromTheCameraM": 1.183,
+   "focalPx": 5064.7,
+   "uprightAngleDeg": 8.13,
+   "levelAngleDeg": 14.4,
+   "reckonedErrorShare": 0.019,
+   "timesTheSeats70DegreesUpright": 9.85
+  }
+ ],
+ "records": [
+  {
+   "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+   "checkout": {
+    "commit": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+    "parents": [
+     "3868d8ba8923698fc8ce122e179cd03dc7731033",
+     "77956021870c5be356a34f3487a69ff47e341a4a"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1280&h=720",
+   "tier": "rough",
+   "head": {
+    "file": "/tmp/turn/mk.rough.glb",
+    "sha256": "c67326503eaee254c12a48149928d84cba5f1e232a7e8de99a0f41eddd85c994",
+    "timesAsked": 1
+   },
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 17
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "angle": "the number 17 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+   "eyeShapes": "the page's own at that state",
+   "eyeShapesThePageHadSetAtTheStill": {
+    "eyeBlinkLeft": 0.0614,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0614,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "ballsTurnAtTheStillDeg": {
+    "eyeball_L": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 13.75
+    },
+    "eyeball_R": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 17.97
+    }
+   },
+   "eyeballsMiddlesInTheRoomM": {
+    "eyeball_L": [
+     0.82731,
+     1.29314,
+     0.0692
+    ],
+    "eyeball_R": [
+     0.78319,
+     1.29166,
+     -0.00565
+    ]
+   },
+   "face": {
+    "name": "rest, the look held on the place given",
+    "shapes": {}
+   },
+   "pageErrors": [],
+   "pngSha256": "05ab82a38dee43b7c1009e59dc2cdc9fe5d4fc9cc9d841a480e3f5c54bedda29"
+  },
+  {
+   "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+   "checkout": {
+    "commit": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+    "parents": [
+     "3868d8ba8923698fc8ce122e179cd03dc7731033",
+     "77956021870c5be356a34f3487a69ff47e341a4a"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1280&h=720",
+   "tier": "rough",
+   "head": {
+    "file": "/tmp/turn/mk.rough.glb",
+    "sha256": "c67326503eaee254c12a48149928d84cba5f1e232a7e8de99a0f41eddd85c994",
+    "timesAsked": 1
+   },
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 8.55
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "angle": "the number 8.55 handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has",
+   "eyeShapes": "the page's own at that state",
+   "eyeShapesThePageHadSetAtTheStill": {
+    "eyeBlinkLeft": 0.0614,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0614,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "ballsTurnAtTheStillDeg": {
+    "eyeball_L": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 13.75
+    },
+    "eyeball_R": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 17.97
+    }
+   },
+   "eyeballsMiddlesInTheRoomM": {
+    "eyeball_L": [
+     0.82731,
+     1.29314,
+     0.0692
+    ],
+    "eyeball_R": [
+     0.78319,
+     1.29166,
+     -0.00565
+    ]
+   },
+   "face": {
+    "name": "rest, the look held on the place given",
+    "shapes": {}
+   },
+   "pageErrors": [],
+   "pngSha256": "d51c9cb5a43a89826badfc9ccd8c3a77e31843a946156e83be38b0a7b9a2b8ec"
+  }
+ ],
+ "says": "The number handed to the page's setCamera (17 and 8.55) is the picture's upright angle within the reader's error, not its level angle. Sheets of this bench named '3x upright angle 9.6 degrees' and '6x upright angle 4.8 degrees' were drawn with these same two numbers; 9.6 and 4.8 are what 17 and 8.55 would be upright if they were level angles of a 16 by 9 picture, which this reading does not bear out."
+}

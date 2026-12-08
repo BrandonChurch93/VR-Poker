@@ -1,0 +1,161 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/pocket_back.py",
+ "read": {
+  "file": "named.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "bytes": 9884164
+ },
+ "marginMm": 2.0,
+ "reachMm": 30.0,
+ "boxMm": [
+  -60.0,
+  60.0,
+  -135.0,
+  -96.0
+ ],
+ "pocketPoints": 1014,
+ "outerSkinTriangles": 16447,
+ "mostStillOwedAfterMm": {
+  "jawOpen 0.749": 0.0,
+  "viseme_aa 1": 0.0,
+  "viseme_aa 1 with jawOpen 0.749": 1.95,
+  "jawOpen 0.678": 0.0
+ },
+ "shapes": {
+  "jawOpen": {
+   "pointsWhoseMoveChanged": 232,
+   "mostAPointsMoveChangedMm": 11.118,
+   "middleOfTheChangedMm": 4.865,
+   "shapesMostMoveMm": {
+    "before": 51.773,
+    "after": 53.681
+   },
+   "changedPointsBoxAtRestMm": [
+    [
+     -43.1,
+     -120.4,
+     1.4
+    ],
+    [
+     37.5,
+     -96.4,
+     24.1
+    ]
+   ]
+  },
+  "viseme_aa": {
+   "pointsWhoseMoveChanged": 412,
+   "mostAPointsMoveChangedMm": 16.028,
+   "middleOfTheChangedMm": 4.995,
+   "shapesMostMoveMm": {
+    "before": 37.864,
+    "after": 37.864
+   },
+   "changedPointsBoxAtRestMm": [
+    [
+     -48.7,
+     -121.5,
+     -13.0
+    ],
+    [
+     46.1,
+     -96.2,
+     24.6
+    ]
+   ]
+  }
+ },
+ "wrote": {
+  "file": "pb2.film.glb",
+  "sha256": "d80d9721874cf72a75725a414883096851d52632eb41ca7d1ea460075838a18a",
+  "bytes": 9884164
+ },
+ "mostAnyOtherShapeChanged": 0.0,
+ "mostXOrYOfTheTwoShapesChanged": 0.0,
+ "pointsAtRestMovedMost": 0.0,
+ "trianglesSame": true,
+ "normalsSame": true,
+ "pocketThroughBefore": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "pointsRead": 554,
+   "comeThrough": 112,
+   "mostMmInFront": 5.23,
+   "middleMmInFront": 2.97,
+   "withNoOuterSkinStraightBehind": 0,
+   "boxAtRestMm": [
+    [
+     -35.8,
+     -119.5,
+     8.8
+    ],
+    [
+     28.1,
+     -112.8,
+     22.0
+    ]
+   ]
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "pointsRead": 554,
+   "comeThrough": 217,
+   "mostMmInFront": 20.65,
+   "middleMmInFront": 5.27,
+   "withNoOuterSkinStraightBehind": 16,
+   "boxAtRestMm": [
+    [
+     -45.1,
+     -124.4,
+     -16.9
+    ],
+    [
+     44.3,
+     -112.0,
+     22.0
+    ]
+   ]
+  }
+ ],
+ "pocketThroughAfter": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "pointsRead": 554,
+   "comeThrough": 0,
+   "mostMmInFront": null,
+   "middleMmInFront": null,
+   "withNoOuterSkinStraightBehind": 0,
+   "boxAtRestMm": null
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "pointsRead": 554,
+   "comeThrough": 16,
+   "mostMmInFront": null,
+   "middleMmInFront": null,
+   "withNoOuterSkinStraightBehind": 16,
+   "boxAtRestMm": [
+    [
+     -19.2,
+     -124.4,
+     -16.9
+    ],
+    [
+     25.9,
+     -115.0,
+     -15.7
+    ]
+   ]
+  }
+ ]
+}

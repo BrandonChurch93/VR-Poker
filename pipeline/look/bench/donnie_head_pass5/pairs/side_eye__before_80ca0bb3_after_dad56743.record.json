@@ -1,0 +1,87 @@
+{
+ "layout": "left half: before. right half: after. Same camera, same light, same size; 12 grey pixels between.",
+ "before": {
+  "headFile": "public/assets/men/donnie-head.film.glb as it stands in commit 80ca0bb3d2c2b61ae4f1506867f3497e6eb47bed (git show, sha256 05f541c9f069...; the same bytes as at f165a587), drawn by render_proofs.py of commit d225e7eb4b78efc0c6184ed2750f566cc67a5276",
+  "view": "preset_side_eye",
+  "shapes": {
+   "browDownRight": 1.0,
+   "browOuterUpLeft": 1.0,
+   "browInnerUp": 0.2,
+   "eyeSquintRight": 0.3,
+   "eyeSquintLeft": 0.2,
+   "cheekSquintRight": 0.3,
+   "mouthFrownRight": 0.5,
+   "mouthSmileLeft": 0.35,
+   "mouthLeft": 0.35,
+   "mouthUpperUpLeft": 0.25,
+   "mouthShrugLower": 0.4,
+   "eyeLookOutLeft": 0.85,
+   "eyeLookInRight": 0.85
+  },
+  "samples": 24,
+  "light": {
+   "sizeM": 3.6,
+   "watts": 82,
+   "distM": 2.6,
+   "turnDeg": -34,
+   "riseDeg": 25,
+   "followsCamera": 1.0,
+   "mirrorShare": 0.0,
+   "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+   "mirrorLamp": {
+    "sizeM": 0.6,
+    "watts": 7,
+    "distM": 2.6,
+    "turnDeg": -15,
+    "riseDeg": 24
+   },
+   "skyStrength": 3.6,
+   "backdropGrey": 0.18,
+   "groundSeenGrey": 0.578,
+   "bodyShown": false
+  }
+ },
+ "after": {
+  "commit": "dad56743490081f8fdd0a47843a83e0bd700b515",
+  "changes": 0,
+  "headFile": "public/assets/men/donnie-head.film.glb",
+  "view": "preset_side_eye",
+  "shapes": {
+   "browDownRight": 1.0,
+   "browOuterUpLeft": 1.0,
+   "browInnerUp": 0.2,
+   "eyeSquintRight": 0.3,
+   "eyeSquintLeft": 0.2,
+   "cheekSquintRight": 0.3,
+   "mouthFrownRight": 0.5,
+   "mouthSmileLeft": 0.35,
+   "mouthLeft": 0.35,
+   "mouthUpperUpLeft": 0.25,
+   "mouthShrugLower": 0.4,
+   "eyeLookOutLeft": 0.85,
+   "eyeLookInRight": 0.85
+  },
+  "samples": 24,
+  "light": {
+   "sizeM": 3.6,
+   "watts": 82,
+   "distM": 2.6,
+   "turnDeg": -34,
+   "riseDeg": 25,
+   "followsCamera": 1.0,
+   "mirrorShare": 0.0,
+   "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+   "mirrorLamp": {
+    "sizeM": 0.6,
+    "watts": 7,
+    "distM": 2.6,
+    "turnDeg": -15,
+    "riseDeg": 24
+   },
+   "skyStrength": 3.6,
+   "backdropGrey": 0.18,
+   "groundSeenGrey": 0.578,
+   "bodyShown": false
+  }
+ }
+}

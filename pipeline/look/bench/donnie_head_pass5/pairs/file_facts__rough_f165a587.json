@@ -1,0 +1,998 @@
+{
+ "note": "MEASURED by pipeline/heads/donnie/file_facts.py",
+ "before_80ca0bb3_rough": {
+  "file": "public/assets/men/donnie-head.rough.glb at commit 80ca0bb3",
+  "bytes": 2911552,
+  "draws": 11,
+  "meshes": 11,
+  "triangles": 14884,
+  "points": 7940,
+  "byNode": {
+   "brow_L": {
+    "draws": 1,
+    "triangles": 88,
+    "points": 60,
+    "shapeNames": 37,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "brow_R": {
+    "draws": 1,
+    "triangles": 88,
+    "points": 60,
+    "shapeNames": 37,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "eyeball_L": {
+    "draws": 1,
+    "triangles": 216,
+    "points": 110,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "eyeball_R": {
+    "draws": 1,
+    "triangles": 216,
+    "points": 110,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "fringe": {
+    "draws": 1,
+    "triangles": 240,
+    "points": 225,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "gums": {
+    "draws": 1,
+    "triangles": 1201,
+    "points": 622,
+    "shapeNames": 41,
+    "material": [
+     "donnie_clay_mouth"
+    ]
+   },
+   "hair": {
+    "draws": 1,
+    "triangles": 2049,
+    "points": 1190,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "head": {
+    "draws": 1,
+    "triangles": 9504,
+    "points": 4818,
+    "shapeNames": 67,
+    "material": [
+     "donnie_clay_face"
+    ]
+   },
+   "mustache": {
+    "draws": 1,
+    "triangles": 240,
+    "points": 160,
+    "shapeNames": 50,
+    "material": [
+     "donnie_clay_mustache"
+    ]
+   },
+   "teeth_lower": {
+    "draws": 1,
+    "triangles": 520,
+    "points": 292,
+    "shapeNames": 18,
+    "material": [
+     "donnie_clay_teeth"
+    ]
+   },
+   "teeth_upper": {
+    "draws": 1,
+    "triangles": 522,
+    "points": 293,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_teeth"
+    ]
+   }
+  },
+  "pictures": [
+   {
+    "name": "donnie-hair-strands.rough",
+    "kind": "image/png",
+    "bytes": 54114,
+    "px": [
+     256,
+     256
+    ]
+   },
+   {
+    "name": "donnie-hair-strands.rough-colour",
+    "kind": "image/jpeg",
+    "bytes": 10031,
+    "px": [
+     256,
+     256
+    ]
+   },
+   {
+    "name": "donnie-face-marks.rough",
+    "kind": "image/jpeg",
+    "bytes": 36996,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-face-colour.rough",
+    "kind": "image/jpeg",
+    "bytes": 5897,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.rough",
+    "kind": "image/png",
+    "bytes": 564,
+    "px": [
+     128,
+     8
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.rough-colour",
+    "kind": "image/png",
+    "bytes": 874,
+    "px": [
+     128,
+     8
+    ]
+   }
+  ],
+  "castsShadow": [],
+  "dents": {
+   "rule": "skin triangles over 0.5 square mm, among triangles that face the front, turned more than 60.0 degrees from the triangles round them; the file's axes: x his left, y up, z forward, mm from the eye line's middle; the fourth number is the triangle's size in square mm",
+   "skinTriangles": 9504,
+   "rest": {
+    "triangles": 42,
+    "notTurnedAtRest": 0,
+    "squareMm": 340.9,
+    "notTurnedAtRestAtMm": []
+   },
+   "neutral": {
+    "triangles": 42,
+    "notTurnedAtRest": 0,
+    "squareMm": 340.9,
+    "notTurnedAtRestAtMm": []
+   },
+   "open laugh": {
+    "triangles": 99,
+    "notTurnedAtRest": 71,
+    "squareMm": 513.5,
+    "notTurnedAtRestAtMm": [
+     [
+      -36.0,
+      -47.0,
+      34.0,
+      2.3
+     ],
+     [
+      -69.0,
+      -3.0,
+      13.0,
+      1.4
+     ],
+     [
+      -56.0,
+      -9.0,
+      25.0,
+      2.4
+     ],
+     [
+      -29.0,
+      -7.0,
+      17.0,
+      3.2
+     ],
+     [
+      -77.0,
+      -8.0,
+      14.0,
+      3.3
+     ],
+     [
+      -75.0,
+      -8.0,
+      17.0,
+      1.8
+     ],
+     [
+      69.0,
+      -3.0,
+      13.0,
+      1.9
+     ],
+     [
+      53.0,
+      7.0,
+      20.0,
+      2.7
+     ]
+    ]
+   },
+   "scowl": {
+    "triangles": 71,
+    "notTurnedAtRest": 43,
+    "squareMm": 695.2,
+    "notTurnedAtRestAtMm": [
+     [
+      -50.0,
+      4.0,
+      21.0,
+      4.2
+     ],
+     [
+      -63.0,
+      2.0,
+      16.0,
+      2.2
+     ],
+     [
+      44.0,
+      5.0,
+      21.0,
+      5.6
+     ],
+     [
+      -43.0,
+      -94.0,
+      31.0,
+      0.8
+     ],
+     [
+      44.0,
+      -93.0,
+      31.0,
+      1.6
+     ],
+     [
+      41.0,
+      -93.0,
+      31.0,
+      2.2
+     ],
+     [
+      -62.0,
+      10.0,
+      20.0,
+      3.9
+     ],
+     [
+      -63.0,
+      9.0,
+      20.0,
+      1.8
+     ]
+    ]
+   },
+   "sceptical side-eye": {
+    "triangles": 49,
+    "notTurnedAtRest": 26,
+    "squareMm": 479.7,
+    "notTurnedAtRestAtMm": [
+     [
+      -47.0,
+      5.0,
+      21.0,
+      5.8
+     ],
+     [
+      -25.0,
+      -9.0,
+      15.0,
+      2.6
+     ],
+     [
+      -60.0,
+      2.0,
+      17.0,
+      1.7
+     ],
+     [
+      -35.0,
+      -97.0,
+      31.0,
+      0.5
+     ],
+     [
+      -51.0,
+      4.0,
+      21.0,
+      7.6
+     ],
+     [
+      -59.0,
+      4.0,
+      18.0,
+      3.4
+     ],
+     [
+      -30.0,
+      -12.0,
+      19.0,
+      7.0
+     ],
+     [
+      -37.0,
+      -14.0,
+      23.0,
+      4.5
+     ]
+    ]
+   },
+   "each shape by itself at 1, summed": {
+    "notTurnedAtRest": 510,
+    "mostIn": [
+     "cheekSquintLeft",
+     22
+    ]
+   }
+  }
+ },
+ "after_rough": {
+  "file": "public/assets/men/donnie-head.rough.glb",
+  "bytes": 2668168,
+  "draws": 4,
+  "meshes": 4,
+  "triangles": 13867,
+  "points": 7441,
+  "byNode": {
+   "eyeball_L": {
+    "draws": 1,
+    "triangles": 216,
+    "points": 110,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "eyeball_R": {
+    "draws": 1,
+    "triangles": 216,
+    "points": 110,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "head": {
+    "draws": 1,
+    "triangles": 11673,
+    "points": 6243,
+    "shapeNames": 67,
+    "material": [
+     "donnie_clay_head"
+    ],
+    "pointsByPart": {
+     "skin": 4119,
+     "mouth_interior": 429,
+     "hair": 1190,
+     "fringe": 225,
+     "brow_L": 60,
+     "brow_R": 60,
+     "mustache": 160
+    },
+    "trianglesByPart": {
+     "skin": 8116,
+     "mouth_interior": 852,
+     "hair": 2049,
+     "fringe": 240,
+     "brow_L": 88,
+     "brow_R": 88,
+     "mustache": 240
+    }
+   },
+   "mouth": {
+    "draws": 1,
+    "triangles": 1762,
+    "points": 978,
+    "shapeNames": 41,
+    "material": [
+     "donnie_clay_mouth"
+    ],
+    "pointsByPart": {
+     "teeth_upper": 249,
+     "teeth_lower": 249,
+     "tongue": 201,
+     "gums": 279
+    },
+    "trianglesByPart": {
+     "teeth_upper": 434,
+     "teeth_lower": 434,
+     "tongue": 365,
+     "gums": 529
+    }
+   }
+  },
+  "pictures": [
+   {
+    "name": "donnie-head.rough-marks",
+    "kind": "image/jpeg",
+    "bytes": 41030,
+    "px": [
+     512,
+     592
+    ]
+   },
+   {
+    "name": "donnie-head.rough-colour",
+    "kind": "image/jpeg",
+    "bytes": 9121,
+    "px": [
+     512,
+     592
+    ]
+   }
+  ],
+  "castsShadow": [
+   "head"
+  ],
+  "dents": {
+   "rule": "skin triangles over 0.5 square mm, among triangles that face the front, turned more than 60.0 degrees from the triangles round them; the file's axes: x his left, y up, z forward, mm from the eye line's middle; the fourth number is the triangle's size in square mm",
+   "skinTriangles": 8083,
+   "rest": {
+    "triangles": 26,
+    "notTurnedAtRest": 0,
+    "squareMm": 86.5,
+    "notTurnedAtRestAtMm": []
+   },
+   "neutral": {
+    "triangles": 26,
+    "notTurnedAtRest": 0,
+    "squareMm": 86.5,
+    "notTurnedAtRestAtMm": []
+   },
+   "open laugh": {
+    "triangles": 82,
+    "notTurnedAtRest": 62,
+    "squareMm": 391.0,
+    "notTurnedAtRestAtMm": [
+     [
+      -36.0,
+      -47.0,
+      34.0,
+      2.3
+     ],
+     [
+      -69.0,
+      -3.0,
+      13.0,
+      1.4
+     ],
+     [
+      -56.0,
+      -9.0,
+      24.0,
+      2.9
+     ],
+     [
+      -29.0,
+      -7.0,
+      17.0,
+      3.7
+     ],
+     [
+      -75.0,
+      -8.0,
+      17.0,
+      1.8
+     ],
+     [
+      69.0,
+      -3.0,
+      13.0,
+      1.9
+     ],
+     [
+      53.0,
+      7.0,
+      20.0,
+      2.7
+     ],
+     [
+      37.0,
+      -10.0,
+      24.0,
+      4.4
+     ]
+    ]
+   },
+   "scowl": {
+    "triangles": 59,
+    "notTurnedAtRest": 37,
+    "squareMm": 334.6,
+    "notTurnedAtRestAtMm": [
+     [
+      -50.0,
+      4.0,
+      21.0,
+      4.2
+     ],
+     [
+      -63.0,
+      2.0,
+      16.0,
+      2.2
+     ],
+     [
+      35.0,
+      7.0,
+      18.0,
+      2.1
+     ],
+     [
+      44.0,
+      5.0,
+      21.0,
+      5.6
+     ],
+     [
+      -43.0,
+      -94.0,
+      31.0,
+      0.8
+     ],
+     [
+      43.0,
+      -93.0,
+      31.0,
+      0.8
+     ],
+     [
+      44.0,
+      -93.0,
+      31.0,
+      1.6
+     ],
+     [
+      41.0,
+      -93.0,
+      31.0,
+      2.2
+     ]
+    ]
+   },
+   "sceptical side-eye": {
+    "triangles": 42,
+    "notTurnedAtRest": 26,
+    "squareMm": 180.7,
+    "notTurnedAtRestAtMm": [
+     [
+      -47.0,
+      5.0,
+      21.0,
+      5.8
+     ],
+     [
+      -25.0,
+      -8.0,
+      15.0,
+      3.1
+     ],
+     [
+      -60.0,
+      2.0,
+      17.0,
+      1.7
+     ],
+     [
+      -35.0,
+      -97.0,
+      31.0,
+      0.5
+     ],
+     [
+      -35.0,
+      -96.0,
+      27.0,
+      0.6
+     ],
+     [
+      -51.0,
+      4.0,
+      21.0,
+      7.6
+     ],
+     [
+      -59.0,
+      4.0,
+      18.0,
+      3.4
+     ],
+     [
+      -37.0,
+      -14.0,
+      23.0,
+      4.5
+     ]
+    ]
+   },
+   "each shape by itself at 1, summed": {
+    "notTurnedAtRest": 385,
+    "mostIn": [
+     "cheekSquintLeft",
+     21
+    ]
+   }
+  }
+ },
+ "film_at_this_commit": {
+  "file": "public/assets/men/donnie-head.film.glb",
+  "bytes": 9209968,
+  "draws": 11,
+  "meshes": 11,
+  "triangles": 56869,
+  "points": 29628,
+  "byNode": {
+   "brow_L": {
+    "draws": 1,
+    "triangles": 464,
+    "points": 270,
+    "shapeNames": 37,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "brow_R": {
+    "draws": 1,
+    "triangles": 464,
+    "points": 270,
+    "shapeNames": 38,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "eyeball_L": {
+    "draws": 1,
+    "triangles": 864,
+    "points": 434,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "eyeball_R": {
+    "draws": 1,
+    "triangles": 864,
+    "points": 434,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_eye"
+    ]
+   },
+   "fringe": {
+    "draws": 1,
+    "triangles": 1080,
+    "points": 750,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "gums": {
+    "draws": 1,
+    "triangles": 2225,
+    "points": 1168,
+    "shapeNames": 41,
+    "material": [
+     "donnie_clay_mouth"
+    ]
+   },
+   "hair": {
+    "draws": 1,
+    "triangles": 19078,
+    "points": 10085,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_hair"
+    ]
+   },
+   "head": {
+    "draws": 1,
+    "triangles": 26772,
+    "points": 13480,
+    "shapeNames": 67,
+    "material": [
+     "donnie_clay_face"
+    ]
+   },
+   "mustache": {
+    "draws": 1,
+    "triangles": 2016,
+    "points": 1152,
+    "shapeNames": 50,
+    "material": [
+     "donnie_clay_mustache"
+    ]
+   },
+   "teeth_lower": {
+    "draws": 1,
+    "triangles": 1520,
+    "points": 792,
+    "shapeNames": 18,
+    "material": [
+     "donnie_clay_teeth"
+    ]
+   },
+   "teeth_upper": {
+    "draws": 1,
+    "triangles": 1522,
+    "points": 793,
+    "shapeNames": 0,
+    "material": [
+     "donnie_clay_teeth"
+    ]
+   }
+  },
+  "pictures": [
+   {
+    "name": "donnie-hair-strands.film",
+    "kind": "image/png",
+    "bytes": 171809,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-hair-strands.film-colour",
+    "kind": "image/jpeg",
+    "bytes": 27071,
+    "px": [
+     512,
+     512
+    ]
+   },
+   {
+    "name": "donnie-face-marks.film",
+    "kind": "image/jpeg",
+    "bytes": 266342,
+    "px": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "name": "donnie-face-colour.film",
+    "kind": "image/jpeg",
+    "bytes": 18952,
+    "px": [
+     1024,
+     1024
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.film",
+    "kind": "image/png",
+    "bytes": 697,
+    "px": [
+     256,
+     8
+    ]
+   },
+   {
+    "name": "donnie-mustache-rods.film-colour",
+    "kind": "image/png",
+    "bytes": 930,
+    "px": [
+     256,
+     8
+    ]
+   }
+  ],
+  "castsShadow": [],
+  "dents": {
+   "rule": "skin triangles over 0.5 square mm, among triangles that face the front, turned more than 60.0 degrees from the triangles round them; the file's axes: x his left, y up, z forward, mm from the eye line's middle; the fourth number is the triangle's size in square mm",
+   "skinTriangles": 26772,
+   "rest": {
+    "triangles": 50,
+    "notTurnedAtRest": 0,
+    "squareMm": 137.8,
+    "notTurnedAtRestAtMm": []
+   },
+   "neutral": {
+    "triangles": 50,
+    "notTurnedAtRest": 0,
+    "squareMm": 137.8,
+    "notTurnedAtRestAtMm": []
+   },
+   "open laugh": {
+    "triangles": 134,
+    "notTurnedAtRest": 106,
+    "squareMm": 246.1,
+    "notTurnedAtRestAtMm": [
+     [
+      -65.0,
+      -7.0,
+      16.0,
+      1.3
+     ],
+     [
+      -68.0,
+      -3.0,
+      11.0,
+      0.6
+     ],
+     [
+      -68.0,
+      -3.0,
+      10.0,
+      8.7
+     ],
+     [
+      -49.0,
+      -5.0,
+      23.0,
+      0.9
+     ],
+     [
+      -47.0,
+      -5.0,
+      23.0,
+      1.7
+     ],
+     [
+      -51.0,
+      -4.0,
+      23.0,
+      0.6
+     ],
+     [
+      -45.0,
+      -5.0,
+      23.0,
+      1.9
+     ],
+     [
+      -44.0,
+      -5.0,
+      24.0,
+      0.7
+     ]
+    ]
+   },
+   "scowl": {
+    "triangles": 81,
+    "notTurnedAtRest": 46,
+    "squareMm": 230.2,
+    "notTurnedAtRestAtMm": [
+     [
+      -68.0,
+      -5.0,
+      9.0,
+      11.4
+     ],
+     [
+      -48.0,
+      -7.0,
+      20.0,
+      1.3
+     ],
+     [
+      -46.0,
+      -7.0,
+      21.0,
+      0.9
+     ],
+     [
+      -46.0,
+      4.0,
+      21.0,
+      2.5
+     ],
+     [
+      -39.0,
+      4.0,
+      20.0,
+      1.6
+     ],
+     [
+      -44.0,
+      -7.0,
+      20.0,
+      1.1
+     ],
+     [
+      -32.0,
+      5.0,
+      17.0,
+      2.4
+     ],
+     [
+      -64.0,
+      6.0,
+      18.0,
+      1.4
+     ]
+    ]
+   },
+   "sceptical side-eye": {
+    "triangles": 67,
+    "notTurnedAtRest": 37,
+    "squareMm": 207.8,
+    "notTurnedAtRestAtMm": [
+     [
+      -66.0,
+      -4.0,
+      12.0,
+      9.5
+     ],
+     [
+      -45.0,
+      -6.0,
+      22.0,
+      0.9
+     ],
+     [
+      -43.0,
+      -6.0,
+      22.0,
+      0.6
+     ],
+     [
+      -36.0,
+      5.0,
+      19.0,
+      1.5
+     ],
+     [
+      -41.0,
+      -6.0,
+      21.0,
+      0.6
+     ],
+     [
+      -29.0,
+      6.0,
+      15.0,
+      2.1
+     ],
+     [
+      -47.0,
+      4.0,
+      22.0,
+      2.0
+     ],
+     [
+      -60.0,
+      11.0,
+      21.0,
+      1.6
+     ]
+    ]
+   },
+   "each shape by itself at 1, summed": {
+    "notTurnedAtRest": 517,
+    "mostIn": [
+     "jawOpen",
+     40
+    ]
+   }
+  }
+ }
+}

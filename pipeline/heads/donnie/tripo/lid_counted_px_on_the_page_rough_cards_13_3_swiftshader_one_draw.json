@@ -1,0 +1,364 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge_page.py",
+ "stills": "pipeline/heads/donnie/tripo/lid_edge_stills.mjs",
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "changedFiles": 0
+ },
+ "tier": "rough",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "camera": {
+  "fovDeg": 13.3
+ },
+ "seed": 2,
+ "tick": 4545,
+ "cut": {
+  "x": 520,
+  "y": 380,
+  "w": 340,
+  "h": 140
+ },
+ "pxWhoseMiddleIsOnABall": 1566,
+ "balls": {
+  "eyeball_L": {
+   "counted": 20,
+   "countedThatTouchAPxWhoseMiddleIsOnABall": 15,
+   "countedSideBySideWithOne": 15,
+   "countedThatTouchNone": 5,
+   "farthestCountedPxFromABallsMiddle": 43.3,
+   "openingsWholeEdgePx": 195,
+   "ofThoseCounted": 15,
+   "ofThoseNotCountedThough4SamplesDifferBy15": 45,
+   "ofThose4SamplesWithin15": 135,
+   "px": [
+    {
+     "at": [
+      827,
+      439
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 43.3
+    },
+    {
+     "at": [
+      828,
+      445
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 42.8
+    },
+    {
+     "at": [
+      828,
+      446
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 42.6
+    },
+    {
+     "at": [
+      829,
+      451
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 43.0
+    },
+    {
+     "at": [
+      744,
+      452
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      745,
+      452
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      746,
+      452
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      747,
+      452
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      721,
+      455
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      721,
+      456
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      782,
+      457
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      721,
+      460
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      726,
+      469
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      731,
+      474
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      732,
+      475
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      735,
+      477
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      736,
+      478
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      738,
+      478
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      737,
+      479
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 2.0
+    },
+    {
+     "at": [
+      747,
+      479
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    }
+   ]
+  },
+  "eyeball_R": {
+   "counted": 11,
+   "countedThatTouchAPxWhoseMiddleIsOnABall": 9,
+   "countedSideBySideWithOne": 9,
+   "countedThatTouchNone": 2,
+   "farthestCountedPxFromABallsMiddle": 4.1,
+   "openingsWholeEdgePx": 110,
+   "ofThoseCounted": 9,
+   "ofThoseNotCountedThough4SamplesDifferBy15": 23,
+   "ofThose4SamplesWithin15": 78,
+   "px": [
+    {
+     "at": [
+      588,
+      456
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 4.1
+    },
+    {
+     "at": [
+      589,
+      461
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      589,
+      469
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      592,
+      474
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      594,
+      477
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      595,
+      478
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      603,
+      485
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      608,
+      485
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      609,
+      485
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      611,
+      485
+     ],
+     "middleOnABall": false,
+     "sideBySide": true,
+     "touches": true,
+     "pxToTheNearestBallsMiddle": null
+    },
+    {
+     "at": [
+      604,
+      487
+     ],
+     "middleOnABall": false,
+     "sideBySide": false,
+     "touches": false,
+     "pxToTheNearestBallsMiddle": 2.0
+    }
+   ]
+  }
+ },
+ "total": 31
+}

@@ -1,0 +1,274 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_read.py",
+ "bandMm": 6.0,
+ "files": {
+  "rough before (bc3363c1's pair)": {
+   "ballsApartMm": 86.89,
+   "face": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "patchBandPointsAtRestMm": [
+    -142.0,
+    -145.3,
+    -150.5,
+    -155.4,
+    -166.8,
+    -187.0
+   ],
+   "teeth": {
+    "gapAtRestMm": -4.1,
+    "gapInTheFaceMm": 16.09,
+    "gapInTheFaceInBallsApart": 0.1852,
+    "lowerRowCameDownMm": 19.28
+   },
+   "chin": {
+    "patch": {
+     "atRestYmm": -160.0,
+     "inTheFaceYmm": -170.4,
+     "dropMm": 10.38,
+     "dropInBallsApart": 0.1194,
+     "dropOverTheTeethsGap": 0.645
+    },
+    "front": {
+     "atRestYmm": -128.3,
+     "inTheFaceYmm": -148.5,
+     "dropMm": 20.24,
+     "dropInBallsApart": 0.233,
+     "dropOverTheTeethsGap": 1.258
+    },
+    "underside": {
+     "atRestYmm": -154.3,
+     "inTheFaceYmm": -166.0,
+     "dropMm": 11.74,
+     "dropInBallsApart": 0.1351,
+     "dropOverTheTeethsGap": 0.73
+    },
+    "turn": {
+     "atRestYmm": -148.3,
+     "inTheFaceYmm": -165.5,
+     "dropMm": 17.24,
+     "dropInBallsApart": 0.1984,
+     "dropOverTheTeethsGap": 1.072
+    }
+   },
+   "leastNormalYAtRestAndInTheFace": [
+    -0.767,
+    -0.763
+   ],
+   "sha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8"
+  },
+  "rough after (05706261)": {
+   "ballsApartMm": 86.89,
+   "face": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "patchBandPointsAtRestMm": [
+    -142.0,
+    -145.3,
+    -150.5,
+    -155.4,
+    -166.8,
+    -187.0
+   ],
+   "teeth": {
+    "gapAtRestMm": -4.1,
+    "gapInTheFaceMm": 16.09,
+    "gapInTheFaceInBallsApart": 0.1852,
+    "lowerRowCameDownMm": 19.28
+   },
+   "chin": {
+    "patch": {
+     "atRestYmm": -160.0,
+     "inTheFaceYmm": -178.5,
+     "dropMm": 18.55,
+     "dropInBallsApart": 0.2134,
+     "dropOverTheTeethsGap": 1.153
+    },
+    "front": {
+     "atRestYmm": -128.3,
+     "inTheFaceYmm": -148.5,
+     "dropMm": 20.24,
+     "dropInBallsApart": 0.233,
+     "dropOverTheTeethsGap": 1.258
+    },
+    "underside": {
+     "atRestYmm": -154.3,
+     "inTheFaceYmm": -182.0,
+     "dropMm": 27.74,
+     "dropInBallsApart": 0.3193,
+     "dropOverTheTeethsGap": 1.724
+    },
+    "turn": {
+     "atRestYmm": -148.3,
+     "inTheFaceYmm": -173.5,
+     "dropMm": 25.24,
+     "dropInBallsApart": 0.2905,
+     "dropOverTheTeethsGap": 1.569
+    }
+   },
+   "leastNormalYAtRestAndInTheFace": [
+    -0.767,
+    -0.817
+   ],
+   "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03"
+  },
+  "film before (bc3363c1's pair)": {
+   "ballsApartMm": 86.89,
+   "face": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "patchBandPointsAtRestMm": [
+    -137.2,
+    -137.4,
+    -138.5,
+    -140.1,
+    -141.0,
+    -143.0,
+    -144.7,
+    -147.0,
+    -149.2,
+    -151.9,
+    -154.2,
+    -156.3,
+    -159.4,
+    -162.6,
+    -166.5,
+    -170.4,
+    -183.1
+   ],
+   "teeth": {
+    "gapAtRestMm": -4.67,
+    "gapInTheFaceMm": 15.62,
+    "gapInTheFaceInBallsApart": 0.1797,
+    "lowerRowCameDownMm": 19.48
+   },
+   "chin": {
+    "patch": {
+     "atRestYmm": -160.0,
+     "inTheFaceYmm": -168.5,
+     "dropMm": 8.46,
+     "dropInBallsApart": 0.0973,
+     "dropOverTheTeethsGap": 0.541
+    },
+    "front": {
+     "atRestYmm": -130.0,
+     "inTheFaceYmm": -150.6,
+     "dropMm": 20.62,
+     "dropInBallsApart": 0.2373,
+     "dropOverTheTeethsGap": 1.32
+    },
+    "underside": {
+     "atRestYmm": -165.0,
+     "inTheFaceYmm": -172.6,
+     "dropMm": 7.62,
+     "dropInBallsApart": 0.0877,
+     "dropOverTheTeethsGap": 0.488
+    },
+    "turn": {
+     "atRestYmm": -149.0,
+     "inTheFaceYmm": -163.1,
+     "dropMm": 14.12,
+     "dropInBallsApart": 0.1625,
+     "dropOverTheTeethsGap": 0.904
+    }
+   },
+   "leastNormalYAtRestAndInTheFace": [
+    -0.915,
+    -0.961
+   ],
+   "sha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694"
+  },
+  "film after (05706261)": {
+   "ballsApartMm": 86.89,
+   "face": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75
+   },
+   "patchBandPointsAtRestMm": [
+    -137.2,
+    -137.4,
+    -138.5,
+    -140.1,
+    -141.0,
+    -143.0,
+    -144.7,
+    -147.0,
+    -149.2,
+    -151.9,
+    -154.2,
+    -156.3,
+    -159.4,
+    -162.6,
+    -166.5,
+    -170.4,
+    -183.1
+   ],
+   "teeth": {
+    "gapAtRestMm": -4.67,
+    "gapInTheFaceMm": 15.62,
+    "gapInTheFaceInBallsApart": 0.1797,
+    "lowerRowCameDownMm": 19.48
+   },
+   "chin": {
+    "patch": {
+     "atRestYmm": -160.0,
+     "inTheFaceYmm": -178.0,
+     "dropMm": 17.97,
+     "dropInBallsApart": 0.2068,
+     "dropOverTheTeethsGap": 1.151
+    },
+    "front": {
+     "atRestYmm": -130.0,
+     "inTheFaceYmm": -150.6,
+     "dropMm": 20.62,
+     "dropInBallsApart": 0.2373,
+     "dropOverTheTeethsGap": 1.32
+    },
+    "underside": {
+     "atRestYmm": -165.0,
+     "inTheFaceYmm": -182.1,
+     "dropMm": 17.12,
+     "dropInBallsApart": 0.197,
+     "dropOverTheTeethsGap": 1.096
+    },
+    "turn": {
+     "atRestYmm": -149.0,
+     "inTheFaceYmm": -172.6,
+     "dropMm": 23.62,
+     "dropInBallsApart": 0.2718,
+     "dropOverTheTeethsGap": 1.512
+    }
+   },
+   "leastNormalYAtRestAndInTheFace": [
+    -0.915,
+    -0.977
+   ],
+   "sha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb"
+  }
+ },
+ "readerCommit": "c99c4581aa6db4477d07e1b5ce3a2c34a823f8e1",
+ "note": "a reading of the file, not of a picture: the reader behind the sheet's 1.15 is not known to this builder. patch is the row the step was set by; front, underside and turn are printed beside it."
+}

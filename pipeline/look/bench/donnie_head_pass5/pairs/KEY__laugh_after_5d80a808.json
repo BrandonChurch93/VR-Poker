@@ -1,0 +1,203 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__laugh_after_5d80a808.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "5d80a80833a83a689fb7f2d5af7182bc57b8341e",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__laugh_after_5d80a808.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "5d80a80833a83a689fb7f2d5af7182bc57b8341e",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__laugh_after_5d80a808.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "5d80a80833a83a689fb7f2d5af7182bc57b8341e",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "three_quarter__laugh_after_5d80a808.png",
+   "target": null,
+   "view": "threequarter",
+   "commit": "5d80a80833a83a689fb7f2d5af7182bc57b8341e",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -15,
+     "riseDeg": 24
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   }
+  }
+ ],
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "mixInTheLaughPicture": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0
+ },
+ "otherPictures": [
+  {
+   "file": "laugh_2x__5d80a808.png",
+   "what": "the laugh pair at twice the size, columns 130 to 470 and rows 170 to 540 of each half"
+  },
+  {
+   "file": "laugh_lower_teeth_3x__5d80a808.png",
+   "what": "the mouth of the laugh pair at three times the size, columns 180 to 420 and rows 400 to 545 of each half (B467 (3))"
+  },
+  {
+   "file": "laugh__sheet_before_b60e7983_after_5d80a808.png",
+   "what": "three halves, 600 x 680 each: F3's laughing tile, the render of b60e7983, the render of this commit"
+  },
+  {
+   "file": "rest_front__sheet_before_b60e7983_after_5d80a808.png",
+   "what": "the same three at rest"
+  },
+  {
+   "file": "laugh_bar_marks__5d80a808.png",
+   "what": "the rest pair over the laugh pair with what measure_laugh.py read drawn on both halves"
+  },
+  {
+   "file": "laugh_bar__5d80a808.json",
+   "what": "measure_laugh.py on the rest pair and the laugh pair: the five numbers of B492 (4) and the mouth's width over the face's"
+  },
+  {
+   "file": "laugh_mouth__5d80a808.json",
+   "what": "measure_mouth.py on the laugh pair"
+  },
+  {
+   "file": "metrics__laugh_5d80a808.json",
+   "what": "metrics.py on the two head files of this commit"
+  }
+ ]
+}

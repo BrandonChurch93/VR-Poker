@@ -1,0 +1,75 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_zoom.mjs",
+ "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "headServedTimes": 0,
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "times": 16,
+ "px": [
+  {
+   "px": [
+    784,
+    474
+   ],
+   "aimM": [
+    0.6763332260935072,
+    1.2158269411561504,
+    0.05640111118162994
+   ],
+   "placeM": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDeg": 0.83125,
+   "thePxsOwnBoxInTheStills": [
+    632,
+    352,
+    648,
+    368
+   ],
+   "placesOfThePx": 256,
+   "placesOfThePxOnABall": 0
+  },
+  {
+   "px": [
+    632,
+    476
+   ],
+   "aimM": [
+    0.6340641548752024,
+    1.2151448339187123,
+    0.02417496524250351
+   ],
+   "placeM": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDeg": 0.83125,
+   "thePxsOwnBoxInTheStills": [
+    632,
+    352,
+    648,
+    368
+   ],
+   "placesOfThePx": 256,
+   "placesOfThePxOnABall": 0
+  }
+ ]
+}

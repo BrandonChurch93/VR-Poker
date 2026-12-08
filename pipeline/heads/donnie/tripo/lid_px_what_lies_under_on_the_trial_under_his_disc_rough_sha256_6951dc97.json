@@ -1,0 +1,297 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_hits.mjs",
+ "headSha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1",
+ "headServedTimes": 1,
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "px": [
+  {
+   "at": [
+    848,
+    459
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#396 > eyeball_L#116 > eyeball_L#113(back) > head#1755(back) > room.walls#5982": 13,
+    "head#396 > eyeball_L#116 > eyeball_L#114(back) > head#1755(back) > room.walls#5982": 6,
+    "head#396 > eyeball_L#116 > eyeball_L#115(back) > head#1755(back) > room.walls#5982": 1,
+    "head#396 > head#1755(back) > room.walls#5982": 44
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     209,
+     148,
+     121
+    ],
+    "eyeballLHidden": [
+     162,
+     73,
+     52
+    ],
+    "eyeballRHidden": [
+     209,
+     148,
+     121
+    ],
+    "at1Sample": [
+     162,
+     73,
+     52
+    ]
+   }
+  },
+  {
+   "at": [
+    840,
+    462
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#6089 > eyeball_L#116 > eyeball_L#113(back) > head#1753(back) > room.walls#5982": 1,
+    "head#6089 > eyeball_L#116 > eyeball_L#113(back) > head#1755(back) > room.walls#5982": 13,
+    "head#6089 > eyeball_L#116 > eyeball_L#114(back) > head#1755(back) > room.walls#5982": 5,
+    "head#6089 > eyeball_L#116 > eyeball_L#115(back) > head#1755(back) > room.walls#5982": 2,
+    "head#6089 > head#1755(back) > room.walls#5982": 43
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     210,
+     152,
+     126
+    ],
+    "eyeballLHidden": [
+     151,
+     65,
+     46
+    ],
+    "eyeballRHidden": [
+     210,
+     152,
+     126
+    ],
+    "at1Sample": [
+     151,
+     65,
+     46
+    ]
+   }
+  },
+  {
+   "at": [
+    827,
+    467
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#6177 > eyeball_L#116 > eyeball_L#113(back) > head#5006(back) > room.walls#5939": 9,
+    "head#6177 > eyeball_L#116 > eyeball_L#114(back) > head#5006(back) > room.walls#5939": 3,
+    "head#6177 > head#1753(back) > room.walls#5939": 26,
+    "head#6177 > eyeball_L#116 > eyeball_L#115(back) > head#5006(back) > room.walls#5939": 2,
+    "head#6177 > head#5006(back) > room.walls#5939": 24
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     208,
+     155,
+     129
+    ],
+    "eyeballLHidden": [
+     137,
+     56,
+     40
+    ],
+    "eyeballRHidden": [
+     208,
+     155,
+     129
+    ],
+    "at1Sample": [
+     137,
+     56,
+     40
+    ]
+   }
+  },
+  {
+   "at": [
+    819,
+    470
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#3024 > eyeball_L#116 > eyeball_L#113(back) > head#5006(back) > room.walls#5939": 10,
+    "head#3024 > eyeball_L#116 > eyeball_L#114(back) > head#5006(back) > room.walls#5939": 3,
+    "head#3024 > eyeball_L#116 > eyeball_L#115(back) > head#5006(back) > room.walls#5939": 3,
+    "head#3024 > head#5006(back) > room.walls#5939": 48
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     212,
+     160,
+     135
+    ],
+    "eyeballLHidden": [
+     142,
+     58,
+     42
+    ],
+    "eyeballRHidden": [
+     212,
+     160,
+     135
+    ],
+    "at1Sample": [
+     142,
+     58,
+     42
+    ]
+   }
+  },
+  {
+   "at": [
+    811,
+    473
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#3013 > eyeball_L#116 > eyeball_L#113(back) > head#5615(back) > room.walls#5939": 5,
+    "head#3013 > eyeball_L#116 > eyeball_L#113(back) > head#6701(back) > room.walls#5939": 6,
+    "head#3013 > eyeball_L#116 > eyeball_L#113(back) > head#6701(back) > head#7371 > head#7370(back) > room.walls#5939": 1,
+    "head#3013 > eyeball_L#116 > eyeball_L#115(back) > head#6701(back) > head#7371 > head#7370(back) > room.walls#5939": 1,
+    "head#3013 > eyeball_L#116 > eyeball_L#115(back) > head#6701(back) > room.walls#5939": 2,
+    "head#3013 > head#6701(back) > head#7371 > head#7370(back) > room.walls#5939": 6,
+    "head#3013 > eyeball_L#116 > eyeball_L#114(back) > head#5615(back) > room.walls#5939": 1,
+    "head#3013 > eyeball_L#116 > eyeball_L#115(back) > head#5615(back) > room.walls#5939": 1,
+    "head#3013 > head#5615(back) > room.walls#5939": 27,
+    "head#3013 > head#6701(back) > room.walls#5939": 2,
+    "head#3013 > head#5615(back) > head#7371 > head#7370(back) > room.walls#5939": 12
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     214,
+     165,
+     140
+    ],
+    "eyeballLHidden": [
+     144,
+     60,
+     43
+    ],
+    "eyeballRHidden": [
+     214,
+     165,
+     140
+    ],
+    "at1Sample": [
+     144,
+     60,
+     43
+    ]
+   }
+  },
+  {
+   "at": [
+    803,
+    476
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#6086 > eyeball_L#90 > eyeball_L#113(back) > head#5615(back) > room.walls#5939": 13,
+    "head#6086 > eyeball_L#90 > eyeball_L#115(back) > head#5615(back) > room.walls#5939": 3,
+    "head#6086 > eyeball_L#90 > eyeball_L#114(back) > head#5615(back) > room.walls#5939": 1,
+    "head#6086 > head#5615(back) > room.walls#5939": 47
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     215,
+     168,
+     144
+    ],
+    "eyeballLHidden": [
+     138,
+     56,
+     40
+    ],
+    "eyeballRHidden": [
+     215,
+     168,
+     144
+    ],
+    "at1Sample": [
+     138,
+     56,
+     40
+    ]
+   }
+  },
+  {
+   "at": [
+    751,
+    439
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#6146 > head#7930(back) > eyeball_L#31 > eyeball_L#81(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#6146 > head#7932(back) > eyeball_L#31 > eyeball_L#81(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#2910 > head#7932(back) > eyeball_L#31 > head#8461 > eyeball_L#81(back) > head#3012(back) > room.walls#5895": 1,
+    "head#2910 > head#7932(back) > eyeball_L#31 > head#7919 > eyeball_L#81(back) > head#3012(back) > room.walls#5895": 5,
+    "head#2910 > head#7932(back) > eyeball_L#31 > head#7919 > eyeball_L#82(back) > head#3012(back) > room.walls#5895": 6,
+    "head#2910 > head#7932(back) > eyeball_L#31 > eyeball_L#56(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#2910 > head#7932(back) > eyeball_L#31 > eyeball_L#81(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#2732 > head#7932(back) > eyeball_L#31 > eyeball_L#32(back) > head#8461 > head#3012(back) > room.walls#5895": 3,
+    "head#2732 > head#7932(back) > eyeball_L#31 > eyeball_L#81(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#543 > head#7932(back) > eyeball_L#31 > eyeball_L#81(back) > head#7919 > head#3012(back) > room.walls#5895": 1,
+    "head#543 > head#7932(back) > eyeball_L#31 > head#7919 > eyeball_L#81(back) > head#3012(back) > room.walls#5895": 3,
+    "head#543 > head#7932(back) > eyeball_L#31 > head#7919 > eyeball_L#82(back) > head#3012(back) > room.walls#5895": 1,
+    "head#543 > head#7932(back) > eyeball_L#186 > head#7919 > eyeball_L#82(back) > head#3012(back) > room.walls#5895": 3,
+    "head#2732 > head#7932(back) > eyeball_L#31 > eyeball_L#81(back) > head#7919 > head#3012(back) > room.walls#5895": 3,
+    "head#2732 > head#7932(back) > eyeball_L#31 > head#7919 > eyeball_L#81(back) > head#3012(back) > room.walls#5895": 2,
+    "head#2732 > head#7932(back) > eyeball_L#186 > head#7919 > eyeball_L#81(back) > head#3012(back) > room.walls#5895": 10,
+    "head#2732 > head#7932(back) > eyeball_L#31 > eyeball_L#32(back) > head#7919 > head#3012(back) > room.walls#5895": 1,
+    "head#2732 > head#7932(back) > eyeball_L#186 > eyeball_L#81(back) > head#7919 > head#3012(back) > room.walls#5895": 7,
+    "head#2732 > head#7932(back) > eyeball_L#186 > head#7919 > eyeball_L#82(back) > head#3012(back) > room.walls#5895": 5,
+    "head#2732 > head#7932(back) > eyeball_L#186 > eyeball_L#32(back) > head#8461 > head#3012(back) > room.walls#5895": 1,
+    "head#2732 > head#7932(back) > eyeball_L#186 > eyeball_L#32(back) > head#7919 > head#3012(back) > room.walls#5895": 6,
+    "head#2732 > head#7932(back) > eyeball_L#187 > eyeball_L#32(back) > head#7919 > head#3012(back) > room.walls#5895": 1
+   },
+   "placesWithNothing": 0,
+   "colour": {
+    "at4Samples": [
+     0,
+     0,
+     0
+    ],
+    "eyeballLHidden": [
+     133,
+     51,
+     37
+    ],
+    "eyeballRHidden": [
+     0,
+     0,
+     0
+    ],
+    "at1Sample": [
+     131,
+     50,
+     36
+    ]
+   }
+  }
+ ],
+ "says": "what lies under each counted px of the trial under his disc, nearest first, at 8 by 8 places of the px (rays on the processor); the long list of every triangle is left out here"
+}

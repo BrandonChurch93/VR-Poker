@@ -1,0 +1,41 @@
+{
+ "view": "seat_neck",
+ "file": "seat_neck.png",
+ "commit": "bd2456d755269f189df9acdb06b91c13130ac864",
+ "changes": 0,
+ "commitLabel": "bd2456d755269f189df9acdb06b91c13130ac864",
+ "head": "public/assets/men/donnie-head.film",
+ "body": "public/assets/men/donnie-body.film.glb",
+ "engine": "CYCLES",
+ "samples": 32,
+ "pxPerMm": 6.0,
+ "eyeRow": -240.0,
+ "midColumn": 900.0,
+ "cameraM": 1.37,
+ "turnDeg": 43.7,
+ "shapes": {},
+ "preset": null,
+ "blender": "5.3.0",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": true
+ },
+ "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it"
+}

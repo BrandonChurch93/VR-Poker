@@ -1,0 +1,336 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_specks_page.py",
+ "probe": {
+  "file": "tools/donnie-lid-probe.mjs",
+  "branch": "agent/ui-b1659-trial-e",
+  "commit": "e28cb2754b3f8a498796a5831259277569f64c5e",
+  "sha256": "a954b0b9392961e4c85026dee697c493942865e31738c5cc82b3de9b6b200e0f"
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "changedFiles": 0
+ },
+ "tier": "rough",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "camera": {
+  "fovDeg": 13.3
+ },
+ "seed": 2,
+ "tick": 4545,
+ "headShapes": {
+  "eyeBlinkLeft": 0.0347,
+  "eyeLookDownLeft": 0.3504,
+  "eyeLookInLeft": 0.438,
+  "eyeBlinkRight": 0.0347,
+  "eyeLookDownRight": 0.3504,
+  "eyeLookOutRight": 0.1694
+ },
+ "balls": {
+  "eyeball_L": {
+   "px": 20,
+   "at": [
+    [
+     744,
+     452
+    ],
+    [
+     721,
+     456
+    ],
+    [
+     745,
+     452
+    ],
+    [
+     747,
+     452
+    ],
+    [
+     746,
+     452
+    ],
+    [
+     721,
+     455
+    ],
+    [
+     721,
+     460
+    ],
+    [
+     827,
+     439
+    ],
+    [
+     735,
+     477
+    ],
+    [
+     828,
+     445
+    ],
+    [
+     828,
+     446
+    ],
+    [
+     829,
+     451
+    ],
+    [
+     738,
+     478
+    ],
+    [
+     726,
+     469
+    ],
+    [
+     731,
+     474
+    ],
+    [
+     732,
+     475
+    ],
+    [
+     736,
+     478
+    ],
+    [
+     737,
+     479
+    ],
+    [
+     782,
+     457
+    ],
+    [
+     747,
+     479
+    ]
+   ]
+  },
+  "eyeball_R": {
+   "px": 11,
+   "at": [
+    [
+     589,
+     461
+    ],
+    [
+     588,
+     456
+    ],
+    [
+     603,
+     485
+    ],
+    [
+     592,
+     474
+    ],
+    [
+     608,
+     485
+    ],
+    [
+     595,
+     478
+    ],
+    [
+     589,
+     469
+    ],
+    [
+     609,
+     485
+    ],
+    [
+     611,
+     485
+    ],
+    [
+     604,
+     487
+    ],
+    [
+     594,
+     477
+    ]
+   ]
+  }
+ },
+ "total": 31,
+ "threeDraws": {
+  "totals": [
+   31,
+   31,
+   31
+  ],
+  "ticks": [
+   4545,
+   4545,
+   4545
+  ]
+ },
+ "standingInTwoDrawsOfThree": {
+  "balls": {
+   "eyeball_L": {
+    "px": 20,
+    "inAllThree": 20,
+    "inOneOnly": 0,
+    "at": [
+     [
+      721,
+      455
+     ],
+     [
+      721,
+      456
+     ],
+     [
+      721,
+      460
+     ],
+     [
+      726,
+      469
+     ],
+     [
+      731,
+      474
+     ],
+     [
+      732,
+      475
+     ],
+     [
+      735,
+      477
+     ],
+     [
+      736,
+      478
+     ],
+     [
+      737,
+      479
+     ],
+     [
+      738,
+      478
+     ],
+     [
+      744,
+      452
+     ],
+     [
+      745,
+      452
+     ],
+     [
+      746,
+      452
+     ],
+     [
+      747,
+      452
+     ],
+     [
+      747,
+      479
+     ],
+     [
+      782,
+      457
+     ],
+     [
+      827,
+      439
+     ],
+     [
+      828,
+      445
+     ],
+     [
+      828,
+      446
+     ],
+     [
+      829,
+      451
+     ]
+    ]
+   },
+   "eyeball_R": {
+    "px": 11,
+    "inAllThree": 11,
+    "inOneOnly": 0,
+    "at": [
+     [
+      588,
+      456
+     ],
+     [
+      589,
+      461
+     ],
+     [
+      589,
+      469
+     ],
+     [
+      592,
+      474
+     ],
+     [
+      594,
+      477
+     ],
+     [
+      595,
+      478
+     ],
+     [
+      603,
+      485
+     ],
+     [
+      604,
+      487
+     ],
+     [
+      608,
+      485
+     ],
+     [
+      609,
+      485
+     ],
+     [
+      611,
+      485
+     ]
+    ]
+   }
+  },
+  "total": 31
+ },
+ "readAgain": {
+  "says": "the second builder's machine, Dec 8: the page's builder's probe three times, one draw after another, on the rough of the pair in hand on the scratch page tree named under checkout (never pushed: 2e3f4fe7 with the pair of a6d55268, 0 changed files). Before: the reading named under before.",
+  "before": {
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "checkout": "a7e0ab51d4a19651fde3f423a9299ca9822ed3cb",
+   "totals": [
+    29,
+    29,
+    29
+   ],
+   "standingInTwoDrawsOfThree": 29
+  }
+ }
+}

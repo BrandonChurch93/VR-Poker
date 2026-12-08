@@ -1,0 +1,63 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "what": "px that differ between the heads' tip's own film head (e8d939c5) and this branch's (da26d966), stills of the merge 4d20f01f",
+ "rows": {
+  "film 6x (4.8 degrees) rest": {
+   "a": "before.film.rest.png",
+   "b": "after.film.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 5960,
+    "40": 1957
+   },
+   "boxOfThePxOverTheFirst": [
+    141,
+    377,
+    1089,
+    719
+   ],
+   "most": 244
+  },
+  "film 6x (4.8 degrees) smile": {
+   "a": "before.film.smile.png",
+   "b": "after.film.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 5926,
+    "40": 1896
+   },
+   "boxOfThePxOverTheFirst": [
+    141,
+    377,
+    1089,
+    719
+   ],
+   "most": 244
+  },
+  "film 6x (4.8 degrees) laugh": {
+   "a": "before.film.laugh.png",
+   "b": "after.film.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 5136,
+    "40": 1518
+   },
+   "boxOfThePxOverTheFirst": [
+    143,
+    381,
+    1090,
+    719
+   ],
+   "most": 207
+  }
+ }
+}

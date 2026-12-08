@@ -1,0 +1,37 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/wip/laughing_mouth_at_the_pages_peak_at_3x__8bbea3b0.png",
+ "rule": "Counts the upper teeth one sees on the 3x mouth pair (sheet half left, render half right).\nRule: a tooth pixel is light and pale (least of R, G, B over `--light`, and R - G under `--pale`: the skin's R - G is\nabout 58, a tooth's under 25). The upper row is searched between `--from-mm` and `--to-mm` under the eye line (the\npicture's top row is `--top-mm`) and within `--half-span-mm` of the middle. In every column the tooth is the longest run of tooth pixels there, at least\n`--least-mm` tall; a column's grey is the mean over the middle half of its run. The row of greys, less its own running\nmedian over `--over-mm`, is smoothed over 0.5 mm. A gap is a column with no tooth, or a lowest point lying `--dip`\n(grey levels of 255) under the running median. A tooth is the stretch between two gaps; stretches narrower than\n`--narrow-mm` are counted apart as slivers.",
+ "sheet": {
+  "teeth": 6,
+  "slivers": 0,
+  "widthsMm": [
+   6.7,
+   9.8,
+   13.3,
+   14.8,
+   9.8,
+   4.7
+  ],
+  "rowFromMm": -31.3,
+  "rowToMm": 27.8
+ },
+ "render": {
+  "teeth": 9,
+  "slivers": 2,
+  "widthsMm": [
+   1.2,
+   4.7,
+   5.3,
+   6.5,
+   7.8,
+   11.2,
+   12.3,
+   7.8,
+   8.2,
+   5.5,
+   2.8
+  ],
+  "rowFromMm": -38.2,
+  "rowToMm": 35.2
+ }
+}

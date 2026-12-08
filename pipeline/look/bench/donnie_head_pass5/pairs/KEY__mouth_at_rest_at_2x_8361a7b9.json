@@ -1,0 +1,2688 @@
+{
+ "what": "The mouth at rest, one commit. Parts of the pairs of this folder made from commit 8361a7b9 at twice their size (pair_at_2x.py: the same box of both halves, 12 grey pixels between), and pictures of three halves: the sheet's tile, the render of 8224d1a3 (the commit before), the render of this commit. No word or mark in any picture. In a pair the sheet's tile is left and the render right. The whole pairs and their record are in KEY__mouth_at_rest_after_8361a7b9.json.",
+ "rendersFromCommit": "8361a7b94f69da3901deab46a190e7b04c0dfec7",
+ "changes": 0,
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "oneLightForEveryPictureOfThisStep": true,
+ "whatTheProofLightDoes": "One wide round lamp at the viewer's left and an even sky light the clay; their numbers are those of the light commit aba87f47. A mirror-like surface (the wet eye's coat) does not see that lamp, the sky, the ground or the head itself: what it mirrors is one small round lamp (0.6 m across at 2.6 m, 7 W, 15 degrees to the viewer's left and 24 up), which gives the eye its gleam and adds no light to the clay's colour. Nothing is added to the head's file; the eye's material is the file's own (roughness 0.05, coat 1.0, coat roughness 0.075).",
+ "whatTheRenderAddsToTheFile": "nothing. The points' colour is wired to the base colour, as the page reads it; where a material has its own colour picture the points' colour is multiplied by it, as the page does. New in this commit: the face's material has such a picture (the lips' colour and the dark line where they meet); the hair's, brows', mustache's and fringe's had one since 8224d1a3.",
+ "pictures": [
+  {
+   "file": "rest_front_mouth_at_2x__mouth_at_rest_after_8361a7b9.png",
+   "cutFrom": "rest_front__mouth_at_rest_after_8361a7b9.png",
+   "boxInPixelsOfAHalf": [
+    180,
+    370,
+    420,
+    490
+   ],
+   "times": 2
+  },
+  {
+   "file": "laugh_mouth_at_2x__mouth_at_rest_after_8361a7b9.png",
+   "cutFrom": "laugh__mouth_at_rest_after_8361a7b9.png",
+   "boxInPixelsOfAHalf": [
+    150,
+    360,
+    450,
+    520
+   ],
+   "times": 2
+  },
+  {
+   "file": "scowl_mouth_at_2x__mouth_at_rest_after_8361a7b9.png",
+   "cutFrom": "scowl__mouth_at_rest_after_8361a7b9.png",
+   "boxInPixelsOfAHalf": [
+    150,
+    360,
+    450,
+    520
+   ],
+   "times": 2
+  },
+  {
+   "file": "side_eye_mouth_at_2x__mouth_at_rest_after_8361a7b9.png",
+   "cutFrom": "side_eye__mouth_at_rest_after_8361a7b9.png",
+   "boxInPixelsOfAHalf": [
+    150,
+    360,
+    450,
+    520
+   ],
+   "times": 2
+  },
+  {
+   "file": "rest_side_mouth_at_2x__mouth_at_rest_after_8361a7b9.png",
+   "cutFrom": "rest_side__mouth_at_rest_after_8361a7b9.png",
+   "boxInPixelsOfAHalf": [
+    40,
+    290,
+    280,
+    520
+   ],
+   "times": 2
+  },
+  {
+   "file": "rest_front_mouth_at_2x__sheet_before_8224d1a3_after_8361a7b9.png",
+   "halves": [
+    "the sheet's tile, from rest_front__mouth_at_rest_after_8361a7b9.png",
+    "render half of rest_front__colour_after_8224d1a3.png (commit 8224d1a3543f942158902a4f1b3048a55ccd2ec4, 0 changes)",
+    "render half of rest_front__mouth_at_rest_after_8361a7b9.png"
+   ],
+   "boxInPixelsOfAHalf": [
+    180,
+    370,
+    420,
+    490
+   ],
+   "times": 2
+  },
+  {
+   "file": "rest_front__sheet_before_8224d1a3_after_8361a7b9.png",
+   "halves": [
+    "the sheet's tile, from rest_front__mouth_at_rest_after_8361a7b9.png",
+    "render half of rest_front__colour_after_8224d1a3.png (commit 8224d1a3543f942158902a4f1b3048a55ccd2ec4, 0 changes)",
+    "render half of rest_front__mouth_at_rest_after_8361a7b9.png"
+   ],
+   "times": 1
+  },
+  {
+   "file": "laugh__sheet_before_8224d1a3_after_8361a7b9.png",
+   "halves": [
+    "the sheet's tile, from laugh__mouth_at_rest_after_8361a7b9.png",
+    "render half of laugh__colour_after_8224d1a3.png (commit 8224d1a3543f942158902a4f1b3048a55ccd2ec4, 0 changes)",
+    "render half of laugh__mouth_at_rest_after_8361a7b9.png"
+   ],
+   "times": 1
+  },
+  {
+   "file": "rest_side__sheet_before_8224d1a3_after_8361a7b9.png",
+   "halves": [
+    "the sheet's tile, from rest_side__mouth_at_rest_after_8361a7b9.png",
+    "render half of rest_side__colour_after_8224d1a3.png (commit 8224d1a3543f942158902a4f1b3048a55ccd2ec4, 0 changes)",
+    "render half of rest_side__mouth_at_rest_after_8361a7b9.png"
+   ],
+   "times": 1
+  }
+ ],
+ "lipColumns": {
+  "by": "pipeline/heads/donnie/lip_columns.py on the rest_front pair of this commit (--full) and on that of 8224d1a3. The tool is added in the proof commit, not the code commit: it reads pictures only and nothing rendered depends on it. A half is 2 px a mm; row = 250 - 2 z.",
+  "after": {
+   "column300": {
+    "mmFromTheMiddle": 0.0,
+    "sheet": {
+     "line": {
+      "row": 432,
+      "colour": [
+       93,
+       30,
+       27
+      ]
+     },
+     "lipEnds": 464,
+     "lowerLip": [
+      215,
+      141,
+      127
+     ],
+     "shadeUnder": {
+      "darkestRow": 472,
+      "colour": [
+       152,
+       109,
+       93
+      ],
+      "lightAgainAtRow": 480
+     }
+    },
+    "render": {
+     "line": {
+      "row": 434,
+      "colour": [
+       85,
+       38,
+       35
+      ]
+     },
+     "lipEnds": 464,
+     "lowerLip": [
+      215,
+      144,
+      128
+     ],
+     "shadeUnder": {
+      "darkestRow": 464,
+      "colour": [
+       164,
+       116,
+       99
+      ],
+      "lightAgainAtRow": 480
+     }
+    },
+    "rows": {
+     "406": {
+      "sheet": [
+       147,
+       103,
+       92
+      ],
+      "render": [
+       134,
+       97,
+       85
+      ]
+     },
+     "408": {
+      "sheet": [
+       165,
+       119,
+       106
+      ],
+      "render": [
+       129,
+       93,
+       81
+      ]
+     },
+     "410": {
+      "sheet": [
+       188,
+       140,
+       126
+      ],
+      "render": [
+       130,
+       94,
+       82
+      ]
+     },
+     "412": {
+      "sheet": [
+       200,
+       154,
+       136
+      ],
+      "render": [
+       152,
+       113,
+       98
+      ]
+     },
+     "414": {
+      "sheet": [
+       208,
+       161,
+       145
+      ],
+      "render": [
+       192,
+       148,
+       128
+      ]
+     },
+     "416": {
+      "sheet": [
+       208,
+       153,
+       138
+      ],
+      "render": [
+       195,
+       147,
+       127
+      ]
+     },
+     "418": {
+      "sheet": [
+       200,
+       138,
+       121
+      ],
+      "render": [
+       180,
+       120,
+       104
+      ]
+     },
+     "420": {
+      "sheet": [
+       187,
+       118,
+       102
+      ],
+      "render": [
+       169,
+       97,
+       83
+      ]
+     },
+     "422": {
+      "sheet": [
+       184,
+       108,
+       93
+      ],
+      "render": [
+       168,
+       93,
+       81
+      ]
+     },
+     "424": {
+      "sheet": [
+       171,
+       93,
+       80
+      ],
+      "render": [
+       170,
+       92,
+       82
+      ]
+     },
+     "426": {
+      "sheet": [
+       165,
+       86,
+       74
+      ],
+      "render": [
+       168,
+       91,
+       80
+      ]
+     },
+     "428": {
+      "sheet": [
+       162,
+       83,
+       71
+      ],
+      "render": [
+       164,
+       88,
+       77
+      ]
+     },
+     "430": {
+      "sheet": [
+       149,
+       79,
+       70
+      ],
+      "render": [
+       155,
+       80,
+       70
+      ]
+     },
+     "432": {
+      "sheet": [
+       93,
+       30,
+       27
+      ],
+      "render": [
+       109,
+       49,
+       44
+      ]
+     },
+     "434": {
+      "sheet": [
+       105,
+       41,
+       40
+      ],
+      "render": [
+       85,
+       38,
+       35
+      ]
+     },
+     "436": {
+      "sheet": [
+       171,
+       93,
+       83
+      ],
+      "render": [
+       210,
+       138,
+       120
+      ]
+     },
+     "438": {
+      "sheet": [
+       212,
+       138,
+       124
+      ],
+      "render": [
+       219,
+       148,
+       131
+      ]
+     },
+     "440": {
+      "sheet": [
+       219,
+       148,
+       132
+      ],
+      "render": [
+       223,
+       152,
+       134
+      ]
+     },
+     "442": {
+      "sheet": [
+       223,
+       154,
+       137
+      ],
+      "render": [
+       225,
+       154,
+       136
+      ]
+     },
+     "444": {
+      "sheet": [
+       224,
+       154,
+       136
+      ],
+      "render": [
+       225,
+       154,
+       136
+      ]
+     },
+     "446": {
+      "sheet": [
+       223,
+       152,
+       135
+      ],
+      "render": [
+       222,
+       153,
+       135
+      ]
+     },
+     "448": {
+      "sheet": [
+       221,
+       150,
+       132
+      ],
+      "render": [
+       221,
+       150,
+       133
+      ]
+     },
+     "450": {
+      "sheet": [
+       220,
+       145,
+       129
+      ],
+      "render": [
+       215,
+       144,
+       128
+      ]
+     },
+     "452": {
+      "sheet": [
+       212,
+       133,
+       118
+      ],
+      "render": [
+       211,
+       139,
+       123
+      ]
+     },
+     "454": {
+      "sheet": [
+       204,
+       124,
+       108
+      ],
+      "render": [
+       205,
+       133,
+       117
+      ]
+     },
+     "456": {
+      "sheet": [
+       206,
+       126,
+       112
+      ],
+      "render": [
+       195,
+       123,
+       108
+      ]
+     },
+     "458": {
+      "sheet": [
+       197,
+       119,
+       104
+      ],
+      "render": [
+       182,
+       113,
+       99
+      ]
+     },
+     "460": {
+      "sheet": [
+       182,
+       108,
+       93
+      ],
+      "render": [
+       177,
+       106,
+       93
+      ]
+     },
+     "462": {
+      "sheet": [
+       175,
+       108,
+       93
+      ],
+      "render": [
+       167,
+       106,
+       91
+      ]
+     },
+     "464": {
+      "sheet": [
+       167,
+       111,
+       94
+      ],
+      "render": [
+       164,
+       116,
+       99
+      ]
+     },
+     "466": {
+      "sheet": [
+       161,
+       112,
+       94
+      ],
+      "render": [
+       166,
+       125,
+       107
+      ]
+     },
+     "468": {
+      "sheet": [
+       157,
+       113,
+       95
+      ],
+      "render": [
+       165,
+       126,
+       107
+      ]
+     },
+     "470": {
+      "sheet": [
+       154,
+       111,
+       93
+      ],
+      "render": [
+       166,
+       127,
+       107
+      ]
+     },
+     "472": {
+      "sheet": [
+       152,
+       109,
+       93
+      ],
+      "render": [
+       175,
+       134,
+       115
+      ]
+     },
+     "474": {
+      "sheet": [
+       155,
+       112,
+       96
+      ],
+      "render": [
+       185,
+       143,
+       123
+      ]
+     },
+     "476": {
+      "sheet": [
+       162,
+       117,
+       98
+      ],
+      "render": [
+       196,
+       154,
+       132
+      ]
+     },
+     "478": {
+      "sheet": [
+       176,
+       129,
+       110
+      ],
+      "render": [
+       209,
+       164,
+       142
+      ]
+     },
+     "480": {
+      "sheet": [
+       186,
+       141,
+       120
+      ],
+      "render": [
+       219,
+       172,
+       149
+      ]
+     },
+     "482": {
+      "sheet": [
+       190,
+       145,
+       124
+      ],
+      "render": [
+       224,
+       177,
+       153
+      ]
+     }
+    }
+   },
+   "column270": {
+    "mmFromTheMiddle": -15.0,
+    "sheet": {
+     "line": {
+      "row": 432,
+      "colour": [
+       123,
+       47,
+       44
+      ]
+     },
+     "lipEnds": 460,
+     "lowerLip": [
+      226,
+      157,
+      140
+     ],
+     "shadeUnder": {
+      "darkestRow": 466,
+      "colour": [
+       179,
+       133,
+       111
+      ],
+      "lightAgainAtRow": 480
+     }
+    },
+    "render": {
+     "line": {
+      "row": 432,
+      "colour": [
+       83,
+       42,
+       36
+      ]
+     },
+     "lipEnds": 462,
+     "lowerLip": [
+      233,
+      153,
+      135
+     ],
+     "shadeUnder": {
+      "darkestRow": 470,
+      "colour": [
+       175,
+       135,
+       116
+      ],
+      "lightAgainAtRow": 480
+     }
+    },
+    "rows": {
+     "406": {
+      "sheet": [
+       107,
+       76,
+       70
+      ],
+      "render": [
+       111,
+       70,
+       64
+      ]
+     },
+     "408": {
+      "sheet": [
+       100,
+       67,
+       61
+      ],
+      "render": [
+       112,
+       71,
+       65
+      ]
+     },
+     "410": {
+      "sheet": [
+       91,
+       56,
+       47
+      ],
+      "render": [
+       103,
+       65,
+       59
+      ]
+     },
+     "412": {
+      "sheet": [
+       154,
+       107,
+       94
+      ],
+      "render": [
+       84,
+       52,
+       47
+      ]
+     },
+     "414": {
+      "sheet": [
+       184,
+       135,
+       119
+      ],
+      "render": [
+       72,
+       43,
+       39
+      ]
+     },
+     "416": {
+      "sheet": [
+       193,
+       137,
+       123
+      ],
+      "render": [
+       63,
+       38,
+       33
+      ]
+     },
+     "418": {
+      "sheet": [
+       194,
+       129,
+       116
+      ],
+      "render": [
+       140,
+       93,
+       79
+      ]
+     },
+     "420": {
+      "sheet": [
+       187,
+       116,
+       101
+      ],
+      "render": [
+       137,
+       77,
+       67
+      ]
+     },
+     "422": {
+      "sheet": [
+       179,
+       104,
+       91
+      ],
+      "render": [
+       147,
+       78,
+       68
+      ]
+     },
+     "424": {
+      "sheet": [
+       167,
+       92,
+       80
+      ],
+      "render": [
+       150,
+       80,
+       70
+      ]
+     },
+     "426": {
+      "sheet": [
+       160,
+       84,
+       76
+      ],
+      "render": [
+       150,
+       80,
+       69
+      ]
+     },
+     "428": {
+      "sheet": [
+       146,
+       72,
+       64
+      ],
+      "render": [
+       147,
+       76,
+       65
+      ]
+     },
+     "430": {
+      "sheet": [
+       121,
+       48,
+       45
+      ],
+      "render": [
+       132,
+       64,
+       56
+      ]
+     },
+     "432": {
+      "sheet": [
+       123,
+       47,
+       44
+      ],
+      "render": [
+       83,
+       42,
+       36
+      ]
+     },
+     "434": {
+      "sheet": [
+       184,
+       101,
+       90
+      ],
+      "render": [
+       186,
+       120,
+       104
+      ]
+     },
+     "436": {
+      "sheet": [
+       223,
+       143,
+       130
+      ],
+      "render": [
+       211,
+       141,
+       124
+      ]
+     },
+     "438": {
+      "sheet": [
+       227,
+       155,
+       138
+      ],
+      "render": [
+       222,
+       149,
+       132
+      ]
+     },
+     "440": {
+      "sheet": [
+       230,
+       161,
+       143
+      ],
+      "render": [
+       227,
+       153,
+       135
+      ]
+     },
+     "442": {
+      "sheet": [
+       226,
+       158,
+       141
+      ],
+      "render": [
+       233,
+       157,
+       139
+      ]
+     },
+     "444": {
+      "sheet": [
+       229,
+       163,
+       145
+      ],
+      "render": [
+       235,
+       158,
+       140
+      ]
+     },
+     "446": {
+      "sheet": [
+       232,
+       166,
+       148
+      ],
+      "render": [
+       233,
+       157,
+       140
+      ]
+     },
+     "448": {
+      "sheet": [
+       228,
+       160,
+       141
+      ],
+      "render": [
+       234,
+       156,
+       137
+      ]
+     },
+     "450": {
+      "sheet": [
+       226,
+       156,
+       139
+      ],
+      "render": [
+       233,
+       153,
+       135
+      ]
+     },
+     "452": {
+      "sheet": [
+       218,
+       145,
+       129
+      ],
+      "render": [
+       233,
+       149,
+       132
+      ]
+     },
+     "454": {
+      "sheet": [
+       203,
+       129,
+       113
+      ],
+      "render": [
+       228,
+       143,
+       127
+      ]
+     },
+     "456": {
+      "sheet": [
+       197,
+       126,
+       111
+      ],
+      "render": [
+       219,
+       137,
+       121
+      ]
+     },
+     "458": {
+      "sheet": [
+       198,
+       134,
+       117
+      ],
+      "render": [
+       212,
+       135,
+       118
+      ]
+     },
+     "460": {
+      "sheet": [
+       189,
+       135,
+       115
+      ],
+      "render": [
+       210,
+       147,
+       128
+      ]
+     },
+     "462": {
+      "sheet": [
+       185,
+       136,
+       116
+      ],
+      "render": [
+       206,
+       158,
+       137
+      ]
+     },
+     "464": {
+      "sheet": [
+       181,
+       135,
+       115
+      ],
+      "render": [
+       196,
+       155,
+       133
+      ]
+     },
+     "466": {
+      "sheet": [
+       179,
+       133,
+       111
+      ],
+      "render": [
+       188,
+       148,
+       128
+      ]
+     },
+     "468": {
+      "sheet": [
+       180,
+       134,
+       115
+      ],
+      "render": [
+       183,
+       142,
+       123
+      ]
+     },
+     "470": {
+      "sheet": [
+       180,
+       134,
+       115
+      ],
+      "render": [
+       175,
+       135,
+       116
+      ]
+     },
+     "472": {
+      "sheet": [
+       188,
+       142,
+       121
+      ],
+      "render": [
+       177,
+       137,
+       118
+      ]
+     },
+     "474": {
+      "sheet": [
+       193,
+       148,
+       127
+      ],
+      "render": [
+       180,
+       139,
+       120
+      ]
+     },
+     "476": {
+      "sheet": [
+       191,
+       146,
+       125
+      ],
+      "render": [
+       184,
+       143,
+       123
+      ]
+     },
+     "478": {
+      "sheet": [
+       192,
+       149,
+       128
+      ],
+      "render": [
+       190,
+       148,
+       127
+      ]
+     },
+     "480": {
+      "sheet": [
+       198,
+       155,
+       133
+      ],
+      "render": [
+       199,
+       156,
+       134
+      ]
+     },
+     "482": {
+      "sheet": [
+       206,
+       162,
+       139
+      ],
+      "render": [
+       207,
+       162,
+       140
+      ]
+     }
+    }
+   },
+   "column240": {
+    "mmFromTheMiddle": -30.0,
+    "sheet": {
+     "line": {
+      "row": 436,
+      "colour": [
+       127,
+       49,
+       42
+      ]
+     },
+     "lipEnds": 452,
+     "lowerLip": [
+      225,
+      154,
+      135
+     ],
+     "shadeUnder": {
+      "darkestRow": 478,
+      "colour": [
+       210,
+       168,
+       146
+      ],
+      "lightAgainAtRow": 480
+     }
+    },
+    "render": {
+     "line": {
+      "row": 436,
+      "colour": [
+       98,
+       52,
+       45
+      ]
+     },
+     "lipEnds": 454,
+     "lowerLip": [
+      223,
+      143,
+      127
+     ],
+     "shadeUnder": {
+      "darkestRow": 472,
+      "colour": [
+       216,
+       170,
+       148
+      ],
+      "lightAgainAtRow": 474
+     }
+    },
+    "rows": {
+     "406": {
+      "sheet": [
+       120,
+       89,
+       81
+      ],
+      "render": [
+       129,
+       83,
+       76
+      ]
+     },
+     "408": {
+      "sheet": [
+       112,
+       82,
+       76
+      ],
+      "render": [
+       130,
+       84,
+       77
+      ]
+     },
+     "410": {
+      "sheet": [
+       109,
+       79,
+       73
+      ],
+      "render": [
+       120,
+       77,
+       70
+      ]
+     },
+     "412": {
+      "sheet": [
+       100,
+       71,
+       65
+      ],
+      "render": [
+       112,
+       72,
+       66
+      ]
+     },
+     "414": {
+      "sheet": [
+       94,
+       65,
+       58
+      ],
+      "render": [
+       104,
+       67,
+       61
+      ]
+     },
+     "416": {
+      "sheet": [
+       88,
+       60,
+       54
+      ],
+      "render": [
+       105,
+       67,
+       61
+      ]
+     },
+     "418": {
+      "sheet": [
+       84,
+       50,
+       43
+      ],
+      "render": [
+       95,
+       60,
+       55
+      ]
+     },
+     "420": {
+      "sheet": [
+       144,
+       101,
+       89
+      ],
+      "render": [
+       86,
+       52,
+       48
+      ]
+     },
+     "422": {
+      "sheet": [
+       179,
+       124,
+       109
+      ],
+      "render": [
+       71,
+       42,
+       38
+      ]
+     },
+     "424": {
+      "sheet": [
+       192,
+       129,
+       114
+      ],
+      "render": [
+       76,
+       48,
+       42
+      ]
+     },
+     "426": {
+      "sheet": [
+       190,
+       121,
+       105
+      ],
+      "render": [
+       122,
+       72,
+       62
+      ]
+     },
+     "428": {
+      "sheet": [
+       186,
+       110,
+       95
+      ],
+      "render": [
+       120,
+       64,
+       56
+      ]
+     },
+     "430": {
+      "sheet": [
+       177,
+       97,
+       84
+      ],
+      "render": [
+       123,
+       65,
+       56
+      ]
+     },
+     "432": {
+      "sheet": [
+       166,
+       87,
+       76
+      ],
+      "render": [
+       127,
+       64,
+       56
+      ]
+     },
+     "434": {
+      "sheet": [
+       151,
+       73,
+       65
+      ],
+      "render": [
+       114,
+       55,
+       48
+      ]
+     },
+     "436": {
+      "sheet": [
+       127,
+       49,
+       42
+      ],
+      "render": [
+       98,
+       52,
+       45
+      ]
+     },
+     "438": {
+      "sheet": [
+       210,
+       131,
+       114
+      ],
+      "render": [
+       168,
+       107,
+       94
+      ]
+     },
+     "440": {
+      "sheet": [
+       225,
+       148,
+       130
+      ],
+      "render": [
+       190,
+       126,
+       112
+      ]
+     },
+     "442": {
+      "sheet": [
+       225,
+       151,
+       131
+      ],
+      "render": [
+       205,
+       137,
+       122
+      ]
+     },
+     "444": {
+      "sheet": [
+       223,
+       152,
+       133
+      ],
+      "render": [
+       218,
+       142,
+       127
+      ]
+     },
+     "446": {
+      "sheet": [
+       226,
+       157,
+       137
+      ],
+      "render": [
+       223,
+       143,
+       127
+      ]
+     },
+     "448": {
+      "sheet": [
+       225,
+       160,
+       141
+      ],
+      "render": [
+       224,
+       144,
+       125
+      ]
+     },
+     "450": {
+      "sheet": [
+       223,
+       166,
+       147
+      ],
+      "render": [
+       229,
+       152,
+       133
+      ]
+     },
+     "452": {
+      "sheet": [
+       223,
+       174,
+       153
+      ],
+      "render": [
+       238,
+       173,
+       151
+      ]
+     },
+     "454": {
+      "sheet": [
+       222,
+       177,
+       155
+      ],
+      "render": [
+       241,
+       187,
+       163
+      ]
+     },
+     "456": {
+      "sheet": [
+       223,
+       179,
+       157
+      ],
+      "render": [
+       236,
+       189,
+       163
+      ]
+     },
+     "458": {
+      "sheet": [
+       223,
+       179,
+       157
+      ],
+      "render": [
+       232,
+       183,
+       159
+      ]
+     },
+     "460": {
+      "sheet": [
+       221,
+       177,
+       156
+      ],
+      "render": [
+       233,
+       183,
+       159
+      ]
+     },
+     "462": {
+      "sheet": [
+       218,
+       176,
+       152
+      ],
+      "render": [
+       229,
+       181,
+       157
+      ]
+     },
+     "464": {
+      "sheet": [
+       219,
+       174,
+       153
+      ],
+      "render": [
+       227,
+       179,
+       156
+      ]
+     },
+     "466": {
+      "sheet": [
+       215,
+       174,
+       151
+      ],
+      "render": [
+       223,
+       176,
+       152
+      ]
+     },
+     "468": {
+      "sheet": [
+       216,
+       173,
+       151
+      ],
+      "render": [
+       222,
+       175,
+       152
+      ]
+     },
+     "470": {
+      "sheet": [
+       217,
+       173,
+       151
+      ],
+      "render": [
+       218,
+       172,
+       150
+      ]
+     },
+     "472": {
+      "sheet": [
+       213,
+       170,
+       149
+      ],
+      "render": [
+       216,
+       170,
+       148
+      ]
+     },
+     "474": {
+      "sheet": [
+       213,
+       170,
+       150
+      ],
+      "render": [
+       217,
+       171,
+       149
+      ]
+     },
+     "476": {
+      "sheet": [
+       212,
+       168,
+       149
+      ],
+      "render": [
+       221,
+       175,
+       152
+      ]
+     },
+     "478": {
+      "sheet": [
+       210,
+       168,
+       146
+      ],
+      "render": [
+       222,
+       176,
+       153
+      ]
+     },
+     "480": {
+      "sheet": [
+       212,
+       170,
+       149
+      ],
+      "render": [
+       225,
+       178,
+       155
+      ]
+     },
+     "482": {
+      "sheet": [
+       214,
+       173,
+       149
+      ],
+      "render": [
+       227,
+       180,
+       156
+      ]
+     }
+    }
+   },
+   "paleBetweenTheLips": {
+    "sheet": {
+     "pixels": 0,
+     "columns": null,
+     "tallestPx": 0
+    },
+    "render": {
+     "pixels": 0,
+     "columns": null,
+     "tallestPx": 0
+    }
+   }
+  },
+  "before8224d1a3": {
+   "note": "render half of rest_front__colour_after_8224d1a3.png; its sheet half is the same tile",
+   "column300": {
+    "line": {
+     "row": 434,
+     "colour": [
+      75,
+      57,
+      48
+     ]
+    },
+    "lipEnds": 456,
+    "lowerLip": [
+     215,
+     128,
+     120
+    ],
+    "shadeUnder": {
+     "darkestRow": 460,
+     "colour": [
+      160,
+      100,
+      90
+     ],
+     "lightAgainAtRow": 478
+    }
+   },
+   "column270": {
+    "line": {
+     "row": 432,
+     "colour": [
+      51,
+      31,
+      23
+     ]
+    },
+    "lipEnds": 460,
+    "lowerLip": [
+     224,
+     140,
+     129
+    ],
+    "shadeUnder": {
+     "darkestRow": 464,
+     "colour": [
+      183,
+      124,
+      111
+     ],
+     "lightAgainAtRow": 480
+    }
+   },
+   "column240": {
+    "line": {
+     "row": 436,
+     "colour": [
+      137,
+      83,
+      71
+     ]
+    },
+    "lipEnds": 464,
+    "lowerLip": [
+     227,
+     158,
+     142
+    ],
+    "shadeUnder": {
+     "darkestRow": 466,
+     "colour": [
+      219,
+      161,
+      142
+     ],
+     "lightAgainAtRow": 474
+    }
+   },
+   "paleBetweenTheLips": {
+    "sheet": {
+     "pixels": 0,
+     "columns": null,
+     "tallestPx": 0
+    },
+    "render": {
+     "pixels": 107,
+     "columns": [
+      260,
+      339
+     ],
+     "tallestPx": 2
+    }
+   }
+  },
+  "theToolCanFail": "paleBetweenTheLips counts 107 pixels (columns 260..339, 2 tall) in the render of 8224d1a3 and 131 (columns 256..342) in that of 464f028f; 0 in this commit's render and 0 in the sheet's tile"
+ },
+ "whatMovedInTheFile": {
+  "by": "same_shape.py and a nearest-point comparison of this commit's film file with that of 8224d1a3 (mm)",
+  "head": "785 of 13,480 points moved, the most 2.3 mm, at the lower lip and the dip under it (lips_meet: 433 points, the most 0.9 mm up and 0.6 mm down; two sculpt lobes)",
+  "lowerTeeth": "50 of 792 points have no point of the old file within 0.3 mm, 16 of them none within 2 mm, the most 5.15 mm; their middle height is -107 mm (the roots, under the gum line); the tips' heights by column are within 0.5 mm of the old ones. They are moved by the step that keeps teeth clear of the skin, which now lies further in under the lip",
+  "gums": "26 of 1,170 points moved more than 0.3 mm, the most 5.09 mm, same cause",
+  "mustache": "1 point by 0.1 mm at rest; its shapes differ by up to 4.6 mm (it rides the lip, whose shapes are settled again from the closed lips)",
+  "hair": "345 of 10,051 points moved, 267 of them under 0.5 mm, 4 over 3 mm, the most 3.78 mm, at the sides and the back, none on a cut edge. No number of the hair was changed. They moved with the first build that had lips_meet (9f221aaf) and are the same in every build since. Cause UNKNOWN.",
+  "browsEyeballsFringeUpperTeeth": "0.0"
+ },
+ "lipsMeetAtRest": {
+  "gapWasMmByColumn": {
+   "0.0": 1.19,
+   "3.0": 1.11,
+   "6.0": 0.86,
+   "9.0": 0.8,
+   "12.0": 0.78,
+   "15.0": 0.82,
+   "18.0": 0.35,
+   "21.0": 0.06,
+   "24.0": -0.21,
+   "27.0": -1.02,
+   "30.0": -1.15,
+   "33.0": -1.16,
+   "36.0": -0.87
+  },
+  "widestGapWasMm": 1.19,
+  "pointsMoved": 433,
+  "mostUpMm": 0.9,
+  "mostDownMm": 0.6
+ },
+ "lipsPicture": {
+  "film": {
+   "meetingLine": [
+    [
+     0.0,
+     -91.63
+    ],
+    [
+     3.0,
+     -91.55
+    ],
+    [
+     6.0,
+     -91.38
+    ],
+    [
+     9.0,
+     -91.2
+    ],
+    [
+     12.0,
+     -91.09
+    ],
+    [
+     15.0,
+     -91.07
+    ],
+    [
+     18.0,
+     -91.21
+    ],
+    [
+     21.0,
+     -91.53
+    ],
+    [
+     24.0,
+     -91.96
+    ],
+    [
+     27.0,
+     -92.5
+    ],
+    [
+     30.0,
+     -93.13
+    ],
+    [
+     33.0,
+     -93.72
+    ],
+    [
+     36.0,
+     -94.08
+    ]
+   ],
+   "cornerAt": [
+    36.5,
+    -94.08
+   ],
+   "pictureOnePointIsMm": [
+    0.49,
+    0.376
+   ],
+   "trianglesFilled": 3102,
+   "pointsOfThePictureNotWhite": 8206
+  },
+  "rough": {
+   "meetingLine": [
+    [
+     0.0,
+     -91.63
+    ],
+    [
+     3.0,
+     -91.55
+    ],
+    [
+     6.0,
+     -91.38
+    ],
+    [
+     9.0,
+     -91.2
+    ],
+    [
+     12.0,
+     -91.09
+    ],
+    [
+     15.0,
+     -91.07
+    ],
+    [
+     18.0,
+     -91.21
+    ],
+    [
+     21.0,
+     -91.53
+    ],
+    [
+     24.0,
+     -91.96
+    ],
+    [
+     27.0,
+     -92.5
+    ],
+    [
+     30.0,
+     -93.13
+    ],
+    [
+     33.0,
+     -93.72
+    ],
+    [
+     36.0,
+     -94.08
+    ]
+   ],
+   "cornerAt": [
+    36.5,
+    -94.08
+   ],
+   "pictureOnePointIsMm": [
+    0.98,
+    0.752
+   ],
+   "trianglesFilled": 3102,
+   "pointsOfThePictureNotWhite": 2052
+  }
+ },
+ "colours": {
+  "by": "pipeline/heads/donnie/measure_colour.py: the same box on the sheet's half and the render's half; median colour of 255, lightness (mean of the three), saturation (HSV of 100), lightest and darkest tenth's lightness. Front boxes from the rest_front pair, upperTeeth and mouthInside from the laugh pair, hairSide and browSide from the rest_side pair.",
+  "places": {
+   "browPictureLeft": {
+    "sheet": {
+     "colour": [
+      126,
+      91,
+      80
+     ],
+     "lightness": 99.0,
+     "saturation": 36.5,
+     "hue": 14.3,
+     "lightest10th": 141.0,
+     "darkest10th": 63.7,
+     "pixels": 2810
+    },
+    "after": {
+     "colour": [
+      132,
+      93,
+      81
+     ],
+     "lightness": 102.0,
+     "saturation": 38.6,
+     "hue": 14.1,
+     "lightest10th": 133.7,
+     "darkest10th": 75.0,
+     "pixels": 3336
+    }
+   },
+   "browPictureRight": {
+    "sheet": {
+     "colour": [
+      140,
+      93,
+      78
+     ],
+     "lightness": 103.7,
+     "saturation": 44.3,
+     "hue": 14.5,
+     "lightest10th": 122.0,
+     "darkest10th": 50.7,
+     "pixels": 5452
+    },
+    "after": {
+     "colour": [
+      127,
+      90,
+      78
+     ],
+     "lightness": 98.3,
+     "saturation": 38.6,
+     "hue": 14.7,
+     "lightest10th": 136.7,
+     "darkest10th": 64.0,
+     "pixels": 4704
+    }
+   },
+   "mustache": {
+    "sheet": {
+     "colour": [
+      119,
+      77,
+      70
+     ],
+     "lightness": 88.7,
+     "saturation": 41.2,
+     "hue": 8.6,
+     "lightest10th": 128.7,
+     "darkest10th": 57.3,
+     "pixels": 11370
+    },
+    "after": {
+     "colour": [
+      113,
+      71,
+      64
+     ],
+     "lightness": 82.7,
+     "saturation": 43.4,
+     "hue": 8.6,
+     "lightest10th": 130.0,
+     "darkest10th": 54.7,
+     "pixels": 11797
+    }
+   },
+   "hairTop": {
+    "sheet": {
+     "colour": [
+      82,
+      57,
+      54
+     ],
+     "lightness": 64.3,
+     "saturation": 34.1,
+     "hue": 6.4,
+     "lightest10th": 106.3,
+     "darkest10th": 24.3,
+     "pixels": 12751
+    },
+    "after": {
+     "colour": [
+      67,
+      47,
+      42
+     ],
+     "lightness": 52.0,
+     "saturation": 37.3,
+     "hue": 12.0,
+     "lightest10th": 68.7,
+     "darkest10th": 38.7,
+     "pixels": 11304
+    }
+   },
+   "hairSidePictureRight": {
+    "sheet": {
+     "colour": [
+      68,
+      50,
+      51
+     ],
+     "lightness": 56.3,
+     "saturation": 26.5,
+     "hue": 356.7,
+     "lightest10th": 70.7,
+     "darkest10th": 47.7,
+     "pixels": 3677
+    },
+    "after": {
+     "colour": [
+      48,
+      36,
+      33
+     ],
+     "lightness": 39.0,
+     "saturation": 31.2,
+     "hue": 12.0,
+     "lightest10th": 51.7,
+     "darkest10th": 31.7,
+     "pixels": 3816
+    }
+   },
+   "noseTip": {
+    "sheet": {
+     "colour": [
+      185,
+      117,
+      103
+     ],
+     "lightness": 135.0,
+     "saturation": 44.3,
+     "hue": 10.2,
+     "lightest10th": 164.7,
+     "darkest10th": 112.7,
+     "pixels": 768
+    },
+    "after": {
+     "colour": [
+      187,
+      121,
+      106
+     ],
+     "lightness": 138.0,
+     "saturation": 43.3,
+     "hue": 11.1,
+     "lightest10th": 156.7,
+     "darkest10th": 85.3,
+     "pixels": 768
+    }
+   },
+   "noseBridge": {
+    "sheet": {
+     "colour": [
+      236,
+      191,
+      176
+     ],
+     "lightness": 201.0,
+     "saturation": 25.4,
+     "hue": 15.0,
+     "lightest10th": 206.7,
+     "darkest10th": 184.7,
+     "pixels": 760
+    },
+    "after": {
+     "colour": [
+      247,
+      195,
+      170
+     ],
+     "lightness": 204.0,
+     "saturation": 31.2,
+     "hue": 19.5,
+     "lightest10th": 211.0,
+     "darkest10th": 191.0,
+     "pixels": 760
+    }
+   },
+   "cheekPictureLeft": {
+    "sheet": {
+     "colour": [
+      227,
+      166,
+      150
+     ],
+     "lightness": 181.0,
+     "saturation": 33.9,
+     "hue": 12.5,
+     "lightest10th": 189.7,
+     "darkest10th": 175.3,
+     "pixels": 2500
+    },
+    "after": {
+     "colour": [
+      233,
+      162,
+      146
+     ],
+     "lightness": 180.3,
+     "saturation": 37.3,
+     "hue": 11.0,
+     "lightest10th": 190.3,
+     "darkest10th": 169.0,
+     "pixels": 2500
+    }
+   },
+   "cheekPictureRight": {
+    "sheet": {
+     "colour": [
+      185,
+      120,
+      107
+     ],
+     "lightness": 137.3,
+     "saturation": 42.2,
+     "hue": 10.0,
+     "lightest10th": 155.0,
+     "darkest10th": 119.0,
+     "pixels": 2500
+    },
+    "after": {
+     "colour": [
+      182,
+      127,
+      114
+     ],
+     "lightness": 141.0,
+     "saturation": 37.4,
+     "hue": 11.5,
+     "lightest10th": 163.3,
+     "darkest10th": 119.3,
+     "pixels": 2500
+    }
+   },
+   "foreheadMiddle": {
+    "sheet": {
+     "colour": [
+      221,
+      178,
+      157
+     ],
+     "lightness": 185.3,
+     "saturation": 29.0,
+     "hue": 19.7,
+     "lightest10th": 196.4,
+     "darkest10th": 165.7,
+     "pixels": 2400
+    },
+    "after": {
+     "colour": [
+      244,
+      194,
+      169
+     ],
+     "lightness": 202.3,
+     "saturation": 30.7,
+     "hue": 20.0,
+     "lightest10th": 206.3,
+     "darkest10th": 198.0,
+     "pixels": 2400
+    }
+   },
+   "lowerLip": {
+    "sheet": {
+     "colour": [
+      221,
+      148,
+      131
+     ],
+     "lightness": 166.7,
+     "saturation": 40.7,
+     "hue": 11.3,
+     "lightest10th": 174.0,
+     "darkest10th": 144.7,
+     "pixels": 840
+    },
+    "after": {
+     "colour": [
+      220,
+      150,
+      132
+     ],
+     "lightness": 167.3,
+     "saturation": 40.0,
+     "hue": 12.3,
+     "lightest10th": 176.0,
+     "darkest10th": 159.0,
+     "pixels": 840
+    }
+   },
+   "pupilPictureLeft": {
+    "sheet": {
+     "colour": [
+      43,
+      26,
+      27
+     ],
+     "lightness": 32.0,
+     "saturation": 39.5,
+     "hue": 356.5,
+     "lightest10th": 45.8,
+     "darkest10th": 28.0,
+     "pixels": 144
+    },
+    "after": {
+     "colour": [
+      44,
+      26,
+      27
+     ],
+     "lightness": 32.3,
+     "saturation": 40.9,
+     "hue": 356.7,
+     "lightest10th": 33.3,
+     "darkest10th": 31.3,
+     "pixels": 144
+    }
+   },
+   "irisRingPictureLeft": {
+    "sheet": {
+     "colour": [
+      96,
+      70,
+      64
+     ],
+     "lightness": 76.7,
+     "saturation": 33.3,
+     "hue": 11.3,
+     "lightest10th": 200.4,
+     "darkest10th": 59.6,
+     "pixels": 60
+    },
+    "after": {
+     "colour": [
+      96,
+      63,
+      58
+     ],
+     "lightness": 72.3,
+     "saturation": 38.7,
+     "hue": 7.3,
+     "lightest10th": 93.1,
+     "darkest10th": 54.5,
+     "pixels": 60
+    }
+   },
+   "eyeWhitePictureLeft": {
+    "sheet": {
+     "colour": [
+      202,
+      176,
+      166
+     ],
+     "lightness": 181.5,
+     "saturation": 18.3,
+     "hue": 17.8,
+     "lightest10th": 202.2,
+     "darkest10th": 124.4,
+     "pixels": 64
+    },
+    "after": {
+     "colour": [
+      210,
+      186,
+      174
+     ],
+     "lightness": 190.2,
+     "saturation": 17.1,
+     "hue": 20.8,
+     "lightest10th": 202.5,
+     "darkest10th": 168.4,
+     "pixels": 64
+    }
+   },
+   "upperTeeth": {
+    "sheet": {
+     "colour": [
+      210,
+      186,
+      160
+     ],
+     "lightness": 185.3,
+     "saturation": 23.8,
+     "hue": 31.2,
+     "lightest10th": 192.7,
+     "darkest10th": 176.0,
+     "pixels": 622
+    },
+    "after": {
+     "colour": [
+      214,
+      191,
+      165
+     ],
+     "lightness": 190.0,
+     "saturation": 22.9,
+     "hue": 31.8,
+     "lightest10th": 199.0,
+     "darkest10th": 178.0,
+     "pixels": 1050
+    }
+   },
+   "mouthInside": {
+    "sheet": {
+     "colour": [
+      87,
+      32,
+      30
+     ],
+     "lightness": 49.7,
+     "saturation": 65.5,
+     "hue": 2.1,
+     "lightest10th": 98.3,
+     "darkest10th": 30.3,
+     "pixels": 3697
+    },
+    "after": {
+     "colour": [
+      65,
+      26,
+      24
+     ],
+     "lightness": 38.3,
+     "saturation": 63.1,
+     "hue": 2.9,
+     "lightest10th": 59.0,
+     "darkest10th": 28.0,
+     "pixels": 2849
+    }
+   },
+   "hairSide": {
+    "sheet": {
+     "colour": [
+      65,
+      48,
+      44
+     ],
+     "lightness": 52.3,
+     "saturation": 32.3,
+     "hue": 11.4,
+     "lightest10th": 82.0,
+     "darkest10th": 32.7,
+     "pixels": 12479
+    },
+    "after": {
+     "colour": [
+      71,
+      53,
+      48
+     ],
+     "lightness": 57.3,
+     "saturation": 32.4,
+     "hue": 13.0,
+     "lightest10th": 76.7,
+     "darkest10th": 42.3,
+     "pixels": 13571
+    }
+   },
+   "browSide": {
+    "sheet": {
+     "colour": [
+      103,
+      75,
+      70
+     ],
+     "lightness": 82.7,
+     "saturation": 32.0,
+     "hue": 9.1,
+     "lightest10th": 115.4,
+     "darkest10th": 58.9,
+     "pixels": 349
+    },
+    "after": {
+     "colour": [
+      129,
+      91,
+      80
+     ],
+     "lightness": 100.0,
+     "saturation": 38.0,
+     "hue": 13.5,
+     "lightest10th": 120.7,
+     "darkest10th": 80.6,
+     "pixels": 669
+    }
+   }
+  }
+ },
+ "eyeProfile": {
+  "by": "eye_profile.py on the rest_front pair",
+  "atTheIrisMiddleColumn": {
+   "opening": {
+    "sheet": [
+     30.89,
+     30.41
+    ],
+    "render": [
+     31.03,
+     31.12
+    ],
+    "renderOverSheet": 1.014
+   },
+   "lidBand": {
+    "sheet": [
+     9.79,
+     8.49
+    ],
+    "render": [
+     8.96,
+     8.8
+    ],
+    "renderOverSheet": 0.972
+   },
+   "creaseToLid": {
+    "sheet": [
+     11.18,
+     10.84
+    ],
+    "render": [
+     10.71,
+     10.66
+    ],
+    "renderOverSheet": 0.97
+   },
+   "bag": {
+    "sheet": [
+     21.94,
+     23.75
+    ],
+    "render": [
+     22.26,
+     22.22
+    ],
+    "renderOverSheet": 0.974
+   },
+   "irisWidthPx": {
+    "sheet": [
+     36,
+     37
+    ],
+    "render": [
+     37,
+     37
+    ],
+    "renderOverSheet": 1.014
+   }
+  }
+ },
+ "highlightInTheFrontPair": [
+  "F3 eye 0 across 9 down 8 px; x 197 to 205 y 239 to 246 peak 225 points 42",
+  "F3 eye 1 across 7 down 7 px; x 381 to 387 y 239 to 245 peak 208 points 35",
+  "render eye 0 across 6 down 6 px; x 199 to 204 y 237 to 242 peak 222 points 29",
+  "render eye 1 across 6 down 5 px; x 383 to 388 y 238 to 242 peak 223 points 25"
+ ],
+ "skinPatchesFront": {
+  "F3": {
+   "foreheadLeft": [
+    232.8,
+    196.3,
+    178.2,
+    202.4
+   ],
+   "foreheadRight": [
+    178.9,
+    141.0,
+    129.4,
+    149.8
+   ],
+   "foreheadMiddle": [
+    225.0,
+    184.4,
+    164.7,
+    191.4
+   ],
+   "cheekLeft": [
+    224.7,
+    162.4,
+    146.7,
+    177.9
+   ],
+   "cheekRight": [
+    164.9,
+    104.7,
+    94.4,
+    121.4
+   ],
+   "jawLeft": [
+    219.5,
+    176.9,
+    154.3,
+    183.6
+   ],
+   "jawRight": [
+    165.7,
+    120.2,
+    103.0,
+    129.6
+   ]
+  },
+  "render": {
+   "foreheadLeft": [
+    238.1,
+    189.6,
+    165.1,
+    197.6
+   ],
+   "foreheadRight": [
+    168.8,
+    134.5,
+    117.3,
+    140.2
+   ],
+   "foreheadMiddle": [
+    244.4,
+    194.5,
+    169.0,
+    202.6
+   ],
+   "cheekLeft": [
+    222.0,
+    157.1,
+    140.6,
+    173.2
+   ],
+   "cheekRight": [
+    159.3,
+    112.5,
+    100.6,
+    124.1
+   ],
+   "jawLeft": [
+    228.8,
+    180.4,
+    156.9,
+    188.7
+   ],
+   "jawRight": [
+    169.3,
+    133.1,
+    115.7,
+    139.3
+   ]
+  },
+  "renderOverF3": {
+   "foreheadLeft": 0.976,
+   "foreheadRight": 0.936,
+   "foreheadMiddle": 1.059,
+   "cheekLeft": 0.974,
+   "cheekRight": 1.022,
+   "jawLeft": 1.028,
+   "jawRight": 1.075
+  },
+  "rightOverLeftForehead": {
+   "F3": 0.74,
+   "render": 0.71
+  }
+ },
+ "skinPatchesSide": {
+  "P3": {
+   "forehead": [
+    235.2,
+    199.2,
+    178.1,
+    204.2
+   ],
+   "cheek": [
+    215.6,
+    164.3,
+    140.1,
+    173.4
+   ]
+  },
+  "render": {
+   "forehead": [
+    251.4,
+    200.0,
+    173.8,
+    208.4
+   ],
+   "cheek": [
+    228.6,
+    176.0,
+    153.8,
+    186.1
+   ]
+  },
+  "renderOverP3": {
+   "forehead": 1.021,
+   "cheek": 1.073
+  },
+  "cheekOverForehead": {
+   "P3": 0.849,
+   "render": 0.893
+  }
+ }
+}

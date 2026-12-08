@@ -1,0 +1,4056 @@
+{
+ "says": "B2488 (2): each px of the box 715,522 to 735,552 that is dark (R + G + B under 300) at the laugh on a rough trial and not on the named file, and the other way, with the row the page draws there, by dark_px_rows.py on both drawers. The trials are in /tmp, not landed, named to no one. Nothing here says how the place looks.",
+ "trialPairs": {
+  "gl": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_rows.py",
+   "a": {
+    "still": {
+     "file": "named.laugh.gl.png",
+     "sha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe"
+    },
+    "head": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+     "tier": "rough"
+    }
+   },
+   "b": {
+    "still": {
+     "file": "r2.laugh.gl.png",
+     "sha256": "965296c05644392606f0c94fc0d30be62c95c0ccaa347a84d6973d369ed50173"
+    },
+    "head": {
+     "file": "r2.rough.glb",
+     "sha256": "8b223facc8dc5b1cb290d417ab4700c3f72d884b0c8dfc154635491fc45d2003",
+     "tier": "rough"
+    }
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    715,
+    522,
+    735,
+    552
+   ],
+   "pxOfTheBox": 600,
+   "darkUnder": 300,
+   "marksFromDoubledRowsCover": {
+    "a": true,
+    "b": true,
+    "mix": "laughPeak"
+   },
+   "darkPx": {
+    "a": 378,
+    "b": 383
+   },
+   "turnedDark": {
+    "px": 11,
+    "whatOnA": {
+     "a row that lies under the skin at rest": 6,
+     "the skin": 5
+    },
+    "whatOnB": {
+     "the skin": 8,
+     "a row that lies under the skin at rest": 3
+    },
+    "rowsOnA": {
+     "3797": 4,
+     "3779": 1,
+     "2186": 1,
+     "6379": 1,
+     "1143": 1,
+     "3780": 1,
+     "3769": 1,
+     "8778": 1
+    },
+    "rowsOnB": {
+     "3779": 2,
+     "151": 2,
+     "5909": 2,
+     "2186": 1,
+     "6379": 1,
+     "3780": 1,
+     "264": 1,
+     "3769": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.36,
+     "most": 0.623,
+     "mean": 0.527
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       529
+      ],
+      "onA": {
+       "colour": [
+        167,
+        81,
+        58
+       ],
+       "lum": 97.6,
+       "draw": "head",
+       "row": 3779,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": 8.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.684,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        159,
+        72,
+        50
+       ],
+       "lum": 88.9,
+       "draw": "head",
+       "row": 3779,
+       "faces": "front",
+       "facesTheCamera": 0.323,
+       "leansUpDeg": 8.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.623,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       722,
+       531
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.975,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        152,
+        70,
+        48
+       ],
+       "lum": 85.8,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.556,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       531
+      ],
+      "onA": {
+       "colour": [
+        196,
+        105,
+        77
+       ],
+       "lum": 122.3,
+       "draw": "head",
+       "row": 6379,
+       "faces": "front",
+       "facesTheCamera": 0.356,
+       "leansUpDeg": -27.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        133,
+        129
+       ],
+       "drawnLumOverThePaints": 0.805,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        139,
+        59,
+        41
+       ],
+       "lum": 74.7,
+       "draw": "head",
+       "row": 6379,
+       "faces": "front",
+       "facesTheCamera": 0.356,
+       "leansUpDeg": -27.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        133,
+        129
+       ],
+       "drawnLumOverThePaints": 0.492,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       721,
+       532
+      ],
+      "onA": {
+       "colour": [
+        245,
+        169,
+        139
+       ],
+       "lum": 183.0,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.283,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        129,
+        54,
+        38
+       ],
+       "lum": 68.8,
+       "draw": "head",
+       "row": 3779,
+       "faces": "front",
+       "facesTheCamera": 0.323,
+       "leansUpDeg": 8.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.482,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       722,
+       532
+      ],
+      "onA": {
+       "colour": [
+        245,
+        168,
+        138
+       ],
+       "lum": 182.2,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.732,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.277,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        159,
+        76,
+        53
+       ],
+       "lum": 92.0,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        221,
+        137,
+        130
+       ],
+       "drawnLumOverThePaints": 0.596,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       532
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        150,
+        68,
+        47
+       ],
+       "lum": 83.9,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        135,
+        127
+       ],
+       "drawnLumOverThePaints": 0.548,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       721,
+       533
+      ],
+      "onA": {
+       "colour": [
+        245,
+        168,
+        139
+       ],
+       "lum": 182.3,
+       "draw": "head",
+       "row": 3780,
+       "faces": "front",
+       "facesTheCamera": 0.638,
+       "leansUpDeg": 26.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.278,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        101,
+        39,
+        27
+       ],
+       "lum": 51.3,
+       "draw": "head",
+       "row": 3780,
+       "faces": "front",
+       "facesTheCamera": 0.399,
+       "leansUpDeg": 28.7,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.36,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       723,
+       533
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        154,
+        71,
+        49
+       ],
+       "lum": 87.1,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.945,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        223,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.566,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       533
+      ],
+      "onA": {
+       "colour": [
+        227,
+        139,
+        109
+       ],
+       "lum": 155.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 1.045,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        147,
+        63,
+        45
+       ],
+       "lum": 79.6,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 0.535,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       534
+      ],
+      "onA": {
+       "colour": [
+        249,
+        176,
+        147
+       ],
+       "lum": 189.4,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.328,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        160,
+        74,
+        52
+       ],
+       "lum": 90.7,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        222,
+        134,
+        130
+       ],
+       "drawnLumOverThePaints": 0.595,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       535
+      ],
+      "onA": {
+       "colour": [
+        224,
+        135,
+        105
+       ],
+       "lum": 151.8,
+       "draw": "head",
+       "row": 8778,
+       "faces": "front",
+       "facesTheCamera": 0.136,
+       "leansUpDeg": 24.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.064,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        130,
+        52,
+        36
+       ],
+       "lum": 67.4,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        219,
+        133,
+        126
+       ],
+       "drawnLumOverThePaints": 0.447,
+       "what": "the skin"
+      }
+     }
+    ]
+   },
+   "turnedNotDark": {
+    "px": 6,
+    "whatOnA": {
+     "the skin": 5,
+     "a pair's row": 1
+    },
+    "whatOnB": {
+     "the skin": 3,
+     "a row that lies under the skin at rest": 3
+    },
+    "rowsOnA": {
+     "2429": 2,
+     "151": 1,
+     "8841": 1,
+     "8779": 1,
+     "3750": 1
+    },
+    "rowsOnB": {
+     "1143": 3,
+     "151": 1,
+     "8841": 1,
+     "3750": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.618,
+     "most": 1.386,
+     "mean": 1.081
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       533
+      ],
+      "onA": {
+       "colour": [
+        163,
+        80,
+        55
+       ],
+       "lum": 95.8,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.609,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        165,
+        81,
+        56
+       ],
+       "lum": 97.1,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.618,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       535
+      ],
+      "onA": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 8841,
+       "faces": "front",
+       "facesTheCamera": 0.565,
+       "leansUpDeg": 30.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        220,
+        132,
+        102
+       ],
+       "lum": 148.5,
+       "draw": "head",
+       "row": 8841,
+       "faces": "front",
+       "facesTheCamera": 0.565,
+       "leansUpDeg": 30.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.041,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       537
+      ],
+      "onA": {
+       "colour": [
+        147,
+        62,
+        44
+       ],
+       "lum": 78.8,
+       "draw": "head",
+       "row": 8779,
+       "faces": "front",
+       "facesTheCamera": 0.149,
+       "leansUpDeg": 26.3,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.552,
+       "what": "a pair's row"
+      },
+      "onB": {
+       "colour": [
+        227,
+        137,
+        107
+       ],
+       "lum": 154.0,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.474,
+       "leansUpDeg": 35.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.079,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       726,
+       538
+      ],
+      "onA": {
+       "colour": [
+        57,
+        11,
+        8
+       ],
+       "lum": 20.6,
+       "draw": "head",
+       "row": 3750,
+       "faces": "front",
+       "facesTheCamera": 0.895,
+       "leansUpDeg": -4.9,
+       "theHeadsOwnPaintThere": [
+        206,
+        106,
+        108
+       ],
+       "drawnLumOverThePaints": 0.162,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        231,
+        142,
+        112
+       ],
+       "lum": 158.8,
+       "draw": "head",
+       "row": 3750,
+       "faces": "front",
+       "facesTheCamera": 0.895,
+       "leansUpDeg": -4.9,
+       "theHeadsOwnPaintThere": [
+        206,
+        106,
+        108
+       ],
+       "drawnLumOverThePaints": 1.246,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       538
+      ],
+      "onA": {
+       "colour": [
+        129,
+        50,
+        35
+       ],
+       "lum": 65.7,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        218,
+        132,
+        124
+       ],
+       "drawnLumOverThePaints": 0.439,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        231,
+        142,
+        112
+       ],
+       "lum": 158.8,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.474,
+       "leansUpDeg": 35.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.113,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       727,
+       539
+      ],
+      "onA": {
+       "colour": [
+        153,
+        72,
+        50
+       ],
+       "lum": 87.6,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        219,
+        133,
+        128
+       ],
+       "drawnLumOverThePaints": 0.58,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        254,
+        185,
+        158
+       ],
+       "lum": 197.7,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.474,
+       "leansUpDeg": 35.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.386,
+       "what": "a row that lies under the skin at rest"
+      }
+     }
+    ]
+   }
+  },
+  "ss": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_rows.py",
+   "a": {
+    "still": {
+     "file": "named.laugh.ss.png",
+     "sha256": "ce7efa577f754f52a0e966dbdb11515943ebead7afb2bcbffae53b4280948224"
+    },
+    "head": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+     "tier": "rough"
+    }
+   },
+   "b": {
+    "still": {
+     "file": "r2.laugh.ss.png",
+     "sha256": "089718a97566d1367a56f5b3b285e26b01a7d5578a54e70642ef3535ad8b2a73"
+    },
+    "head": {
+     "file": "r2.rough.glb",
+     "sha256": "8b223facc8dc5b1cb290d417ab4700c3f72d884b0c8dfc154635491fc45d2003",
+     "tier": "rough"
+    }
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    715,
+    522,
+    735,
+    552
+   ],
+   "pxOfTheBox": 600,
+   "darkUnder": 300,
+   "marksFromDoubledRowsCover": {
+    "a": true,
+    "b": true,
+    "mix": "laughPeak"
+   },
+   "darkPx": {
+    "a": 380,
+    "b": 384
+   },
+   "turnedDark": {
+    "px": 10,
+    "whatOnA": {
+     "the skin": 5,
+     "a row that lies under the skin at rest": 5
+    },
+    "whatOnB": {
+     "the skin": 8,
+     "a row that lies under the skin at rest": 2
+    },
+    "rowsOnA": {
+     "3797": 4,
+     "2186": 1,
+     "1143": 1,
+     "3780": 1,
+     "3769": 1,
+     "8778": 1,
+     "3882": 1
+    },
+    "rowsOnB": {
+     "151": 2,
+     "5909": 2,
+     "2186": 1,
+     "3779": 1,
+     "3780": 1,
+     "264": 1,
+     "3769": 1,
+     "3882": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.0,
+     "most": 0.597,
+     "mean": 0.471
+    },
+    "they": [
+     {
+      "at": [
+       722,
+       531
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.975,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        153,
+        70,
+        48
+       ],
+       "lum": 86.1,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.558,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       721,
+       532
+      ],
+      "onA": {
+       "colour": [
+        246,
+        169,
+        140
+       ],
+       "lum": 183.3,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.285,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        131,
+        55,
+        39
+       ],
+       "lum": 70.0,
+       "draw": "head",
+       "row": 3779,
+       "faces": "front",
+       "facesTheCamera": 0.323,
+       "leansUpDeg": 8.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.491,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       722,
+       532
+      ],
+      "onA": {
+       "colour": [
+        245,
+        168,
+        138
+       ],
+       "lum": 182.2,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.732,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.277,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        160,
+        76,
+        53
+       ],
+       "lum": 92.2,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        221,
+        137,
+        130
+       ],
+       "drawnLumOverThePaints": 0.597,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       532
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        150,
+        68,
+        46
+       ],
+       "lum": 83.8,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        135,
+        127
+       ],
+       "drawnLumOverThePaints": 0.547,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       721,
+       533
+      ],
+      "onA": {
+       "colour": [
+        246,
+        169,
+        139
+       ],
+       "lum": 183.2,
+       "draw": "head",
+       "row": 3780,
+       "faces": "front",
+       "facesTheCamera": 0.638,
+       "leansUpDeg": 26.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.284,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        104,
+        40,
+        28
+       ],
+       "lum": 52.7,
+       "draw": "head",
+       "row": 3780,
+       "faces": "front",
+       "facesTheCamera": 0.399,
+       "leansUpDeg": 28.7,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.369,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       723,
+       533
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        154,
+        71,
+        49
+       ],
+       "lum": 87.1,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.945,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        223,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.566,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       533
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 1.011,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        148,
+        64,
+        45
+       ],
+       "lum": 80.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 0.541,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       534
+      ],
+      "onA": {
+       "colour": [
+        249,
+        176,
+        147
+       ],
+       "lum": 189.4,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.328,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        160,
+        74,
+        52
+       ],
+       "lum": 90.7,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        222,
+        134,
+        130
+       ],
+       "drawnLumOverThePaints": 0.595,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       535
+      ],
+      "onA": {
+       "colour": [
+        225,
+        135,
+        105
+       ],
+       "lum": 152.0,
+       "draw": "head",
+       "row": 8778,
+       "faces": "front",
+       "facesTheCamera": 0.136,
+       "leansUpDeg": 24.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.065,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        131,
+        52,
+        36
+       ],
+       "lum": 67.6,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        219,
+        133,
+        126
+       ],
+       "drawnLumOverThePaints": 0.448,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       729,
+       543
+      ],
+      "onA": {
+       "colour": [
+        207,
+        117,
+        87
+       ],
+       "lum": 134.0,
+       "draw": "head",
+       "row": 3882,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": -10.2,
+       "theHeadsOwnPaintThere": [
+        218,
+        134,
+        128
+       ],
+       "drawnLumOverThePaints": 0.885,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 3882,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": -10.2,
+       "theHeadsOwnPaintThere": [
+        218,
+        134,
+        128
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      }
+     }
+    ]
+   },
+   "turnedNotDark": {
+    "px": 6,
+    "whatOnA": {
+     "the skin": 5,
+     "a pair's row": 1
+    },
+    "whatOnB": {
+     "the skin": 4,
+     "a row that lies under the skin at rest": 2
+    },
+    "rowsOnA": {
+     "151": 1,
+     "8841": 1,
+     "8779": 1,
+     "3769": 1,
+     "3750": 1,
+     "2429": 1
+    },
+    "rowsOnB": {
+     "1143": 2,
+     "151": 1,
+     "8841": 1,
+     "3769": 1,
+     "3750": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.618,
+     "most": 1.246,
+     "mean": 0.923
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       533
+      ],
+      "onA": {
+       "colour": [
+        164,
+        80,
+        55
+       ],
+       "lum": 96.1,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.611,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        165,
+        81,
+        56
+       ],
+       "lum": 97.1,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.618,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       535
+      ],
+      "onA": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 8841,
+       "faces": "front",
+       "facesTheCamera": 0.565,
+       "leansUpDeg": 30.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        167,
+        82,
+        60
+       ],
+       "lum": 98.5,
+       "draw": "head",
+       "row": 8841,
+       "faces": "front",
+       "facesTheCamera": 0.565,
+       "leansUpDeg": 30.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.69,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       537
+      ],
+      "onA": {
+       "colour": [
+        52,
+        9,
+        7
+       ],
+       "lum": 18.0,
+       "draw": "head",
+       "row": 8779,
+       "faces": "front",
+       "facesTheCamera": 0.149,
+       "leansUpDeg": 26.3,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.126,
+       "what": "a pair's row"
+      },
+      "onB": {
+       "colour": [
+        227,
+        136,
+        107
+       ],
+       "lum": 153.3,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.474,
+       "leansUpDeg": 35.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.075,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       727,
+       537
+      ],
+      "onA": {
+       "colour": [
+        154,
+        64,
+        46
+       ],
+       "lum": 81.8,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.331,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        208,
+        110,
+        112
+       ],
+       "drawnLumOverThePaints": 0.625,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        205,
+        110,
+        83
+       ],
+       "lum": 128.2,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.331,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        208,
+        110,
+        112
+       ],
+       "drawnLumOverThePaints": 0.979,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       538
+      ],
+      "onA": {
+       "colour": [
+        57,
+        11,
+        8
+       ],
+       "lum": 20.6,
+       "draw": "head",
+       "row": 3750,
+       "faces": "front",
+       "facesTheCamera": 0.895,
+       "leansUpDeg": -4.9,
+       "theHeadsOwnPaintThere": [
+        206,
+        106,
+        108
+       ],
+       "drawnLumOverThePaints": 0.162,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        231,
+        142,
+        112
+       ],
+       "lum": 158.8,
+       "draw": "head",
+       "row": 3750,
+       "faces": "front",
+       "facesTheCamera": 0.895,
+       "leansUpDeg": -4.9,
+       "theHeadsOwnPaintThere": [
+        206,
+        106,
+        108
+       ],
+       "drawnLumOverThePaints": 1.246,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       538
+      ],
+      "onA": {
+       "colour": [
+        166,
+        73,
+        52
+       ],
+       "lum": 91.3,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        218,
+        132,
+        124
+       ],
+       "drawnLumOverThePaints": 0.61,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        210,
+        114,
+        86
+       ],
+       "lum": 132.4,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.474,
+       "leansUpDeg": 35.1,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.928,
+       "what": "a row that lies under the skin at rest"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "trialBox": {
+  "gl": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_rows.py",
+   "a": {
+    "still": {
+     "file": "named.laugh.gl.png",
+     "sha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe"
+    },
+    "head": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+     "tier": "rough"
+    }
+   },
+   "b": {
+    "still": {
+     "file": "r4.laugh.gl.png",
+     "sha256": "8086ce2162b68bbb920660a834e3669c64ec095377635936a0c88a35637bfb34"
+    },
+    "head": {
+     "file": "r4_1.0.rough.glb",
+     "sha256": "a682d9fce3bfcb5516ee9c6ef591f21b93ca49ef657efa671fdded8c39d3d20c",
+     "tier": "rough"
+    }
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    715,
+    522,
+    735,
+    552
+   ],
+   "pxOfTheBox": 600,
+   "darkUnder": 300,
+   "marksFromDoubledRowsCover": {
+    "a": true,
+    "b": true,
+    "mix": "laughPeak"
+   },
+   "darkPx": {
+    "a": 378,
+    "b": 385
+   },
+   "turnedDark": {
+    "px": 16,
+    "whatOnA": {
+     "the skin": 9,
+     "a row that lies under the skin at rest": 7
+    },
+    "whatOnB": {
+     "the skin": 16
+    },
+    "rowsOnA": {
+     "3797": 4,
+     "2186": 2,
+     "3796": 2,
+     "1143": 2,
+     "5768": 2,
+     "3779": 1,
+     "6379": 1,
+     "3769": 1,
+     "1169": 1
+    },
+    "rowsOnB": {
+     "264": 4,
+     "2186": 3,
+     "151": 2,
+     "5909": 2,
+     "6379": 1,
+     "3769": 1,
+     "3749": 1,
+     "2886": 1,
+     "2888": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.187,
+     "most": 0.619,
+     "mean": 0.521
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       529
+      ],
+      "onA": {
+       "colour": [
+        167,
+        81,
+        58
+       ],
+       "lum": 97.6,
+       "draw": "head",
+       "row": 3779,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": 8.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.684,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        159,
+        72,
+        50
+       ],
+       "lum": 88.9,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.778,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        226,
+        136,
+        128
+       ],
+       "drawnLumOverThePaints": 0.575,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       721,
+       531
+      ],
+      "onA": {
+       "colour": [
+        168,
+        83,
+        60
+       ],
+       "lum": 99.4,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        227,
+        136,
+        133
+       ],
+       "drawnLumOverThePaints": 0.641,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        164,
+        76,
+        54
+       ],
+       "lum": 93.1,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        227,
+        136,
+        133
+       ],
+       "drawnLumOverThePaints": 0.6,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       722,
+       531
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.975,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        152,
+        70,
+        48
+       ],
+       "lum": 85.8,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.556,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       531
+      ],
+      "onA": {
+       "colour": [
+        196,
+        105,
+        77
+       ],
+       "lum": 122.3,
+       "draw": "head",
+       "row": 6379,
+       "faces": "front",
+       "facesTheCamera": 0.356,
+       "leansUpDeg": -27.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        133,
+        129
+       ],
+       "drawnLumOverThePaints": 0.805,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        98,
+        36,
+        25
+       ],
+       "lum": 48.4,
+       "draw": "head",
+       "row": 6379,
+       "faces": "front",
+       "facesTheCamera": 0.356,
+       "leansUpDeg": -27.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        133,
+        129
+       ],
+       "drawnLumOverThePaints": 0.319,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       722,
+       532
+      ],
+      "onA": {
+       "colour": [
+        245,
+        168,
+        138
+       ],
+       "lum": 182.2,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.732,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.277,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        159,
+        76,
+        53
+       ],
+       "lum": 92.0,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        221,
+        137,
+        130
+       ],
+       "drawnLumOverThePaints": 0.596,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       532
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        150,
+        68,
+        47
+       ],
+       "lum": 83.9,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        223,
+        135,
+        127
+       ],
+       "drawnLumOverThePaints": 0.548,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       533
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        154,
+        71,
+        49
+       ],
+       "lum": 87.1,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.945,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        223,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.566,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       533
+      ],
+      "onA": {
+       "colour": [
+        227,
+        139,
+        109
+       ],
+       "lum": 155.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 1.045,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        147,
+        63,
+        45
+       ],
+       "lum": 79.6,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 0.535,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       534
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        143
+       ],
+       "lum": 185.9,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.556,
+       "leansUpDeg": 31.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.303,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        164,
+        78,
+        54
+       ],
+       "lum": 94.6,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.945,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        224,
+        134,
+        129
+       ],
+       "drawnLumOverThePaints": 0.619,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       534
+      ],
+      "onA": {
+       "colour": [
+        249,
+        176,
+        147
+       ],
+       "lum": 189.4,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.731,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.328,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        106,
+        42,
+        28
+       ],
+       "lum": 54.6,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        222,
+        134,
+        130
+       ],
+       "drawnLumOverThePaints": 0.358,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       535
+      ],
+      "onA": {
+       "colour": [
+        250,
+        177,
+        148
+       ],
+       "lum": 190.4,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.335,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        155,
+        72,
+        50
+       ],
+       "lum": 88.1,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.944,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        224,
+        138,
+        131
+       ],
+       "drawnLumOverThePaints": 0.566,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       535
+      ],
+      "onA": {
+       "colour": [
+        249,
+        176,
+        148
+       ],
+       "lum": 189.5,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.556,
+       "leansUpDeg": 31.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.328,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        66,
+        13,
+        10
+       ],
+       "lum": 24.1,
+       "draw": "head",
+       "row": 3749,
+       "faces": "front",
+       "facesTheCamera": 0.273,
+       "leansUpDeg": 25.8,
+       "theHeadsOwnPaintThere": [
+        207,
+        108,
+        110
+       ],
+       "drawnLumOverThePaints": 0.187,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       538
+      ],
+      "onA": {
+       "colour": [
+        255,
+        183,
+        157
+       ],
+       "lum": 196.4,
+       "draw": "head",
+       "row": 5768,
+       "faces": "front",
+       "facesTheCamera": 0.823,
+       "leansUpDeg": -6.9,
+       "theHeadsOwnPaintThere": [
+        205,
+        105,
+        107
+       ],
+       "drawnLumOverThePaints": 1.554,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        163,
+        75,
+        53
+       ],
+       "lum": 92.1,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.944,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        221,
+        139,
+        131
+       ],
+       "drawnLumOverThePaints": 0.591,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       538
+      ],
+      "onA": {
+       "colour": [
+        245,
+        167,
+        137
+       ],
+       "lum": 181.4,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.272,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        149,
+        51,
+        40
+       ],
+       "lum": 71.0,
+       "draw": "head",
+       "row": 2886,
+       "faces": "front",
+       "facesTheCamera": 0.211,
+       "leansUpDeg": 46.8,
+       "theHeadsOwnPaintThere": [
+        204,
+        114,
+        114
+       ],
+       "drawnLumOverThePaints": 0.533,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       539
+      ],
+      "onA": {
+       "colour": [
+        240,
+        149,
+        120
+       ],
+       "lum": 166.3,
+       "draw": "head",
+       "row": 5768,
+       "faces": "front",
+       "facesTheCamera": 0.823,
+       "leansUpDeg": -6.9,
+       "theHeadsOwnPaintThere": [
+        204,
+        111,
+        111
+       ],
+       "drawnLumOverThePaints": 1.272,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        164,
+        76,
+        53
+       ],
+       "lum": 93.0,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        221,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.6,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       541
+      ],
+      "onA": {
+       "colour": [
+        232,
+        143,
+        113
+       ],
+       "lum": 159.8,
+       "draw": "head",
+       "row": 1169,
+       "faces": "front",
+       "facesTheCamera": 0.53,
+       "leansUpDeg": 33.4,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.12,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        144,
+        62,
+        47
+       ],
+       "lum": 78.4,
+       "draw": "head",
+       "row": 2888,
+       "faces": "front",
+       "facesTheCamera": 0.076,
+       "leansUpDeg": 23.5,
+       "theHeadsOwnPaintThere": [
+        202,
+        116,
+        114
+       ],
+       "drawnLumOverThePaints": 0.584,
+       "what": "the skin"
+      }
+     }
+    ]
+   },
+   "turnedNotDark": {
+    "px": 9,
+    "whatOnA": {
+     "the skin": 8,
+     "a pair's row": 1
+    },
+    "whatOnB": {
+     "the skin": 7,
+     "a row that lies under the skin at rest": 2
+    },
+    "rowsOnA": {
+     "2186": 2,
+     "2429": 2,
+     "151": 1,
+     "3769": 1,
+     "8779": 1,
+     "5768": 1,
+     "8777": 1
+    },
+    "rowsOnB": {
+     "2186": 2,
+     "151": 1,
+     "3769": 1,
+     "1143": 1,
+     "3796": 1,
+     "2429": 1,
+     "3751": 1,
+     "8777": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.644,
+     "most": 1.237,
+     "mean": 0.895
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       531
+      ],
+      "onA": {
+       "colour": [
+        136,
+        59,
+        40
+       ],
+       "lum": 74.0,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        228,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.477,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        171,
+        83,
+        58
+       ],
+       "lum": 99.9,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        228,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.644,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       720,
+       532
+      ],
+      "onA": {
+       "colour": [
+        136,
+        60,
+        41
+       ],
+       "lum": 74.8,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        226,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.479,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        176,
+        89,
+        62
+       ],
+       "lum": 105.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        226,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.676,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       720,
+       533
+      ],
+      "onA": {
+       "colour": [
+        163,
+        80,
+        55
+       ],
+       "lum": 95.8,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.609,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        182,
+        95,
+        67
+       ],
+       "lum": 111.5,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.709,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       536
+      ],
+      "onA": {
+       "colour": [
+        76,
+        22,
+        15
+       ],
+       "lum": 33.0,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        209,
+        111,
+        112
+       ],
+       "drawnLumOverThePaints": 0.25,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        229,
+        139,
+        109
+       ],
+       "lum": 156.0,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        209,
+        111,
+        112
+       ],
+       "drawnLumOverThePaints": 1.183,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       537
+      ],
+      "onA": {
+       "colour": [
+        147,
+        62,
+        44
+       ],
+       "lum": 78.8,
+       "draw": "head",
+       "row": 8779,
+       "faces": "front",
+       "facesTheCamera": 0.149,
+       "leansUpDeg": 26.3,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.552,
+       "what": "a pair's row"
+      },
+      "onB": {
+       "colour": [
+        226,
+        136,
+        107
+       ],
+       "lum": 153.0,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.113,
+       "leansUpDeg": -34.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.072,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       727,
+       538
+      ],
+      "onA": {
+       "colour": [
+        129,
+        50,
+        35
+       ],
+       "lum": 65.7,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        218,
+        132,
+        124
+       ],
+       "drawnLumOverThePaints": 0.439,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        226,
+        136,
+        106
+       ],
+       "lum": 153.0,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.468,
+       "leansUpDeg": 33.4,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.072,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       727,
+       539
+      ],
+      "onA": {
+       "colour": [
+        153,
+        72,
+        50
+       ],
+       "lum": 87.6,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        219,
+        133,
+        128
+       ],
+       "drawnLumOverThePaints": 0.58,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        251,
+        172,
+        143
+       ],
+       "lum": 186.7,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        219,
+        133,
+        128
+       ],
+       "drawnLumOverThePaints": 1.237,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       540
+      ],
+      "onA": {
+       "colour": [
+        144,
+        59,
+        45
+       ],
+       "lum": 76.1,
+       "draw": "head",
+       "row": 5768,
+       "faces": "front",
+       "facesTheCamera": 0.823,
+       "leansUpDeg": -6.9,
+       "theHeadsOwnPaintThere": [
+        202,
+        116,
+        114
+       ],
+       "drawnLumOverThePaints": 0.567,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        166,
+        79,
+        56
+       ],
+       "lum": 95.8,
+       "draw": "head",
+       "row": 3751,
+       "faces": "front",
+       "facesTheCamera": 0.97,
+       "leansUpDeg": 12.8,
+       "theHeadsOwnPaintThere": [
+        205,
+        105,
+        107
+       ],
+       "drawnLumOverThePaints": 0.758,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       730,
+       546
+      ],
+      "onA": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 8777,
+       "faces": "front",
+       "facesTheCamera": 0.101,
+       "leansUpDeg": 32.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        187,
+        78,
+        61
+       ],
+       "lum": 99.9,
+       "draw": "head",
+       "row": 8777,
+       "faces": "front",
+       "facesTheCamera": 0.101,
+       "leansUpDeg": 32.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.7,
+       "what": "the skin"
+      }
+     }
+    ]
+   }
+  },
+  "ss": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_rows.py",
+   "a": {
+    "still": {
+     "file": "named.laugh.ss.png",
+     "sha256": "ce7efa577f754f52a0e966dbdb11515943ebead7afb2bcbffae53b4280948224"
+    },
+    "head": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+     "tier": "rough"
+    }
+   },
+   "b": {
+    "still": {
+     "file": "r4.laugh.ss.png",
+     "sha256": "56cd9910b0ec30e2d4bb31606cfcaf5f8521d47e0a5e37b76dd74ceedf169a0e"
+    },
+    "head": {
+     "file": "r4_1.0.rough.glb",
+     "sha256": "a682d9fce3bfcb5516ee9c6ef591f21b93ca49ef657efa671fdded8c39d3d20c",
+     "tier": "rough"
+    }
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "box": [
+    715,
+    522,
+    735,
+    552
+   ],
+   "pxOfTheBox": 600,
+   "darkUnder": 300,
+   "marksFromDoubledRowsCover": {
+    "a": true,
+    "b": true,
+    "mix": "laughPeak"
+   },
+   "darkPx": {
+    "a": 380,
+    "b": 385
+   },
+   "turnedDark": {
+    "px": 12,
+    "whatOnA": {
+     "the skin": 8,
+     "a row that lies under the skin at rest": 4
+    },
+    "whatOnB": {
+     "the skin": 12
+    },
+    "rowsOnA": {
+     "2186": 2,
+     "3796": 2,
+     "1143": 2,
+     "5768": 2,
+     "3797": 1,
+     "3769": 1,
+     "1169": 1,
+     "3882": 1
+    },
+    "rowsOnB": {
+     "264": 3,
+     "2186": 2,
+     "151": 1,
+     "3769": 1,
+     "3749": 1,
+     "2886": 1,
+     "5909": 1,
+     "2888": 1,
+     "3882": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.0,
+     "most": 0.619,
+     "mean": 0.514
+    },
+    "they": [
+     {
+      "at": [
+       721,
+       531
+      ],
+      "onA": {
+       "colour": [
+        200,
+        108,
+        80
+       ],
+       "lum": 125.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        227,
+        136,
+        133
+       ],
+       "drawnLumOverThePaints": 0.809,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        165,
+        76,
+        54
+       ],
+       "lum": 93.3,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        227,
+        136,
+        133
+       ],
+       "drawnLumOverThePaints": 0.601,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       722,
+       531
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.975,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        153,
+        70,
+        48
+       ],
+       "lum": 86.1,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        222,
+        137,
+        128
+       ],
+       "drawnLumOverThePaints": 0.558,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       722,
+       532
+      ],
+      "onA": {
+       "colour": [
+        245,
+        168,
+        138
+       ],
+       "lum": 182.2,
+       "draw": "head",
+       "row": 3797,
+       "faces": "front",
+       "facesTheCamera": 0.732,
+       "leansUpDeg": 22.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.277,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        160,
+        76,
+        53
+       ],
+       "lum": 92.2,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        221,
+        137,
+        130
+       ],
+       "drawnLumOverThePaints": 0.597,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       533
+      ],
+      "onA": {
+       "colour": [
+        222,
+        134,
+        103
+       ],
+       "lum": 150.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 1.011,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        148,
+        64,
+        45
+       ],
+       "lum": 80.5,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        220,
+        130,
+        126
+       ],
+       "drawnLumOverThePaints": 0.541,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       534
+      ],
+      "onA": {
+       "colour": [
+        247,
+        172,
+        142
+       ],
+       "lum": 185.8,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.556,
+       "leansUpDeg": 31.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.302,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        164,
+        78,
+        54
+       ],
+       "lum": 94.6,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.945,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        224,
+        134,
+        129
+       ],
+       "drawnLumOverThePaints": 0.619,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       723,
+       535
+      ],
+      "onA": {
+       "colour": [
+        240,
+        158,
+        128
+       ],
+       "lum": 173.3,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.215,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        156,
+        72,
+        50
+       ],
+       "lum": 88.3,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.944,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        224,
+        138,
+        131
+       ],
+       "drawnLumOverThePaints": 0.567,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       535
+      ],
+      "onA": {
+       "colour": [
+        249,
+        176,
+        147
+       ],
+       "lum": 189.4,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.556,
+       "leansUpDeg": 31.0,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.328,
+       "what": "a row that lies under the skin at rest"
+      },
+      "onB": {
+       "colour": [
+        101,
+        34,
+        24
+       ],
+       "lum": 47.5,
+       "draw": "head",
+       "row": 3749,
+       "faces": "front",
+       "facesTheCamera": 0.273,
+       "leansUpDeg": 25.8,
+       "theHeadsOwnPaintThere": [
+        207,
+        108,
+        110
+       ],
+       "drawnLumOverThePaints": 0.368,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       724,
+       538
+      ],
+      "onA": {
+       "colour": [
+        255,
+        182,
+        156
+       ],
+       "lum": 195.6,
+       "draw": "head",
+       "row": 5768,
+       "faces": "front",
+       "facesTheCamera": 0.823,
+       "leansUpDeg": -6.9,
+       "theHeadsOwnPaintThere": [
+        205,
+        105,
+        107
+       ],
+       "drawnLumOverThePaints": 1.547,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        164,
+        75,
+        53
+       ],
+       "lum": 92.3,
+       "draw": "head",
+       "row": 264,
+       "faces": "front",
+       "facesTheCamera": 0.944,
+       "leansUpDeg": -12.7,
+       "theHeadsOwnPaintThere": [
+        221,
+        139,
+        131
+       ],
+       "drawnLumOverThePaints": 0.592,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       538
+      ],
+      "onA": {
+       "colour": [
+        245,
+        167,
+        137
+       ],
+       "lum": 181.4,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.71,
+       "leansUpDeg": 26.5,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.272,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        148,
+        50,
+        39
+       ],
+       "lum": 70.0,
+       "draw": "head",
+       "row": 2886,
+       "faces": "front",
+       "facesTheCamera": 0.211,
+       "leansUpDeg": 46.8,
+       "theHeadsOwnPaintThere": [
+        204,
+        114,
+        114
+       ],
+       "drawnLumOverThePaints": 0.526,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       725,
+       539
+      ],
+      "onA": {
+       "colour": [
+        240,
+        148,
+        120
+       ],
+       "lum": 165.5,
+       "draw": "head",
+       "row": 5768,
+       "faces": "front",
+       "facesTheCamera": 0.823,
+       "leansUpDeg": -6.9,
+       "theHeadsOwnPaintThere": [
+        204,
+        111,
+        111
+       ],
+       "drawnLumOverThePaints": 1.266,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        164,
+        76,
+        53
+       ],
+       "lum": 93.0,
+       "draw": "head",
+       "row": 5909,
+       "faces": "front",
+       "facesTheCamera": 0.94,
+       "leansUpDeg": -7.8,
+       "theHeadsOwnPaintThere": [
+        221,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.6,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       727,
+       541
+      ],
+      "onA": {
+       "colour": [
+        232,
+        143,
+        113
+       ],
+       "lum": 159.8,
+       "draw": "head",
+       "row": 1169,
+       "faces": "front",
+       "facesTheCamera": 0.53,
+       "leansUpDeg": 33.4,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.12,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        147,
+        64,
+        48
+       ],
+       "lum": 80.5,
+       "draw": "head",
+       "row": 2888,
+       "faces": "front",
+       "facesTheCamera": 0.076,
+       "leansUpDeg": 23.5,
+       "theHeadsOwnPaintThere": [
+        202,
+        116,
+        114
+       ],
+       "drawnLumOverThePaints": 0.6,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       729,
+       543
+      ],
+      "onA": {
+       "colour": [
+        207,
+        117,
+        87
+       ],
+       "lum": 134.0,
+       "draw": "head",
+       "row": 3882,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": -10.2,
+       "theHeadsOwnPaintThere": [
+        218,
+        134,
+        128
+       ],
+       "drawnLumOverThePaints": 0.885,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 3882,
+       "faces": "front",
+       "facesTheCamera": 0.311,
+       "leansUpDeg": -10.2,
+       "theHeadsOwnPaintThere": [
+        218,
+        134,
+        128
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      }
+     }
+    ]
+   },
+   "turnedNotDark": {
+    "px": 7,
+    "whatOnA": {
+     "the skin": 6,
+     "a pair's row": 1
+    },
+    "whatOnB": {
+     "the skin": 5,
+     "a row that lies under the skin at rest": 2
+    },
+    "rowsOnA": {
+     "2186": 2,
+     "151": 1,
+     "3769": 1,
+     "8779": 1,
+     "2429": 1,
+     "8777": 1
+    },
+    "rowsOnB": {
+     "2186": 2,
+     "151": 1,
+     "3769": 1,
+     "1143": 1,
+     "3796": 1,
+     "8777": 1
+    },
+    "onBDrawnLumOverThePaintsWhereTheSkinIsDrawn": {
+     "least": 0.646,
+     "most": 1.074,
+     "mean": 0.83
+    },
+    "they": [
+     {
+      "at": [
+       720,
+       531
+      ],
+      "onA": {
+       "colour": [
+        137,
+        59,
+        41
+       ],
+       "lum": 74.3,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        228,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.479,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        172,
+        83,
+        58
+       ],
+       "lum": 100.1,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        228,
+        136,
+        129
+       ],
+       "drawnLumOverThePaints": 0.646,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       720,
+       532
+      ],
+      "onA": {
+       "colour": [
+        137,
+        60,
+        41
+       ],
+       "lum": 75.0,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        226,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.48,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        176,
+        88,
+        62
+       ],
+       "lum": 104.8,
+       "draw": "head",
+       "row": 2186,
+       "faces": "front",
+       "facesTheCamera": 0.777,
+       "leansUpDeg": -35.4,
+       "theHeadsOwnPaintThere": [
+        226,
+        138,
+        130
+       ],
+       "drawnLumOverThePaints": 0.671,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       720,
+       533
+      ],
+      "onA": {
+       "colour": [
+        164,
+        80,
+        55
+       ],
+       "lum": 96.1,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.611,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        183,
+        95,
+        66
+       ],
+       "lum": 111.6,
+       "draw": "head",
+       "row": 151,
+       "faces": "front",
+       "facesTheCamera": 0.869,
+       "leansUpDeg": -25.3,
+       "theHeadsOwnPaintThere": [
+        224,
+        140,
+        131
+       ],
+       "drawnLumOverThePaints": 0.71,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       536
+      ],
+      "onA": {
+       "colour": [
+        137,
+        57,
+        39
+       ],
+       "lum": 72.7,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        209,
+        111,
+        112
+       ],
+       "drawnLumOverThePaints": 0.551,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        205,
+        110,
+        82
+       ],
+       "lum": 128.2,
+       "draw": "head",
+       "row": 3769,
+       "faces": "front",
+       "facesTheCamera": 0.33,
+       "leansUpDeg": -18.5,
+       "theHeadsOwnPaintThere": [
+        209,
+        111,
+        112
+       ],
+       "drawnLumOverThePaints": 0.972,
+       "what": "the skin"
+      }
+     },
+     {
+      "at": [
+       726,
+       537
+      ],
+      "onA": {
+       "colour": [
+        52,
+        9,
+        7
+       ],
+       "lum": 18.0,
+       "draw": "head",
+       "row": 8779,
+       "faces": "front",
+       "facesTheCamera": 0.149,
+       "leansUpDeg": 26.3,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.126,
+       "what": "a pair's row"
+      },
+      "onB": {
+       "colour": [
+        227,
+        136,
+        106
+       ],
+       "lum": 153.2,
+       "draw": "head",
+       "row": 1143,
+       "faces": "front",
+       "facesTheCamera": 0.113,
+       "leansUpDeg": -34.8,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.074,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       727,
+       538
+      ],
+      "onA": {
+       "colour": [
+        166,
+        73,
+        52
+       ],
+       "lum": 91.3,
+       "draw": "head",
+       "row": 2429,
+       "faces": "front",
+       "facesTheCamera": 0.762,
+       "leansUpDeg": -3.5,
+       "theHeadsOwnPaintThere": [
+        218,
+        132,
+        124
+       ],
+       "drawnLumOverThePaints": 0.61,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        221,
+        131,
+        102
+       ],
+       "lum": 148.0,
+       "draw": "head",
+       "row": 3796,
+       "faces": "front",
+       "facesTheCamera": 0.468,
+       "leansUpDeg": 33.4,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 1.037,
+       "what": "a row that lies under the skin at rest"
+      }
+     },
+     {
+      "at": [
+       730,
+       546
+      ],
+      "onA": {
+       "colour": [
+        0,
+        0,
+        0
+       ],
+       "lum": 0.0,
+       "draw": "head",
+       "row": 8777,
+       "faces": "front",
+       "facesTheCamera": 0.101,
+       "leansUpDeg": 32.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.0,
+       "what": "the skin"
+      },
+      "onB": {
+       "colour": [
+        188,
+        77,
+        61
+       ],
+       "lum": 99.4,
+       "draw": "head",
+       "row": 8777,
+       "faces": "front",
+       "facesTheCamera": 0.101,
+       "leansUpDeg": 32.2,
+       "theHeadsOwnPaintThere": [
+        199,
+        128,
+        122
+       ],
+       "drawnLumOverThePaints": 0.697,
+       "what": "the skin"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

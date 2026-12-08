@@ -1,0 +1,267 @@
+{
+ "trials": {
+  "jaw39": {
+   "rawSha256": "c6c95dcf3d973b55dae6e5ccdf006f59e124ed5aaca914ba39b083ae535ac2ad",
+   "fittedSha256": "247c3da1c1fea60b0c44cd1e30f5286897a0b681cc53ee3e94dc67445e41aa73",
+   "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
+  },
+  "jawXpos": {
+   "rawSha256": "a87dad238035d03681740b9599040f08330b3ec70fbda72b2542b08bdf48fc46",
+   "fittedSha256": "f7ca057c05e1492a4621db0ff698e46c9d7550421ddcadf7c1edb2ad615488a2",
+   "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 12,
+     "px": 41,
+     "at": [
+      "4 px at D2.78.json frame 21",
+      "4 px at D2.83.json frame 62",
+      "5 px at E1.08.json frame 19",
+      "4 px at E1.10.json frame 17",
+      "2 px at E5.08.json frame 32",
+      "2 px at E5.08.json frame 49",
+      "3 px at D2.78.json frame 22",
+      "4 px at D2.83.json frame 63",
+      "3 px at E1.08.json frame 20",
+      "3 px at E1.10.json frame 18",
+      "5 px at E5.08.json frame 33",
+      "2 px at E5.08.json frame 66"
+     ]
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 14,
+     "px": 41,
+     "at": [
+      "3 px at D2.78.json frame 21",
+      "3 px at D2.83.json frame 62",
+      "2 px at E1.08.json frame 19",
+      "1 px at E1.10.json frame 17",
+      "5 px at E5.08.json frame 32",
+      "3 px at E5.08.json frame 49",
+      "3 px at D2.78.json frame 22",
+      "1 px at D2.83.json frame 63",
+      "5 px at E1.08.json frame 20",
+      "3 px at E1.10.json frame 18",
+      "2 px at E5.08.json frame 33",
+      "2 px at E5.08.json frame 66",
+      "4 px at the laugh's peak",
+      "4 px at the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))"
+     ]
+    }
+   }
+  },
+  "jawCorner": {
+   "rawSha256": "01714e47320b514e50c98fece332ba640dedadbc7d9383ce881a34cad02e2d7c",
+   "fittedSha256": "8150f8ab5dc418940a09c8200af8c9e50ae1168a5fa8a579dcb50c03d8e5cd7b",
+   "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 12,
+     "px": 41,
+     "at": [
+      "4 px at D2.78.json frame 21",
+      "4 px at D2.83.json frame 62",
+      "5 px at E1.08.json frame 19",
+      "4 px at E1.10.json frame 17",
+      "2 px at E5.08.json frame 32",
+      "2 px at E5.08.json frame 49",
+      "3 px at D2.78.json frame 22",
+      "4 px at D2.83.json frame 63",
+      "3 px at E1.08.json frame 20",
+      "3 px at E1.10.json frame 18",
+      "5 px at E5.08.json frame 33",
+      "2 px at E5.08.json frame 66"
+     ]
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 14,
+     "px": 41,
+     "at": [
+      "3 px at D2.78.json frame 21",
+      "3 px at D2.83.json frame 62",
+      "2 px at E1.08.json frame 19",
+      "1 px at E1.10.json frame 17",
+      "5 px at E5.08.json frame 32",
+      "3 px at E5.08.json frame 49",
+      "3 px at D2.78.json frame 22",
+      "1 px at D2.83.json frame 63",
+      "5 px at E1.08.json frame 20",
+      "3 px at E1.10.json frame 18",
+      "2 px at E5.08.json frame 33",
+      "2 px at E5.08.json frame 66",
+      "4 px at the laugh's peak",
+      "4 px at the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))"
+     ]
+    }
+   }
+  },
+  "jawM0": {
+   "rawSha256": "5f4d0b5c34f4ed666279516fe6f5d14cb4ab116e7a0ca9d4d292ff2796b515a2",
+   "fittedSha256": "3df217f2c928349a1fa0c9b9b4a09de9c99cba8da1e6e1e4a2dd87df655ffeff",
+   "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 7,
+     "px": 7,
+     "at": [
+      "1 px at D2.78.json frame 21",
+      "1 px at D2.83.json frame 62",
+      "1 px at E1.08.json frame 19",
+      "1 px at E1.10.json frame 17",
+      "1 px at D2.83.json frame 63",
+      "1 px at E1.08.json frame 20",
+      "1 px at E1.10.json frame 18"
+     ]
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "failed",
+     "mouths": 7,
+     "px": 13,
+     "at": [
+      "1 px at D2.78.json frame 21",
+      "2 px at D2.83.json frame 62",
+      "1 px at E5.08.json frame 32",
+      "2 px at D2.78.json frame 22",
+      "1 px at E1.08.json frame 20",
+      "3 px at the laugh's peak",
+      "3 px at the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))"
+     ]
+    }
+   }
+  },
+  "jawOpen_of_vertex_3167_as_in_22389dbb": {
+   "rawSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+   "fittedSha256": "64ea41dd80c34e2648c36ba7ade8c9b0c2856f9cfea41511486fce16912d95aa",
+   "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
+  },
+  "jawOpen_of_vertices_6614_and_3493_as_the_skins": {
+   "rawSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "joinsTree": "94874d6884dee678dcef2e223b8900fbaa49c8cf",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
+  },
+  "c10_viseme_aa_cut_on_the_x_side_not_landed": {
+   "rawSha256": "1f46bbd93241e674e29330341507a5568ce8fc74cf716507becb2a79420cb47a",
+   "fittedSha256": "ee5b0c665b2a7b4e1727d8a2dfaf1df93c925891ceb87d9b01c7a779b5524207",
+   "joinsTree": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
+  },
+  "c10_m0": {
+   "rawSha256": "270fe2a901cf2340ba845069f3d51948d2d41323efa23bdd3729ebf10f31f21d",
+   "fittedSha256": "8241b149cdb6bdf3ee97f980800d262777bfdeefbd0c7ad0d729be165ec3391d",
+   "joinsTree": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
+  }
+ },
+ "tool": "pipeline/heads/donnie/tripo/neck_rows_on_the_join.py",
+ "what": "the join's two neck rows of rough (tests/scene.donnie.mouth-neck.test.ts of the join's tree) on a raw rough head file through the join's own mouth fit: px of his body inside the opening at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), bar 0",
+ "landed": {
+  "rawSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "joinsTree": "01402be4d129f0e406180ac96ecd137b05fd990c",
+  "rows": {
+   "asTheFrameStandsIt": {
+    "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+    "status": "passed",
+    "mouths": 0,
+    "px": 0,
+    "at": []
+   },
+   "down30": {
+    "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+    "status": "passed",
+    "mouths": 0,
+    "px": 0,
+    "at": []
+   }
+  }
+ }
+}

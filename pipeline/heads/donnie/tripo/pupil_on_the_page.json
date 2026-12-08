@@ -1,0 +1,351 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/pupil_row.py",
+ "reader": {
+  "path": "pipeline/look/read_eye_ring.py",
+  "sha256": "fd8fd87a5587b156fd8b3d4c22cb6b40075880dd8b1c2f1bbe312108ba152c3d",
+  "asked": "y0 y1 x0 x1 of the iris box grown by 10 px, --json"
+ },
+ "marked": "pipeline/heads/donnie/tripo/pupil_mark.py mark: pupil green, iris blue, a trial copy for counting",
+ "tiers": {
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "db33f671fe86ea99ac03a86d95f193d749fb9b57b5f1512863eae52413237123",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "look": {
+    "named": {
+     "still": "n17.rough.png",
+     "sha256": "82fcb4eef6e19d707d58c68f1076129df6ec52c6af3a8555009583eb0b1bc28c"
+    },
+    "marked": {
+     "still": "mk17.rough.png",
+     "sha256": "9163b4d23105da92121ed510939fda9226502a904373c763bfb9c33a8fc5d6f3"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": {
+     "eyeBlinkLeft": 0.0101,
+     "eyeLookDownLeft": 0.057,
+     "eyeLookOutLeft": 0.4317,
+     "eyeBlinkRight": 0.0101,
+     "eyeLookDownRight": 0.057,
+     "eyeLookInRight": 0.5954
+    },
+    "eyesFromThePicturesLeft": [
+     {
+      "pupilPx": 234,
+      "pupilBox": [
+       553,
+       285,
+       581,
+       304
+      ],
+      "irisPx": 418,
+      "irisBox": [
+       545,
+       282,
+       581,
+       308
+      ],
+      "pupilWidthOverHeight": 1.45,
+      "pupilShareOfTheMarkedPx": 0.359,
+      "lightsReader": {
+       "boxY0Y1X0X1": [
+        272,
+        318,
+        535,
+        591
+       ],
+       "pupilL": 11.6,
+       "bodyL": 17.1,
+       "step": 5.6,
+       "radiusPx": 18.0
+      }
+     },
+     {
+      "pupilPx": 304,
+      "pupilBox": [
+       732,
+       279,
+       755,
+       301
+      ],
+      "irisPx": 524,
+      "irisBox": [
+       721,
+       280,
+       760,
+       306
+      ],
+      "pupilWidthOverHeight": 1.043,
+      "pupilShareOfTheMarkedPx": 0.367,
+      "lightsReader": {
+       "boxY0Y1X0X1": [
+        270,
+        316,
+        711,
+        770
+       ],
+       "pupilL": 9.3,
+       "bodyL": 15.9,
+       "step": 6.6,
+       "radiusPx": 18.5
+      }
+     }
+    ]
+   },
+   "cards": {
+    "marked": {
+     "still": "mk.rough.rest.png",
+     "sha256": "882501e8643a111cbef27885da85fb623b554f6069b23283c3f3fcec77996971"
+    },
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesThePageHadSet": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1737,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.2189
+    },
+    "eyeShapesDrawn": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1737,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.2189
+    },
+    "eyesFromThePicturesLeft": [
+     {
+      "pupilPx": 67,
+      "pupilBox": [
+       422,
+       405,
+       435,
+       411
+      ],
+      "irisPx": 164,
+      "irisBox": [
+       417,
+       395,
+       434,
+       405
+      ],
+      "pupilWidthOverHeight": 2.0,
+      "pupilShareOfTheMarkedPx": 0.29
+     },
+     {
+      "pupilPx": 80,
+      "pupilBox": [
+       536,
+       405,
+       550,
+       412
+      ],
+      "irisPx": 234,
+      "irisBox": [
+       530,
+       393,
+       556,
+       404
+      ],
+      "pupilWidthOverHeight": 1.875,
+      "pupilShareOfTheMarkedPx": 0.255
+     }
+    ]
+   }
+  },
+  "film": {
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "markedCopySha256": "b73cf12ff15b4fe10a81bd123053ad36ce9ffe580f60f893de986182e717494f",
+   "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "look": {
+    "named": {
+     "still": "n17.film.png",
+     "sha256": "dc0b429813c3ba7df4f9e0ae674ac9158f9ccd21f6f7abc2ef6f9399a4097824"
+    },
+    "marked": {
+     "still": "mk17.film.png",
+     "sha256": "9c84d8a2bf1eec6d9d32c3a40c0fd4f1d2f9a205ba4ee8bc5eb7981b63fae9ec"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": {
+     "eyeBlinkLeft": 0.0101,
+     "eyeLookDownLeft": 0.057,
+     "eyeLookOutLeft": 0.4317,
+     "eyeBlinkRight": 0.0101,
+     "eyeLookDownRight": 0.057,
+     "eyeLookInRight": 0.5954
+    },
+    "eyesFromThePicturesLeft": [
+     {
+      "pupilPx": 265,
+      "pupilBox": [
+       550,
+       281,
+       580,
+       309
+      ],
+      "irisPx": 413,
+      "irisBox": [
+       545,
+       282,
+       581,
+       308
+      ],
+      "pupilWidthOverHeight": 1.069,
+      "pupilShareOfTheMarkedPx": 0.391,
+      "lightsReader": {
+       "boxY0Y1X0X1": [
+        272,
+        318,
+        535,
+        591
+       ],
+       "pupilL": 0.4,
+       "bodyL": 16.7,
+       "step": 16.3,
+       "radiusPx": 19.4
+      }
+     },
+     {
+      "pupilPx": 315,
+      "pupilBox": [
+       732,
+       279,
+       758,
+       301
+      ],
+      "irisPx": 506,
+      "irisBox": [
+       722,
+       279,
+       760,
+       306
+      ],
+      "pupilWidthOverHeight": 1.174,
+      "pupilShareOfTheMarkedPx": 0.384,
+      "lightsReader": {
+       "boxY0Y1X0X1": [
+        269,
+        316,
+        712,
+        770
+       ],
+       "pupilL": 0.0,
+       "bodyL": 13.0,
+       "step": 13.0,
+       "radiusPx": 18.5
+      }
+     }
+    ]
+   },
+   "cards": {
+    "marked": {
+     "still": "mk.film.rest.png",
+     "sha256": "45f143484424182f9eeca7ad24a43419d4caafa748832547cecb765de50b0110"
+    },
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+    "eyeShapesThePageHadSet": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1737,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.2189
+    },
+    "eyeShapesDrawn": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1737,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.2189
+    },
+    "eyesFromThePicturesLeft": [
+     {
+      "pupilPx": 74,
+      "pupilBox": [
+       422,
+       405,
+       435,
+       412
+      ],
+      "irisPx": 165,
+      "irisBox": [
+       417,
+       395,
+       434,
+       405
+      ],
+      "pupilWidthOverHeight": 1.75,
+      "pupilShareOfTheMarkedPx": 0.31
+     },
+     {
+      "pupilPx": 87,
+      "pupilBox": [
+       535,
+       393,
+       550,
+       412
+      ],
+      "irisPx": 226,
+      "irisBox": [
+       530,
+       394,
+       555,
+       404
+      ],
+      "pupilWidthOverHeight": 0.8,
+      "pupilShareOfTheMarkedPx": 0.278
+     }
+    ]
+   }
+  }
+ }
+}

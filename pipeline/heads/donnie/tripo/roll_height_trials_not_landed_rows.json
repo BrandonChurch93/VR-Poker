@@ -1,0 +1,465 @@
+{
+ "what": "B3124/B3147 (5): the roll's height under the lower lid at the laugh, 13.3 handed to setCamera, 1280x720, gl, by roll_under_the_lid.py --cell 430,235,869,420 --columns '90,134;319,362' --rows 30,56 (first eye of each line = the picture's left). Trials under /tmp, none landed, none named. Height = px from the ball's dark edge to the darkest px under the roll. No bar.",
+ "heads": {
+  "landed": {
+   "what": "the landed pair",
+   "film": {
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "stillSha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 24.1,
+      "foldLum": 130.8,
+      "rollLum": 219.3,
+      "riseOver2Px": 78.1,
+      "riseOver4Px": 78.5
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 23.8,
+      "foldLum": 124.8,
+      "rollLum": 231.8,
+      "riseOver2Px": 75.8,
+      "riseOver4Px": 81.9
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "stillSha256": "64f2ec7059b5f3ae63455f0afbe8b1cbcd2f53ede16bf14b706b7b1fd55ec5c6",
+    "eyes": [
+     {
+      "columnsRead": 43,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 19.2,
+      "foldLum": 131.8,
+      "rollLum": 230.0,
+      "riseOver2Px": 89.0,
+      "riseOver4Px": 85.2
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.4,
+      "foldLum": 116.0,
+      "rollLum": 230.9,
+      "riseOver2Px": 77.8,
+      "riseOver4Px": 89.1
+     }
+    ]
+   }
+  },
+  "s2": {
+   "what": "landed, cheekSquint moves spread under the lid (shape_moves_spread_under_the_lid.py)",
+   "film": {
+    "sha256": "59e75d71243145a1aefd5c703cef233e831806bf8caf2a39c1ef90783b65e1dc",
+    "stillSha256": "a8740d59ee2a3ee31c52d42be51a5bf021fd0d84fe3cfe3bc94ff80c17a412f6",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 22.0,
+      "foldLum": 130.8,
+      "rollLum": 219.3,
+      "riseOver2Px": 82.4,
+      "riseOver4Px": 87.5
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 22.1,
+      "foldLum": 118.7,
+      "rollLum": 232.5,
+      "riseOver2Px": 66.5,
+      "riseOver4Px": 82.5
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "2a3f45fbd8c69196319edd96f39db62818aca35fc75eea245c7c98dd3e9ec764",
+    "stillSha256": "ba815e4e590b461d23fde6446b0e991b175bfde901887b42edbd8e60f7a7f170",
+    "eyes": [
+     {
+      "columnsRead": 42,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.2,
+      "foldLum": 130.7,
+      "rollLum": 230.0,
+      "riseOver2Px": 91.0,
+      "riseOver4Px": 91.4
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.5,
+      "foldLum": 118.1,
+      "rollLum": 232.4,
+      "riseOver2Px": 70.2,
+      "riseOver4Px": 87.9
+     }
+    ]
+   }
+  },
+  "a": {
+   "what": "s2, normal picture lean x0.35 from 2,5 to 17,22 mm under the rim, not masked",
+   "film": {
+    "sha256": "8773dee3a02aefcee9a3546fe59c7438857636552789c78056bbe70a4cac3688",
+    "stillSha256": "fa2f71bca94103c69497b44621262cc056aeb602e8d3db7b563cba054654d31a",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.3,
+      "foldLum": 134.8,
+      "rollLum": 219.3,
+      "riseOver2Px": 52.0,
+      "riseOver4Px": 61.7
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.2,
+      "foldLum": 125.9,
+      "rollLum": 232.6,
+      "riseOver2Px": 44.0,
+      "riseOver4Px": 59.6
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "3a4c3f93e7559174710873f94a58fc58e26e909e47a9a51b03c623b42dfcb498",
+    "stillSha256": "fd6f53a70e5dfdecbc54e528ebeca681b46b74ef1bf1b4794091bcafedb5dc89",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 19.3,
+      "foldLum": 147.7,
+      "rollLum": 229.8,
+      "riseOver2Px": 57.2,
+      "riseOver4Px": 57.4
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.8,
+      "foldLum": 131.6,
+      "rollLum": 232.4,
+      "riseOver2Px": 46.1,
+      "riseOver4Px": 57.2
+     }
+    ]
+   }
+  },
+  "b": {
+   "what": "a, colour picture x0.82 full to 7, none from 12 mm under the rim",
+   "film": {
+    "sha256": "2b9e6499224eb764fda3a5f8abfe0c02887d214f6fa1a821baba55113841e700",
+    "stillSha256": "27c27494c6b74ce016281d7f667fd055547591bc9328f2240bd4933a499ac49f",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 19.2,
+      "foldLum": 107.1,
+      "rollLum": 201.9,
+      "riseOver2Px": 54.3,
+      "riseOver4Px": 72.1
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 16.3,
+      "foldLum": 110.1,
+      "rollLum": 222.8,
+      "riseOver2Px": 44.1,
+      "riseOver4Px": 60.2
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "dfb2007e002f8ba48f831ff4bc9b02c5f75893f4ee34ad4f939b816febc2badd",
+    "stillSha256": "09d57fe741944b97a851345a0ed49c04c2b3fd07a281c73eefc9c0ef8b3331a6",
+    "eyes": [
+     {
+      "columnsRead": 36,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 16.7,
+      "foldLum": 114.4,
+      "rollLum": 219.4,
+      "riseOver2Px": 64.2,
+      "riseOver4Px": 70.5
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 16.2,
+      "foldLum": 109.8,
+      "rollLum": 224.0,
+      "riseOver2Px": 49.9,
+      "riseOver4Px": 62.2
+     }
+    ]
+   }
+  },
+  "n2": {
+   "what": "landed, masked lean x0.35 from 2,5 (no s2, no colour)",
+   "film": {
+    "sha256": "5fbd63df0f34ba9cefbb4024c1b73441f619c82c4898b55b98180ade2feb347e",
+    "stillSha256": "fc8056225028c8d46c2773b3b1c46b27f60d71b43a5c365eb87697313083523d",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 22.8,
+      "foldLum": 131.8,
+      "rollLum": 219.3,
+      "riseOver2Px": 54.0,
+      "riseOver4Px": 74.9
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 23.5,
+      "foldLum": 128.1,
+      "rollLum": 231.8,
+      "riseOver2Px": 58.8,
+      "riseOver4Px": 70.7
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "184b0f2f4a5d748781cff5a0c3e0eee9fa3d5fc0e99f4135d6f4985da6cd38f6",
+    "stillSha256": "13ddf76c74abeb67b90de547936cef6dd87525257300e8795c9dde8e8c51171a",
+    "eyes": [
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 18.6,
+      "foldLum": 148.8,
+      "rollLum": 229.9,
+      "riseOver2Px": 54.7,
+      "riseOver4Px": 52.2
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.6,
+      "foldLum": 129.9,
+      "rollLum": 230.9,
+      "riseOver2Px": 51.1,
+      "riseOver4Px": 63.0
+     }
+    ]
+   }
+  },
+  "t1": {
+   "what": "s2, masked lean from 8,12, colour x0.82 full to 2.5 none from 5.5",
+   "film": {
+    "sha256": "708c3bc5e8aa8bff73f1ffe2ab6bfcdeeff1a4a506e4d0f6d7507782f6257619",
+    "stillSha256": "af85fc1d7b1c278742b54a04e454283e1c5382523599ff0f5ee4958dec6bacff",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 21.4,
+      "foldLum": 131.8,
+      "rollLum": 218.2,
+      "riseOver2Px": 63.0,
+      "riseOver4Px": 74.0
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.1,
+      "foldLum": 125.4,
+      "rollLum": 231.0,
+      "riseOver2Px": 44.0,
+      "riseOver4Px": 59.8
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "cc613b403cdc330a4e08a8328e4cadaa45df2995a9f672d67884d359ea902b34",
+    "stillSha256": "7c79e3c2712136c9bd3b6f2b41945ceecd3ebc8f0f0765ecdeb9f4ca737ddcd4",
+    "eyes": [
+     {
+      "columnsRead": 32,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.6,
+      "foldLum": 133.4,
+      "rollLum": 229.1,
+      "riseOver2Px": 78.3,
+      "riseOver4Px": 80.3
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.3,
+      "foldLum": 126.5,
+      "rollLum": 227.8,
+      "riseOver2Px": 52.4,
+      "riseOver4Px": 64.7
+     }
+    ]
+   }
+  },
+  "t2": {
+   "what": "s2, masked lean from 2,5, colour x0.82 full to 2.5 none from 5.5",
+   "film": {
+    "sha256": "8c7412e307bfd4146597b1cb50c89ba1975440df9c6442fefdc2b46b33e819a8",
+    "stillSha256": "149ed14d2048b66b9125b3d41971aa84f07289dff7936e3deb655dcd927c8759",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.2,
+      "foldLum": 134.8,
+      "rollLum": 218.2,
+      "riseOver2Px": 52.0,
+      "riseOver4Px": 61.7
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.2,
+      "foldLum": 125.9,
+      "rollLum": 231.0,
+      "riseOver2Px": 44.0,
+      "riseOver4Px": 59.6
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "dcb41949f989e2eecc6ceca021bd82694b0bf078e26b22cae50041ec818c2f46",
+    "stillSha256": "fff30a98c8b0ce4101f0676f586ab824d2e30d76ffa63e0bf44e9e703bb5cd73",
+    "eyes": [
+     {
+      "columnsRead": 37,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.1,
+      "foldLum": 144.8,
+      "rollLum": 227.7,
+      "riseOver2Px": 56.8,
+      "riseOver4Px": 57.1
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.8,
+      "foldLum": 131.6,
+      "rollLum": 227.8,
+      "riseOver2Px": 46.1,
+      "riseOver4Px": 57.2
+     }
+    ]
+   }
+  },
+  "t3": {
+   "what": "s2, masked lean from 8,12, colour x0.82 full to 4 none from 7",
+   "film": {
+    "sha256": "51d9e0eb6873a68c1659b5aeea32411e4f065d66c05cc40961cca4bca63f6736",
+    "stillSha256": "ec5902ac5bb78a146839772990d6f4f1aa9260d1419906eb1138094a7a5ade04",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 21.4,
+      "foldLum": 131.8,
+      "rollLum": 218.2,
+      "riseOver2Px": 63.0,
+      "riseOver4Px": 74.0
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.1,
+      "foldLum": 125.4,
+      "rollLum": 231.0,
+      "riseOver2Px": 44.0,
+      "riseOver4Px": 59.8
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "5546d0750aeef52592d514e20abea37a3b3d2baa6338c20c71e6b19ebca9d4e1",
+    "stillSha256": "71b80e6bc154437dad1908f6395022429aa3a4c4518bd71cd545949c0c39276e",
+    "eyes": [
+     {
+      "columnsRead": 31,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.7,
+      "foldLum": 132.9,
+      "rollLum": 229.1,
+      "riseOver2Px": 78.0,
+      "riseOver4Px": 80.2
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.3,
+      "foldLum": 126.5,
+      "rollLum": 227.8,
+      "riseOver2Px": 52.4,
+      "riseOver4Px": 64.7
+     }
+    ]
+   }
+  },
+  "t4": {
+   "what": "s2, masked lean from 2,5, colour x0.82 full to 4 none from 7",
+   "film": {
+    "sha256": "c0e4fc3f9fbd10e79c7426fb52ac4cad57703f53bbf16f27aae4205e17c3d855",
+    "stillSha256": "120944275d66f642242d9302460eee3f9cc0f1b76be49c9b568194dbd271618a",
+    "eyes": [
+     {
+      "columnsRead": 45,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 20.2,
+      "foldLum": 134.8,
+      "rollLum": 218.2,
+      "riseOver2Px": 52.0,
+      "riseOver4Px": 61.7
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.2,
+      "foldLum": 125.9,
+      "rollLum": 231.0,
+      "riseOver2Px": 44.0,
+      "riseOver4Px": 59.6
+     }
+    ]
+   },
+   "rough": {
+    "sha256": "c8cd675bc7d4be989e0410b6eee3aed8bae941b8369d9e004c334b9b71860b85",
+    "stillSha256": "d12d0a860f216e192f22460bd96498181c519495bad546ff2613029e01c7dd39",
+    "eyes": [
+     {
+      "columnsRead": 37,
+      "columnsWithAnEdge": 45,
+      "rollsHeightPx": 18.3,
+      "foldLum": 143.4,
+      "rollLum": 227.7,
+      "riseOver2Px": 56.8,
+      "riseOver4Px": 57.8
+     },
+     {
+      "columnsRead": 44,
+      "columnsWithAnEdge": 44,
+      "rollsHeightPx": 21.5,
+      "foldLum": 131.6,
+      "rollLum": 227.8,
+      "riseOver2Px": 46.1,
+      "riseOver4Px": 57.2
+     }
+    ]
+   }
+  }
+ },
+ "read": "MEASURED: the colour band of b (full to 7, none from 12 mm under the rim at rest) falls off across the fold at the laugh and moves the darkest px up 1.1 to 5.6 px; s2 alone stands 2 px under the landed on film; a colour band that ends 5.5 or 7 mm under the rim leaves the darkest px where s2 has it. The first 3 px under the ball's edge take no colour from the band (t3 film: Lum 209, 205, 203 against s2's 212, 212, 213; px 7 to 10: 180 against 203)."
+}

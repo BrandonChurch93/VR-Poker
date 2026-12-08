@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/look_down_lids.py",
+ "lowerDeg": 7.0,
+ "outerDeg": 0.0,
+ "upperMiddle": 1.0,
+ "roughMadeFromTheFilms": true,
+ "film": {
+  "lowerLid": {
+   "Left": {
+    "pointsMoved": 161,
+    "mostAddedMm": 3.376
+   },
+   "Right": {
+    "pointsMoved": 172,
+    "mostAddedMm": 3.41
+   }
+  },
+  "in": "/tmp/lid/in.film.glb",
+  "inSha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+  "out": "/tmp/lid/f7.film.glb",
+  "outSha256": "7451d87382a5cb9c4bd2412a424cd45af64855276dec8b0456e0e6e9c20526c6",
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "shapes": {
+   "eyeLookDownLeft": {
+    "mostMoveMmBefore": 10.574,
+    "mostMoveMmAfter": 10.574,
+    "pointsMovedBefore": 1379,
+    "pointsMovedAfter": 1383
+   },
+   "eyeLookDownRight": {
+    "mostMoveMmBefore": 9.599,
+    "mostMoveMmAfter": 9.599,
+    "pointsMovedBefore": 1444,
+    "pointsMovedAfter": 1449
+   }
+  }
+ },
+ "rough": {
+  "carriedOver": {
+   "Left": {
+    "roughPointsWithin60Mm": 619,
+    "farthestNearestFilmPointMm": 3.122,
+    "meanNearestFilmPointMm": 1.003
+   },
+   "Right": {
+    "roughPointsWithin60Mm": 653,
+    "farthestNearestFilmPointMm": 3.071,
+    "meanNearestFilmPointMm": 1.087
+   }
+  },
+  "in": "/tmp/lid/in.rough.glb",
+  "inSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+  "out": "/tmp/lid/f7.rough.glb",
+  "outSha256": "f89457decf5c21859ecd6ea9139c8f6f0176b93899d7427ada87362028e31af4",
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "shapes": {
+   "eyeLookDownLeft": {
+    "mostMoveMmBefore": 11.276,
+    "mostMoveMmAfter": 9.939,
+    "pointsMovedBefore": 475,
+    "pointsMovedAfter": 510
+   },
+   "eyeLookDownRight": {
+    "mostMoveMmBefore": 10.375,
+    "mostMoveMmAfter": 9.324,
+    "pointsMovedBefore": 486,
+    "pointsMovedAfter": 533
+   }
+  }
+ }
+}

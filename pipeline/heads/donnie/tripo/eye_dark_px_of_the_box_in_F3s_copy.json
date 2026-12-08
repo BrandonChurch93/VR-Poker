@@ -1,0 +1,43 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_of_a_box.py",
+ "picture": {
+  "file": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+ },
+ "eyes": {
+  "left": {
+   "box": [
+    1702,
+    344,
+    1743,
+    368
+   ],
+   "darkPx": 491,
+   "widestRowPx": 32,
+   "tallestColumnPx": 18,
+   "darkBox": [
+    1704,
+    347,
+    1743,
+    366
+   ]
+  },
+  "right": {
+   "box": [
+    1854,
+    345,
+    1893,
+    366
+   ],
+   "darkPx": 499,
+   "widestRowPx": 34,
+   "tallestColumnPx": 18,
+   "darkBox": [
+    1854,
+    346,
+    1893,
+    364
+   ]
+  }
+ }
+}

@@ -1,0 +1,1888 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_opening.py",
+ "view": "straight from the front, flat, at rest (no camera of the page, no look laid)",
+ "hisFile": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "kindsSha256": "997b0d2a307b6da85b1139dd7c23cbb0cc97a551e6faf9ffc72f03aeae9a4a33",
+  "eyes": {
+   "eyeball_R": {
+    "wideMm": 32.12,
+    "highMm": 13.83,
+    "areaMm2": 307.26
+   },
+   "eyeball_L": {
+    "wideMm": 33.1,
+    "highMm": 14.08,
+    "areaMm2": 320.13
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.042,
+    "high": 1.018,
+    "wide": 1.031
+   }
+  }
+ },
+ "heads": {
+  "rough_sha256_90406a6d": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "roughBefore_sha256_70f50376": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "roughBefore_sha256_729b8e4f": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "namedFilm_sha256_657a61c8": {
+   "file": "named.film.glb",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  },
+  "trialUnderHisDiscRough_sha256_6951dc97": {
+   "file": "ud.rough.glb",
+   "sha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.8,
+     "highMm": 13.6,
+     "highAtThePupilsMiddleColumnMm": 13.5,
+     "areaMm2": 308.38,
+     "discSeenMm2": 199.45,
+     "whiteSeenMm2": 108.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.38,
+     "whitePastTheDiscOnTheOuterSideMm2": 49.98,
+     "ballsMiddleMm": [
+      -45.92,
+      0.66,
+      -19.39
+     ],
+     "againstHis": {
+      "area": 1.004,
+      "high": 0.983,
+      "wide": 0.99
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.26,
+       "middle": 1.72,
+       "most": 6.17,
+       "places": 286
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.58,
+       "most": 1.93,
+       "places": 760
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.3,
+       "most": 2.95,
+       "places": 308
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.7,
+     "highMm": 14.4,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 331.69,
+     "discSeenMm2": 203.3,
+     "whiteSeenMm2": 128.39,
+     "whitePastTheDiscOnTheNoseSideMm2": 44.07,
+     "whitePastTheDiscOnTheOuterSideMm2": 58.69,
+     "ballsMiddleMm": [
+      45.41,
+      1.47,
+      -19.22
+     ],
+     "againstHis": {
+      "area": 1.036,
+      "high": 1.023,
+      "wide": 0.958
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 2.12,
+       "most": 6.65,
+       "places": 306
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.62,
+       "most": 1.96,
+       "places": 763
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.3,
+       "most": 2.2,
+       "places": 395
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.076,
+    "high": 1.059,
+    "highAtThePupilsMiddleColumn": 1.015,
+    "wide": 0.997,
+    "white": 1.179
+   }
+  },
+  "trialUnderHisDiscFilm_sha256_2e909053": {
+   "file": "ud.film.glb",
+   "sha256": "2e9090539dbd07e1a22c9d618e9f556c02b0873b39bd83500da3a97b40fdc7b0",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 32.2,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 317.92,
+     "discSeenMm2": 205.9,
+     "whiteSeenMm2": 112.02,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.72,
+     "whitePastTheDiscOnTheOuterSideMm2": 59.57,
+     "ballsMiddleMm": [
+      -45.92,
+      0.66,
+      -19.39
+     ],
+     "againstHis": {
+      "area": 1.035,
+      "high": 0.998,
+      "wide": 1.002
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 1.69,
+       "most": 3.01,
+       "places": 306
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.76,
+       "most": 2.34,
+       "places": 787
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.25,
+       "most": 0.54,
+       "places": 314
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 35.0,
+     "highMm": 14.2,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 350.79,
+     "discSeenMm2": 212.13,
+     "whiteSeenMm2": 138.66,
+     "whitePastTheDiscOnTheNoseSideMm2": 45.03,
+     "whitePastTheDiscOnTheOuterSideMm2": 75.52,
+     "ballsMiddleMm": [
+      45.41,
+      1.47,
+      -19.22
+     ],
+     "againstHis": {
+      "area": 1.096,
+      "high": 1.009,
+      "wide": 1.057
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.97,
+       "middle": 2.11,
+       "most": 3.94,
+       "places": 308
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.64,
+       "most": 2.55,
+       "places": 878
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.23,
+       "most": 0.57,
+       "places": 332
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.103,
+    "high": 1.029,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.087,
+    "white": 1.238
+   }
+  },
+  "trialUnderHisDiscBallsBackRough_sha256_dd3d51cd": {
+   "file": "ub.rough.glb",
+   "sha256": "dd3d51cd23265e87280c1b3b2cadec52618e8bf1a6c9dff43e4c9372bef42f21",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.5,
+     "highMm": 13.4,
+     "highAtThePupilsMiddleColumnMm": 13.3,
+     "areaMm2": 301.2,
+     "discSeenMm2": 198.43,
+     "whiteSeenMm2": 102.77,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.06,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.22,
+     "ballsMiddleMm": [
+      -45.92,
+      0.66,
+      -20.09
+     ],
+     "againstHis": {
+      "area": 0.98,
+      "high": 0.969,
+      "wide": 0.981
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 2.34,
+       "most": 6.48,
+       "places": 294
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 1.21,
+       "most": 2.63,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.47,
+       "most": 3.65,
+       "places": 286
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 30.9,
+     "highMm": 13.5,
+     "highAtThePupilsMiddleColumnMm": 13.5,
+     "areaMm2": 306.5,
+     "discSeenMm2": 198.73,
+     "whiteSeenMm2": 107.77,
+     "whitePastTheDiscOnTheNoseSideMm2": 41.48,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.18,
+     "ballsMiddleMm": [
+      45.41,
+      1.47,
+      -20.62
+     ],
+     "againstHis": {
+      "area": 0.957,
+      "high": 0.959,
+      "wide": 0.934
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 3.4,
+       "most": 6.44,
+       "places": 309
+      },
+      "middle": {
+       "least": 0.11,
+       "middle": 1.95,
+       "most": 3.35,
+       "places": 741
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.57,
+       "most": 3.6,
+       "places": 312
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.018,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.015,
+    "wide": 0.981,
+    "white": 1.049
+   }
+  },
+  "trialUnderHisDiscBallsBackFilm_sha256_7dbad588": {
+   "file": "ub.film.glb",
+   "sha256": "7dbad588e7c0730083cb5687401cac994a05bb1147626292027f5f262a36a39f",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.6,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 306.64,
+     "discSeenMm2": 205.42,
+     "whiteSeenMm2": 101.22,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.25,
+     "whitePastTheDiscOnTheOuterSideMm2": 49.9,
+     "ballsMiddleMm": [
+      -45.92,
+      0.66,
+      -20.09
+     ],
+     "againstHis": {
+      "area": 0.998,
+      "high": 0.998,
+      "wide": 0.984
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.51,
+       "middle": 2.36,
+       "most": 3.66,
+       "places": 292
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 1.46,
+       "most": 3.04,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.22,
+       "most": 0.45,
+       "places": 303
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 33.2,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 318.01,
+     "discSeenMm2": 208.36,
+     "whiteSeenMm2": 109.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 45.01,
+     "whitePastTheDiscOnTheOuterSideMm2": 49.86,
+     "ballsMiddleMm": [
+      45.41,
+      1.47,
+      -20.62
+     ],
+     "againstHis": {
+      "area": 0.993,
+      "high": 0.98,
+      "wide": 1.003
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 3.51,
+       "most": 5.28,
+       "places": 296
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 2.23,
+       "most": 3.95,
+       "places": 792
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.21,
+       "most": 0.54,
+       "places": 315
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.037,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.051,
+    "white": 1.083
+   }
+  },
+  "rough_sha256_205d9630": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "film_sha256_e5d84f06": {
+   "file": "donnie-head.film.glb",
+   "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  },
+  "rough_sha256_fa1c1f2c": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "rough_sha256_22389dbb": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "film_sha256_e4ee031d": {
+   "file": "donnie-head.film.glb",
+   "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  },
+  "film_sha256_c79d6710": {
+   "file": "donnie-head.film.glb",
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  },
+  "rough_sha256_dcc8dfe6": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "rough_sha256_6387c977": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "rough_sha256_4cc8fac7": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "rough_sha256_0ede6f9a": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 302.0,
+     "discSeenMm2": 199.07,
+     "whiteSeenMm2": 102.93,
+     "whitePastTheDiscOnTheNoseSideMm2": 37.69,
+     "whitePastTheDiscOnTheOuterSideMm2": 46.4,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "areaMm2": 310.86,
+     "discSeenMm2": 199.86,
+     "whiteSeenMm2": 111.0,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.62,
+     "whitePastTheDiscOnTheOuterSideMm2": 44.88,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.029,
+    "high": 1.0,
+    "highAtThePupilsMiddleColumn": 1.0,
+    "wide": 1.013,
+    "white": 1.078
+   }
+  },
+  "film_sha256_96e49972": {
+   "file": "donnie-head.film.glb",
+   "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  },
+  "film_sha256_33b25fd1": {
+   "file": "donnie-head.film.glb",
+   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
+  }
+ }
+}

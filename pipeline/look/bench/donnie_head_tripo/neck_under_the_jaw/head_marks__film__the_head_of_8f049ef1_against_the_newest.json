@@ -1,0 +1,162 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/head_marks.py",
+ "heads": [
+  {
+   "name": "fitted",
+   "file": "/tmp/jaw/chin_8f049ef1.film.glb",
+   "points": 13480,
+   "hairPoints": null,
+   "earOutL": [
+    130.47,
+    -13.08,
+    -153.67
+   ],
+   "earOutR": [
+    -130.44,
+    -13.08,
+    -153.66
+   ],
+   "earsMiddleZ": -153.66,
+   "earBandL": [
+    123.75,
+    -18.73,
+    -141.64
+   ],
+   "earBandR": [
+    -123.75,
+    -18.73,
+    -141.64
+   ],
+   "earBandsMiddleZ": -141.64,
+   "hindSkinZ": -227.38,
+   "hindAllZ": -227.38,
+   "topY": 157.16,
+   "noseZ": 73.11,
+   "nose": [
+    0.0,
+    -45.51,
+    73.11
+   ],
+   "ballsZ": [
+    -6.1,
+    -6.1
+   ],
+   "ballsY": [
+    0.0,
+    0.0
+   ],
+   "chinFrontZ": 43.79,
+   "neckFoot": [
+    0.01,
+    -218.57,
+    -105.44
+   ],
+   "neckFootZ": -105.44,
+   "neckLeastY": -220.0,
+   "neckFootBoxXZ": [
+    [
+     -62.0,
+     -154.0
+    ],
+    [
+     62.0,
+     -30.0
+    ]
+   ],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ]
+  },
+  {
+   "name": "now",
+   "file": "/tmp/jaw/e1.film.glb",
+   "points": 15723,
+   "hairPoints": null,
+   "earOutL": [
+    127.18,
+    -20.05,
+    -151.9
+   ],
+   "earOutR": [
+    -126.72,
+    -13.93,
+    -155.72
+   ],
+   "earsMiddleZ": -153.81,
+   "earBandL": [
+    120.09,
+    -12.63,
+    -144.14
+   ],
+   "earBandR": [
+    -118.99,
+    -3.29,
+    -140.79
+   ],
+   "earBandsMiddleZ": -142.46,
+   "hindSkinZ": -245.52,
+   "hindAllZ": -245.52,
+   "topY": 171.12,
+   "noseZ": 57.85,
+   "nose": [
+    -1.06,
+    -42.44,
+    57.85
+   ],
+   "ballsZ": [
+    -19.08,
+    -19.32
+   ],
+   "ballsY": [
+    1.57,
+    0.09
+   ],
+   "chinFrontZ": 27.1,
+   "neckFoot": [
+    -2.76,
+    -218.65,
+    -109.06
+   ],
+   "neckFootZ": -109.06,
+   "neckLeastY": -220.0,
+   "neckFootBoxXZ": [
+    [
+     -62.0,
+     -154.0
+    ],
+    [
+     62.0,
+     -30.0
+    ]
+   ],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "later": "now",
+   "earlier": "fitted",
+   "laterMinusEarlier": {
+    "earsMiddleZ": -0.15,
+    "earBandsMiddleZ": -0.82,
+    "hindSkinZ": -18.14,
+    "hindAllZ": -18.14,
+    "topY": 13.96,
+    "noseZ": -15.26,
+    "chinFrontZ": -16.69,
+    "neckFootZ": -3.62,
+    "neckLeastY": 0.0,
+    "ballsZ": [
+     -12.98,
+     -13.22
+    ]
+   }
+  }
+ ]
+}

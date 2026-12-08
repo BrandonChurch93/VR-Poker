@@ -1,0 +1,1442 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lit_front_of_two_traces.py",
+ "base": {
+  "trace": {
+   "file": "tr.film.laugh.json",
+   "sha256": "38b3cb7aa6b84738d1d6f0e8d02f3c202c5fd8d9d0f553a150f019b38529a689"
+  },
+  "head": {
+   "file": "donnie-head.film.glb",
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "tier": "film"
+  }
+ },
+ "trial": {
+  "trace": {
+   "file": "tr.u2.film.laugh.json",
+   "sha256": "0b909287f69fab7141223599ce8528638bbaeb9fafed659baf5a399f3978f777"
+  },
+  "head": {
+   "file": "u2.film.glb",
+   "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "tier": "film"
+  }
+ },
+ "darkIsLumUnder": 100.0,
+ "differsIsMoreThanInAnyChannel": 8.0,
+ "columnsReadInBoth": 115,
+ "columnsWithALitFrontInBoth": 115,
+ "columnsFirstLast": [
+  746,
+  860
+ ],
+ "rowsCountDownThePicture": true,
+ "trialMinusBasePx": {
+  "theLitFrontsTop": {
+   "least": 0,
+   "middle": 0,
+   "most": 0,
+   "columnsThatDifferByMoreThan1Px": 0,
+   "columnsThatDifferAtAll": 0
+  },
+  "theUpperLitFoot": {
+   "least": -1,
+   "middle": 0,
+   "most": 22,
+   "columnsThatDifferByMoreThan1Px": 2,
+   "columnsWhereTheTrialsIsHigherByMoreThan1Px": 0,
+   "columnsWhereTheTrialsIsLowerByMoreThan1Px": 2,
+   "columnsThatDifferAtAll": 6
+  }
+ },
+ "theFirstRowThatDiffersMinusTheBasesUpperLitFootPx": {
+  "least": 1,
+  "middle": 1,
+  "most": 95,
+  "columnsWherePxDifferInsideTheBasesLitFront": 0,
+  "theirX": []
+ },
+ "byColumnIs": "x; [the lit front's top, the upper lit foot] rows in base and trial; the first row that differs",
+ "byColumn": [
+  {
+   "x": 746,
+   "base": [
+    515,
+    519
+   ],
+   "trial": [
+    515,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 747,
+   "base": [
+    515,
+    519
+   ],
+   "trial": [
+    515,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 748,
+   "base": [
+    515,
+    519
+   ],
+   "trial": [
+    515,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 749,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 750,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 751,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 752,
+   "base": [
+    516,
+    520
+   ],
+   "trial": [
+    516,
+    520
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 753,
+   "base": [
+    516,
+    520
+   ],
+   "trial": [
+    516,
+    520
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 754,
+   "base": [
+    516,
+    520
+   ],
+   "trial": [
+    516,
+    520
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 755,
+   "base": [
+    516,
+    520
+   ],
+   "trial": [
+    516,
+    520
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 756,
+   "base": [
+    517,
+    520
+   ],
+   "trial": [
+    517,
+    520
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 757,
+   "base": [
+    517,
+    521
+   ],
+   "trial": [
+    517,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 758,
+   "base": [
+    517,
+    521
+   ],
+   "trial": [
+    517,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 759,
+   "base": [
+    517,
+    522
+   ],
+   "trial": [
+    517,
+    521
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 760,
+   "base": [
+    517,
+    522
+   ],
+   "trial": [
+    517,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 761,
+   "base": [
+    517,
+    522
+   ],
+   "trial": [
+    517,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 762,
+   "base": [
+    517,
+    523
+   ],
+   "trial": [
+    517,
+    522
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 763,
+   "base": [
+    517,
+    523
+   ],
+   "trial": [
+    517,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 764,
+   "base": [
+    517,
+    523
+   ],
+   "trial": [
+    517,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 765,
+   "base": [
+    517,
+    523
+   ],
+   "trial": [
+    517,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 766,
+   "base": [
+    517,
+    523
+   ],
+   "trial": [
+    517,
+    523
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 767,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 768,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 769,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 770,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 771,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 772,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 773,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 774,
+   "base": [
+    516,
+    524
+   ],
+   "trial": [
+    516,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 775,
+   "base": [
+    516,
+    525
+   ],
+   "trial": [
+    516,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 776,
+   "base": [
+    516,
+    525
+   ],
+   "trial": [
+    516,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 777,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 778,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 779,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 780,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 781,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 782,
+   "base": [
+    515,
+    526
+   ],
+   "trial": [
+    515,
+    548
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 783,
+   "base": [
+    515,
+    526
+   ],
+   "trial": [
+    515,
+    548
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 784,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 785,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 786,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 787,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 788,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 527
+  },
+  {
+   "x": 789,
+   "base": [
+    515,
+    525
+   ],
+   "trial": [
+    515,
+    525
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 790,
+   "base": [
+    516,
+    524
+   ],
+   "trial": [
+    516,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 791,
+   "base": [
+    516,
+    524
+   ],
+   "trial": [
+    516,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 792,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 793,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 794,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 795,
+   "base": [
+    517,
+    524
+   ],
+   "trial": [
+    517,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 796,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 797,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 798,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 799,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 526
+  },
+  {
+   "x": 800,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 801,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 802,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 803,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 804,
+   "base": [
+    518,
+    524
+   ],
+   "trial": [
+    518,
+    524
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 805,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 806,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 807,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 525
+  },
+  {
+   "x": 808,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 809,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 810,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 811,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 812,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 813,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 814,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 815,
+   "base": [
+    518,
+    523
+   ],
+   "trial": [
+    518,
+    523
+   ],
+   "firstRowThatDiffers": 524
+  },
+  {
+   "x": 816,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 817,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 818,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 819,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 820,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 821,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 822,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 823,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 824,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 825,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 826,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 827,
+   "base": [
+    518,
+    522
+   ],
+   "trial": [
+    518,
+    522
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 828,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 829,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 830,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 831,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 832,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 833,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 834,
+   "base": [
+    518,
+    521
+   ],
+   "trial": [
+    518,
+    521
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 835,
+   "base": [
+    518,
+    520
+   ],
+   "trial": [
+    518,
+    520
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 836,
+   "base": [
+    517,
+    520
+   ],
+   "trial": [
+    517,
+    520
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 837,
+   "base": [
+    517,
+    520
+   ],
+   "trial": [
+    517,
+    520
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 838,
+   "base": [
+    517,
+    520
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 839,
+   "base": [
+    517,
+    520
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 521
+  },
+  {
+   "x": 840,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 841,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 842,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 843,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 844,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 845,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 846,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 847,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 848,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 849,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 520
+  },
+  {
+   "x": 850,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 522
+  },
+  {
+   "x": 851,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 852,
+   "base": [
+    516,
+    519
+   ],
+   "trial": [
+    516,
+    519
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 853,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 854,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 855,
+   "base": [
+    517,
+    519
+   ],
+   "trial": [
+    517,
+    519
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 856,
+   "base": [
+    518,
+    520
+   ],
+   "trial": [
+    518,
+    520
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 857,
+   "base": [
+    518,
+    520
+   ],
+   "trial": [
+    518,
+    520
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 858,
+   "base": [
+    518,
+    520
+   ],
+   "trial": [
+    518,
+    520
+   ],
+   "firstRowThatDiffers": 523
+  },
+  {
+   "x": 859,
+   "base": [
+    518,
+    520
+   ],
+   "trial": [
+    518,
+    520
+   ],
+   "firstRowThatDiffers": 615
+  },
+  {
+   "x": 860,
+   "base": [
+    519,
+    520
+   ],
+   "trial": [
+    519,
+    520
+   ],
+   "firstRowThatDiffers": 615
+  }
+ ]
+}

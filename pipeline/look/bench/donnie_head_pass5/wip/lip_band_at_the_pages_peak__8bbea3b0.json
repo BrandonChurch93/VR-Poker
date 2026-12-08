@@ -1,0 +1,61 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/wip/laughing_mouth_at_the_pages_peak_at_3x__8bbea3b0.png",
+ "sheet": {
+  "band": {
+   "fromMm": -80.2,
+   "toMm": -85.5,
+   "mm": 5.3,
+   "pxOnThePack": 10.7,
+   "shareOfIrises": 0.058
+  },
+  "teeth": {
+   "fromMm": -86.3,
+   "toMm": -95.3,
+   "mm": 9.0,
+   "pxOnThePack": 18.0,
+   "shareOfIrises": 0.098
+  },
+  "upperTeethLowerEdgeMm": [
+   -93.7,
+   -95.3,
+   -95.2,
+   -95.8,
+   -96.5,
+   -96.5,
+   -95.3,
+   -96.7,
+   -96.7,
+   -95.7,
+   -95.5,
+   -94.8,
+   -93.7
+  ],
+  "lowerEdgeSpreadWithin16Mm": 1.5
+ },
+ "render": {
+  "band": null,
+  "teeth": {
+   "fromMm": -82.2,
+   "toMm": -94.3,
+   "mm": 12.2,
+   "pxOnThePack": 24.3,
+   "shareOfIrises": 0.132
+  },
+  "upperTeethLowerEdgeMm": [
+   -92.0,
+   -92.0,
+   -92.8,
+   -92.8,
+   -94.0,
+   -94.5,
+   -94.3,
+   -94.5,
+   -93.8,
+   -92.8,
+   -92.8,
+   -92.2,
+   -91.7
+  ],
+  "lowerEdgeSpreadWithin16Mm": 1.7
+ }
+}

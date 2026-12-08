@@ -1,0 +1,75 @@
+{
+ "what": "the reading rough_mouth_on_the_join.test.mjs lacks for trial c10+m0 (not landed) passed through the join's mouth fit: line_above_the_tooth_tops.py, box 700,515,885,615, on two stills of the laugh's peak from the seat, 26.3 handed to setCamera, 1600x900, drawn by ring_still.mjs with the fitted file handed by --head on the second builder's page tree (2e3f4fe7 with the pair in hand laid in, a local commit); the row's floor is 73 columns on either drawer",
+ "reader": "pipeline/heads/donnie/tripo/line_above_the_tooth_tops.py",
+ "rawSha256": "270fe2a901cf2340ba845069f3d51948d2d41323efa23bdd3729ebf10f31f21d",
+ "fittedSha256": "8241b149cdb6bdf3ee97f980800d262777bfdeefbd0c7ad0d729be165ec3391d",
+ "joinsTree": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+ "gl": {
+  "still": {
+   "file": "c10m0f.rough.laugh.png",
+   "sha256": "20bbe57c72f30746af812fb8958a4df669ae4a51fbf78cc3fafbc7fcada9bafa"
+  },
+  "record": {
+   "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+   "drawerAsked": "gl",
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1600&h=900",
+   "tier": "rough",
+   "head": {
+    "file": "/dev/shm/f/c10m0.n.rough.glb",
+    "sha256": "8241b149cdb6bdf3ee97f980800d262777bfdeefbd0c7ad0d729be165ec3391d",
+    "timesAsked": 1
+   }
+  },
+  "darkIsLumUnder": 40.0,
+  "toothsTopIsTheFirstRunOfPx": 6,
+  "pxReadAboveTheTop": 4,
+  "columnsWithATeethsTop": 167,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 96,
+  "columnsWithALine": 72,
+  "linesDarkPx": 178,
+  "columnsWhereThePxRightAboveIsDark": 41,
+  "medianOfTheLeastLumAbove": 55.3,
+  "leastOfTheLeastLumAbove": 13.7
+ },
+ "ss": {
+  "still": {
+   "file": "c10m0f.rough.laugh.ss.png",
+   "sha256": "425c24515ba5041ed4e2b8917086a9ce731ef29e6a7b56581518022c4a6edc79"
+  },
+  "record": {
+   "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+   "drawerAsked": "ss",
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1600&h=900",
+   "tier": "rough",
+   "head": {
+    "file": "/dev/shm/f/c10m0.n.rough.glb",
+    "sha256": "8241b149cdb6bdf3ee97f980800d262777bfdeefbd0c7ad0d729be165ec3391d",
+    "timesAsked": 1
+   }
+  },
+  "darkIsLumUnder": 40.0,
+  "toothsTopIsTheFirstRunOfPx": 6,
+  "pxReadAboveTheTop": 4,
+  "columnsWithATeethsTop": 167,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 95,
+  "columnsWithALine": 73,
+  "linesDarkPx": 179,
+  "columnsWhereThePxRightAboveIsDark": 42,
+  "medianOfTheLeastLumAbove": 55.4,
+  "leastOfTheLeastLumAbove": 14.1
+ }
+}

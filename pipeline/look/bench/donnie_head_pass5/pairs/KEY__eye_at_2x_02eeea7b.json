@@ -1,0 +1,95 @@
+{
+ "what": "Parts of the pairs of this folder at twice their size, by pipeline/heads/donnie/pair_at_2x.py: the same box of both halves (the sheet's tile left, the render right), 12 grey pixels between. No word or mark in any picture.",
+ "rendersFromCommit": "02eeea7b3ecad874b43dba54ff3a82c647c4a00d",
+ "changes": 0,
+ "toolsFromCommit": "5d9878f2264967fd8b155ed8d59d5945029c9b48 (pair_at_2x.py and measure_light_side.py; the head's files and the light are the same bytes as in 02eeea7b)",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "kind": "one soft round lamp",
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "oneLightForEveryPictureOfThisStep": true,
+ "pictures": [
+  {
+   "file": "rest_front_eyes_at_2x__eye_after_02eeea7b.png",
+   "cutFrom": "rest_front__eye_after_02eeea7b.png",
+   "boxInPixelsOfAHalf": "[110, 190, 490, 320]",
+   "times": 2
+  },
+  {
+   "file": "rest_side_eye_at_2x__eye_after_02eeea7b.png",
+   "cutFrom": "rest_side__eye_after_02eeea7b.png",
+   "boxInPixelsOfAHalf": "[30, 200, 270, 350]",
+   "times": 2
+  },
+  {
+   "file": "laugh_eyes_at_2x__eye_after_02eeea7b.png",
+   "cutFrom": "laugh__eye_after_02eeea7b.png",
+   "boxInPixelsOfAHalf": "[110, 190, 490, 320]",
+   "times": 2
+  },
+  {
+   "file": "scowl_eyes_at_2x__eye_after_02eeea7b.png",
+   "cutFrom": "scowl__eye_after_02eeea7b.png",
+   "boxInPixelsOfAHalf": "[110, 190, 490, 320]",
+   "times": 2
+  },
+  {
+   "file": "side_eye_eyes_at_2x__eye_after_02eeea7b.png",
+   "cutFrom": "side_eye__eye_after_02eeea7b.png",
+   "boxInPixelsOfAHalf": "[110, 190, 490, 320]",
+   "times": 2
+  }
+ ],
+ "sideViewLight": {
+  "by": "pipeline/heads/donnie/measure_light_side.py --pair rest_side__eye_after_02eeea7b.png",
+  "measured": {
+   "P3": {
+    "forehead": [
+     235.2,
+     199.2,
+     178.1,
+     204.2
+    ],
+    "cheek": [
+     215.6,
+     164.3,
+     140.1,
+     173.4
+    ]
+   },
+   "render": {
+    "forehead": [
+     246.3,
+     196.8,
+     171.8,
+     204.9
+    ],
+    "cheek": [
+     226.6,
+     176.0,
+     154.9,
+     185.8
+    ]
+   },
+   "renderOverP3": {
+    "forehead": 1.003,
+    "cheek": 1.072
+   },
+   "cheekOverForehead": {
+    "P3": 0.849,
+    "render": 0.907
+   }
+  },
+  "ruling": "more than 10 % off P3 in either patch gives the side view a lamp of its own in shots.json",
+  "result": "forehead 1.003 and cheek 1.072 of P3's: both within 10 %, so the side view keeps the one lamp"
+ }
+}

@@ -1,0 +1,2594 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/held_px_trace.py",
+ "says": "B4037 (3): px of the lower lip's bright rim and of the pit by the picture's right corner on the laugh still of trial w5 (not landed), as held_px_trace.py reads them; Lum = 0.299 R + 0.587 G + 0.114 B; the colour picture is given for skin (_PART 0) alone; it judges nothing",
+ "lowerLipsRimColumns760And800Rows583To598": {
+  "still": {
+   "file": "w5F.film.laugh.png",
+   "sha256": "ac7723d37fa04b4432f37df6914d623979bf69398db2b61f4f1a3e0672a30b78"
+  },
+  "head": {
+   "file": "w5.n.film.glb",
+   "sha256": "0f0cf834316f5445624a6402b5a8a3c166697b192bb69c186462dbf93272c6f2",
+   "tier": "film"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "px": [
+   {
+    "at": [
+     760,
+     583
+    ],
+    "stillsColour": [
+     69,
+     25,
+     22
+    ],
+    "stillsLum": 37.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22112,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.901,
+    "leansUpDeg": 1.8,
+    "firstPointAtRestMm": [
+     -36.5,
+     -100.1,
+     -24.5
+    ]
+   },
+   {
+    "at": [
+     760,
+     584
+    ],
+    "stillsColour": [
+     106,
+     64,
+     49
+    ],
+    "stillsLum": 74.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22112,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.901,
+    "leansUpDeg": 1.8,
+    "firstPointAtRestMm": [
+     -36.5,
+     -100.1,
+     -24.5
+    ]
+   },
+   {
+    "at": [
+     760,
+     585
+    ],
+    "stillsColour": [
+     106,
+     64,
+     49
+    ],
+    "stillsLum": 74.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22115,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.917,
+    "leansUpDeg": 9.6,
+    "firstPointAtRestMm": [
+     -35.3,
+     -103.3,
+     -24.1
+    ]
+   },
+   {
+    "at": [
+     760,
+     586
+    ],
+    "stillsColour": [
+     218,
+     123,
+     97
+    ],
+    "stillsLum": 148.4,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22115,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.917,
+    "leansUpDeg": 9.6,
+    "firstPointAtRestMm": [
+     -35.3,
+     -103.3,
+     -24.1
+    ]
+   },
+   {
+    "at": [
+     760,
+     587
+    ],
+    "stillsColour": [
+     255,
+     176,
+     149
+    ],
+    "stillsLum": 196.5,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10050,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     204,
+     104,
+     104
+    ],
+    "itsLum": 133.9,
+    "facesTheCamera": 0.862,
+    "leansUpDeg": 4.5,
+    "firstPointAtRestMm": [
+     -15.1,
+     -90.4,
+     30.6
+    ]
+   },
+   {
+    "at": [
+     760,
+     588
+    ],
+    "stillsColour": [
+     255,
+     186,
+     160
+    ],
+    "stillsLum": 203.7,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10050,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     207,
+     104,
+     105
+    ],
+    "itsLum": 134.9,
+    "facesTheCamera": 0.862,
+    "leansUpDeg": 4.5,
+    "firstPointAtRestMm": [
+     -15.1,
+     -90.4,
+     30.6
+    ]
+   },
+   {
+    "at": [
+     760,
+     589
+    ],
+    "stillsColour": [
+     255,
+     189,
+     164
+    ],
+    "stillsLum": 205.9,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10038,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     209,
+     106,
+     107
+    ],
+    "itsLum": 136.9,
+    "facesTheCamera": 0.852,
+    "leansUpDeg": 1.4,
+    "firstPointAtRestMm": [
+     -15.8,
+     -93.3,
+     31.8
+    ]
+   },
+   {
+    "at": [
+     760,
+     590
+    ],
+    "stillsColour": [
+     255,
+     186,
+     159
+    ],
+    "stillsLum": 203.6,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10038,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     210,
+     107,
+     108
+    ],
+    "itsLum": 137.9,
+    "facesTheCamera": 0.852,
+    "leansUpDeg": 1.4,
+    "firstPointAtRestMm": [
+     -15.8,
+     -93.3,
+     31.8
+    ]
+   },
+   {
+    "at": [
+     760,
+     591
+    ],
+    "stillsColour": [
+     255,
+     184,
+     156
+    ],
+    "stillsLum": 202.0,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10038,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     212,
+     110,
+     108
+    ],
+    "itsLum": 140.3,
+    "facesTheCamera": 0.852,
+    "leansUpDeg": 1.4,
+    "firstPointAtRestMm": [
+     -15.8,
+     -93.3,
+     31.8
+    ]
+   },
+   {
+    "at": [
+     760,
+     592
+    ],
+    "stillsColour": [
+     255,
+     181,
+     152
+    ],
+    "stillsLum": 199.8,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10038,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     214,
+     112,
+     110
+    ],
+    "itsLum": 142.3,
+    "facesTheCamera": 0.852,
+    "leansUpDeg": 1.4,
+    "firstPointAtRestMm": [
+     -15.8,
+     -93.3,
+     31.8
+    ]
+   },
+   {
+    "at": [
+     760,
+     593
+    ],
+    "stillsColour": [
+     255,
+     180,
+     150
+    ],
+    "stillsLum": 199.0,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10029,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     216,
+     114,
+     112
+    ],
+    "itsLum": 144.3,
+    "facesTheCamera": 0.79,
+    "leansUpDeg": -7.4,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     760,
+     594
+    ],
+    "stillsColour": [
+     255,
+     176,
+     146
+    ],
+    "stillsLum": 196.2,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10028,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     217,
+     115,
+     113
+    ],
+    "itsLum": 145.3,
+    "facesTheCamera": 0.795,
+    "leansUpDeg": -3.0,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     760,
+     595
+    ],
+    "stillsColour": [
+     255,
+     170,
+     139
+    ],
+    "stillsLum": 191.9,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10028,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     218,
+     116,
+     114
+    ],
+    "itsLum": 146.3,
+    "facesTheCamera": 0.795,
+    "leansUpDeg": -3.0,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     760,
+     596
+    ],
+    "stillsColour": [
+     250,
+     161,
+     129
+    ],
+    "stillsLum": 184.0,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10028,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     219,
+     119,
+     117
+    ],
+    "itsLum": 148.7,
+    "facesTheCamera": 0.795,
+    "leansUpDeg": -3.0,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     760,
+     597
+    ],
+    "stillsColour": [
+     241,
+     145,
+     113
+    ],
+    "stillsLum": 170.1,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10028,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     219,
+     119,
+     117
+    ],
+    "itsLum": 148.7,
+    "facesTheCamera": 0.795,
+    "leansUpDeg": -3.0,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     760,
+     598
+    ],
+    "stillsColour": [
+     235,
+     137,
+     105
+    ],
+    "stillsLum": 162.7,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10028,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     219,
+     119,
+     117
+    ],
+    "itsLum": 148.7,
+    "facesTheCamera": 0.795,
+    "leansUpDeg": -3.0,
+    "firstPointAtRestMm": [
+     -16.2,
+     -96.5,
+     32.3
+    ]
+   },
+   {
+    "at": [
+     800,
+     583
+    ],
+    "stillsColour": [
+     193,
+     112,
+     95
+    ],
+    "stillsLum": 134.3,
+    "draw": "head",
+    "parts": [
+     3,
+     3,
+     3
+    ],
+    "triangleRow": 21539,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.927,
+    "leansUpDeg": 14.4,
+    "firstPointAtRestMm": [
+     0.0,
+     -93.6,
+     8.7
+    ]
+   },
+   {
+    "at": [
+     800,
+     584
+    ],
+    "stillsColour": [
+     197,
+     118,
+     100
+    ],
+    "stillsLum": 139.6,
+    "draw": "head",
+    "parts": [
+     3,
+     3,
+     3
+    ],
+    "triangleRow": 21539,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.927,
+    "leansUpDeg": 14.4,
+    "firstPointAtRestMm": [
+     0.0,
+     -93.6,
+     8.7
+    ]
+   },
+   {
+    "at": [
+     800,
+     585
+    ],
+    "stillsColour": [
+     222,
+     173,
+     149
+    ],
+    "stillsLum": 184.9,
+    "draw": "head",
+    "parts": [
+     3,
+     3,
+     3
+    ],
+    "triangleRow": 21539,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.927,
+    "leansUpDeg": 14.4,
+    "firstPointAtRestMm": [
+     0.0,
+     -93.6,
+     8.7
+    ]
+   },
+   {
+    "at": [
+     800,
+     586
+    ],
+    "stillsColour": [
+     243,
+     214,
+     196
+    ],
+    "stillsLum": 220.6,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 102,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     587
+    ],
+    "stillsColour": [
+     239,
+     210,
+     190
+    ],
+    "stillsLum": 216.4,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 79,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     588
+    ],
+    "stillsColour": [
+     238,
+     208,
+     188
+    ],
+    "stillsLum": 214.7,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 78,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     589
+    ],
+    "stillsColour": [
+     237,
+     207,
+     186
+    ],
+    "stillsLum": 213.6,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 78,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     590
+    ],
+    "stillsColour": [
+     236,
+     206,
+     185
+    ],
+    "stillsLum": 212.6,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 55,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     591
+    ],
+    "stillsColour": [
+     235,
+     205,
+     185
+    ],
+    "stillsLum": 211.7,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 55,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     592
+    ],
+    "stillsColour": [
+     235,
+     205,
+     183
+    ],
+    "stillsLum": 211.5,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 55,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     593
+    ],
+    "stillsColour": [
+     234,
+     204,
+     182
+    ],
+    "stillsLum": 210.5,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 54,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     594
+    ],
+    "stillsColour": [
+     233,
+     203,
+     181
+    ],
+    "stillsLum": 209.5,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 54,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     595
+    ],
+    "stillsColour": [
+     242,
+     198,
+     176
+    ],
+    "stillsLum": 208.6,
+    "draw": "teeth_lower",
+    "parts": null,
+    "triangleRow": 54,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "firstPointAtRestMm": null
+   },
+   {
+    "at": [
+     800,
+     596
+    ],
+    "stillsColour": [
+     255,
+     183,
+     157
+    ],
+    "stillsLum": 201.6,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10571,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     209,
+     106,
+     107
+    ],
+    "itsLum": 136.9,
+    "facesTheCamera": 0.937,
+    "leansUpDeg": 15.9,
+    "firstPointAtRestMm": [
+     3.2,
+     -89.1,
+     32.2
+    ]
+   },
+   {
+    "at": [
+     800,
+     597
+    ],
+    "stillsColour": [
+     255,
+     180,
+     153
+    ],
+    "stillsLum": 199.3,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10584,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     209,
+     106,
+     107
+    ],
+    "itsLum": 136.9,
+    "facesTheCamera": 0.928,
+    "leansUpDeg": 13.6,
+    "firstPointAtRestMm": [
+     3.2,
+     -89.1,
+     32.2
+    ]
+   },
+   {
+    "at": [
+     800,
+     598
+    ],
+    "stillsColour": [
+     255,
+     177,
+     149
+    ],
+    "stillsLum": 197.1,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10574,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     212,
+     109,
+     110
+    ],
+    "itsLum": 139.9,
+    "facesTheCamera": 0.871,
+    "leansUpDeg": 19.2,
+    "firstPointAtRestMm": [
+     3.7,
+     -90.7,
+     33.4
+    ]
+   }
+  ]
+ },
+ "pitByThePicturesRightCornerColumns876To881Rows528To536": {
+  "still": {
+   "file": "w5F.film.laugh.png",
+   "sha256": "ac7723d37fa04b4432f37df6914d623979bf69398db2b61f4f1a3e0672a30b78"
+  },
+  "head": {
+   "file": "w5.n.film.glb",
+   "sha256": "0f0cf834316f5445624a6402b5a8a3c166697b192bb69c186462dbf93272c6f2",
+   "tier": "film"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "px": [
+   {
+    "at": [
+     876,
+     528
+    ],
+    "stillsColour": [
+     149,
+     64,
+     46
+    ],
+    "stillsLum": 87.4,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10282,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     224,
+     129,
+     127
+    ],
+    "itsLum": 157.2,
+    "facesTheCamera": 0.566,
+    "leansUpDeg": -25.4,
+    "firstPointAtRestMm": [
+     36.1,
+     -89.4,
+     19.4
+    ]
+   },
+   {
+    "at": [
+     877,
+     528
+    ],
+    "stillsColour": [
+     145,
+     62,
+     44
+    ],
+    "stillsLum": 84.8,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10285,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     223,
+     128,
+     126
+    ],
+    "itsLum": 156.2,
+    "facesTheCamera": 0.497,
+    "leansUpDeg": -25.2,
+    "firstPointAtRestMm": [
+     37.2,
+     -89.9,
+     18.1
+    ]
+   },
+   {
+    "at": [
+     878,
+     528
+    ],
+    "stillsColour": [
+     136,
+     56,
+     40
+    ],
+    "stillsLum": 78.1,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10285,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     224,
+     126,
+     125
+    ],
+    "itsLum": 155.2,
+    "facesTheCamera": 0.497,
+    "leansUpDeg": -25.2,
+    "firstPointAtRestMm": [
+     37.2,
+     -89.9,
+     18.1
+    ]
+   },
+   {
+    "at": [
+     879,
+     528
+    ],
+    "stillsColour": [
+     130,
+     52,
+     37
+    ],
+    "stillsLum": 73.6,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10643,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     220,
+     125,
+     123
+    ],
+    "itsLum": 153.2,
+    "facesTheCamera": 0.897,
+    "leansUpDeg": -21.1,
+    "firstPointAtRestMm": [
+     36.9,
+     -90.6,
+     17.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     528
+    ],
+    "stillsColour": [
+     133,
+     54,
+     38
+    ],
+    "stillsLum": 75.8,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10643,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     220,
+     125,
+     123
+    ],
+    "itsLum": 153.2,
+    "facesTheCamera": 0.897,
+    "leansUpDeg": -21.1,
+    "firstPointAtRestMm": [
+     36.9,
+     -90.6,
+     17.3
+    ]
+   },
+   {
+    "at": [
+     881,
+     528
+    ],
+    "stillsColour": [
+     137,
+     56,
+     40
+    ],
+    "stillsLum": 78.4,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10299,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     223,
+     123,
+     123
+    ],
+    "itsLum": 152.9,
+    "facesTheCamera": 0.677,
+    "leansUpDeg": -21.3,
+    "firstPointAtRestMm": [
+     38.2,
+     -90.7,
+     16.5
+    ]
+   },
+   {
+    "at": [
+     876,
+     529
+    ],
+    "stillsColour": [
+     139,
+     58,
+     41
+    ],
+    "stillsLum": 80.3,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10283,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     223,
+     128,
+     126
+    ],
+    "itsLum": 156.2,
+    "facesTheCamera": 0.544,
+    "leansUpDeg": -21.8,
+    "firstPointAtRestMm": [
+     36.1,
+     -89.4,
+     19.4
+    ]
+   },
+   {
+    "at": [
+     877,
+     529
+    ],
+    "stillsColour": [
+     93,
+     31,
+     22
+    ],
+    "stillsLum": 48.5,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22206,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.43,
+    "leansUpDeg": -58.0,
+    "firstPointAtRestMm": [
+     36.0,
+     -90.3,
+     18.4
+    ]
+   },
+   {
+    "at": [
+     878,
+     529
+    ],
+    "stillsColour": [
+     73,
+     21,
+     14
+    ],
+    "stillsLum": 35.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22206,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.43,
+    "leansUpDeg": -58.0,
+    "firstPointAtRestMm": [
+     36.0,
+     -90.3,
+     18.4
+    ]
+   },
+   {
+    "at": [
+     879,
+     529
+    ],
+    "stillsColour": [
+     93,
+     31,
+     22
+    ],
+    "stillsLum": 48.5,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10644,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     220,
+     122,
+     121
+    ],
+    "itsLum": 151.2,
+    "facesTheCamera": 0.898,
+    "leansUpDeg": -21.7,
+    "firstPointAtRestMm": [
+     36.9,
+     -90.6,
+     17.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     529
+    ],
+    "stillsColour": [
+     122,
+     47,
+     34
+    ],
+    "stillsLum": 67.9,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10281,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     220,
+     124,
+     125
+    ],
+    "itsLum": 152.8,
+    "facesTheCamera": 0.992,
+    "leansUpDeg": -3.7,
+    "firstPointAtRestMm": [
+     37.4,
+     -91.0,
+     16.6
+    ]
+   },
+   {
+    "at": [
+     881,
+     529
+    ],
+    "stillsColour": [
+     129,
+     51,
+     37
+    ],
+    "stillsLum": 72.7,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10328,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     221,
+     123,
+     122
+    ],
+    "itsLum": 152.2,
+    "facesTheCamera": 0.979,
+    "leansUpDeg": -2.4,
+    "firstPointAtRestMm": [
+     38.6,
+     -91.0,
+     15.8
+    ]
+   },
+   {
+    "at": [
+     876,
+     530
+    ],
+    "stillsColour": [
+     105,
+     39,
+     28
+    ],
+    "stillsLum": 57.5,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10270,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     221,
+     123,
+     122
+    ],
+    "itsLum": 152.2,
+    "facesTheCamera": 0.19,
+    "leansUpDeg": -30.0,
+    "firstPointAtRestMm": [
+     36.0,
+     -90.3,
+     18.4
+    ]
+   },
+   {
+    "at": [
+     877,
+     530
+    ],
+    "stillsColour": [
+     52,
+     12,
+     10
+    ],
+    "stillsLum": 23.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22206,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.43,
+    "leansUpDeg": -58.0,
+    "firstPointAtRestMm": [
+     36.0,
+     -90.3,
+     18.4
+    ]
+   },
+   {
+    "at": [
+     878,
+     530
+    ],
+    "stillsColour": [
+     54,
+     14,
+     12
+    ],
+    "stillsLum": 25.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22206,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.43,
+    "leansUpDeg": -58.0,
+    "firstPointAtRestMm": [
+     36.0,
+     -90.3,
+     18.4
+    ]
+   },
+   {
+    "at": [
+     879,
+     530
+    ],
+    "stillsColour": [
+     56,
+     16,
+     14
+    ],
+    "stillsLum": 27.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     530
+    ],
+    "stillsColour": [
+     96,
+     35,
+     26
+    ],
+    "stillsLum": 52.2,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     881,
+     530
+    ],
+    "stillsColour": [
+     119,
+     45,
+     32
+    ],
+    "stillsLum": 65.6,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10297,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     220,
+     120,
+     120
+    ],
+    "itsLum": 149.9,
+    "facesTheCamera": 0.867,
+    "leansUpDeg": 12.7,
+    "firstPointAtRestMm": [
+     37.4,
+     -91.2,
+     16.3
+    ]
+   },
+   {
+    "at": [
+     876,
+     531
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     531
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     531
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     531
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     531
+    ],
+    "stillsColour": [
+     85,
+     29,
+     21
+    ],
+    "stillsLum": 44.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     531
+    ],
+    "stillsColour": [
+     118,
+     44,
+     32
+    ],
+    "stillsLum": 64.8,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10326,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     219,
+     121,
+     122
+    ],
+    "itsLum": 150.4,
+    "facesTheCamera": 0.767,
+    "leansUpDeg": -3.8,
+    "firstPointAtRestMm": [
+     37.4,
+     -91.2,
+     16.3
+    ]
+   },
+   {
+    "at": [
+     876,
+     532
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     532
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     532
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     532
+    ],
+    "stillsColour": [
+     53,
+     17,
+     14
+    ],
+    "stillsLum": 27.4,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     532
+    ],
+    "stillsColour": [
+     36,
+     3,
+     2
+    ],
+    "stillsLum": 12.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     532
+    ],
+    "stillsColour": [
+     134,
+     50,
+     37
+    ],
+    "stillsLum": 73.6,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10323,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     217,
+     121,
+     122
+    ],
+    "itsLum": 149.8,
+    "facesTheCamera": 0.192,
+    "leansUpDeg": 47.0,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     876,
+     533
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     533
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     533
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     533
+    ],
+    "stillsColour": [
+     50,
+     15,
+     12
+    ],
+    "stillsLum": 25.1,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     533
+    ],
+    "stillsColour": [
+     54,
+     7,
+     5
+    ],
+    "stillsLum": 20.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     533
+    ],
+    "stillsColour": [
+     141,
+     50,
+     37
+    ],
+    "stillsLum": 75.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22329,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.45,
+    "leansUpDeg": 2.4,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     876,
+     534
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     534
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     534
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     534
+    ],
+    "stillsColour": [
+     44,
+     10,
+     8
+    ],
+    "stillsLum": 19.9,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 21965,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.608,
+    "leansUpDeg": -13.7,
+    "firstPointAtRestMm": [
+     44.4,
+     -90.8,
+     -11.3
+    ]
+   },
+   {
+    "at": [
+     880,
+     534
+    ],
+    "stillsColour": [
+     75,
+     14,
+     10
+    ],
+    "stillsLum": 31.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     534
+    ],
+    "stillsColour": [
+     149,
+     57,
+     42
+    ],
+    "stillsLum": 82.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22329,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.45,
+    "leansUpDeg": 2.4,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     876,
+     535
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     535
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     535
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     535
+    ],
+    "stillsColour": [
+     49,
+     10,
+     8
+    ],
+    "stillsLum": 21.4,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     880,
+     535
+    ],
+    "stillsColour": [
+     99,
+     25,
+     19
+    ],
+    "stillsLum": 46.4,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     535
+    ],
+    "stillsColour": [
+     161,
+     69,
+     51
+    ],
+    "stillsLum": 94.5,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10371,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     217,
+     122,
+     120
+    ],
+    "itsLum": 150.2,
+    "facesTheCamera": 0.543,
+    "leansUpDeg": -34.2,
+    "firstPointAtRestMm": [
+     37.4,
+     -91.2,
+     16.3
+    ]
+   },
+   {
+    "at": [
+     876,
+     536
+    ],
+    "stillsColour": [
+     56,
+     19,
+     17
+    ],
+    "stillsLum": 29.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     877,
+     536
+    ],
+    "stillsColour": [
+     56,
+     19,
+     16
+    ],
+    "stillsLum": 29.7,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     878,
+     536
+    ],
+    "stillsColour": [
+     54,
+     17,
+     15
+    ],
+    "stillsLum": 27.8,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22060,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.957,
+    "leansUpDeg": -13.5,
+    "firstPointAtRestMm": [
+     37.5,
+     -90.8,
+     -24.8
+    ]
+   },
+   {
+    "at": [
+     879,
+     536
+    ],
+    "stillsColour": [
+     53,
+     7,
+     5
+    ],
+    "stillsLum": 20.5,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22330,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.507,
+    "leansUpDeg": -0.3,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     880,
+     536
+    ],
+    "stillsColour": [
+     112,
+     34,
+     25
+    ],
+    "stillsLum": 56.3,
+    "draw": "head",
+    "parts": [
+     5,
+     5,
+     5
+    ],
+    "triangleRow": 22329,
+    "faces": "front",
+    "headsOwnColourPictureThere": null,
+    "itsLum": null,
+    "facesTheCamera": 0.45,
+    "leansUpDeg": 2.4,
+    "firstPointAtRestMm": [
+     36.8,
+     -91.1,
+     16.7
+    ]
+   },
+   {
+    "at": [
+     881,
+     536
+    ],
+    "stillsColour": [
+     101,
+     34,
+     25
+    ],
+    "stillsLum": 53.0,
+    "draw": "head",
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "triangleRow": 10397,
+    "faces": "front",
+    "headsOwnColourPictureThere": [
+     196,
+     104,
+     105
+    ],
+    "itsLum": 131.6,
+    "facesTheCamera": 0.528,
+    "leansUpDeg": -33.4,
+    "firstPointAtRestMm": [
+     37.1,
+     -91.6,
+     15.7
+    ]
+   }
+  ]
+ }
+}

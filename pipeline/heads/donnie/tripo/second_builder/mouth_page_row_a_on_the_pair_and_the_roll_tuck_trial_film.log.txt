@@ -1,0 +1,25 @@
+The second mouth's page rows (tests/world.donnie.mouthpage.test.ts, agent/mouth-inside c95321fa, scratch tree /tmp/w/mi, the tree's own pose: headShare 0.6, yaw 22; his face's front; SwiftShader as the test sets it) on two FITTED film files (the join's fit): the pair in hand, then the trial of lip_roll_tuck.py (not landed). By mouth_page_row_on_a_fitted_film_head.sh. The first try (8:16 AM) did not start (the page's startup check: no approved pictures in the scratch tree) and is not kept.
+
+== base
+mouthrow base head 2bce70721747be1d1fdecfeb6596f27ed541d273ee29d80a6007c258805a701e tip c95321faf83dfef56c5ce473e5ec2281f7d962b4 differ 0 skip-worktree 5315 start 8:38:07 AM free 5859 MB
+vitest exit 1 328 s
+[mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4)): of the 434 px, by the parts' picture: upper teeth 84, skin 350; 13 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): upper teeth 25.8 and 91.5, skin 43.7 and 146.3; right above each dark run stands: skin 117
+[mouthpage] film by the node outline, the rows' own: outline 2736 px in 131 columns; level run 17 px; ends' height 1.015 and 1.035; outer 8 in 100 0.926 and 0.926; fall 0.863 and 0.775; row's light 176.7; dark over the tops 434 px in 117 columns; slits 5 columns; ends' light 0.932 and 0.889
+     × film: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510) 326859ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: dark px over the tooth tops in 117 of 131 columns, the tallest run 8 px: expected 434 to be less than or equal to 0
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed | 13 skipped (26)
+end 8:43:35 AM differ after 0 free 5859 MB
+
+== u1
+mouthrow u1 head a652f079e097ea5e31673fbe584ac55dba1630321ae3e72285a9847a69737758 tip c95321faf83dfef56c5ce473e5ec2281f7d962b4 differ 0 skip-worktree 5315 start 8:43:35 AM free 5859 MB
+vitest exit 1 326 s
+[mouthpage] film the dark over the tooth tops by parts, no bar (B3627 (4)): of the 242 px, by the parts' picture: upper teeth 232, skin 10; 13 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): upper teeth 31.5 and 97.6, skin 58.7 and 124.6; right above each dark run stands: upper teeth 8, skin 42
+[mouthpage] film by the node outline, the rows' own: outline 3040 px in 131 columns; level run 17 px; ends' height 0.870 and 0.883; outer 8 in 100 0.782 and 0.782; fall 0.903 and 0.783; row's light 173.9; dark over the tops 242 px in 50 columns; slits 4 columns; ends' light 0.951 and 0.912
+     × film: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510) 324244ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: dark px over the tooth tops in 50 of 131 columns, the tallest run 9 px: expected 242 to be less than or equal to 0
+ Test Files  1 failed (1)
+      Tests  10 failed | 3 passed | 13 skipped (26)
+end 8:49:01 AM differ after 0 free 5859 MB

@@ -1,0 +1,180 @@
+{
+ "layout": "left half: the sheet's tile (Target). right half: the render. Each half 600 x 680 pixels, 12 grey pixels between.",
+ "pictures": [
+  {
+   "file": "rest_front__pouch_after_862db9de.png",
+   "target": "F3.png, tile F3_rest (pixels [345, 152, 850, 724] of the sheet)",
+   "view": "preset_neutral",
+   "preset": "neutral",
+   "commit": "862db9de91635ee3c75b623bb7dfe9ca18ee4496",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.04,
+    "nearestOtherTileDiffers": 16.13,
+    "same": true
+   }
+  },
+  {
+   "file": "rest_side__pouch_after_862db9de.png",
+   "target": "P3.png, tile P3_profile (pixels [1018, 50, 1451, 541] of the sheet)",
+   "view": "side",
+   "preset": null,
+   "commit": "862db9de91635ee3c75b623bb7dfe9ca18ee4496",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.22,
+    "nearestOtherTileDiffers": 41.93,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh__pouch_after_862db9de.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "preset_open_laugh",
+   "preset": "open laugh",
+   "commit": "862db9de91635ee3c75b623bb7dfe9ca18ee4496",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh_at_the_pages_peak__pouch_after_862db9de.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "page_laugh",
+   "preset": null,
+   "commit": "862db9de91635ee3c75b623bb7dfe9ca18ee4496",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  },
+  {
+   "file": "laugh_at_the_weights_proposed_for_the_page__pouch_after_862db9de.png",
+   "target": "F3.png, tile F3_laugh (pixels [1547, 147, 2049, 716] of the sheet)",
+   "view": "proposed_page_laugh",
+   "preset": null,
+   "commit": "862db9de91635ee3c75b623bb7dfe9ca18ee4496",
+   "changes": 0,
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "targetHalfIsTheTileItClaims": {
+    "wholeFrameInsideTheTile": true,
+    "meanDifferenceOf255": 1.05,
+    "nearestOtherTileDiffers": 16.06,
+    "same": true
+   }
+  }
+ ]
+}

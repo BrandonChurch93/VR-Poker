@@ -1,0 +1,449 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_forward_read.py",
+ "unit": "degrees",
+ "rule": "pupil = points of the ball whose COLOR_0 luminance is under 0.006",
+ "heads": [
+  {
+   "file": "sal-head.rough.glb",
+   "sha256": "5f7840a380618a5db782843022f768f99d545bef8d34825f0de27ea58a563302",
+   "eyes": {
+    "eyeball_L": {
+     "points": 302,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 21.54,
+     "targets": false,
+     "paintedBy": "a picture COLOR_0",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 3366,
+      "whiteLuminance": 0.5782,
+      "discAreaMm2": 697.81,
+      "forwardToHisLeftDeg": 1.06,
+      "forwardDownDeg": -60.89,
+      "fromTheHeadsForwardDeg": 60.89
+     },
+     "black": {
+      "placesFound": 1750,
+      "areaMm2": 24.83,
+      "forwardToHisLeftDeg": 0.23,
+      "forwardDownDeg": 0.96,
+      "fromTheHeadsForwardDeg": 0.99
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    },
+    "eyeball_R": {
+     "points": 302,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 21.54,
+     "targets": false,
+     "paintedBy": "a picture COLOR_0",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 3366,
+      "whiteLuminance": 0.5782,
+      "discAreaMm2": 697.81,
+      "forwardToHisLeftDeg": 1.06,
+      "forwardDownDeg": -60.89,
+      "fromTheHeadsForwardDeg": 60.89
+     },
+     "black": {
+      "placesFound": 1750,
+      "areaMm2": 24.83,
+      "forwardToHisLeftDeg": 0.23,
+      "forwardDownDeg": 0.96,
+      "fromTheHeadsForwardDeg": 0.99
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 0.0,
+   "theTwoBlackForwardsApartDeg": 0.0,
+   "theTwoNodesOwnZApartDeg": 0.0
+  },
+  {
+   "file": "sal-head.film.glb",
+   "sha256": "0a5dfc278ef6f3db8a1ebaa44357c2581935f6c1189f13c1fae743d52f599aed",
+   "eyes": {
+    "eyeball_L": {
+     "points": 456,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 21.54,
+     "targets": false,
+     "paintedBy": "a picture COLOR_0",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 6540,
+      "whiteLuminance": 0.8649,
+      "discAreaMm2": 671.78,
+      "forwardToHisLeftDeg": 0.44,
+      "forwardDownDeg": -58.36,
+      "fromTheHeadsForwardDeg": 58.36
+     },
+     "black": {
+      "placesFound": 1742,
+      "areaMm2": 24.7,
+      "forwardToHisLeftDeg": 0.23,
+      "forwardDownDeg": 0.97,
+      "fromTheHeadsForwardDeg": 1.0
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    },
+    "eyeball_R": {
+     "points": 456,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 21.54,
+     "targets": false,
+     "paintedBy": "a picture COLOR_0",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 6540,
+      "whiteLuminance": 0.8649,
+      "discAreaMm2": 671.78,
+      "forwardToHisLeftDeg": 0.44,
+      "forwardDownDeg": -58.36,
+      "fromTheHeadsForwardDeg": 58.36
+     },
+     "black": {
+      "placesFound": 1742,
+      "areaMm2": 24.7,
+      "forwardToHisLeftDeg": 0.23,
+      "forwardDownDeg": 0.97,
+      "fromTheHeadsForwardDeg": 1.0
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 0.0,
+   "theTwoBlackForwardsApartDeg": 0.0,
+   "theTwoNodesOwnZApartDeg": 0.0
+  },
+  {
+   "file": "vince-head.rough.glb",
+   "sha256": "58bf73b17f19b71a2cf17e8dcf56e59c0e620151b7df35d7baa85f4705718aff",
+   "eyes": {
+    "eyeball_L": {
+     "points": 241,
+     "nodesThatCarryATurn": [
+      "eyeball_L"
+     ],
+     "ballsRadiusMm": 28.0,
+     "targets": false,
+     "paintedBy": "a picture",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 3519,
+      "whiteLuminance": 0.9086,
+      "discAreaMm2": 425.75,
+      "forwardToHisLeftDeg": 5.35,
+      "forwardDownDeg": -14.04,
+      "fromTheHeadsForwardDeg": 15.01
+     },
+     "black": {
+      "placesFound": 3051,
+      "areaMm2": 370.95,
+      "forwardToHisLeftDeg": 5.44,
+      "forwardDownDeg": -13.76,
+      "fromTheHeadsForwardDeg": 14.78
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 7.17,
+      "forwardDownDeg": -14.18,
+      "fromTheHeadsForwardDeg": 15.86
+     }
+    },
+    "eyeball_R": {
+     "points": 241,
+     "nodesThatCarryATurn": [
+      "eyeball_R"
+     ],
+     "ballsRadiusMm": 28.0,
+     "targets": false,
+     "paintedBy": "a picture",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 3366,
+      "whiteLuminance": 0.9105,
+      "discAreaMm2": 369.29,
+      "forwardToHisLeftDeg": -5.89,
+      "forwardDownDeg": -12.98,
+      "fromTheHeadsForwardDeg": 14.24
+     },
+     "black": {
+      "placesFound": 2722,
+      "areaMm2": 296.86,
+      "forwardToHisLeftDeg": -5.13,
+      "forwardDownDeg": -12.17,
+      "fromTheHeadsForwardDeg": 13.19
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": -3.72,
+      "forwardDownDeg": -13.43,
+      "fromTheHeadsForwardDeg": 13.93
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 10.98,
+   "theTwoBlackForwardsApartDeg": 10.42,
+   "theTwoNodesOwnZApartDeg": 10.6
+  },
+  {
+   "file": "vince-head.film.glb",
+   "sha256": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1",
+   "eyes": {
+    "eyeball_L": {
+     "points": 417,
+     "nodesThatCarryATurn": [
+      "eyeball_L"
+     ],
+     "ballsRadiusMm": 28.0,
+     "targets": false,
+     "paintedBy": "a picture",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 9336,
+      "whiteLuminance": 0.9086,
+      "discAreaMm2": 432.4,
+      "forwardToHisLeftDeg": 5.39,
+      "forwardDownDeg": -14.27,
+      "fromTheHeadsForwardDeg": 15.23
+     },
+     "black": {
+      "placesFound": 8543,
+      "areaMm2": 371.4,
+      "forwardToHisLeftDeg": 5.49,
+      "forwardDownDeg": -13.49,
+      "fromTheHeadsForwardDeg": 14.55
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 7.17,
+      "forwardDownDeg": -14.18,
+      "fromTheHeadsForwardDeg": 15.86
+     }
+    },
+    "eyeball_R": {
+     "points": 417,
+     "nodesThatCarryATurn": [
+      "eyeball_R"
+     ],
+     "ballsRadiusMm": 28.0,
+     "targets": false,
+     "paintedBy": "a picture",
+     "pupil": {
+      "pointsFound": 0,
+      "says": "no point under the rule: no number"
+     },
+     "disc": {
+      "placesFound": 9029,
+      "whiteLuminance": 0.9105,
+      "discAreaMm2": 372.85,
+      "forwardToHisLeftDeg": -5.86,
+      "forwardDownDeg": -12.9,
+      "fromTheHeadsForwardDeg": 14.15
+     },
+     "black": {
+      "placesFound": 7934,
+      "areaMm2": 295.62,
+      "forwardToHisLeftDeg": -5.15,
+      "forwardDownDeg": -11.86,
+      "fromTheHeadsForwardDeg": 12.92
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": -3.72,
+      "forwardDownDeg": -13.43,
+      "fromTheHeadsForwardDeg": 13.93
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 11.02,
+   "theTwoBlackForwardsApartDeg": 10.51,
+   "theTwoNodesOwnZApartDeg": 10.6
+  },
+  {
+   "file": "donnie-head.rough.glb",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "eyes": {
+    "eyeball_L": {
+     "points": 110,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 23.64,
+     "targets": false,
+     "paintedBy": " COLOR_0",
+     "pupil": {
+      "pointsFound": 13,
+      "forwardToHisLeftDeg": 6.09,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.1
+     },
+     "disc": {
+      "placesFound": 3456,
+      "whiteLuminance": 0.7989,
+      "discAreaMm2": 289.99,
+      "forwardToHisLeftDeg": 6.09,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.1
+     },
+     "black": {
+      "placesFound": 756,
+      "areaMm2": 66.83,
+      "forwardToHisLeftDeg": 6.09,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.1
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    },
+    "eyeball_R": {
+     "points": 110,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 23.64,
+     "targets": false,
+     "paintedBy": " COLOR_0",
+     "pupil": {
+      "pointsFound": 13,
+      "forwardToHisLeftDeg": -4.25,
+      "forwardDownDeg": -1.32,
+      "fromTheHeadsForwardDeg": 4.45
+     },
+     "disc": {
+      "placesFound": 3600,
+      "whiteLuminance": 0.7331,
+      "discAreaMm2": 286.0,
+      "forwardToHisLeftDeg": -4.25,
+      "forwardDownDeg": -1.32,
+      "fromTheHeadsForwardDeg": 4.45
+     },
+     "black": {
+      "placesFound": 756,
+      "areaMm2": 67.03,
+      "forwardToHisLeftDeg": -4.25,
+      "forwardDownDeg": -1.32,
+      "fromTheHeadsForwardDeg": 4.45
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 10.46,
+   "theTwoBlackForwardsApartDeg": 10.46,
+   "theTwoNodesOwnZApartDeg": 0.0
+  },
+  {
+   "file": "donnie-head.film.glb",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "eyes": {
+    "eyeball_L": {
+     "points": 434,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 23.75,
+     "targets": false,
+     "paintedBy": " COLOR_0",
+     "pupil": {
+      "pointsFound": 49,
+      "forwardToHisLeftDeg": 6.07,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.07
+     },
+     "disc": {
+      "placesFound": 13344,
+      "whiteLuminance": 0.8073,
+      "discAreaMm2": 297.92,
+      "forwardToHisLeftDeg": 6.07,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.07
+     },
+     "black": {
+      "placesFound": 3240,
+      "areaMm2": 68.07,
+      "forwardToHisLeftDeg": 6.07,
+      "forwardDownDeg": 0.23,
+      "fromTheHeadsForwardDeg": 6.07
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    },
+    "eyeball_R": {
+     "points": 434,
+     "nodesThatCarryATurn": [],
+     "ballsRadiusMm": 23.62,
+     "targets": false,
+     "paintedBy": " COLOR_0",
+     "pupil": {
+      "pointsFound": 49,
+      "forwardToHisLeftDeg": -4.23,
+      "forwardDownDeg": -1.31,
+      "fromTheHeadsForwardDeg": 4.43
+     },
+     "disc": {
+      "placesFound": 13608,
+      "whiteLuminance": 0.7198,
+      "discAreaMm2": 306.61,
+      "forwardToHisLeftDeg": -4.23,
+      "forwardDownDeg": -1.31,
+      "fromTheHeadsForwardDeg": 4.43
+     },
+     "black": {
+      "placesFound": 3240,
+      "areaMm2": 70.13,
+      "forwardToHisLeftDeg": -4.23,
+      "forwardDownDeg": -1.31,
+      "fromTheHeadsForwardDeg": 4.43
+     },
+     "nodesOwnZ": {
+      "forwardToHisLeftDeg": 0.0,
+      "forwardDownDeg": -0.0,
+      "fromTheHeadsForwardDeg": 0.0
+     }
+    }
+   },
+   "theTwoDiscForwardsApartDeg": 10.41,
+   "theTwoBlackForwardsApartDeg": 10.41,
+   "theTwoNodesOwnZApartDeg": 0.0
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/black_px_by_owner.py",
+ "trace": {
+  "file": "tr.rough.laugh.json",
+  "sha256": "7f7246b0a11c5f510e226a84122a12365111b4bdc81b19b337a0cfa523f88002"
+ },
+ "still": {
+  "file": "rough.laugh.gl.png",
+  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "tier": "rough"
+ },
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "pxTraced": 18500,
+ "rowsThatOwnTexels": 7241,
+ "pxAt000": 3913,
+ "byOwner": {
+  "the head's own lining": {
+   "px": 1948,
+   "box": [
+    725,
+    525,
+    875,
+    588
+   ],
+   "mmFromTheCamera": {
+    "least": 1189.7,
+    "middle": 1201.9,
+    "most": 1212.3
+   },
+   "rows": 33,
+   "faces": {
+    "front": 1948
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 8899,
+     "px": 214,
+     "pointsAtRestMm": [
+      [
+       -20.7,
+       -98.2,
+       -12.0
+      ],
+      [
+       -16.7,
+       -92.0,
+       -30.0
+      ],
+      [
+       -27.5,
+       -94.0,
+       -12.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8926,
+     "px": 187,
+     "pointsAtRestMm": [
+      [
+       21.7,
+       -90.3,
+       -30.0
+      ],
+      [
+       1.8,
+       -88.9,
+       -36.0
+      ],
+      [
+       18.7,
+       -92.7,
+       -30.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8925,
+     "px": 165,
+     "pointsAtRestMm": [
+      [
+       22.2,
+       -89.8,
+       -30.0
+      ],
+      [
+       1.8,
+       -88.9,
+       -36.0
+      ],
+      [
+       21.7,
+       -90.3,
+       -30.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8901,
+     "px": 148,
+     "pointsAtRestMm": [
+      [
+       -27.5,
+       -94.0,
+       -12.0
+      ],
+      [
+       -20.0,
+       -91.3,
+       -30.0
+      ],
+      [
+       -32.8,
+       -91.9,
+       -12.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8927,
+     "px": 143,
+     "pointsAtRestMm": [
+      [
+       18.7,
+       -92.7,
+       -30.0
+      ],
+      [
+       1.8,
+       -88.9,
+       -36.0
+      ],
+      [
+       14.3,
+       -92.3,
+       -30.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8840,
+     "px": 141,
+     "pointsAtRestMm": [
+      [
+       -31.5,
+       -94.4,
+       6.0
+      ],
+      [
+       -27.5,
+       -94.0,
+       -12.0
+      ],
+      [
+       -32.8,
+       -91.9,
+       -12.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8837,
+     "px": 139,
+     "pointsAtRestMm": [
+      [
+       -23.8,
+       -98.8,
+       6.0
+      ],
+      [
+       -27.5,
+       -94.0,
+       -12.0
+      ],
+      [
+       -31.5,
+       -94.4,
+       6.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 8838,
+     "px": 135,
+     "pointsAtRestMm": [
+      [
+       -23.8,
+       -98.8,
+       6.0
+      ],
+      [
+       -20.7,
+       -98.2,
+       -12.0
+      ],
+      [
+       -27.5,
+       -94.0,
+       -12.0
+      ]
+     ]
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's skin": {
+     "px": 1946,
+     "middleMmBehindTheNearestTriangleOnTheRay": 126.7
+    },
+    "nothing of another owner": {
+     "px": 2,
+     "middleMmBehindTheNearestTriangleOnTheRay": null
+    }
+   }
+  },
+  "draw mouth parts [3]": {
+   "px": 1847,
+   "box": [
+    774,
+    544,
+    852,
+    579
+   ],
+   "mmFromTheCamera": {
+    "least": 1169.5,
+    "middle": 1174.8,
+    "most": 1191.8
+   },
+   "rows": 37,
+   "faces": {
+    "front": 1847
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 249,
+     "px": 118,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 313,
+     "px": 104,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 241,
+     "px": 104,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 257,
+     "px": 100,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 321,
+     "px": 96,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 330,
+     "px": 87,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 329,
+     "px": 84,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 259,
+     "px": 83,
+     "pointsAtRestMm": []
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's own lining": {
+     "px": 1845,
+     "middleMmBehindTheNearestTriangleOnTheRay": 33.1
+    },
+    "draw mouth parts [4]": {
+     "px": 2,
+     "middleMmBehindTheNearestTriangleOnTheRay": 2.6
+    }
+   }
+  },
+  "the head's skin": {
+   "px": 115,
+   "box": [
+    861,
+    529,
+    882,
+    557
+   ],
+   "mmFromTheCamera": {
+    "least": 1150.3,
+    "middle": 1151.6,
+    "most": 1152.3
+   },
+   "rows": 3,
+   "faces": {
+    "front": 115
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 2920,
+     "px": 86,
+     "pointsAtRestMm": [
+      [
+       30.9,
+       -90.3,
+       20.6
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       34.4,
+       -90.9,
+       18.4
+      ]
+     ]
+    },
+    {
+     "triangleRow": 2918,
+     "px": 28,
+     "pointsAtRestMm": [
+      [
+       34.4,
+       -90.9,
+       18.4
+      ],
+      [
+       29.7,
+       -90.2,
+       21.4
+      ],
+      [
+       30.9,
+       -90.3,
+       20.6
+      ]
+     ]
+    },
+    {
+     "triangleRow": 801,
+     "px": 1,
+     "pointsAtRestMm": [
+      [
+       30.4,
+       -89.9,
+       19.8
+      ],
+      [
+       26.6,
+       -89.8,
+       22.8
+      ],
+      [
+       29.6,
+       -89.7,
+       20.6
+      ]
+     ]
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's own lining": {
+     "px": 115,
+     "middleMmBehindTheNearestTriangleOnTheRay": 42.0
+    }
+   }
+  },
+  "draw mouth parts [4]": {
+   "px": 3,
+   "box": [
+    769,
+    585,
+    772,
+    589
+   ],
+   "mmFromTheCamera": {
+    "least": 1184.8,
+    "middle": 1185.5,
+    "most": 1187.1
+   },
+   "rows": 1,
+   "faces": {
+    "front": 3
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 128,
+     "px": 3,
+     "pointsAtRestMm": []
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's own lining": {
+     "px": 3,
+     "middleMmBehindTheNearestTriangleOnTheRay": 6.2
+    }
+   }
+  }
+ }
+}

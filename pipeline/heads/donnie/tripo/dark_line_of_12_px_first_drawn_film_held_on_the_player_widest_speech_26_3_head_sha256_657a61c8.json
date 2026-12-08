@@ -1,0 +1,234 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_first_drawn.py",
+ "still": {
+  "file": "named.film.you+widestSpeech.png",
+  "sha256": "cc563c5ad5b6703d9d01b190d6af6dc92e8920df9543c9d89fec4a43f892f08b"
+ },
+ "head": {
+  "file": "named.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96"
+ },
+ "pose": "you+widestSpeech",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "box": [
+  590,
+  566,
+  602,
+  575
+ ],
+ "darkUnderSum": 60,
+ "darkPx": 13,
+ "darkPxAre": [
+  [
+   592,
+   568
+  ],
+  [
+   593,
+   569
+  ],
+  [
+   593,
+   570
+  ],
+  [
+   594,
+   570
+  ],
+  [
+   594,
+   571
+  ],
+  [
+   595,
+   571
+  ],
+  [
+   596,
+   571
+  ],
+  [
+   596,
+   572
+  ],
+  [
+   597,
+   572
+  ],
+  [
+   597,
+   573
+  ],
+  [
+   598,
+   572
+  ],
+  [
+   598,
+   573
+  ],
+  [
+   599,
+   573
+  ]
+ ],
+ "darkPxWithNothingOfTheDumpDrawn": 0,
+ "drawnFirst": [
+  {
+   "draw": "head",
+   "triangleRow": 14902,
+   "darkPx": 6,
+   "normalTowardTheEye": 0.334,
+   "nextBehindByDraw": {
+    "donnie_skin": 6
+   },
+   "mmToTheNextBehind": [
+    1.8,
+    2.9,
+    3.5
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.5,
+     -172.1,
+     -22.5
+    ],
+    [
+     -37.0,
+     -161.6,
+     -14.0
+    ],
+    [
+     -43.5,
+     -158.4,
+     -17.3
+    ]
+   ],
+   "coloursOfTheHeadsOwnPictureAtItsPoints": [
+    [
+     207,
+     144,
+     137
+    ],
+    [
+     210,
+     145,
+     139
+    ],
+    [
+     208,
+     145,
+     138
+    ]
+   ]
+  },
+  {
+   "draw": "head",
+   "triangleRow": 14912,
+   "darkPx": 5,
+   "normalTowardTheEye": 0.423,
+   "nextBehindByDraw": {
+    "donnie_skin": 5
+   },
+   "mmToTheNextBehind": [
+    0.8,
+    1.8,
+    3.0
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.0,
+     -161.6,
+     -14.0
+    ],
+    [
+     -37.5,
+     -172.1,
+     -22.5
+    ],
+    [
+     -29.4,
+     -178.3,
+     -21.0
+    ]
+   ],
+   "coloursOfTheHeadsOwnPictureAtItsPoints": [
+    [
+     210,
+     145,
+     139
+    ],
+    [
+     207,
+     144,
+     137
+    ],
+    [
+     208,
+     145,
+     138
+    ]
+   ]
+  },
+  {
+   "draw": "head",
+   "triangleRow": 14913,
+   "darkPx": 2,
+   "normalTowardTheEye": 0.614,
+   "nextBehindByDraw": {
+    "donnie_skin": 2
+   },
+   "mmToTheNextBehind": [
+    1.2,
+    1.8,
+    2.3
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.0,
+     -161.6,
+     -14.0
+    ],
+    [
+     -29.4,
+     -178.3,
+     -21.0
+    ],
+    [
+     -28.4,
+     -164.5,
+     -12.4
+    ]
+   ],
+   "coloursOfTheHeadsOwnPictureAtItsPoints": [
+    [
+     210,
+     145,
+     139
+    ],
+    [
+     208,
+     145,
+     138
+    ],
+    [
+     207,
+     144,
+     137
+    ]
+   ]
+  }
+ ]
+}

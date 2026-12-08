@@ -1,0 +1,138 @@
+{
+ "rough": {
+  "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+  "box": [
+   540,
+   490,
+   680,
+   590
+  ],
+  "darkUnder": 60,
+  "a": {
+   "still": "m30.rough.widest.png",
+   "sha256": "7c319548edcb3203c77afab86206bbab5b3e8c6d449b0a2ae02443e53e1464c5",
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "widest",
+    "shapes": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "nearBlackPx": 1517,
+   "nearBlackPxWithSkinAboveAndBelowWithin6Px": 153
+  },
+  "b": {
+   "still": "named.rough.widest.png",
+   "sha256": "4fdd94ccea2f840839a14ce105a2534a601af3d14c775d5a98d6f0042f50fa53",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "tier": "rough",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "widest",
+    "shapes": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "nearBlackPx": 1517,
+   "nearBlackPxWithSkinAboveAndBelowWithin6Px": 153
+  },
+  "pxOfTheBoxThatDiffer": 0,
+  "pxOfTheBox": 14000
+ },
+ "film": {
+  "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+  "box": [
+   540,
+   490,
+   680,
+   590
+  ],
+  "darkUnder": 60,
+  "a": {
+   "still": "m30.film.widest.png",
+   "sha256": "7ebfbca2676ae218919c68b69f3116851bd6fe0e274f4a842a39c451c98b3a4f",
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "widest",
+    "shapes": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "nearBlackPx": 588,
+   "nearBlackPxWithSkinAboveAndBelowWithin6Px": 65
+  },
+  "b": {
+   "still": "named.film.widest.png",
+   "sha256": "2fec7a1894cc4a19ef4f6acd24c3b41e6f9f817ddd44702c10fa14d7ee8be76f",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "tier": "film",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "widest",
+    "shapes": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "nearBlackPx": 588,
+   "nearBlackPxWithSkinAboveAndBelowWithin6Px": 65
+  },
+  "pxOfTheBoxThatDiffer": 0,
+  "pxOfTheBox": 14000
+ }
+}

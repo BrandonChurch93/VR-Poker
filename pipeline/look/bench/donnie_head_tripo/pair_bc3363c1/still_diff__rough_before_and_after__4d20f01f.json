@@ -1,0 +1,120 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "what": "px that differ between the heads' tip's own rough head (b6b751c7) and this branch's (d42a192f), stills of the merge 4d20f01f",
+ "rows": {
+  "rough 3x (9.6 degrees) rest": {
+   "a": "before.rough.rest.png",
+   "b": "after.rough.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 6592,
+    "40": 1895
+   },
+   "boxOfThePxOverTheFirst": [
+    351,
+    187,
+    866,
+    618
+   ],
+   "most": 255
+  },
+  "rough 3x (9.6 degrees) smile": {
+   "a": "before.rough.smile.png",
+   "b": "after.rough.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 9109,
+    "40": 2916
+   },
+   "boxOfThePxOverTheFirst": [
+    351,
+    187,
+    866,
+    618
+   ],
+   "most": 255
+  },
+  "rough 3x (9.6 degrees) laugh": {
+   "a": "before.rough.laugh.png",
+   "b": "after.rough.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 10035,
+    "40": 4003
+   },
+   "boxOfThePxOverTheFirst": [
+    351,
+    187,
+    867,
+    630
+   ],
+   "most": 255
+  },
+  "rough 6x (4.8 degrees) rest": {
+   "a": "before.rough.rest.png",
+   "b": "after.rough.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 19551,
+    "40": 6901
+   },
+   "boxOfThePxOverTheFirst": [
+    63,
+    15,
+    1093,
+    719
+   ],
+   "most": 255
+  },
+  "rough 6x (4.8 degrees) smile": {
+   "a": "before.rough.smile.png",
+   "b": "after.rough.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 19812,
+    "40": 6895
+   },
+   "boxOfThePxOverTheFirst": [
+    63,
+    15,
+    1093,
+    719
+   ],
+   "most": 255
+  },
+  "rough 6x (4.8 degrees) laugh": {
+   "a": "before.rough.laugh.png",
+   "b": "after.rough.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 18763,
+    "40": 7099
+   },
+   "boxOfThePxOverTheFirst": [
+    63,
+    15,
+    1095,
+    719
+   ],
+   "most": 254
+  }
+ }
+}

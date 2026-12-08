@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/frown_lip_hold.py",
+ "says": "a trial; it lands nothing",
+ "writtenBy": "each named shape's sparse list alone written again, every other byte range carried",
+ "tier": "rough",
+ "args": {
+  "shapes": [
+   "mouthFrownLeft",
+   "mouthFrownRight"
+  ],
+  "hold": 1.0,
+  "xIn": 10.0,
+  "xOut": 20.0,
+  "yLow": -92.0,
+  "yFull": -86.0,
+  "yNone": -74.0,
+  "zIn": 8.0,
+  "zOut": 20.0
+ },
+ "in": "donnie-head.rough.glb",
+ "inSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "inBytes": 3550244,
+ "out": "/dev/shm/t/f1.rough.glb",
+ "outSha256": "e04d2941827f19b6d8e587360999b59f2fe1a3b3b7d0e56e8d1553b14a265d53",
+ "outBytes": 3550244,
+ "pointsOfTheUpperSide": 105,
+ "pointsWithTheWholeHold": 18,
+ "byShape": {
+  "mouthFrownLeft": {
+   "pointsChanged": 82,
+   "mostAPointsMoveChangedMm": 1.938,
+   "changedXMostMm": 0.0,
+   "changedZMostMm": 0.0
+  },
+  "mouthFrownRight": {
+   "pointsChanged": 82,
+   "mostAPointsMoveChangedMm": 1.755,
+   "changedXMostMm": 0.0,
+   "changedZMostMm": 0.0
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "otherDrawsBytesSame": true
+}

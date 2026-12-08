@@ -1,0 +1,11632 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/held_px_trace.py",
+ "still": {
+  "file": "named.rough.rest.png",
+  "sha256": "40483fb726afe882b5f01be1da81e945c8de9eebb220980a99f7d7c3a045fbd5"
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "tier": "rough"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "lookHeldOnM": null,
+ "shapesLaid": {
+  "eyeLookDownLeft": 0.45,
+  "eyeLookInLeft": 0.1737,
+  "eyeLookDownRight": 0.45,
+  "eyeLookInRight": 0.2189
+ },
+ "check": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    578.3,
+    393.5
+   ],
+   "stillsColourThere": [
+    6,
+    2,
+    2
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    505.2,
+    393.5
+   ],
+   "stillsColourThere": [
+    255,
+    191,
+    159
+   ]
+  }
+ },
+ "px": [
+  {
+   "at": [
+    494,
+    378
+   ],
+   "colour": [
+    216,
+    131,
+    96
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2208,
+    "points": [
+     2076,
+     2177,
+     2123
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1183.83,
+    "pointsAtRestMm": [
+     [
+      -47.9,
+      8.9,
+      7.4
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ]
+    ],
+    "facesTheCamera": 0.461,
+    "leansUpDeg": 48.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     137,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7896,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 6.34
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7888,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.08
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2319,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 34.27
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    494,
+    379
+   ],
+   "colour": [
+    156,
+    77,
+    52
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2208,
+    "points": [
+     2076,
+     2177,
+     2123
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1182.58,
+    "pointsAtRestMm": [
+     [
+      -47.9,
+      8.9,
+      7.4
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ]
+    ],
+    "facesTheCamera": 0.461,
+    "leansUpDeg": 48.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     137,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7907,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.26
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 105,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 15.64
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 106,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.15
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7888,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.48
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2319,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 34.66
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    494,
+    380
+   ],
+   "colour": [
+    209,
+    171,
+    151
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 80,
+    "points": [
+     53,
+     65,
+     66
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1197.11
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 106,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 2.29
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7906,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 6.81
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5888,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 19.63
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    494,
+    381
+   ],
+   "colour": [
+    212,
+    173,
+    153
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 81,
+    "points": [
+     53,
+     66,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1198.14
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.92
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7506,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 7.35
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5888,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 18.48
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    494,
+    382
+   ],
+   "colour": [
+    215,
+    135,
+    100
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2042,
+    "points": [
+     1854,
+     1489,
+     1911
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1209.3,
+    "pointsAtRestMm": [
+     [
+      -67.4,
+      -3.8,
+      -5.0
+     ],
+     [
+      -62.4,
+      -2.6,
+      -4.5
+     ],
+     [
+      -62.1,
+      -2.2,
+      -4.0
+     ]
+    ],
+    "facesTheCamera": 0.236,
+    "leansUpDeg": -62.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     214,
+     134,
+     128
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 7.32
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    383
+   ],
+   "colour": [
+    255,
+    220,
+    202
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2459,
+    "points": [
+     1559,
+     1428,
+     1489
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1209.39,
+    "pointsAtRestMm": [
+     [
+      -66.0,
+      -3.3,
+      -4.5
+     ],
+     [
+      -60.9,
+      -4.7,
+      -3.1
+     ],
+     [
+      -62.4,
+      -2.6,
+      -4.5
+     ]
+    ],
+    "facesTheCamera": 0.558,
+    "leansUpDeg": 19.3,
+    "coloursOfTheHeadsOwnPictureThere": [
+     206,
+     127,
+     120
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 379,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 7.27
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    384
+   ],
+   "colour": [
+    230,
+    155,
+    121
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 207,
+    "points": [
+     1174,
+     1055,
+     1057
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1208.06,
+    "pointsAtRestMm": [
+     [
+      -66.2,
+      -1.5,
+      -4.3
+     ],
+     [
+      -67.4,
+      -4.4,
+      -4.8
+     ],
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ]
+    ],
+    "facesTheCamera": 0.236,
+    "leansUpDeg": -27.0,
+    "coloursOfTheHeadsOwnPictureThere": [
+     210,
+     132,
+     125
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 379,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.28
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    385
+   ],
+   "colour": [
+    255,
+    203,
+    178
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 394,
+    "points": [
+     1055,
+     998,
+     1057
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1208.31,
+    "pointsAtRestMm": [
+     [
+      -67.4,
+      -4.4,
+      -4.8
+     ],
+     [
+      -65.4,
+      -5.2,
+      -3.4
+     ],
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ]
+    ],
+    "facesTheCamera": 0.441,
+    "leansUpDeg": 25.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     215,
+     134,
+     128
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5992,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 7.72
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    386
+   ],
+   "colour": [
+    255,
+    207,
+    184
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5994,
+    "points": [
+     1057,
+     998,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1207.4,
+    "pointsAtRestMm": [
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ],
+     [
+      -65.4,
+      -5.2,
+      -3.4
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.425,
+    "leansUpDeg": 31.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     218,
+     136,
+     130
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2676,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.34
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    387
+   ],
+   "colour": [
+    255,
+    210,
+    187
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2678,
+    "points": [
+     1057,
+     939,
+     1059
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1206.45,
+    "pointsAtRestMm": [
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ],
+     [
+      -59.6,
+      -5.2,
+      -2.0
+     ]
+    ],
+    "facesTheCamera": 0.739,
+    "leansUpDeg": 8.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     222,
+     138,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 389,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.88
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    388
+   ],
+   "colour": [
+    255,
+    214,
+    193
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 388,
+    "points": [
+     999,
+     1059,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1205.75,
+    "pointsAtRestMm": [
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -59.6,
+      -5.2,
+      -2.0
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.458,
+    "leansUpDeg": 32.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     226,
+     141,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 389,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 9.08
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    389
+   ],
+   "colour": [
+    255,
+    203,
+    177
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5890,
+    "points": [
+     879,
+     999,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.54,
+    "pointsAtRestMm": [
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.403,
+    "leansUpDeg": 39.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     225,
+     140,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2357,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 9.75
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    390
+   ],
+   "colour": [
+    253,
+    191,
+    162
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2318,
+    "points": [
+     1058,
+     999,
+     879
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1203.63,
+    "pointsAtRestMm": [
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ]
+    ],
+    "facesTheCamera": 0.67,
+    "leansUpDeg": 28.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     227,
+     142,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2309,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2316,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.28
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2354,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 9.89
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    494,
+    391
+   ],
+   "colour": [
+    246,
+    178,
+    145
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.41,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.425,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     145,
+     139
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2354,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.09
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    392
+   ],
+   "colour": [
+    217,
+    135,
+    101
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.91,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.424,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     144,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 381,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 6.47
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    393
+   ],
+   "colour": [
+    201,
+    120,
+    87
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1205.42,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.424,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     144,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 381,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 4.74
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    394
+   ],
+   "colour": [
+    172,
+    111,
+    80
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1205.92,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.424,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2352,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.91
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    494,
+    395
+   ],
+   "colour": [
+    151,
+    114,
+    84
+   ],
+   "drawnByThatRule": null,
+   "behindIt": [],
+   "trianglesOnTheRay": 0
+  },
+  {
+   "at": [
+    495,
+    378
+   ],
+   "colour": [
+    225,
+    142,
+    106
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2208,
+    "points": [
+     2076,
+     2177,
+     2123
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1183.04,
+    "pointsAtRestMm": [
+     [
+      -47.9,
+      8.9,
+      7.4
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ]
+    ],
+    "facesTheCamera": 0.461,
+    "leansUpDeg": 48.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     218,
+     136,
+     128
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7534,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.59
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 80,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.5
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 106,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.06
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7888,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.24
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2641,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 38.6
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    495,
+    379
+   ],
+   "colour": [
+    157,
+    78,
+    53
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1181.8,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.548,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     219,
+     136,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7907,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.53
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 80,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 11.76
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 106,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.96
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7519,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 24.39
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2641,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 38.54
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    495,
+    380
+   ],
+   "colour": [
+    226,
+    193,
+    176
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 80,
+    "points": [
+     53,
+     65,
+     66
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.58
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 6.85
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.87
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2641,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 24.47
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    495,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 80,
+    "points": [
+     53,
+     65,
+     66
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1195.61
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 5.48
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.39
+    },
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 22.61
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    495,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 81,
+    "points": [
+     53,
+     66,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1196.63
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 4.12
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7713,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 11.63
+    },
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 21.69
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    495,
+    383
+   ],
+   "colour": [
+    246,
+    203,
+    185
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 82,
+    "points": [
+     54,
+     66,
+     67
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1199.4
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 1.02
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2459,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.93
+    },
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 19.03
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    495,
+    384
+   ],
+   "colour": [
+    255,
+    217,
+    199
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2459,
+    "points": [
+     1559,
+     1428,
+     1489
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1207.87,
+    "pointsAtRestMm": [
+     [
+      -66.0,
+      -3.3,
+      -4.5
+     ],
+     [
+      -60.9,
+      -4.7,
+      -3.1
+     ],
+     [
+      -62.4,
+      -2.6,
+      -4.5
+     ]
+    ],
+    "facesTheCamera": 0.559,
+    "leansUpDeg": 19.3,
+    "coloursOfTheHeadsOwnPictureThere": [
+     198,
+     133,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 379,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 10.42
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    385
+   ],
+   "colour": [
+    241,
+    175,
+    145
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 207,
+    "points": [
+     1174,
+     1055,
+     1057
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1206.75,
+    "pointsAtRestMm": [
+     [
+      -66.2,
+      -1.5,
+      -4.3
+     ],
+     [
+      -67.4,
+      -4.4,
+      -4.8
+     ],
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ]
+    ],
+    "facesTheCamera": 0.237,
+    "leansUpDeg": -27.0,
+    "coloursOfTheHeadsOwnPictureThere": [
+     201,
+     134,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 379,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 11.23
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    386
+   ],
+   "colour": [
+    255,
+    208,
+    187
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5994,
+    "points": [
+     1057,
+     998,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1206.05,
+    "pointsAtRestMm": [
+     [
+      -59.9,
+      -4.9,
+      -2.1
+     ],
+     [
+      -65.4,
+      -5.2,
+      -3.4
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.426,
+    "leansUpDeg": 31.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     211,
+     134,
+     130
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 11.72
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    387
+   ],
+   "colour": [
+    255,
+    214,
+    194
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 388,
+    "points": [
+     999,
+     1059,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1205.46,
+    "pointsAtRestMm": [
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -59.6,
+      -5.2,
+      -2.0
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.458,
+    "leansUpDeg": 32.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     216,
+     136,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.52
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    388
+   ],
+   "colour": [
+    255,
+    217,
+    197
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5890,
+    "points": [
+     879,
+     999,
+     939
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.5,
+    "pointsAtRestMm": [
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -63.0,
+      -7.1,
+      -0.1
+     ]
+    ],
+    "facesTheCamera": 0.403,
+    "leansUpDeg": 39.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     219,
+     138,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 389,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.01
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    389
+   ],
+   "colour": [
+    255,
+    207,
+    184
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2318,
+    "points": [
+     1058,
+     999,
+     879
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1203.51,
+    "pointsAtRestMm": [
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ]
+    ],
+    "facesTheCamera": 0.67,
+    "leansUpDeg": 28.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     140,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2357,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.47
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    390
+   ],
+   "colour": [
+    255,
+    215,
+    194
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2318,
+    "points": [
+     1058,
+     999,
+     879
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1202.96,
+    "pointsAtRestMm": [
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ]
+    ],
+    "facesTheCamera": 0.67,
+    "leansUpDeg": 28.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     226,
+     142,
+     135
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2357,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.42
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    391
+   ],
+   "colour": [
+    255,
+    205,
+    180
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2368,
+    "points": [
+     1058,
+     1116,
+     999
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1202.38,
+    "pointsAtRestMm": [
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -58.1,
+      -6.0,
+      -0.3
+     ]
+    ],
+    "facesTheCamera": 0.572,
+    "leansUpDeg": 28.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     144,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2354,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.19
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    392
+   ],
+   "colour": [
+    254,
+    195,
+    166
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5882,
+    "points": [
+     1116,
+     1058,
+     1051
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1201.89,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.694,
+    "leansUpDeg": 18.4,
+    "coloursOfTheHeadsOwnPictureThere": [
+     229,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2309,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.14
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2307,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.79
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2354,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 11.67
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    495,
+    393
+   ],
+   "colour": [
+    239,
+    166,
+    131
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1203.85,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.425,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     225,
+     145,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2354,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.7
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    394
+   ],
+   "colour": [
+    198,
+    117,
+    85
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.35,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.425,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 381,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 7.14
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    495,
+    395
+   ],
+   "colour": [
+    185,
+    105,
+    74
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2316,
+    "points": [
+     757,
+     879,
+     817
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.86,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -63.0,
+      -8.9,
+      1.0
+     ]
+    ],
+    "facesTheCamera": 0.424,
+    "leansUpDeg": -15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2352,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 4.23
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    378
+   ],
+   "colour": [
+    227,
+    146,
+    110
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1182.27,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.547,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     217,
+     135,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7907,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.78
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 79,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.83
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.87
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 25.24
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2267,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 44.85
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    496,
+    379
+   ],
+   "colour": [
+    163,
+    82,
+    56
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1181.25,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.548,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     218,
+     136,
+     128
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.24
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 79,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 10.25
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 22.55
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 26.81
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2267,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 45.47
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    496,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 80,
+    "points": [
+     53,
+     65,
+     66
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1192.06
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 11.4
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.55
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5863,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 33.06
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 80,
+    "points": [
+     53,
+     65,
+     66
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.08
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 10.05
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7713,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 15.87
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2641,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 29.04
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 81,
+    "points": [
+     53,
+     66,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.1
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 8.69
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7887,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 14.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2641,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 26.73
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    383
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 81,
+    "points": [
+     53,
+     66,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1195.13
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 7.32
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7887,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 11.89
+    },
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 25.0
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    384
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 81,
+    "points": [
+     53,
+     66,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1196.15
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 5.97
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.02
+    },
+    {
+     "draw": "head",
+     "triangleRow": 378,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 24.09
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    385
+   ],
+   "colour": [
+    254,
+    213,
+    198
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 7522,
+    "points": [
+     1283,
+     3129,
+     1427
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1205.19,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -60.5,
+      -4.4,
+      -6.7
+     ],
+     [
+      -60.2,
+      -4.3,
+      -2.4
+     ]
+    ],
+    "facesTheCamera": 0.493,
+    "leansUpDeg": 60.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     203,
+     135,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 379,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 14.74
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    386
+   ],
+   "colour": [
+    255,
+    221,
+    206
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2196,
+    "points": [
+     1427,
+     1291,
+     1283
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1204.14,
+    "pointsAtRestMm": [
+     [
+      -60.2,
+      -4.3,
+      -2.4
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ]
+    ],
+    "facesTheCamera": 0.538,
+    "leansUpDeg": 22.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     204,
+     138,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 15.86
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    387
+   ],
+   "colour": [
+    255,
+    215,
+    197
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2196,
+    "points": [
+     1427,
+     1291,
+     1283
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1203.59,
+    "pointsAtRestMm": [
+     [
+      -60.2,
+      -4.3,
+      -2.4
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ]
+    ],
+    "facesTheCamera": 0.539,
+    "leansUpDeg": 22.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     204,
+     140,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2187,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.49
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2315,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.63
+    },
+    {
+     "draw": "head",
+     "triangleRow": 388,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.67
+    },
+    {
+     "draw": "head",
+     "triangleRow": 198,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.73
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 16.61
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    496,
+    388
+   ],
+   "colour": [
+    255,
+    212,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2315,
+    "points": [
+     1175,
+     1116,
+     1291
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1203.34,
+    "pointsAtRestMm": [
+     [
+      -59.2,
+      -5.4,
+      -1.6
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ]
+    ],
+    "facesTheCamera": 0.31,
+    "leansUpDeg": 20.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     210,
+     136,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2318,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.05
+    },
+    {
+     "draw": "head",
+     "triangleRow": 198,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.14
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 17.06
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    389
+   ],
+   "colour": [
+    255,
+    208,
+    185
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5885,
+    "points": [
+     1291,
+     1116,
+     1359
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1202.47,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ]
+    ],
+    "facesTheCamera": 0.54,
+    "leansUpDeg": 23.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     213,
+     136,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5987,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 16.47
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    390
+   ],
+   "colour": [
+    255,
+    211,
+    189
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5885,
+    "points": [
+     1291,
+     1116,
+     1359
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1201.91,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ]
+    ],
+    "facesTheCamera": 0.541,
+    "leansUpDeg": 23.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     221,
+     138,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 16.76
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    391
+   ],
+   "colour": [
+    255,
+    212,
+    190
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5885,
+    "points": [
+     1291,
+     1116,
+     1359
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1201.34,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ]
+    ],
+    "facesTheCamera": 0.541,
+    "leansUpDeg": 23.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     225,
+     142,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 17.55
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    392
+   ],
+   "colour": [
+    255,
+    204,
+    178
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5885,
+    "points": [
+     1291,
+     1116,
+     1359
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1200.78,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ]
+    ],
+    "facesTheCamera": 0.541,
+    "leansUpDeg": 23.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     144,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2314,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.04
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2305,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.16
+    },
+    {
+     "draw": "head",
+     "triangleRow": 211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 18.33
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    393
+   ],
+   "colour": [
+    247,
+    179,
+    146
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5882,
+    "points": [
+     1116,
+     1058,
+     1051
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1200.82,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.695,
+    "leansUpDeg": 18.4,
+    "coloursOfTheHeadsOwnPictureThere": [
+     229,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 206,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 14.56
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2359,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 15.94
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2360,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 17.96
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    496,
+    394
+   ],
+   "colour": [
+    239,
+    165,
+    131
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2307,
+    "points": [
+     995,
+     879,
+     876
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1201.52,
+    "pointsAtRestMm": [
+     [
+      -52.1,
+      -11.8,
+      6.0
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ],
+     [
+      -54.9,
+      -13.0,
+      5.3
+     ]
+    ],
+    "facesTheCamera": 0.331,
+    "leansUpDeg": -12.0,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     145,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 206,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.73
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    496,
+    395
+   ],
+   "colour": [
+    200,
+    118,
+    85
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5887,
+    "points": [
+     757,
+     876,
+     879
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1202.15,
+    "pointsAtRestMm": [
+     [
+      -56.4,
+      -15.2,
+      4.1
+     ],
+     [
+      -54.9,
+      -13.0,
+      5.3
+     ],
+     [
+      -59.4,
+      -7.0,
+      1.5
+     ]
+    ],
+    "facesTheCamera": 0.063,
+    "leansUpDeg": -19.9,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     145,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 206,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 10.97
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    378
+   ],
+   "colour": [
+    237,
+    161,
+    126
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1181.72,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.548,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     218,
+     136,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7907,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.82
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 78,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.18
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.47
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7804,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 26.98
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 49.61
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    497,
+    379
+   ],
+   "colour": [
+    189,
+    103,
+    72
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1180.69,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.548,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     218,
+     135,
+     127
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 120,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.29
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 4.96
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 79,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.86
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 25.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7521,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 28.78
+    }
+   ],
+   "trianglesOnTheRay": 8
+  },
+  {
+   "at": [
+    497,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 79,
+    "points": [
+     52,
+     65,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.7
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.81
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7887,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.81
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 39.01
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 79,
+    "points": [
+     52,
+     65,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.1
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.07
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 17.49
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2267,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 37.81
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 56,
+    "points": [
+     41,
+     53,
+     54
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.73
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 13.1
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.21
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2267,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 36.78
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    383
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 57,
+    "points": [
+     41,
+     54,
+     42
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1192.81
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 11.68
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 14.48
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5863,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 34.54
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    384
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 32,
+    "points": [
+     29,
+     41,
+     42
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.83
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 10.33
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.61
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7523,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 12.62
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.82
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5863,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 29.51
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    497,
+    385
+   ],
+   "colour": [
+    225,
+    192,
+    176
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 33,
+    "points": [
+     29,
+     42,
+     30
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.74
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 9.08
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.33
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 27.29
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    386
+   ],
+   "colour": [
+    220,
+    186,
+    168
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 189,
+    "points": [
+     17,
+     30,
+     18
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.9
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 190,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.41
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 83,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 2.55
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 8.58
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.8
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 27.33
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    497,
+    387
+   ],
+   "colour": [
+    252,
+    198,
+    176
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 9,
+    "points": [
+     5,
+     18,
+     6
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.05
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 190,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.72
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2196,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.46
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 28.38
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    388
+   ],
+   "colour": [
+    249,
+    193,
+    171
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 166,
+    "points": [
+     103,
+     6,
+     7
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1194.13
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 10,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 0.19
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2196,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 7.83
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 28.5
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    497,
+    389
+   ],
+   "colour": [
+    255,
+    212,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2196,
+    "points": [
+     1427,
+     1291,
+     1283
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1201.41,
+    "pointsAtRestMm": [
+     [
+      -60.2,
+      -4.3,
+      -2.4
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ]
+    ],
+    "facesTheCamera": 0.54,
+    "leansUpDeg": 22.8,
+    "coloursOfTheHeadsOwnPictureThere": [
+     212,
+     136,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2640,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 21.42
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    390
+   ],
+   "colour": [
+    255,
+    208,
+    185
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2271,
+    "points": [
+     1283,
+     1291,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1200.8,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.542,
+    "leansUpDeg": 25.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     136,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 22.63
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    391
+   ],
+   "colour": [
+    255,
+    206,
+    183
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2312,
+    "points": [
+     1291,
+     1359,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1200.21,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.519,
+    "leansUpDeg": 22.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     216,
+     137,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 25.65
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    392
+   ],
+   "colour": [
+    255,
+    209,
+    186
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2312,
+    "points": [
+     1291,
+     1359,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.64,
+    "pointsAtRestMm": [
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.519,
+    "leansUpDeg": 22.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     139,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 28.65
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    393
+   ],
+   "colour": [
+    250,
+    186,
+    154
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2305,
+    "points": [
+     1116,
+     1051,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.5,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.474,
+    "leansUpDeg": 0.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     229,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 31.23
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    394
+   ],
+   "colour": [
+    237,
+    163,
+    128
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2305,
+    "points": [
+     1116,
+     1051,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.49,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.474,
+    "leansUpDeg": 0.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     145,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 33.69
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    497,
+    395
+   ],
+   "colour": [
+    225,
+    144,
+    109
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5882,
+    "points": [
+     1116,
+     1058,
+     1051
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.42,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -57.7,
+      -8.1,
+      3.2
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.696,
+    "leansUpDeg": 18.4,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     145,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2363,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 36.23
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    378
+   ],
+   "colour": [
+    114,
+    51,
+    33
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2185,
+    "points": [
+     2123,
+     2221,
+     2178
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1180.76,
+    "pointsAtRestMm": [
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -42.3,
+      10.1,
+      7.3
+     ]
+    ],
+    "facesTheCamera": 0.56,
+    "leansUpDeg": -1.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     217,
+     134,
+     128
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7907,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 6.26
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 78,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 7.94
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 27.49
+    },
+    {
+     "draw": "head",
+     "triangleRow": 8266,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 29.13
+    },
+    {
+     "draw": "head",
+     "triangleRow": 60,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 56.02
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    498,
+    379
+   ],
+   "colour": [
+    204,
+    149,
+    123
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5845,
+    "points": [
+     2230,
+     2123,
+     2177
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1180.14,
+    "pointsAtRestMm": [
+     [
+      -38.9,
+      8.3,
+      6.8
+     ],
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -43.0,
+      8.3,
+      7.9
+     ]
+    ],
+    "facesTheCamera": 0.548,
+    "leansUpDeg": 47.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     217,
+     134,
+     126
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 120,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 1.1
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2200,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 4.14
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 79,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.1
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 27.91
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7802,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 29.85
+    }
+   ],
+   "trianglesOnTheRay": 8
+  },
+  {
+   "at": [
+    498,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 79,
+    "points": [
+     52,
+     65,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.49
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.07
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7802,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.95
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 45.13
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 54,
+    "points": [
+     40,
+     52,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.91
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.31
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7992,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.12
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 43.9
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 30,
+    "points": [
+     28,
+     40,
+     41
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.41
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 16.47
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.01
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 42.58
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    383
+   ],
+   "colour": [
+    226,
+    193,
+    176
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 187,
+    "points": [
+     16,
+     29,
+     17
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.41
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 16.13
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7897,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 17.36
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 41.77
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    384
+   ],
+   "colour": [
+    34,
+    16,
+    15
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 187,
+    "points": [
+     16,
+     29,
+     17
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.07
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 15.97
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.25
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 41.3
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    385
+   ],
+   "colour": [
+    30,
+    14,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 7,
+    "points": [
+     4,
+     17,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.68
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 15.27
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 15.72
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 40.88
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    386
+   ],
+   "colour": [
+    29,
+    13,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 163,
+    "points": [
+     101,
+     5,
+     102
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.29
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 13.29
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.48
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5863,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 39.3
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    387
+   ],
+   "colour": [
+    27,
+    12,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 164,
+    "points": [
+     102,
+     5,
+     6
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.39
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.83
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 12.74
+    },
+    {
+     "draw": "head",
+     "triangleRow": 43,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 37.62
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    10
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 164,
+    "points": [
+     102,
+     5,
+     6
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1192.57
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 190,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 4.06
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 83,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 7.65
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2196,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.31
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 84,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 9.63
+    },
+    {
+     "draw": "head",
+     "triangleRow": 25,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 38.5
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    498,
+    389
+   ],
+   "colour": [
+    23,
+    10,
+    9
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 166,
+    "points": [
+     103,
+     6,
+     7
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.92
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 10,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 2.18
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2196,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 6.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 25,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 39.48
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    498,
+    390
+   ],
+   "colour": [
+    247,
+    186,
+    161
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2271,
+    "points": [
+     1283,
+     1291,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.77,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.542,
+    "leansUpDeg": 25.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     211,
+     136,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 25,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 35.98
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    391
+   ],
+   "colour": [
+    255,
+    208,
+    186
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2271,
+    "points": [
+     1283,
+     1291,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1199.15,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.542,
+    "leansUpDeg": 25.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     214,
+     135,
+     131
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 25,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 38.96
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    392
+   ],
+   "colour": [
+    255,
+    206,
+    182
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2271,
+    "points": [
+     1283,
+     1291,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1198.54,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.543,
+    "leansUpDeg": 25.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     222,
+     138,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 25,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 41.94
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    393
+   ],
+   "colour": [
+    247,
+    179,
+    147
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 197,
+    "points": [
+     1113,
+     1354,
+     1359
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1198.16,
+    "pointsAtRestMm": [
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ],
+     [
+      -55.7,
+      -7.9,
+      3.6
+     ]
+    ],
+    "facesTheCamera": 0.557,
+    "leansUpDeg": 12.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     227,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5891,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 42.99
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    394
+   ],
+   "colour": [
+    235,
+    158,
+    123
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2305,
+    "points": [
+     1116,
+     1051,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1198.06,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.474,
+    "leansUpDeg": 0.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     144,
+     137
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5891,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 43.38
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    498,
+    395
+   ],
+   "colour": [
+    229,
+    150,
+    114
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2305,
+    "points": [
+     1116,
+     1051,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1198.06,
+    "pointsAtRestMm": [
+     [
+      -57.0,
+      -7.6,
+      2.9
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.474,
+    "leansUpDeg": 0.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     145,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5891,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 43.68
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    499,
+    378
+   ],
+   "colour": [
+    104,
+    45,
+    29
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 132,
+    "points": [
+     2221,
+     2116,
+     2077
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1178.4,
+    "pointsAtRestMm": [
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -31.1,
+      6.4,
+      6.2
+     ],
+     [
+      -34.2,
+      17.0,
+      15.1
+     ]
+    ],
+    "facesTheCamera": 0.549,
+    "leansUpDeg": -53.1,
+    "coloursOfTheHeadsOwnPictureThere": [
+     211,
+     131,
+     124
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 8.01
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 78,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 9.1
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7801,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 31.86
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 31.91
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 62.41
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    499,
+    379
+   ],
+   "colour": [
+    212,
+    173,
+    153
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2185,
+    "points": [
+     2123,
+     2221,
+     2178
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1179.68,
+    "pointsAtRestMm": [
+     [
+      -42.8,
+      9.4,
+      7.6
+     ],
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -42.3,
+      10.1,
+      7.3
+     ]
+    ],
+    "facesTheCamera": 0.56,
+    "leansUpDeg": -1.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     217,
+     134,
+     126
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 0.0
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 78,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.37
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7801,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 30.2
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 107,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 30.43
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 60.89
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    499,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 79,
+    "points": [
+     52,
+     65,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.29
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7801,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.9
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.22
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 51.75
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 54,
+    "points": [
+     40,
+     52,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.75
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7802,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.92
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 20.12
+    },
+    {
+     "draw": "head",
+     "triangleRow": 60,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.25
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 31,
+    "points": [
+     28,
+     41,
+     29
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.15
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.08
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7992,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.11
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 48.78
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    383
+   ],
+   "colour": [
+    176,
+    138,
+    118
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 186,
+    "points": [
+     16,
+     28,
+     29
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.96
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.61
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.63
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 48.16
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    384
+   ],
+   "colour": [
+    29,
+    14,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 6,
+    "points": [
+     4,
+     16,
+     17
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.61
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 17.59
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.34
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 47.69
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    385
+   ],
+   "colour": [
+    30,
+    15,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.43
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.4
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.88
+    },
+    {
+     "draw": "head",
+     "triangleRow": 169,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 47.05
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    386
+   ],
+   "colour": [
+    29,
+    13,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.22
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 14.24
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 16.45
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2071,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 48.5
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    387
+   ],
+   "colour": [
+    27,
+    12,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 163,
+    "points": [
+     101,
+     5,
+     102
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.01
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.09
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 15.03
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2071,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.03
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    11
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 164,
+    "points": [
+     102,
+     5,
+     6
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.02
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 9.72
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 13.38
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.17
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    389
+   ],
+   "colour": [
+    23,
+    10,
+    9
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 165,
+    "points": [
+     102,
+     6,
+     103
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1192.2
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 7.19
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 84,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 9.93
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 49.57
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    390
+   ],
+   "colour": [
+    21,
+    9,
+    8
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 166,
+    "points": [
+     103,
+     6,
+     7
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.7
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 191,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 4.27
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2196,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 5.01
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 48.66
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    391
+   ],
+   "colour": [
+    19,
+    7,
+    7
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 166,
+    "points": [
+     103,
+     6,
+     7
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1195.71
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 12,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 1.66
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2271,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 2.42
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 47.23
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    499,
+    392
+   ],
+   "colour": [
+    255,
+    201,
+    179
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2271,
+    "points": [
+     1283,
+     1291,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1197.52,
+    "pointsAtRestMm": [
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -57.5,
+      -6.3,
+      0.6
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.543,
+    "leansUpDeg": 25.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     212,
+     128,
+     127
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 45.95
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    499,
+    393
+   ],
+   "colour": [
+    255,
+    194,
+    166
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2214,
+    "points": [
+     1113,
+     1283,
+     1354
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1197.16,
+    "pointsAtRestMm": [
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ],
+     [
+      -53.7,
+      -7.5,
+      3.7
+     ]
+    ],
+    "facesTheCamera": 0.591,
+    "leansUpDeg": 15.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     141,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 46.52
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    499,
+    394
+   ],
+   "colour": [
+    232,
+    152,
+    117
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1196.79,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.544,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     144,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 47.09
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    499,
+    395
+   ],
+   "colour": [
+    227,
+    147,
+    111
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2302,
+    "points": [
+     934,
+     1113,
+     1051
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1197.03,
+    "pointsAtRestMm": [
+     [
+      -46.8,
+      -12.4,
+      6.2
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -53.4,
+      -10.2,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.609,
+    "leansUpDeg": -5.5,
+    "coloursOfTheHeadsOwnPictureThere": [
+     231,
+     145,
+     138
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 47.06
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    500,
+    378
+   ],
+   "colour": [
+    103,
+    44,
+    29
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 132,
+    "points": [
+     2221,
+     2116,
+     2077
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1178.07,
+    "pointsAtRestMm": [
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -31.1,
+      6.4,
+      6.2
+     ],
+     [
+      -34.2,
+      17.0,
+      15.1
+     ]
+    ],
+    "facesTheCamera": 0.549,
+    "leansUpDeg": -53.1,
+    "coloursOfTheHeadsOwnPictureThere": [
+     211,
+     131,
+     124
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2211,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 1.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 120,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 1.79
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 7.25
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 77,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 31.9
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 33.64
+    }
+   ],
+   "trianglesOnTheRay": 8
+  },
+  {
+   "at": [
+    500,
+    379
+   ],
+   "colour": [
+    211,
+    173,
+    152
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.76
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 23.12
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.31
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 56.18
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 78,
+    "points": [
+     52,
+     64,
+     65
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.1
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 22.69
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.32
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 55.45
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 54,
+    "points": [
+     40,
+     52,
+     53
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.59
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7798,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.55
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 22.19
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.57
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    382
+   ],
+   "colour": [
+    230,
+    198,
+    182
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 186,
+    "points": [
+     16,
+     28,
+     29
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.84
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.76
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.3
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 53.94
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    383
+   ],
+   "colour": [
+    51,
+    26,
+    22
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 186,
+    "points": [
+     16,
+     28,
+     29
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.51
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.83
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 20.99
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 53.88
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    384
+   ],
+   "colour": [
+    32,
+    16,
+    15
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 6,
+    "points": [
+     4,
+     16,
+     17
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.14
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.83
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 20.72
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.63
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    385
+   ],
+   "colour": [
+    31,
+    15,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.36
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 17.28
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.86
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.91
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    386
+   ],
+   "colour": [
+    29,
+    14,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.15
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 15.17
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.43
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.63
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    387
+   ],
+   "colour": [
+    27,
+    12,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.94
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 13.04
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.37
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    11
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 163,
+    "points": [
+     101,
+     5,
+     102
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.73
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.89
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 15.58
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.16
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    389
+   ],
+   "colour": [
+    23,
+    10,
+    10
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 140,
+    "points": [
+     90,
+     102,
+     103
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.67
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.6
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 53.81
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    390
+   ],
+   "colour": [
+    21,
+    9,
+    8
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 141,
+    "points": [
+     90,
+     103,
+     91
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.88
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 6.04
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 84,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 10.18
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 53.19
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    391
+   ],
+   "colour": [
+    19,
+    8,
+    7
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 167,
+    "points": [
+     103,
+     7,
+     104
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.48
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2271,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 3.62
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 192,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 4.91
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5872,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 52.17
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    392
+   ],
+   "colour": [
+    251,
+    185,
+    155
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 168,
+    "points": [
+     104,
+     7,
+     8
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1195.56
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2214,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 0.95
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 12,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 2.08
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.55
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    500,
+    393
+   ],
+   "colour": [
+    255,
+    204,
+    177
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5846,
+    "points": [
+     1113,
+     1167,
+     1283
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1195.96,
+    "pointsAtRestMm": [
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ]
+    ],
+    "facesTheCamera": 0.398,
+    "leansUpDeg": 31.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     220,
+     137,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.35
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    500,
+    394
+   ],
+   "colour": [
+    242,
+    168,
+    132
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1195.61,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.545,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     232,
+     144,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.91
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    500,
+    395
+   ],
+   "colour": [
+    226,
+    143,
+    107
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5880,
+    "points": [
+     934,
+     1110,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1195.87,
+    "pointsAtRestMm": [
+     [
+      -46.8,
+      -12.4,
+      6.2
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.481,
+    "leansUpDeg": -15.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     232,
+     144,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2358,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 50.86
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    501,
+    378
+   ],
+   "colour": [
+    104,
+    45,
+    29
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 132,
+    "points": [
+     2221,
+     2116,
+     2077
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1177.75,
+    "pointsAtRestMm": [
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -31.1,
+      6.4,
+      6.2
+     ],
+     [
+      -34.2,
+      17.0,
+      15.1
+     ]
+    ],
+    "facesTheCamera": 0.549,
+    "leansUpDeg": -53.1,
+    "coloursOfTheHeadsOwnPictureThere": [
+     214,
+     131,
+     124
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2207,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 1.32
+    },
+    {
+     "draw": "head",
+     "triangleRow": 120,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 2.47
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 6.48
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 77,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 8.06
+    },
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 30.98
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 34.88
+    }
+   ],
+   "trianglesOnTheRay": 8
+  },
+  {
+   "at": [
+    501,
+    379
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.1
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 22.54
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 25.88
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2500,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.54
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.39
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 22.17
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.95
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 58.68
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 53,
+    "points": [
+     39,
+     52,
+     40
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.74
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.73
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.95
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2072,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.95
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    382
+   ],
+   "colour": [
+    233,
+    201,
+    186
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 184,
+    "points": [
+     15,
+     27,
+     28
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.92
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.79
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.13
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.73
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    383
+   ],
+   "colour": [
+    86,
+    55,
+    44
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 185,
+    "points": [
+     15,
+     28,
+     16
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.73
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.26
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 22.68
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 58.43
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    384
+   ],
+   "colour": [
+    30,
+    15,
+    15
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 5,
+    "points": [
+     3,
+     16,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.53
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.2
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 22.24
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.14
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    385
+   ],
+   "colour": [
+    31,
+    15,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 160,
+    "points": [
+     100,
+     3,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.54
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 17.81
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.59
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2295,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.64
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    386
+   ],
+   "colour": [
+    29,
+    14,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 161,
+    "points": [
+     100,
+     4,
+     101
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.19
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 15.84
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 20.3
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.3
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    387
+   ],
+   "colour": [
+    27,
+    12,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 162,
+    "points": [
+     101,
+     4,
+     5
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.87
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 13.84
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.98
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 58.91
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    11
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 163,
+    "points": [
+     101,
+     5,
+     102
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.66
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 11.73
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.56
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 58.41
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    389
+   ],
+   "colour": [
+    23,
+    10,
+    9
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 123,
+    "points": [
+     0,
+     89,
+     90
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.59
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 9.49
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 15.99
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.77
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    390
+   ],
+   "colour": [
+    19,
+    8,
+    7
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 124,
+    "points": [
+     0,
+     90,
+     91
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.73
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 7.04
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.22
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 56.93
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    391
+   ],
+   "colour": [
+    156,
+    122,
+    102
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 125,
+    "points": [
+     0,
+     91,
+     92
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1191.99
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7522,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 4.46
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 85,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 10.01
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 55.96
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    392
+   ],
+   "colour": [
+    17,
+    7,
+    6
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 125,
+    "points": [
+     0,
+     91,
+     92
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1193.47
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5846,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 2.01
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 192,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 5.18
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.72
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    393
+   ],
+   "colour": [
+    255,
+    215,
+    194
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5846,
+    "points": [
+     1113,
+     1167,
+     1283
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1194.49,
+    "pointsAtRestMm": [
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -49.4,
+      -7.0,
+      3.3
+     ]
+    ],
+    "facesTheCamera": 0.399,
+    "leansUpDeg": 31.2,
+    "coloursOfTheHeadsOwnPictureThere": [
+     222,
+     137,
+     132
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 168,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 1.55
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 12,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 3.41
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 53.92
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    501,
+    394
+   ],
+   "colour": [
+    254,
+    191,
+    160
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1194.43,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.545,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     141,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.2
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    501,
+    395
+   ],
+   "colour": [
+    225,
+    141,
+    105
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5880,
+    "points": [
+     934,
+     1110,
+     1113
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1194.54,
+    "pointsAtRestMm": [
+     [
+      -46.8,
+      -12.4,
+      6.2
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ]
+    ],
+    "facesTheCamera": 0.482,
+    "leansUpDeg": -15.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     232,
+     144,
+     136
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 54.31
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    502,
+    378
+   ],
+   "colour": [
+    91,
+    38,
+    24
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 132,
+    "points": [
+     2221,
+     2116,
+     2077
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1177.43,
+    "pointsAtRestMm": [
+     [
+      -38.8,
+      8.3,
+      6.8
+     ],
+     [
+      -31.1,
+      6.4,
+      6.2
+     ],
+     [
+      -34.2,
+      17.0,
+      15.1
+     ]
+    ],
+    "facesTheCamera": 0.55,
+    "leansUpDeg": -53.1,
+    "coloursOfTheHeadsOwnPictureThere": [
+     212,
+     130,
+     124
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5842,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 1.31
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5839,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 3.03
+    },
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 5.72
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 77,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 7.71
+    },
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 30.07
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 36.12
+    }
+   ],
+   "trianglesOnTheRay": 8
+  },
+  {
+   "at": [
+    502,
+    379
+   ],
+   "colour": [
+    236,
+    206,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.43
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.98
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 27.47
+    },
+    {
+     "draw": "head",
+     "triangleRow": 283,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.85
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    380
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.72
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.6
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 26.53
+    },
+    {
+     "draw": "head",
+     "triangleRow": 283,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.43
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 53,
+    "points": [
+     39,
+     52,
+     40
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.05
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.19
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 25.56
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.02
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 29,
+    "points": [
+     27,
+     40,
+     28
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.32
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.18
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.64
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 60.98
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    383
+   ],
+   "colour": [
+    175,
+    137,
+    117
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 185,
+    "points": [
+     15,
+     28,
+     16
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.18
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.89
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.14
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.36
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    384
+   ],
+   "colour": [
+    32,
+    16,
+    15
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 4,
+    "points": [
+     3,
+     15,
+     16
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.99
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.4
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.69
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.79
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    385
+   ],
+   "colour": [
+    31,
+    15,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 160,
+    "points": [
+     100,
+     3,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.79
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8260,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.34
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.25
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 62.27
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    386
+   ],
+   "colour": [
+    29,
+    14,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 160,
+    "points": [
+     100,
+     3,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.43
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7989,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.32
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.97
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.92
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    387
+   ],
+   "colour": [
+    27,
+    13,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 161,
+    "points": [
+     100,
+     4,
+     101
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.08
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 14.34
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 20.68
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.56
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    11
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 161,
+    "points": [
+     100,
+     4,
+     101
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.73
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.37
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.39
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.2
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    389
+   ],
+   "colour": [
+    22,
+    9,
+    9
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 123,
+    "points": [
+     0,
+     89,
+     90
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.61
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.18
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 17.88
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 60.61
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    390
+   ],
+   "colour": [
+    18,
+    7,
+    7
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 123,
+    "points": [
+     0,
+     89,
+     90
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.69
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 7.79
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 16.16
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.83
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    391
+   ],
+   "colour": [
+    15,
+    5,
+    5
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 124,
+    "points": [
+     0,
+     90,
+     91
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.85
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 5.32
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.37
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 58.95
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    392
+   ],
+   "colour": [
+    14,
+    5,
+    5
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 125,
+    "points": [
+     0,
+     91,
+     92
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1192.21
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5846,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 1.8
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 85,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 9.73
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.81
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    393
+   ],
+   "colour": [
+    254,
+    190,
+    160
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1193.15,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.546,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     224,
+     136,
+     129
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 126,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 0.64
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 193,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 5.76
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.09
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    394
+   ],
+   "colour": [
+    255,
+    200,
+    173
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1193.25,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.546,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     230,
+     140,
+     133
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 169,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 3.27
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 13,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 4.92
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2636,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.21
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    502,
+    395
+   ],
+   "colour": [
+    227,
+    143,
+    107
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2301,
+    "points": [
+     934,
+     1050,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1193.53,
+    "pointsAtRestMm": [
+     [
+      -46.8,
+      -12.4,
+      6.2
+     ],
+     [
+      -42.8,
+      -8.6,
+      5.0
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.645,
+    "leansUpDeg": -10.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     232,
+     142,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 57.09
+    }
+   ],
+   "trianglesOnTheRay": 2
+  },
+  {
+   "at": [
+    503,
+    378
+   ],
+   "colour": [
+    91,
+    38,
+    24
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 5839,
+    "points": [
+     2222,
+     2279,
+     2271
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1180.48,
+    "pointsAtRestMm": [
+     [
+      -36.0,
+      5.5,
+      5.6
+     ],
+     [
+      -38.8,
+      6.8,
+      6.8
+     ],
+     [
+      -39.9,
+      5.8,
+      5.0
+     ]
+    ],
+    "facesTheCamera": 0.255,
+    "leansUpDeg": -75.0,
+    "coloursOfTheHeadsOwnPictureThere": [
+     216,
+     132,
+     126
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7889,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 1.59
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 76,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 4.0
+    },
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 25.79
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 33.99
+    },
+    {
+     "draw": "head",
+     "triangleRow": 283,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 69.08
+    }
+   ],
+   "trianglesOnTheRay": 6
+  },
+  {
+   "at": [
+    503,
+    379
+   ],
+   "colour": [
+    236,
+    206,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1184.77
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.41
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 29.05
+    },
+    {
+     "draw": "head",
+     "triangleRow": 283,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.65
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    380
+   ],
+   "colour": [
+    236,
+    206,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 77,
+    "points": [
+     51,
+     64,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.05
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 21.04
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 28.12
+    },
+    {
+     "draw": "head",
+     "triangleRow": 283,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.24
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    381
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 52,
+    "points": [
+     39,
+     51,
+     52
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.36
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8436,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 20.65
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 27.17
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 63.87
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    382
+   ],
+   "colour": [
+    236,
+    205,
+    192
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 28,
+    "points": [
+     27,
+     39,
+     40
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.69
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.61
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 26.19
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 63.78
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    383
+   ],
+   "colour": [
+    216,
+    181,
+    163
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 184,
+    "points": [
+     15,
+     27,
+     28
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.63
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.24
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 25.61
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.08
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    384
+   ],
+   "colour": [
+    36,
+    17,
+    16
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 185,
+    "points": [
+     15,
+     28,
+     16
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.44
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8057,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 19.01
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 108,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 25.15
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.51
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    385
+   ],
+   "colour": [
+    31,
+    15,
+    14
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 5,
+    "points": [
+     3,
+     16,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.23
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8623,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 18.56
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 24.72
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.95
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    386
+   ],
+   "colour": [
+    29,
+    14,
+    13
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 160,
+    "points": [
+     100,
+     3,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1185.68
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 8260,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 16.83
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 23.63
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.74
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    387
+   ],
+   "colour": [
+    27,
+    13,
+    12
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 160,
+    "points": [
+     100,
+     3,
+     4
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.33
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7989,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 14.82
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 22.34
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 64.33
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    388
+   ],
+   "colour": [
+    25,
+    11,
+    11
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 161,
+    "points": [
+     100,
+     4,
+     101
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1186.98
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 12.84
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 21.05
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 63.92
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    389
+   ],
+   "colour": [
+    23,
+    10,
+    9
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 122,
+    "points": [
+     0,
+     88,
+     89
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1187.75
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 10.75
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 19.65
+    },
+    {
+     "draw": "head",
+     "triangleRow": 2460,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 63.39
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    390
+   ],
+   "colour": [
+    18,
+    7,
+    6
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 122,
+    "points": [
+     0,
+     88,
+     89
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1188.74
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7525,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 8.45
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 18.02
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5921,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 62.64
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    391
+   ],
+   "colour": [
+    14,
+    5,
+    5
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 123,
+    "points": [
+     0,
+     89,
+     90
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1189.79
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 7524,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 5.42
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 16.34
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 61.79
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    392
+   ],
+   "colour": [
+    11,
+    4,
+    4
+   ],
+   "drawnByThatRule": {
+    "draw": "eyeball_R",
+    "triangleRow": 124,
+    "points": [
+     0,
+     90,
+     91
+    ],
+    "parts": null,
+    "faces": "front",
+    "mmFromTheCamera": 1190.96
+   },
+   "behindIt": [
+    {
+     "draw": "head",
+     "triangleRow": 5846,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "front",
+     "mmBehindTheNearest": 1.59
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 109,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 14.53
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 60.7
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    393
+   ],
+   "colour": [
+    255,
+    209,
+    185
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2198,
+    "points": [
+     1167,
+     1113,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1191.98,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -52.4,
+      -8.4,
+      4.7
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.546,
+    "leansUpDeg": -3.6,
+    "coloursOfTheHeadsOwnPictureThere": [
+     228,
+     138,
+     130
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 126,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 0.51
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 85,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 9.89
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.76
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    394
+   ],
+   "colour": [
+    255,
+    203,
+    176
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2217,
+    "points": [
+     1167,
+     1110,
+     1050
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1192.17,
+    "pointsAtRestMm": [
+     [
+      -43.0,
+      -7.0,
+      5.0
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ],
+     [
+      -42.8,
+      -8.6,
+      5.0
+     ]
+    ],
+    "facesTheCamera": 0.616,
+    "leansUpDeg": -26.0,
+    "coloursOfTheHeadsOwnPictureThere": [
+     232,
+     141,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 126,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 2.01
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 193,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 7.01
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.65
+    }
+   ],
+   "trianglesOnTheRay": 4
+  },
+  {
+   "at": [
+    503,
+    395
+   ],
+   "colour": [
+    213,
+    126,
+    91
+   ],
+   "drawnByThatRule": {
+    "draw": "head",
+    "triangleRow": 2301,
+    "points": [
+     934,
+     1050,
+     1110
+    ],
+    "parts": [
+     0,
+     0,
+     0
+    ],
+    "faces": "front",
+    "mmFromTheCamera": 1192.65,
+    "pointsAtRestMm": [
+     [
+      -46.8,
+      -12.4,
+      6.2
+     ],
+     [
+      -42.8,
+      -8.6,
+      5.0
+     ],
+     [
+      -48.4,
+      -9.1,
+      5.4
+     ]
+    ],
+    "facesTheCamera": 0.646,
+    "leansUpDeg": -10.7,
+    "coloursOfTheHeadsOwnPictureThere": [
+     231,
+     142,
+     134
+    ]
+   },
+   "behindIt": [
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 170,
+     "parts": null,
+     "faces": "front",
+     "mmBehindTheNearest": 4.54
+    },
+    {
+     "draw": "eyeball_R",
+     "triangleRow": 14,
+     "parts": null,
+     "faces": "back",
+     "mmBehindTheNearest": 5.56
+    },
+    {
+     "draw": "head",
+     "triangleRow": 5984,
+     "parts": [
+      0,
+      0,
+      0
+     ],
+     "faces": "back",
+     "mmBehindTheNearest": 59.25
+    }
+   ],
+   "trianglesOnTheRay": 4
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "what": "Under a face's shapes, the normal the page shades each skin point with against the normal of the moved surface there (shape_normals.py). The file's shapes carry POSITION alone, so the page keeps each point's rest normal while the face moves the skin. laughPeak is the faces' owner's as he has it at fcd7ef3a6e753480792e5d6d3a81901d64cf926b (STATED by him 1:29 AM MT Dec 7; read from that commit's src/faces/live.ts, hold plus pulse). widestSpeech is his widest speech as STATED earlier (viseme_aa 1, jawOpen 0.749). The lips' band is x -45..45, y -110..-70 mm at rest.",
+ "tiers": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
+   "head": "donnie-head.film.glb",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "points": 15756,
+   "skinPoints": 10898,
+   "skinTriangles": 18675,
+   "boxMm": [
+    -45.0,
+    -110.0,
+    45.0,
+    -70.0
+   ],
+   "shapesInTheFile": 67,
+   "shapesThatCarryANormal": 0,
+   "faces": {
+    "laughPeak": {
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.0,
+      "mouthUpperUpRight": 0.0,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "jawOpen": false,
+      "mouthSmileLeft": false,
+      "mouthSmileRight": false,
+      "cheekSquintLeft": false,
+      "cheekSquintRight": false,
+      "mouthLowerDownLeft": false,
+      "mouthLowerDownRight": false,
+      "browOuterUpLeft": false,
+      "browOuterUpRight": false,
+      "browInnerUp": false
+     },
+     "largestTurnOfTheSurfaceDeg": 173.1,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 9637,
+      "offOver5Deg": 5402,
+      "offOver10Deg": 3893,
+      "offOver20Deg": 2104,
+      "offOver30Deg": 1157,
+      "largestOffDeg": 154.2,
+      "meanOffDeg": 13.28,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 39799.3
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 799,
+      "offOver5Deg": 768,
+      "offOver10Deg": 712,
+      "offOver20Deg": 438,
+      "offOver30Deg": 236,
+      "largestOffDeg": 137.7,
+      "meanOffDeg": 27.34,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5178.4
+     }
+    },
+    "blink": {
+     "shapes": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "eyeBlinkLeft": false,
+      "eyeBlinkRight": false
+     },
+     "largestTurnOfTheSurfaceDeg": 162.0,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 1408,
+      "offOver5Deg": 846,
+      "offOver10Deg": 720,
+      "offOver20Deg": 541,
+      "offOver30Deg": 377,
+      "largestOffDeg": 151.4,
+      "meanOffDeg": 21.14,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 3204.4
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 0,
+      "offOver5Deg": 0,
+      "offOver10Deg": 0,
+      "offOver20Deg": 0,
+      "offOver30Deg": 0,
+      "largestOffDeg": null,
+      "meanOffDeg": null,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 0.0
+     }
+    },
+    "widestSpeech": {
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "viseme_aa": false,
+      "jawOpen": false
+     },
+     "largestTurnOfTheSurfaceDeg": 166.3,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 7009,
+      "offOver5Deg": 3543,
+      "offOver10Deg": 2554,
+      "offOver20Deg": 1316,
+      "offOver30Deg": 881,
+      "largestOffDeg": 166.2,
+      "meanOffDeg": 13.13,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 52230.8
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 799,
+      "offOver5Deg": 757,
+      "offOver10Deg": 690,
+      "offOver20Deg": 488,
+      "offOver30Deg": 312,
+      "largestOffDeg": 166.2,
+      "meanOffDeg": 31.89,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 4763.0
+     }
+    }
+   }
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
+   "head": "donnie-head.rough.glb",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "points": 6677,
+   "skinPoints": 4346,
+   "skinTriangles": 7241,
+   "boxMm": [
+    -45.0,
+    -110.0,
+    45.0,
+    -70.0
+   ],
+   "shapesInTheFile": 57,
+   "shapesThatCarryANormal": 0,
+   "faces": {
+    "laughPeak": {
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.0,
+      "mouthUpperUpRight": 0.0,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "jawOpen": false,
+      "mouthSmileLeft": false,
+      "mouthSmileRight": false,
+      "cheekSquintLeft": false,
+      "cheekSquintRight": false,
+      "mouthLowerDownLeft": false,
+      "mouthLowerDownRight": false,
+      "browOuterUpLeft": false,
+      "browOuterUpRight": false,
+      "browInnerUp": false
+     },
+     "largestTurnOfTheSurfaceDeg": 152.1,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 3691,
+      "offOver5Deg": 1975,
+      "offOver10Deg": 1437,
+      "offOver20Deg": 781,
+      "offOver30Deg": 447,
+      "largestOffDeg": 152.1,
+      "meanOffDeg": 12.66,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 33034.4
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 444,
+      "offOver5Deg": 428,
+      "offOver10Deg": 396,
+      "offOver20Deg": 276,
+      "offOver30Deg": 177,
+      "largestOffDeg": 116.9,
+      "meanOffDeg": 28.45,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6034.4
+     }
+    },
+    "blink": {
+     "shapes": {
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "eyeBlinkLeft": false,
+      "eyeBlinkRight": false
+     },
+     "largestTurnOfTheSurfaceDeg": 164.5,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 513,
+      "offOver5Deg": 279,
+      "offOver10Deg": 237,
+      "offOver20Deg": 187,
+      "offOver30Deg": 113,
+      "largestOffDeg": 146.6,
+      "meanOffDeg": 18.8,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 2543.5
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 0,
+      "offOver5Deg": 0,
+      "offOver10Deg": 0,
+      "offOver20Deg": 0,
+      "offOver30Deg": 0,
+      "largestOffDeg": null,
+      "meanOffDeg": null,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 0.0
+     }
+    },
+    "widestSpeech": {
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesOfTheFaceThatCarryANormalInTheFile": {
+      "viseme_aa": false,
+      "jawOpen": false
+     },
+     "largestTurnOfTheSurfaceDeg": 172.4,
+     "allOfTheHead": {
+      "pointsTheFaceMoves": 2996,
+      "offOver5Deg": 1505,
+      "offOver10Deg": 1099,
+      "offOver20Deg": 606,
+      "offOver30Deg": 365,
+      "largestOffDeg": 172.1,
+      "meanOffDeg": 13.49,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 53173.2
+     },
+     "inTheBox": {
+      "pointsTheFaceMoves": 444,
+      "offOver5Deg": 441,
+      "offOver10Deg": 414,
+      "offOver20Deg": 348,
+      "offOver30Deg": 250,
+      "largestOffDeg": 172.1,
+      "meanOffDeg": 44.78,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 7078.6
+     }
+    }
+   }
+  }
+ },
+ "readAgainOnTheLandedRough": "B2711 (1): rough read again by reread_composites.py's runs on sha256 fa1c1f2c (the corner rows back, commit 86a104da) against its run on sha256 205d9630; 25 values of rough's entry differ from the reading before; film's entry stands (film sha256 e5d84f06, not changed)."
+}

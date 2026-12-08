@@ -1,0 +1,17 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mouth_draws_trial.py",
+ "read": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5"
+ },
+ "kind": "paint",
+ "nodesOfTheMouthsMaterial": [
+  "mouth"
+ ],
+ "wrote": {
+  "file": "rough.paint.glb",
+  "sha256": "08b6bb9ef1874063a6818a454ee017db890202306b9e3bedc1cac6adaec21da8",
+  "bytes": 3542856
+ },
+ "is_": "a trial copy for reading, never a head file"
+}

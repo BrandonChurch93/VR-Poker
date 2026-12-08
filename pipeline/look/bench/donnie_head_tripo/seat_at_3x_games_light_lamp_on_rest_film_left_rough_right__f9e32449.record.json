@@ -1,0 +1,317 @@
+{
+ "file": "seat_at_3x_games_light_lamp_on_rest_film_left_rough_right__f9e32449.png",
+ "layout": "film left, rough right, 16 grey pixels between; each the whole frame, 960 px a side",
+ "commit": "f9e324494b73e48459be4a8c34184bec534e0be4",
+ "changes": 0,
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3) with this commit's two head files copied into its public/assets/men/ in the place of donnie-head.film.glb and donnie-head.rough.glb, byte for byte. Two lines of that worktree are not the join's: one in src/capture/api.ts hands the scene to the measuring script; one in src/faces/head.ts warns where it would throw for a head file with no named shapes (this head has none yet). The game's own finished picture (still 33) of Donnie on his body in the room.",
+ "headFilesSha256": {
+  "film: pipeline/heads/donnie/tripo/donnie-head.film.glb": "2811a3dc746440211744ad622b0cbecdb19bd829b309ad79cfa4e91629c3bf10",
+  "rough: pipeline/heads/donnie/tripo/donnie-head.rough.glb": "c971336cf3aaa7813753b51fab36174b0013078149ac2e989bebbd81a0c367b2"
+ },
+ "tool": "pipeline/heads/donnie/seat_page_measure.mjs",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0.827,
+   1.26,
+   0.0
+  ],
+  "fovDeg": 17,
+  "px": [
+   960,
+   960
+  ]
+ },
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's front and side pictures; the page lights the film and the rough tier each in its own way",
+ "shapes": {},
+ "sourceFile": {
+  "name": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "inGit": false
+ },
+ "tiers": {
+  "film": {
+   "tool": "bake_normal.py",
+   "film": "source.glb",
+   "rough": "donnie-head.film.glb",
+   "picture": {
+    "wasPx": [
+     4,
+     4
+    ],
+    "isPx": [
+     2048,
+     2048
+    ],
+    "bytes": 4340058,
+    "format": "PNG",
+    "wasBytes": 74,
+    "onTheCardMB": 22.37,
+    "onTheCardWasMB": 0.0
+   },
+   "fileBytes": {
+    "was": null,
+    "is": 7419580
+   },
+   "normalScaleOfTheMaterial": {
+    "rough": 1.0,
+    "film": 1.0
+   },
+   "unwrapping": "TEXCOORD_0",
+   "trianglesOfSkin": 37999,
+   "trianglesLeftOutAsSweptAcrossTheSeam": 0,
+   "trianglesTheWrongWayRound": 18093,
+   "texelsOfSkin": 1660740,
+   "texelsBaked": 1659562,
+   "texelsTwoSkinsOver3MmApartShare": {
+    "texels": 0,
+    "baked": "for the outer skin"
+   },
+   "texelsLeftFlat": {
+    "noFilmSkinWithin6Mm": 1178,
+    "frameWithoutArea": 0,
+    "over84DegreesOffTheRoughNormal": 599
+   },
+   "found": {
+    "rayOutward": 934452,
+    "rayInward": 723548,
+    "nearestPlace": 1562
+   },
+   "turnFromRoughsOwnNormalDeg": {
+    "median": 8.33,
+    "p90": 32.06,
+    "p99": 58.29
+   },
+   "errorAfter8BitsDeg": {
+    "median": 0.172,
+    "p99": 0.301
+   },
+   "filmDetailPictureRead": true,
+   "settings": {
+    "material": "donnie_clay_face",
+    "skinPart": null,
+    "size": 2048,
+    "reachMm": 6.0,
+    "minAgree": 0.2,
+    "longestEdgeUv": 0.2,
+    "contestedMm": 3.0,
+    "sharedBakedForTheOuter": true,
+    "borderPx": 6,
+    "filmDetail": true,
+    "grow": true,
+    "colour": true
+   },
+   "colourPicture": {
+    "isPx": [
+     2048,
+     2048
+    ],
+    "bytesAsPng": 1892212,
+    "texelsDrawn": 1659562,
+    "meanOfTheDrawn": [
+     0.4578,
+     0.2727,
+     0.2757
+    ]
+   },
+   "surface": {
+    "points": 29927,
+    "triangles": 37999
+   }
+  },
+  "rough": {
+   "tool": "bake_normal.py",
+   "film": "source.glb",
+   "rough": "donnie-head.rough.glb",
+   "picture": {
+    "wasPx": [
+     4,
+     4
+    ],
+    "isPx": [
+     1024,
+     1024
+    ],
+    "bytes": 1253979,
+    "format": "PNG",
+    "wasBytes": 74,
+    "onTheCardMB": 5.59,
+    "onTheCardWasMB": 0.0
+   },
+   "fileBytes": {
+    "was": null,
+    "is": 2168548
+   },
+   "normalScaleOfTheMaterial": {
+    "rough": 1.0,
+    "film": 1.0
+   },
+   "unwrapping": "TEXCOORD_0",
+   "trianglesOfSkin": 8999,
+   "trianglesLeftOutAsSweptAcrossTheSeam": 0,
+   "trianglesTheWrongWayRound": 4488,
+   "texelsOfSkin": 357843,
+   "texelsBaked": 357322,
+   "texelsTwoSkinsOver3MmApartShare": {
+    "texels": 0,
+    "baked": "for the outer skin"
+   },
+   "texelsLeftFlat": {
+    "noFilmSkinWithin6Mm": 521,
+    "frameWithoutArea": 0,
+    "over84DegreesOffTheRoughNormal": 216
+   },
+   "found": {
+    "rayOutward": 217509,
+    "rayInward": 138790,
+    "nearestPlace": 1023
+   },
+   "turnFromRoughsOwnNormalDeg": {
+    "median": 12.97,
+    "p90": 40.86,
+    "p99": 65.29
+   },
+   "errorAfter8BitsDeg": {
+    "median": 0.168,
+    "p99": 0.306
+   },
+   "filmDetailPictureRead": true,
+   "settings": {
+    "material": "donnie_clay_face",
+    "skinPart": null,
+    "size": 1024,
+    "reachMm": 6.0,
+    "minAgree": 0.2,
+    "longestEdgeUv": 0.2,
+    "contestedMm": 3.0,
+    "sharedBakedForTheOuter": true,
+    "borderPx": 6,
+    "filmDetail": true,
+    "grow": true,
+    "colour": true
+   },
+   "colourPicture": {
+    "isPx": [
+     1024,
+     1024
+    ],
+    "bytesAsPng": 604790,
+    "texelsDrawn": 357322,
+    "meanOfTheDrawn": [
+     0.4603,
+     0.2745,
+     0.2773
+    ]
+   },
+   "surface": {
+    "points": 7942,
+    "triangles": 8999
+   }
+  }
+ },
+ "cut": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "points": 2547792,
+  "triangles": 4995584,
+  "irises": {
+   "left": {
+    "middle": [
+     0.08587,
+     0.51874,
+     0.21365
+    ],
+    "front": 0.21544,
+    "darkPoints": 417,
+    "widthUnits": 0.02334,
+    "heightUnits": 0.0238
+   },
+   "right": {
+    "middle": [
+     -0.08826,
+     0.51901,
+     0.21383
+    ],
+    "front": 0.21556,
+    "darkPoints": 422,
+    "widthUnits": 0.02387,
+    "heightUnits": 0.02377
+   }
+  },
+  "mmAUnit": 529.262,
+  "rollDeg": -0.089,
+  "yawDeg": -0.041,
+  "levelled": true,
+  "originInTheFilesUnits": [
+   -0.0012,
+   0.51888,
+   0.2155
+  ],
+  "irisFrontMm": 6.0,
+  "boxMm": {
+   "min": [
+    -263.5,
+    -274.7,
+    -274.1
+   ],
+   "max": [
+    265.8,
+    176.7,
+    57.9
+   ]
+  },
+  "clothes": {
+   "rule": "kinds [7, 8, 9] of donnie.kinds.tri.npz",
+   "pointsOfClothColour": 1082553,
+   "trianglesCutAsClothes": 2105028,
+   "trianglesOfClothColourKept": 4487,
+   "trianglesDroppedAsLoosePieces": 0
+  },
+  "source": {
+   "points": 1474634,
+   "triangles": 2890556,
+   "boxMm": {
+    "min": [
+     -128.4,
+     -210.2,
+     -256.5
+    ],
+    "max": [
+     128.2,
+     176.7,
+     57.9
+    ]
+   }
+  },
+  "tiers": {
+   "film": {
+    "points": 29927,
+    "triangles": 37999,
+    "pointsBeforeTheSeams": 19124,
+    "charts": 1256,
+    "atlasPx": [
+     1993,
+     1989
+    ],
+    "filled": 0.728
+   },
+   "rough": {
+    "points": 7942,
+    "triangles": 8999,
+    "pointsBeforeTheSeams": 4565,
+    "charts": 492,
+    "atlasPx": [
+     1078,
+     1066
+    ],
+    "filled": 0.734
+   }
+  }
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "tool": "eye_disc_row_by_parts.py",
+ "whoseBar": "the faces' (noseSum <= 2.5 px); none here",
+ "test": {
+  "file": "faces.eye-disc-drawn.test.ts",
+  "sha256": "78eada4d27b06880ae8cb13e8d51146dc131af41a7c871e2805ee24efe0bdf52"
+ },
+ "treeCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+ "film": {
+  "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+  "bytes": 7731296
+ },
+ "rough": {
+  "sha256": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb",
+  "bytes": 3469396
+ },
+ "px": "640x480 at 13.3 degrees",
+ "laidOverTheTree": {
+  "of": "0a88e01cc32c133493d25c05ff63f02a40f9b3a3",
+  "files": 87
+ },
+ "discsMiddleFromTheBallsMiddleM": {
+  "film": {
+   "eyeball_L": [
+    0.00262,
+    -0.0001,
+    0.02468
+   ],
+   "eyeball_R": [
+    -0.00183,
+    0.00057,
+    0.02474
+   ]
+  },
+  "rough": {
+   "eyeball_L": [
+    0.00262,
+    -0.0001,
+    0.02451
+   ],
+   "eyeball_R": [
+    -0.00183,
+    0.00057,
+    0.02458
+   ]
+  }
+ },
+ "exit": 1,
+ "reads": [
+  {
+   "tier": "rough",
+   "read": "lookOnYou",
+   "picL": [
+    143,
+    191,
+    161,
+    189,
+    167,
+    175
+   ],
+   "picR": [
+    292,
+    349,
+    312,
+    341,
+    320.5,
+    326.5
+   ],
+   "noseSumPx": 2,
+   "gaze": {
+    "missLDeg": 5.662679540944039,
+    "missRDeg": 4.885974266647643,
+    "rayLYawDeg": 20.089929294479518,
+    "rayLPitchDeg": -1.0513882722117414,
+    "wantLYawDeg": 14.427559340825566,
+    "wantLPitchDeg": -0.936609732522193,
+    "rayRYawDeg": 13.743114338551022,
+    "rayRPitchDeg": 0.503419727034451,
+    "wantRYawDeg": 18.438970137013307,
+    "wantRPitchDeg": -0.8467290464094591,
+    "projPicLeftX": 174.85072633514324,
+    "projPicRightX": 327.0791086918063,
+    "ballPicLeftX": 178.38510251312712,
+    "ballPicRightX": 322.7378332376355
+   }
+  },
+  {
+   "tier": "rough",
+   "read": "noLook",
+   "picL": [
+    217,
+    269,
+    229,
+    256,
+    243,
+    242.5
+   ],
+   "picR": [
+    370,
+    423,
+    384,
+    411,
+    396.5,
+    397.5
+   ],
+   "noseSumPx": -1.5,
+   "gaze": {
+    "missLDeg": 8.123487778563565,
+    "missRDeg": 6.4077968514896275,
+    "rayLYawDeg": 6.10147104619514,
+    "rayLPitchDeg": -0.23243874708194717,
+    "wantLYawDeg": -2.0196285590136522,
+    "wantLPitchDeg": -0.034401373737877924,
+    "rayRYawDeg": -4.25785942492215,
+    "rayRPitchDeg": 1.3247628774619087,
+    "wantRYawDeg": 2.0192441179633813,
+    "wantRPitchDeg": 0.034396182774172133,
+    "projPicLeftX": 242.8254957432694,
+    "projPicRightX": 398.53195350015926,
+    "ballPicLeftX": 247.4224998028319,
+    "ballPicRightX": 392.59132957694385
+   }
+  },
+  {
+   "tier": "film",
+   "read": "lookOnYou",
+   "picL": [
+    142,
+    190,
+    161,
+    189,
+    166,
+    175
+   ],
+   "picR": [
+    291,
+    350,
+    312,
+    341,
+    320.5,
+    326.5
+   ],
+   "noseSumPx": 3,
+   "gaze": {
+    "missLDeg": 5.620941776035911,
+    "missRDeg": 4.857260180757601,
+    "rayLYawDeg": 20.04820609730515,
+    "rayLPitchDeg": -1.0498685159457795,
+    "wantLYawDeg": 14.427559338763775,
+    "wantLPitchDeg": -0.9366095239530925,
+    "rayRYawDeg": 13.77053540444241,
+    "rayRPitchDeg": 0.4948728745001889,
+    "wantRYawDeg": 18.43897012005871,
+    "wantRPitchDeg": -0.8467289918198291,
+    "projPicLeftX": 174.84809522690318,
+    "projPicRightX": 327.0774240274858,
+    "ballPicLeftX": 178.3851040878311,
+    "ballPicRightX": 322.7378342206257
+   }
+  },
+  {
+   "tier": "film",
+   "read": "noLook",
+   "picL": [
+    217,
+    268,
+    229,
+    256,
+    242.5,
+    242.5
+   ],
+   "picR": [
+    370,
+    423,
+    384,
+    411,
+    396.5,
+    397.5
+   ],
+   "noseSumPx": -1,
+   "gaze": {
+    "missLDeg": 8.081747873053317,
+    "missRDeg": 6.379217433537849,
+    "rayLYawDeg": 6.059756865801082,
+    "rayLPitchDeg": -0.2308555861209424,
+    "wantLYawDeg": -2.0196285519110946,
+    "wantLPitchDeg": -0.034401300913686136,
+    "rayRYawDeg": -4.230423036463593,
+    "rayRPitchDeg": 1.3162450767831082,
+    "wantRYawDeg": 2.0192441112692716,
+    "wantRPitchDeg": 0.034396109970778216,
+    "projPicLeftX": 242.81526892797442,
+    "projPicRightX": 398.54301222140737,
+    "ballPicLeftX": 247.42250004363706,
+    "ballPicRightX": 392.59132932144564
+   }
+  }
+ ],
+ "rowsAsTheTestSaysThem": [
+  "MEASURED B2295 (2) Donnie rough (tick=60, head yaw=0.0): picL(R) open=[143..191](w=49) disc=[161..189](w=29, share=0.59, thr=70.4) towardNose=8.0px | picR(L) open=[292..349](w=58) disc=[312..341](w=30, share=0.52, thr=59.8) towardNose=-6.0px | noseSum=2.0px (bar <= 2.5)",
+  "MEASURED B2295 (2) Donnie film (tick=60, head yaw=0.0): picL(R) open=[142..190](w=49) disc=[161..189](w=29, share=0.59, thr=70.2) towardNose=9.0px | picR(L) open=[291..350](w=60) disc=[312..341](w=30, share=0.50, thr=59.7) towardNose=-6.0px | noseSum=3.0px (bar <= 2.5)"
+ ]
+}

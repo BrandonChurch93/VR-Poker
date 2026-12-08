@@ -1,0 +1,505 @@
+{
+ "commit": "5d80a80833a83a689fb7f2d5af7182bc57b8341e",
+ "changes": 0,
+ "codeOfTheHead": "057e721414ed657f726011e5314b0e28be5fb60a (the laugh's shapes and mix); 5d80a808 after it changes only measure_laugh.py, the two head files are the same bytes",
+ "what": "B493 (4): the laugh, to the bar of B492 (4); B467 (3) lower teeth at 3x; B515 (3) mouth's width over the face's width; B492 (2) jawOpen and mouthClose played together.",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "rule": "measure_laugh.py on the proof pairs (24 samples, through the proof's camera, 2 px a mm); 'before' is the same rule on the proof pairs of b60e7983",
+  "theBar": {
+   "1 eye opening, laugh over rest": {
+    "sheet": 0.703,
+    "built": 0.705,
+    "builtBefore_b60e7983": 0.611
+   },
+   "1b eye seen over seven columns, laugh over rest": {
+    "sheet": 0.781,
+    "built": 0.808,
+    "builtBefore_b60e7983": 0.777
+   },
+   "2 mouth opening, width over height": {
+    "sheet": 3.11,
+    "built": 3.07,
+    "builtBefore_b60e7983": 2.62
+   },
+   "3 lower teeth, pixels and whether on the middle column": {
+    "sheet": [
+     454,
+     true
+    ],
+    "built": [
+     877,
+     true
+    ],
+    "builtBefore_b60e7983": [
+     143,
+     false
+    ]
+   },
+   "4 mustache top less nose base, mm": {
+    "sheet": 3.5,
+    "built": 2.0,
+    "builtBefore_b60e7983": 9.0
+   },
+   "5 bow: end less middle lower edge, mm (picture's left)": {
+    "sheet": 21.5,
+    "built": 23.0,
+    "builtBefore_b60e7983": 16.5
+   },
+   "6 mouth's width over the face's width on the corners' row": {
+    "sheet": 0.496,
+    "built": 0.484,
+    "builtBefore_b60e7983": 0.444
+   }
+  },
+  "mouth": {
+   "sheet": {
+    "widePx": 204,
+    "tallPx": 65.6,
+    "wideOverTall": 3.11,
+    "cornersMmFromMiddle": [
+     51.0,
+     50.5
+    ],
+    "upperTeethPx": 19.0,
+    "overFace": {
+     "row": 424,
+     "faceEdgesPx": [
+      95,
+      506
+     ],
+     "faceWidePx": 411,
+     "mouthOverFace": 0.496
+    }
+   },
+   "built": {
+    "widePx": 202,
+    "tallPx": 65.9,
+    "wideOverTall": 3.07,
+    "cornersMmFromMiddle": [
+     50.5,
+     50.0
+    ],
+    "upperTeethPx": 13.0,
+    "overFace": {
+     "row": 424,
+     "faceEdgesPx": [
+      91,
+      508
+     ],
+     "faceWidePx": 417,
+     "mouthOverFace": 0.484
+    }
+   },
+   "builtBefore_b60e7983": {
+    "widePx": 186,
+    "tallPx": 70.9,
+    "wideOverTall": 2.62,
+    "cornersMmFromMiddle": [
+     46.5,
+     46.0
+    ],
+    "upperTeethPx": 29.0,
+    "overFace": {
+     "row": 423,
+     "faceEdgesPx": [
+      90,
+      509
+     ],
+     "faceWidePx": 419,
+     "mouthOverFace": 0.444
+    }
+   }
+  },
+  "lowerTeeth": {
+   "sheet": {
+    "pixels": 454,
+    "columns": [
+     250,
+     330
+    ],
+    "seenOnTheMiddleColumn": true,
+    "rowsAtColumnsFromTheMiddle": {
+     "-40": [
+      476,
+      481
+     ],
+     "-20": [
+      482,
+      490
+     ],
+     "0": [
+      485,
+      492
+     ],
+     "20": [
+      485,
+      488
+     ],
+     "40": null
+    }
+   },
+   "built": {
+    "pixels": 877,
+    "columns": [
+     260,
+     398
+    ],
+    "seenOnTheMiddleColumn": true,
+    "rowsAtColumnsFromTheMiddle": {
+     "-40": [
+      481,
+      483
+     ],
+     "-20": [
+      483,
+      490
+     ],
+     "0": [
+      485,
+      491
+     ],
+     "20": [
+      483,
+      525
+     ],
+     "40": [
+      481,
+      513
+     ]
+    }
+   },
+   "builtBefore_b60e7983": {
+    "pixels": 143,
+    "columns": [
+     314,
+     376
+    ],
+    "seenOnTheMiddleColumn": false,
+    "rowsAtColumnsFromTheMiddle": {
+     "-40": null,
+     "-20": null,
+     "0": null,
+     "20": [
+      517,
+      527
+     ],
+     "40": [
+      510,
+      513
+     ]
+    }
+   },
+   "note": "the built count of 877 px and columns 260 to 398 take in a light strip of the lower lip at the picture's right (rows 483 to 525 at +20 and +40 px, taller than any tooth); in the 3x picture the built row of teeth runs columns 261 to 341 (19.5 mm to the picture's left of the middle to 20.5 mm to its right), four teeth, their upper edge level within 1 px; F3's row runs columns 250 to 330 and its ends stand 9 px (4.5 mm) higher than its middle"
+  },
+  "mustacheInTheLaugh": {
+   "sheet": {
+    "topUnderEyeLineMm": 58.0,
+    "lowerEdgeAtMiddleUnderEyeLineMm": 75.5,
+    "noseBaseUnderEyeLineMm": 54.5,
+    "topLessNoseBaseMm": 3.5,
+    "heightAtMiddleMm": 18.0,
+    "ends": {
+     "pictureLeft": {
+      "outerEndMmFromMiddle": 62.5,
+      "lowestMm": 97.0,
+      "endLessMiddleLowerEdgeMm": 21.5
+     },
+     "pictureRight": {
+      "outerEndMmFromMiddle": 67.5,
+      "lowestMm": 97.0,
+      "endLessMiddleLowerEdgeMm": 21.5
+     }
+    },
+    "bowEndLessMiddleLowerEdgeMm": 21.5
+   },
+   "built": {
+    "topUnderEyeLineMm": 58.5,
+    "lowerEdgeAtMiddleUnderEyeLineMm": 73.5,
+    "noseBaseUnderEyeLineMm": 56.5,
+    "topLessNoseBaseMm": 2.0,
+    "heightAtMiddleMm": 15.5,
+    "ends": {
+     "pictureLeft": {
+      "outerEndMmFromMiddle": 65.5,
+      "lowestMm": 96.5,
+      "endLessMiddleLowerEdgeMm": 23.0
+     },
+     "pictureRight": {
+      "outerEndMmFromMiddle": 66.0,
+      "lowestMm": 96.0,
+      "endLessMiddleLowerEdgeMm": 22.5
+     }
+    },
+    "bowEndLessMiddleLowerEdgeMm": 23.0
+   },
+   "builtBefore_b60e7983": {
+    "topUnderEyeLineMm": 60.5,
+    "lowerEdgeAtMiddleUnderEyeLineMm": 80.0,
+    "noseBaseUnderEyeLineMm": 51.5,
+    "topLessNoseBaseMm": 9.0,
+    "heightAtMiddleMm": 20.0,
+    "ends": {
+     "pictureLeft": {
+      "outerEndMmFromMiddle": 66.0,
+      "lowestMm": 96.5,
+      "endLessMiddleLowerEdgeMm": 16.5
+     },
+     "pictureRight": {
+      "outerEndMmFromMiddle": 66.0,
+      "lowestMm": 95.5,
+      "endLessMiddleLowerEdgeMm": 15.5
+     }
+    },
+    "bowEndLessMiddleLowerEdgeMm": 16.5
+   }
+  },
+  "mustacheAtRest": {
+   "sheet": {
+    "topUnderEyeLineMm": 64.5,
+    "lowerEdgeAtMiddleUnderEyeLineMm": 80.5,
+    "noseBaseUnderEyeLineMm": 53.5,
+    "topLessNoseBaseMm": 11.0,
+    "heightAtMiddleMm": 16.5,
+    "ends": {
+     "pictureLeft": {
+      "outerEndMmFromMiddle": 54.5,
+      "lowestMm": 102.0,
+      "endLessMiddleLowerEdgeMm": 21.5
+     },
+     "pictureRight": {
+      "outerEndMmFromMiddle": 57.5,
+      "lowestMm": 102.5,
+      "endLessMiddleLowerEdgeMm": 22.0
+     }
+    },
+    "bowEndLessMiddleLowerEdgeMm": 21.5
+   },
+   "built": {
+    "topUnderEyeLineMm": 64.5,
+    "lowerEdgeAtMiddleUnderEyeLineMm": 80.5,
+    "noseBaseUnderEyeLineMm": 53.0,
+    "topLessNoseBaseMm": 11.5,
+    "heightAtMiddleMm": 16.5,
+    "ends": {
+     "pictureLeft": {
+      "outerEndMmFromMiddle": 55.5,
+      "lowestMm": 101.5,
+      "endLessMiddleLowerEdgeMm": 21.0
+     },
+     "pictureRight": {
+      "outerEndMmFromMiddle": 55.5,
+      "lowestMm": 102.0,
+      "endLessMiddleLowerEdgeMm": 21.5
+     }
+    },
+    "bowEndLessMiddleLowerEdgeMm": 21.0
+   }
+  },
+  "mouthAgainstMustache": {
+   "sheet": {
+    "mouthWidePx": 204,
+    "mustacheOuterEndsMmFromMiddle": [
+     62.5,
+     67.5
+    ]
+   },
+   "built": {
+    "mouthWidePx": 202,
+    "mustacheOuterEndsMmFromMiddle": [
+     65.5,
+     66.0
+    ]
+   },
+   "builtBefore_b60e7983": {
+    "mouthWidePx": 186,
+    "mustacheOuterEndsMmFromMiddle": [
+     66.0,
+     66.0
+    ]
+   },
+   "note": "mouth's corners 51.0 / 50.5 mm from the middle on the sheet, 50.5 / 50.0 built (46.5 / 46.0 before); the mustache's ends stand outside the corners on both"
+  },
+  "greyAtTheSidesPx": {
+   "sheet": 0,
+   "built": 65,
+   "builtBefore_b60e7983": 125
+  },
+  "files": {
+   "film": {
+    "bytes": 9168372,
+    "points": 29628,
+    "shapeNames": 67
+   },
+   "rough": {
+    "bytes": 2904724,
+    "points": 7952,
+    "shapeNames": 67
+   }
+  },
+  "passingThrough": 0,
+  "mustache": {
+   "worstSlideOnTheLipMm": 9.26,
+   "worstSlideShape": "mouthSmileRight",
+   "skinComesThrough": {
+    "worstShape": null,
+    "points": 0,
+    "deepestMm": 0.0,
+    "shapes": []
+   },
+   "edgeOverTheLipLiftsClearMm": 7.15,
+   "edgeLiftShape": "mouthFunnel",
+   "worstStretch": [
+    "mouthClose",
+    4.744
+   ],
+   "worstSqueeze": [
+    "mouthFrownRight",
+    0.099
+   ]
+  },
+  "stretchOfTheShapesInTheLaugh": {
+   "jawOpen": {
+    "worstStretch": 47.69,
+    "worstSqueeze": 0.199,
+    "stretch99": 3.047,
+    "squeeze01": 0.568,
+    "stretchedShare": 0.1623,
+    "squeezedShare": 0.0858
+   },
+   "mouthSmileLeft": {
+    "worstStretch": 9.341,
+    "worstSqueeze": 0.092,
+    "stretch99": 1.77,
+    "squeeze01": 0.585,
+    "stretchedShare": 0.0608,
+    "squeezedShare": 0.0467
+   },
+   "mouthLowerDownLeft": {
+    "worstStretch": 3.692,
+    "worstSqueeze": 0.156,
+    "stretch99": 1.106,
+    "squeeze01": 0.854,
+    "stretchedShare": 0.0021,
+    "squeezedShare": 0.0044
+   },
+   "cheekSquintLeft": {
+    "worstStretch": 36.281,
+    "worstSqueeze": 0.045,
+    "stretch99": 1.511,
+    "squeeze01": 0.53,
+    "stretchedShare": 0.028,
+    "squeezedShare": 0.0426
+   }
+  },
+  "jawOpenAndMouthCloseTogether": {
+   "mustacheSlideOnLipMm": 8.33,
+   "mustacheSlideOnLipMeanMm": 3.72,
+   "mustacheEndsPartingMm": 22.59,
+   "mustachePointsUnderSkin": 13,
+   "mustacheEdgeLiftMm": 5.28,
+   "skinStretch": {
+    "worstStretch": 15.094,
+    "worstSqueeze": 0.045,
+    "stretch99": 3.609,
+    "squeeze01": 0.297,
+    "stretchedShare": 0.2178,
+    "squeezedShare": 0.1319
+   },
+   "mustacheStretch": {
+    "worstStretch": 6.336,
+    "worstSqueeze": 0.298,
+    "stretch99": 1.997,
+    "squeeze01": 0.622,
+    "stretchedShare": 0.2535,
+    "squeezedShare": 0.063
+   },
+   "eachAlone": {
+    "jawOpen": {
+     "mustacheSlideOnLipMm": 3.33,
+     "skinStretch": {
+      "worstStretch": 47.689,
+      "worstSqueeze": 0.118,
+      "stretch99": 3.192,
+      "squeeze01": 0.439,
+      "stretchedShare": 0.2172,
+      "squeezedShare": 0.1115
+     },
+     "mustacheStretch": {
+      "worstStretch": 2.247,
+      "worstSqueeze": 0.321,
+      "stretch99": 1.831,
+      "squeeze01": 0.626,
+      "stretchedShare": 0.1925,
+      "squeezedShare": 0.0188
+     }
+    },
+    "mouthClose": {
+     "mustacheSlideOnLipMm": 8.49,
+     "skinStretch": {
+      "worstStretch": 35.342,
+      "worstSqueeze": 0.043,
+      "stretch99": 4.066,
+      "squeeze01": 0.327,
+      "stretchedShare": 0.1235,
+      "squeezedShare": 0.0799
+     },
+     "mustacheStretch": {
+      "worstStretch": 4.744,
+      "worstSqueeze": 0.336,
+      "stretch99": 1.72,
+      "squeeze01": 0.658,
+      "stretchedShare": 0.1612,
+      "squeezedShare": 0.0779
+     }
+    }
+   },
+   "toothGumOrTongueInSkin": {
+    "teeth_upper": {
+     "points": 0,
+     "deepestMm": 0.0
+    },
+    "teeth_lower": {
+     "points": 0,
+     "deepestMm": 0.0
+    },
+    "gums": {
+     "points": 0,
+     "deepestMm": 0.0
+    }
+   },
+   "note": "measured by metrics.py with a block added in the working tree after this commit (it goes in with the next code commit); the head files are this commit's. mustachePointsUnderSkin = points of the mustache that stood off the skin at rest and lie under it in the mix"
+  },
+  "lowerTeethAtRest": "record fitted.lowerTeethSetUnderTheBite: upper row's lower edge 93.04 mm under the eye line; lower row set down 0 mm within 12 mm of the middle rising to 10 to 11 mm at 32 to 44 mm out; tooth points brought out of tissue at rest 597 (343 before)",
+  "tests": "npx vitest run --project unit pipeline/heads/donnie: 12 passed of 12"
+ },
+ "notYetAsTheSheet": [
+  "upper teeth: separate blocks with dark gaps, the outer ones turned, 13 px shown against F3's 19, under a pink lip band that is taller than F3's; F3's are one even row",
+  "under the chin: in the laugh the fold reads as a dark band across the under-chin with a second line under it, and the lower lip comes to a point toward the chin; F3 has one round chin and a thin round lower lip (the fold is the next commit, B515 (2))",
+  "mustache: ends splay outward and down where F3's hang straight down beside the mouth; 15.5 mm tall at the middle against F3's 18.0; by the file the ends stand 5.5 to 7.7 mm in front of the cheek in the laugh (0.6 to 1.6 at rest)",
+  "lower teeth: a level straight row of four, where F3's is an arc of about seven with its ends 4.5 mm higher; a dark hard line runs round the mouth's floor behind them that F3 does not have",
+  "eyes: the opening's number is F3's (0.705 against 0.703) but the shape is not: F3's lower lid is arched up over a bag with creases at the outer corner, the built lower lid is a flat line with two hard lines under it and no creases at the corner",
+  "cheeks: no fold from the nose's wing to the mouth's corner as deep as F3's; nose smaller than F3's, no nostrils seen; brows flat bars where F3's arch (B515 (4))",
+  "grey at the sides of the mouth: 65 px against F3's 0 (125 before)"
+ ]
+}

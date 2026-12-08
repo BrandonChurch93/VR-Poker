@@ -1,0 +1,291 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/neck_count.py",
+ "dumpOf": {
+  "tool": "pipeline/heads/donnie/tripo/neck_probe.mjs",
+  "checkout": {
+   "commit": "a6ac0cabd4942a680ccac0d0699bd2fdc1fa7576",
+   "parents": [
+    "219d1e6a6b835260377af4b50bfacf0501b19f73",
+    "cde5065dac1868772541e219947fea12ff3ed1a7"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "tier": "film",
+  "head": {
+   "file": "/tmp/jaw/e1.film.glb",
+   "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+   "bytes": 9884164,
+   "timesAsked": 1
+  },
+  "body": {
+   "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+   "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
+   "is": "the men's own file as the page asks for it"
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.205,
+    0
+   ],
+   "fovDeg": 17
+  },
+  "px": [
+   1280,
+   720
+  ],
+  "looksDeg": {
+   "is": "yaw to his left, pitch down, shoulders' yaw",
+   "you": [
+    24.39,
+    2.66,
+    5.7
+   ],
+   "sal": [
+    -20.64,
+    0.6,
+    0
+   ],
+   "cards": [
+    0,
+    28,
+    0
+   ]
+  },
+  "thePagesOwnLookAtFrame33Deg": {
+   "is": "yaw to his left, pitch down, roll: the head now against the head at the file's rest turns, in the man's axes",
+   "value": [
+    0.18,
+    28,
+    0
+   ]
+  }
+ },
+ "trial": {
+  "report": "/tmp/jaw/body_noneck.film.json",
+  "mesh": "donnie_skin",
+  "aboveM": null,
+  "bodyFileSha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
+  "trialCopySha256": "6d73de633443208fb39bdbb7621ed3b9a57083caa988c8cc804c63b16508652d",
+  "trianglesTaken": 120,
+  "ofThemReadInTheDump": 120
+ },
+ "lowerLoop": {
+  "points": 74,
+  "edges": 73,
+  "restYMmInTheDrawsFrame": [
+   -220.0,
+   -219.994
+  ]
+ },
+ "totals": {
+  "laughFrames": {
+   "poses": 0,
+   "barePx": 0,
+   "barePxThroughTheHead": 0,
+   "barePxElsewhere": 0,
+   "posesWithBarePxElsewhere": 0,
+   "posesWithBarePx": 0,
+   "mostBarePxInAPose": 0,
+   "posesWithTheLowerLoopSeen": 0,
+   "mostLoopEdgesSeenInAPose": 0,
+   "neckPx": 0,
+   "head": 0,
+   "bodyFront": 0,
+   "bodyInside": 0,
+   "posesWithNeckPointsOutsideThePicture": 0
+  },
+  "laughFramesByLook": {},
+  "stillsPoses": {
+   "poses": 8,
+   "barePx": 0,
+   "barePxThroughTheHead": 0,
+   "barePxElsewhere": 0,
+   "posesWithBarePxElsewhere": 0,
+   "posesWithBarePx": 0,
+   "mostBarePxInAPose": 0,
+   "posesWithTheLowerLoopSeen": 0,
+   "mostLoopEdgesSeenInAPose": 0,
+   "neckPx": 48246,
+   "head": 33449,
+   "bodyFront": 14797,
+   "bodyInside": 0,
+   "posesWithNeckPointsOutsideThePicture": 0
+  }
+ },
+ "poses": [
+  {
+   "pose": "laugh",
+   "mapBoxPx": [
+    530,
+    314,
+    859,
+    653
+   ],
+   "neckPx": 586,
+   "head": 437,
+   "bodyFront": 149,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "lineE1_10_frame17",
+   "mapBoxPx": [
+    530,
+    314,
+    859,
+    653
+   ],
+   "neckPx": 2509,
+   "head": 2124,
+   "bodyFront": 385,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "rest",
+   "mapBoxPx": [
+    530,
+    314,
+    859,
+    653
+   ],
+   "neckPx": 4022,
+   "head": 1450,
+   "bodyFront": 2572,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "sal+widestSpeech",
+   "mapBoxPx": [
+    530,
+    329,
+    839,
+    649
+   ],
+   "neckPx": 4856,
+   "head": 3741,
+   "bodyFront": 1115,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "sal",
+   "mapBoxPx": [
+    530,
+    329,
+    839,
+    649
+   ],
+   "neckPx": 10891,
+   "head": 8572,
+   "bodyFront": 2319,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "widestSpeech",
+   "mapBoxPx": [
+    530,
+    314,
+    859,
+    653
+   ],
+   "neckPx": 8934,
+   "head": 6259,
+   "bodyFront": 2675,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "you+widestSpeech",
+   "mapBoxPx": [
+    530,
+    331,
+    833,
+    646
+   ],
+   "neckPx": 5561,
+   "head": 3614,
+   "bodyFront": 1947,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  },
+  {
+   "pose": "you",
+   "mapBoxPx": [
+    530,
+    331,
+    833,
+    646
+   ],
+   "neckPx": 10887,
+   "head": 7252,
+   "bodyFront": 3635,
+   "bodyInside": 0,
+   "bare": 0,
+   "bareThroughTheHead": 0,
+   "bareElsewhere": 0,
+   "bareWithTheManOnBothSidesInItsRow": 0,
+   "bareThroughHeadDrawRows": [],
+   "lowerLoopPlacesSeen": 0,
+   "lowerLoopEdgesSeen": 0,
+   "neckPointsOutsideThePicture": 0
+  }
+ ]
+}

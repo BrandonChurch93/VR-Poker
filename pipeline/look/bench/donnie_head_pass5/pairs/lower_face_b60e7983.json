@@ -1,0 +1,943 @@
+{
+ "commit": "b60e7983bed70f9bf0f0c7a2eb38ca2ef968c9fa",
+ "changes": 0,
+ "what": "B493 (3): the lower face at rest. No widening of the face's skin edge; clay under the jaw, hair beside the jaw out to F3's outline.",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "rule": "measure_face.py --stations on the proof pair through the proof's camera: half-width of the face in mm from the middle, [picture's left, picture's right, what each walk ended at], every 20 mm under the eye line",
+  "F3": {
+   "0": [
+    104.0,
+    103.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "20": [
+    105.5,
+    105.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "40": [
+    127.5,
+    112.0,
+    [
+     "hair or ground",
+     "crease before the ear"
+    ]
+   ],
+   "60": [
+    120.0,
+    121.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "80": [
+    102.5,
+    103.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "100": [
+    99.0,
+    99.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "120": [
+    93.5,
+    93.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "140": [
+    84.0,
+    85.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "160": [
+    77.5,
+    74.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ]
+  },
+  "builtBefore_2ac1791d": {
+   "0": [
+    81.5,
+    80.5,
+    [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   ],
+   "20": [
+    127.5,
+    127.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "40": [
+    105.0,
+    103.5,
+    [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   ],
+   "60": [
+    102.5,
+    108.0,
+    [
+     "crease before the ear",
+     "hair or ground"
+    ]
+   ],
+   "80": [
+    103.5,
+    102.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "100": [
+    100.5,
+    100.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "120": [
+    94.5,
+    93.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "140": [
+    82.5,
+    66.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "160": [
+    12.0,
+    12.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ]
+  },
+  "builtAfter": {
+   "0": [
+    81.5,
+    80.5,
+    [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   ],
+   "20": [
+    127.5,
+    127.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "40": [
+    105.0,
+    103.5,
+    [
+     "crease before the ear",
+     "crease before the ear"
+    ]
+   ],
+   "60": [
+    102.5,
+    107.5,
+    [
+     "crease before the ear",
+     "hair or ground"
+    ]
+   ],
+   "80": [
+    103.5,
+    102.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "100": [
+    100.5,
+    100.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "120": [
+    94.5,
+    93.5,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "140": [
+    85.0,
+    84.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ],
+   "160": [
+    77.0,
+    76.0,
+    [
+     "hair or ground",
+     "hair or ground"
+    ]
+   ]
+  },
+  "generatedShapeByGeometryNotByThePictureRule": {
+   "rule": "at each height under the eye line, the widest point (mm from the middle, [his right, his left]) of each surface among its points less than 50 mm behind the eyes; the generated surface is skin and hair in one, so where hair lies in front of the ear it is counted",
+   "-20 mm": {
+    "generated": [
+     102.1,
+     105.3
+    ],
+    "built": [
+     104.1,
+     104.1
+    ],
+    "builtLessGenerated": [
+     2.0,
+     -1.2
+    ]
+   },
+   "-40 mm": {
+    "generated": [
+     103.1,
+     106.5
+    ],
+    "built": [
+     105.1,
+     105.1
+    ],
+    "builtLessGenerated": [
+     2.0,
+     -1.4
+    ]
+   },
+   "-60 mm": {
+    "generated": [
+     101.5,
+     105.0
+    ],
+    "built": [
+     100.8,
+     100.8
+    ],
+    "builtLessGenerated": [
+     -0.7,
+     -4.2
+    ]
+   },
+   "-80 mm": {
+    "generated": [
+     100.4,
+     103.5
+    ],
+    "built": [
+     102.5,
+     102.5
+    ],
+    "builtLessGenerated": [
+     2.1,
+     -1.0
+    ]
+   },
+   "-100 mm": {
+    "generated": [
+     98.3,
+     101.8
+    ],
+    "built": [
+     100.0,
+     100.1
+    ],
+    "builtLessGenerated": [
+     1.7,
+     -1.7
+    ]
+   },
+   "-120 mm": {
+    "generated": [
+     95.2,
+     98.5
+    ],
+    "built": [
+     95.5,
+     95.7
+    ],
+    "builtLessGenerated": [
+     0.3,
+     -2.8
+    ]
+   },
+   "-140 mm": {
+    "generated": [
+     87.1,
+     89.7
+    ],
+    "built": [
+     82.6,
+     82.0
+    ],
+    "builtLessGenerated": [
+     -4.5,
+     -7.7
+    ]
+   }
+  },
+  "likeForLikeStations": "80 to 160 (both halves end at hair). 0 to 60 are not: F3 has hair before the ear, the built head has none there (step 7)",
+  "afterLessF3AtTheLikeForLikeStationsMm": {
+   "80": [
+    1.0,
+    -0.5
+   ],
+   "100": [
+    1.5,
+    0.5
+   ],
+   "120": [
+    1.0,
+    0.5
+   ],
+   "140": [
+    1.0,
+    -1.5
+   ],
+   "160": [
+    -0.5,
+    2.0
+   ]
+  },
+  "frontOutlineAgainstF3": {
+   "before_195004df_table": {
+    "shareWithin2Percent": 0.858,
+    "meanMm": 4.2,
+    "p95Mm": 11.0,
+    "byPlace": {
+     "below the ear to the jaw (hair's ends), the picture's left": {
+      "meanMm": 6.5,
+      "worstMm": 12.0,
+      "meanSignedMm": -6.5,
+      "shareWithin2Percent": 0.601
+     },
+     "below the ear to the jaw (hair's ends), the picture's right": {
+      "meanMm": 7.9,
+      "worstMm": 14.5,
+      "meanSignedMm": -7.9,
+      "shareWithin2Percent": 0.535
+     },
+     "crown": {
+      "meanMm": 3.4,
+      "worstMm": 5.3,
+      "meanSignedMm": -3.4,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's left": {
+      "meanMm": 2.7,
+      "worstMm": 6.7,
+      "meanSignedMm": -2.7,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's right": {
+      "meanMm": 3.1,
+      "worstMm": 7.1,
+      "meanSignedMm": -3.1,
+      "shareWithin2Percent": 0.986
+     },
+     "hair beside the forehead, the picture's left": {
+      "meanMm": 2.6,
+      "worstMm": 4.0,
+      "meanSignedMm": -2.6,
+      "shareWithin2Percent": 1.0
+     },
+     "hair beside the forehead, the picture's right": {
+      "meanMm": 2.0,
+      "worstMm": 5.0,
+      "meanSignedMm": -2.0,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   },
+   "after": {
+    "shareWithin2Percent": 0.999,
+    "meanMm": 2.25,
+    "p95Mm": 4.5,
+    "byPlace": {
+     "below the ear to the jaw (hair's ends), the picture's left": {
+      "meanMm": 1.9,
+      "worstMm": 4.6,
+      "meanSignedMm": -0.3,
+      "shareWithin2Percent": 1.0
+     },
+     "below the ear to the jaw (hair's ends), the picture's right": {
+      "meanMm": 2.2,
+      "worstMm": 7.2,
+      "meanSignedMm": -1.9,
+      "shareWithin2Percent": 0.994
+     },
+     "crown": {
+      "meanMm": 3.1,
+      "worstMm": 4.9,
+      "meanSignedMm": -3.1,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's left": {
+      "meanMm": 2.0,
+      "worstMm": 4.9,
+      "meanSignedMm": -2.0,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's right": {
+      "meanMm": 2.5,
+      "worstMm": 4.9,
+      "meanSignedMm": -2.5,
+      "shareWithin2Percent": 1.0
+     },
+     "hair beside the forehead, the picture's left": {
+      "meanMm": 2.1,
+      "worstMm": 3.5,
+      "meanSignedMm": -2.1,
+      "shareWithin2Percent": 1.0
+     },
+     "hair beside the forehead, the picture's right": {
+      "meanMm": 1.9,
+      "worstMm": 4.0,
+      "meanSignedMm": -1.8,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   }
+  },
+  "sideOutlineAgainstP3": {
+   "before_195004df_table": {
+    "shareWithin2Percent": 0.87,
+    "meanMm": 4.16,
+    "p95Mm": 10.7,
+    "byPlace": {
+     "back of the head": {
+      "meanMm": 4.1,
+      "worstMm": 6.1,
+      "meanSignedMm": 4.1,
+      "shareWithin2Percent": 1.0
+     },
+     "brow, nose": {
+      "meanMm": 2.7,
+      "worstMm": 8.4,
+      "meanSignedMm": -2.6,
+      "shareWithin2Percent": 0.947
+     },
+     "chin and under it": {
+      "meanMm": 4.9,
+      "worstMm": 10.9,
+      "meanSignedMm": 2.7,
+      "shareWithin2Percent": 0.638
+     },
+     "crown, back half": {
+      "meanMm": 4.0,
+      "worstMm": 10.7,
+      "meanSignedMm": 3.9,
+      "shareWithin2Percent": 0.852
+     },
+     "crown, front half": {
+      "meanMm": 1.9,
+      "worstMm": 4.8,
+      "meanSignedMm": -1.7,
+      "shareWithin2Percent": 1.0
+     },
+     "fringe and forehead": {
+      "meanMm": 8.0,
+      "worstMm": 15.8,
+      "meanSignedMm": -8.0,
+      "shareWithin2Percent": 0.475
+     },
+     "nape and the hair's ends": {
+      "meanMm": 4.3,
+      "worstMm": 5.6,
+      "meanSignedMm": 4.3,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   },
+   "after": {
+    "shareWithin2Percent": 0.882,
+    "meanMm": 3.91,
+    "p95Mm": 10.7,
+    "byPlace": {
+     "back of the head": {
+      "meanMm": 3.5,
+      "worstMm": 5.4,
+      "meanSignedMm": 3.5,
+      "shareWithin2Percent": 1.0
+     },
+     "brow, nose": {
+      "meanMm": 2.7,
+      "worstMm": 8.4,
+      "meanSignedMm": -2.7,
+      "shareWithin2Percent": 0.97
+     },
+     "chin and under it": {
+      "meanMm": 5.0,
+      "worstMm": 10.9,
+      "meanSignedMm": 2.9,
+      "shareWithin2Percent": 0.724
+     },
+     "crown, back half": {
+      "meanMm": 3.9,
+      "worstMm": 10.7,
+      "meanSignedMm": 3.8,
+      "shareWithin2Percent": 0.859
+     },
+     "crown, front half": {
+      "meanMm": 1.8,
+      "worstMm": 4.8,
+      "meanSignedMm": -1.5,
+      "shareWithin2Percent": 1.0
+     },
+     "fringe and forehead": {
+      "meanMm": 7.8,
+      "worstMm": 15.6,
+      "meanSignedMm": -7.8,
+      "shareWithin2Percent": 0.492
+     },
+     "nape and the hair's ends": {
+      "meanMm": 3.8,
+      "worstMm": 5.1,
+      "meanSignedMm": 3.8,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   }
+  },
+  "marksThatHeld": {
+   "darkDiscsApartPx": {
+    "before": 185.0,
+    "after": 185.0,
+    "F3": 182.8
+   },
+   "faceEdgesPxAtCheekbonesMouthJawCorners": {
+    "before": {
+     "cheekbones": [
+      48,
+      550
+     ],
+     "mouth": [
+      97,
+      502
+     ],
+     "jawCorners": [
+      117,
+      482
+     ]
+    },
+    "after": {
+     "cheekbones": [
+      48,
+      550
+     ],
+     "mouth": [
+      97,
+      502
+     ],
+     "jawCorners": [
+      117,
+      483
+     ]
+    }
+   },
+   "before": {
+    "mustacheTopAndBottomUnderTheEyeLineMmByMmFromTheMiddle": {
+     "-54": [
+      88.0,
+      101.5
+     ],
+     "-48": [
+      80.0,
+      99.5
+     ],
+     "-42": [
+      75.5,
+      91.5
+     ],
+     "-36": [
+      72.5,
+      87.0
+     ],
+     "-30": [
+      69.5,
+      85.0
+     ],
+     "-24": [
+      67.0,
+      83.0
+     ],
+     "-18": [
+      65.5,
+      81.5
+     ],
+     "-12": [
+      64.0,
+      80.5
+     ],
+     "-6": [
+      64.0,
+      80.0
+     ],
+     "6": [
+      59.0,
+      80.0
+     ],
+     "12": [
+      59.0,
+      80.5
+     ],
+     "18": [
+      65.0,
+      81.5
+     ],
+     "24": [
+      67.5,
+      86.0
+     ],
+     "30": [
+      69.5,
+      87.5
+     ],
+     "36": [
+      72.5,
+      88.0
+     ],
+     "42": [
+      75.5,
+      91.5
+     ],
+     "48": [
+      80.0,
+      100.0
+     ]
+    },
+    "mustacheEnds": {
+     "leftOfPicture": {
+      "outerEndMmFromMiddle": 55.5,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 52.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.0
+     },
+     "rightOfPicture": {
+      "outerEndMmFromMiddle": 52.5,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 50.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.32
+     }
+    },
+    "eyeAtTheIrisMiddleColumn": {
+     "opening": [
+      31.03,
+      31.12
+     ],
+     "lidBand": [
+      8.96,
+      8.8
+     ],
+     "creaseToLid": [
+      10.71,
+      10.67
+     ],
+     "bag": [
+      22.26,
+      22.22
+     ],
+     "irisWidthPx": [
+      37,
+      37
+     ]
+    }
+   },
+   "after": {
+    "mustacheTopAndBottomUnderTheEyeLineMmByMmFromTheMiddle": {
+     "-54": [
+      88.0,
+      101.5
+     ],
+     "-48": [
+      80.0,
+      99.5
+     ],
+     "-42": [
+      75.5,
+      91.0
+     ],
+     "-36": [
+      72.5,
+      87.0
+     ],
+     "-30": [
+      69.5,
+      85.0
+     ],
+     "-24": [
+      67.0,
+      83.0
+     ],
+     "-18": [
+      65.5,
+      81.5
+     ],
+     "-12": [
+      64.0,
+      80.5
+     ],
+     "-6": [
+      64.0,
+      80.0
+     ],
+     "6": [
+      59.0,
+      80.0
+     ],
+     "12": [
+      59.0,
+      80.5
+     ],
+     "18": [
+      65.0,
+      81.5
+     ],
+     "24": [
+      67.5,
+      86.0
+     ],
+     "30": [
+      69.5,
+      85.5
+     ],
+     "36": [
+      72.5,
+      88.0
+     ],
+     "42": [
+      75.5,
+      91.5
+     ],
+     "48": [
+      80.0,
+      99.5
+     ],
+     "54": [
+      88.0,
+      101.5
+     ]
+    },
+    "mustacheEnds": {
+     "leftOfPicture": {
+      "outerEndMmFromMiddle": 56.0,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 53.0,
+      "heightAt3mmBeforeTheEndOverAt12mm": 0.97
+     },
+     "rightOfPicture": {
+      "outerEndMmFromMiddle": 56.0,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 50.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 0.94
+     }
+    },
+    "eyeAtTheIrisMiddleColumn": {
+     "opening": [
+      31.03,
+      31.12
+     ],
+     "lidBand": [
+      8.96,
+      8.8
+     ],
+     "creaseToLid": [
+      10.71,
+      10.67
+     ],
+     "bag": [
+      22.26,
+      22.22
+     ],
+     "irisWidthPx": [
+      37,
+      37
+     ]
+    }
+   }
+  },
+  "chinRuleOfMeasureFace": {
+   "F3": {
+    "rowPx": 559,
+    "belowEyeLineShare": 1.6764,
+    "brightnessFallOf255": 14.7
+   },
+   "before": {
+    "rowPx": 563,
+    "belowEyeLineShare": 1.6981,
+    "brightnessFallOf255": 38.2
+   },
+   "after": {
+    "rowPx": 573,
+    "belowEyeLineShare": 1.7524,
+    "brightnessFallOf255": 39.1
+   },
+   "note": "the rule takes the row where brightness falls fastest down the middle: after this commit that is the fold under the chin, 7 mm lower than F3's"
+  },
+  "files": {
+   "film": {
+    "bytes": 9062912,
+    "megabytes": 9.063,
+    "points": 29629,
+    "pointsByPart": {
+     "brow_L": 270,
+     "brow_R": 270,
+     "eyeball_L": 434,
+     "eyeball_R": 434,
+     "fringe": 750,
+     "gums": 1169,
+     "hair": 10085,
+     "head": 13480,
+     "mustache": 1152,
+     "teeth_lower": 792,
+     "teeth_upper": 793
+    },
+    "file": "public/assets/men/donnie-head.film.glb",
+    "pointsAllowed": 30000,
+    "pointsWithin": true,
+    "under10MB": true,
+    "shapeNamesFound": 67,
+    "shapeNamesWanted": 67,
+    "shapeNamesMissing": [],
+    "shapeNamesExtra": [],
+    "shapesByPart": {
+     "brow_L": 37,
+     "brow_R": 38,
+     "gums": 42,
+     "head": 67,
+     "mustache": 50,
+     "teeth_lower": 18
+    }
+   },
+   "rough": {
+    "bytes": 2856632,
+    "megabytes": 2.857,
+    "points": 7953,
+    "pointsByPart": {
+     "brow_L": 60,
+     "brow_R": 60,
+     "eyeball_L": 110,
+     "eyeball_R": 110,
+     "fringe": 225,
+     "gums": 622,
+     "hair": 1190,
+     "head": 4831,
+     "mustache": 160,
+     "teeth_lower": 292,
+     "teeth_upper": 293
+    },
+    "file": "public/assets/men/donnie-head.rough.glb",
+    "pointsAllowed": 8000,
+    "pointsWithin": true,
+    "under10MB": true,
+    "shapeNamesFound": 67,
+    "shapeNamesWanted": 67,
+    "shapeNamesMissing": [],
+    "shapeNamesExtra": [],
+    "shapesByPart": {
+     "brow_L": 37,
+     "brow_R": 37,
+     "gums": 42,
+     "head": 67,
+     "mustache": 50,
+     "teeth_lower": 18
+    }
+   }
+  },
+  "crossings": 0,
+  "unitTests": "12 of 12",
+  "underJaw": {
+   "pointsBroughtOutOrSpread": 528,
+   "meanMm": 25.1,
+   "mostMm": 57.4
+  },
+  "stretch": {
+   "worst": [
+    "eyeBlinkRight",
+    57.316
+   ],
+   "worst99": [
+    "mouthClose",
+    3.694
+   ]
+  }
+ },
+ "notYetAsTheSheet": [
+  "under the chin: the built head has a fold right across the jaw with a second chin under it that lies in shade; F3 has a short soft crease in the middle (about 15 mm wide) and the skin under it is as light as the face. In the laugh the fold is deeper still, where F3's laugh shows two faint lines",
+  "from the side: the line under the chin has a notch and facets, then a bulge; P3's is one smooth line, and the built line stands in front of P3's (chin and under it: mean signed +2.9 mm, worst 10.9, 0.72 within 2 %)",
+  "stations 0 to 60: F3's skin ends at hair before the ear (104 to 105.5 mm at 0 and 20), the built head has no hair there: step 7",
+  "the row of dark points at the neck's lower edge is still there (the open edge's saw-tooth): its own commit after the laugh"
+ ]
+}

@@ -1,0 +1,907 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_px_by_part.py",
+ "tier": "film",
+ "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+ "laid": "the head file itself",
+ "checkout": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "body": {
+  "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+  "sha256": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
+  "is": "the men's own file as the page asks for it"
+ },
+ "chinsBoxAtRestMm": [
+  -60,
+  60,
+  -145,
+  -96
+ ],
+ "leastMm": 2.0,
+ "filmDump": true,
+ "poses": [
+  {
+   "pose": "widestSpeech",
+   "fovDeg": 26.3,
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "asDumped": {
+    "counted": 771,
+    "mmTheBodyStandsInFrontQuartiles": [
+     30.14,
+     35.36,
+     43.6,
+     61.66,
+     85.1
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_body": 400,
+      "donnie_jacket_rib": 220,
+      "donnie_tee": 2,
+      "donnie_zipper": 149
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_body": 355,
+      "donnie_jacket_rib": 183,
+      "donnie_tee": 2,
+      "donnie_zipper": 231
+     },
+     "mmToThatNearestQuartiles": [
+      0.06,
+      1.07,
+      1.67,
+      2.73,
+      7.93
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 113,
+     "byHeightAtRestMm": {
+      "-145 to -135": 602,
+      "-135 to -125": 169
+     },
+     "bySide": {
+      "x under 0": 0,
+      "x 0 or over": 771
+     },
+     "medianMmDownByShape": {
+      "viseme_aa": 20.36,
+      "jawOpen": 23.35
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 771
+   },
+   "otherFacesLaidAtThisLook": {
+    "line A6.79 frame 171": {
+     "counted": 0
+    },
+    "viseme_aa 1 alone": {
+     "counted": 0
+    },
+    "jawOpen 0.749 alone": {
+     "counted": 39,
+     "mmTheBodyStandsInFrontQuartiles": [
+      24.65,
+      25.78,
+      26.59,
+      27.34,
+      28.77
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 26,
+       "donnie_jacket_rib": 13
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 26,
+       "donnie_jacket_rib": 13
+      },
+      "mmToThatNearestQuartiles": [
+       0.09,
+       1.59,
+       2.42,
+       3.34,
+       4.54
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 7,
+      "byHeightAtRestMm": {
+       "-145 to -135": 39
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 39
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 18.92
+      }
+     }
+    },
+    "jawOpen 1 alone": {
+     "counted": 342,
+     "mmTheBodyStandsInFrontQuartiles": [
+      28.1,
+      31.39,
+      33.64,
+      38.11,
+      54.26
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 195,
+       "donnie_jacket_rib": 82,
+       "donnie_zipper": 65
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 179,
+       "donnie_jacket_rib": 74,
+       "donnie_zipper": 89
+      },
+      "mmToThatNearestQuartiles": [
+       0.06,
+       1.23,
+       1.98,
+       3.09,
+       5.94
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 29,
+      "byHeightAtRestMm": {
+       "-145 to -135": 342
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 342
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 27.32
+      }
+     }
+    },
+    "rest": {
+     "counted": 0
+    }
+   }
+  },
+  {
+   "pose": "laughPeak",
+   "fovDeg": 26.3,
+   "face": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "asDumped": {
+    "counted": 0
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 0
+   }
+  },
+  {
+   "pose": "cards+widestSpeech",
+   "fovDeg": 26.3,
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "asDumped": {
+    "counted": 757,
+    "mmTheBodyStandsInFrontQuartiles": [
+     30.0,
+     35.33,
+     43.57,
+     61.37,
+     85.05
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_body": 394,
+      "donnie_jacket_rib": 212,
+      "donnie_tee": 2,
+      "donnie_zipper": 149
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_body": 351,
+      "donnie_jacket_rib": 176,
+      "donnie_tee": 2,
+      "donnie_zipper": 228
+     },
+     "mmToThatNearestQuartiles": [
+      0.06,
+      1.08,
+      1.68,
+      2.78,
+      7.93
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 118,
+     "byHeightAtRestMm": {
+      "-145 to -135": 595,
+      "-135 to -125": 162
+     },
+     "bySide": {
+      "x under 0": 0,
+      "x 0 or over": 757
+     },
+     "medianMmDownByShape": {
+      "viseme_aa": 20.34,
+      "jawOpen": 23.37
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 757
+   },
+   "otherFacesLaidAtThisLook": {
+    "line A6.79 frame 171": {
+     "counted": 0
+    },
+    "viseme_aa 1 alone": {
+     "counted": 0
+    },
+    "jawOpen 0.749 alone": {
+     "counted": 33,
+     "mmTheBodyStandsInFrontQuartiles": [
+      24.96,
+      25.81,
+      26.56,
+      27.13,
+      28.62
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 24,
+       "donnie_jacket_rib": 9
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 24,
+       "donnie_jacket_rib": 9
+      },
+      "mmToThatNearestQuartiles": [
+       0.66,
+       1.92,
+       2.49,
+       3.34,
+       4.54
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 7,
+      "byHeightAtRestMm": {
+       "-145 to -135": 33
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 33
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 18.92
+      }
+     }
+    },
+    "jawOpen 1 alone": {
+     "counted": 330,
+     "mmTheBodyStandsInFrontQuartiles": [
+      28.08,
+      31.37,
+      33.64,
+      38.13,
+      54.1
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 191,
+       "donnie_jacket_rib": 76,
+       "donnie_zipper": 63
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 176,
+       "donnie_jacket_rib": 67,
+       "donnie_zipper": 87
+      },
+      "mmToThatNearestQuartiles": [
+       0.06,
+       1.23,
+       1.99,
+       3.13,
+       5.94
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 28,
+      "byHeightAtRestMm": {
+       "-145 to -135": 330
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 330
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 27.44
+      }
+     }
+    },
+    "rest": {
+     "counted": 0
+    }
+   }
+  },
+  {
+   "pose": "cards+laughPeak",
+   "fovDeg": 26.3,
+   "face": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "asDumped": {
+    "counted": 0
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 0
+   }
+  },
+  {
+   "pose": "you+widestSpeech",
+   "fovDeg": 26.3,
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "asDumped": {
+    "counted": 789,
+    "mmTheBodyStandsInFrontQuartiles": [
+     21.13,
+     25.01,
+     26.2,
+     27.14,
+     29.7
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_body": 1,
+      "donnie_jacket_rib": 788
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_body": 1,
+      "donnie_jacket_rib": 788
+     },
+     "mmToThatNearestQuartiles": [
+      0.07,
+      1.13,
+      1.61,
+      2.08,
+      2.93
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 57,
+     "byHeightAtRestMm": {
+      "-145 to -135": 658,
+      "-135 to -125": 131
+     },
+     "bySide": {
+      "x under 0": 0,
+      "x 0 or over": 789
+     },
+     "medianMmDownByShape": {
+      "viseme_aa": 12.54,
+      "jawOpen": 18.7
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 789
+   },
+   "otherFacesLaidAtThisLook": {
+    "line A6.79 frame 171": {
+     "counted": 0
+    },
+    "viseme_aa 1 alone": {
+     "counted": 0
+    },
+    "jawOpen 0.749 alone": {
+     "counted": 194,
+     "mmTheBodyStandsInFrontQuartiles": [
+      8.51,
+      12.74,
+      16.03,
+      18.42,
+      20.78
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_rib": 194
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_rib": 194
+      },
+      "mmToThatNearestQuartiles": [
+       0.22,
+       1.16,
+       1.56,
+       2.01,
+       2.66
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 11,
+      "byHeightAtRestMm": {
+       "-145 to -135": 194
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 194
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 19.92
+      }
+     }
+    },
+    "jawOpen 1 alone": {
+     "counted": 530,
+     "mmTheBodyStandsInFrontQuartiles": [
+      14.15,
+      16.81,
+      18.77,
+      21.67,
+      24.7
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_rib": 530
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_rib": 530
+      },
+      "mmToThatNearestQuartiles": [
+       0.08,
+       1.12,
+       1.62,
+       2.08,
+       2.95
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 26,
+      "byHeightAtRestMm": {
+       "-145 to -135": 530
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 530
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 25.53
+      }
+     }
+    },
+    "rest": {
+     "counted": 0
+    }
+   }
+  },
+  {
+   "pose": "you+laughPeak",
+   "fovDeg": 26.3,
+   "face": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "asDumped": {
+    "counted": 12,
+    "mmTheBodyStandsInFrontQuartiles": [
+     7.49,
+     9.69,
+     12.64,
+     13.68,
+     14.29
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_rib": 12
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_rib": 12
+     },
+     "mmToThatNearestQuartiles": [
+      0.38,
+      0.75,
+      1.19,
+      1.51,
+      1.9
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 2,
+     "byHeightAtRestMm": {
+      "-145 to -135": 12
+     },
+     "bySide": {
+      "x under 0": 0,
+      "x 0 or over": 12
+     },
+     "medianMmDownByShape": {
+      "jawOpen": 14.87,
+      "mouthSmileLeft": -1.56,
+      "mouthSmileRight": -0.01,
+      "cheekSquintLeft": 0.2,
+      "cheekSquintRight": 0.0,
+      "mouthLowerDownLeft": 0.0,
+      "mouthLowerDownRight": 0.0,
+      "mouthUpperUpLeft": -0.04,
+      "mouthUpperUpRight": 0.0,
+      "browOuterUpLeft": -0.01,
+      "browOuterUpRight": 0.0,
+      "browInnerUp": 0.0
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 12
+   }
+  },
+  {
+   "pose": "down+widestSpeech",
+   "fovDeg": 26.3,
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "asDumped": {
+    "counted": 1139,
+    "mmTheBodyStandsInFrontQuartiles": [
+     33.56,
+     40.08,
+     53.31,
+     78.2,
+     96.67
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_body": 696,
+      "donnie_jacket_rib": 274,
+      "donnie_tee": 7,
+      "donnie_zipper": 162
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_body": 646,
+      "donnie_jacket_rib": 214,
+      "donnie_tee": 8,
+      "donnie_zipper": 271
+     },
+     "mmToThatNearestQuartiles": [
+      0.06,
+      1.13,
+      1.94,
+      3.4,
+      7.93
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 153,
+     "byHeightAtRestMm": {
+      "-145 to -135": 759,
+      "-135 to -125": 380
+     },
+     "bySide": {
+      "x under 0": 11,
+      "x 0 or over": 1128
+     },
+     "medianMmDownByShape": {
+      "viseme_aa": 20.9,
+      "jawOpen": 23.78
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 1139
+   },
+   "otherFacesLaidAtThisLook": {
+    "line A6.79 frame 171": {
+     "counted": 3,
+     "mmTheBodyStandsInFrontQuartiles": [
+      23.51,
+      23.82,
+      24.12,
+      24.26,
+      24.41
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_rib": 3
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_rib": 3
+      },
+      "mmToThatNearestQuartiles": [
+       1.98,
+       2.11,
+       2.23,
+       2.57,
+       2.9
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 2,
+      "byHeightAtRestMm": {
+       "-145 to -135": 3
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 3
+      },
+      "medianMmDownByShape": {
+       "eyeWideLeft": 0.0,
+       "eyeWideRight": 0.0,
+       "mouthFrownLeft": 0.01,
+       "mouthFrownRight": 0.0,
+       "browInnerUp": 0.0,
+       "browOuterUpLeft": -0.01,
+       "browOuterUpRight": 0.0,
+       "viseme_aa": 9.72
+      }
+     }
+    },
+    "viseme_aa 1 alone": {
+     "counted": 3,
+     "mmTheBodyStandsInFrontQuartiles": [
+      23.64,
+      23.94,
+      24.24,
+      24.39,
+      24.53
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_rib": 3
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_rib": 3
+      },
+      "mmToThatNearestQuartiles": [
+       1.98,
+       2.11,
+       2.23,
+       2.57,
+       2.9
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 2,
+      "byHeightAtRestMm": {
+       "-145 to -135": 3
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 3
+      },
+      "medianMmDownByShape": {
+       "viseme_aa": 9.72
+      }
+     }
+    },
+    "jawOpen 0.749 alone": {
+     "counted": 253,
+     "mmTheBodyStandsInFrontQuartiles": [
+      26.86,
+      30.32,
+      32.49,
+      36.12,
+      49.36
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 161,
+       "donnie_jacket_rib": 48,
+       "donnie_zipper": 44
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 146,
+       "donnie_jacket_rib": 42,
+       "donnie_zipper": 65
+      },
+      "mmToThatNearestQuartiles": [
+       0.06,
+       1.27,
+       2.03,
+       3.14,
+       5.94
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 22,
+      "byHeightAtRestMm": {
+       "-145 to -135": 253
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 253
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 19.62
+      }
+     }
+    },
+    "jawOpen 1 alone": {
+     "counted": 717,
+     "mmTheBodyStandsInFrontQuartiles": [
+      31.03,
+      35.99,
+      41.26,
+      50.13,
+      75.29
+     ],
+     "theBodys": {
+      "byDraw": {
+       "donnie_jacket_body": 438,
+       "donnie_jacket_rib": 124,
+       "donnie_tee": 8,
+       "donnie_zipper": 147
+      },
+      "byTheFilmBodysNearestDraw": {
+       "donnie_jacket_body": 385,
+       "donnie_jacket_rib": 91,
+       "donnie_tee": 8,
+       "donnie_zipper": 233
+      },
+      "mmToThatNearestQuartiles": [
+       0.06,
+       1.1,
+       1.8,
+       3.03,
+       7.93
+      ]
+     },
+     "theHeads": {
+      "trianglesOfTheDrawHead": 53,
+      "byHeightAtRestMm": {
+       "-145 to -135": 717
+      },
+      "bySide": {
+       "x under 0": 0,
+       "x 0 or over": 717
+      },
+      "medianMmDownByShape": {
+       "jawOpen": 28.66
+      }
+     }
+    },
+    "rest": {
+     "counted": 0
+    }
+   }
+  },
+  {
+   "pose": "down+laughPeak",
+   "fovDeg": 26.3,
+   "face": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "asDumped": {
+    "counted": 68,
+    "mmTheBodyStandsInFrontQuartiles": [
+     20.71,
+     22.98,
+     24.66,
+     26.26,
+     33.87
+    ],
+    "theBodys": {
+     "byDraw": {
+      "donnie_jacket_body": 63,
+      "donnie_jacket_rib": 2,
+      "donnie_zipper": 3
+     },
+     "byTheFilmBodysNearestDraw": {
+      "donnie_jacket_body": 62,
+      "donnie_jacket_rib": 2,
+      "donnie_zipper": 4
+     },
+     "mmToThatNearestQuartiles": [
+      0.51,
+      2.4,
+      2.92,
+      3.52,
+      4.62
+     ]
+    },
+    "theHeads": {
+     "trianglesOfTheDrawHead": 8,
+     "byHeightAtRestMm": {
+      "-145 to -135": 68
+     },
+     "bySide": {
+      "x under 0": 0,
+      "x 0 or over": 68
+     },
+     "medianMmDownByShape": {
+      "jawOpen": 15.32,
+      "mouthSmileLeft": -1.61,
+      "mouthSmileRight": -0.01,
+      "cheekSquintLeft": 0.18,
+      "cheekSquintRight": 0.0,
+      "mouthLowerDownLeft": 0.0,
+      "mouthLowerDownRight": 0.0,
+      "mouthUpperUpLeft": -0.04,
+      "mouthUpperUpRight": 0.0,
+      "browOuterUpLeft": -0.01,
+      "browOuterUpRight": 0.0,
+      "browInnerUp": 0.0
+     }
+    }
+   },
+   "laid": {
+    "mostAPointOfTheChinsBoxMissesTheDumpMm": 0.0,
+    "mostAnyPointOfTheDrawMissesMm": 0.0,
+    "counted": 68
+   }
+  }
+ ]
+}

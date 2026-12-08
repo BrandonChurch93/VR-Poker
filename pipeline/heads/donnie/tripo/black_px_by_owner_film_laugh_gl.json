@@ -1,0 +1,323 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/black_px_by_owner.py",
+ "trace": {
+  "file": "tr.film.laugh.json",
+  "sha256": "055e26ee04c39b690aabed2b197e1467c77e7071ee40efb655ca867338537ef8"
+ },
+ "still": {
+  "file": "landed.film.the_laugh.gl.png",
+  "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "tier": "film"
+ },
+ "tier": "film",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "pxTraced": 18500,
+ "rowsThatOwnTexels": 18675,
+ "pxAt000": 3567,
+ "byOwner": {
+  "the head's own lining": {
+   "px": 2012,
+   "box": [
+    731,
+    524,
+    875,
+    585
+   ],
+   "mmFromTheCamera": {
+    "least": 1158.9,
+    "middle": 1185.3,
+    "most": 1193.1
+   },
+   "rows": 51,
+   "faces": {
+    "front": 2012
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 22078,
+     "px": 126,
+     "pointsAtRestMm": [
+      [
+       -19.5,
+       -95.2,
+       -13.0
+      ],
+      [
+       -32.2,
+       -94.7,
+       -14.1
+      ],
+      [
+       -32.5,
+       -101.8,
+       -15.2
+      ]
+     ]
+    },
+    {
+     "triangleRow": 24062,
+     "px": 121,
+     "pointsAtRestMm": [
+      [
+       13.5,
+       -87.7,
+       -11.9
+      ],
+      [
+       26.3,
+       -94.5,
+       -14.2
+      ],
+      [
+       25.7,
+       -86.0,
+       -12.9
+      ]
+     ]
+    },
+    {
+     "triangleRow": 24061,
+     "px": 109,
+     "pointsAtRestMm": [
+      [
+       13.5,
+       -87.7,
+       -11.9
+      ],
+      [
+       13.6,
+       -95.1,
+       -13.1
+      ],
+      [
+       26.3,
+       -94.5,
+       -14.2
+      ]
+     ]
+    },
+    {
+     "triangleRow": 22077,
+     "px": 94,
+     "pointsAtRestMm": [
+      [
+       -19.6,
+       -87.8,
+       -11.8
+      ],
+      [
+       -32.2,
+       -94.7,
+       -14.1
+      ],
+      [
+       -19.5,
+       -95.2,
+       -13.0
+      ]
+     ]
+    },
+    {
+     "triangleRow": 22079,
+     "px": 88,
+     "pointsAtRestMm": [
+      [
+       -19.5,
+       -95.2,
+       -13.0
+      ],
+      [
+       -32.5,
+       -101.8,
+       -15.2
+      ],
+      [
+       -19.7,
+       -102.8,
+       -14.2
+      ]
+     ]
+    },
+    {
+     "triangleRow": 24041,
+     "px": 84,
+     "pointsAtRestMm": [
+      [
+       25.7,
+       -86.0,
+       -12.9
+      ],
+      [
+       26.3,
+       -94.5,
+       -14.2
+      ],
+      [
+       32.5,
+       -90.6,
+       -14.4
+      ]
+     ]
+    },
+    {
+     "triangleRow": 24042,
+     "px": 80,
+     "pointsAtRestMm": [
+      [
+       25.7,
+       -86.0,
+       -12.9
+      ],
+      [
+       32.5,
+       -90.6,
+       -14.4
+      ],
+      [
+       32.2,
+       -81.9,
+       -13.1
+      ]
+     ]
+    },
+    {
+     "triangleRow": 24064,
+     "px": 65,
+     "pointsAtRestMm": [
+      [
+       13.6,
+       -95.1,
+       -13.1
+      ],
+      [
+       26.8,
+       -101.6,
+       -15.3
+      ],
+      [
+       26.3,
+       -94.5,
+       -14.2
+      ]
+     ]
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's skin": {
+     "px": 1703,
+     "middleMmBehindTheNearestTriangleOnTheRay": 140.2
+    },
+    "draw gums parts []": {
+     "px": 308,
+     "middleMmBehindTheNearestTriangleOnTheRay": 1.6
+    },
+    "draw hair parts []": {
+     "px": 1,
+     "middleMmBehindTheNearestTriangleOnTheRay": 124.6
+    }
+   }
+  },
+  "draw gums parts []": {
+   "px": 1555,
+   "box": [
+    759,
+    551,
+    846,
+    586
+   ],
+   "mmFromTheCamera": {
+    "least": 1169.0,
+    "middle": 1173.7,
+    "most": 1188.8
+   },
+   "rows": 97,
+   "faces": {
+    "front": 1555
+   },
+   "rowsWithTheMostPx": [
+    {
+     "triangleRow": 1291,
+     "px": 44,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1037,
+     "px": 39,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1039,
+     "px": 38,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1231,
+     "px": 35,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1229,
+     "px": 34,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1040,
+     "px": 34,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1021,
+     "px": 34,
+     "pointsAtRestMm": []
+    },
+    {
+     "triangleRow": 1289,
+     "px": 33,
+     "pointsAtRestMm": []
+    }
+   ],
+   "onTheRayBehind": {
+    "the head's own lining": {
+     "px": 1555,
+     "middleMmBehindTheNearestTriangleOnTheRay": 3.9
+    }
+   }
+  }
+ }
+}

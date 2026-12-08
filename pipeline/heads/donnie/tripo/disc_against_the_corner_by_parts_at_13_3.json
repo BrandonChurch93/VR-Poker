@@ -1,0 +1,373 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/disc_against_the_corner_by_parts.py",
+ "pictureReader": "pipeline/heads/donnie/tripo/dark_over_the_opening.py",
+ "leftAndRight": "the picture's; the picture's left eye is eyeball_R",
+ "copyOfF3": {
+  "picture": {
+   "file": "F3.png",
+   "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+   "px": [
+    2400,
+    1792
+   ]
+  },
+  "boxes": "left=1684,338,1762,374;right=1850,344,1903,372",
+  "eyes": {
+   "left": {
+    "darkPxLeftOfTheDiscsColumns": 4,
+    "darkPxRightOfTheDiscsColumns": 3,
+    "whitePxLeftOfTheDiscsColumns": 90,
+    "whitePxRightOfTheDiscsColumns": 8,
+    "columnsRightOfTheDiscsThatHoldADarkPx": 1,
+    "columnsLeftOfTheDiscsThatHoldADarkPx": 3,
+    "darksWidestRowPx": 32,
+    "openingsColumns": [
+     1696,
+     1739
+    ],
+    "discsColumns": [
+     1707,
+     1738
+    ],
+    "openingsWidthPx": 44,
+    "discsWidthOfColumnsPx": 32,
+    "whiteLeftOfTheDiscOverWidth": 0.25,
+    "whiteRightOfTheDiscOverWidth": 0.023,
+    "discsMiddleAlongTheWidth": 0.602
+   },
+   "right": {
+    "darkPxLeftOfTheDiscsColumns": 25,
+    "darkPxRightOfTheDiscsColumns": 34,
+    "whitePxLeftOfTheDiscsColumns": 57,
+    "whitePxRightOfTheDiscsColumns": 81,
+    "columnsRightOfTheDiscsThatHoldADarkPx": 13,
+    "columnsLeftOfTheDiscsThatHoldADarkPx": 8,
+    "darksWidestRowPx": 38,
+    "openingsColumns": [
+     1850,
+     1902
+    ],
+    "discsColumns": [
+     1858,
+     1889
+    ],
+    "openingsWidthPx": 53,
+    "discsWidthOfColumnsPx": 32,
+    "whiteLeftOfTheDiscOverWidth": 0.151,
+    "whiteRightOfTheDiscOverWidth": 0.245,
+    "discsMiddleAlongTheWidth": 0.443
+   }
+  }
+ },
+ "stillBoxes": "left=592,282,736,390;right=860,282,1040,390",
+ "stills": {
+  "rough_gl": {
+   "still": {
+    "file": "rough.laugh.13.png",
+    "sha256": "0cf9942f8f414b12a5b87b305fdf89f5371650342ff03eaa9d5aac4588f57310",
+    "px": [
+     1600,
+     900
+    ]
+   },
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "tier": "rough",
+   "drawer": "gl",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "laughPeakA62f",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "numberHandedToSetCamera": 13.3,
+   "lookHeldOnM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "eyes": {
+    "left": {
+     "ball": "eyeball_R",
+     "onTheFile": {
+      "ballsMiddleInTheHeadsFrameMm": [
+       -44.09,
+       0.09,
+       -19.32
+      ],
+      "forwardAtNoTurnToHisLeftDeg": -4.25,
+      "forwardAtNoTurnDownDeg": -1.32,
+      "ballsRadiusMm": 23.64
+     },
+     "theLooks": {
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      },
+      "lineToTheSeatToHisLeftOfTheHeadsForwardDeg": 18.42,
+      "forwardToHisLeftOfTheHeadsForwardDeg": 13.61,
+      "angleOfTheForwardToTheLineToTheSeatDeg": 4.84,
+      "forwardStandsToHisLeftOfTheLineDeg": -4.81,
+      "forwardStandsBelowTheLineDeg": -0.58,
+      "thatPartToHisLeftInPxAcrossTheBall": -6.4
+     },
+     "inThePicture": {
+      "darkPxLeftOfTheDiscsColumns": 94,
+      "darkPxRightOfTheDiscsColumns": 85,
+      "whitePxLeftOfTheDiscsColumns": 966,
+      "whitePxRightOfTheDiscsColumns": 15,
+      "columnsRightOfTheDiscsThatHoldADarkPx": 9,
+      "columnsLeftOfTheDiscsThatHoldADarkPx": 25,
+      "darksWidestRowPx": 56,
+      "openingsColumns": [
+       604,
+       707
+      ],
+      "discsColumns": [
+       651,
+       694
+      ],
+      "openingsWidthPx": 104,
+      "discsWidthOfColumnsPx": 44,
+      "whiteLeftOfTheDiscOverWidth": 0.452,
+      "whiteRightOfTheDiscOverWidth": 0.125,
+      "discsMiddleAlongTheWidth": 0.659,
+      "ballsMiddlePx": [
+       683.6,
+       347.1
+      ],
+      "ballsRadiusPx": 76.3,
+      "bulgesTopPx": [
+       676.7,
+       346.3
+      ],
+      "ballsMiddleAlongTheWidth": 0.766,
+      "discsMiddleLessBallsMiddlePx": -11.1,
+      "bulgesTopLessBallsMiddlePx": -6.9,
+      "pxFromTheBallsMiddleToTheOpeningsRightEnd": 23.4,
+      "pxFromTheBallsMiddleToTheOpeningsLeftEnd": 79.6
+     }
+    },
+    "right": {
+     "ball": "eyeball_L",
+     "onTheFile": {
+      "ballsMiddleInTheHeadsFrameMm": [
+       42.79,
+       1.57,
+       -19.08
+      ],
+      "forwardAtNoTurnToHisLeftDeg": 6.09,
+      "forwardAtNoTurnDownDeg": 0.23,
+      "ballsRadiusMm": 23.64
+     },
+     "theLooks": {
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "lineToTheSeatToHisLeftOfTheHeadsForwardDeg": 14.39,
+      "forwardToHisLeftOfTheHeadsForwardDeg": 19.92,
+      "angleOfTheForwardToTheLineToTheSeatDeg": 5.59,
+      "forwardStandsToHisLeftOfTheLineDeg": 5.53,
+      "forwardStandsBelowTheLineDeg": 0.84,
+      "thatPartToHisLeftInPxAcrossTheBall": 7.51
+     },
+     "inThePicture": {
+      "darkPxLeftOfTheDiscsColumns": 46,
+      "darkPxRightOfTheDiscsColumns": 124,
+      "whitePxLeftOfTheDiscsColumns": 717,
+      "whitePxRightOfTheDiscsColumns": 322,
+      "columnsRightOfTheDiscsThatHoldADarkPx": 10,
+      "columnsLeftOfTheDiscsThatHoldADarkPx": 18,
+      "darksWidestRowPx": 61,
+      "openingsColumns": [
+       891,
+       1006
+      ],
+      "discsColumns": [
+       935,
+       981
+      ],
+      "openingsWidthPx": 116,
+      "discsWidthOfColumnsPx": 47,
+      "whiteLeftOfTheDiscOverWidth": 0.379,
+      "whiteRightOfTheDiscOverWidth": 0.216,
+      "discsMiddleAlongTheWidth": 0.578,
+      "ballsMiddlePx": [
+       955.3,
+       339.4
+      ],
+      "ballsRadiusPx": 78.0,
+      "bulgesTopPx": [
+       963.5,
+       340.6
+      ],
+      "ballsMiddleAlongTheWidth": 0.555,
+      "discsMiddleLessBallsMiddlePx": 2.7,
+      "bulgesTopLessBallsMiddlePx": 8.1,
+      "pxFromTheBallsMiddleToTheOpeningsRightEnd": 50.7,
+      "pxFromTheBallsMiddleToTheOpeningsLeftEnd": 64.3
+     }
+    }
+   }
+  },
+  "rough_ss": {
+   "still": {
+    "file": "rough.laugh.13.ss.png",
+    "sha256": "26086f055b493a6a2bc6acfd1ceb0c72444840eac0fcc83f54abeb46626ae7f5",
+    "px": [
+     1600,
+     900
+    ]
+   },
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "tier": "rough",
+   "drawer": "ss",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "laughPeakA62f",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "numberHandedToSetCamera": 13.3,
+   "lookHeldOnM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "eyes": {
+    "left": {
+     "ball": "eyeball_R",
+     "onTheFile": {
+      "ballsMiddleInTheHeadsFrameMm": [
+       -44.09,
+       0.09,
+       -19.32
+      ],
+      "forwardAtNoTurnToHisLeftDeg": -4.25,
+      "forwardAtNoTurnDownDeg": -1.32,
+      "ballsRadiusMm": 23.64
+     },
+     "theLooks": {
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      },
+      "lineToTheSeatToHisLeftOfTheHeadsForwardDeg": 18.42,
+      "forwardToHisLeftOfTheHeadsForwardDeg": 13.61,
+      "angleOfTheForwardToTheLineToTheSeatDeg": 4.84,
+      "forwardStandsToHisLeftOfTheLineDeg": -4.81,
+      "forwardStandsBelowTheLineDeg": -0.58,
+      "thatPartToHisLeftInPxAcrossTheBall": -6.4
+     },
+     "inThePicture": {
+      "darkPxLeftOfTheDiscsColumns": 100,
+      "darkPxRightOfTheDiscsColumns": 85,
+      "whitePxLeftOfTheDiscsColumns": 964,
+      "whitePxRightOfTheDiscsColumns": 15,
+      "columnsRightOfTheDiscsThatHoldADarkPx": 9,
+      "columnsLeftOfTheDiscsThatHoldADarkPx": 26,
+      "darksWidestRowPx": 57,
+      "openingsColumns": [
+       604,
+       707
+      ],
+      "discsColumns": [
+       651,
+       694
+      ],
+      "openingsWidthPx": 104,
+      "discsWidthOfColumnsPx": 44,
+      "whiteLeftOfTheDiscOverWidth": 0.452,
+      "whiteRightOfTheDiscOverWidth": 0.125,
+      "discsMiddleAlongTheWidth": 0.659,
+      "ballsMiddlePx": [
+       683.6,
+       347.1
+      ],
+      "ballsRadiusPx": 76.3,
+      "bulgesTopPx": [
+       676.7,
+       346.3
+      ],
+      "ballsMiddleAlongTheWidth": 0.766,
+      "discsMiddleLessBallsMiddlePx": -11.1,
+      "bulgesTopLessBallsMiddlePx": -6.9,
+      "pxFromTheBallsMiddleToTheOpeningsRightEnd": 23.4,
+      "pxFromTheBallsMiddleToTheOpeningsLeftEnd": 79.6
+     }
+    },
+    "right": {
+     "ball": "eyeball_L",
+     "onTheFile": {
+      "ballsMiddleInTheHeadsFrameMm": [
+       42.79,
+       1.57,
+       -19.08
+      ],
+      "forwardAtNoTurnToHisLeftDeg": 6.09,
+      "forwardAtNoTurnDownDeg": 0.23,
+      "ballsRadiusMm": 23.64
+     },
+     "theLooks": {
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "lineToTheSeatToHisLeftOfTheHeadsForwardDeg": 14.39,
+      "forwardToHisLeftOfTheHeadsForwardDeg": 19.92,
+      "angleOfTheForwardToTheLineToTheSeatDeg": 5.59,
+      "forwardStandsToHisLeftOfTheLineDeg": 5.53,
+      "forwardStandsBelowTheLineDeg": 0.84,
+      "thatPartToHisLeftInPxAcrossTheBall": 7.51
+     },
+     "inThePicture": {
+      "darkPxLeftOfTheDiscsColumns": 46,
+      "darkPxRightOfTheDiscsColumns": 124,
+      "whitePxLeftOfTheDiscsColumns": 710,
+      "whitePxRightOfTheDiscsColumns": 320,
+      "columnsRightOfTheDiscsThatHoldADarkPx": 10,
+      "columnsLeftOfTheDiscsThatHoldADarkPx": 19,
+      "darksWidestRowPx": 61,
+      "openingsColumns": [
+       892,
+       1006
+      ],
+      "discsColumns": [
+       935,
+       981
+      ],
+      "openingsWidthPx": 115,
+      "discsWidthOfColumnsPx": 47,
+      "whiteLeftOfTheDiscOverWidth": 0.374,
+      "whiteRightOfTheDiscOverWidth": 0.217,
+      "discsMiddleAlongTheWidth": 0.574,
+      "ballsMiddlePx": [
+       955.3,
+       339.4
+      ],
+      "ballsRadiusPx": 78.0,
+      "bulgesTopPx": [
+       963.5,
+       340.6
+      ],
+      "ballsMiddleAlongTheWidth": 0.551,
+      "discsMiddleLessBallsMiddlePx": 2.7,
+      "bulgesTopLessBallsMiddlePx": 8.1,
+      "pxFromTheBallsMiddleToTheOpeningsRightEnd": 50.7,
+      "pxFromTheBallsMiddleToTheOpeningsLeftEnd": 63.3
+     }
+    }
+   }
+  }
+ }
+}

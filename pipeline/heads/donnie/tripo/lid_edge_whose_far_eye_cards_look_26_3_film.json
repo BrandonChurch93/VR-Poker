@@ -1,0 +1,329 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge_whose.py",
+ "still": {
+  "file": "named.film.rest.png",
+  "sha256": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91be58"
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "tier": "film"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "eyeLookDownLeft": 0.45,
+  "eyeLookInLeft": 0.1737,
+  "eyeLookDownRight": 0.45,
+  "eyeLookInRight": 0.2189
+ },
+ "ball": "eyeball_R",
+ "columnsWithThreeOrMoreBallPx": 15,
+ "lowerEdgeIsTheBallsOwnOutlineAtColumns": [
+  495,
+  496,
+  497,
+  498,
+  499,
+  500
+ ],
+ "upperEdgeIsTheBallsOwnOutlineAtColumns": [],
+ "columns": [
+  {
+   "column": 495,
+   "highestBallRow": 381,
+   "lowestBallRow": 383,
+   "justOver": {
+    "row": 380,
+    "drawn": "head",
+    "triangleRow": 3457,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 12.08
+   },
+   "justUnder": {
+    "row": 384,
+    "drawn": "head",
+    "triangleRow": 18808,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 496,
+   "highestBallRow": 380,
+   "lowestBallRow": 385,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 3458,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 10.99
+   },
+   "justUnder": {
+    "row": 386,
+    "drawn": "head",
+    "triangleRow": 18744,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 497,
+   "highestBallRow": 380,
+   "lowestBallRow": 387,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1381,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 9.88
+   },
+   "justUnder": {
+    "row": 388,
+    "drawn": "head",
+    "triangleRow": 1336,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 498,
+   "highestBallRow": 380,
+   "lowestBallRow": 390,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1381,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 8.87
+   },
+   "justUnder": {
+    "row": 391,
+    "drawn": "head",
+    "triangleRow": 1916,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 499,
+   "highestBallRow": 380,
+   "lowestBallRow": 391,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1381,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 8.06
+   },
+   "justUnder": {
+    "row": 392,
+    "drawn": "head",
+    "triangleRow": 1325,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 500,
+   "highestBallRow": 380,
+   "lowestBallRow": 392,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 2822,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 7.02
+   },
+   "justUnder": {
+    "row": 393,
+    "drawn": "head",
+    "triangleRow": 1452,
+    "ballOnTheRayBehindIt": false,
+    "ballMmBehindIt": null
+   }
+  },
+  {
+   "column": 501,
+   "highestBallRow": 380,
+   "lowestBallRow": 392,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 2821,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 6.27
+   },
+   "justUnder": {
+    "row": 393,
+    "drawn": "head",
+    "triangleRow": 1323,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 1.4
+   }
+  },
+  {
+   "column": 502,
+   "highestBallRow": 380,
+   "lowestBallRow": 392,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1383,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 5.22
+   },
+   "justUnder": {
+    "row": 393,
+    "drawn": "head",
+    "triangleRow": 1324,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.37
+   }
+  },
+  {
+   "column": 503,
+   "highestBallRow": 380,
+   "lowestBallRow": 392,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1383,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 4.19
+   },
+   "justUnder": {
+    "row": 393,
+    "drawn": "head",
+    "triangleRow": 1455,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.01
+   }
+  },
+  {
+   "column": 504,
+   "highestBallRow": 381,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 380,
+    "drawn": "head",
+    "triangleRow": 2821,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 2.77
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1455,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 1.02
+   }
+  },
+  {
+   "column": 505,
+   "highestBallRow": 380,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 379,
+    "drawn": "head",
+    "triangleRow": 1527,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 4.13
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1455,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.71
+   }
+  },
+  {
+   "column": 506,
+   "highestBallRow": 381,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 380,
+    "drawn": "head",
+    "triangleRow": 2595,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 33.35
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1455,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.55
+   }
+  },
+  {
+   "column": 507,
+   "highestBallRow": 383,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 382,
+    "drawn": "head",
+    "triangleRow": 2595,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 33.88
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1462,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.5
+   }
+  },
+  {
+   "column": 508,
+   "highestBallRow": 386,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 385,
+    "drawn": "head",
+    "triangleRow": 1114,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 34.54
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1462,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.67
+   }
+  },
+  {
+   "column": 509,
+   "highestBallRow": 390,
+   "lowestBallRow": 393,
+   "justOver": {
+    "row": 389,
+    "drawn": "head",
+    "triangleRow": 3818,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 35.61
+   },
+   "justUnder": {
+    "row": 394,
+    "drawn": "head",
+    "triangleRow": 1461,
+    "ballOnTheRayBehindIt": true,
+    "ballMmBehindIt": 0.91
+   }
+  }
+ ]
+}

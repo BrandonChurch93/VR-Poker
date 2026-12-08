@@ -1,0 +1,145 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/rough_balls_with_films_mesh.py",
+ "says": "a trial; it lands nothing",
+ "rough": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "film": {
+  "file": "donnie-head.film.glb",
+  "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1"
+ },
+ "out": {
+  "file": "/dev/shm/t/b1.rough.glb",
+  "sha256": "f025eb0df6097632d4c7f1faeb8c427bd2f7dd2727833c1e1209e058a34b358b",
+  "bytes": 3578760
+ },
+ "balls": {
+  "eyeball_L": {
+   "nodeRoughM": [
+    0.042787848,
+    0.001572518,
+    -0.019081226
+   ],
+   "nodeFilmM": [
+    0.042787848,
+    0.00157251,
+    -0.019081227
+   ],
+   "nodesApartMm": 8e-06,
+   "sphereOfRoughsPoints": {
+    "middleM": [
+     0.0428919,
+     0.0015686,
+     -0.0181068
+    ],
+    "radiusMm": 23.3538,
+    "pointsOffItMmMost": 1.1262
+   },
+   "sphereOfFilmsPoints": {
+    "middleM": [
+     0.042899,
+     0.0015683,
+     -0.0180353
+    ],
+    "radiusMm": 23.2274,
+    "pointsOffItMmMost": 1.3244
+   },
+   "spheresMiddlesApartMm": 0.0718,
+   "pointsBefore": 110,
+   "pointsAfter": 434,
+   "trianglesBefore": 216,
+   "trianglesAfter": 864
+  },
+  "eyeball_R": {
+   "nodeRoughM": [
+    -0.044093815,
+    9.2282e-05,
+    -0.019315956
+   ],
+   "nodeFilmM": [
+    -0.044093814,
+    9.2277e-05,
+    -0.019315957
+   ],
+   "nodesApartMm": 5e-06,
+   "sphereOfRoughsPoints": {
+    "middleM": [
+     -0.0441668,
+     0.0001149,
+     -0.0183331
+    ],
+    "radiusMm": 23.3479,
+    "pointsOffItMmMost": 1.1379
+   },
+   "sphereOfFilmsPoints": {
+    "middleM": [
+     -0.0441381,
+     0.000106,
+     -0.0187174
+    ],
+    "radiusMm": 23.6122,
+    "pointsOffItMmMost": 0.8874
+   },
+   "spheresMiddlesApartMm": 0.3855,
+   "pointsBefore": 110,
+   "pointsAfter": 434,
+   "trianglesBefore": 216,
+   "trianglesAfter": 864
+  }
+ },
+ "before": {
+  "draws": 4,
+  "points": 7765,
+  "triangles": 13951,
+  "byDraw": {
+   "eyeball_L": {
+    "points": 110,
+    "triangles": 216
+   },
+   "eyeball_R": {
+    "points": 110,
+    "triangles": 216
+   },
+   "head": {
+    "points": 6677,
+    "triangles": 11891
+   },
+   "mouth": {
+    "points": 868,
+    "triangles": 1628
+   }
+  }
+ },
+ "after": {
+  "draws": 4,
+  "points": 8413,
+  "triangles": 15247,
+  "byDraw": {
+   "eyeball_L": {
+    "points": 434,
+    "triangles": 864
+   },
+   "eyeball_R": {
+    "points": 434,
+    "triangles": 864
+   },
+   "head": {
+    "points": 6677,
+    "triangles": 11891
+   },
+   "mouth": {
+    "points": 868,
+    "triangles": 1628
+   }
+  }
+ },
+ "roughsBarsSaidNotJudged": {
+  "triangles": 14000,
+  "points": 8000,
+  "draws": 4
+ },
+ "otherDrawsArraysReadTheSame": true,
+ "theBallsArraysReadAsFilms": true
+}

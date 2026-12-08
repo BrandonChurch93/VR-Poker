@@ -1,0 +1,2073 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/his_rim_normals.py",
+ "boxMm": "95,112,-40,0,-100,-60",
+ "rules": {
+  "hair": "paint lum under 60",
+  "skin": "red over 110, red less blue over 30, green over 90"
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "trianglesInTheBox": 10507,
+  "pictures": {
+   "colour": [
+    4096,
+    4096
+   ],
+   "normal": [
+    4096,
+    4096
+   ],
+   "normalScale": 1.0
+  },
+  "samples": 10507,
+  "hair": 6488,
+  "skin": 3886,
+  "hairLeftOutAsRowsOfPart6": null,
+  "farSkin": {
+   "mmOut": [
+    2.0,
+    4.0
+   ],
+   "samples": 563,
+   "meanDrawnNormal": [
+    0.9,
+    -0.415,
+    0.135
+   ]
+  },
+  "waysOut": {
+   "all": "every skin sample",
+   "front": "the way out lies over 0.7 along the head's forward (z): the hair's front edge",
+   "foot": "the way out lies over 0.7 downward (-y): under the hair's foot"
+  },
+  "bands": {
+   "all": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 3,
+     "meanDrawnNormal": [
+      0.202,
+      0.084,
+      0.976
+     ],
+     "drawnFromTheFarSkinsDeg": 73.8,
+     "drawnLeanOutDeg": {
+      "mean": 63.4,
+      "middle": 85.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -8.7,
+     "storedLeanOutDeg": 21.5,
+     "meanWayOut": [
+      -0.436,
+      -0.854,
+      0.283
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.2782,
+       0.1162,
+       -0.9535
+      ],
+      "leanOutDeg": 22.7,
+      "leanAlongDeg": -73.7
+     }
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 75,
+     "meanDrawnNormal": [
+      0.285,
+      0.101,
+      0.953
+     ],
+     "drawnFromTheFarSkinsDeg": 70.0,
+     "drawnLeanOutDeg": {
+      "mean": 44.0,
+      "middle": 60.5
+     },
+     "drawnLeanAlongTheEdgeDeg": -49.5,
+     "storedLeanOutDeg": 15.9,
+     "meanWayOut": [
+      -0.412,
+      -0.708,
+      0.573
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.3428,
+       0.3576,
+       -0.8687
+      ],
+      "leanOutDeg": 46.2,
+      "leanAlongDeg": -68.5
+     }
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 113,
+     "meanDrawnNormal": [
+      0.425,
+      0.079,
+      0.902
+     ],
+     "drawnFromTheFarSkinsDeg": 61.8,
+     "drawnLeanOutDeg": {
+      "mean": 46.1,
+      "middle": 56.3
+     },
+     "drawnLeanAlongTheEdgeDeg": -40.8,
+     "storedLeanOutDeg": 10.4,
+     "meanWayOut": [
+      -0.424,
+      -0.758,
+      0.496
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.4719,
+       0.2074,
+       -0.8569
+      ],
+      "leanOutDeg": 23.7,
+      "leanAlongDeg": -61.2
+     }
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 110,
+     "meanDrawnNormal": [
+      0.666,
+      0.103,
+      0.739
+     ],
+     "drawnFromTheFarSkinsDeg": 49.0,
+     "drawnLeanOutDeg": {
+      "mean": 24.3,
+      "middle": 23.4
+     },
+     "drawnLeanAlongTheEdgeDeg": -34.4,
+     "storedLeanOutDeg": 12.8,
+     "meanWayOut": [
+      -0.423,
+      -0.756,
+      0.499
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.6562,
+       0.0084,
+       -0.7545
+      ],
+      "leanOutDeg": 0.7,
+      "leanAlongDeg": -49.0
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 95,
+     "meanDrawnNormal": [
+      0.829,
+      0.037,
+      0.558
+     ],
+     "drawnFromTheFarSkinsDeg": 36.3,
+     "drawnLeanOutDeg": {
+      "mean": 13.7,
+      "middle": 11.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -27.5,
+     "storedLeanOutDeg": 15.0,
+     "meanWayOut": [
+      -0.429,
+      -0.788,
+      0.44
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8058,
+       -0.1394,
+       -0.5756
+      ],
+      "leanOutDeg": -9.8,
+      "leanAlongDeg": -35.5
+     }
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 91,
+     "meanDrawnNormal": [
+      0.898,
+      -0.095,
+      0.429
+     ],
+     "drawnFromTheFarSkinsDeg": 25.1,
+     "drawnLeanOutDeg": {
+      "mean": 5.4,
+      "middle": 4.6
+     },
+     "drawnLeanAlongTheEdgeDeg": -19.1,
+     "storedLeanOutDeg": 19.4,
+     "meanWayOut": [
+      -0.434,
+      -0.824,
+      0.363
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9054,
+       -0.1562,
+       -0.3948
+      ],
+      "leanOutDeg": -9.8,
+      "leanAlongDeg": -23.6
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 175,
+     "meanDrawnNormal": [
+      0.907,
+      -0.286,
+      0.309
+     ],
+     "drawnFromTheFarSkinsDeg": 12.4,
+     "drawnLeanOutDeg": {
+      "mean": 6.3,
+      "middle": 2.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -14.8,
+     "storedLeanOutDeg": 32.1,
+     "meanWayOut": [
+      -0.436,
+      -0.848,
+      0.3
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9766,
+       -0.0604,
+       -0.2066
+      ],
+      "leanOutDeg": -3.5,
+      "leanAlongDeg": -11.9
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 325,
+     "meanDrawnNormal": [
+      0.77,
+      -0.622,
+      0.143
+     ],
+     "drawnFromTheFarSkinsDeg": 14.1,
+     "drawnLeanOutDeg": {
+      "mean": 23.9,
+      "middle": 11.5
+     },
+     "drawnLeanAlongTheEdgeDeg": -4.9,
+     "storedLeanOutDeg": 39.7,
+     "meanWayOut": [
+      -0.435,
+      -0.836,
+      0.335
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.97,
+       0.2329,
+       0.0703
+      ],
+      "leanOutDeg": 13.5,
+      "leanAlongDeg": 4.1
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 238,
+     "meanDrawnNormal": [
+      0.98,
+      -0.161,
+      0.117
+     ],
+     "drawnFromTheFarSkinsDeg": 15.3,
+     "drawnLeanOutDeg": {
+      "mean": -2.2,
+      "middle": -1.9
+     },
+     "drawnLeanAlongTheEdgeDeg": -5.9,
+     "storedLeanOutDeg": 2.6,
+     "meanWayOut": [
+      -0.421,
+      -0.745,
+      0.518
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.9,
+       -0.415,
+       0.135
+      ],
+      "farSamples": 563,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9645,
+       -0.232,
+       -0.1262
+      ],
+      "leanOutDeg": -13.5,
+      "leanAlongDeg": -7.5
+     }
+    }
+   ],
+   "front": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 22,
+     "meanDrawnNormal": [
+      0.054,
+      0.044,
+      0.998
+     ],
+     "drawnFromTheFarSkinsDeg": 80.5,
+     "drawnLeanOutDeg": {
+      "mean": 76.0,
+      "middle": 84.8
+     },
+     "drawnLeanAlongTheEdgeDeg": -42.2,
+     "storedLeanOutDeg": 25.6,
+     "meanWayOut": [
+      -0.258,
+      -0.256,
+      0.932
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.3063,
+       0.9143,
+       -0.2649
+      ],
+      "leanOutDeg": 71.5,
+      "leanAlongDeg": -40.9
+     }
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 36,
+     "meanDrawnNormal": [
+      0.14,
+      0.156,
+      0.978
+     ],
+     "drawnFromTheFarSkinsDeg": 78.9,
+     "drawnLeanOutDeg": {
+      "mean": 71.6,
+      "middle": 71.4
+     },
+     "drawnLeanAlongTheEdgeDeg": -33.0,
+     "storedLeanOutDeg": 17.1,
+     "meanWayOut": [
+      -0.253,
+      -0.245,
+      0.936
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.3915,
+       0.8521,
+       -0.3474
+      ],
+      "leanOutDeg": 65.3,
+      "leanAlongDeg": -41.6
+     }
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 38,
+     "meanDrawnNormal": [
+      0.446,
+      0.125,
+      0.886
+     ],
+     "drawnFromTheFarSkinsDeg": 62.0,
+     "drawnLeanOutDeg": {
+      "mean": 52.1,
+      "middle": 46.8
+     },
+     "drawnLeanAlongTheEdgeDeg": -33.9,
+     "storedLeanOutDeg": 10.7,
+     "meanWayOut": [
+      -0.26,
+      -0.263,
+      0.929
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.662,
+       0.6983,
+       -0.272
+      ],
+      "leanOutDeg": 46.5,
+      "leanAlongDeg": -22.3
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 31,
+     "meanDrawnNormal": [
+      0.6,
+      0.135,
+      0.789
+     ],
+     "drawnFromTheFarSkinsDeg": 53.8,
+     "drawnLeanOutDeg": {
+      "mean": 42.8,
+      "middle": 41.7
+     },
+     "drawnLeanAlongTheEdgeDeg": -45.8,
+     "storedLeanOutDeg": 7.1,
+     "meanWayOut": [
+      -0.249,
+      -0.235,
+      0.94
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.7866,
+       0.5759,
+       -0.2226
+      ],
+      "leanOutDeg": 36.2,
+      "leanAlongDeg": -15.8
+     }
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 28,
+     "meanDrawnNormal": [
+      0.806,
+      0.108,
+      0.582
+     ],
+     "drawnFromTheFarSkinsDeg": 40.7,
+     "drawnLeanOutDeg": {
+      "mean": 20.7,
+      "middle": 17.7
+     },
+     "drawnLeanAlongTheEdgeDeg": -37.2,
+     "storedLeanOutDeg": -1.3,
+     "meanWayOut": [
+      -0.268,
+      -0.281,
+      0.922
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9318,
+       0.3331,
+       -0.144
+      ],
+      "leanOutDeg": 19.7,
+      "leanAlongDeg": -8.8
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 42,
+     "meanDrawnNormal": [
+      0.923,
+      0.099,
+      0.373
+     ],
+     "drawnFromTheFarSkinsDeg": 32.9,
+     "drawnLeanOutDeg": {
+      "mean": 6.1,
+      "middle": 4.6
+     },
+     "drawnLeanAlongTheEdgeDeg": -32.4,
+     "storedLeanOutDeg": 0.5,
+     "meanWayOut": [
+      -0.25,
+      -0.237,
+      0.939
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9913,
+       0.1165,
+       -0.0618
+      ],
+      "leanOutDeg": 6.7,
+      "leanAlongDeg": -3.6
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 87,
+     "meanDrawnNormal": [
+      0.962,
+      0.071,
+      0.264
+     ],
+     "drawnFromTheFarSkinsDeg": 29.3,
+     "drawnLeanOutDeg": {
+      "mean": 1.7,
+      "middle": 0.9
+     },
+     "drawnLeanAlongTheEdgeDeg": -28.9,
+     "storedLeanOutDeg": -0.1,
+     "meanWayOut": [
+      -0.226,
+      -0.178,
+      0.958
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9999,
+       0.0118,
+       -0.0054
+      ],
+      "leanOutDeg": 0.7,
+      "leanAlongDeg": -0.3
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 94,
+     "meanDrawnNormal": [
+      0.968,
+      0.064,
+      0.241
+     ],
+     "drawnFromTheFarSkinsDeg": 28.7,
+     "drawnLeanOutDeg": {
+      "mean": -0.1,
+      "middle": 0.6
+     },
+     "drawnLeanAlongTheEdgeDeg": -28.2,
+     "storedLeanOutDeg": -1.0,
+     "meanWayOut": [
+      -0.233,
+      -0.196,
+      0.953
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.965,
+       0.067,
+       0.252
+      ],
+      "farSamples": 181,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9999,
+       -0.0108,
+       0.0052
+      ],
+      "leanOutDeg": -0.6,
+      "leanAlongDeg": 0.3
+     }
+    }
+   ],
+   "foot": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 2,
+     "meanDrawnNormal": [
+      0.362,
+      -0.043,
+      0.931
+     ],
+     "drawnFromTheFarSkinsDeg": 62.0,
+     "drawnLeanOutDeg": {
+      "mean": 52.6,
+      "middle": 52.6
+     },
+     "drawnLeanAlongTheEdgeDeg": -55.9,
+     "storedLeanOutDeg": 4.8,
+     "meanWayOut": [
+      -0.406,
+      -0.91,
+      -0.086
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.3186,
+       -0.3138,
+       -0.8944
+      ],
+      "leanOutDeg": -44.6,
+      "leanAlongDeg": -70.4
+     }
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 44,
+     "meanDrawnNormal": [
+      0.482,
+      0.126,
+      0.867
+     ],
+     "drawnFromTheFarSkinsDeg": 60.1,
+     "drawnLeanOutDeg": {
+      "mean": 22.4,
+      "middle": -4.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -57.1,
+     "storedLeanOutDeg": 9.4,
+     "meanWayOut": [
+      -0.436,
+      -0.859,
+      0.269
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.2851,
+       -0.1757,
+       -0.9423
+      ],
+      "leanOutDeg": -31.6,
+      "leanAlongDeg": -73.2
+     }
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 61,
+     "meanDrawnNormal": [
+      0.633,
+      0.02,
+      0.774
+     ],
+     "drawnFromTheFarSkinsDeg": 48.3,
+     "drawnLeanOutDeg": {
+      "mean": 30.1,
+      "middle": 2.1
+     },
+     "drawnLeanAlongTheEdgeDeg": -45.7,
+     "storedLeanOutDeg": 7.0,
+     "meanWayOut": [
+      -0.433,
+      -0.885,
+      0.17
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.4642,
+       -0.3192,
+       -0.8262
+      ],
+      "leanOutDeg": -34.5,
+      "leanAlongDeg": -60.7
+     }
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 64,
+     "meanDrawnNormal": [
+      0.815,
+      0.095,
+      0.572
+     ],
+     "drawnFromTheFarSkinsDeg": 39.5,
+     "drawnLeanOutDeg": {
+      "mean": 5.6,
+      "middle": -17.3
+     },
+     "drawnLeanAlongTheEdgeDeg": -32.4,
+     "storedLeanOutDeg": 14.6,
+     "meanWayOut": [
+      -0.431,
+      -0.892,
+      0.135
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.5371,
+       -0.5555,
+       -0.6348
+      ],
+      "leanOutDeg": -46.0,
+      "leanAlongDeg": -49.8
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 57,
+     "meanDrawnNormal": [
+      0.958,
+      -0.047,
+      0.282
+     ],
+     "drawnFromTheFarSkinsDeg": 23.1,
+     "drawnLeanOutDeg": {
+      "mean": -8.2,
+      "middle": -17.6
+     },
+     "drawnLeanAlongTheEdgeDeg": -11.5,
+     "storedLeanOutDeg": 20.1,
+     "meanWayOut": [
+      -0.421,
+      -0.907,
+      0.019
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.7297,
+       -0.6302,
+       -0.2654
+      ],
+      "leanOutDeg": -40.8,
+      "leanAlongDeg": -20.0
+     }
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 61,
+     "meanDrawnNormal": [
+      0.927,
+      -0.211,
+      0.308
+     ],
+     "drawnFromTheFarSkinsDeg": 15.4,
+     "drawnLeanOutDeg": {
+      "mean": -2.3,
+      "middle": -16.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.7,
+     "storedLeanOutDeg": 29.8,
+     "meanWayOut": [
+      -0.42,
+      -0.907,
+      0.013
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8227,
+       -0.4918,
+       -0.2851
+      ],
+      "leanOutDeg": -30.9,
+      "leanAlongDeg": -19.1
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 128,
+     "meanDrawnNormal": [
+      0.86,
+      -0.448,
+      0.246
+     ],
+     "drawnFromTheFarSkinsDeg": 7.0,
+     "drawnLeanOutDeg": {
+      "mean": 6.1,
+      "middle": 0.4
+     },
+     "drawnLeanAlongTheEdgeDeg": -7.7,
+     "storedLeanOutDeg": 43.6,
+     "meanWayOut": [
+      -0.421,
+      -0.907,
+      0.019
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9362,
+       -0.2735,
+       -0.2206
+      ],
+      "leanOutDeg": -16.3,
+      "leanAlongDeg": -13.3
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 232,
+     "meanDrawnNormal": [
+      0.501,
+      -0.864,
+      0.042
+     ],
+     "drawnFromTheFarSkinsDeg": 35.4,
+     "drawnLeanOutDeg": {
+      "mean": 33.1,
+      "middle": 29.3
+     },
+     "drawnLeanAlongTheEdgeDeg": 4.7,
+     "storedLeanOutDeg": 55.8,
+     "meanWayOut": [
+      -0.421,
+      -0.907,
+      0.016
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9619,
+       0.2733,
+       -0.0115
+      ],
+      "leanOutDeg": 15.9,
+      "leanAlongDeg": -0.7
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 138,
+     "meanDrawnNormal": [
+      0.94,
+      -0.342,
+      0.008
+     ],
+     "drawnFromTheFarSkinsDeg": 8.7,
+     "drawnLeanOutDeg": {
+      "mean": -3.1,
+      "middle": -7.9
+     },
+     "drawnLeanAlongTheEdgeDeg": 9.6,
+     "storedLeanOutDeg": 5.8,
+     "meanWayOut": [
+      -0.425,
+      -0.904,
+      0.056
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.719,
+       -0.695,
+       0.03
+      ],
+      "farSamples": 370,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9132,
+       -0.4075,
+       -0.0001
+      ],
+      "leanOutDeg": -24.0,
+      "leanAlongDeg": -0.0
+     }
+    }
+   ]
+  }
+ },
+ "ours": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "skinRowsInTheBox": 162,
+  "pictures": {
+   "normal": [
+    1024,
+    1024
+   ],
+   "normalScale": 1.0
+  },
+  "mmATexelOnTheseRowsMiddle": 0.684,
+  "samples": 4538,
+  "hair": 691,
+  "skin": 3306,
+  "hairLeftOutAsRowsOfPart6": true,
+  "farSkin": {
+   "mmOut": [
+    2.0,
+    4.0
+   ],
+   "samples": 304,
+   "meanDrawnNormal": [
+    0.94,
+    -0.219,
+    0.263
+   ]
+  },
+  "waysOut": {
+   "all": "every skin sample",
+   "front": "the way out lies over 0.7 along the head's forward (z): the hair's front edge",
+   "foot": "the way out lies over 0.7 downward (-y): under the hair's foot"
+  },
+  "bands": {
+   "all": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 7,
+     "meanDrawnNormal": [
+      0.607,
+      -0.73,
+      0.315
+     ],
+     "drawnFromTheFarSkinsDeg": 35.6,
+     "drawnLeanOutDeg": {
+      "mean": 19.5,
+      "middle": 33.2
+     },
+     "drawnLeanAlongTheEdgeDeg": -7.8,
+     "storedLeanOutDeg": 21.3,
+     "meanWayOut": [
+      -0.128,
+      -0.937,
+      -0.324
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8127,
+       0.5047,
+       -0.2913
+      ],
+      "leanOutDeg": 31.8,
+      "leanAlongDeg": -19.7
+     }
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 24,
+     "meanDrawnNormal": [
+      0.746,
+      -0.204,
+      0.634
+     ],
+     "drawnFromTheFarSkinsDeg": 24.1,
+     "drawnLeanOutDeg": {
+      "mean": 13.6,
+      "middle": 18.1
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.5,
+     "storedLeanOutDeg": 0.0,
+     "meanWayOut": [
+      -0.267,
+      0.014,
+      0.964
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9125,
+       0.4089,
+       0.0105
+      ],
+      "leanOutDeg": 24.1,
+      "leanAlongDeg": 0.7
+     }
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 19,
+     "meanDrawnNormal": [
+      0.708,
+      -0.5,
+      0.499
+     ],
+     "drawnFromTheFarSkinsDeg": 25.1,
+     "drawnLeanOutDeg": {
+      "mean": 29.8,
+      "middle": 34.4
+     },
+     "drawnLeanAlongTheEdgeDeg": -1.1,
+     "storedLeanOutDeg": 15.9,
+     "meanWayOut": [
+      -0.331,
+      -0.779,
+      0.532
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9057,
+       0.4214,
+       -0.0457
+      ],
+      "leanOutDeg": 25.0,
+      "leanAlongDeg": -2.9
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 6,
+     "meanDrawnNormal": [
+      0.728,
+      -0.35,
+      0.59
+     ],
+     "drawnFromTheFarSkinsDeg": 23.7,
+     "drawnLeanOutDeg": {
+      "mean": 29.5,
+      "middle": 24.9
+     },
+     "drawnLeanAlongTheEdgeDeg": -1.3,
+     "storedLeanOutDeg": 20.0,
+     "meanWayOut": [
+      -0.342,
+      -0.65,
+      0.679
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9156,
+       0.3792,
+       -0.1335
+      ],
+      "leanOutDeg": 22.5,
+      "leanAlongDeg": -8.3
+     }
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 60,
+     "meanDrawnNormal": [
+      0.728,
+      -0.144,
+      0.67
+     ],
+     "drawnFromTheFarSkinsDeg": 26.8,
+     "drawnLeanOutDeg": {
+      "mean": 27.0,
+      "middle": 27.2
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.9,
+     "storedLeanOutDeg": 2.6,
+     "meanWayOut": [
+      -0.307,
+      -0.201,
+      0.93
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8923,
+       0.428,
+       -0.1436
+      ],
+      "leanOutDeg": 25.6,
+      "leanAlongDeg": -9.1
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 36,
+     "meanDrawnNormal": [
+      0.913,
+      -0.221,
+      0.344
+     ],
+     "drawnFromTheFarSkinsDeg": 4.9,
+     "drawnLeanOutDeg": {
+      "mean": 8.1,
+      "middle": 6.8
+     },
+     "drawnLeanAlongTheEdgeDeg": -4.6,
+     "storedLeanOutDeg": 13.6,
+     "meanWayOut": [
+      -0.268,
+      -0.949,
+      0.166
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9964,
+       0.0229,
+       -0.0815
+      ],
+      "leanOutDeg": 1.3,
+      "leanAlongDeg": -4.7
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 165,
+     "meanDrawnNormal": [
+      0.92,
+      -0.203,
+      0.334
+     ],
+     "drawnFromTheFarSkinsDeg": 4.3,
+     "drawnLeanOutDeg": {
+      "mean": 10.8,
+      "middle": 6.2
+     },
+     "drawnLeanAlongTheEdgeDeg": -11.4,
+     "storedLeanOutDeg": 5.6,
+     "meanWayOut": [
+      -0.331,
+      -0.386,
+      0.861
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9972,
+       0.0613,
+       -0.0437
+      ],
+      "leanOutDeg": 3.5,
+      "leanAlongDeg": -2.5
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 139,
+     "meanDrawnNormal": [
+      0.956,
+      -0.236,
+      0.176
+     ],
+     "drawnFromTheFarSkinsDeg": 5.2,
+     "drawnLeanOutDeg": {
+      "mean": 5.2,
+      "middle": 1.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -11.8,
+     "storedLeanOutDeg": 3.5,
+     "meanWayOut": [
+      -0.341,
+      -0.668,
+      0.662
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.94,
+       -0.219,
+       0.263
+      ],
+      "farSamples": 304,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9959,
+       -0.0513,
+       0.0744
+      ],
+      "leanOutDeg": -2.9,
+      "leanAlongDeg": 4.3
+     }
+    }
+   ],
+   "front": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 19,
+     "meanDrawnNormal": [
+      0.77,
+      -0.101,
+      0.63
+     ],
+     "drawnFromTheFarSkinsDeg": 24.3,
+     "drawnLeanOutDeg": {
+      "mean": 23.6,
+      "middle": 21.1
+     },
+     "drawnLeanAlongTheEdgeDeg": -6.9,
+     "storedLeanOutDeg": -2.1,
+     "meanWayOut": [
+      -0.274,
+      -0.018,
+      0.962
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9491,
+       0.3101,
+       0.0551
+      ],
+      "leanOutDeg": 18.1,
+      "leanAlongDeg": 3.3
+     }
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 10,
+     "meanDrawnNormal": [
+      0.69,
+      -0.248,
+      0.68
+     ],
+     "drawnFromTheFarSkinsDeg": 28.2,
+     "drawnLeanOutDeg": {
+      "mean": 28.2,
+      "middle": 31.7
+     },
+     "drawnLeanAlongTheEdgeDeg": 7.2,
+     "storedLeanOutDeg": 6.0,
+     "meanWayOut": [
+      -0.316,
+      -0.259,
+      0.913
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8991,
+       0.4255,
+       0.103
+      ],
+      "leanOutDeg": 25.3,
+      "leanAlongDeg": 6.5
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 47,
+     "meanDrawnNormal": [
+      0.708,
+      -0.063,
+      0.704
+     ],
+     "drawnFromTheFarSkinsDeg": 30.2,
+     "drawnLeanOutDeg": {
+      "mean": 29.3,
+      "middle": 28.1
+     },
+     "drawnLeanAlongTheEdgeDeg": -8.4,
+     "storedLeanOutDeg": -1.6,
+     "meanWayOut": [
+      -0.275,
+      -0.026,
+      0.961
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9159,
+       0.4011,
+       0.0134
+      ],
+      "leanOutDeg": 23.6,
+      "leanAlongDeg": 0.8
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 13,
+     "meanDrawnNormal": [
+      0.82,
+      0.005,
+      0.572
+     ],
+     "drawnFromTheFarSkinsDeg": 23.0,
+     "drawnLeanOutDeg": {
+      "mean": 16.1,
+      "middle": 15.9
+     },
+     "drawnLeanAlongTheEdgeDeg": -12.3,
+     "storedLeanOutDeg": 1.8,
+     "meanWayOut": [
+      -0.308,
+      -0.206,
+      0.929
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9704,
+       0.222,
+       -0.0948
+      ],
+      "leanOutDeg": 12.9,
+      "leanAlongDeg": -5.6
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 111,
+     "meanDrawnNormal": [
+      0.904,
+      -0.051,
+      0.424
+     ],
+     "drawnFromTheFarSkinsDeg": 13.5,
+     "drawnLeanOutDeg": {
+      "mean": 9.3,
+      "middle": 6.0
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.2,
+     "storedLeanOutDeg": -1.3,
+     "meanWayOut": [
+      -0.285,
+      -0.074,
+      0.956
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9976,
+       0.0695,
+       0.0023
+      ],
+      "leanOutDeg": 4.0,
+      "leanAlongDeg": 0.1
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 78,
+     "meanDrawnNormal": [
+      0.962,
+      -0.034,
+      0.27
+     ],
+     "drawnFromTheFarSkinsDeg": 10.7,
+     "drawnLeanOutDeg": {
+      "mean": -0.8,
+      "middle": -0.5
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.8,
+     "storedLeanOutDeg": -0.4,
+     "meanWayOut": [
+      -0.298,
+      -0.143,
+      0.944
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.932,
+       -0.044,
+       0.361
+      ],
+      "farSamples": 189,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9953,
+       -0.0965,
+       0.0035
+      ],
+      "leanOutDeg": -5.5,
+      "leanAlongDeg": 0.2
+     }
+    }
+   ],
+   "foot": [
+    {
+     "mmOut": [
+      0.0,
+      0.25
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.25,
+      0.5
+     ],
+     "samples": 5,
+     "meanDrawnNormal": [
+      0.619,
+      -0.727,
+      0.298
+     ],
+     "drawnFromTheFarSkinsDeg": 35.0,
+     "drawnLeanOutDeg": {
+      "mean": 34.4,
+      "middle": 35.1
+     },
+     "drawnLeanAlongTheEdgeDeg": -9.3,
+     "storedLeanOutDeg": 36.6,
+     "meanWayOut": [
+      -0.204,
+      -0.975,
+      -0.083
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.7801,
+       0.5599,
+       -0.2793
+      ],
+      "leanOutDeg": 35.7,
+      "leanAlongDeg": -19.7
+     }
+    },
+    {
+     "mmOut": [
+      0.5,
+      0.75
+     ],
+     "samples": 0
+    },
+    {
+     "mmOut": [
+      0.75,
+      1.0
+     ],
+     "samples": 6,
+     "meanDrawnNormal": [
+      0.553,
+      -0.825,
+      0.12
+     ],
+     "drawnFromTheFarSkinsDeg": 43.0,
+     "drawnLeanOutDeg": {
+      "mean": 42.9,
+      "middle": 42.6
+     },
+     "drawnLeanAlongTheEdgeDeg": 0.4,
+     "storedLeanOutDeg": 38.0,
+     "meanWayOut": [
+      -0.204,
+      -0.975,
+      -0.084
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.7208,
+       0.6834,
+       -0.1162
+      ],
+      "leanOutDeg": 43.5,
+      "leanAlongDeg": -9.2
+     }
+    },
+    {
+     "mmOut": [
+      1.0,
+      1.25
+     ],
+     "samples": 5,
+     "meanDrawnNormal": [
+      0.745,
+      -0.457,
+      0.486
+     ],
+     "drawnFromTheFarSkinsDeg": 21.9,
+     "drawnLeanOutDeg": {
+      "mean": 25.7,
+      "middle": 14.2
+     },
+     "drawnLeanAlongTheEdgeDeg": -7.7,
+     "storedLeanOutDeg": 23.0,
+     "meanWayOut": [
+      -0.33,
+      -0.782,
+      0.529
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8627,
+       0.4693,
+       -0.1885
+      ],
+      "leanOutDeg": 28.5,
+      "leanAlongDeg": -12.3
+     }
+    },
+    {
+     "mmOut": [
+      1.25,
+      1.5
+     ],
+     "samples": 10,
+     "meanDrawnNormal": [
+      0.755,
+      -0.55,
+      0.356
+     ],
+     "drawnFromTheFarSkinsDeg": 22.5,
+     "drawnLeanOutDeg": {
+      "mean": 27.6,
+      "middle": 24.4
+     },
+     "drawnLeanAlongTheEdgeDeg": -20.3,
+     "storedLeanOutDeg": 21.9,
+     "meanWayOut": [
+      -0.24,
+      -0.97,
+      0.05
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.8809,
+       0.3947,
+       -0.2612
+      ],
+      "leanOutDeg": 24.1,
+      "leanAlongDeg": -16.5
+     }
+    },
+    {
+     "mmOut": [
+      1.5,
+      2.0
+     ],
+     "samples": 11,
+     "meanDrawnNormal": [
+      0.943,
+      -0.322,
+      0.082
+     ],
+     "drawnFromTheFarSkinsDeg": 12.0,
+     "drawnLeanOutDeg": {
+      "mean": 6.2,
+      "middle": 5.4
+     },
+     "drawnLeanAlongTheEdgeDeg": 9.7,
+     "storedLeanOutDeg": 34.7,
+     "meanWayOut": [
+      -0.222,
+      -0.975,
+      -0.019
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.993,
+       0.1179,
+       0.001
+      ],
+      "leanOutDeg": 6.8,
+      "leanAlongDeg": 0.1
+     }
+    },
+    {
+     "mmOut": [
+      2.0,
+      3.0
+     ],
+     "samples": 24,
+     "meanDrawnNormal": [
+      0.96,
+      -0.249,
+      0.129
+     ],
+     "drawnFromTheFarSkinsDeg": 8.0,
+     "drawnLeanOutDeg": {
+      "mean": 2.7,
+      "middle": 2.1
+     },
+     "drawnLeanAlongTheEdgeDeg": 7.8,
+     "storedLeanOutDeg": 25.4,
+     "meanWayOut": [
+      -0.249,
+      -0.964,
+      0.088
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9981,
+       0.0468,
+       -0.0392
+      ],
+      "leanOutDeg": 2.7,
+      "leanAlongDeg": -2.2
+     }
+    },
+    {
+     "mmOut": [
+      3.0,
+      4.0
+     ],
+     "samples": 29,
+     "meanDrawnNormal": [
+      0.983,
+      -0.174,
+      0.051
+     ],
+     "drawnFromTheFarSkinsDeg": 12.7,
+     "drawnLeanOutDeg": {
+      "mean": -4.0,
+      "middle": -2.6
+     },
+     "drawnLeanAlongTheEdgeDeg": 10.9,
+     "storedLeanOutDeg": 17.0,
+     "meanWayOut": [
+      -0.244,
+      -0.968,
+      0.065
+     ],
+     "againstTheFarSkinOfThisWay": {
+      "farSkinsMeanDrawnNormal": [
+       0.974,
+       -0.208,
+       0.086
+      ],
+      "farSamples": 53,
+      "meanDrawnNormalAlong_farNormal_wayOut_farNormalCrossWayOut": [
+       0.9988,
+       -0.0373,
+       0.0327
+      ],
+      "leanOutDeg": -2.1,
+      "leanAlongDeg": 1.9
+     }
+    }
+   ]
+  }
+ },
+ "oursAgainstHisAtTheSamePlace": {
+  "says": "each skin texel of ours within 4.0 mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (0.342 mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted",
+  "texels": 456,
+  "withHisSkinThatNear": 94,
+  "degFromHis": {
+   "mean": 16.0,
+   "middle": 5.3,
+   "most": 78.2
+  },
+  "byBand": [
+   {
+    "mmOutOfOurHairsEdge": [
+     0.5,
+     0.75
+    ],
+    "texels": 6,
+    "degFromHis": {
+     "mean": 44.1,
+     "middle": 46.7,
+     "most": 68.4
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     0.75,
+     1.0
+    ],
+    "texels": 3,
+    "degFromHis": {
+     "mean": 26.0,
+     "middle": 15.0,
+     "most": 56.9
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.0,
+     1.25
+    ],
+    "texels": 1,
+    "degFromHis": {
+     "mean": 78.2,
+     "middle": 78.2,
+     "most": 78.2
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.25,
+     1.5
+    ],
+    "texels": 12,
+    "degFromHis": {
+     "mean": 27.7,
+     "middle": 16.6,
+     "most": 67.6
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.5,
+     2.0
+    ],
+    "texels": 12,
+    "degFromHis": {
+     "mean": 27.1,
+     "middle": 19.5,
+     "most": 55.5
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     2.0,
+     3.0
+    ],
+    "texels": 30,
+    "degFromHis": {
+     "mean": 12.4,
+     "middle": 5.0,
+     "most": 46.2
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     3.0,
+     4.0
+    ],
+    "texels": 30,
+    "degFromHis": {
+     "mean": 1.8,
+     "middle": 0.9,
+     "most": 21.6
+    }
+   }
+  ]
+ }
+}

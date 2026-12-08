@@ -1,0 +1,67 @@
+{
+ "pair": "pipeline/look/bench/donnie_head_pass5/wip/laughing_mouth_at_3x__c1514d9e.png",
+ "sheet": {
+  "band": {
+   "fromMm": -80.2,
+   "toMm": -85.5,
+   "mm": 5.3,
+   "pxOnThePack": 10.7,
+   "shareOfIrises": 0.058
+  },
+  "teeth": {
+   "fromMm": -86.3,
+   "toMm": -95.3,
+   "mm": 9.0,
+   "pxOnThePack": 18.0,
+   "shareOfIrises": 0.098
+  },
+  "upperTeethLowerEdgeMm": [
+   -93.7,
+   -95.3,
+   -95.2,
+   -95.8,
+   -96.5,
+   -96.5,
+   -95.3,
+   -96.7,
+   -96.7,
+   -95.7,
+   -95.5,
+   -94.8,
+   -93.7
+  ],
+  "lowerEdgeSpreadWithin16Mm": 1.5
+ },
+ "render": {
+  "band": {
+   "fromMm": -79.8,
+   "toMm": -84.7,
+   "mm": 4.8,
+   "pxOnThePack": 9.7,
+   "shareOfIrises": 0.052
+  },
+  "teeth": {
+   "fromMm": -85.8,
+   "toMm": -94.2,
+   "mm": 8.3,
+   "pxOnThePack": 16.7,
+   "shareOfIrises": 0.09
+  },
+  "upperTeethLowerEdgeMm": [
+   -92.3,
+   -92.7,
+   -92.8,
+   -93.7,
+   -94.2,
+   -94.5,
+   -94.2,
+   -94.5,
+   -94.0,
+   -93.5,
+   -92.8,
+   -92.5,
+   -92.3
+  ],
+  "lowerEdgeSpreadWithin16Mm": 1.7
+ }
+}

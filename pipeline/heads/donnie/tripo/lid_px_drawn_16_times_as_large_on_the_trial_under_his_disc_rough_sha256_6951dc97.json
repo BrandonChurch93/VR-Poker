@@ -1,0 +1,100 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_zoom.mjs",
+ "headSha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1",
+ "headServedTimes": 1,
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "times": 16,
+ "px": [
+  {
+   "px": [
+    848,
+    459
+   ],
+   "aimM": [
+    0.6935623160132642,
+    1.2210423668725878,
+    0.0706238835107943
+   ],
+   "placeM": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDeg": 0.83125,
+   "thePxsOwnBoxInTheStills": [
+    632,
+    352,
+    648,
+    368
+   ],
+   "placesOfThePx": 256,
+   "placesOfThePxOnABall": 0
+  },
+  {
+   "px": [
+    827,
+    467
+   ],
+   "aimM": [
+    0.6879562730653258,
+    1.218258612898433,
+    0.06590228425855749
+   ],
+   "placeM": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDeg": 0.83125,
+   "thePxsOwnBoxInTheStills": [
+    632,
+    352,
+    648,
+    368
+   ],
+   "placesOfThePx": 256,
+   "placesOfThePxOnABall": 0
+  },
+  {
+   "px": [
+    803,
+    476
+   ],
+   "aimM": [
+    0.6815003441479616,
+    1.2151237218106048,
+    0.06055687270381116
+   ],
+   "placeM": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDeg": 0.83125,
+   "thePxsOwnBoxInTheStills": [
+    632,
+    352,
+    648,
+    368
+   ],
+   "placesOfThePx": 256,
+   "placesOfThePxOnABall": 0
+  }
+ ]
+}

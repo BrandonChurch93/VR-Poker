@@ -1,0 +1,31 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
+ "reading": {
+  "file": "lit_px_enclosed_by_black_rough_laugh_gl.json",
+  "sha256": "7b9fdefc504188a06a9753c14e492d6a9c2285dfc16db2cf19461e859693e723"
+ },
+ "head": {
+  "file": "/tmp/m2/M2.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "timesAsked": 1
+ },
+ "drawer": "gl",
+ "box": [
+  640,
+  470,
+  960,
+  710
+ ],
+ "still": {
+  "file": "rough.laugh.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+ },
+ "check": "no px is held: nothing was traced",
+ "pxHeldInTwoDrawsOfThree": 0,
+ "theHeadFiles": 0,
+ "theMouthsOwnDraw": 0,
+ "besideTheMouthsDraw": 0,
+ "metNoTriangle": 0,
+ "rowsOfTheMouthsDraw": [],
+ "px": []
+}

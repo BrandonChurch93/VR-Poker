@@ -1,0 +1,190 @@
+{
+ "what": "trial f of film's head under /tmp (named to no one, not a head file of the repo; made by scratch scripts under /tmp, no committed tool writes it yet): the three boxes from the seat at 26.3, 1600x900, on both drawers, by box_px_what.py, beside the landed film's readings in box_px_what_film_*.json; the bars are the suite's and are not laid here",
+ "trial": {
+  "file": "f.film.glb",
+  "sha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+  "bytes": 9884276
+ },
+ "readings": {
+  "laugh gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "f.laugh.gl.png",
+    "sha256": "e03d9eb2d10582a67247ee49a5b7a6404ba940ba25da58709969e1e24175fdea"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 12
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 7,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 7
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  },
+  "laugh ss": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "f.laugh.ss.png",
+    "sha256": "8fc5b9dd594510444fed0cc2a60ce22e888536232e6003a2491a3afe4c54b8f2"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 12
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 7,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 7
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  },
+  "widest gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "still": {
+    "file": "f.widest.gl.png",
+    "sha256": "f715ccc6835c06d10674701b259834e1664fd2cdc697f9aba45d4d19c68f2d6a"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 6
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 20,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 20
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  },
+  "widest ss": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "still": {
+    "file": "f.widest.ss.png",
+    "sha256": "c7ec0c2be55f4dea97129afc37e53bd2bc8200e71df121035dd11280429f6b1e"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 6
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 20,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 20
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  },
+  "jaw1 gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "still": {
+    "file": "f.jaw1.gl.png",
+    "sha256": "f725b5942c2c9e07372fba2a27eb124f26a6a247e9032060f0bafaa8dc2ca7a5"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 1,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 1
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  },
+  "jaw1 ss": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "still": {
+    "file": "f.jaw1.ss.png",
+    "sha256": "2ec23669754c05638f76b495f814fa36e4e0d77b34e3f61ddcfc66264feeed29"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 1,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 1
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   }
+  }
+ }
+}

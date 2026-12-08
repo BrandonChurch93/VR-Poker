@@ -1,0 +1,457 @@
+{
+ "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+ "changes": 0,
+ "what": "the mustache commit: numbers read from the head files and the proof pictures of this commit",
+ "light": {
+  "sizeM": 3.6,
+  "watts": 82,
+  "distM": 2.6,
+  "turnDeg": -34,
+  "riseDeg": 25,
+  "followsCamera": 1.0,
+  "mirrorShare": 0.0,
+  "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+  "mirrorLamp": {
+   "sizeM": 0.6,
+   "watts": 7,
+   "distM": 2.6,
+   "turnDeg": -15,
+   "riseDeg": 24
+  },
+  "skyStrength": 3.6,
+  "backdropGrey": 0.18,
+  "groundSeenGrey": 0.578,
+  "bodyShown": false
+ },
+ "MEASURED": {
+  "files": {
+   "film": {
+    "points": 29566,
+    "bytes": 9060016,
+    "shapeNamesFound": 67
+   },
+   "rough": {
+    "points": 7956,
+    "bytes": 2856840,
+    "shapeNamesFound": 67
+   }
+  },
+  "skinThroughTheMustache": {
+   "worstShape": null,
+   "points": 0,
+   "deepestMm": 0.0,
+   "shapes": []
+  },
+  "skinThroughBefore_97906821": "24 shapes; worst 27 points, 5.13 mm deep",
+  "ride": {
+   "film": {
+    "rootRowsToUpperEdge": {
+     "points": 180,
+     "worstSlideAlongTheSkinMm": 3.37,
+     "shape": "mouthClose",
+     "thatShapesWorstPartingInAllMm": 8.35,
+     "shapesOver1Mm": {
+      "mouthClose": 3.37
+     }
+    },
+    "heightInTheOpenLaughOverAtRest": {
+     "columnsOverTheLip": 60,
+     "least": 0.862,
+     "most": 1.013,
+     "mean": 0.947
+    }
+   },
+   "rough": {
+    "rootRowsToUpperEdge": {
+     "points": 32,
+     "worstSlideAlongTheSkinMm": 1.41,
+     "shape": "mouthClose",
+     "thatShapesWorstPartingInAllMm": 4.4,
+     "shapesOver1Mm": {
+      "mouthClose": 1.41
+     }
+    },
+    "heightInTheOpenLaughOverAtRest": {
+     "columnsOverTheLip": 16,
+     "least": 0.88,
+     "most": 0.994,
+     "mean": 0.928
+    }
+   }
+  },
+  "carriedOutOfTheSkin_film": {
+   "mouthClose": {
+    "pointsUnderOrTooNear": 718,
+    "deepestMm": 3.73,
+    "mostCarriedOutMm": 8.45
+   },
+   "mouthShrugLower": {
+    "pointsUnderOrTooNear": 191,
+    "deepestMm": 2.98,
+    "mostCarriedOutMm": 6.55
+   },
+   "jawForward": {
+    "pointsUnderOrTooNear": 143,
+    "deepestMm": 4.73,
+    "mostCarriedOutMm": 5.07
+   },
+   "mouthLeft": {
+    "pointsUnderOrTooNear": 102,
+    "deepestMm": 4.34,
+    "mostCarriedOutMm": 4.65
+   },
+   "mouthRight": {
+    "pointsUnderOrTooNear": 103,
+    "deepestMm": 4.07,
+    "mostCarriedOutMm": 4.38
+   },
+   "cheekPuff": {
+    "pointsUnderOrTooNear": 110,
+    "deepestMm": 3.38,
+    "mostCarriedOutMm": 3.68
+   }
+  },
+  "stretch": {
+   "worst": [
+    "mouthClose",
+    4.746
+   ],
+   "worstSqueeze": [
+    "mouthFrownRight",
+    0.125
+   ],
+   "sixMostStretched": [
+    [
+     "mouthClose",
+     4.746,
+     1.713
+    ],
+    [
+     "mouthShrugLower",
+     3.62,
+     1.596
+    ],
+    [
+     "mouthSmileRight",
+     3.37,
+     1.598
+    ],
+    [
+     "noseSneerRight",
+     2.786,
+     1.347
+    ],
+    [
+     "jawForward",
+     2.78,
+     1.484
+    ],
+    [
+     "mouthRight",
+     2.464,
+     1.397
+    ]
+   ],
+   "before_97906821": "worst 1.95 (viseme_U)"
+  },
+  "slideOnTheLipAllRowsMm": [
+   10.32,
+   "mouthSmileRight"
+  ],
+  "crossings": 0,
+  "outlineOnTheFrontPair": {
+   "tool": "measure_mustache.py --pair rest_front__mustache_after_2ac1791d.png --step 6; mm under the eye line by mm from the middle; the picture's left (his right, the lit side) is the half to trust",
+   "sheet": {
+    "pixels": 8677,
+    "underTheEyeLineByMmFromTheMiddle": {
+     "-54": {
+      "topMm": 86.5,
+      "bottomMm": 101.0,
+      "heightMm": 15.0
+     },
+     "-48": {
+      "topMm": 77.5,
+      "bottomMm": 99.5,
+      "heightMm": 22.5
+     },
+     "-42": {
+      "topMm": 75.0,
+      "bottomMm": 89.5,
+      "heightMm": 15.0
+     },
+     "-36": {
+      "topMm": 72.5,
+      "bottomMm": 88.0,
+      "heightMm": 16.0
+     },
+     "-30": {
+      "topMm": 69.5,
+      "bottomMm": 85.0,
+      "heightMm": 16.0
+     },
+     "-24": {
+      "topMm": 66.5,
+      "bottomMm": 83.5,
+      "heightMm": 17.5
+     },
+     "-18": {
+      "topMm": 64.5,
+      "bottomMm": 81.0,
+      "heightMm": 17.0
+     },
+     "-12": {
+      "topMm": 63.0,
+      "bottomMm": 81.0,
+      "heightMm": 18.5
+     },
+     "-6": {
+      "topMm": 64.0,
+      "bottomMm": 81.0,
+      "heightMm": 17.5
+     },
+     "0": {
+      "topMm": 61.0,
+      "bottomMm": 77.5,
+      "heightMm": 17.0
+     },
+     "6": {
+      "topMm": 59.0,
+      "bottomMm": 81.0,
+      "heightMm": 22.5
+     },
+     "12": {
+      "topMm": 59.0,
+      "bottomMm": 82.0,
+      "heightMm": 23.5
+     },
+     "18": {
+      "topMm": 59.0,
+      "bottomMm": 83.0,
+      "heightMm": 24.5
+     },
+     "24": {
+      "topMm": 60.0,
+      "bottomMm": 84.0,
+      "heightMm": 24.5
+     },
+     "30": {
+      "topMm": 59.0,
+      "bottomMm": 86.0,
+      "heightMm": 27.5
+     },
+     "36": {
+      "topMm": 71.0,
+      "bottomMm": 89.5,
+      "heightMm": 19.0
+     },
+     "42": {
+      "topMm": 74.0,
+      "bottomMm": 92.0,
+      "heightMm": 18.5
+     },
+     "48": {
+      "topMm": 77.0,
+      "bottomMm": 101.0,
+      "heightMm": 24.5
+     },
+     "54": {
+      "topMm": 82.5,
+      "bottomMm": 104.5,
+      "heightMm": 22.5
+     }
+    },
+    "ends": {
+     "leftOfPicture": {
+      "outerEndMmFromMiddle": 55.0,
+      "lowestMm": 102.5,
+      "lowestAtMmFromMiddle": 52.0,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.31
+     },
+     "rightOfPicture": {
+      "outerEndMmFromMiddle": 54.5,
+      "lowestMm": 106.0,
+      "lowestAtMmFromMiddle": 38.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.19
+     }
+    },
+    "gapAtTheMiddle": {
+     "columnsWithNoMustachePx": 0,
+     "columnsUnderHalfHeightPx": 1
+    },
+    "skinBetweenItsLowerEdgeAndTheLipMm": {
+     "-30": 2.0,
+     "-20": 3.0,
+     "-10": 2.5,
+     "10": 11.0,
+     "20": null,
+     "30": null
+    },
+    "stripesAcrossTheMiddleOfEachHalf": {
+     "leftOfPicture": {
+      "lightCrests": 11,
+      "meanSpacingMm": 3.68,
+      "luminanceLowHigh": [
+       48.3,
+       120.5
+      ]
+     },
+     "rightOfPicture": {
+      "lightCrests": 10,
+      "meanSpacingMm": 4.05,
+      "luminanceLowHigh": [
+       50.0,
+       89.9
+      ]
+     }
+    },
+    "meanColour": [
+     105,
+     72,
+     66
+    ]
+   },
+   "render": {
+    "pixels": 7333,
+    "underTheEyeLineByMmFromTheMiddle": {
+     "-54": {
+      "topMm": 88.0,
+      "bottomMm": 101.5,
+      "heightMm": 14.0
+     },
+     "-48": {
+      "topMm": 80.0,
+      "bottomMm": 99.5,
+      "heightMm": 20.0
+     },
+     "-42": {
+      "topMm": 75.5,
+      "bottomMm": 91.5,
+      "heightMm": 16.5
+     },
+     "-36": {
+      "topMm": 72.5,
+      "bottomMm": 87.0,
+      "heightMm": 15.0
+     },
+     "-30": {
+      "topMm": 69.5,
+      "bottomMm": 85.0,
+      "heightMm": 16.0
+     },
+     "-24": {
+      "topMm": 67.0,
+      "bottomMm": 83.0,
+      "heightMm": 16.5
+     },
+     "-18": {
+      "topMm": 65.5,
+      "bottomMm": 81.5,
+      "heightMm": 16.5
+     },
+     "-12": {
+      "topMm": 64.0,
+      "bottomMm": 80.5,
+      "heightMm": 17.0
+     },
+     "-6": {
+      "topMm": 64.0,
+      "bottomMm": 80.0,
+      "heightMm": 16.5
+     },
+     "6": {
+      "topMm": 59.0,
+      "bottomMm": 80.0,
+      "heightMm": 21.5
+     },
+     "12": {
+      "topMm": 59.0,
+      "bottomMm": 80.5,
+      "heightMm": 22.0
+     },
+     "18": {
+      "topMm": 65.0,
+      "bottomMm": 81.5,
+      "heightMm": 17.0
+     },
+     "24": {
+      "topMm": 67.5,
+      "bottomMm": 86.0,
+      "heightMm": 19.0
+     },
+     "30": {
+      "topMm": 69.5,
+      "bottomMm": 87.5,
+      "heightMm": 18.5
+     },
+     "36": {
+      "topMm": 72.5,
+      "bottomMm": 88.0,
+      "heightMm": 16.0
+     },
+     "42": {
+      "topMm": 75.5,
+      "bottomMm": 91.5,
+      "heightMm": 16.5
+     },
+     "48": {
+      "topMm": 80.0,
+      "bottomMm": 100.0,
+      "heightMm": 20.5
+     }
+    },
+    "ends": {
+     "leftOfPicture": {
+      "outerEndMmFromMiddle": 55.5,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 52.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.0
+     },
+     "rightOfPicture": {
+      "outerEndMmFromMiddle": 52.5,
+      "lowestMm": 102.0,
+      "lowestAtMmFromMiddle": 50.5,
+      "heightAt3mmBeforeTheEndOverAt12mm": 1.32
+     }
+    },
+    "gapAtTheMiddle": {
+     "columnsWithNoMustachePx": 2,
+     "columnsUnderHalfHeightPx": 2
+    },
+    "skinBetweenItsLowerEdgeAndTheLipMm": {
+     "-30": 8.5,
+     "-20": 9.5,
+     "-10": 3.0,
+     "10": 11.5,
+     "20": 10.5,
+     "30": 12.0
+    },
+    "stripesAcrossTheMiddleOfEachHalf": {
+     "leftOfPicture": {
+      "lightCrests": 14,
+      "meanSpacingMm": 2.89,
+      "luminanceLowHigh": [
+       59.1,
+       96.0
+      ]
+     },
+     "rightOfPicture": {
+      "lightCrests": 14,
+      "meanSpacingMm": 2.89,
+      "luminanceLowHigh": [
+       48.0,
+       90.1
+      ]
+     }
+    },
+    "meanColour": [
+     100,
+     69,
+     63
+    ]
+   }
+  }
+ },
+ "notYetAsTheSheet": [
+  "see the report: the three worst differences are named there by the builder's eye, not measured"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lines_jaw.py",
+ "filesRead": 657,
+ "filesThisToolCouldNotRead": 1,
+ "firstOfThose": [
+  "index.json"
+ ],
+ "largestOverAll": {
+  "jawOpen": 0.749,
+  "byte": 191,
+  "file": "G5.04.json",
+  "kind": "line",
+  "frame": 22,
+  "othersOver0_05": {
+   "mouthSmileLeft": 0.949,
+   "mouthSmileRight": 0.851,
+   "mouthLowerDownLeft": 0.051,
+   "mouthLowerDownRight": 0.051,
+   "mouthUpperUpLeft": 0.349,
+   "mouthUpperUpRight": 0.251,
+   "browInnerUp": 0.451,
+   "browOuterUpLeft": 0.549,
+   "browOuterUpRight": 0.549,
+   "cheekSquintLeft": 1.0,
+   "cheekSquintRight": 1.0,
+   "sal_cigarClench": 1.0
+  }
+ },
+ "largestForTheMan": {
+  "Donnie": {
+   "jawOpen": 0.6784,
+   "byte": 173,
+   "file": "E1.10.json",
+   "kind": "line",
+   "frame": 17,
+   "othersOver0_05": {
+    "eyeSquintLeft": 0.2,
+    "eyeSquintRight": 0.212,
+    "mouthLeft": 0.082,
+    "mouthSmileLeft": 0.624,
+    "mouthSmileRight": 0.624,
+    "mouthFrownLeft": 0.11,
+    "mouthFrownRight": 0.11,
+    "browDownRight": 0.271,
+    "browInnerUp": 0.388,
+    "browOuterUpLeft": 0.537,
+    "browOuterUpRight": 0.467,
+    "cheekSquintLeft": 0.773,
+    "cheekSquintRight": 0.773
+   }
+  }
+ },
+ "largestByMan": {
+  "Donnie": 0.6784,
+  "Sal": 0.749,
+  "Vince": 0.4431
+ }
+}

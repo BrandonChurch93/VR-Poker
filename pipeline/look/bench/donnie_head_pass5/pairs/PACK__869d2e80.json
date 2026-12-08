@@ -1,0 +1,315 @@
+{
+ "note": "The key of the pack drawn at 869d2e80 for a fresh reader. It is kept apart from the pictures; no picture carries a label. Every number here is MEASURED by the tool named, on the files named.",
+ "drawnFrom": {
+  "commit": "869d2e80b0e0190b328332a3c26bbdb7bb1b7690",
+  "changes": 0,
+  "whatItIs": "the commit that added the stills of code commit c1514d9e5aebe993dd8fd0156fd41d06d45fd565; the head's two files, the build's code and its record are those of c1514d9e, byte for byte"
+ },
+ "oneLaughOnly": "the page's own, at its peak (shots.json views.page_laugh and the preset 'open laugh' are the same weights)",
+ "theSixWeights": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "note": "six shapes by name, the three paired ones on both sides; eyeSquint 0"
+ },
+ "hair": "the hair builder's third hand-over, 29a8e5bb on agent/head-donnie-hair (hair_build.py and hair.json only); hair and brows are that builder's, the moustache is this builder's",
+ "footer": {
+  "proofLight": "One light for every picture of the pack: a soft round lamp 3.6 m wide, 82 W, 2.6 m off, turned -34 degrees and raised 25, that turns with the camera; a sky of strength 3.6; backdrop grey 0.18. It is not the game's light and not the sheet's: it is set so the seven skin patches of measure_light.py lie near F3's. What it does: it lights the clay's colour evenly from the upper left of the picture, so the picture's right side is the shaded side.",
+  "gleam": "A second small lamp (0.6 m, 7 W, turned -27, raised 14) lights no clay (its diffuse share is 0): it makes only the point of light on the wet eye. Nothing is painted on the eyeball.",
+  "nothingAdded": "render_proofs.py adds nothing that is not in the GLB; the body is not shown",
+  "layout": "front and side pairs: left half the sheet's tile, right half the render, 600 x 680 px each at 2 px a mm, the eye line on row 250, 12 grey px between. 3x pairs: left the sheet, right the render, 6 px a mm, 16 grey px between. The seat picture: film left, rough right, no sheet beside it (43.7 degrees round to his left, 5.4 degrees under his eye line, as from the player's seat).",
+  "sidePair": "the side pair is the page's peak laugh beside P3, whose face is laughing; no rest side is in the pack"
+ },
+ "pictures": [
+  {
+   "file": "blind_rest_front__869d2e80.png",
+   "what": "rest, front, beside F3 rest; film"
+  },
+  {
+   "file": "blind_laugh_at_the_pages_peak__869d2e80.png",
+   "what": "the laugh, front, beside F3 laugh; film"
+  },
+  {
+   "file": "blind_laugh_side_at_the_pages_peak__869d2e80.png",
+   "what": "the laugh, side, beside P3; film"
+  },
+  {
+   "file": "blind_laugh_at_the_pages_peak_rough__869d2e80.png",
+   "what": "the laugh, front, beside F3 laugh; rough"
+  },
+  {
+   "file": "blind_eyes_at_3x__869d2e80.png",
+   "what": "rest, eyes at 3x, beside F3 rest; film"
+  },
+  {
+   "file": "blind_laughing_eyes_at_3x__869d2e80.png",
+   "what": "the laugh, eyes at 3x, beside F3 laugh; film"
+  },
+  {
+   "file": "blind_laughing_mouth_at_3x__869d2e80.png",
+   "what": "the laugh, mouth at 3x, beside F3 laugh; film"
+  },
+  {
+   "file": "blind_laughing_nose_at_3x__869d2e80.png",
+   "what": "the laugh, nose at 3x, beside F3 laugh; film"
+  },
+  {
+   "file": "blind_laughing_mouth_at_3x_rough__869d2e80.png",
+   "what": "the laugh, mouth at 3x, beside F3 laugh; rough"
+  },
+  {
+   "file": "blind_laugh_from_the_seat_at_3x_film_left_rough_right__869d2e80.png",
+   "what": "the laugh from the seat at 3x; film left, rough right"
+  }
+ ],
+ "targetHalfIsTheTileItClaims": {
+  "rest_front__film_869d2e80.png": {
+   "wholeFrameInsideTheTile": true,
+   "meanDifferenceOf255": 1.04,
+   "nearestOtherTileDiffers": 16.13,
+   "same": true
+  },
+  "laugh_at_the_pages_peak__film_869d2e80.png": {
+   "wholeFrameInsideTheTile": true,
+   "meanDifferenceOf255": 1.05,
+   "nearestOtherTileDiffers": 16.06,
+   "same": true
+  },
+  "laugh_side_at_the_pages_peak__film_869d2e80.png": {
+   "wholeFrameInsideTheTile": true,
+   "meanDifferenceOf255": 1.22,
+   "nearestOtherTileDiffers": 41.93,
+   "same": true
+  }
+ },
+ "table": {
+  "files": {
+   "film": {
+    "points": 29674,
+    "bytes": 9130112,
+    "draws": 11
+   },
+   "rough": {
+    "points": 7369,
+    "triangles": 13787,
+    "draws": 4
+   }
+  },
+  "headTest": "16 of 16 (wip/head_test__c1514d9e.txt)",
+  "passingThrough": {
+   "film": {
+    "cases": 0,
+    "points": 0,
+    "deepestMm": 0,
+    "laughsFace": {
+     "points": 0,
+     "deepestMm": 0.0
+    },
+    "skinPointsThroughTheMoustache": {
+     "points": 0,
+     "deepestMm": 0.0,
+     "shape": null
+    }
+   },
+   "rough": {
+    "cases": 17,
+    "points": 26,
+    "deepestMm": 2.43,
+    "laughsFace": {
+     "points": 3,
+     "deepestMm": 3.85
+    },
+    "skinPointsThroughTheMoustache": {
+     "points": 5,
+     "deepestMm": 2.89,
+     "shape": "mouthSmileLeft"
+    }
+   },
+   "rough862db9de": {
+    "cases": 19,
+    "points": 28,
+    "deepestMm": 2.18,
+    "laughsFace": {
+     "points": 7,
+     "deepestMm": 0.82
+    },
+    "skinPointsThroughTheMoustache": {
+     "points": 0
+    }
+   },
+   "open": "OPEN on rough, worse than 862db9de: the laugh's face 3 points 3.85 mm deep; 5 skin points through the moustache at 2.89 mm in mouthSmileLeft"
+  },
+  "eyeOpeningOverEyesDistanceAtThePeak": {
+   "tool": "eye_opening.py --white 130 (lid to lid at the iris's middle column, both eyes' mean, over the distance between the irises' middles); in the proof light, not the game's",
+   "filmFront": 0.109,
+   "filmSeat": 0.15,
+   "roughFront": 0.105,
+   "roughSeat": 0.147,
+   "F3": 0.109,
+   "F3ByTheFacesOwner": 0.116,
+   "bar": "0.087 to 0.145 (B857)",
+   "seatNote": "from the seat the distance between the irises is foreshortened by the 43.7 degree turn and the opening is not; on the page's own picture UNKNOWN"
+  },
+  "mouth": {
+   "tool": "mouth_inside.py, teeth_count.py, lip_band.py on the 3x pairs",
+   "sheet": {
+    "columns": 120,
+    "opening": {
+     "mm": 34.5,
+     "pxOnThePack": 69.0,
+     "ofTheEyesDistance": 0.374
+    },
+    "lowerTeethSeen": {
+     "mm": 4.0,
+     "pxOnThePack": 8.0,
+     "ofTheEyesDistance": 0.043
+    },
+    "upperTeethSeen": {
+     "mm": 10.3,
+     "pxOnThePack": 20.7,
+     "ofTheEyesDistance": 0.112
+    },
+    "insideGrey": 75.9,
+    "cheekGrey": 154.4,
+    "insideOverCheek": 0.492,
+    "insideDarkShare": 0.314,
+    "lowerRowColumnsMm": [
+     -26.0,
+     16.3
+    ]
+   },
+   "film": {
+    "columns": 115,
+    "opening": {
+     "mm": 34.5,
+     "pxOnThePack": 69.0,
+     "ofTheEyesDistance": 0.374
+    },
+    "lowerTeethSeen": {
+     "mm": 3.8,
+     "pxOnThePack": 7.7,
+     "ofTheEyesDistance": 0.042
+    },
+    "upperTeethSeen": {
+     "mm": 8.8,
+     "pxOnThePack": 17.7,
+     "ofTheEyesDistance": 0.096
+    },
+    "insideGrey": 60.0,
+    "cheekGrey": 156.0,
+    "insideOverCheek": 0.385,
+    "insideDarkShare": 0.368,
+    "lowerRowColumnsMm": [
+     -26.8,
+     40.7
+    ]
+   },
+   "rough": {
+    "columns": 111,
+    "opening": {
+     "mm": 32.8,
+     "pxOnThePack": 65.7,
+     "ofTheEyesDistance": 0.356
+    },
+    "lowerTeethSeen": {
+     "mm": 2.3,
+     "pxOnThePack": 4.7,
+     "ofTheEyesDistance": 0.025
+    },
+    "upperTeethSeen": {
+     "mm": 6.8,
+     "pxOnThePack": 13.7,
+     "ofTheEyesDistance": 0.074
+    },
+    "insideGrey": 63.0,
+    "cheekGrey": 162.7,
+    "insideOverCheek": 0.387,
+    "insideDarkShare": 0.357,
+    "lowerRowColumnsMm": [
+     -22.3,
+     28.8
+    ]
+   },
+   "upperRow": {
+    "sheet": {
+     "teeth": 6,
+     "slivers": 0,
+     "widthsMm": [
+      6.7,
+      9.8,
+      13.3,
+      14.8,
+      9.8,
+      4.7
+     ],
+     "rowFromMm": -31.3,
+     "rowToMm": 27.8
+    },
+    "film": {
+     "teeth": 6,
+     "slivers": 1,
+     "widthsMm": [
+      7.2,
+      8.5,
+      12.8,
+      14.7,
+      7.8,
+      7.5,
+      1.0
+     ],
+     "rowFromMm": -30.2,
+     "rowToMm": 29.3
+    }
+   },
+   "lipBand": {
+    "sheet": {
+     "band": {
+      "fromMm": -80.2,
+      "toMm": -85.5,
+      "mm": 5.3,
+      "pxOnThePack": 10.7,
+      "shareOfIrises": 0.058
+     },
+     "teeth": {
+      "fromMm": -86.3,
+      "toMm": -95.3,
+      "mm": 9.0,
+      "pxOnThePack": 18.0,
+      "shareOfIrises": 0.098
+     }
+    },
+    "film": {
+     "band": {
+      "fromMm": -79.8,
+      "toMm": -84.7,
+      "mm": 4.8,
+      "pxOnThePack": 9.7,
+      "shareOfIrises": 0.052
+     },
+     "teeth": {
+      "fromMm": -85.8,
+      "toMm": -94.2,
+      "mm": 8.3,
+      "pxOnThePack": 16.7,
+      "shareOfIrises": 0.09
+     }
+    }
+   },
+   "insideOverCheekOnThePage": "UNKNOWN (no picture of the page yet)",
+   "lowerTeethCount": "none given: teeth_count.py is not proved on F3's lower row"
+  }
+ },
+ "openAndSaidSo": [
+  "the mouth's inside: folded walls and wedges beside the tongue, the lower row's end teeth as spikes, a pale lump of lower back teeth from the seat",
+  "the moustache: one band, not two halves parted at the middle; on rough parted from the seat; B566 (2) and B834 (3) not measured here",
+  "the nose: width across the wings, nostril holes, the red tip, the bare strip under it: not begun",
+  "the upper row's 1.0 mm sliver at the picture's right end; the fold's top and bottom rows",
+  "B857: the eye's white over the skin from the seat (1.876 against V1's 1.113) not begun",
+  "the skin's colour and grain, the ear, the chin, the pupil (B770 3 and 5): not begun",
+  "rough: lower teeth seen 2.3 mm against F3's 4.0"
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/teeth_room_at_the_laugh.py",
+ "trace": {
+  "file": "tr.rough.laugh.json",
+  "sha256": "7f7246b0a11c5f510e226a84122a12365111b4bdc81b19b337a0cfa523f88002"
+ },
+ "still": {
+  "file": "rough.laugh.gl.png",
+  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "tier": "rough"
+ },
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "pxTraced": 18500,
+ "rowsThatOwnTexels": 7241,
+ "lowerRow": {
+  "pxShown": 543,
+  "columnsShown": 73,
+  "boxShown": [
+   761,
+   569,
+   834,
+   591
+  ],
+  "shownLeftOfTheWholeRowsMiddle": 413,
+  "shownRightOfIt": 130,
+  "wholeRow": {
+   "px": 834,
+   "columns": 96,
+   "box": [
+    761,
+    569,
+    857,
+    591
+   ],
+   "middleColumn": 808.5
+  },
+  "pxHidden": 291,
+  "hiddenBy": {
+   "the head's skin": {
+    "px": 290,
+    "columns": 44,
+    "box": [
+     813,
+     570,
+     857,
+     590
+    ]
+   },
+   "the mouth's other parts": {
+    "px": 1,
+    "columns": 1,
+    "box": [
+     809,
+     590,
+     810,
+     591
+    ]
+   }
+  },
+  "theHeadsRowsThatHideTheMost": {
+   "3957": 33,
+   "1212": 28,
+   "1220": 23,
+   "1255": 21,
+   "6442": 18,
+   "4003": 16,
+   "3956": 15,
+   "3974": 15
+  },
+  "shareShown": 0.6511
+ },
+ "upperRow": {
+  "pxShown": 1879,
+  "columnsShown": 116,
+  "boxShown": [
+   747,
+   525,
+   863,
+   551
+  ],
+  "shownLeftOfTheWholeRowsMiddle": 967,
+  "shownRightOfIt": 912,
+  "wholeRow": {
+   "px": 2712,
+   "columns": 116,
+   "box": [
+    747,
+    518,
+    863,
+    551
+   ],
+   "middleColumn": 804.5
+  },
+  "pxHidden": 833,
+  "hiddenBy": {
+   "the head's skin": {
+    "px": 623,
+    "columns": 113,
+    "box": [
+     748,
+     518,
+     862,
+     532
+    ]
+   },
+   "the head's own lining": {
+    "px": 210,
+    "columns": 93,
+    "box": [
+     748,
+     524,
+     845,
+     532
+    ]
+   }
+  },
+  "theHeadsRowsThatHideTheMost": {
+   "7957": 53,
+   "7955": 42,
+   "3785": 33,
+   "1188": 32,
+   "7651": 29,
+   "1172": 28,
+   "7652": 27,
+   "3944": 26
+  },
+  "shareShown": 0.6928
+ },
+ "lowerOverUpper": {
+  "pxShown": 0.289,
+  "columnsShown": 0.6293
+ }
+}

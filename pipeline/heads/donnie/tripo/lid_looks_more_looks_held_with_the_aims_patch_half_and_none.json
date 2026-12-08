@@ -1,0 +1,3 @@
+{"heldWithNoPatch": {"L": [2.04, 1.51], "R": [6.24, 1.51], "shapes": {"eyeLookOutLeft": 0.0637, "eyeLookInRight": 0.2081, "eyeLookDownLeft": 0.0579, "eyeLookDownRight": 0.0579, "eyeBlinkLeft": 0.0107, "eyeBlinkRight": 0.0107}},
+ "heldWithHalfThePatch": {"L": [-1.0, 2.14], "R": [8.36, 2.91], "shapes": {"eyeLookOutLeft": 0.0637, "eyeLookInRight": 0.2081, "eyeLookDownLeft": 0.0579, "eyeLookDownRight": 0.0579, "eyeBlinkLeft": 0.0107, "eyeBlinkRight": 0.0107}},
+ "noLookWithThePatch": {"L": [-6.08, 1.26], "R": [4.24, 2.8], "shapes": {}}}

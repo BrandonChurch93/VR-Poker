@@ -1,0 +1,12 @@
+eyes_rest.png
+   pictureLeft  -60: crease 66 px under the edge (11.0 mm), grey 168, crown 207; +0: crease 69 px under the edge (11.5 mm), grey 154, crown 203; +60: crease 52 px under the edge (8.7 mm), grey 143, crown 195
+   pictureRight -60: crease 54 px under the edge (9.0 mm), grey 154, crown 191; +0: crease 70 px under the edge (11.7 mm), grey 145, crown 192; +60: crease 65 px under the edge (10.8 mm), grey 129, crown 179
+eyes_laugh.png
+   pictureLeft  -60: crease 61 px under the edge (10.2 mm), grey 166, crown 205; +0: crease 74 px under the edge (12.3 mm), grey 145, crown 204; +60: crease 60 px under the edge (10.0 mm), grey 134, crown 193
+   pictureRight -60: crease 56 px under the edge (9.3 mm), grey 151, crown 195; +0: crease 72 px under the edge (12.0 mm), grey 144, crown 196; +60: crease 60 px under the edge (10.0 mm), grey 130, crown 185
+eyes_page_laugh.png
+   pictureLeft  -60: crease 68 px under the edge (11.3 mm), grey 168, crown 207; +0: crease 74 px under the edge (12.3 mm), grey 150, crown 201; +60: crease 59 px under the edge (9.8 mm), grey 140, crown 196
+   pictureRight -60: crease 57 px under the edge (9.5 mm), grey 149, crown 192; +0: crease 73 px under the edge (12.2 mm), grey 146, crown 193; +60: crease 69 px under the edge (11.5 mm), grey 134, crown 183
+eyes_proposed_page_laugh.png
+   pictureLeft  -60: crease 57 px under the edge (9.5 mm), grey 162, crown 206; +0: crease 70 px under the edge (11.7 mm), grey 140, crown 204; +60: crease 56 px under the edge (9.3 mm), grey 132, crown 194
+   pictureRight -60: crease 54 px under the edge (9.0 mm), grey 148, crown 196; +0: crease 70 px under the edge (11.7 mm), grey 141, crown 196; +60: crease 58 px under the edge (9.7 mm), grey 126, crown 185

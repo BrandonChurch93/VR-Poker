@@ -1,0 +1,164 @@
+{
+ "film.turn_plus42": {
+  "headPx": 512642,
+  "roomThroughTheHeadPx": 612,
+  "skinPx": 267149,
+  "skinPiecesApartFromTheFace": 5,
+  "ofThemThickerThan2Px": [],
+  "thinnerOnesPx": 31
+ },
+ "rough.turn_plus42": {
+  "headPx": 512105,
+  "roomThroughTheHeadPx": 690,
+  "skinPx": 269686,
+  "skinPiecesApartFromTheFace": 15,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 428,
+    "box": [
+     621,
+     918,
+     679,
+     939
+    ],
+    "thickPx": 12.6
+   },
+   {
+    "px": 15,
+    "box": [
+     782,
+     854,
+     784,
+     861
+    ],
+    "thickPx": 4.0
+   }
+  ],
+  "thinnerOnesPx": 38
+ },
+ "film.turn_minus42": {
+  "headPx": 696265,
+  "roomThroughTheHeadPx": 34,
+  "skinPx": 338593,
+  "skinPiecesApartFromTheFace": 5,
+  "ofThemThickerThan2Px": [],
+  "thinnerOnesPx": 20
+ },
+ "rough.turn_minus42": {
+  "headPx": 694829,
+  "roomThroughTheHeadPx": 5,
+  "skinPx": 340871,
+  "skinPiecesApartFromTheFace": 11,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 9,
+    "box": [
+     848,
+     719,
+     851,
+     722
+    ],
+    "thickPx": 2.8
+   },
+   {
+    "px": 9,
+    "box": [
+     279,
+     903,
+     283,
+     905
+    ],
+    "thickPx": 2.8
+   }
+  ],
+  "thinnerOnesPx": 27
+ },
+ "rough.rest": {
+  "headPx": 618812,
+  "roomThroughTheHeadPx": 24,
+  "skinPx": 315587,
+  "skinPiecesApartFromTheFace": 19,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 428,
+    "box": [
+     621,
+     918,
+     679,
+     939
+    ],
+    "thickPx": 12.6
+   },
+   {
+    "px": 15,
+    "box": [
+     782,
+     854,
+     784,
+     861
+    ],
+    "thickPx": 4.0
+   },
+   {
+    "px": 9,
+    "box": [
+     279,
+     903,
+     283,
+     905
+    ],
+    "thickPx": 2.8
+   }
+  ],
+  "thinnerOnesPx": 47
+ },
+ "rough.down": {
+  "headPx": 557289,
+  "roomThroughTheHeadPx": 0,
+  "skinPx": 255589,
+  "skinPiecesApartFromTheFace": 28,
+  "ofThemThickerThan2Px": [
+   {
+    "px": 876,
+    "box": [
+     315,
+     895,
+     352,
+     937
+    ],
+    "thickPx": 25.6
+   },
+   {
+    "px": 428,
+    "box": [
+     621,
+     918,
+     679,
+     939
+    ],
+    "thickPx": 12.6
+   },
+   {
+    "px": 15,
+    "box": [
+     782,
+     854,
+     784,
+     861
+    ],
+    "thickPx": 4.0
+   },
+   {
+    "px": 9,
+    "box": [
+     279,
+     903,
+     283,
+     905
+    ],
+    "thickPx": 2.8
+   }
+  ],
+  "thinnerOnesPx": 103
+ }
+}

@@ -1,0 +1,650 @@
+{
+ "what": "B3884 (5): lid_edge.py, its copy that leaves the lamp highlight's px out of the edge find, and the trace, on the same stills, step 1.3 px. Eyes are told from the picture's left. A null is a number the reader did not write.",
+ "tools": [
+  "pipeline/heads/donnie/tripo/lid_edge.py",
+  "pipeline/heads/donnie/tripo/lid_edge_lamp_left_out.py",
+  "pipeline/heads/donnie/tripo/held_px_trace.py",
+  "pipeline/heads/donnie/tripo/lid_edge_of_a_trace.py",
+  "pipeline/heads/donnie/tripo/second_builder/held_look_lamp_reader_reads.sh"
+ ],
+ "readAtCommit": "f34ad9bbdb736ee5c1fe723224f0db5d3042dd29",
+ "filesThatDifferFromTheCommit": 0,
+ "heldOnThePlayerAt26_3SoftwareDrawer": {
+  "rough": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
+   "named": {
+    "still": "n26.rough.png",
+    "sha256": "a380f2cf8cff4578f9fe836089231cccdb8746a0ad2b4afd3e1b6b7a43227153"
+   },
+   "marked": {
+    "still": "wb26.rough.png",
+    "sha256": "7fb09b0ffbe67613b9bedf6902af0a3d255bdbe17545399eb216d816a4b31dd5"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 34,
+     "ballPx": 397,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 588
+     },
+     "upperEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 593
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 42,
+     "ballPx": 492,
+     "lowerEdge": {
+      "greatestStepPx": 0.5,
+      "atColumn": 684
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 683
+     },
+     "crossedPx": 0
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 34,
+     "ballPx": 397,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 588
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 571
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 42,
+     "ballPx": 492,
+     "lowerEdge": {
+      "greatestStepPx": 0.5,
+      "atColumn": 684
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 683
+     },
+     "crossedPx": 0
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 110,
+   "lampsHighlightBoxesPx": [
+    [
+     693,
+     309,
+     702,
+     315
+    ],
+    [
+     585,
+     311,
+     594,
+     317
+    ]
+   ],
+   "trace": [
+    {
+     "columns": 35,
+     "ballPx": 475,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 579
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 571
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 42,
+     "ballPx": 578,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 718
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 683
+     },
+     "crossedPx": 0
+    }
+   ],
+   "tracesRule": "a px is the ball's where the ray through its middle meets that eyeball's triangle first; the step is lid_edge.py's (distance from the median over 11 columns, first and last 3 columns left out)"
+  },
+  "film": {
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+   "named": {
+    "still": "n26.film.png",
+    "sha256": "700f21eb1fe8c035eaa139c8f162c3b211a4c81db3bce095a0731080fe172610"
+   },
+   "marked": {
+    "still": "wb26.film.png",
+    "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 35,
+     "ballPx": 419,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 586
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 595
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 43,
+     "ballPx": 510,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 703
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 682
+     },
+     "crossedPx": 0
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 35,
+     "ballPx": 419,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 586
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 570
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 43,
+     "ballPx": 510,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 703
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 682
+     },
+     "crossedPx": 0
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 111,
+   "lampsHighlightBoxesPx": [
+    [
+     693,
+     309,
+     702,
+     315
+    ],
+    [
+     585,
+     311,
+     594,
+     317
+    ]
+   ],
+   "trace": [
+    {
+     "columns": 36,
+     "ballPx": 501,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 569
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 569
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 44,
+     "ballPx": 599,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 681
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 681
+     },
+     "crossedPx": 0
+    }
+   ],
+   "tracesRule": "a px is the ball's where the ray through its middle meets that eyeball's triangle first; the step is lid_edge.py's (distance from the median over 11 columns, first and last 3 columns left out)"
+  }
+ },
+ "roughAtTheLaughsPeakFromTheSeat": {
+  "26.3 gl": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
+   "named": {
+    "still": "n26.png",
+    "sha256": "ea30ff6f800e0fbea12f6f8237415b06716ac84b0e482512183b932e31c6edb7"
+   },
+   "marked": {
+    "still": "wb26.png",
+    "sha256": "697d006be592f97d5fbdf5cb48f0e354c8cb3b53a51328f9b1bdb088b7cdbe25"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 33,
+     "ballPx": 214,
+     "lowerEdge": {
+      "greatestStepPx": 0.0,
+      "atColumn": 568
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 594
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 36,
+     "ballPx": 251,
+     "lowerEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 714
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 692
+     },
+     "crossedPx": 1
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 33,
+     "ballPx": 214,
+     "lowerEdge": {
+      "greatestStepPx": 0.0,
+      "atColumn": 568
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 579
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 36,
+     "ballPx": 251,
+     "lowerEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 714
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 692
+     },
+     "crossedPx": 1
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 34,
+   "lampsHighlightBoxesPx": [
+    [
+     585,
+     313,
+     593,
+     317
+    ]
+   ]
+  },
+  "13.3 gl": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
+   "named": {
+    "still": "n13.png",
+    "sha256": "04a16f44aad01fdb5cabfbd3c52ac39876976b0dc36c61c77b4901ad4d7aa501"
+   },
+   "marked": {
+    "still": "wb13.png",
+    "sha256": "4367119aa364854a327ae92c4138794ee552d8fd9a540fd330e8f15cc4e7bfc5"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 68,
+     "ballPx": 888,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 543
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 548
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 80,
+     "ballPx": 1066,
+     "lowerEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 786
+     },
+     "upperEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 746
+     },
+     "crossedPx": 9
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 68,
+     "ballPx": 888,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 543
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 559
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 80,
+     "ballPx": 1066,
+     "lowerEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 786
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 728
+     },
+     "crossedPx": 9
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 293,
+   "lampsHighlightBoxesPx": [
+    [
+     747,
+     261,
+     765,
+     272
+    ],
+    [
+     530,
+     265,
+     547,
+     276
+    ]
+   ]
+  },
+  "26.3 software": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
+   "named": {
+    "still": "n26ss.png",
+    "sha256": "8bf6983c539e202d09f2a6a0bbd3b6ded0ab09fbdfdf09b0da0f076ba9fa533e"
+   },
+   "marked": {
+    "still": "wb26ss.png",
+    "sha256": "36ec843c04747e5cba429ffb32100cf4356ec633a525c39cfacc4e1d261d1862"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 33,
+     "ballPx": 216,
+     "lowerEdge": {
+      "greatestStepPx": 0.0,
+      "atColumn": 568
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 594
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 36,
+     "ballPx": 256,
+     "lowerEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 711
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 692
+     },
+     "crossedPx": 2
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 33,
+     "ballPx": 216,
+     "lowerEdge": {
+      "greatestStepPx": 0.0,
+      "atColumn": 568
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 579
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 36,
+     "ballPx": 256,
+     "lowerEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 711
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 686
+     },
+     "crossedPx": 2
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 63,
+   "lampsHighlightBoxesPx": [
+    [
+     694,
+     311,
+     702,
+     315
+    ],
+    [
+     585,
+     313,
+     593,
+     317
+    ]
+   ]
+  },
+  "13.3 software": {
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
+   "named": {
+    "still": "n13ss.png",
+    "sha256": "61551eee592fe4ef37d3d2b33039854321ead176b2204362a7a451a3759237bc"
+   },
+   "marked": {
+    "still": "wb13ss.png",
+    "sha256": "b9e2a65c94b1209c4ddfbb91260594575be9551005aab20186d34363bd75e78a"
+   },
+   "stillsDrawnAtCheckout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "lidEdgePy": [
+    {
+     "columns": 67,
+     "ballPx": 881,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 542
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 499
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 80,
+     "ballPx": 1067,
+     "lowerEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 786
+     },
+     "upperEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 746
+     },
+     "crossedPx": 9
+    }
+   ],
+   "lidEdgeLampLeftOutPy": [
+    {
+     "columns": 67,
+     "ballPx": 881,
+     "lowerEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 542
+     },
+     "upperEdge": {
+      "greatestStepPx": 1.0,
+      "atColumn": 499
+     },
+     "crossedPx": 0
+    },
+    {
+     "columns": 80,
+     "ballPx": 1067,
+     "lowerEdge": {
+      "greatestStepPx": 3.0,
+      "atColumn": 786
+     },
+     "upperEdge": {
+      "greatestStepPx": 2.0,
+      "atColumn": 728
+     },
+     "crossedPx": 9
+    }
+   ],
+   "lampsHighlightPxLeftOutOfTheEdgeFind": 292,
+   "lampsHighlightBoxesPx": [
+    [
+     747,
+     262,
+     765,
+     272
+    ],
+    [
+     530,
+     265,
+     547,
+     276
+    ]
+   ]
+  }
+ }
+}

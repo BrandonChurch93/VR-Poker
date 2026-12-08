@@ -1,0 +1,93 @@
+{
+ "what": "px of the page's stills (raw rough head in the page tree, 26.3 handed to setCamera, 1600x900) that differ between the landed rough and the trial of neck_mend_trial_rough.report.json; counted on the pictures alone",
+ "stills": {
+  "rough.laugh": {
+   "landed": {
+    "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+    "stillSha256": "972ff256764277eebd968d5be00ba702d0018a46381ecd46cdba670c437b4130"
+   },
+   "trial": {
+    "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+    "stillSha256": "a7b21df24826663d5f805bea2ddd955d793163b433135e7f0ca8f53b95527a28"
+   },
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "laughPeakA62f",
+   "drawer": "gl",
+   "pxThatDiffer": 24,
+   "pxThatDifferByOver8AChannel": 9,
+   "box": [
+    756,
+    581,
+    769,
+    588
+   ],
+   "mostAChannel": 56
+  },
+  "rough.laugh.ss": {
+   "landed": {
+    "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+    "stillSha256": "e6bd7d9ab320dde76d1e89ea7a143059ba8f28a20a6d6973bef001840bc08068"
+   },
+   "trial": {
+    "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+    "stillSha256": "58e684d9d73f2e58579d30fa4a9c0bfbe5e2fad2cd2d11181de3b3b26a7b7c67"
+   },
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "laughPeakA62f",
+   "drawer": "ss",
+   "pxThatDiffer": 21,
+   "pxThatDifferByOver8AChannel": 9,
+   "box": [
+    756,
+    581,
+    768,
+    587
+   ],
+   "mostAChannel": 57
+  },
+  "rough.widest": {
+   "landed": {
+    "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+    "stillSha256": "7494db64f4e69e1c91e5c213db86d42cb0ca1e83d039ac4d0d138834ff17f4d7"
+   },
+   "trial": {
+    "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+    "stillSha256": "e7c16a2d6ba437470acd484bae3ee6e56ec5ce69088c619f2b08a126731d7241"
+   },
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "widest speech",
+   "drawer": "gl",
+   "pxThatDiffer": 7,
+   "pxThatDifferByOver8AChannel": 6,
+   "box": [
+    771,
+    627,
+    776,
+    629
+   ],
+   "mostAChannel": 220
+  },
+  "rough.jaw1": {
+   "landed": {
+    "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+    "stillSha256": "7cab310bb20a9de2cdd4b6165b0d8efa55b281717d02896ba8edb69e0e7d7240"
+   },
+   "trial": {
+    "headSha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+    "stillSha256": "dfb7ed00006c044358368d3368c7e89a7d87e1c2d7a2c9130d111b5704645141"
+   },
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "face": "jawOpen 1",
+   "drawer": "gl",
+   "pxThatDiffer": 10,
+   "pxThatDifferByOver8AChannel": 7,
+   "box": [
+    769,
+    603,
+    775,
+    606
+   ],
+   "mostAChannel": 221
+  }
+ }
+}

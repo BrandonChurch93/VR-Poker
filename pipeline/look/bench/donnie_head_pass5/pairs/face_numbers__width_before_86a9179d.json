@@ -1,0 +1,63 @@
+{
+ "F3": {
+  "darkDiscsApartPx": 182.8,
+  "cheekbones": {
+   "leftPx": 89,
+   "rightPx": 511,
+   "widthShare": 2.2895
+  },
+  "mouth": {
+   "leftPx": 99,
+   "rightPx": 503,
+   "widthShare": 2.1918
+  },
+  "jawCorners": {
+   "leftPx": 118,
+   "rightPx": 482,
+   "widthShare": 1.9748
+  },
+  "chin": {
+   "rowPx": 559,
+   "belowEyeLineShare": 1.6764,
+   "brightnessFallOf255": 14.7
+  },
+  "fringe": {
+   "rowPx": 112,
+   "aboveEyeLineShare": 0.7487
+  }
+ },
+ "render": {
+  "darkDiscsApartPx": 187.1,
+  "cheekbones": {
+   "leftPx": 97,
+   "rightPx": 502,
+   "widthShare": 2.1973
+  },
+  "mouth": {
+   "leftPx": 100,
+   "rightPx": 499,
+   "widthShare": 2.1647
+  },
+  "jawCorners": {
+   "leftPx": 124,
+   "rightPx": 475,
+   "widthShare": 1.9043
+  },
+  "chin": {
+   "rowPx": 574,
+   "belowEyeLineShare": 1.7578,
+   "brightnessFallOf255": 33.1
+  },
+  "fringe": {
+   "rowPx": 112,
+   "aboveEyeLineShare": 0.7487
+  }
+ },
+ "renderOverF3": {
+  "cheekbones": 0.9597,
+  "mouth": 0.9876,
+  "jawCorners": 0.9643,
+  "chin": 1.0486,
+  "fringe": 1.0
+ }
+}

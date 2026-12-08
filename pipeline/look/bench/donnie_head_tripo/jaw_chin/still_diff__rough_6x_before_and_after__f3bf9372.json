@@ -1,0 +1,48 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "pairs": [
+  {
+   "a": "before.rough.rest.png",
+   "b": "after.rough.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  },
+  {
+   "a": "before.rough.smile.png",
+   "b": "after.rough.smile.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  },
+  {
+   "a": "before.rough.laugh.png",
+   "b": "after.rough.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  }
+ ],
+ "what": "px that differ between the rough head of bc3363c1's pair (d42a192f) and of 05706261 (25b800a6), stills of the merge f3bf9372, from the seat at 6x (4.8 degrees upright); pairs in the order rest, smile, laugh"
+}

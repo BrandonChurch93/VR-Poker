@@ -1,0 +1,793 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/tool_px_trace.py",
+ "still": {
+  "file": "sbN.rough.x1.rest.toPlayer.png",
+  "sha256": "667d6820ea80e55f3b1251b0c4ddb61ec253fff475a860633adfe0c9f43eb7dd"
+ },
+ "head": {
+  "file": "sbN.glb",
+  "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a"
+ },
+ "camera": {
+  "name": "x1",
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0,
+   1.25,
+   -0.88
+  ],
+  "fovDeg": 70
+ },
+ "headsForwardInTheRoom": [
+  -0.8652,
+  -0.0096,
+  0.5014
+ ],
+ "check": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    1628.3,
+    548.4
+   ],
+   "darkestWithin6Px": {
+    "lum": 0.0,
+    "pxOff": [
+     -2,
+     6
+    ]
+   }
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    1534.4,
+    548.4
+   ],
+   "darkestWithin6Px": {
+    "lum": 0.0,
+    "pxOff": [
+     2,
+     6
+    ]
+   }
+  }
+ },
+ "namedPoints": [
+  1457
+ ],
+ "px": [
+  {
+   "at": [
+    1723,
+    570
+   ],
+   "colour": [
+    169,
+    81,
+    58
+   ],
+   "lum": 98.0,
+   "triangleRow": 6097,
+   "points": [
+    1458,
+    1326,
+    1457
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.698,
+    0.163,
+    0.139
+   ],
+   "namedPointsWeight": {
+    "1457": 0.139
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    762,
+    327
+   ],
+   "paint": [
+    221,
+    147,
+    138
+   ],
+   "normalPicturesTexel": [
+    127,
+    110,
+    254
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.965,
+    0.092,
+    0.247
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.968,
+    -0.045,
+    0.246
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.987,
+    0.111,
+    0.113
+   ],
+   "drawnAgainstFlatDeg": 7.8,
+   "drawnAgainstStoredDeg": 7.9,
+   "facesTheCamera": {
+    "drawn": 0.494,
+    "flat": 0.372,
+    "stored": 0.489
+   },
+   "againstTheRoomsUp": {
+    "drawn": 0.089,
+    "flat": 0.11,
+    "stored": -0.048
+   }
+  },
+  {
+   "at": [
+    1724,
+    570
+   ],
+   "colour": [
+    124,
+    52,
+    36
+   ],
+   "lum": 66.2,
+   "triangleRow": 6097,
+   "points": [
+    1458,
+    1326,
+    1457
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.713,
+    0.014,
+    0.273
+   ],
+   "namedPointsWeight": {
+    "1457": 0.273
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    765,
+    327
+   ],
+   "paint": [
+    221,
+    147,
+    138
+   ],
+   "normalPicturesTexel": [
+    137,
+    95,
+    250
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.972,
+    0.077,
+    0.22
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.945,
+    -0.182,
+    0.272
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.987,
+    0.111,
+    0.113
+   ],
+   "drawnAgainstFlatDeg": 6.5,
+   "drawnAgainstStoredDeg": 15.3,
+   "facesTheCamera": {
+    "drawn": 0.469,
+    "flat": 0.372,
+    "stored": 0.502
+   },
+   "againstTheRoomsUp": {
+    "drawn": 0.075,
+    "flat": 0.11,
+    "stored": -0.185
+   }
+  },
+  {
+   "at": [
+    1725,
+    570
+   ],
+   "colour": [
+    109,
+    42,
+    29
+   ],
+   "lum": 55.3,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.603,
+    0.333,
+    0.064
+   ],
+   "namedPointsWeight": {
+    "1457": 0.333
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    768,
+    327
+   ],
+   "paint": [
+    223,
+    146,
+    138
+   ],
+   "normalPicturesTexel": [
+    116,
+    122,
+    254
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.921,
+    -0.207,
+    0.33
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.93,
+    -0.25,
+    0.268
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 17.3,
+   "drawnAgainstStoredDeg": 4.3,
+   "facesTheCamera": {
+    "drawn": 0.55,
+    "flat": 0.422,
+    "stored": 0.492
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.21,
+    "flat": 0.037,
+    "stored": -0.252
+   }
+  },
+  {
+   "at": [
+    1726,
+    570
+   ],
+   "colour": [
+    103,
+    39,
+    26
+   ],
+   "lum": 51.7,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.48,
+    0.385,
+    0.135
+   ],
+   "namedPointsWeight": {
+    "1457": 0.385
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    771,
+    326
+   ],
+   "paint": [
+    225,
+    147,
+    136
+   ],
+   "normalPicturesTexel": [
+    109,
+    117,
+    253
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.905,
+    -0.228,
+    0.359
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.914,
+    -0.31,
+    0.26
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 19.4,
+   "drawnAgainstStoredDeg": 7.3,
+   "facesTheCamera": {
+    "drawn": 0.573,
+    "flat": 0.421,
+    "stored": 0.478
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.232,
+    "flat": 0.037,
+    "stored": -0.312
+   }
+  },
+  {
+   "at": [
+    1727,
+    570
+   ],
+   "colour": [
+    98,
+    35,
+    24
+   ],
+   "lum": 47.6,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.357,
+    0.438,
+    0.205
+   ],
+   "namedPointsWeight": {
+    "1457": 0.438
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    773,
+    326
+   ],
+   "paint": [
+    224,
+    146,
+    137
+   ],
+   "normalPicturesTexel": [
+    96,
+    112,
+    250
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.876,
+    -0.247,
+    0.414
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.894,
+    -0.37,
+    0.252
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 22.6,
+   "drawnAgainstStoredDeg": 11.8,
+   "facesTheCamera": {
+    "drawn": 0.618,
+    "flat": 0.421,
+    "stored": 0.461
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.251,
+    "flat": 0.037,
+    "stored": -0.372
+   }
+  },
+  {
+   "at": [
+    1728,
+    570
+   ],
+   "colour": [
+    40,
+    9,
+    6
+   ],
+   "lum": 15.4,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.233,
+    0.49,
+    0.276
+   ],
+   "namedPointsWeight": {
+    "1457": 0.49
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    776,
+    326
+   ],
+   "paint": [
+    167,
+    104,
+    106
+   ],
+   "normalPicturesTexel": [
+    7,
+    151,
+    162
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.002,
+    -0.415,
+    0.91
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.871,
+    -0.428,
+    0.242
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 82.0,
+   "drawnAgainstStoredDeg": 66.5,
+   "facesTheCamera": {
+    "drawn": 0.863,
+    "flat": 0.42,
+    "stored": 0.443
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.423,
+    "flat": 0.037,
+    "stored": -0.431
+   }
+  },
+  {
+   "at": [
+    1729,
+    570
+   ],
+   "colour": [
+    153,
+    75,
+    44
+   ],
+   "lum": 89.3,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.11,
+    0.543,
+    0.347
+   ],
+   "namedPointsWeight": {
+    "1457": 0.543
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    779,
+    326
+   ],
+   "paint": [
+    62,
+    35,
+    42
+   ],
+   "normalPicturesTexel": [
+    67,
+    166,
+    233
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.517,
+    -0.717,
+    0.468
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.843,
+    -0.485,
+    0.231
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 55.9,
+   "drawnAgainstStoredDeg": 26.9,
+   "facesTheCamera": {
+    "drawn": 0.558,
+    "flat": 0.419,
+    "stored": 0.422
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.721,
+    "flat": 0.037,
+    "stored": -0.487
+   }
+  },
+  {
+   "at": [
+    1725,
+    568
+   ],
+   "colour": [
+    113,
+    45,
+    31
+   ],
+   "lum": 58.4,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.61,
+    0.206,
+    0.184
+   ],
+   "namedPointsWeight": {
+    "1457": 0.206
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    768,
+    331
+   ],
+   "paint": [
+    224,
+    146,
+    138
+   ],
+   "normalPicturesTexel": [
+    118,
+    125,
+    255
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.948,
+    -0.104,
+    0.3
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.96,
+    -0.124,
+    0.249
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 11.3,
+   "drawnAgainstStoredDeg": 3.2,
+   "facesTheCamera": {
+    "drawn": 0.533,
+    "flat": 0.422,
+    "stored": 0.487
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.107,
+    "flat": 0.037,
+    "stored": -0.126
+   }
+  },
+  {
+   "at": [
+    1726,
+    569
+   ],
+   "colour": [
+    106,
+    40,
+    28
+   ],
+   "lum": 53.2,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.484,
+    0.322,
+    0.195
+   ],
+   "namedPointsWeight": {
+    "1457": 0.322
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    771,
+    329
+   ],
+   "paint": [
+    225,
+    147,
+    139
+   ],
+   "normalPicturesTexel": [
+    116,
+    121,
+    254
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.929,
+    -0.195,
+    0.315
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.936,
+    -0.246,
+    0.252
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 16.2,
+   "drawnAgainstStoredDeg": 4.6,
+   "facesTheCamera": {
+    "drawn": 0.538,
+    "flat": 0.421,
+    "stored": 0.478
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.198,
+    "flat": 0.037,
+    "stored": -0.248
+   }
+  },
+  {
+   "at": [
+    1726,
+    571
+   ],
+   "colour": [
+    216,
+    131,
+    87
+   ],
+   "lum": 145.9,
+   "triangleRow": 3050,
+   "points": [
+    1458,
+    1457,
+    1597
+   ],
+   "parts": [
+    0,
+    0,
+    0
+   ],
+   "weights": [
+    0.477,
+    0.449,
+    0.074
+   ],
+   "namedPointsWeight": {
+    "1457": 0.449
+   },
+   "othersNearerOnTheRay": 0,
+   "texel": [
+    771,
+    324
+   ],
+   "paint": [
+    225,
+    147,
+    137
+   ],
+   "normalPicturesTexel": [
+    108,
+    116,
+    253
+   ],
+   "drawnNormalInTheHeadsFrame": [
+    0.884,
+    -0.286,
+    0.369
+   ],
+   "storedMixedInTheHeadsFrame": [
+    0.888,
+    -0.374,
+    0.267
+   ],
+   "rowsFlatNormalInTheHeadsFrame": [
+    0.985,
+    0.039,
+    0.169
+   ],
+   "drawnAgainstFlatDeg": 22.7,
+   "drawnAgainstStoredDeg": 7.7,
+   "facesTheCamera": {
+    "drawn": 0.575,
+    "flat": 0.421,
+    "stored": 0.475
+   },
+   "againstTheRoomsUp": {
+    "drawn": -0.29,
+    "flat": 0.037,
+    "stored": -0.376
+   }
+  }
+ ]
+}

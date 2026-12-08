@@ -1,0 +1,215 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/whose_teeth_px.py",
+ "files": {
+  "raw rough": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "triangles": 216
+    },
+    "eyeball_R": {
+     "points": 110,
+     "triangles": 216
+    },
+    "head": {
+     "points": 6677,
+     "triangles": 11891
+    },
+    "mouth": {
+     "points": 868,
+     "triangles": 1628
+    }
+   },
+   "pointsOfTheDrawHeadByPartValue": {
+    "0": 5091,
+    "6": 1586
+   },
+   "trianglesTheTestMarksUpperTeeth": 0,
+   "trianglesTheTestMarksLowerTeeth": 0,
+   "pointsOfTheDrawHeadMarked1Or2": 0
+  },
+  "raw film": {
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "draws": {
+    "eyeball_L": {
+     "points": 434,
+     "triangles": 864
+    },
+    "eyeball_R": {
+     "points": 434,
+     "triangles": 864
+    },
+    "hair": {
+     "points": 10542,
+     "triangles": 20576
+    },
+    "head": {
+     "points": 15756,
+     "triangles": 26531
+    },
+    "gums": {
+     "points": 658,
+     "triangles": 1304
+    },
+    "teeth_lower": {
+     "points": 460,
+     "triangles": 872,
+     "boxMmAtRest": [
+      [
+       -31.11,
+       -96.09,
+       -3.25
+      ],
+      [
+       31.0,
+       -86.27,
+       21.8
+      ]
+     ]
+    },
+    "teeth_upper": {
+     "points": 760,
+     "triangles": 1472,
+     "boxMmAtRest": [
+      [
+       -36.05,
+       -92.86,
+       -9.67
+      ],
+      [
+       35.92,
+       -73.95,
+       24.78
+      ]
+     ]
+    }
+   },
+   "pointsOfTheDrawHeadByPartValue": null,
+   "trianglesTheTestMarksUpperTeeth": 1472,
+   "trianglesTheTestMarksLowerTeeth": 872,
+   "pointsOfTheDrawHeadMarked1Or2": 0
+  },
+  "join's rough": {
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "triangles": 216
+    },
+    "eyeball_R": {
+     "points": 110,
+     "triangles": 216
+    },
+    "head": {
+     "points": 6785,
+     "triangles": 11840
+    },
+    "teeth_upper": {
+     "points": 154,
+     "triangles": 230,
+     "boxMmAtRest": [
+      [
+       -34.33,
+       -90.81,
+       -9.26
+      ],
+      [
+       33.76,
+       -76.07,
+       26.15
+      ]
+     ]
+    },
+    "teeth_lower": {
+     "points": 154,
+     "triangles": 230,
+     "boxMmAtRest": [
+      [
+       -30.81,
+       -105.87,
+       -13.18
+      ],
+      [
+       31.24,
+       -90.35,
+       17.45
+      ]
+     ]
+    }
+   },
+   "pointsOfTheDrawHeadByPartValue": {
+    "0": 4955,
+    "3": 62,
+    "4": 104,
+    "5": 78,
+    "6": 1586
+   },
+   "trianglesTheTestMarksUpperTeeth": 230,
+   "trianglesTheTestMarksLowerTeeth": 230,
+   "pointsOfTheDrawHeadMarked1Or2": 0
+  },
+  "join's film": {
+   "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "draws": {
+    "eyeball_L": {
+     "points": 434,
+     "triangles": 864
+    },
+    "eyeball_R": {
+     "points": 434,
+     "triangles": 864
+    },
+    "hair": {
+     "points": 10542,
+     "triangles": 20576
+    },
+    "head": {
+     "points": 12499,
+     "triangles": 22333
+    },
+    "teeth_upper": {
+     "points": 804,
+     "triangles": 1452,
+     "boxMmAtRest": [
+      [
+       -33.65,
+       -91.69,
+       -10.42
+      ],
+      [
+       33.29,
+       -69.36,
+       25.75
+      ]
+     ]
+    },
+    "teeth_lower": {
+     "points": 804,
+     "triangles": 1452,
+     "boxMmAtRest": [
+      [
+       -30.51,
+       -106.37,
+       -14.47
+      ],
+      [
+       30.63,
+       -90.57,
+       17.49
+      ]
+     ]
+    }
+   },
+   "pointsOfTheDrawHeadByPartValue": {
+    "0": 11731,
+    "3": 122,
+    "4": 324,
+    "5": 322
+   },
+   "trianglesTheTestMarksUpperTeeth": 1452,
+   "trianglesTheTestMarksLowerTeeth": 1452,
+   "pointsOfTheDrawHeadMarked1Or2": 0
+  }
+ }
+}

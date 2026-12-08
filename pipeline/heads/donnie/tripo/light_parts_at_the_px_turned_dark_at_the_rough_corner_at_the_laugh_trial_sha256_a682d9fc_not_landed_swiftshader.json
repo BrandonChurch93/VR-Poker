@@ -1,0 +1,1123 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/light_parts_px_set.py",
+ "stills": {
+  "checkout": {
+   "commit": "6709e91a7acf0899049cde59840d3cc8b5127c6f",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "tier": "rough",
+  "head": {
+   "file": "/tmp/fleck/r4_1.0.rough.glb",
+   "sha256": "a682d9fce3bfcb5516ee9c6ef591f21b93ca49ef657efa671fdded8c39d3d20c",
+   "timesAsked": 1
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "px": [
+   1600,
+   900
+  ],
+  "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells; still of view eyes",
+  "drawerAsked": "swiftshader",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "lights": [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ],
+  "pageErrors": []
+ },
+ "reading": {
+  "file": "dark_px_rows_two_trials_rough_sha256_8b223fac_and_a682d9fc_at_the_laugh_not_landed.json",
+  "pair": "trialBox",
+  "drawer": "ss",
+  "which": "turnedDark",
+  "side": "b",
+  "everyPxOfTheList": false,
+  "box": [
+   715,
+   522,
+   735,
+   552
+  ],
+  "whatTheReadingSaysIsDrawnAtTheSet": {
+   "the skin": 12
+  },
+  "theSetsMeanLeanUpDeg": -6.2,
+  "theSetsMeanDrawnLumOverThePaints": 0.514
+ },
+ "theSetPx": [
+  [
+   721,
+   531
+  ],
+  [
+   722,
+   531
+  ],
+  [
+   722,
+   532
+  ],
+  [
+   724,
+   533
+  ],
+  [
+   723,
+   534
+  ],
+  [
+   723,
+   535
+  ],
+  [
+   724,
+   535
+  ],
+  [
+   724,
+   538
+  ],
+  [
+   725,
+   538
+  ],
+  [
+   725,
+   539
+  ],
+  [
+   727,
+   541
+  ],
+  [
+   729,
+   543
+  ]
+ ],
+ "besideIsLitAtLeast": 300,
+ "parts": {
+  "asis": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_lamp": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_man_top_donnie": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     134.5,
+     58.2,
+     41.1
+    ],
+    "lum": 73.2,
+    "linear": 0.0958,
+    "lumOverAsis": 0.957,
+    "linearOverAsis": 0.937
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     195.8,
+     114.3,
+     84.1
+    ],
+    "lum": 129.5,
+    "linear": 0.265,
+    "lumOverAsis": 0.859,
+    "linearOverAsis": 0.772
+   },
+   "theSetsLinearOverBesides": 0.362,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0064,
+    "beside": 0.0783,
+    "theSetsOverBesides": 0.082
+   }
+  },
+  "no_man_fill_donnie": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     126.3,
+     53.2,
+     37.2
+    ],
+    "lum": 67.6,
+    "linear": 0.0811,
+    "lumOverAsis": 0.884,
+    "linearOverAsis": 0.794
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     210.2,
+     127.8,
+     95.3
+    ],
+    "lum": 142.9,
+    "linear": 0.3097,
+    "lumOverAsis": 0.948,
+    "linearOverAsis": 0.902
+   },
+   "theSetsLinearOverBesides": 0.262,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0211,
+    "beside": 0.0336,
+    "theSetsOverBesides": 0.628
+   }
+  },
+  "no_neon": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_fill": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     131.1,
+     56.8,
+     40.0
+    ],
+    "lum": 71.4,
+    "linear": 0.0892,
+    "lumOverAsis": 0.933,
+    "linearOverAsis": 0.873
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     212.6,
+     131.1,
+     98.5
+    ],
+    "lum": 146.1,
+    "linear": 0.3226,
+    "lumOverAsis": 0.969,
+    "linearOverAsis": 0.94
+   },
+   "theSetsLinearOverBesides": 0.277,
+   "linearLostByTakingItAway": {
+    "theSet": 0.013,
+    "beside": 0.0207,
+    "theSetsOverBesides": 0.628
+   }
+  },
+  "no_lamp_bounce": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     90.6,
+     34.6,
+     23.2
+    ],
+    "lum": 45.7,
+    "linear": 0.0387,
+    "lumOverAsis": 0.597,
+    "linearOverAsis": 0.379
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     183.4,
+     102.7,
+     74.1
+    ],
+    "lum": 117.8,
+    "linear": 0.2164,
+    "lumOverAsis": 0.781,
+    "linearOverAsis": 0.63
+   },
+   "theSetsLinearOverBesides": 0.179,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0635,
+    "beside": 0.1269,
+    "theSetsOverBesides": 0.5
+   }
+  },
+  "no_shadows": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_man_top_sal": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_man_fill_sal": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_man_top_vince": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_man_fill_vince": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "no_light_at_all": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     44.4,
+     15.0,
+     8.9
+    ],
+    "lum": 20.8,
+    "linear": 0.0115,
+    "lumOverAsis": 0.272,
+    "linearOverAsis": 0.113
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     95.3,
+     46.4,
+     30.0
+    ],
+    "lum": 55.6,
+    "linear": 0.0588,
+    "lumOverAsis": 0.369,
+    "linearOverAsis": 0.171
+   },
+   "theSetsLinearOverBesides": 0.196,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0907,
+    "beside": 0.2845,
+    "theSetsOverBesides": 0.319
+   }
+  },
+  "page_diagnostic_linear_no_tone_curve": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     130.2,
+     66.9,
+     51.3
+    ],
+    "lum": 79.3,
+    "linear": 0.1004,
+    "lumOverAsis": 1.037,
+    "linearOverAsis": 0.982
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     209.6,
+     121.4,
+     92.9
+    ],
+    "lum": 138.1,
+    "linear": 0.2894,
+    "lumOverAsis": 0.916,
+    "linearOverAsis": 0.843
+   },
+   "theSetsLinearOverBesides": 0.347,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0018,
+    "beside": 0.0539,
+    "theSetsOverBesides": 0.033
+   }
+  },
+  "skin_no_normal_picture": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     150.2,
+     68.9,
+     49.5
+    ],
+    "lum": 84.8,
+    "linear": 0.1263,
+    "lumOverAsis": 1.108,
+    "linearOverAsis": 1.236
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     215.0,
+     133.4,
+     100.8
+    ],
+    "lum": 148.4,
+    "linear": 0.3343,
+    "lumOverAsis": 0.984,
+    "linearOverAsis": 0.974
+   },
+   "theSetsLinearOverBesides": 0.378,
+   "linearLostByTakingItAway": {
+    "theSet": -0.0241,
+    "beside": 0.009,
+    "theSetsOverBesides": -2.678
+   }
+  },
+  "skin_no_roughness_picture_roughness_1": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.3
+    ],
+    "lum": 76.5,
+    "linear": 0.1021,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 0.999
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.8,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3431,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 0.999
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0001,
+    "beside": 0.0002,
+    "theSetsOverBesides": 0.5
+   }
+  },
+  "skin_no_roughness_picture_roughness_072": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  },
+  "skin_no_normal_picture_no_roughness_picture_roughness_072": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     150.2,
+     68.9,
+     49.5
+    ],
+    "lum": 84.8,
+    "linear": 0.1263,
+    "lumOverAsis": 1.108,
+    "linearOverAsis": 1.236
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     215.0,
+     133.4,
+     100.8
+    ],
+    "lum": 148.4,
+    "linear": 0.3343,
+    "lumOverAsis": 0.984,
+    "linearOverAsis": 0.974
+   },
+   "theSetsLinearOverBesides": 0.378,
+   "linearLostByTakingItAway": {
+    "theSet": -0.0241,
+    "beside": 0.009,
+    "theSetsOverBesides": -2.678
+   }
+  },
+  "asis_again": {
+   "theSet": {
+    "px": 12,
+    "meanColour": [
+     139.2,
+     61.2,
+     43.4
+    ],
+    "lum": 76.5,
+    "linear": 0.1022,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "beside": {
+    "px": 215,
+    "meanColour": [
+     217.4,
+     135.9,
+     102.8
+    ],
+    "lum": 150.8,
+    "linear": 0.3433,
+    "lumOverAsis": 1.0,
+    "linearOverAsis": 1.0
+   },
+   "theSetsLinearOverBesides": 0.298,
+   "linearLostByTakingItAway": {
+    "theSet": 0.0,
+    "beside": 0.0,
+    "theSetsOverBesides": null
+   }
+  }
+ },
+ "theSetsRows": {
+  "says": "the rows the reading says are drawn at the set's px, each with the normal the file stores at its three points (mean), its own face at rest and at the mix, in the head file's frame (+y up, +z to his front). The head draw's shapes carry POSITION only, so the page lights a moved row by the normals stored at rest. The top lamp stands above his head in the room (its place is in stills.lights); the head's tilt in the room is not taken into the up part.",
+  "shapesCarry": [
+   "POSITION"
+  ],
+  "mix": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "rows": [
+   {
+    "row": 264,
+    "px": 3,
+    "middleAtRestMm": [
+     -45.0,
+     -96.3,
+     11.1
+    ],
+    "storedNormal": [
+     -0.215,
+     -0.214,
+     0.953
+    ],
+    "faceAtRest": [
+     -0.079,
+     -0.191,
+     0.978
+    ],
+    "faceAtTheMix": [
+     0.114,
+     -0.225,
+     0.968
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 8.0,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 18.9,
+    "upPartOfTheStoredNormal": -0.214,
+    "upPartOfTheFaceAtTheMix": -0.225
+   },
+   {
+    "row": 2186,
+    "px": 2,
+    "middleAtRestMm": [
+     -43.9,
+     -90.7,
+     13.5
+    ],
+    "storedNormal": [
+     -0.363,
+     -0.36,
+     0.859
+    ],
+    "faceAtRest": [
+     0.071,
+     -0.661,
+     0.747
+    ],
+    "faceAtTheMix": [
+     0.418,
+     -0.582,
+     0.697
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 31.3,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 48.9,
+    "upPartOfTheStoredNormal": -0.36,
+    "upPartOfTheFaceAtTheMix": -0.582
+   },
+   {
+    "row": 151,
+    "px": 1,
+    "middleAtRestMm": [
+     -46.2,
+     -94.1,
+     11.5
+    ],
+    "storedNormal": [
+     -0.275,
+     -0.287,
+     0.918
+    ],
+    "faceAtRest": [
+     0.028,
+     -0.31,
+     0.95
+    ],
+    "faceAtTheMix": [
+     0.465,
+     -0.43,
+     0.774
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 17.5,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 45.1,
+    "upPartOfTheStoredNormal": -0.287,
+    "upPartOfTheFaceAtTheMix": -0.43
+   },
+   {
+    "row": 3769,
+    "px": 1,
+    "middleAtRestMm": [
+     -39.2,
+     -91.6,
+     14.8
+    ],
+    "storedNormal": [
+     -0.433,
+     -0.461,
+     0.775
+    ],
+    "faceAtRest": [
+     -0.402,
+     -0.689,
+     0.603
+    ],
+    "faceAtTheMix": [
+     -0.726,
+     -0.319,
+     0.609
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 16.5,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 21.1,
+    "upPartOfTheStoredNormal": -0.461,
+    "upPartOfTheFaceAtTheMix": -0.319
+   },
+   {
+    "row": 3749,
+    "px": 1,
+    "middleAtRestMm": [
+     -35.5,
+     -91.5,
+     16.7
+    ],
+    "storedNormal": [
+     -0.199,
+     0.056,
+     0.978
+    ],
+    "faceAtRest": [
+     0.505,
+     0.158,
+     0.849
+    ],
+    "faceAtTheMix": [
+     0.899,
+     0.436,
+     -0.035
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 42.4,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 100.9,
+    "upPartOfTheStoredNormal": 0.056,
+    "upPartOfTheFaceAtTheMix": 0.436
+   },
+   {
+    "row": 2886,
+    "px": 1,
+    "middleAtRestMm": [
+     -35.4,
+     -91.7,
+     17.1
+    ],
+    "storedNormal": [
+     -0.517,
+     0.234,
+     0.823
+    ],
+    "faceAtRest": [
+     0.296,
+     0.822,
+     -0.487
+    ],
+    "faceAtTheMix": [
+     0.684,
+     0.729,
+     -0.037
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 111.2,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 102.3,
+    "upPartOfTheStoredNormal": 0.234,
+    "upPartOfTheFaceAtTheMix": 0.729
+   },
+   {
+    "row": 5909,
+    "px": 1,
+    "middleAtRestMm": [
+     -42.1,
+     -94.7,
+     11.6
+    ],
+    "storedNormal": [
+     -0.343,
+     -0.168,
+     0.924
+    ],
+    "faceAtRest": [
+     -0.103,
+     -0.187,
+     0.977
+    ],
+    "faceAtTheMix": [
+     0.586,
+     -0.139,
+     0.798
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 14.1,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 55.9,
+    "upPartOfTheStoredNormal": -0.168,
+    "upPartOfTheFaceAtTheMix": -0.139
+   },
+   {
+    "row": 2888,
+    "px": 1,
+    "middleAtRestMm": [
+     -34.7,
+     -91.7,
+     17.5
+    ],
+    "storedNormal": [
+     -0.508,
+     0.489,
+     0.709
+    ],
+    "faceAtRest": [
+     0.296,
+     0.822,
+     -0.487
+    ],
+    "faceAtTheMix": [
+     0.886,
+     0.399,
+     -0.236
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 95.4,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 115.0,
+    "upPartOfTheStoredNormal": 0.489,
+    "upPartOfTheFaceAtTheMix": 0.399
+   },
+   {
+    "row": 3882,
+    "px": 1,
+    "middleAtRestMm": [
+     -39.3,
+     -94.3,
+     13.5
+    ],
+    "storedNormal": [
+     -0.706,
+     0.094,
+     0.702
+    ],
+    "faceAtRest": [
+     -0.612,
+     0.205,
+     0.763
+    ],
+    "faceAtTheMix": [
+     -0.779,
+     -0.179,
+     0.601
+    ],
+    "storedNormalAgainstTheFaceAtRestDeg": 9.1,
+    "storedNormalAgainstTheFaceAtTheMixDeg": 17.3,
+    "upPartOfTheStoredNormal": 0.094,
+    "upPartOfTheFaceAtTheMix": -0.179
+   }
+  ],
+  "meanUpPartOfTheStoredNormalByPx": -0.117
+ }
+}

@@ -1,0 +1,1341 @@
+{
+ "says": "TWO TRIALS, not landed and named to no one (B2445 (3), B2033 (2), B2103 (3)): rough's five doubled pairs at the mouth's corner at -x at the laugh. Every number here is read by a tool of this folder; nothing here says how the place looks.",
+ "named": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2"
+ },
+ "trials": {
+  "pairs": {
+   "file": "r2.rough.glb (in /tmp, not in git)",
+   "sha256": "8b223facc8dc5b1cb290d417ab4700c3f72d884b0c8dfc154635491fc45d2003",
+   "madeBy": "rows_back.py --rows 8779,8999,8780,9001,8781,9002,8783,9004,8784,9005 --margin 2.0, mixes: the laugh's peak times 0.25, 0.5, 0.75 and 1",
+   "itsReport": "rows_back_trial_rough_five_pairs_at_the_mouths_corner_margin_2_mm_laugh_alone_not_landed.json",
+   "rowsBack": {
+    "rows": [
+     8779,
+     8999,
+     8780,
+     9001,
+     8781,
+     9002,
+     8783,
+     9004,
+     8784,
+     9005
+    ],
+    "boxMm": null,
+    "marginMm": 2.0,
+    "pointsWhoseMoveChanged": 10,
+    "mostAPointsMoveChangedMm": 5.903,
+    "writtenBy": "jawOpen's sparse list alone written again, every other byte range carried",
+    "wrote": {
+     "file": "r2.0.rough.glb",
+     "sha256": "8b223facc8dc5b1cb290d417ab4700c3f72d884b0c8dfc154635491fc45d2003",
+     "bytes": 3530428
+    }
+   },
+   "whatDiffersInTheFile": {
+    "by": "glb_rows_diff.py",
+    "draws": {
+     "eyeball_L": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        0,
+        0
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     },
+     "eyeball_R": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        0,
+        0
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     },
+     "head": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "TEXCOORD_0": {
+        "equal": true
+       },
+       "_FLOW": {
+        "equal": true
+       },
+       "_FLOWG": {
+        "equal": true
+       },
+       "_PART": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        57,
+        57
+       ],
+       "differ": {
+        "jawOpen:POSITION": {
+         "equal": false,
+         "pointsThatDiffer": 10,
+         "rows": [
+          2805,
+          2807,
+          2808,
+          2810,
+          5042,
+          5043,
+          5044,
+          5045,
+          6594,
+          6595
+         ],
+         "mostMm": 5.903
+        }
+       }
+      },
+      "shapeNamesEqual": true
+     },
+     "mouth": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "_PART": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        15,
+        15
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     }
+    },
+    "materials": {
+     "donnie_clay_eye": "equal",
+     "donnie_clay_face": "equal",
+     "donnie_clay_mouth": "equal"
+    },
+    "nodesEqual": true,
+    "skinsEqual": true,
+    "picturesEqual": true
+   }
+  },
+  "box": {
+   "file": "r4_1.0.rough.glb (in /tmp, not in git)",
+   "sha256": "a682d9fce3bfcb5516ee9c6ef591f21b93ca49ef657efa671fdded8c39d3d20c",
+   "madeBy": "rows_back.py --box=-46,-27,-100,-80,0,25 --margin 1.0, the same mixes",
+   "itsReport": "rows_back_trial_rough_box_at_the_mouths_corner_margin_1_mm_laugh_alone_not_landed.json",
+   "rowsBack": {
+    "rows": [],
+    "boxMm": "-46,-27,-100,-80,0,25",
+    "marginMm": 1.0,
+    "pointsWhoseMoveChanged": 29,
+    "mostAPointsMoveChangedMm": 11.825,
+    "writtenBy": "jawOpen's sparse list alone written again, every other byte range carried",
+    "wrote": {
+     "file": "r4_1.0.rough.glb",
+     "sha256": "a682d9fce3bfcb5516ee9c6ef591f21b93ca49ef657efa671fdded8c39d3d20c",
+     "bytes": 3530428
+    }
+   },
+   "whatDiffersInTheFile": {
+    "by": "glb_rows_diff.py",
+    "draws": {
+     "eyeball_L": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        0,
+        0
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     },
+     "eyeball_R": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        0,
+        0
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     },
+     "head": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "TEXCOORD_0": {
+        "equal": true
+       },
+       "_FLOW": {
+        "equal": true
+       },
+       "_FLOWG": {
+        "equal": true
+       },
+       "_PART": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        57,
+        57
+       ],
+       "differ": {
+        "jawOpen:POSITION": {
+         "equal": false,
+         "pointsThatDiffer": 29,
+         "rows": [
+          563,
+          742,
+          919,
+          2805,
+          2806,
+          2807,
+          2808,
+          2809,
+          2812,
+          2853,
+          2855,
+          3104,
+          3105,
+          3106,
+          5042,
+          5043,
+          5044,
+          6538,
+          6540,
+          6547,
+          6551,
+          6557,
+          6558,
+          6564,
+          6593,
+          6594,
+          6595,
+          6604,
+          6605
+         ],
+         "mostMm": 11.825
+        }
+       }
+      },
+      "shapeNamesEqual": true
+     },
+     "mouth": {
+      "primitives": [
+       1,
+       1
+      ],
+      "rows": {
+       "COLOR_0": {
+        "equal": true
+       },
+       "NORMAL": {
+        "equal": true
+       },
+       "POSITION": {
+        "equal": true
+       },
+       "_PART": {
+        "equal": true
+       },
+       "indices": {
+        "equal": true
+       }
+      },
+      "shapes": {
+       "count": [
+        15,
+        15
+       ],
+       "differ": {}
+      },
+      "shapeNamesEqual": true
+     }
+    },
+    "materials": {
+     "donnie_clay_eye": "equal",
+     "donnie_clay_face": "equal",
+     "donnie_clay_mouth": "equal"
+    },
+    "nodesEqual": true,
+    "skinsEqual": true,
+    "picturesEqual": true
+   }
+  }
+ },
+ "stills": {
+  "tool": "ring_still.mjs",
+  "checkout": {
+   "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
+   "parents": [
+    "b8784816a6e6476f559825fc664125c57e29562f",
+    "3304148b57c0cf70b13e25ef9ce30968404528e8"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "treeHolds": "the joiner's b8784816 (with fa74ecc1, 338e7b93, the heads' 77bc1ad8) merged with this branch's 3304148b; not the faces' a62fce9cb or 689a0fa4 (the laugh's peak is laid by hand: jawOpen 0.6, mouthSmile 1, cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36); not the light's trial 4afd7ee6",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "lights": [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "castsShadow": false
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "castsShadow": false
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   }
+  ],
+  "camera": "from the seat 0,1.25,0.898 to 0.827,1.26,0, the look held on the player, 1600 by 900 px; 26.3 handed to setCamera",
+  "drawers": {
+   "gl": "ANGLE on Mesa's llvmpipe",
+   "ss": "SwiftShader"
+  },
+  "tier": "rough"
+ },
+ "theRowOnBothDrawers": {
+  "by": "doubled_rows_cover.py with held_px_trace.py",
+  "named": {
+   "gl": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 5,
+    "still": {
+     "file": "named.laugh.gl.png",
+     "sha256": "a728fedcd491ca13fa1ae9b62b5f766950bb331bb9d201df7558ea51f6d076fe"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 1,
+    "they": [
+     {
+      "at": [
+       726,
+       537
+      ],
+      "colour": [
+       147,
+       62,
+       44
+      ],
+      "row": 8779,
+      "thePaintThere": [
+       199,
+       128,
+       122
+      ]
+     }
+    ],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 22,
+    "thoseRows": [
+     1143,
+     1167,
+     3779,
+     3780,
+     3796,
+     3797,
+     3800,
+     8776,
+     8779
+    ]
+   },
+   "ss": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 5,
+    "still": {
+     "file": "named.laugh.ss.png",
+     "sha256": "ce7efa577f754f52a0e966dbdb11515943ebead7afb2bcbffae53b4280948224"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 1,
+    "they": [
+     {
+      "at": [
+       726,
+       537
+      ],
+      "colour": [
+       52,
+       9,
+       7
+      ],
+      "row": 8779,
+      "thePaintThere": [
+       199,
+       128,
+       122
+      ]
+     }
+    ],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 22,
+    "thoseRows": [
+     1143,
+     1167,
+     3779,
+     3780,
+     3796,
+     3797,
+     3800,
+     8776,
+     8779
+    ]
+   },
+   "atFourMixes": {
+    "laughPeak": {
+     "pairsJustInFrontOfTheSkin": 5,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 68
+    },
+    "jawOpen1": {
+     "pairsJustInFrontOfTheSkin": 11,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 87
+    },
+    "jawOpen0678": {
+     "pairsJustInFrontOfTheSkin": 10,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 73
+    },
+    "jawOpen03": {
+     "pairsJustInFrontOfTheSkin": 0,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 39
+    }
+   }
+  },
+  "trialPairs": {
+   "gl": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "still": {
+     "file": "r2.laugh.gl.png",
+     "sha256": "965296c05644392606f0c94fc0d30be62c95c0ccaa347a84d6973d369ed50173"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 0,
+    "they": [],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 23,
+    "thoseRows": [
+     1143,
+     1167,
+     3779,
+     3780,
+     3800
+    ]
+   },
+   "ss": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "still": {
+     "file": "r2.laugh.ss.png",
+     "sha256": "089718a97566d1367a56f5b3b285e26b01a7d5578a54e70642ef3535ad8b2a73"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 0,
+    "they": [],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 23,
+    "thoseRows": [
+     1143,
+     1167,
+     3779,
+     3780,
+     3800
+    ]
+   },
+   "atFourMixes": {
+    "laughPeak": {
+     "pairsJustInFrontOfTheSkin": 0,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 64
+    },
+    "jawOpen1": {
+     "pairsJustInFrontOfTheSkin": 7,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 83
+    },
+    "jawOpen0678": {
+     "pairsJustInFrontOfTheSkin": 7,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 70
+    },
+    "jawOpen03": {
+     "pairsJustInFrontOfTheSkin": 0,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 39
+    }
+   }
+  },
+  "trialBox": {
+   "gl": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "still": {
+     "file": "r4.laugh.gl.png",
+     "sha256": "8086ce2162b68bbb920660a834e3669c64ec095377635936a0c88a35637bfb34"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 0,
+    "they": [],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 7,
+    "thoseRows": [
+     1143,
+     1164,
+     2668,
+     3796,
+     3800,
+     6364
+    ]
+   },
+   "ss": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "still": {
+     "file": "r4.laugh.ss.png",
+     "sha256": "56cd9910b0ec30e2d4bb31606cfcaf5f8521d47e0a5e37b76dd74ceedf169a0e"
+    },
+    "boxTracedPx": [
+     708,
+     515,
+     741,
+     555
+    ],
+    "pxTraced": 1394,
+    "pxDrawnByARowOfThosePairs": 0,
+    "they": [],
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 7,
+    "thoseRows": [
+     1143,
+     1164,
+     2668,
+     3796,
+     3800,
+     6364
+    ]
+   },
+   "atFourMixes": {
+    "laughPeak": {
+     "pairsJustInFrontOfTheSkin": 0,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 64
+    },
+    "jawOpen1": {
+     "pairsJustInFrontOfTheSkin": 11,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 87
+    },
+    "jawOpen0678": {
+     "pairsJustInFrontOfTheSkin": 9,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 72
+    },
+    "jawOpen03": {
+     "pairsJustInFrontOfTheSkin": 0,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 39
+    }
+   }
+  }
+ },
+ "stillsThatDifferOver8Of255": {
+  "by": "stills_differ.py",
+  "trialPairs": [
+   {
+    "still": "jaw1-gl",
+    "pxThatDiffer": 26,
+    "box": [
+     741,
+     577,
+     745,
+     589
+    ],
+    "middleColourA": [
+     174,
+     89,
+     61
+    ],
+    "middleColourB": [
+     223,
+     135,
+     103
+    ]
+   },
+   {
+    "still": "laugh-gl",
+    "pxThatDiffer": 34,
+    "box": [
+     720,
+     529,
+     730,
+     546
+    ],
+    "middleColourA": [
+     223,
+     134,
+     104
+    ],
+    "middleColourB": [
+     216,
+     126,
+     97
+    ]
+   },
+   {
+    "still": "laugh-ss",
+    "pxThatDiffer": 40,
+    "box": [
+     719,
+     526,
+     730,
+     546
+    ],
+    "middleColourA": [
+     218,
+     124,
+     95
+    ],
+    "middleColourB": [
+     165,
+     82,
+     60
+    ]
+   },
+   {
+    "still": "rest-gl",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "widest-gl",
+    "pxThatDiffer": 53,
+    "box": [
+     737,
+     582,
+     746,
+     605
+    ],
+    "middleColourA": [
+     154,
+     70,
+     51
+    ],
+    "middleColourB": [
+     207,
+     121,
+     88
+    ]
+   }
+  ],
+  "trialBox": [
+   {
+    "still": "jaw1-gl",
+    "pxThatDiffer": 134,
+    "box": [
+     741,
+     559,
+     754,
+     588
+    ],
+    "middleColourA": [
+     27,
+     4,
+     2
+    ],
+    "middleColourB": [
+     134,
+     43,
+     35
+    ]
+   },
+   {
+    "still": "laugh-gl",
+    "pxThatDiffer": 82,
+    "box": [
+     720,
+     528,
+     739,
+     561
+    ],
+    "middleColourA": [
+     242,
+     162,
+     132
+    ],
+    "middleColourB": [
+     199,
+     109,
+     79
+    ]
+   },
+   {
+    "still": "laugh-ss",
+    "pxThatDiffer": 82,
+    "box": [
+     719,
+     526,
+     739,
+     561
+    ],
+    "middleColourA": [
+     240,
+     158,
+     126
+    ],
+    "middleColourB": [
+     194,
+     106,
+     76
+    ]
+   },
+   {
+    "still": "rest-gl",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "widest-gl",
+    "pxThatDiffer": 192,
+    "box": [
+     733,
+     561,
+     758,
+     617
+    ],
+    "middleColourA": [
+     104,
+     37,
+     26
+    ],
+    "middleColourB": [
+     187,
+     95,
+     68
+    ]
+   }
+  ]
+ },
+ "stillsThatDifferAtAll": {
+  "by": "stills_differ.py",
+  "trialPairs": [
+   {
+    "still": "jaw1-gl",
+    "pxThatDiffer": 28,
+    "box": [
+     741,
+     577,
+     745,
+     590
+    ]
+   },
+   {
+    "still": "laugh-gl",
+    "pxThatDiffer": 52,
+    "box": [
+     720,
+     529,
+     731,
+     548
+    ]
+   },
+   {
+    "still": "laugh-ss",
+    "pxThatDiffer": 56,
+    "box": [
+     719,
+     526,
+     731,
+     548
+    ]
+   },
+   {
+    "still": "rest-gl",
+    "pxThatDiffer": 0,
+    "box": null
+   },
+   {
+    "still": "widest-gl",
+    "pxThatDiffer": 64,
+    "box": [
+     734,
+     582,
+     746,
+     605
+    ]
+   }
+  ],
+  "trialBox": [
+   {
+    "still": "jaw1-gl",
+    "pxThatDiffer": 161,
+    "box": [
+     741,
+     559,
+     754,
+     595
+    ]
+   },
+   {
+    "still": "laugh-gl",
+    "pxThatDiffer": 90,
+    "box": [
+     720,
+     528,
+     739,
+     561
+    ]
+   },
+   {
+    "still": "laugh-ss",
+    "pxThatDiffer": 98,
+    "box": [
+     719,
+     526,
+     739,
+     561
+    ]
+   },
+   {
+    "still": "rest-gl",
+    "pxThatDiffer": 0,
+    "box": null
+   },
+   {
+    "still": "widest-gl",
+    "pxThatDiffer": 269,
+    "box": [
+     733,
+     558,
+     758,
+     617
+    ]
+   }
+  ]
+ },
+ "darkPx": {
+  "by": "dark_px_in_box.py (a px is counted when R + G + B is under darkUnder of 765; the box at the laugh also holds the mustache's end, which is the same px on all three files only where the stills do not differ)",
+  "trialPairs": {
+   "laughsPeakGl": {
+    "darkUnder60": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 253,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "trial": {
+      "nearBlackPx": 252,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "pxOfTheBoxThatDiffer": 30,
+     "pxOfTheBox": 600
+    },
+    "darkUnder300": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 378,
+      "withSkinAboveAndBelowWithin6Px": 23
+     },
+     "trial": {
+      "nearBlackPx": 383,
+      "withSkinAboveAndBelowWithin6Px": 32
+     },
+     "pxOfTheBoxThatDiffer": 30,
+     "pxOfTheBox": 600
+    }
+   },
+   "laughsPeakSwiftShader": {
+    "darkUnder60": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 252,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "trial": {
+      "nearBlackPx": 252,
+      "withSkinAboveAndBelowWithin6Px": 1
+     },
+     "pxOfTheBoxThatDiffer": 36,
+     "pxOfTheBox": 600
+    },
+    "darkUnder300": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 380,
+      "withSkinAboveAndBelowWithin6Px": 26
+     },
+     "trial": {
+      "nearBlackPx": 384,
+      "withSkinAboveAndBelowWithin6Px": 33
+     },
+     "pxOfTheBoxThatDiffer": 36,
+     "pxOfTheBox": 600
+    }
+   },
+   "jawOpen1Gl": {
+    "darkUnder60": {
+     "box": [
+      736,
+      572,
+      750,
+      595
+     ],
+     "named": {
+      "nearBlackPx": 22,
+      "withSkinAboveAndBelowWithin6Px": 7
+     },
+     "trial": {
+      "nearBlackPx": 19,
+      "withSkinAboveAndBelowWithin6Px": 4
+     },
+     "pxOfTheBoxThatDiffer": 26,
+     "pxOfTheBox": 322
+    },
+    "darkUnder300": {
+     "box": [
+      736,
+      572,
+      750,
+      595
+     ],
+     "named": {
+      "nearBlackPx": 77,
+      "withSkinAboveAndBelowWithin6Px": 45
+     },
+     "trial": {
+      "nearBlackPx": 66,
+      "withSkinAboveAndBelowWithin6Px": 34
+     },
+     "pxOfTheBoxThatDiffer": 26,
+     "pxOfTheBox": 322
+    }
+   },
+   "widestSpeechGl": {
+    "darkUnder60": {
+     "box": [
+      730,
+      578,
+      750,
+      610
+     ],
+     "named": {
+      "nearBlackPx": 106,
+      "withSkinAboveAndBelowWithin6Px": 24
+     },
+     "trial": {
+      "nearBlackPx": 89,
+      "withSkinAboveAndBelowWithin6Px": 17
+     },
+     "pxOfTheBoxThatDiffer": 50,
+     "pxOfTheBox": 640
+    },
+    "darkUnder300": {
+     "box": [
+      730,
+      578,
+      750,
+      610
+     ],
+     "named": {
+      "nearBlackPx": 277,
+      "withSkinAboveAndBelowWithin6Px": 66
+     },
+     "trial": {
+      "nearBlackPx": 251,
+      "withSkinAboveAndBelowWithin6Px": 50
+     },
+     "pxOfTheBoxThatDiffer": 50,
+     "pxOfTheBox": 640
+    }
+   }
+  },
+  "trialBox": {
+   "laughsPeakGl": {
+    "darkUnder60": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 253,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "trial": {
+      "nearBlackPx": 254,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "pxOfTheBoxThatDiffer": 75,
+     "pxOfTheBox": 600
+    },
+    "darkUnder300": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 378,
+      "withSkinAboveAndBelowWithin6Px": 23
+     },
+     "trial": {
+      "nearBlackPx": 385,
+      "withSkinAboveAndBelowWithin6Px": 31
+     },
+     "pxOfTheBoxThatDiffer": 75,
+     "pxOfTheBox": 600
+    }
+   },
+   "laughsPeakSwiftShader": {
+    "darkUnder60": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 252,
+      "withSkinAboveAndBelowWithin6Px": 0
+     },
+     "trial": {
+      "nearBlackPx": 254,
+      "withSkinAboveAndBelowWithin6Px": 1
+     },
+     "pxOfTheBoxThatDiffer": 78,
+     "pxOfTheBox": 600
+    },
+    "darkUnder300": {
+     "box": [
+      715,
+      522,
+      735,
+      552
+     ],
+     "named": {
+      "nearBlackPx": 380,
+      "withSkinAboveAndBelowWithin6Px": 26
+     },
+     "trial": {
+      "nearBlackPx": 385,
+      "withSkinAboveAndBelowWithin6Px": 31
+     },
+     "pxOfTheBoxThatDiffer": 78,
+     "pxOfTheBox": 600
+    }
+   },
+   "jawOpen1Gl": {
+    "darkUnder60": {
+     "box": [
+      736,
+      572,
+      750,
+      595
+     ],
+     "named": {
+      "nearBlackPx": 22,
+      "withSkinAboveAndBelowWithin6Px": 7
+     },
+     "trial": {
+      "nearBlackPx": 12,
+      "withSkinAboveAndBelowWithin6Px": 4
+     },
+     "pxOfTheBoxThatDiffer": 48,
+     "pxOfTheBox": 322
+    },
+    "darkUnder300": {
+     "box": [
+      736,
+      572,
+      750,
+      595
+     ],
+     "named": {
+      "nearBlackPx": 77,
+      "withSkinAboveAndBelowWithin6Px": 45
+     },
+     "trial": {
+      "nearBlackPx": 67,
+      "withSkinAboveAndBelowWithin6Px": 41
+     },
+     "pxOfTheBoxThatDiffer": 48,
+     "pxOfTheBox": 322
+    }
+   },
+   "widestSpeechGl": {
+    "darkUnder60": {
+     "box": [
+      730,
+      578,
+      750,
+      610
+     ],
+     "named": {
+      "nearBlackPx": 106,
+      "withSkinAboveAndBelowWithin6Px": 24
+     },
+     "trial": {
+      "nearBlackPx": 96,
+      "withSkinAboveAndBelowWithin6Px": 9
+     },
+     "pxOfTheBoxThatDiffer": 113,
+     "pxOfTheBox": 640
+    },
+    "darkUnder300": {
+     "box": [
+      730,
+      578,
+      750,
+      610
+     ],
+     "named": {
+      "nearBlackPx": 277,
+      "withSkinAboveAndBelowWithin6Px": 66
+     },
+     "trial": {
+      "nearBlackPx": 244,
+      "withSkinAboveAndBelowWithin6Px": 25
+     },
+     "pxOfTheBoxThatDiffer": 113,
+     "pxOfTheBox": 640
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "donnie_rough_mouths_corner_three_head_files_by_lot_laugh_26.3_two_drawers_widest_speech_26.3_jawOpen_1_26.3_full_size.png",
+  "sha256": "7297f26afe01ddf3fea1aac03ec486b8a62406870ebcaaa513c253bd15a2bb05",
+  "keySha256": "083e66e0618e286d315bb15cb7061cf23ea0781d0fcbb7cfb5f4bcb7a84689ed",
+  "by": "lot_sheet.py",
+  "rows": [
+   "the laugh's peak, 26.3, drawer gl, px 600,440 to 900,620",
+   "the laugh's peak, 26.3, drawer SwiftShader, px 600,440 to 900,620",
+   "widest speech, 26.3, drawer gl, px 600,480 to 900,660",
+   "jawOpen 1, 26.3, drawer gl, px 600,480 to 900,660"
+  ],
+  "size": "each cell at the still's own px"
+ },
+ "whatThisReads": "At the laugh both trials take every pair behind the skin (5 to 0) and the one px a pair's row draws (726,537) on both drawers; the box trial also takes the px drawn over the skin by rows that lie under it at rest from 22 to 7, the pairs' trial leaves 23. On both drawers both trials leave MORE px under darkUnder 300 in the box 715,522 to 735,552 at the laugh than the named file (gl 378 to 383 and 385; SwiftShader 380 to 384 and 385) and more of them with skin above and below; at widest speech and at jawOpen 1 (gl alone) both leave fewer. By B2103 (3) neither file is named to anyone. The row of c8762fff for rough stays failing.",
+ "notRead": [
+  "the trials on the head's own vitest rows (the files are not in the folder)",
+  "SwiftShader at widest speech and at jawOpen 1",
+  "13.3",
+  "any view but the seat's",
+  "which rows draw the px that turn dark: no committed reader joins held_px_trace.py's rows to dark_px_in_box.py's px"
+ ]
+}

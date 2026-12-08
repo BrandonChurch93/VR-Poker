@@ -1,0 +1,55 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_edge_hang.py",
+ "still": "/dev/shm/rr3/w/w5F.film.laugh.png",
+ "cell": [
+  580,
+  440,
+  1020,
+  680
+ ],
+ "placesAreTheCellsOwnPx": true,
+ "W": 153,
+ "cornerColumns": [
+  150,
+  302
+ ],
+ "cornersMidpoint": 226.0,
+ "teethRowColumns": [
+  160,
+  286
+ ],
+ "columnsOfTheTeethRow": 127,
+ "atTheMiddleM": {
+  "columns": 15,
+  "footRow": 78.0,
+  "lipPx": 14.0,
+  "toothTopRow": 93.0,
+  "teethPx": 16.0,
+  "lipOverTeeth": 0.875,
+  "lipOverW": 0.0915,
+  "teethOverW": 0.1046
+ },
+ "overTheWholeRowR": {
+  "lipPx": 14.0,
+  "teethPx": 14.0,
+  "lipOverTeeth": 1.0
+ },
+ "edgeRows": {
+  "leftEnd": 93.0,
+  "middle": 92.0,
+  "rightEnd": 92.0
+ },
+ "toothTopRows": {
+  "leftEnd": 94.0,
+  "middle": 93.0,
+  "rightEnd": 94.0
+ },
+ "endsFromToPartsOfWInsideTheTeethRowsEnd": [
+  0.05,
+  0.15
+ ],
+ "hangOverW": {
+  "theLipsLowestLipLikePx": -0.0033,
+  "theToothTop": -0.0065
+ }
+}

@@ -1,0 +1,1676 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_skin_parting.py",
+ "glb": "donnie-head.rough.glb",
+ "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "shapes": {
+  "eyeLookDownLeft": 0.3504,
+  "eyeLookDownRight": 0.3504,
+  "eyeBlinkLeft": 0.0347,
+  "eyeBlinkRight": 0.0347,
+  "eyeLookInLeft": 0.4855,
+  "eyeLookOutRight": 0.1275
+ },
+ "reachMm": 30.0,
+ "points": 6664,
+ "triangles": 11891,
+ "trianglesWithoutArea": 673,
+ "sides": {
+  "L": {
+   "pointsInReach": 371,
+   "doubles": {
+    "places": 48,
+    "placesApartUnderTheShapes": 15,
+    "farthestApartMm": 1.4102,
+    "partedPlaces": [
+     {
+      "points": [
+       3231,
+       3232,
+       3327
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 1.4102,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       -8.5,
+       1.9,
+       16.8
+      ]
+     },
+     {
+      "points": [
+       3220,
+       3234,
+       3235,
+       3277,
+       3278,
+       3279,
+       3288,
+       3289,
+       3290,
+       3291,
+       3328,
+       3512,
+       3516,
+       3549
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 1.3898,
+      "normalsApartAtRestDeg": 130.0,
+      "fromTheBallsMiddleMm": [
+       13.8,
+       2.2,
+       13.9
+      ]
+     },
+     {
+      "points": [
+       3242,
+       3244,
+       3247,
+       3317,
+       3526,
+       3527
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 1.2015,
+      "normalsApartAtRestDeg": 180.0,
+      "fromTheBallsMiddleMm": [
+       13.7,
+       -6.5,
+       13.0
+      ]
+     },
+     {
+      "points": [
+       3223,
+       3284,
+       3517,
+       3528,
+       3529
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.8312,
+      "normalsApartAtRestDeg": 105.8,
+      "fromTheBallsMiddleMm": [
+       18.0,
+       -1.6,
+       10.0
+      ]
+     },
+     {
+      "points": [
+       3209,
+       3268,
+       3275,
+       3330,
+       3511,
+       3518,
+       3530,
+       3531,
+       3541
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.7793,
+      "normalsApartAtRestDeg": 180.0,
+      "fromTheBallsMiddleMm": [
+       -11.4,
+       -0.6,
+       15.6
+      ]
+     },
+     {
+      "points": [
+       3224,
+       3229,
+       3264,
+       3265,
+       3281,
+       3282,
+       3285,
+       3326,
+       3331,
+       3334,
+       3546,
+       3548
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.6418,
+      "normalsApartAtRestDeg": 123.7,
+      "fromTheBallsMiddleMm": [
+       18.4,
+       -4.9,
+       8.7
+      ]
+     },
+     {
+      "points": [
+       3206,
+       3215,
+       3225,
+       3226,
+       3230,
+       3243,
+       3245,
+       3246,
+       3252,
+       3258,
+       3259,
+       3263,
+       3271,
+       3272,
+       3273,
+       3283,
+       3301,
+       3302,
+       3303,
+       3310,
+       3311,
+       3318,
+       3319,
+       3320,
+       3332,
+       3333,
+       3335,
+       3515,
+       3519,
+       3520,
+       3523,
+       3524,
+       3532,
+       3533,
+       3534,
+       3535,
+       3536,
+       3547,
+       3551,
+       3553
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.6052,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       9.6
+      ]
+     },
+     {
+      "points": [
+       3213,
+       3260,
+       3261,
+       3266,
+       3269,
+       3270,
+       3274,
+       3276,
+       3280,
+       3286,
+       3287,
+       3315,
+       3316,
+       3323,
+       3324,
+       3325,
+       3329,
+       3542,
+       3543,
+       3544
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.5064,
+      "normalsApartAtRestDeg": 115.4,
+      "fromTheBallsMiddleMm": [
+       -14.5,
+       -4.5,
+       12.9
+      ]
+     },
+     {
+      "points": [
+       3208,
+       3267
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.4217,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       -13.4,
+       -2.8,
+       14.1
+      ]
+     },
+     {
+      "points": [
+       3203,
+       3227,
+       3237,
+       3240,
+       3255,
+       3256,
+       3257,
+       3305,
+       3306,
+       3307,
+       3308,
+       3309,
+       3313,
+       3321,
+       3521,
+       3522,
+       3554
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2999,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       -13.6,
+       -5.3,
+       13.4
+      ]
+     },
+     {
+      "points": [
+       3204,
+       3507,
+       3513
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2927,
+      "normalsApartAtRestDeg": 34.2,
+      "fromTheBallsMiddleMm": [
+       2.3,
+       -9.0,
+       16.6
+      ]
+     },
+     {
+      "points": [
+       3212,
+       3217,
+       3219,
+       3238,
+       3239,
+       3248,
+       3249,
+       3250,
+       3251,
+       3253,
+       3254,
+       3262,
+       3292,
+       3293,
+       3294,
+       3295,
+       3296,
+       3297,
+       3298,
+       3299,
+       3300,
+       3304,
+       3312,
+       3314,
+       3322,
+       3336,
+       3337,
+       3509,
+       3525,
+       3537,
+       3538,
+       3539,
+       3540,
+       3545,
+       3550,
+       3552,
+       3555
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2749,
+      "normalsApartAtRestDeg": 109.1,
+      "fromTheBallsMiddleMm": [
+       -14.3,
+       -4.7,
+       13.1
+      ]
+     },
+     {
+      "points": [
+       3236,
+       3510
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2694,
+      "normalsApartAtRestDeg": 60.2,
+      "fromTheBallsMiddleMm": [
+       7.6,
+       5.0,
+       16.7
+      ]
+     },
+     {
+      "points": [
+       3233,
+       3497,
+       3498
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.124,
+      "normalsApartAtRestDeg": 60.0,
+      "fromTheBallsMiddleMm": [
+       -2.0,
+       5.1,
+       17.9
+      ]
+     },
+     {
+      "points": [
+       3228,
+       3241
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.081,
+      "normalsApartAtRestDeg": 13.5,
+      "fromTheBallsMiddleMm": [
+       -8.0,
+       -7.0,
+       15.9
+      ]
+     }
+    ],
+    "placesWithNormalsApartOver1Deg": 15
+   },
+   "openEdges": {
+    "heldByOneTriangle": 26,
+    "heldByThreeOrMore": 8,
+    "firstOnes": [
+     [
+      3555,
+      3211
+     ],
+     [
+      3555,
+      3155
+     ],
+     [
+      3211,
+      3155
+     ],
+     [
+      3499,
+      3148
+     ],
+     [
+      3499,
+      3181
+     ],
+     [
+      3148,
+      3180
+     ],
+     [
+      3181,
+      3180
+     ],
+     [
+      3513,
+      3500
+     ],
+     [
+      3513,
+      3486
+     ],
+     [
+      3500,
+      3484
+     ],
+     [
+      3484,
+      3486
+     ],
+     [
+      3182,
+      3149
+     ],
+     [
+      3182,
+      3183
+     ],
+     [
+      3149,
+      3183
+     ],
+     [
+      3501,
+      3151
+     ],
+     [
+      3501,
+      3150
+     ],
+     [
+      3151,
+      3150
+     ],
+     [
+      3549,
+      3222
+     ],
+     [
+      3549,
+      3221
+     ],
+     [
+      3222,
+      3156
+     ],
+     [
+      3221,
+      3156
+     ],
+     [
+      3553,
+      3214
+     ],
+     [
+      3553,
+      3178
+     ],
+     [
+      3214,
+      3145
+     ],
+     [
+      3178,
+      3143
+     ],
+     [
+      3145,
+      3143
+     ]
+    ]
+   },
+   "onAnEdge": {
+    "points": 14,
+    "farthestOffUnderTheShapesMm": 0.3654,
+    "each": [
+     {
+      "point": 3214,
+      "edge": [
+       3553,
+       3178
+      ],
+      "along": 0.642,
+      "offTheEdgeUnderTheShapesMm": 0.3654,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       10.7
+      ]
+     },
+     {
+      "point": 3207,
+      "edge": [
+       3553,
+       3178
+      ],
+      "along": 0.015,
+      "offTheEdgeUnderTheShapesMm": 0.3285,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       9.6
+      ]
+     },
+     {
+      "point": 3148,
+      "edge": [
+       3499,
+       3181
+      ],
+      "along": 0.862,
+      "offTheEdgeUnderTheShapesMm": 0.318,
+      "fromTheBallsMiddleMm": [
+       -8.5,
+       1.9,
+       18.3
+      ]
+     },
+     {
+      "point": 3181,
+      "edge": [
+       3148,
+       3180
+      ],
+      "along": 0.152,
+      "offTheEdgeUnderTheShapesMm": 0.2828,
+      "fromTheBallsMiddleMm": [
+       -8.5,
+       1.9,
+       18.4
+      ]
+     },
+     {
+      "point": 3207,
+      "edge": [
+       3553,
+       3214
+      ],
+      "along": 0.023,
+      "offTheEdgeUnderTheShapesMm": 0.2507,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       9.6
+      ]
+     },
+     {
+      "point": 3500,
+      "edge": [
+       3513,
+       3486
+      ],
+      "along": 0.219,
+      "offTheEdgeUnderTheShapesMm": 0.2364,
+      "fromTheBallsMiddleMm": [
+       2.3,
+       -9.0,
+       17.0
+      ]
+     },
+     {
+      "point": 3151,
+      "edge": [
+       3501,
+       3150
+      ],
+      "along": 0.686,
+      "offTheEdgeUnderTheShapesMm": 0.2144,
+      "fromTheBallsMiddleMm": [
+       7.6,
+       5.0,
+       18.5
+      ]
+     },
+     {
+      "point": 3222,
+      "edge": [
+       3549,
+       3221
+      ],
+      "along": 0.703,
+      "offTheEdgeUnderTheShapesMm": 0.1798,
+      "fromTheBallsMiddleMm": [
+       13.8,
+       2.2,
+       14.5
+      ]
+     },
+     {
+      "point": 3221,
+      "edge": [
+       3222,
+       3156
+      ],
+      "along": 0.127,
+      "offTheEdgeUnderTheShapesMm": 0.1445,
+      "fromTheBallsMiddleMm": [
+       13.8,
+       2.2,
+       14.8
+      ]
+     },
+     {
+      "point": 3211,
+      "edge": [
+       3555,
+       3155
+      ],
+      "along": 0.387,
+      "offTheEdgeUnderTheShapesMm": 0.1376,
+      "fromTheBallsMiddleMm": [
+       -14.3,
+       -4.7,
+       14.2
+      ]
+     },
+     {
+      "point": 3178,
+      "edge": [
+       3214,
+       3145
+      ],
+      "along": 0.486,
+      "offTheEdgeUnderTheShapesMm": 0.1155,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       11.3
+      ]
+     },
+     {
+      "point": 3484,
+      "edge": [
+       3513,
+       3486
+      ],
+      "along": 0.634,
+      "offTheEdgeUnderTheShapesMm": 0.0762,
+      "fromTheBallsMiddleMm": [
+       2.3,
+       -9.0,
+       17.8
+      ]
+     },
+     {
+      "point": 3149,
+      "edge": [
+       3182,
+       3183
+      ],
+      "along": 0.713,
+      "offTheEdgeUnderTheShapesMm": 0.0465,
+      "fromTheBallsMiddleMm": [
+       6.4,
+       -8.6,
+       17.5
+      ]
+     },
+     {
+      "point": 3145,
+      "edge": [
+       3178,
+       3143
+      ],
+      "along": 0.694,
+      "offTheEdgeUnderTheShapesMm": 0.0273,
+      "fromTheBallsMiddleMm": [
+       17.6,
+       -5.2,
+       11.9
+      ]
+     }
+    ]
+   }
+  },
+  "R": {
+   "pointsInReach": 382,
+   "doubles": {
+    "places": 46,
+    "placesApartUnderTheShapes": 12,
+    "farthestApartMm": 0.3483,
+    "partedPlaces": [
+     {
+      "points": [
+       3199,
+       3561,
+       3575
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.3483,
+      "normalsApartAtRestDeg": 94.0,
+      "fromTheBallsMiddleMm": [
+       -3.0,
+       6.6,
+       17.3
+      ]
+     },
+     {
+      "points": [
+       3341,
+       3351,
+       3352,
+       3370,
+       3371,
+       3372,
+       3373,
+       3382,
+       3383,
+       3388,
+       3410,
+       3412,
+       3413,
+       3419,
+       3422,
+       3423,
+       3426,
+       3427,
+       3428,
+       3439,
+       3440,
+       3446,
+       3450,
+       3456,
+       3457,
+       3458,
+       3459,
+       3476,
+       3570,
+       3576,
+       3577,
+       3582,
+       3583,
+       3584,
+       3585,
+       3586,
+       3596,
+       3597
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2854,
+      "normalsApartAtRestDeg": 118.4,
+      "fromTheBallsMiddleMm": [
+       -18.3,
+       -2.3,
+       9.6
+      ]
+     },
+     {
+      "points": [
+       3349,
+       3365,
+       3366,
+       3367,
+       3377,
+       3408,
+       3409,
+       3431,
+       3432,
+       3433,
+       3445,
+       3447,
+       3574
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2789,
+      "normalsApartAtRestDeg": 176.7,
+      "fromTheBallsMiddleMm": [
+       -14.7,
+       2.0,
+       13.2
+      ]
+     },
+     {
+      "points": [
+       3416,
+       3417,
+       3434,
+       3435,
+       3451,
+       3452,
+       3453,
+       3558,
+       3563,
+       3572,
+       3573,
+       3590
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.255,
+      "normalsApartAtRestDeg": 173.3,
+      "fromTheBallsMiddleMm": [
+       12.5,
+       -0.1,
+       14.9
+      ]
+     },
+     {
+      "points": [
+       3375,
+       3376,
+       3559,
+       3560
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2204,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       9.2,
+       3.3,
+       16.4
+      ]
+     },
+     {
+      "points": [
+       3340,
+       3356,
+       3357,
+       3359,
+       3360,
+       3361,
+       3362,
+       3396,
+       3397,
+       3398,
+       3399,
+       3400,
+       3404,
+       3405,
+       3441,
+       3448,
+       3449,
+       3467,
+       3468,
+       3564,
+       3566,
+       3571,
+       3594
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.2062,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       11.3
+      ]
+     },
+     {
+      "points": [
+       3368,
+       3369,
+       3411
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.1328,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       -17.0,
+       -0.4,
+       11.2
+      ]
+     },
+     {
+      "points": [
+       3503,
+       3556,
+       3562
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.0752,
+      "normalsApartAtRestDeg": 32.1,
+      "fromTheBallsMiddleMm": [
+       1.2,
+       -7.4,
+       17.3
+      ]
+     },
+     {
+      "points": [
+       3339,
+       3342,
+       3384,
+       3385,
+       3386,
+       3389,
+       3390,
+       3393,
+       3394,
+       3395,
+       3401,
+       3402,
+       3403,
+       3437,
+       3460,
+       3461,
+       3462,
+       3463,
+       3464,
+       3465,
+       3466,
+       3469,
+       3470,
+       3471,
+       3472,
+       3565,
+       3568,
+       3569,
+       3598
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.0577,
+      "normalsApartAtRestDeg": 90.0,
+      "fromTheBallsMiddleMm": [
+       13.4,
+       -3.6,
+       13.9
+      ]
+     },
+     {
+      "points": [
+       3200,
+       3378
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.0506,
+      "normalsApartAtRestDeg": 58.6,
+      "fromTheBallsMiddleMm": [
+       -7.8,
+       6.0,
+       16.3
+      ]
+     },
+     {
+      "points": [
+       3343,
+       3363,
+       3364,
+       3380,
+       3381,
+       3391,
+       3392,
+       3406,
+       3407,
+       3414,
+       3415,
+       3418,
+       3420,
+       3421,
+       3424,
+       3425,
+       3429,
+       3430,
+       3436,
+       3438,
+       3442,
+       3443,
+       3444,
+       3454,
+       3455,
+       3473,
+       3474,
+       3475,
+       3477,
+       3478,
+       3479,
+       3557,
+       3567,
+       3578,
+       3579,
+       3580,
+       3581,
+       3587,
+       3588,
+       3589,
+       3591,
+       3592,
+       3593,
+       3595
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.045,
+      "normalsApartAtRestDeg": 121.6,
+      "fromTheBallsMiddleMm": [
+       14.0,
+       -3.1,
+       13.7
+      ]
+     },
+     {
+      "points": [
+       3354,
+       3387
+      ],
+      "parts": [
+       0
+      ],
+      "apartUnderTheShapesMm": 0.0309,
+      "normalsApartAtRestDeg": 32.2,
+      "fromTheBallsMiddleMm": [
+       6.0,
+       -4.5,
+       17.3
+      ]
+     }
+    ],
+    "placesWithNormalsApartOver1Deg": 12
+   },
+   "openEdges": {
+    "heldByOneTriangle": 37,
+    "heldByThreeOrMore": 2,
+    "firstOnes": [
+     [
+      3597,
+      3344
+     ],
+     [
+      3597,
+      3190
+     ],
+     [
+      3344,
+      3128
+     ],
+     [
+      3190,
+      3189
+     ],
+     [
+      3128,
+      3189
+     ],
+     [
+      3594,
+      3358
+     ],
+     [
+      3594,
+      3188
+     ],
+     [
+      3358,
+      3187
+     ],
+     [
+      3188,
+      3130
+     ],
+     [
+      3129,
+      3187
+     ],
+     [
+      3129,
+      3130
+     ],
+     [
+      3574,
+      3350
+     ],
+     [
+      3574,
+      3348
+     ],
+     [
+      3350,
+      3481
+     ],
+     [
+      3348,
+      3481
+     ],
+     [
+      3378,
+      3506
+     ],
+     [
+      3378,
+      3141
+     ],
+     [
+      3506,
+      3480
+     ],
+     [
+      3480,
+      3141
+     ],
+     [
+      3355,
+      3192
+     ],
+     [
+      3355,
+      3193
+     ],
+     [
+      3192,
+      3131
+     ],
+     [
+      3193,
+      3132
+     ],
+     [
+      3131,
+      3132
+     ],
+     [
+      3562,
+      3505
+     ],
+     [
+      3562,
+      3136
+     ],
+     [
+      3505,
+      3137
+     ],
+     [
+      3137,
+      3136
+     ],
+     [
+      3374,
+      3504
+     ],
+     [
+      3374,
+      3346
+     ],
+     [
+      3504,
+      3482
+     ],
+     [
+      3346,
+      3483
+     ],
+     [
+      3482,
+      3483
+     ],
+     [
+      3191,
+      3135
+     ],
+     [
+      3191,
+      3127
+     ],
+     [
+      3135,
+      3134
+     ],
+     [
+      3127,
+      3134
+     ]
+    ]
+   },
+   "onAnEdge": {
+    "points": 31,
+    "farthestOffUnderTheShapesMm": 0.5369,
+    "each": [
+     {
+      "point": 3480,
+      "edge": [
+       3378,
+       3141
+      ],
+      "along": 0.761,
+      "offTheEdgeUnderTheShapesMm": 0.5369,
+      "fromTheBallsMiddleMm": [
+       -7.8,
+       6.0,
+       18.2
+      ]
+     },
+     {
+      "point": 3188,
+      "edge": [
+       3358,
+       3187
+      ],
+      "along": 0.716,
+      "offTheEdgeUnderTheShapesMm": 0.3929,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       12.4
+      ]
+     },
+     {
+      "point": 3344,
+      "edge": [
+       3597,
+       3190
+      ],
+      "along": 0.548,
+      "offTheEdgeUnderTheShapesMm": 0.2787,
+      "fromTheBallsMiddleMm": [
+       -18.3,
+       -2.3,
+       10.5
+      ]
+     },
+     {
+      "point": 3348,
+      "edge": [
+       3350,
+       3481
+      ],
+      "along": 0.522,
+      "offTheEdgeUnderTheShapesMm": 0.2278,
+      "fromTheBallsMiddleMm": [
+       -14.7,
+       2.0,
+       15.0
+      ]
+     },
+     {
+      "point": 3350,
+      "edge": [
+       3574,
+       3348
+      ],
+      "along": 0.351,
+      "offTheEdgeUnderTheShapesMm": 0.1766,
+      "fromTheBallsMiddleMm": [
+       -14.7,
+       2.0,
+       13.8
+      ]
+     },
+     {
+      "point": 3129,
+      "edge": [
+       3188,
+       3130
+      ],
+      "along": 0.276,
+      "offTheEdgeUnderTheShapesMm": 0.1566,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       12.7
+      ]
+     },
+     {
+      "point": 3346,
+      "edge": [
+       3504,
+       3482
+      ],
+      "along": 0.285,
+      "offTheEdgeUnderTheShapesMm": 0.1528,
+      "fromTheBallsMiddleMm": [
+       4.3,
+       5.9,
+       17.8
+      ]
+     },
+     {
+      "point": 3358,
+      "edge": [
+       3594,
+       3188
+      ],
+      "along": 0.128,
+      "offTheEdgeUnderTheShapesMm": 0.1211,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       11.4
+      ]
+     },
+     {
+      "point": 3187,
+      "edge": [
+       3188,
+       3130
+      ],
+      "along": 0.404,
+      "offTheEdgeUnderTheShapesMm": 0.0955,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       12.8
+      ]
+     },
+     {
+      "point": 3137,
+      "edge": [
+       3562,
+       3136
+      ],
+      "along": 0.608,
+      "offTheEdgeUnderTheShapesMm": 0.0858,
+      "fromTheBallsMiddleMm": [
+       1.2,
+       -7.4,
+       18.4
+      ]
+     },
+     {
+      "point": 3128,
+      "edge": [
+       3190,
+       3189
+      ],
+      "along": 0.717,
+      "offTheEdgeUnderTheShapesMm": 0.0696,
+      "fromTheBallsMiddleMm": [
+       -18.3,
+       -2.3,
+       11.6
+      ]
+     },
+     {
+      "point": 3192,
+      "edge": [
+       3355,
+       3193
+      ],
+      "along": 0.616,
+      "offTheEdgeUnderTheShapesMm": 0.0578,
+      "fromTheBallsMiddleMm": [
+       -5.4,
+       -7.3,
+       17.5
+      ]
+     },
+     {
+      "point": 3505,
+      "edge": [
+       3562,
+       3136
+      ],
+      "along": 0.281,
+      "offTheEdgeUnderTheShapesMm": 0.0572,
+      "fromTheBallsMiddleMm": [
+       1.2,
+       -7.4,
+       17.8
+      ]
+     },
+     {
+      "point": 3482,
+      "edge": [
+       3346,
+       3483
+      ],
+      "along": 0.509,
+      "offTheEdgeUnderTheShapesMm": 0.0544,
+      "fromTheBallsMiddleMm": [
+       4.3,
+       5.9,
+       18.9
+      ]
+     },
+     {
+      "point": 3187,
+      "edge": [
+       3129,
+       3130
+      ],
+      "along": 0.177,
+      "offTheEdgeUnderTheShapesMm": 0.0435,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       12.8
+      ]
+     },
+     {
+      "point": 3504,
+      "edge": [
+       3374,
+       3346
+      ],
+      "along": 0.053,
+      "offTheEdgeUnderTheShapesMm": 0.0428,
+      "fromTheBallsMiddleMm": [
+       4.3,
+       5.9,
+       17.4
+      ]
+     },
+     {
+      "point": 3506,
+      "edge": [
+       3378,
+       3141
+      ],
+      "along": 0.055,
+      "offTheEdgeUnderTheShapesMm": 0.0404,
+      "fromTheBallsMiddleMm": [
+       -7.8,
+       6.0,
+       16.5
+      ]
+     },
+     {
+      "point": 3193,
+      "edge": [
+       3192,
+       3131
+      ],
+      "along": 0.739,
+      "offTheEdgeUnderTheShapesMm": 0.037,
+      "fromTheBallsMiddleMm": [
+       -5.4,
+       -7.3,
+       18.0
+      ]
+     },
+     {
+      "point": 3196,
+      "edge": [
+       3590,
+       3140
+      ],
+      "along": 0.985,
+      "offTheEdgeUnderTheShapesMm": 0.0366,
+      "fromTheBallsMiddleMm": [
+       12.5,
+       -0.1,
+       17.6
+      ]
+     },
+     {
+      "point": 3140,
+      "edge": [
+       1967,
+       3196
+      ],
+      "along": 0.986,
+      "offTheEdgeUnderTheShapesMm": 0.0365,
+      "fromTheBallsMiddleMm": [
+       12.5,
+       -0.1,
+       17.6
+      ]
+     },
+     {
+      "point": 3131,
+      "edge": [
+       3193,
+       3132
+      ],
+      "along": 0.309,
+      "offTheEdgeUnderTheShapesMm": 0.027,
+      "fromTheBallsMiddleMm": [
+       -5.4,
+       -7.3,
+       18.2
+      ]
+     },
+     {
+      "point": 3190,
+      "edge": [
+       3344,
+       3128
+      ],
+      "along": 0.641,
+      "offTheEdgeUnderTheShapesMm": 0.0238,
+      "fromTheBallsMiddleMm": [
+       -18.3,
+       -2.3,
+       11.2
+      ]
+     },
+     {
+      "point": 3191,
+      "edge": [
+       3598,
+       3135
+      ],
+      "along": 0.786,
+      "offTheEdgeUnderTheShapesMm": 0.0234,
+      "fromTheBallsMiddleMm": [
+       13.4,
+       -3.6,
+       16.2
+      ]
+     },
+     {
+      "point": 2925,
+      "edge": [
+       3059,
+       1360
+      ],
+      "along": 0.999,
+      "offTheEdgeUnderTheShapesMm": 0.0192,
+      "fromTheBallsMiddleMm": [
+       -15.8,
+       -5.0,
+       17.2
+      ]
+     },
+     {
+      "point": 2925,
+      "edge": [
+       2924,
+       1360
+      ],
+      "along": 0.995,
+      "offTheEdgeUnderTheShapesMm": 0.0192,
+      "fromTheBallsMiddleMm": [
+       -15.8,
+       -5.0,
+       17.2
+      ]
+     },
+     {
+      "point": 1360,
+      "edge": [
+       2925,
+       3014
+      ],
+      "along": 0.011,
+      "offTheEdgeUnderTheShapesMm": 0.0192,
+      "fromTheBallsMiddleMm": [
+       -15.8,
+       -5.0,
+       17.2
+      ]
+     },
+     {
+      "point": 1360,
+      "edge": [
+       2925,
+       2923
+      ],
+      "along": 0.006,
+      "offTheEdgeUnderTheShapesMm": 0.0192,
+      "fromTheBallsMiddleMm": [
+       -15.8,
+       -5.0,
+       17.2
+      ]
+     },
+     {
+      "point": 3135,
+      "edge": [
+       3191,
+       3127
+      ],
+      "along": 0.583,
+      "offTheEdgeUnderTheShapesMm": 0.0137,
+      "fromTheBallsMiddleMm": [
+       13.4,
+       -3.6,
+       16.8
+      ]
+     },
+     {
+      "point": 3338,
+      "edge": [
+       3595,
+       3126
+      ],
+      "along": 0.361,
+      "offTheEdgeUnderTheShapesMm": 0.007,
+      "fromTheBallsMiddleMm": [
+       14.0,
+       -3.1,
+       14.7
+      ]
+     },
+     {
+      "point": 3129,
+      "edge": [
+       3358,
+       3187
+      ],
+      "along": 0.91,
+      "offTheEdgeUnderTheShapesMm": 0.0015,
+      "fromTheBallsMiddleMm": [
+       -16.4,
+       -4.5,
+       12.7
+      ]
+     },
+     {
+      "point": 3127,
+      "edge": [
+       3135,
+       3134
+      ],
+      "along": 0.629,
+      "offTheEdgeUnderTheShapesMm": 0.0008,
+      "fromTheBallsMiddleMm": [
+       13.4,
+       -3.6,
+       17.2
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

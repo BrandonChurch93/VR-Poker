@@ -1,0 +1,185 @@
+{
+ "tool": "lid_gap.py",
+ "pxAMm": 40.0,
+ "irisWidthMm": null,
+ "heads": {
+  "film": {
+   "file": "donnie-head.film.glb",
+   "eyes": {
+    "hisRight": {
+     "ballMiddleMm": [
+      -46.2,
+      0.42,
+      -17.73
+     ],
+     "ballRadiusMm": 24.3,
+     "rest": {
+      "gapMm": 11.85,
+      "upperEdgeMm": 5.95,
+      "lowerEdgeMm": -5.9
+     },
+     "mixes": {
+      "joinLaughMix_2b9aa60e5": {
+       "gapMm": 4.65,
+       "upperEdgeMm": 5.975,
+       "lowerEdgeMm": 1.325,
+       "partsOfRest": 0.392,
+       "upperLidCameDownMm": -0.025,
+       "lowerLidCameUpMm": 7.225,
+       "lowerLidsShareOfTheClosing": 1.003
+      },
+      "blink": {
+       "gapMm": 1.525,
+       "upperEdgeMm": -18.475,
+       "lowerEdgeMm": -20.0,
+       "partsOfRest": 0.129,
+       "upperLidCameDownMm": 24.425,
+       "lowerLidCameUpMm": -14.1,
+       "lowerLidsShareOfTheClosing": -1.366
+      },
+      "eyeSquint": {
+       "gapMm": 0.725,
+       "upperEdgeMm": 4.85,
+       "lowerEdgeMm": 4.125,
+       "partsOfRest": 0.061,
+       "upperLidCameDownMm": 1.1,
+       "lowerLidCameUpMm": 10.025,
+       "lowerLidsShareOfTheClosing": 0.901
+      }
+     }
+    },
+    "hisLeft": {
+     "ballMiddleMm": [
+      45.96,
+      0.14,
+      -18.0
+     ],
+     "ballRadiusMm": 24.3,
+     "rest": {
+      "gapMm": 13.775,
+      "upperEdgeMm": 6.475,
+      "lowerEdgeMm": -7.3
+     },
+     "mixes": {
+      "joinLaughMix_2b9aa60e5": {
+       "gapMm": 10.9,
+       "upperEdgeMm": 6.05,
+       "lowerEdgeMm": -4.85,
+       "partsOfRest": 0.791,
+       "upperLidCameDownMm": 0.425,
+       "lowerLidCameUpMm": 2.45,
+       "lowerLidsShareOfTheClosing": 0.852
+      },
+      "blink": {
+       "gapMm": 2.325,
+       "upperEdgeMm": -3.6,
+       "lowerEdgeMm": -5.925,
+       "partsOfRest": 0.169,
+       "upperLidCameDownMm": 10.075,
+       "lowerLidCameUpMm": 1.375,
+       "lowerLidsShareOfTheClosing": 0.12
+      },
+      "eyeSquint": {
+       "gapMm": 11.15,
+       "upperEdgeMm": 4.925,
+       "lowerEdgeMm": -6.225,
+       "partsOfRest": 0.809,
+       "upperLidCameDownMm": 1.55,
+       "lowerLidCameUpMm": 1.075,
+       "lowerLidsShareOfTheClosing": 0.41
+      }
+     }
+    }
+   }
+  },
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "eyes": {
+    "hisRight": {
+     "ballMiddleMm": [
+      -46.2,
+      0.42,
+      -18.12
+     ],
+     "ballRadiusMm": 24.3,
+     "rest": {
+      "gapMm": 13.55,
+      "upperEdgeMm": 5.9,
+      "lowerEdgeMm": -7.65
+     },
+     "mixes": {
+      "joinLaughMix_2b9aa60e5": {
+       "gapMm": 11.625,
+       "upperEdgeMm": 5.575,
+       "lowerEdgeMm": -6.05,
+       "partsOfRest": 0.858,
+       "upperLidCameDownMm": 0.325,
+       "lowerLidCameUpMm": 1.6,
+       "lowerLidsShareOfTheClosing": 0.831
+      },
+      "blink": {
+       "gapMm": 4.3,
+       "upperEdgeMm": -1.975,
+       "lowerEdgeMm": -6.275,
+       "partsOfRest": 0.317,
+       "upperLidCameDownMm": 7.875,
+       "lowerLidCameUpMm": 1.375,
+       "lowerLidsShareOfTheClosing": 0.149
+      },
+      "eyeSquint": {
+       "gapMm": 11.675,
+       "upperEdgeMm": 4.8,
+       "lowerEdgeMm": -6.875,
+       "partsOfRest": 0.862,
+       "upperLidCameDownMm": 1.1,
+       "lowerLidCameUpMm": 0.775,
+       "lowerLidsShareOfTheClosing": 0.413
+      }
+     }
+    },
+    "hisLeft": {
+     "ballMiddleMm": [
+      45.96,
+      0.14,
+      -18.39
+     ],
+     "ballRadiusMm": 24.3,
+     "rest": {
+      "gapMm": 13.675,
+      "upperEdgeMm": 6.475,
+      "lowerEdgeMm": -7.2
+     },
+     "mixes": {
+      "joinLaughMix_2b9aa60e5": {
+       "gapMm": 11.5,
+       "upperEdgeMm": 6.225,
+       "lowerEdgeMm": -5.275,
+       "partsOfRest": 0.841,
+       "upperLidCameDownMm": 0.25,
+       "lowerLidCameUpMm": 1.925,
+       "lowerLidsShareOfTheClosing": 0.885
+      },
+      "blink": {
+       "gapMm": 3.7,
+       "upperEdgeMm": -2.275,
+       "lowerEdgeMm": -5.975,
+       "partsOfRest": 0.271,
+       "upperLidCameDownMm": 8.75,
+       "lowerLidCameUpMm": 1.225,
+       "lowerLidsShareOfTheClosing": 0.123
+      },
+      "eyeSquint": {
+       "gapMm": 11.725,
+       "upperEdgeMm": 5.45,
+       "lowerEdgeMm": -6.275,
+       "partsOfRest": 0.857,
+       "upperLidCameDownMm": 1.025,
+       "lowerLidCameUpMm": 0.925,
+       "lowerLidsShareOfTheClosing": 0.474
+      }
+     }
+    }
+   }
+  }
+ }
+}

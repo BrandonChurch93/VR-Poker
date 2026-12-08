@@ -1,0 +1,432 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/upper_lip_by_parts.py",
+ "bandMm": 8.0,
+ "files": {
+  "landed rough": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 23,
+     "restYmm": -89.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.92,
+       "fromRestMm": -1.5
+      },
+      "mouthFrown 1": {
+       "yMm": -94.38,
+       "fromRestMm": -4.96
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 17,
+     "restYmm": -88.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.26,
+       "fromRestMm": -0.84
+      },
+      "mouthFrown 1": {
+       "yMm": -91.21,
+       "fromRestMm": -2.79
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 15,
+     "restYmm": -88.84,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.39,
+       "fromRestMm": -0.55
+      },
+      "mouthFrown 1": {
+       "yMm": -90.67,
+       "fromRestMm": -1.83
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 13,
+     "restYmm": -89.22,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "mouthFrown 1": {
+       "yMm": -90.94,
+       "fromRestMm": -1.72
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 13,
+     "restYmm": -88.3,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.03,
+       "fromRestMm": -0.73
+      },
+      "mouthFrown 1": {
+       "yMm": -90.71,
+       "fromRestMm": -2.41
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 28,
+     "restYmm": -88.81,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.29,
+       "fromRestMm": -1.48
+      },
+      "mouthFrown 1": {
+       "yMm": -93.7,
+       "fromRestMm": -4.88
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 28,
+     "restYmm": -89.22,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "mouthFrown 1": {
+       "yMm": -90.94,
+       "fromRestMm": -1.72
+      }
+     }
+    }
+   }
+  },
+  "landed film": {
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 59,
+     "restYmm": -88.84,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.17,
+       "fromRestMm": -1.33
+      },
+      "mouthFrown 1": {
+       "yMm": -93.25,
+       "fromRestMm": -4.41
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 71,
+     "restYmm": -88.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.26,
+       "fromRestMm": -0.83
+      },
+      "mouthFrown 1": {
+       "yMm": -91.22,
+       "fromRestMm": -2.8
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 59,
+     "restYmm": -88.77,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.28,
+       "fromRestMm": -0.51
+      },
+      "mouthFrown 1": {
+       "yMm": -90.46,
+       "fromRestMm": -1.69
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 56,
+     "restYmm": -88.9,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "mouthFrown 1": {
+       "yMm": -90.64,
+       "fromRestMm": -1.74
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 78,
+     "restYmm": -88.43,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.06,
+       "fromRestMm": -0.63
+      },
+      "mouthFrown 1": {
+       "yMm": -90.91,
+       "fromRestMm": -2.48
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 77,
+     "restYmm": -88.54,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.94,
+       "fromRestMm": -1.4
+      },
+      "mouthFrown 1": {
+       "yMm": -93.26,
+       "fromRestMm": -4.73
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 115,
+     "restYmm": -88.9,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "mouthFrown 1": {
+       "yMm": -90.64,
+       "fromRestMm": -1.74
+      }
+     }
+    }
+   }
+  },
+  "f1 rough": {
+   "sha256": "e04d2941827f19b6d8e587360999b59f2fe1a3b3b7d0e56e8d1553b14a265d53",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 23,
+     "restYmm": -89.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.92,
+       "fromRestMm": -1.5
+      },
+      "mouthFrown 1": {
+       "yMm": -94.38,
+       "fromRestMm": -4.96
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 17,
+     "restYmm": -88.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.89,
+       "fromRestMm": -0.47
+      },
+      "mouthFrown 1": {
+       "yMm": -89.99,
+       "fromRestMm": -1.57
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 15,
+     "restYmm": -88.84,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.84,
+       "fromRestMm": 0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -88.84,
+       "fromRestMm": 0.0
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 13,
+     "restYmm": -89.22,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 13,
+     "restYmm": -88.3,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.32,
+       "fromRestMm": -0.02
+      },
+      "mouthFrown 1": {
+       "yMm": -88.86,
+       "fromRestMm": -0.56
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 28,
+     "restYmm": -88.81,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.29,
+       "fromRestMm": -1.48
+      },
+      "mouthFrown 1": {
+       "yMm": -93.7,
+       "fromRestMm": -4.88
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 28,
+     "restYmm": -89.22,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      }
+     }
+    }
+   }
+  },
+  "f1 film": {
+   "sha256": "323ea4cc8274298a5356752ee0dd77f1cbd8d866e85636eff2ef55175f8e3cb8",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 59,
+     "restYmm": -88.84,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -90.17,
+       "fromRestMm": -1.33
+      },
+      "mouthFrown 1": {
+       "yMm": -93.25,
+       "fromRestMm": -4.41
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 71,
+     "restYmm": -88.42,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.93,
+       "fromRestMm": -0.5
+      },
+      "mouthFrown 1": {
+       "yMm": -90.13,
+       "fromRestMm": -1.7
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 59,
+     "restYmm": -88.77,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.77,
+       "fromRestMm": 0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -88.77,
+       "fromRestMm": 0.0
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 56,
+     "restYmm": -88.9,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.9,
+       "fromRestMm": -0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -88.9,
+       "fromRestMm": -0.0
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 78,
+     "restYmm": -88.43,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.64,
+       "fromRestMm": -0.21
+      },
+      "mouthFrown 1": {
+       "yMm": -89.9,
+       "fromRestMm": -1.47
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 77,
+     "restYmm": -88.54,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -89.94,
+       "fromRestMm": -1.4
+      },
+      "mouthFrown 1": {
+       "yMm": -93.26,
+       "fromRestMm": -4.73
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 115,
+     "restYmm": -88.9,
+     "faces": {
+      "mouthFrown 0.302": {
+       "yMm": -88.9,
+       "fromRestMm": -0.0
+      },
+      "mouthFrown 1": {
+       "yMm": -88.9,
+       "fromRestMm": -0.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "faces": {
+  "mouthFrown 0.302": {
+   "mouthFrownLeft": 0.302,
+   "mouthFrownRight": 0.302
+  },
+  "mouthFrown 1": {
+   "mouthFrownLeft": 1,
+   "mouthFrownRight": 1
+  }
+ }
+}

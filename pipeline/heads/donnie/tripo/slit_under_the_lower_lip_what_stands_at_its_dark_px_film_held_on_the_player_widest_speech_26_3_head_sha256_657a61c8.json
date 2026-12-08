@@ -1,0 +1,141 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/slit_cause.py",
+ "still": {
+  "file": "named.film.you+widestSpeech.png",
+  "sha256": "cc563c5ad5b6703d9d01b190d6af6dc92e8920df9543c9d89fec4a43f892f08b"
+ },
+ "head": {
+  "file": "named.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96"
+ },
+ "pose": "you+widestSpeech",
+ "box": [
+  584,
+  492,
+  664,
+  556
+ ],
+ "darkUnder": 30,
+ "darkPx": 206,
+ "darkPxWithAHeadTriangleSeenFromItsBackInFront": 205,
+ "mmInFrontOfWhatIsDrawnQuartiles": [
+  0.1,
+  3.6,
+  6.0,
+  8.6,
+  13.3
+ ],
+ "seenFromTheirBackInFront": {
+  "triangles": 48,
+  "byDraw": {
+   "head": 48
+  },
+  "restMiddlesMm": {
+   "x": [
+    -40.6,
+    16.6
+   ],
+   "y": [
+    -118.8,
+    -108.7
+   ],
+   "z": [
+    4.9,
+    23.2
+   ]
+  },
+  "headPoints": 56,
+  "downAtTheFaceMmMean": 50.3,
+  "backAtTheFaceMmMean": 22.7,
+  "backAtTheFaceMm": [
+   17.4,
+   26.8
+  ],
+  "turnedFromTheBasePoseDegQuartiles": [
+   2.5,
+   19.3,
+   33.8,
+   48.6,
+   95.7
+  ],
+  "facingTheCameraInTheBasePose": 0
+ },
+ "drawnFirstAtTheDarkPx": {
+  "triangles": 48,
+  "byDraw": {
+   "head": 48
+  },
+  "restMiddlesMm": {
+   "x": [
+    -43.6,
+    14.1
+   ],
+   "y": [
+    -121.4,
+    -118.4
+   ],
+   "z": [
+    -4.9,
+    15.4
+   ]
+  },
+  "headPoints": 66,
+  "downAtTheFaceMmMean": 45.7,
+  "backAtTheFaceMmMean": 19.7,
+  "backAtTheFaceMm": [
+   11.3,
+   25.0
+  ],
+  "turnedFromTheBasePoseDegQuartiles": [
+   32.3,
+   38.4,
+   44.3,
+   48.9,
+   58.9
+  ],
+  "facingTheCameraInTheBasePose": 9
+ },
+ "secondUnderTheDarkPx": {
+  "triangles": 35,
+  "byDraw": {
+   "donnie_skin": 3,
+   "head": 32
+  },
+  "restMiddlesMm": {
+   "x": [
+    -46.3,
+    13.0
+   ],
+   "y": [
+    -131.4,
+    -116.0
+   ],
+   "z": [
+    10.7,
+    25.7
+   ]
+  },
+  "headPoints": 38,
+  "downAtTheFaceMmMean": 43.6,
+  "backAtTheFaceMmMean": 37.4,
+  "backAtTheFaceMm": [
+   27.5,
+   43.3
+  ],
+  "turnedFromTheBasePoseDegQuartiles": [
+   0.0,
+   32.1,
+   37.0,
+   45.3,
+   73.1
+  ],
+  "facingTheCameraInTheBasePose": 35
+ },
+ "mmFromFirstToSecondQuartiles": [
+  0.3,
+  2.2,
+  5.5,
+  14.2,
+  20.5
+ ]
+}

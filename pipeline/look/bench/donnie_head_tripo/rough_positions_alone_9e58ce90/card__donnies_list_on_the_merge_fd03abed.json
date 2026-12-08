@@ -1,0 +1,234 @@
+{
+ "what": "the card read on the scratch merge of the heads' tip 219d1e6a and Donnie's head's tip 9ae8a10f (local only), the rough tier, the joiner's reader (/tmp/glmem.mjs --all): Donnie's own pictures with name, size, levels and MB; the shapes' pictures; the owners' sums; the whole",
+ "mergeCommit": "fd03abeda1c2e6d500adac96bd46e6180edd66a1",
+ "headFiles": {
+  "film": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb",
+  "rough": "4bf0c123beb99ac41a54bb2127552e96a7508a2d772dbeb8949c35d18893d622"
+ },
+ "budgetMb": 256,
+ "wholeMb": 275.72,
+ "texturesMb": 222.99,
+ "renderbuffersMb": 45.7,
+ "donniesPictures": [
+  {
+   "name": "",
+   "size": "6664x1x57",
+   "levels": 1,
+   "mb": 5.8,
+   "format": "0x8814",
+   "source": "",
+   "drawn": true,
+   "where": "morph-target texture of donnie.built/head: 6664 corners x 1 kinds of data, 57 targets (matched by its size)"
+  },
+  {
+   "name": "donnie_clay_face-colour.rough",
+   "size": "1024x1024",
+   "levels": 11,
+   "mb": 5.33,
+   "format": "0x8c43",
+   "source": "ImageBitmap",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/root/hips/spine_1/spine_2/chest/neck/head/donnie_head_mount/Scene/donnie_head/head donnie_clay_face.map"
+  },
+  {
+   "name": "donnie_clay_face-normal.rough",
+   "size": "1024x1024",
+   "levels": 11,
+   "mb": 5.33,
+   "format": "0x8058",
+   "source": "ImageBitmap",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/root/hips/spine_1/spine_2/chest/neck/head/donnie_head_mount/Scene/donnie_head/head donnie_clay_face.normalMap"
+  },
+  {
+   "name": "world.layer.satin.512",
+   "size": "512x512",
+   "levels": 10,
+   "mb": 1.33,
+   "format": "0x8058",
+   "source": "Uint8Array",
+   "drawn": true,
+   "where": "/donnie.built/Scene/donnie_skeleton/donnie_sleeves donnie.built.satin uniform wLayer"
+  },
+  {
+   "name": "",
+   "size": "868x1x15",
+   "levels": 1,
+   "mb": 0.2,
+   "format": "0x8814",
+   "source": "",
+   "drawn": true,
+   "where": "morph-target texture of donnie.built/mouth: 868 corners x 1 kinds of data, 15 targets (matched by its size)"
+  },
+  {
+   "name": "",
+   "size": "16x16",
+   "levels": 1,
+   "mb": 0,
+   "format": "0x8814",
+   "source": "Float32Array",
+   "drawn": true,
+   "where": "bone texture of the skeleton of donnie.built/donnie_body (51 bones)"
+  }
+ ],
+ "donniesSumMb": {
+  "owner": "Donnie",
+  "textures": 6,
+  "mb": 18
+ },
+ "byOwner": [
+  {
+   "owner": "table",
+   "textures": 85,
+   "mb": 70.54
+  },
+  {
+   "owner": "Sal",
+   "textures": 10,
+   "mb": 37.24
+  },
+  {
+   "owner": "hands",
+   "textures": 13,
+   "mb": 30.4
+  },
+  {
+   "owner": "room",
+   "textures": 9,
+   "mb": 23.29
+  },
+  {
+   "owner": "Vince",
+   "textures": 7,
+   "mb": 20.24
+  },
+  {
+   "owner": "Donnie",
+   "textures": 6,
+   "mb": 18
+  },
+  {
+   "owner": "the frame's own",
+   "textures": 2,
+   "mb": 8
+  },
+  {
+   "owner": "not met by the walk",
+   "textures": 6,
+   "mb": 7.03
+  },
+  {
+   "owner": "the page's words",
+   "textures": 3,
+   "mb": 6
+  },
+  {
+   "owner": "smoke",
+   "textures": 1,
+   "mb": 1.33
+  },
+  {
+   "owner": "shop",
+   "textures": 3,
+   "mb": 0.91
+  }
+ ],
+ "morphShapes": [
+  {
+   "owner": "Sal",
+   "shape": "sal.built/head",
+   "w": 6975,
+   "h": 1,
+   "d": 68,
+   "corners": 6975,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Vince",
+   "shape": "vince.built/head",
+   "w": 7298,
+   "h": 1,
+   "d": 68,
+   "corners": 7298,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Donnie",
+   "shape": "donnie.built/head",
+   "w": 6664,
+   "h": 1,
+   "d": 57,
+   "corners": 6664,
+   "kinds": 1,
+   "visible": true
+  },
+  {
+   "owner": "Donnie",
+   "shape": "donnie.built/mouth",
+   "w": 868,
+   "h": 1,
+   "d": 15,
+   "corners": 868,
+   "kinds": 1,
+   "visible": true
+  }
+ ],
+ "notMet": [
+  {
+   "mb": 7.03,
+   "size": "1280x720",
+   "format": "0x881a",
+   "levels": 1,
+   "target": true,
+   "attachment": "0x8ce0",
+   "source": "empty"
+  },
+  {
+   "mb": 0,
+   "size": "16x16",
+   "format": "0x822f",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint16Array"
+  },
+  {
+   "mb": 0,
+   "size": "1x1 x6",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint8Array"
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "Uint8Array"
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "3d"
+  },
+  {
+   "mb": 0,
+   "size": "1x1",
+   "format": "0x1908",
+   "levels": 1,
+   "target": false,
+   "attachment": null,
+   "source": "3d"
+  }
+ ]
+}

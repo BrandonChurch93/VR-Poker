@@ -1,0 +1,122 @@
+{
+ "what": "B3124 / B2966: trial w4 of rough under /tmp, NOT landed, named to no one = w3 (rough_corner_trial_w3_not_landed_rows.json) with one added move AT jawOpen 1, written into jawOpen alone by points_ride_with_points.py --added (mm in the head's frame): vertex 566 (same place as the head's own lining's 2774) 0.5 mm away from the seat's camera. Read by box_px_what.py on both drawers (laugh box 700,515,885,615; widest 700,560,885,695; jaw1 700,555,885,725), 26.3, 1600x900. Row B2686 (3) bar: 0 px.",
+ "sha256": "8619b6aed79ee0696dceb6dcc9dbc579cad9e06e69aca85923e1edc602c7d53d",
+ "bytes": 3543180,
+ "builtOn": {
+  "w3Sha256": "26492d887ae9a97c1130a7e43da94ada68b37de15bc771b881d15fd94b6fedc9"
+ },
+ "added": "566:-0.143,0.020,-0.479",
+ "into": "jawOpen",
+ "shapesWhoseBytesChangedAgainstW3": [
+  "jawOpen"
+ ],
+ "shapesWhoseBytesChangedAgainstR14": [
+  "viseme_aa",
+  "jawOpen"
+ ],
+ "pointsAtRestMoved": 0,
+ "skinDrawnInsideTheOpening": {
+  "gl": {
+   "laugh": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 2
+   },
+   "widest": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   },
+   "jaw1": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 3
+   }
+  },
+  "ss": {
+   "laugh": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 2
+   },
+   "widest": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   },
+   "jaw1": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 3
+   }
+  }
+ },
+ "stills": {
+  "laugh.gl": {
+   "sha256": "a4c77cc3809b9f241ab78556f8e70e13ceae4ecf19d9395966b6c0d326fd1292",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "widest.gl": {
+   "sha256": "d8b972e852f4a58c8c8d94f4dfd49051c047d003f63a849a5a6176200b6d5f4d",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "jaw1.gl": {
+   "sha256": "e17017a42621775d87a73d7d43351a1657341dea062a7aef1b360f26677fe1ea",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "laugh.ss": {
+   "sha256": "be893fb9bbdb0510067f84c3e26065c3d1f366d87063c6ecd6fa0eab856a1cc4",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "widest.ss": {
+   "sha256": "a71ab6b8c2da0a9fb69c422535c752a5a1b1aac865cb8d4aa7507dc5c12a4046",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "jaw1.ss": {
+   "sha256": "fade6ca544ff546c93c2fa29a2b9c5c0397ccf8d918553ec0d40a8e1ab08314e",
+   "recordsCommit": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  }
+ },
+ "doubledPairsJustInFrontOfTheSkin": {
+  "widestSpeech": 0,
+  "jawOpen1": 7,
+  "laughPeak": 0
+ },
+ "note": "the 7 doubled pairs at jawOpen 1 are rows of the head's own lining (none owns texels); the faces' files never play jawOpen 1 alone (faces_files_jaw_alone.py)"
+}

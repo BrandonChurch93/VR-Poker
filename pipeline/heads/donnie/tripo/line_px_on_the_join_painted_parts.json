@@ -1,0 +1,19 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/parts_painted_trial.py",
+ "what": "the fitted rough (sha256 6d6ee6fb, this folder's rough 0ede6f9a through the join's mouth fit, tree 01402be4) against a copy with COLOR_0 of the vertices of _PART 3, 4, 5 of the draw head set to 0,1,0 (sha256 c5acec66, 244 vertices), drawer gl, the laugh's peak, 26.3 from the seat: the line's dark px that change by more than 8 in a channel",
+ "base": {
+  "file": "rough.laugh.png",
+  "sha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed"
+ },
+ "painted": {
+  "file": "rough.laugh.png",
+  "sha256": "52f6c88a9dfc9de50b71b708ef52cdb8e8b2021e9caf20e64d16b35dc9d8a2c1"
+ },
+ "linesDarkPx": 178,
+ "columnsWithALine": 72,
+ "pxThatChangeWithThePaint": 177,
+ "inColumns": 72,
+ "pxThatDoNotChange": 1,
+ "inColumnsNot": 1,
+ "overAChannel": 8
+}

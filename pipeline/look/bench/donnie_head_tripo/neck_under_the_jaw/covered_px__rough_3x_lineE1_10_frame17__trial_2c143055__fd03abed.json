@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/covered_px.py",
+ "page": {
+  "file": "page.rough.lineE1_10_frame17.png",
+  "sha256": "22ccffe26382860afc0d7eb10299ced4bf3e966724a47ff69bb7fab14b818424"
+ },
+ "alone": {
+  "file": "alone.rough.lineE1_10_frame17.png",
+  "sha256": "44cc2577e66e1f7cf19997a9d5e458ceb1f846b5655eadb2d9325972328be9c8",
+  "notAProof": "every draw that is not under the head's mount hidden, magenta behind"
+ },
+ "wallColour": [
+  255,
+  39,
+  221
+ ],
+ "box": [
+  440,
+  520,
+  1000,
+  720
+ ],
+ "over": 40,
+ "chromaLine": 20.0,
+ "theHeadsPxInTheBox": 70874,
+ "covered": 14306,
+ "coveredAndColoured": {
+  "px": 651,
+  "box": [
+   440,
+   520,
+   956,
+   720
+  ],
+  "inThePage": {
+   "meanLab": [
+    42.92,
+    21.61,
+    26.52
+   ],
+   "spreadOfL": 14.22
+  },
+  "theHeadsOwnPxThereAlone": {
+   "meanLab": [
+    30.65,
+    38.84,
+    1.82
+   ],
+   "spreadOfL": 17.67
+  }
+ },
+ "coveredAndGrey": {
+  "px": 13655,
+  "box": [
+   442,
+   520,
+   954,
+   720
+  ],
+  "inThePage": {
+   "meanLab": [
+    45.82,
+    5.68,
+    10.93
+   ],
+   "spreadOfL": 33.06
+  },
+  "theHeadsOwnPxThereAlone": {
+   "meanLab": [
+    33.4,
+    30.39,
+    23.9
+   ],
+   "spreadOfL": 12.02
+  }
+ }
+}

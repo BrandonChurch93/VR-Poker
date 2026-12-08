@@ -1,0 +1,3163 @@
+{
+ "what": "read from the two head files of d946d098 (the tip's, unchanged since) and of 0011d5b0, no picture: the lids' gaps as parts of rest's, the ball's seen area, the shapes' moves at the points that remain",
+ "lidGaps": {
+  "film": {
+   "tool": "lid_gap.py",
+   "pxAMm": 40.0,
+   "columnMm": 1.0,
+   "irisWidthMm": null,
+   "heads": {
+    "film": {
+     "file": "donnie-head.film.glb",
+     "skinTriangles": 26772,
+     "eyes": {
+      "hisRight": {
+       "ballMiddleMm": [
+        -46.2,
+        0.42,
+        -17.73
+       ],
+       "rest": {
+        "gapMm": 13.8,
+        "longestRunMm": 13.8,
+        "upperEdgeMm": 5.975,
+        "lowerEdgeMm": -7.825
+       },
+       "mixes": {
+        "blink0.25": {
+         "gapMm": 9.225,
+         "longestRunMm": 9.225,
+         "upperEdgeMm": 3.25,
+         "lowerEdgeMm": -5.975,
+         "partsOfRest": 0.668,
+         "upperLidCameDownMm": 2.725,
+         "lowerLidCameUpMm": 1.85,
+         "lowerLidsShareOfTheClosing": 0.404
+        },
+        "blink0.5": {
+         "gapMm": 5.175,
+         "longestRunMm": 5.175,
+         "upperEdgeMm": 0.475,
+         "lowerEdgeMm": -4.7,
+         "partsOfRest": 0.375,
+         "upperLidCameDownMm": 5.5,
+         "lowerLidCameUpMm": 3.125,
+         "lowerLidsShareOfTheClosing": 0.362
+        },
+        "blink0.75": {
+         "gapMm": 1.725,
+         "longestRunMm": 1.725,
+         "upperEdgeMm": -2.4,
+         "lowerEdgeMm": -4.125,
+         "partsOfRest": 0.125,
+         "upperLidCameDownMm": 8.375,
+         "lowerLidCameUpMm": 3.7,
+         "lowerLidsShareOfTheClosing": 0.306
+        },
+        "blink1": {
+         "gapMm": 0.0,
+         "longestRunMm": 0.0,
+         "upperEdgeMm": null,
+         "lowerEdgeMm": null,
+         "partsOfRest": 0.0
+        },
+        "joinMix": {
+         "gapMm": 10.875,
+         "longestRunMm": 10.875,
+         "upperEdgeMm": 6.025,
+         "lowerEdgeMm": -4.85,
+         "partsOfRest": 0.788,
+         "upperLidCameDownMm": -0.05,
+         "lowerLidCameUpMm": 2.975,
+         "lowerLidsShareOfTheClosing": 1.017
+        },
+        "squint1": {
+         "gapMm": 10.575,
+         "longestRunMm": 10.575,
+         "upperEdgeMm": 4.85,
+         "lowerEdgeMm": -5.725,
+         "partsOfRest": 0.766,
+         "upperLidCameDownMm": 1.125,
+         "lowerLidCameUpMm": 2.1,
+         "lowerLidsShareOfTheClosing": 0.651
+        }
+       }
+      },
+      "hisLeft": {
+       "ballMiddleMm": [
+        45.96,
+        0.14,
+        -18.0
+       ],
+       "rest": {
+        "gapMm": 13.975,
+        "longestRunMm": 13.975,
+        "upperEdgeMm": 6.5,
+        "lowerEdgeMm": -7.475
+       },
+       "mixes": {
+        "blink0.25": {
+         "gapMm": 9.95,
+         "longestRunMm": 9.95,
+         "upperEdgeMm": 3.75,
+         "lowerEdgeMm": -6.2,
+         "partsOfRest": 0.712,
+         "upperLidCameDownMm": 2.75,
+         "lowerLidCameUpMm": 1.275,
+         "lowerLidsShareOfTheClosing": 0.317
+        },
+        "blink0.5": {
+         "gapMm": 5.925,
+         "longestRunMm": 5.925,
+         "upperEdgeMm": 0.825,
+         "lowerEdgeMm": -5.1,
+         "partsOfRest": 0.424,
+         "upperLidCameDownMm": 5.675,
+         "lowerLidCameUpMm": 2.375,
+         "lowerLidsShareOfTheClosing": 0.295
+        },
+        "blink0.75": {
+         "gapMm": 1.975,
+         "longestRunMm": 1.975,
+         "upperEdgeMm": -2.25,
+         "lowerEdgeMm": -4.225,
+         "partsOfRest": 0.141,
+         "upperLidCameDownMm": 8.75,
+         "lowerLidCameUpMm": 3.25,
+         "lowerLidsShareOfTheClosing": 0.271
+        },
+        "blink1": {
+         "gapMm": 0.0,
+         "longestRunMm": 0.0,
+         "upperEdgeMm": null,
+         "lowerEdgeMm": null,
+         "partsOfRest": 0.0
+        },
+        "joinMix": {
+         "gapMm": 11.15,
+         "longestRunMm": 11.15,
+         "upperEdgeMm": 5.95,
+         "lowerEdgeMm": -5.2,
+         "partsOfRest": 0.798,
+         "upperLidCameDownMm": 0.55,
+         "lowerLidCameUpMm": 2.275,
+         "lowerLidsShareOfTheClosing": 0.805
+        },
+        "squint1": {
+         "gapMm": 11.425,
+         "longestRunMm": 11.425,
+         "upperEdgeMm": 4.95,
+         "lowerEdgeMm": -6.475,
+         "partsOfRest": 0.818,
+         "upperLidCameDownMm": 1.55,
+         "lowerLidCameUpMm": 1.0,
+         "lowerLidsShareOfTheClosing": 0.392
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "rough": {
+   "tool": "lid_gap.py",
+   "pxAMm": 40.0,
+   "columnMm": 1.0,
+   "irisWidthMm": null,
+   "heads": {
+    "rough": {
+     "file": "donnie-head.rough.glb",
+     "skinTriangles": 8081,
+     "eyes": {
+      "hisRight": {
+       "ballMiddleMm": [
+        -46.2,
+        0.42,
+        -18.12
+       ],
+       "rest": {
+        "gapMm": 12.85,
+        "longestRunMm": 12.85,
+        "upperEdgeMm": 5.25,
+        "lowerEdgeMm": -7.6
+       },
+       "mixes": {
+        "blink0.25": {
+         "gapMm": 9.325,
+         "longestRunMm": 9.325,
+         "upperEdgeMm": 2.875,
+         "lowerEdgeMm": -6.45,
+         "partsOfRest": 0.726,
+         "upperLidCameDownMm": 2.375,
+         "lowerLidCameUpMm": 1.15,
+         "lowerLidsShareOfTheClosing": 0.326
+        },
+        "blink0.5": {
+         "gapMm": 5.425,
+         "longestRunMm": 5.425,
+         "upperEdgeMm": 0.325,
+         "lowerEdgeMm": -5.1,
+         "partsOfRest": 0.422,
+         "upperLidCameDownMm": 4.925,
+         "lowerLidCameUpMm": 2.5,
+         "lowerLidsShareOfTheClosing": 0.337
+        },
+        "blink0.75": {
+         "gapMm": 2.075,
+         "longestRunMm": 2.075,
+         "upperEdgeMm": -2.225,
+         "lowerEdgeMm": -4.3,
+         "partsOfRest": 0.161,
+         "upperLidCameDownMm": 7.475,
+         "lowerLidCameUpMm": 3.3,
+         "lowerLidsShareOfTheClosing": 0.306
+        },
+        "blink1": {
+         "gapMm": 0.0,
+         "longestRunMm": 0.0,
+         "upperEdgeMm": null,
+         "lowerEdgeMm": null,
+         "partsOfRest": 0.0
+        },
+        "joinMix": {
+         "gapMm": 10.725,
+         "longestRunMm": 10.725,
+         "upperEdgeMm": 5.35,
+         "lowerEdgeMm": -5.375,
+         "partsOfRest": 0.835,
+         "upperLidCameDownMm": -0.1,
+         "lowerLidCameUpMm": 2.225,
+         "lowerLidsShareOfTheClosing": 1.047
+        },
+        "squint1": {
+         "gapMm": 10.9,
+         "longestRunMm": 10.9,
+         "upperEdgeMm": 4.45,
+         "lowerEdgeMm": -6.45,
+         "partsOfRest": 0.848,
+         "upperLidCameDownMm": 0.8,
+         "lowerLidCameUpMm": 1.15,
+         "lowerLidsShareOfTheClosing": 0.59
+        }
+       }
+      },
+      "hisLeft": {
+       "ballMiddleMm": [
+        45.96,
+        0.14,
+        -18.39
+       ],
+       "rest": {
+        "gapMm": 13.8,
+        "longestRunMm": 13.8,
+        "upperEdgeMm": 6.375,
+        "lowerEdgeMm": -7.425
+       },
+       "mixes": {
+        "blink0.25": {
+         "gapMm": 9.625,
+         "longestRunMm": 9.625,
+         "upperEdgeMm": 3.775,
+         "lowerEdgeMm": -5.85,
+         "partsOfRest": 0.697,
+         "upperLidCameDownMm": 2.6,
+         "lowerLidCameUpMm": 1.575,
+         "lowerLidsShareOfTheClosing": 0.377
+        },
+        "blink0.5": {
+         "gapMm": 5.7,
+         "longestRunMm": 5.7,
+         "upperEdgeMm": 1.15,
+         "lowerEdgeMm": -4.55,
+         "partsOfRest": 0.413,
+         "upperLidCameDownMm": 5.225,
+         "lowerLidCameUpMm": 2.875,
+         "lowerLidsShareOfTheClosing": 0.355
+        },
+        "blink0.75": {
+         "gapMm": 2.2,
+         "longestRunMm": 2.2,
+         "upperEdgeMm": -1.75,
+         "lowerEdgeMm": -3.95,
+         "partsOfRest": 0.159,
+         "upperLidCameDownMm": 8.125,
+         "lowerLidCameUpMm": 3.475,
+         "lowerLidsShareOfTheClosing": 0.3
+        },
+        "blink1": {
+         "gapMm": 0.0,
+         "longestRunMm": 0.0,
+         "upperEdgeMm": null,
+         "lowerEdgeMm": null,
+         "partsOfRest": 0.0
+        },
+        "joinMix": {
+         "gapMm": 10.65,
+         "longestRunMm": 10.65,
+         "upperEdgeMm": 5.825,
+         "lowerEdgeMm": -4.825,
+         "partsOfRest": 0.772,
+         "upperLidCameDownMm": 0.55,
+         "lowerLidCameUpMm": 2.6,
+         "lowerLidsShareOfTheClosing": 0.825
+        },
+        "squint1": {
+         "gapMm": 10.35,
+         "longestRunMm": 10.35,
+         "upperEdgeMm": 4.775,
+         "lowerEdgeMm": -5.575,
+         "partsOfRest": 0.75,
+         "upperLidCameDownMm": 1.6,
+         "lowerLidCameUpMm": 1.85,
+         "lowerLidsShareOfTheClosing": 0.536
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "ballSeen": {
+  "donnie-head.film.glb": {
+   "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "pxAMm": 8.0,
+   "squareHalfMm": 18.0,
+   "eyes": {
+    "hisRight": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 12.44,
+      "mm2": 312.0,
+      "tallestColumnMm": 13.875,
+      "acrossMm": [
+       -16.62,
+       14.12
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 12.44,
+       "mm2": 312.0,
+       "tallestColumnMm": 13.875,
+       "acrossMm": [
+        -16.62,
+        14.12
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 4.92,
+       "mm2": 224.3,
+       "tallestColumnMm": 9.75,
+       "acrossMm": [
+        -16.38,
+        15.62
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 2.53,
+       "mm2": 129.11,
+       "tallestColumnMm": 5.875,
+       "acrossMm": [
+        -16.25,
+        15.75
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 0.69,
+       "mm2": 41.31,
+       "tallestColumnMm": 2.0,
+       "acrossMm": [
+        -15.38,
+        16.5
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 0.05,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 1.3,
+       "mm2": 210.36,
+       "tallestColumnMm": 11.25,
+       "acrossMm": [
+        -16.5,
+        13.0
+       ]
+      }
+     }
+    },
+    "hisLeft": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 16.92,
+      "mm2": 332.02,
+      "tallestColumnMm": 14.25,
+      "acrossMm": [
+       -15.25,
+       17.25
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 16.92,
+       "mm2": 332.02,
+       "tallestColumnMm": 14.25,
+       "acrossMm": [
+        -15.25,
+        17.25
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 3.73,
+       "mm2": 242.81,
+       "tallestColumnMm": 10.0,
+       "acrossMm": [
+        -15.75,
+        16.75
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 2.36,
+       "mm2": 150.08,
+       "tallestColumnMm": 6.125,
+       "acrossMm": [
+        -15.75,
+        16.25
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 0.41,
+       "mm2": 52.73,
+       "tallestColumnMm": 2.125,
+       "acrossMm": [
+        -15.25,
+        15.88
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 3.16,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 8.36,
+       "mm2": 240.91,
+       "tallestColumnMm": 11.125,
+       "acrossMm": [
+        -13.88,
+        16.75
+       ]
+      }
+     }
+    }
+   }
+  },
+  "donnie-head.rough.glb": {
+   "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "pxAMm": 8.0,
+   "squareHalfMm": 18.0,
+   "eyes": {
+    "hisRight": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 2.55,
+      "mm2": 260.98,
+      "tallestColumnMm": 12.875,
+      "acrossMm": [
+       -14.88,
+       11.5
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 2.55,
+       "mm2": 260.98,
+       "tallestColumnMm": 12.875,
+       "acrossMm": [
+        -14.88,
+        11.5
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 9.91,
+       "mm2": 201.89,
+       "tallestColumnMm": 9.375,
+       "acrossMm": [
+        -16.38,
+        14.12
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 10.61,
+       "mm2": 118.09,
+       "tallestColumnMm": 5.375,
+       "acrossMm": [
+        -16.62,
+        14.5
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 3.95,
+       "mm2": 39.78,
+       "tallestColumnMm": 2.125,
+       "acrossMm": [
+        -15.38,
+        14.5
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 1.23,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 2.3,
+       "mm2": 193.94,
+       "tallestColumnMm": 10.75,
+       "acrossMm": [
+        -15.12,
+        11.5
+       ]
+      }
+     }
+    },
+    "hisLeft": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 26.41,
+      "mm2": 260.73,
+      "tallestColumnMm": 13.75,
+      "acrossMm": [
+       -10.75,
+       14.38
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 26.41,
+       "mm2": 260.73,
+       "tallestColumnMm": 13.75,
+       "acrossMm": [
+        -10.75,
+        14.38
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 9.03,
+       "mm2": 188.95,
+       "tallestColumnMm": 9.625,
+       "acrossMm": [
+        -10.75,
+        13.75
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 4.44,
+       "mm2": 111.2,
+       "tallestColumnMm": 5.75,
+       "acrossMm": [
+        -10.62,
+        13.25
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 0.34,
+       "mm2": 39.92,
+       "tallestColumnMm": 2.5,
+       "acrossMm": [
+        -9.75,
+        13.12
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 1.06,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 3.62,
+       "mm2": 192.98,
+       "tallestColumnMm": 10.875,
+       "acrossMm": [
+        -10.75,
+        14.12
+       ]
+      }
+     }
+    }
+   }
+  },
+  "film.0011d5b0.glb": {
+   "file": "film.0011d5b0.glb",
+   "pxAMm": 8.0,
+   "squareHalfMm": 18.0,
+   "eyes": {
+    "hisRight": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 8.58,
+      "mm2": 274.62,
+      "tallestColumnMm": 13.75,
+      "acrossMm": [
+       -14.88,
+       14.88
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 8.58,
+       "mm2": 274.62,
+       "tallestColumnMm": 13.75,
+       "acrossMm": [
+        -14.88,
+        14.88
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 2.67,
+       "mm2": 145.94,
+       "tallestColumnMm": 9.625,
+       "acrossMm": [
+        -5.62,
+        15.75
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 3.5,
+       "mm2": 64.91,
+       "tallestColumnMm": 5.75,
+       "acrossMm": [
+        -0.25,
+        16.75
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 1.05,
+       "mm2": 18.66,
+       "tallestColumnMm": 2.0,
+       "acrossMm": [
+        1.75,
+        16.5
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 0.16,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 1.72,
+       "mm2": 114.88,
+       "tallestColumnMm": 10.625,
+       "acrossMm": [
+        -1.62,
+        14.88
+       ]
+      }
+     }
+    },
+    "hisLeft": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 10.75,
+      "mm2": 337.34,
+      "tallestColumnMm": 14.125,
+      "acrossMm": [
+       -15.75,
+       17.5
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 10.75,
+       "mm2": 337.34,
+       "tallestColumnMm": 14.125,
+       "acrossMm": [
+        -15.75,
+        17.5
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 3.81,
+       "mm2": 242.59,
+       "tallestColumnMm": 10.0,
+       "acrossMm": [
+        -15.75,
+        17.5
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 2.17,
+       "mm2": 147.05,
+       "tallestColumnMm": 6.125,
+       "acrossMm": [
+        -15.75,
+        16.62
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 0.69,
+       "mm2": 49.92,
+       "tallestColumnMm": 2.125,
+       "acrossMm": [
+        -15.38,
+        15.12
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 2.42,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 10.0,
+       "mm2": 242.62,
+       "tallestColumnMm": 11.125,
+       "acrossMm": [
+        -15.75,
+        17.5
+       ]
+      }
+     }
+    }
+   }
+  },
+  "rough.0011d5b0.glb": {
+   "file": "rough.0011d5b0.glb",
+   "pxAMm": 8.0,
+   "squareHalfMm": 18.0,
+   "eyes": {
+    "hisRight": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 6.58,
+      "mm2": 245.58,
+      "tallestColumnMm": 13.375,
+      "acrossMm": [
+       -14.12,
+       9.75
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 6.58,
+       "mm2": 245.58,
+       "tallestColumnMm": 13.375,
+       "acrossMm": [
+        -14.12,
+        9.75
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 5.92,
+       "mm2": 204.83,
+       "tallestColumnMm": 9.875,
+       "acrossMm": [
+        -15.25,
+        14.75
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 8.94,
+       "mm2": 135.92,
+       "tallestColumnMm": 6.25,
+       "acrossMm": [
+        -16.38,
+        15.38
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 5.06,
+       "mm2": 52.16,
+       "tallestColumnMm": 2.625,
+       "acrossMm": [
+        -16.5,
+        15.62
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 1.09,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 2.31,
+       "mm2": 211.81,
+       "tallestColumnMm": 11.75,
+       "acrossMm": [
+        -14.38,
+        9.88
+       ]
+      }
+     }
+    },
+    "hisLeft": {
+     "rest": {
+      "backOfTheSkinNearestMm2": 5.62,
+      "mm2": 224.36,
+      "tallestColumnMm": 14.0,
+      "acrossMm": [
+       -8.75,
+       13.88
+      ]
+     },
+     "mixes": {
+      "rest": {
+       "backOfTheSkinNearestMm2": 5.62,
+       "mm2": 224.36,
+       "tallestColumnMm": 14.0,
+       "acrossMm": [
+        -8.75,
+        13.88
+       ]
+      },
+      "blink0.25": {
+       "backOfTheSkinNearestMm2": 1.36,
+       "mm2": 176.38,
+       "tallestColumnMm": 10.125,
+       "acrossMm": [
+        -8.75,
+        12.75
+       ]
+      },
+      "blink0.5": {
+       "backOfTheSkinNearestMm2": 0.55,
+       "mm2": 117.28,
+       "tallestColumnMm": 6.375,
+       "acrossMm": [
+        -8.75,
+        13.75
+       ]
+      },
+      "blink0.75": {
+       "backOfTheSkinNearestMm2": 1.88,
+       "mm2": 47.72,
+       "tallestColumnMm": 2.75,
+       "acrossMm": [
+        -8.62,
+        14.38
+       ]
+      },
+      "blink1": {
+       "backOfTheSkinNearestMm2": 0.14,
+       "mm2": 0.0,
+       "tallestColumnMm": 0.0,
+       "acrossMm": null
+      },
+      "joinMix": {
+       "backOfTheSkinNearestMm2": 1.34,
+       "mm2": 192.5,
+       "tallestColumnMm": 11.75,
+       "acrossMm": [
+        -8.75,
+        12.5
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "shapesSame": {
+  "film": {
+   "a": "film.0011d5b0.glb",
+   "b": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "nearMm": 0.005,
+   "withinMm": 0.01,
+   "meshes": {
+    "head": {
+     "pointsA": 16589,
+     "pointsB": 16548,
+     "pointsThatRemain": 13602,
+     "pointsOfBBeyondTheBalls": 12796,
+     "ofThemRemain": 12796,
+     "farthestAPointOfBBeyondTheBallsLiesFromAPointOfAMm": 0.0003,
+     "mostApartOfAnyShapeAtThePointsBeyondTheBallsMm": 0.0,
+     "shapes": 67,
+     "shapesWithAPointApartOverTheBar": [
+      "eyeBlinkLeft",
+      "eyeLookDownLeft",
+      "eyeLookInLeft",
+      "eyeLookOutLeft",
+      "eyeLookUpLeft",
+      "eyeSquintLeft",
+      "eyeWideLeft",
+      "eyeBlinkRight",
+      "eyeLookDownRight",
+      "eyeLookInRight",
+      "eyeLookOutRight",
+      "eyeLookUpRight",
+      "eyeSquintRight",
+      "eyeWideRight",
+      "jawOpen",
+      "mouthFunnel",
+      "mouthPucker",
+      "mouthLeft",
+      "mouthRight",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthDimpleLeft",
+      "mouthDimpleRight",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekPuff",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "tongueOut",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_DD",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O"
+     ],
+     "rows": {
+      "eyeBlinkLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.495,
+        12.167
+       ],
+       "largestMoveOfAllMm": [
+        38.221,
+        38.593
+       ],
+       "mostApartMm": 5.729,
+       "pointsApartOverTheBar": 13
+      },
+      "eyeLookDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.167,
+        9.976
+       ],
+       "largestMoveOfAllMm": [
+        11.413,
+        10.998
+       ],
+       "mostApartMm": 2.782,
+       "pointsApartOverTheBar": 60
+      },
+      "eyeLookInLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.884,
+        3.829
+       ],
+       "largestMoveOfAllMm": [
+        27.525,
+        26.488
+       ],
+       "mostApartMm": 1.531,
+       "pointsApartOverTheBar": 50
+      },
+      "eyeLookOutLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.11,
+        4.596
+       ],
+       "largestMoveOfAllMm": [
+        6.334,
+        6.176
+       ],
+       "mostApartMm": 2.715,
+       "pointsApartOverTheBar": 57
+      },
+      "eyeLookUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.422,
+        3.429
+       ],
+       "largestMoveOfAllMm": [
+        4.188,
+        4.149
+       ],
+       "mostApartMm": 0.908,
+       "pointsApartOverTheBar": 55
+      },
+      "eyeSquintLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        9.313,
+        9.131
+       ],
+       "largestMoveOfAllMm": [
+        19.865,
+        19.19
+       ],
+       "mostApartMm": 1.681,
+       "pointsApartOverTheBar": 89
+      },
+      "eyeWideLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.257,
+        3.258
+       ],
+       "largestMoveOfAllMm": [
+        4.158,
+        4.166
+       ],
+       "mostApartMm": 0.89,
+       "pointsApartOverTheBar": 32
+      },
+      "eyeBlinkRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.866,
+        6.725
+       ],
+       "largestMoveOfAllMm": [
+        41.257,
+        41.354
+       ],
+       "mostApartMm": 6.725,
+       "pointsApartOverTheBar": 13
+      },
+      "eyeLookDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        8.49,
+        8.696
+       ],
+       "largestMoveOfAllMm": [
+        10.479,
+        9.964
+       ],
+       "mostApartMm": 3.342,
+       "pointsApartOverTheBar": 53
+      },
+      "eyeLookInRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.346,
+        3.327
+       ],
+       "largestMoveOfAllMm": [
+        25.136,
+        24.409
+       ],
+       "mostApartMm": 2.229,
+       "pointsApartOverTheBar": 49
+      },
+      "eyeLookOutRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        2.983,
+        4.14
+       ],
+       "largestMoveOfAllMm": [
+        5.972,
+        5.765
+       ],
+       "mostApartMm": 4.235,
+       "pointsApartOverTheBar": 49
+      },
+      "eyeLookUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        2.946,
+        3.138
+       ],
+       "largestMoveOfAllMm": [
+        4.223,
+        4.021
+       ],
+       "mostApartMm": 1.466,
+       "pointsApartOverTheBar": 50
+      },
+      "eyeSquintRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.588,
+        6.64
+       ],
+       "largestMoveOfAllMm": [
+        19.245,
+        18.647
+       ],
+       "mostApartMm": 1.312,
+       "pointsApartOverTheBar": 69
+      },
+      "eyeWideRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.115,
+        3.31
+       ],
+       "largestMoveOfAllMm": [
+        4.017,
+        3.734
+       ],
+       "mostApartMm": 1.307,
+       "pointsApartOverTheBar": 43
+      },
+      "jawForward": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.561,
+        14.561
+       ],
+       "largestMoveOfAllMm": [
+        14.561,
+        14.561
+       ],
+       "mostApartMm": 0.004,
+       "pointsApartOverTheBar": 0
+      },
+      "jawLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.215,
+        14.215
+       ],
+       "largestMoveOfAllMm": [
+        14.215,
+        14.215
+       ],
+       "mostApartMm": 0.002,
+       "pointsApartOverTheBar": 0
+      },
+      "jawRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.421,
+        14.421
+       ],
+       "largestMoveOfAllMm": [
+        14.421,
+        14.421
+       ],
+       "mostApartMm": 0.003,
+       "pointsApartOverTheBar": 0
+      },
+      "jawOpen": {
+       "largestMoveAtThePointsThatRemainMm": [
+        60.202,
+        60.202
+       ],
+       "largestMoveOfAllMm": [
+        60.202,
+        60.202
+       ],
+       "mostApartMm": 0.08,
+       "pointsApartOverTheBar": 55
+      },
+      "mouthClose": {
+       "largestMoveAtThePointsThatRemainMm": [
+        54.435,
+        54.435
+       ],
+       "largestMoveOfAllMm": [
+        54.435,
+        54.435
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthFunnel": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.569,
+        17.569
+       ],
+       "largestMoveOfAllMm": [
+        17.569,
+        17.569
+       ],
+       "mostApartMm": 0.023,
+       "pointsApartOverTheBar": 8
+      },
+      "mouthPucker": {
+       "largestMoveAtThePointsThatRemainMm": [
+        33.338,
+        33.338
+       ],
+       "largestMoveOfAllMm": [
+        33.338,
+        33.338
+       ],
+       "mostApartMm": 0.011,
+       "pointsApartOverTheBar": 1
+      },
+      "mouthLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        36.735,
+        36.735
+       ],
+       "largestMoveOfAllMm": [
+        36.735,
+        36.735
+       ],
+       "mostApartMm": 0.033,
+       "pointsApartOverTheBar": 22
+      },
+      "mouthRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        51.468,
+        51.468
+       ],
+       "largestMoveOfAllMm": [
+        51.468,
+        51.468
+       ],
+       "mostApartMm": 0.061,
+       "pointsApartOverTheBar": 17
+      },
+      "mouthSmileLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        30.047,
+        30.047
+       ],
+       "largestMoveOfAllMm": [
+        30.047,
+        30.047
+       ],
+       "mostApartMm": 0.265,
+       "pointsApartOverTheBar": 65
+      },
+      "mouthSmileRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        33.11,
+        33.11
+       ],
+       "largestMoveOfAllMm": [
+        33.11,
+        33.11
+       ],
+       "mostApartMm": 0.161,
+       "pointsApartOverTheBar": 35
+      },
+      "mouthFrownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.96,
+        14.96
+       ],
+       "largestMoveOfAllMm": [
+        14.96,
+        14.96
+       ],
+       "mostApartMm": 0.02,
+       "pointsApartOverTheBar": 5
+      },
+      "mouthFrownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.78,
+        14.78
+       ],
+       "largestMoveOfAllMm": [
+        14.78,
+        14.78
+       ],
+       "mostApartMm": 0.026,
+       "pointsApartOverTheBar": 5
+      },
+      "mouthDimpleLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.798,
+        12.798
+       ],
+       "largestMoveOfAllMm": [
+        12.798,
+        12.798
+       ],
+       "mostApartMm": 0.011,
+       "pointsApartOverTheBar": 2
+      },
+      "mouthDimpleRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.874,
+        12.874
+       ],
+       "largestMoveOfAllMm": [
+        12.874,
+        12.874
+       ],
+       "mostApartMm": 0.012,
+       "pointsApartOverTheBar": 1
+      },
+      "mouthStretchLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.211,
+        17.211
+       ],
+       "largestMoveOfAllMm": [
+        17.211,
+        17.211
+       ],
+       "mostApartMm": 0.006,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthStretchRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.159,
+        17.159
+       ],
+       "largestMoveOfAllMm": [
+        17.159,
+        17.159
+       ],
+       "mostApartMm": 0.007,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthRollLower": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.622,
+        3.622
+       ],
+       "largestMoveOfAllMm": [
+        3.622,
+        3.622
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthRollUpper": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.063,
+        19.063
+       ],
+       "largestMoveOfAllMm": [
+        19.063,
+        19.063
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthShrugLower": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.298,
+        19.298
+       ],
+       "largestMoveOfAllMm": [
+        19.298,
+        19.298
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthShrugUpper": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.747,
+        12.747
+       ],
+       "largestMoveOfAllMm": [
+        12.747,
+        12.747
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthPressLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        7.038,
+        7.038
+       ],
+       "largestMoveOfAllMm": [
+        7.038,
+        7.038
+       ],
+       "mostApartMm": 0.025,
+       "pointsApartOverTheBar": 8
+      },
+      "mouthPressRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.38,
+        5.38
+       ],
+       "largestMoveOfAllMm": [
+        5.38,
+        5.38
+       ],
+       "mostApartMm": 0.036,
+       "pointsApartOverTheBar": 4
+      },
+      "mouthLowerDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.031,
+        6.031
+       ],
+       "largestMoveOfAllMm": [
+        6.031,
+        6.031
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthLowerDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.925,
+        5.925
+       ],
+       "largestMoveOfAllMm": [
+        5.925,
+        5.925
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthUpperUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.579,
+        16.579
+       ],
+       "largestMoveOfAllMm": [
+        16.579,
+        16.579
+       ],
+       "mostApartMm": 0.079,
+       "pointsApartOverTheBar": 44
+      },
+      "mouthUpperUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.993,
+        15.993
+       ],
+       "largestMoveOfAllMm": [
+        15.993,
+        15.993
+       ],
+       "mostApartMm": 0.096,
+       "pointsApartOverTheBar": 18
+      },
+      "browDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.754,
+        19.754
+       ],
+       "largestMoveOfAllMm": [
+        19.754,
+        19.754
+       ],
+       "mostApartMm": 0.419,
+       "pointsApartOverTheBar": 91
+      },
+      "browDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.413,
+        19.413
+       ],
+       "largestMoveOfAllMm": [
+        19.413,
+        19.413
+       ],
+       "mostApartMm": 0.564,
+       "pointsApartOverTheBar": 84
+      },
+      "browInnerUp": {
+       "largestMoveAtThePointsThatRemainMm": [
+        13.638,
+        13.638
+       ],
+       "largestMoveOfAllMm": [
+        13.638,
+        13.638
+       ],
+       "mostApartMm": 0.158,
+       "pointsApartOverTheBar": 191
+      },
+      "browOuterUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        21.662,
+        21.658
+       ],
+       "largestMoveOfAllMm": [
+        21.662,
+        21.658
+       ],
+       "mostApartMm": 0.711,
+       "pointsApartOverTheBar": 121
+      },
+      "browOuterUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        23.57,
+        23.532
+       ],
+       "largestMoveOfAllMm": [
+        23.57,
+        23.532
+       ],
+       "mostApartMm": 1.406,
+       "pointsApartOverTheBar": 118
+      },
+      "cheekPuff": {
+       "largestMoveAtThePointsThatRemainMm": [
+        57.789,
+        57.789
+       ],
+       "largestMoveOfAllMm": [
+        57.789,
+        57.789
+       ],
+       "mostApartMm": 0.141,
+       "pointsApartOverTheBar": 55
+      },
+      "cheekSquintLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.921,
+        17.92
+       ],
+       "largestMoveOfAllMm": [
+        26.343,
+        25.376
+       ],
+       "mostApartMm": 2.004,
+       "pointsApartOverTheBar": 132
+      },
+      "cheekSquintRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.63,
+        16.63
+       ],
+       "largestMoveOfAllMm": [
+        22.492,
+        21.843
+       ],
+       "mostApartMm": 2.825,
+       "pointsApartOverTheBar": 88
+      },
+      "noseSneerLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        23.873,
+        23.873
+       ],
+       "largestMoveOfAllMm": [
+        23.873,
+        23.873
+       ],
+       "mostApartMm": 0.635,
+       "pointsApartOverTheBar": 112
+      },
+      "noseSneerRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        23.766,
+        23.766
+       ],
+       "largestMoveOfAllMm": [
+        23.766,
+        23.766
+       ],
+       "mostApartMm": 0.428,
+       "pointsApartOverTheBar": 63
+      },
+      "tongueOut": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.991,
+        17.991
+       ],
+       "largestMoveOfAllMm": [
+        17.991,
+        17.991
+       ],
+       "mostApartMm": 0.024,
+       "pointsApartOverTheBar": 6
+      },
+      "viseme_sil": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.0,
+        0.0
+       ],
+       "largestMoveOfAllMm": [
+        0.0,
+        0.0
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_PP": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.753,
+        6.753
+       ],
+       "largestMoveOfAllMm": [
+        6.753,
+        6.753
+       ],
+       "mostApartMm": 0.02,
+       "pointsApartOverTheBar": 5
+      },
+      "viseme_FF": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.273,
+        6.273
+       ],
+       "largestMoveOfAllMm": [
+        6.273,
+        6.273
+       ],
+       "mostApartMm": 0.029,
+       "pointsApartOverTheBar": 14
+      },
+      "viseme_TH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        23.068,
+        23.068
+       ],
+       "largestMoveOfAllMm": [
+        23.068,
+        23.068
+       ],
+       "mostApartMm": 0.01,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_DD": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.103,
+        10.103
+       ],
+       "largestMoveOfAllMm": [
+        10.103,
+        10.103
+       ],
+       "mostApartMm": 0.013,
+       "pointsApartOverTheBar": 2
+      },
+      "viseme_kk": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.274,
+        15.274
+       ],
+       "largestMoveOfAllMm": [
+        15.274,
+        15.274
+       ],
+       "mostApartMm": 0.008,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_CH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.315,
+        15.315
+       ],
+       "largestMoveOfAllMm": [
+        15.315,
+        15.315
+       ],
+       "mostApartMm": 0.027,
+       "pointsApartOverTheBar": 10
+      },
+      "viseme_SS": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.75,
+        12.75
+       ],
+       "largestMoveOfAllMm": [
+        12.75,
+        12.75
+       ],
+       "mostApartMm": 0.065,
+       "pointsApartOverTheBar": 40
+      },
+      "viseme_nn": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.996,
+        6.996
+       ],
+       "largestMoveOfAllMm": [
+        6.996,
+        6.996
+       ],
+       "mostApartMm": 0.003,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_RR": {
+       "largestMoveAtThePointsThatRemainMm": [
+        13.169,
+        13.169
+       ],
+       "largestMoveOfAllMm": [
+        13.169,
+        13.169
+       ],
+       "mostApartMm": 0.004,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_aa": {
+       "largestMoveAtThePointsThatRemainMm": [
+        37.864,
+        37.864
+       ],
+       "largestMoveOfAllMm": [
+        37.864,
+        37.864
+       ],
+       "mostApartMm": 0.034,
+       "pointsApartOverTheBar": 10
+      },
+      "viseme_E": {
+       "largestMoveAtThePointsThatRemainMm": [
+        18.042,
+        18.042
+       ],
+       "largestMoveOfAllMm": [
+        18.042,
+        18.042
+       ],
+       "mostApartMm": 0.033,
+       "pointsApartOverTheBar": 15
+      },
+      "viseme_I": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.349,
+        16.349
+       ],
+       "largestMoveOfAllMm": [
+        16.349,
+        16.349
+       ],
+       "mostApartMm": 0.076,
+       "pointsApartOverTheBar": 41
+      },
+      "viseme_O": {
+       "largestMoveAtThePointsThatRemainMm": [
+        27.072,
+        27.072
+       ],
+       "largestMoveOfAllMm": [
+        27.072,
+        27.072
+       ],
+       "mostApartMm": 0.012,
+       "pointsApartOverTheBar": 1
+      },
+      "viseme_U": {
+       "largestMoveAtThePointsThatRemainMm": [
+        29.498,
+        29.498
+       ],
+       "largestMoveOfAllMm": [
+        29.498,
+        29.498
+       ],
+       "mostApartMm": 0.01,
+       "pointsApartOverTheBar": 0
+      }
+     }
+    },
+    "gums": {
+     "pointsA": 658,
+     "pointsB": 658,
+     "pointsThatRemain": 658,
+     "pointsOfBBeyondTheBalls": 658,
+     "ofThemRemain": 658,
+     "farthestAPointOfBBeyondTheBallsLiesFromAPointOfAMm": 0.0,
+     "mostApartOfAnyShapeAtThePointsBeyondTheBallsMm": 0.0,
+     "shapes": 18,
+     "shapesWithAPointApartOverTheBar": [],
+     "rows": {
+      "jawForward": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.143,
+        12.143
+       ],
+       "largestMoveOfAllMm": [
+        12.143,
+        12.143
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.977,
+        10.977
+       ],
+       "largestMoveOfAllMm": [
+        10.977,
+        10.977
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.974,
+        10.974
+       ],
+       "largestMoveOfAllMm": [
+        10.974,
+        10.974
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawOpen": {
+       "largestMoveAtThePointsThatRemainMm": [
+        47.875,
+        47.875
+       ],
+       "largestMoveOfAllMm": [
+        47.875,
+        47.875
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "tongueOut": {
+       "largestMoveAtThePointsThatRemainMm": [
+        24.512,
+        24.512
+       ],
+       "largestMoveOfAllMm": [
+        24.512,
+        24.512
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_FF": {
+       "largestMoveAtThePointsThatRemainMm": [
+        2.873,
+        2.873
+       ],
+       "largestMoveOfAllMm": [
+        2.873,
+        2.873
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_TH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.235,
+        17.235
+       ],
+       "largestMoveOfAllMm": [
+        17.235,
+        17.235
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_DD": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.703,
+        6.703
+       ],
+       "largestMoveOfAllMm": [
+        6.703,
+        6.703
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_kk": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.49,
+        11.49
+       ],
+       "largestMoveOfAllMm": [
+        11.49,
+        11.49
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_CH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.788,
+        4.788
+       ],
+       "largestMoveOfAllMm": [
+        4.788,
+        4.788
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_SS": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.915,
+        1.915
+       ],
+       "largestMoveOfAllMm": [
+        1.915,
+        1.915
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_nn": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.722,
+        5.722
+       ],
+       "largestMoveOfAllMm": [
+        5.722,
+        5.722
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_RR": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.703,
+        6.703
+       ],
+       "largestMoveOfAllMm": [
+        6.703,
+        6.703
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_aa": {
+       "largestMoveAtThePointsThatRemainMm": [
+        28.725,
+        28.725
+       ],
+       "largestMoveOfAllMm": [
+        28.725,
+        28.725
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_E": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.363,
+        14.363
+       ],
+       "largestMoveOfAllMm": [
+        14.363,
+        14.363
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_I": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.703,
+        6.703
+       ],
+       "largestMoveOfAllMm": [
+        6.703,
+        6.703
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_O": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.15,
+        19.15
+       ],
+       "largestMoveOfAllMm": [
+        19.15,
+        19.15
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_U": {
+       "largestMoveAtThePointsThatRemainMm": [
+        8.618,
+        8.618
+       ],
+       "largestMoveOfAllMm": [
+        8.618,
+        8.618
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      }
+     }
+    },
+    "teeth_lower": {
+     "pointsA": 460,
+     "pointsB": 460,
+     "pointsThatRemain": 460,
+     "pointsOfBBeyondTheBalls": 460,
+     "ofThemRemain": 460,
+     "farthestAPointOfBBeyondTheBallsLiesFromAPointOfAMm": 0.0,
+     "mostApartOfAnyShapeAtThePointsBeyondTheBallsMm": 0.0,
+     "shapes": 18,
+     "shapesWithAPointApartOverTheBar": [],
+     "rows": {
+      "jawForward": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.097,
+        12.097
+       ],
+       "largestMoveOfAllMm": [
+        12.097,
+        12.097
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.912,
+        10.912
+       ],
+       "largestMoveOfAllMm": [
+        10.912,
+        10.912
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        10.909,
+        10.909
+       ],
+       "largestMoveOfAllMm": [
+        10.909,
+        10.909
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "jawOpen": {
+       "largestMoveAtThePointsThatRemainMm": [
+        47.638,
+        47.638
+       ],
+       "largestMoveOfAllMm": [
+        47.638,
+        47.638
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "tongueOut": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.291,
+        14.291
+       ],
+       "largestMoveOfAllMm": [
+        14.291,
+        14.291
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_FF": {
+       "largestMoveAtThePointsThatRemainMm": [
+        2.858,
+        2.858
+       ],
+       "largestMoveOfAllMm": [
+        2.858,
+        2.858
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_TH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.15,
+        17.15
+       ],
+       "largestMoveOfAllMm": [
+        17.15,
+        17.15
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_DD": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.669,
+        6.669
+       ],
+       "largestMoveOfAllMm": [
+        6.669,
+        6.669
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_kk": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.433,
+        11.433
+       ],
+       "largestMoveOfAllMm": [
+        11.433,
+        11.433
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_CH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.764,
+        4.764
+       ],
+       "largestMoveOfAllMm": [
+        4.764,
+        4.764
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_SS": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.906,
+        1.906
+       ],
+       "largestMoveOfAllMm": [
+        1.906,
+        1.906
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_nn": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.764,
+        4.764
+       ],
+       "largestMoveOfAllMm": [
+        4.764,
+        4.764
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_RR": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.669,
+        6.669
+       ],
+       "largestMoveOfAllMm": [
+        6.669,
+        6.669
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_aa": {
+       "largestMoveAtThePointsThatRemainMm": [
+        28.583,
+        28.583
+       ],
+       "largestMoveOfAllMm": [
+        28.583,
+        28.583
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_E": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.291,
+        14.291
+       ],
+       "largestMoveOfAllMm": [
+        14.291,
+        14.291
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_I": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.669,
+        6.669
+       ],
+       "largestMoveOfAllMm": [
+        6.669,
+        6.669
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_O": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.055,
+        19.055
+       ],
+       "largestMoveOfAllMm": [
+        19.055,
+        19.055
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_U": {
+       "largestMoveAtThePointsThatRemainMm": [
+        8.575,
+        8.575
+       ],
+       "largestMoveOfAllMm": [
+        8.575,
+        8.575
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      }
+     }
+    }
+   },
+   "ballsMiddlesMm": [
+    [
+     45.96,
+     0.14,
+     -18.0
+    ],
+    [
+     -46.2,
+     0.42,
+     -17.73
+    ]
+   ],
+   "beyondMm": 48.0
+  },
+  "rough": {
+   "a": "rough.0011d5b0.glb",
+   "b": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+   "nearMm": 0.005,
+   "withinMm": 0.01,
+   "meshes": {
+    "head": {
+     "pointsA": 6354,
+     "pointsB": 6206,
+     "pointsThatRemain": 5141,
+     "pointsOfBBeyondTheBalls": 5049,
+     "ofThemRemain": 5049,
+     "farthestAPointOfBBeyondTheBallsLiesFromAPointOfAMm": 0.0,
+     "mostApartOfAnyShapeAtThePointsBeyondTheBallsMm": 0.0,
+     "shapes": 57,
+     "shapesWithAPointApartOverTheBar": [
+      "eyeBlinkLeft",
+      "eyeLookDownLeft",
+      "eyeLookInLeft",
+      "eyeLookOutLeft",
+      "eyeLookUpLeft",
+      "eyeSquintLeft",
+      "eyeWideLeft",
+      "eyeBlinkRight",
+      "eyeLookDownRight",
+      "eyeLookInRight",
+      "eyeLookOutRight",
+      "eyeLookUpRight",
+      "eyeSquintRight",
+      "eyeWideRight",
+      "jawOpen",
+      "mouthLeft",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthStretchRight",
+      "mouthShrugUpper",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "viseme_FF",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I"
+     ],
+     "rows": {
+      "eyeBlinkLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        18.877,
+        6.748
+       ],
+       "largestMoveOfAllMm": [
+        42.741,
+        42.116
+       ],
+       "mostApartMm": 22.959,
+       "pointsApartOverTheBar": 3
+      },
+      "eyeLookDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.617,
+        3.45
+       ],
+       "largestMoveOfAllMm": [
+        10.428,
+        12.25
+       ],
+       "mostApartMm": 3.33,
+       "pointsApartOverTheBar": 7
+      },
+      "eyeLookInLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.384,
+        2.656
+       ],
+       "largestMoveOfAllMm": [
+        5.044,
+        5.054
+       ],
+       "mostApartMm": 2.777,
+       "pointsApartOverTheBar": 7
+      },
+      "eyeLookOutLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.572,
+        2.518
+       ],
+       "largestMoveOfAllMm": [
+        4.955,
+        4.886
+       ],
+       "mostApartMm": 2.412,
+       "pointsApartOverTheBar": 8
+      },
+      "eyeLookUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.326,
+        1.191
+       ],
+       "largestMoveOfAllMm": [
+        3.714,
+        4.506
+       ],
+       "mostApartMm": 1.137,
+       "pointsApartOverTheBar": 6
+      },
+      "eyeSquintLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.251,
+        4.228
+       ],
+       "largestMoveOfAllMm": [
+        9.666,
+        9.592
+       ],
+       "mostApartMm": 0.86,
+       "pointsApartOverTheBar": 14
+      },
+      "eyeWideLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.247,
+        1.184
+       ],
+       "largestMoveOfAllMm": [
+        3.732,
+        4.242
+       ],
+       "mostApartMm": 0.95,
+       "pointsApartOverTheBar": 3
+      },
+      "eyeBlinkRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        18.7,
+        7.014
+       ],
+       "largestMoveOfAllMm": [
+        43.461,
+        43.283
+       ],
+       "mostApartMm": 19.596,
+       "pointsApartOverTheBar": 4
+      },
+      "eyeLookDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.343,
+        0.94
+       ],
+       "largestMoveOfAllMm": [
+        9.525,
+        11.033
+       ],
+       "mostApartMm": 0.906,
+       "pointsApartOverTheBar": 4
+      },
+      "eyeLookInRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.113,
+        2.068
+       ],
+       "largestMoveOfAllMm": [
+        3.641,
+        3.702
+       ],
+       "mostApartMm": 1.341,
+       "pointsApartOverTheBar": 4
+      },
+      "eyeLookOutRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.771,
+        2.497
+       ],
+       "largestMoveOfAllMm": [
+        5.061,
+        5.16
+       ],
+       "mostApartMm": 1.746,
+       "pointsApartOverTheBar": 4
+      },
+      "eyeLookUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.168,
+        0.688
+       ],
+       "largestMoveOfAllMm": [
+        3.437,
+        4.307
+       ],
+       "mostApartMm": 0.67,
+       "pointsApartOverTheBar": 4
+      },
+      "eyeSquintRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.468,
+        3.475
+       ],
+       "largestMoveOfAllMm": [
+        8.609,
+        8.611
+       ],
+       "mostApartMm": 1.833,
+       "pointsApartOverTheBar": 6
+      },
+      "eyeWideRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.163,
+        0.526
+       ],
+       "largestMoveOfAllMm": [
+        3.185,
+        3.918
+       ],
+       "mostApartMm": 0.375,
+       "pointsApartOverTheBar": 4
+      },
+      "jawOpen": {
+       "largestMoveAtThePointsThatRemainMm": [
+        58.029,
+        58.029
+       ],
+       "largestMoveOfAllMm": [
+        58.029,
+        58.029
+       ],
+       "mostApartMm": 0.075,
+       "pointsApartOverTheBar": 12
+      },
+      "mouthFunnel": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.77,
+        15.77
+       ],
+       "largestMoveOfAllMm": [
+        15.77,
+        15.77
+       ],
+       "mostApartMm": 0.008,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthPucker": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.662,
+        16.662
+       ],
+       "largestMoveOfAllMm": [
+        16.662,
+        16.662
+       ],
+       "mostApartMm": 0.006,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        26.094,
+        26.094
+       ],
+       "largestMoveOfAllMm": [
+        26.094,
+        26.094
+       ],
+       "mostApartMm": 0.022,
+       "pointsApartOverTheBar": 6
+      },
+      "mouthSmileLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        28.295,
+        28.295
+       ],
+       "largestMoveOfAllMm": [
+        28.295,
+        28.295
+       ],
+       "mostApartMm": 0.074,
+       "pointsApartOverTheBar": 12
+      },
+      "mouthSmileRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        29.448,
+        29.448
+       ],
+       "largestMoveOfAllMm": [
+        29.448,
+        29.448
+       ],
+       "mostApartMm": 0.384,
+       "pointsApartOverTheBar": 8
+      },
+      "mouthFrownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        13.213,
+        13.213
+       ],
+       "largestMoveOfAllMm": [
+        13.213,
+        13.213
+       ],
+       "mostApartMm": 0.017,
+       "pointsApartOverTheBar": 2
+      },
+      "mouthFrownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.951,
+        11.951
+       ],
+       "largestMoveOfAllMm": [
+        11.951,
+        11.951
+       ],
+       "mostApartMm": 0.006,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthStretchLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.065,
+        16.065
+       ],
+       "largestMoveOfAllMm": [
+        16.065,
+        16.065
+       ],
+       "mostApartMm": 0.005,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthStretchRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.247,
+        15.247
+       ],
+       "largestMoveOfAllMm": [
+        15.247,
+        15.247
+       ],
+       "mostApartMm": 0.028,
+       "pointsApartOverTheBar": 1
+      },
+      "mouthRollLower": {
+       "largestMoveAtThePointsThatRemainMm": [
+        3.532,
+        3.532
+       ],
+       "largestMoveOfAllMm": [
+        3.532,
+        3.532
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthRollUpper": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.718,
+        5.718
+       ],
+       "largestMoveOfAllMm": [
+        5.718,
+        5.718
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthShrugLower": {
+       "largestMoveAtThePointsThatRemainMm": [
+        20.684,
+        20.684
+       ],
+       "largestMoveOfAllMm": [
+        20.684,
+        20.684
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthShrugUpper": {
+       "largestMoveAtThePointsThatRemainMm": [
+        13.401,
+        13.401
+       ],
+       "largestMoveOfAllMm": [
+        13.401,
+        13.401
+       ],
+       "mostApartMm": 0.02,
+       "pointsApartOverTheBar": 2
+      },
+      "mouthPressLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.995,
+        4.995
+       ],
+       "largestMoveOfAllMm": [
+        4.995,
+        4.995
+       ],
+       "mostApartMm": 0.012,
+       "pointsApartOverTheBar": 1
+      },
+      "mouthPressRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.931,
+        4.931
+       ],
+       "largestMoveOfAllMm": [
+        4.931,
+        4.931
+       ],
+       "mostApartMm": 0.012,
+       "pointsApartOverTheBar": 2
+      },
+      "mouthLowerDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.343,
+        6.343
+       ],
+       "largestMoveOfAllMm": [
+        6.343,
+        6.343
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthLowerDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.175,
+        6.175
+       ],
+       "largestMoveOfAllMm": [
+        6.175,
+        6.175
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthUpperUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.368,
+        16.368
+       ],
+       "largestMoveOfAllMm": [
+        16.368,
+        16.368
+       ],
+       "mostApartMm": 0.04,
+       "pointsApartOverTheBar": 7
+      },
+      "mouthUpperUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.453,
+        16.453
+       ],
+       "largestMoveOfAllMm": [
+        16.453,
+        16.453
+       ],
+       "mostApartMm": 0.061,
+       "pointsApartOverTheBar": 7
+      },
+      "browDownLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.257,
+        17.257
+       ],
+       "largestMoveOfAllMm": [
+        17.257,
+        17.257
+       ],
+       "mostApartMm": 1.008,
+       "pointsApartOverTheBar": 9
+      },
+      "browDownRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        16.514,
+        16.514
+       ],
+       "largestMoveOfAllMm": [
+        16.514,
+        16.514
+       ],
+       "mostApartMm": 0.103,
+       "pointsApartOverTheBar": 9
+      },
+      "browInnerUp": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.275,
+        11.275
+       ],
+       "largestMoveOfAllMm": [
+        11.275,
+        11.275
+       ],
+       "mostApartMm": 0.216,
+       "pointsApartOverTheBar": 16
+      },
+      "browOuterUpLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.532,
+        17.532
+       ],
+       "largestMoveOfAllMm": [
+        18.477,
+        18.489
+       ],
+       "mostApartMm": 1.427,
+       "pointsApartOverTheBar": 9
+      },
+      "browOuterUpRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.165,
+        19.165
+       ],
+       "largestMoveOfAllMm": [
+        19.165,
+        19.165
+       ],
+       "mostApartMm": 0.327,
+       "pointsApartOverTheBar": 7
+      },
+      "cheekSquintLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.043,
+        17.043
+       ],
+       "largestMoveOfAllMm": [
+        17.043,
+        17.043
+       ],
+       "mostApartMm": 1.28,
+       "pointsApartOverTheBar": 18
+      },
+      "cheekSquintRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.606,
+        17.606
+       ],
+       "largestMoveOfAllMm": [
+        17.606,
+        17.606
+       ],
+       "mostApartMm": 1.703,
+       "pointsApartOverTheBar": 15
+      },
+      "noseSneerLeft": {
+       "largestMoveAtThePointsThatRemainMm": [
+        22.386,
+        22.386
+       ],
+       "largestMoveOfAllMm": [
+        22.386,
+        22.386
+       ],
+       "mostApartMm": 0.155,
+       "pointsApartOverTheBar": 16
+      },
+      "noseSneerRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        22.185,
+        22.185
+       ],
+       "largestMoveOfAllMm": [
+        22.185,
+        22.185
+       ],
+       "mostApartMm": 1.269,
+       "pointsApartOverTheBar": 10
+      },
+      "viseme_PP": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.528,
+        6.528
+       ],
+       "largestMoveOfAllMm": [
+        6.528,
+        6.528
+       ],
+       "mostApartMm": 0.007,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_FF": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.58,
+        6.58
+       ],
+       "largestMoveOfAllMm": [
+        6.58,
+        6.58
+       ],
+       "mostApartMm": 0.012,
+       "pointsApartOverTheBar": 2
+      },
+      "viseme_TH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        21.888,
+        21.888
+       ],
+       "largestMoveOfAllMm": [
+        21.888,
+        21.888
+       ],
+       "mostApartMm": 0.003,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_DD": {
+       "largestMoveAtThePointsThatRemainMm": [
+        9.554,
+        9.554
+       ],
+       "largestMoveOfAllMm": [
+        9.554,
+        9.554
+       ],
+       "mostApartMm": 0.007,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_kk": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.58,
+        14.58
+       ],
+       "largestMoveOfAllMm": [
+        14.58,
+        14.58
+       ],
+       "mostApartMm": 0.003,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_CH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.099,
+        14.099
+       ],
+       "largestMoveOfAllMm": [
+        14.099,
+        14.099
+       ],
+       "mostApartMm": 0.011,
+       "pointsApartOverTheBar": 2
+      },
+      "viseme_SS": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.647,
+        11.647
+       ],
+       "largestMoveOfAllMm": [
+        11.647,
+        11.647
+       ],
+       "mostApartMm": 0.041,
+       "pointsApartOverTheBar": 9
+      },
+      "viseme_nn": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.616,
+        6.616
+       ],
+       "largestMoveOfAllMm": [
+        6.616,
+        6.616
+       ],
+       "mostApartMm": 0.002,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_RR": {
+       "largestMoveAtThePointsThatRemainMm": [
+        12.348,
+        12.348
+       ],
+       "largestMoveOfAllMm": [
+        12.348,
+        12.348
+       ],
+       "mostApartMm": 0.001,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_aa": {
+       "largestMoveAtThePointsThatRemainMm": [
+        36.058,
+        36.058
+       ],
+       "largestMoveOfAllMm": [
+        36.058,
+        36.058
+       ],
+       "mostApartMm": 0.025,
+       "pointsApartOverTheBar": 3
+      },
+      "viseme_E": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.487,
+        17.487
+       ],
+       "largestMoveOfAllMm": [
+        17.487,
+        17.487
+       ],
+       "mostApartMm": 0.034,
+       "pointsApartOverTheBar": 5
+      },
+      "viseme_I": {
+       "largestMoveAtThePointsThatRemainMm": [
+        15.036,
+        15.036
+       ],
+       "largestMoveOfAllMm": [
+        15.036,
+        15.036
+       ],
+       "mostApartMm": 0.059,
+       "pointsApartOverTheBar": 11
+      },
+      "viseme_O": {
+       "largestMoveAtThePointsThatRemainMm": [
+        25.46,
+        25.46
+       ],
+       "largestMoveOfAllMm": [
+        25.46,
+        25.46
+       ],
+       "mostApartMm": 0.005,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_U": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.108,
+        17.108
+       ],
+       "largestMoveOfAllMm": [
+        17.108,
+        17.108
+       ],
+       "mostApartMm": 0.007,
+       "pointsApartOverTheBar": 0
+      }
+     }
+    },
+    "mouth": {
+     "pointsA": 868,
+     "pointsB": 868,
+     "pointsThatRemain": 868,
+     "pointsOfBBeyondTheBalls": 868,
+     "ofThemRemain": 868,
+     "farthestAPointOfBBeyondTheBallsLiesFromAPointOfAMm": 0.0,
+     "mostApartOfAnyShapeAtThePointsBeyondTheBallsMm": 0.0,
+     "shapes": 15,
+     "shapesWithAPointApartOverTheBar": [],
+     "rows": {
+      "jawOpen": {
+       "largestMoveAtThePointsThatRemainMm": [
+        47.664,
+        47.664
+       ],
+       "largestMoveOfAllMm": [
+        47.664,
+        47.664
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_FF": {
+       "largestMoveAtThePointsThatRemainMm": [
+        2.86,
+        2.86
+       ],
+       "largestMoveOfAllMm": [
+        2.86,
+        2.86
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_TH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        17.159,
+        17.159
+       ],
+       "largestMoveOfAllMm": [
+        17.159,
+        17.159
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_DD": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.673,
+        6.673
+       ],
+       "largestMoveOfAllMm": [
+        6.673,
+        6.673
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_kk": {
+       "largestMoveAtThePointsThatRemainMm": [
+        11.439,
+        11.439
+       ],
+       "largestMoveOfAllMm": [
+        11.439,
+        11.439
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_CH": {
+       "largestMoveAtThePointsThatRemainMm": [
+        4.766,
+        4.766
+       ],
+       "largestMoveOfAllMm": [
+        4.766,
+        4.766
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_SS": {
+       "largestMoveAtThePointsThatRemainMm": [
+        1.907,
+        1.907
+       ],
+       "largestMoveOfAllMm": [
+        1.907,
+        1.907
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_nn": {
+       "largestMoveAtThePointsThatRemainMm": [
+        5.729,
+        5.729
+       ],
+       "largestMoveOfAllMm": [
+        5.729,
+        5.729
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_RR": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.673,
+        6.673
+       ],
+       "largestMoveOfAllMm": [
+        6.673,
+        6.673
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_aa": {
+       "largestMoveAtThePointsThatRemainMm": [
+        28.598,
+        28.598
+       ],
+       "largestMoveOfAllMm": [
+        28.598,
+        28.598
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_E": {
+       "largestMoveAtThePointsThatRemainMm": [
+        14.299,
+        14.299
+       ],
+       "largestMoveOfAllMm": [
+        14.299,
+        14.299
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_I": {
+       "largestMoveAtThePointsThatRemainMm": [
+        6.673,
+        6.673
+       ],
+       "largestMoveOfAllMm": [
+        6.673,
+        6.673
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_O": {
+       "largestMoveAtThePointsThatRemainMm": [
+        19.066,
+        19.066
+       ],
+       "largestMoveOfAllMm": [
+        19.066,
+        19.066
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "viseme_U": {
+       "largestMoveAtThePointsThatRemainMm": [
+        8.58,
+        8.58
+       ],
+       "largestMoveOfAllMm": [
+        8.58,
+        8.58
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      },
+      "mouthSmileRight": {
+       "largestMoveAtThePointsThatRemainMm": [
+        0.526,
+        0.526
+       ],
+       "largestMoveOfAllMm": [
+        0.526,
+        0.526
+       ],
+       "mostApartMm": 0.0,
+       "pointsApartOverTheBar": 0
+      }
+     }
+    }
+   },
+   "ballsMiddlesMm": [
+    [
+     45.96,
+     0.14,
+     -18.39
+    ],
+    [
+     -46.2,
+     0.42,
+     -18.12
+    ]
+   ],
+   "beyondMm": 48.0
+  }
+ }
+}

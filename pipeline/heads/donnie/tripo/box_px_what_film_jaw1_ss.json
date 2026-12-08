@@ -1,0 +1,463 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+ "still": {
+  "file": "film.jaw1.ss.png",
+  "sha256": "82751568421d7e2c48c3e856a53c900a3a66cba5a35197bfa97b128d07cdefbd"
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+  "tier": "film"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "mix": "jawOpen1",
+ "box": [
+  700,
+  555,
+  885,
+  725
+ ],
+ "pxOfTheBox": 31450,
+ "rules": {
+  "blackUnder": 60,
+  "darkUnder": 300,
+  "paleOver": 600,
+  "nearBlackIsLumUnder": 30.0,
+  "litIsLumOfAtLeast": 60.0
+ },
+ "kinds": {
+  "the skin": {
+   "px": 24401,
+   "black": 718,
+   "dark": 2471,
+   "pale": 2237,
+   "lumUnderNearBlack": 1157,
+   "lumOfLitOrMore": 22519,
+   "litOrMoreOnRowsThatOwnTexels": 22519,
+   "meanColour": [
+    209.7,
+    147.3,
+    116.9
+   ],
+   "rowsWithTheMostPx": {
+    "15307": 69,
+    "15297": 68,
+    "6074": 61,
+    "15306": 61,
+    "5977": 54,
+    "3": 53,
+    "6076": 50,
+    "1892": 50
+   },
+   "meanDrawnLumOverThePaints": 0.999
+  },
+  "the head's own lining": {
+   "px": 3816,
+   "black": 3555,
+   "dark": 3681,
+   "pale": 7,
+   "lumUnderNearBlack": 3570,
+   "lumOfLitOrMore": 189,
+   "litOrMoreOnRowsThatOwnTexels": 0,
+   "meanColour": [
+    12.3,
+    6.7,
+    5.3
+   ],
+   "rowsWithTheMostPx": {
+    "24040": 215,
+    "24039": 203,
+    "22054": 201,
+    "22055": 195,
+    "24501": 183,
+    "22510": 179,
+    "22509": 178,
+    "24502": 172
+   },
+   "meanDrawnLumOverThePaints": 0.058
+  },
+  "no triangle": {
+   "px": 2276,
+   "black": 350,
+   "dark": 442,
+   "pale": 1810,
+   "lumUnderNearBlack": 380,
+   "lumOfLitOrMore": 1856,
+   "litOrMoreOnRowsThatOwnTexels": 0,
+   "meanColour": [
+    200.1,
+    176.3,
+    163.3
+   ],
+   "rowsWithTheMostPx": {
+    "None": 2276
+   },
+   "meanDrawnLumOverThePaints": null
+  },
+  "another draw: gums": {
+   "px": 731,
+   "black": 525,
+   "dark": 713,
+   "pale": 0,
+   "lumUnderNearBlack": 599,
+   "lumOfLitOrMore": 37,
+   "litOrMoreOnRowsThatOwnTexels": 0,
+   "meanColour": [
+    31.7,
+    11.9,
+    8.2
+   ],
+   "rowsWithTheMostPx": {
+    "1293": 55,
+    "1294": 46,
+    "989": 41,
+    "1295": 40,
+    "1296": 39,
+    "1005": 38,
+    "1277": 36,
+    "1023": 36
+   },
+   "meanDrawnLumOverThePaints": null
+  },
+  "another draw: teeth_lower": {
+   "px": 182,
+   "black": 0,
+   "dark": 1,
+   "pale": 69,
+   "lumUnderNearBlack": 0,
+   "lumOfLitOrMore": 182,
+   "litOrMoreOnRowsThatOwnTexels": 0,
+   "meanColour": [
+    227.1,
+    182.6,
+    146.6
+   ],
+   "rowsWithTheMostPx": {
+    "772": 6,
+    "771": 5,
+    "693": 5,
+    "753": 5,
+    "690": 4,
+    "683": 4,
+    "692": 4,
+    "603": 4
+   },
+   "meanDrawnLumOverThePaints": null
+  },
+  "a skin row from under the skin at rest, no skin close behind": {
+   "px": 42,
+   "black": 0,
+   "dark": 0,
+   "pale": 0,
+   "lumUnderNearBlack": 0,
+   "lumOfLitOrMore": 42,
+   "litOrMoreOnRowsThatOwnTexels": 42,
+   "meanColour": [
+    214.9,
+    151.2,
+    116.5
+   ],
+   "rowsWithTheMostPx": {
+    "3279": 7,
+    "14951": 7,
+    "1786": 6,
+    "3260": 5,
+    "1785": 4,
+    "1879": 3,
+    "3278": 2,
+    "1885": 2
+   },
+   "meanDrawnLumOverThePaints": 1.022
+  },
+  "a row that lies under the skin at rest": {
+   "px": 2,
+   "black": 0,
+   "dark": 0,
+   "pale": 0,
+   "lumUnderNearBlack": 0,
+   "lumOfLitOrMore": 2,
+   "litOrMoreOnRowsThatOwnTexels": 0,
+   "meanColour": [
+    230.0,
+    146.0,
+    114.0
+   ],
+   "rowsWithTheMostPx": {
+    "19938": 1,
+    "23601": 1
+   },
+   "meanDrawnLumOverThePaints": 1.16
+  }
+ },
+ "blackPxByKind": {
+  "the head's own lining": 3555,
+  "the skin": 718,
+  "another draw: gums": 525,
+  "no triangle": 350
+ },
+ "darkPxByKind": {
+  "the head's own lining": 3681,
+  "the skin": 2471,
+  "another draw: gums": 713,
+  "no triangle": 442,
+  "another draw: teeth_lower": 1
+ },
+ "trianglesThatOwnTexels": 18675,
+ "pxNotTheSkinsFront": [
+  {
+   "at": [
+    845,
+    591
+   ],
+   "colour": [
+    248,
+    148,
+    120
+   ],
+   "what": "a row that lies under the skin at rest",
+   "row": 19938,
+   "skinBehindMm": 0.11
+  },
+  {
+   "at": [
+    854,
+    637
+   ],
+   "colour": [
+    212,
+    144,
+    108
+   ],
+   "what": "a row that lies under the skin at rest",
+   "row": 23601,
+   "skinBehindMm": 0.02
+  }
+ ],
+ "skinRowsFromUnderTheSkinByMmUnderItAtRest": {
+  "0 to 2": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  },
+  "2 to 5": {
+   "px": 5,
+   "lit": 5,
+   "nearBlack": 0,
+   "boxOfTheLit": [
+    700,
+    616,
+    702,
+    623
+   ],
+   "meanColourOfTheLit": [
+    215.4,
+    149.2,
+    113.4
+   ],
+   "litRowsWithTheMostPx": {
+    "3260": 5
+   }
+  },
+  "5 to 10": {
+   "px": 3,
+   "lit": 3,
+   "nearBlack": 0,
+   "boxOfTheLit": [
+    720,
+    671,
+    723,
+    676
+   ],
+   "meanColourOfTheLit": [
+    215.7,
+    163.0,
+    124.7
+   ],
+   "litRowsWithTheMostPx": {
+    "2752": 2,
+    "2757": 1
+   }
+  },
+  "10 to 20": {
+   "px": 20,
+   "lit": 20,
+   "nearBlack": 0,
+   "boxOfTheLit": [
+    700,
+    603,
+    705,
+    634
+   ],
+   "meanColourOfTheLit": [
+    211.3,
+    145.1,
+    109.3
+   ],
+   "litRowsWithTheMostPx": {
+    "3279": 7,
+    "1786": 6,
+    "1785": 4,
+    "1879": 3
+   }
+  },
+  "20 to 1000": {
+   "px": 14,
+   "lit": 14,
+   "nearBlack": 0,
+   "boxOfTheLit": [
+    700,
+    609,
+    749,
+    724
+   ],
+   "meanColourOfTheLit": [
+    219.6,
+    158.0,
+    126.2
+   ],
+   "litRowsWithTheMostPx": {
+    "14951": 7,
+    "3278": 2,
+    "1885": 2,
+    "3277": 1,
+    "3259": 1,
+    "1778": 1
+   }
+  }
+ },
+ "pieces": [
+  {
+   "box": [
+    746,
+    555,
+    855,
+    613
+   ],
+   "px": 4730,
+   "pxByKind": {
+    "the head's own lining": 3816,
+    "another draw: gums": 731,
+    "another draw: teeth_lower": 182,
+    "a row that lies under the skin at rest": 1
+   },
+   "black": 4080,
+   "dark": 4395,
+   "pale": 76,
+   "lumUnderNearBlack": 4169,
+   "lumUnderNearBlackByKind": {
+    "the head's own lining": 3570,
+    "another draw: gums": 599
+   },
+   "rowsWithTheMostPx": {
+    "a row that lies under the skin at rest": {
+     "19938": 1
+    },
+    "another draw: gums": {
+     "1293": 55,
+     "1294": 46,
+     "989": 41,
+     "1295": 40,
+     "1296": 39,
+     "1005": 38
+    },
+    "another draw: teeth_lower": {
+     "772": 6,
+     "771": 5,
+     "693": 5,
+     "753": 5,
+     "690": 4,
+     "683": 4
+    },
+    "the head's own lining": {
+     "24040": 215,
+     "24039": 203,
+     "22054": 201,
+     "22055": 195,
+     "24501": 183,
+     "22510": 179
+    }
+   },
+   "touchesNoTriangle": false
+  }
+ ],
+ "theOpening": {
+  "box": [
+   746,
+   555,
+   855,
+   613
+  ],
+  "px": 4730
+ },
+ "skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest": {
+  "0 to 2": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  },
+  "2 to 5": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  },
+  "5 to 10": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  },
+  "10 to 20": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  },
+  "20 to 1000": {
+   "px": 0,
+   "lit": 0,
+   "nearBlack": 0,
+   "boxOfTheLit": null,
+   "meanColourOfTheLit": null,
+   "litRowsWithTheMostPx": {}
+  }
+ },
+ "skinDrawnInsideTheOpening": {
+  "runsOfAtMostPx": 10,
+  "groupsOfAtLeastPx": 3,
+  "px": 0,
+  "pxInSmallerGroupsNotCounted": 1,
+  "groups": [],
+  "meanColour": null,
+  "rowsWithTheMostPx": {},
+  "pxByRunsOfAtMostPx": {
+   "6": 0,
+   "10": 0,
+   "14": 0
+  }
+ }
+}

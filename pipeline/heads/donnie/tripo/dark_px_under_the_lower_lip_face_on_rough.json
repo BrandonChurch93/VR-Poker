@@ -1,0 +1,359 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+ "stills": "pipeline/heads/donnie/tripo/ring_still.mjs --face",
+ "says": "under the lower lip's lower edge, his look held on the player, from the seat at 26.3 handed to setCamera; a = merge 30's pair, b = the named pair",
+ "readings": {
+  "rough, widest, R+G+B under 30": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+   "box": [
+    583,
+    536,
+    656,
+    595
+   ],
+   "darkUnder": 30,
+   "a": {
+    "still": "m30.rough.widest.png",
+    "sha256": "c85ca996b1465d431f8fc8bb5f1e69f1326d9ec4e7c3cdbd234ab9ce519369f6",
+    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "widest speech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "viseme_aa": 2
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "b": {
+    "still": "named.rough.widest.png",
+    "sha256": "e15e05c892c9eb5f987daad015ef7252b2711ab388d2c5f29e87ef1ff67761b6",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "widest speech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "viseme_aa": 2
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "pxOfTheBoxThatDiffer": 0,
+   "pxOfTheBox": 4307
+  },
+  "rough, widest, R+G+B under 60": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+   "box": [
+    583,
+    536,
+    656,
+    595
+   ],
+   "darkUnder": 60,
+   "a": {
+    "still": "m30.rough.widest.png",
+    "sha256": "c85ca996b1465d431f8fc8bb5f1e69f1326d9ec4e7c3cdbd234ab9ce519369f6",
+    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "widest speech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "viseme_aa": 2
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "b": {
+    "still": "named.rough.widest.png",
+    "sha256": "e15e05c892c9eb5f987daad015ef7252b2711ab388d2c5f29e87ef1ff67761b6",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "widest speech",
+     "shapes": {
+      "viseme_aa": 1,
+      "jawOpen": 0.749
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "viseme_aa": 2
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "pxOfTheBoxThatDiffer": 0,
+   "pxOfTheBox": 4307
+  },
+  "rough, laugh, R+G+B under 30": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+   "box": [
+    583,
+    496,
+    656,
+    595
+   ],
+   "darkUnder": 30,
+   "a": {
+    "still": "m30.rough.laugh.png",
+    "sha256": "7dee6f6628ffe222039bc4493b25cbb6a67f309f791082a8390170af389d6a76",
+    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "the laugh's peak",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "b": {
+    "still": "named.rough.laugh.png",
+    "sha256": "57ac30bc991b30bb9302daba0a3f3b684044c34667a2c60e3cf90fc3ac4bf88c",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "the laugh's peak",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "pxOfTheBoxThatDiffer": 0,
+   "pxOfTheBox": 7227
+  },
+  "rough, laugh, R+G+B under 60": {
+   "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+   "box": [
+    583,
+    496,
+    656,
+    595
+   ],
+   "darkUnder": 60,
+   "a": {
+    "still": "m30.rough.laugh.png",
+    "sha256": "7dee6f6628ffe222039bc4493b25cbb6a67f309f791082a8390170af389d6a76",
+    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "the laugh's peak",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "b": {
+    "still": "named.rough.laugh.png",
+    "sha256": "57ac30bc991b30bb9302daba0a3f3b684044c34667a2c60e3cf90fc3ac4bf88c",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "face": {
+     "name": "the laugh's peak",
+     "shapes": {
+      "jawOpen": 0.5,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "nearBlackPx": 0,
+    "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+   },
+   "pxOfTheBoxThatDiffer": 0,
+   "pxOfTheBox": 7227
+  }
+ }
+}

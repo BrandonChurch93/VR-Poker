@@ -1,0 +1,19 @@
+{
+ "commit": "c8f839f021938e0b8723b32abfb2bde5d72a422a",
+ "changes": 0,
+ "what": "B546 (2): the rough file's part check shown failing once. A copy of public/assets/men/donnie-head.rough.glb in which the mustache's points (part 10) say skin (0) in _PART was put in the shipped file's place, the tests run, and the true file put back (git status empty before and after).",
+ "MEASURED": {
+  "tampered": "points of part 10 now saying skin: 160",
+  "testsWithTheTamperedFile": [
+   "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "FAIL   unit  pipeline/heads/donnie/head.test.mjs > Donnie's rough head, as shipped (public/assets/men/donnie-head.rough.glb) > carries the parts the page looks for, by name",
+   "AssertionError: head: points of mustache: expected 0 to be greater than 20",
+   "Test Files  1 failed (1)",
+   "Tests  1 failed | 12 passed (13)"
+  ],
+  "testsWithTheTrueFileBack": [
+   "Test Files  1 passed (1)",
+   "Tests  13 passed (13)"
+  ]
+ }
+}

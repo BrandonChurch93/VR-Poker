@@ -1,0 +1,98 @@
+{
+ "file": "donnie_head_tripo_5b6fceb5.glb",
+ "points": 2547792,
+ "triangles": 4995584,
+ "irises": {
+  "left": {
+   "middle": [
+    0.08587,
+    0.51874,
+    0.21365
+   ],
+   "front": 0.21544,
+   "darkPoints": 417,
+   "widthUnits": 0.02334,
+   "heightUnits": 0.0238
+  },
+  "right": {
+   "middle": [
+    -0.08826,
+    0.51901,
+    0.21383
+   ],
+   "front": 0.21556,
+   "darkPoints": 422,
+   "widthUnits": 0.02387,
+   "heightUnits": 0.02377
+  }
+ },
+ "mmAUnit": 529.262,
+ "rollDeg": -0.089,
+ "yawDeg": -0.041,
+ "levelled": true,
+ "originInTheFilesUnits": [
+  -0.0012,
+  0.51888,
+  0.2155
+ ],
+ "irisFrontMm": 6.0,
+ "boxMm": {
+  "min": [
+   -263.5,
+   -274.7,
+   -274.1
+  ],
+  "max": [
+   265.8,
+   176.7,
+   57.9
+  ]
+ },
+ "clothes": {
+  "rule": "kinds [7, 8, 9] of donnie.kinds.tri.npz",
+  "pointsOfClothColour": 1082553,
+  "trianglesCutAsClothes": 2105028,
+  "trianglesOfClothColourKept": 4487,
+  "trianglesDroppedAsLoosePieces": 0
+ },
+ "source": {
+  "points": 1474634,
+  "triangles": 2890556,
+  "boxMm": {
+   "min": [
+    -128.4,
+    -210.2,
+    -256.5
+   ],
+   "max": [
+    128.2,
+    176.7,
+    57.9
+   ]
+  }
+ },
+ "tiers": {
+  "film": {
+   "points": 29927,
+   "triangles": 37999,
+   "pointsBeforeTheSeams": 19124,
+   "charts": 1256,
+   "atlasPx": [
+    1993,
+    1989
+   ],
+   "filled": 0.728
+  },
+  "rough": {
+   "points": 7942,
+   "triangles": 8999,
+   "pointsBeforeTheSeams": 4565,
+   "charts": 492,
+   "atlasPx": [
+    1078,
+    1066
+   ],
+   "filled": 0.734
+  }
+ }
+}

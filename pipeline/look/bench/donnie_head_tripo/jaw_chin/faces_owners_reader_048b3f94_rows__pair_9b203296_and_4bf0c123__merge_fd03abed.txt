@@ -1,0 +1,97 @@
+
+ RUN  v4.1.12 /tmp/w/j2
+
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows
+MEASURED B1252 Vince film laugh | L: rat=0.407 low=0.556±0.09 up=0.037±0.09 maxH/pupil=1.18@0.27D | R: rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.31D | dMouthOpen=0.2456 IOD (24.72mm) mouthGap=0.2643 IOD (26.61mm)
+MEASURED B1252 Vince rough laugh | L: rat=0.370 low=0.593±0.09 up=0.037±0.09 maxH/pupil=1.30@0.22D | R: rat=0.407 low=0.556±0.09 up=0.037±0.09 maxH/pupil=1.09@-0.34D | dMouthOpen=0.2395 IOD (24.11mm) mouthGap=0.2676 IOD (26.94mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Sal smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Sal film smile | L: pic rat=0.667 (66.7%) low=0.333±0.09 up=0.000±0.09 maxH/pupil=1.10@-0.01D | R: pic rat=0.684 (68.4%) low=0.316±0.09 up=0.000±0.09 maxH/pupil=1.08@-0.04D | oldVertex(film): lidOpen=74.7% L rat=0.511 low=0.489 up=0.000, R rat=0.494 low=0.519 up=-0.014 | mouth: dOpen=0.2325 IOD (19.22mm) gap=0.2624 IOD (21.69mm)
+MEASURED B1252 Sal rough smile | L: pic rat=0.706 (70.6%) low=0.353±0.09 up=-0.059±0.09 maxH/pupil=1.08@0.02D | R: pic rat=0.667 (66.7%) low=0.389±0.09 up=-0.056±0.09 maxH/pupil=1.08@-0.15D | oldVertex(film): lidOpen=74.7% L rat=0.511 low=0.489 up=0.000, R rat=0.494 low=0.519 up=-0.014 | mouth: dOpen=0.2333 IOD (19.28mm) gap=0.3087 IOD (25.51mm)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Sal (F1.03): peak lid opening in [0.536, 0.736], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Sal (F1.03) film laugh | L: pic rat=0.600 low=0.400±0.09 up=0.000±0.09 maxH/pupil=1.00@0.01D | R: pic rat=0.579 low=0.421±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.10D | oldVertex(film): L rat=0.317 low=0.658 up=0.025, R rat=0.299 low=0.679 up=0.022 | mouth: dOpen=0.2711 IOD (22.40mm) gap=0.2937 IOD (24.27mm)
+MEASURED B1252 Sal (F1.03) rough laugh | L: pic rat=0.588 low=0.412±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.556 low=0.444±0.09 up=0.000±0.09 maxH/pupil=1.10@-0.10D | oldVertex(film): L rat=0.317 low=0.658 up=0.025, R rat=0.299 low=0.679 up=0.022 | mouth: dOpen=0.2717 IOD (22.45mm) gap=0.3435 IOD (28.39mm)
+
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth
+MEASURED B1252 Donnie film laugh | L: rat=0.615 low=0.231±0.09 up=0.154±0.09 maxH/pupil=1.00@-0.00D | R: rat=0.538 low=0.269±0.09 up=0.192±0.09 maxH/pupil=1.14@0.03D | dMouthOpen=0.3557 IOD (30.65mm) mouthGap=0.3495 IOD (30.12mm)
+MEASURED B1252 Donnie rough laugh | L: rat=0.600 low=0.240±0.09 up=0.160±0.09 maxH/pupil=1.07@-0.01D | R: rat=0.600 low=0.240±0.09 up=0.160±0.09 maxH/pupil=1.07@-0.07D | dMouthOpen=0.3699 IOD (32.14mm) mouthGap=0.3312 IOD (28.78mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Sal scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Sal film scowl | L: pic rat=0.867 (86.7%) low=0.133±0.09 up=0.000±0.09 maxH/pupil=1.15@0.03D | R: pic rat=0.895 (89.5%) low=0.105±0.09 up=0.000±0.09 maxH/pupil=1.06@-0.05D | oldVertex(film): lidOpen=92.1% L rat=0.839 low=0.134 up=0.027, R rat=0.829 low=0.211 up=-0.040 | mouth: dOpen=-0.0281 IOD (-2.32mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Sal rough scowl | L: pic rat=0.765 (76.5%) low=0.118±0.09 up=0.118±0.09 maxH/pupil=1.15@0.05D | R: pic rat=0.778 (77.8%) low=0.278±0.09 up=-0.056±0.09 maxH/pupil=1.07@-0.08D | oldVertex(film): lidOpen=92.1% L rat=0.839 low=0.134 up=0.027, R rat=0.829 low=0.211 up=-0.040 | mouth: dOpen=-0.0317 IOD (-2.62mm) gap=0.0000 IOD (0.00mm)
+
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth
+MEASURED B1252 Sal film laugh | L: rat=0.600 low=0.400±0.09 up=0.000±0.09 maxH/pupil=1.00@0.01D | R: rat=0.579 low=0.368±0.09 up=0.053±0.09 maxH/pupil=1.09@-0.09D | dMouthOpen=0.2711 IOD (22.40mm) mouthGap=0.2937 IOD (24.27mm)
+MEASURED B1252 Sal rough laugh | L: rat=0.588 low=0.412±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.01D | R: rat=0.556 low=0.444±0.09 up=0.000±0.09 maxH/pupil=1.10@-0.10D | dMouthOpen=0.2717 IOD (22.45mm) mouthGap=0.3435 IOD (28.39mm)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.407 low=0.556±0.09 up=0.037±0.09 maxH/pupil=1.18@0.27D | R: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.35D | oldVertex(film): L rat=0.300 low=0.666 up=0.033, R rat=0.291 low=0.672 up=0.036 | mouth: dOpen=0.2456 IOD (24.72mm) gap=0.2643 IOD (26.61mm)
+MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.370 low=0.593±0.09 up=0.037±0.09 maxH/pupil=1.30@0.22D | R: pic rat=0.407 low=0.556±0.09 up=0.037±0.09 maxH/pupil=1.18@-0.32D | oldVertex(film): L rat=0.300 low=0.666 up=0.033, R rat=0.291 low=0.672 up=0.036 | mouth: dOpen=0.2395 IOD (24.11mm) gap=0.2676 IOD (26.94mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333±0.09 up=0.000±0.09 maxH/pupil=1.06@0.06D | R: pic rat=0.704 (70.4%) low=0.333±0.09 up=-0.037±0.09 maxH/pupil=1.00@-0.08D | oldVertex(film): lidOpen=74.4% L rat=0.633 low=0.376 up=-0.009, R rat=0.629 low=0.380 up=-0.009 | mouth: dOpen=-0.0070 IOD (-0.71mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333±0.09 up=0.000±0.09 maxH/pupil=1.00@0.00D | R: pic rat=0.704 (70.4%) low=0.296±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.18D | oldVertex(film): lidOpen=74.4% L rat=0.633 low=0.376 up=-0.009, R rat=0.629 low=0.380 up=-0.009 | mouth: dOpen=-0.0123 IOD (-1.24mm) gap=0.0000 IOD (0.00mm)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Donnie (F1.33): peak lid opening in [0.495, 0.695], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Donnie (F1.33) film laugh | L: pic rat=0.615 low=0.231±0.09 up=0.154±0.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.577 low=0.231±0.09 up=0.192±0.09 maxH/pupil=1.07@0.02D | oldVertex(film): L rat=0.379 low=0.422 up=0.199, R rat=0.485 low=0.332 up=0.183 | mouth: dOpen=0.3557 IOD (30.65mm) gap=0.3495 IOD (30.12mm)
+MEASURED B1252 Donnie (F1.33) rough laugh | L: pic rat=0.600 low=0.240±0.09 up=0.160±0.09 maxH/pupil=1.07@-0.02D | R: pic rat=0.600 low=0.240±0.09 up=0.160±0.09 maxH/pupil=1.07@-0.07D | oldVertex(film): L rat=0.379 low=0.422 up=0.199, R rat=0.485 low=0.332 up=0.183 | mouth: dOpen=0.3699 IOD (32.14mm) gap=0.3312 IOD (28.78mm)
+
+ ✓  unit  tests/faces.laugh-squeeze.test.ts (3 tests) 1200ms
+     ✓ Sal (F1.03): peak lid opening in [0.536, 0.736], brow direction, and lower-lid/cheek lift  442ms
+     ✓ Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift  494ms
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Vince film scowl | L: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.04@-0.13D | oldVertex(film): lidOpen=94.4% L rat=0.926 low=0.038 up=0.036, R rat=0.924 low=0.038 up=0.039 | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Vince rough scowl | L: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.963 (96.3%) low=0.000±0.09 up=0.037±0.09 maxH/pupil=1.08@-0.17D | oldVertex(film): lidOpen=94.4% L rat=0.926 low=0.038 up=0.036, R rat=0.924 low=0.038 up=0.039 | mouth: dOpen=-0.0227 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)
+
+ ❯  unit  tests/faces.laugh-shapes.test.ts (6 tests | 3 failed) 1445ms
+     ✓ Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows 235ms
+     × Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth 218ms
+     × Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth 350ms
+     ✓ Sal: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers)  374ms
+     × Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) 83ms
+     ✓ Donnie: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) 169ms
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Donnie film smile | L: pic rat=0.731 (73.1%) low=0.154±0.09 up=0.115±0.09 maxH/pupil=1.11@0.03D | R: pic rat=0.769 (76.9%) low=0.115±0.09 up=0.115±0.09 maxH/pupil=1.00@-0.01D | oldVertex(film): lidOpen=71.8% L rat=0.588 low=0.272 up=0.140, R rat=0.664 low=0.213 up=0.123 | mouth: dOpen=0.0165 IOD (1.42mm) gap=0.0152 IOD (1.31mm)
+MEASURED B1252 Donnie rough smile | L: pic rat=0.720 (72.0%) low=0.160±0.09 up=0.120±0.09 maxH/pupil=1.06@-0.04D | R: pic rat=0.760 (76.0%) low=0.120±0.09 up=0.120±0.09 maxH/pupil=1.05@-0.07D | oldVertex(film): lidOpen=71.8% L rat=0.588 low=0.272 up=0.140, R rat=0.664 low=0.213 up=0.123 | mouth: dOpen=0.0141 IOD (1.22mm) gap=0.0054 IOD (0.47mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Donnie film scowl | L: pic rat=0.885 (88.5%) low=0.000±0.09 up=0.115±0.09 maxH/pupil=1.04@0.04D | R: pic rat=0.846 (84.6%) low=0.000±0.09 up=0.154±0.09 maxH/pupil=1.05@-0.04D | oldVertex(film): lidOpen=89.1% L rat=0.835 low=0.057 up=0.108, R rat=0.834 low=0.060 up=0.106 | mouth: dOpen=-0.0122 IOD (-1.05mm) gap=0.0036 IOD (0.31mm)
+MEASURED B1252 Donnie rough scowl | L: pic rat=0.840 (84.0%) low=0.040±0.09 up=0.120±0.09 maxH/pupil=1.05@0.02D | R: pic rat=0.880 (88.0%) low=0.000±0.09 up=0.120±0.09 maxH/pupil=1.05@-0.07D | oldVertex(film): lidOpen=89.1% L rat=0.835 low=0.057 up=0.108, R rat=0.834 low=0.060 up=0.106 | mouth: dOpen=-0.0131 IOD (-1.14mm) gap=0.0000 IOD (0.00mm)
+
+ ❯  unit  tests/faces.smile-scowl.test.ts (6 tests | 3 failed) 1729ms
+     ✓ Sal smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  377ms
+     ✓ Sal scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  369ms
+     ✓ Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  353ms
+     × Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids 227ms
+     × Donnie smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed 180ms
+     × Donnie scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids 214ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth
+ FAIL   unit  tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth
+ FAIL   unit  tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+ FAIL   unit  tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+ FAIL   unit  tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   unit  tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Vince: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers)
+AssertionError: Vince film laugh L: opening's shape maxH/pupil=1.18 (> 1.15) at offset 0.27D: expected 1.1818181818181828 to be less than or equal to 1.15
+ ❯ tests/faces.laugh-shapes.test.ts:153:15
+    151|               e.expr.shapeRatio,
+    152|               `${man} ${tier} ${exprName} ${side}: opening's shape max…
+    153|             ).toBeLessThanOrEqual(OPENING_SHAPE_BAR);
+       |               ^
+    154|           }
+    155|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  6 failed | 4 passed | 5 expected fail (15)
+   Start at  18:04:32
+   Duration  2.23s (transform 714ms, setup 0ms, import 910ms, tests 4.37s, environment 0ms)
+

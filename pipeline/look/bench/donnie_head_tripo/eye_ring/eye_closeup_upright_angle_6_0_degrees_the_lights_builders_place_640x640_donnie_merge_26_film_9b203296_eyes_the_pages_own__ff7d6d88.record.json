@@ -1,0 +1,65 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+ "checkout": {
+  "commit": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=film&w=640&h=640",
+ "tier": "film",
+ "head": {
+  "file": "/tmp/jaw/m26.film.glb",
+  "sha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb",
+  "timesAsked": 1
+ },
+ "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.85
+  ],
+  "aimM": [
+   0.999,
+   1.255,
+   -0.205
+  ],
+  "fovDeg": 6
+ },
+ "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+ "angle": "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)",
+ "eyeShapes": "the page's own at that state",
+ "pageErrors": [],
+ "pngSha256": "36eac06e508f100d6a2dee4d56530958682aab00196d6a22068f9458d7ae69ec",
+ "readByTheLightsBuildersReader": {
+  "reader": "ff7d6d88a:pipeline/look/read_eye_ring.py --man donnie (run from a /tmp copy)",
+  "reading": {
+   "ring_rgb": [
+    23.2,
+    8.1,
+    6.9
+   ],
+   "ring_lab": [
+    3.4,
+    5.2,
+    2.3
+   ],
+   "pupil_rgb": [
+    15.2,
+    3.4,
+    3.0
+   ],
+   "pupil_L": 1.7,
+   "dL_ring_minus_pupil": 1.7,
+   "radius_px": 46.0,
+   "ring_px": 2613,
+   "pupil_px": 515,
+   "label": "m26.film",
+   "box": [
+    140,
+    240,
+    145,
+    265
+   ]
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/balls_one_sided.py",
+ "read": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+ },
+ "wrote": {
+  "file": "named1.rough.glb",
+  "sha256": "84f5c22a44e4cae271cf9bcbb475a104f361ee57cc23c53b6c9a8bf61c29f303"
+ },
+ "materialsDoubleSidedBefore": [
+  [
+   "donnie_clay_eye",
+   true
+  ],
+  [
+   "donnie_clay_face",
+   false
+  ],
+  [
+   "donnie_clay_mouth",
+   true
+  ]
+ ],
+ "materialsDoubleSidedAfter": [
+  [
+   "donnie_clay_eye",
+   false
+  ],
+  [
+   "donnie_clay_face",
+   false
+  ],
+  [
+   "donnie_clay_mouth",
+   true
+  ]
+ ],
+ "binaryPartTheSame": true,
+ "binaryPartSha256": "3f4d75bd7287eb691273880723ce58845b743c978c23ebc099403f45d9c539fc"
+}

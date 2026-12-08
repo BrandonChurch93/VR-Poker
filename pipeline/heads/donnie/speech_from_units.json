@@ -1,0 +1,30 @@
+{
+  "note": "The 15 speech shapes as one recipe for every template (the set called units): each is a mix of the template's own face units plus two tongue moves made by the builder (tongueTip, tongueBack: lift of the front or the back of the tongue, 1 = full). Where a template brings speech shapes of its own they are kept as a second set (template). Starting numbers, by the Meta viseme reference pictures.",
+  "tongue": {
+    "note": "the tongue in the common frame, for a template whose tongue is not a part of its own",
+    "box": {"xHalf": 0.019, "yFront": -0.0175, "yFrontFade": 0.002, "yBack": 0.04, "zLow": -0.082, "zTop": -0.071},
+    "tipLiftM": [0, -0.002, 0.009],
+    "backLiftM": [0, 0.0, 0.008],
+    "outM": [0, -0.024, 0.002],
+    "pastTeethM": 0.006,
+    "overTeethM": 0.0,
+    "reachedAt": 0.6
+  },
+  "mixes": {
+    "viseme_sil": {},
+    "viseme_PP": {"mouthPressLeft": 0.55, "mouthPressRight": 0.55, "mouthRollUpper": 0.35, "mouthRollLower": 0.35, "mouthClose": 0.05},
+    "viseme_FF": {"jawOpen": 0.06, "mouthRollLower": 0.75, "mouthShrugLower": 0.2, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35},
+    "viseme_TH": {"jawOpen": 0.18, "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2, "mouthLowerDownLeft": 0.25, "mouthLowerDownRight": 0.25, "tongueOut": 0.6, "tongueTip": 0.1},
+    "viseme_DD": {"jawOpen": 0.14, "mouthUpperUpLeft": 0.25, "mouthUpperUpRight": 0.25, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "tongueTip": 1.0},
+    "viseme_kk": {"jawOpen": 0.24, "mouthStretchLeft": 0.15, "mouthStretchRight": 0.15, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.1, "mouthUpperUpRight": 0.1, "tongueBack": 1.0},
+    "viseme_CH": {"jawOpen": 0.1, "mouthFunnel": 0.6, "mouthPucker": 0.2, "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2, "mouthLowerDownLeft": 0.25, "mouthLowerDownRight": 0.25},
+    "viseme_SS": {"jawOpen": 0.04, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "mouthSmileLeft": 0.2, "mouthSmileRight": 0.2, "mouthUpperUpLeft": 0.3, "mouthUpperUpRight": 0.3, "mouthLowerDownLeft": 0.35, "mouthLowerDownRight": 0.35},
+    "viseme_nn": {"jawOpen": 0.1, "mouthUpperUpLeft": 0.12, "mouthUpperUpRight": 0.12, "mouthLowerDownLeft": 0.18, "mouthLowerDownRight": 0.18, "tongueTip": 0.8},
+    "viseme_RR": {"jawOpen": 0.14, "mouthFunnel": 0.4, "mouthPucker": 0.3, "mouthLowerDownLeft": 0.1, "mouthLowerDownRight": 0.1, "tongueTip": 0.4},
+    "viseme_aa": {"jawOpen": 0.6, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "mouthUpperUpLeft": 0.15, "mouthUpperUpRight": 0.15},
+    "viseme_E": {"jawOpen": 0.3, "mouthStretchLeft": 0.4, "mouthStretchRight": 0.4, "mouthSmileLeft": 0.2, "mouthSmileRight": 0.2, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3, "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2},
+    "viseme_I": {"jawOpen": 0.14, "mouthStretchLeft": 0.5, "mouthStretchRight": 0.5, "mouthSmileLeft": 0.3, "mouthSmileRight": 0.3, "mouthLowerDownLeft": 0.2, "mouthLowerDownRight": 0.2, "mouthUpperUpLeft": 0.2, "mouthUpperUpRight": 0.2},
+    "viseme_O": {"jawOpen": 0.4, "mouthFunnel": 0.65, "mouthPucker": 0.3},
+    "viseme_U": {"jawOpen": 0.18, "mouthPucker": 0.85, "mouthFunnel": 0.4}
+  }
+}

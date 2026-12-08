@@ -1,0 +1,15 @@
+{
+ "proof": "p3_two_points_jacket_front_edge_top_and_rib_band_front_end__d34575f8.json",
+ "sha256": "5626ba84edc041ac7ed1ff55f630085e929ec2aa7012b3c0a0165343075445e8",
+ "commit": "d34575f8fca8dd2250b54edf3ee81b9a2ffa7108",
+ "changes": 0,
+ "tool": "pipeline/heads/donnie/tripo/chin_collar.py",
+ "command": "chin_collar.py P3_jacket_front_edge_top=/tmp/ref/P3.png:1086,398:1153,437:96:438 P3_rib_band_front_end=/tmp/ref/P3.png:1086,398:1159,443:96:438 P3_mark_of_the_1_10_report=/tmp/ref/P3.png:1086,398:1143,447:96:438 --mark DIR --out JSON",
+ "picture": {
+  "copy": "/tmp/ref/P3.png",
+  "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+  "note": "a /tmp copy of the approved P3; the file under references/approved was not handed to the tool"
+ },
+ "marks": "set by hand on a 9x view of the copy with a 10 px grid, within about 2 px (0.006 of the head height of 342 px)",
+ "light": "none: a reading of a picture, nothing drawn"
+}

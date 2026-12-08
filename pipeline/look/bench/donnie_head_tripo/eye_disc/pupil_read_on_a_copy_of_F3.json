@@ -1,0 +1,53 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_disc.py --read-pupil",
+ "rows": [
+  {
+   "picture": "/tmp/ref/F3.png",
+   "discPx": [
+    519.8,
+    363.6,
+    14.7
+   ],
+   "medianLinearLumaByTenthOfTheRadius": [
+    0.0127,
+    0.0128,
+    0.0125,
+    0.014,
+    0.0167,
+    0.0424,
+    0.0506,
+    0.0393,
+    0.043,
+    0.1274
+   ],
+   "pupilsLuma": 0.0125,
+   "irisLuma": 0.043,
+   "pupilEndsAtShareOfTheRadius": 0.493,
+   "rule": "the share of the radius where the median luma crosses half-way from the darkest of the inner three tenths to the median of tenths 7 to 9"
+  },
+  {
+   "picture": "/tmp/ref/F3.png",
+   "discPx": [
+    675.6,
+    363.0,
+    14.7
+   ],
+   "medianLinearLumaByTenthOfTheRadius": [
+    0.0115,
+    0.0109,
+    0.012,
+    0.014,
+    0.0146,
+    0.0321,
+    0.0418,
+    0.0403,
+    0.0437,
+    0.0588
+   ],
+   "pupilsLuma": 0.0109,
+   "irisLuma": 0.0418,
+   "pupilEndsAtShareOfTheRadius": 0.517,
+   "rule": "the share of the radius where the median luma crosses half-way from the darkest of the inner three tenths to the median of tenths 7 to 9"
+  }
+ ]
+}

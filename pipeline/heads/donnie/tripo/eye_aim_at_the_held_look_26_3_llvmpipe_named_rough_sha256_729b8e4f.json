@@ -1,0 +1,151 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_aim.py",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+ },
+ "barDeg": 1.0,
+ "onTheFile": {
+  "eyeball_L": {
+   "points": 110,
+   "pupilPoints": 13,
+   "ballsMiddleInTheHeadsFrameMm": [
+    42.79,
+    1.57,
+    -19.08
+   ],
+   "forwardInTheHeadsFrame": [
+    0.10617,
+    -0.00403,
+    0.99434
+   ],
+   "toHisLeftDeg": 6.09,
+   "downDeg": 0.23,
+   "angleToTheHeadsForwardDeg": 6.1
+  },
+  "eyeball_R": {
+   "points": 110,
+   "pupilPoints": 13,
+   "ballsMiddleInTheHeadsFrameMm": [
+    -44.09,
+    0.09,
+    -19.32
+   ],
+   "forwardInTheHeadsFrame": [
+    -0.07405,
+    0.02299,
+    0.99699
+   ],
+   "toHisLeftDeg": -4.25,
+   "downDeg": -1.32,
+   "angleToTheHeadsForwardDeg": 4.45
+  },
+  "theTwoForwardsApartDeg": 10.46,
+  "theirMiddleToHisLeftDeg": 0.92
+ },
+ "onThePage": {
+  "record": "named.rough.held.26.3.gl.png.record.json",
+  "stillSha256": "6b6bd24cabf6e2c683d0d7e3dfb46cf85456f834db461999eeeb352fad453258",
+  "checkout": {
+   "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+   "parents": [
+    "165cafa098757cda647e010bc67fd7e0b19f48c9",
+    "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "tier": "rough",
+  "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+  "lookHeldOnM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "eyes": {
+   "eyeball_L": {
+    "ballsMiddleInTheRoomM": [
+     0.82731,
+     1.29314,
+     0.0692
+    ],
+    "hangsOn": "donnie_head",
+    "forwardInTheRoom": [
+     -0.63504,
+     -0.05149,
+     0.77076
+    ],
+    "lineToTheSeatInTheRoom": [
+     -0.70599,
+     -0.03681,
+     0.70726
+    ],
+    "angleToTheLineToTheSeatDeg": 5.52,
+    "forwardStandsToHisLeftOfTheLineDeg": 5.46,
+    "forwardStandsBelowTheLineDeg": 0.84,
+    "inTheHeadsFrame": {
+     "forwardToHisLeftDeg": 19.85,
+     "forwardDownDeg": 3.18,
+     "lineToTheSeatToHisLeftDeg": 14.39,
+     "lineToTheSeatDownDeg": 2.34
+    },
+    "theTurnThePageHadSetDeg": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 13.75
+    },
+    "theFilesOwnForwardAtNoTurn": 6.09,
+    "theHeadsForwardToTheLineToTheSeatDeg": 14.57,
+    "theForwardsLinePassesTheLooksPlaceByMm": 112.8,
+    "seatM": 1.172
+   },
+   "eyeball_R": {
+    "ballsMiddleInTheRoomM": [
+     0.78319,
+     1.29166,
+     -0.00565
+    ],
+    "hangsOn": "donnie_head",
+    "forwardInTheRoom": [
+     -0.71445,
+     -0.02452,
+     0.69926
+    ],
+    "lineToTheSeatInTheRoom": [
+     -0.65455,
+     -0.03481,
+     0.75522
+    ],
+    "angleToTheLineToTheSeatDeg": 4.73,
+    "forwardStandsToHisLeftOfTheLineDeg": -4.7,
+    "forwardStandsBelowTheLineDeg": -0.58,
+    "inTheHeadsFrame": {
+     "forwardToHisLeftDeg": 13.72,
+     "forwardDownDeg": 1.64,
+     "lineToTheSeatToHisLeftDeg": 18.42,
+     "lineToTheSeatDownDeg": 2.22
+    },
+    "theTurnThePageHadSetDeg": {
+     "downInTheNodesOwnAxes": 2.96,
+     "toHisLeft": 17.97
+    },
+    "theFilesOwnForwardAtNoTurn": -4.25,
+    "theHeadsForwardToTheLineToTheSeatDeg": 18.55,
+    "theForwardsLinePassesTheLooksPlaceByMm": 98.8,
+    "seatM": 1.197
+   }
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "still": "named70.film.png",
+ "stillSha256": "96ffa12483ea7b69c3c5258b27f807fd51c32f878d519a7268a27bf5afcfdb46",
+ "box": [
+  612,
+  336,
+  645,
+  352
+ ],
+ "greenUnderShareOfRed": 0.12,
+ "blackUnder": 12,
+ "redWithNoGreen": [],
+ "nearBlack": [
+  {
+   "x": 624,
+   "y": 345,
+   "rgb": [
+    7,
+    4,
+    2
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 346,
+   "rgb": [
+    3,
+    1,
+    1
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 622,
+   "y": 347,
+   "rgb": [
+    4,
+    1,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 623,
+   "y": 347,
+   "rgb": [
+    1,
+    0,
+    0
+   ],
+   "liesOn": "the pupil"
+  },
+  {
+   "x": 624,
+   "y": 347,
+   "rgb": [
+    4,
+    1,
+    0
+   ],
+   "liesOn": "the pupil"
+  }
+ ],
+ "marked": "nwb70.film.png",
+ "markedSha256": "9ea97f11aeb28a5ce5280d3f273b348a4c10a4358117454d9df4d70f2067ec1e",
+ "commit": "c12cce7a3979e7a967a2ad6e986f32fe664e1263"
+}

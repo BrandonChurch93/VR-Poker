@@ -1,0 +1,114 @@
+{
+ "what": "B3083 (3) / B2966: trial r11 of rough under /tmp, NOT landed, named to no one = r10 with points_ride_with_points.py --pairs 2805:563;6534:6570 --part 0.5 in mouthSmileRight, cheekSquintRight, mouthLowerDownRight, mouthUpperUpRight. Read by box_px_what.py on gl, 26.3, 1600x900, and doubled_rows_cover.py with the seat's camera.",
+ "sha256": "baea4d824c07c3ee402875a5c1b91225e214829309ab76298a35d04ac82632f4",
+ "bytes": 3543184,
+ "tool": [
+  {
+   "point": 2805,
+   "pointsAtItsPlace": [
+    2805,
+    5042
+   ],
+   "ridesWith": 563,
+   "standsFromItAtRestMm": 2.09,
+   "itsMoveAtTheMixStoodFromTheOthersMm": [
+    1.38,
+    -2.01,
+    -2.46
+   ]
+  },
+  {
+   "point": 6534,
+   "pointsAtItsPlace": [
+    6534,
+    6535
+   ],
+   "ridesWith": 6570,
+   "standsFromItAtRestMm": 1.72,
+   "itsMoveAtTheMixStoodFromTheOthersMm": [
+    0.77,
+    -2.41,
+    -2.04
+   ]
+  }
+ ],
+ "laugh": {
+  "skinDrawnInsideTheOpening": {
+   "px": 12,
+   "groups": [
+    {
+     "px": 5,
+     "box": [
+      773,
+      590,
+      778,
+      592
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      836,
+      525,
+      840,
+      526
+     ]
+    },
+    {
+     "px": 3,
+     "box": [
+      784,
+      593,
+      787,
+      594
+     ]
+    }
+   ],
+   "pxInSmallerGroupsNotCounted": 4,
+   "rowsWithTheMostPx": {
+    "1131": 4,
+    "1130": 3,
+    "3911": 2,
+    "3912": 2,
+    "1132": 1
+   }
+  },
+  "blackPxByKind": {
+   "another draw: mouth": 2316,
+   "the head's own lining": 2066,
+   "the skin": 347,
+   "a skin row from under the skin at rest, no skin close behind": 1
+  }
+ },
+ "widestStillHasR9sBytes": true,
+ "jaw1StillHasR9sBytes": true,
+ "doubledPairsJustInFrontOfTheSkin": {
+  "widestSpeech": 0,
+  "jawOpen1": 7,
+  "laughPeak": 0
+ },
+ "withPart0.75_doubledPairsJustInFrontOfTheSkinAtTheLaugh": 1,
+ "theThreeGroupsLeft": {
+  "tool": "trace_box.py",
+  "773..778x590..592": "skin rows 1131, 1130 beside 1 to 2 lit px of lining row 7649 (3167, 3168, loop point 2800)",
+  "784..787x593..594": "skin row 1132 beside lining row 7951 (3493, 3168, loop point 2774)",
+  "836..840x525..526": "skin rows 3911, 3912 beside lining rows 7957, 7950, 7948, 7947 (3160, 3171; loop points 844, 6647, 6525, 6648, 732)",
+  "liningPointsZAtTheLaughMm": {
+   "3167": 16.2,
+   "3168": 18.7,
+   "3493": 19.3,
+   "3160": 30.1,
+   "3171": 24.5
+  },
+  "theirLoopPointsZMm": {
+   "2800": 15.1,
+   "2774": 18.3,
+   "844": 25.4,
+   "6647": 22.8,
+   "6525": 20.3,
+   "6648": 17.9,
+   "732": 15.1
+  }
+ },
+ "read": "laugh 12 px (candidate 54, r1 33), none beside his right corner; 0 doubled pairs in front of the skin at the laugh; widest 54 and jaw1 10 as r1. Bar 0 px: NOT MET."
+}

@@ -1,0 +1,136 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/olive_px_between_the_lips_by_draw.py",
+ "trace": {
+  "file": "tr.f1.film.scowl.json",
+  "sha256": "72e0e84523e59c899776e86f5e66b4da060175a9be9a18dadf7d8d2c4f0fadf6"
+ },
+ "still": {
+  "file": "f1.film.scowl.26.3.png",
+  "sha256": "2f15c6e6534e9108d232e1de9003b0a8ca1f5908110093c245465d08bd56b5bd"
+ },
+ "head": {
+  "file": "f1.film.glb",
+  "sha256": "323ea4cc8274298a5356752ee0dd77f1cbd8d866e85636eff2ef55175f8e3cb8",
+  "tier": "film"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "shapesLaid": {
+  "eyeSquintLeft": 0.28,
+  "eyeSquintRight": 0.28,
+  "mouthFrownLeft": 0.82,
+  "mouthFrownRight": 0.82,
+  "mouthPressLeft": 0.25,
+  "mouthPressRight": 0.25,
+  "browDownLeft": 0.85,
+  "browDownRight": 0.85,
+  "noseSneerLeft": 0.04,
+  "noseSneerRight": 0.04,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "pupilCheck": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    881.5,
+    395.4
+   ],
+   "stillsColourThere": [
+    1,
+    0,
+    0
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    738.5,
+    398.3
+   ],
+   "stillsColourThere": [
+    20,
+    14,
+    8
+   ]
+  }
+ },
+ "tracedBox": [
+  755,
+  538,
+  826,
+  553
+ ],
+ "rowsCounted": [
+  543,
+  548
+ ],
+ "rowsThatOwnTexels": 18675,
+ "olivePx": 164,
+ "byKind": {
+  "the draw teeth_upper": {
+   "px": 161,
+   "xFromTo": [
+    759,
+    818
+   ],
+   "yFromTo": [
+    544,
+    547
+   ],
+   "litMeanColour": [
+    149.5,
+    100.3,
+    64.9
+   ],
+   "litLumMiddle": 106.7
+  },
+  "the head's own lining": {
+   "px": 2,
+   "xFromTo": [
+    780,
+    795
+   ],
+   "yFromTo": [
+    544,
+    544
+   ],
+   "litMeanColour": [
+    129.5,
+    78.5,
+    50
+   ],
+   "litLumMiddle": 87.3
+  },
+  "the draw teeth_lower": {
+   "px": 1,
+   "xFromTo": [
+    811,
+    811
+   ],
+   "yFromTo": [
+    546,
+    546
+   ],
+   "litMeanColour": [
+    120,
+    80,
+    49
+   ],
+   "litLumMiddle": 86.3
+  }
+ }
+}

@@ -1,0 +1,484 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/specks_on_two_drawers.py",
+ "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 70
+ },
+ "box": [
+  596,
+  330,
+  690,
+  360
+ ],
+ "darkUnder": 60,
+ "speckAtMostPx": 12,
+ "greenUnderShareOfRed": 0.12,
+ "redOver": 60,
+ "a": {
+  "drawerAsked": "swiftshader",
+  "stills": [
+   {
+    "still": "held70.swiftshader.1.png",
+    "sha256": "6a113b1a12c828fa28b30447cb130ef283e7fd54800bcd168df189f3eea5a677"
+   },
+   {
+    "still": "held70.swiftshader.2.png",
+    "sha256": "6a113b1a12c828fa28b30447cb130ef283e7fd54800bcd168df189f3eea5a677"
+   },
+   {
+    "still": "held70.swiftshader.3.png",
+    "sha256": "6a113b1a12c828fa28b30447cb130ef283e7fd54800bcd168df189f3eea5a677"
+   }
+  ],
+  "darkPxPerDraw": [
+   68,
+   68,
+   68
+  ],
+  "darkPxStandingInTwoOfThree": 68,
+  "largeParts": [
+   {
+    "px": 20,
+    "box": [
+     605,
+     331,
+     607,
+     338
+    ]
+   }
+  ],
+  "specks": 10,
+  "specksOnlyOnThisDrawer": 1,
+  "specksEach": [
+   {
+    "px": 12,
+    "box": [
+     687,
+     330,
+     689,
+     336
+    ],
+    "meanAround": [
+     148.7,
+     73.3,
+     53.5
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 7,
+    "box": [
+     664,
+     332,
+     668,
+     333
+    ],
+    "meanAround": [
+     100.4,
+     40.9,
+     31.4
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     625,
+     333,
+     625,
+     333
+    ],
+    "meanAround": [
+     89.1,
+     34.3,
+     27.2
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 2,
+    "box": [
+     645,
+     333,
+     646,
+     333
+    ],
+    "meanAround": [
+     112.8,
+     49.0,
+     36.8
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 2,
+    "box": [
+     673,
+     335,
+     674,
+     336
+    ],
+    "meanAround": [
+     106.3,
+     46.5,
+     34.4
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 12,
+    "box": [
+     660,
+     343,
+     663,
+     347
+    ],
+    "meanAround": [
+     145.9,
+     77.3,
+     60.4
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 9,
+    "box": [
+     622,
+     344,
+     625,
+     347
+    ],
+    "meanAround": [
+     131.3,
+     66.2,
+     51.1
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     665,
+     345,
+     665,
+     345
+    ],
+    "meanAround": [
+     122.4,
+     63.6,
+     48.8
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": false
+   },
+   {
+    "px": 1,
+    "box": [
+     658,
+     346,
+     658,
+     346
+    ],
+    "meanAround": [
+     146.8,
+     95.6,
+     77.9
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     664,
+     347,
+     664,
+     347
+    ],
+    "meanAround": [
+     180.9,
+     110.9,
+     88.6
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   }
+  ],
+  "redWithNoGreenStandingInTwoOfThree": [
+   {
+    "x": 620,
+    "y": 344,
+    "rgbPerDraw": [
+     [
+      125,
+      0,
+      3
+     ],
+     [
+      125,
+      0,
+      3
+     ],
+     [
+      125,
+      0,
+      3
+     ]
+    ],
+    "theOtherDrawersRgbPerDraw": [
+     [
+      130,
+      5,
+      13
+     ],
+     [
+      130,
+      5,
+      13
+     ],
+     [
+      130,
+      5,
+      13
+     ]
+    ]
+   }
+  ]
+ },
+ "b": {
+  "drawerAsked": "gl",
+  "stills": [
+   {
+    "still": "held70.gl.1.png",
+    "sha256": "90680e11d3f720cc118e75e6382b238fbf8991de5dbdfaee74a6620cc68099f0"
+   },
+   {
+    "still": "held70.gl.2.png",
+    "sha256": "90680e11d3f720cc118e75e6382b238fbf8991de5dbdfaee74a6620cc68099f0"
+   },
+   {
+    "still": "held70.gl.3.png",
+    "sha256": "90680e11d3f720cc118e75e6382b238fbf8991de5dbdfaee74a6620cc68099f0"
+   }
+  ],
+  "darkPxPerDraw": [
+   66,
+   66,
+   66
+  ],
+  "darkPxStandingInTwoOfThree": 66,
+  "largeParts": [
+   {
+    "px": 20,
+    "box": [
+     605,
+     330,
+     607,
+     338
+    ]
+   }
+  ],
+  "specks": 10,
+  "specksOnlyOnThisDrawer": 0,
+  "specksEach": [
+   {
+    "px": 12,
+    "box": [
+     687,
+     330,
+     689,
+     336
+    ],
+    "meanAround": [
+     146.0,
+     72.1,
+     53.0
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 2,
+    "box": [
+     664,
+     332,
+     665,
+     332
+    ],
+    "meanAround": [
+     92.5,
+     37.0,
+     28.5
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 5,
+    "box": [
+     667,
+     332,
+     669,
+     333
+    ],
+    "meanAround": [
+     104.3,
+     43.3,
+     33.5
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     625,
+     333,
+     625,
+     333
+    ],
+    "meanAround": [
+     89.2,
+     34.2,
+     27.2
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 2,
+    "box": [
+     645,
+     333,
+     646,
+     333
+    ],
+    "meanAround": [
+     111.8,
+     48.2,
+     36.4
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 2,
+    "box": [
+     673,
+     335,
+     674,
+     336
+    ],
+    "meanAround": [
+     106.1,
+     46.2,
+     34.4
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 11,
+    "box": [
+     660,
+     343,
+     663,
+     346
+    ],
+    "meanAround": [
+     132.3,
+     66.8,
+     51.8
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 9,
+    "box": [
+     622,
+     344,
+     625,
+     347
+    ],
+    "meanAround": [
+     131.2,
+     66.6,
+     51.7
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     658,
+     346,
+     658,
+     346
+    ],
+    "meanAround": [
+     144.6,
+     94.1,
+     76.9
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   },
+   {
+    "px": 1,
+    "box": [
+     664,
+     347,
+     664,
+     347
+    ],
+    "meanAround": [
+     172.9,
+     106.1,
+     85.2
+    ],
+    "theOtherDrawerHasADarkPxWithin1Px": true
+   }
+  ],
+  "redWithNoGreenStandingInTwoOfThree": [
+   {
+    "x": 620,
+    "y": 344,
+    "rgbPerDraw": [
+     [
+      130,
+      5,
+      13
+     ],
+     [
+      130,
+      5,
+      13
+     ],
+     [
+      130,
+      5,
+      13
+     ]
+    ],
+    "theOtherDrawersRgbPerDraw": [
+     [
+      125,
+      0,
+      3
+     ],
+     [
+      125,
+      0,
+      3
+     ],
+     [
+      125,
+      0,
+      3
+     ]
+    ]
+   }
+  ]
+ }
+}

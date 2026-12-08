@@ -1,0 +1,1637 @@
+{
+ "what": "trial k1 of rough's head under /tmp (named to no one, not a head file of the repo): eye_moves_from_film.py lays film's cheekSquintLeft and cheekSquintRight moves on rough's skin round each eye; lid_edge.py --step 1.3 reads its stills at the laugh's peak from the seat on both drawers, and at the smile as src/faces/live.ts lays it (mouthSmile 0.74, cheekSquint 0.48, STATED by the faces' owner) on gl; the landed rough file's smile read beside it",
+ "trial": {
+  "file": "k1.rough.glb",
+  "sha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+  "madeBy": {
+   "tool": "pipeline/heads/donnie/tripo/eye_moves_from_film.py",
+   "rough": "donnie-head.rough.glb",
+   "roughSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "film": "donnie-head.film.glb",
+   "filmSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "shapesNamed": [
+    "cheekSquintLeft",
+    "cheekSquintRight"
+   ],
+   "patchMm": {
+    "ballsMiddles": {
+     "L": [
+      42.79,
+      1.57,
+      -18.28
+     ],
+     "R": [
+      -44.09,
+      0.09,
+      -18.52
+     ]
+    },
+    "fullWithin": 17.0,
+    "noneFrom": 24.0,
+    "rows": "those that own texels"
+   },
+   "pointsInThePatch": 363,
+   "ofThemAtFullWeight": 189,
+   "nearestPlaceOnFilmMm": {
+    "mean": 0.132,
+    "most": 1.507
+   },
+   "pointsWithAMoveChanged": 363,
+   "shapesWhoseBytesChanged": [
+    "cheekSquintLeft",
+    "cheekSquintRight"
+   ],
+   "mostAMoveChangedMm": 6.84,
+   "shapesByMostChangeMm": {
+    "cheekSquintRight": 6.84,
+    "cheekSquintLeft": 3.81
+   },
+   "restPointsChanged": 0,
+   "ballsPointsChanged": 0,
+   "bytesBefore": 3542804,
+   "bytesAfter": 3543180,
+   "outSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9"
+  },
+  "countingCopy": {
+   "file": "k1wm.rough.glb",
+   "sha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "by": "pupil_mark.py mark --whole-ball --pupil magenta"
+  }
+ },
+ "theLaugh": {
+  "26.3 gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "k1.n26gl.laugh.png",
+    "sha256": "f18cc183bb350d08f5ecd7a8af960021bd0bdd92952f1bf71dc19a1945983e51"
+   },
+   "marked": {
+    "still": "k1.wm26gl.laugh.png",
+    "sha256": "28a61da147f48e18f42594379cf7865e45a410a083ea27c14cd0807931a01dc8"
+   },
+   "tier": "rough",
+   "headSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+   "markedCopySha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 354,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      570,
+      313,
+      598,
+      322
+     ],
+     "columns": 29,
+     "ballPx": 187,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 593,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 594,
+      "stepColumns": [
+       594,
+       595
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 25,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.0,
+       "atColumn": 593
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.5,
+       "atColumn": 584
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 3,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       587,
+       316,
+       593,
+       317
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 40,
+      "bandsMedianLuma": 193.0,
+      "boxPx": [
+       581,
+       329,
+       598,
+       334
+      ]
+     }
+    },
+    {
+     "boxPx": [
+      684,
+      311,
+      717,
+      320
+     ],
+     "columns": 34,
+     "ballPx": 239,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 687,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 691,
+      "stepColumns": [
+       691,
+       692
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 30,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 687
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.5,
+       "atColumn": 694
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 3,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       684,
+       312,
+       702,
+       315
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 87,
+      "bandsMedianLuma": 183.5,
+      "boxPx": [
+       684,
+       327,
+       717,
+       333
+      ]
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 92,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       570,
+       312,
+       598,
+       322
+      ],
+      "columns": 29,
+      "ballPx": 235,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 593,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 6,
+       "greatestStepPx": 3.0,
+       "atColumn": 588,
+       "stepColumns": [
+        588,
+        589,
+        590,
+        592,
+        593,
+        594
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 25,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 593
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 2.0,
+        "atColumn": 592
+       },
+       "crossedPx": 0
+      }
+     },
+     {
+      "boxPx": [
+       684,
+       310,
+       719,
+       320
+      ],
+      "columns": 36,
+      "ballPx": 283,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 0.0,
+       "atColumn": 684,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 6,
+       "greatestStepPx": 2.0,
+       "atColumn": 693,
+       "stepColumns": [
+        693,
+        694,
+        696,
+        697,
+        698,
+        699
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 32,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 686
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 696
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  },
+  "26.3 ss": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "k1.n26ss.laugh.png",
+    "sha256": "450c022397418121d8729283de118803a824042b965c180c49a84ea40b74eeef"
+   },
+   "marked": {
+    "still": "k1.wm26ss.laugh.png",
+    "sha256": "666140197bd37d52ffafa1a462c7bf314bfc5f319169e961ffdf6b89bbc4dfc7"
+   },
+   "tier": "rough",
+   "headSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+   "markedCopySha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 397,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      570,
+      313,
+      598,
+      322
+     ],
+     "columns": 29,
+     "ballPx": 186,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 592,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 594,
+      "stepColumns": [
+       594,
+       595
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 25,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.0,
+       "atColumn": 594
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.5,
+       "atColumn": 584
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 3,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       587,
+       316,
+       593,
+       317
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 40,
+      "bandsMedianLuma": 193.4,
+      "boxPx": [
+       581,
+       329,
+       598,
+       334
+      ]
+     }
+    },
+    {
+     "boxPx": [
+      684,
+      311,
+      717,
+      320
+     ],
+     "columns": 34,
+     "ballPx": 238,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 687,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 691,
+      "stepColumns": [
+       691,
+       692
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 30,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 687
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.5,
+       "atColumn": 694
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 3,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       684,
+       312,
+       702,
+       315
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 90,
+      "bandsMedianLuma": 183.9,
+      "boxPx": [
+       684,
+       327,
+       717,
+       333
+      ]
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 93,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       570,
+       312,
+       598,
+       322
+      ],
+      "columns": 29,
+      "ballPx": 235,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 592,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 5,
+       "greatestStepPx": 3.0,
+       "atColumn": 588,
+       "stepColumns": [
+        588,
+        589,
+        590,
+        592,
+        593
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 25,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 594
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 2.0,
+        "atColumn": 592
+       },
+       "crossedPx": 0
+      }
+     },
+     {
+      "boxPx": [
+       684,
+       310,
+       719,
+       320
+      ],
+      "columns": 36,
+      "ballPx": 282,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 0.0,
+       "atColumn": 684,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 6,
+       "greatestStepPx": 2.0,
+       "atColumn": 693,
+       "stepColumns": [
+        693,
+        694,
+        696,
+        697,
+        698,
+        699
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 32,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 686
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 696
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  },
+  "13.3 gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "k1.n13gl.laugh.png",
+    "sha256": "aac85028a585b3c3f98f62590e34bc0e16f82885e8e2b970b1b990ecb945f8d7"
+   },
+   "marked": {
+    "still": "k1.wm13gl.laugh.png",
+    "sha256": "8a779dda1f201ec1e0e4f2b5e97f9f8042436fe57e07a53ba2005451a313a6ac"
+   },
+   "tier": "rough",
+   "headSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+   "markedCopySha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 6,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      497,
+      265,
+      562,
+      285
+     ],
+     "columns": 66,
+     "ballPx": 796,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 500,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 3.0,
+      "atColumn": 549,
+      "stepColumns": [
+       549,
+       550
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 62,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 500
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.0,
+       "atColumn": 529
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 22,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       496,
+       269,
+       548,
+       276
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 206.4,
+      "boxPx": null
+     }
+    },
+    {
+     "boxPx": [
+      726,
+      261,
+      800,
+      282
+     ],
+     "columns": 75,
+     "ballPx": 993,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 797,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 3,
+      "greatestStepPx": 2.0,
+      "atColumn": 729,
+      "stepColumns": [
+       729,
+       745,
+       746
+      ]
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 3,
+      "atColumns": [
+       747,
+       757
+      ]
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 71,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 732
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.0,
+       "atColumn": 747
+      },
+      "crossedPx": 3
+     },
+     "darkBeside": {
+      "px": 18,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       722,
+       263,
+       765,
+       277
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 216.3,
+      "boxPx": null
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 298,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       496,
+       265,
+       563,
+       285
+      ],
+      "columns": 68,
+      "ballPx": 947,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 559,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 4,
+       "greatestStepPx": 4.0,
+       "atColumn": 544,
+       "stepColumns": [
+        544,
+        545,
+        546,
+        547
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 64,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 498
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 3.0,
+        "atColumn": 544
+       },
+       "crossedPx": 0
+      }
+     },
+     {
+      "boxPx": [
+       726,
+       261,
+       801,
+       282
+      ],
+      "columns": 76,
+      "ballPx": 1140,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 798,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 1,
+       "greatestStepPx": 2.0,
+       "atColumn": 729,
+       "stepColumns": [
+        729
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 72,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 730
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.5,
+        "atColumn": 751
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  },
+  "13.3 ss": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "k1.n13ss.laugh.png",
+    "sha256": "e599b5b49760d2a8aee1a756fc683bb8c02f70f886f644e138daf2a1beca412b"
+   },
+   "marked": {
+    "still": "k1.wm13ss.laugh.png",
+    "sha256": "b187554dd6a64c1153615f459da2f069010734584a721375bdc1b4ad24446c67"
+   },
+   "tier": "rough",
+   "headSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+   "markedCopySha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 7,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      497,
+      265,
+      562,
+      285
+     ],
+     "columns": 66,
+     "ballPx": 797,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 500,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 549,
+      "stepColumns": [
+       549,
+       550
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 62,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 500
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.5,
+       "atColumn": 529
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 22,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       496,
+       269,
+       548,
+       276
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 206.4,
+      "boxPx": null
+     }
+    },
+    {
+     "boxPx": [
+      726,
+      261,
+      800,
+      282
+     ],
+     "columns": 75,
+     "ballPx": 990,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 797,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 3,
+      "greatestStepPx": 2.0,
+      "atColumn": 729,
+      "stepColumns": [
+       729,
+       745,
+       746
+      ]
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 3,
+      "atColumns": [
+       747,
+       757
+      ]
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 71,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 732
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.0,
+       "atColumn": 747
+      },
+      "crossedPx": 3
+     },
+     "darkBeside": {
+      "px": 18,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       722,
+       263,
+       765,
+       277
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 216.6,
+      "boxPx": null
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 300,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       496,
+       265,
+       563,
+       285
+      ],
+      "columns": 68,
+      "ballPx": 947,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 559,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 4,
+       "greatestStepPx": 4.0,
+       "atColumn": 544,
+       "stepColumns": [
+        544,
+        545,
+        546,
+        547
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 64,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 498
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 3.0,
+        "atColumn": 544
+       },
+       "crossedPx": 0
+      }
+     },
+     {
+      "boxPx": [
+       726,
+       261,
+       801,
+       282
+      ],
+      "columns": 76,
+      "ballPx": 1140,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 798,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 1,
+       "greatestStepPx": 2.0,
+       "atColumn": 729,
+       "stepColumns": [
+        729
+       ]
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 72,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 730
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.5,
+        "atColumn": 751
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "theSmile": {
+  "landed rough, 13.3 gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "smile.landed.n.13gl.png",
+    "sha256": "66bbcdd3e13381134fb674e9be0d7049e6438b44f0667c37e5ac113d4476c5e4"
+   },
+   "marked": {
+    "still": "smile.landed.wb.13gl.png",
+    "sha256": "8d29b1ac3ffd91c843492cce32d2edd4c9d37ccbf87a7e4a31884e18152c93a6"
+   },
+   "tier": "rough",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 0,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      495,
+      263,
+      564,
+      288
+     ],
+     "columns": 70,
+     "ballPx": 1121,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 540,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 549,
+      "stepColumns": [
+       549,
+       550
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 66,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 1.0,
+       "atColumn": 540
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.5,
+       "atColumn": 529
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 19,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       499,
+       269,
+       548,
+       276
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 3,
+      "bandsMedianLuma": 212.0,
+      "boxPx": [
+       495,
+       288,
+       564,
+       297
+      ]
+     }
+    },
+    {
+     "boxPx": [
+      719,
+      260,
+      803,
+      286
+     ],
+     "columns": 85,
+     "ballPx": 1358,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 783,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 1,
+      "greatestStepPx": 2.0,
+      "atColumn": 746,
+      "stepColumns": [
+       746
+      ]
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 3,
+      "atColumns": [
+       747,
+       757
+      ]
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 81,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 732
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.0,
+       "atColumn": 748
+      },
+      "crossedPx": 3
+     },
+     "darkBeside": {
+      "px": 9,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       759,
+       263,
+       765,
+       269
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 206.4,
+      "boxPx": null
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 329,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       494,
+       263,
+       565,
+       288
+      ],
+      "columns": 72,
+      "ballPx": 1280,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 540,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 2,
+       "greatestStepPx": 2.0,
+       "atColumn": 544,
+       "stepColumns": [
+        544,
+        545
+       ]
+      },
+      "crossed": {
+       "columns": 1,
+       "px": 4,
+       "atColumns": [
+        535
+       ]
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 68,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 540
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 3.0,
+        "atColumn": 535
+       },
+       "crossedPx": 4
+      }
+     },
+     {
+      "boxPx": [
+       719,
+       260,
+       804,
+       286
+      ],
+      "columns": 86,
+      "ballPx": 1528,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 783,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 756,
+       "stepColumns": []
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 82,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 728
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 2.0,
+        "atColumn": 751
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  },
+  "trial k1, 13.3 gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "smile.k1.n.13gl.png",
+    "sha256": "48383604f31755e978b4d9c678ea92ca531029669d9784256b308d5e1d822071"
+   },
+   "marked": {
+    "still": "smile.k1.wm.13gl.png",
+    "sha256": "fb65d7ce491e6c2a4d5ed889c204ec264332e2c3b891dfcc8166b4ff0c664c8c"
+   },
+   "tier": "rough",
+   "headSha256": "7e8c223aea385827d109418aed8ceeb5b90490ba2aa42caf0551d509389bc6a9",
+   "markedCopySha256": "c09dfaf9b7bd0be5b268269e546096cffa2775b2a26b63027757f1e68f2871bc",
+   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4317,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5954
+   },
+   "stepPx": 1.3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 0,
+   "lampsHighlightPxTakenAsBall": 0,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      495,
+      263,
+      563,
+      288
+     ],
+     "columns": 69,
+     "ballPx": 1050,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 544,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 1,
+      "greatestStepPx": 2.0,
+      "atColumn": 549,
+      "stepColumns": [
+       549
+      ]
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 65,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 499
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.5,
+       "atColumn": 529
+      },
+      "crossedPx": 0
+     },
+     "darkBeside": {
+      "px": 19,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       499,
+       269,
+       548,
+       276
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 209.0,
+      "boxPx": null
+     }
+    },
+    {
+     "boxPx": [
+      720,
+      260,
+      803,
+      285
+     ],
+     "columns": 84,
+     "ballPx": 1277,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 0.0,
+      "atColumn": 720,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 2,
+      "greatestStepPx": 2.0,
+      "atColumn": 745,
+      "stepColumns": [
+       745,
+       746
+      ]
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 3,
+      "atColumns": [
+       747,
+       757
+      ]
+     },
+     "twoPxInsideTheEnds": {
+      "columnsRead": 80,
+      "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 0.5,
+       "atColumn": 731
+      },
+      "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+       "greatestPx": 3.0,
+       "atColumn": 748
+      },
+      "crossedPx": 3
+     },
+     "darkBeside": {
+      "px": 12,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       723,
+       263,
+       765,
+       276
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 213.8,
+      "boxPx": null
+     }
+    }
+   ],
+   "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
+    "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
+    "pxAdded": 339,
+    "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       495,
+       263,
+       564,
+       288
+      ],
+      "columns": 70,
+      "ballPx": 1224,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 544,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 3,
+       "greatestStepPx": 3.0,
+       "atColumn": 543,
+       "stepColumns": [
+        543,
+        544,
+        545
+       ]
+      },
+      "crossed": {
+       "columns": 2,
+       "px": 9,
+       "atColumns": [
+        535,
+        543
+       ]
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 66,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 497
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 3.5,
+        "atColumn": 542
+       },
+       "crossedPx": 9
+      }
+     },
+     {
+      "boxPx": [
+       719,
+       260,
+       804,
+       285
+      ],
+      "columns": 86,
+      "ballPx": 1442,
+      "lowerEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 750,
+       "stepColumns": []
+      },
+      "upperEdge": {
+       "steps": 0,
+       "greatestStepPx": 1.0,
+       "atColumn": 756,
+       "stepColumns": []
+      },
+      "crossed": {
+       "columns": 0,
+       "px": 0,
+       "atColumns": []
+      },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 82,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 750
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 2.0,
+        "atColumn": 751
+       },
+       "crossedPx": 0
+      }
+     }
+    ]
+   }
+  }
+ }
+}

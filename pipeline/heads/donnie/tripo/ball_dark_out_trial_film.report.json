@@ -1,0 +1,608 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ball_dark_out_to_an_angle.py",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "bytes": 9906040
+ },
+ "discToDeg": 19.5,
+ "toDeg": 26.5,
+ "rampToDeg": 53.0,
+ "colourGivenLinear": "0.2804,0.1085,0.1104",
+ "balls": {
+  "eyeball_L": {
+   "points": 434,
+   "pointsWhoseColourChanged": 288,
+   "discsLastRingDeg": 18.9,
+   "discsLastRingsColourLinear": [
+    0.2804,
+    0.1085,
+    0.1104
+   ],
+   "coloursOnThatRingDifferMost": 0.0,
+   "rings": [
+    {
+     "degOffTheBulgesTop": 0.0,
+     "points": 1,
+     "mmFromTheBallsMiddle": 25.1,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 4.6,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.09,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 10.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.04,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 11.2,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.04,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.468,
+      0.195,
+      0.18
+     ],
+     "now": [
+      0.468,
+      0.195,
+      0.18
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 18.9,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.98,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.242,
+      0.085,
+      0.085
+     ],
+     "now": [
+      0.242,
+      0.085,
+      0.085
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 20.0,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.8,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.28,
+      0.108,
+      0.11
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 20.7,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.57,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.459,
+      0.199,
+      0.18
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 21.1,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.45,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.486,
+      0.206,
+      0.193
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 21.9,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.13,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.624,
+      0.315,
+      0.327
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 22.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.86,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.723,
+      0.437,
+      0.469
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 22.9,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.64,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.771,
+      0.495,
+      0.529
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 23.2,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.59,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.725,
+      0.422,
+      0.438
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 23.8,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.54,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.703,
+      0.405,
+      0.432
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 24.1,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.52,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.872,
+      0.649,
+      0.688
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 24.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.964,
+      0.79,
+      0.81
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 25.2,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.982,
+      0.888,
+      0.888
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 36.0,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": false,
+     "partOfTheDarkTaken": 0.642,
+     "was": [
+      0.847,
+      0.745,
+      0.73
+     ],
+     "now": [
+      0.483,
+      0.337,
+      0.333
+     ]
+    }
+   ]
+  },
+  "eyeball_R": {
+   "points": 434,
+   "pointsWhoseColourChanged": 240,
+   "discsLastRingDeg": 19.3,
+   "discsLastRingsColourLinear": [
+    0.2804,
+    0.1085,
+    0.1104
+   ],
+   "coloursOnThatRingDifferMost": 0.0,
+   "rings": [
+    {
+     "degOffTheBulgesTop": 0.0,
+     "points": 1,
+     "mmFromTheBallsMiddle": 25.1,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 5.3,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.09,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 10.6,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.04,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.004,
+      0.003,
+      0.003
+     ],
+     "now": [
+      0.004,
+      0.003,
+      0.003
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 11.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 25.04,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.468,
+      0.195,
+      0.18
+     ],
+     "now": [
+      0.468,
+      0.195,
+      0.18
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 18.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.98,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.347,
+      0.136,
+      0.142
+     ],
+     "now": [
+      0.347,
+      0.136,
+      0.142
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 19.3,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.8,
+     "took": false,
+     "partOfTheDarkTaken": 0.0,
+     "was": [
+      0.387,
+      0.158,
+      0.157
+     ],
+     "now": [
+      0.387,
+      0.158,
+      0.157
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 20.0,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.57,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.471,
+      0.198,
+      0.185
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 21.4,
+     "points": 24,
+     "mmFromTheBallsMiddle": 24.13,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.529,
+      0.232,
+      0.226
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 21.9,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.86,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.564,
+      0.258,
+      0.258
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 22.6,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.64,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.647,
+      0.35,
+      0.355
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 23.0,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.59,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.704,
+      0.411,
+      0.428
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 23.5,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.54,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.815,
+      0.608,
+      0.616
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 23.8,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.52,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.814,
+      0.693,
+      0.684
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 25.7,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": true,
+     "partOfTheDarkTaken": 1.0,
+     "was": [
+      0.855,
+      0.73,
+      0.716
+     ],
+     "now": [
+      0.28,
+      0.109,
+      0.11
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 32.7,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": false,
+     "partOfTheDarkTaken": 0.766,
+     "was": [
+      0.823,
+      0.683,
+      0.68
+     ],
+     "now": [
+      0.407,
+      0.243,
+      0.244
+     ]
+    },
+    {
+     "degOffTheBulgesTop": 36.0,
+     "points": 24,
+     "mmFromTheBallsMiddle": 23.5,
+     "took": false,
+     "partOfTheDarkTaken": 0.642,
+     "was": [
+      0.799,
+      0.644,
+      0.651
+     ],
+     "now": [
+      0.466,
+      0.301,
+      0.304
+     ]
+    }
+   ]
+  }
+ },
+ "pointsMoved": 0,
+ "changesTheBallsPaintAtRest": true,
+ "wrote": {
+  "file": "/tmp/g1/J53.film.glb",
+  "sha256": "24c69927c9206a4c8d8c4721eb0c8662dc50584eae48163d02c4cb08f7979097",
+  "bytes": 9906040
+ }
+}

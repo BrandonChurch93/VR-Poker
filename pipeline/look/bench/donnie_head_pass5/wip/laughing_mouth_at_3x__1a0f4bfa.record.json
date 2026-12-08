@@ -1,0 +1,72 @@
+{
+ "file": "laughing_mouth_at_3x__1a0f4bfa.png",
+ "layout": "strips left to right, 16 grey pixels between",
+ "view": "mouth_laugh",
+ "frameMm": [
+  150,
+  104
+ ],
+ "centreMm": [
+  0,
+  -90
+ ],
+ "pxPerMm": 6.0,
+ "strips": [
+  {
+   "strip": 1,
+   "sheetPanel": "F3_laugh",
+   "note": "cut from a copy of the sheet and enlarged to the view's pixels a millimetre"
+  },
+  {
+   "strip": 2,
+   "view": "mouth_laugh",
+   "file": "mouth_laugh.png",
+   "commit": "1a0f4bfa477948f77c95942334b7fe8d0c0b81e0",
+   "changes": 0,
+   "commitLabel": "1a0f4bfa477948f77c95942334b7fe8d0c0b81e0",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 32,
+   "pxPerMm": 6.0,
+   "eyeRow": -228.0,
+   "midColumn": 450.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
+   },
+   "preset": "open laugh",
+   "blender": "5.3.0",
+   "light": {
+    "sizeM": 3.6,
+    "watts": 82,
+    "distM": 2.6,
+    "turnDeg": -34,
+    "riseDeg": 25,
+    "followsCamera": 1.0,
+    "mirrorShare": 0.0,
+    "kind": "one soft round lamp for the clay's colour; a small lamp (mirrorLamp) gives only the gleam",
+    "mirrorLamp": {
+     "sizeM": 0.6,
+     "watts": 7,
+     "distM": 2.6,
+     "turnDeg": -27,
+     "riseDeg": 14
+    },
+    "mirrorLampOnTheClay": "the small lamp gives nothing to the clay's colour (its diffuse share is 0): it makes the gleam on the wet surfaces. The clay's own sheen answers it a little: when the lamp went from turn -15 rise 24 to turn -27 rise 14 the seven skin patches of measure_light.py moved by 0.016 of F3's at most (rest front, 3c8f8c04 against 862db9de)",
+    "skyStrength": 3.6,
+    "backdropGrey": 0.18,
+    "groundSeenGrey": 0.578,
+    "bodyShown": false
+   },
+   "addedAtRender": "nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour (times the file's own colour picture where a material has one), as the page reads it"
+  }
+ ]
+}

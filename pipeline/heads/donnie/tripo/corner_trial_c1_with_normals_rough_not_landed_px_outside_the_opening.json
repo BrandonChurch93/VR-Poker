@@ -1,0 +1,392 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/box_px_outside_the_opening.py",
+ "reader": "pipeline/heads/donnie/tripo/box_px_what.py",
+ "kinds": [
+  "a pair's row",
+  "a row that lies under the skin at rest",
+  "the head's own lining"
+ ],
+ "readings": {
+  "c1n.widest.gl": {
+   "headSha256": "ca4766962dcf6f6ac1704ff0e7028878074f31a0d74c59349058c20e311901b3",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     745,
+     555,
+     852,
+     637
+    ],
+    "px": 6410
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 7
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 21,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 73,
+    "the head's own lining": 1900
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      738,
+      584,
+      750,
+      595
+     ],
+     "px": 39,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 39
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      754,
+      606
+     ],
+     "px": 6,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 6
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1n.widest.ss": {
+   "headSha256": "ca4766962dcf6f6ac1704ff0e7028878074f31a0d74c59349058c20e311901b3",
+   "box": [
+    705,
+    555,
+    875,
+    670
+   ],
+   "opening": {
+    "box": [
+     745,
+     555,
+     852,
+     637
+    ],
+    "px": 6410
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 45,
+    "the head's own lining": 7
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 21,
+    "the head's own lining": 1893
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 73,
+    "the head's own lining": 1900
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      738,
+      584,
+      750,
+      595
+     ],
+     "px": 39,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 39
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      753,
+      610,
+      755,
+      616
+     ],
+     "px": 7,
+     "pxByKind": {
+      "the head's own lining": 7
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      751,
+      603,
+      754,
+      606
+     ],
+     "px": 6,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 6
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1n.jaw1.gl": {
+   "headSha256": "ca4766962dcf6f6ac1704ff0e7028878074f31a0d74c59349058c20e311901b3",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4386
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 15,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1081
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 19,
+    "the head's own lining": 1084
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      588,
+      752,
+      599
+     ],
+     "px": 12,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 12
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      743,
+      579,
+      745,
+      582
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "c1n.jaw1.ss": {
+   "headSha256": "ca4766962dcf6f6ac1704ff0e7028878074f31a0d74c59349058c20e311901b3",
+   "box": [
+    700,
+    555,
+    880,
+    720
+   ],
+   "opening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4386
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 15,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 1,
+    "the head's own lining": 1081
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 19,
+    "the head's own lining": 1084
+   },
+   "nearBlackPxBeside": 0,
+   "piecesOutside": [
+    {
+     "box": [
+      749,
+      588,
+      752,
+      599
+     ],
+     "px": 12,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 12
+     },
+     "nearBlackPx": 0
+    },
+    {
+     "box": [
+      743,
+      579,
+      745,
+      582
+     ],
+     "px": 3,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 3
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  }
+ },
+ "what": "B2571 (3), the trial pair on rough: c1 (the 22 pair rows that showed beside the opening, back by jawOpen's move along z; sha256 ffeecfa4) with the eight shapes' normal deltas of normals_into_shapes.py added (the args of normal_trial_eight_shapes_rough_not_landed_px_outside_the_opening.json). On checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files; it holds the faces' a62fce9cb, 689a0fa4, 60902dfd, 62d49426a and the light's 4afd7ee6, 2ed3193b, 789537d1), the look held on the player, from the seat, 26.3 degrees; gl = llvmpipe, ss = swiftshader. A trial copy: not landed, named to no one.",
+ "trial": {
+  "file": "c1n.rough.glb (in /tmp only)",
+  "sha256": "ca4766962dcf6f6a",
+  "sha256Note": "the first 16 hex of the whole sha256; the whole stands in each reading under headSha256",
+  "bytes": 3573148,
+  "headFileBytes": 3542804
+ },
+ "against": {
+  "headFile": "donnie-head.rough.glb sha256 205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "c1": "corner_trials_rough_not_landed_px_outside_the_opening.json"
+ },
+ "outsideTheOpeningPairUnderLiningAndNearBlackBeside": {
+  "widestSpeech": {
+   "headFile gl": [
+    58,
+    36,
+    78,
+    100
+   ],
+   "headFile ss": [
+    58,
+    36,
+    78,
+    99
+   ],
+   "c1 gl and ss": [
+    0,
+    45,
+    7,
+    0
+   ],
+   "c1n gl and ss": [
+    0,
+    45,
+    7,
+    0
+   ]
+  },
+  "jawOpen1": {
+   "headFile gl and ss": [
+    84,
+    2,
+    8,
+    65
+   ],
+   "c1 gl and ss": [
+    0,
+    15,
+    0,
+    0
+   ],
+   "c1n gl and ss": [
+    0,
+    15,
+    0,
+    0
+   ]
+  }
+ },
+ "stillsPxThatDiffer": {
+  "reader": "numpy over the two PNGs: px whose largest channel difference is over 0, over 40; px whose lum (0.2126 R + 0.7152 G + 0.0722 B) fell or rose by over 40",
+  "drawer": "llvmpipe",
+  "rest": {
+   "c1 against the head file": 0,
+   "c1n against the head file": 0
+  },
+  "laugh": {
+   "c1 against the head file": {
+    "differ": 184,
+    "over40": 147,
+    "darkerByOver40": 14,
+    "lighterByOver40": 123,
+    "boxOfOver40": [
+     721,
+     531,
+     742,
+     562
+    ]
+   },
+   "c1n against the head file": {
+    "differ": 7238,
+    "over40": 1880,
+    "darkerByOver40": 1237,
+    "lighterByOver40": 307,
+    "boxOfOver40": [
+     720,
+     520,
+     884,
+     605
+    ]
+   },
+   "c1n against c1": {
+    "differ": 7238,
+    "over40": 1831,
+    "darkerByOver40": 1275,
+    "lighterByOver40": 197,
+    "boxOfOver40": [
+     720,
+     520,
+     884,
+     605
+    ]
+   }
+  }
+ },
+ "says": "The normal deltas change no count of this reader: c1n's px of pair rows, under-rows and lining outside the opening and its near-black px beside are c1's at both faces on both drawers. At the laugh's widest face they change 7,238 px of the still (1,275 darker by over 40 levels of lum against c1) in the box 720,520 to 884,605: the lips' ring and both corners."
+}

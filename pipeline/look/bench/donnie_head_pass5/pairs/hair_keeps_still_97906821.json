@@ -1,0 +1,36 @@
+{
+ "commit": "97906821bb2a81099021f87c65448d6c21eab02c",
+ "changes": 0,
+ "codeCommit": "1f65b990aa389a9db1e8ba474c5438990849cd29",
+ "what": "why hair points moved between 8224d1a3 and 8361a7b9, and what was changed",
+ "pictures": {
+  "rest_side__sheet_before_8361a7b9_after_97906821.png": "three halves: P3's tile | render of 8361a7b9 | render of this commit",
+  "rest_front__sheet_before_8361a7b9_after_97906821.png": "three halves: F3's rest tile | render of 8361a7b9 | render of this commit"
+ },
+ "light": "as in KEY__hair_keeps_still_after_97906821.json (the same light as every proof of this pass)",
+ "MEASURED": {
+  "build of 8361a7b9 with lipsMeet off, hair against the hair of 8224d1a3 (same_shape.py)": "points 0.0, normals 0.0, triangles the same: point for point the same hair",
+  "skin points that lips_meet moves": 502,
+  "on the hair of 8224d1a3: points whose nearest place on the skin is the same on both skins": "10,050 of 10,051",
+  "of those, points for which Blender's search names a different triangle of the same edge (another normal)": 659,
+  "largest change of the stand-off read for such a point, mm": 3.36,
+  "after the change, build with lipsMeet against build without: hair, film and rough": "points 0.0, normals 0.0",
+  "after the change, lower teeth and gums, with lipsMeet against without": "points 0.0 (their roots were moved by the two lower-lip sculpt lobes through the keep-clear step, not by lips_meet)",
+  "hair of this commit against hair of 8361a7b9": {
+   "points": "10,021 (10,051 before)",
+   "exactlyOnAnOldPoint": 7640,
+   "fartherThan1mmFromAnyOldPoint": 258,
+   "mostMm": 4.24,
+   "where": "82 to 124 mm either side of the middle: the temple under the roll and the cut edge behind the ear down the neck"
+  },
+  "every other mesh against 8361a7b9": "0.0 (fringe 6e-8 m)",
+  "pixels of the side still that differ by more than 24 of 255": 403,
+  "pixels of the front still that differ by more than 24 of 255": 765,
+  "film": "29,566 points, 9,062,176 bytes",
+  "rough": "7,956 points, 2,854,580 bytes",
+  "shape names": "67/67",
+  "crossings": 0,
+  "tests": "12/12"
+ },
+ "buildStepNamed": "build_hair, where the cut edges are laid down: Skin.nearest took the normal of whichever triangle Blender's nearest-point search named; on a shared edge that depends on the order of a tree built from all skin points"
+}

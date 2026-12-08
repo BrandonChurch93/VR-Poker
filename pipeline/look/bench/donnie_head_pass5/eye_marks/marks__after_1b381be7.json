@@ -1,0 +1,290 @@
+{
+ "what": "The eye of the pair `pairs/rest_front__eye2_after_1b381be7.png` (F3's rest tile left, the render of commit 1b381be7e62db4ff7caea1fc50e0ef3959192511 right, 0 changes) read two ways: by hand at 8 times its size (eye_at_8x.py; F3's readings are those of marks__after_02eeea7b.json, not read again) and by one rule on both halves (eye_profile.py).",
+ "rulesByHand": {
+  "width": "corner to corner; a corner is where the upper lid's edge and the lower lid's edge meet (at the nose's side the tip of the pink corner counts as inside; at the temple's side the point where the two dark edge lines run into one)",
+  "height": "at the iris's middle column, from the lower edge of the upper lid's dark line to the lower lid's upper edge",
+  "lidBand": "at the same column, from the lower edge of the crease's shadow above the lid to the upper edge of the upper lid's dark line",
+  "bag": "at the same column, from the lower lid's upper edge to the lowest dark row of the crease under the bag",
+  "iris": "across the dark disc on the eye line"
+ },
+ "betweenThePupilsPx": {
+  "F3": 182.8,
+  "render": 185.4,
+  "renderByItsGeometry": 184.3,
+  "by": "measure_face.py (darkDiscsApartPx)"
+ },
+ "byHand": {
+  "F3": {
+   "widthPx": [
+    81,
+    81.5,
+    78.5
+   ],
+   "heightPx": [
+    26,
+    26,
+    26
+   ],
+   "lidBandPx": [
+    8.5,
+    8.5,
+    6.5
+   ],
+   "bagPx": [
+    23.5,
+    24,
+    26
+   ],
+   "irisPx": [
+    36,
+    35.5
+   ]
+  },
+  "render": {
+   "pictureLeftEye": {
+    "corners": [
+     165.5,
+     247.75
+    ],
+    "lidLineTop": 235.75,
+    "lidLineLowerEdge": 237.4,
+    "lowerLid": 265.5,
+    "creaseLowerEdge": 225.75,
+    "bagLowestDarkRow": 288.25,
+    "iris": [
+     190,
+     225
+    ]
+   },
+   "pictureRightEye": {
+    "corners": [
+     352,
+     434.75
+    ],
+    "lidLineTop": 235.5,
+    "lidLineLowerEdge": 237.25,
+    "lowerLid": 265.75,
+    "creaseLowerEdge": 225.5,
+    "bagLowestDarkRow": 288.5,
+    "iris": [
+     375.5,
+     410
+    ]
+   },
+   "widthPx": [
+    82.25,
+    82.75
+   ],
+   "heightPx": [
+    28.1,
+    28.5
+   ],
+   "lidBandPx": [
+    10.0,
+    10.0
+   ],
+   "bagPx": [
+    22.75,
+    22.75
+   ],
+   "irisPx": [
+    35,
+    34.5
+   ],
+   "readings": "one reading of each eye on the plain 8x picture (render_1b381be7_eye_picture_left__8x.png, ..._right__8x.png)"
+  },
+  "sharesOfTheDistanceBetweenThePupils": {
+   "width": {
+    "F3MeanPx": 80.33,
+    "renderMeanPx": 82.5,
+    "F3Share": 0.4394,
+    "renderShare": 0.445,
+    "renderShareByItsGeometry": 0.4476,
+    "renderOverF3": 1.013,
+    "renderOverF3ByItsGeometry": 1.019,
+    "within3Percent": true
+   },
+   "height": {
+    "F3MeanPx": 26.0,
+    "renderMeanPx": 28.3,
+    "F3Share": 0.1422,
+    "renderShare": 0.1526,
+    "renderShareByItsGeometry": 0.1536,
+    "renderOverF3": 1.073,
+    "renderOverF3ByItsGeometry": 1.08,
+    "within3Percent": false
+   },
+   "lidBand": {
+    "F3MeanPx": 7.83,
+    "renderMeanPx": 10.0,
+    "F3Share": 0.0428,
+    "renderShare": 0.0539,
+    "renderShareByItsGeometry": 0.0543,
+    "renderOverF3": 1.259,
+    "renderOverF3ByItsGeometry": 1.267,
+    "within3Percent": false
+   },
+   "bag": {
+    "F3MeanPx": 24.5,
+    "renderMeanPx": 22.75,
+    "F3Share": 0.134,
+    "renderShare": 0.1227,
+    "renderShareByItsGeometry": 0.1234,
+    "renderOverF3": 0.916,
+    "renderOverF3ByItsGeometry": 0.921,
+    "within3Percent": false
+   },
+   "iris": {
+    "F3MeanPx": 35.75,
+    "renderMeanPx": 34.75,
+    "F3Share": 0.1956,
+    "renderShare": 0.1874,
+    "renderShareByItsGeometry": 0.1886,
+    "renderOverF3": 0.958,
+    "renderOverF3ByItsGeometry": 0.964,
+    "within3Percent": false
+   }
+  }
+ },
+ "byProfile": {
+  "by": "pipeline/heads/donnie/eye_profile.py --pair pairs/rest_front__eye2_after_1b381be7.png",
+  "atTheIrisMiddleColumn": {
+   "opening": {
+    "F3Px": [
+     30.89,
+     30.41
+    ],
+    "renderPx": [
+     30.48,
+     30.52
+    ],
+    "renderOverF3": 0.995,
+    "within3Percent": true
+   },
+   "lidBand": {
+    "F3Px": [
+     9.79,
+     8.49
+    ],
+    "renderPx": [
+     8.49,
+     8.43
+    ],
+    "renderOverF3": 0.926,
+    "within3Percent": false
+   },
+   "creaseToLid": {
+    "F3Px": [
+     11.18,
+     10.84
+    ],
+    "renderPx": [
+     11.11,
+     11.13
+    ],
+    "renderOverF3": 1.01,
+    "within3Percent": true
+   },
+   "bag": {
+    "F3Px": [
+     21.94,
+     23.75
+    ],
+    "renderPx": [
+     22.41,
+     23.35
+    ],
+    "renderOverF3": 1.002,
+    "within3Percent": true
+   },
+   "irisWidthPx": {
+    "F3Px": [
+     33,
+     34
+    ],
+    "renderPx": [
+     35,
+     35
+    ],
+    "renderOverF3": 1.045,
+    "within3Percent": false
+   }
+  },
+  "rowsAtTheIrisMiddleColumn": {
+   "pictureLeft": {
+    "creaseRow": {
+     "F3": 224,
+     "render": 224
+    },
+    "bandTop": {
+     "F3": 225.38,
+     "render": 226.61
+    },
+    "lidLine": {
+     "F3": 235.18,
+     "render": 235.11
+    },
+    "lowerLid": {
+     "F3": 266.06,
+     "render": 265.59
+    },
+    "bagRow": {
+     "F3": 288,
+     "render": 288
+    },
+    "creaseDipOf255": {
+     "F3": 74.9,
+     "render": 83.8
+    },
+    "bagDipOf255": {
+     "F3": 56.9,
+     "render": 53.1
+    }
+   },
+   "pictureRight": {
+    "creaseRow": {
+     "F3": 224,
+     "render": 224
+    },
+    "bandTop": {
+     "F3": 226.35,
+     "render": 226.7
+    },
+    "lidLine": {
+     "F3": 234.84,
+     "render": 235.13
+    },
+    "lowerLid": {
+     "F3": 265.25,
+     "render": 265.65
+    },
+    "bagRow": {
+     "F3": 289,
+     "render": 289
+    },
+    "creaseDipOf255": {
+     "F3": 36.8,
+     "render": 80.9
+    },
+    "bagDipOf255": {
+     "F3": 50.4,
+     "render": 47.7
+    }
+   }
+  },
+  "upperLidsDarkEdge": "rows where the brightness first falls under 60 of 255 going down the iris's middle column: F3 236.6 (picture-left eye), render 234.8. Above it F3 has three rows of brown (145, 110, 111 of 255) that the render has not; the half-way rule puts both lids' lines at 235.1 to 235.2."
+ },
+ "whereTheTwoWaysDiffer": "Height: by hand (from the LOWER edge of the lid's dark line) the render is 7.5 % taller than F3; by the profile (from the half-way point into the lid's line) it is 0.5 % shorter. The lower lid is the same by both (265.5 to 265.7 against 265.3 to 266.1); the difference is the upper lid's dark edge, which in F3 is a band that ends near row 240 and in the render a line that ends near 237.4. Lid band: 1.25 by hand, 0.926 by the profile; the hand readings of F3 (crease's lower edge 229) and of the render (225.6) were taken in different sittings and the profile puts the fold's darkest row at 224 in both. Iris: 0.956 by hand, 1.045 by the profile (33 and 34 px in F3 against 35 and 35).",
+ "highlight": {
+  "by": "light pixels (over 110 of 255) wholly inside the dark iris, in the pair",
+  "F3": [
+   "9 x 8 px, brightest 225",
+   "7 x 7 px, brightest 208"
+  ],
+  "render": [
+   "6 x 6 px, brightest 219",
+   "6 x 6 px, brightest 217"
+  ]
+ },
+ "label": "MEASURED"
+}

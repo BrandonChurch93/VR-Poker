@@ -1,0 +1,51 @@
+{
+ "says": "a trial; it lands nothing. frown_lip_hold.py --hold 1 run on the m15 trial files (lip_lift.py viseme_aa 2.04 mm): the two trials together, raw files, no mouth piece fitted",
+ "tiers": {
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/frown_lip_hold.py",
+   "args": {
+    "shapes": [
+     "mouthFrownLeft",
+     "mouthFrownRight"
+    ],
+    "hold": 1.0,
+    "xIn": 10.0,
+    "xOut": 20.0,
+    "yLow": -92.0,
+    "yFull": -86.0,
+    "yNone": -74.0,
+    "zIn": 8.0,
+    "zOut": 20.0
+   },
+   "inSha256": "7e19a59a6c8ccffaedfb453f3a7910541490be6ea761d5847c57e655f31e4312",
+   "inBytes": 3550240,
+   "outSha256": "f73a4791317699d4e1b5f5d91d681b2934fcd8e9d7d9dc038f898864373a2d49",
+   "outBytes": 3550240,
+   "pointsOfTheUpperSide": 105,
+   "pointsWithTheWholeHold": 18
+  },
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/frown_lip_hold.py",
+   "args": {
+    "shapes": [
+     "mouthFrownLeft",
+     "mouthFrownRight"
+    ],
+    "hold": 1.0,
+    "xIn": 10.0,
+    "xOut": 20.0,
+    "yLow": -92.0,
+    "yFull": -86.0,
+    "yNone": -74.0,
+    "zIn": 8.0,
+    "zOut": 20.0
+   },
+   "inSha256": "dd75fba5b262cb67fd0db0330d68268ba0c0f6b4acf22cc46a515db0118330ea",
+   "inBytes": 9906096,
+   "outSha256": "0c3d4d16058d00ccb1a982d139e0e0c473bc89d556f80763ba3d025eac205f88",
+   "outBytes": 9906096,
+   "pointsOfTheUpperSide": 402,
+   "pointsWithTheWholeHold": 42
+  }
+ }
+}
