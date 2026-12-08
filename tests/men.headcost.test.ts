@@ -1,0 +1,131 @@
+// WHAT A SUM OF A MAN'S DRAWN HEAD ASKS OF THE FACE PLAYER (the lead's B3525 (1) and B3539 (1), Dec 8, 2026: "profile
+// first, then a row red first ..., then the mend. No test timeout is lengthened").
+//
+// world.men.Vince.headDrawn and world.men.Donnie.headDrawn (src/scenes/men/headsum.ts, laid on their rows by Sal's
+// second's wrapper, src/scenes/sal/puppet/drawnhead.ts) are summed the first time something reads them in a tick.
+// In the game the reader is the table's step (src/scenes/table/index.ts: `carry`, `stepFreeThings`, `stepLetGoRest`
+// read p and q of each man's head on the ticks a hand holds a thing or a free thing is awake). So the sum is paid in
+// the game's own tick, not by a test's reading.
+//
+// MEASURED Dec 8, 2026, 4:44 AM MT on b7923ddb (night.first seed 2, 40,000 ticks, autoplay, no reader but the game's
+// systems; node on the build's box, a gate's lane beside it): a sum of Vince's or Donnie's on 999 ticks; Vince 418 us
+// a sum and the whole face (`faceAt`: lids, shapes, darts, mouth) asked 4.78 times a sum; Donnie 432 us and 5.89.
+// A CPU profile of the same night (bf83dfbe, before the read was laid, against b7923ddb) names `faceAt` as the
+// function that gains most self time.
+//
+// A COUNT, NOT A CLOCK. The sum uses of the face: the turn of the head and the shoulders, and the breath where his
+// breath is the face's (Donnie; Vince's is his own clock's). THE BAR, said here from what the sum reads and not
+// tuned: no sum of Vince's asks the whole face; no sum of Donnie's asks it more than once (the breath's one read).
+// Every other ask is for the turn alone (the faces' `turnAt`, B3302). (Said as it is: a trial of the mend had read
+// 0 and 1.00 a sum at 4:51 AM MT, before this row was written.)
+// NOT MET, by name: the mend WAITS ON the faces' reader of the turn alone, which comes to this line by the joiner
+// when the faces' owner names it (the lead's B3576 (3)). The rows are marked expected-fail with their counts in
+// their titles; a plain row beside each holds the counts to what the titles say (MEASURED 5:10 AM MT on the merge
+// with the table's 1c03c4dd: seed 2, 999 sums a man, the whole face 4.78 a sum for Vince, 10 at the most in one
+// sum, 5.89 and 20 for Donnie; seed 1987, 969 sums, 4.96 and 12, 5.82 and 20).
+// PRINTED, NO BAR: us a sum (the wrapper's own cost in it), the asks of `turnAt` a sum where the faces have it.
+// GREEN BEFORE AND AFTER, said so: no tick makes more than one sum a man (the wrapper's memo by tick).
+import { describe, expect, it, vi } from "vitest";
+const n = vi.hoisted(() => ({
+  whole: { Vince: 0, Donnie: 0, Sal: 0 } as Record<string, number>,
+  turn: { Vince: 0, Donnie: 0, Sal: 0 } as Record<string, number>,
+  sums: { Vince: 0, Donnie: 0 } as Record<string, number>,
+  ms: { Vince: 0, Donnie: 0 } as Record<string, number>,
+  most: { Vince: 0, Donnie: 0 } as Record<string, number>,
+  over: { Vince: 0, Donnie: 0 } as Record<string, number>,
+}));
+vi.mock("../src/faces/face", async (original) => {
+  const real = await original<typeof import("../src/faces/face")>();
+  const turnAt = (real as unknown as { turnAt?: (input: { man: string }) => unknown }).turnAt;
+  return {
+    ...real,
+    faceAt: (input: Parameters<typeof real.faceAt>[0]) => { n.whole[input.man] = (n.whole[input.man] ?? 0) + 1; return real.faceAt(input); },
+    ...(turnAt ? { turnAt: (input: { man: string }) => { n.turn[input.man] = (n.turn[input.man] ?? 0) + 1; return turnAt(input); } } : {}),
+  };
+});
+/** The whole asks one sum may make: Vince's none, Donnie's the breath's one. */
+const BAR = { Vince: 0, Donnie: 1 } as Record<string, number>;
+const counted = vi.hoisted(() => (who: string, bar: number, f: (...a: never[]) => unknown, c: { whole: Record<string, number>; sums: Record<string, number>; ms: Record<string, number>; most: Record<string, number>; over: Record<string, number> }) => (...a: never[]) => {
+  const was = c.whole[who]!;
+  const t = performance.now();
+  const r = f(...a);
+  c.ms[who]! += performance.now() - t;
+  c.sums[who]!++;
+  const asked = c.whole[who]! - was;
+  if (asked > c.most[who]!) c.most[who] = asked;
+  if (asked > bar) c.over[who]!++;
+  return r;
+});
+vi.mock("../src/scenes/vince/built/headdrawn", async (original) => {
+  const real = await original<typeof import("../src/scenes/vince/built/headdrawn")>();
+  return { ...real, headDrawnAt: counted("Vince", 0, real.headDrawnAt as never, n), headDrawnNextAt: counted("Vince", 0, real.headDrawnNextAt as never, n) };
+});
+vi.mock("../src/scenes/donnie/built/headdrawn", async (original) => {
+  const real = await original<typeof import("../src/scenes/donnie/built/headdrawn")>();
+  return { ...real, headDrawnAt: counted("Donnie", 1, real.headDrawnAt as never, n), headDrawnNextAt: counted("Donnie", 1, real.headDrawnNextAt as never, n) };
+});
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const TICKS = 40000;
+const SEEDS = [2, 1987];
+const MEN = ["Vince", "Donnie"] as const;
+type Read = { ticks: number; with: number; twice: number; sums: Record<string, number>; whole: Record<string, number>; turn: Record<string, number>; most: Record<string, number>; over: Record<string, number>; ms: Record<string, number> };
+const reads = new Map<number, Promise<Read>>();
+/** One night, stepped a tick at a time with nothing reading the heads but the game's own systems. */
+const readOf = (seed: number): Promise<Read> => {
+  let r = reads.get(seed);
+  if (!r) {
+    r = (async () => {
+      await readTheList();
+      for (const k of Object.keys(n) as (keyof typeof n)[]) for (const who of Object.keys(n[k])) n[k][who] = 0;
+      const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true });
+      const world = (): World => night.engine.world as World;
+      let ticksWith = 0;
+      let twice = 0;
+      for (let i = 0; i < TICKS && !world().game.over; i++) {
+        const v = n.sums.Vince!, d = n.sums.Donnie!;
+        night.engine.step(1);
+        if (n.sums.Vince! > v || n.sums.Donnie! > d) ticksWith++;
+        if (n.sums.Vince! > v + 1 || n.sums.Donnie! > d + 1) twice++;
+      }
+      const out: Read = { ticks: world().tick, with: ticksWith, twice, sums: { ...n.sums }, whole: { ...n.whole }, turn: { ...n.turn }, most: { ...n.most }, over: { ...n.over }, ms: { ...n.ms } };
+      for (const who of MEN) {
+        const s = out.sums[who]!;
+        console.log(
+          `MEASURED night.first seed ${seed}, ${out.ticks} ticks, the game's own readers alone: ${who}'s head summed ${s} times (on ${out.with} ticks one of the two); the whole face asked ${out.whole[who]} times, ${(out.whole[who]! / Math.max(1, s)).toFixed(2)} a sum, ${out.most[who]} at the most in one sum, over the bar of ${BAR[who]} in ${out.over[who]} sums; the turn alone asked ${out.turn[who]} times, ${(out.turn[who]! / Math.max(1, s)).toFixed(2)} a sum; ${((1000 * out.ms[who]!) / Math.max(1, s)).toFixed(0)} us a sum (no bar; the counting in it)`,
+        );
+      }
+      return out;
+    })();
+    reads.set(seed, r);
+  }
+  return r;
+};
+
+/** What the line reads before the mend, by seed: the whole asks a sum and the most in one sum (the row's title carries them). */
+const WAS: Record<number, string> = {
+  2: "Vince 4.78 a sum, 10 at the most; Donnie 5.89 a sum, 20 at the most",
+  1987: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
+};
+const said = (x: Read): string => MEN.map((who) => `${who} ${(x.whole[who]! / Math.max(1, x.sums[who]!)).toFixed(2)} a sum, ${x.most[who]} at the most`).join("; ");
+
+describe("B3525 (1), B3539 (1): what a sum of Vince's and of Donnie's drawn head asks of the face player, the game's own readers alone", () => {
+  for (const seed of SEEDS) {
+    it(`night.first seed ${seed}, ${TICKS} ticks: the heads are read by the game itself, and no tick makes more than one sum a man`, async () => {
+      const x = await readOf(seed);
+      expect(x.sums.Vince).toBeGreaterThan(100);
+      expect(x.sums.Donnie).toBeGreaterThan(100);
+      expect(x.twice).toBe(0);
+    }, 300000);
+    it(`night.first seed ${seed}, ${TICKS} ticks: the read is made, and its counts are the ones the row below says (${WAS[seed]})`, async () => {
+      const x = await readOf(seed);
+      expect(said(x)).toBe(WAS[seed]);
+    }, 300000);
+    it.fails(`NOT MET (B3525 (1), B3539 (1)): night.first seed ${seed}: no sum of Vince's head asks the whole face and no sum of Donnie's asks it more than once (read on the line: ${WAS[seed]})`, async () => {
+      const x = await readOf(seed);
+      expect(`Vince over in ${x.over.Vince} of ${x.sums.Vince} sums, Donnie in ${x.over.Donnie} of ${x.sums.Donnie}`).toBe(`Vince over in 0 of ${x.sums.Vince} sums, Donnie in 0 of ${x.sums.Donnie}`);
+    }, 300000);
+  }
+});
