@@ -47,3 +47,7 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   jobs/u2_stills.jobs.txt: traces of the fitted pair and fitted
   trial u1, and the stills and traces of trial u2 (lip_roll_tuck.py
   --foot-both-sides --face-x-in 30 --face-x-out 38), film laugh gl.
+- u2_fitted_film_laugh_ss_trace.sh, jobs/u2_ss_still.jobs.txt: the
+  same on the second drawer (ss), fitted pair and fitted trial u2.
+- mouth_page_row_a_on_the_second_roll_tuck_trial_film.log.txt: the
+  second mouth's page row a read here on fitted trial u2.
