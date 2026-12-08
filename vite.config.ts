@@ -43,6 +43,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   review: ["review.words", "review.note"],
   export: ["export.pattern"],
   elevenlabs: ["elevenlabs.capWords", "elevenlabs.capWordsDec7", "elevenlabs.capRule", "elevenlabs.voiceModel", "elevenlabs.voiceModelWords", "elevenlabs.soundModel", "elevenlabs.priceTest.note", "elevenlabs.soundFormats", "elevenlabs.checks.sameWords.note", "elevenlabs.checks.sameWords.same.*.said", "elevenlabs.checks.sameWords.same.*.heard", "elevenlabs.checks.sameWords.same.*.added", "elevenlabs.checks.sameWords.wordless.note", "elevenlabs.checks.sameWords.wordless.syllables", "elevenlabs.checks.sameWords.wordless.breath", "elevenlabs.checks.sameWords.wordless.breathNote", "elevenlabs.checks.note", "elevenlabs.capNote", "elevenlabs.capNoteWords", "elevenlabs.directionWords", "elevenlabs.takesPerSound"],
+  music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
