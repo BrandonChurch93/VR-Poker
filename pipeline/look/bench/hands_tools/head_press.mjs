@@ -20,7 +20,7 @@
 // The crown is done twice, on the fresh page and again after the page's own reset: the record says whether the
 // wrist stood at the same place both times (a reset that does not start the night the same way shows there).
 import { execFileSync } from "node:child_process";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { args, openPage, pngOf, record } from "../../../../tools/lib/page.mjs";
 import { root } from "../../../../tools/lib/paths.mjs";
@@ -36,13 +36,23 @@ const places = a.flag("places", "crown,temple,nape").split(",").map((p) => (p ==
 const faceUpDeg = Number(a.flag("face-up", "10"));
 // --floor off: a trial's flag of the page (?handsElbowFloorOff=1, src/hands/reach.ts): the elbow's floor under the eyes set aside
 const floorOff = a.flag("floor", "on") === "off";
+// --lean <m> (the lead's B3782 (2)): a leaning player. The player's head is led by the script from its place over the
+// seat along the line toward the crown of the man's drawn head until the crown stands <m> from the right shoulder
+// (which goes with the head: src/hands/sleeve.ts shoulderOf). --eyes crown turns the head to look at the crown; left
+// out, the head keeps the turn the page gives it. --reach on asks the page's reach flag (?handsReach=1), on which the
+// drawn shoulder goes with the head; off (as it ships) the shoulder stays over the seat.
+const leanM = a.flag("lean", "") === "" ? null : Number(a.flag("lean", ""));
+const eyesTo = a.flag("eyes", "page");
+const reachOn = a.flag("reach", "off") === "on";
+const seatOf = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat;
+const shoulder = [0.2, seatOf.tableHeightM + 0.3, seatOf.tableDiameterM / 2 + 0.3];
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
-const made = { ...record({}), ...(floorOff ? { pageFlag: "handsElbowFloorOff=1 (a trial: the elbow's floor under the eyes set aside)" } : {}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
+const made = { ...record({}), ...(reachOn ? { pageFlagReach: "handsReach=1 (the unit's reach flag: the drawn shoulder goes with the player's head)" } : {}), ...(floorOff ? { pageFlag: "handsElbowFloorOff=1 (a trial: the elbow's floor under the eyes set aside)" } : {}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
 
 /** In the page: the night from its start, the wrist led to the place and held; returns the numbers and the close camera. */
 const press = async (page, place, again) =>
-  page.evaluate(async ({ place, again, man, seed, preset, hold, faceUpDeg }) => {
+  page.evaluate(async ({ place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder }) => {
     const LEAD = 20, PRESS_M = 0.03, SEAT = [0, 1.3, 0.9], CLOSE_M = 0.45;
     const v = window.vrPoker;
     await v.ready;
@@ -127,6 +137,29 @@ const press = async (page, place, again) =>
       const pp = rot(qq, PALM);
       return { p: [P[0] - pp[0], P[1] - pp[1], P[2] - pp[2]], q: qq };
     };
+    // a leaning player: where his head is led, once, from the man's head as it is drawn before the press
+    let headTo = null, leaned = null;
+    if (leanM !== null || eyesTo === "crown") {
+      const top = [0, 1, 2].map((i) => (i === crown ? crownSign * h.halfM[i] : 0));
+      const tr = rot(h.q, top), crownAt = [h.p[0] + tr[0], h.p[1] + tr[1], h.p[2] + tr[2]];
+      const eye0 = [...w.hands.head.p];
+      let by = [0, 0, 0];
+      if (leanM !== null) {
+        const u = unit([crownAt[0] - eye0[0], crownAt[1] - eye0[1], crownAt[2] - eye0[2]]);
+        const ws = [crownAt[0] - shoulder[0], crownAt[1] - shoulder[1], crownAt[2] - shoulder[2]];
+        const wu = dot(ws, u), disc = wu * wu - dot(ws, ws) + leanM * leanM;
+        const t = disc >= 0 ? wu - Math.sqrt(disc) : wu;
+        by = [u[0] * t, u[1] * t, u[2] * t];
+      }
+      const eye = [eye0[0] + by[0], eye0[1] + by[1], eye0[2] + by[2]];
+      let hq = [...w.hands.head.q];
+      if (eyesTo === "crown") {
+        const z = unit([eye[0] - crownAt[0], eye[1] - crownAt[1], eye[2] - crownAt[2]]), x = unit(crossOf(up, z)), y = crossOf(z, x);
+        hq = quatOf(x, y, z);
+      }
+      headTo = { p: eye, q: hq };
+      leaned = { askedCrownFromShoulderM: leanM, eyes: eyesTo, seatsEyes: eye0, headLedBy: by, headLedByM: Math.hypot(...by), headAsked: headTo, crownBeforeThePress: crownAt, shoulderOverTheSeat: shoulder };
+    }
     let q = brow || face ? turnOf(h) : w.hands.right.wrist.q;
     let to = start;
     for (let n = 0; n < LEAD + hold; n++) {
@@ -137,7 +170,7 @@ const press = async (page, place, again) =>
       const u = Math.min(1, (n + 1) / LEAD);
       // as the test leads it: from where the wrist stands toward the place, a share u of the way
       const from = v.state().hands.right.wrist.p;
-      v.hands([{ tick: 0, right: { wrist: { p: [from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, from[2] + (to[2] - from[2]) * u], q } } }]);
+      v.hands([{ tick: 0, ...(headTo ? { head: headTo } : {}), right: { wrist: { p: [from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, from[2] + (to[2] - from[2]) * u], q } } }]);
       w = v.step(1);
     }
     h = head();
@@ -159,19 +192,27 @@ const press = async (page, place, again) =>
     round = unit(round);
     const wrist = w.hands.right.wrist.p;
     const more = w.hands.more?.right;
+    if (leaned) {
+      const top = rot(h.q, [0, 1, 2].map((i) => (i === crown ? crownSign * h.halfM[i] : 0)));
+      const hp = w.hands.head.p, sh = [shoulder[0] + hp[0] - leaned.seatsEyes[0], shoulder[1] + hp[1] - leaned.seatsEyes[1], shoulder[2] + hp[2] - leaned.seatsEyes[2]];
+      leaned.headAtThePress = { p: hp, q: w.hands.head.q };
+      leaned.crownFromShoulderAtThePressM = Math.hypot(h.p[0] + top[0] - sh[0], h.p[1] + top[1] - sh[1], h.p[2] + top[2] - sh[2]);
+      leaned.wristFromShoulderAtThePressM = Math.hypot(wrist[0] - sh[0], wrist[1] - sh[1], wrist[2] - sh[2]);
+    }
     return {
       place, tick: w.tick, ticksLed: LEAD, ticksHeld: hold, pressedInsideM: PRESS_M,
       headDrawn: { p: h.p, q: h.q, halfM: h.halfM },
       askedWrist: to, askedWristTurn: q, rightWrist: wrist, rightWristTurn: w.hands.right.wrist.q, pat: pat ? { fwdDeg: pat[0], sideDeg: pat[1], turnDeg: pat[2], heelDeg: pat[3] } : undefined, wristFromAskedM: Math.hypot(wrist[0] - to[0], wrist[1] - to[1], wrist[2] - to[2]),
       heldBackBy: more?.blockedBy ?? null,
+      ...(leaned ? { leaned } : {}),
       skinOnTheLine: skin,
       closeCamera: { place: [skin[0] + across[0] * CLOSE_M, skin[1] + across[1] * CLOSE_M, skin[2] + across[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
       roundCamera: { place: [skin[0] + round[0] * CLOSE_M, skin[1] + round[1] * CLOSE_M, skin[2] + round[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
     };
-  }, { place, again, man, seed, preset, hold, faceUpDeg });
+  }, { place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder });
 
 let code = 0;
-const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed), ...(floorOff ? { handsElbowFloorOff: "1" } : {}) } });
+const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed), ...(reachOn ? { handsReach: "1" } : {}), ...(floorOff ? { handsElbowFloorOff: "1" } : {}) } });
 try {
   const fresh = await press(page, "crown", false);
   if (fresh.error) throw new Error(fresh.error);
