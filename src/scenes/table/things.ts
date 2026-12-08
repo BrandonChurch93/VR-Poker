@@ -570,6 +570,81 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
   }
   return [x, y, z];
 };
+/** A held thing goes round a man's drawn head, and after it to the hand, by no more than `stepM` in a tick; the head's skin is found by `halvings`. */
+export const HELD_ROUND = { stepM: 0.04, halvings: 14 } as const;
+/**
+ * A HELD THING GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3112, Dec 7, 2026). `keepOut` puts a held
+ * thing out at the nearest side of where the hand is: as the hand passes the head's middle the nearest side is
+ * the far one, and the thing was put there in one tick (447.7 mm for a camera, tests/table.throwman). Here
+ * `was` is where the thing was and `out` where `keepOut` puts it now. With the thing at a drawn head's skin
+ * and the straight way from `was` to `out` through that head, it goes round the head's level cut toward `out`,
+ * the shorter way, `stepM` at the most. With `lagging` (it went so on the tick before and is not yet at
+ * `out`) and no head between, it goes straight toward `out` by `stepM`. `out` is written anew and true given
+ * back; else `out` is left as it is. Nothing is made here.
+ */
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean): boolean => {
+  const ox = out[0];
+  const oy = out[1];
+  const oz = out[2];
+  const far = hyp2(ox - was[0], oz - was[2]);
+  if (!(far > HELD_ROUND.stepM)) return false;
+  const heads = headSolidsOf(headsSaid);
+  const level = Math.abs(oy - was[1]) <= HELD_ROUND.stepM;
+  const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
+  for (let i = 0; level && i < heads.length; i++) {
+    const hd = heads[i];
+    if (!hd.on) continue;
+    // The middle of the head's level cut nearest its own middle, of the heights the thing reaches.
+    let ym = 0;
+    if (oy - half - hd.y > 0) ym = oy - half - hd.y;
+    else if (oy + half - hd.y < 0) ym = oy + half - hd.y;
+    const cx = hd.x + hd.c * ym * hd.k1 - hd.s * ym * hd.k2;
+    const cz = hd.z + hd.s * ym * hd.k1 + hd.c * ym * hd.k2;
+    const dWas = hyp2(was[0] - cx, was[2] - cz);
+    if (!(dWas > 1e-6)) continue;
+    // It was at this head's skin: one step nearer the cut's middle it is in the head.
+    const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
+    if (!headMeets(hd, was[0] + (cx - was[0]) * near, was[2] + (cz - was[2]) * near, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    // And the straight way to where it is put goes through this head.
+    let through = false;
+    for (let k = 1; k < n && !through; k++) through = headMeets(hd, was[0] + ((ox - was[0]) * k) / n, was[2] + ((oz - was[2]) * k) / n, oy - half, oy + half, radius, HEAD_SLACK);
+    if (!through) continue;
+    const a0 = Math.atan2(was[2] - cz, was[0] - cx);
+    let turn = Math.atan2(oz - cz, ox - cx) - a0;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    else if (turn <= -Math.PI) turn += 2 * Math.PI;
+    const most = HELD_ROUND.stepM / dWas;
+    if (turn > most) turn = most;
+    else if (turn < -most) turn = -most;
+    const ux = Math.cos(a0 + turn);
+    const uz = Math.sin(a0 + turn);
+    let lo = 0;
+    let hi = hd.a + radius + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    if (headMeets(hd, cx + ux * hi, cz + uz * hi, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    for (let k = 0; k < HELD_ROUND.halvings; k++) {
+      const mid = (lo + hi) / 2;
+      if (headMeets(hd, cx + ux * mid, cz + uz * mid, oy - half, oy + half, radius, HEAD_SLACK)) lo = mid;
+      else hi = mid;
+    }
+    out[0] = cx + ux * hi;
+    out[2] = cz + uz * hi;
+    // In his post, another head, a wall or a top there: as `keepOut` put it.
+    if (insideASolid(out, half, radius, heads) === null) return true;
+    out[0] = ox;
+    out[2] = oz;
+    return false;
+  }
+  if (!lagging) return false;
+  // Round his head and not yet in the hand: straight on toward it.
+  out[0] = was[0] + ((ox - was[0]) * HELD_ROUND.stepM) / far;
+  out[2] = was[2] + ((oz - was[2]) * HELD_ROUND.stepM) / far;
+  out[1] = was[1] + ((oy - was[1]) * HELD_ROUND.stepM) / far;
+  if (insideASolid(out, half, radius, heads) === null) return true;
+  out[0] = ox;
+  out[1] = oy;
+  out[2] = oz;
+  return false;
+};
 
 // ---- making and waking ----
 export const wake = (t: Thing) => {
