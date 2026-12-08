@@ -12,7 +12,7 @@ import { rot } from "../src/hands/math";
 import { CURLS } from "../src/hands/poses";
 import { handPoints } from "../src/hands/skeleton";
 import { getHouseCardLayout, hitTestHouseCardUv, type UvBox } from "../src/shop/card";
-import { CARD_PLAYS, cardHands, cardPlayNames, presetOfCardPlay, tapPose } from "../src/shop/cardhands";
+import { CARD_HANDS_GAZE_TICKS, CARD_HANDS_REST_SECONDS, CARD_PLAYS, cardHands, cardPlayNames, presetOfCardPlay, tapPose } from "../src/shop/cardhands";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, createCardTouchReader, fingerOnCard, TOUCH } from "../src/shop/touch";
 
 const HZ = config.clock.tickHz;
@@ -405,6 +405,104 @@ describe("the card's scripted hands begin where the world has the wrists (B3642 
     const told = `shop.card.${name}: state 0 (before the first step) left wrist (${w0.hands.left.wrist.p.map((v) => v.toFixed(3)).join(", ")}), tracked ${w0.hands.left.tracked}, right (${w0.hands.right.wrist.p.map((v) => v.toFixed(3)).join(", ")}), tracked ${w0.hands.right.tracked}; ${first.join("; ")}; the largest step of a wrist over ticks 1 to ${FIRST_TICKS}: ${big.mm.toFixed(1)} mm, the ${big.side} wrist on tick ${big.tick}`;
     console.log(`MEASURED ${told}`);
     expect(big.mm, told).toBeLessThanOrEqual(MOST_WRIST_STEP_MM);
+  });
+});
+
+// NO JUMP OF THE EYES INTO THE FRAME (the lead's B3706 (1), Dec 8, 2026). The script sets the head too: its gaze
+// was the script's own from the first tick, whatever the world's head, so the head turned 10.8 degrees on a
+// take's tick 1. The bar is the lead's and has no number of its own in degrees: the head's largest turn in one
+// tick is no more than twice the whole turn (from the world's head before the first step to the head when the
+// script's rest time is over) divided by the rest time's ticks.
+describe("the card's scripted eyes begin where the world has the head (B3706 (1))", () => {
+  const REST_TICKS = Math.round(CARD_HANDS_REST_SECONDS * config.clock.tickHz);
+  const turnDeg = (a: readonly number[], b: readonly number[]): number => (2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 180) / Math.PI;
+  const read = (name: string, ticks?: number) => {
+    const take = makeWorldTake(ticks === undefined ? { preset: presetOfCardPlay(name) } : { preset: presetOfCardPlay(name), ticks });
+    const last = ticks ?? take.ticks;
+    const whole = turnDeg(worldAt(take, 0).hands.head.q, worldAt(take, REST_TICKS).hands.head.q);
+    const bar = (2 * whole) / REST_TICKS;
+    let big = { deg: 0, tick: 0 };
+    const over: number[] = [];
+    for (let t = 1; t <= last; t++) {
+      const deg = turnDeg(worldAt(take, t).hands.head.q, worldAt(take, t - 1).hands.head.q);
+      if (deg > big.deg) big = { deg, tick: t };
+      if (deg > bar) over.push(t);
+    }
+    const told = `shop.card.${name}: the head's whole turn from the world's head to tick ${REST_TICKS}: ${whole.toFixed(2)} degrees; the bar, twice that over ${REST_TICKS} ticks: ${bar.toFixed(3)} degrees a tick; the largest turn in one tick over ticks 1 to ${last}: ${big.deg.toFixed(2)} degrees on tick ${big.tick}; ticks over the bar: ${over.length}${over.length ? ` (${over.slice(0, 30).join(", ")}${over.length > 30 ? ", ..." : ""})` : ""}`;
+    console.log(`MEASURED ${told}`);
+    return { whole, bar, big, over, told };
+  };
+  it.each(cardPlayNames())("shop.card.%s: over the script's rest time, the take's first 30 ticks, the head's largest turn in one tick is no more than twice its whole turn over those ticks", (name) => {
+    const r = read(name, REST_TICKS);
+    expect(r.whole, r.told).toBeGreaterThan(1);
+    expect(r.big.deg, r.told).toBeLessThanOrEqual(r.bar);
+  });
+});
+
+// EVERY MOVE OF THE SCRIPT'S GAZE BEGINS SLOW AND ENDS SLOW (the lead's B3725 (3), Dec 8, 2026: his bar restated so
+// that it fits every move). The script's gaze has two moves besides the first: to the card on the tick after the
+// card opens (world.shop.cardOpen) and back to the table on the tick after it shuts. Each took a tenth of what
+// was left every tick, so its first tick was its largest (1.79, 3.31 and 1.60 degrees). The bar has no number of
+// its own in degrees: on any one move the head's largest turn in one tick is no more than twice that move's whole
+// angle over that move's ticks. A move's ticks are the script's own count (CARD_HANDS_GAZE_TICKS: the ticks the
+// tenth-a-tick move took to reach 0.99 of the way), from the tick after the card opens or shuts; its whole angle
+// is the head's turn from that tick's state to the state that many ticks on. While the card is open and carried
+// the gaze follows it as before; what the head turns outside the moves is MEASURED into the row's words, no bar.
+describe("each move of the card's scripted eyes begins slow and ends slow (B3725 (3))", () => {
+  // the turn between two heads, read from the turn's own vector so that a small turn is not lost in an arc cosine
+  const turnDeg = (a: readonly number[], b: readonly number[]): number => {
+    const w = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    const x = a[3] * b[0] - a[0] * b[3] - (a[1] * b[2] - a[2] * b[1]);
+    const y = a[3] * b[1] - a[1] * b[3] - (a[2] * b[0] - a[0] * b[2]);
+    const z = a[3] * b[2] - a[2] * b[3] - (a[0] * b[1] - a[1] * b[0]);
+    return (2 * Math.atan2(Math.hypot(x, y, z), Math.abs(w)) * 180) / Math.PI;
+  };
+  it("the move's ticks are the ticks a tenth-a-tick move takes to reach 0.99 of the way: 44", () => {
+    let n = 0;
+    for (let left = 1; left > 0.01; left *= 0.9) n += 1;
+    expect(CARD_HANDS_GAZE_TICKS).toBe(n);
+    expect(n).toBe(44);
+  });
+  it.each(cardPlayNames())("shop.card.%s, its whole take: on each move of the eyes to the card and back, the head's largest turn in one tick is no more than twice that move's whole angle over that move's ticks", (name) => {
+    const N = CARD_HANDS_GAZE_TICKS;
+    const take = makeWorldTake({ preset: presetOfCardPlay(name) });
+    const heads: number[][] = [];
+    const open: boolean[] = [];
+    for (let t = 0; t <= take.ticks; t++) {
+      const w = worldAt(take, t);
+      heads.push([...w.hands.head.q]);
+      open.push(w.shop.cardOpen === true);
+    }
+    const inMove = new Set<number>();
+    const told: string[] = [];
+    const over: string[] = [];
+    let moves = 0;
+    for (let f = 1; f + N <= take.ticks; f++) {
+      if (open[f] === open[f - 1]) continue;
+      moves += 1;
+      const whole = turnDeg(heads[f], heads[f + N]);
+      const bar = (2 * whole) / N;
+      let big = { deg: 0, tick: 0 };
+      for (let t = f + 1; t <= f + N; t++) {
+        inMove.add(t);
+        const deg = turnDeg(heads[t - 1], heads[t]);
+        if (deg > big.deg) big = { deg, tick: t };
+      }
+      const line = `the card ${open[f] ? "opens" : "shuts"} on tick ${f}: the move, ticks ${f + 1} to ${f + N}, whole ${whole.toFixed(2)} degrees, bar ${bar.toFixed(3)} degrees a tick, largest ${big.deg.toFixed(3)} on tick ${big.tick}`;
+      told.push(line);
+      if (!(big.deg <= bar)) over.push(line);
+      expect(whole, line).toBeGreaterThan(1);
+    }
+    let out = { deg: 0, tick: 0 };
+    for (let t = Math.round(CARD_HANDS_REST_SECONDS * config.clock.tickHz) + 1; t <= take.ticks; t++) {
+      if (inMove.has(t)) continue;
+      const deg = turnDeg(heads[t - 1], heads[t]);
+      if (deg > out.deg) out = { deg, tick: t };
+    }
+    const all = `shop.card.${name} (${take.ticks} ticks): ${told.join("; ")}; outside the moves and the first rest time the head's largest turn in one tick: ${out.deg.toFixed(3)} degrees on tick ${out.tick} (no bar)`;
+    console.log(`MEASURED ${all}`);
+    expect(moves, all).toBeGreaterThanOrEqual(1);
+    expect(over, all).toEqual([]);
   });
 });
 
