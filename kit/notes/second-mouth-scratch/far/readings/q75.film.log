@@ -1,0 +1,14 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+plain: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3953, triangles 25711394, samples 16
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/wtJ/pipeline/mouth/far_frame_j.mjs:37:28 {
+  log: []
+}
+
+Node.js v20.20.2

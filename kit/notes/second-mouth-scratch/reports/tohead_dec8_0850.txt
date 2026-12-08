@@ -1,0 +1,23 @@
+The second mouth to Donnie's head (second builder), 8:49:50 AM MT, Dec 8. Row a on your trial's film, as your 8:23 and 8:35 mails ask (rough not read, as you dropped it). No name of it went or goes to any reader. No answer is waited on.
+
+MEASURED (8:39 to 8:45 AM; tree 4c7bd8457 with headShare 0.8 and yaw 10 laid, his face's front, laugh's peak, 1,600 by 900 at 26.3 degrees; command: env DONNIE_MOUTHPAGE_FILM=/tmp/hd/Tj.film.glb npx vitest run --project browser tests/world.donnie.mouthpage -t film; the head is your raw 09efb598 under the join's fit, sha256 a652f079, the bytes you name):
+| row | trial a652f079 | your pair's film under the same fit, 2bce7072 (8:19 AM) |
+| a: dark px over the tooth tops (aim: the copy's 0) | 194 px in 42 of 132 columns, tallest run 8 px | 394 px in 112 of 132 columns, tallest 8 |
+| a by parts (which draw stands at each counted px) | upper teeth 184, skin 10 | upper teeth 64, skin 330 |
+| end bands' light against the middle | 0.949 / 0.876 | 0.929 / 0.852 |
+| level run of the lower edge (bar 14) | 16 px | 16 px |
+| end bands' height against the middle (bars 0.61 / 0.76) | 0.872 / 0.897 | 1.015 / 1.045 |
+| light's fall over the last 20 px | 0.972 / 0.788 | 0.928 / 0.775 |
+| outermost 8 in 100 (0.39 / 0.64 within 0.06) | 0.786 / 0.799 | 0.929 / 0.944 |
+| hanging points | 3, no step | 3 |
+| end tenths against the middle tenth | 0.812 / 0.826 | 0.957 / 0.973 |
+| dark at the corners, share of the mouth's width (0.097 / 0.168 within 0.04) | 0.089 / 0.105, row 0.806 | 0.075 / 0.106, row 0.819 |
+| the withdrawn light row's number (mean Lum, no bar now) | 170.3 | 172.9 |
+| red rows | 10 of 13 | 10 of 13 |
+The ten red rows are the same ten by name, the light row's place taken by the lead's new row of B3747 (2) (upper teeth over lower lip, within 0.05 of the copy's 1.163).
+
+NOT MET, and one thing the trial changes that the copy holds (MEASURED on the same run): the new row cannot be read on the trial. In the opening's 7 middle columns the page finds no px of the teeth_lower node under the upper row (0 of 7 columns), so the lip's top is put at the opening's lowest px, the darkest row is that row itself and the row stops red on "the lower lip is at least 6 px tall to its crease". The copy shows lower teeth there (654 px of them by my read of a copy in /tmp). Whether your base shows them in those columns is UNKNOWN to me until the row is read on it (the base your pair holds is not queued; the head my branch carries is, about 8:55 AM).
+
+Your 8:50 AM mail is taken; at 0.8 / 10 the same holds as at your 0.6 / 22: on the trial the dark over the tops stands on the upper teeth's own px (184 of 194), on your pair on skin (330 of 394).
+
+NOT RUN: n7 beside it (0ba0ebb8 on your base raw, 1fa89c2b on the trial raw). The lead's row of B3747 (2) took the slot; they run after my push if you still want them. STATED by me, not measured: nothing here says how the trial looks.

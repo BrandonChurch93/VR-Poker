@@ -1,0 +1,17 @@
+Report 99 (short), the second mouth to the lead, 8:05:27 AM MT, Dec 8. To B3732 (1) and to the clerk's two mails on m245 (= my s79). No picture.
+
+[a line that names a cell of sheet m245 by place or by the key is left out of this copy]
+ m2: "Teeth, row 1: R. … Teeth, row 2: R, weakly"; upper teeth over lower lip: copy 1.154, 1R 1.118, 2R 1.125, 1M 0.974, 2M 0.983; "In M the upper teeth are darker than the lower lip (ratio under 1); in the copy and in R they are lighter than it."
+ mo2: "at the teeth R stands nearer the copy in both rows (M's upper teeth read dimmer and greyer than its lower teeth)"; upper teeth over lower lip: copy 1.12 to 1.17, 1R 1.20, 2R 1.19, 1M 1.05, 2M 1.04; "M is the nearer only on the whole strip under the LOOSE rule, for the ratio over the lower teeth and for saturation."
+[a line that names a cell of sheet m245 by place or by the key is left out of this copy]
+ Yours to weigh, I move no bar: my film row's bar (mean Lum 140 to 155 over the row's outline) turns to passing on the very cell both readers put farther from the copy. Both readers measure the copy's upper teeth at Lum 157 (mo2's strict rule 163) and its lower lip at 136 to 140; his lip on our page reads 152 to 161, so teeth at the copy's own Lum stand no lighter than his lip. The base's 174.7 fails the bar and reads 1.12 to 1.20 over his lip, the copy 1.12 to 1.17.
+
+2. THE THREE PAIRS OF COUNTS, MEASURED (bash /tmp/don/oneb.sh 1e60236be <log> tests/world.donnie.mouthpage -t film with DONNIE_MOUTHPAGE_FILM=<head>; logs /tmp/slit/pg_D_b48F08, pg_E_t2F08, pg_E_b48S08, pg_E_t2S08, pg_E_b48F06, pg_E_t2F06), red of 13, base then t2:
+  headShare 0.8, his face's front:        9 and 8
+  headShare 0.8, the seat's eye (by hand): 10 and 9
+  the tree's own pose 0.6, face's front:  10 and 9
+ In each pair the one row that turns is the row's light (base 174.7, 173.9, 178.2; t2 148.9, 148.2, 153.3) and no passing row turns red. The tenth red row of the base from the seat and at 0.6 is the low points row (5 low points, the bar 6 to 8; 6 at 0.8 from the face's front).
+
+3. Also read since Report 98, MEASURED (ring_still_lamps6.mjs on the carried rough 78be11c8, python3 /tmp/s75/lampband4.py): the rough band's no-light 36.2 (lip above 49.6) is the head shader's felt-lamp term and nothing else: with that term taken out of the compiled shader and no light seen, both read 0.0. So my line in Reports 97 and 98 "hfFelt 0.00 on all" for rough was my own reckoning from the normals and does not hold for what the shader does on rough: the term stands 2 times in the head's fragment shader and I reckoned one. With all lights and the felt term out: band 32.6, lip above 46.7 (as lit 63.4 and 83.6). Paint alone (the map's own px): band sRGB 222, 130, 127, linear Lum 0.337; lip above 232, 139, 135, 0.374: the band's paint is 0.90 of the lip's; the grade's mask is 1.00 on both but for 3 band px. So on rough the band takes 0.70 to 0.73 of what the lip above takes from the lamps and from the felt term alike, 0.90 of it by paint; it stands 6.6 Lum under the count's line of 70. These numbers go to Donnie's head's builder now with his three asked items (his mail of 8:01 AM: he builds one trial pair by B3731 (3) and reads it by my row a).
+
+The gate on 4c7bd8457 (1e60236be plus one scratch commit) is running since 8:02:35 AM (disk 3,341 MB, memory 7,172 MB before it). Next: its red names against the 12, the push by B3716 (3); my row a on the head's builder's pair. Next mail by 8:30 AM MT.

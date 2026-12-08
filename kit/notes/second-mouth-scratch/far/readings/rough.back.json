@@ -1,0 +1,63 @@
+{
+ "startedAtTick": 0,
+ "tick": 71,
+ "seed": 2,
+ "lineId": "E3.04",
+ "lastLineId": "E3.04",
+ "lineSince": 12,
+ "lineUntil": 130,
+ "action": "idle",
+ "lookAt": "You",
+ "mouth": [
+  0.7352,
+  1.1988,
+  0.1592
+ ],
+ "head": [
+  0.8575,
+  1.2899,
+  0.036
+ ],
+ "speaking": [
+  {
+   "lineId": "E3.04",
+   "speaker": "Donnie",
+   "what": "line",
+   "startTick": 12,
+   "endTick": 130
+  }
+ ],
+ "eye": [
+  0,
+  1.25,
+  0.898
+ ],
+ "aim": [
+  0.73567,
+  1.2123,
+  0.15873
+ ],
+ "headFile": "/tmp/jn2/donnie-head.rough.glb",
+ "headFileServedTimes": 1,
+ "mouthPointFallsAtPx": {
+  "13.3": [
+   640,
+   400
+  ]
+ },
+ "multisampleStoresAskedOfGL": [
+  [
+   4,
+   34842,
+   1280,
+   720
+  ],
+  [
+   4,
+   33190,
+   1280,
+   720
+  ]
+ ],
+ "pageErrors": []
+}

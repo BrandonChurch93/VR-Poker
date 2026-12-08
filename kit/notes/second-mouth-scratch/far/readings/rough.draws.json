@@ -1,0 +1,221 @@
+{
+ "stats": {
+  "calls": 53,
+  "triangles": 146370,
+  "samples": 1,
+  "perSample": {
+   "calls": 51,
+   "triangles": 146366
+  }
+ },
+ "rows": [
+  {
+   "part": "hands.built.left",
+   "mark": "",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 3,
+   "triangles": 14792
+  },
+  {
+   "part": "hands.built.right",
+   "mark": "",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 2,
+   "triangles": 14300
+  },
+  {
+   "part": "table",
+   "mark": "",
+   "shapes": 29,
+   "materials": 28,
+   "draws": 19,
+   "triangles": 27404
+  },
+  {
+   "part": "table.caster",
+   "mark": "",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 12586
+  },
+  {
+   "part": "sal.built",
+   "mark": "",
+   "shapes": 7,
+   "materials": 6,
+   "draws": 4,
+   "triangles": 17426
+  },
+  {
+   "part": "vince.built",
+   "mark": "",
+   "shapes": 6,
+   "materials": 5,
+   "draws": 3,
+   "triangles": 9964
+  },
+  {
+   "part": "donnie.built",
+   "mark": "",
+   "shapes": 7,
+   "materials": 5,
+   "draws": 8,
+   "triangles": 22538
+  },
+  {
+   "part": "room.walls",
+   "mark": "room.walls",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 6714
+  },
+  {
+   "part": "room.floor",
+   "mark": "room.floor",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 2570
+  },
+  {
+   "part": "room.door",
+   "mark": "room.door",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 340
+  },
+  {
+   "part": "room.kegs",
+   "mark": "room.kegs",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 3864
+  },
+  {
+   "part": "room.crates",
+   "mark": "room.crates",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 4368
+  },
+  {
+   "part": "room.shelf",
+   "mark": "room.shelf",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.lamp",
+   "mark": "room.lamp",
+   "shapes": 3,
+   "materials": 3,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.lamp-chain",
+   "mark": "room.lamp-chain",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.fan",
+   "mark": "room.fan",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.beads",
+   "mark": "room.beads",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 1,
+   "triangles": 6250
+  },
+  {
+   "part": "room.neon-sign",
+   "mark": "room.neon-sign",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.dartboard",
+   "mark": "room.dartboard",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.radio",
+   "mark": "room.radio",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.phone",
+   "mark": "room.phone",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 1810
+  },
+  {
+   "part": "room.calendar",
+   "mark": "room.calendar",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "room.smoke-in-the-room",
+   "mark": "room.smoke-in-the-room",
+   "shapes": 2,
+   "materials": 2,
+   "draws": 4,
+   "triangles": 1024
+  },
+  {
+   "part": "shop.scene",
+   "mark": "",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 0,
+   "triangles": 0
+  },
+  {
+   "part": "ui.words",
+   "mark": "",
+   "shapes": 1,
+   "materials": 1,
+   "draws": 1,
+   "triangles": 418
+  },
+  {
+   "part": "the whole scene",
+   "mark": "",
+   "shapes": 77,
+   "materials": 72,
+   "draws": 52,
+   "triangles": 146368
+  }
+ ]
+}

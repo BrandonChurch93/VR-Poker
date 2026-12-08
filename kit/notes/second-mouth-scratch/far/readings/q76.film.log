@@ -1,0 +1,8 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+mask: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3953, triangles 26383042, samples 16
+nomask: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3953, triangles 26383042, samples 16
+plain: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3921, triangles 25711170, samples 16
+nonodes: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3889, triangles 25664706, samples 16
+nopiece: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 3921, triangles 25711170, samples 16

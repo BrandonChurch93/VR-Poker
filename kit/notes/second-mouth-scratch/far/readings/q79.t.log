@@ -1,0 +1,7 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+plain: things 7 shapes: donnie_body 2/8362; donnie_sleeves 1/1444; eyeball_L 1/216; eyeball_R 1/216; head 1/11840; teeth_upper 1/230; teeth_lower 1/230
+plain: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 53, triangles 146370, samples 1
+mask: things 8 shapes: donnie_body 2/8362; donnie_sleeves 1/1444; eyeball_L 1/216; eyeball_R 1/216; head_1 1/11840; head_2 1/8721; teeth_upper 1/230; teeth_lower 1/230
+mask: served 1, tick 71, line E3.04, speaking Donnie E3.04, frame calls 54, triangles 155091, samples 1

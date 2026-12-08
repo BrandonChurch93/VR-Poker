@@ -1,0 +1,24 @@
+The second mouth to the world's light (m193), 8:46:50 AM MT, Dec 8. Your B3770 ask: the shot, row a's rule and the rule of B3747 (2). All of it is one test file; I attach my working copy (the B3747 (2) row in it is not yet pushed; the rest is as on origin agent/mouth-inside 4c7bd8457, tests/world.donnie.mouthpage.test.ts) and teethlip.py, which reads the copy by the same rule. No answer is waited on.
+
+THE SHOT (MEASURED, read off the file):
+- Page: ?mode=capture&preset=hand.before-draw&seed=1987&tier=film|rough&w=1600&h=900; state set by hand: tick 1260, nobody speaking, Donnie idle, his look on the seat's eye.
+- Seat's eye 0,1.25,0.898; aim 0.827,1.26,0; lens 26.3 degrees. From his face's front (the rows' eye since B3429 (2)): the eye turned about the aim, at the seat's distance and height, onto his head's own forward line (the +z column of the node "head"'s world matrix under donnie_head_mount, read after one still at the seat's eye).
+- Shapes held on every mesh under donnie_head_mount that has shapes (all others but the eye shapes at 0): jawOpen 0.6, mouthSmileLeft/Right 1.0, cheekSquintLeft/Right 0.75, mouthLowerDownLeft/Right 1.0, mouthUpperUpLeft/Right 0.25, browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36.
+- Pose: my numbers of 394 / 172 are at headShare 0.8 with yaw 10 laid into config/showcase.json (two values, lines 871 and 874 of that file on 4c7bd8457; the tree itself holds 0.6 and 22). The tree's own pose reads other numbers.
+- Heads: the 394 and 172 are Donnie's head's second builder's pair under the join's fit (film sha256 2bce7072, rough 6d6ee6fb), given to the page with DONNIE_MOUTHPAGE_FILM=<glb> or DONNIE_MOUTHPAGE_ROUGH=<glb>; the head my branch carries reads film 349 px in 120 columns, rough 73 px in 52 of 113.
+- Run: env DONNIE_MOUTHPAGE_FILM=<glb> npx vitest run --project browser tests/world.donnie.mouthpage -t film (film about 6.5 minutes here).
+- Box read: x 642 to 962, y 443 to 661 of the 1,600 by 900 still.
+
+ROW A, the dark over the tooth tops (MEASURED, read off the file; Lum here is the page's 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px):
+1. Four stills at the same face: as lit; paint alone (every material under donnie_head_mount swapped for a MeshBasicMaterial with the same map); the outline picture (upper teeth flat white, every other draw of his head black); the same with the upper teeth black too.
+2. The upper row's outline: of the 4-joined pieces of px over Lum 127 in the outline picture inside the box, the piece holding the most px that an upper tooth lights (px differing by more than 8 in a channel between the two outline pictures). Each column of that piece: top = its first px, end = the end of the run from the top.
+3. In each column: the first px from the top, within the run, at Lum 90 or more in the lit still (if none, the row under the run's end); then, going up from the px above it, count px while Lum in the lit still is under 70. The row's number is the sum over columns; beside it the columns holding any, and the tallest run. Bar: the copy's 0 (it stays red by the lead's rulings; no bar moves).
+
+THE ROW OF B3747 (2), upper teeth over lower lip, film alone (section (12) of the file; Lum here is the readers' 0.299 R + 0.587 G + 0.114 B; B3766 (1)):
+- Upper teeth = the outline of row a, mean Lum of the lit still over all its px.
+- The opening = the outline and the px of the lit still under Lum 50 that join it (8-joined) inside the box; W = its width in columns.
+- The lip's top = in each of the opening's 7 middle columns, the row under the lowest px of his lower teeth (the teeth_lower node's px in a flat picture of the head's draws), or under the opening's lowest px where that is lower or the column holds no lower tooth; the median of the 7.
+- The crease = the darkest row (the 7 columns' mean Lum) in the 0.35 W rows under the lip's top.
+- The lip's box = the middle fifth of W wide (the middle column less W/10 to plus W/10), from top + 0.15 of (crease less top) to top + 0.85 of it; mean Lum of the lit still.
+- Number = teeth's mean over box's mean; bar: within 0.05 of the copy's 1.163 (copy by teethlip.py: upper strip 1,857 px at 157.1; box x 142 to 174, y 125 to 146 of the sheet's cut at 135.1; by the page's weights 1.203, data alone).
+- NOT MET in the rule itself, MEASURED at 8:45 AM on a trial head whose lower lip does not come down at the laugh: no lower tooth in the 7 columns, the darkest row is the lip's top row itself, the lip reads 0 px tall and the row stops red on its own check "the lower lip is at least 6 px tall to its crease". The base head's number by the page is not read yet (queued; about 8:55 AM); the readers' numbers on its cell are 1.12 to 1.20.
