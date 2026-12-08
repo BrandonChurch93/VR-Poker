@@ -82,9 +82,11 @@ export const FAN_HOLD_STEP = 0.2;
  * 0.33 rad from one card to the next from its commit f9dd156c on; "the hold chooses by the table's own step"). At
  * that step the rows of `FAN_HOLD` put a card 7.33 mm (rough) and 8.15 mm (film) through the left thumb's root and
  * 2.02 and 3.02 mm through the right palm, so the rows are reckoned again for it by the same tool:
- *   left:  hold_fit.ts --refit 1 --side left --step 0.33 --slide -8,6
- *          (the plate of five of `FAN_HOLD` moved in the fan's own plane, 8 mm across the cards and 6 mm up them:
- *          every card leans as it did and the back cards clear the thumb's root)
+ *   left:  hold_fit.ts --refit 1 --side left --step 0.33 --slide -31,-5
+ *          (the plate of five of `FAN_HOLD` moved in the fan's own plane, 31 mm across the cards and 5 mm down them:
+ *          every card leans as it did and the back cards clear the thumb's root. Ruling B3217: "the plate moved 25
+ *          to 30 mm so the pad lies mid-card". The rows before these, --slide -8,6, had the thumb's pad 51.8 mm from
+ *          the top card's middle, at the card's end; these lie 25.5 mm from those in the fan's plane)
  *   right: hold_fit.ts --refit 1 --side right --step 0.33 --from-step 0.2
  *          (the plate of five turned about the fan's pivot so the top card lies where `FAN_HOLD` has it: the back
  *          cards turn away from the palm)
@@ -93,16 +95,16 @@ export const FAN_HOLD_STEP = 0.2;
 export const FAN_HOLD_WIDE_STEP = 0.33;
 export const FAN_HOLD_WIDE: Record<HandSide, readonly { p: Vec3; q: Quat; curl: FiveFingers }[]> = {
   left: [
-    // 1: pad on the top card 0.20 / 0.30 (206 / 1261), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.22 / 0.27; cut: thumb root - / -, palm - / -
-    { p: [0.02773, -0.02596, -0.08455], q: [-0.144313, 0.187453, 0.955085, -0.178462], curl: [0.240, 0.270, 0.319, 0.750, 0.800] },
-    // 2: pad on the top card 0.20 / 0.30 (206 / 1261), on any card 0.20 / 0.30; index 0.22 / 0.26; middle 0.22 / 0.27; cut: thumb root - / -, palm -9.73 / -8.70
-    { p: [0.03111, -0.02371, -0.08363], q: [-0.222528, 0.172109, 0.939944, -0.193302], curl: [0.240, 0.264, 0.319, 0.750, 0.800] },
-    // 3: pad on the top card 0.20 / 0.30 (206 / 1261), on any card 0.20 / 0.30; index 0.22 / 0.26; middle 0.22 / 0.27; cut: thumb root - / -, palm -9.13 / -8.10
-    { p: [0.03417, -0.02131, -0.08215], q: [-0.299228, 0.155594, 0.918409, -0.206827], curl: [0.240, 0.264, 0.319, 0.750, 0.800] },
-    // 4: pad on the top card 0.20 / 0.30 (206 / 1261), on any card 0.20 / 0.30; index 0.22 / 0.26; middle 0.22 / 0.27; cut: thumb root -9.44 / -9.44, palm -8.53 / -8.10
-    { p: [0.03681, -0.01879, -0.08014], q: [-0.373893, 0.138021, 0.890627, -0.218946], curl: [0.240, 0.264, 0.319, 0.750, 0.800] },
-    // 5: pad on the top card 0.20 / 0.30 (206 / 1261), on any card 0.20 / 0.30; index 0.22 / 0.26; middle 0.22 / 0.27; cut: thumb root -4.67 / -3.89, palm -8.53 / -8.10
-    { p: [0.03895, -0.01622, -0.07767], q: [-0.446015, 0.119509, 0.856787, -0.229575], curl: [0.240, 0.264, 0.319, 0.750, 0.800] },
+    // 1: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -3.38 / -3.14, palm -4.22 / -4.19
+    { p: [0.03014, -0.01446, -0.06192], q: [-0.144313, 0.187453, 0.955085, -0.178462], curl: [0.240, 0.270, 0.385, 0.750, 0.800] },
+    // 2: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
+    { p: [0.03353, -0.01221, -0.06101], q: [-0.222528, 0.172109, 0.939944, -0.193302], curl: [0.240, 0.270, 0.385, 0.750, 0.800] },
+    // 3: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
+    { p: [0.03658, -0.00981, -0.05952], q: [-0.299228, 0.155594, 0.918409, -0.206827], curl: [0.240, 0.270, 0.385, 0.750, 0.800] },
+    // 4: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
+    { p: [0.03922, -0.00729, -0.05752], q: [-0.373893, 0.138021, 0.890627, -0.218946], curl: [0.240, 0.270, 0.385, 0.750, 0.800] },
+    // 5: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
+    { p: [0.04137, -0.00472, -0.05504], q: [-0.446015, 0.119509, 0.856787, -0.229575], curl: [0.240, 0.270, 0.385, 0.750, 0.800] },
   ],
   right: [
     // 1: pad on the top card 0.22 / 0.28 (361 / 3592), on any card 0.22 / 0.28; index 0.15 / 0.34; middle - / -; cut: thumb root -5.81 / -5.52, palm -2.46 / -2.51
