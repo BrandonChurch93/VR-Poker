@@ -189,6 +189,50 @@
      ],
      "pxInSmallerGroupsNotCounted": 1
     }
+   },
+   "ss": {
+    "widest": {
+     "px": 38,
+     "groups": [
+      {
+       "px": 12,
+       "box": [
+        755,
+        619,
+        761,
+        623
+       ]
+      },
+      {
+       "px": 10,
+       "box": [
+        757,
+        564,
+        759,
+        572
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        758,
+        589,
+        759,
+        597
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        754,
+        613,
+        758,
+        617
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 1
+    }
    }
   },
   "note": "laugh and jaw1 not drawn for w1: only viseme_aa's moves differ from r14",
@@ -196,6 +240,124 @@
    "widestSpeech": 0,
    "jawOpen1": 7,
    "laughPeak": 0
+  }
+ },
+ "w2c": {
+  "sha256": "c15f76300c3ad367d078d78f801ce64efdb27f64be52ee73aacb0cef4d5ff083",
+  "what": "w1 with vertex 356's and vertex 6512's moves in viseme_aa filled from around and vertices 6626, 6516 riding with 6611, 522 at the widest (into viseme_aa); NOT kept",
+  "skinDrawnInsideTheOpening": {
+   "gl": {
+    "widest": {
+     "px": 38,
+     "groups": [
+      {
+       "px": 13,
+       "box": [
+        757,
+        619,
+        764,
+        625
+       ]
+      },
+      {
+       "px": 10,
+       "box": [
+        757,
+        564,
+        759,
+        572
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        756,
+        612,
+        758,
+        617
+       ]
+      },
+      {
+       "px": 4,
+       "box": [
+        757,
+        598,
+        758,
+        602
+       ]
+      },
+      {
+       "px": 3,
+       "box": [
+        757,
+        586,
+        758,
+        589
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 2
+    }
+   }
+  }
+ },
+ "w2d": {
+  "sha256": "2524e06dbd75a0dfacbc1a8a5276fa9cb942cbfd0fc407899a00a4d1a78cd458",
+  "what": "as w2c with the four vertices of w1 riding only 0.85 of the way; NOT kept",
+  "skinDrawnInsideTheOpening": {
+   "gl": {
+    "widest": {
+     "px": 35,
+     "groups": [
+      {
+       "px": 13,
+       "box": [
+        757,
+        619,
+        764,
+        625
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        756,
+        612,
+        758,
+        617
+       ]
+      },
+      {
+       "px": 7,
+       "box": [
+        757,
+        565,
+        758,
+        572
+       ]
+      },
+      {
+       "px": 4,
+       "box": [
+        757,
+        598,
+        758,
+        602
+       ]
+      },
+      {
+       "px": 3,
+       "box": [
+        757,
+        586,
+        758,
+        589
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 3
+    }
+   }
   }
  }
 }
