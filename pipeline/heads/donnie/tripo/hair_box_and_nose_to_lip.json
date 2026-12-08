@@ -1,0 +1,373 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/hair_box_and_nose_to_lip.py",
+ "frame": "the root node donnie_head's own frame (the draws head and hair stand in it with no move of their own); +x to his left, +y up, +z out of the face; metres in the file",
+ "tiers": {
+  "film": {
+   "head": {
+    "file": "donnie-head.film.glb",
+    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b"
+   },
+   "rootsMoveToItsParentM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "rootsChildren": [
+    "eyeball_L",
+    "eyeball_R",
+    "hair",
+    "head",
+    "gums",
+    "teeth_lower",
+    "teeth_upper"
+   ],
+   "eyeball_LNodeAtM": [
+    0.0428,
+    0.0016,
+    -0.0191
+   ],
+   "eyeball_RNodeAtM": [
+    -0.0441,
+    0.0001,
+    -0.0193
+   ],
+   "hairIs": "the draw hair",
+   "hair": {
+    "minMm": [
+     -128.5,
+     -162.6,
+     -256.4
+    ],
+    "maxMm": [
+     128.0,
+     176.8,
+     20.1
+    ],
+    "minM": [
+     -0.1285,
+     -0.1626,
+     -0.2564
+    ],
+    "maxM": [
+     0.128,
+     0.1768,
+     0.0201
+    ],
+    "middleM": [
+     -0.0003,
+     0.0071,
+     -0.1182
+    ],
+    "halfSizesM": [
+     0.1282,
+     0.1697,
+     0.1382
+    ],
+    "vertices": 10542
+   },
+   "hairUnderYMinus40Mm": {
+    "minMm": [
+     -128.5,
+     -162.6,
+     -252.3
+    ],
+    "maxMm": [
+     128.0,
+     -40.0,
+     -130.9
+    ],
+    "minM": [
+     -0.1285,
+     -0.1626,
+     -0.2523
+    ],
+    "maxM": [
+     0.128,
+     -0.04,
+     -0.1309
+    ],
+    "middleM": [
+     -0.0003,
+     -0.1013,
+     -0.1916
+    ],
+    "halfSizesM": [
+     0.1282,
+     0.0613,
+     0.0607
+    ],
+    "vertices": 2415
+   },
+   "mustachePaint": {
+    "rule": "draw head, luminance under 70, the largest joined patch",
+    "places": 30213,
+    "mm2": 1888.3,
+    "patches": 2,
+    "nextPatchPlaces": 1,
+    "minMm": [
+     -55.2,
+     -100.0,
+     7.8
+    ],
+    "maxMm": [
+     56.5,
+     -61.2,
+     39.8
+    ],
+    "minM": [
+     -0.0553,
+     -0.1,
+     0.0078
+    ],
+    "maxM": [
+     0.0565,
+     -0.0612,
+     0.0398
+    ],
+    "middleM": [
+     0.0006,
+     -0.0806,
+     0.0238
+    ],
+    "halfSizesM": [
+     0.0559,
+     0.0194,
+     0.016
+    ],
+    "onTheMiddleColumnsYMm": [
+     -64.0,
+     -76.2
+    ]
+   },
+   "noseToLip": {
+    "columns": "within 1 mm of x 0",
+    "nosesTip": {
+     "yMm": -42.38,
+     "zMm": 57.74,
+     "atM": [
+      0.0,
+      -0.0424,
+      0.0577
+     ]
+    },
+    "nosesUnderside": {
+     "yMm": -64.12,
+     "zMm": 35.47,
+     "atM": [
+      0.0,
+      -0.0641,
+      0.0355
+     ]
+    },
+    "upperLipsForemostPlace": {
+     "yMm": -81.62,
+     "zMm": 38.1,
+     "atM": [
+      0.0,
+      -0.0816,
+      0.0381
+     ]
+    },
+    "mouthsLine": {
+     "yMm": -90.12,
+     "zMm": 31.31,
+     "atM": [
+      0.0,
+      -0.0901,
+      0.0313
+     ]
+    },
+    "fromTheNosesUndersideToTheUpperLipsForemostPlaceMm": {
+     "inY": 17.5,
+     "straight": 17.7
+    },
+    "fromTheNosesUndersideToTheMouthsLineMm": {
+     "inY": 26.0,
+     "straight": 26.3
+    }
+   }
+  },
+  "rough": {
+   "head": {
+    "file": "donnie-head.rough.glb",
+    "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983"
+   },
+   "rootsMoveToItsParentM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "rootsChildren": [
+    "eyeball_L",
+    "eyeball_R",
+    "head",
+    "mouth"
+   ],
+   "eyeball_LNodeAtM": [
+    0.0428,
+    0.0016,
+    -0.0191
+   ],
+   "eyeball_RNodeAtM": [
+    -0.0441,
+    0.0001,
+    -0.0193
+   ],
+   "hairIs": "the vertices of the draw head marked _PART 6",
+   "hair": {
+    "minMm": [
+     -127.2,
+     -164.5,
+     -256.6
+    ],
+    "maxMm": [
+     128.8,
+     177.0,
+     19.6
+    ],
+    "minM": [
+     -0.1272,
+     -0.1645,
+     -0.2566
+    ],
+    "maxM": [
+     0.1288,
+     0.177,
+     0.0196
+    ],
+    "middleM": [
+     0.0008,
+     0.0062,
+     -0.1185
+    ],
+    "halfSizesM": [
+     0.128,
+     0.1708,
+     0.1381
+    ],
+    "vertices": 1586
+   },
+   "hairUnderYMinus40Mm": {
+    "minMm": [
+     -127.2,
+     -164.5,
+     -251.1
+    ],
+    "maxMm": [
+     128.8,
+     -40.3,
+     -130.4
+    ],
+    "minM": [
+     -0.1272,
+     -0.1645,
+     -0.2511
+    ],
+    "maxM": [
+     0.1288,
+     -0.0403,
+     -0.1304
+    ],
+    "middleM": [
+     0.0008,
+     -0.1024,
+     -0.1907
+    ],
+    "halfSizesM": [
+     0.128,
+     0.0621,
+     0.0603
+    ],
+    "vertices": 577
+   },
+   "mustachePaint": {
+    "rule": "draw head, luminance under 70, the largest joined patch",
+    "places": 29383,
+    "mm2": 1836.4,
+    "patches": 9,
+    "nextPatchPlaces": 3,
+    "minMm": [
+     -55.0,
+     -100.0,
+     7.5
+    ],
+    "maxMm": [
+     56.2,
+     -61.2,
+     39.9
+    ],
+    "minM": [
+     -0.055,
+     -0.1,
+     0.0075
+    ],
+    "maxM": [
+     0.0563,
+     -0.0612,
+     0.0399
+    ],
+    "middleM": [
+     0.0006,
+     -0.0806,
+     0.0237
+    ],
+    "halfSizesM": [
+     0.0556,
+     0.0194,
+     0.0162
+    ],
+    "onTheMiddleColumnsYMm": [
+     -64.5,
+     -75.5
+    ]
+   },
+   "noseToLip": {
+    "columns": "within 1 mm of x 0",
+    "nosesTip": {
+     "yMm": -44.12,
+     "zMm": 57.21,
+     "atM": [
+      0.0,
+      -0.0441,
+      0.0572
+     ]
+    },
+    "nosesUnderside": {
+     "yMm": -65.12,
+     "zMm": 36.1,
+     "atM": [
+      0.0,
+      -0.0651,
+      0.0361
+     ]
+    },
+    "upperLipsForemostPlace": {
+     "yMm": -79.12,
+     "zMm": 38.79,
+     "atM": [
+      0.0,
+      -0.0791,
+      0.0388
+     ]
+    },
+    "mouthsLine": {
+     "yMm": -89.12,
+     "zMm": 30.96,
+     "atM": [
+      0.0,
+      -0.0891,
+      0.031
+     ]
+    },
+    "fromTheNosesUndersideToTheUpperLipsForemostPlaceMm": {
+     "inY": 14.0,
+     "straight": 14.3
+    },
+    "fromTheNosesUndersideToTheMouthsLineMm": {
+     "inY": 24.0,
+     "straight": 24.5
+    }
+   }
+  }
+ }
+}
