@@ -30,6 +30,7 @@ import type { Manifest } from "./manifest";
 import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { roomEars } from "./room";
+import { MOMENT } from "../talk/data";
 import { TUNING } from "./tuning";
 
 const db = gainOfDb;
@@ -46,6 +47,8 @@ interface Voice {
   /** On the audio clock: when the file runs out by itself; Infinity for a loop. */
   endsAt: number;
   moves: string | null;
+  /** The ticks a line runs behind the night: it was held and started at its own first sample. 0 for every other voice. */
+  behindTicks: number;
 }
 
 /** A row that was not played because its file was not loaded: which, when, and the state its file was in. */
@@ -74,7 +77,10 @@ export interface PlayerStats {
   running: boolean;
   started: number;
   playing: number;
+  /** Rows held for their file: on its way, or fetched and not decoded. */
   waitingForFile: number;
+  /** Lines that wait for the held line before them under their key (the tail, see `play`): their file is not what they wait for. */
+  waitingForLine: number;
   notLoaded: number;
   late: number;
   unknown: number;
@@ -258,6 +264,30 @@ export const guardCurve = (thresholdDb: number, ceilingDb: number, reachDb: numb
   const curve = new Float32Array(points);
   for (let i = 0; i < points; i++) curve[i] = guardOut(reach * ((2 * i) / (points - 1) - 1), threshold, ceiling);
   return curve;
+};
+
+/**
+ * THE LATER LINES OF A ROW OF THE TALK (the lead's B3771 (2)). A row is a moment (script/moments.json); the talk
+ * tells of a line on the tick it starts and no sooner, so a line whose file is not decoded is held. But a row's
+ * first line tells which lines can come after it, by the row's own play:
+ *   "sequence": the lines after it in the file's order;
+ *   "pick":     the lines that answer a line of the row (one line is said, and what answers it follows);
+ *   "who":      those, and the other men's own lines (the next man the event is about says his).
+ * These are asked of the loader while a line of the row is speaking, so they are decoded before they start.
+ * An entry of kind "cue" or "sound" is named too: each is a voice file on the list (B2.r01, D2.106). It names
+ * entries only: which of them the talk says, it says itself; the loader asks for none that has no file.
+ */
+export const laterLinesOfRow = (momentId: string, lineId: string): string[] => {
+  const m = MOMENT.get(momentId);
+  if (!m) return [];
+  const at = m.entries.findIndex((e) => e.id === lineId);
+  const mine = at < 0 ? null : m.entries[at];
+  const answers = (e: { after: string[] }) => e.after.some((id) => m.entries.some((x) => x.id === id));
+  const later =
+    m.play === "sequence"
+      ? m.entries.slice(at + 1)
+      : m.entries.filter((e) => e.id !== lineId && (answers(e) || (m.play === "who" && e.speaker !== mine?.speaker)));
+  return later.map((e) => e.id);
 };
 
 export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true }: PlayerDeps) => {
@@ -462,6 +492,29 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const loose = new Set<Voice>();
   /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
   const waiting = new Map<string, SoundEvent>();
+  /** A held row that waits for more than its file: the night's tick it may start on (see `play`, the tail). */
+  const notBefore = new Map<string, number>();
+  /** The rows of the talk whose later lines have been asked for: the row, and the night's tick of the last asking. */
+  const rowAsked = new Map<string, number>();
+  /**
+   * While a line of a row is speaking, the row's later lines are asked of the loader: at once when the line is
+   * first seen, and again once a second, so the want (WANTED_HOLD_SECONDS in the loader) stays fresh while the
+   * row is said and lapses by itself after its last line.
+   */
+  const askRows = (world: Readonly<World>) => {
+    const talk = world.talk;
+    if (!talk) return;
+    for (const line of [...(talk.started ?? []), ...(talk.speaking ?? [])]) {
+      if (!line.momentId || line.cutTick !== null || line.endTick <= world.tick) continue;
+      const name = `${line.momentId} ${line.lineId}`;
+      const asked = rowAsked.get(name);
+      if (asked !== undefined && world.tick >= asked && world.tick - asked < clock.tickHz) continue;
+      rowAsked.set(name, world.tick);
+      const ids = laterLinesOfRow(line.momentId, line.lineId);
+      if (ids.length) loader.want(ids);
+    }
+    if (rowAsked.size > 64) for (const [name, asked] of rowAsked) if (world.tick < asked || world.tick - asked > 2 * clock.tickHz) rowAsked.delete(name);
+  };
   const ON_DEMAND_PREFIX = "__ondemand:";
   let demandSeq = 0;
   const pieceIndexOf = (row: SoundEvent): number => {
@@ -614,7 +667,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(now, offset);
-    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null };
+    const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null, behindTicks: fromFirstSample && !row.loop ? lateTicks : 0 };
     if (row.key !== null) {
       const before = keyed.get(row.key);
       // A key names one playing sound: what sounded under it ends as the new one starts.
@@ -647,6 +700,29 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
       return;
     }
+    // THE TAIL (the lead's B3771 (3), on the trial of B3745 (2)): a line that was held runs behind the night
+    // by its hold, and the same man's next line, started on the night's tick, would end it that much before
+    // its own end. So the next line waits by that lag, and no longer than what is left of the held line; it
+    // then starts at its own first sample and runs behind in its turn, until a gap in the man's talk takes
+    // the lag up. The night does not move. A third row under the key that comes while this one waits takes
+    // its place, as with any held row, and a stop row ends the wait.
+    if (row.key !== null && notBefore.has(row.key)) {
+      waiting.delete(row.key);
+      notBefore.delete(row.key);
+    }
+    if (row.kind === "line" && row.key !== null && !row.loop) {
+      const before = keyed.get(row.key);
+      if (before && before.behindTicks > 0 && before.row.kind === "line") {
+        const wait = Math.min(before.behindTicks, Math.ceil((before.endsAt - audio.currentTime) * clock.tickHz - 1e-6));
+        if (wait > 0) {
+          waiting.set(row.key, row);
+          notBefore.set(row.key, worldTick + wait);
+          loader.want([row.id]);
+          void loader.demand?.(row.id, pieceIndexOf(row));
+          return;
+        }
+      }
+    }
     if (begin(row, late ? lateTicks : 0)) return;
     // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
     // held and started when it is here: a loop or a piece of music at the place in the file the night has
@@ -671,6 +747,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.key === null) return;
     if (row.action === "stop") {
       waiting.delete(row.key);
+      notBefore.delete(row.key);
       const v = keyed.get(row.key);
       // The least fade of any stop row is TUNING.stopFadeSeconds (the lead's B3593 (2)(b)): a row that asks for
       // none, or for less, ended its voice on a step. A longer fade in a row stands as written.
@@ -730,6 +807,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     keyed.clear();
     loose.clear();
     waiting.clear();
+    notBefore.clear();
   };
 
   return {
@@ -767,8 +845,16 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       }
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
+      askRows(world);
       for (const [key, row] of [...waiting]) {
         const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
+        // A line that waits for the held line before it (the tail, see `play`) is not started before its tick.
+        const since = notBefore.get(key);
+        if (since !== undefined) {
+          if (since > world.tick) continue;
+          // Its wait for the line is over: from here on it waits for nothing but its file.
+          notBefore.delete(key);
+        }
         const waitedTicks = Math.max(0, world.tick - row.tick - 1);
         if (isOnDemand && waitedTicks / clock.tickHz > TUNING.lateSeconds) {
           // A TRIAL for the lead's B3520 (4), not ruled. A sound with no key held for its file has the latest
@@ -781,10 +867,13 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         }
         // A held line starts at its own first sample (the trial of B3745 (2)); a held loop or piece of music
         // joins the night at the place it has come to, as before.
-        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line")) waiting.delete(key);
-        else if (!canCome(row)) {
+        if (begin(row, isOnDemand ? 0 : waitedTicks, !isOnDemand && row.kind === "line")) {
+          waiting.delete(key);
+          notBefore.delete(key);
+        } else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);
+          notBefore.delete(key);
           skip(row);
         }
       }
@@ -803,7 +892,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size - notBefore.size, waitingForLine: notBefore.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
