@@ -55,6 +55,57 @@ const make = async () => {
   return { line, audio, loader, player, events, row, at };
 };
 
+describe("a line called while its decode has not landed (the lead's B3654 A)", () => {
+  it("is held by the player's rule, not skipped and not counted, and starts when the decode lands, at the place in its file the night has come to: held 30 ticks here, it starts 500 ms into its file", async () => {
+    const site = madeUpSite({ sounds: ["bed.room_tone"], lines: ["E1.01"], music: [], lineSeconds: 7.77 });
+    const audio = new FakeAudio();
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const isTheLine = (b: ArrayBuffer) => new TextDecoder().decode(new Uint8Array(b)).split(" ")[2] === "7.77";
+    const loader = createLoader(
+      {
+        fetchBytes: site.fetchBytes,
+        decode: async (b) => {
+          if (isTheLine(b)) await gate;
+          return audio.decodeAudioData(b);
+        },
+        log: () => {},
+        now: () => 0,
+      },
+      { decodedLineBytesPerSecond: audio.sampleRate * 4 },
+    );
+    loader.begin();
+    await settle();
+    expect(loader.fileState("E1.01")).toBe("fetched");
+    const player = createPlayer({ audio, loader, config, clock: { ...config.clock, faceStepHz: 30 }, guard: false });
+    await player.resume();
+    const events: SoundEvent[] = [];
+    const world = { tick: 1, sound: { events }, hands: { head: { p: [0, 1.15, 0.6], q: [0, 0, 0, 1] } }, things: [] } as unknown as World;
+    const at = (tick: number) => {
+      (world as { tick: number }).tick = tick;
+      player.sync(world);
+    };
+    // The line is said on tick 1, as the talk writes it: a line, under its speaker's key.
+    events.push({ tick: 1, id: "E1.01", kind: "line", action: "play", take: 0, key: "line:Sal", source: "Sal.mouth", at: [0, 1.2, -0.6], gain: 1, rate: 1, loop: false, offsetTicks: 0, fadeTicks: 0 });
+    at(2);
+    expect([player.stats().started, player.stats().waitingForFile, player.stats().notLoaded, player.stats().late]).toEqual([0, 1, 0, 0]);
+    // Thirty ticks go by and the decode has still not landed: the line is still held.
+    const heldTicks = 30;
+    audio.advance(heldTicks / config.clock.tickHz);
+    at(1 + heldTicks);
+    expect([player.stats().started, player.stats().waitingForFile]).toEqual([0, 1]);
+    release();
+    await settle();
+    expect(loader.fileState("E1.01")).toBe("loaded");
+    at(2 + heldTicks);
+    expect([player.stats().started, player.stats().waitingForFile, player.stats().notLoaded, player.stats().late]).toEqual([1, 0, 0, 0]);
+    const waitedMs = Math.round((audio.starts[0].started?.offset ?? NaN) * 1000);
+    // The made-up clock's own wait, no device's: what it shows is that the line's first 500 ms are not heard.
+    console.log(`E1.01, said on tick 1 while its decode had not landed, was held ${heldTicks} ticks and started ${waitedMs} ms into its file (made-up clock; how that is heard: UNKNOWN)`);
+    expect(waitedMs).toBe(500);
+  });
+});
+
 describe("a sound asked for before its file is here", () => {
   it("is fetched at once, beside the four files on their way and not behind them", async () => {
     const { line, loader, events, row, at } = await make();

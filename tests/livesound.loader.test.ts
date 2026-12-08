@@ -472,6 +472,48 @@ describe("is this line loaded", () => {
   });
 });
 
+describe("the button's share and a line's decode (the lead's B3654 A; B2309 (3))", () => {
+  /** A made-up site of one bed and the night's first line; the decode of the line is held until `release`. */
+  const heldDecode = () => {
+    const site = madeUpSite({ sounds: ["bed.room_tone"], lines: ["E1.01"], music: [], lineSeconds: 7.77 });
+    const audio = new FakeAudio();
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const isTheLine = (b: ArrayBuffer) => new TextDecoder().decode(new Uint8Array(b)).split(" ")[2] === "7.77";
+    const loader = createLoader(
+      {
+        fetchBytes: site.fetchBytes,
+        decode: async (b) => {
+          if (isTheLine(b)) await gate;
+          return audio.decodeAudioData(b);
+        },
+        log: () => {},
+        now: () => 0,
+      },
+      { decodedLineBytesPerSecond: audio.sampleRate * 4 },
+    );
+    return { loader, release: () => release() };
+  };
+
+  it("counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it", async () => {
+    const { loader, release } = heldDecode();
+    let came = false;
+    void loader.buttonReady.then(() => (came = true));
+    loader.begin();
+    await settle();
+    // The bed is decoded, the line is fetched, and its decode has not come back.
+    expect(loader.fileState("bed.room_tone")).toBe("loaded");
+    expect(loader.fileState("E1.01")).toBe("fetched");
+    // The share is in all the same: the wait for the decode is the button's own, inside its bound
+    // (waitForButtonLines of src/ui/page/button-decode.ts, 2,000 ms), and not the share's, which has none.
+    expect(came).toBe(true);
+    // The decode was not dropped: when it comes back the line is loaded, with no second fetch and no second decode asked.
+    release();
+    await settle();
+    expect(loader.fileState("E1.01")).toBe("loaded");
+  });
+});
+
 describe("a file that is not there", () => {
   it("is 'not loaded', logged once, and the rest is loaded", async () => {
     const { loader, said } = make({ without: ["audio/opus/voice/A1.02.ogg", "audio/opus/sfx/cards.deal.3.ogg"] });
