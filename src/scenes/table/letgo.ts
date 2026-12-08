@@ -120,9 +120,10 @@ export const LET_GO = {
  * rule was asked at the very place it was last asked at, and how often of those it looked through the things again.
  * `talls` and `gaps`: in the fall's own rule, read before every tick played ahead (whyNoFall, `clear`), how often
  * the height of the thing as it is turned was worked out, and how often a standing thing's outline was asked
- * for its gap to the thing's middle (the lead's B3211 (3)).
+ * for its gap to the thing's middle (the lead's B3211 (3)). `reaches`: in that rule, how often the thing's reach
+ * (the farthest of its outline's corners from its middle) was worked out (the lead's B3282 (1)).
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, talls: 0, gaps: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, talls: 0, gaps: 0, reaches: 0 };
 /**
  * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
  * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
@@ -390,6 +391,7 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
   let tallOnSide = false;
   let tall = 0;
   const clear = (atRest = false): string | null => {
+    AHEAD_TALLY.reaches++;
     const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
     // How tall it is as it is turned: halfTallOf reads its kind, its turn and whether it lies on its side, and
     // nothing else. Worked out when one of those is new; else the number of the tick before, which is the same.
