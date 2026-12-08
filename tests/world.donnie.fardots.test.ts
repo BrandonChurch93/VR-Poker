@@ -36,6 +36,9 @@
 // where they face the eye) is the piece's or the teeth's and the first skin triangle behind it has its back to the eye:
 // the line comes in between his lips without meeting his skin. Each row's line prints what clause (c) took and, for
 // each dot left, its gap points of 64.
+// Clause (c) takes no more than SLIT_MOST px at any tick on either tier (B3987 (1), lead, Dec 8, 12:35 PM MT: "(c) takes no
+// more than 8 px at any tick on either tier, and the row prints what it took"); when the cap was written it took 0, 0, 0, 4
+// on rough bb3f2c36 and 0, 0, 0, 0 on film b48f5f03 at ticks 40, 71, 100, 125.
 // Why: with his lips all but shut (tick 125) the slit between them shows in several pieces, and the first rule counted
 // all but the largest as dots. The count by the first rule alone is printed beside each row, with no bar.
 //
@@ -88,6 +91,8 @@ const LINE_PX = 1;
 // what clause (b) took, in px, when the rows were read on the heads named in TOOK_ON (each row's line prints the live count beside it)
 const TOOK: Record<"rough" | "film", Record<number, number>> = { rough: { 40: 1, 71: 4, 100: 6, 125: 0 }, film: { 40: 0, 71: 0, 100: 0, 125: 8 } };
 const TOOK_ON: Record<"rough" | "film", string> = { rough: "rough bb3f2c36", film: "film b48f5f03" };
+// B3987 (1): the most px clause (c), the slit, may take at one tick
+const SLIT_MOST = 8;
 type Tier = "rough" | "film";
 const headOf = (tier: Tier): string => {
   const file = path.resolve((tier === "rough" ? process.env.DONNIE_FARDOTS_ROUGH : process.env.DONNIE_FARDOTS_FILM) ?? path.join(ROOT, `public/assets/men/donnie-head.${tier}.glb`));
@@ -328,11 +333,12 @@ describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 
   const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")}; gap points ${p.gap} of 64)`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
-      it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; clause (b) took ${TOOK[tier][tick]} px on ${TOOK_ON[tier]}; beside it with no bar, the same with the samples off)`, async () => {
+      it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; clause (b) took ${TOOK[tier][tick]} px on ${TOOK_ON[tier]}; clause (c), the slit, takes no more than ${SLIT_MOST} px; beside it with no bar, the same with the samples off)`, async () => {
         const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
         console.log(`[fardots] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}, the samples as shipped (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px${also(t.d)}; dots ${t.d.dots.length}: ${said(t.d)}; by the first rule alone (the largest piece only) ${t.d.first}`);
         console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px${also(off.d)}; dots ${off.d.dots.length}: ${said(off.d)}; by the first rule alone ${off.d.first}`);
         expect(t.lineId, "the tick stands inside his line").toBe(LINE);
+        expect(t.d.bySlit.reduce((x, y) => x + y, 0), `clause (c), the slit, took pieces of ${t.d.bySlit.join(", ")} px`).toBeLessThanOrEqual(SLIT_MOST);
         expect(t.d.dots.length, `dots at ${said(t.d)}`).toBeLessThanOrEqual(DOTS_BAR);
       }, 900_000);
     }
