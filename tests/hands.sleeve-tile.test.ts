@@ -51,7 +51,7 @@ import { config } from "../src/core/config";
 import type { Quat, Stage, Vec3 } from "../src/core/world";
 import { loadBuiltHands } from "../src/hands/built";
 import { captureClayHandRest, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
-import { SLEEVE, SLEEVE_TILE, SLEEVE_TILE_FILM, SLEEVE_TILE_GLSL, SLEEVE_TILE_PULL, armAim, sleeveTileStretch, type ArmPose, type SleeveTileOf } from "../src/hands/sleeve";
+import { SLEEVE, SLEEVE_TILE, SLEEVE_TILE_FILM, SLEEVE_TILE_GLSL, SLEEVE_TILE_PULL, armAim, sleeveTileShare, sleeveTileStretch, type ArmPose, type SleeveTileOf } from "../src/hands/sleeve";
 
 type Picture = { width: number; height: number; rgb: Uint8Array };
 const decodePng = (buf: Buffer): Picture => {
@@ -410,6 +410,8 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
           return t * t * (3 - 2 * t);
         };
         console.log(`[sleeve-tile] (i) ${tier}: the share by the stretch: at 1 ${share(1)}, at 1.1 ${share(1.1).toFixed(3)}, at 1.2 ${share(1.2).toFixed(3)}, at 1.3 ${share(1.3).toFixed(3)}, at 1.4 ${share(1.4).toFixed(6)}, at the far press (7.548) ${share(7.548)}; the program's full mark ${full} of the stretch handed in`);
+        expect(of.fullAtStretch, `${tier}: the stretch from which the tile has all of it`).toBe(1.4);
+        for (const at of [0.8, 1, 1.1, 1.2, 1.3, 1.4, 2, 7.548]) expect(sleeveTileShare(at, of), `${tier}: sleeve.ts's own reckoning at stretch ${at} is the program's`).toBeCloseTo(share(at), 5);
         expect(share(1), `${tier}: inside the reach`).toBe(0);
         expect(share(0.8), `${tier}: a piece not drawn longer`).toBe(0);
         expect(share(1.2), `${tier}: half way`).toBeGreaterThan(0.2);

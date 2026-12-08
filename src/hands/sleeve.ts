@@ -745,6 +745,15 @@ export const SLEEVE_TILE = {
   pull: 0.05,
   fromM: 0.24,
   toM: 0.27,
+  /**
+   * The tile's share goes by the arm's stretch as well (the lead's B4097 (3), B4167 (4)): none inside the reach
+   * (stretch 1), all of it from this stretch on, smoothly between. Why: the tile is laid `fine` times finer than the
+   * sheet, and with a share by the place alone the fineness stepped at 0.24 to 0.27 m up the arm in every picture of
+   * the arm at rest (MEASURED at 847b44d8, rough, the seat's eye looking down 50: 35 lines across the right sleeve
+   * above the step against 24 below). With no share at stretch 1 the arm inside the reach is the sheet's alone, px
+   * for px as with no tile.
+   */
+  fullAtStretch: 1.4,
   /** `_part` of the cuff's and the sleeve's vertices (clay-pose.ts, HAND_PART.cuff). */
   part: 1 as number | null,
 } as const;
@@ -769,9 +778,10 @@ export const SLEEVE_TILE_FILM = {
   pull: 0.13,
   fromM: SLEEVE_TILE.fromM,
   toM: SLEEVE_TILE.toM,
+  fullAtStretch: SLEEVE_TILE.fullAtStretch,
   part: null as number | null,
 } as const;
-export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly roundPx: number; readonly fine: number; readonly pull: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
+export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly roundPx: number; readonly fine: number; readonly pull: number; readonly fromM: number; readonly toM: number; readonly fullAtStretch: number; readonly part: number | null };
 /**
  * How the tile is laid along the piece above the elbow where it is drawn longer (armAim's `stretch`): the piece is
  * `stretch` times its built length, and the tile is pulled along by stretch ^ SLEEVE_TILE_PULL and laid again by the
@@ -800,6 +810,15 @@ export const SLEEVE_TILE_PULL = SLEEVE_TILE_FILM.pull;
 /** What the hand's program is handed for a piece drawn `stretch` times its built length (1 inside the reach). */
 export const sleeveTileStretch = (stretch: number, pull: number = SLEEVE_TILE_PULL): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - pull) : 1);
 /**
+ * The tile's share by the arm's stretch, as the program reckons it from what it is handed (sleeveTileStretch): 0
+ * inside the reach, 1 from `fullAtStretch` on, a smoothstep between (GLSL's own).
+ */
+export const sleeveTileShare = (stretch: number, of: SleeveTileOf = SLEEVE_TILE): number => {
+  const handed = sleeveTileStretch(stretch, of.pull), full = sleeveTileStretch(of.fullAtStretch, of.pull);
+  const t = Math.min(1, Math.max(0, (handed - 1) / (full - 1)));
+  return t * t * (3 - 2 * t);
+};
+/**
  * What the rough hand's program is given for the tile. `v0` and `perM` are the sheet's place along the arm as the
  * mesh's forearm lays it: v = v0 + perM * (metres up the arm).
  */
@@ -821,7 +840,7 @@ export const SLEEVE_TILE_GLSL = {
       `float sleeveTileUp = position.z + ( uSleeveTileStretch - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} );`,
       `vSleeveTile = vec3( ( uv.x * ${of.sheetPx[0].toFixed(1)} - ${of.firstColumn.toFixed(1)} ) / ${of.px[0].toFixed(1)} * ${of.fine.toFixed(4)}, ` +
         `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${of.sheetPx[1].toFixed(1)} - ${of.firstRow.toFixed(1)} ) / ${of.px[1].toFixed(1)} * ${of.fine.toFixed(4)}, ` +
-        `${of.part === null ? "" : `( abs( _part - ${of.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * `}smoothstep( ${of.fromM.toFixed(4)}, ${of.toM.toFixed(4)}, position.z ) );`,
+        `${of.part === null ? "" : `( abs( _part - ${of.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * `}smoothstep( ${of.fromM.toFixed(4)}, ${of.toM.toFixed(4)}, position.z ) * smoothstep( 1.0, ${sleeveTileStretch(of.fullAtStretch, of.pull).toFixed(6)}, uSleeveTileStretch ) );`,
     ].join("\n\t"),
   fragmentHead: ["uniform sampler2D uSleeveTile;", "varying vec3 vSleeveTile;"].join("\n"),
   // the lookups stand on every px of the material, outside any branch on a varying (a lookup inside one has no sure
