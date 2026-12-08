@@ -18,6 +18,14 @@
 //    order goes to the front: the piece asked for first, then the sound's other pieces. On a slow
 //    line the cards and the chips are then here a few files after their first play, and not after
 //    every line of the first night (the lead's B2472 (4)).
+//    Since the lead's B2946 (2) (the page's builder's hunk 0f4e9c24, landed by B3032) the button's
+//    share is only the beds and the lines of the night's opening (E1.01, E3.*, A1.*: 8 and 9 files on
+//    the list as it ships); the played sounds and every other line of the first night are the night's
+//    and load behind the button, in this order: the beds, the opening's lines, PLAYED_AHEAD, the lines
+//    of the first two minutes by block (FIRST_TWO_MIN_BLOCKS), the rest. `loadRank` still answers
+//    with the old share in its `stage`; the plan made from the list decides the stage. `demand`
+//    fetches one piece at once, beside the files on their way, when the player comes to a row whose
+//    file is not here (tests/livesound.demand holds what the player then does with the row).
 //    Decoded sound is many times the size of its file. The decoded lines are kept inside
 //    TUNING.decodedLinesMb: past that a line is fetched and kept as it came, decoded when the talk
 //    comes to it, and the line used longest ago is let go. A line that is wanted and has not played
@@ -176,6 +184,21 @@ export const loadRank = (id: string, kind: string): { stage: Stage; rank: number
 const AFTER_BUTTON_RANK = 4;
 /** Where a sound of PLAYED_AHEAD stands in the order: after rank 0 (the beds), before rank 1 (the first night's lines). */
 const AHEAD_PLACE = 0.5;
+/** Opening lines due in the first ~2 s of night.first (E1.01 at 0.00 s) or night.later (E3 at 0.20 s, A1 at 2.00 s). */
+const isOpeningButtonLine = (id: string): boolean => {
+  if (id === "E1.01") return true;
+  const row = LINE.get(id);
+  return !!row && (row.block === "E3" || row.block === "A1");
+};
+/** First-two-minutes blocks in chronological first-need order (decoded right after PLAYED_AHEAD). */
+const FIRST_TWO_MIN_BLOCKS: readonly string[] = ["E1", "A2", "D1", "C2", "A6", "A3", "B1", "B7", "A5"];
+const firstNeedLinePlace = (id: string, fallbackRank: number): number => {
+  if (isOpeningButtonLine(id)) return 0.25;
+  const row = LINE.get(id);
+  if (!row) return fallbackRank;
+  const idx = FIRST_TWO_MIN_BLOCKS.indexOf(row.block);
+  return idx >= 0 ? 0.7 + idx * 0.01 : fallbackRank;
+};
 
 export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const c = options.config ?? theConfig;
@@ -216,6 +239,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const wantedAt = new Map<string, number>();
   let decodedLineBytes = 0;
   const decoding = new Map<string, Promise<void>>();
+  const inFlight = new Map<string, Promise<void>>();
+  let demanding = 0;
   const lineBudget = (options.decodedLinesMb ?? TUNING.decodedLinesMb) * 1024 * 1024;
   /** What the lines being decoded by the loading now are expected to take. */
   let expected = 0;
@@ -362,9 +387,23 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     for (const [id, item] of Object.entries(manifest.items)) {
       const own = loadRank(id, item.kind);
       // The list's own word wins: an item marked `firstLoad: false` is the night's, after the button's.
-      const { stage, rank } = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
-      // A played sound of rank 2 or 3 goes between the beds and the first night's lines (PLAYED_AHEAD).
-      const place = stage === "button" && own.ahead ? AHEAD_PLACE : rank;
+      const base = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
+      // B2946 (2): Only the beds (rank 0) and the immediate opening lines (E1.01, E3.*, A1.*) block Sit down;
+      // everything else loads in background in first-need order (PLAYED_AHEAD including the 6 rank-3 sounds,
+      // then the first two minutes' blocks ahead of the rest of the first night's lines).
+      const openingLine = item.kind === "line" && item.firstLoad !== false && isOpeningButtonLine(id);
+      const stage: Stage = base.rank === 0 || openingLine ? "button" : "night";
+      const rank = base.rank;
+      const place =
+        base.rank === 0
+          ? 0
+          : openingLine
+            ? 0.25
+            : own.ahead && item.firstLoad !== false
+              ? AHEAD_PLACE
+              : item.kind === "line" && item.firstLoad !== false
+                ? firstNeedLinePlace(id, rank)
+                : rank;
       item.pieces.forEach((piece: Piece, i: number) => {
         state.set(keyOf(id, i), "waiting");
         jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++, place });
@@ -379,7 +418,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   };
 
   const settle = () => {
-    if (running === 0 && decoding.size === 0 && (!queue.length || !begun)) {
+    if (running === 0 && demanding === 0 && decoding.size === 0 && (!queue.length || !begun)) {
       const waiters = idleWaiters;
       idleWaiters = [];
       for (const w of waiters) w();
@@ -410,7 +449,18 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     settle();
   };
 
-  const load = async (job: Job, set: SetName) => {
+  const load = (job: Job, set: SetName): Promise<void> => {
+    const key = keyOf(job.id, job.piece);
+    const existing = inFlight.get(key);
+    if (existing) return existing;
+    const promise = loadOnce(job, set).finally(() => {
+      inFlight.delete(key);
+    });
+    inFlight.set(key, promise);
+    return promise;
+  };
+
+  const loadOnce = async (job: Job, set: SetName) => {
     const key = keyOf(job.id, job.piece);
     const url = urlOfFile(manifest, set, job.file, manifestUrl) as string;
     let data: ArrayBuffer | null = null;
@@ -553,6 +603,36 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       shelf = shelf.filter((j) => !ids.includes(j.id));
       queue = [...front, ...queue.filter((j) => !ids.includes(j.id))];
       if (begun) pump();
+    },
+    /** B2946 (2): Immediately fetches and decodes a requested clip on demand without waiting behind background slots. */
+    demand(id: string, piece = 0): Promise<void> {
+      const key = keyOf(id, piece);
+      if (state.get(key) === "loaded") return Promise.resolve();
+      const set = result?.set;
+      if (!set) return Promise.resolve();
+      const item = manifest.items[id];
+      const file = item?.pieces[piece]?.file;
+      if (!item || !file) return Promise.resolve();
+      if (item.kind === "line") wantedAt.set(key, clock());
+      if (state.get(key) === "fetched") {
+        const url = urlOfFile(manifest, set, file, manifestUrl) as string;
+        return decodeLine(key, id, url, true);
+      }
+      const existing = inFlight.get(key);
+      if (existing) return existing;
+      let job: Job | undefined;
+      const qi = queue.findIndex((j) => j.id === id && j.piece === piece);
+      if (qi >= 0) job = queue.splice(qi, 1)[0];
+      else {
+        const si = shelf.findIndex((j) => j.id === id && j.piece === piece);
+        if (si >= 0) job = shelf.splice(si, 1)[0];
+      }
+      if (!job) return Promise.resolve();
+      demanding++;
+      return load(job, set).finally(() => {
+        demanding--;
+        settle();
+      });
     },
     /** Lets a long decoded file go (a piece of music that has ended). It is fetched again when wanted. */
     release(id: string) {
