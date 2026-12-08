@@ -33,7 +33,9 @@
 //      taken the long way from his row on every tick (the ellipsoid at headDrawn.next, else at headDrawn; the ball for
 //      p and radiusM alone; the ball at his head with neither). MEASURED on a tree with Sal's second's 80f8c892:
 //      0.596 m on tick 248, with the hand 0.751 m. On a tree where no man writes headDrawn the solid is the ball at
-//      his head and the row says so in its print.
+//      his head and the row says so in its print. With the hair's box of places.json (half sizes 0.1643, 0.2471,
+//      0.2041 m) in place of headDrawn's halfM (0.1643, 0.2429, 0.1821 m) the same serve gives 0.75999 m: 0.01 mm of
+//      room under 0.76 m (MEASURED on 80f8c892; the lead's B3173 (2): said in the row's name, the bar not moved).
 //   7. THE LEAN AT THE TAKE-OFF (world.shop.takeOff named for the clippers on the tick after those 600, 260 ticks):
 //      Sal is drawn from the files on disk on every tick, and the ellipsoid of his head's box (places.json, hair and
 //      all) is taken at the drawn head. headDrawn does not carry this lean (Sal's second: his take-off's plan keeps a
@@ -374,7 +376,7 @@ const TAKE_OFF_TICKS = 260;
 const TAKE_OFF_ON_TREE = existsSync(repoPath("src", "scenes", "sal", "built", "takeoff.ts"));
 
 describe("the gate reaches as far as a hand can touch Sal's head (the lead's B3142 (1))", () => {
-  it("the serve: on every tick the farthest point of the solid the hands hold for his head, with the open hand's reach, lies inside the gate", async () => {
+  it("the serve: on every tick the farthest point of the solid the hands hold for his head, with the open hand's reach, lies inside the gate (0.01 mm of room, 0.75999 m against 0.76, if headDrawn's halfM grows to the hair's box of places.json)", async () => {
     const night = await serveNight();
     const world = night.engine.world as World;
     const eyes = eyesOf("Sal");
