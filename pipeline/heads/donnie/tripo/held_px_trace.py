@@ -9,6 +9,7 @@ on it with no turn of their own), each ball's own place and turn in the room, th
 moved by those shapes at those weights, and by the face's shapes the record names under face.shapes when the still was drawn with --shapes, on every draw that has them), the camera's place, aim and the number handed to
 setCamera (taken as the picture's upright angle), and the still's size. CHECK said in the output: each ball's pupil's middle is put
 through the same camera and the still's colour there is read (it must be the pupil's near-black), so a wrong camera or place shows.
+Where a ball holds no point under luminance 0.006 (a disc painted with no black middle), the ball's darkest point stands for the pupil's middle.
 Per px: every triangle its ray meets, nearest first: the draw, the triangle's row, the head's _PART of its three points, whether its
 front or its back faces the camera, how far from the camera (mm), and how far behind the nearest; the px's colour in the still. For a
 triangle of the head: its points' places at rest (mm, the head's frame), how squarely it faces the camera (1 = square on, 0 = edge on),
@@ -34,7 +35,7 @@ for m in J['meshes']:
         if k in names: P = P + w * glbio.acc(J, B, pr['targets'][names.index(k)]['POSITION']).astype(float)
     part = glbio.acc(J, B, pr['attributes']['_PART']).reshape(-1).round().astype(int) if '_PART' in pr['attributes'] else None
     if m['name'] in balls:
-        Mb = M4(balls[m['name']]['world']); C = glbio.acc(J, B, pr['attributes']['COLOR_0']).astype(float) / 65535.0; pup = (C[:, :3] @ LUM) < 0.006; check[m['name']] = put(Mb, P[pup].mean(0)[None])[0]; P = put(Mb, P)
+        Mb = M4(balls[m['name']]['world']); C = glbio.acc(J, B, pr['attributes']['COLOR_0']).astype(float) / 65535.0; lum_ = C[:, :3] @ LUM; pup = lum_ < 0.006; pup = pup if pup.any() else (lum_ <= lum_.min() + 1e-9); check[m['name']] = put(Mb, P[pup].mean(0)[None])[0]; P = put(Mb, P)
     else: P = put(W, P)
     if m['name'] == 'head':
         mat = J['materials'][pr['material']]; tex = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]; bv = J['bufferViews'][J['images'][tex['source']]['bufferView']]

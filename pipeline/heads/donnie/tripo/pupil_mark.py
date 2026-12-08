@@ -38,6 +38,10 @@ def mark(a):
     for name in ('eyeball_L', 'eyeball_R'):
         nd = next(n for n in J['nodes'] if n.get('name') == name); pr = J['meshes'][nd['mesh']]['primitives'][0]
         P = np.asarray(glbio.acc(J, B, pr['attributes']['POSITION']), float); C16 = glbio.acc(J, B, pr['attributes']['COLOR_0']); C = C16.astype(float) / 65535.0
+        if a.marks_as_in:  # the pupil and the iris are told by the colours ANOTHER file of the same points holds (a file whose pupil no longer stands under --pupil-luma is marked at the same points)
+            Jo, Bo = glbio.load(a.marks_as_in); po = Jo['meshes'][next(n for n in Jo['nodes'] if n.get('name') == name)['mesh']]['primitives'][0]
+            assert np.array_equal(np.asarray(glbio.acc(Jo, Bo, po['attributes']['POSITION']), float), P), 'the other file does not hold the same points of ' + name
+            C = glbio.acc(Jo, Bo, po['attributes']['COLOR_0']).astype(float) / 65535.0; rep['marksTakenAsIn'] = dict(file=os.path.basename(a.marks_as_in), sha256=sha(a.marks_as_in))
         T = np.asarray(glbio.acc(J, B, pr['indices']), int).reshape(-1, 3)
         r = np.linalg.norm(P, axis=1); ax = P[int(np.argmax(r))] / r.max(); ang = np.degrees(np.arccos(np.clip(P @ ax / np.maximum(r, 1e-12), -1, 1))); lum = C[:, :3] @ LUM
         keys = np.round(ang, 1); ring_mean = lambda k: C[keys == k, :3].mean(0)
@@ -80,7 +84,7 @@ def read(a):
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
     m = sub.add_parser('mark'); m.add_argument('--glb', required=True); m.add_argument('--out', required=True); m.add_argument('--report')
-    m.add_argument('--rim-deg', type=float, default=18.0); m.add_argument('--iris-deg', type=float, default=30.0); m.add_argument('--pupil-luma', type=float, default=0.006); m.add_argument('--whole-ball', action='store_true'); m.add_argument('--pupil', choices=('green', 'magenta'), default='green')
+    m.add_argument('--rim-deg', type=float, default=18.0); m.add_argument('--iris-deg', type=float, default=30.0); m.add_argument('--pupil-luma', type=float, default=0.006); m.add_argument('--whole-ball', action='store_true'); m.add_argument('--marks-as-in'); m.add_argument('--pupil', choices=('green', 'magenta'), default='green')
     r = sub.add_parser('read'); r.add_argument('stills', nargs='+'); r.add_argument('--box'); r.add_argument('--report')
     a = ap.parse_args(); (mark if a.cmd == 'mark' else read)(a)
 
