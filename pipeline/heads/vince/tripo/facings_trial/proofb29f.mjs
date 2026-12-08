@@ -165,16 +165,17 @@ for (const tier of TIERS) {
         writeFileSync(file, pngOf(url));
         // TRIAL (facings at load): the cost. lay = the loop over the points alone, a 2,000 lays; draw = 6 stills at 6 ticks five apart
         // (the laugh's weights change tick by tick), each timed whole, less the canvas's own png (timed alone, 6 times). This machine draws in software.
-        const cost = await page.evaluate(() => {
+        const weightsAtTheStill = await page.evaluate(() => (globalThis.vrPokerReface ? globalThis.vrPokerReface.weights() : null));   // what the page laid on the head for the still just drawn
+        const cost = await page.evaluate((n) => {
           const r = globalThis.vrPokerReface; const w = window.vrPoker.state(); const t0 = w.tick; const med = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
           const still = [], png = [];
-          for (let i = 0; i < 6; i++) { w.tick = t0 - 15 + 5 * i; const t = performance.now(); window.vrPoker.still("eyes"); still.push(performance.now() - t); }
-          for (let i = 0; i < 6; i++) { const t = performance.now(); window.vrPoker.png(); png.push(performance.now() - t); }
+          for (let i = 0; i < n; i++) { w.tick = t0 - 15 + 5 * i; const t = performance.now(); window.vrPoker.still("eyes"); still.push(performance.now() - t); }
+          for (let i = 0; i < n; i++) { const t = performance.now(); window.vrPoker.png(); png.push(performance.now() - t); }
           w.tick = t0;
           const lays = r ? r.lays : null;
-          return { word: r ? r.word : null, points: r ? r.points : null, madeMs: r ? r.madeMs : null, laysOver6Stills: lays, layMs: r && r.points ? r.bench(2000) : 0, stillMsMedian: med(still), pngMsMedian: med(png), stillMs: still.map((x) => Math.round(x * 10) / 10) };
-        });
-        appendFileSync(`${OUT}/reface.jsonl`, JSON.stringify({ cell: file, tier, ...cost }) + "\n");
+          return { word: r ? r.word : null, points: r ? r.points : null, madeMs: r ? r.madeMs : null, laysOver6Stills: lays, meshes: r ? r.meshes : null, layMs: r && r.points ? r.bench(2000) : 0, stillMsMedian: med(still), pngMsMedian: med(png), stillMs: still.map((x) => Math.round(x * 10) / 10) };
+        }, process.argv.includes("--nocost") ? 0 : 6);
+        appendFileSync(`${OUT}/reface.jsonl`, JSON.stringify({ cell: file, tier, weightsAtTheStill, ...cost }) + "\n");
         if (T !== null) {
           const back = await page.evaluate((man) => { const w = window.vrPoker.state(); return { tick: w.tick, since: w.men[man].actionSince, action: w.men[man].action }; }, MAN);
           const readBackTick = back.tick - back.since;

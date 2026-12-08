@@ -5,9 +5,18 @@ const REFACE_MOVED_M = 0.001;
 interface Reface { which: Uint32Array; rest: Float32Array; turn: Float32Array; laid: number; from: number; count: number }
 const refaces = new WeakMap<THREE.Mesh, Reface>();
 const refaceWord = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("reface");   // the trial's switch: all, step, or none
-export const refaceTrial = { word: refaceWord, madeMs: 0, points: 0, lays: 0, bench: (_n: number): number => 0 };
+const refaceMeshes: THREE.Mesh[] = [];
+const refaceHeads: { set: string; mesh: THREE.Mesh; at: Record<string, number> }[] = [];                      // every head whose file numbers its parts, whatever the word
+const refaceWeights = (): { set: string; points: number; shapes: Record<string, number>; world: number[]; skinned: boolean }[] => refaceHeads.map(({ set, mesh, at }) => {
+  const shapes: Record<string, number> = {};
+  for (const name in at) { const v = mesh.morphTargetInfluences?.[at[name]!] ?? 0; if (v !== 0) shapes[name] = Math.round(v * 1e5) / 1e5; }
+  mesh.updateWorldMatrix(true, false);
+  return { set, points: mesh.geometry.getAttribute("position").count, shapes, world: Array.from(mesh.matrixWorld.elements).map((v) => Math.round(v * 1e6) / 1e6), skinned: (mesh as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh === true };
+});
+export const refaceTrial = { word: refaceWord, madeMs: 0, points: 0, lays: 0, meshes: [] as { set: string; of: number; carriesPart: boolean; points: number; bytesSentALay: number; madeMs: number }[], weights: refaceWeights, bench: (_n: number): number => 0 };
 (globalThis as unknown as { vrPokerReface?: unknown }).vrPokerReface = refaceTrial;
 const makeReface = (mesh: THREE.Mesh, at: Record<string, number>, set: "film" | "rough"): void => {
+  if (mesh.geometry.getAttribute("_part") ?? mesh.geometry.getAttribute("_PART")) refaceHeads.push({ set, mesh, at });
   if (refaceWord !== "all" && refaceWord !== "step") return;
   const t0 = performance.now();
   const g = mesh.geometry;
@@ -19,6 +28,7 @@ const makeReface = (mesh: THREE.Mesh, at: Record<string, number>, set: "film" | 
   if (!move || !normal || !index || !(normal.array instanceof Float32Array) || normal.itemSize !== 3) return;
   const n = place.count;
   const part = g.getAttribute("_part") ?? g.getAttribute("_PART");
+  if (!part) return;                                                                         // a head whose file numbers no parts is left as it is: the trial is of the files that do
   const rel = g.morphTargetsRelative;
   // Points at one place share one facing (a seam of the picture does not split the shade).
   const group = new Uint32Array(n);
@@ -60,12 +70,15 @@ const makeReface = (mesh: THREE.Mesh, at: Record<string, number>, set: "film" | 
     for (let c = 0; c < 3; c++) { rest[3 * w + c] = arr[3 * i + c]!; turn[3 * w + c] = b[gi + c]! / lb - a[gi + c]! / la; }   // the file's own rest facing, turned by what the triangles turn
   }
   refaces.set(mesh, { which: Uint32Array.from(which), rest, turn, laid: 0, from: which[0]!, count: which[which.length - 1]! - which[0]! + 1 });
-  refaceTrial.madeMs += performance.now() - t0; refaceTrial.points += which.length;
-  refaceTrial.bench = (times: number): number => {
+  const made = performance.now() - t0;
+  refaceTrial.madeMs += made; refaceTrial.points += which.length; refaceMeshes.push(mesh);
+  refaceTrial.meshes.push({ set, of: n, carriesPart: !!part, points: which.length, bytesSentALay: 12 * (which[which.length - 1]! - which[0]! + 1), madeMs: made });
+  refaceTrial.bench = (times: number): number => {                                           // one lay of every head on the page, the sending to the card not in it
+    const was = refaceMeshes.map((m) => refaces.get(m)!.laid);
     const t = performance.now();
-    for (let i = 0; i < times; i++) layReface(mesh, (i % 100) / 100 + 0.001);
+    for (let i = 0; i < times; i++) for (const m of refaceMeshes) layReface(m, (i % 100) / 100 + 0.001);
     const ms = (performance.now() - t) / times;
-    layReface(mesh, 0);
+    refaceMeshes.forEach((m, j) => layReface(m, was[j]!));
     return ms;
   };
 };
