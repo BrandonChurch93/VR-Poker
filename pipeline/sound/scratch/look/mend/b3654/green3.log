@@ -1,0 +1,128 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (131 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 291 spans of 118 sounds that are not loops, 0 with a piece that has none).
+
+ ❯ |unit| tests/livesound.ranked.test.ts (12 tests | 4 failed) 544ms
+     ✓ is what the tool writes now from the shipped list, and --check says so 98ms
+     × holds every sound and loop of the shipped list, no line, no music, and no id the list does not have 41ms
+     ✓ gives, for every sound, the order the player's own book gives from the shipped list (bookFromManifest) 53ms
+     ✓ is by peakDb and never by lufs; a sound with a piece that has no peakDb stays in the order it was cut; two pieces of one peak keep the cut order 91ms
+     × today's counts, MEASURED on the shipped list: 130 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1 4ms
+     ✓ the page's own rank (rankedOf, with no book swapped in) is the order by peakDb in the shipped list, for every row of several pieces 95ms
+     ✓ every other id keeps what it had: a shipped sound of one piece is [0], an id that does not ship yet keeps the planner's count in the cut order, an unknown id is empty 4ms
+     ✓ ONE FILE OF THE GAME READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only 30ms
+     × the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop 93ms
+     ✓ soundingSpanOf gives them out: the siren sounds from 0.73 to 10.19 s of its 12 s today, read from the list and not written here by hand 31ms
+     × gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have 1ms
+     ✓ the tool leaves a piece without a span where the record cannot be trusted: no row, two rows, a span outside the file, another length 0ms
+ ✓ |unit| tests/sound.slivers.test.ts (8 tests) 9882ms
+     ✓ the third take of rocket.launch as it was bought reads a hole and fails, by name: 0.980 s where 0.75 s is allowed  345ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)  8948ms
+ ✓ |unit| tests/tools.sampler.test.ts (40 tests) 18915ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2156ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  2523ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  2714ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  9763ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  835ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  414ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > holds every sound and loop of the shipped list, no line, no music, and no id the list does not have
+AssertionError: expected 131 to be 130 // Object.is equality
+
+- Expected
++ Received
+
+- 130
++ 131
+
+ ❯ tests/livesound.ranked.test.ts:50:25
+     48|     const want = Object.entries(list.items).filter(([, item]) => item.…
+     49|     expect(Object.keys(file().orders)).toEqual(want);
+     50|     expect(want.length).toBe(130);
+       |                         ^
+     51|     // Every order names each of the sound's shipped pieces once.
+     52|     for (const id of want) expect([...file().orders[id]].sort((a, b) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > today's counts, MEASURED on the shipped list: 130 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1
+AssertionError: expected { sounds: 131, several: 98, …(2) } to deeply equal { sounds: 130, several: 98, …(2) }
+
+- Expected
++ Received
+
+  {
+    "byPeak": 98,
+    "moved": 73,
+    "several": 98,
+-   "sounds": 130,
++   "sounds": 131,
+  }
+
+ ❯ tests/livesound.ranked.test.ts:91:22
+     89|   it("today's counts, MEASURED on the shipped list: 130 sounds, 98 of …
+     90|     const f = file();
+     91|     expect(f.counts).toEqual({ sounds: 130, several: 98, byPeak: 98, m…
+       |                      ^
+     92|     expect(f.inCutOrder).toEqual([]);
+     93|     expect(f.orders["cards.deal"]).toEqual([0, 3, 4, 2, 1]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop
+AssertionError: expected { sounds: 118, pieces: 291, …(1) } to deeply equal { sounds: 117, pieces: 290, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "pieces": 290,
+-   "sounds": 117,
++   "pieces": 291,
++   "sounds": 118,
+    "without": [],
+  }
+
+ ❯ tests/livesound.ranked.test.ts:191:26
+    189|     }
+    190|     // MEASURED today: 117 sounds that are not loops, 290 pieces, ever…
+    191|     expect(f.spanCounts).toEqual({ sounds: 117, pieces: 290, without: …
+       |                          ^
+    192|     expect(pieces).toBe(290);
+    193|     expect(t.spanCounts(t.soundingSpans(raw()))).toEqual(f.spanCounts);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > the sounding span of a shipped sound, with no number written by hand (M69, kit/addenda/014, section 3.5) > gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have
+AssertionError: rocket.launch: expected { start: 0.11, end: 1.93, seconds: 3 } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "end": 1.93,
+  "seconds": 3,
+  "start": 0.11,
+}
+
+ ❯ tests/livesound.ranked.test.ts:210:189
+    208|
+    209|   it("gives null, and never a made-up number, for a loop, a line, a pi…
+    210|     for (const id of ["bed.room_tone", "tape.hiss", "A6.11", "radio.ap…
+       |                                                                                                                                                                                             ^
+    211|     expect(soundingSpanOf("street.siren_pass", 1)).toBeNull();
+    212|     expect(soundingSpanOf("street.siren_pass", -1)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 56 passed (60)
+   Start at  14:13:22
+   Duration  19.73s (transform 1.32s, setup 0ms, import 1.69s, tests 29.34s, environment 0ms)
+

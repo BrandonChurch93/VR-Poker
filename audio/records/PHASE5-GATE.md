@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 8, 2026, 6:17 AM MT)
+# The Phase 5 gate, measured (Dec 8, 2026, 7:10 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -9,12 +9,11 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Sounds, every group but `shop` | 88 | 88 | 87 | 1 | 0 |
 | Review talking, rows of the 8 pieces | 76 | 76 | 76 | 0 | 0 |
 
-- Shipped files a set: 303 sound files, 627 voice files, 5 music files.
+- Shipped files a set: 304 sound files, 627 voice files, 5 music files.
 - Short: `beer.cap` ships 1 of 2 (one, takes 2, keep 1).
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `tape.load` take 1: take 1 (`tape.load.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Named not shipped by the manifest: `rocket.launch` take 1: take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check "one sound, no hole" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 
 ## 2. Rows that wait, with their planned cost
@@ -27,27 +26,27 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
 
-- Held and waiting in the buy menu's sounds: 2 rows (3 takes), 231 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), or a third take on the lead's word is held by the lead's ruling. Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.
+- Held and waiting in the buy menu's sounds: 2 rows (2 takes), 132 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), or a third take on the lead's word is held by the lead's ruling. Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.
   - `tape.load`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; no call owed until then; cost 66 credits. No file of the row ships.
-  - `rocket.launch`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; its one third take on the lead's word passed the check as it stands and is held by the lead's ruling B3628, Dec 8, 2026: nothing of it ships; take 2: the take and its one remake both failed a check; no call owed until then; cost 165 credits. No file of the row ships.
+  - `rocket.launch`: held and waiting for the manager's word; take 2: the take and its one remake both failed a check; no call owed until then; cost 66 credits. The row ships 1 file from its other takes.
 
 - Other calls above the stop that are not bought: 1.
   - `beer.cap` take 2: failed (the take and its one remake both failed a check); a call would cost 23. No call is owed: the take and its one remake both failed a check (kit/12, section 4); the manager is told and the order moved on.
 
 ## 3. The checks of kit/12, section 6, recorded for each kept file
 
-Kept takes that ship: 298 source files of 130 rows; shipped files read: 1860 (two sets).
+Kept takes that ship: 299 source files of 131 rows; shipped files read: 1862 (two sets).
 
 | Check | Recorded | Not recorded or not passed |
 | --- | --- | --- |
-| The take has its ledger row | 298 of 298 | none |
-| The row has its record `audio/records/<id>.md` | 130 of 130 | none |
-| The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 130 of 130 | none |
-| The manifest says the shipped piece's machine checks are passed | 303 of 303 | none |
-| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1860 of 1860 | none |
+| The take has its ledger row | 299 of 299 | none |
+| The row has its record `audio/records/<id>.md` | 131 of 131 | none |
+| The record holds a line for length, no clipping, not silent and the row's own kind (one, perf or loop) | 131 of 131 | none |
+| The manifest says the shipped piece's machine checks are passed | 304 of 304 | none |
+| The file that ships is read back from disk (decodes, length, sounds where its source does) | 1862 of 1862 | none |
 | Loops: the join passes on the take | 13 of 13 | none |
 | Loops: the join is proven on the file that ships, in both sets | 13 of 13 | none |
-| Blind description by a tool on the record (`sounds-heard.json`) | 207 of 298 | fan.tick.take1.remake.wav, cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, peanut.ashtray.piece1.note.remake.wav, watch.button.piece1.note.wav, watch.button.piece1.note.remake.wav, menu.pick.piece1.wav, menu.pick.piece2.wav, menu.tap.piece1.wav, menu.tap.piece2.wav, menu.tap.piece3.wav, menu.tap.piece4.wav, shop.under.take1.wav, shop.under.take2.wav, shop.slide.piece1.wav, shop.slide.piece2.wav, shop.slide.piece3.wav, darts.board.piece1.wav, darts.board.piece2.wav, darts.board.piece3.wav, darts.board.piece4.wav, darts.wall.piece1.wav, darts.wall.piece2.wav, darts.wall.piece3.wav, darts.bounce.piece1.wav, darts.bounce.piece2.wav, ball.floor.piece1.wav, ball.floor.piece2.wav, ball.floor.piece3.wav, ball.floor.piece4.wav, ball.table.piece1.wav, ball.table.piece2.wav, ball.table.piece3.wav, ball.wall.piece1.wav, ball.wall.piece2.wav, ball.wall.piece3.wav, ball.head.piece1.wav, ball.head.piece2.wav, coins.break.take1.wav, coins.scatter.take1.wav, coins.scatter.take2.wav, coins.single.piece1.wav, coins.single.piece2.wav, coins.single.piece3.wav, camera.shot.take1.remake.wav, camera.shot.take2.wav, camera.charge.take1.wav, camera.print.piece1.wav, camera.print.piece2.wav, tape.buttons.piece1.wav, tape.buttons.piece2.wav, tape.buttons.piece3.wav, tape.buttons.piece4.wav, tape.hiss.take1.wav, spray.burst.piece1.wav, spray.burst.piece2.wav, spray.burst.piece3.wav, spray.stream.take1.wav, spray.shake.piece1.wav, spray.shake.piece2.wav, fire.ball.take1.wav, fire.ball.take2.wav, flare.strike.take1.wav, flare.burn.take1.wav, crackers.fuse.take1.wav, crackers.string.take1.wav, crackers.string.take2.wav, crackers.single.piece1.wav, crackers.single.piece2.wav, crackers.single.piece3.wav, rocket.skitter.take1.wav, ext.pin.piece1.wav, ext.pin.piece2.wav, ext.start.take1.wav, ext.blast.take1.wav, ext.end.take1.wav, ext.down.piece1.wav, ext.down.piece2.wav, clip.on.take1.wav, clip.buzz.take1.wav, clip.cut.take1.wav, clip.off.take1.wav, tonic.open.piece1.wav, tonic.open.piece2.wav, tonic.splash.take1.wav, tonic.splash.take2.wav, tonic.grow.take1.wav, tonic.grow.take2.wav, drop.can_floor.piece1.wav, drop.can_floor.piece2.wav |
+| Blind description by a tool on the record (`sounds-heard.json`) | 207 of 299 | fan.tick.take1.remake.wav, cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, peanut.ashtray.piece1.note.remake.wav, watch.button.piece1.note.wav, watch.button.piece1.note.remake.wav, menu.pick.piece1.wav, menu.pick.piece2.wav, menu.tap.piece1.wav, menu.tap.piece2.wav, menu.tap.piece3.wav, menu.tap.piece4.wav, shop.under.take1.wav, shop.under.take2.wav, shop.slide.piece1.wav, shop.slide.piece2.wav, shop.slide.piece3.wav, darts.board.piece1.wav, darts.board.piece2.wav, darts.board.piece3.wav, darts.board.piece4.wav, darts.wall.piece1.wav, darts.wall.piece2.wav, darts.wall.piece3.wav, darts.bounce.piece1.wav, darts.bounce.piece2.wav, ball.floor.piece1.wav, ball.floor.piece2.wav, ball.floor.piece3.wav, ball.floor.piece4.wav, ball.table.piece1.wav, ball.table.piece2.wav, ball.table.piece3.wav, ball.wall.piece1.wav, ball.wall.piece2.wav, ball.wall.piece3.wav, ball.head.piece1.wav, ball.head.piece2.wav, coins.break.take1.wav, coins.scatter.take1.wav, coins.scatter.take2.wav, coins.single.piece1.wav, coins.single.piece2.wav, coins.single.piece3.wav, camera.shot.take1.remake.wav, camera.shot.take2.wav, camera.charge.take1.wav, camera.print.piece1.wav, camera.print.piece2.wav, tape.buttons.piece1.wav, tape.buttons.piece2.wav, tape.buttons.piece3.wav, tape.buttons.piece4.wav, tape.hiss.take1.wav, spray.burst.piece1.wav, spray.burst.piece2.wav, spray.burst.piece3.wav, spray.stream.take1.wav, spray.shake.piece1.wav, spray.shake.piece2.wav, fire.ball.take1.wav, fire.ball.take2.wav, flare.strike.take1.wav, flare.burn.take1.wav, crackers.fuse.take1.wav, crackers.string.take1.wav, crackers.string.take2.wav, crackers.single.piece1.wav, crackers.single.piece2.wav, crackers.single.piece3.wav, rocket.launch.take1.third.wav, rocket.skitter.take1.wav, ext.pin.piece1.wav, ext.pin.piece2.wav, ext.start.take1.wav, ext.blast.take1.wav, ext.end.take1.wav, ext.down.piece1.wav, ext.down.piece2.wav, clip.on.take1.wav, clip.buzz.take1.wav, clip.cut.take1.wav, clip.off.take1.wav, tonic.open.piece1.wav, tonic.open.piece2.wav, tonic.splash.take1.wav, tonic.splash.take2.wav, tonic.grow.take1.wav, tonic.grow.take2.wav, drop.can_floor.piece1.wav, drop.can_floor.piece2.wav |
 | Voice: the speech-to-text check on the record (`words-heard.json`) | 626 of 627 | A11.01 |
 | Voice: the timing check on the record | 627 of 627 recorded; 627 passed | not passed, shipped as they came (Decision B48): none |
 
@@ -73,7 +72,7 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1860 (tw
 
 - Rows (calls): 824. Credits charged, summed row by row: 25290. The last row's running total: 25290. They agree. Cap: 26400; at or under it.
 - Rows that name a kept file: 822. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4135 of the 25290 spent, in 109 ledger rows.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4102 of the 25290 spent, in 108 ledger rows.
 
 ## 5. The music lines
 
@@ -81,11 +80,12 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1860 (tw
 
 ## 6. The list of things to listen to first, as the manifest has it
 
-420 entries. By their order:
+421 entries. By their order:
 
 - 3: a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28 and M30; Decision B43): `glass.tip.1`, `glass.tip.2`, `liquid.thrown.1`
 - 1: a first take that ships in place of a remake bought on a description alone (kit/addenda/009, section 7, M26): `beer.cap.1`
 - 54: a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50): `A6.01`, `A6.29`, `A7.07`, `A8.11`, `A9.03`, `A9.36`, `A10.37`, `A12.04`, `B2.15`, `B2.r01`, `B3.01`, `B6.04`, `B6.06`, `B6.r01`, `B12.16`, `C4.03`, `C6.07`, `C6.09`, `C9.03`, `C10.10`, `C14.07`, `D1.05`, `D1.15`, `D1.81`, `D1.82`, `D1.r01`, `D1.r03`, `D2.06`, `D2.37`, `D2.75`, `D2.81`, `D2.102`, `D2.104`, `D2.113`, `D3.14a`, `D5.01`, `E1.03`, `E1.05`, `E1.07`, `E1.21`, `E5.01`, `E9.03`, `G1.02`, `G2.06`, `G3.08`, `G3.13`, `G3.14`, `G3.20`, `G4.03`, `G4.08`, `H1.01`, `H1.10`, `H1.15`, `H2.07`
+- 1: a row with a failed take: `rocket.launch.1`
 - 21: a row passed by a no-cost road, or a piece flagged by a measure: `cards.deal.5`, `cards.slide.4`, `money.drop.4`, `money.roll.2`, `money.roll.3`, `table.knock.2`, `table.knock.3`, `table.knock.4`, `pour.stream`, `pour.glug.2`, `beer.down.2`, `lighter.strike.1`, `lighter.miss.2`, `cigar.draw.1`, `peanut.bowl.2`, `dice.floor.1`, `dice.floor.2`, `coins.single.3`, `tape.hiss`, `crackers.single.1`, `crackers.single.2`
 - 3: two of three blind descriptions name something in must_not: `cards.pickup.2`, `cards.pickup.3`, `money.jacket.1`
 - 1: a voice row with a fault by both hearings of the speech-to-text check (kit/addenda/009, section 5, M24): `G4.24`

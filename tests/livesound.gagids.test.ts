@@ -1,5 +1,6 @@
 // EVERY ID A GAG OF THE SHOP ASKS FOR HAS A SHIPPED FILE (the lead's B3601 (2), 8 December 2026): "a row red
 // first in your file: every id a gag asks for has a shipped file (unknown 0), red by name on rocket.launch".
+// Green since the lead's B3654 B: the row's piece ships as a cut of its third take.
 // Each gag of src/shop/gags.ts is played on the game's own engine for its own seconds (startNight of
 // src/capture/worldtake with the gag's preset), and every play row of the sound log that is not a line is read
 // against the game's list, public/audio/manifest.json: an id with no item there is one the live player counts
@@ -44,17 +45,18 @@ describe("every id a gag of the shop asks for has a shipped file (B3601 (2))", (
 
   const unknown = [...by].filter(([id]) => !(list.items[id]?.pieces?.length > 0));
 
-  // NOT MET by name: rocket.launch (the lead's B3628, Dec 8, 2026: "Nothing ships; rocket.launch stays NOT MET by
-  // name; no fourth buy."). The row stands as it was written, red on rocket.launch, and is marked as one that is
-  // known to fail: the day a file of the row ships it passes, vitest says so, and the mark comes off.
-  it.fails("unknown 0: no gag asks for an id the game's list has no file for (NOT MET by name: rocket.launch, B3628)", () => {
+  // Until the lead's B3654 B (Dec 8, 2026) this row was NOT MET by name on rocket.launch (B3628) and carried the
+  // mark of a row known to fail. The row's piece now ships as A CUT of its third take (pipeline/sound/lib/thirdhold.mjs;
+  // tests/sound.thirdhold), and the mark is off. That a file is listed is all this row reads: how the cut sounds is
+  // UNKNOWN, and the gag's picture draws no flight (the shop's builder's print by B3642 (1), STATED by him).
+  it("unknown 0: no gag asks for an id the game's list has no file for", () => {
     const words = unknown.map(([id, gags]) => `${id} (asked by ${[...gags].sort().join(", ")}; the list says: ${(list.notShipped ?? []).filter((x) => x.row === id).map((x) => x.why).join(" | ") || "nothing of it"})`);
     expect(words, `ids a gag asks for with no shipped file: ${words.join("; ")}`).toEqual([]);
   });
 
-  it("the one id a gag asks for with no shipped file is rocket.launch, asked by two gags, and the list says why", () => {
-    expect(unknown.map(([id]) => id)).toEqual(["rocket.launch"]);
-    expect([...unknown[0][1]].sort()).toEqual(["use.bottle_rocket.launch", "use.bottle_rocket.spent"]);
-    expect((list.notShipped ?? []).filter((x) => x.row === "rocket.launch").map((x) => x.take).sort()).toEqual([1, 2]);
+  it("rocket.launch, asked by two gags, has one shipped piece; its second take stays not shipped and the list says why", () => {
+    expect([...(by.get("rocket.launch") ?? [])].sort()).toEqual(["use.bottle_rocket.launch", "use.bottle_rocket.spent"]);
+    expect(list.items["rocket.launch"]?.pieces.map((p) => p.file)).toEqual(["sfx/rocket.launch.1"]);
+    expect((list.notShipped ?? []).filter((x) => x.row === "rocket.launch").map((x) => x.take).sort()).toEqual([2]);
   });
 });
