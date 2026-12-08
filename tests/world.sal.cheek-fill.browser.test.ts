@@ -92,7 +92,17 @@ describe("B3340: Sal laughing cheek-underside fill (laugh-gated, soft ear edge, 
       });
 
       return await page.evaluate(
-        async ({ eye, vinceLook, donnieLook, checkRest }) => {
+        async ({
+          eye,
+          vinceLook,
+          donnieLook,
+          checkRest,
+        }: {
+          eye: readonly [number, number, number];
+          vinceLook: readonly [number, number, number];
+          donnieLook: readonly [number, number, number];
+          checkRest: boolean;
+        }) => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const api = (window as any).vrPoker;
           await api.ready;
