@@ -627,14 +627,16 @@ describe("the search for a free place on the felt (B3172, 3)", () => {
   const asked = () => {
     const { world } = night();
     const list = world.things.list;
-    const out: { what: string; near: [number, number]; got: [number, number] | null; cells: number }[] = [];
+    const out: { what: string; near: [number, number]; got: [number, number] | null; cells: number; asked: number; gaps: number }[] = [];
     for (const kind of ["glass", "keys", "roll", "house_card"]) {
       const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
       if (!t) continue;
       for (const way of WAYS) for (const near of ASKED) {
         const before = SEARCH_TALLY.cells;
+        const asked0 = SEARCH_TALLY.asked;
+        const gaps0 = SEARCH_TALLY.gaps;
         const got = freeGridPlaceNear(list, t, t.q, near, way.most, way.may);
-        out.push({ what: `${kind}, ${way.name}, asked (${near[0].toFixed(3)}, ${near[1].toFixed(3)})`, near, got: got ? [got[0], got[1]] : null, cells: SEARCH_TALLY.cells - before });
+        out.push({ what: `${kind}, ${way.name}, asked (${near[0].toFixed(3)}, ${near[1].toFixed(3)})`, near, got: got ? [got[0], got[1]] : null, cells: SEARCH_TALLY.cells - before, asked: SEARCH_TALLY.asked - asked0, gaps: SEARCH_TALLY.gaps - gaps0 });
       }
     }
     return out;
@@ -663,6 +665,27 @@ describe("the search for a free place on the felt (B3172, 3)", () => {
     expect(got.length, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
     expect(given, "searches that gave a place").toBeGreaterThan(got.length / 2);
     expect(over, "searches that worked out more cells than the square").toBe(0);
+  });
+  // THE SEARCH'S WALK (the lead's B3211 (5), Dec 7, 2026: "Then the search's walk (1.56 ms a search for the
+  // glass), its row first."). A cell is taken when a thing is nearer it than the room wanted. The search worked
+  // out the gap between the two outlines corner by corner for every cell it asked (and for some, of two things):
+  // a count, which does not move with the load. A cell that lies well in a thing is known taken by less.
+  it("a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked", () => {
+    const got = asked();
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const mine = got.filter((r) => r.what.startsWith(`${kind},`));
+      const cells = mine.reduce((n, r) => n + r.asked, 0);
+      const gaps = mine.reduce((n, r) => n + r.gaps, 0);
+      lines.push(`${kind}: ${mine.length} searches, ${cells} cells asked (${(cells / Math.max(1, mine.length)).toFixed(1)} a search), ${gaps} gaps worked out (${(gaps / Math.max(1, mine.length)).toFixed(1)} a search, ${((100 * gaps) / Math.max(1, cells)).toFixed(0)} to 100 cells)`);
+      bars.push(() => {
+        expect(cells, `${kind}: cells asked`).toBeGreaterThan(1000);
+        expect(gaps, `${kind}: gaps worked out, against half the cells asked`).toBeLessThan(cells / 2);
+      });
+    }
+    console.log(`MEASURED the search's walk, the gaps between two outlines worked out:\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
   });
   it("every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none", () => {
     const { world } = night();

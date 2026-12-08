@@ -597,6 +597,7 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
   let least = Infinity;
   for (const b of blockers) {
     if (hyp2(c[0] - b.c[0], c[1] - b.c[1]) - r - b.r >= Math.min(least, stopAt)) continue;
+    SEARCH_TALLY.gaps++;
     const g = gapBetween(poly, b.poly);
     if (g < least) least = g;
     if (least < stopAt) return least;
@@ -862,8 +863,12 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
     return 0;
   };
 };
-/** Counted for the rows: the grid's cells whose distance from the asked place a search for a free place worked out. */
-export const SEARCH_TALLY = { cells: 0 };
+/**
+ * Counted for the rows: `cells`, the grid's cells whose distance from the asked place a search for a free place
+ * worked out; `asked`, those of them whose gap to the things was asked; `gaps`, the times the gap between two
+ * outlines was worked out corner by corner (landing.ts, gapBetween).
+ */
+export const SEARCH_TALLY = { cells: 0, asked: 0, gaps: 0 };
 /**
  * The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM
  * (and a little) clear of everything; of equally near cells the first in x, then z.
@@ -903,6 +908,7 @@ export const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, nea
         SEARCH_TALLY.cells++;
         if (d > mostM || d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
         if (!onFelt(x, z, r)) continue;
+        SEARCH_TALLY.asked++;
         const poly = base.map((p): Flat => [p[0] + x, p[1] + z]);
         if (leastGapTo(poly, [x, z], r, blockers, want) < want) continue;
         // The caller's rule last, of free cells alone: it can be dear (a man's head read down a whole leg).
