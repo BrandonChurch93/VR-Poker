@@ -1,4 +1,4 @@
-"""lip_shade.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json>]
+"""lip_shade.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json> [<json of a trial's numbers>]]
 
 The corners' trial the readers read in the sheet m82 (lead's B2964: the head's base from here), made on a pair that is
 already built: the vertex colour (COLOR_0, its three colours, not its fourth number) of the head's skin behind the lips'
@@ -7,16 +7,20 @@ but for the points that go with the jaw (jawOpen's move under goesWithTheJawUnde
 of the middle at rest: the lower lip's middle, where lip_band.py's step lies, keeps its colour. No point is added, no place,
 no move and no texel changes, and each file keeps its count of bytes. The line's own points (those of the skin behind that
 share a triangle with the skin before it, places taken as one across a seam) keep their colour (lead's B2956 (4), B3009
-(1)); lip_shade_row.py is the row."""
+(1)); lip_shade_row.py is the row. Where fit.lipShade.keepsWhatGoesWithTheJawUnderM names a tier, that tier's points whose
+jawOpen move goes down by more than that keep their colour too, at any place (the lower lip's own wall out to the corners:
+on rough they drew px under the right corner's box).
+A fourth word is a JSON of a trial's own numbers, laid over tripo.json's and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = json.load(open(os.path.join(HERE, "tripo.json")))["fit"]["lipShade"]
+if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}   # a trial's own numbers over the tool's, written into the record
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
 
 
-def one(src, dst):
+def one(src, dst, tier):
     raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; g = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
     head = [n for n in g["nodes"] if n.get("name") == "head"][0]; mesh = g["meshes"][head["mesh"]]; pr = mesh["primitives"][0]; ex = {**head.get("extras", {}), **mesh.get("extras", {})}
     def where(i):
@@ -32,6 +36,7 @@ def one(src, dst):
         J[ix] = np.frombuffer(bytes(raw), "<f4", sp["count"] * 3, b0 + bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0)).reshape(-1, 3)
     sb = np.zeros(n, bool); sb[np.array(ex["skinBehindTheLips"], int)] = True; sb &= part == 0
     kept = sb & (J[:, 1] < C["goesWithTheJawUnderM"]) & (np.abs(P[:, 0]) < C["keepLowerMiddleWithinM"])
+    if tier in C.get("keepsWhatGoesWithTheJawUnderM", {}): kept |= sb & (J[:, 1] < C["keepsWhatGoesWithTheJawUnderM"][tier])
     tris = dense(pr["indices"]).reshape(-1, 3).astype(int); key = {}; grp = np.arange(n)
     for i in np.nonzero(part == 0)[0]: grp[i] = key.setdefault(tuple(np.round(P[i] * 1e6).astype(np.int64)), i)
     sbg = np.zeros(n, bool); np.logical_or.at(sbg, grp, sb); G = grp[tris[(part[tris] == 0).all(1)]]; mixed = G[sbg[G].any(1) & ~sbg[G].all(1)]
@@ -47,6 +52,6 @@ def one(src, dst):
 
 if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]; os.makedirs(dst, exist_ok=True); out = {"lipShade": {k: v for k, v in C.items() if k != "note"}}
-    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t))
+    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t), t)
     if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], "w"), indent=1)
     print(json.dumps(out))
