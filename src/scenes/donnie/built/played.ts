@@ -2,7 +2,7 @@
 // No three.js here so Node tests can verify every mapping against src/scenes/donnie/parts.ts and the GLB.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, enteredAt, enteredBeforeAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, drawnCutOfStartAt, enteredAt, enteredBeforeAt, lateOfStartAt, type Book, type Drawn } from "../../men/drawn";
 import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
@@ -169,6 +169,11 @@ export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<s
 
 /** How he came into the action before the one he is doing, where that action's pace was still on at the cut (src/scenes/men/drawn.ts, `enteredBeforeAt`; the lead's B2527 (2)). */
 export const enteredBeforeOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => enteredBeforeAt(BOOK, s, k, names);
+
+/** The ticks the clip of his start that began on `since` is drawn late, a cut sip's steps home drawn first; null where his slice no longer holds it (src/scenes/men/drawn.ts, `lateOfStartAt`). */
+export const lateOfStart = (s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null => lateOfStartAt(BOOK, s, since, k, names);
+/** The tick the drawn clip of his start that began on `since` is cut, null: drawn to its end; undefined where his slice no longer holds it (src/scenes/men/drawn.ts, `drawnCutOfStartAt`). */
+export const drawnCutOfStart = (s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null | undefined => drawnCutOfStartAt(BOOK, s, since, k, names);
 
 /** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
 export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);

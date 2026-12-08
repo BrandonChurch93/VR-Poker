@@ -17,7 +17,7 @@ import type { ManState, World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
 import { CUT_MOVE_MOST_SECONDS, frameOf, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "../src/scenes/sal/puppet/pose";
-import { BEFORES_STEPS, cutsForTest } from "../src/scenes/sal/puppet/system";
+import { BEFORES_MOST, BEFORES_STEPS, cutsForTest } from "../src/scenes/sal/puppet/system";
 import { readTheList } from "../src/sound/testing/listread";
 
 type V = readonly [number, number, number];
@@ -94,6 +94,9 @@ const play = (seed: number, eased: boolean): Read => {
         // before its own mix was whole. So the list goes down from the newest until a start that had run 9
         // puppet steps or more when the next one began (the newest: by this tick); that one is kept, and
         // there the chain ends. Held against this file's own list of his starts.
+        // The count is the man's own where his character names one (`beforesKeepSteps`, the lead's B2709 (1),
+        // Dec 7, 2026: src/scenes/sal/puppet/system.ts, `beforesAfterStart`), else the 9; the newest 16 at
+        // the most (BEFORES_MOST).
         // At his first start this file has seen no start of his: the list is then the one entry `before`, his
         // rest from the first tick (held two lines below), and this file's list begins with it.
         if (m.action !== "") m.hist.unshift({ action: m.action, variant: m.variant, since: m.since });
@@ -103,9 +106,11 @@ const play = (seed: number, eased: boolean): Read => {
         }
         const wantedList: typeof m.hist = [];
         let nextBegan = w.tick;
+        const keepSteps = CHARACTERS[man].beforesKeepSteps ?? BEFORES_STEPS;
         for (const b of m.hist) {
+          if (wantedList.length >= BEFORES_MOST) break;
           wantedList.push(b);
-          if (nextBegan - b.since >= BEFORES_STEPS * k) break;
+          if (nextBegan - b.since >= keepSteps * k) break;
           nextBegan = b.since;
         }
         const saidList = JSON.stringify(s.befores.map((b) => ({ action: b.action, variant: b.variant, since: b.since })));
@@ -225,7 +230,9 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
 
   it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start", () => {
     for (const seed of SEEDS) for (const man of MEN) for (const eased of [true, false]) expect(read(seed, eased).men[man].saidWrong, `seed ${seed}, eased ${eased}`).toEqual([]);
-    // `befores` reaches as far back as the stand-in's longest eased move at a cut: 9 puppet steps.
+    // `befores` reaches as far back as the stand-in's longest eased move at a cut: 9 puppet steps (a man whose
+    // character names his own count: that count, printed below).
+    console.log(`STATED by the characters' files: the steps a start is kept in befores: ${MEN.map((man) => `${man} ${CHARACTERS[man].beforesKeepSteps ?? BEFORES_STEPS}`).join(", ")}; the list's most ${BEFORES_MOST}`);
     expect(BEFORES_STEPS).toBe(Math.round(CUT_MOVE_MOST_SECONDS * config.clock.puppetStepHz));
     for (const seed of SEEDS) {
       const men = read(seed, true).men;

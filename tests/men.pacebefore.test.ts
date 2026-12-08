@@ -365,7 +365,10 @@ const slicesHold = async (seed: number): Promise<void> => {
       if (!s.before) continue;
       // The rule, made again: every start under BEFORES_LONG_STEPS puppet steps before this one, and the one before those.
       const wanted: Start[] = [];
-      for (const b of [startOf(s.before), ...l.hist]) { wanted.push(b); if (s.actionSince - b.since >= BEFORES_LONG_STEPS * K) break; }
+      // Since B2709 (1) (a man's own count of befores' steps, `beforesKeepSteps`, 57 for Vince and 46 for Donnie in
+      // their characters' files) `befores` can reach further back than BEFORES_LONG_STEPS; the long list is then
+      // as long as `befores` (src/scenes/sal/puppet/system.ts: it ends no sooner than `befores` does).
+      for (const b of [startOf(s.before), ...l.hist]) { wanted.push(b); if (wanted.length >= s.befores.length && s.actionSince - b.since >= BEFORES_LONG_STEPS * K) break; }
       l.hist = wanted;
       l.starts++;
       const said = JSON.stringify(s.beforesLong.map(startOf));

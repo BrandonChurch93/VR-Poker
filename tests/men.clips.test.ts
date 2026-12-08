@@ -41,6 +41,13 @@ describe("an action of a built man lasts as long as its clip (B520 (2))", () => 
       Donnie: { starts: 0, drawn: 0, changes: 0, goingOver: 0, bareCuts: 0, gameWaits: 0, clipOtherThanTheWait: 0, shownSteps: 0 },
     };
     const last = new Map<Built, { since: number; action: string; now: Drawn }>();
+    // A START DRAWN LATE (the lead's B2623 (1), B2708 and B2813 (2), Dec 7, 2026: src/scenes/men/drawn.ts,
+    // `lateOfStartAt`): where the start cuts a sip, the sip's own steps out are drawn first and the start's clip
+    // joins at its own first step that many ticks later; a start on the clock's end of a clip drawn late waits
+    // for that clip's last step. On such a start the clip and the going-over are read on the tick the clip
+    // joins, not on the start's own tick; the starts so read are counted and printed.
+    const joins = new Map<Built, { since: number; at: number }>();
+    const late: Record<Built, { starts: number; mostTicks: number; cutBeforeTheJoin: number }> = { Vince: { starts: 0, mostTicks: 0, cutBeforeTheJoin: 0 }, Donnie: { starts: 0, mostTicks: 0, cutBeforeTheJoin: 0 } };
     for (let i = 0; i < 20000; i++) {
       night.engine.step(1);
       const world = night.engine.world as World;
@@ -52,6 +59,7 @@ describe("an action of a built man lasts as long as its clip (B520 (2))", () => 
         const c = counts[man];
         const now = book.performanceAt(s, t, k, book.CLIP_NAMES);
         const was = last.get(man);
+        const lateTicks = s.actionSince === t ? (book.lateOfStart(s, t, k, book.CLIP_NAMES) ?? 0) : 0;
         if (s.action !== "idle" && s.actionSince === t && (!was || was.since !== t || was.action !== s.action)) {
           c.starts++;
           const steps = book.clipSteps(s, k);
@@ -59,7 +67,8 @@ describe("an action of a built man lasts as long as its clip (B520 (2))", () => 
             c.drawn++;
             // The action lasts the steps of the performance drawn for it, from the file's table.
             expect(s.actionUntil - s.actionSince, `${man} "${s.action}" v${s.variant} at tick ${t}: ${now.name}`).toBe(steps * k);
-            expect(book.CLIP_STEPS[now.name], `${man} "${s.action}" at tick ${t} draws ${now.name}`).toBe(steps);
+            const joined = lateTicks > 0 ? book.performanceAt(s, t + lateTicks, k, book.CLIP_NAMES) : now;
+            expect(book.CLIP_STEPS[joined.name], `${man} "${s.action}" at tick ${t}${lateTicks > 0 ? `, its clip joined ${lateTicks} ticks late,` : ""} draws ${joined.name}`).toBe(steps);
             // The game's own wait for an action it ordered is the engine's seconds for it, as before this ruling
             // (src/scenes/sal/puppet/system.ts, `start`: whole puppet steps of the action's own seconds): the
             // clip's length does not move it, so no tick of the night moves.
@@ -74,8 +83,21 @@ describe("an action of a built man lasts as long as its clip (B520 (2))", () => 
           }
         }
         if (now.as === "PLAYS") c.shownSteps++;
-        if (was && (was.since !== s.actionSince || was.action !== s.action)) {
-          c.changes++;
+        const changed = was !== undefined && (was.since !== s.actionSince || was.action !== s.action);
+        const join = joins.get(man);
+        if (join && (changed || join.since !== s.actionSince)) {
+          late[man].cutBeforeTheJoin++;
+          joins.delete(man);
+        }
+        if (changed) c.changes++;
+        if (changed && lateTicks > 0) {
+          late[man].starts++;
+          late[man].mostTicks = Math.max(late[man].mostTicks, lateTicks);
+          joins.set(man, { since: s.actionSince, at: t + lateTicks });
+        }
+        const joinsNow = joins.get(man)?.at === t;
+        if (joinsNow) joins.delete(man);
+        if (was && ((changed && lateTicks === 0) || joinsNow)) {
           // What stood a step ago was a pose other than the new action's own first: the new one is mixed over it.
           if (was.now.from !== undefined || !samePose(was.now, now)) {
             if (now.from !== undefined && now.mix !== undefined && now.mix > 0 && now.mix < 1) c.goingOver++;
@@ -96,7 +118,7 @@ describe("an action of a built man lasts as long as its clip (B520 (2))", () => 
     }
     // 0.2 s or more: the steps of the going-over at 15 a second, from the last whole old pose to the first whole new one.
     expect((BLEND_STEPS + 1) / config.clock.puppetStepHz).toBeGreaterThanOrEqual(0.2);
-    console.log(`MEASURED night seed 2, 20,000 ticks: ${JSON.stringify(counts)}`);
+    console.log(`MEASURED night seed 2, 20,000 ticks: ${JSON.stringify(counts)}; changes whose clip is drawn late, read on the tick it joins: ${JSON.stringify(late)}`);
   });
 
   it("in a night: a business he picked himself is not cut by an action of his that was known when it began", () => {
