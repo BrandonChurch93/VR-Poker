@@ -1,4 +1,4 @@
-The rest step's lying time and ways in a night: a print, no bar (the lead's B3777 (2): "the lying time in a night is a print for later"). Dec 8, 2026, 9:51 to 9:55 AM MT.
+The rest step's lying time and ways in a night: a print, no bar (the lead's B3777 (2): "the lying time in a night is a print for later"). Dec 8, 2026, between clock reads of 9:49 and 9:55 AM MT.
 Read on agent/blender-table e27fd68b (code as b4036210, the spread in), beside nothing else; no ms read. Headset: UNKNOWN.
 A night by the game's own player (no hands' unit). The thing is set on the felt by hand and marked let go as release marks it; "lay" counts from that tick to the first tick it is on any way (for the keys 22 of those ticks are before they are sent home).
 
