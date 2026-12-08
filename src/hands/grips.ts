@@ -94,17 +94,23 @@ export const FAN_HOLD_STEP = 0.2;
  */
 export const FAN_HOLD_WIDE_STEP = 0.33;
 export const FAN_HOLD_WIDE: Record<HandSide, readonly { p: Vec3; q: Quat; curl: FiveFingers }[]> = {
+  // TRIAL, not for landing (the lead's B3523 (3)): the hand turned about the fan so less of it stands between the
+  // eyes and the cards. From the rows of d07a241e: turns -5.9, 21.7, -3.5 degrees about the hand's x, y, z through
+  // the thumb's pad, slides -2.9, 0.7, 1.4 mm, the thumb's curl 0.516. MEASURED for five cards (rough / film): the
+  // hand's cover of the fan from the eyes 0.099 / 0.099 (0.125 / 0.123 before; the bar 0.104); the pad 0.27 / 0.29
+  // mm in the top card, its patch 13.6 / 10.9 mm inside the card's edges; the wrist to the side 10.7, bent 17.0
+  // degrees, the elbow out 100 mm.
   left: [
-    // 1: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -3.38 / -3.14, palm -4.22 / -4.19
-    { p: [0.00265, -0.02722, -0.06239], q: [0.111132, 0.104223, 0.974858, -0.162601], curl: [0.507, 0.363, 0.202, 0.318, 0.800] },
-    // 2: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.00630, -0.02537, -0.06320], q: [0.030420, 0.090470, 0.980701, -0.170636], curl: [0.507, 0.135, 0.197, 0.312, 0.800] },
-    // 3: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.00996, -0.02340, -0.06334], q: [-0.050500, 0.076100, 0.979872, -0.177511], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
-    // 4: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.01354, -0.02134, -0.06281], q: [-0.131076, 0.061213, 0.972378, -0.183179], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
-    // 5: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.01693, -0.01923, -0.06163], q: [-0.210760, 0.045910, 0.958269, -0.187600], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
+    // 1: TRIAL (below)
+    { p: [0.00712, -0.02443, -0.06152], q: [0.304011, 0.122161, 0.935278, -0.133831], curl: [0.516, 0.496, 0.250, 0.291, 0.800] },
+    // 2: TRIAL (below)
+    { p: [0.01030, -0.02304, -0.06381], q: [0.225904, 0.110717, 0.957149, -0.143443], curl: [0.516, 0.162, 0.179, 0.285, 0.800] },
+    // 3: TRIAL (below)
+    { p: [0.01376, -0.02146, -0.06551], q: [0.146260, 0.098520, 0.972509, -0.152078], curl: [0.516, 0.114, 0.174, 0.285, 0.800] },
+    // 4: TRIAL (below)
+    { p: [0.01739, -0.01972, -0.06657], q: [0.065622, 0.085653, 0.981255, -0.159680], curl: [0.516, 0.108, 0.174, 0.285, 0.800] },
+    // 5: TRIAL (below)
+    { p: [0.02110, -0.01786, -0.06697], q: [-0.015463, 0.072203, 0.983325, -0.166195], curl: [0.516, 0.108, 0.174, 0.285, 0.800] },
   ],
   right: [
     // 1: pad on the top card 0.22 / 0.28 (361 / 3592), on any card 0.22 / 0.28; index 0.15 / 0.34; middle - / -; cut: thumb root -5.81 / -5.52, palm -2.46 / -2.51
