@@ -1,0 +1,50 @@
+diff --git a/pipeline/mouth/fit_mouth_first.py b/pipeline/mouth/fit_mouth_first.py
+index 3f337d84f..aa8a8849f 100644
+--- a/pipeline/mouth/fit_mouth_first.py
++++ b/pipeline/mouth/fit_mouth_first.py
+@@ -1373,6 +1373,45 @@ def main():
+                 said[nm_] = {"piecePointsWithAStep": int((far_[pc_rows] > 0).sum()), "piecePointsOverHalfTheGreatest": int((far_[pc_rows] > cut_).sum()), "greatestMm": round(float(far_.max()) * 1000, 3)}
+                 new_shapes[si_][pc_rows] = 0.0
+         report["lipsShapesSkinOnly"] = said
++    # laughLowerRow (B4038; a TRIAL; off unless a fit names it, and a fit without it is left byte for byte as it was):
++    # {"name": "sal_laughLowerRow", "atPose": {"<shape>": weight, ...}, "pitchDeg": b, "axisBehindFrontMm": d[, "rollDeg": a, "rollAtXMm": x]}.
++    # One more shape on the head's draw, the laugh's own, for the lower row: at weight 1 on the named pose (the laugh at its
++    # peak) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up, by b degrees about a
++    # level axis across the head, d mm behind the row's front at its tops' height (then a degrees about the line of sight
++    # through x, when named). No other point has a step in it: the skin, the lips' crest, the upper row, the tongue and the
++    # hollow stay. At a weight under 1 the step is the turn's step scaled (at 9 degrees a tooth is at most 0.3 percent short at
++    # weight 0.5). The game drives it; no face names it until the faces' owner adds it (the trial drives it by the weight of
++    # sal_laughUpperLip).
++    llr = fit.get("laughLowerRow")
++    if llr:
++        nm_new = llr.get("name", "sal_laughLowerRow")
++        if nm_new in names:
++            sys.exit(f"laughLowerRow: the head already carries a shape named {nm_new}")
++        Ppose = np.asarray(newP, float).copy()
++        for nm_, w_ in llr["atPose"].items():
++            if nm_ in names:
++                Ppose += float(w_) * np.asarray(new_shapes[names.index(nm_)], float)
++        npart_ = np.asarray(new_part).ravel().round().astype(int)
++        jaw_ = np.linalg.norm(np.asarray(new_shapes[names.index("jawOpen")], float), axis=1)
++        sel_ = (npart_ == 2) | ((npart_ == 4) & (jaw_ > 0.5 * float(np.median(jaw_[npart_ == 2]))))
++        row_ = Ppose[npart_ == 2]; b_ = np.radians(float(llr.get("pitchDeg", 0))); a_ = np.radians(float(llr.get("rollDeg", 0)))
++        piv_ = np.array([float(llr.get("rollAtXMm", 0)) * 0.001, row_[:, 1].max(), row_[:, 2].max() - float(llr.get("axisBehindFrontMm", 0)) * 0.001])
++        q_ = Ppose[sel_] - piv_
++        q1_ = np.stack([q_[:, 0], q_[:, 1] * np.cos(b_) + q_[:, 2] * np.sin(b_), -q_[:, 1] * np.sin(b_) + q_[:, 2] * np.cos(b_)], 1)
++        q2_ = np.stack([q1_[:, 0] * np.cos(a_) + q1_[:, 1] * np.sin(a_), -q1_[:, 0] * np.sin(a_) + q1_[:, 1] * np.cos(a_), q1_[:, 2]], 1)
++        d_new = np.zeros((len(newP), 3)); d_new[sel_] = q2_ - q_
++        new_shapes = list(new_shapes) + [d_new]; names = list(names) + [nm_new]
++        if shape_normals is not None:
++            shape_normals = list(shape_normals) + [None]
++        draw["mesh"].setdefault("extras", {})["targetNames"] = list(names)
++        if "weights" in draw["mesh"]:
++            draw["mesh"]["weights"] = list(draw["mesh"]["weights"]) + [0.0]
++        far_ = np.linalg.norm(d_new, axis=1)
++        report["laughLowerRow"] = {"name": nm_new, "atPose": llr["atPose"], "pitchDeg": float(llr.get("pitchDeg", 0)), "axisBehindFrontMm": float(llr.get("axisBehindFrontMm", 0)),
++                                   "rollDeg": float(llr.get("rollDeg", 0)), "rollAtXMm": float(llr.get("rollAtXMm", 0)),
++                                   "pointsWithAStep": int((far_ > 1e-9).sum()), "byPart": {int(p_): int(((far_ > 1e-9) & (npart_ == p_)).sum()) for p_ in np.unique(npart_)},
++                                   "greatestStepMm": round(float(far_.max()) * 1000, 3), "frontTopsUpMm": round(float(d_new[npart_ == 2][np.argmax(Ppose[npart_ == 2][:, 2]), 1]) * 1000, 3),
++                                   "shapesAfter": len(names)}
+     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+     if shape_normals is not None:
+         zero = np.zeros((len(P), 3))

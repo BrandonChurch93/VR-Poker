@@ -2723,3 +2723,50 @@ the lit still's box by the id still's colour:
 
 Where the head's skin faces away (cyan in the id still) the game draws no skin; what shows there is what lies behind, and this trace does not say
 what that is (UNKNOWN). Only the rough upper row's shaded faces are the piece's own among these; nothing was mended.
+
+## B4038 / B4046 / B4061: the fit over 360c225c3, the trial shape sal_laughLowerRow, Vince's lower row over his trial lip (2:35 PM MT, Dec 8; nothing landed)
+
+THE FIT OVER 360c225c3 (agent/mouth-inside-fit-b3852 at 5ad445c5e, parents f7bf99f0d and 360c225c3; pushed 1:47 PM, not named). MEASURED: film sha256
+f7274fed..., 5,375,416 B; rough e0d76e8d..., 3,350,544 B; 0 points through the flesh on 16 faces on both tiers; piece 4,231 / 875 triangles. Scratch
+merge with the line's e1e12ac95 (unpushed): tsc 0; table.dealjoin 5/5 in 82.24 s, shop.economy-stress 12/12 in 92.96 s, hands.playthrough 6/6 in
+70.22 s. The lower strip at k4 on the new pair as on the old: film close width 0.08, greatest 0.06, px 0.007; rough none (NOT MET).
+
+THE TRIAL sal_laughLowerRow (B4038; files in `b4038/`). A key of the fit, off unless named, `laughLowerRow` (`laughLowerRow_fit_mouth_first.patch`
+against 5ad445c5e's fit_mouth_first.py; recipe `sal.laughLowerRow.json` = 5ad445c5e's plus the key on each tier): one more shape on the head's mesh, a
+stiff turn of the lower row (_PART 2) and its jaw-side gum (_PART 4) about a level axis across the head behind the row's front, taken on the row as it
+stands at the laugh's pose. Chosen from `stiffscan.py`'s table (no fit): 9 degrees, axis 26 mm behind the front on film, 35 mm on rough. MEASURED: film
+966 points with a step (804 / 162), greatest 4.92 mm; rough 206 (154 / 52), 6.05 mm; 70 shapes, 1 primitive; 0 points through the flesh on the fit's
+16 faces and at the laugh with the shape at 1; rows' nearest approach at the laugh 12.85 mm film (15.55 without), 10.99 rough (15.72).
+
+| | as it stands (5ad445c5e) | the trial |
+|---|---|---|
+| no draw, `laugh_strip.py` (width / greatest share; level, seat) film | 0.014, 0.039; 0.093, 0.060 | 0.518, 0.345; 0.547, 0.373 |
+| the same, rough | 0.000; 0.000 | 0.619, 0.297; 0.618, 0.331 |
+| drawn, `tz4read.py`, film close: width, greatest, px, right end, thread | 0.08, 0.06, 0.007 | 0.61 MET, 0.45 NOT MET, 0.160 MET, 5 px NOT MET, 4 px MET |
+| film seat | none | 0.61 MET, 0.45 NOT MET, 0.162 MET, 5 px NOT MET, 5 px NOT MET |
+| rough close | none | 0.73 NOT MET, 0.37 MET, 0.231 NOT MET, 3 px MET, 5 px NOT MET |
+| rough seat | none | 0.71 NOT MET, 0.38 MET, 0.223 NOT MET, 2 px MET, 4 px MET |
+
+Seen on the stills (not judged): toward the cigar the strip stands with dark under it and does not sit on the lip.
+
+THE DRIVER. MEASURED, read back from the page at the take F1.03 frame 124 on the scratch tree (laid at 1d81c7dae): the face carries no
+sal_laughUpperLip (absent from the face's shapes), though live.ts names it 0.65 in the hold and 0.35 in the pulse; why is UNKNOWN. A driver by that
+weight gave 0 and a still equal px for px to what stands. The trial's stills are drawn with `b4038_driver.patch` (src/faces/head.ts applyFace, scratch
+tree only): where the face lacks sal_laughUpperLip the weight is 0.65 x mouthSmileLeft / 0.78 + 0.35 x jawOpen / 0.30, held to 0..1 (read back 0.995).
+
+THE RED ROW (`head.sal-b4038-laugh-lower-row.test.ts`, for tests/ on the fit's branch): it reads `pipeline/mouth/built/sal.laughstrip.json`
+(`laugh_strip.py <dir of the pair> <out.json>`), checks the record's sha256 against the pair that stands and holds width 0.50 to 0.70 and greatest
+0.25 to 0.40 on both tiers, level and from the seat. Records: `laughstrip.stands_5ad445c5e.json` (red), `laughstrip.trial.json`.
+
+VINCE (B4046 (3), B4061 (1)). `rowup.py <in> <out> --mm 3.5`: on a head that carries its mouth already, the one thing lowerRowUpAtJawOpenMm does
+(the lower row and the jaw-side gum +mm up in jawOpen at weight 1), the shape's accessor written again at the buffer's end. On Vince's head's trial
+rough 703e78d8 (agent/head-vince-trial-lower-lip 238c9acf): 441 row points and 144 of 322 gum points; out blob 21dddfa5. No draw, lowstrip at the
+page's weights of f4a01da7, level / seat +1.02 degrees: the lower teeth's columns over the opening's width 0.000 / 0.000 as it stands, 0.147 / 0.192
+raised (copy 0.349 to 0.409: NOT MET); greatest height over the width 0.011 / 0.013 (copy 0.032: NOT MET); with +0.5 / +1.0 / +1.5 mm more at the
+pose 0.293, 0.393, 0.513 level and 0.327, 0.468, 0.526 from the seat. Rows' nearest approach: rest 1.54 mm before and after; the laugh 19.42 as it
+stands, 18.16 raised; jawOpen 1 41.35, 38.28.
+
+B4046 (1): `b4046draw.sh`, `b4046chain.sh`, `b4046sheet.py`: the line's pair (efd8ddfc) against 5ad445c5e's, rest, the smile, the laugh's peak and
+the widest speech shape, close (13.3 degrees) and from the seat at 70 (view seat1, crop 200 x 90 px shown at three times its size).
+
+`stiffscan.py`: the default of `--axes` is parsed again (it failed when the option was not given).

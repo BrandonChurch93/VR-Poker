@@ -1,0 +1,114 @@
+{
+ "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+ "seenFromMm": 0.2,
+ "bars": {
+  "widthShare": [
+   0.5,
+   0.7
+  ],
+  "greatestShare": [
+   0.25,
+   0.4
+  ]
+ },
+ "tiers": {
+  "film": {
+   "sha256": "f7274fed189bfd9c8695fd2f3dda7f263a0887d14cb5f03b88eb7706f986e4f3",
+   "weights": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0
+   },
+   "views": {
+    "level": {
+     "degreesOverLevel": 0.0,
+     "upperColumns": 140,
+     "stripColumns": 2,
+     "widthShare": 0.014,
+     "greatestMm": 0.33,
+     "upperGreatestMm": 8.5,
+     "greatestShare": 0.039,
+     "medianShare": 0.054
+    },
+    "seat": {
+     "degreesOverLevel": 0.44,
+     "upperColumns": 140,
+     "stripColumns": 13,
+     "widthShare": 0.093,
+     "greatestMm": 0.5,
+     "upperGreatestMm": 8.34,
+     "greatestShare": 0.06,
+     "medianShare": 0.058
+    }
+   }
+  },
+  "rough": {
+   "sha256": "e0d76e8d836a7aff7dd59f2cc6a517fbe586fb52db4c0e56a78204964cecd530",
+   "weights": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0
+   },
+   "views": {
+    "level": {
+     "degreesOverLevel": 0.0,
+     "upperColumns": 136,
+     "stripColumns": 0,
+     "widthShare": 0.0,
+     "greatestMm": 0.0,
+     "upperGreatestMm": 8.28,
+     "greatestShare": 0.0,
+     "medianShare": 0.0
+    },
+    "seat": {
+     "degreesOverLevel": 0.44,
+     "upperColumns": 136,
+     "stripColumns": 0,
+     "widthShare": 0.0,
+     "greatestMm": 0.0,
+     "upperGreatestMm": 7.94,
+     "greatestShare": 0.0,
+     "medianShare": 0.0
+    }
+   }
+  }
+ }
+}

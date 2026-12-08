@@ -39,7 +39,7 @@ elif kind == 'both':
         print(f"  axis {pz:g} mm behind the front, pitch {b:g}, roll {a:g} degrees: width {r['w']:.3f} (x {r['xl']:+.1f} to {r['xr']:+.1f}), greatest {r['gr']:.2f} mm ({r['g']:.2f}), area {r['a']:.3f}, 5 mm before the end {r['e5']:.2f}, lead-in {r['lead']:.1f} mm, median over crest {r['med']:+.2f}")
     if not out: print('  none')
 else:
-    for pz in [float(v) for v in (sys.argv[sys.argv.index('--axes') + 1].split(',') if '--axes' in sys.argv else '0,5,10,15,20')]:
+    for pz in [float(v) for v in (sys.argv[sys.argv.index('--axes') + 1] if '--axes' in sys.argv else '0,5,10,15,20').split(',')]:
         for b in (4, 6, 8, 10, 12, 14):
             r = read_d(np.tan(np.radians(b)) * (ztop - (zf - pz)) + float(sys.argv[sys.argv.index('--lift') + 1] if '--lift' in sys.argv else 0))
             print(f"  axis {pz:g} mm behind the row's front, {b} degrees: width {r['w']:.3f} (x {r['xl']:+.1f} to {r['xr']:+.1f}), greatest over greatest {r['g']:.2f}, area {r['a']:.3f}, 5 mm before the end {r['e5']:.2f} mm, lead-in {r['lead']:.1f} mm, tops over crest median {r['med']:+.2f} greatest {r['gr']:+.2f}")
