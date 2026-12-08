@@ -1,0 +1,122 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/box_px_what_rows.py",
+ "readings": {
+  "g_laugh_gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "g2.laugh.gl.png",
+    "sha256": "277a0a843e9d927178d1830eebf13def1fa0b687ae41918c43f172e9b427ed3d"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 12
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 7,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 7
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     723,
+     522,
+     882,
+     596
+    ],
+    "px": 7757
+   }
+  },
+  "g_widest_gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "still": {
+    "file": "g2.widest.gl.png",
+    "sha256": "75225daf896746cc1c64119f672efa657e3cc077390d2e6c71a013832a85fdff"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 6
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 20,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 20
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     747,
+     560,
+     857,
+     637
+    ],
+    "px": 6635
+   }
+  },
+  "g_jaw1_gl": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "still": {
+    "file": "g2.jaw1.gl.png",
+    "sha256": "2b17666166aea5c8ea0d15ac7eb81f76f48efe9e66875a0d28b30de4db5c373f"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 1
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 1,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 1
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     746,
+     555,
+     855,
+     613
+    ],
+    "px": 4731
+   }
+  }
+ }
+}
