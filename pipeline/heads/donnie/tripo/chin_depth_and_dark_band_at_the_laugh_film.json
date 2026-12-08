@@ -4,7 +4,7 @@
  "says": "the pair in hand's film head (raw, its own mouth draws) at his laugh's peak from the seat at 26.3, the page tree's stills; the chin's cut of sheet m223 (600,520 to 1040,760) and the copy of F3 at m223's box",
  "rules": "reader ty8's for sheet m223, as this tool's text writes them",
  "checkout": {
-  "commit": "78ca09a2ad1592d524fc799e0576fe350db1c60f",
+  "commit": "d1e807cbbefe7f8a5b1b181247eef2641ae46fd5",
   "filesThatDifferFromTheCommit": 0
  },
  "copy": {
@@ -80,10 +80,10 @@
  "stills": {
   "film_laugh_gl": {
    "still": "film.laugh.png",
-   "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
+   "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
-    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
     "timesAsked": 1
    },
    "drawerAsked": "gl",
@@ -183,10 +183,10 @@
   },
   "film_laugh_ss": {
    "still": "film.laugh.ss.png",
-   "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7",
+   "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f",
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
-    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
     "timesAsked": 1
    },
    "drawerAsked": "ss",
