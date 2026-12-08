@@ -354,3 +354,44 @@ describe("the bottle rocket never goes under the table's top (B3834 (2))", () =>
     expect(under, told).toEqual([]);
   });
 });
+
+describe("the bottle rocket's axis turns no more than 10 degrees in a tick as it leaves the felt (B3935 (1))", () => {
+  type Q4 = readonly [number, number, number, number];
+  /** The lead's bar (B3935 (1), Dec 8, 2026): the axis's turn in one tick, degrees. "The tail-last rule lets about 9.0 to 9.1 a tick at the corner, so 10 is the least round bar that can be met; it is no claim about how it reads in motion." */
+  const MOST_TURN_DEG = 10;
+  /** The lead's ticks 352 to 386 of the gag's take, whose launch is on tick 350: launch + 2 to launch + 36. */
+  const FROM = 2;
+  const TO = 36;
+  const turned = (q: Q4, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const cx = y * v[2] - z * v[1];
+    const cy = z * v[0] - x * v[2];
+    const cz = x * v[1] - y * v[0];
+    return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+  };
+  it("in a take of the gag use.bottle_rocket.launch, from launch + 2 to launch + 36 (ticks 352 to 386), the rocket's axis turns no more than 10.0 degrees from one tick to the next", () => {
+    const ticks = SHOP_GAGS[GAG]!.seconds * config.clock.tickHz;
+    const take = makeWorldTake({ preset: presetOfGag(GAG), ticks });
+    const since = take.sound.find((row) => row.id === "rocket.launch")!.tick - take.startTick;
+    const axisAt = (t: number): Vec3 => {
+      const world = worldAt(take, t);
+      const said = shopRocketOf(world);
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
+      return turned(pose.q as Q4, [1, 0, 0]);
+    };
+    const turns: { tick: number; deg: number }[] = [];
+    let was = axisAt(since + FROM - 1);
+    for (let t = since + FROM; t <= since + TO; t++) {
+      const now = axisAt(t);
+      const dot = Math.max(-1, Math.min(1, was[0] * now[0] + was[1] * now[1] + was[2] * now[2]));
+      turns.push({ tick: t, deg: (Math.acos(dot) * 180) / Math.PI });
+      was = now;
+    }
+    const most = turns.reduce((a, b) => (b.deg > a.deg ? b : a));
+    const over = turns.filter((x) => x.deg > MOST_TURN_DEG);
+    const told = `launch on tick ${since}; the axis's turn from one tick to the next, ticks ${since + FROM} to ${since + TO}: the most ${most.deg.toFixed(1)} degrees on tick ${most.tick} (launch + ${most.tick - since}); over ${MOST_TURN_DEG.toFixed(1)} degrees on ${over.length} ticks: ${over.map((x) => `${x.deg.toFixed(1)} on tick ${x.tick}`).join(", ") || "none"}; from launch + 24 on: ${turns.filter((x) => x.tick >= since + 24).map((x) => x.deg.toFixed(1)).join(", ")}`;
+    expect(turns).toHaveLength(TO - FROM + 1);
+    expect(over.map((x) => x.tick), told).toEqual([]);
+  });
+});
