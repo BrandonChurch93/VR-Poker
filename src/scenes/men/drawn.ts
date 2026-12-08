@@ -214,6 +214,13 @@ const longOf = (s: Readonly<ManState>): readonly Readonly<StartOf>[] | null => {
 };
 
 /** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
+/**
+ * How many times a start has been walked (`at` below, once for each start it is asked of) since a reader last set
+ * it to 0. Read by tests/men.walk, which holds what a draw costs by the length of his list of starts (the lead's
+ * B3686, Dec 8, 2026). Nothing of the game reads it.
+ */
+export const WALKED = { starts: 0 };
+
 const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
   // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
   const list = (long ? longOf(s) : null) ?? s.befores;
@@ -227,6 +234,7 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     return lateOf(prev, j);
   };
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+    WALKED.starts++;
     const elapsed = Math.floor((t - start.since) / k);
     const prev = history[i];
     // TRIAL 3: on a tick before this start began (asked for where the start before it ran under one drawn step,
