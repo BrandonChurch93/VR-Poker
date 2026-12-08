@@ -31,7 +31,7 @@ import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
-import { DONNIE_HEAD_NODE_Z_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
+import { DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
@@ -813,6 +813,61 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(DONNIE_MUSTACHE_BOX_M.max[2], `${told}: its front within 0.03 m of the skin's front`).toBeGreaterThanOrEqual(skin.max![2]! - 0.03);
     // The rows of this file hold his head's builder's numbers themselves; the shop's are the same.
     expect([DONNIE_MUSTACHE_BOX_M.min, DONNIE_MUSTACHE_BOX_M.max, DONNIE_HEAD_NODE_Z_M]).toEqual([DONNIE_MUSTACHE.min, DONNIE_MUSTACHE.max, DONNIE_NODE_Z_M]);
+  });
+  // THE MULLET'S BOX ON BOTH TIERS (the lead's B3505 (6), Dec 8, 2026: "Measure the rough head's hair under y -0.040
+  // from the rough file in the tree yourself and print both boxes side by side; if they differ by more than 10 mm
+  // on any side, the rule reads the tier's own box"). The film file has its hair as a mesh of its own (the node
+  // `hair`); the rough file has one mesh, and its hair is the points whose `_PART` is 6 (STATED: by its bounds, which
+  // are the film hair's within 2 mm; pipeline/heads/donnie/tripo/fit.py made the file). Both lie in the node
+  // `donnie_head` with no move of their own. The shop's one box is the film's (within 0.5 mm, the rounding of four
+  // places); the rough's lies within the lead's 10 mm of it on every side, so the rule reads one box.
+  const ROUGH_HAIR_PART = 6;
+  const MULLET_UNDER_Y = -0.04;
+  it.each([["film", 0.0005], ["rough", 0.01]] as const)("Donnie's %s head file: the box of his hair under y -0.040 lies within %s m of the shop's DONNIE_MULLET_BOX_M on every side", (tier, bar) => {
+    const glb = readFileSync(`public/assets/men/donnie-head.${tier}.glb`);
+    const jsonLength = glb.readUInt32LE(12);
+    const json = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8")) as {
+      nodes: { name?: string; translation?: number[]; rotation?: number[]; scale?: number[]; mesh?: number }[];
+      meshes: { primitives: { attributes: Record<string, number> }[] }[];
+      accessors: { bufferView: number; byteOffset?: number; count: number; type: string; componentType: number }[];
+      bufferViews: { byteOffset?: number; byteStride?: number }[];
+    };
+    const bin = glb.subarray(20 + jsonLength + 8);
+    /** The floats of an accessor, `width` to a point. */
+    const floats = (index: number, width: number): number[][] => {
+      const a = json.accessors[index]!;
+      expect(a.componentType, "an accessor of 32-bit floats").toBe(5126);
+      const view = json.bufferViews[a.bufferView]!;
+      const start = (view.byteOffset ?? 0) + (a.byteOffset ?? 0);
+      const stride = view.byteStride ?? 4 * width;
+      return Array.from({ length: a.count }, (_, i) => Array.from({ length: width }, (_, c) => bin.readFloatLE(start + i * stride + 4 * c)));
+    };
+    const node = json.nodes.find((x) => x.name === (tier === "film" ? "hair" : "head"));
+    expect(node?.mesh, `the node that holds his hair in the ${tier} file`).toBeDefined();
+    expect([node!.translation ?? [0, 0, 0], node!.rotation ?? [0, 0, 0, 1], node!.scale ?? [1, 1, 1]], "that node has no move of its own in donnie_head").toEqual([[0, 0, 0], [0, 0, 0, 1], [1, 1, 1]]);
+    const hair: number[][] = [];
+    for (const prim of json.meshes[node!.mesh!]!.primitives) {
+      const points = floats(prim.attributes.POSITION!, 3);
+      if (tier === "film") hair.push(...points);
+      else {
+        const part = floats(prim.attributes._PART!, 1);
+        hair.push(...points.filter((_, i) => Math.round(part[i]![0]!) === ROUGH_HAIR_PART));
+      }
+    }
+    const under = hair.filter((v) => v[1]! < MULLET_UNDER_Y);
+    expect(under.length, `points of his hair under y ${MULLET_UNDER_Y} in the ${tier} file (of ${hair.length} of his hair)`).toBeGreaterThan(100);
+    const min = [0, 1, 2].map((i) => Math.min(...under.map((v) => v[i]!)));
+    const max = [0, 1, 2].map((i) => Math.max(...under.map((v) => v[i]!)));
+    const off = [...min.map((v, i) => Math.abs(v - DONNIE_MULLET_BOX_M.min[i]!)), ...max.map((v, i) => Math.abs(v - DONNIE_MULLET_BOX_M.max[i]!))];
+    const f = (v: readonly number[]) => `(${v.map((c) => c.toFixed(4)).join(", ")})`;
+    const told = `the ${tier} file: ${under.length} points of his hair under y ${MULLET_UNDER_Y}, their box ${f(min)} to ${f(max)}; the shop's DONNIE_MULLET_BOX_M ${f(DONNIE_MULLET_BOX_M.min)} to ${f(DONNIE_MULLET_BOX_M.max)}; apart on the six sides (min x, y, z; max x, y, z) ${off.map((v) => (v * 1000).toFixed(1)).join(", ")} mm; the row's bar ${bar} m`;
+    console.log(`MEASURED ${told}`);
+    expect(Math.max(...off), told).toBeLessThanOrEqual(bar);
+    // The row "behind Donnie's neck" holds the same box as its own numbers.
+    for (const i of [0, 1, 2]) {
+      expect(Math.abs(DONNIE_HAIR.min[i]! - DONNIE_MULLET_BOX_M.min[i]!), told).toBeLessThanOrEqual(0.0001);
+      expect(Math.abs(DONNIE_HAIR.max[i]! - DONNIE_MULLET_BOX_M.max[i]!), told).toBeLessThanOrEqual(0.0001);
+    }
   });
   // THE GUARD OF THE BOX: the same place 0.1 m higher, at his forehead, is his hair and not his mustache. Until
   // Dec 8, 2026 the guard stood 0.2 m over the stand-in mouth (SEEN FAILING Dec 7, 2026, 11:05 PM MT with

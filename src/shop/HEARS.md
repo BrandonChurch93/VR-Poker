@@ -213,9 +213,27 @@ growth is the blade. The part is his mullet there (the box of his mustache is on
 | "running clippers brought behind Donnie's neck, 45 mm behind the back of his mullet … cut his mullet once, when the blade reaches it" | 3:14 AM MT: the blade reached his mullet (the clippers within 0.06 m of its box) on the lead's tick 118; the cut was heard on tick 141, when his head had come back to them. 3:15 AM MT with the back of the box tried at -0.2223 (the cut on tick 141) and at -0.3123 (the cut on tick 106, the clippers 116 mm from the box) | the cut on tick 118, the clippers 55 mm from the box |
 
 STATED: the hands brought the clippers to 25 mm behind the box where 45 mm was asked (the held clippers stand off
-the wrist and the hand turns a little on the way); the clay hand was held back on 0 of 60 ticks. UNKNOWN: whether a
-seated player's arm reaches behind Donnie's neck (the row leads the wrist there by the scripted source; the place
-is 1.07 m along x from the middle of the table). UNKNOWN: the mullet's box of the rough head.
+the wrist and the hand turns a little on the way); the clay hand was held back on 0 of 60 ticks.
+
+BOTH TIERS, ONE BOX (the lead's B3505 (6): "if they differ by more than 10 mm on any side, the rule reads the tier's
+own box"). MEASURED Dec 8, 2026, 3:43 AM MT from the two files of the tree (tests/shop.by-hands.test.ts, "the box of
+his hair under y -0.040"; the film's node `hair`, the rough's points of `_PART` 6), in the node `donnie_head`:
+
+| Hair under y -0.040 | min | max | points |
+|---|---|---|---|
+| film | (-0.1285, -0.1626, -0.2523) | (0.1280, -0.0400, -0.1309) | 2,415 |
+| rough | (-0.1272, -0.1645, -0.2511) | (0.1288, -0.0403, -0.1304) | 577 |
+| apart, mm (min x, y, z; max x, y, z) | 1.3, 1.9, 1.2 | 0.9, 0.3, 0.5 | |
+
+The most is 1.9 mm, under 10 mm: the rule reads one box, the film's. Seen failing 3:44 AM MT, both rows, with the back
+of the shop's box tried at -0.2633. STATED: the rough file names no part; 6 is taken as his hair by its bounds.
+UNKNOWN still: the box of his mustache on the rough head (paint on the skin; no mesh or part of its own).
+
+WHETHER AN ARM GETS THERE (the hands' builder's print, MEASURED by him 3:41 AM MT, src/hands/sleeve.ts and reach.ts;
+no change): toward (1.073, 1.188, 0.021) the right shoulder over the seat is 1.248 m off and the left 1.554 m; by
+the model's own body (0.56 m of arm, 0.35 m of lean at the most) the right hand is 0.34 m short and the left 0.64 m.
+The hands' code holds no hand back by arm length ("the hand is where its source says, always"), so a source that
+goes there is heard. UNKNOWN: a real seated player's arm and lean; he would have to stand or lean about 0.7 m.
 A HAND THAT SHAKES ON THE EDGE between his mustache and his mullet (B3482): six crossings in 27 ticks raised
 `clip.buzz` from Donnie 5 times, the gaps 3, 7, 3, 7 ticks, and `use.clippers.skin.donnie` once (the temper takes
 the rest as one act). The page holds no rule for raising `clip.buzz` again (kit/12-SOUND.md, kit/13-SHOP.md,
