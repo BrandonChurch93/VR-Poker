@@ -9,6 +9,8 @@ is set to W's move in that shape, so V stands from W at every mix as it stands a
 that part of the way from its own move to W's.
 With --into SHAPE (and --mix) no other shape is touched: SHAPE alone takes the whole added move, divided by its weight in the mix,
 so that AT THAT MIX V's move is W's (B3083 (3): the widest speech is viseme_aa 1 + jawOpen 0.749; jawOpen is the laugh's too).
+With --added "V:dx,dy,dz;..." (mm in the head's frame; needs --into and --mix) V and every point at its place take that added move AT THE
+MIX, written into SHAPE alone (B3124: 1 px steps of the opening's edge at the widest speech; 1 px is 0.63 mm at 26.3, 1600x900).
 
     python3 points_ride_with_points.py --glb IN.glb --json TIER.json --pairs "V:W;V:W" [--shapes all|a,b,c] --out /tmp/OUT.glb [--report r.json]
 
@@ -18,11 +20,13 @@ import argparse, hashlib, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import glbio
-ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--pairs', required=True); ap.add_argument('--shapes', default='all'); ap.add_argument('--part', type=float, default=1.0); ap.add_argument('--into')
+ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--pairs', default=''); ap.add_argument('--added', default=''); ap.add_argument('--shapes', default='all'); ap.add_argument('--part', type=float, default=1.0); ap.add_argument('--into')
 ap.add_argument('--mix', default='{}'); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if '/references/' in os.path.abspath(a.out) or '/references/' in os.path.abspath(a.glb): sys.exit('never under references/')
-mix = json.loads(a.mix); pairs = [(int(z.split(':')[0]), int(z.split(':')[1])) for z in a.pairs.split(';')]
+mix = json.loads(a.mix); pairs = [(int(z.split(':')[0]), int(z.split(':')[1])) for z in a.pairs.split(';') if z]
+added = [(int(z.split(':')[0]), [float(c) / 1000 for c in z.split(':')[1].split(',')]) for z in a.added.split(';') if z]
+if added and not a.into: sys.exit('--added needs --into and --mix')
 J, B = glbio.load(a.glb); B = bytes(B); m = glbio.read_mesh(J, B, 'head'); names = list(m['names']); S0 = np.asarray(m['S']).astype(np.float64); S = S0.copy(); P = np.asarray(m['P']).astype(np.float64)
 which = list(range(len(names))) if a.shapes == 'all' else [names.index(s) for s in a.shapes.split(',')]
 mv = sum(float(x) * S0[names.index(k)] for k, x in mix.items() if k in names) if mix else np.zeros_like(P); said = []; led = {w for _, w in pairs}
@@ -35,6 +39,10 @@ for v, w in pairs:
         for i in which:
             for q in same: S[i][q] = S0[i][v] + a.part * (S0[i][w] - S0[i][v])
     said.append(dict(point=v, pointsAtItsPlace=same, ridesWith=w, standsFromItAtRestMm=round(float(np.linalg.norm(P[v] - P[w])) * 1000, 2), itsMoveAtTheMixStoodFromTheOthersMm=[round(float(c) * 1000, 2) for c in mv[v] - mv[w]]))
+for v, d in added:
+    same = [int(q) for q in np.nonzero(np.abs(P - P[v]).max(1) < 1e-6)[0]]
+    for q in same: S[names.index(a.into)][q] = S[names.index(a.into)][q] + np.array(d) / float(mix[a.into])
+    said.append(dict(point=v, pointsAtItsPlace=same, ridesWith=None, standsFromItAtRestMm=None, itsMoveAtTheMixStoodFromTheOthersMm=None, addedMoveAtTheMixMm=[round(c * 1000, 2) for c in d]))
 new = S.astype(np.float32).astype(np.float64); mi, pr = glbio.mesh(J, B, 'head')
 blobs = [B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in J['bufferViews']]; used = {}
 for x, ac in enumerate(J['accessors']):
@@ -60,7 +68,7 @@ J2, B2 = glbio.load(a.out); r2 = glbio.read_mesh(J2, B2, 'head')
 if not np.array_equal(r2['P'], m['P']) or not np.array_equal(r2['T'], m['T']) or np.abs(np.asarray(r2['S']) - new).max() > 1e-9: sys.exit('read back: the file is not the one asked for')
 for k in ('N', 'UV', 'C', 'part'):
     if k in m and not np.array_equal(r2[k], m[k]): sys.exit('read back: ' + k + ' changed')
-rep = dict(tool='pipeline/heads/donnie/tripo/points_ride_with_points.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), shapes=a.shapes, into=a.into, part=a.part, mix=mix,
+rep = dict(tool='pipeline/heads/donnie/tripo/points_ride_with_points.py', added=a.added, read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), shapes=a.shapes, into=a.into, part=a.part, mix=mix,
            named=said, shapesWhoseBytesChanged=changed, pointsAtRestMoved=0, wrote=dict(file=os.path.basename(a.out), sha256=sha(a.out), bytes=os.path.getsize(a.out)))
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps(dict(wrote=rep['wrote'], changed=len(changed), points=[(s['point'], s['pointsAtItsPlace'], s['ridesWith'], s['standsFromItAtRestMm'], s['itsMoveAtTheMixStoodFromTheOthersMm']) for s in said])))
