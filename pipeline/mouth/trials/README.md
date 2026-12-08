@@ -1432,8 +1432,8 @@ MEASURED on pair 85191cf9's head, the light's tree f214057cc, his switch off, 13
 | VT60 rough, 16.3 | 3 / 3 | 0.52 | 2.49 |
 | VT60 film, 16.3 | 3 / 3 | 0.52 | 2.63 |
 
-So the view's angle makes the front pair's place and the count's lean to the left: the place goes 0.0092 of the row per degree and
-reaches 0.50 near 17.6 degrees; from his face's front the row is as wide in front pairs as the copy's (the opening's width does not
+So the view's angle makes the front pair's place and the count's lean to the left: the place goes from 0.67 at the seat's eye to 0.52 at
+his face's front and 0.40 at 24 degrees (0.50 lies near 17.6 degrees by a straight line between the last two); from his face's front the row is as wide in front pairs as the copy's (the opening's width does not
 make it) and stands within 0.03 of the copy's place (the row's turn in the head does not make it). Sheet `b3395_angle_sheet.png`.
 
 `bandparts.py <name> <tree> <plain> <mask>`: the px with Lum under 60 from 14 px over the upper row's top line to the row's middle,
