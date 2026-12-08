@@ -1,0 +1,232 @@
+bstep() { lo=$(cat /tmp/bs_lo); hi=$(cat /tmp/bs_hi); [ $((hi-lo)) -le 1 ] && { [ -f /tmp/bs_done ] || { stamp "BISECT END: the first lay with the low rough eyeR is line $hi of 98: $(sed -n "${hi}p" /tmp/bs_list.txt)"; touch /tmp/bs_done; }; return; }
+  mid=$(( (lo+hi)/2 )); s=$(sed -n "${mid}p" /tmp/bs_list.txt)
+  step $s bs_$mid browser tests/scene.sal.lid-rim.browser.test.ts
+  v=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_bs_$mid.log | grep "MEASURED B1867 (4) blink_half" | sed -E 's/.*eyeR\(vL\) rough=([0-9.]+).*/\1/' | head -1)
+  [ -z "$v" ] && { stamp "BISECT UNREADABLE at line $mid $s"; echo $lo > /tmp/bs_hi; touch /tmp/bs_done; return; }
+  if [ "$(echo "$v" | cut -d. -f1)" -ge 180 ]; then echo $mid > /tmp/bs_lo; stamp "bisect line $mid $s eyeR rough $v (high): [$(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_bs_$mid.log | grep 'MEASURED B1867 (4) blink_half' | cut -c1-160)]"; else echo $mid > /tmp/bs_hi; stamp "bisect line $mid $s eyeR rough $v (low): [$(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_bs_$mid.log | grep 'MEASURED B1867 (4) blink_half' | cut -c1-160)]"; fi
+  sleep 10
+}
+stamp "Q2 top unit group begins again in chunks of 50 file names"
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u1 unit tests/blender.sal.test.ts tests/config.test.ts tests/engine.wordtimes.test.ts tests/faces.adjacent-closure-lips-gap.test.ts tests/faces.b2369-yaw-bound.test.ts tests/faces.blind-sheet-tick.test.ts tests/faces.blind-sheet-tool.test.ts tests/faces.blink-tail-squeeze.test.ts tests/faces.body.test.ts tests/faces.c621-breath.test.ts tests/faces.card-eye-convergence.test.ts tests/faces.closure-lips-gap.test.ts tests/faces.config.test.ts tests/faces.diphthong-lips-gap.test.ts tests/faces.donnie-chin.test.ts tests/faces.donnie-laugh-mouth.test.ts tests/faces.donnie-m74-eye-aim.test.ts tests/faces.downward-head-cap.test.ts tests/faces.eased-step.test.ts tests/faces.eye-disc-drawn.test.ts tests/faces.eye-own-forward.test.ts tests/faces.first-tick-jaw.test.ts tests/faces.head-measure-list.test.ts tests/faces.head-share-you.test.ts tests/faces.head.vince.test.ts tests/faces.headcast.test.ts tests/faces.hold-eye-aim.test.ts tests/faces.laugh-bursts.test.ts tests/faces.laugh-floor.test.ts tests/faces.laugh-shapes.test.ts tests/faces.laugh-sound.test.ts tests/faces.laugh-squeeze.test.ts tests/faces.laugh.test.ts tests/faces.lead-lips-gap.test.ts tests/faces.lid-rule.test.ts tests/faces.lips-gap-rest-sort.test.ts tests/faces.live.test.ts tests/faces.look-ease-turn.test.ts tests/faces.look.night.test.ts tests/faces.narrow-vowel-glide-lips-gap.test.ts tests/faces.nod-lids.test.ts tests/faces.own-line-look.test.ts tests/faces.sal-card-look.test.ts tests/faces.sal-laugh-eye-arch.test.ts tests/faces.sal-laugh-iris.test.ts tests/faces.sal-laugh-nights.test.ts tests/faces.sal-laugh-pitch-ease.test.ts tests/faces.sal-smile-teeth-band.test.ts tests/faces.sal-spoken-jaw.test.ts tests/faces.sal-whole-blink.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u2 unit tests/faces.seat-cap-step.test.ts tests/faces.seat-head-turn.test.ts tests/faces.shapes-left-out.test.ts tests/faces.sheet-reader.test.ts tests/faces.smile-scowl.test.ts tests/faces.store.test.ts tests/faces.strand-tile.test.ts tests/faces.test.ts tests/faces.upward-head.test.ts tests/faces.vince-donnie-card-look.test.ts tests/faces.vince-laugh-brow.test.ts tests/faces.vince-laugh-v1.test.ts tests/faces.wordless-start.test.ts tests/hands.arm.test.ts tests/hands.audio-and-haptics.test.ts tests/hands.bet.test.ts tests/hands.betpile-men.test.ts tests/hands.betspots.test.ts tests/hands.bowl-opening.test.ts tests/hands.built.test.ts tests/hands.buycard.test.ts tests/hands.clearance-and-parity.test.ts tests/hands.cuff-button.test.ts tests/hands.cuff-hem.test.ts tests/hands.cuff.test.ts tests/hands.denim-weave.test.ts tests/hands.draw.test.ts tests/hands.ease.test.ts tests/hands.fan-hold.test.ts tests/hands.forearm.test.ts tests/hands.freeplace-calls.test.ts tests/hands.fuzz.test.ts tests/hands.gather.test.ts tests/hands.gestures.test.ts tests/hands.grips.test.ts tests/hands.held-back-by.test.ts tests/hands.house-card.test.ts tests/hands.keepoff.test.ts tests/hands.knock-or-take.test.ts tests/hands.lean.test.ts tests/hands.letgo-named.test.ts tests/hands.makers-alloc.test.ts tests/hands.mans-thing.test.ts tests/hands.mouse-fanrow.test.ts tests/hands.mouse-freeplace.test.ts tests/hands.mouse-hover.test.ts tests/hands.mouse-reach-two.test.ts tests/hands.mouse-reach.test.ts tests/hands.mouse-table.test.ts tests/hands.mouse.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u3 unit tests/hands.moves.test.ts tests/hands.one-watch.test.ts tests/hands.pbr-and-budget.test.ts tests/hands.perf-and-vr.test.ts tests/hands.player.test.ts tests/hands.playthrough.test.ts tests/hands.pull.test.ts tests/hands.reach.test.ts tests/hands.reader-relanding.test.ts tests/hands.resilience.test.ts tests/hands.seatview.test.ts tests/hands.sentto.test.ts tests/hands.sheets.test.ts tests/hands.size.test.ts tests/hands.skip.test.ts tests/hands.sleeve-end.test.ts tests/hands.sleeve-folds.test.ts tests/hands.small-shadows.test.ts tests/hands.table-port-alloc.test.ts tests/hands.table.test.ts tests/hands.take-standing.test.ts tests/hands.tier-switch.test.ts tests/hands.transitions-and-disposal.test.ts tests/hands.twohand.test.ts tests/hands.upper-arm.test.ts tests/hands.vr-and-perf.test.ts tests/hands.watch-button.test.ts tests/hands.watch-fingers.test.ts tests/hands.watch-under-cuff.test.ts tests/hands.watch.test.ts tests/hands.web.test.ts tests/hands.wrap.test.ts tests/hands.xr-switch.test.ts tests/livesound.levels.test.ts tests/livesound.listread.test.ts tests/main.cameras.test.ts tests/men.actlaugh.test.ts tests/men.asked.test.ts tests/men.beforeshead.test.ts tests/men.clips.test.ts tests/men.collarband.test.ts tests/men.collargap.test.ts tests/men.cutclock.test.ts tests/men.facereads.test.ts tests/men.farwrists.test.ts tests/men.fold.test.ts tests/men.idle.test.ts tests/men.keptin.test.ts tests/men.laughbeats-draw.test.ts tests/men.laughbeats.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u4 unit tests/men.laughover.test.ts tests/men.lean.test.ts tests/men.limit.test.ts tests/men.linewait.test.ts tests/men.lipsplace.test.ts tests/men.lookbound.test.ts tests/men.lookhold.test.ts tests/men.mix.test.ts tests/men.moneyhand.test.ts tests/men.neckseen.test.ts tests/men.pacebefore.test.ts tests/men.pacedmix.test.ts tests/men.pacestep.test.ts tests/men.reach-aftertopup.test.ts tests/men.reach.test.ts tests/men.reachlook.test.ts tests/men.rest.test.ts tests/men.restglass.test.ts tests/men.resthands.test.ts tests/men.rowact.test.ts tests/men.rowlook.test.ts tests/men.rowseconds.test.ts tests/men.salglassbetween.test.ts tests/men.salholdstands.test.ts tests/men.seconds.test.ts tests/men.secondturn.test.ts tests/men.sip.test.ts tests/men.sipaim.test.ts tests/men.sipcut.test.ts tests/men.sipcuthome.test.ts tests/men.sipcuts.test.ts tests/men.sipease.test.ts tests/men.sipfan.test.ts tests/men.siprelease.test.ts tests/men.sipway.test.ts tests/men.squeeze.test.ts tests/men.startcost.test.ts tests/men.tells.test.ts tests/men.test.ts tests/men.wayin.test.ts tests/men.wrists60.test.ts tests/men.wriststeps.test.ts tests/page.b2939-packs.test.ts tests/page.b3153-facespack.test.ts tests/page.b3343-brandstrings.test.ts tests/page.b3361-unreadkeys.test.ts tests/page.b3389-unreadstrings.test.ts tests/page.defer-load.test.ts tests/pipeline.mouth.bytes.test.ts tests/scene.donnie.actions.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u5 unit tests/scene.donnie.body-wholestep.test.ts tests/scene.donnie.body.test.ts tests/scene.donnie.loading.test.ts tests/scene.donnie.mouth-inside.test.ts tests/scene.donnie.mouth-neck.test.ts tests/scene.donnie.mouth-reach.test.ts tests/scene.donnie.mouth-rim.test.ts tests/scene.donnie.mouth-rows.test.ts tests/scene.donnie.mouth-tone.test.ts tests/scene.donnie.mouth-tongue-width.test.ts tests/scene.men.heads.test.ts tests/scene.men.holds.test.ts tests/scene.sal.actions-props.test.ts tests/scene.sal.all-clips.test.ts tests/scene.sal.audio-and-perf.test.ts tests/scene.sal.b1000-cigar-return.test.ts tests/scene.sal.b1000-rest-hand.test.ts tests/scene.sal.b1197-cut-sip.test.ts tests/scene.sal.b1813-sip1-looks.test.ts tests/scene.sal.b2518-brow-fold-nostril.test.ts tests/scene.sal.b2763-eyeball-radial-guard.test.ts tests/scene.sal.befores-keep.test.ts tests/scene.sal.befores-knocks.test.ts tests/scene.sal.body-wholestep.test.ts tests/scene.sal.collar-cap.test.ts tests/scene.sal.collar-yield-edges.test.ts tests/scene.sal.collar.test.ts tests/scene.sal.concurrency.test.ts tests/scene.sal.draw-cost.test.ts tests/scene.sal.engine-integration.test.ts tests/scene.sal.head-cost.test.ts tests/scene.sal.head-seat.test.ts tests/scene.sal.head-serve.test.ts tests/scene.sal.head-slice.test.ts tests/scene.sal.head-takeoff.test.ts tests/scene.sal.headsteps.test.ts tests/scene.sal.idle-start.test.ts tests/scene.sal.jaw-open-parity.test.ts tests/scene.sal.joined.test.ts tests/scene.sal.k4-brow-and-skin.test.ts tests/scene.sal.laugh-look.test.ts tests/scene.sal.lid-edge-and-glint.test.ts tests/scene.sal.lifecycle.test.ts tests/scene.sal.lip-rim.test.ts tests/scene.sal.lip-seam-parity.test.ts tests/scene.sal.loading.test.ts tests/scene.sal.mouth-drawn.test.ts tests/scene.sal.pbr-and-budget.test.ts tests/scene.sal.pitch30-clearance.test.ts tests/scene.sal.places.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u6 unit tests/scene.sal.plainchange.test.ts tests/scene.sal.played.test.ts tests/scene.sal.rough-albedo-card.test.ts tests/scene.sal.rough-cull.test.ts tests/scene.sal.rough-lid-dots-and-crease.test.ts tests/scene.sal.rough-shape-parity.test.ts tests/scene.sal.serve-step.test.ts tests/scene.sal.slice-keys.test.ts tests/scene.sal.smoke-stress.test.ts tests/scene.sal.smoke-track.test.ts tests/scene.sal.smokecaption.test.ts tests/scene.sal.takeoff.test.ts tests/scene.sal.tier-switch.test.ts tests/scene.sal.transitions.test.ts tests/scene.sal.vr-and-resilience.test.ts tests/scene.sal.walkhome-cutters.test.ts tests/scene.sal.walkhome-table.test.ts tests/scene.sal.walkhome.test.ts tests/scene.sal.wrist.test.ts tests/scene.sal.wristjump.test.ts tests/scene.vince.actions.test.ts tests/scene.vince.body-wholestep.test.ts tests/scene.vince.body.test.ts tests/scene.vince.loading.test.ts tests/shop.by-hands.test.ts tests/shop.cap.test.ts tests/shop.card-layout.test.ts tests/shop.card-rest.test.ts tests/shop.cardhands.test.ts tests/shop.draw3d.test.ts tests/shop.drawnhead-asks.test.ts tests/shop.drawnhead.test.ts tests/shop.economy-stress.test.ts tests/shop.edge-cases.test.ts tests/shop.flare.test.ts tests/shop.fuzz.test.ts tests/shop.hitmap.test.ts tests/shop.interaction3d.test.ts tests/shop.navigation.test.ts tests/shop.nomoney.test.ts tests/shop.onecopy.test.ts tests/shop.props-integration.test.ts tests/shop.takeoff.test.ts tests/shop.things3d.test.ts tests/shop.touch-again.test.ts tests/shop.vr-and-culling.test.ts tests/shop.vr-and-perf.test.ts tests/sound.laughpool.test.ts tests/sound.rest.test.ts tests/table.answertaken.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u7 unit tests/table.audio-and-events.test.ts tests/table.audit.test.ts tests/table.beer.test.ts tests/table.bought.test.ts tests/table.built.test.ts tests/table.cardfront.test.ts tests/table.cardrows.test.ts tests/table.cards.test.ts tests/table.cardstop.test.ts tests/table.carryfan.test.ts tests/table.carryglass.test.ts tests/table.dealfrom.test.ts tests/table.dealjoin.test.ts tests/table.disposal.test.ts tests/table.draw.test.ts tests/table.dynamics.test.ts tests/table.edgefall.test.ts tests/table.fanrow.test.ts tests/table.fansteps.test.ts tests/table.far.test.ts tests/table.floor-places.test.ts tests/table.freeplace.test.ts tests/table.glassplace.test.ts tests/table.grabbed.test.ts tests/table.hand-arrives.test.ts tests/table.hands.test.ts tests/table.handsteps.test.ts tests/table.heldcards.test.ts tests/table.homeglass.test.ts tests/table.hyp.test.ts tests/table.keptoutlines.test.ts tests/table.landing.test.ts tests/table.layout.test.ts tests/table.letgo.test.ts tests/table.letgorule.test.ts tests/table.level.test.ts tests/table.levelwhiskey.test.ts tests/table.loosesteps.test.ts tests/table.made.test.ts tests/table.namedplace.test.ts tests/table.onedraw.test.ts tests/table.onemaking.test.ts tests/table.pack.top-maps.test.ts tests/table.pbr-and-budget.test.ts tests/table.peanut.test.ts tests/table.perf-and-culling.test.ts tests/table.physics.test.ts tests/table.pictures.test.ts tests/table.playerfan.test.ts tests/table.port.test.ts 
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_u8 unit tests/table.potfree.test.ts tests/table.rankingput.test.ts tests/table.refusedhome.test.ts tests/table.resilience.test.ts tests/table.restahead.test.ts tests/table.restcast.test.ts tests/table.rideover.test.ts tests/table.sameplace.test.ts tests/table.serve.arcs.test.ts tests/table.serve.places.test.ts tests/table.serve.promises.test.ts tests/table.shopdraws.test.ts tests/table.sim.test.ts tests/table.slideback.test.ts tests/table.steady-alloc.test.ts tests/table.struck.test.ts tests/table.takeoff.test.ts tests/table.throwman.test.ts tests/table.tier-and-engine.test.ts tests/table.touching.test.ts tests/table.touchlate.test.ts tests/table.touchtick.test.ts tests/table.twonights.test.ts tests/tools.checks.test.ts tests/tools.gate.test.ts tests/ui.captions.lighting.test.ts tests/ui.captions.orientation.test.ts tests/ui.lettering.test.ts tests/ui.portraits.built.test.ts tests/ui.ranking.folded.test.ts tests/ui.ranking.held.test.ts tests/ui.watch-seat.test.ts tests/ui.watch-time.test.ts tests/ui.words.roughbudget.test.ts tests/world.donnie.eyewhite.test.ts tests/world.donnie.hairhue.test.ts tests/world.donnie.lower-lid.test.ts tests/world.donnie.mouthbox.test.ts tests/world.donnie.neckstep.test.ts tests/world.donnie.sockets.test.ts tests/world.eyes.catchlight.test.ts tests/world.handnames.test.ts tests/world.head-ao.test.ts tests/world.heldcards.test.ts tests/world.lights.test.ts tests/world.sal.browband.test.ts tests/world.sal.eyewhite.test.ts tests/world.vince.mouth-switch.test.ts tests/world.vince.sockets.test.ts 
+stamp "Q2 top unit group ends"
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_collar browser tests/scene.sal.collar.browser.test.ts
+sleep 10
+bstep
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_b1 browser tests/scene.sal.b2611-brow-holes.browser.test.ts tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts tests/scene.sal.b2701-iris-lower-arc.browser.test.ts tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts
+sleep 10
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_b2 browser tests/scene.sal.blink-slit.browser.test.ts tests/scene.sal.closed-lid-colour.browser.test.ts tests/scene.sal.closed-lid-spread.browser.test.ts tests/scene.sal.collar.browser.test.ts
+sleep 10
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_b3 browser tests/scene.sal.eye-glint.browser.test.ts tests/scene.sal.eyewhite-film.browser.test.ts tests/scene.sal.laugh-flap.browser.test.ts tests/scene.sal.lid-rim.browser.test.ts
+sleep 10
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 sl_b4 browser tests/scene.sal.rough-lid-wedge-block.browser.test.ts tests/scene.sal.under-eye-color.browser.test.ts tests/scene.sal.whole-blink.browser.test.ts tests/world.sal.sockets.test.ts
+stamp "sl reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 389c7bd461d198ccd8ff25ec3039c93c94ff2437 hd_night nights tests/hands.mouse-press.test.ts tests/hands.stroke-calls.test.ts
+step 389c7bd461d198ccd8ff25ec3039c93c94ff2437 hd_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 389c7bd461d198ccd8ff25ec3039c93c94ff2437 hd_mask browser tests/world.sal.bodymask.test.ts
+stamp "hd reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step ca5f37222e340848965aeb1f239a97788e8c94d0 wr6a_tsc none
+step edc07ed8f322095d702970276f347b7ea82b7a7f wr6_night nights tests/men.headturn.test.ts tests/scene.sal.b707-sip-look.test.ts tests/scene.sal.b720-hand-rule.test.ts tests/scene.sal.b798-holdsteps.test.ts tests/scene.sal.b931-gather.test.ts tests/scene.sal.handsteps.test.ts tests/scene.sal.serve.test.ts
+step edc07ed8f322095d702970276f347b7ea82b7a7f wr6_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step edc07ed8f322095d702970276f347b7ea82b7a7f wr6_mask browser tests/world.sal.bodymask.test.ts
+stamp "wr6 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 8bee29fbf55bc35f2658b34d535d5ce1c565c79e fc_tsc_3f5bcb65 none
+step 8e14904a1d1358659fd84d9acace53b2b7adc2df fc_tsc_74943f84 none
+step 78171ff68a4388d69bf3781f2d50a97edbbd5ce9 fc_tsc_0fed1508 none
+step 88d423a20c9cee1eaa574c58c03f4542da238087 fc_tsc_09e88a05 none
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_night nights tests/faces.eased-step.test.ts tests/men.headturn.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b1 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b2 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b3 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b4 browser tests/faces.sal-smile-teeth-band.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b5 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a fc_b6 browser tests/world.vince.eyewhite.test.ts
+stamp "fc reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step ddb0ebaa48387c9c8d15fabf8dba6aa81dd29093 fd_tsc none
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_night nights tests/faces.eased-step.test.ts tests/men.headturn.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b1 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b2 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b3 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b4 browser tests/faces.sal-smile-teeth-band.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b5 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step 76ec3bd1b926584812143bdbe4745089b2efa0c1 fd_b6 browser tests/world.vince.eyewhite.test.ts
+stamp "fd reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 6e1a5fb5f4952391b298b7f5059adea27e2da7a7 tc_night nights tests/scene.sal.serve.test.ts tests/table.bought.spread.test.ts tests/table.firstcall.test.ts tests/table.refusedkeys.test.ts
+step 6e1a5fb5f4952391b298b7f5059adea27e2da7a7 tc_first nights tests/table.firstcall.test.ts
+sleep 10
+step 6e1a5fb5f4952391b298b7f5059adea27e2da7a7 tc_b1 browser tests/table.far.browser.test.ts
+sleep 10
+step 6e1a5fb5f4952391b298b7f5059adea27e2da7a7 tc_b2 browser tests/table.wholehand.browser.test.ts
+npx tsx src/scenes/men/sipyaw.tool.ts --check > /tmp/tc_sipyaw.log 2>&1; stamp "sipyaw --check on $(git rev-parse --short=8 HEAD) rc $?"
+stamp "tc reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 52ab0b735f65ba2cb9dd4b1463db4be95f3a5539 td_night nights tests/scene.sal.serve.test.ts
+step 52ab0b735f65ba2cb9dd4b1463db4be95f3a5539 td_first nights tests/table.firstcall.test.ts
+npx tsx src/scenes/men/sipyaw.tool.ts --check > /tmp/td_sipyaw.log 2>&1; stamp "sipyaw --check on $(git rev-parse --short=8 HEAD) rc $?"
+stamp "td reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 48650140afbb7c6dbd311ecaf4054b12cc416b95 lm_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 48650140afbb7c6dbd311ecaf4054b12cc416b95 lm_b1 browser tests/world.vince.mouth-inside.browser.test.ts
+sleep 10
+step 48650140afbb7c6dbd311ecaf4054b12cc416b95 lm_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 48650140afbb7c6dbd311ecaf4054b12cc416b95 lm_fan browser tests/world.hand.fan-skin.browser.test.ts
+stamp "lm reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step f381cfbec116bbfe796f251e2747a7c17d8be9fe pq1_tsc none
+step 3dcd90a637ca3a936f2906ee3bd5db084b914803 pq2_b1 browser tests/page.b3131-idlewire.test.ts
+sleep 10
+step 3dcd90a637ca3a936f2906ee3bd5db084b914803 pq2_b2 browser tests/page.b3198-portraits.test.ts
+sleep 10
+step 3dcd90a637ca3a936f2906ee3bd5db084b914803 pq2_b3 browser tests/page.test.ts tests/tools.page.test.ts
+stamp "pq reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 28a316aa3af43a935ef5bf03bfbe03ffb0a67656 st_tsc none
+step 6efb018e4bd6e156617e9908f880dd3a00513f1f st_night nights tests/men.cuts.test.ts tests/men.headturn.test.ts tests/men.lookstand.test.ts tests/scene.sal.b707-sip-look.test.ts tests/scene.sal.b720-hand-rule.test.ts tests/scene.sal.b798-holdsteps.test.ts tests/scene.sal.b931-gather.test.ts tests/scene.sal.handsteps.test.ts tests/scene.sal.serve.test.ts
+step 6efb018e4bd6e156617e9908f880dd3a00513f1f st_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 6efb018e4bd6e156617e9908f880dd3a00513f1f st_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 6efb018e4bd6e156617e9908f880dd3a00513f1f st_collar browser tests/scene.sal.collar.browser.test.ts
+stamp "st reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step d70f88605ec0ffadd47db572f5d992792a15ff89 fe_tsc none
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_night nights tests/faces.eased-step.test.ts tests/men.headturn.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b1 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b2 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b3 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b4 browser tests/faces.sal-smile-teeth-band.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b5 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step f46038e35c16ad4a23b1c14d3bd3074136cdfa68 fe_b6 browser tests/world.vince.eyewhite.test.ts
+stamp "fe reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step fe361aa95c3e21b9ce8171a89ad3ded558d47340 te_night nights tests/scene.sal.serve.test.ts
+step fe361aa95c3e21b9ce8171a89ad3ded558d47340 te_first nights tests/table.firstcall.test.ts
+stamp "te reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 8285611b505f669b074bfab2e2c32ed6a06ff0cd mo_night nights tests/faces.eased-step.test.ts tests/men.cuts.test.ts tests/men.headturn.test.ts tests/men.lookstand.test.ts tests/men.rowswhole.test.ts
+step 8285611b505f669b074bfab2e2c32ed6a06ff0cd mo_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 8285611b505f669b074bfab2e2c32ed6a06ff0cd mo_mask browser tests/world.sal.bodymask.test.ts
+npx tsx src/scenes/men/sipyaw.tool.ts --check > /tmp/mo_sipyaw.log 2>&1; stamp "sipyaw --check on $(git rev-parse --short=8 HEAD) rc $?"
+stamp "mo reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 8de173387d244fc0091cff624aa579e0f7818d0e wa_tsc none
+step 03cdb4becf8ca211eed9bca34054d2dc63709905 wr_night nights tests/men.headturn.test.ts tests/scene.sal.b707-sip-look.test.ts tests/scene.sal.b720-hand-rule.test.ts tests/scene.sal.b798-holdsteps.test.ts tests/scene.sal.b931-gather.test.ts tests/scene.sal.handsteps.test.ts tests/scene.sal.serve.test.ts tests/scene.sal.sip-glass.test.ts
+step 03cdb4becf8ca211eed9bca34054d2dc63709905 wr_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 03cdb4becf8ca211eed9bca34054d2dc63709905 wr_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 03cdb4becf8ca211eed9bca34054d2dc63709905 wr_collar browser tests/scene.sal.collar.browser.test.ts
+stamp "wr reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step e411099db5e9a4f4138076f8eefc03e9e87e7785 tg_night nights tests/scene.sal.serve.test.ts
+step e411099db5e9a4f4138076f8eefc03e9e87e7785 tg_first nights tests/table.firstcall.test.ts
+stamp "tg reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "sh reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "wp reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_night nights tests/faces.eased-step.test.ts tests/men.headturn.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_blink browser tests/scene.sal.whole-blink.browser.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b1 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b2 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b3 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b4 browser tests/faces.sal-smile-teeth-band.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b5 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step 83ea66bdb282e04d7390747282f08087bafd26b5 fw_b6 browser tests/world.vince.eyewhite.test.ts
+stamp "fw reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "s2 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "ww reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "pb reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "mn reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "pk reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step b71a2dce0095d49e3b735cce3ce820c61d89856f tl_night nights tests/scene.sal.serve.test.ts
+step b71a2dce0095d49e3b735cce3ce820c61d89856f tl_first nights tests/table.firstcall.test.ts
+sleep 10
+step b71a2dce0095d49e3b735cce3ce820c61d89856f tl_b1 browser tests/table.far.browser.test.ts
+sleep 10
+step b71a2dce0095d49e3b735cce3ce820c61d89856f tl_b2 browser tests/table.wholehand.browser.test.ts
+stamp "tl reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "s3 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+sleep 10
+step d94bd167d5df32ee2d1cab297241f4bb8a92f5ff dh_b1 browser tests/world.donnie.eyewhite.test.ts
+sleep 10
+step d94bd167d5df32ee2d1cab297241f4bb8a92f5ff dh_b2 browser tests/world.donnie.mouthbox.test.ts
+sleep 10
+step d94bd167d5df32ee2d1cab297241f4bb8a92f5ff dh_b3 browser tests/world.donnie.sockets.test.ts
+stamp "dh reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "p3 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "s4 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_b1 browser tests/world.donnie.eyewhite.test.ts
+sleep 10
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_b2 browser tests/world.donnie.mouthbox.test.ts
+sleep 10
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_b3 browser tests/world.donnie.sockets.test.ts
+sleep 10
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_b4 browser tests/scene.sal.collar.browser.test.ts
+sleep 10
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 271ef99fddbef2973d1beb6610e5d49002af10d0 d2_seat nights tests/world.hand.skin.seat.test.ts
+stamp "d2 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "s5 reads end on $(git rev-parse HEAD) status [$(git status --short | head -3)]"
+bstep
+stamp "Q4 ends"
+while [ ! -f /tmp/bs_done ]; do bstep; done

@@ -1,0 +1,18 @@
+stamp "the 8 of the top's group that the unit project does not run, read alone on 5dd2e808"
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x1 browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x2 browser tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x3 browser tests/faces.sal-laugh-eye-arch.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x4 browser tests/faces.sal-smile-teeth-band.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x5 browser tests/faces.vince-laugh-brow.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x6 browser tests/world.donnie.eyewhite.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x7 browser tests/world.donnie.mouthbox.test.ts
+sleep 10
+step 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce top_x8 browser tests/world.donnie.sockets.test.ts
+sleep 10
+stamp "the 8 end"

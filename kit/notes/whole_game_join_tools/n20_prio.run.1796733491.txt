@@ -1,0 +1,14 @@
+bisW() { b_lo=$1; b_hi=$2
+  while [ $((b_hi-b_lo)) -gt 1 ]; do
+    b_mid=$(( (b_lo+b_hi)/2 )); b_s=$(sed -n "${b_mid}p" /tmp/up_links.txt)
+    step $b_s bw_$b_mid browser tests/world.donnie.eyewhite.test.ts
+    b_v=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_bw_$b_mid.log | grep -o -E "rough 13.3deg L_white lum=[0-9.]+" | head -1 | sed 's/.*=//')
+    stamp "bisectW line $b_mid $b_s rough 13.3deg L_white lum=[$b_v] [$(sed 's/\x1b\[[0-9;]*m//g' /tmp/n20_B_bw_$b_mid.log | grep -o -E "(rough|film) [0-9.]+deg [LR]_white lum=[0-9.]+ < [LR]_lid lum=[0-9.]+" | sort -u | tr '\n' ';')]"
+    [ -z "$b_v" ] && { stamp "BISECTW UNREADABLE at line $b_mid"; return; }
+    if [ "$(echo "$b_v" | cut -d. -f1)" -ge 140 ]; then b_lo=$b_mid; else b_hi=$b_mid; fi
+    sleep 10
+  done
+  stamp "BISECTW END: the first link where rough L_white reads under 140 is line $b_hi $(sed -n "${b_hi}p" /tmp/up_links.txt), last at or over 140 line $b_lo"
+}
+stamp "bisectW begins: Donnie's rough L_white at 13.3 deg, 149.3 on line 11, 111.4 on line 22"
+bisW 11 22

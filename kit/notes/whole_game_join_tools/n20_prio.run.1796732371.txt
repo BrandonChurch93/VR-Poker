@@ -1,0 +1,16 @@
+bis3() { b_n=$1; b_f=$2; b_lo=$3; b_hi=$4
+  while [ $((b_hi-b_lo)) -gt 1 ]; do
+    b_mid=$(( (b_lo+b_hi)/2 )); b_s=$(sed -n "${b_mid}p" /tmp/up_links.txt)
+    step $b_s b3_${b_n}_$b_mid browser $b_f
+    b_x=$(node -e "const j=require('/tmp/n20_B_b3_${b_n}_${b_mid}.json');console.log(j.numFailedTests+' of '+j.numTotalTests)" 2>/dev/null || echo "ERR")
+    stamp "bisect3 $b_n line $b_mid $b_s failed $b_x"
+    case "$b_x" in "0 of 0"|ERR) stamp "BISECT3 $b_n UNREADABLE at line $b_mid"; return;; "0 of "*) b_lo=$b_mid;; *) b_hi=$b_mid;; esac
+    sleep 10
+  done
+  stamp "BISECT3 END $b_n: first bad line $b_hi $(sed -n "${b_hi}p" /tmp/up_links.txt), last good line $b_lo"
+}
+stamp "bisect3 begins: tests/world.donnie.eyewhite over the 43 links; line 1 = ffd6fda3 read first"
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 b3_dew_1 browser tests/world.donnie.eyewhite.test.ts
+stamp "b3_dew_1 failed $(node -e "const j=require('/tmp/n20_B_b3_dew_1.json');console.log(j.numFailedTests+' of '+j.numTotalTests)" 2>/dev/null || echo ERR)"
+sleep 10
+if [ "$(node -e "const j=require('/tmp/n20_B_b3_dew_1.json');console.log(j.numFailedTests)" 2>/dev/null)" = 0 ]; then bis3 dew tests/world.donnie.eyewhite.test.ts 1 43; else stamp "red on line 1 too: the mover is at or under ffd6fda3; not cut here"; fi

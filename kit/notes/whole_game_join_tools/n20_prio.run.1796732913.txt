@@ -1,0 +1,5 @@
+stamp "bisect3 begins: tests/world.donnie.sockets over the 43 links; line 1 = ffd6fda3 read first"
+step ffd6fda31babbcf0a8b4dc30528f0655a8494396 b3_dso_1 browser tests/world.donnie.sockets.test.ts
+stamp "b3_dso_1 failed $(node -e "const j=require('/tmp/n20_B_b3_dso_1.json');console.log(j.numFailedTests+' of '+j.numTotalTests)" 2>/dev/null || echo ERR)"
+sleep 10
+if [ "$(node -e "const j=require('/tmp/n20_B_b3_dso_1.json');console.log(j.numFailedTests)" 2>/dev/null)" = 0 ]; then bis3 dso tests/world.donnie.sockets.test.ts 1 43; else stamp "sockets red on line 1 too: the mover is at or under ffd6fda3; not cut here"; fi
