@@ -2029,7 +2029,7 @@ MEASURED (farpo.py; the nomask still is far_why.mjs's own of the same frame; pic
 | film mask, factor 1 | on the head 0 | 1 (642,523: 241,174,173 to 242,183,182) | 0 |
 | film mask, factor 2 | on the head 0 | 5 (672,514 673,514 673,515 675,517 at the upper row's red edge; 642,523) | 0 |
 Bars of B3776 on Vince: dots 0: MET by count at factor 1 and at factor 2 (rough 9 to 0; film 0 on the head). Inside the opening at most 20 px a still:
-MET by count at factor 1 (rough 0 and 0, film mask 1) and at factor 2 (rough mask 6, rough lit 18, film mask 5). Film lit: NOT DRAWN yet. Donnie: NOT DRAWN yet.
+MET by count at factor 1 (rough 0 and 0, film mask 1) and at factor 2 (rough mask 6, rough lit 18, film mask 5). Film lit and Donnie: the next section.
 By the rule's letter the film mask's stills (all four alike, the base too) have 265 px in one joined piece at the frame's lower edge, x 351 to 380, y 707 to 719,
 where the mask's still is 209,164,115 and the nomask's 230,189,146: neither is a colour of the mask, the thing is 240 px under the mouth and not the head.
 What it is: UNKNOWN (STATED guess: the head's shadow on the body, lighter where the nomask head has no piece). At 360,712 far_frame_man.mjs's two film stills of the same frame read the same two colours.
@@ -2038,3 +2038,26 @@ between two runs of the same frame, MEASURED 5 px; the nomask still used here is
 What factor 2 costs: where the gum is seen nearly edge-on at the lower lip's inner edge its own slope pushes it behind the lining (the piece's parts are offset
 against one another too, each by its own slope), a line of 18 px in the lit still. Factor 1 moves 0 px inside the opening on rough.
 Fault: the first ordered heads made for this trial (pieceafter.py's order) had parts 6 and 7 in the second range; none was drawn or used for a number; piecelast.py replaces it here.
+
+## B3776, the rest: Vince's film lit, and Donnie (far_why.mjs --split; 9:15 AM MT, Dec 8)
+Vince, film, lit (head 94558afb, the same frame): parted with no offset 0 px differ from the one-draw base; factor 1: 2 px differ by more than 8, both
+inside the opening, greatest difference 35, outside 0; factor 2: 2 px, both inside, greatest 35, outside 0. Inside the opening at most 20: MET by count.
+Donnie (the join's rough, blob f233a81f of fbc3cc5d, sha256 6d6ee6fb...; tick 71, mouth's point at 640,400, 13.3 degrees; farwhy.sh with FARMAN=Donnie
+FARTICK=71 FARAT=640,400; piece's range 391 of 11,840 triangles (_PART 3, 4, 5; his teeth are nodes of their own)), tree b09bcdfe5.
+The second mouth's eight px (451,350 447,355 446,356 448,358 445,362 538,465 539,465 614,465; his tree fbc3cc5d, his page with captions off) are NOT dots
+in my tree's frame: at all eight the mask's still and the nomask's are equal. My frame's dots stand elsewhere, so the two frames are not the same frame px for
+px: MEASURED; why (the tree, or the captions) UNKNOWN. Read on my frame (farpo.py and farpo_lit.py; the opening here = both joined parts, 2,783 and 230 px,
+since his teeth cut it in two and fardots_any.py's rule of the largest part alone calls the 230 px of the right corner dots, which they are not):
+| still | mask's dots outside the opening | lit against the lit no-piece head, outside the opening | px that differ from the base by more than 8 inside the opening |
+|---|---|---|---|
+| base (one draw) | 16: 15 in a row on the chin, x 479 to 546, y 457 to 458 (each the lining, one sample of four); 393,353 | 42: the same 15; 27 at the left corner, x 393 to 401, y 353 to 362 | - |
+| parted, no offset | 16, the same | 42, the same | 0 (mask), 0 (lit) |
+| factor 1 | 1: 393,353 | 26, all at the left corner | mask 9 (5 lining to the skin seen from behind, 3 skin from behind grown stronger, 1 lining; x 400 to 404, y 363 to 369); lit 4 (401,366 to 403,369, lighter by 13 to 16) |
+| factor 2 | 1: 393,353 | 26, all at the left corner | mask 13 (8 lining to the skin seen from behind, 4, 1); lit 4 |
+Outside the opening the lit stills differ from their base at 18 px (factor 1) and 19 (factor 2): the 15 chin px (lighter by about 12: the skin) and 3 or 4 at the left corner (by 10 to 26).
+Bars on Donnie, my frame: dots 0: NOT MET by the rule's letter, 1 px (393,353) at both factors; the chin's 15 are 0 at both. Inside the opening at most 20: MET by count (9, 4; 13, 4).
+The px 393,353 and the 26 lit px at the left corner are not moved by the offset: there the mask shows the skin from behind (cyan) in both of its stills, which is
+to say the game, drawing the head's front faces only, shows the piece through the lip's own fold at that corner. What a reader sees there: a lit sliver left of
+the opening's left corner in all three lit stills (picture po_donnie_rough.png). It is a thing of the corner's skin, not of the depth of slivers: STATED from the mask's cyan; whose it is to mend is not mine to say.
+So: the offset by slope clears every dot of the edge-on kind in the three frames read (Vince rough 9 of 9, Donnie rough 15 of 15; Vince film had none), at factor 1
+with 0 px moved inside Vince's rough opening; and leaves Donnie's corner as it was. Three frames, one tick a man: not a claim for any other frame.
