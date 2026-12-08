@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9884168,
- "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+ "bytes": 9906040,
+ "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -5423,5 +5423,1344 @@
    }
   },
   "notMet": "the row 'no skin is drawn inside the mouth's opening' (B2686 (3)), film, the widest speech: bar 0. The committed reading on stills of this file follows in its own commit."
+ },
+ "liningBandsNormalsAtTheLaugh": {
+  "says": "B3158 (4), B3227 (1): the normals of the lining's rows that the seat's eye sees over the tooth tops at the laugh's peak, on the rim's own copies (points added for the lining's rows alone); no skin row, no point at rest and no normal of a skin row changed",
+  "readSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "report": {
+   "tool": "pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py",
+   "read": {
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "written": {
+    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "bytes": 9906040
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25
+   },
+   "rimBoxMm": [
+    -36.0,
+    -92.0,
+    20.0,
+    36.0,
+    -85.0,
+    36.0
+   ],
+   "rimNormalYUnder": -0.5,
+   "k": 1.0,
+   "eyeMm": [
+    333.7,
+    -46.3,
+    1115.1
+   ],
+   "onlyRowsTheEyeSees": true,
+   "bandsRowsWoundAwayFromTheEye": [
+    19251,
+    19252,
+    19255,
+    19258,
+    19259,
+    19264,
+    19267,
+    19766,
+    19796,
+    19822,
+    19839,
+    19840,
+    20022,
+    20023
+   ],
+   "rimPoints": 33,
+   "rimsXFromToMm": [
+    -31.8,
+    33.1
+   ],
+   "bandsRows": [
+    19251,
+    19252,
+    19255,
+    19258,
+    19259,
+    19264,
+    19265,
+    19267,
+    19293,
+    19294,
+    19317,
+    19318,
+    19319,
+    19320,
+    19362,
+    19363,
+    19381,
+    19382,
+    19413,
+    19414,
+    19427,
+    19428,
+    19527,
+    19528,
+    19535,
+    19536,
+    19736,
+    19737,
+    19750,
+    19751,
+    19752,
+    19753,
+    19756,
+    19759,
+    19760,
+    19765,
+    19766,
+    19767,
+    19794,
+    19795,
+    19796,
+    19818,
+    19819,
+    19820,
+    19821,
+    19822,
+    19839,
+    19840,
+    19852,
+    19853,
+    19868,
+    19869,
+    19902,
+    19903,
+    19916,
+    19917,
+    20018,
+    20019,
+    20022,
+    20023,
+    20025,
+    20026,
+    20238,
+    20239,
+    20251,
+    20252
+   ],
+   "firstRingPoints": 28,
+   "pointsWhoseNormalChanged": 28,
+   "pointsOfTheHeadsDrawBefore": 15723,
+   "pointsAdded": 33,
+   "pointsOfASkinRowChanged": 0,
+   "pointsMoved": 0,
+   "skinRowsChanged": 0,
+   "otherDrawsArraysReadTheSame": 61,
+   "picturesBytesTheSame": true,
+   "points": [
+    {
+     "point": 9160,
+     "atRestMm": [
+      -26.5,
+      -89.5,
+      23.3
+     ],
+     "normalBefore": [
+      0.409,
+      -0.767,
+      -0.495
+     ],
+     "normalAfter": [
+      -0.325,
+      0.939,
+      0.115
+     ],
+     "turnedDeg": 155.4,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.029
+    },
+    {
+     "point": 9161,
+     "atRestMm": [
+      -24.2,
+      -89.1,
+      24.7
+     ],
+     "normalBefore": [
+      0.34,
+      -0.808,
+      -0.481
+     ],
+     "normalAfter": [
+      -0.296,
+      0.946,
+      0.13
+     ],
+     "turnedDeg": 158.1,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.053
+    },
+    {
+     "point": 9182,
+     "atRestMm": [
+      -21.7,
+      -88.8,
+      25.8
+     ],
+     "normalBefore": [
+      0.201,
+      -0.955,
+      -0.218
+     ],
+     "normalAfter": [
+      -0.302,
+      0.917,
+      0.26
+     ],
+     "turnedDeg": 173.4,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.174
+    },
+    {
+     "point": 9200,
+     "atRestMm": [
+      -19.6,
+      -88.6,
+      26.8
+     ],
+     "normalBefore": [
+      0.253,
+      -0.903,
+      -0.348
+     ],
+     "normalAfter": [
+      -0.495,
+      0.571,
+      0.655
+     ],
+     "turnedDeg": 150.3,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.479
+    },
+    {
+     "point": 9201,
+     "atRestMm": [
+      -17.6,
+      -88.5,
+      27.7
+     ],
+     "normalBefore": [
+      0.14,
+      -0.964,
+      -0.225
+     ],
+     "normalAfter": [
+      -0.515,
+      -0.274,
+      0.812
+     ],
+     "turnedDeg": 89.5,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.6
+    },
+    {
+     "point": 9232,
+     "atRestMm": [
+      -15.6,
+      -88.4,
+      28.4
+     ],
+     "normalBefore": [
+      0.074,
+      -0.99,
+      -0.12
+     ],
+     "normalAfter": [
+      -0.518,
+      -0.097,
+      0.85
+     ],
+     "turnedDeg": 92.6,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.641
+    },
+    {
+     "point": 9233,
+     "atRestMm": [
+      -13.8,
+      -88.4,
+      29.1
+     ],
+     "normalBefore": [
+      0.1,
+      -0.954,
+      -0.282
+     ],
+     "normalAfter": [
+      -0.477,
+      -0.32,
+      0.818
+     ],
+     "turnedDeg": 88.5,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.619
+    },
+    {
+     "point": 9244,
+     "atRestMm": [
+      -9.8,
+      -88.4,
+      30.1
+     ],
+     "normalBefore": [
+      -0.075,
+      -0.997,
+      0.02
+     ],
+     "normalAfter": [
+      -0.365,
+      -0.384,
+      0.848
+     ],
+     "turnedDeg": 64.8,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.684
+    },
+    {
+     "point": 9245,
+     "atRestMm": [
+      -11.9,
+      -88.4,
+      29.6
+     ],
+     "normalBefore": [
+      0.036,
+      -0.985,
+      -0.169
+     ],
+     "normalAfter": [
+      -0.335,
+      -0.391,
+      0.857
+     ],
+     "turnedDeg": 76.8,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.699
+    },
+    {
+     "point": 9268,
+     "atRestMm": [
+      -5.6,
+      -88.7,
+      31.0
+     ],
+     "normalBefore": [
+      0.012,
+      -0.955,
+      -0.298
+     ],
+     "normalAfter": [
+      -0.132,
+      -0.338,
+      0.932
+     ],
+     "turnedDeg": 87.5,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.838
+    },
+    {
+     "point": 9269,
+     "atRestMm": [
+      -3.1,
+      -88.8,
+      31.3
+     ],
+     "normalBefore": [
+      0.021,
+      -0.917,
+      -0.398
+     ],
+     "normalAfter": [
+      -0.022,
+      -0.261,
+      0.965
+     ],
+     "turnedDeg": 98.3,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.906
+    },
+    {
+     "point": 9283,
+     "atRestMm": [
+      -0.1,
+      -88.8,
+      31.5
+     ],
+     "normalBefore": [
+      -0.004,
+      -0.997,
+      -0.076
+     ],
+     "normalAfter": [
+      -0.038,
+      -0.383,
+      0.923
+     ],
+     "turnedDeg": 71.8,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.859
+    },
+    {
+     "point": 9465,
+     "atRestMm": [
+      -7.9,
+      -88.6,
+      30.5
+     ],
+     "normalBefore": [
+      0.069,
+      -0.813,
+      -0.578
+     ],
+     "normalAfter": [
+      -0.281,
+      -0.031,
+      0.959
+     ],
+     "turnedDeg": 123.3,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.826
+    },
+    {
+     "point": 9471,
+     "atRestMm": [
+      30.1,
+      -89.8,
+      22.3
+     ],
+     "normalBefore": [
+      0.033,
+      -0.963,
+      0.266
+     ],
+     "normalAfter": [
+      0.716,
+      -0.305,
+      0.628
+     ],
+     "turnedDeg": 61.0,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.781
+    },
+    {
+     "point": 9472,
+     "atRestMm": [
+      32.2,
+      -90.2,
+      20.5
+     ],
+     "normalBefore": [
+      -0.078,
+      -0.993,
+      0.086
+     ],
+     "normalAfter": [
+      0.742,
+      -0.383,
+      0.551
+     ],
+     "turnedDeg": 68.3,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.709
+    },
+    {
+     "point": 9476,
+     "atRestMm": [
+      33.9,
+      -90.4,
+      19.0
+     ],
+     "normalBefore": [
+      -0.1,
+      -0.993,
+      0.057
+     ],
+     "normalAfter": [
+      0.706,
+      -0.508,
+      0.494
+     ],
+     "turnedDeg": 62.5,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.64
+    },
+    {
+     "point": 9480,
+     "atRestMm": [
+      24.9,
+      -88.9,
+      25.3
+     ],
+     "normalBefore": [
+      -0.169,
+      -0.984,
+      -0.057
+     ],
+     "normalAfter": [
+      0.257,
+      -0.931,
+      0.259
+     ],
+     "turnedDeg": 30.9,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.293
+    },
+    {
+     "point": 9481,
+     "atRestMm": [
+      27.3,
+      -89.3,
+      23.7
+     ],
+     "normalBefore": [
+      -0.25,
+      -0.961,
+      -0.122
+     ],
+     "normalAfter": [
+      0.442,
+      -0.825,
+      0.353
+     ],
+     "turnedDeg": 50.3,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.434
+    },
+    {
+     "point": 9499,
+     "atRestMm": [
+      22.6,
+      -88.5,
+      26.6
+     ],
+     "normalBefore": [
+      0.012,
+      -0.954,
+      0.298
+     ],
+     "normalAfter": [
+      0.584,
+      -0.622,
+      0.522
+     ],
+     "turnedDeg": 40.9,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.641
+    },
+    {
+     "point": 9515,
+     "atRestMm": [
+      17.9,
+      -88.1,
+      28.6
+     ],
+     "normalBefore": [
+      -0.037,
+      -0.998,
+      0.047
+     ],
+     "normalAfter": [
+      0.596,
+      -0.492,
+      0.635
+     ],
+     "turnedDeg": 60.1,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.758
+    },
+    {
+     "point": 9516,
+     "atRestMm": [
+      20.2,
+      -88.3,
+      27.8
+     ],
+     "normalBefore": [
+      -0.0,
+      -0.978,
+      0.209
+     ],
+     "normalAfter": [
+      0.68,
+      -0.503,
+      0.534
+     ],
+     "turnedDeg": 52.9,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.682
+    },
+    {
+     "point": 9538,
+     "atRestMm": [
+      13.9,
+      -88.2,
+      29.8
+     ],
+     "normalBefore": [
+      -0.052,
+      -0.949,
+      -0.312
+     ],
+     "normalAfter": [
+      0.42,
+      -0.533,
+      0.735
+     ],
+     "turnedDeg": 75.3,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.807
+    },
+    {
+     "point": 9539,
+     "atRestMm": [
+      15.9,
+      -88.1,
+      29.1
+     ],
+     "normalBefore": [
+      0.016,
+      -1.0,
+      -0.006
+     ],
+     "normalAfter": [
+      0.506,
+      -0.579,
+      0.64
+     ],
+     "turnedDeg": 54.3,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.737
+    },
+    {
+     "point": 9554,
+     "atRestMm": [
+      10.0,
+      -88.4,
+      30.9
+     ],
+     "normalBefore": [
+      0.055,
+      -0.988,
+      -0.141
+     ],
+     "normalAfter": [
+      0.357,
+      -0.647,
+      0.673
+     ],
+     "turnedDeg": 55.7,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.728
+    },
+    {
+     "point": 9555,
+     "atRestMm": [
+      12.0,
+      -88.3,
+      30.4
+     ],
+     "normalBefore": [
+      0.014,
+      -0.98,
+      -0.196
+     ],
+     "normalAfter": [
+      0.301,
+      -0.587,
+      0.751
+     ],
+     "turnedDeg": 64.4,
+     "rowsRoundIt": 3,
+     "normalAfterTowardTheEye": 0.788
+    },
+    {
+     "point": 9585,
+     "atRestMm": [
+      3.1,
+      -88.9,
+      31.6
+     ],
+     "normalBefore": [
+      0.009,
+      -0.909,
+      -0.416
+     ],
+     "normalAfter": [
+      -0.06,
+      0.057,
+      0.997
+     ],
+     "turnedDeg": 117.8,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.938
+    },
+    {
+     "point": 9586,
+     "atRestMm": [
+      5.6,
+      -88.7,
+      31.4
+     ],
+     "normalBefore": [
+      0.029,
+      -0.954,
+      -0.298
+     ],
+     "normalAfter": [
+      0.099,
+      -0.374,
+      0.922
+     ],
+     "turnedDeg": 85.1,
+     "rowsRoundIt": 4,
+     "normalAfterTowardTheEye": 0.9
+    },
+    {
+     "point": 9788,
+     "atRestMm": [
+      7.9,
+      -88.6,
+      31.2
+     ],
+     "normalBefore": [
+      -0.007,
+      -0.884,
+      -0.467
+     ],
+     "normalAfter": [
+      0.31,
+      -0.558,
+      0.77
+     ],
+     "turnedDeg": 82.4,
+     "rowsRoundIt": 2,
+     "normalAfterTowardTheEye": 0.809
+    }
+   ],
+   "rimsOwnCopies": [
+    {
+     "point": 15723,
+     "copyOf": 2721,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15724,
+     "copyOf": 2778,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15725,
+     "copyOf": 2919,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15726,
+     "copyOf": 2996,
+     "atRestMm": [
+      33.1,
+      -89.9,
+      20.9
+     ],
+     "normalOfThePointItCopies": [
+      0.2,
+      -0.881,
+      0.428
+     ],
+     "normal": [
+      0.663,
+      -0.503,
+      0.554
+     ],
+     "awayDeg": 35.6,
+     "normalTowardTheEye": 0.689,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15727,
+     "copyOf": 3068,
+     "atRestMm": [
+      30.8,
+      -89.3,
+      23.0
+     ],
+     "normalOfThePointItCopies": [
+      0.227,
+      -0.85,
+      0.476
+     ],
+     "normal": [
+      0.505,
+      -0.637,
+      0.582
+     ],
+     "awayDeg": 21.1,
+     "normalTowardTheEye": 0.674,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15728,
+     "copyOf": 3069,
+     "atRestMm": [
+      -24.6,
+      -89.2,
+      25.2
+     ],
+     "normalOfThePointItCopies": [
+      -0.006,
+      -0.96,
+      0.279
+     ],
+     "normal": [
+      -0.301,
+      0.942,
+      0.148
+     ],
+     "awayDeg": 149.5,
+     "normalTowardTheEye": 0.068,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15729,
+     "copyOf": 3070,
+     "atRestMm": [
+      -22.2,
+      -88.8,
+      26.5
+     ],
+     "normalOfThePointItCopies": [
+      -0.108,
+      -0.9,
+      0.423
+     ],
+     "normal": [
+      -0.306,
+      0.907,
+      0.291
+     ],
+     "awayDeg": 131.3,
+     "normalTowardTheEye": 0.201,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15730,
+     "copyOf": 3215,
+     "atRestMm": [
+      27.8,
+      -89.3,
+      24.1
+     ],
+     "normalOfThePointItCopies": [
+      0.067,
+      -0.938,
+      0.341
+     ],
+     "normal": [
+      0.729,
+      0.315,
+      0.607
+     ],
+     "awayDeg": 92.3,
+     "normalTowardTheEye": 0.782,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 15731,
+     "copyOf": 3216,
+     "atRestMm": [
+      -19.8,
+      -88.7,
+      27.4
+     ],
+     "normalOfThePointItCopies": [
+      -0.05,
+      -0.94,
+      0.339
+     ],
+     "normal": [
+      -0.337,
+      0.841,
+      0.424
+     ],
+     "awayDeg": 129.0,
+     "normalTowardTheEye": 0.317,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 15732,
+     "copyOf": 3383,
+     "atRestMm": [
+      25.5,
+      -88.8,
+      25.9
+     ],
+     "normalOfThePointItCopies": [
+      0.024,
+      -0.945,
+      0.327
+     ],
+     "normal": [
+      0.376,
+      -0.822,
+      0.428
+     ],
+     "awayDeg": 22.2,
+     "normalTowardTheEye": 0.489,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15733,
+     "copyOf": 3384,
+     "atRestMm": [
+      -17.9,
+      -88.3,
+      28.6
+     ],
+     "normalOfThePointItCopies": [
+      -0.063,
+      -0.934,
+      0.353
+     ],
+     "normal": [
+      -0.488,
+      0.125,
+      0.864
+     ],
+     "awayDeg": 77.3,
+     "normalTowardTheEye": 0.669,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15734,
+     "copyOf": 3385,
+     "atRestMm": [
+      -15.9,
+      -88.3,
+      29.0
+     ],
+     "normalOfThePointItCopies": [
+      -0.106,
+      -0.905,
+      0.413
+     ],
+     "normal": [
+      -0.484,
+      0.12,
+      0.867
+     ],
+     "awayDeg": 72.5,
+     "normalTowardTheEye": 0.674,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15735,
+     "copyOf": 3466,
+     "atRestMm": [
+      23.3,
+      -88.3,
+      27.1
+     ],
+     "normalOfThePointItCopies": [
+      0.05,
+      -0.915,
+      0.401
+     ],
+     "normal": [
+      0.63,
+      -0.463,
+      0.623
+     ],
+     "awayDeg": 45.2,
+     "normalTowardTheEye": 0.755,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15736,
+     "copyOf": 3553,
+     "atRestMm": [
+      -14.0,
+      -88.1,
+      29.9
+     ],
+     "normalOfThePointItCopies": [
+      -0.092,
+      -0.922,
+      0.376
+     ],
+     "normal": [
+      -0.484,
+      -0.248,
+      0.839
+     ],
+     "awayDeg": 53.9,
+     "normalTowardTheEye": 0.639,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15737,
+     "copyOf": 3643,
+     "atRestMm": [
+      20.9,
+      -87.9,
+      28.5
+     ],
+     "normalOfThePointItCopies": [
+      0.078,
+      -0.909,
+      0.409
+     ],
+     "normal": [
+      0.683,
+      -0.507,
+      0.526
+     ],
+     "awayDeg": 43.2,
+     "normalTowardTheEye": 0.676,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 15738,
+     "copyOf": 3655,
+     "atRestMm": [
+      -12.2,
+      -88.0,
+      30.5
+     ],
+     "normalOfThePointItCopies": [
+      -0.116,
+      -0.921,
+      0.371
+     ],
+     "normal": [
+      -0.319,
+      -0.458,
+      0.83
+     ],
+     "awayDeg": 40.0,
+     "normalTowardTheEye": 0.677,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 15739,
+     "copyOf": 3835,
+     "atRestMm": [
+      18.5,
+      -87.7,
+      29.4
+     ],
+     "normalOfThePointItCopies": [
+      0.093,
+      -0.895,
+      0.436
+     ],
+     "normal": [
+      0.601,
+      -0.53,
+      0.598
+     ],
+     "awayDeg": 37.7,
+     "normalTowardTheEye": 0.723,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15740,
+     "copyOf": 3836,
+     "atRestMm": [
+      16.4,
+      -87.8,
+      29.5
+     ],
+     "normalOfThePointItCopies": [
+      0.143,
+      -0.924,
+      0.354
+     ],
+     "normal": [
+      0.497,
+      -0.631,
+      0.596
+     ],
+     "awayDeg": 30.1,
+     "normalTowardTheEye": 0.691,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15741,
+     "copyOf": 3845,
+     "atRestMm": [
+      -9.7,
+      -88.1,
+      31.2
+     ],
+     "normalOfThePointItCopies": [
+      -0.167,
+      -0.937,
+      0.306
+     ],
+     "normal": [
+      -0.349,
+      -0.499,
+      0.793
+     ],
+     "awayDeg": 39.8,
+     "normalTowardTheEye": 0.633,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15742,
+     "copyOf": 4031,
+     "atRestMm": [
+      14.4,
+      -87.9,
+      30.5
+     ],
+     "normalOfThePointItCopies": [
+      0.179,
+      -0.932,
+      0.315
+     ],
+     "normal": [
+      0.416,
+      -0.59,
+      0.692
+     ],
+     "awayDeg": 32.6,
+     "normalTowardTheEye": 0.763,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15743,
+     "copyOf": 4125,
+     "atRestMm": [
+      12.3,
+      -88.0,
+      31.5
+     ],
+     "normalOfThePointItCopies": [
+      0.178,
+      -0.942,
+      0.286
+     ],
+     "normal": [
+      0.307,
+      -0.642,
+      0.702
+     ],
+     "awayDeg": 30.6,
+     "normalTowardTheEye": 0.742,
+     "rowsRoundIt": 3
+    },
+    {
+     "point": 15744,
+     "copyOf": 4129,
+     "atRestMm": [
+      -7.7,
+      -88.5,
+      31.2
+     ],
+     "normalOfThePointItCopies": [
+      -0.148,
+      -0.96,
+      0.238
+     ],
+     "normal": [
+      -0.306,
+      -0.282,
+      0.909
+     ],
+     "awayDeg": 57.8,
+     "normalTowardTheEye": 0.764,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15745,
+     "copyOf": 4130,
+     "atRestMm": [
+      -5.5,
+      -88.6,
+      31.9
+     ],
+     "normalOfThePointItCopies": [
+      -0.08,
+      -0.967,
+      0.243
+     ],
+     "normal": [
+      -0.144,
+      -0.462,
+      0.875
+     ],
+     "awayDeg": 47.9,
+     "normalTowardTheEye": 0.777,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15746,
+     "copyOf": 4265,
+     "atRestMm": [
+      -3.3,
+      -88.6,
+      32.3
+     ],
+     "normalOfThePointItCopies": [
+      -0.018,
+      -0.969,
+      0.246
+     ],
+     "normal": [
+      -0.045,
+      -0.432,
+      0.901
+     ],
+     "awayDeg": 50.1,
+     "normalTowardTheEye": 0.833,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15747,
+     "copyOf": 4339,
+     "atRestMm": [
+      10.1,
+      -88.3,
+      31.8
+     ],
+     "normalOfThePointItCopies": [
+      0.15,
+      -0.939,
+      0.309
+     ],
+     "normal": [
+      0.355,
+      -0.673,
+      0.648
+     ],
+     "awayDeg": 27.6,
+     "normalTowardTheEye": 0.703,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15748,
+     "copyOf": 4349,
+     "atRestMm": [
+      3.0,
+      -88.6,
+      32.3
+     ],
+     "normalOfThePointItCopies": [
+      0.013,
+      -0.943,
+      0.333
+     ],
+     "normal": [
+      -0.022,
+      -0.253,
+      0.967
+     ],
+     "awayDeg": 55.9,
+     "normalTowardTheEye": 0.911,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15749,
+     "copyOf": 4351,
+     "atRestMm": [
+      -0.2,
+      -88.6,
+      32.3
+     ],
+     "normalOfThePointItCopies": [
+      -0.002,
+      -0.962,
+      0.274
+     ],
+     "normal": [
+      -0.016,
+      -0.735,
+      0.678
+     ],
+     "awayDeg": 26.8,
+     "normalTowardTheEye": 0.621,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15750,
+     "copyOf": 4471,
+     "atRestMm": [
+      5.8,
+      -88.6,
+      32.0
+     ],
+     "normalOfThePointItCopies": [
+      0.044,
+      -0.941,
+      0.335
+     ],
+     "normal": [
+      0.086,
+      -0.449,
+      0.89
+     ],
+     "awayDeg": 43.6,
+     "normalTowardTheEye": 0.864,
+     "rowsRoundIt": 2
+    },
+    {
+     "point": 15751,
+     "copyOf": 4661,
+     "atRestMm": [
+      8.3,
+      -88.4,
+      32.2
+     ],
+     "normalOfThePointItCopies": [
+      0.085,
+      -0.963,
+      0.255
+     ],
+     "normal": [
+      0.309,
+      -0.585,
+      0.75
+     ],
+     "awayDeg": 38.7,
+     "normalTowardTheEye": 0.79,
+     "rowsRoundIt": 4
+    },
+    {
+     "point": 15752,
+     "copyOf": 8596,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15753,
+     "copyOf": 8597,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15754,
+     "copyOf": 8599,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    },
+    {
+     "point": 15755,
+     "copyOf": 8600,
+     "normal": "as the point it copies: no row round it is seen from the eye"
+    }
+   ]
+  }
  }
 }

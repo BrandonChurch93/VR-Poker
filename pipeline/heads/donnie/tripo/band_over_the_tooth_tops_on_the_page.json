@@ -4,11 +4,11 @@
  "what": "at the laugh's peak from the seat (place 0,1.25,0.898, aim 0.827,1.26,0, the look held on the player), 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the run of px under Lum 40 right above it (the band). Counted: the columns that hold a band of 1 px or more, and the band's px.",
  "tiers": {
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "gl": {
     "still": {
-     "file": "film.laugh.png",
-     "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+     "file": "n3.film.laugh.png",
+     "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -46,36 +46,18 @@
     },
     "columnsWithATeethsTop": 134,
     "columnsLeftOutForARunOverTheReach": 0,
-    "columnsWithABand": 17,
-    "bandPx": 59,
-    "bandsGreatestHeightPx": 5,
-    "bandsMedianHeightPx": 4.0,
-    "bandsMeanLum": 32.8,
-    "lumOfThe3PxAboveTheToothsTop": 82.9,
-    "columnsWithABandAtX": [
-     746,
-     747,
-     748,
-     752,
-     753,
-     754,
-     755,
-     758,
-     761,
-     768,
-     770,
-     771,
-     772,
-     773,
-     799,
-     800,
-     851
-    ]
+    "columnsWithABand": 0,
+    "bandPx": 0,
+    "bandsGreatestHeightPx": 0,
+    "bandsMedianHeightPx": 0.0,
+    "bandsMeanLum": null,
+    "lumOfThe3PxAboveTheToothsTop": 97.4,
+    "columnsWithABandAtX": []
    },
    "ss": {
     "still": {
-     "file": "film.laugh.ss.png",
-     "sha256": "08c12fdc1baa4ad247a555330bcebd8ad577970e817cf81c01a7bd17eb339b6e"
+     "file": "n3.film.laugh.ss.png",
+     "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7"
     },
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -113,33 +95,13 @@
     },
     "columnsWithATeethsTop": 133,
     "columnsLeftOutForARunOverTheReach": 0,
-    "columnsWithABand": 19,
-    "bandPx": 70,
-    "bandsGreatestHeightPx": 5,
-    "bandsMedianHeightPx": 4.0,
-    "bandsMeanLum": 32.7,
-    "lumOfThe3PxAboveTheToothsTop": 80.7,
-    "columnsWithABandAtX": [
-     746,
-     747,
-     748,
-     752,
-     753,
-     754,
-     755,
-     758,
-     761,
-     768,
-     769,
-     770,
-     771,
-     772,
-     773,
-     799,
-     800,
-     801,
-     851
-    ]
+    "columnsWithABand": 0,
+    "bandPx": 0,
+    "bandsGreatestHeightPx": 0,
+    "bandsMedianHeightPx": 0.0,
+    "bandsMeanLum": null,
+    "lumOfThe3PxAboveTheToothsTop": 95.4,
+    "columnsWithABandAtX": []
    }
   },
   "rough": {
