@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """scratch print and trial step (lead's B4193 (2) row A, (4)): the pair of triangles under the rough's lower lip that
-folds at the laugh, which shape folds it, and two ways to mend it, each read before anything is written.
+folds at the laugh, which shape folds it, and three ways to mend it, each read before anything is written.
    python3 fold_pair.py <pair folder> <spec json: shapes, world, cam>                      the print, writes nothing
-   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap [out json]         the trial's pair, film copied as it is
+   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap|side [out json]         the trial's pair, film copied as it is
 The band is row A's (tests/faces.head.vince.test.ts): the showing skin within 30 mm of the middle whose rest place
 lies from 0 to 10 mm under the lower lip's line; a side is one two of the band's triangles share; its angle is the
 angle between the two triangles.
 Print, for rough: every side over 90 degrees at the laugh with its two triangles, their points' rest places, the
 triangles' areas at rest, and each point's move in jawOpen beside the move of film's nearest showing point; the
 angle at that side with each shape of the laugh taken out in turn, with jawOpen alone from 0 to 1, and with every
-shape alone at 1 where it passes 60 degrees. Then the two mends, read and not written:
+shape alone at 1 where it passes 60 degrees. Then the three mends, read and not written:
   jaw:  the one point of the folded triangle that jawOpen takes down past the side it lies on is given, in jawOpen
         alone, the move of film's nearest showing point. No rest place, no stored normal, no other shape changes.
   swap: the two triangles keep their four points and trade the side they share for the other one. No place and no
         shape changes; six numbers of the triangles' list do.
+  side: the same one point is given, in jawOpen alone, the move of the place under it on the side it lies on (the
+        two ends' moves, by its share of the way along), so the thin triangle keeps its form as the jaw opens. It
+        does not lean on film's reading, so it holds on a rough whose lip another step has raised.
 For each: the band's sides over 20, 60 and 90 degrees at rest and at the laugh, the greatest, the angle with every
 shape alone at 1 that folded it before, and how far the changed point stands from where it stood at the laugh."""
 import hashlib, json, os, shutil, struct, subprocess, sys, numpy as np
@@ -73,18 +76,23 @@ tri2[plan["thin"]] = [p, ts[1], q]; tri2[plan["other"]] = [p, q, ts[2]]
 print("  mend swap: triangles %d and %d become %s and %s (the side %d to %d given up for %d to %d); areas at rest %.2f and %.2f mm2" % (plan["thin"], plan["other"], tri2[plan["thin"]].tolist(), tri2[plan["other"]].tolist(), s0, s1, p, q, area(P, tri2[plan["thin"]]), area(P, tri2[plan["other"]])))
 read(P, T, tri2, inb, grp, "with it")
 f0 = fnorm(P, tri[[plan["thin"], plan["other"]]]); f1 = fnorm(P, tri2[[plan["thin"], plan["other"]]]); print("     the two new triangles face within %.1f and %.1f degrees of the old other one at rest; jawOpen alone: %s; the shapes that folded it alone at 1: %s" % (*np.degrees(np.arccos(np.clip(f1 @ f0[1], -1, 1))), "; ".join("%.2f: %.1f" % (w, ang(P + w * T["jawOpen"], tri2, one)[0]) for w in (0.1, 0.2, 0.36, 0.5, 1.0)), "; ".join("%s %.1f" % (k, ang(P + T[k], tri2, one)[0]) for k in plan["alone"])))
+sh = plan["side"]; e = P[sh[1]] - P[sh[0]]; u = float((P[p] - P[sh[0]]) @ e / (e @ e)); Js = T["jawOpen"].copy(); Js[p] = T["jawOpen"][sh[0]] + u * (T["jawOpen"][sh[1]] - T["jawOpen"][sh[0]]); Js = Js.astype("<f4").astype(float); Tside = dict(T); Tside["jawOpen"] = Js
+print("  mend side: point %d's move in jawOpen (%.2f, %.2f, %.2f) mm becomes the side's under it (%.2f, %.2f, %.2f)" % (p, *(T["jawOpen"][p] * 1000), *(Js[p] * 1000)))
+read(P, Tside, tri, inb, grp, "with it"); mv = (lay(P, Tside, W) - lay(P, T, W))[p] * 1000
+print("     the point stands (%.2f, %.2f, %.2f) mm from where it stood at the laugh; jawOpen alone: %s; the shapes that folded it alone at 1: %s" % (*mv, "; ".join("%.2f: %.1f" % (w, ang(P + w * Js, tri, one)[0]) for w in (0.1, 0.2, 0.36, 0.5, 1.0)), "; ".join("%s %.1f" % (k, ang(P + Tside[k], tri, one)[0]) for k in plan["alone"])))
 if len(sys.argv) < 5: sys.exit(0)
 # the trial's pair
 out, way = sys.argv[3:5]; os.makedirs(out, exist_ok=True); src = "%s/vince-head.rough.glb" % pair; raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; G = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
 head = [n for n in G["nodes"] if n.get("name") == "head"][0]; mesh = G["meshes"][head["mesh"]]; pr = mesh["primitives"][0]; names = list(mesh["extras"]["targetNames"])
-if way == "jaw":
+if way in ("jaw", "side"):
+    Jn = Jn if way == "jaw" else Js
     ac = G["accessors"][pr["targets"][names.index("jawOpen")]["POSITION"]]; assert "sparse" in ac and "bufferView" not in ac; sp = ac["sparse"]; bi = G["bufferViews"][sp["indices"]["bufferView"]]; bv = G["bufferViews"][sp["values"]["bufferView"]]
     ix = np.frombuffer(bytes(raw), DT[sp["indices"]["componentType"]], sp["count"], b0 + bi.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0)).astype(int); slot = int(np.nonzero(ix == plan["point"])[0][0])
     o = b0 + bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0) + 12 * slot; raw[o:o + 12] = Jn[plan["point"]].astype("<f4").tobytes()
 elif way == "swap":
     ac = G["accessors"][pr["indices"]]; bv = G["bufferViews"][ac["bufferView"]]; dt = DT[ac["componentType"]]; w = np.dtype(dt).itemsize; o = b0 + bv.get("byteOffset", 0) + ac.get("byteOffset", 0)
     for t in (plan["thin"], plan["other"]): raw[o + 3 * t * w:o + 3 * t * w + 3 * w] = tri2[t].astype(dt).tobytes()
-else: raise SystemExit("jaw or swap")
+else: raise SystemExit("jaw, swap or side")
 dst = "%s/vince-head.rough.glb" % out; open(dst, "wb").write(bytes(raw)); shutil.copyfile("%s/vince-head.film.glb" % pair, "%s/vince-head.film.glb" % out); g2 = LT.load(dst)
 blob = lambda p: subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip(); git = lambda *a: subprocess.run(["git", "-C", HERE, *a], capture_output=True, text=True).stdout.strip()
 rec = {"what": "the trial pair of fold_pair.py, mend %s: rough alone changes, film is copied as it is" % way, "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "mend": way, "plan": plan,
