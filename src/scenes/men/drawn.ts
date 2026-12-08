@@ -142,7 +142,15 @@ export interface Book {
    * from the stack at the touch where 30 is the most, 5 touches off the touch's step).
    */
   ownStepOf?(name: string, step: number): number | null;
+  /**
+   * His slice as his scene reads it, where the scene knows of a start what the puppet's record of it does not hold
+   * (Vince: the row a laugh began with, where that row is a breath: src/scenes/men/breathact.ts, `breathSliceOf`).
+   * Every reading of his slice below goes through it. Not there: the slice is read as the puppet wrote it.
+   */
+  sliceOf?(s: Readonly<ManState>, k: number): Readonly<ManState>;
 }
+/** His slice as his book reads it (`Book.sliceOf`). */
+const seenBy = (book: Book, s: Readonly<ManState>, k: number): Readonly<ManState> => (book.sliceOf ? book.sliceOf(s, k) : s);
 
 /** The action he is doing, in the shape of a start. The line is the one that stood on the action's first tick. */
 export const startOf = (s: Readonly<ManState>): StartOf => {
@@ -184,8 +192,10 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
  * step of it (`homeOf`). An action that begins while he is still on that way goes over from where he is, after
  * the glass stands where one is in his hand.
  */
-export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn =>
-  goingOver(book, s, k, names).at(startOf(s), 0, tick, s.actionUntil);
+export const drawnAt = (book: Book, s0: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn => {
+  const s = seenBy(book, s0, k);
+  return goingOver(book, s, k, names).at(startOf(s), 0, tick, s.actionUntil);
+};
 
 /**
  * The clip's own steps a sip is drawn on after `start` cut it at `step`. His rest (a line of his own cut the
@@ -221,7 +231,8 @@ const longOf = (s: Readonly<ManState>): readonly Readonly<StartOf>[] | null => {
  */
 export const WALKED = { starts: 0 };
 
-const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
+const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
+  const s = seenBy(book, s0, k);
   // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
   const list = (long ? longOf(s) : null) ?? s.befores;
   const history: readonly Readonly<StartOf>[] = list && list.length > 0 ? list : s.before ? [s.before] : [];
@@ -734,7 +745,8 @@ const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (rea
  * `before`, the pace of his rest after a cut sip began at his rest's turn and not at the sip's, a turn of 4.8
  * degrees in one step and a wrist step of 64.8 mm, Vince).
  */
-export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => {
+export const enteredAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => {
+  const s = seenBy(book, s0, k);
   const { history, at, lateOf } = goingOver(book, s, k, names);
   const prev = history[0];
   if (!prev) return null;
@@ -784,7 +796,8 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
  * the one pose of 1,631 compared that differed). `known` is false only where the slice holds no start before that action (his
  * first of the night, or a slice made by hand with no `beforesLong`): there the pose is his home pose at rest.
  */
-export const enteredBeforeAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => {
+export const enteredBeforeAt = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => {
+  const s = seenBy(book, s0, k);
   const { history, at } = goingOver(book, s, k, names, true);
   const prev = history[0];
   if (!prev) return null;
@@ -814,7 +827,8 @@ const MOST_HOME = (book: Book, names: ReadonlySet<string>): number => {
  * it cut no sip. Null where the slice no longer holds that start. Read by the reach, which names the table the
  * tick his drawn hand is at a stack (src/scenes/men/reach.ts, `namer`).
  */
-export const lateOfStartAt = (book: Book, s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null => {
+export const lateOfStartAt = (book: Book, s0: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null => {
+  const s = seenBy(book, s0, k);
   const { history, lateOf } = goingOver(book, s, k, names);
   if (s.actionSince === since) return lateOf(startOf(s), 0);
   for (let j = 0; j < history.length; j++) if (history[j]!.since === since) return lateOf(history[j]!, j + 1);
@@ -829,7 +843,8 @@ export const lateOfStartAt = (book: Book, s: Readonly<ManState>, since: number, 
  * its last step and the rest begins there (`lateAtEnd` above). A start that comes before that last step is drawn
  * does. Undefined where the slice no longer holds the start.
  */
-export const drawnCutOfStartAt = (book: Book, s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null | undefined => {
+export const drawnCutOfStartAt = (book: Book, s0: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null | undefined => {
+  const s = seenBy(book, s0, k);
   if (s.actionSince === since) return null;
   const { history, lateOf } = goingOver(book, s, k, names);
   const j = history.findIndex((h) => h.since === since);
@@ -850,7 +865,8 @@ export const drawnCutOfStartAt = (book: Book, s: Readonly<ManState>, since: numb
 };
 
 /** The puppet steps of the performance drawn for the action that has just been written on his slice; null where none is drawn (the puppet's `clipSteps`). */
-export const clipStepsOf = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): number | null => {
+export const clipStepsOf = (book: Book, s0: Readonly<ManState>, k: number, names: ReadonlySet<string>): number | null => {
+  const s = seenBy(book, s0, k);
   if (s.action === "idle") return null;
   const name = book.nameOf(startOf(s), k, names);
   return name === null ? null : book.stepsOf(name);
