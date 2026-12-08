@@ -24,6 +24,11 @@
 // (16); the most in one draw 9 (1), 22 (2), 317 (8), 636 (9), 4,017 (16, tick 52,296). The mean ms a draw 0.438
 // (1), 0.685 (8), 1.829 (16). Vince's list stood at 9 at most: 3.9 walks (1), 82.0 (9), the most 185. The ms are a
 // clock beside other work: printed here and said in the rows' titles as numbers, with no bar (the lead's B3708 (3)).
+//
+// MEASURED with the walk kept for one going-over (this read, to tick 53,360): Donnie, the most walks in a draw 6 (1),
+// 7 (2), 46 (8), 42 (9), 85 (11), 81 (16), in the sum of his head 77 at most (16); Vince 27 at most (6). The rows
+// were seen red before it: Donnie 4,017 walks against the bar's 160 in a draw and 2,996 in a sum; Vince 81 against
+// 50 in a draw (5 in his list) and 68 against 60 in a sum (6).
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -51,10 +56,14 @@ const note = (w: Worst, walks: number, length: number, tick: number): void => {
   if (share > w.over) { w.over = share; w.overAt = `${walks} walks with ${length} in the list (the bar there ${WALKS_A_START_MOST * Math.max(1, length)}), tick ${tick}`; }
 };
 
-/** (b), a number and no bar (the lead's B3708 (3)): the mean ms a draw at 16 starts against the mean at 1 start, this read's own print. */
+/**
+ * (b), a number and no bar (the lead's B3708 (3)): the mean ms a draw at 16 starts against the mean at 1 start, the
+ * row's own print (310 draws at 16), two reads each, Dec 8, 2026: before the walk was kept 7:35 and 7:56 AM MT, with
+ * it kept 7:36 and 7:57 AM MT; the second reads were made beside two other runs.
+ */
 const MS: Record<Man, string> = {
-  Vince: " (no bar: his list stands at 6 at most in this read; 0.456 ms a draw with 1 in it, 0.408 with 6)",
-  Donnie: " (no bar: the mean ms a draw with 16 in his list against 1 in it: 5.01 times, 2.131 against 0.425 ms)",
+  Vince: " (no bar: his list stands at 6 at most in this read; ms a draw with 1 in it and with 6, two reads each: 0.456 and 0.408, 0.443 and 0.391; with the walk kept 0.446 and 0.378, 0.448 and 0.385)",
+  Donnie: " (no bar: the mean ms a draw with 16 in his list against 1 in it, two reads each: 5.01 times (2.131 against 0.425 ms) and 5.17 times (2.233 against 0.432); with the walk kept 0.98 times (0.407 against 0.416) and 1.28 times (0.543 against 0.423))",
 };
 let made: Promise<Record<Man, Read>> | null = null;
 const read = (): Promise<Record<Man, Read>> => (made ??= (async () => {
