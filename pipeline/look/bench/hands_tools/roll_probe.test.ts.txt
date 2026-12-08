@@ -1,0 +1,66 @@
+// scratch probe, not a test of the repo
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { BOUND, REACH } from "../src/hands/reach";
+
+const f = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+const d = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+describe("zz roll", () => {
+  for (const first of ["right", "left"] as const)
+    it(`the roll asked of the ${first} hand first`, () => {
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const world = night.engine.world;
+      const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+      let last: Inputs | null = null;
+      night.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (last = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w)) } as never);
+      night.engine.step(30);
+      console.log(`ZZROLL flags: BOUND.on ${BOUND.on}, REACH.on ${REACH.on}; grabReachM ${(config as any).hands?.thresholds?.grabReachM ?? (config as any).hands?.grabReachM}`);
+      const mine = world.things.list.filter((t) => t && t.owner === "You" && ["stack", "roll", "bill"].includes(t.kind) && t.where === "table");
+      const stack = mine.find((t) => t.kind === "stack")!;
+      const roll = mine.find((t) => t.kind === "roll")!;
+      const play = (n: number, what: string, id: string, side: "left" | "right") => {
+        let held = 0, asked = 0, firstAsk = -1, nearest = 9, nearestAsk = 9;
+        const sk0 = (hands as any).skipped.length;
+        const t0 = [...(world.things.list.find((x) => x && x.id === id)!.p as any)] as number[];
+        let moved = -1;
+        for (let k = 0; k < n; k++) {
+          night.engine.step(1);
+          const t = world.things.list.find((x) => x && x.id === id)!;
+          if (moved < 0 && t.where === "table" && world.hands[side].holds !== id && held === 0 && d(t.p as any, t0) > 0.001) {
+            moved = k;
+            console.log(`ZZROLL ${what}: the thing first lies over 1 mm from where it lay (${f(t0)}) on tick ${k} of the play, not held: now ${f(t.p as any)}, the ${side} drawn wrist ${f(world.hands[side].wrist.p)} ${d(world.hands[side].wrist.p, t.p as any).toFixed(3)} m from it, pinch ${world.hands[side].pinch.toFixed(2)}, the source names it ${last!.hands[side].holds === id}; happened this tick: ${world.things.happened.filter((h: any) => h.id === id).map((h: any) => `${h.what}${h.by ? " by " + h.by : ""}`).join(",") || "nothing of it"}`);
+          }
+          const hi = last!.hands[side];
+          if (world.hands[side].holds === id) held++;
+          if (hi.holds === id) {
+            asked++;
+            if (firstAsk < 0) {
+              firstAsk = k;
+              const sh = tablePort.shape(world, id);
+              console.log(`ZZROLL ${what}: first tick the source names it ${k}: asked wrist ${f(hi.wrist.p)}, drawn wrist ${f(world.hands[side].wrist.p)}, thing ${t.kind} at ${f(t.p as any)} where ${t.where}; shape ${sh ? `kind ${sh.kind} radius ${sh.radius.toFixed(3)} halfHeight ${sh.halfHeight.toFixed(3)} flat ${sh.flat} where ${sh.where} p ${f(sh.p)}` : "null"}; asked wrist to thing ${d(hi.wrist.p, t.p as any).toFixed(3)} m, drawn wrist to thing ${d(world.hands[side].wrist.p, t.p as any).toFixed(3)} m; near(0.2) from the drawn wrist: ${tablePort.near(world, world.hands[side].wrist.p, 0.2, side).map((s) => s.id).join(",") || "none"}`);
+            }
+          }
+          nearest = Math.min(nearest, d(world.hands[side].wrist.p, t.p as any));
+          nearestAsk = Math.min(nearestAsk, d(hi.wrist.p, t.p as any));
+        }
+        const t = world.things.list.find((x) => x && x.id === id)!;
+        console.log(`ZZROLL ${what}: held ${held} of ${n}; the source named it on ${asked} ticks; nearest the drawn wrist came to the thing ${nearest.toFixed(3)} m, the asked wrist ${nearestAsk.toFixed(3)} m; thing ends ${t.where} at ${f(t.p as any)}; skipped steps: ${(hands as any).skipped.slice(sk0).join(" ; ") || "none"}`);
+      };
+      console.log(`ZZROLL at tick 30: stack ${stack.id} at ${f(stack.p as any)}, roll ${roll.id} at ${f(roll.p as any)}; right wrist ${f(world.hands.right.wrist.p)}, left wrist ${f(world.hands.left.wrist.p)}, right holds ${world.hands.right.holds}, left holds ${world.hands.left.holds}`);
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "toss", hand: "right", toward: [0, 0.1] }, { do: "rest", hand: "right" }]);
+      play(420, "stack taken and tossed", stack.id, "right");
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "put", hand: "right", at: [0.1, 0.3] }, { do: "rest", hand: "right" }]);
+      play(420, "stack taken and put", stack.id, "right");
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "drop", hand: "right" }, { do: "rest", hand: "right" }]);
+      play(420, "stack taken and dropped", stack.id, "right");
+      console.log(`ZZROLL before the roll: right holds ${world.hands.right.holds}, left holds ${world.hands.left.holds}`);
+      hands.add([{ do: "take", hand: first, thing: roll.id }, { do: "toss", hand: first, toward: [0, 0.1] }, { do: "rest", hand: first }]);
+      play(420, `roll taken by the ${first} and tossed`, roll.id, first);
+      hands.add([{ do: "take", hand: "left", thing: roll.id }, { do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
+      play(420, "roll taken by the left and dropped", roll.id, "left");
+    }, 120000);
+});
