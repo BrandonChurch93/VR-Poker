@@ -1,0 +1,331 @@
+import { gameViews } from "../src/capture/views";
+import * as THREE from "three";
+import fs from "node:fs";
+import { it } from "vitest";
+import { cardsAt, fitFingers, loadClay, measure, plateForCount, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
+import type { FiveFingers, Pose, Quat, Vec3 } from "../src/core/world";
+import { FAN_HOLD_WIDE, FAN_HOLD_WIDE_STEP, gripFor, turnedUp } from "../src/hands/grips";
+import { norm, qAxis, qMul, rot, sub } from "../src/hands/math";
+import { FAN_UP, lookPose, showPose } from "../src/hands/poses";
+import { elbowFor } from "../src/hands/sleeve";
+import { config } from "../src/core/config";
+import type { ThingShape } from "../src/hands/port";
+import { kindOf } from "../src/scenes/table/index";
+
+const CARD = kindOf("card").size;
+import { FAN as TFAN } from "../src/scenes/table/cards";
+if (process.env.PIV) (TFAN as unknown as { pivotM: number }).pivotM = Number(process.env.PIV);
+const STEP = FAN_HOLD_WIDE_STEP;
+const v = new THREE.Vector3(), l = new THREE.Vector3(), m = new THREE.Matrix4(), q4 = new THREE.Quaternion();
+const BONES: Record<string, RegExp> = { index: /^index-finger-(phalanx|tip)/, middle: /^middle-finger-(phalanx|tip)/, ring: /^ring-finger-(phalanx|tip)/, little: /^pinky-finger-(phalanx|tip)/ };
+const own = (clay: Clay) => {
+  const out: Record<string, number[]> = { index: [], middle: [], ring: [], little: [] };
+  const si = clay.mesh.geometry.getAttribute("skinIndex"), sw = clay.mesh.geometry.getAttribute("skinWeight");
+  for (const i of clay.index) {
+    let best = 0, bw = -1;
+    for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > bw) { bw = sw.getComponent(i, k); best = si.getComponent(i, k); }
+    const name = clay.mesh.skeleton.bones[best]?.name ?? "";
+    for (const f in BONES) if (BONES[f]!.test(name)) out[f]!.push(i);
+  }
+  return out;
+};
+const inv = (c: Pose) => new THREE.Matrix4().compose(new THREE.Vector3(...c.p), new THREE.Quaternion(...c.q), new THREE.Vector3(1, 1, 1)).invert();
+const eyes: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const fan5: ThingShape = { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count: 5, step: STEP } as ThingShape;
+const deg = (r: number) => (r * 180) / Math.PI;
+/** The arm's rows of tests/hands.fan-hold.test.ts for this plate: what each is short by, and the print. */
+const armOf = (plate: Pose, curl: FiveFingers): { pen: number; say: string; pose: Pose } => {
+  const g0 = gripFor("left", fan5);
+  const grip = { ...g0, up: { ...g0.up!, thingInHand: plate, fiveInHand: plate, curl } };
+  let pen = 0;
+  const pose = lookPose("left", config, grip, eyes);
+  if (turnedUp(pose.q) !== 1) pen += 30;
+  const e = elbowFor("left", pose);
+  const arm = rot([-pose.q[0], -pose.q[1], -pose.q[2], pose.q[3]], norm(sub(e.elbow, pose.p)));
+  const side = Math.abs(deg(Math.asin(arm[0]))), bend = deg(Math.acos(arm[2]));
+  const out = Math.abs(e.elbow[0]) - Math.abs(pose.p[0]), below = pose.p[1] - e.elbow[1], near = e.elbow[2] - pose.p[2];
+  pen += 2 * Math.max(0, side - 27) + 2 * Math.max(0, bend - 42) + Number(process.env.EW ?? 400) * Math.max(0, Number(process.env.EB ?? 0.095) - out) + 400 * Math.max(0, 0.01 - below) + 400 * Math.max(0, 0.115 - near);
+  const ps = showPose("left", config, grip);
+  if (turnedUp(ps.q) !== 1) pen += 30;
+  const es = elbowFor("left", ps);
+  const arms = rot([-ps.q[0], -ps.q[1], -ps.q[2], ps.q[3]], norm(sub(es.elbow, ps.p)));
+  const bends = deg(Math.acos(arms[2]));
+  pen += 2 * Math.max(0, bends - 52);
+  return { pen, pose, say: `look: wrist to the side ${side.toFixed(1)} (30), bent ${bend.toFixed(1)} (45), elbow out ${(out * 1000).toFixed(0)} mm (80), below ${(below * 1000).toFixed(0)}, nearer ${(near * 1000).toFixed(0)} (100); shown to the men: bent ${bends.toFixed(1)} (55)` };
+};
+
+const NN = 320, HALF = 0.5;
+const V1 = gameViews["room.v1"]!;
+const TANV = Math.tan(((config.formats.seatFovDegrees / 2) * Math.PI) / 180), TANH = TANV * (16 / 9);
+type Seen = { cover: number; share: number[]; crossed: number; bare: number; soft: number; lean: number[]; size: number; parts: number[] };
+const LAST = { all: 0, inFr: 0, cardPx: 0, cardOut: 0, x: 0, y: 0 };
+/** What the eyes see through the page's lens; the clay stands posed in the hand's own frame, `wrist` is the hand's pose in the room. */
+const coverOf = (clay: Clay, wrist: Pose, cards: Pose[]): Seen => {
+  const wq = new THREE.Quaternion(...wrist.q), wp = new THREE.Vector3(...wrist.p), wi = wq.clone().invert();
+  const eye = new THREE.Vector3(...eyes).sub(wp).applyQuaternion(wi), up = new THREE.Vector3(0, 1, 0).applyQuaternion(wi);
+  const quads = cards.map((c) => { const q = new THREE.Quaternion(...c.q), pp = new THREE.Vector3(...c.p); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3((a! * CARD[0]) / 2, CARD[1] / 2, (b! * CARD[2]) / 2).applyQuaternion(q).add(pp)); });
+  const mid = quads.flat().reduce((t, x) => t.add(x), new THREE.Vector3()).multiplyScalar(1 / (quads.length * 4));
+  const ahead = new THREE.Vector3(V1.aim[0] - V1.from[0], V1.aim[1] - V1.from[1], V1.aim[2] - V1.from[2]).applyQuaternion(wi).add(eye);
+  const view = new THREE.Matrix4().lookAt(eye, ahead, up).setPosition(eye).invert();
+  const mc = mid.clone().applyMatrix4(view), cx = mc.x / -mc.z, cy = -mc.y / -mc.z;
+  LAST.all = 0; LAST.cardPx = 0; LAST.cardOut = 0; LAST.x = 0.5 + cx / (2 * TANH); LAST.y = 0.5 + cy / (2 * TANV);
+  const cardId = new Uint8Array(NN * NN), handId = new Uint8Array(NN * NN);
+  const cardDepth = new Float32Array(NN * NN).fill(Infinity), handDepth = new Float32Array(NN * NN).fill(Infinity);
+  const pr = (x: THREE.Vector3) => { const c = x.clone().applyMatrix4(view); const z = -c.z; return [((c.x / z - cx + HALF) / (2 * HALF)) * NN, ((-c.y / z - cy + HALF) / (2 * HALF)) * NN, z] as const; };
+  const tri = (a: readonly number[], b: readonly number[], c: readonly number[], which: number, id: Uint8Array, depth: Float32Array) => {
+    const x0 = Math.max(0, Math.floor(Math.min(a[0]!, b[0]!, c[0]!))), x1 = Math.min(NN - 1, Math.ceil(Math.max(a[0]!, b[0]!, c[0]!)));
+    const y0 = Math.max(0, Math.floor(Math.min(a[1]!, b[1]!, c[1]!))), y1 = Math.min(NN - 1, Math.ceil(Math.max(a[1]!, b[1]!, c[1]!)));
+    const den = (b[1]! - c[1]!) * (a[0]! - c[0]!) + (c[0]! - b[0]!) * (a[1]! - c[1]!);
+    if (Math.abs(den) < 1e-12) return;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const px = x + 0.5, py = y + 0.5;
+      const l0 = ((b[1]! - c[1]!) * (px - c[0]!) + (c[0]! - b[0]!) * (py - c[1]!)) / den, l1 = ((c[1]! - a[1]!) * (px - c[0]!) + (a[0]! - c[0]!) * (py - c[1]!)) / den, l2 = 1 - l0 - l1;
+      if (l0 < 0 || l1 < 0 || l2 < 0) continue;
+      const z = 1 / (l0 / a[2]! + l1 / b[2]! + l2 / c[2]!);
+      if (z < depth[y * NN + x]!) { depth[y * NN + x] = z; id[y * NN + x] = which; }
+    }
+  };
+  quads.forEach((q, i) => { const pp = q.map(pr); tri(pp[0]!, pp[1]!, pp[2]!, i + 1, cardId, cardDepth); tri(pp[0]!, pp[2]!, pp[3]!, i + 1, cardId, cardDepth); });
+  const geo = clay.mesh.geometry, pos = geo.getAttribute("position"), ix = geo.getIndex()!;
+  const of = new Uint8Array(pos.count); // 0 not the clay, 1 the thumb, 2 the rest of the clay
+  clay.index.forEach((i, k) => { of[i] = clay.group[k] === "thumb pad" || clay.group[k] === "thumb root" ? 1 : 2; });
+  const pts: (readonly number[])[] = []; const vv = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) pts.push(pr(clay.mesh.getVertexPosition(i, vv).applyMatrix4(clay.mesh.matrixWorld)));
+  for (let t = 0; t < ix.count; t += 3) { const a = ix.getX(t), b = ix.getX(t + 1), c = ix.getX(t + 2); tri(pts[a]!, pts[b]!, pts[c]!, of[a] && of[b] && of[c] ? of[a]! : 3, handId, handDepth); }
+  // THE PARTS THAT SHOW: each clay vertex by its strongest bone. 1 the thumb's two end bones, 2 the thumb's root (its
+  // metacarpal bone), 3 the four fingers, 4 the palm (the fingers' metacarpal bones, and the wrist bone's clay ahead of
+  // the wrist bone), 5 the wrist (the wrist bone's clay behind the wrist bone, and any bone behind it).
+  const partOf = new Uint8Array(pos.count);
+  {
+    const si = geo.getAttribute("skinIndex"), sw = geo.getAttribute("skinWeight"), bones = clay.mesh.skeleton.bones;
+    const bp = (nm: string) => new THREE.Vector3().setFromMatrixPosition(bones.find((b) => b.name === nm)!.matrixWorld);
+    const w0 = bp("wrist"), ax = bp("middle-finger-phalanx-proximal").sub(w0).normalize();
+    for (let i = 0; i < pos.count; i++) {
+      if (!of[i]) continue;
+      let bi = 0, bw = -1;
+      for (let j = 0; j < 4; j++) { const w = sw.getComponent(i, j); if (w > bw) { bw = w; bi = si.getComponent(i, j); } }
+      const nm = bones[bi]!.name;
+      const ahead = clay.mesh.getVertexPosition(i, vv).applyMatrix4(clay.mesh.matrixWorld).sub(w0).dot(ax) > 0;
+      partOf[i] = nm === "thumb-metacarpal" ? 2 : nm.startsWith("thumb") ? 1 : /phalanx|tip/.test(nm) ? 3 : /metacarpal/.test(nm) ? 4 : ahead && nm === "wrist" ? 4 : 5;
+    }
+  }
+  const partId = new Uint8Array(NN * NN), partDepth = new Float32Array(NN * NN).fill(Infinity);
+  for (let t = 0; t < ix.count; t += 3) { const a = ix.getX(t), b = ix.getX(t + 1), c = ix.getX(t + 2); if (of[a] && of[b] && of[c]) tri(pts[a]!, pts[b]!, pts[c]!, partOf[a]!, partId, partDepth); }
+  const parts = [0, 0, 0, 0, 0, 0];
+  const n = quads.length;
+  const shows = new Array<number>(n).fill(0), thumb = new Array<number>(n).fill(0);
+  const edge: [number, number][] = [];
+  let size = 0;
+  for (let y = 0; y < NN; y++) {
+    let lo = -1, hi = -1;
+    const ty = ((y + 0.5) / NN) * 2 * HALF - HALF + cy;
+    for (let x = 0; x < NN; x++) {
+      const k = y * NN + x, c = cardId[k]!, h = handId[k]!, before = h !== 0 && handDepth[k]! < cardDepth[k]!;
+      const tx = ((x + 0.5) / NN) * 2 * HALF - HALF + cx;
+      const inFr = Math.abs(tx) <= TANH && Math.abs(ty) <= TANV;
+      if (h && h !== 3 && (before || !c)) { LAST.all++; if (inFr) { size++; parts[partId[k]!]!++; } }
+      if (c) { LAST.cardPx++; if (!inFr) LAST.cardOut++; }
+      if (!c) continue;
+      shows[c - 1]!++;
+      if (before && h === 1) thumb[c - 1]!++;
+      if (!before) { if (lo < 0) lo = x; hi = x; }
+    }
+    if (lo >= 0) edge.push([lo, y], [hi, y]);
+  }
+  const share = thumb.map((t, i) => (shows[i] ? t / shows[i]! : 0));
+  // the foot corners of cards 1 to 4 that show
+  const midOf = (q: THREE.Vector3[], end: 0 | 1) => (end ? q[2]!.clone().add(q[3]!) : q[0]!.clone().add(q[1]!)).multiplyScalar(0.5);
+  const spread = (end: 0 | 1) => midOf(quads[0]!, end).distanceTo(midOf(quads[n - 1]!, end));
+  const foot: 0 | 1 = spread(0) < spread(1) ? 0 : 1, topEnd: 0 | 1 = foot ? 0 : 1;
+  let bare = 0, soft = 0;
+  for (let i = 0; i < n - 1; i++) for (const [c, along, across] of foot ? [[2, 1, 3], [3, 0, 2]] : [[0, 3, 1], [1, 2, 0]]) {
+    const q = quads[i]!;
+    for (const [da, dc, w] of [[0.002, 0.002, 1], [0.006, 0.002, 0.34], [0.002, 0.006, 0.34], [0.006, 0.006, 0.34]] as const) {
+      const p = q[c!]!.clone();
+      p.add(q[along!]!.clone().sub(q[c!]!).setLength(da)).add(q[across!]!.clone().sub(q[c!]!).setLength(dc));
+      const [x, y] = pr(p);
+      if (x < 0 || y < 0 || x >= NN || y >= NN) continue;
+      const k = Math.floor(y) * NN + Math.floor(x);
+      if (cardId[k] === i + 1 && !(handId[k] !== 0 && handDepth[k]! < cardDepth[k]!)) { if (w === 1) bare++; else soft += w; }
+    }
+  }
+  const lean = quads.map((q) => { const a = pr(midOf(q, foot)), b = pr(midOf(q, topEnd)); return (Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180) / Math.PI; });
+  const lc = quads[n - 1]!.map(pr);
+  let area = 0;
+  for (let i = 0; i < 4; i++) { const a = lc[i]!, b = lc[(i + 1) % 4]!; area += a[0] * b[1] - b[0] * a[1]; }
+  LAST.inFr = size;
+  size /= Math.abs(area) / 2;
+  for (let i = 0; i < parts.length; i++) parts[i] = parts[i]! / (Math.abs(area) / 2);
+  let cover = 1;
+  if (edge.length >= 6) {
+    edge.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower: [number, number][] = [], upper: [number, number][] = [];
+    for (const pp of edge) { while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, pp) <= 0) lower.pop(); lower.push(pp); }
+    for (const pp of [...edge].reverse()) { while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, pp) <= 0) upper.pop(); upper.push(pp); }
+    const hull = [...lower.slice(0, -1), ...upper.slice(0, -1)];
+    let inHull = 0, hand = 0;
+    for (let y = 0; y < NN; y++) for (let x = 0; x < NN; x++) {
+      let inside = true;
+      for (let k = 0; k < hull.length && inside; k++) if (cross(hull[k]!, hull[(k + 1) % hull.length]!, [x, y]) < 0) inside = false;
+      if (!inside) continue;
+      inHull++; if (handId[y * NN + x] !== 0 && handDepth[y * NN + x]! < cardDepth[y * NN + x]!) hand++;
+    }
+    cover = hand / inHull;
+  }
+  return { cover, share, crossed: share.filter((x) => x >= 0.05).length, bare, soft, lean, size, parts };
+};
+type Read = { seen: Seen; cover: number;  arm: string; pen: number; top: number; inside: number; gap: number[]; back: number[]; palm: number; root: number; shown: number; curl: FiveFingers; padAny: number };
+const read = (clay: Clay, fingers: Record<string, number[]>, plate: Pose, thumb: number, x: number[]): Read => {
+  const cards = cardsAt(plate, 5, STEP);
+  const curl = fitFingers([clay], thumb, 0, cards, [0.6, 0.7, 0.75, 0.8]);
+  const r = measure(clay, curl, 0, 0, cards); // leaves the clay posed with these curls
+  const invs = cards.map(inv);
+  // the pad's patch on the top card
+  let n = 0, px = 0, pz = 0;
+  clay.index.forEach((i, k) => {
+    if (clay.group[k] !== "thumb pad") return;
+    l.copy(clay.mesh.getVertexPosition(i, v).applyMatrix4(clay.mesh.matrixWorld)).applyMatrix4(invs[4]!);
+    const deep = CARD[1] / 2 - l.y;
+    if (deep < -0.002 || deep > 0.002) return;
+    n++; px += l.x; pz += l.z;
+  });
+  const inside = n ? Math.min(CARD[0] / 2 - Math.abs(px / n), CARD[2] / 2 - Math.abs(pz / n)) : -0.05;
+  // the fingers: the gap to the back card's foot, and how much of each shows past every card
+  const gap: number[] = []; let shownN = 0, allN = 0;
+  for (const f of ["index", "middle", "ring", "little"]) {
+    let g = Infinity;
+    for (const i of fingers[f]!) {
+      clay.mesh.getVertexPosition(i, v).applyMatrix4(clay.mesh.matrixWorld);
+      l.copy(v).applyMatrix4(invs[0]!);
+      const dx = Math.max(Math.abs(l.x) - CARD[0] / 2, 0), up = CARD[2] / 2 - l.z, dz = up < 0 ? -up : up > 0.02 ? up - 0.02 : 0, dy = -CARD[1] / 2 - l.y;
+      g = Math.min(g, Math.hypot(dx, dz, dy));
+      let over = false;
+      for (const im of invs) { l.copy(v).applyMatrix4(im); if (Math.abs(l.x) <= CARD[0] / 2 && Math.abs(l.z) <= CARD[2] / 2) { over = true; break; } }
+      allN++; if (!over) shownN++;
+    }
+    gap.push(g);
+  }
+  const back = (["index", "middle", "ring", "little"] as const).map((f) => r.back[f]);
+  const mm = 1000;
+  let pen = 0;
+  pen += Number.isFinite(r.top["thumb pad"]) ? Number(process.env.PW ?? 5) * Math.abs(r.top["thumb pad"] * mm - 0.25) : 50;
+  pen += Number(process.env.IW ?? 3) * Math.max(0, Number(process.env.IB ?? 13) - inside * mm);
+  pen += 2 * Math.max(0, gap[2]! * mm - 1.2) + 2 * Math.max(0, gap[3]! * mm - 1.2);
+  for (const b of back) pen += Number.isFinite(b) ? 5 * Math.max(0, b * mm - 0.5) : 10;
+  pen += Number(process.env.PALMW ?? 10) * Math.max(0, r.cut.palm * mm + 1) + Number(process.env.PALMW ?? 10) * Math.max(0, r.cut["thumb root"] * mm + 1) + 10 * Math.max(0, r.front["thumb pad"] * mm - 0.5);
+  const shown = shownN / allN;
+  pen += 20 * shown;
+  pen += 0.05 * (Math.abs(x[0]!) + Math.abs(x[1]!) + Math.abs(x[2]!)) + 0.05 * Math.hypot(x[3]!, x[4]!, x[5]!);
+  const a = armOf(plate, curl);
+  pen += a.pen;
+  measure(clay, curl, 0, 0, cards);
+  const seen = coverOf(clay, a.pose, cards), cover = seen.cover;
+  pen += Number(process.env.CW ?? 300) * Math.max(0, cover - Number(process.env.CB ?? 0.075));
+  pen += Number(process.env.XW ?? 0) * seen.share.reduce((t, x) => t + Math.max(0, 0.06 - x) / 0.06, 0) + Number(process.env.BW ?? 0) * (seen.bare + seen.soft);
+  pen += Number(process.env.LW ?? 0) * (Math.max(0, Math.abs(seen.lean[2]! - 20.8) - 4) + Math.max(0, seen.lean[0]! + 1));
+  pen += Number(process.env.ZW ?? 0) * Math.max(0, seen.size - Number(process.env.ZB ?? 1.07));
+  if (!(seen.size > 0.2)) pen += 1e5; // a hand that the raster does not find at all is no answer
+  return { seen, cover, arm: a.say, pen, top: r.top["thumb pad"], inside, gap, back, palm: r.cut.palm, root: r.cut["thumb root"], shown, curl, padAny: r.front["thumb pad"] };
+};
+
+it("search", async () => {
+  const rough = await loadClay("left", "rough"), film = await loadClay("left", "film");
+  const fr = own(rough), ff = own(film);
+  const base = { p: (process.env.BP ?? "0.01693,-0.01923,-0.06163").split(",").map(Number) as Vec3, q: (process.env.BQ ?? "-0.210760,0.045910,0.958269,-0.187600").split(",").map(Number) as Quat, curl: (process.env.BC ?? "0.507,0.129,0.197,0.312,0.800").split(",").map(Number) as FiveFingers }; void FAN_HOLD_WIDE;
+  // the middle of the pad's patch at the base, in the hand's frame: the candidate plates turn about it
+  measure(rough, base.curl, 0, 0, cardsAt(base, 5, STEP));
+  const top = cardsAt(base, 5, STEP)[4]!; const it4 = inv(top);
+  const c0 = new THREE.Vector3(); let n0 = 0;
+  rough.index.forEach((i, k) => {
+    if (rough.group[k] !== "thumb pad") return;
+    rough.mesh.getVertexPosition(i, v).applyMatrix4(rough.mesh.matrixWorld); l.copy(v).applyMatrix4(it4);
+    const deep = CARD[1] / 2 - l.y; if (deep < -0.002 || deep > 0.002) return; c0.add(v); n0++;
+  });
+  c0.multiplyScalar(1 / n0);
+  const plateOfX = (x: number[]): Pose => {
+    const rad = Math.PI / 180;
+    const R = qMul(qAxis([1, 0, 0], x[0]! * rad), qMul(qAxis([0, 1, 0], x[1]! * rad), qAxis([0, 0, 1], x[2]! * rad)));
+    const d = rot(R, [base.p[0] - c0.x, base.p[1] - c0.y, base.p[2] - c0.z]);
+    return { p: [c0.x + d[0] + x[3]! / 1000, c0.y + d[1] + x[4]! / 1000, c0.z + d[2] + x[5]! / 1000], q: qMul(R, base.q) };
+  };
+  const show = (tag: string, r: Read) => `${tag}: pen ${r.pen.toFixed(2)}; COVER ${r.cover.toFixed(3)}; CROSSED ${r.seen.crossed} (${r.seen.share.map((x) => x.toFixed(3)).join(" ")}), BARE+ ${r.seen.soft.toFixed(2)} BARE ${r.seen.bare}; LEAN ${r.seen.lean.map((x) => x.toFixed(1)).join(" ")}; SIZE ${r.seen.size.toFixed(2)} [of a card: thumb's end ${r.seen.parts[1]!.toFixed(3)}, thumb's root ${r.seen.parts[2]!.toFixed(3)}, fingers ${r.seen.parts[3]!.toFixed(3)}, palm ${r.seen.parts[4]!.toFixed(3)}, wrist ${r.seen.parts[5]!.toFixed(3)}, none ${r.seen.parts[0]!.toFixed(3)}]; pad ${(r.top * 1000).toFixed(2)} in, patch ${(r.inside * 1000).toFixed(1)} inside; gaps i/m/r/l ${r.gap.map((g) => (g * 1000).toFixed(1)).join(" / ")}; backs ${r.back.map((b) => (Number.isFinite(b) ? (b * 1000).toFixed(2) : "-")).join(" / ")}; palm ${(r.palm * 1000).toFixed(2)}, root ${(r.root * 1000).toFixed(2)}; shown ${(r.shown * 100).toFixed(1)}%; curl ${r.curl.map((c) => c.toFixed(3)).join(", ")}; ${r.arm}`;
+  if (process.env.LOOKSCAN) {
+    const U = FAN_UP as unknown as { look: { out: number; above: number; z: number }; lookBackDeg: { left: number; right: number }; lookLeanDeg: { left: number; right: number }; lookAwayDeg: number };
+    const L0 = { ...U.look }, B0 = U.lookBackDeg.left, N0 = U.lookLeanDeg.left, A0 = U.lookAwayDeg;
+    const held0: Vec3 = [-L0.out, config.seat.tableHeightM + L0.above, L0.z];
+    const zero7 = [0, 0, 0, 0, 0, 0, 0];
+    const plate = plateOfX(zero7);
+    const rows: { key: string; crossed: number; bare: number; size: number; whole: number; cut: number; cover: number; side: number; bend: number; out: number; line: string; ok: boolean }[] = [];
+    const lows = (process.env.LOWS ?? "0,-20,-40,-60,-80").split(",").map(Number), nears = (process.env.NEARS ?? "1,0.9,0.8,0.7,0.6").split(",").map(Number);
+    const aways = (process.env.AWAYS ?? "15,5,-5").split(",").map(Number), leans = (process.env.LEANS ?? "40,30,20").split(",").map(Number), backs = (process.env.BACKS ?? "0,15,30,45").split(",").map(Number);
+    let first = "";
+    for (const low of lows) for (const nr of nears) for (const aw of aways) for (const ln of leans) for (const bk of backs) {
+      const h: Vec3 = [eyes[0] + nr * (held0[0] - eyes[0]), eyes[1] + nr * (held0[1] - eyes[1]) + low / 1000, eyes[2] + nr * (held0[2] - eyes[2])];
+      U.look = { out: -h[0], above: h[1] - config.seat.tableHeightM, z: h[2] }; U.lookAwayDeg = aw; U.lookLeanDeg = { ...U.lookLeanDeg, left: ln }; U.lookBackDeg = { ...U.lookBackDeg, left: bk };
+      const r = read(rough, fr, plate, base.curl[0], zero7);
+      const m = /side ([\d.-]+) \(30\), bent ([\d.-]+) \(45\), elbow out ([\d.-]+) mm/.exec(r.arm)!;
+      const side = Number(m[1]), bend = Number(m[2]), out = Number(m[3]);
+      if (!first) first = `the plate's own, the same at every place: a card in the palm ${(r.palm * 1000).toFixed(1)} mm, in the thumb's root ${(r.root * 1000).toFixed(1)} mm (under 0: not through); pad ${(r.top * 1000).toFixed(1)} mm in the top card, patch ${(r.inside * 1000).toFixed(1)} mm inside its edge`;
+      const cardOut = LAST.cardOut / Math.max(1, LAST.cardPx), cut = 1 - LAST.inFr / Math.max(1, LAST.all), whole = LAST.inFr > 0 ? (r.seen.size * LAST.all) / LAST.inFr : 0;
+      const fx = LAST.x, fy = LAST.y;
+      const seen = r.seen.size > 0.2 && cardOut === 0;
+      const ok = seen && side <= 30 && bend <= 45 && out >= 80;
+      const dist = Math.hypot(h[0] - eyes[0], h[1] - eyes[1], h[2] - eyes[2]);
+      rows.push({ key: `${low},${nr},${aw},${ln},${bk}`, crossed: r.seen.crossed, bare: r.seen.bare, size: r.seen.size, whole, cut, cover: r.cover, side, bend, out, ok,
+        line: `lower ${-low} mm, ${nr.toFixed(2)} of the way out (${(dist * 1000).toFixed(0)} mm from the eyes), away ${aw}, lean ${ln}, back ${bk} | ${seen ? `size ${r.seen.size.toFixed(2)} in the picture, ${whole.toFixed(2)} with what the picture's edge cuts off (${(cut * 100).toFixed(0)} in 100 of the hand); the fan's middle at x ${fx.toFixed(3)}, y ${fy.toFixed(3)} of the picture from its top left; crossed ${r.seen.crossed} of 5 (${r.seen.share.map((x) => x.toFixed(2)).join(" ")}); bare ${r.seen.bare}; cover ${r.cover.toFixed(3)}; spread ${r.seen.lean.map((x) => x.toFixed(0)).join(" ")}` : `the fan not whole in the seat's picture (${(cardOut * 100).toFixed(0)} in 100 of the cards' px outside)`} | elbow out ${out.toFixed(0)} mm (80), wrist to the side ${side.toFixed(1)} (30), bent ${bend.toFixed(1)} (45)${ok ? "" : " | a bar not held"}` });
+    }
+    U.look = L0; U.lookAwayDeg = A0; U.lookLeanDeg = { ...U.lookLeanDeg, left: N0 }; U.lookBackDeg = { ...U.lookBackDeg, left: B0 };
+    const rank = (a: typeof rows[0], b: typeof rows[0]) => b.crossed - a.crossed || a.bare - b.bare || Math.abs(a.whole - 1.08) - Math.abs(b.whole - 1.08);
+    const good = rows.filter((r) => r.ok).sort(rank), all = rows.filter((r) => r.size > 0.2 && !r.line.includes('not whole')).slice().sort(rank);
+    const lines = [first, `${rows.length} places read on the rough hand; ${good.length} hold the elbow's and the wrist's two bars with the fan whole in the picture`,
+      "THE THREE BEST THAT HOLD THE THREE BARS (most faces crossed, then fewest bare corners, then the hand's size nearest 1.08, counted with what the picture's edge cuts off: my own order)", ...good.slice(0, 3).map((r) => r.line),
+      "THE THREE BEST WITH THE BARS LEFT OUT OF THE ORDER", ...all.slice(0, 3).map((r) => r.line),
+      "THE THREE NEAREST 1.08 IN SIZE THAT HOLD THE BARS", ...rows.filter((r) => r.ok).sort((a, b) => Math.abs(a.whole - 1.08) - Math.abs(b.whole - 1.08)).slice(0, 3).map((r) => r.line),
+      "ALL", ...rows.map((r) => r.line)];
+    fs.writeFileSync(process.env.OUT ?? "/tmp/wp/m64/lookscan.txt", lines.join("\n") + "\n");
+    return;
+  }
+  if (process.env.SCAN) {
+    const lines: string[] = [];
+    const st = process.env.START ? process.env.START.split(',').map(Number) : [0, 0, 0, 0, 0, 0, 0];
+    for (const ax of [0, 1, 2]) for (const d of [-75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75]) {
+      const x = st.slice(); x[ax] = x[ax]! + d;
+      const r = read(rough, fr, plateOfX(x), base.curl[0] + x[6]!, x);
+      lines.push(`axis ${"xyz"[ax]} ${d}: cover ${r.cover.toFixed(3)}; crossed ${r.seen.crossed} (${r.seen.share.map((x) => x.toFixed(2)).join(" ")}) bare ${r.seen.bare}; lean ${r.seen.lean[0]!.toFixed(0)} ${r.seen.lean[2]!.toFixed(0)}; size ${r.seen.size.toFixed(2)}; pad ${(r.top * 1000).toFixed(1)} in, patch ${(r.inside * 1000).toFixed(1)}; palm ${(r.palm * 1000).toFixed(1)}, root ${(r.root * 1000).toFixed(1)}; shown ${(r.shown * 100).toFixed(0)}%; ${r.arm}`);
+    }
+    fs.writeFileSync(process.env.OUT ?? "/tmp/wp/m63/scan.txt", lines.join("\n") + "\n");
+    return;
+  }
+  const zero = [0, 0, 0, 0, 0, 0, 0];
+  const out: string[] = [];
+  out.push(show("base rough", read(rough, fr, plateOfX(zero), base.curl[0], zero)));
+  out.push(show("base film", read(film, ff, plateOfX(zero), base.curl[0], zero)));
+  let seed = Number(process.env.SEED ?? 1);
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const gauss = () => { let s = 0; for (let i = 0; i < 6; i++) s += rnd(); return (s - 3) / 0.7071; };
+  let best = process.env.START ? process.env.START.split(',').map(Number) : zero.slice(), bestR = read(rough, fr, plateOfX(best), base.curl[0] + best[6]!, best);
+  const sig0 = (process.env.SIG ?? '12,12,12,8,8,8,0.08').split(',').map(Number);
+  const N = Number(process.env.N ?? 2500);
+  for (let i = 0; i < N; i++) {
+    const k = 1 - 0.85 * (i / N);
+    const x = best.map((b, j) => b + gauss() * sig0[j]! * k * (rnd() < 0.5 ? 1 : 0.25));
+    x[6] = Math.max(-0.24, Math.min(0.6, x[6]!));
+    const r = read(rough, fr, plateOfX(x), base.curl[0] + x[6]!, x);
+    if (r.pen < bestR.pen) { best = x; bestR = r; }
+  }
+  out.push(`x (deg about the hand's x, y, z through the pad; mm along them; thumb's curl more): ${best.map((b) => b.toFixed(3)).join(", ")}`);
+  out.push(show("best rough", bestR));
+  out.push(show("best film", read(film, ff, plateOfX(best), base.curl[0] + best[6]!, best)));
+  // the rows for five to one card, solved on both tiers as hold_fit.ts's solve does
+  const plate5 = plateOfX(best); let rest = [0.6, 0.7, 0.75, 0.8];
+  const rows: string[] = [];
+  for (let n = 5; n >= 1; n--) {
+    const plate = plateForCount(plate5, n, STEP);
+    const curl = fitFingers([rough, film], base.curl[0] + best[6]!, 0, cardsAt(plate, n, STEP), rest);
+    rest = curl.slice(1);
+    rows.unshift(`    { p: [${plate.p.map((a) => a.toFixed(5)).join(", ")}], q: [${plate.q.map((a) => a.toFixed(6)).join(", ")}], curl: [${curl.map((a) => a.toFixed(3)).join(", ")}] },`);
+  }
+  out.push(...rows);
+  fs.writeFileSync(process.env.OUT ?? "/tmp/wp/m63/search.txt", out.join("\n") + "\n");
+}, 900_000);
