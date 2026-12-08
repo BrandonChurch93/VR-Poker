@@ -3322,3 +3322,12 @@ All MEASURED unless marked. (This heartbeat is 12 minutes late: the last was 6:4
 - STATED by the lead (B3092): owners of the three rows named by the third reader: tests/world.donnie.mouthbox both rows, the second mouth's builder (B3074); tests/scene.sal.whole-blink.browser, the faces' owner (B3093). Carried red by name; no push waits for them.
 - MEASURED by the third reader (his END mail, 7:32:38 PM), on 015f875c, `npx vitest run --project browser`, 51 files, 213 rows: 198 passed, 7 failed, 8 expected failures, 0 skipped; 2 files failed with no failed row (afterAll hook at 10,000 ms: tests/engine.headset, tests/join.shaderconsole); 5,768.81 s. The 7: Donnie film nose-sum 3 px against 2.5; blink-slit film 9 px against 6; eye-glint rough 0 px over 200; collar 240 against 80; mouthbox rough 0.515 and film 0.482 against 0.75; whole-blink rough fov26 eyeR ballPx 1 against 0.
 - UNKNOWN: the three projects whole on any tip after be27df5d.
+
+### Line at 7:54 PM MT, Dec 7 (clock read 7:54:45 PM in its own step)
+
+- MEASURED: `agent/whole-game-inhand` is 7e13560772997053b7caa3bd659dc23625931adb (pushed 7:50 PM): c409b324 (the wrist's f9610166 with dfbd3794, pushed 7:43 PM), 7326dbe6 (the light's 3885d815), 7e135607 (the light's d16f199f). Not a join tip.
+- MEASURED on c409b324: `npx tsc --noEmit` exit 0; `npx vitest run --project unit <44 files>`: 237 rows, 225 passed, 12 expected failures, 0 failed, 801.02 s; `--project nights tests/men.headturn tests/world.hand.skin.seat`: 2 files, 5 of 5, 209.19 s; `--project browser tests/world.sal.bodymask`: 1 file, 4 of 4, 22.97 s. Marks 40 lines in 17 files.
+- MEASURED on 7e135607: tsc exit 0; `npx vitest run --project browser tests/scene.sal.eye-glint.browser`: 1 file, 8 rows, 6 passed, 2 expected failures, 0 failed, 517.52 s. Marks 42 lines in 18 files.
+- MEASURED on 4e5e30f7 (the page's 70e2416b, local): tsc exit 0; `npx vitest run --project unit <6 files>`: 33 of 33, 77.38 s. Its browser rows are being read.
+- Refused (1037): the second mouth's 3dc773a6 (its parent 21ee77ff8 not named; no tsc, no three files). Not laid until the lead's word names its marks: the shop's e7ef2395 (two new marks in tests/shop.drawnhead, STATED by him). Taken, to be laid last: the table's 91515967 (no new mark; tests/table.throwman 4 marks to 2).
+- UNKNOWN: the three projects whole on any tip after be27df5d (the third reader's browser group on be27df5d began 7:34 PM).
