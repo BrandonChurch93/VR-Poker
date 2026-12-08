@@ -79,6 +79,7 @@ export const headRead = (
     lay("radiusM", () => mine().radiusM);
   }
   lay("mouth", () => mine().mouth);
+  lay("cigar", () => mine().cigar);
   lay("next", () => {
     if (!next && live()) {
       const n = after();
@@ -156,8 +157,9 @@ export const withHeadDrawn = (
       settle();
       return (k.own ??= sum(world, k.sumOf, k.ctx));
     };
-    // The same six, in the same order, as `headRead` lays them: listed (a copy or the bytes of the READ hold
-    // p, q, halfM, radiusM, mouth and next), while the read itself is not listed on his row.
+    // The same seven, in the same order, as `headRead` lays them: listed (a copy or the bytes of the READ hold
+    // p, q, halfM, radiusM, mouth, cigar and next), while the read itself is not listed on his row. `cigar` (the
+    // lead's B3208 (2)) is of the same sum as p, q and mouth: asking it makes no second sum.
     k.read = {
       get p() {
         return mine().p;
@@ -173,6 +175,9 @@ export const withHeadDrawn = (
       },
       get mouth() {
         return mine().mouth;
+      },
+      get cigar() {
+        return mine().cigar;
       },
       get next() {
         settle();
