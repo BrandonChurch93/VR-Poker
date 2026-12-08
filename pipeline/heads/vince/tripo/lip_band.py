@@ -20,6 +20,9 @@ A trial, off unless the step names wallSlope (lead's B2969 (2)(b), by places): b
 lips falls toward the hollow. A point of it that stands b behind the shelf's front edge stands, with the step whole, no
 higher than the shelf less min(wallSlope * b, wallFallMostM); that fall is whole to wallFullM behind and fades to none at
 wallDeepM; a point already under that stays. The front row and the points at the shelf's front edge keep their places.
+With wallLeaves "theTopLine" (lead's B3121 (7), the trial that leaves the top line's points in place) the fall leaves
+out the band's own points that stand within wallLeavesWithinM under the lip's top line at rest: the edge the far frame
+shows as the lower lip's top keeps the shelf's height. With wallLeaves "theBand" it leaves out every point of the band.
 """
 import numpy as np
 
@@ -54,7 +57,10 @@ def tuck(pos, tris, part, behind, tg, names, C):
         m3 = (part == 0) & sbg[grp] & (J[:, 1] < C["goesWithTheJawUnderM"]) & (np.abs(P[:, 0]) < box) & ~m1; y1 = P[:, 1] + d[:, 1]; z1 = P[:, 2] + d[:, 2]
         back = np.clip(ZF - C["shelfBackM"] - z1, 0, None)
         ceil = YC - C["shelfUnderM"] - np.minimum(C["wallSlope"] * back, C["wallFallMostM"]) * np.clip((C["wallDeepM"] - back) / (C["wallDeepM"] - C["wallFullM"]), 0, 1)
-        m3 &= (y1 > ceil + 1e-9) & (w > 0); fell[m3] = (y1[m3] - ceil[m3]) * w[m3]; d[m3, 1] -= fell[m3]
+        m3 &= (y1 > ceil + 1e-9) & (w > 0)
+        if C.get("wallLeaves") == "theBand": m3 &= ~m2
+        elif C.get("wallLeaves") == "theTopLine": m3 &= ~(m2 & (P[:, 1] > YC - C["wallLeavesWithinM"]))
+        fell[m3] = (y1[m3] - ceil[m3]) * w[m3]; d[m3, 1] -= fell[m3]
     mv = np.abs(d).max(1) > 0; added = {}
     for nm, share in C["shapes"].items():
         if nm not in names:
