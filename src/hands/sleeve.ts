@@ -62,7 +62,7 @@ export const SLEEVE = {
    * metres, the sleeve's cloth is drawn shorter (the arm's two bones, 0.30 + 0.26), and from cutGoneM on nothing but
    * the hand and the cuff is drawn (the two bones and the 0.46 m of cloth past the cuff). sleeveDrawnM.
    */
-  cutFromM: 0.56,
+  cutFromM: 0.71,
   cutGoneM: 1.02,
   /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
