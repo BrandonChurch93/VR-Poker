@@ -372,7 +372,7 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   const pile = { ...PILE_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
-  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, talls: AHEAD_TALLY.talls - tally.talls, gaps: AHEAD_TALLY.gaps - tally.gaps, reaches: AHEAD_TALLY.reaches - tally.reaches, holds: PILE_TALLY.holds - pile.holds, turns: PILE_TALLY.turns - pile.turns, listLong, standing };
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, engine: AHEAD_TALLY.engine - tally.engine, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, talls: AHEAD_TALLY.talls - tally.talls, gaps: AHEAD_TALLY.gaps - tally.gaps, reaches: AHEAD_TALLY.reaches - tally.reaches, holds: PILE_TALLY.holds - pile.holds, turns: PILE_TALLY.turns - pile.turns, listLong, standing };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -521,6 +521,33 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     expect(ticks, "ticks played ahead").toBeGreaterThan(500);
     expect(hashes[1], "the 24 ends' hash on the second reading, against the first").toBe(hashes[0]);
     expect(reaches, "times the reach was worked out, against the falls").toBeLessThanOrEqual(falls);
+  });
+  // The in-air stretch of a fall played ahead (the lead's B3331 (2), Dec 8, 2026: "the in-air stretch of a fall
+  // played ahead is worked out ... (no engine tick until the first touch) and the refusal checks run on those
+  // points; a row red first"). MEASURED before (a probe, not in the repo): of the slowest let-go tick of the
+  // keys (2.02 to 2.22 ms) 1,470 to 1,530 us are its 193 ticks played ahead, and each of its six falls is in
+  // the air, over every top, for most of them. A tick on which the thing can meet nothing needs none of the
+  // engine's reads (the top under it, the men, the table's side, the pile's rule, the edges). A count, not a
+  // time: AHEAD_TALLY.engine, the ticks played ahead that the engine stepped.
+  it("a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks", () => {
+    const HOW: [string, [number, number, number]][] = [["still", [0, 0, 0]], ["5 mm a tick down", [0, -0.005, 0]], ["5 mm a tick toward the middle", [0.005, 0, 0]], ["20 mm a tick toward the middle", [0.02, 0, 0]]];
+    const lines: string[] = [];
+    let ticks = 0;
+    let engine = 0;
+    let most = { ticks: 0, engine: 0, said: "" };
+    for (const at of SLOW_AT) for (const [how, by] of HOW) {
+      const got = keysLetGo(at, by);
+      const a = got.ahead;
+      ticks += a.ticks;
+      engine += a.engine;
+      const said = `(${at.map((v) => v.toFixed(2)).join(", ")}), the hand ${how}`;
+      if (a.ticks > most.ticks) most = { ticks: a.ticks, engine: a.engine, said };
+      lines.push(`${said}: ${got.atOnce} fall(s), ${a.ticks} ticks played ahead, the engine's ${a.engine}`);
+    }
+    console.log(`MEASURED the ticks played ahead that the engine stepped, the keys:\n  ${lines.join("\n  ")}\n  in all: ${ticks} ticks played ahead, the engine's ${engine}; the most at ${most.said}: ${most.ticks}, the engine's ${most.engine}`);
+    expect(ticks, "ticks played ahead").toBeGreaterThan(500);
+    expect(engine, `the engine's ticks of the ${ticks} played ahead, against half of them`).toBeLessThan(ticks / 2);
+    expect(most.engine, `the engine's ticks of the ${most.ticks} played ahead at ${most.said}, against half of them`).toBeLessThan(most.ticks / 2);
   });
   // A falling piece's walk for an edge, again (the lead's B3267 (2), Dec 7, 2026: "the slowest tick by parts").
   // After the fall's own rule was mended, what is left of the slowest let-go tick is the ticks played ahead
