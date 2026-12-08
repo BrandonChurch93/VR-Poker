@@ -119,6 +119,46 @@ describe("a hand reaches level into the bowl of peanuts (B3818, 2)", () => {
   }, 60000);
 });
 
+// A HARD THROW (the lead's B3861 (1), Dec 8, 2026: "a row red first for a thing thrown hard at the seated bowl
+// (say what the bar is from the night's own throws; a bowl that stands like a wall under a hard throw is not
+// taken)"). The night's own throw is the hands' unit's: the script's take and toss toward the bowl, either
+// hand. MEASURED on b4036210 (no seat), night.later, seed 1987: the ashtray (0.45 kg) meets the bowl at
+// 1.16 m/s and the bowl goes 89.8 mm; the lighter (0.06 kg) at 0.93 m/s and it goes 2.8 mm; a die (0.005 kg)
+// at 1.09 m/s and it goes 0.1 mm; the glass and the keys are set down, not thrown; the whiskey bottle does not
+// reach it. The bar is the ashtray's: the bowl goes no less than THROWN_MOVES_M, under what it went with no seat.
+const THROWN_MOVES_M = 0.08;
+const thrownAt = (id: string, side: "left" | "right") => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  night.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w) } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  (hands as unknown as { add(steps: unknown[]): void }).add([{ do: "take", hand: side, thing: id }, { do: "toss", hand: side, toward: [bowl.p[0], bowl.p[2]] }, { do: "rest", hand: side }]);
+  let held = 0;
+  let hit = -1;
+  for (let i = 0; i < 420; i++) {
+    night.engine.step(1);
+    if (world.hands[side].holds === id) held++;
+    for (const h of world.things.happened) if (h.what === "hit" && h.id === id && h.on === bowl.id && hit < 0) hit = h.speed ?? 0;
+  }
+  return { id, side, held, hit, moved: Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2), where: bowl.where };
+};
+
+describe("a thing thrown hard at the seated bowl (B3861, 1)", () => {
+  it(`the ashtray taken by the hands' unit and tossed at the bowl in its seat, by the right hand and by the left: a hit row names the two and the bowl goes no less than ${THROWN_MOVES_M * 1000} mm and ends on the side table; the lighter and a die tossed the same way are printed, no bar`, () => {
+    const got = (["right", "left"] as const).map((side) => thrownAt("ashtray", side));
+    const light = [thrownAt("lighter", "right"), thrownAt("dice.0", "right")];
+    console.log(`MEASURED a night of the page's own systems (night.later, seed 1987), the script's take and toss toward the bowl: ${[...got, ...light].map((g) => `${g.id} by the ${g.side} hand: held ${g.held} ticks, meets the bowl at ${g.hit < 0 ? "no hit row" : `${g.hit.toFixed(2)} m/s`}, the bowl ends ${(g.moved * 1000).toFixed(1)} mm from its place where "${g.where}"`).join("; ")}. Headset: UNKNOWN.`);
+    for (const g of got) {
+      expect(g.hit, `the ${g.side} hand: the speed of the hit row, ashtray on peanut_bowl`).toBeGreaterThan(1);
+      expect(g.moved, `the ${g.side} hand: the bowl goes this far`).toBeGreaterThanOrEqual(THROWN_MOVES_M);
+      expect(g.where, `the ${g.side} hand: where the bowl ends`).toBe("table");
+    }
+  }, 60000);
+});
+
 // THE SEAT (things.ts, BOWL_SEAT): the rows of the bowl in its seat and out of it. The table's own step in
 // Node, no hands unit stepped; the hand and the things are set as a test sets them.
 const clock = clockNumbers();
