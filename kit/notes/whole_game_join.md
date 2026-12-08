@@ -4483,3 +4483,16 @@ LAID LOCALLY since, each its own link, trailer once (MEASURED):
 Marks 44 on the local top, unmoved by these four.
 
 NOT LAID: the light's 13b9202f (the jacket step; lights.ts and his record; a dry merge on 15c9ed81 gives no conflict): it is laid over the record commit of the wrist's lay. Donnie's second's file by path (47ee8bdd): REFUSED by B446 and B1284; the lead's B4128 agrees: the second mouth builds the page's Donnie pair and names it as a commit.
+
+## 3:34 PM MT, Dec 8 (clock read 3:33:28 PM before this was written)
+
+LOCAL over the pushed tip 8ddecc25, not pushed: 22 first-parent commits (git log --first-parent --format=%h 8ddecc25..wg-n5 | wc -l), top 55253400799f98185f8512ca3ec6acce6ab63ef6. New since 3:15 PM (MEASURED):
+- 71f78d5eeaae97edf08eca99e6c580abb4cb0d06 = the join's record commit over the wrist's lay 15c9ed81: tool alone 3:24:18 to 3:27:44 PM, exit 0; one row moved (src/scenes/sal/built/man.ts sha256 13cd90ad -> a52bdadd), no number. The wrist's builder answers (3:17 PM, STATED) that the three import lines as mended are right.
+- a3f0ea04c558b036ad1596212791cb837fca67ba = the light's 13b9202f (the jacket step: src/world/lights.ts and his record; no conflict). The record's tool alone on it 3:28:43 to 3:32:06 PM, exit 0: 0 lines moved; no record commit.
+- 55253400799f98185f8512ca3ec6acce6ab63ef6 = the shop's 7f22d4fc (five commits over 6071c187, seven files, no conflict; 1d7c6b801 not alone; af11a26b not in its history).
+Marks 44 on the top.
+
+READ on the table's lay c003eb87 so far: tsc 0; tests/table. unit 79 files, 1,009 rows: 1,007 passed, 1 expected, 1 failed (tests/table.throwman, 0.0710 against 0.05, by name), 674.81 s; tests/hands.bowl-opening, tests/hands.letgo-named, tests/livesound.played 21 of 21, 46.55 s.
+
+The queue: P41 to P54 (the links up to the page's 065f8364), then P55 the wrist's 71f78d5e, P56 the light's a3f0ea04, P57 the shop's 55253400.
+The sound's owner (3:28 PM, STATED): agent/pipeline-sound = 7280aa65, tests and one export over 3a3013cb; nothing asked. Not laid: b45517e2 and what stands on it wait for his values and B446's line.
