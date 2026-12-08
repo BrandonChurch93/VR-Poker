@@ -4,7 +4,7 @@
 // and checks that 0 px outside the two eyes' boxes differs by more than 20 lum against the 0.85 knee before.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EYE_SPEC_KNEE } from "../src/world/lights";
-import { assertStillContextAlive } from "./lib/eye-knee-guard";
+import { assertFrameDrawn, assertStillContextAlive } from "./lib/eye-knee-guard";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -86,6 +86,7 @@ const measureTier = async (tier: "rough" | "film"): Promise<TierResult> => {
         }
 
         let minStillMaxRgb = 255;
+        let minStillMeanLum = 255;
         const renderData = async (knee: number, label: string): Promise<Uint8ClampedArray> => {
           setKnee(knee);
           const url: string = api.still("eyes");
@@ -100,15 +101,29 @@ const measureTier = async (tier: "rough" | "film"): Promise<TierResult> => {
           ctx.drawImage(im, 0, 0);
           const data = ctx.getImageData(0, 0, 640, 640).data;
           let maxRgb = 0;
+          let lumSum = 0;
           for (let i = 0; i < data.length; i += 4) {
-            const m = Math.max(data[i]!, data[i + 1]!, data[i + 2]!);
-            if (m > maxRgb) {
-              maxRgb = m;
-              if (maxRgb > 0) break;
-            }
+            const r = data[i]!;
+            const g = data[i + 1]!;
+            const b = data[i + 2]!;
+            const m = Math.max(r, g, b);
+            if (m > maxRgb) maxRgb = m;
+            lumSum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
           }
+          const meanLum = lumSum / (data.length / 4);
           if (maxRgb < minStillMaxRgb) minStillMaxRgb = maxRgb;
-          if (contextLost || isLost || maxRgb === 0) {
+          if (meanLum < minStillMeanLum) minStillMeanLum = meanLum;
+          if (contextLost || isLost) {
+            throw new Error(
+              `LOST CONTEXT: ${tierName} ${label} (webglcontextlost=${contextLost}, isContextLost=${isLost}, maxRgb=${maxRgb})`,
+            );
+          }
+          if (tierName === "film" && meanLum < 2) {
+            throw new Error(
+              `FRAME NOT DRAWN: ${tierName} ${label} (meanLum=${meanLum.toFixed(2)} < 2, maxRgb=${maxRgb})`,
+            );
+          }
+          if (maxRgb === 0) {
             throw new Error(
               `LOST CONTEXT: ${tierName} ${label} (webglcontextlost=${contextLost}, isContextLost=${isLost}, maxRgb=${maxRgb})`,
             );
@@ -171,7 +186,7 @@ const measureTier = async (tier: "rough" | "film"): Promise<TierResult> => {
             outDiff20,
           };
         }
-        return { out, contextLost, isContextLost: checkGlLost(), maxRgb: minStillMaxRgb };
+        return { out, contextLost, isContextLost: checkGlLost(), maxRgb: minStillMaxRgb, minMeanLum: minStillMeanLum };
       },
       { men: MEN, defaultKnee: EYE_SPEC_KNEE, tierName: tier },
     );
@@ -181,6 +196,12 @@ const measureTier = async (tier: "rough" | "film"): Promise<TierResult> => {
       maxRgb: evalRes.maxRgb,
       label: `${tier} tier`,
     });
+    if (tier === "film") {
+      assertFrameDrawn({
+        meanLum: evalRes.minMeanLum,
+        label: "film tier",
+      });
+    }
     return evalRes.out;
   } finally {
     await browser.close();

@@ -16,3 +16,15 @@ export function assertStillContextAlive(check: StillContextCheck): void {
     throw new Error(`LOST CONTEXT: ${check.label} (${reasons.join(", ")})`);
   }
 }
+
+export type FrameDrawnCheck = {
+  meanLum: number;
+  label: string;
+};
+
+/** B3622 (1): Guard against an undrawn / black film still (mean Lum < 2, cause UNKNOWN). */
+export function assertFrameDrawn(check: FrameDrawnCheck): void {
+  if (check.meanLum < 2) {
+    throw new Error(`FRAME NOT DRAWN: ${check.label} (meanLum=${check.meanLum.toFixed(2)} < 2)`);
+  }
+}
