@@ -1355,6 +1355,24 @@ def main():
         it = 5123
     prim["attributes"] = attrs
     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
+    # lipsShapesSkinOnly (B3498 (b); off unless a fit names it, and a fit without it is left byte for byte as it was). The
+    # game finds a man's lips by a shape: every point of the head's draw that the shape moves more than half as far as the
+    # point it moves the most (src/scenes/sal/built/sip.ts, places.tool.ts, src/scenes/men/holds.tool.ts, cigarnight.tool.ts,
+    # glassnight.tool.ts: mouthRollUpper and mouthRollLower). The hollow's rim goes with the lip, so its points stood in
+    # those sets (Sal's film: 35 of 571 and 15 of 273) and drew the sets' means toward the inside of the mouth: the sip's
+    # glass stood 0.27 mm to the side of where the skin alone puts it. In the shapes named here the piece's points
+    # (_PART 1 to 5) get no step, so that a reader of the lips reads skin alone. MEASURED on the join's tree (0257ef0e6):
+    # the two shapes are named in no file of public/faces and in no source file but those readers; no face wears them.
+    lso = fit.get("lipsShapesSkinOnly")
+    if lso:
+        pc_rows = np.asarray(new_part).ravel().round().astype(int) != 0; said = {}
+        for nm_ in lso:
+            if nm_ in names:
+                si_ = names.index(nm_); new_shapes[si_] = np.array(new_shapes[si_], dtype=float)
+                far_ = np.linalg.norm(new_shapes[si_], axis=1); cut_ = far_.max() / 2
+                said[nm_] = {"piecePointsWithAStep": int((far_[pc_rows] > 0).sum()), "piecePointsOverHalfTheGreatest": int((far_[pc_rows] > cut_).sum()), "greatestMm": round(float(far_.max()) * 1000, 3)}
+                new_shapes[si_][pc_rows] = 0.0
+        report["lipsShapesSkinOnly"] = said
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
     if shape_normals is not None:
         zero = np.zeros((len(P), 3))

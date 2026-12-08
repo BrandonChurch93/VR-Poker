@@ -328,5 +328,10 @@
   "fromMm": -90,
   "toMm": -76
  },
+ "lipsShapesSkinOnly": [
+  "mouthRollUpper",
+  "mouthRollLower"
+ ],
+ "lipsShapesSkinOnlyNote": "B3498 (b), lead, Dec 8, 2026: tests/scene.sal.sip-glass.test.ts read 2.018 mm against 2.0 with the fit alone (film, sal.action.sip.3, step 28, skin point 5875; no point of the piece within 16 mm of the glass). The sip sets the glass sideways by the means of two sets of the head's points, those mouthRollUpper and mouthRollLower move more than half as far as the point they move most; 35 and 15 of the hollow's rim points stood in them on film (34 and 15 on rough) and put the glass 0.34 mm to the side of where the skin alone puts it. With no step for the piece's points in the two shapes the sets hold skin alone: MEASURED on the pair of 5429ff370 in the join's tree (a copy of the row's file with prints, no check changed): film 1.874, 1.876, 1.898 mm on the three sips (before: 1.996, 1.998, 2.018), rough 1.125, 1.125, 1.119; nearest rim-to-lips 5.849 film and 4.519 rough against the row's 6.0; 0 points through the flesh on the 16 faces on both tiers. The two shapes are named in no file of public/faces and in no source file but the lips' readers: no face wears them. The row samples the rim at 128 places 1.7 mm apart; before, the nearest sample stood 0.864 mm to the side of the lip's point, half that spacing.",
  "pieceOptions": []
 }

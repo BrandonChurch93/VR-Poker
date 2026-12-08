@@ -1537,3 +1537,13 @@ lip's top); rough: 15.4 mm, upper 16.0 behind with 4.8 of 16.9 inside, lower 23.
 man's entry of pipeline/mouth/built/bytes.json by command, as the bytes row builds him (B3464 (2): never by hand). MEASURED in
 /tmp/wt231 on the join's own bytes.json: its output for Sal from 5429ff370 is, byte for byte, the file in 4672595cd. The fit's
 commit with the command in it: 1a12dbfd5 (tree e34b089be; twenty files differ from the join's tip b9d9ce1dd).
+
+B3498 (b), the sip's glass (Dec 8, 3:40 AM MT). `mksipnear.py <tree>` writes a copy of tests/scene.sal.sip-glass.test.ts with prints (no check
+changed; never committed) and `sipnear.sh <dir>` runs it on the laid tree with its own pair and then with the pair of <dir>; `sipsets.py`
+prints the two lip sets of a head by part. MEASURED on the fitted pair of 5429ff370 in 395299143's tree: the row's 2.018 mm (film,
+sal.action.sip.3, step 28) is skin point 5875; the piece's nearest point in the set stands 16.3 mm from the rim. The sip sets the glass
+sideways by the means of two sets of the head's points (those mouthRollUpper / mouthRollLower move over half the greatest move); 35 and 15
+of the hollow's rim points stood in them. fit_mouth.py's new key `lipsShapesSkinOnly` (off unless a fit names it) gives the piece's points
+no step in the named shapes; fit/sal.json names the two. With it (trial S1, /tmp/salS): film 1.874, 1.876, 1.898; rough 1.125, 1.125,
+1.119; rim-to-lips 5.849 and 4.519 (bar 6.0); 0 points through the flesh on 16 faces; bytes film 5,344,788, rough 3,350,508.
+`salfit4.sh <dir> <commit> <recipe>` fits with a trial recipe.
