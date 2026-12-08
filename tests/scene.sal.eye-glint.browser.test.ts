@@ -395,4 +395,155 @@ describe("B2846 (4) / B2913 (1): Sal tight-spark eye catchlight at night.first t
     logHandBeforeDrawReads("film", reads);
     expect(reads.length).toBe(1);
   }, 180_000);
+
+  // B3027 (1): Restored B1905 (3) two eye-glint lines on preset=hand.before-draw (looking-down pose,
+  // morphTargetInfluences zeroed via Proxy, 800x450, rough 26.3 deg, lum > 200 >= 1), each marked as an
+  // expected failure by ruling B3027 (1) because the upper lids leave only 17 and 23 px of disc visible
+  // (0 px over 200, top 151.8 / 154.3). Never remove without explicit ruling.
+  let legacyLookDownRead: {
+    eyeR: { pxOver200: number; topLum: number; discPx: number };
+    eyeL: { pxOver200: number; topLum: number; discPx: number };
+  } | null = null;
+
+  async function measureLegacyLookDownRough26() {
+    if (legacyLookDownRead) return legacyLookDownRead;
+    const W = 800;
+    const H = 450;
+    const overridePath = process.env.SAL_ROUGH_OVERRIDE || undefined;
+    const overrideBuf = overridePath ? fs.readFileSync(overridePath) : null;
+    const ctx = await browser.newContext({ viewport: { width: W, height: H } });
+    const page = await ctx.newPage();
+    try {
+      await page.route("**/src/world/lights.ts*", async (route: { fetch: () => Promise<{ text: () => Promise<string> }>; fulfill: (opts: unknown) => Promise<void> }) => {
+        const resp = await route.fetch();
+        const body = (await resp.text()).replaceAll(
+          "while (rootObj.parent) rootObj = rootObj.parent;",
+          "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+        );
+        return route.fulfill({ response: resp, body });
+      });
+      if (overrideBuf) {
+        await page.route("**/assets/men/sal-head.rough.glb*", (route: { fulfill: (opts: unknown) => Promise<void> }) =>
+          route.fulfill({ status: 200, contentType: "model/gltf-binary", body: overrideBuf }),
+        );
+      }
+      await page.goto(`http://127.0.0.1:${port}/?mode=capture&tier=rough&preset=hand.before-draw&dart=0`, {
+        waitUntil: "domcontentloaded",
+        timeout: 120_000,
+      });
+      await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), undefined, {
+        timeout: 120_000,
+      });
+      await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+      await page.evaluate(
+        ([w, h]: [number, number]) => {
+          const v = (window as unknown as { vrPoker: { setFormat: (a: number, b: number) => void; still: (a: string, b: number) => void } }).vrPoker;
+          v.setFormat(64, 36);
+          v.still("room.v1", 0);
+          v.setFormat(w, h);
+        },
+        [W, H],
+      );
+      const res = await page.evaluate(
+        ({ w, h, discLumMax }: { w: number; h: number; discLumMax: number }) => {
+          /* eslint-disable @typescript-eslint/no-explicit-any */
+          const win = window as any;
+          const T = win.__THREE_REF;
+          const root = win.__WORLD_ROOT;
+          const v = win.vrPoker;
+          const mount = root.getObjectByName("sal_head_mount");
+          root.updateMatrixWorld(true);
+          const ballL = mount.getObjectByName("eyeball_L");
+          const ballR = mount.getObjectByName("eyeball_R");
+          const posL = ballL.getWorldPosition(new T.Vector3());
+          const posR = ballR.getWorldPosition(new T.Vector3());
+          const mid = posL.clone().add(posR).multiplyScalar(0.5);
+          const place: [number, number, number] = [0, 1.25, 0.898];
+          const aim: [number, number, number] = [mid.x, mid.y, mid.z];
+
+          mount.traverse((o: any) => {
+            if (o.isMesh && o.visible && o.morphTargetDictionary) {
+              const arr = new Array(o.morphTargetInfluences.length).fill(0);
+              o.morphTargetInfluences = new Proxy(arr, { set: () => true });
+            }
+          });
+
+          const fov = 26.3;
+          v.setCamera(place, aim, fov);
+          v.still("room.v1", 0);
+          const cam = new T.PerspectiveCamera(fov, w / h, 0.05, 50);
+          cam.position.set(place[0], place[1], place[2]);
+          cam.lookAt(aim[0], aim[1], aim[2]);
+          cam.updateMatrixWorld(true);
+          cam.updateProjectionMatrix();
+
+          const proj = (p: any) => {
+            const q = p.clone().project(cam);
+            return { x: Math.round(((q.x + 1) * 0.5) * w), y: Math.round(((1 - q.y) * 0.5) * h) };
+          };
+          const dist = cam.position.distanceTo(mid);
+          const pxPerM = (h * 0.5) / (dist * Math.tan((fov * Math.PI) / 360));
+          const boxR = Math.max(3, Math.round(0.011 * pxPerM));
+
+          const canvas = document.querySelector("canvas") as HTMLCanvasElement;
+          const c2 = document.createElement("canvas");
+          c2.width = w;
+          c2.height = h;
+          const g2 = c2.getContext("2d")!;
+          g2.drawImage(canvas, 0, 0, w, h);
+          const px = g2.getImageData(0, 0, w, h).data;
+
+          const readEye = (center: { x: number; y: number }) => {
+            let pxOver200 = 0;
+            let topLum = -1;
+            let discPx = 0;
+            const y0 = Math.max(0, center.y - boxR);
+            const y1 = Math.min(h - 1, center.y + boxR);
+            const x0 = Math.max(0, center.x - boxR);
+            const x1 = Math.min(w - 1, center.x + boxR);
+            for (let y = y0; y <= y1; y++) {
+              for (let x = x0; x <= x1; x++) {
+                const idx = (y * w + x) * 4;
+                const lum = 0.2126 * px[idx] + 0.7152 * px[idx + 1] + 0.0722 * px[idx + 2];
+                if (lum > 200) pxOver200++;
+                if (lum < discLumMax) discPx++;
+                if (lum > topLum) topLum = lum;
+              }
+            }
+            return { pxOver200, topLum: Number(topLum.toFixed(1)), discPx };
+          };
+          return { eyeR: readEye(proj(posR)), eyeL: readEye(proj(posL)) };
+          /* eslint-enable @typescript-eslint/no-explicit-any */
+        },
+        { w: W, h: H, discLumMax: DISC_LUM_MAX },
+      );
+      legacyLookDownRead = res;
+      console.log(
+        `MEASURED B3027 (1) legacy looking-down pose (hand.before-draw, morphs=0, 800x450, rough 26.3): ` +
+          `eyeR(px>200=${res.eyeR.pxOver200}, top=${res.eyeR.topLum}, disc=${res.eyeR.discPx}) | ` +
+          `eyeL(px>200=${res.eyeL.pxOver200}, top=${res.eyeL.topLum}, disc=${res.eyeL.discPx})`,
+      );
+      return res;
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  it.fails(
+    "B3027 (1) expected failure: legacy B1905 (3) looking-down pose (hand.before-draw, morphs=0, rough 26.3 deg, 800x450) eyeR — 0 px over 200 where the lids leave 17 and 23 px of disc",
+    async () => {
+      const r26 = await measureLegacyLookDownRough26();
+      expect(r26.eyeR.pxOver200, `rough 26.3 eyeR px>200=${r26.eyeR.pxOver200}, top=${r26.eyeR.topLum}`).toBeGreaterThanOrEqual(1);
+    },
+    180_000,
+  );
+
+  it.fails(
+    "B3027 (1) expected failure: legacy B1905 (3) looking-down pose (hand.before-draw, morphs=0, rough 26.3 deg, 800x450) eyeL — 0 px over 200 where the lids leave 17 and 23 px of disc",
+    async () => {
+      const r26 = await measureLegacyLookDownRough26();
+      expect(r26.eyeL.pxOver200, `rough 26.3 eyeL px>200=${r26.eyeL.pxOver200}, top=${r26.eyeL.topLum}`).toBeGreaterThanOrEqual(1);
+    },
+    180_000,
+  );
 });
