@@ -129,10 +129,17 @@ const smooth01 = (x: number): number => {
   return k * k * (3 - 2 * k);
 };
 /**
- * How far a wrist is turned up off the level, 0 to 1: 0 while the palm faces down or up within 14 degrees (the back of
- * the hand's own line 0.97 or more of the way to the room's up), 1 from 37 degrees (0.8) on, smooth between.
+ * How far a wrist is turned up off the level, 0 to 1. With the palm down: 0 within 14 degrees of level (the back of
+ * the hand's own line 0.97 or more of the way to the room's up), 1 from 37 degrees (0.8) on, smooth between. With the
+ * palm up: 0 within the same 14 degrees of level (0.97 or more of the way to the room's down), 1 from 23 degrees (0.92) on.
+ * (Until Dec 7, 2026 the palm up read as the palm down does, 14 to 37 degrees: a hold with the cards lying on the
+ * palm has the back of the hand 0.88 of the way to the room's down as it is held up to look, was drawn 0.52 of the
+ * way back to the flat hold, and the four fingers came through the cards: tests/hands.fan-spots.test.ts.)
  */
-export const turnedUp = (wristQ: Quat): number => 1 - smooth01((Math.abs(rot(wristQ, [0, 1, 0])[1]) - 0.8) / 0.17);
+export const turnedUp = (wristQ: Quat): number => {
+  const y = rot(wristQ, [0, 1, 0])[1];
+  return y >= 0 ? 1 - smooth01((y - 0.8) / 0.17) : 1 - smooth01((-y - 0.92) / 0.05);
+};
 /**
  * Where a grip has its thing in the hand, and its curls, with the wrist turned as it is. Every grip but the card
  * fan's: its own. The fan goes over from lying flat under the palm to standing between thumb and fingers as the
