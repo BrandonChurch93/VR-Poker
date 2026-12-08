@@ -1,0 +1,121 @@
+{
+ "what": "the skin over the upper lids against his surface, at rest (lead's B2172 (3), B2255 (2), (5): both blind readers name a flat slab on top of the near upper lid on film, in both pairs). Read on each tier: the points of the head's skin (_part of the skin) within withinM of an eyeball's middle and over it by aboveM or more, whose nearest place of his surface is skin and within reachM; of those, how many stand over overM before his surface along his surface's own facing, and the most any stands before it. His surface is his file's own places within withinM + hisSurfaceBeyondM of a ball's middle, in the head's frame as tripo.json's frame gives it; a place's facing is its own triangles', its kind the kinds' file's (1 is skin). The points that stand over lie along the top of the upper lid, 8 to 30 mm over the ball's middle (MEASURED on 85191cf9's pair; the ball's radius is 28 mm). A point of the lid's inner side, which lies under his surface, is not counted: only standing before his surface is. Nothing is drawn.",
+ "commit": "21c19d859c9d14e2b0d7bde1ef7822f43d084b48",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "6c33a267b7ef43a46d213b40e9aa38a3f06fc8a9",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "c561acd530d39be3ff5596eedb0e16fec4598218"
+ },
+ "hisSurface": {
+  "file": "his file where it lies; not in the tree",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "placesRoundTheEyes": 64133,
+  "ofThemSkin": 56510,
+  "trianglesRoundTheEyes": 127034
+ },
+ "numbers": {
+  "withinM": 0.045,
+  "aboveM": 0.008,
+  "reachM": 0.004,
+  "overM": 0.0005,
+  "hisSurfaceBeyondM": 0.01
+ },
+ "barNote": "film: no such point stands over overM before his surface. rough: read and said, not bound (the readers name the slab on film; on rough they name a flat dark patch)",
+ "rows": {
+  "film": {
+   "eyes": {
+    "left": {
+     "skinPointsRead": 998,
+     "ofThemWithHisSkinWithinReach": 536,
+     "theirMiddleDistanceFromHisNearestPlaceMm": 0.313,
+     "pointsStandingOver": 38,
+     "placesStandingOver": 35,
+     "theyLieOverTheBallsMiddleMm": [
+      8.0,
+      27.4,
+      30.3
+     ],
+     "mostBeforeHisSurfaceMm": 2.26,
+     "standingOverBySizeMm": {
+      "0.5to1": 12,
+      "1to1.5": 12,
+      "over1.5": 14
+     }
+    },
+    "right": {
+     "skinPointsRead": 966,
+     "ofThemWithHisSkinWithinReach": 547,
+     "theirMiddleDistanceFromHisNearestPlaceMm": 0.336,
+     "pointsStandingOver": 55,
+     "placesStandingOver": 52,
+     "theyLieOverTheBallsMiddleMm": [
+      8.5,
+      26.7,
+      29.6
+     ],
+     "mostBeforeHisSurfaceMm": 2.26,
+     "standingOverBySizeMm": {
+      "0.5to1": 23,
+      "1to1.5": 19,
+      "over1.5": 13
+     }
+    }
+   },
+   "pointsStandingOver": 93,
+   "bar": {
+    "pointsStandingOver": 0
+   },
+   "bound": true,
+   "met": false
+  },
+  "rough": {
+   "eyes": {
+    "left": {
+     "skinPointsRead": 208,
+     "ofThemWithHisSkinWithinReach": 125,
+     "theirMiddleDistanceFromHisNearestPlaceMm": 0.532,
+     "pointsStandingOver": 31,
+     "placesStandingOver": 26,
+     "theyLieOverTheBallsMiddleMm": [
+      8.0,
+      22.1,
+      30.3
+     ],
+     "mostBeforeHisSurfaceMm": 2.29,
+     "standingOverBySizeMm": {
+      "0.5to1": 12,
+      "1to1.5": 11,
+      "over1.5": 8
+     }
+    },
+    "right": {
+     "skinPointsRead": 202,
+     "ofThemWithHisSkinWithinReach": 122,
+     "theirMiddleDistanceFromHisNearestPlaceMm": 0.473,
+     "pointsStandingOver": 28,
+     "placesStandingOver": 24,
+     "theyLieOverTheBallsMiddleMm": [
+      8.5,
+      24.4,
+      30.1
+     ],
+     "mostBeforeHisSurfaceMm": 2.82,
+     "standingOverBySizeMm": {
+      "0.5to1": 7,
+      "1to1.5": 10,
+      "over1.5": 11
+     }
+    }
+   },
+   "pointsStandingOver": 59,
+   "bar": null,
+   "bound": false,
+   "met": null
+  }
+ },
+ "notMet": [
+  "film: 93 points of the skin over the upper lids stand over 0.5 mm before his surface (left 38, right 55; most 2.26 mm), bar 0"
+ ],
+ "met": false
+}

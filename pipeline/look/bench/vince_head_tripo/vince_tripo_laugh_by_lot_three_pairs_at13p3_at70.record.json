@@ -1,0 +1,107 @@
+{
+ "what": "a sheet by lot of Vince's laugh for blind readers: a copy of F2's laugh at the left; four rows, each row one tier at one lens, its cells the same still of each pair of head files; rows and sides by lot; the key is in no file of the tree",
+ "commit": "6d84be29befca820ab020021583ecb45fa525464",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "from": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   -0.827,
+   1.26,
+   0
+  ],
+  "uprightDeg": [
+   13.3,
+   70
+  ],
+  "laughStartsAtTick": 1200,
+  "ticksAfterItsStart": 60,
+  "ticksReadBackFromThePage": [
+   60
+  ],
+  "stillsWithNoTickReadBack": [],
+  "blinkInIt": "UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "1c",
+   "2a",
+   "2b",
+   "2c",
+   "3a",
+   "3b",
+   "3c",
+   "4a",
+   "4b",
+   "4c"
+  ],
+  "13.3": "the still's own px, x 400 to 880, y 330 to 690",
+  "70": "the still's px x 560 to 720, y 300 to 420, each drawn 3 by 3 (nearest)",
+  "drawer": "every cell through the page's own material and light (the game's page), the same drawer"
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+    "bytes": 9983084
+   },
+   "rough": {
+    "blob": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00",
+    "bytes": 3534928
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "c7e0adacaa19897cee19f453175184fe38171937",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "9e10ad998a395180746a818cc32b7e4309361271",
+    "bytes": 3540812
+   }
+  },
+  "p3": {
+   "film": {
+    "blob": "9a83d8be1c68e91040161031174af03f585d65aa",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "7a9bf126bf8caa5596b92ee72112579a6bda7579",
+    "bytes": 3540812
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ]
+ },
+ "picture": {
+  "file": "vince_tripo_laugh_by_lot_three_pairs_at13p3_at70.jpg",
+  "bytes": 462558,
+  "px": [
+   2424,
+   1568
+  ],
+  "jpegQuality": 90
+ }
+}

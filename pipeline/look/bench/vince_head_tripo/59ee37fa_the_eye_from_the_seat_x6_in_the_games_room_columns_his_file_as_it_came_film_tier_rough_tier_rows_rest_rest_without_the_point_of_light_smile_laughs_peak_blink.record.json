@@ -1,0 +1,367 @@
+{
+ "commit": "59ee37fa41eecaf4a821ff26ae32aa283fb4c904",
+ "changes": 0,
+ "picture": "59ee37fa_the_eye_from_the_seat_x6_in_the_games_room_columns_his_file_as_it_came_film_tier_rough_tier_rows_rest_rest_without_the_point_of_light_smile_laughs_peak_blink.jpg",
+ "sha256": "33aa47e3de1c4f231ac1fc2fee783b2a24cadb914ed48a438d4781aa63e3e03e",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "the eye the seat sees on three heads standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at [-0.7967, 1.3492, -0.0246], field of view 8.37 degrees: 6x, a picture of its own and not the 3x picture enlarged); each cell is the box [120, 240, 840, 720] of the 960 by 960 frame, pixel for pixel; columns: his file as it came, the film tier, the rough tier; rows: rest; rest with the eyeballs' materials drawn with roughness 1, no clear coat and no specular for that picture only (the files are not changed; his file has no ball of its own, so his cell is the same picture as above); the smile and the laugh's peak at the weights of tripo.json lidsProof.faces (see its note: the weights sent to the faces' owner, his to take or change; the look straight, the balls not turned; given whole under 'faces'); both eyeBlinks at 1. His file carries no shapes: its cells in the last three rows are left white.",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit, the same for all three; skin, eye white and hair colour from the seat are the light's",
+ "ballSeenFromTheSeat": {
+  "how": "the same camera and cell, the eyeballs drawn in one flat unlit colour and the pixels of that colour counted; the far eye lies outside the cell",
+  "film": {
+   "rest": {
+    "pixels": 14843,
+    "widthPx": 243,
+    "heightPx": 89,
+    "tallestColumnPx": 87,
+    "boxInTheCell": [
+     213,
+     187,
+     455,
+     275
+    ]
+   },
+   "smile": {
+    "pixels": 10769,
+    "widthPx": 238,
+    "heightPx": 72,
+    "tallestColumnPx": 62,
+    "boxInTheCell": [
+     217,
+     187,
+     454,
+     258
+    ]
+   },
+   "laugh": {
+    "pixels": 7770,
+    "widthPx": 227,
+    "heightPx": 62,
+    "tallestColumnPx": 46,
+    "boxInTheCell": [
+     227,
+     192,
+     453,
+     253
+    ]
+   },
+   "scowl": {
+    "pixels": 13950,
+    "widthPx": 241,
+    "heightPx": 87,
+    "tallestColumnPx": 84,
+    "boxInTheCell": [
+     215,
+     189,
+     455,
+     275
+    ]
+   },
+   "blink": {
+    "pixels": 0,
+    "widthPx": 0,
+    "heightPx": 0,
+    "tallestColumnPx": 0,
+    "boxInTheCell": null
+   }
+  },
+  "rough": {
+   "rest": {
+    "pixels": 14823,
+    "widthPx": 235,
+    "heightPx": 96,
+    "tallestColumnPx": 88,
+    "boxInTheCell": [
+     217,
+     187,
+     451,
+     282
+    ]
+   },
+   "smile": {
+    "pixels": 10695,
+    "widthPx": 226,
+    "heightPx": 74,
+    "tallestColumnPx": 65,
+    "boxInTheCell": [
+     226,
+     186,
+     451,
+     259
+    ]
+   },
+   "laugh": {
+    "pixels": 7722,
+    "widthPx": 215,
+    "heightPx": 62,
+    "tallestColumnPx": 47,
+    "boxInTheCell": [
+     237,
+     192,
+     451,
+     253
+    ]
+   },
+   "scowl": {
+    "pixels": 13976,
+    "widthPx": 233,
+    "heightPx": 93,
+    "tallestColumnPx": 85,
+    "boxInTheCell": [
+     219,
+     189,
+     451,
+     281
+    ]
+   },
+   "blink": {
+    "pixels": 0,
+    "widthPx": 0,
+    "heightPx": 0,
+    "tallestColumnPx": 0,
+    "boxInTheCell": null
+   }
+  }
+ },
+ "game": {
+  "scratchWorktreeCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit), the head's two files replaced by this build's, and a hook in src/capture/api.ts that hands the tool the page's three.js, its renderer, its scene and its glTF loader",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "faces": {
+  "rest": {
+   "shapes": {}
+  },
+  "rest_no_point": {
+   "shapes": {},
+   "eyesMatte": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "smile": {
+   "shapes": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   }
+  },
+  "scowl": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   }
+  },
+  "blink": {
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh_turned": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "turnTo": "player",
+   "turnMostDeg": 70,
+   "at": [
+    "seat3x"
+   ]
+  },
+  "scowl_turned": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   },
+   "turnTo": "player",
+   "turnMostDeg": 70,
+   "at": [
+    "seat3x"
+   ]
+  },
+  "rest_flat": {
+   "shapes": {},
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "smile_flat": {
+   "shapes": {
+    "mouthSmileLeft": 0.65,
+    "mouthSmileRight": 0.65,
+    "cheekSquintLeft": 0.42,
+    "cheekSquintRight": 0.42,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "browOuterUpLeft": 0.1,
+    "browOuterUpRight": 0.1,
+    "browInnerUp": 0.08
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "laugh_flat": {
+   "shapes": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "eyeBlinkLeft": 0.04,
+    "eyeBlinkRight": 0.04,
+    "eyeSquintLeft": 0.24,
+    "eyeSquintRight": 0.24,
+    "cheekSquintLeft": 0.45,
+    "cheekSquintRight": 0.45,
+    "browDownLeft": 0.78,
+    "browDownRight": 0.78,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11,
+    "jawOpen": 0.38,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.3,
+    "mouthUpperUpRight": 0.3
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "scowl_flat": {
+   "shapes": {
+    "browDownLeft": 0.95,
+    "browDownRight": 0.95,
+    "noseSneerLeft": 0.05,
+    "noseSneerRight": 0.05,
+    "mouthFrownLeft": 0.78,
+    "mouthFrownRight": 0.78,
+    "mouthPressLeft": 0.28,
+    "mouthPressRight": 0.28
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  },
+  "blink_flat": {
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "eyesFlat": true,
+   "at": [
+    "eye6x"
+   ]
+  }
+ },
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "asThePageLoadedIt": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "headNodeStep": [
+    0,
+    0,
+    0
+   ],
+   "headNodeScale": [
+    1,
+    1,
+    1
+   ],
+   "parent": "vince_head"
+  }
+ },
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "sha256": "4a585092684c825d12a4633a6afbef7c46beeeca8ab05c3babac63f745afc699",
+   "bytes": 9993024
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "sha256": "224cd3024a0cbf45d8f0603ab88f31b4e632db2cc195252f9588129a461c1abf",
+   "bytes": 3539416
+  }
+ }
+}

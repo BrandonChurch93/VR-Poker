@@ -1,0 +1,79 @@
+{
+ "made": "Dec 5, 2026, 21:07 UTC",
+ "agent": "vince_head_builder",
+ "commit": "7f7cf8ca6628ec2a109c3813546a0a36a37a8223",
+ "changes": "0",
+ "what": "left: the film tier of the fitted head at rest with the hair builder's piece in the place of the hair shell (the old head's points laid onto his file's surface, his colour and a normal picture drawn by nearest places, eyeballs that turn, the mouth's inside, the toothpick; no shape set), alone, his left profile through the old head's proof camera. right: a copy of P2's profile. Same metres a pixel; P2's eye line and its eyeball's middle column where the old head's pairs laid them",
+ "sourceFile": {
+  "name": "vince_head_tripo_e754451b.glb",
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "note": "Brandon's Tripo head, outside git (lead's B971)"
+ },
+ "filmSha256": "8d17838a0365e4090ab8ae2336ecb73a138e2dfa0495d14046baf37b507192ab",
+ "roughSha256": "d2bf5bc69230657f715dbd24050d60b0c0612168c55514292bb1dd1f8c7ee601",
+ "filesNote": "filmSha256, roughSha256 and tiers are the head with the hair builder's piece; shell is the head with its own hair shell; neither is committed (built by hair_trial.sh from this commit, his file and the piece)",
+ "tiers": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9699704,
+   "sha256": "8d17838a0365e4090ab8ae2336ecb73a138e2dfa0495d14046baf37b507192ab",
+   "points": 28413,
+   "triangles": 51985,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3456532,
+   "sha256": "d2bf5bc69230657f715dbd24050d60b0c0612168c55514292bb1dd1f8c7ee601",
+   "points": 7979,
+   "triangles": 13991,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "shell": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9572380,
+   "sha256": "56e7f16e2015eb1d923088517ecd0c29113517d57bf283b502fcf0b639ef4bdd",
+   "points": 28571,
+   "triangles": 51949,
+   "draws": 8,
+   "shapes": 68
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 3394956,
+   "sha256": "00438b71a01e8073cbd558f3d7f0d0a3473bee79b42391eae70489bc40ea49f8",
+   "points": 7986,
+   "triangles": 13664,
+   "draws": 4,
+   "shapes": 68
+  }
+ },
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "jpegQuality": 90,
+ "sha256": "94718b0b39bd9569f6af967650e453fb321c0c394af908693d5a7f5b7d45b768",
+ "engine": "Cycles, CPU",
+ "light": "Cycles, CPU; the old head's proof lamp and even sky (pipeline/heads/vince/vince.json proofs.lamp), one wide lamp from his upper left front; in the view from the side it burns at proofs.lampSide.wattsShare. The head alone, no body: nothing in the picture is mirrored.",
+ "metresPerPixel": 0.0006086956521739131,
+ "sheetEyeLineRow": 392.64285714285717,
+ "sheetZeroCol": 348.565,
+ "samples": 64,
+ "view": {
+  "centreM": [
+   0,
+   0.06,
+   -0.045
+  ],
+  "heightM": 0.56,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "lampWattsShare": 0.5499999808065547
+ }
+}

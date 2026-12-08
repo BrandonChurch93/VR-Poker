@@ -1,0 +1,736 @@
+{
+ "commit": "40b9ee5bb689a0d16640fab3dd2ccc13c4ae706f",
+ "changes": 0,
+ "picture": "40b9ee5b_the_neck_from_the_seat_x3_rough_tier_his_file_bbf6e32b_40b9ee5b_at_rest_and_turned_30_degrees_each_way_by_the_games_bone_turn.jpg",
+ "sha256": "41341e783bad2fe81a625cf2aeb35ba571c3b9f83ba3616e715e1951796ab658",
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "what": "the head standing on Vince's body in the game's own scene, drawn by the game's page from the seat (camera at 0, 1.2, 0.9 looking at -0.83, 1.285, 0.0, field of view 16.67 degrees: 3x); rows: his file as it came, the built pair of commit bbf6e32b62cfe139cbb602515cb4b4a53fd02f8b, this commit's build (rough tier); columns: at rest, and the head turned 30 degrees to his left and to his right by the game's own bone turn (src/faces/body.ts applyBody: the neck bone takes 0.4 of the turn, the head bone the rest); each cell is the frame's pixels x 120..840, y 400..960 of 960 by 960; nothing drawn on the cells",
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit, the same in every cell; skin, eye white and hair colour from the seat are the light's",
+ "game": {
+  "scratchWorktreeCommit": "8178149763bbb3e8d69c456c1b2534fc1375fbd2",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by the build drawn",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "tier": "rough",
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "how": "loaded by the page's own glTF loader as it came and hung under the head bone in the built head's place, so the game's turn turns it; his own collar and jacket's top are part of his file and stand where the body's collar stands"
+ },
+ "before": {
+  "commit": "bbf6e32b62cfe139cbb602515cb4b4a53fd02f8b",
+  "file": "vince-head.rough.glb",
+  "sha256": "e30e894cc35e81c726ccfd56d732a3ce00b2c319b47c903beca8950eee53eeb5",
+  "bytes": 3527164
+ },
+ "now": {
+  "file": "vince-head.rough.glb",
+  "sha256": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
+  "bytes": 3529572
+ },
+ "reader": {
+  "tool": "pipeline/heads/vince/tripo/neck_read.py on the world places the page dumped with each picture",
+  "before": {
+   "rest": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.5,
+     "most": 12.5,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 40,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 40,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 77.34,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 0,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 0
+    },
+    "pixelsSeen": {
+     "his": 550360,
+     "column": 17728,
+     "collar": 52786,
+     "stub": 0,
+     "body": 346,
+     "toothpick": 993
+    }
+   },
+   "toHisLeft": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.0,
+     "most": 14.0,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 39,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 39,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 78.48,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [
+      [
+       88,
+       -2.2
+      ],
+      [
+       88,
+       -2.2
+      ],
+      [
+       90,
+       -7.1
+      ],
+      [
+       90,
+       -7.1
+      ]
+     ],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 4,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 1
+    },
+    "pixelsSeen": {
+     "his": 568493,
+     "column": 29474,
+     "collar": 53181,
+     "stub": 0,
+     "body": 242,
+     "toothpick": 447
+    }
+   },
+   "toHisRight": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.5,
+     "most": 14.5,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 39,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 39,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 78.9,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 0,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 0
+    },
+    "pixelsSeen": {
+     "his": 495277,
+     "column": 6282,
+     "collar": 50559,
+     "stub": 0,
+     "body": 597,
+     "toothpick": 1030
+    }
+   }
+  },
+  "now": {
+   "rest": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.5,
+     "most": 12.5,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 40,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 40,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 77.34,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 0,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 0
+    },
+    "pixelsSeen": {
+     "his": 550354,
+     "column": 17734,
+     "collar": 52786,
+     "stub": 0,
+     "body": 346,
+     "toothpick": 993
+    }
+   },
+   "toHisLeft": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.0,
+     "most": 14.0,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 39,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 39,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 78.48,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 0,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 0
+    },
+    "pixelsSeen": {
+     "his": 568486,
+     "column": 29478,
+     "collar": 53184,
+     "stub": 0,
+     "body": 242,
+     "toothpick": 447
+    }
+   },
+   "toHisRight": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": 5.5,
+     "most": 14.5,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 0,
+     "his": 39,
+     "columnUnderTheTopAtItsOwnAngle": 0,
+     "hisUnderTheTopAtItsOwnAngle": 39,
+     "columnFurthestMM": 0.0,
+     "hisFurthestMM": 78.9,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [],
+     "hisTrianglesAtDegAndMmUnderTop": [],
+     "columnTriangles": 0,
+     "hisTriangles": 0,
+     "wallTrianglesThroughHead": 0
+    },
+    "pixelsSeen": {
+     "his": 495268,
+     "column": 6291,
+     "collar": 50559,
+     "stub": 0,
+     "body": 597,
+     "toothpick": 1030
+    }
+   }
+  }
+ },
+ "boxes": {
+  "note": "in the rest frame: upper, middle and lower are places where his file's frame shows his own neck's skin over his own collar and the tiers' frames show the neck under the cut; overTheBodysCollar is the neck just over the body's collar in the tiers' frames, where his file's frame shows his own collar (no like place of his)",
+  "px": {
+   "upper": [
+    290,
+    675,
+    315,
+    700
+   ],
+   "middle": [
+    285,
+    700,
+    315,
+    725
+   ],
+   "lower": [
+    300,
+    720,
+    330,
+    745
+   ],
+   "overTheBodysCollar": [
+    285,
+    735,
+    335,
+    775
+   ]
+  },
+  "meanRgbAtRest": {
+   "upper": {
+    "hisFile": [
+     89.2,
+     45.0,
+     32.4
+    ],
+    "before": [
+     93.3,
+     48.5,
+     39.0
+    ],
+    "now": [
+     93.3,
+     48.5,
+     39.0
+    ]
+   },
+   "middle": {
+    "hisFile": [
+     96.5,
+     49.5,
+     36.2
+    ],
+    "before": [
+     98.1,
+     52.0,
+     42.2
+    ],
+    "now": [
+     98.1,
+     52.0,
+     42.2
+    ]
+   },
+   "lower": {
+    "hisFile": [
+     97.1,
+     50.2,
+     36.9
+    ],
+    "before": [
+     105.1,
+     55.6,
+     45.6
+    ],
+    "now": [
+     105.1,
+     55.6,
+     45.5
+    ]
+   },
+   "overTheBodysCollar": {
+    "hisFile": [
+     124.3,
+     71.1,
+     52.0
+    ],
+    "before": [
+     106.1,
+     57.2,
+     46.6
+    ],
+    "now": [
+     106.2,
+     57.2,
+     46.7
+    ]
+   }
+  }
+ },
+ "readerAtThePitchLimits": {
+  "note": "lead's B1185 (6): the head pitched by the game's own bone turn to the game's limits (src/faces/body.ts headMaxDegrees), chin up 20 and chin down 28 degrees; the picture is the pitch sheet beside this one",
+  "before": {
+   "chinUp": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": -9.5,
+     "most": 17.0,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 4,
+     "his": 45,
+     "columnUnderTheTopAtItsOwnAngle": 4,
+     "hisUnderTheTopAtItsOwnAngle": 45,
+     "columnFurthestMM": 7.71,
+     "hisFurthestMM": 95.91,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [
+      [
+       -77,
+       0.9
+      ],
+      [
+       -73,
+       -1.0
+      ],
+      [
+       -72,
+       -5.7
+      ],
+      [
+       105,
+       -2.5
+      ],
+      [
+       105,
+       -2.5
+      ],
+      [
+       126,
+       -1.9
+      ],
+      [
+       126,
+       -1.9
+      ],
+      [
+       129,
+       3.0
+      ],
+      [
+       129,
+       3.0
+      ]
+     ],
+     "hisTrianglesAtDegAndMmUnderTop": [
+      [
+       125,
+       5.2
+      ],
+      [
+       126,
+       5.6
+      ],
+      [
+       127,
+       3.4
+      ],
+      [
+       132,
+       3.3
+      ],
+      [
+       134,
+       0.8
+      ],
+      [
+       138,
+       1.3
+      ]
+     ],
+     "columnTriangles": 9,
+     "hisTriangles": 6,
+     "wallTrianglesThroughHead": 5
+    },
+    "pixelsSeen": {
+     "his": 507885,
+     "column": 25305,
+     "collar": 58261,
+     "stub": 2018,
+     "body": 3234,
+     "toothpick": 856
+    }
+   },
+   "chinDown": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": -18.5,
+     "most": 16.0,
+     "sectorsWithNoColumn": 3
+    },
+    "pointsOutsideTheCollar": {
+     "column": 3,
+     "his": 56,
+     "columnUnderTheTopAtItsOwnAngle": 2,
+     "hisUnderTheTopAtItsOwnAngle": 53,
+     "columnFurthestMM": 110.41,
+     "hisFurthestMM": 192.84,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [
+      [
+       -86,
+       -3.2
+      ],
+      [
+       -80,
+       -14.0
+      ],
+      [
+       -79,
+       -7.9
+      ],
+      [
+       53,
+       4.1
+      ],
+      [
+       53,
+       4.1
+      ],
+      [
+       67,
+       -2.1
+      ],
+      [
+       67,
+       -2.1
+      ]
+     ],
+     "hisTrianglesAtDegAndMmUnderTop": [
+      [
+       39,
+       0.5
+      ],
+      [
+       40,
+       2.3
+      ],
+      [
+       44,
+       0.8
+      ],
+      [
+       45,
+       2.9
+      ],
+      [
+       47,
+       7.3
+      ],
+      [
+       51,
+       7.1
+      ],
+      [
+       53,
+       10.1
+      ],
+      [
+       55,
+       8.1
+      ],
+      [
+       57,
+       9.2
+      ]
+     ],
+     "columnTriangles": 7,
+     "hisTriangles": 9,
+     "wallTrianglesThroughHead": 8
+    },
+    "pixelsSeen": {
+     "his": 575590,
+     "column": 4474,
+     "collar": 46865,
+     "stub": 2592,
+     "body": 873,
+     "toothpick": 1004
+    }
+   }
+  },
+  "now": {
+   "chinUp": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": -9.5,
+     "most": 17.0,
+     "sectorsWithNoColumn": 0
+    },
+    "pointsOutsideTheCollar": {
+     "column": 4,
+     "his": 45,
+     "columnUnderTheTopAtItsOwnAngle": 4,
+     "hisUnderTheTopAtItsOwnAngle": 45,
+     "columnFurthestMM": 7.71,
+     "hisFurthestMM": 95.91,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [
+      [
+       -77,
+       0.9
+      ],
+      [
+       -73,
+       -1.0
+      ],
+      [
+       -72,
+       -5.7
+      ],
+      [
+       105,
+       -2.5
+      ],
+      [
+       105,
+       -2.5
+      ],
+      [
+       129,
+       2.3
+      ],
+      [
+       129,
+       2.3
+      ]
+     ],
+     "hisTrianglesAtDegAndMmUnderTop": [
+      [
+       125,
+       5.2
+      ],
+      [
+       126,
+       5.6
+      ],
+      [
+       127,
+       3.4
+      ],
+      [
+       132,
+       3.3
+      ],
+      [
+       134,
+       0.8
+      ],
+      [
+       138,
+       1.3
+      ]
+     ],
+     "columnTriangles": 7,
+     "hisTriangles": 6,
+     "wallTrianglesThroughHead": 5
+    },
+    "pixelsSeen": {
+     "his": 507877,
+     "column": 25313,
+     "collar": 58261,
+     "stub": 2018,
+     "body": 3234,
+     "toothpick": 856
+    }
+   },
+   "chinDown": {
+    "columnEndsUnderTheCollarsTopMm": {
+     "least": -18.5,
+     "most": 16.0,
+     "sectorsWithNoColumn": 3
+    },
+    "pointsOutsideTheCollar": {
+     "column": 3,
+     "his": 56,
+     "columnUnderTheTopAtItsOwnAngle": 2,
+     "hisUnderTheTopAtItsOwnAngle": 53,
+     "columnFurthestMM": 110.41,
+     "hisFurthestMM": 192.84,
+     "hisWithNoWallBehind": 0
+    },
+    "trianglesThroughTheCollar": {
+     "columnTrianglesAtDegAndMmUnderTop": [
+      [
+       -86,
+       -3.2
+      ],
+      [
+       -80,
+       -14.0
+      ],
+      [
+       -79,
+       -7.9
+      ],
+      [
+       52,
+       2.3
+      ],
+      [
+       52,
+       2.3
+      ],
+      [
+       67,
+       -2.5
+      ],
+      [
+       67,
+       -2.5
+      ]
+     ],
+     "hisTrianglesAtDegAndMmUnderTop": [
+      [
+       39,
+       0.5
+      ],
+      [
+       40,
+       2.3
+      ],
+      [
+       44,
+       0.8
+      ],
+      [
+       45,
+       2.9
+      ],
+      [
+       47,
+       7.3
+      ],
+      [
+       51,
+       7.1
+      ],
+      [
+       53,
+       10.1
+      ],
+      [
+       55,
+       8.1
+      ],
+      [
+       57,
+       9.2
+      ]
+     ],
+     "columnTriangles": 7,
+     "hisTriangles": 9,
+     "wallTrianglesThroughHead": 8
+    },
+    "pixelsSeen": {
+     "his": 575589,
+     "column": 4475,
+     "collar": 46865,
+     "stub": 2592,
+     "body": 873,
+     "toothpick": 1004
+    }
+   }
+  }
+ }
+}

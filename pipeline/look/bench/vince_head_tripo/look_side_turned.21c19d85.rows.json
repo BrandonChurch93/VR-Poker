@@ -1,0 +1,146 @@
+{
+ "what": "the skin's triangles that eyeLookIn and eyeLookOut turn over (lead's B2063 (4)): for each of the four shapes alone at each weight, on each tier of the pair, the triangles of the head's draw whose three points are all skin (_PART 0), whose middle lies within withinM of that side's eyeball's middle and before it (z over the ball's), and whose normal stands more than turnedOverDeg from its normal at rest. Read from the head files alone; nothing is drawn. The bar is 0 at every weight on both tiers for eyeLookInLeft and eyeLookInRight (the lead named eyeLookInRight; its twin is counted by the same rule). eyeLookOutLeft and eyeLookOutRight are read the same way and printed, not counted.",
+ "readAtCommit": "21c19d859c9d14e2b0d7bde1ef7822f43d084b48",
+ "changesInTheTree": 0,
+ "headMirrored": false,
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "6c33a267b7ef43a46d213b40e9aa38a3f06fc8a9",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "c561acd530d39be3ff5596eedb0e16fec4598218"
+ },
+ "bar": 0,
+ "rows": {
+  "film": {
+   "eyeLookInLeft": {
+    "trianglesRead": 3887,
+    "counted": true,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 2,
+      "mostDeg": 68.4
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 13,
+      "mostDeg": 76.8
+     }
+    }
+   },
+   "eyeLookInRight": {
+    "trianglesRead": 3762,
+    "counted": true,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 53.9
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 14,
+      "mostDeg": 75.7
+     }
+    }
+   },
+   "eyeLookOutLeft": {
+    "trianglesRead": 3887,
+    "counted": false,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 52.3
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 17,
+      "mostDeg": 78.7
+     }
+    }
+   },
+   "eyeLookOutRight": {
+    "trianglesRead": 3762,
+    "counted": false,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 1,
+      "mostDeg": 65.3
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 12,
+      "mostDeg": 79.2
+     }
+    }
+   }
+  },
+  "rough": {
+   "eyeLookInLeft": {
+    "trianglesRead": 760,
+    "counted": true,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 32.3
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 1,
+      "mostDeg": 61.3
+     }
+    }
+   },
+   "eyeLookInRight": {
+    "trianglesRead": 705,
+    "counted": true,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 33.2
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 3,
+      "mostDeg": 64.5
+     }
+    }
+   },
+   "eyeLookOutLeft": {
+    "trianglesRead": 760,
+    "counted": false,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 28.6
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 55.7
+     }
+    }
+   },
+   "eyeLookOutRight": {
+    "trianglesRead": 705,
+    "counted": false,
+    "atWeight": {
+     "0.5": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 27.8
+     },
+     "1.0": {
+      "turnedOver": 0,
+      "turnedOverDeg60": 0,
+      "mostDeg": 49.1
+     }
+    }
+   }
+  }
+ },
+ "notMet": []
+}
