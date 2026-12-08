@@ -90,5 +90,7 @@ if __name__ == "__main__":
         R = pair(work, lit, tri, t); rec["tiers"][t] = R; print("flat_patch_row", t, json.dumps(R))
         if R["shareAcross"] > R["shareInside"]: bad.append("%s: %.4f of the upper lip's pairs of px across a triangle's edge step by more than %d levels (%d px) against %.4f inside one triangle" % (t, R["shareAcross"], K["stepOverLevels"], R["pxThatStepAcrossATrianglesEdge"], R["shareInside"]))
     print("flat_patch_row the copy", json.dumps(rec["theCopy"]))
-    rec["bar"] = "shareAcross no greater than shareInside, each tier's own"; rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
+    off = os.path.exists(os.path.join(lit, "noshadow.json"))
+    if off: rec["theLampsShadowsInTheLitStills"] = json.load(open(os.path.join(lit, "noshadow.json"))); rec["says"] = "the lit stills were drawn with the lamps' shadows off (laugh_noshadow.sh): a print beside the row with the shadows on, and no pair is met by it"
+    rec["bar"] = "shareAcross no greater than shareInside, each tier's own"; rec["met"] = (not bad) and not off; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
     print("flat_patch_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)))
