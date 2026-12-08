@@ -1,0 +1,1765 @@
+{
+ "what": "red px (the reader ka7's rule: saturation over 0.6, Lum 40 to 130) at the lip's edge in the two boxes the readers of sheet m86 name on trial f (the sheet's cell stands at the still's 651,490), at the laugh's widest face, 26.3 from the seat, 1600x900, drawer gl, by parts. landed = the landed film; f = trial f (sha256 198d9f84); g1, g2 = trial f with mouth_dark.py run on the two corners' boxes (-42,-100,5,-20,-82,30 and 20,-100,5,42,-82,30 mm, --own 18675 --inside 0.008,0.003,0.003 --keep 0) with --dark 1.0 and --dark 0.3: the lining's own COLOR_0 alone changed, no vertex of a skin row. All trials stand under /tmp and are named to no one.",
+ "readings": {
+  "landed": {
+   "pictureLeftCorner": {
+    "still": {
+     "file": "landed.film.the_laugh.gl.png",
+     "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+    },
+    "head": {
+     "file": "donnie-head.film.glb",
+     "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     724,
+     530,
+     741,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 158,
+    "redPx": 56,
+    "redPxByKind": {
+     "the head's own lining": 56
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the head's own lining": 18
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 29,
+    "rowsWithTheMost": [
+     {
+      "row": 19422,
+      "px": 5,
+      "kind": "the head's own lining",
+      "vertices": [
+       9279,
+       9267,
+       9280
+      ],
+      "meanColour": [
+       161.0,
+       57.2,
+       45.2
+      ]
+     },
+     {
+      "row": 19453,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9301,
+       9302,
+       9280
+      ],
+      "meanColour": [
+       152.0,
+       54.8,
+       43.2
+      ]
+     },
+     {
+      "row": 19458,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9304,
+       9307,
+       9308
+      ],
+      "meanColour": [
+       175.8,
+       63.5,
+       50.2
+      ]
+     },
+     {
+      "row": 19465,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9308,
+       9307,
+       9312
+      ],
+      "meanColour": [
+       129.2,
+       31.2,
+       26.8
+      ]
+     },
+     {
+      "row": 19454,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9301,
+       9280,
+       9267
+      ],
+      "meanColour": [
+       156.3,
+       51.3,
+       41.0
+      ]
+     },
+     {
+      "row": 19456,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9302,
+       9304,
+       9305
+      ],
+      "meanColour": [
+       168.7,
+       70.7,
+       54.3
+      ]
+     },
+     {
+      "row": 19468,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9307,
+       9310,
+       9312
+      ],
+      "meanColour": [
+       180.0,
+       60.0,
+       48.3
+      ]
+     },
+     {
+      "row": 19618,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9401,
+       9279,
+       9280
+      ],
+      "meanColour": [
+       176.0,
+       72.0,
+       55.0
+      ]
+     },
+     {
+      "row": 20473,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9904,
+       9930,
+       9931
+      ],
+      "meanColour": [
+       118.5,
+       50.0,
+       35.5
+      ]
+     },
+     {
+      "row": 19380,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9242,
+       9231,
+       9243
+      ],
+      "meanColour": [
+       209.5,
+       92.0,
+       71.5
+      ]
+     },
+     {
+      "row": 19423,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       1841,
+       9281,
+       9243
+      ],
+      "meanColour": [
+       193.5,
+       76.5,
+       59.0
+      ]
+     },
+     {
+      "row": 19632,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9415,
+       9302,
+       9305
+      ],
+      "meanColour": [
+       101.0,
+       25.0,
+       21.0
+      ]
+     }
+    ]
+   },
+   "pictureRightCorner": {
+    "still": {
+     "file": "landed.film.the_laugh.gl.png",
+     "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+    },
+    "head": {
+     "file": "donnie-head.film.glb",
+     "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     864,
+     535,
+     877,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 108,
+    "redPx": 36,
+    "redPxByKind": {
+     "the head's own lining": 36
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the head's own lining": 14
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 20,
+    "rowsWithTheMost": [
+     {
+      "row": 19938,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9604,
+       9607,
+       9601
+      ],
+      "meanColour": [
+       203.8,
+       84.0,
+       66.2
+      ]
+     },
+     {
+      "row": 20545,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9741,
+       9729,
+       9978
+      ],
+      "meanColour": [
+       190.7,
+       85.0,
+       65.0
+      ]
+     },
+     {
+      "row": 19884,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9569,
+       9570,
+       9553
+      ],
+      "meanColour": [
+       177.0,
+       58.7,
+       47.7
+      ]
+     },
+     {
+      "row": 19922,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9553,
+       9570
+      ],
+      "meanColour": [
+       170.0,
+       53.0,
+       43.7
+      ]
+     },
+     {
+      "row": 19913,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       2034,
+       9553,
+       9595
+      ],
+      "meanColour": [
+       200.0,
+       83.3,
+       65.7
+      ]
+     },
+     {
+      "row": 22981,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       11373,
+       11352,
+       9944
+      ],
+      "meanColour": [
+       133.7,
+       42.7,
+       33.7
+      ]
+     },
+     {
+      "row": 19866,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9552,
+       9553,
+       9537
+      ],
+      "meanColour": [
+       206.5,
+       88.0,
+       69.0
+      ]
+     },
+     {
+      "row": 23053,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       11429,
+       11373,
+       9951
+      ],
+      "meanColour": [
+       120.0,
+       38.0,
+       29.0
+      ]
+     },
+     {
+      "row": 19951,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9607,
+       9608,
+       9601
+      ],
+      "meanColour": [
+       213.5,
+       89.0,
+       71.5
+      ]
+     },
+     {
+      "row": 19885,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9569,
+       9553,
+       9552
+      ],
+      "meanColour": [
+       221.0,
+       106.0,
+       83.0
+      ]
+     },
+     {
+      "row": 23054,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       11429,
+       9951,
+       9978
+      ],
+      "meanColour": [
+       92.0,
+       32.0,
+       23.0
+      ]
+     },
+     {
+      "row": 19867,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9552,
+       9537,
+       9536
+      ],
+      "meanColour": [
+       193.0,
+       76.0,
+       60.0
+      ]
+     }
+    ]
+   }
+  },
+  "f": {
+   "pictureLeftCorner": {
+    "still": {
+     "file": "f.laugh.gl.png",
+     "sha256": "e03d9eb2d10582a67247ee49a5b7a6404ba940ba25da58709969e1e24175fdea"
+    },
+    "head": {
+     "file": "f.film.glb",
+     "sha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     724,
+     530,
+     741,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 178,
+    "redPx": 61,
+    "redPxByKind": {
+     "the skin's front": 3,
+     "the head's own lining": 58
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the skin's front": 0,
+     "the head's own lining": 11
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 31,
+    "rowsWithTheMost": [
+     {
+      "row": 19436,
+      "px": 8,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9282,
+       9289
+      ],
+      "meanColour": [
+       196.8,
+       72.2,
+       58.0
+      ]
+     },
+     {
+      "row": 19396,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9256,
+       9243,
+       9257
+      ],
+      "meanColour": [
+       190.2,
+       75.0,
+       59.2
+      ]
+     },
+     {
+      "row": 19458,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9304,
+       9307,
+       9308
+      ],
+      "meanColour": [
+       175.8,
+       63.5,
+       50.2
+      ]
+     },
+     {
+      "row": 19465,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9308,
+       9307,
+       9312
+      ],
+      "meanColour": [
+       129.2,
+       31.2,
+       26.8
+      ]
+     },
+     {
+      "row": 19433,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9281,
+       9288,
+       9257
+      ],
+      "meanColour": [
+       161.3,
+       47.3,
+       38.7
+      ]
+     },
+     {
+      "row": 19435,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9281,
+       9282
+      ],
+      "meanColour": [
+       180.3,
+       59.7,
+       48.3
+      ]
+     },
+     {
+      "row": 19468,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9307,
+       9310,
+       9312
+      ],
+      "meanColour": [
+       180.0,
+       60.0,
+       48.3
+      ]
+     },
+     {
+      "row": 19454,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9301,
+       9280,
+       9267
+      ],
+      "meanColour": [
+       138.5,
+       40.5,
+       33.0
+      ]
+     },
+     {
+      "row": 19636,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9415,
+       9420,
+       9421
+      ],
+      "meanColour": [
+       125.0,
+       50.5,
+       36.5
+      ]
+     },
+     {
+      "row": 19434,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9281,
+       9257,
+       9243
+      ],
+      "meanColour": [
+       164.5,
+       51.0,
+       41.0
+      ]
+     },
+     {
+      "row": 9997,
+      "px": 2,
+      "kind": "the skin's front",
+      "vertices": [
+       8547,
+       8549,
+       8550
+      ],
+      "meanColour": [
+       170.5,
+       67.5,
+       52.0
+      ]
+     },
+     {
+      "row": 19449,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9289,
+       9282,
+       1838
+      ],
+      "meanColour": [
+       219.0,
+       95.0,
+       74.0
+      ]
+     }
+    ]
+   },
+   "pictureRightCorner": {
+    "still": {
+     "file": "f.laugh.gl.png",
+     "sha256": "e03d9eb2d10582a67247ee49a5b7a6404ba940ba25da58709969e1e24175fdea"
+    },
+    "head": {
+     "file": "f.film.glb",
+     "sha256": "198d9f8459d097525991cdc4d0395f02a60dfe4d267a9d9820b5ce248cd649c4",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     864,
+     535,
+     877,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 108,
+    "redPx": 67,
+    "redPxByKind": {
+     "the head's own lining": 67
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the head's own lining": 15
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 16,
+    "rowsWithTheMost": [
+     {
+      "row": 19923,
+      "px": 12,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9570,
+       9600
+      ],
+      "meanColour": [
+       166.8,
+       49.3,
+       41.3
+      ]
+     },
+     {
+      "row": 19925,
+      "px": 10,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9596,
+       9595
+      ],
+      "meanColour": [
+       198.1,
+       75.3,
+       60.3
+      ]
+     },
+     {
+      "row": 19938,
+      "px": 9,
+      "kind": "the head's own lining",
+      "vertices": [
+       9604,
+       9607,
+       9601
+      ],
+      "meanColour": [
+       208.7,
+       87.7,
+       69.9
+      ]
+     },
+     {
+      "row": 19922,
+      "px": 8,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9553,
+       9570
+      ],
+      "meanColour": [
+       168.9,
+       53.9,
+       44.6
+      ]
+     },
+     {
+      "row": 19884,
+      "px": 7,
+      "kind": "the head's own lining",
+      "vertices": [
+       9569,
+       9570,
+       9553
+      ],
+      "meanColour": [
+       185.9,
+       67.1,
+       54.3
+      ]
+     },
+     {
+      "row": 19924,
+      "px": 5,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9601,
+       9596
+      ],
+      "meanColour": [
+       210.6,
+       88.0,
+       69.8
+      ]
+     },
+     {
+      "row": 20545,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9741,
+       9729,
+       9978
+      ],
+      "meanColour": [
+       190.7,
+       85.0,
+       64.7
+      ]
+     },
+     {
+      "row": 22981,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       11373,
+       11352,
+       9944
+      ],
+      "meanColour": [
+       142.3,
+       49.0,
+       38.3
+      ]
+     },
+     {
+      "row": 23053,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       11429,
+       11373,
+       9951
+      ],
+      "meanColour": [
+       120.0,
+       38.0,
+       29.0
+      ]
+     },
+     {
+      "row": 19951,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9607,
+       9608,
+       9601
+      ],
+      "meanColour": [
+       211.0,
+       86.5,
+       69.0
+      ]
+     },
+     {
+      "row": 23054,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       11429,
+       9951,
+       9978
+      ],
+      "meanColour": [
+       92.0,
+       32.0,
+       23.0
+      ]
+     },
+     {
+      "row": 19934,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9604,
+       9583,
+       9582
+      ],
+      "meanColour": [
+       202.0,
+       89.0,
+       69.0
+      ]
+     }
+    ]
+   }
+  },
+  "g1": {
+   "pictureLeftCorner": {
+    "still": {
+     "file": "g1.laugh.gl.png",
+     "sha256": "430a1c6911fc7b0e337d4b3f74550405749a1b60494e1cba1dd082615b750a8f"
+    },
+    "head": {
+     "file": "g1.film.glb",
+     "sha256": "e1003cb5d2999fffd2827363b56b7f4b5df8e7f85655ba24f7e44ac8e50beb42",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     724,
+     530,
+     741,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 178,
+    "redPx": 61,
+    "redPxByKind": {
+     "the skin's front": 4,
+     "the head's own lining": 57
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the skin's front": 0,
+     "the head's own lining": 9
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 30,
+    "rowsWithTheMost": [
+     {
+      "row": 19436,
+      "px": 9,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9282,
+       9289
+      ],
+      "meanColour": [
+       122.3,
+       38.3,
+       30.7
+      ]
+     },
+     {
+      "row": 19449,
+      "px": 6,
+      "kind": "the head's own lining",
+      "vertices": [
+       9289,
+       9282,
+       1838
+      ],
+      "meanColour": [
+       186.2,
+       74.0,
+       58.0
+      ]
+     },
+     {
+      "row": 19450,
+      "px": 6,
+      "kind": "the head's own lining",
+      "vertices": [
+       9289,
+       1838,
+       9296
+      ],
+      "meanColour": [
+       184.0,
+       73.8,
+       57.5
+      ]
+     },
+     {
+      "row": 19460,
+      "px": 5,
+      "kind": "the head's own lining",
+      "vertices": [
+       9309,
+       9296,
+       9307
+      ],
+      "meanColour": [
+       148.4,
+       57.4,
+       44.4
+      ]
+     },
+     {
+      "row": 19458,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9304,
+       9307,
+       9308
+      ],
+      "meanColour": [
+       138.5,
+       53.0,
+       41.0
+      ]
+     },
+     {
+      "row": 19709,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9219,
+       1845,
+       9230
+      ],
+      "meanColour": [
+       136.5,
+       48.0,
+       37.5
+      ]
+     },
+     {
+      "row": 19636,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9415,
+       9420,
+       9421
+      ],
+      "meanColour": [
+       95.0,
+       43.5,
+       30.5
+      ]
+     },
+     {
+      "row": 19434,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9281,
+       9257,
+       9243
+      ],
+      "meanColour": [
+       156.0,
+       66.5,
+       50.0
+      ]
+     },
+     {
+      "row": 19435,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9281,
+       9282
+      ],
+      "meanColour": [
+       176.0,
+       75.0,
+       59.0
+      ]
+     },
+     {
+      "row": 19467,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9307,
+       9296,
+       9310
+      ],
+      "meanColour": [
+       86.5,
+       32.5,
+       24.0
+      ]
+     },
+     {
+      "row": 19462,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9296,
+       1839,
+       9310
+      ],
+      "meanColour": [
+       127.0,
+       45.0,
+       35.5
+      ]
+     },
+     {
+      "row": 10144,
+      "px": 1,
+      "kind": "the skin's front",
+      "vertices": [
+       2227,
+       2343,
+       2223
+      ],
+      "meanColour": [
+       147.0,
+       65.0,
+       46.0
+      ]
+     }
+    ]
+   },
+   "pictureRightCorner": {
+    "still": {
+     "file": "g1.laugh.gl.png",
+     "sha256": "430a1c6911fc7b0e337d4b3f74550405749a1b60494e1cba1dd082615b750a8f"
+    },
+    "head": {
+     "file": "g1.film.glb",
+     "sha256": "e1003cb5d2999fffd2827363b56b7f4b5df8e7f85655ba24f7e44ac8e50beb42",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     864,
+     535,
+     877,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 115,
+    "redPx": 24,
+    "redPxByKind": {
+     "the head's own lining": 24
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the head's own lining": 0
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 13,
+    "rowsWithTheMost": [
+     {
+      "row": 19922,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9553,
+       9570
+      ],
+      "meanColour": [
+       142.2,
+       59.8,
+       45.2
+      ]
+     },
+     {
+      "row": 19925,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9596,
+       9595
+      ],
+      "meanColour": [
+       159.5,
+       69.8,
+       53.5
+      ]
+     },
+     {
+      "row": 19899,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9584,
+       9570,
+       9569
+      ],
+      "meanColour": [
+       135.0,
+       51.7,
+       40.3
+      ]
+     },
+     {
+      "row": 19851,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9536,
+       2107,
+       2105
+      ],
+      "meanColour": [
+       195.5,
+       86.0,
+       67.0
+      ]
+     },
+     {
+      "row": 19884,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9569,
+       9570,
+       9553
+      ],
+      "meanColour": [
+       129.5,
+       48.5,
+       36.5
+      ]
+     },
+     {
+      "row": 19914,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9596,
+       1897
+      ],
+      "meanColour": [
+       185.0,
+       82.0,
+       63.5
+      ]
+     },
+     {
+      "row": 20217,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9584,
+       9569,
+       9568
+      ],
+      "meanColour": [
+       139.0,
+       52.0,
+       40.0
+      ]
+     },
+     {
+      "row": 20545,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9741,
+       9729,
+       9978
+      ],
+      "meanColour": [
+       86.0,
+       35.0,
+       26.0
+      ]
+     },
+     {
+      "row": 19896,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9581,
+       9582,
+       9583
+      ],
+      "meanColour": [
+       135.0,
+       52.0,
+       40.0
+      ]
+     },
+     {
+      "row": 19867,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9552,
+       9537,
+       9536
+      ],
+      "meanColour": [
+       106.0,
+       33.0,
+       26.0
+      ]
+     },
+     {
+      "row": 19923,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9570,
+       9600
+      ],
+      "meanColour": [
+       89.0,
+       30.0,
+       22.0
+      ]
+     },
+     {
+      "row": 19924,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9601,
+       9596
+      ],
+      "meanColour": [
+       173.0,
+       73.0,
+       57.0
+      ]
+     }
+    ]
+   }
+  },
+  "g2": {
+   "pictureLeftCorner": {
+    "still": {
+     "file": "g2.laugh.gl.png",
+     "sha256": "277a0a843e9d927178d1830eebf13def1fa0b687ae41918c43f172e9b427ed3d"
+    },
+    "head": {
+     "file": "g2.film.glb",
+     "sha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     724,
+     530,
+     741,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 178,
+    "redPx": 51,
+    "redPxByKind": {
+     "the skin's front": 4,
+     "the head's own lining": 47
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the skin's front": 0,
+     "the head's own lining": 9
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 28,
+    "rowsWithTheMost": [
+     {
+      "row": 19449,
+      "px": 7,
+      "kind": "the head's own lining",
+      "vertices": [
+       9289,
+       9282,
+       1838
+      ],
+      "meanColour": [
+       162.9,
+       65.0,
+       50.9
+      ]
+     },
+     {
+      "row": 19450,
+      "px": 6,
+      "kind": "the head's own lining",
+      "vertices": [
+       9289,
+       1838,
+       9296
+      ],
+      "meanColour": [
+       164.8,
+       63.3,
+       49.5
+      ]
+     },
+     {
+      "row": 19458,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9304,
+       9307,
+       9308
+      ],
+      "meanColour": [
+       138.2,
+       53.0,
+       41.0
+      ]
+     },
+     {
+      "row": 19460,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9309,
+       9296,
+       9307
+      ],
+      "meanColour": [
+       149.5,
+       58.0,
+       45.0
+      ]
+     },
+     {
+      "row": 19709,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9219,
+       1845,
+       9230
+      ],
+      "meanColour": [
+       108.0,
+       36.5,
+       28.0
+      ]
+     },
+     {
+      "row": 19636,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9415,
+       9420,
+       9421
+      ],
+      "meanColour": [
+       93.5,
+       43.5,
+       30.5
+      ]
+     },
+     {
+      "row": 19434,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9281,
+       9257,
+       9243
+      ],
+      "meanColour": [
+       134.0,
+       55.5,
+       41.5
+      ]
+     },
+     {
+      "row": 19435,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9281,
+       9282
+      ],
+      "meanColour": [
+       155.0,
+       70.0,
+       54.0
+      ]
+     },
+     {
+      "row": 19436,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9288,
+       9282,
+       9289
+      ],
+      "meanColour": [
+       206.0,
+       99.0,
+       75.5
+      ]
+     },
+     {
+      "row": 19461,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9296,
+       1838,
+       1839
+      ],
+      "meanColour": [
+       204.0,
+       88.5,
+       69.5
+      ]
+     },
+     {
+      "row": 10144,
+      "px": 1,
+      "kind": "the skin's front",
+      "vertices": [
+       2227,
+       2343,
+       2223
+      ],
+      "meanColour": [
+       125.0,
+       50.0,
+       35.0
+      ]
+     },
+     {
+      "row": 19338,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9216,
+       9217,
+       9198
+      ],
+      "meanColour": [
+       106.0,
+       32.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   "pictureRightCorner": {
+    "still": {
+     "file": "g2.laugh.gl.png",
+     "sha256": "277a0a843e9d927178d1830eebf13def1fa0b687ae41918c43f172e9b427ed3d"
+    },
+    "head": {
+     "file": "g2.film.glb",
+     "sha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+     "tier": "film"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     864,
+     535,
+     877,
+     558
+    ],
+    "rule": "saturation over 0.6 and Lum 40 to 130",
+    "blackPxOfTheBox": 115,
+    "redPx": 18,
+    "redPxByKind": {
+     "the head's own lining": 18
+    },
+    "redPxWithTheOpeningsBlackBesideByKind": {
+     "the head's own lining": 0
+    },
+    "rowsOfTheHeadsDrawThatShowRedPx": 10,
+    "rowsWithTheMost": [
+     {
+      "row": 19922,
+      "px": 4,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9553,
+       9570
+      ],
+      "meanColour": [
+       134.0,
+       56.8,
+       42.8
+      ]
+     },
+     {
+      "row": 19925,
+      "px": 3,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9596,
+       9595
+      ],
+      "meanColour": [
+       179.7,
+       81.3,
+       62.3
+      ]
+     },
+     {
+      "row": 19851,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9536,
+       2107,
+       2105
+      ],
+      "meanColour": [
+       190.5,
+       83.0,
+       64.5
+      ]
+     },
+     {
+      "row": 19884,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9569,
+       9570,
+       9553
+      ],
+      "meanColour": [
+       118.0,
+       44.0,
+       33.5
+      ]
+     },
+     {
+      "row": 19914,
+      "px": 2,
+      "kind": "the head's own lining",
+      "vertices": [
+       9595,
+       9596,
+       1897
+      ],
+      "meanColour": [
+       182.0,
+       80.5,
+       62.0
+      ]
+     },
+     {
+      "row": 20545,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9741,
+       9729,
+       9978
+      ],
+      "meanColour": [
+       81.0,
+       34.0,
+       25.0
+      ]
+     },
+     {
+      "row": 19899,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9584,
+       9570,
+       9569
+      ],
+      "meanColour": [
+       136.0,
+       54.0,
+       41.0
+      ]
+     },
+     {
+      "row": 19896,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9581,
+       9582,
+       9583
+      ],
+      "meanColour": [
+       108.0,
+       42.0,
+       32.0
+      ]
+     },
+     {
+      "row": 19924,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9600,
+       9601,
+       9596
+      ],
+      "meanColour": [
+       173.0,
+       73.0,
+       56.0
+      ]
+     },
+     {
+      "row": 19926,
+      "px": 1,
+      "kind": "the head's own lining",
+      "vertices": [
+       9596,
+       1974,
+       1829
+      ],
+      "meanColour": [
+       196.0,
+       88.0,
+       69.0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
