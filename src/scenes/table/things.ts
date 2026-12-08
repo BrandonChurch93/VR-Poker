@@ -18,7 +18,7 @@
 //     their middle.
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
-import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
+import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, placeOf, type Box } from "./layout";
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -108,6 +108,38 @@ export const sanitizeSpin = (w: Vec3): Vec3 => clampVelocity(w, SIM.maxSpin);
 
 export const isFlat = (t: Thing): boolean => Boolean(t && hasKind(t.kind) && kindOf(t.kind).flat);
 export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
+/**
+ * THE BOWL'S SEAT (the lead's B3818 (2), Dec 8, 2026: "a hand led level from its rest into the bowl pushes the
+ * bowl off the side table and no peanut is made. That is how a player reaches for a peanut"; of the two
+ * trials he named, "it stands in a seat on the side table").
+ *
+ * The bowl of peanuts standing on its foot at its place on the side table (no farther from it than `nearM`)
+ * is in its seat: the flat of a hand does not push it (queries.ts, pushWith) and a thing that slides or is
+ * pushed into it does not move it (pushApart: the other thing takes the whole of the bounce and of the way
+ * apart). MEASURED before it: a hand led level into it at 60 mm a tick sent it 1,585 mm to the floor, and a
+ * hand led straight from its rest pushed the cigar box into it. Taken out of its seat (held, carried, put
+ * down elsewhere, on its side) it is as any thing; set back at its place it is in its seat again.
+ *
+ * NOT A WALL (the lead's B3861 (1): "a bowl that stands like a wall under a hard throw is not taken"): a
+ * thing that meets it faster than `holdsUnder` knocks it out of its seat: that meeting is solved by weight
+ * as any two things', and the bowl, moving, is in no seat until it lies still at its place again. The number
+ * is between two meetings MEASURED in a night (night.later, seed 1987) by their hit rows' speed: the cigar
+ * box pushed into it by the hand that reaches meets it at 0.54 m/s (and gave the bowl with no seat 0.37 m/s
+ * at most); the slowest of the hands' unit's tosses that meet it, the lighter's, meets it at 0.93 m/s (the
+ * ashtray's at 1.16, and the bowl with no seat goes 89.8 mm). The room under 0.6 is 0.06 m/s.
+ *
+ * PUT BACK BY HAND (B3861 (1)): no hand sets a bowl down within 5 mm. The bowl standing free on the side
+ * table no farther than `takesM` from its place, and going no faster than `slideSpeed` (it is not on a way of
+ * its own: knocked, pushed), slides into its seat at `slideSpeed` (`drawToSeat`, each tick before the things
+ * are stepped). `takesM` and `slideSpeed` are the table's builder's numbers, read from no picture.
+ */
+export const BOWL_SEAT = { nearM: 0.005, holdsUnder: 0.6, stillSpeed: 0.001, takesM: 0.04, slideSpeed: 0.15 };
+const BOWL_SEAT_AT = placeOf("peanut_bowl").parts[0]!.at;
+export const inItsSeat = (t: Thing): boolean =>
+  t.kind === "peanut_bowl" && t.where === "table" && t.heldBy === null && !tipped(t) &&
+  t.p[0] - BOWL_SEAT_AT[0] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[0] - t.p[0] <= BOWL_SEAT.nearM &&
+  t.p[2] - BOWL_SEAT_AT[1] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[1] - t.p[2] <= BOWL_SEAT.nearM &&
+  t.v[0] <= BOWL_SEAT.stillSpeed && -t.v[0] <= BOWL_SEAT.stillSpeed && t.v[2] <= BOWL_SEAT.stillSpeed && -t.v[2] <= BOWL_SEAT.stillSpeed;
 /** Half the height of a thing as it stands or lies now. */
 export const halfOf = (t: Thing): number => {
   const kind = kindOf(t.kind);
@@ -2310,24 +2342,29 @@ const pushApart = (things: ThingsSlice, tick: number | undefined, heads: readonl
       const ma = kindOf(a.kind).mass;
       const mb = kindOf(b.kind).mass;
       const closing = (a.v[0] - b.v[0]) * nx + (a.v[2] - b.v[2]) * nz;
+      // The bowl in its seat (BOWL_SEAT) gives no way to a thing that meets it no faster than `holdsUnder`:
+      // the other takes the whole bounce and the whole way apart. Faster, it is as any thing.
+      const seatA = closing <= BOWL_SEAT.holdsUnder && inItsSeat(a);
+      const seatB = !seatA && closing <= BOWL_SEAT.holdsUnder && inItsSeat(b);
       if (closing > 0) {
-        const push = (1.3 * closing) / (1 / ma + 1 / mb);
-        a.v[0] -= (push / ma) * nx;
-        a.v[2] -= (push / ma) * nz;
-        b.v[0] += (push / mb) * nx;
-        b.v[2] += (push / mb) * nz;
-        for (const [t, dv] of [[a, push / ma], [b, push / mb]] as const) {
-          if (kindOf(t.kind).tips && !tipped(t) && dv > SIM.tipSpeed) tipOver(things, t);
-        }
+        const push = (1.3 * closing) / ((seatA ? 0 : 1 / ma) + (seatB ? 0 : 1 / mb));
+        const dva = seatA ? 0 : push / ma;
+        const dvb = seatB ? 0 : push / mb;
+        a.v[0] -= dva * nx;
+        a.v[2] -= dva * nz;
+        b.v[0] += dvb * nx;
+        b.v[2] += dvb * nz;
+        if (kindOf(a.kind).tips && !tipped(a) && dva > SIM.tipSpeed) tipOver(things, a);
+        if (kindOf(b.kind).tips && !tipped(b) && dvb > SIM.tipSpeed) tipOver(things, b);
         if (closing > SIM.bounceMin) sayImpact(things, a, "hit", q3(a.p), closing, b.id, tick);
       }
       // Apart, by weight, each along the line between them; a solid in the way stops its share.
       const over = ra + rb - d;
-      const shareA = mb / (ma + mb);
-      wake(a);
-      wake(b);
-      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick, heads);
-      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick, heads);
+      const shareA = seatA ? 0 : seatB ? 1 : mb / (ma + mb);
+      if (!seatA) wake(a);
+      if (!seatB) wake(b);
+      if (!seatA) movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick, heads);
+      if (!seatB) movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick, heads);
     }
   }
 };
@@ -2464,9 +2501,29 @@ const isFreeSleeper = (flags: number): boolean => {
 export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
 
 /** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
+/** The bowl of peanuts standing near its seat slides into it (BOWL_SEAT, put back by hand). */
+const drawToSeat = (list: Thing[], tickHz: number): void => {
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || t.kind !== "peanut_bowl") continue;
+    if (t.where !== "table" || !isFree(t) || tipped(t)) continue;
+    const dx = BOWL_SEAT_AT[0] - t.p[0];
+    const dz = BOWL_SEAT_AT[1] - t.p[2];
+    if (dx > BOWL_SEAT.takesM || -dx > BOWL_SEAT.takesM || dz > BOWL_SEAT.takesM || -dz > BOWL_SEAT.takesM) continue;
+    const d = hyp2(dx, dz);
+    if (d <= BOWL_SEAT.nearM || d > BOWL_SEAT.takesM) continue;
+    if (hyp2(t.v[0], t.v[2]) > BOWL_SEAT.slideSpeed + 1e-6) continue;
+    const speed = Math.min(BOWL_SEAT.slideSpeed, d * tickHz);
+    t.v[0] = (dx / d) * speed;
+    t.v[2] = (dz / d) * speed;
+    wake(t);
+  }
+};
+
 export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number, headsSaid: HeadsSaid = NO_HEADS_SAID) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
+  drawToSeat(list, clock.tickHz);
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
   let awake = false;
   for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
