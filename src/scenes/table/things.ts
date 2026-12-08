@@ -50,6 +50,11 @@ export const SIM = {
    * the house card "lies on the player's side of the table".
    */
   railSlipSpeed: 0.3,
+  /**
+   * A thing that has come down on a man's head or shoulders goes off him sideways at this speed, m/s (20 mm
+   * a tick at 60 Hz), and does not fall while it is on him (movePiece, "it came down on him").
+   */
+  offManSpeed: 1.2,
   /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
   impactCooldownTicks: 3,
   /**
@@ -247,8 +252,15 @@ const headSolidsOf = (heads: HeadsSaid): readonly Readonly<HeadSolid>[] => {
   for (let i = 0; i < HEAD_ROWS.length; i++) sayHead(HEAD_ROWS[i], heads[i]);
   return HEAD_ROWS;
 };
-/** Where `headMeets` puts the thing, seen from above, and which way is out: x, z, nx, nz. */
-const HEAD_OUT: [number, number, number, number] = [0, 0, 0, 1];
+/**
+ * Where `headMeets` puts the thing, seen from above, and which way is out: x, z, nx, nz; and how far the
+ * head's own normal there goes up for one of that way out (so the normal is (nx, up, nz), not yet of length 1).
+ */
+const HEAD_OUT: [number, number, number, number, number] = [0, 0, 0, 1, 0];
+/** A thing whose underside is this little under the top of a man's post is still on it, not in it. */
+const POST_TOP_SLACK = 1e-6;
+/** How often the height at which a falling thing meets a head is halved: a piece of 20 mm to 0.3 mm. */
+const HEAD_HALVINGS = 6;
 /**
  * True when an upright round thing (`r` wide from its middle at (x, z), from `under` to `over` high) is in
  * the head by more than `slack` of the cut's own measure; then HEAD_OUT says where it is put, out of it.
@@ -295,6 +307,8 @@ const headMeets = (hd: Readonly<HeadSolid>, x: number, z: number, under: number,
   HEAD_OUT[1] = hd.z + hd.s * g1 + hd.c * g2;
   HEAD_OUT[2] = hd.c * n1 - hd.s * n2;
   HEAD_OUT[3] = hd.s * n1 + hd.c * n2;
+  // The skin goes out along (n1, n2) by k.n * y + f(y) * h, h the cut's reach that way: its slope is the normal's rise.
+  HEAD_OUT[4] = (Math.sqrt(a2 * n1 * n1 + b2 * n2 * n2) * y) / (hd.up * hd.up * Math.max(f, 1e-6)) - (hd.k1 * n1 + hd.k2 * n2);
   return true;
 };
 /** How often a thing is put out of a leaning head in one piece of its way: the cut it is deepest in moves as it is put out. */
@@ -602,10 +616,61 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
 
   // The men: upright solids, floor to ceiling; a man whose head is said for the tick (HeadSolid) is the post
   // to a thing whose underside is under his head's, and his head to a thing that reaches into its heights.
+  //
+  // IT CAME DOWN ON HIM: over his head's underside such a man is his head alone, so a thing can come down on
+  // his crown, or beside his head on his shoulders (the post's top), and stand in his solid at the start of
+  // a piece (so can one his head has moved into). It is not put out of him in one piece: its fall stops, it
+  // is said hit on him with the speed it had, and it goes off him sideways at SIM.offManSpeed.
+  let onMan = -1;
+  let fellOn = 0;
   for (let i = 0; i < MEN_SOLIDS.length; i++) {
     const m = MEN_SOLIDS[i];
     const hd = i < heads.length && heads[i].on ? heads[i] : null;
-    if (!hd || under < hd.y - hd.up) {
+    const post = !hd || under < hd.y - hd.up - POST_TOP_SLACK;
+    if (hd) {
+      let on = false;
+      let ox = 0;
+      let oz = 1;
+      if (post) {
+        const sx = px - m.x;
+        const sz = pz - m.z;
+        const sd = hyp2(sx, sz);
+        if (sd < m.r + r - 1e-9) {
+          on = true;
+          if (sd > 1e-9) {
+            ox = sx / sd;
+            oz = sz / sd;
+          }
+        }
+      }
+      if (!on && headMeets(hd, px, pz, under, under + 2 * half, r, HEAD_SLACK)) {
+        on = true;
+        ox = HEAD_OUT[2];
+        oz = HEAD_OUT[3];
+      }
+      if (on) {
+        // Of this piece's own way, what goes into him is left out; from here it goes out of him.
+        const into = (x - px) * ox + (z - pz) * oz;
+        if (into < 0) {
+          x -= into * ox;
+          z -= into * oz;
+        }
+        const out = t.v[0] * ox + t.v[2] * oz;
+        if (out < SIM.offManSpeed) {
+          t.v[0] += (SIM.offManSpeed - out) * ox;
+          t.v[2] += (SIM.offManSpeed - out) * oz;
+        }
+        if (t.v[1] < 0) {
+          fellOn = -t.v[1];
+          t.v[1] = 0;
+        }
+        onMan = i;
+        touched = m.name;
+        touchedMan = m.name;
+        continue;
+      }
+    }
+    if (post) {
       const ex = x - m.x;
       const ez = z - m.z;
       const d = hyp2(ex, ez);
@@ -672,8 +737,10 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   // then it stays where it was, seen from above.
   for (let i = 0; i < MEN_SOLIDS.length; i++) {
     const m = MEN_SOLIDS[i];
+    // (Not the man it came down on: it is on its way off him.)
+    if (i === onMan) continue;
     const hd = i < heads.length && heads[i].on ? heads[i] : null;
-    const inPost = (!hd || under < hd.y - hd.up) && hyp2(x - m.x, z - m.z) < m.r + r - 1e-9;
+    const inPost = (!hd || under < hd.y - hd.up - POST_TOP_SLACK) && hyp2(x - m.x, z - m.z) < m.r + r - 1e-9;
     if (inPost || (hd && headMeets(hd, x, z, under, under + 2 * half, r, HEAD_SLACK))) {
       x = px;
       z = pz;
@@ -698,7 +765,74 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   t.p[0] = x;
   t.p[2] = z;
   top += pileUnder(things.list, t);
-  let y = t.p[1] + dy;
+  // On a man it does not fall (it may still go up).
+  let y = t.p[1] + (onMan >= 0 && dy < 0 ? 0 : dy);
+  // IT COMES DOWN ONTO A HEAD (the lead's B2970 (2)): a thing clear of him at the piece's start whose fall
+  // would take it into his head, or into his shoulders beside it (the post's top), stops at the height where
+  // it meets him, the height halved down to 0.3 mm. What of its speed goes into him along the head's own
+  // normal there is taken away, it is said hit on him, and it goes off him by that normal (at SIM.railSlipSpeed at the least, seen from
+  // above). It is never moved up or sideways by this.
+  let cameOn = -1;
+  let cameSpeed = 0;
+  if (onMan < 0 && dy < 0) {
+    for (let i = 0; i < heads.length && i < MEN_SOLIDS.length; i++) {
+      const hd = heads[i];
+      if (!hd.on) continue;
+      const m = MEN_SOLIDS[i];
+      const postTop = hd.y - hd.up;
+      let stop = -Infinity;
+      let nx = 0;
+      let ny = 1;
+      let nz = 0;
+      const ex = x - m.x;
+      const ez = z - m.z;
+      const d = hyp2(ex, ez);
+      if (under >= postTop - POST_TOP_SLACK && y - half < postTop && d < m.r + r - 1e-9) {
+        stop = postTop;
+        if (d > 1e-9) { nx = ex / d; nz = ez / d; } else nz = 1;
+        // (Straight up; nx, nz say only which way off him.)
+        ny = Infinity;
+      }
+      if (headMeets(hd, x, z, y - half, y + half, r, 0)) {
+        let lo = y - half;
+        let hi = under;
+        let ox = HEAD_OUT[2];
+        let oy = HEAD_OUT[4];
+        let oz = HEAD_OUT[3];
+        for (let n = 0; n < HEAD_HALVINGS; n++) {
+          const mid = (lo + hi) / 2;
+          if (headMeets(hd, x, z, mid, mid + 2 * half, r, 0)) {
+            lo = mid;
+            ox = HEAD_OUT[2];
+            oy = HEAD_OUT[4];
+            oz = HEAD_OUT[3];
+          } else hi = mid;
+        }
+        if (hi > stop) { stop = hi; nx = ox; ny = oy; nz = oz; }
+      }
+      if (stop === -Infinity) continue;
+      y = stop + half;
+      // The normal, of length 1.
+      const flat = ny === Infinity ? 0 : 1 / Math.sqrt(1 + ny * ny);
+      const rise = ny === Infinity ? 1 : ny * flat;
+      const vn = (t.v[0] * nx + t.v[2] * nz) * flat + t.v[1] * rise;
+      if (vn < 0) {
+        if (-vn > SIM.bounceMin && cameSpeed === 0) cameSpeed = hyp3(t.v[0], t.v[1], t.v[2]);
+        // (It does not bounce on him: what of its speed went into him is gone, the rest it keeps.)
+        t.v[0] -= vn * nx * flat;
+        t.v[1] -= vn * rise;
+        t.v[2] -= vn * nz * flat;
+      }
+      // It does not stay on him: off him at the rail's slip speed at the least (under SIM.bounceMin, so what it
+      // meets by the slip alone is not said hit).
+      const out = t.v[0] * nx + t.v[2] * nz;
+      if (out < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - out) * nx;
+        t.v[2] += (SIM.railSlipSpeed - out) * nz;
+      }
+      cameOn = i;
+    }
+  }
   if (y - half <= top) {
     y = top + half;
     const fall = -t.v[1];
@@ -719,7 +853,19 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
+  // On a man it is said hit when it comes down on him, with the speed it came with, and not again while it goes off him.
+  // It lies on him when it came down on him in this tick or the one before (plain state on the thing).
+  const lay = cameOn >= 0 && tick !== undefined && typeof t.data.cameTick === "number" && tick - t.data.cameTick <= 1;
+  if (cameOn >= 0 && tick !== undefined) t.data.cameTick = tick;
+  if (cameSpeed > 0) {
+    sayImpact(things, t, "hit", q3(t.p), cameSpeed, MEN_SOLIDS[cameOn].name, tick);
+    touched = MEN_SOLIDS[cameOn].name;
+  } else if (onMan >= 0) {
+    if (fellOn > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), hyp2(speed, fellOn), MEN_SOLIDS[onMan].name, tick);
+  } else if (touched && speed > SIM.bounceMin && !(lay && touchedMan === MEN_SOLIDS[cameOn].name)) {
+    // (Lying on a man and going off him, what it meets of him sideways is not said hit again.)
+    sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
+  }
   return touched;
 };
 
