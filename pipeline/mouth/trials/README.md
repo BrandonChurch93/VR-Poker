@@ -1590,3 +1590,28 @@ sets: weight x the shape's steps added to the base, the shape's own steps set to
 `emptytri.py <in.glb> <out.glb> <triangle>` (B3532 (1)) empties one triangle of the head's skin part for a draw. MEASURED on the page over b09bcdfe5
 (far_frame.mjs, rough, seed 2, tick 3,998, night.open, eye 0,1.25,0.898, 13.3 degrees, 1,280 by 720): Vince's rough as is against triangle 11914
 emptied: 5 px differ (579,447; 580,458; 581,469; 581,470; 582,480), 0 at 70 degrees.
+
+## B3589 (2), B3607 (2): the place of Sal's lower strip, and the faces' way beside the knob's (5:25 AM MT, Dec 8)
+
+`up3count.py` also prints the PLACE: the median column of the lower row's columns less the median column of the upper row's, over the upper row's
+width (+ toward the picture's right, the cigar's side). Bar (B3607 (2)): -0.167 to +0.167 from both views on both tiers; a cell with no lower row is
+outside. Red first on the base by name: outside in 4 of 4 cells (exit 1). The copy of F1: -0.087 (by first and last column -0.060).
+MEASURED, ratio; place (F00 = the faces' owner's head of 4f4bf4082 as it is, film ede9e074, rough 8a93a493; F50, F62 = that head with
+mouthLowerDownLeft/Right held at 0.50 and 0.62 by `bakeshape.py`; all drawn on tree b09bcdfe5):
+
+| kind | rough front | rough seat | film front | film seat |
+|---|---|---|---|---|
+| base | none; none | none; none | 0.054; +0.350 | 0.231; +0.457 |
+| UA | 0.103; +0.469 | 0.231; +0.452 | 0.107; +0.480 | 0.308; +0.461 |
+| UC | 0.194; +0.424 | 0.259; +0.393 | 0.214; +0.463 | 0.400; +0.422 |
+| UB | 0.226; +0.398 | 0.286; +0.359 | 0.304; +0.419 | 0.462; +0.399 |
+| F00 | none | none | none | none |
+| F50 | 0.147; +0.115 | 0.267; +0.115 | 0.125; +0.095 | 0.200; +0.079 |
+| F62 | 0.323; +0.104 | 0.480; +0.149 | 0.233; +0.096 | 0.357; +0.106 |
+
+The knob's way is closed for Sal's lower strip (B3607 (2)): every cell of it is outside the place's bar. Upper row's px, F00 / F50 / F62: film front
+7,342 / 6,152 / 5,734; film seat 1,642 / 1,361 / 1,263; rough front 6,922 / 6,013 / 5,684; rough seat 1,563 / 1,335 / 1,246. `up3sheet.py` now lays
+three to six kinds; sheet up5 (UC, UB, F50, F62; sha256 begins be6d065470fa188a) is outside the tree.
+
+`vrow.sh <name> <dir of vince-head.<tier>.glb> [tiers]` and `vwidth.py <paint.png> name=dir ...` (B3571 (4)): Vince's lower row's width over the
+mouth's width at the laugh, the rows from the part mask's still, the copy of F2 by colour; the numbers follow in the next entry.
