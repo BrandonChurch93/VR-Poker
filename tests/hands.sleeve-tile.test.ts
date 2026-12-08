@@ -17,7 +17,7 @@
 //       to the island's top is within 1 row of the vertex's own; one tile is 256 rows); the hand's program has the tile's lookup BEFORE the sheet's own, so that a block
 //       another hand puts in after the sheet's lookup (the light's grade of the cuff, src/world/lights.ts) is done to
 //       the tile's colour too, and both
-//       uniforms are the rig's; at a far press the stretch handed to the program is the arm's to the power 1 - SLEEVE_TILE_PULL;
+//       uniforms are the rig's; at a far press the stretch handed to the program is the arm's to the power 1 - the tile's own pull;
 //   (d) with no tile handed in the rough hand names no such rule and its program is not touched; the film hand
 //       names none with a tile handed in (it is not the one-mesh hand);
 //   (e) built.ts asks for the tile once for each tier, by the tier's own name; a tile that does not load is an
@@ -27,13 +27,13 @@
 //       band's rows, none of the thread rows 843-844, 858-859, 987-988, 1001-1002), and it tiles as (b) asks;
 //   (g) the film right hand given the film tile names the rule on the sleeve's own material and on no other; the
 //       program is given no `_part` (the film sleeve's mesh has none); the line's row is the mesh's own on the
-//       forearm; the stretch handed to the program is the arm's to the power 1 - SLEEVE_TILE_PULL on both tiers.
+//       forearm; the stretch handed to the program is the arm's to the power 1 - the tile's own pull on both tiers.
 //   (h) on both tiers the tile is half the weave's width (47 ribs) with its first columns mixed toward the columns
 //       that follow it on the sheet, and is laid a whole number of times round the sleeve (3: `fine` 1.5), so the
 //       weave closes round the sleeve; rows (a), (b), (f) read the cut by that rule.
 // The stills of the trial are in pipeline/look/bench/hands_trial_roughtile/. No bar of another test is moved.
 // RESTATED with the film tier, rows of this trial's own: (c) "the stretch handed to the program is the arm's own"
-// is now "the arm's to the power 1 - SLEEVE_TILE_PULL" (the tile is pulled along by the rest: sleeve.ts says why);
+// is now "the arm's to the power 1 - the tile's own pull" (the tile is pulled along by the rest: sleeve.ts says why);
 // (e) "not at all for the film tier" is now "once for each tier, by its own name".
 import fs from "node:fs";
 import path from "node:path";
@@ -245,7 +245,7 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       const gradeAt = program.fragmentShader.indexOf("// a grade");
       console.log(
         `[sleeve-tile] (c) the sheet's place along the forearm by the mesh: v = ${named!.v0.toFixed(4)} + (${named!.perM.toFixed(4)}) a metre; at the island's top, ${topM.toFixed(4)} m up the arm: row ${rowAtTop.toFixed(1)} (the island's top row ${PLAIN_ROWS[0]}); over ${read} vertices of the forearm's sleeve the line is at most ${rowsOff.toFixed(2)} rows off the vertex's own; ` +
-          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)} (the arm's to the power ${(1 - SLEEVE_TILE_PULL).toFixed(2)}); the tile's lookup ${lookupAt >= 0 && lookupAt < sheetAt ? "stands before" : "is not before"} the sheet's own, and a block put in after the sheet's lookup ${lookupAt >= 0 && lookupAt < gradeAt ? "comes after the tile's" : "does not come after the tile's"}`,
+          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)} (the arm's to the power ${(1 - SLEEVE_TILE.pull).toFixed(2)}); the tile's lookup ${lookupAt >= 0 && lookupAt < sheetAt ? "stands before" : "is not before"} the sheet's own, and a block put in after the sheet's lookup ${lookupAt >= 0 && lookupAt < gradeAt ? "comes after the tile's" : "does not come after the tile's"}`,
       );
       expect(read, "vertices of the forearm's sleeve read").toBeGreaterThan(500);
       expect(rowsOff, "the line's row off a vertex's own, rows of the sheet").toBeLessThanOrEqual(ROWS_OFF_MOST);
@@ -259,9 +259,11 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
       expect(program.uniforms[SLEEVE_TILE_GLSL.stretchUniform], "the program's stretch is the rig's").toBe(named!.stretch);
       expect(stretch, "the arm's stretch at the press").toBeGreaterThan(1);
-      expect(named!.stretch.value, "the stretch handed to the program: the arm's to the power 1 - SLEEVE_TILE_PULL").toBeCloseTo(Math.pow(stretch, 1 - SLEEVE_TILE_PULL), 9);
+      expect(named!.stretch.value, "the stretch handed to the program: the arm's to the power 1 - the rough tile's pull").toBeCloseTo(Math.pow(stretch, 1 - SLEEVE_TILE.pull), 9);
       expect(sleeveTileStretch(1), "inside the reach nothing is pulled or laid again").toBe(1);
       expect(sleeveTileStretch(0.8), "a piece not drawn longer").toBe(1);
+      expect(sleeveTileStretch(4, SLEEVE_TILE_FILM.pull), "film's own pull").toBeCloseTo(Math.pow(4, 1 - SLEEVE_TILE_FILM.pull), 12);
+      expect(SLEEVE_TILE_PULL, "the pull named alone is film's").toBe(SLEEVE_TILE_FILM.pull);
     });
   });
 

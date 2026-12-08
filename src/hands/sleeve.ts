@@ -737,6 +737,12 @@ export const SLEEVE_TILE = {
    * with the lines near 40 degrees off the length; H5's copy 0.017 to 0.021.
    */
   fine: 1.5,
+  /**
+   * The share of the stretch by which the tile is pulled along (see SLEEVE_TILE_PULL below). The rough tier's own:
+   * read in the still of 1294f3cf at 0.13 its lines stand 34 and 38 degrees off the length in the two near bands
+   * (film 38, 42, 54), so 0.05 is set for 38 and 43 by the tangent rule.
+   */
+  pull: 0.05,
   fromM: 0.24,
   toM: 0.27,
   /** `_part` of the cuff's and the sleeve's vertices (clay-pose.ts, HAND_PART.cuff). */
@@ -760,11 +766,12 @@ export const SLEEVE_TILE_FILM = {
   firstRow: 256,
   roundPx: 1024,
   fine: SLEEVE_TILE.fine,
+  pull: 0.13,
   fromM: SLEEVE_TILE.fromM,
   toM: SLEEVE_TILE.toM,
   part: null as number | null,
 } as const;
-export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly roundPx: number; readonly fine: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
+export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly roundPx: number; readonly fine: number; readonly pull: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
 /**
  * How the tile is laid along the piece above the elbow where it is drawn longer (armAim's `stretch`): the piece is
  * `stretch` times its built length, and the tile is pulled along by stretch ^ SLEEVE_TILE_PULL and laid again by the
@@ -784,11 +791,14 @@ export type SleeveTileOf = { readonly file: string; readonly px: readonly [numbe
  * reading for 41 degrees between the two middle bands (reckoned from the reading: 34, 39, 43, 51 near to far; the
  * angle changes along the piece because the eye sees its near end closer). The lines' distance apart is the tile's
  * `fine` (above), which leaves the angle as it is.
+ *   pull 0.13, three times round (1294f3cf): film 38, 42, 54 degrees in the three near bands, 0.020 to 0.021 of the
+ *     width apart; rough 34, 38 in the two near bands, 0.020. Farther up the lines are under 2.4 px apart in a
+ *     1360 px still and are not read. Each tier's pull is now its tile's own (`pull`); this is film's.
  * (A reckoning from a tube fitted to the still's depths stood here before and did not hold against the stills.)
  */
-export const SLEEVE_TILE_PULL = 0.13;
+export const SLEEVE_TILE_PULL = SLEEVE_TILE_FILM.pull;
 /** What the hand's program is handed for a piece drawn `stretch` times its built length (1 inside the reach). */
-export const sleeveTileStretch = (stretch: number): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - SLEEVE_TILE_PULL) : 1);
+export const sleeveTileStretch = (stretch: number, pull: number = SLEEVE_TILE_PULL): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - pull) : 1);
 /**
  * What the rough hand's program is given for the tile. `v0` and `perM` are the sheet's place along the arm as the
  * mesh's forearm lays it: v = v0 + perM * (metres up the arm).

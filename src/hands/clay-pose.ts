@@ -38,7 +38,7 @@ export interface ClayHandRig {
    * stretch of that piece as the hand's own material reads it (set with the pose; 1 inside the arm's reach), the
    * sheet's place along the forearm as the mesh lays it (v = v0 + perM * metres up the arm) and the tile itself.
    */
-  sleeveTile?: { stretch: { value: number }; v0: number; perM: number; tile: { value: THREE.Texture } };
+  sleeveTile?: { stretch: { value: number }; v0: number; perM: number; tile: { value: THREE.Texture }; pull: number };
   /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
    * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
@@ -395,11 +395,11 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture, of: SleeveTileOf):
           .replace(MAIN, `${SLEEVE_TILE_GLSL.fragmentHead}\n${MAIN}`)
           .replace(SLEEVE_TILE_GLSL.fragmentBefore, `${SLEEVE_TILE_GLSL.fragmentBody}\n\t${SLEEVE_TILE_GLSL.fragmentBefore}`);
       };
-      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${of.file}.${v0.toFixed(6)}.${perM.toFixed(6)}`;
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${of.file}.${of.fine.toFixed(4)}.${v0.toFixed(6)}.${perM.toFixed(6)}`;
       m.userData = m.userData ?? {};
       m.userData.sleeveTile = perM;
       m.needsUpdate = true;
-      out = { stretch, v0, perM, tile: held };
+      out = { stretch, v0, perM, tile: held, pull: of.pull };
     }
   });
   return out;
@@ -879,7 +879,7 @@ export function poseClayHand(
     // past the arm's reach the piece above the elbow is drawn longer along the arm's line (sleeve.ts, SLEEVE.farShortM)
     if (rig.upperArm?.restS) stretchUpTheArm(rig.upperArm.bone, rig.upperArm.restQ, rig.upperArm.restS, arm ? arm.stretch : 1);
     if (rig.sleeveWeave) rig.sleeveWeave.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
-    if (rig.sleeveTile) rig.sleeveTile.stretch.value = arm ? sleeveTileStretch(arm.stretch) : 1;
+    if (rig.sleeveTile) rig.sleeveTile.stretch.value = arm ? sleeveTileStretch(arm.stretch, rig.sleeveTile.pull) : 1;
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
