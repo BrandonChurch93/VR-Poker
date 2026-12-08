@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -260,7 +260,7 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
 };
 
 /** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side);
   const t = thingById(things, id);
@@ -269,7 +269,8 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
-  t.p = keepOut(pose.p, half, radiusOf(t));
+  // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
+  t.p = keepOut(pose.p, half, radiusOf(t), heads);
   t.q = qUnit(pose.q);
 };
 
