@@ -126,8 +126,13 @@ export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
  * is between the two MEASURED in a night (night.later, seed 1987): the cigar box pushed into it by the hand
  * that reaches gives it 0.37 m/s at most; the slowest of the hands' unit's tosses that meet it, the
  * lighter's, meets it at 0.93 m/s (the ashtray's at 1.16, and the bowl with no seat goes 89.8 mm).
+ *
+ * PUT BACK BY HAND (B3861 (1)): no hand sets a bowl down within 5 mm. The bowl standing free on the side
+ * table no farther than `takesM` from its place, and going no faster than `slideSpeed` (it is not on a way of
+ * its own: knocked, pushed), slides into its seat at `slideSpeed` (`drawToSeat`, each tick before the things
+ * are stepped). `takesM` and `slideSpeed` are the table's builder's numbers, read from no picture.
  */
-export const BOWL_SEAT = { nearM: 0.005, holdsUnder: 0.6, stillSpeed: 0.001 };
+export const BOWL_SEAT = { nearM: 0.005, holdsUnder: 0.6, stillSpeed: 0.001, takesM: 0.04, slideSpeed: 0.15 };
 const BOWL_SEAT_AT = placeOf("peanut_bowl").parts[0]!.at;
 export const inItsSeat = (t: Thing): boolean =>
   t.kind === "peanut_bowl" && t.where === "table" && t.heldBy === null && !tipped(t) &&
@@ -2495,9 +2500,29 @@ const isFreeSleeper = (flags: number): boolean => {
 export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
 
 /** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
+/** The bowl of peanuts standing near its seat slides into it (BOWL_SEAT, put back by hand). */
+const drawToSeat = (list: Thing[], tickHz: number): void => {
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || t.kind !== "peanut_bowl") continue;
+    if (t.where !== "table" || !isFree(t) || tipped(t)) continue;
+    const dx = BOWL_SEAT_AT[0] - t.p[0];
+    const dz = BOWL_SEAT_AT[1] - t.p[2];
+    if (dx > BOWL_SEAT.takesM || -dx > BOWL_SEAT.takesM || dz > BOWL_SEAT.takesM || -dz > BOWL_SEAT.takesM) continue;
+    const d = hyp2(dx, dz);
+    if (d <= BOWL_SEAT.nearM || d > BOWL_SEAT.takesM) continue;
+    if (hyp2(t.v[0], t.v[2]) > BOWL_SEAT.slideSpeed + 1e-6) continue;
+    const speed = Math.min(BOWL_SEAT.slideSpeed, d * tickHz);
+    t.v[0] = (dx / d) * speed;
+    t.v[2] = (dz / d) * speed;
+    wake(t);
+  }
+};
+
 export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number, headsSaid: HeadsSaid = NO_HEADS_SAID) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
+  drawToSeat(list, clock.tickHz);
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
   let awake = false;
   for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));

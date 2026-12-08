@@ -236,8 +236,8 @@ const PUT_BACK_TICKS = 181;
 const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
 
 describe("the bowl's seat on the side table (B3818, 2)", () => {
-  it(`in its seat or not: the bowl set ${BOWL_SEAT.nearM * 1000 - 2} mm from its place takes no push from a hand led level into it; set ${BOWL_SEAT.nearM * 1000 + 3} mm and 50 mm from its place it is pushed more than ${BOWL_STAYS_M * 1000} mm, as any thing`, () => {
-    const got = [BOWL_SEAT.nearM - 0.002, BOWL_SEAT.nearM + 0.003, 0.05].map((off) => {
+  it(`in its seat or not: the bowl set ${BOWL_SEAT.nearM * 1000 - 2} mm from its place takes no push from a hand led level into it; set ${BOWL_SEAT.takesM * 1000 + 10} mm and 80 mm from its place (farther than the seat takes it from, ${BOWL_SEAT.takesM * 1000} mm) it is pushed more than ${BOWL_STAYS_M * 1000} mm, as any thing`, () => {
+    const got = [BOWL_SEAT.nearM - 0.002, BOWL_SEAT.takesM + 0.01, 0.08].map((off) => {
       const n = table();
       n.step(5);
       const bowl = n.by("peanut_bowl");
