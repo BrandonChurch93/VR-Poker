@@ -541,6 +541,51 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
   });
 });
 
+describe("a held thing at Sal is at his head as drawn (src/shop/hears.ts, manAt; the lead's B2949)", () => {
+  it("the clippers, bought, taken and worked 0.19 m in front of Sal's face as drawn: the shop hears them at Sal (use.clippers.<what>.sal)", () => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = play(n, 150, id, "left");
+    n.leadAndWork("left", onSalsDrawnHead(world, [0, 0, 0], "face", 0.19), 40, 90);
+    // Where the held thing stood, tick by tick, against the middle of his head as drawn and against the table's
+    // stand-in eyes (src/scenes/table/layout.ts, eyesOf): the least of each over the ticks it was led and worked.
+    const eyes = eyesOf(world, "Sal");
+    let nearDrawn = Infinity;
+    let nearEyes = Infinity;
+    const heard: string[] = [];
+    let held = 0;
+    for (let i = 0; i < 300; i++) {
+      const got = play(n, 1, id, "left");
+      held += got.held;
+      heard.push(...got.heard);
+      const at = (world.hands as unknown as { more?: { left?: { thing?: { p?: Vec3 } } } }).more?.left?.thing?.p ?? world.things.list.find((t) => t.id === id)!.p;
+      const mid = world.men.Sal.headDrawn!.p;
+      if (world.hands.left.holds === id) {
+        nearDrawn = Math.min(nearDrawn, Math.hypot(at[0] - mid[0], at[1] - mid[1], at[2] - mid[2]));
+        nearEyes = Math.min(nearEyes, Math.hypot(at[0] - eyes[0], at[1] - eyes[1], at[2] - eyes[2]));
+      }
+    }
+    const says = `the hand held the clippers ${taken.held} ticks at the take and ${held} of 300 while it was led and worked; nearest the middle of Sal's head as drawn they stood ${(nearDrawn * 1000).toFixed(0)} mm, nearest the table's stand-in eyes ${(nearEyes * 1000).toFixed(0)} mm; the shop heard: ${[...taken.heard, ...heard].join(", ") || "nothing"}`;
+    console.log(`MEASURED the clippers in front of Sal's face as drawn: ${says}`);
+    // The row is a row of a thing held within the shop's reach of his head as drawn: under 0.35 m (the row's own
+    // number, not read from the shop's HEAD_REACH_M).
+    expect(nearDrawn, says).toBeLessThan(0.35);
+    expect(heard.filter((e) => /^use\.clippers\..*\.sal$/.test(e)).length, says).toBeGreaterThan(0);
+    // And at no other man.
+    expect(heard.filter((e) => /^use\.clippers\..*\.(vince|donnie)$/.test(e)), says).toEqual([]);
+  });
+});
+
 describe("a night the made-up player plays (autoplay): the shop hears nothing of his hands (the lead's B2828, 1)", () => {
   const nights: readonly [string, number][] = [
     ["night.first", 2],

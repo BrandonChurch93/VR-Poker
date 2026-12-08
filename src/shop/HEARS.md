@@ -116,6 +116,14 @@ The first table above is of af8eeb25, before this. Its rows of Sal ("a pat on Sa
 over Sal's crown", "… at the height of Sal's mouth is a pat") are led to his head as drawn now and no longer read
 `HEAD_TOUCH_M`; that table is NOT MEASURED again with the zones on the drawn head.
 
+A HELD thing is at Sal by the same head (`manAt`): within `HEAD_REACH_M` (0.4 m) of `headDrawn.p`, the middle of
+his head as drawn, where it was the table's stand-in eyes (`eyesOf`). MEASURED Dec 7, 2026, 6:49 to 6:50 PM MT, on
+cd110e06 + 23c4796a, the row "the clippers … worked 0.19 m in front of Sal's face as drawn" of
+tests/shop.by-hands.test.ts: the clippers stood 312 mm from the middle of his head as drawn and 457 mm from the
+stand-in eyes; before, the shop heard nothing; after, `use.clippers.sides.sal`. Sal's stand-in eyes stand 180 mm
+from `headDrawn.p` on tick 30. STATED: the middle of the head, not his eyes as drawn (no slice gives those); for
+Vince and Donnie `eyesOf` stays, 149 and 121 mm under the middle of their built heads on that tick.
+
 ## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2), for Vince and Donnie alone
 
 The hands' ball of a man's head stood at the table's stand-in eyes (`eyesOf`, the layout), 0.12 to 0.17 m under

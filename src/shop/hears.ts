@@ -98,11 +98,12 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
 //      has been open (at or under releasePinch) while the same hand held the same thing settled in its grip. The
 //      closing that took the thing is no work. A hand that holds by the pinch alone cannot work a thing; one that holds by the last
 //      three fingers, or a controller's squeeze, can.
-//   2. A thing is AT A MAN while it is within HEAD_REACH_M of his eyes (src/scenes/table/layout.ts, eyesOf).
+//   2. A thing is AT A MAN while it is within HEAD_REACH_M of the middle of his head as drawn (world.men.<man>
+//      .headDrawn.p; Sal), or of his stand-in eyes where his system writes none (src/scenes/table/layout.ts, eyesOf).
 //   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
 //      FLAME_REACH_M of the thing.
 
-/** How near a man's eyes a held thing is "at him", metres. */
+/** How near the middle of a man's head as drawn (or his stand-in eyes, see manAt) a held thing is "at him", metres. */
 export const HEAD_REACH_M = 0.4;
 /** How near the lit lighter in the other hand a held thing is in its flame, metres. */
 export const FLAME_REACH_M = 0.15;
@@ -148,12 +149,19 @@ const outOfHead = (h: DrawnHead, at: Vec3, margin: number): number => {
   return Math.hypot(d[0] / (h.halfM[0] + margin), d[1] / (h.halfM[1] + margin), d[2] / (h.halfM[2] + margin));
 };
 
-/** The man at whom a thing at this place is: the nearest whose eyes are within HEAD_REACH_M, or null. */
-export const manAt = (p: Vec3): ManName | null => {
+/**
+ * The man at whom a thing at this place is: the nearest whose head is within HEAD_REACH_M, or null. A man's head
+ * here is the middle of his head AS DRAWN where his system writes one (headDrawn.p; Sal today), else the table's
+ * stand-in eyes (layout, eyesOf; Vince and Donnie today, 149 and 121 mm under the middle of their built heads on
+ * tick 30 of night.later, seed 1987). Sal's stand-in eyes stand 180 mm from the middle of his head as drawn (the
+ * same tick; 151 mm behind it), so a thing 0.19 m in front of his face was 457 mm from them and at no man
+ * (MEASURED Dec 7, 2026, 6:49 PM MT, tests/shop.by-hands.test.ts).
+ */
+export const manAt = (world: Readonly<World>, p: Vec3): ManName | null => {
   let best: ManName | null = null;
   let least = HEAD_REACH_M;
   for (const man of MEN) {
-    const d = dist(p, eyesOf(man));
+    const d = dist(p, drawnHeadOf(world, man)?.p ?? eyesOf(man));
     if (d <= least) {
       least = d;
       best = man;
@@ -284,7 +292,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       mem.armed[side] = null;
     }
     const here = placeOf(side, thing);
-    const man = manAt(here);
+    const man = manAt(world, here);
     const came = man !== null && mem.at.get(id) !== man;
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
@@ -373,7 +381,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     const thing = world.things.list.find((t) => t.id === row.id);
     if (!thing) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(isPlace(held) ? held : thing.p);
+    const man = manAt(world, isPlace(held) ? held : thing.p);
     if (man === null) continue;
     const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
     if (mem.poured.has(key)) continue;
