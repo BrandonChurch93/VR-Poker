@@ -68,15 +68,11 @@ export const headDrawnKind = (made: HeadDrawn | undefined | null): "egg" | "ball
   return Number.isFinite(made.radiusM) && made.radiusM > 0 ? "ball" : null;
 };
 
-/** The same two readings with `next` handed in, so that a caller reads headDrawn.next ONCE (it may be a sum made when it is read). */
-export const headDrawnMiddleOf = (made: HeadDrawn, next: HeadDrawn["next"]): Readonly<Vec3> => (next && finite(next.p, 3) ? next.p : made.p);
-export const headDrawnTurnOf = (made: HeadDrawn, next: HeadDrawn["next"]): Readonly<Quat> | undefined => (next && finite(next.p, 3) && finite(next.q, 4) ? next.q : made.q);
-
 /** Where the hands' step reads the head's middle: headDrawn.next.p when it is written and finite, else headDrawn.p. */
-export const headDrawnMiddle = (made: HeadDrawn): Readonly<Vec3> => headDrawnMiddleOf(made, made.next);
+export const headDrawnMiddle = (made: HeadDrawn): Readonly<Vec3> => (made.next && finite(made.next.p, 3) ? made.next.p : made.p);
 
 /** The turn the hands' step reads: headDrawn.next.q when next.p and it are written and finite, else headDrawn.q. */
-export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => headDrawnTurnOf(made, made.next);
+export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => (made.next && finite(made.next.p, 3) && finite(made.next.q, 4) ? made.next.q : made.q);
 
 /**
  * THE GATE (the lead's B3099, Dec 7, 2026): the hands read a man's head only where a hand can reach it, on a call
@@ -94,3 +90,53 @@ export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {
 };
 
 export { eggDepth } from "./egg";
+
+/** What one reading of a man's row gives the hands' step: the kind, and for a kind that is not null the middle, the turn and the half sizes (an "egg") or the radius (a "ball"). */
+export interface HeadRead {
+  kind: "egg" | "ball" | null;
+  p: Readonly<Vec3> | undefined;
+  q: Readonly<Quat> | undefined;
+  halfM: Readonly<Vec3> | undefined;
+  radiusM: number;
+}
+
+/**
+ * ONE READING OF world.men.<man>.headDrawn FOR THE HANDS' STEP, into `into` (nothing is made). The row's headDrawn
+ * is asked once and its next once, and of the rest only what is used: Sal's is a read summed when it is asked (Sal's
+ * second's mail of 7:56 PM MT, Dec 7, 2026: p, q or mouth make one sum, next makes its own, halfM and radiusM make
+ * none), so where next carries the middle and the turn, p and q are not asked at all. The middle is next.p where
+ * that is written and finite, else p; the turn is next.q where next.p and it are finite, else q. An "egg" where the
+ * half sizes are finite and over 0 and the turn finite; else a "ball" where radiusM is finite and over 0; else null.
+ * The same as headDrawnKind, headDrawnMiddle and headDrawnTurn give for every row whose p and q are finite.
+ */
+export const readHeadDrawn = (row: unknown, into: HeadRead): HeadRead => {
+  into.kind = null;
+  into.p = undefined;
+  into.q = undefined;
+  into.halfM = undefined;
+  into.radiusM = NaN;
+  const made = (row as { headDrawn?: HeadDrawn } | undefined | null)?.headDrawn;
+  if (!made) return into;
+  const next = made.next;
+  const nextP = next && finite(next.p, 3) ? next.p : undefined;
+  const p = nextP ?? made.p;
+  if (!finite(p, 3)) return into;
+  const half = made.halfM;
+  if (finite(half, 3) && half![0] > 0 && half![1] > 0 && half![2] > 0) {
+    const q = nextP && finite(next!.q, 4) ? next!.q : made.q;
+    if (finite(q, 4)) {
+      into.kind = "egg";
+      into.p = p;
+      into.q = q;
+      into.halfM = half;
+      return into;
+    }
+  }
+  const r = made.radiusM;
+  if (Number.isFinite(r) && r > 0) {
+    into.kind = "ball";
+    into.p = p;
+    into.radiusM = r;
+  }
+  return into;
+};

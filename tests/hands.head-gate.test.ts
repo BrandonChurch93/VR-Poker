@@ -14,8 +14,9 @@
 //   2. inside the gate the solid is what it was before the gate, written out here the long way from the row: the
 //      ellipsoid at headDrawn.next where that is written, at headDrawn where it is not; the ball for p and radiusM
 //      alone; the ball at world.men.<man>.head with neither; for each man, with the left wrist and with the right
-//      (this row passes before the gate and after it); and, a row of its own, headDrawn is read once on a call and
-//      its next once;
+//      (this row passes before the gate and after it); and, a row of its own, headDrawn is asked once on a call and
+//      its next once, p and q only where next does not carry them (Sal's second, 7:56 PM MT: on his row p, q or
+//      mouth make one sum, next makes its own, halfM and radiusM none);
 //   3. the gate's edge: open 1 micrometre inside 0.6 m, shut 1 micrometre outside;
 //   4. a night does not begin with the last one's places: on the first call of another world, or of the same world at
 //      an earlier tick, the three heads' solids stand as they are first made (balls of the men's radii at the
@@ -61,10 +62,10 @@ const made = async () => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   night.engine.step(5);
   const world = night.engine.world;
-  const reads: Record<Man, { headDrawn: number; head: number; next: number }> = {
-    Sal: { headDrawn: 0, head: 0, next: 0 },
-    Vince: { headDrawn: 0, head: 0, next: 0 },
-    Donnie: { headDrawn: 0, head: 0, next: 0 },
+  const reads: Record<Man, { headDrawn: number; head: number; next: number; p: number; q: number }> = {
+    Sal: { headDrawn: 0, head: 0, next: 0, p: 0, q: 0 },
+    Vince: { headDrawn: 0, head: 0, next: 0, p: 0, q: 0 },
+    Donnie: { headDrawn: 0, head: 0, next: 0, p: 0, q: 0 },
   };
   const rows = {} as Record<Man, Row>;
   for (const man of HEAD_BALL_MEN) {
@@ -99,17 +100,19 @@ const made = async () => {
     world.hands[side].wrist = { p: [p[0], p[1], p[2]], q: [0, 0, 0, 1] };
   };
   const headOf = (man: Man): Ball => tablePort.solids(world).find((s) => s.name === `${man}.head`) as Ball;
-  /** headDrawn with its `next` read through the man's counter. */
+  /** headDrawn with its `next`, its p and its q read through the man's counters (Sal's is summed when p, q or next is asked). */
   const counted = (man: Man, m: Made): Made => {
-    const next = m.next;
     const out = { ...m } as Made;
-    Object.defineProperty(out, "next", {
-      enumerable: true,
-      get: () => {
-        reads[man].next++;
-        return next;
-      },
-    });
+    for (const key of ["next", "p", "q"] as const) {
+      const value = m[key];
+      Object.defineProperty(out, key, {
+        enumerable: true,
+        get: () => {
+          reads[man][key]++;
+          return value;
+        },
+      });
+    }
     return out;
   };
   const sum = () => HEAD_BALL_MEN.map((man) => reads[man].headDrawn + reads[man].head);
@@ -200,7 +203,14 @@ describe("the hands read a man's head only where a hand can reach it (the lead's
             else expect(got.q, `${where}: no turn`).toBeUndefined();
           } else {
             expect(reads[man].headDrawn - before.headDrawn, `${where}: reads of headDrawn by one call`).toBe(1);
-            if (c.row && Number.isFinite(c.row.p[0])) expect(reads[man].next - before.next, `${where}: reads of headDrawn.next by one call`).toBe(1);
+            if (!c.row) continue;
+            expect(reads[man].next - before.next, `${where}: reads of headDrawn.next by one call`).toBe(1);
+            // p and q are asked only where next does not carry them (each is a sum of its own on Sal's row)
+            const nextP = c.row.next !== undefined && Number.isFinite(c.row.next.p[0]);
+            const nextQ = nextP && c.row.next!.q !== undefined;
+            expect(reads[man].p - before.p, `${where}: reads of headDrawn.p by one call`).toBe(nextP ? 0 : 1);
+            const egg = c.row.halfM !== undefined && (nextP || Number.isFinite(c.row.p[0]));
+            expect(reads[man].q - before.q, `${where}: reads of headDrawn.q by one call`).toBe(egg && !nextQ ? 1 : 0);
           }
         }
       }
@@ -211,7 +221,7 @@ describe("the hands read a man's head only where a hand can reach it (the lead's
     await inside("solid");
   });
 
-  it("inside the gate headDrawn is read once on a call and its next once", async () => {
+  it("inside the gate headDrawn is asked once on a call and its next once, p and q only where next does not carry them", async () => {
     await inside("reads");
   });
 
