@@ -262,7 +262,7 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
 /** What a hand holds goes where the hand is. */
 export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
-  if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side);
+  if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
   const t = thingById(things, id);
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.

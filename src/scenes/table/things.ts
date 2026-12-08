@@ -167,9 +167,9 @@ export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({
  * head for a thing that reaches into the head's heights. To a thing held in the player's hand (`keepOut` as
  * queries.ts's `carry` calls it with the step's list, and `insideASolid` with the shapes) it is the same two:
  * the post under his shoulders, the head over them; dipped into the head from above by no more than
- * `SIM.dipM` it lies on the head, else it is outside the head's nearest side (`outOfHead`). To a thing laid,
- * to a card of the fan in the hand (cards.ts), and to a thing sent on a way it is still the post at every
- * height (`keepOut` with no list, letgo.ts's ways round a man).
+ * `SIM.dipM` it lies on the head, else it is outside the head's nearest side (`outOfHead`). So too each card of
+ * the fan in the player's hand (cards.ts, `poseFan` from `carry`). To a thing laid, to a man's own fan, and to
+ * a thing sent on a way it is still the post at every height (`keepOut` with no list, letgo.ts's ways round a man).
  *
  * The head is the ellipsoid of those half sizes, turned by q about p. A thing is, as everywhere in this
  * file, an upright round thing. Cut level at a height y over its middle the ellipsoid is one ellipse (`a`,
