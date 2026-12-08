@@ -124,10 +124,29 @@ interface DrawnHead {
   q: readonly [number, number, number, number];
   halfM: Vec3;
 }
-const drawnHeadOf = (world: Readonly<World>, man: ManName): DrawnHead | null => {
+/**
+ * HOW NEAR a place must be to a man's stand-in head (world.men.<man>.head, or the layout's eyes) before the shop
+ * asks for his head as drawn, metres. Why there is such a number: since Sal's second's 80f8c892 headDrawn is a
+ * read, and asking for its p or q makes his sum of that tick; asked for both hands on every tick it cost 34.7 s of
+ * a 104.8 s run of tests/table.dealjoin.test.ts (MEASURED Dec 7, 2026, 8:29 to 8:37 PM MT). halfM asks no sum.
+ * The reason for the number: the middle of Sal's head as drawn stood 290.3 mm from world.men.Sal.head at the most,
+ * in a serve and out of one (MEASURED 7:23 PM MT, night.later seed 1987, the clippers bought); the zone reaches
+ * 242.9 + 85 mm from that middle (halfM's largest and HEAD_MARGIN_M): 618 mm in all, and a thing is at him within
+ * HEAD_REACH_M of the middle, 690 mm in all. 0.75 is over both. The wrists of a night at rest stood 998 mm from
+ * world.men.Sal.head at the nearest (8:39 PM MT, 600 ticks). UNKNOWN: the lean of his take-off (Sal's second's,
+ * not yet in his sum); if it leans him over 60 mm further than the serve, this number is too small.
+ * tests/shop.drawnhead-asks.test.ts holds both sides.
+ */
+export const DRAWN_HEAD_ASK_M = 0.75;
+/** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
+const FAR = "far" as const;
+const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => {
   const h = world.men?.[man]?.headDrawn;
-  if (!h || !isPlace(h.p) || !isPlace(h.halfM) || !Array.isArray(h.q) || h.q.length !== 4) return null;
-  if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n)) || !h.halfM.every((n) => n > 0)) return null;
+  if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
+  const standIn = world.men?.[man]?.head;
+  if (dist(near, isPlace(standIn) ? standIn : eyesOf(man)) > DRAWN_HEAD_ASK_M) return FAR;
+  if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
+  if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   return h;
 };
 /** A place of the room in the drawn head's own axes, metres from its middle (the turn `q` undone). */
@@ -161,7 +180,9 @@ export const manAt = (world: Readonly<World>, p: Vec3): ManName | null => {
   let best: ManName | null = null;
   let least = HEAD_REACH_M;
   for (const man of MEN) {
-    const d = dist(p, drawnHeadOf(world, man)?.p ?? eyesOf(man));
+    const drawn = drawnHeadOf(world, man, p);
+    if (drawn === FAR) continue;
+    const d = dist(p, drawn?.p ?? eyesOf(man));
     if (d <= least) {
       least = d;
       best = man;
@@ -427,7 +448,9 @@ export const CHEEK_BELOW_EYES_M = 0.15;
  * stand-in eyes for a man with no body.
  */
 const overMiddle = (world: Readonly<World>, man: ManName, at: Vec3): number => {
-  const drawn = drawnHeadOf(world, man);
+  const drawn = drawnHeadOf(world, man, at);
+  // Too far from his head for it to be asked for: over no part of it (a hand held back at the rest of him).
+  if (drawn === FAR) return -Infinity;
   if (drawn) return inHeadsAxes(drawn, at)[1];
   const head = world.men?.[man]?.head;
   return at[1] - (isPlace(head) ? head[1] : eyesOf(man)[1]);
@@ -507,9 +530,9 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
       // round the middle of his built head.
       let least = 1;
       for (const name of MEN) {
-        const drawn = drawnHeadOf(world, name);
+        const drawn = drawnHeadOf(world, name, real);
         const head = world.men?.[name]?.head;
-        const out = drawn ? outOfHead(drawn, real, HEAD_MARGIN_M) : isPlace(head) ? dist(real, head) / HEAD_TOUCH_M : Infinity;
+        const out = drawn === FAR ? Infinity : drawn ? outOfHead(drawn, real, HEAD_MARGIN_M) : isPlace(head) ? dist(real, head) / HEAD_TOUCH_M : Infinity;
         if (out <= least) {
           least = out;
           man = name;
