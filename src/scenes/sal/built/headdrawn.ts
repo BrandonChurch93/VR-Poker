@@ -63,7 +63,13 @@ import {
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
-import { TAKE_OFF_TICKS, takeOffLeanAt, type ShopTakeOff } from "./takeoff";
+import {
+  TAKE_OFF_TICKS,
+  takeOffLeanAt,
+  takeOffSideOf,
+  takeOffTrunkYawRad,
+  type ShopTakeOff,
+} from "./takeoff";
 
 type Q = [number, number, number, number];
 const STEP = 13;
@@ -302,12 +308,25 @@ export const serveLeanOf = (
   plan: Plan,
   toRoom: (v: Vec3) => Vec3,
   seen?: Readonly<TakeOffSeen> | null,
-): number => {
+): number => leanAndYawOf(world, tick, c, plan, toRoom, seen).lean;
+const NO_LEAN = { lean: 0, yaw: 0 };
+/**
+ * The lean, and with it the turn of his chest that a take-off's lean brings (C, a trial, the lead's B3795 (3);
+ * ./takeoff.ts `takeOffTrunkYawRad`): the drawer lays it with the shoulders' yaw, and so does the sum.
+ */
+const leanAndYawOf = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  plan: Plan,
+  toRoom: (v: Vec3) => Vec3,
+  seen?: Readonly<TakeOffSeen> | null,
+): { lean: number; yaw: number } => {
   const man: ServingMan = world.men.Sal;
   // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
   const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
   if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
-    return 0;
+    return NO_LEAN;
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
@@ -344,7 +363,7 @@ export const serveLeanOf = (
     // As the drawer: a take-off's lean is its own while its plan runs (its 228 ticks); else the lean of a serve
     // another action has cut, on its way out.
     const age = safeTick - takeOff.since;
-    if (age >= 0 && age < TAKE_OFF_TICKS.rest)
+    if (age >= 0 && age < TAKE_OFF_TICKS.rest) {
       leanRad = takeOffLeanAt(
         takeOff,
         things,
@@ -352,8 +371,14 @@ export const serveLeanOf = (
         shoulders(),
         headSteps.palmReachM,
       );
+      const lean = Math.max(0, Math.min(MAX_LEAN_RAD, leanRad));
+      return {
+        lean,
+        yaw: takeOffTrunkYawRad(lean, takeOffSideOf(takeOff, things)),
+      };
+    }
   }
-  return Math.max(0, Math.min(MAX_LEAN_RAD, leanRad));
+  return { lean: Math.max(0, Math.min(MAX_LEAN_RAD, leanRad)), yaw: 0 };
 };
 
 const FIRST = headSteps.poses.first as Readonly<Record<string, number>>;
@@ -594,6 +619,8 @@ type Laid = {
   Qh: Q;
   look: number;
   shoulderLook: number;
+  /** The turn of his chest a take-off's lean brings, radians (C, a trial). */
+  takeYaw: number;
   seatTurn: Q;
   toRoom: (v: Vec3) => Vec3;
   seat: Seat;
@@ -635,7 +662,14 @@ const laidAt = (
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
   // The serve's lean, before the face player is asked (see above): about spine_1, about the room's +x.
-  const lean = serveLeanOf(world, tick, c, plan, toRoom, o.takeOffSeen);
+  const { lean, yaw: takeYaw } = leanAndYawOf(
+    world,
+    tick,
+    c,
+    plan,
+    toRoom,
+    o.takeOffSeen,
+  );
   if (lean > 1e-5) {
     const about = qAbout(qTurn(qBack(seatTurn), [1, 0, 0]), lean);
     const leaned = (v: Vec3): Vec3 =>
@@ -652,7 +686,19 @@ const laidAt = (
     up: qTurn(seatTurn, qTurn(bare, [0, 1, 0])),
     eyeHalfM: headSteps.eyeHalfM,
   };
-  return { plan, C, N, H, Qh, look, shoulderLook, seatTurn, toRoom, seat };
+  return {
+    plan,
+    C,
+    N,
+    H,
+    Qh,
+    look,
+    shoulderLook,
+    takeYaw,
+    seatTurn,
+    toRoom,
+    seat,
+  };
 };
 // THE LINE HE SAYS (the lead's B3208 (2)). The drawer's face player is given the file of the line he says, and
 // lays its nods and lifts on his head's pitch and its beats on his breath's depth (src/faces/face.ts, live.ts
@@ -956,7 +1002,10 @@ export const headDrawnAt = (
         );
   const headAt = add(N, qTurn(part, sub(H, N)));
   const middle = add(headAt, qTurn(qMul(turn, Qh), MIDDLE));
-  const yaw = qAbout(UP, face.shoulders.yaw * shoulderLook);
+  const yaw = qAbout(
+    UP,
+    face.shoulders.yaw * shoulderLook + laid.takeYaw,
+  );
   const rise =
     SAL.idle.breathM *
     Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) *
