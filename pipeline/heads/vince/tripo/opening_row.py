@@ -2,7 +2,10 @@
 """opening_row.py <work of lip_crest_lit.sh on a pair> <the copy of F2's laughing face, png> <out json>
 
 The mouth's opening at the laugh's still against the copy's (lead's B3337 (1): what a trial does at the laugh's own
-weights, the opening's height against F2's). Printed, with no bar: the laugh's weights are not this tool's to set.
+weights, the opening's height against F2's). The bar is the lead's (B3798 (2)): the height at the middle over the
+width, at the laugh's peak, inside theBarHeightAtTheMiddleOverTheWidth on both tiers; "met" is written per tier and the
+tool ends with 1 where a tier is outside. The laugh's weights are not this tool's to set: the still it reads is the one
+lip_crest_lit.sh draws on the game's tree it is given, and that tree's commit stands in that still's own record.
 
 On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both tiers: the opening is the px of the mouth's
 own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining,
@@ -21,7 +24,7 @@ from scipy.ndimage import label
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import upper_lip_row as U
-K = {"copyMouthBox": [500, 525, 705, 612], "copyDarkUnderLum": 90, "theSeatStandsToOneSideDeg": 17.8}
+K = {"copyMouthBox": [500, 525, 705, 612], "copyDarkUnderLum": 90, "theSeatStandsToOneSideDeg": 17.8, "theBarHeightAtTheMiddleOverTheWidth": [0.23, 0.29]}
 
 
 def read(op, row):
@@ -51,6 +54,9 @@ def copy(png):
 if __name__ == "__main__":
     work, png, outp = sys.argv[1:4]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K, "theCopy": copy(png), "tiers": {t: pair(work, t) for t in ("film", "rough")}}
+    lo, hi = K["theBarHeightAtTheMiddleOverTheWidth"]
+    rec["met"] = {t: bool(rec["tiers"][t] is not None and lo <= rec["tiers"][t]["heightAtTheMiddleAsAShareOfTheWidth"] <= hi) for t in ("film", "rough")}
     json.dump(rec, open(outp, "w"), indent=1)
-    for k in ("film", "rough"): print("opening_row", k, json.dumps(rec["tiers"][k]))
+    for k in ("film", "rough"): print("opening_row", k, "MET" if rec["met"][k] else "NOT MET", "inside %s to %s" % (lo, hi), json.dumps(rec["tiers"][k]))
     print("opening_row the copy", json.dumps(rec["theCopy"]))
+    sys.exit(0 if all(rec["met"].values()) else 1)
