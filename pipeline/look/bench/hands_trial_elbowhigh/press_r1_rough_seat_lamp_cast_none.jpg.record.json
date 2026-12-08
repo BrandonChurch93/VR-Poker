@@ -1,0 +1,140 @@
+{
+ "made": "Dec 8, 2026, 12:51 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "f21c901e74c87323f77b9de3eb03684754ca4fe8",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:40:60:-60:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); one still from the eyes in the seat with only world.light.lamp seen and no shape casting: set for this one drawing and put back after (a print; nothing of the page's code changed)",
+ "tier": "rough",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "pat:40:60:-60:20",
+  "tick": 420,
+  "ticksLed": 20,
+  "ticksHeld": 399,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.0035074443784477148,
+    1.2105418060019493,
+    -0.7082110095426059
+   ],
+   "q": [
+    0.05516778324864847,
+    0.0007889337836834757,
+    -4.359012508216824e-05,
+    0.9984767855963483
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  },
+  "askedWrist": [
+   0.14126529356822434,
+   1.2590033862818464,
+   -0.5968154936868999
+  ],
+  "askedWristTurn": [
+   0.5757828410869847,
+   0.2624901226292145,
+   -0.43441591925217454,
+   0.6409803932509857
+  ],
+  "rightWrist": [
+   0.1512825,
+   1.2602507,
+   -0.5907068
+  ],
+  "rightWristTurn": [
+   0.5757828,
+   0.2624901,
+   -0.4344159,
+   0.6409804
+  ],
+  "pat": {
+   "fwdDeg": 40,
+   "sideDeg": 60,
+   "turnDeg": -60,
+   "heelDeg": 20
+  },
+  "wristFromAskedM": 0.011798998040879262,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "face",
+   "speed": 0.0289837,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.12783058757220123,
+   1.3140914377699615,
+   -0.6260585524779957
+  ],
+  "closeCamera": {
+   "place": [
+    -0.049852092282522215,
+    1.262872608877821,
+    -0.21580802311019398
+   ],
+   "aim": [
+    0.12783058757220123,
+    1.3140914377699615,
+    -0.6260585524779957
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    -0.06994626297095016,
+    1.6810687781207998,
+    -0.45661254615663993
+   ],
+   "aim": [
+    0.12783058757220123,
+    1.3140914377699615,
+    -0.6260585524779957
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "lamp": {
+  "lamp": {
+   "name": "world.light.lamp",
+   "intensity": 4.10736,
+   "at": [
+    0,
+    1.61,
+    0
+   ],
+   "castShadow": true
+  },
+  "shapes": 139,
+  "casting": 19,
+  "players": [
+   "left_hand",
+   "left_watch_dial (casts none as the page has it)",
+   "right_hand"
+  ]
+ },
+ "afterTheStill": {
+  "casting": 0,
+  "playersCasting": 0,
+  "lit": [
+   "world.light.lamp"
+  ]
+ },
+ "jpeg": "q90 of the tool's PNG, 1360 x 765"
+}
