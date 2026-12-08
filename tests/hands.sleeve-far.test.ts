@@ -31,6 +31,16 @@
 // page poses it, the ring of the built sleeve where its cloth begins to thin (24 points, SLEEVE.endM - SLEEVE.thinM
 // up the built arm), carried by that bone, has no point in the seat's picture, and its middle lies where armEnd reads
 // it, to 1e-6 m.
+// THE FOURTH ROW, A TRIAL (the lead's B3882 (1), 11:01 AM MT: "the cloth's picture places scaled along the sleeve by
+// the same factor, so the weave repeats and is not stretched"): at the same press the film tier's right hand, posed
+// as the page poses it, carries for its denim a rule that lays the cloth's pictures again along the piece above the
+// elbow where that piece is drawn longer. Held: the hand's rig names the rule (sleeveWeave); the stretch it hands
+// the program is armAim's at this wrist (above 1 here); the picture's rate along the built arm that the rule
+// carries is the mesh's own (the second picture place's change from the lowest ring above the elbow's blend to the
+// highest below the end's own ring, over the built metres between, to 3 in 100); and the denim's program, given a program with three's own
+// place for the picture places, comes back with the stretch as a uniform and the base picture's place moved. The
+// rough tier's hand names no such rule: its one sheet holds the sleeve as an island (not read as a fault here).
+// What the row does not read: the picture itself (a sheet by lot is the reading of that).
 // What this file does not read: whether a solid thing stands between the eyes and the sleeve's end (the lead's "or
 // ends behind a solid thing"); a row for that is written when a mend takes that road.
 import fs from "node:fs";
@@ -43,7 +53,7 @@ import { config } from "../src/core/config";
 import type { HandSide, Quat, Vec3, World } from "../src/core/world";
 import { captureClayHandRest, poseClayHand } from "../src/hands/clay-pose";
 import { qConj, rot } from "../src/hands/math";
-import { SLEEVE, armEnd, shoulderOf, type ArmPose } from "../src/hands/sleeve";
+import { SLEEVE, armAim, armEnd, shoulderOf, type ArmPose } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 import { PAGE_EYES_TURN } from "../pipeline/look/bench/hands_tools/press_read";
@@ -184,6 +194,65 @@ describe("the sleeve's end at the night's own farthest reach, from the seat (the
       console.log(`[sleeve-far] the press at P5, the rough right hand as posed: the ring where the cloth begins to thin, by the bone: ${inPicture} of 24 points in the seat's picture; its middle ${far(middle, wrist.p).toFixed(3)} m from the wrist at x ${at.x.toFixed(3)}, y ${at.y.toFixed(3)}, ${far(middle, read).toExponential(2)} m from where armEnd reads it; the bone's scale (${bone.scale.toArray().map((x) => x.toFixed(3)).join(", ")})`);
       expect(far(middle, read), "the ring's middle by the bone, off armEnd's, metres").toBeLessThanOrEqual(1e-6);
       expect(inPicture, "points of the ring where the cloth begins to thin, as drawn, in the seat's picture at the press").toBe(0);
+    } finally {
+      g.window = had.window;
+      g.self = had.self;
+      g.createImageBitmap = had.createImageBitmap;
+    }
+  });
+  it("a trial (B3882 (1)), the same press, the film tier's right hand posed as the page poses it: its denim carries the rule that lays the cloth's pictures again along the longer piece, at the mesh's own rate and the arm's own stretch; the rough tier's names none", async () => {
+    const g = globalThis as Record<string, unknown>;
+    const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
+    g.window = globalThis;
+    g.self = globalThis;
+    g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+    try {
+      const head = { c: [-0.003364989763992519, 1.176147396332648, -0.6450213140422332] as Vec3, q: [0.19191220546393908, 0.000910070333826499, -0.0001779616159976018, 0.9814116595474182] as Quat, half: [0.1643, 0.2429, 0.1821] as Vec3 };
+      const wrist: ArmPose = {
+        p: [0.07800439130794048, 1.2544922159921648, -0.45064587525848954],
+        q: [0.6379769604268616, 0.15705188129224912, -0.2538988665680705, 0.7098277749584874],
+        heads: [{ c: head.c, r: Math.max(...head.half), q: head.q, half: head.half }],
+      };
+      type Weave = { stretch: { value: number }; perM: Record<string, number> };
+      const hand = async (tier: "film" | "rough") => {
+        const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/right-hand.${tier}.glb`));
+        const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
+        const rig = captureClayHandRest(root);
+        poseClayHand(rig, "right", wrist, 0, [0, 0, 0, 0, 0]);
+        return { root, weave: (rig as unknown as { sleeveWeave?: Weave }).sleeveWeave };
+      };
+      const film = await hand("film");
+      const rough = await hand("rough");
+      const stretch = armAim("right", wrist, config).stretch;
+      // the mesh's own rate: the denim's mesh, the lowest and the highest ring above the elbow's blend
+      let own = NaN, name = "", programHas = false, uniformIs = NaN;
+      film.root.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh || /_shadow/i.test(mesh.name)) return;
+        const material = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).find((m) => /denim/i.test(m.name));
+        const at = mesh.geometry.getAttribute("position"), uv = mesh.geometry.getAttribute("uv");
+        if (!material || !at || !uv) return;
+        let lo = Infinity, hi = -Infinity;
+        // the end's own ring is left out: the cap's points lie on it with picture places of their own
+        for (let i = 0; i < at.count; i++) { const z = at.getZ(i); if (z > SLEEVE.forearmM + SLEEVE.elbowBlendM && z < SLEEVE.endM - 1e-3) { lo = Math.min(lo, z); hi = Math.max(hi, z); } }
+        if (!(hi > lo)) return;
+        const mean = (z0: number): number => { let n = 0, sum = 0; for (let i = 0; i < at.count; i++) if (Math.abs(at.getZ(i) - z0) < 1e-4) { n++; sum += uv.getY(i); } return sum / n; };
+        own = (mean(hi) - mean(lo)) / (hi - lo);
+        name = material.name;
+        const program = { vertexShader: "#include <uv_pars_vertex>\nvoid main() {\n\t#include <uv_vertex>\n}", fragmentShader: "void main() {\n\t#include <clipping_planes_fragment>\n}", uniforms: {} as Record<string, { value: unknown }> };
+        (material.onBeforeCompile as unknown as (s: typeof program, r: unknown) => void)(program, null);
+        programHas = program.vertexShader.includes("uniform float uSleeveStretch;") && /vMapUv \+= /.test(program.vertexShader);
+        uniformIs = Number(program.uniforms.uSleeveStretch?.value);
+      });
+      const carried = film.weave?.perM[name];
+      console.log(`[sleeve-far] a trial, the cloth's pictures laid again: the film right hand at P5: the rig ${film.weave ? "names" : "does not name"} the rule; the arm's stretch ${stretch.toFixed(3)}, handed to the program ${film.weave ? film.weave.stretch.value.toFixed(3) : "(none)"}, the program's uniform ${Number.isNaN(uniformIs) ? "(none)" : uniformIs.toFixed(3)}; the picture's rate along the built arm: the mesh's own ${own.toFixed(3)} per metre (${name || "no denim"}), carried ${carried === undefined ? "(none)" : carried.toFixed(3)}; the program has the rule: ${programHas}; the rough right hand ${rough.weave ? "names" : "does not name"} the rule`);
+      expect(film.weave, "the film hand's rig names the rule (sleeveWeave)").toBeDefined();
+      expect(stretch, "the arm's stretch at the press").toBeGreaterThan(1);
+      expect(film.weave!.stretch.value, "the stretch handed to the program").toBeCloseTo(stretch, 9);
+      expect(Math.abs(carried! / own - 1), "the rate the rule carries, off the mesh's own, as a share").toBeLessThanOrEqual(0.03);
+      expect(programHas, "the denim's program has the uniform and moves the base picture's place").toBe(true);
+      expect(uniformIs, "the program's uniform is the rig's").toBeCloseTo(stretch, 9);
+      expect(rough.weave, "the rough hand's rig names no such rule").toBeUndefined();
     } finally {
       g.window = had.window;
       g.self = had.self;
