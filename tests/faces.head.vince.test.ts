@@ -1134,14 +1134,36 @@ for (const tier of ["film", "rough"] as const) {
           else places.set(k, [i]);
         }
         const doubled = [...places.values()].filter((l) => l.length > 1);
-        // the doubled places all stand on one ring about the ball's own +z: one angle from +z, to a hundredth of a degree
-        const angles = doubled.map((l) => { const i = l[0]!; return (Math.acos(P[3 * i + 2]! / Math.hypot(P[3 * i]!, P[3 * i + 1]!, P[3 * i + 2]!)) * 180) / Math.PI; });
+        // The doubled places all stand on one ring: one angle, to a hundredth of a degree, from the axis fitted through them
+        // (the plane through the places by least squares, n with n . p = 1 for every place p; the axis is n's direction).
+        // Until f1f2fde5's pair the ring was asked about the ball's own +z. Lead's B2502 (2) turns each ball's node onto the
+        // painted dark's middle and the cap's points back by the same, so +z stands off the ring's axis on purpose. Lead's
+        // B3121 (3): the ring is asked about its own axis, and +z stands off that axis by the degrees the build writes
+        // (fit_head.json, eyeballs.forwardOnTheDarkMiddle.<ball>.darkMiddleOffTheWallsAxisDeg; 0 where the build made no such
+        // turn), to 0.01. fit_head.json is read beside the head files, else beside the pair in pipeline/heads/vince/tripo/built.
+        let a00 = 0, a01 = 0, a02 = 0, a11 = 0, a12 = 0, a22 = 0, b0 = 0, b1 = 0, b2 = 0;
+        for (const l of doubled) {
+          const i = l[0]!;
+          const x = P[3 * i]!, y = P[3 * i + 1]!, z = P[3 * i + 2]!;
+          a00 += x * x; a01 += x * y; a02 += x * z; a11 += y * y; a12 += y * z; a22 += z * z; b0 += x; b1 += y; b2 += z;
+        }
+        const det = a00 * (a11 * a22 - a12 * a12) - a01 * (a01 * a22 - a12 * a02) + a02 * (a01 * a12 - a11 * a02);
+        const nx = (b0 * (a11 * a22 - a12 * a12) - a01 * (b1 * a22 - a12 * b2) + a02 * (b1 * a12 - a11 * b2)) / det;
+        const ny = (a00 * (b1 * a22 - a12 * b2) - b0 * (a01 * a22 - a12 * a02) + a02 * (a01 * b2 - b1 * a02)) / det;
+        const nz = (a00 * (a11 * b2 - b1 * a12) - a01 * (a01 * b2 - b1 * a02) + b0 * (a01 * a12 - a11 * a02)) / det;
+        const nl = Math.hypot(nx, ny, nz);
+        const axis = [nx / nl, ny / nl, nz / nl] as const;
+        const angles = doubled.map((l) => { const i = l[0]!; return (Math.acos((P[3 * i]! * axis[0] + P[3 * i + 1]! * axis[1] + P[3 * i + 2]! * axis[2]) / Math.hypot(P[3 * i]!, P[3 * i + 1]!, P[3 * i + 2]!)) * 180) / Math.PI; });
         const spread = angles.length ? Math.max(...angles) - Math.min(...angles) : 0;
-        console.log(`faces: Vince's ${tier} head, ${name}: ${n} points, least (stored normal . outward from the node's origin) ${least.toFixed(3)}, ${inward} not outward; ${doubled.length} doubled places, all ${angles.length ? Math.min(...angles).toFixed(2) : "-"} to ${angles.length ? Math.max(...angles).toFixed(2) : "-"} degrees from the ball's +z`);
+        const off = (Math.acos(Math.min(1, axis[2])) * 180) / Math.PI;
+        const record = [`${DIR}/fit_head.json`, "pipeline/heads/vince/tripo/built/fit_head.json"].find((f) => existsSync(f));
+        const written = record ? (JSON.parse(readFileSync(record, "utf8")) as { tiers: Record<string, { written: { eyeballs: { forwardOnTheDarkMiddle?: Record<string, { darkMiddleOffTheWallsAxisDeg: number }> } } }> }).tiers[tier]!.written.eyeballs.forwardOnTheDarkMiddle?.[name]?.darkMiddleOffTheWallsAxisDeg ?? 0 : 0;
+        console.log(`faces: Vince's ${tier} head, ${name}: ${n} points, least (stored normal . outward from the node's origin) ${least.toFixed(3)}, ${inward} not outward; ${doubled.length} doubled places, all ${angles.length ? Math.min(...angles).toFixed(3) : "-"} to ${angles.length ? Math.max(...angles).toFixed(3) : "-"} degrees from the axis fitted through them; the ball's +z stands ${off.toFixed(3)} degrees off that axis, the build writes ${written} (${record ?? "no fit_head.json"})`);
         expect(inward, `${name}: stored normals that do not face outward from the node's origin`).toBe(0);
         expect(doubled.length, `${name}: doubled places`).toBe(ring);
         expect(doubled.every((l) => l.length === 2), `${name}: two points a doubled place`).toBe(true);
-        expect(spread, `${name}: the doubled places stand on one ring`).toBeLessThan(0.01);
+        expect(spread, `${name}: the doubled places stand on one ring about the axis fitted through them`).toBeLessThan(0.01);
+        expect(Math.abs(off - written), `${name}: the ball's +z stands off the ring's axis by the degrees the build writes`).toBeLessThanOrEqual(0.01);
       }
     });
   });
