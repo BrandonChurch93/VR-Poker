@@ -59,6 +59,18 @@
       "x under 0": 0,
       "x 0 or over": 771
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       2.6,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -129.2,
+       26.2
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 20.36,
       "jawOpen": 23.35
@@ -119,6 +131,18 @@
       "x under 0": 0,
       "x 0 or over": 87
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       4.9,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -129.8,
+       26.2
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 15.45,
       "jawOpen": 21.01
@@ -231,6 +255,18 @@
       "x under 0": 0,
       "x 0 or over": 757
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       2.6,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -129.2,
+       26.2
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 20.34,
       "jawOpen": 23.37
@@ -291,6 +327,18 @@
       "x under 0": 0,
       "x 0 or over": 87
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       4.9,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -129.8,
+       26.2
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 15.15,
       "jawOpen": 21.01
@@ -401,6 +449,18 @@
       "x under 0": 0,
       "x 0 or over": 789
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       20.8,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -129.6,
+       23.8
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 12.54,
       "jawOpen": 18.7
@@ -458,6 +518,18 @@
       "x under 0": 0,
       "x 0 or over": 88
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       36.9,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -130.5,
+       16.6
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 12.0,
       "jawOpen": 18.54
@@ -524,6 +596,18 @@
       "x under 0": 0,
       "x 0 or over": 12
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       51.4,
+       -144.8,
+       -11.3
+      ],
+      [
+       58.8,
+       -143.2,
+       -2.9
+      ]
+     ],
      "medianMmDownByShape": {
       "jawOpen": 14.87,
       "mouthSmileLeft": -1.56,
@@ -586,6 +670,18 @@
       "x under 0": 0,
       "x 0 or over": 2
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       58.8,
+       -143.2,
+       -11.3
+      ],
+      [
+       58.8,
+       -143.2,
+       -11.3
+      ]
+     ],
      "medianMmDownByShape": {
       "jawOpen": 13.78,
       "mouthSmileLeft": -1.62,
@@ -642,6 +738,18 @@
       "x under 0": 11,
       "x 0 or over": 1128
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       -2.2,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -126.4,
+       26.3
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 20.9,
       "jawOpen": 23.78
@@ -677,6 +785,18 @@
        "x under 0": 0,
        "x 0 or over": 3
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        57.9,
+        -143.2,
+        -11.3
+       ],
+       [
+        58.8,
+        -141.9,
+        -8.9
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -715,6 +835,18 @@
        "x under 0": 0,
        "x 0 or over": 2
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        57.9,
+        -143.2,
+        -11.3
+       ],
+       [
+        58.8,
+        -141.9,
+        -8.9
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -751,6 +883,18 @@
        "x under 0": 0,
        "x 0 or over": 3
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ],
+       [
+        59.5,
+        -140.4,
+        -9.8
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -799,6 +943,18 @@
       "x under 0": 1,
       "x 0 or over": 126
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       -2.2,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -128.2,
+       26.3
+      ]
+     ],
      "medianMmDownByShape": {
       "viseme_aa": 20.09,
       "jawOpen": 21.79
@@ -834,6 +990,18 @@
        "x under 0": 0,
        "x 0 or over": 1
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ],
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -872,6 +1040,18 @@
        "x under 0": 0,
        "x 0 or over": 1
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ],
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -908,6 +1088,18 @@
        "x under 0": 0,
        "x 0 or over": 1
       },
+      "boxAtRestMmOfTheirMiddles": [
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ],
+       [
+        58.8,
+        -143.2,
+        -11.3
+       ]
+      ],
       "medianMmDownByShape": {
        "eyeWideLeft": 0.0,
        "eyeWideRight": 0.0,
@@ -964,6 +1156,18 @@
       "x under 0": 0,
       "x 0 or over": 68
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       42.8,
+       -144.8,
+       -11.3
+      ],
+      [
+       59.5,
+       -140.4,
+       9.0
+      ]
+     ],
      "medianMmDownByShape": {
       "jawOpen": 15.32,
       "mouthSmileLeft": -1.61,
@@ -1026,6 +1230,18 @@
       "x under 0": 0,
       "x 0 or over": 8
      },
+     "boxAtRestMmOfTheirMiddles": [
+      [
+       45.6,
+       -144.8,
+       -3.7
+      ],
+      [
+       53.1,
+       -141.2,
+       5.4
+      ]
+     ],
      "medianMmDownByShape": {
       "jawOpen": 15.48,
       "mouthSmileLeft": -1.6,

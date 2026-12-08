@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/jaw_side_less.py",
+ "says": "a trial; it lands nothing",
+ "tier": "rough",
+ "args": {
+  "keeps": 0.3,
+  "z0": -12.0,
+  "z1": 2.0,
+  "of": "yz",
+  "x0": 48.0,
+  "x1": 58.0,
+  "y0": -132.0,
+  "y1": -142.0
+ },
+ "in": "donnie-head.rough.glb",
+ "inSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "inBytes": 3550244,
+ "out": "/dev/shm/c1/c9.rough.glb",
+ "outSha256": "296b06e73557c93315485ed79f471a5e036da89d62bc3253991d5e7a7b3bb0f2",
+ "outBytes": 3550244,
+ "pointsOfTheLiningLeftOut": 2916,
+ "shapes": {
+  "jawOpen": {
+   "pointsOfTheShapesList": 3707,
+   "pointsChanged": 117,
+   "mostAPointsMoveChangedMm": 18.222,
+   "changedPointsAtRestMm": {
+    "y": [
+     -220.0,
+     -132.2
+    ],
+    "z": [
+     -138.5,
+     1.4
+    ]
+   }
+  },
+  "viseme_aa": {
+   "pointsOfTheShapesList": 3545,
+   "pointsChanged": 112,
+   "mostAPointsMoveChangedMm": 8.419,
+   "changedPointsAtRestMm": {
+    "y": [
+     -210.4,
+     -132.2
+    ],
+    "z": [
+     -138.5,
+     1.4
+    ]
+   }
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "theTwoShapesXMostApartMm": 0.0,
+ "byteRangesOfTheFile": 168,
+ "byteRangesThatDiffer": 2,
+ "byteRangesCountSame": true
+}

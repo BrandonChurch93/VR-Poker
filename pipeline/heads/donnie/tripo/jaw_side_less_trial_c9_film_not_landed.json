@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/jaw_side_less.py",
+ "says": "a trial; it lands nothing",
+ "tier": "film",
+ "args": {
+  "keeps": 0.3,
+  "z0": -12.0,
+  "z1": 2.0,
+  "of": "yz",
+  "x0": 48.0,
+  "x1": 58.0,
+  "y0": -132.0,
+  "y1": -142.0
+ },
+ "in": "donnie-head.film.glb",
+ "inSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+ "inBytes": 9906040,
+ "out": "/dev/shm/c1/c9.film.glb",
+ "outSha256": "9247687f43af8669313d9cb82ae5f22cc699f89330c0bcc5e7fbb60f482c3a99",
+ "outBytes": 9906040,
+ "pointsOfTheLiningLeftOut": 5641,
+ "shapes": {
+  "jawOpen": {
+   "pointsOfTheShapesList": 11413,
+   "pointsChanged": 350,
+   "mostAPointsMoveChangedMm": 18.887,
+   "changedPointsAtRestMm": {
+    "y": [
+     -220.0,
+     -132.0
+    ],
+    "z": [
+     -165.0,
+     2.0
+    ]
+   }
+  },
+  "viseme_aa": {
+   "pointsOfTheShapesList": 10366,
+   "pointsChanged": 284,
+   "mostAPointsMoveChangedMm": 8.116,
+   "changedPointsAtRestMm": {
+    "y": [
+     -210.1,
+     -132.0
+    ],
+    "z": [
+     -137.0,
+     2.0
+    ]
+   }
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "theTwoShapesXMostApartMm": 0.0,
+ "byteRangesOfTheFile": 240,
+ "byteRangesThatDiffer": 2,
+ "byteRangesCountSame": true
+}

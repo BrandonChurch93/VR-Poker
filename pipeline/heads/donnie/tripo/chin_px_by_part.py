@@ -91,7 +91,7 @@ def parts(P, fov, pose, face):
         for i in range(0, len(Q), 64): d2 = ((Q[i:i + 64, None] - pts[None]) ** 2).sum(2); near[i:i + 64] = d2.argmin(1); dist[i:i + 64] = np.sqrt(d2.min(1))
         out['theBodys']['byTheFilmBodysNearestDraw'] = {str(fname[d]): int((who[near] == d).sum()) for d in np.unique(who[near])}; out['theBodys']['mmToThatNearestQuartiles'] = q5(dist)
     ht = tr[ih[cnt]]; y = mid[ht, 1]; x = mid[ht, 0]; out['theHeads'] = dict(trianglesOfTheDrawHead=int(len(np.unique(ht))),
-        byHeightAtRestMm={'%d to %d' % (lo, lo + 10): int(((y >= lo) & (y < lo + 10)).sum()) for lo in range(-145, -95, 10) if ((y >= lo) & (y < lo + 10)).any()}, bySide={'x under 0': int((x < 0).sum()), 'x 0 or over': int((x >= 0).sum())},
+        byHeightAtRestMm={'%d to %d' % (lo, lo + 10): int(((y >= lo) & (y < lo + 10)).sum()) for lo in range(-145, -95, 10) if ((y >= lo) & (y < lo + 10)).any()}, bySide={'x under 0': int((x < 0).sum()), 'x 0 or over': int((x >= 0).sum())}, boxAtRestMmOfTheirMiddles=[[round(float(v), 1) for v in mid[np.unique(ht)].min(0)], [round(float(v), 1) for v in mid[np.unique(ht)].max(0)]],
         medianMmDownByShape={k: round(float(np.median(-(w * Sl[namesl.index(k)][Tl[np.unique(ht)]].mean(1))[:, 1])), 2) for k, w in face.items() if k in namesl})
     return out
 

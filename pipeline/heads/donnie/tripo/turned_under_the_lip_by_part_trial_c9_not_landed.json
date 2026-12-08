@@ -1,0 +1,219 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_under_the_lip_by_part.py",
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "foldsBoxMm": [
+  -60,
+  60,
+  -155,
+  -125,
+  0,
+  40
+ ],
+ "joinsMouthBoxMm": [
+  -48.0,
+  -116.0,
+  -5.0,
+  48.0,
+  -66.0,
+  45.0
+ ],
+ "tiers": {
+  "film": {
+   "headSha256": "9247687f43af8669313d9cb82ae5f22cc699f89330c0bcc5e7fbb60f482c3a99",
+   "rowsThatOwnTexels": 18675,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 95,
+      "areaAtRestMm2": 172.1
+     },
+     "theHeadsOwnLining": {
+      "triangles": 66,
+      "areaAtRestMm2": 109.9,
+      "insideTheJoinsMouthBox": 49
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 10,
+      "areaAtRestMm2": 18.2
+     },
+     "theRestOfTheSkin": {
+      "triangles": 19,
+      "areaAtRestMm2": 44.0,
+      "insideTheJoinsMouthBox": 6,
+      "boxAtRestMm": [
+       [
+        -36.9,
+        -143.2,
+        -15.8
+       ],
+       [
+        58.8,
+        -90.5,
+        23.9
+       ]
+      ],
+      "byHeightMm": {
+       "-150 to -140": 1,
+       "-140 to -130": 1,
+       "-120 to -110": 11,
+       "-100 to -90": 6
+      },
+      "behindTheHeadsOriginZUnder0": 13,
+      "rows": [
+       5955,
+       18647
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 675,
+      "areaAtRestMm2": 2448.6
+     },
+     "theHeadsOwnLining": {
+      "triangles": 458,
+      "areaAtRestMm2": 1376.9,
+      "insideTheJoinsMouthBox": 244
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 93,
+      "areaAtRestMm2": 553.3
+     },
+     "theRestOfTheSkin": {
+      "triangles": 124,
+      "areaAtRestMm2": 518.4,
+      "insideTheJoinsMouthBox": 69,
+      "boxAtRestMm": [
+       [
+        -58.9,
+        -161.0,
+        -17.2
+       ],
+       [
+        59.5,
+        -85.0,
+        31.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 1,
+       "-160 to -150": 1,
+       "-150 to -140": 14,
+       "-140 to -130": 9,
+       "-130 to -120": 6,
+       "-120 to -110": 25,
+       "-110 to -100": 1,
+       "-100 to -90": 54,
+       "-90 to -80": 13
+      },
+      "behindTheHeadsOriginZUnder0": 48,
+      "rows": [
+       1217,
+       18653
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "296b06e73557c93315485ed79f471a5e036da89d62bc3253991d5e7a7b3bb0f2",
+   "rowsThatOwnTexels": 7241,
+   "faces": {
+    "jawOpen 0.678 alone": {
+     "turnedInTheRowsBox": {
+      "triangles": 45,
+      "areaAtRestMm2": 112.3
+     },
+     "theHeadsOwnLining": {
+      "triangles": 17,
+      "areaAtRestMm2": 78.4,
+      "insideTheJoinsMouthBox": 15
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 0,
+      "areaAtRestMm2": 0.0
+     },
+     "theRestOfTheSkin": {
+      "triangles": 28,
+      "areaAtRestMm2": 33.9,
+      "insideTheJoinsMouthBox": 27,
+      "boxAtRestMm": [
+       [
+        -35.2,
+        -139.4,
+        -8.8
+       ],
+       [
+        59.5,
+        -89.4,
+        31.4
+       ]
+      ],
+      "byHeightMm": {
+       "-140 to -130": 1,
+       "-100 to -90": 20,
+       "-90 to -80": 7
+      },
+      "behindTheHeadsOriginZUnder0": 1,
+      "rows": [
+       734,
+       6399
+      ]
+     }
+    },
+    "viseme_aa 1 with jawOpen 0.749": {
+     "turnedInTheRowsBox": {
+      "triangles": 154,
+      "areaAtRestMm2": 981.0
+     },
+     "theHeadsOwnLining": {
+      "triangles": 27,
+      "areaAtRestMm2": 258.0,
+      "insideTheJoinsMouthBox": 23
+     },
+     "theFoldUnderTheLowerLip": {
+      "triangles": 5,
+      "areaAtRestMm2": 89.1
+     },
+     "theRestOfTheSkin": {
+      "triangles": 122,
+      "areaAtRestMm2": 634.0,
+      "insideTheJoinsMouthBox": 110,
+      "boxAtRestMm": [
+       [
+        -57.4,
+        -161.3,
+        -8.8
+       ],
+       [
+        59.5,
+        -84.6,
+        30.9
+       ]
+      ],
+      "byHeightMm": {
+       "-170 to -160": 2,
+       "-160 to -150": 3,
+       "-150 to -140": 2,
+       "-140 to -130": 5,
+       "-100 to -90": 72,
+       "-90 to -80": 38
+      },
+      "behindTheHeadsOriginZUnder0": 7,
+      "rows": [
+       166,
+       6458
+      ]
+     }
+    }
+   }
+  }
+ }
+}
