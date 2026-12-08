@@ -4324,3 +4324,26 @@ Not laid, by the lead's B3959 (3): the sound's b45517e2 (until his scratch merge
 
 The chain: F (n25) ended by hand at 12:09:36 PM at the seam after the sound's set (an old insert held every new insert out); G (n26) begun: the mouth box's mover first, then the same links in the same order.
 STATED by the readers: third reader, browser whole on 6189dcc7 since 11:50:55 AM (61 files); back reader, unit whole on 6189dcc7 since 12:03:01 PM (tests/table.throwman red by name so far).
+
+### Heartbeat, clock read 12:27:31 PM MT, Dec 8
+
+THE MOVER of tests/world.vince.mouthbox's film row (B2388 (1), film laugh dark px <= 3,500), MEASURED, the file alone on each commit, browser: 48650140afbb7c6dbd311ecaf4054b12cc416b95 = the lay of the light's 596962f5 (B3284 (2), Vince's mouth-inside switch). Mailed 12:27 PM to the lead (1455) and the light's builder (1456).
+| commit | film rest | film laugh | rough rest | rough laugh | row |
+| 7db0dac7 | 2,456 | 2,909 | not copied | not copied | 2 of 2 |
+| ddb0ebaa (faces' 4c5e89b9) | 2,456 | 2,348 | not copied | not copied | 2 of 2 |
+| 52ab0b73 (last green) | 2,456 | 2,348 | 2,580 | 2,737 | 2 of 2, 103.65 s |
+| 48650140 (THE MOVER) | 2,456 | 7,032 | 2,580 | 3,437 | film red, 105.00 s |
+| bcd866e9 | 782 | 6,587 | 1,484 | 2,549 | film red, 108.18 s |
+| 6138ab57 (faces' 408b49f9) | 782 | 8,949 | 1,484 | 3,085 | film red, 107.72 s |
+| 6189dcc7 (the pushed tip) | 782 | 8,949 | 1,484 | 3,085 | film red, 109.50 s |
+Which lay between 48650140 and bcd866e9 moved rest 2,456 to 782: UNKNOWN, not hunted. The row is on no list until the lead's word names it.
+
+The lead's B3959 (1), MEASURED on 5d31a462: the page's own dev server (npx vite, clone clean) gave the first mouth's own head files (film sha256 994c2f9fc044bb59c96ed9d57ab49d4792e74e45c44e0fcb0a70405e8b5c61ca, 5,344,872 bytes; rough b473b3677c3aadfcaae0289c6a0441dbc4ca8491e2cbbd9dfdc5798c6cf7bce3, 3,350,540 bytes), not the line's (film ff0b2991…049f, rough 4147d553…d40d). The reading was of 6281d427; the drop stands (the lead's B3970 (2)).
+
+Local over 9d21e287 (the men's dee28196), MEASURED, trailer once each:
+- a53da6b56605dcccd33b9e65af50b078ef668c81, the join's own: the film record made again by node tools/record-film-lab.mjs on 9d21e287, alone, 12:12:16 to 12:15:21 PM, rc 0: one sha256 row moved (src/scenes/sal/built/man.ts), no number moved. reccheck 15 named 0 differ.
+- 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 = the shop's 6071c187 (eight commits; seven files; played.mjs --check 0 on the merged tree, 88 rows). Marks 45 to 43 (git grep -n -E '\b(it|test)\.fails' HEAD -- 'tests/*.test.ts' less comment lines | wc -l), by its owner's hand.
+- 8ddecc251864ffa70c647221dc7943f227fc069f = the faces' 791aad6e (src/faces/live.ts, tests/faces.laugh-floor; B3841 (4)'s rows before its push).
+Local over 6189dcc7: 13 first-parent commits (git log --first-parent --format=%h 6189dcc7..HEAD | wc -l).
+On 8a51cdfb, MEASURED: tests/table.dealjoin 5 of 5, 79.40 s.
+Coming, STATED by the lead (B3970 (5)): the men's f81fe18e (about 1:15 PM), the holds' 5b25f055, the table's let-go mend, the wrist's three, the faces' commit for Vince's toothpick. The sound's b45517e2: not laid until his second read's mail; the join's own values by his first read on 6189dcc7 (STATED): seed 2 e2a102439332e890 at 67,059; seed 3 8c4ef5b5d9933ec2 at 96,413; seed 1987 ce02366e72ee7eff at 113,921.
