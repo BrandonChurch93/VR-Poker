@@ -27,6 +27,9 @@ const walkFiles = (dir, pred) => {
   return out;
 };
 
+// B3850 (2): how long the built page holds its main script for a worker to take charge before asking directly.
+const HELD_MS = 4000;
+
 const swSource = (cacheName, entry) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const CACHE_PREFIX = "vr-poker-";
@@ -98,10 +101,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (later === ASIDE && !isDocument(url)) return;
-  if (ENTRY && !later && !askedForOwnScript && !isDocument(url)) {
-    askedForOwnScript = true;
-    event.waitUntil(ownScript());
-  }
+  // B3850 (2): the worker no longer asks for its own script (that brought the script over the wire a second
+  // time on a first visit: the host answers no-store). The built index.html asks for the script only once a
+  // worker is in charge, so the page's one ask passes through here and is kept. ownScript above is left
+  // unreached, not taken out, so that this change lays over the upper line's 2f9f4683 without a hand edit.
 
   if (isNetworkFirst(url)) {
     event.respondWith(
@@ -345,6 +348,25 @@ export const packDistAssets = ({ distDir, commitSha }) => {
         indexHtmlPath,
         html.replace("</head>", '    <meta name="vr-poker-packs" content="1" />\n  </head>'),
       );
+    }
+  }
+
+  // B3850 (2): the main script is asked for once. A first visit used to fetch it before any worker was in
+  // charge, so it reached no bucket; the worker then asked for it again (f0750ca1), and behind the host's
+  // no-store that is the whole script over the wire twice. Now the script tag is held (a type the browser does
+  // not fetch; its src stays in the file as written, for the budget in tools/build.mjs and for ENTRY below) and
+  // a few lines at the end of the body add the real tag: at once when a worker is already in charge, with
+  // ?sw=0 or another mode, or where there are no workers; otherwise after sw.js is registered and its worker
+  // has taken charge (controllerchange), or after HELD_MS if none does (the script is then asked for directly,
+  // once, as before f0750ca1). The mode and sw=0 test is src/ui/boot.ts's own (its lines 13-14). Nothing in src
+  // changes.
+  if (existsSync(indexHtmlPath)) {
+    const html = readFileSync(indexHtmlPath, "utf8");
+    const tag = html.match(/<script type="module" crossorigin src="(\.\/assets\/index-[^"]+\.js)"><\/script>/);
+    if (tag && !html.includes('id="vr-poker-main"') && html.includes("</body>")) {
+      const held = `<script type="vr-poker/held" id="vr-poker-main" crossorigin src="${tag[1]}"></script>`;
+      const loader = `    <script>(function(){var h=document.getElementById("vr-poker-main"),go=function(){if(!h)return;var s=document.createElement("script");s.type="module";s.crossOrigin="anonymous";s.src=h.getAttribute("src");h=null;document.head.appendChild(s)};try{var p=new URLSearchParams(location.search),m=p.get("mode"),w=navigator.serviceWorker;if((m!==null&&m!=="live")||p.get("sw")==="0"||!w||w.controller)return go();w.addEventListener("controllerchange",go);w.register("./sw.js").catch(go);setTimeout(go,${HELD_MS})}catch(e){go()}})();</script>\n`;
+      writeFileSync(indexHtmlPath, html.replace(tag[0], held).replace("</body>", `${loader}  </body>`));
     }
   }
 
