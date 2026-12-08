@@ -3795,3 +3795,37 @@ Not laid: the sound's b2d30d88 (sent as news without the B446 line; told in mail
 STATED by others: the page's builder read tests/ui.placer-budget alone on e9c312cb, 2 of 2, 7.40 s, seed 2 worsts 3.191, 6.079, 1.085 ms. Sal's second read tests/hands.playthrough on his scratch merge with e9c312cb at 51.34 to 52.88 s over 7 runs, 3 over the bar of 51.8 s. Neither read by the joiner yet.
 
 The chain (pid 12238 alive at 11:49 PM) is on the record's commit, then reads each link in order.
+
+## Heartbeat, 12:06 AM MT, Dec 8 (clock read in its own step before this was written)
+
+Pushed (MEASURED by ls-remote after each push): `agent/whole-game-inhand` = 4170468ed386669fdf4f05eb6b0bf482db314ac1 at 11:50 PM (the record's commit), then b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18 at 11:59 PM (link 1, the wrist's 857bdc4a). Side branch: not a join tip, not for main, not for a page folder.
+
+Rows (MEASURED, by the chain; tsc exit 0 on each tree):
+- 4170468e: tests/world.hand.fan-skin.browser alone, 2 of 2, 188.66 s.
+- b932b68c: unit, 4 files, 47 rows: 41 passed, 6 expected to fail, 0 failed, 456.74 s (tests/hands.playthrough 46.94 s, tests/table.dealjoin 62.0 s, tests/shop.economy-stress 73.73 s, tests/scene.sal.body-wholestep 453.98 s).
+- f19a2691 (page 80e236cb; not a pushed tip): unit, 11 files, 101 rows: 100 passed, 1 failed, 100.85 s. The failed row is tests/page.b3131-idlewire run in the unit project (expected 10759.69 to be at most 500): the file opens a page and is put into the browser list only by the page's f96193d6 two lays up (rule 7 find, mended by its builder).
+- e9b65cc2 (page 789635f2; not a pushed tip): unit, 8 files, 42 rows: 40 passed, 2 failed, 85.81 s. Failed: tests/page.b3131-idlewire as above; tests/page.b3153-facespack "keeps pre-Sit-down faces pack <= 2.2 MB…" (expected 5007888 to be at most 2200000), read against a dist on disk that was built on an older tree.
+- 6eaf8e27 (page f96193d6): `npm run build` exit 0, dist 229 MB. After that build, tests/page.b3153-facespack alone in the unit project: 3 of 3, 5.79 s. Browser alone: tests/page.b3131-idlewire 1 of 1, 32.60 s; tests/page with tests/tools.page, 2 files, 19 of 19, 137.77 s. Five browser reads of this tree still to come.
+
+Red by name on the pushed tip b932b68c: tests/world.handnames and tests/world.heldcards (the light's; mend laid locally at 8fddf2d6); tests/scene.sal.whole-blink.browser rough fov26 eyeR; tests/scene.sal.collar.browser B1712 (6).
+
+tests/ui.placer-budget on e9c312cb, both readings (STATED by the back reader): in the nights whole (30 files, 208 rows, 207 passed, 1 failed, 3,069 s) seed 2 worsts 10.307, 6.402, 25.116 ms, the least 6.402 against 2.0, red; alone 2 of 2, seed 2 worsts 1.74, 1.045, 1.01 ms. STATED by the page's builder alone: 2 of 2, seed 2 worsts 3.191, 6.079, 1.085 ms. By the lead's B3286 (3): recorded red beside a loaded machine and passed alone; not struck.
+
+The lead's B3286 (4): the men's line 27cde4d1 is not to be laid yet. It was link 6 of the local line (never pushed). The local line was built again from link 5 (7d46952c) with the same merges, same order, same messages, no cherry-pick. The local line now, over 7d46952c, none pushed:
+- 8fddf2d6c58bd2103f27d310301300086180a3e7 (the light's 7be3be62, mend of his two rows)
+- ffd6fda31babbcf0a8b4dc30528f0655a8494396 (Sal's second's a12e5c7c)
+- 389c7bd461d198ccd8ff25ec3039c93c94ff2437 (the hands' cbd22396)
+- ca5f37222e340848965aeb1f239a97788e8c94d0, edc07ed8f322095d702970276f347b7ea82b7a7f (the wrist's 163b0102, 181dabed)
+- 8bee29fbf55bc35f2658b34d535d5ce1c565c79e, 8e14904a1d1358659fd84d9acace53b2b7adc2df, 78171ff68a4388d69bf3781f2d50a97edbbd5ce9, 88d423a20c9cee1eaa574c58c03f4542da238087, 7db0dac7979b9cd6a146d17b3efc45dc689e0a2a (the faces' five to ee57c552)
+- ddb0ebaa48387c9c8d15fabf8dba6aa81dd29093, 76ec3bd1b926584812143bdbe4745089b2efa0c1 (the faces' 4c5e89b9, 910c0372; B3286 (1): pushed only if the faces' whole count and the ruling's number are with the lead and the joiner, else taken off)
+- 6e1a5fb5f4952391b298b7f5059adea27e2da7a7 (the table's 5a17d542), 52ab0b735f65ba2cb9dd4b1463db4be95f3a5539 (the table's 4f9903ac, named 11:52 PM)
+- 48650140afbb7c6dbd311ecaf4054b12cc416b95 (the light's 596962f5)
+- f381cfbec116bbfe796f251e2747a7c17d8be9fe, 3dcd90a637ca3a936f2906ee3bd5db084b914803 (the page's 2f9f4683, 1d82b6ec)
+- 28a316aa3af43a935ef5bf03bfbe03ffb0a67656 (Sal's second's 275d0563; conflict in pipeline/look/film-lab-record.json taken as the line's side)
+- 6efb018e4bd6e156617e9908f880dd3a00513f1f (the record made again by `node tools/record-film-lab.mjs`, exit 0, 11:54:29 to 11:58:29 PM; src/world/lights.ts 583ba5025b60… -> bee97d79ef34…, src/scenes/sal/built/man.ts 3579e90ddb1e… -> 80f4e71f935c…, src/scenes/sal/puppet/system.ts 61f6265fa930… -> 414579904218…; no number moved)
+- d70f88605ec0ffadd47db572f5d992792a15ff89, f46038e35c16ad4a23b1c14d3bd3074136cdfa68 (the faces' d5741569, 2bad8517, named 12:04 AM; 2bad8517 moves the six pins of tests/men.headturn: Vince 0.1681, 0.1811, 0.1727 -> 0.2220, 0.2860, 0.2398 rad; Donnie 0.1912, 0.1903, 0.2055 -> 0.2479, 0.2495, 0.2560 rad; bar 0.30 rad and width 0.005 rad as they were)
+Mark lines on f46038e3 by `git grep -n -E '\b(it|test)\.fails' -- tests` less comment lines: 43 lines in 19 files (MEASURED). The hashes of the 11:30 PM and 11:49 PM notes above link 5 are dead.
+
+Not laid: the men's line 27cde4d1 (B3286 (4)); the sound's b2d30d88 (no B446 line); the light's 785f9064 (same five lines as 7be3be62); the table's 2c06d86e (not named).
+
+Readers (STATED): back reader's unit whole on 4170468e began 11:57:31 PM; third reader's browser whole on e9c312cb at 12 of 51 files, 2 failed rows, both named.
