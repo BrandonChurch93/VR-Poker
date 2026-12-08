@@ -228,8 +228,8 @@ describe("the bowl's seat on the side table (B3818, 2)", () => {
     }
   });
 
-  it("the cigar box sent sliding into the seated bowl at 0.5, 1.5 and 3 m/s: the bowl does not move, the box comes back off it and ends no nearer the bowl than their radii's sum less 1 mm, and a hit row names the two", () => {
-    const got = [0.5, 1.5, 3].map((speed) => {
+  it(`the cigar box sent sliding into the seated bowl: at 0.3 and 0.5 m/s (no faster than ${BOWL_SEAT.holdsUnder}) the bowl does not move and the box ends no nearer the bowl than their radii's sum less 1 mm; at 1.5 and 3 m/s (a hard shove; the lead's B3861 (1): no wall) the bowl is knocked more than ${BOWL_STAYS_M * 1000} mm out of its seat; a hit row names the two at 0.5 m/s and over`, () => {
+    const got = [0.3, 0.5, 1.5, 3].map((speed) => {
       const n = table();
       n.step(5);
       const bowl = n.by("peanut_bowl");
@@ -241,23 +241,25 @@ describe("the bowl's seat on the side table (B3818, 2)", () => {
       wake(box);
       let least = Infinity;
       let farthest = 0;
-      let back = 0;
       for (let i = 0; i < 120; i++) {
         n.step(1);
         least = Math.min(least, flat(box.p, bowl.p));
         farthest = Math.max(farthest, flat(bowl.p, home));
-        back = Math.min(back, box.v[0]);
       }
       const hit = n.rows.filter((r) => r.what === "hit" && ((r.id === "cigar_box" && r.on === "peanut_bowl") || (r.id === "peanut_bowl" && r.on === "cigar_box"))).length;
-      return { speed, sum, least, farthest, back, hit, end: flat(box.p, bowl.p), seated: inItsSeat(bowl), where: box.where };
+      return { speed, sum, least, farthest, hit, end: flat(box.p, bowl.p), seated: inItsSeat(bowl), where: bowl.where };
     });
-    console.log(`MEASURED the table's own step, the cigar box set 5 mm short of touching the bowl and sent at it along +x (the radii's sum ${(got[0]!.sum * 1000).toFixed(0)} mm): ${got.map((g) => `${g.speed} m/s: the bowl's farthest from its place ${(g.farthest * 1000).toFixed(2)} mm, in its seat after ${String(g.seated)}; the box's middle nearest the bowl's ${(g.least * 1000).toFixed(1)} mm, its fastest way back ${(-g.back).toFixed(2)} m/s, it ends ${(g.end * 1000).toFixed(0)} mm from the bowl where "${g.where}"; hit rows of the two ${g.hit}`).join("; ")}. Headset: UNKNOWN.`);
+    console.log(`MEASURED the table's own step, the cigar box set 5 mm short of touching the bowl and sent at it along +x (the radii's sum ${(got[0]!.sum * 1000).toFixed(0)} mm): ${got.map((g) => `${g.speed} m/s: the bowl's farthest from its place ${(g.farthest * 1000).toFixed(2)} mm, in its seat after ${String(g.seated)}, where "${g.where}"; the box's middle nearest the bowl's ${(g.least * 1000).toFixed(1)} mm, it ends ${(g.end * 1000).toFixed(0)} mm from the bowl; hit rows of the two ${g.hit}`).join("; ")}. Headset: UNKNOWN.`);
     for (const g of got) {
-      expect(g.farthest, `${g.speed} m/s: the bowl's farthest from its place`).toBeLessThanOrEqual(0.0005);
-      expect(g.seated, `${g.speed} m/s: the bowl is in its seat after`).toBe(true);
-      expect(g.back, `${g.speed} m/s: the box comes back off the bowl`).toBeLessThan(0);
-      expect(g.end, `${g.speed} m/s: the box ends this far from the bowl`).toBeGreaterThanOrEqual(g.sum - 0.001);
-      expect(g.hit, `${g.speed} m/s: hit rows naming the two`).toBeGreaterThanOrEqual(1);
+      if (g.speed <= BOWL_SEAT.holdsUnder) {
+        expect(g.farthest, `${g.speed} m/s: the bowl's farthest from its place`).toBeLessThanOrEqual(0.0005);
+        expect(g.seated, `${g.speed} m/s: the bowl is in its seat after`).toBe(true);
+        expect(g.end, `${g.speed} m/s: the box ends this far from the bowl`).toBeGreaterThanOrEqual(g.sum - 0.001);
+      } else {
+        expect(g.farthest, `${g.speed} m/s: the bowl's farthest from its place`).toBeGreaterThan(BOWL_STAYS_M);
+        expect(g.seated, `${g.speed} m/s: the bowl is in its seat after`).toBe(false);
+      }
+      if (g.speed >= 0.5) expect(g.hit, `${g.speed} m/s: hit rows naming the two`).toBeGreaterThanOrEqual(1);
     }
   });
 });

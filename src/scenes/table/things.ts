@@ -119,13 +119,21 @@ export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
  * apart). MEASURED before it: a hand led level into it at 60 mm a tick sent it 1,585 mm to the floor, and a
  * hand led straight from its rest pushed the cigar box into it. Taken out of its seat (held, carried, put
  * down elsewhere, on its side) it is as any thing; set back at its place it is in its seat again.
+ *
+ * NOT A WALL (the lead's B3861 (1): "a bowl that stands like a wall under a hard throw is not taken"): a
+ * thing that meets it faster than `holdsUnder` knocks it out of its seat: that meeting is solved by weight
+ * as any two things', and the bowl, moving, is in no seat until it lies still at its place again. The number
+ * is between the two MEASURED in a night (night.later, seed 1987): the cigar box pushed into it by the hand
+ * that reaches gives it 0.37 m/s at most; the slowest of the hands' unit's tosses that meet it, the
+ * lighter's, meets it at 0.93 m/s (the ashtray's at 1.16, and the bowl with no seat goes 89.8 mm).
  */
-export const BOWL_SEAT = { nearM: 0.005 };
+export const BOWL_SEAT = { nearM: 0.005, holdsUnder: 0.6, stillSpeed: 0.001 };
 const BOWL_SEAT_AT = placeOf("peanut_bowl").parts[0]!.at;
 export const inItsSeat = (t: Thing): boolean =>
   t.kind === "peanut_bowl" && t.where === "table" && t.heldBy === null && !tipped(t) &&
   t.p[0] - BOWL_SEAT_AT[0] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[0] - t.p[0] <= BOWL_SEAT.nearM &&
-  t.p[2] - BOWL_SEAT_AT[1] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[1] - t.p[2] <= BOWL_SEAT.nearM;
+  t.p[2] - BOWL_SEAT_AT[1] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[1] - t.p[2] <= BOWL_SEAT.nearM &&
+  t.v[0] <= BOWL_SEAT.stillSpeed && -t.v[0] <= BOWL_SEAT.stillSpeed && t.v[2] <= BOWL_SEAT.stillSpeed && -t.v[2] <= BOWL_SEAT.stillSpeed;
 /** Half the height of a thing as it stands or lies now. */
 export const halfOf = (t: Thing): number => {
   const kind = kindOf(t.kind);
@@ -2325,12 +2333,13 @@ const pushApart = (things: ThingsSlice, tick: number | undefined, heads: readonl
       // they woke each other on every tick and never slept.
       if (d >= ra + rb - TOUCHING_M) continue;
       if (d > 1e-9) { nx /= d; nz /= d; } else { nx = 1; nz = 0; }
-      // The bowl in its seat (BOWL_SEAT) gives no way: the other takes the whole bounce and the whole way apart.
-      const seatA = inItsSeat(a);
-      const seatB = !seatA && inItsSeat(b);
       const ma = kindOf(a.kind).mass;
       const mb = kindOf(b.kind).mass;
       const closing = (a.v[0] - b.v[0]) * nx + (a.v[2] - b.v[2]) * nz;
+      // The bowl in its seat (BOWL_SEAT) gives no way to a thing that meets it no faster than `holdsUnder`:
+      // the other takes the whole bounce and the whole way apart. Faster, it is as any thing.
+      const seatA = closing <= BOWL_SEAT.holdsUnder && inItsSeat(a);
+      const seatB = !seatA && closing <= BOWL_SEAT.holdsUnder && inItsSeat(b);
       if (closing > 0) {
         const push = (1.3 * closing) / ((seatA ? 0 : 1 / ma) + (seatB ? 0 : 1 / mb));
         const dva = seatA ? 0 : push / ma;
