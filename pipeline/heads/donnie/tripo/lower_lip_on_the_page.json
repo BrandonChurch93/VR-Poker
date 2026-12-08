@@ -2,13 +2,13 @@
  "says": "A reading of the lower lip on the page and on the approved sheet F3, by lower_lip_colour.py (B2338 (8)): per column (the mouth's middle and 0.15 of the mustache's rest width each side) the lip's green over red against the 40 rows of skin under it, the rim (the brightest of the lip's top 4 rows) over the lip's other rows, and the lip's rows as part of the mustache's rest width; and, on the page only, the same in the head's own paint with no light (lips_on_the_page.py's rowsFromTheLowerLipDown), how far the rows lean up, and how many rows the still draws with red at 250 of 255 or more. The stills are the ones lips_on_the_page.json names (ring_still.mjs from the seat at 26.3 degrees upright, the look held on the player, llvmpipe, 1600 by 900 px, the laugh's peak as the faces' a62fce9cb lays it, by hand). On F3 the rows at rest are sheet_lip_rows.py's and in the laugh are found by colour from a row given by hand under the teeth (a /tmp copy of the sheet; 187 px for the mustache). It says nothing of how the lip looks.",
  "page": {
   "checkout": {
-   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
    "parents": [
     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B3437 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1 (sha256 0ede6f9a) and film of commit 6027d941ab2f448cd793ff406b9a77d46dd9c606 (sha256 c79d6710).",
+  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 33b25fd1 (agent/head-donnie-second 92beef09e). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -443,7 +443,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.rest.png",
@@ -753,123 +753,124 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.laugh.png",
-    "pictureSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
+    "pictureSha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
-    "mustachePx": 190.1,
+    "mustachePx": 190.3,
     "skinRows": 40,
     "rimRows": 4,
     "columns": {
      "middle": {
-      "x": 779,
+      "x": 780,
       "lowerLipY": [
        595,
-       615
+       616
       ],
-      "rows": 21,
-      "rowsAsPartOfTheMustachesWidth": 0.1105,
+      "rows": 22,
+      "rowsAsPartOfTheMustachesWidth": 0.1156,
       "greenOverRed": {
-       "lip": 0.613,
-       "skin": 0.741,
-       "redderThanTheSkinBy": 0.127
+       "lip": 0.614,
+       "skin": 0.743,
+       "redderThanTheSkinBy": 0.129
       },
       "meanColour": {
        "lip": [
-        240,
+        239,
         147,
         116
        ],
        "skin": [
         234,
-        173,
-        142
+        174,
+        143
        ]
       },
       "lum": {
-       "lip": 164.5,
+       "lip": 164.0,
        "skin": 196.5,
-       "lipOverSkin": 0.837
+       "lipOverSkin": 0.834
       },
       "rim": {
        "y": 595,
        "lum": 191.6,
-       "bodyLum": 158.8,
-       "overTheBody": 1.207,
+       "bodyLum": 158.1,
+       "overTheBody": 1.212,
        "overTheSkin": 0.975
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       17,
-       140,
+       19,
+       108,
        192,
        191,
-       188,
-       183,
-       178,
-       175,
+       189,
+       184,
+       179,
+       176,
        174,
        174,
-       171,
-       165,
-       163,
-       161,
-       159,
-       155,
+       172,
+       168,
+       164,
+       162,
+       160,
+       156,
        153,
-       150,
-       148,
+       151,
+       149,
        147,
        146,
-       144,
-       138
+       145,
+       141,
+       133
       ],
       "inTheHeadsOwnPaint": {
-       "lip": 0.542,
-       "skin": 0.678,
+       "lip": 0.543,
+       "skin": 0.68,
        "redderThanTheSkinBy": 0.136,
        "meanPaint": {
         "lip": [
-         216,
+         215,
          117,
          115
         ],
         "skin": [
          219,
-         148,
+         149,
          139
         ]
        }
       },
       "redAt250OrMore": {
-       "lipRows": 8,
-       "ofRows": 21,
-       "skinRows": 11,
+       "lipRows": 7,
+       "ofRows": 22,
+       "skinRows": 8,
        "ofSkinRows": 40
       },
       "leansUpDeg": {
-       "lip": 8.1,
-       "skin": -15.8
+       "lip": 6.9,
+       "skin": -15.0
       },
       "rimInTheHeadsOwnPaint": {
-       "lum": 128.7,
-       "bodyLum": 140.6,
-       "overTheBody": 0.915,
+       "lum": 128.5,
+       "bodyLum": 140.1,
+       "overTheBody": 0.917,
        "leansUpDeg": 16.7,
-       "bodyLeansUpDeg": 6.0,
+       "bodyLeansUpDeg": 4.7,
        "redAt250OrMore": 4,
        "ofRows": 4
       }
      },
      "besideAtPlusX": {
-      "x": 826,
+      "x": 825,
       "lowerLipY": [
-       586,
+       587,
        608
       ],
-      "rows": 23,
-      "rowsAsPartOfTheMustachesWidth": 0.121,
+      "rows": 22,
+      "rowsAsPartOfTheMustachesWidth": 0.1156,
       "greenOverRed": {
-       "lip": 0.611,
+       "lip": 0.609,
        "skin": 0.697,
-       "redderThanTheSkinBy": 0.086
+       "redderThanTheSkinBy": 0.087
       },
       "meanColour": {
        "lip": [
@@ -884,52 +885,51 @@
        ]
       },
       "lum": {
-       "lip": 162.2,
-       "skin": 169.4,
-       "lipOverSkin": 0.957
+       "lip": 162.1,
+       "skin": 170.1,
+       "lipOverSkin": 0.953
       },
       "rim": {
-       "y": 589,
-       "lum": 188.8,
-       "bodyLum": 156.2,
-       "overTheBody": 1.209,
-       "overTheSkin": 1.114
+       "y": 590,
+       "lum": 186.9,
+       "bodyLum": 156.8,
+       "overTheBody": 1.192,
+       "overTheSkin": 1.099
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       133,
-       169,
-       186,
-       184,
-       186,
-       189,
+       144,
        185,
+       184,
+       185,
+       187,
+       187,
        181,
-       180,
+       179,
+       178,
+       178,
        177,
-       178,
-       178,
        176,
        172,
-       166,
-       156,
-       150,
-       146,
-       143,
-       140,
-       138,
-       136,
-       133,
-       128,
-       122
+       168,
+       160,
+       154,
+       149,
+       145,
+       142,
+       139,
+       137,
+       134,
+       130,
+       125
       ],
       "inTheHeadsOwnPaint": {
-       "lip": 0.545,
+       "lip": 0.543,
        "skin": 0.671,
-       "redderThanTheSkinBy": 0.126,
+       "redderThanTheSkinBy": 0.128,
        "meanPaint": {
         "lip": [
          216,
-         118,
+         117,
          117
         ],
         "skin": [
@@ -940,21 +940,21 @@
        }
       },
       "redAt250OrMore": {
-       "lipRows": 11,
-       "ofRows": 23,
+       "lipRows": 9,
+       "ofRows": 22,
        "skinRows": 0,
        "ofSkinRows": 40
       },
       "leansUpDeg": {
-       "lip": -7.4,
+       "lip": -6.4,
        "skin": -19.9
       },
       "rimInTheHeadsOwnPaint": {
-       "lum": 128.8,
-       "bodyLum": 140.6,
+       "lum": 129.0,
+       "bodyLum": 140.9,
        "overTheBody": 0.916,
-       "leansUpDeg": 5.2,
-       "bodyLeansUpDeg": -10.0,
+       "leansUpDeg": 3.0,
+       "bodyLeansUpDeg": -8.4,
        "redAt250OrMore": 4,
        "ofRows": 4
       }
@@ -966,7 +966,7 @@
        585
       ],
       "rows": 19,
-      "rowsAsPartOfTheMustachesWidth": 0.0999,
+      "rowsAsPartOfTheMustachesWidth": 0.0998,
       "greenOverRed": {
        "lip": 0.708,
        "skin": 0.725,
@@ -1685,5 +1685,5 @@
    }
   }
  },
- "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8); where `says` names the page 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402, that was the page of the reading before this one"
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout 3ee7ed3751e776af49fee0c4c0b2169c88aee51e); where `says` names the page b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, that was the page of the reading before this one"
 }

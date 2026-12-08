@@ -2,13 +2,13 @@
  "says": "A reading of the mustache on the page and on the approved sheet F3, by mustache_on_the_page.py (B2338 (9)): the colour as drawn and, on the page, of the head's own paint with no light on the same px; the height over the middle half of the width; each end's lowest row under the mouth's line and how wide the tip stands just over its lowest row. The stills are the ones lips_on_the_page.json names (ring_still.mjs from the seat at 26.3 degrees upright, the look held on the player, llvmpipe, 1600 by 900 px, the light's trial_a 4afd7ee6, the laugh's peak as the faces' a62fce9cb lays it, by hand). On the page the mustache's px are found by the trace (the head's own paint under lum 90); on F3 (a /tmp copy) by sheet_mustache.py's colour rule, the mouth's line from sheet_lip_rows.py (row 514 at rest, 501 in the laugh): the two rules are not one rule. It says nothing of how the mustache looks.",
  "page": {
   "checkout": {
-   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
    "parents": [
     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B3437 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1 (sha256 0ede6f9a) and film of commit 6027d941ab2f448cd793ff406b9a77d46dd9c606 (sha256 c79d6710).",
+  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 33b25fd1 (agent/head-donnie-second 92beef09e). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -183,13 +183,13 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
     "still": "film.rest.png",
     "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
     "head": "donnie-head.film.glb",
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "tracedBoxPx": [
      629,
@@ -300,15 +300,15 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
     "still": "film.laugh.png",
-    "stillSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
+    "stillSha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
     "head": "donnie-head.film.glb",
-    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "tracedBoxPx": [
-     627,
-     463,
-     931,
-     577
+     628,
+     464,
+     932,
+     579
     ],
     "check": {
      "eyeball_L": {
@@ -336,8 +336,8 @@
     },
     "rule": "the head's skin whose own paint is under lum 90, the largest joined patch",
     "pxOfThatPaintOutsideThePatch": 1,
-    "mustacheRestWidthPxByTheFile": 190.1,
-    "px": 4743,
+    "mustacheRestWidthPxByTheFile": 190.3,
+    "px": 4856,
     "boxPx": [
      709,
      487,
@@ -345,17 +345,17 @@
      548
     ],
     "widthPx": 193,
-    "mouthsLineY": 531,
+    "mouthsLineY": 533,
     "meanHeightOverTheMiddleHalfOfTheWidth": {
-     "px": 24.33,
-     "asPartOfTheWidth": 0.1261
+     "px": 25.29,
+     "asPartOfTheWidth": 0.131
     },
     "ends": {
      "pictureLeft": {
       "lowestY": 545,
       "hangsUnderTheMouthsLine": {
-       "px": 14,
-       "asPartOfTheWidth": 0.0725
+       "px": 12,
+       "asPartOfTheWidth": 0.0622
       },
       "heightAtPartsOfTheWidthInFromTheEnd": {
        "0.03": 0.2124,
@@ -371,8 +371,8 @@
      "pictureRight": {
       "lowestY": 548,
       "hangsUnderTheMouthsLine": {
-       "px": 17,
-       "asPartOfTheWidth": 0.0881
+       "px": 15,
+       "asPartOfTheWidth": 0.0777
       },
       "heightAtPartsOfTheWidthInFromTheEnd": {
        "0.03": 0.1865,
@@ -387,17 +387,17 @@
      }
     },
     "pxUnderTheMouthsLine": {
-     "px": 211,
-     "asPartOfAll": 0.0445
+     "px": 172,
+     "asPartOfAll": 0.0354
     },
     "onThePage": {
      "meanColour": [
-      73.8,
-      27.3,
-      22.8
+      72.6,
+      26.8,
+      22.4
      ],
-     "lum": 36.9,
-     "greenOverRed": 0.37
+     "lum": 36.2,
+     "greenOverRed": 0.368
     },
     "inTheHeadsOwnPaint": {
      "meanColour": [
@@ -407,7 +407,7 @@
      ],
      "lum": 57.4,
      "greenOverRed": 0.558,
-     "drawnLumOverThePaints": 0.642
+     "drawnLumOverThePaints": 0.63
     }
    }
   },
@@ -641,5 +641,5 @@
    }
   }
  },
- "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8); where `says` names the page 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402, that was the page of the reading before this one"
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout 3ee7ed3751e776af49fee0c4c0b2169c88aee51e); where `says` names the page b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, that was the page of the reading before this one"
 }
