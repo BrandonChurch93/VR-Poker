@@ -4,8 +4,9 @@
 // hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
-import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
+import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
+import { eggDepth } from "./egg";
 import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
@@ -28,6 +29,11 @@ export interface TableRail {
 const SLIDE_AGAIN_TICKS = 30;
 /** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
 const CLOSE_RISE_M = 0.004;
+
+/** The way out of an ellipsoid, written by eggDepth and read at once. */
+const EGG_OUT: Vec3 = [0, 0, 1];
+const finiteEgg = (q: Quat, half: Vec3): boolean =>
+  Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3]) && half[0] > 0 && half[1] > 0 && half[2] > 0 && Number.isFinite(half[0] + half[1] + half[2]);
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -70,6 +76,17 @@ export const keepOut = (
       for (const s of solids) {
         if (s.kind === "ball") {
           if (!Number.isFinite(s.c[0]) || !Number.isFinite(s.c[1]) || !Number.isFinite(s.c[2]) || !Number.isFinite(s.r)) continue;
+          if (s.q && s.half) {
+            // a head as drawn: an ellipsoid (the lead's B2948), not a ball
+            if (!finiteEgg(s.q, s.half)) continue;
+            const depth = eggDepth(s.c, s.q, s.half, c, o.r, EGG_OUT);
+            if (depth > deepest) {
+              deepest = depth;
+              push = scale(EGG_OUT, depth);
+              pusher = { name: s.name, at: c };
+            }
+            continue;
+          }
           const away = sub(c, s.c);
           const depth = s.r + o.r - len(away);
           if (depth > deepest) {
@@ -140,6 +157,15 @@ export const heldBackBy = (by: { name: string; at: Vec3 } | undefined, solids: S
   return { man, part: u[1] >= SHOULDER_UP ? "shoulder" : ahead >= CHEST_FRONT ? "chest" : "arm" };
 };
 
+/**
+ * A MAN'S OWN THING (the lead's B2843, 2; kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them"): a
+ * thing whose owner, as the port says it from world.things, is one of the three men. The player's hand is never
+ * given the hold of it, whether the source names it (the scripted hand, the mouse) or only closes on it (a tracked
+ * hand, a controller): this is asked in the one place a hold is given. The fingers close as they are asked and
+ * `closedAt` is set as for any closing, which is what the shop hears as a hand on the man's thing.
+ */
+const mansOwn = (s: ThingShape): boolean => s.owner === "Donnie" || s.owner === "Vince" || s.owner === "Sal";
+
 const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 /** How far short of the last three fingers' curl the index may be and still be curled in with them. A controller's full squeeze leaves it 0.2 short; a pinch with the rest curled in, 0.6. */
 const FIST_INDEX_SHORT = 0.25;
@@ -158,6 +184,8 @@ const solidsSum = (solids: Solid[]): number => {
   for (const s of solids) {
     const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
     for (const x of v) sum += x * (k += 0.61803398875);
+    // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
+    if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
   }
   return sum;
 };
@@ -404,10 +432,23 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const pinchAt = toRoom(clay, gp);
         const palmAt = toRoom(clay, palmPointLocal(side));
         const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
+        // THE BOWL'S OPENING (the lead's B2858, 4): a hand that names nothing and closes with its grip point in the
+        // opening of the standing bowl of peanuts is not given the bowl, on the closing tick or after it while the
+        // point is still in the opening, and on the closing tick itself it is given no thing at all: the table
+        // makes a peanut at the grip point for a hand that holds nothing, and this hand's close window takes it a
+        // tick later. A closing over the wall or rim from outside takes the bowl as any closing does.
+        // (THE ONE-TICK LAG, the lead's B2910 (2): `clay` is the wrist as it stood at the end of the tick before;
+        // the table reads this tick's. The opening is asked for both, the wrist of the tick before and the source's
+        // wrist of this tick, and holds if either is in: MEASURED before this, a hand coming down the bowl's axis
+        // took the bowl on the first tick the table read its grip point in the opening, 20 of 56 closings.)
+        const opening = wants === "" ? (port.openingAt?.(world, clay, side) ?? port.openingAt?.(world, nextReal, side) ?? null) : null;
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
+          // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
+          if (mansOwn(s)) return false;
+          if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";

@@ -42,6 +42,10 @@ import {
   spotOf,
   stacksWorth,
 } from "../src/scenes/table";
+import { DONNIE } from "../src/scenes/donnie/character";
+import salPlaces from "../src/scenes/sal/built/places.json";
+import { sizesOf } from "../src/scenes/sal/puppet/pose";
+import { VINCE } from "../src/scenes/vince/character";
 import { readTheList } from "../src/sound/testing/listread";
 
 // ---- the answers as they were made at 19f46519 ----
@@ -148,11 +152,28 @@ const was = {
       }
       return false;
     }),
-  solids: (): Solid[] => [
+  // THE HEAD'S BALL (the lead's B2867, Dec 7, 2026): not as at 19f46519 (a ball r 0.13 at the layout's eyes) but
+  // as ruled, written out from the men's own names: at world.men.<man>.headDrawn when his row carries it, else
+  // at world.men.<man>.head, the layout's eyes for a man with no row, with the radius of his head (Sal's built head's half width; Vince's and Donnie's the men's own head
+  // radius, a stand-in). The body's ball and the walls are as at 19f46519.
+  solids: (world: Readonly<World>): Solid[] => [
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
+      // (B2942, B2948: world.men.<man>.headDrawn { p, q, halfM } by that name when the man's row carries it, an
+      // ellipsoid, radiusM beside them as the least half size; p and radiusM alone, a ball.)
+      type Made = { p: [number, number, number]; q?: [number, number, number, number]; halfM?: [number, number, number]; radiusM: number };
+      const made = (world.men[name] as unknown as { headDrawn?: Made } | undefined)?.headDrawn;
+      const at = made && made.p.every((v) => Number.isFinite(v)) ? made : undefined;
+      const egg = at && at.q && at.halfM && at.q.every((v) => Number.isFinite(v)) && at.halfM.every((v) => Number.isFinite(v) && v > 0) ? at : undefined;
+      const drawn = egg ?? (at && Number.isFinite(at.radiusM) && at.radiusM > 0 ? at : undefined);
+      const h = drawn?.p ?? world.men[name]?.head ?? e;
+      const r = egg ? Math.min(...egg.halfM!) : (drawn?.radiusM ?? (name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head));
+      const ql = egg ? Math.hypot(...egg.q!) : 1;
+      const turned: { q?: [number, number, number, number]; half?: [number, number, number] } = egg
+        ? { q: ql > 1e-9 ? [egg.q![0] / ql, egg.q![1] / ql, egg.q![2] / ql, egg.q![3] / ql] : [0, 0, 0, 1], half: [egg.halfM![0], egg.halfM![1], egg.halfM![2]] }
+        : {};
       return [
-        { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+        { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r, ...turned },
         {
           kind: "ball",
           name: `${name}.body`,
@@ -232,7 +253,7 @@ describe("the hands' port to the table throws little away", () => {
         ["busy cards", busy("cards"), was.playerThingsBusy(world, "cards")],
         ["busy keys", busy("keys"), was.playerThingsBusy(world, "keys")],
         ["layout", port.layout(world), was.layout()],
-        ["solids", port.solids(world), was.solids()],
+        ["solids", port.solids(world), was.solids(world)],
       ];
       for (const [name, a, b] of pairs)
         if (!isDeepStrictEqual(a, b) && wrong.length < 5)

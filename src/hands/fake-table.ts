@@ -56,7 +56,7 @@ export const fakeTable = (c: ShowcaseConfig): FakeTable => {
   const past = (p: Vec3) => Math.hypot(p[0], p[2]) <= L.tableRadius && (Math.hypot(p[0], p[2]) < L.lineRadius || p[2] < 0);
   const onTable = (p: Vec3) => Math.hypot(p[0], p[2]) <= L.tableRadius;
   const find = (world: Readonly<World>, id: string) => world.things.list.find((t) => t.id === id);
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, ...sizeOf(t.kind), where: t.where });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, ...sizeOf(t.kind), where: t.where, owner: t.owner });
   const fanOf = (world: Readonly<World>) => find(world, "fan.You");
   const members = (world: Readonly<World>) => world.things.list.filter((t) => t.kind === "card" && t.owner === "You" && t.data.fan === true);
   const make = (world: World, kind: string, p: Vec3, data: Thing["data"], owner: string | null, id?: string): Thing => {

@@ -330,11 +330,17 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
         });
 
         if (tier === "film") {
-          // Left has 5 albedo maps (clay, denim, nail, watch_dial, leather) and 7 linear map bindings
-          // (clay normal/rough/metal, denim normal/rough/metal, leather normal).
-          // Right has 3 albedo maps (clay, denim, nail) and 6 linear map bindings.
+          // Left has 5 albedo maps (clay, denim, nail, watch_dial, leather) and 8 linear map bindings
+          // (clay normal/rough/metal and the shade of its own shape, denim normal/rough/metal, leather normal).
+          // Right has 3 albedo maps (clay, denim, nail) and 7 linear map bindings.
+          // The shade of the skin's own shape (ruling B2840, 1; B2858, 6 D: an occlusion picture alone, nothing of
+          // it in the colour) is written by pipeline/blender/hands/skin_shade.py after the build; a build that
+          // drops it fails here.
           expect(srgbCount, `${side}.${tier} sRGB texture bindings`).toBe(side === "left" ? 5 : 3);
-          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(side === "left" ? 7 : 6);
+          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(side === "left" ? 8 : 7);
+          const clayMesh = Object.keys(texturesByMesh).filter((name) => name.includes("clay"));
+          expect(clayMesh.length, `${side}.film: meshes named for the clay among ${Object.keys(texturesByMesh).join(", ")}`).toBe(1);
+          expect(texturesByMesh[clayMesh[0]!], `${side}.film: the skin's occlusion picture`).toContain(`aoMap:${THREE.NoColorSpace}`);
         } else {
           // The one material's sheet: its colour and the colour of its shine (sRGB), and its normal map, roughness,
           // metal and the strength of its shine (plain numbers). The left hand has the watch's face besides.
@@ -344,10 +350,11 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
             `normalMap:${THREE.NoColorSpace}`,
             `roughnessMap:${THREE.NoColorSpace}`,
             `metalnessMap:${THREE.NoColorSpace}`,
+            `aoMap:${THREE.NoColorSpace}`,
             `specularIntensityMap:${THREE.NoColorSpace}`,
           ]);
           expect(srgbCount, `${side}.${tier} sRGB texture bindings`).toBe(side === "left" ? 3 : 2);
-          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(4);
+          expect(linearCount, `${side}.${tier} linear texture bindings`).toBe(5);
         }
 
         // Verify watch dial specifically uses SRGBColorSpace on left hand
@@ -356,9 +363,10 @@ describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive
         }
 
         // Verify all embedded GLB images are valid PNGs
-        // (film: 3 clay, 3 denim, the nail, and on the left 2 leather and the watch's face; rough: the sheet's
-        // colour, normal map, roughness with metal and its two small pictures of shine, and on the left the watch's face)
-        expect(json.images?.length ?? 0).toBe(tier === "film" ? (side === "left" ? 10 : 7) : side === "left" ? 6 : 5);
+        // (film: 3 clay and the shade of the skin's own shape, 3 denim, the nail, and on the left 2 leather and the
+        // watch's face; rough: the sheet's colour, normal map, roughness with metal and its two small pictures of
+        // shine, the shade of this hand's own skin, and on the left the watch's face)
+        expect(json.images?.length ?? 0).toBe(tier === "film" ? (side === "left" ? 11 : 8) : side === "left" ? 7 : 6);
         for (const img of json.images ?? []) {
           expect(img.mimeType, `${side}.${tier} image ${img.name}`).toBe("image/png");
         }

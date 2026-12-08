@@ -17,6 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { HEAD_BALL_MEN, HEAD_BALL_R, headDrawnKind, headDrawnOf } from "./head-ball";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -32,6 +33,13 @@ const REST_MOST_TICKS = 600;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
+
+/** The men's names and the radius of each man's head's ball: src/hands/head-ball.ts, one table for the hands and the table. */
+const MEN_NAMES = HEAD_BALL_MEN;
+const HEAD_R = HEAD_BALL_R;
+
+/** The opening of the bowl of peanuts, metres: the table's own numbers (peanut.ts, PEANUT.inBowlM and overBowlM; the bowl's radius is 0.064). */
+const OPENING = { inM: 0.06, overM: 0.04 } as const;
 
 const side = (t: Thing): HandSide | null => (t.heldBy === "left" || t.heldBy === "right" ? t.heldBy : null);
 const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && spotOf(t) !== "deck" && spotOf(t) !== "discards";
@@ -177,7 +185,7 @@ export const tableFollowingHands = (table: System): System => ({
 export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
 
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where, owner: t.owner });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
@@ -375,17 +383,74 @@ export const realTablePort = (): TablePort => {
       }
       return [t.p[0], t.p[1], t.p[2]];
     },
-    solids: (): Solid[] => {
-      solid ??= deepFrozen<Solid[]>([
-        ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
+    // The bowl's opening as the table reads it where it makes a peanut (src/scenes/table/peanut.ts on
+    // agent/blender-table, peanutBowlAt and PEANUT; STATED by the table's builder, Dec 7, 2026, 2:50 PM MT): the
+    // table's grip point, in the bowl's own frame no farther than OPENING.inM from its axis, from its underside up
+    // to OPENING.overM over its rim; the bowl on a ground, in no hand, on no way, not taken off, not on its side.
+    openingAt: (world, wrist) => {
+      const at = gripPointOf(wrist);
+      for (const b of world.things.list) {
+        if (!b || b.kind !== "peanut_bowl" || b.where !== "table" || b.heldBy !== null) continue;
+        if (b.data.path || typeof b.data.takeSince === "number" || b.data.tip === true || rot(b.q, [0, 1, 0])[1] < 0.99) continue;
+        const off = rot([-b.q[0], -b.q[1], -b.q[2], b.q[3]], sub(at, b.p));
+        const half = halfOf(b);
+        if (Math.hypot(off[0], off[2]) <= OPENING.inM && off[1] >= -half && off[1] <= half + OPENING.overM) return b.id;
+      }
+      return null;
+    },
+    solids: (world): Solid[] => {
+      // THE HEAD'S SOLID STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942, B2948): it reads
+      // world.men.<man>.headDrawn { p, q, halfM } by that name, with radiusM beside them as the least half size:
+      // the middle, the turn and the half sizes of his head as the built man is drawn, written by the man's own
+      // system. Then the solid is that ellipsoid (the ball carries q and half; src/hands/egg.ts). A row that
+      // carries p and radiusM alone gives a ball of that radius there. While a man's row carries no headDrawn the
+      // ball stands at world.men.<man>.head with HEAD_R (src/hands/head-ball.ts), and a man with no row keeps it at
+      // the layout's eyes. The body's ball stands as before, 0.35 m under the layout's eyes. The same seven solids
+      // are handed out on every call and a head's solid is moved in place when its man's row has moved: nothing is
+      // made anew but, once, the turn and the half sizes of a head that shows them first.
+      solid ??= [
+        ...MEN_NAMES.flatMap((name): Solid[] => {
           const e = eyesOf(name);
           return [
-            { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+            { kind: "ball", name: `${name}.head`, c: [e[0], e[1], e[2]], r: HEAD_R[name] },
             { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
           ];
         }),
         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
-      ]);
+      ];
+      for (let i = 0; i < MEN_NAMES.length; i++) {
+        const ball = solid[2 * i]!;
+        const drawn = headDrawnOf(world?.men?.[MEN_NAMES[i]!]);
+        const at = drawn?.p ?? world?.men?.[MEN_NAMES[i]!]?.head ?? eyesOf(MEN_NAMES[i]!);
+        if (ball.kind !== "ball" || !Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) continue;
+        if (drawn && headDrawnKind(drawn) === "egg") {
+          const q = (ball.q ??= [0, 0, 0, 1]);
+          const half = (ball.half ??= [0, 0, 0]);
+          const dq = drawn.q!;
+          const dh = drawn.halfM!;
+          // a unit turn, whatever length it was written with
+          const ql = Math.hypot(dq[0], dq[1], dq[2], dq[3]);
+          q[0] = ql > 1e-9 ? dq[0] / ql : 0;
+          q[1] = ql > 1e-9 ? dq[1] / ql : 0;
+          q[2] = ql > 1e-9 ? dq[2] / ql : 0;
+          q[3] = ql > 1e-9 ? dq[3] / ql : 1;
+          half[0] = dh[0];
+          half[1] = dh[1];
+          half[2] = dh[2];
+          const least = Math.min(dh[0], dh[1], dh[2]);
+          if (ball.r !== least) ball.r = least;
+        } else {
+          if (ball.q) ball.q = undefined;
+          if (ball.half) ball.half = undefined;
+          const r = drawn?.radiusM ?? HEAD_R[MEN_NAMES[i]!];
+          if (ball.r !== r) ball.r = r;
+        }
+        if (ball.c[0] !== at[0] || ball.c[1] !== at[1] || ball.c[2] !== at[2]) {
+          ball.c[0] = at[0];
+          ball.c[1] = at[1];
+          ball.c[2] = at[2];
+        }
+      }
       return solid;
     },
   };
