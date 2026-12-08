@@ -1,0 +1,936 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_by_draw.py",
+ "says": "a reader; it lays no bar and judges nothing",
+ "still": {
+  "file": "film.laugh.png",
+  "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867"
+ },
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "trianglesThatOwnTexels": 18675,
+ "columnsWithATeethsTop": 133,
+ "columnsWithALine": 13,
+ "linesDarkPx": 34,
+ "pxByKind": {
+  "the head's own lining rows": 14,
+  "the draw gums": 14,
+  "the head's skin": 6
+ },
+ "columnsByKind": {
+  "the head's own lining rows": [
+   747,
+   748,
+   749,
+   750,
+   757,
+   768
+  ],
+  "the draw gums": [
+   811,
+   812,
+   838,
+   839,
+   840
+  ],
+  "the head's skin": [
+   820,
+   821
+  ]
+ },
+ "px": [
+  {
+   "at": [
+    747,
+    568
+   ],
+   "toothsTopY": 572,
+   "lum": 20.4,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22506,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ],
+    [
+     -38.6,
+     -98.0,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    748,
+    569
+   ],
+   "toothsTopY": 573,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22506,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ],
+    [
+     -38.6,
+     -98.0,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    748,
+    570
+   ],
+   "toothsTopY": 573,
+   "lum": 9.5,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22506,
+   "paintThere": [
+    211,
+    148,
+    141
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ],
+    [
+     -38.6,
+     -98.0,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    749,
+    571
+   ],
+   "toothsTopY": 575,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22505,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    749,
+    572
+   ],
+   "toothsTopY": 575,
+   "lum": 1.5,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22505,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    750,
+    572
+   ],
+   "toothsTopY": 576,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22505,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    750,
+    573
+   ],
+   "toothsTopY": 576,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22505,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    757,
+    580
+   ],
+   "toothsTopY": 584,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22531,
+   "paintThere": [
+    208,
+    145,
+    138
+   ],
+   "meanVertexColour": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.9,
+     -110.8,
+     -16.8
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -38.4,
+     -104.6,
+     -16.1
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    757,
+    581
+   ],
+   "toothsTopY": 584,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22530,
+   "paintThere": [
+    209,
+    146,
+    139
+   ],
+   "meanVertexColour": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.9,
+     -110.8,
+     -16.8
+    ],
+    [
+     -31.2,
+     -115.2,
+     -16.7
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    757,
+    582
+   ],
+   "toothsTopY": 584,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22530,
+   "paintThere": [
+    208,
+    148,
+    140
+   ],
+   "meanVertexColour": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -37.9,
+     -110.8,
+     -16.8
+    ],
+    [
+     -31.2,
+     -115.2,
+     -16.7
+    ],
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    768,
+    568
+   ],
+   "toothsTopY": 572,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22079,
+   "paintThere": [
+    209,
+    146,
+    139
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -19.5,
+     -95.2,
+     -13.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ],
+    [
+     -19.7,
+     -102.8,
+     -14.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    768,
+    569
+   ],
+   "toothsTopY": 572,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22079,
+   "paintThere": [
+    209,
+    146,
+    139
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -19.5,
+     -95.2,
+     -13.0
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ],
+    [
+     -19.7,
+     -102.8,
+     -14.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    768,
+    570
+   ],
+   "toothsTopY": 572,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22508,
+   "paintThere": [
+    209,
+    146,
+    139
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -19.7,
+     -102.8,
+     -14.2
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    768,
+    571
+   ],
+   "toothsTopY": 572,
+   "lum": 0.0,
+   "kind": "the head's own lining rows",
+   "triangleRow": 22508,
+   "paintThere": [
+    209,
+    146,
+    139
+   ],
+   "meanVertexColour": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pointsAtRestMm": [
+    [
+     -31.8,
+     -108.5,
+     -16.0
+    ],
+    [
+     -19.7,
+     -102.8,
+     -14.2
+    ],
+    [
+     -32.5,
+     -101.8,
+     -15.2
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    811,
+    579
+   ],
+   "toothsTopY": 583,
+   "lum": 7.5,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    811,
+    580
+   ],
+   "toothsTopY": 583,
+   "lum": 10.2,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    811,
+    581
+   ],
+   "toothsTopY": 583,
+   "lum": 13.1,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    811,
+    582
+   ],
+   "toothsTopY": 583,
+   "lum": 20.2,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    812,
+    579
+   ],
+   "toothsTopY": 583,
+   "lum": 6.3,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    812,
+    580
+   ],
+   "toothsTopY": 583,
+   "lum": 9.1,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    812,
+    581
+   ],
+   "toothsTopY": 583,
+   "lum": 11.9,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    812,
+    582
+   ],
+   "toothsTopY": 583,
+   "lum": 18.8,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    820,
+    517
+   ],
+   "toothsTopY": 521,
+   "lum": 5.9,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    80,
+    50,
+    52
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    820,
+    518
+   ],
+   "toothsTopY": 521,
+   "lum": 6.1,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    79,
+    49,
+    51
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    820,
+    519
+   ],
+   "toothsTopY": 521,
+   "lum": 11.2,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    84,
+    54,
+    56
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    821,
+    517
+   ],
+   "toothsTopY": 521,
+   "lum": 5.0,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    80,
+    48,
+    51
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    821,
+    518
+   ],
+   "toothsTopY": 521,
+   "lum": 6.1,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    79,
+    49,
+    51
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    821,
+    519
+   ],
+   "toothsTopY": 521,
+   "lum": 10.7,
+   "kind": "the head's skin",
+   "triangleRow": 10656,
+   "paintThere": [
+    76,
+    50,
+    51
+   ],
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pointsAtRestMm": [
+    [
+     15.9,
+     -80.7,
+     35.0
+    ],
+    [
+     14.6,
+     -77.4,
+     38.1
+    ],
+    [
+     13.8,
+     -80.4,
+     35.8
+    ]
+   ],
+   "faces": "front"
+  },
+  {
+   "at": [
+    838,
+    572
+   ],
+   "toothsTopY": 576,
+   "lum": 0.0,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    838,
+    573
+   ],
+   "toothsTopY": 576,
+   "lum": 0.0,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    838,
+    574
+   ],
+   "toothsTopY": 576,
+   "lum": 37.0,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    839,
+    572
+   ],
+   "toothsTopY": 576,
+   "lum": 0.0,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    839,
+    573
+   ],
+   "toothsTopY": 576,
+   "lum": 36.8,
+   "kind": "the draw gums"
+  },
+  {
+   "at": [
+    840,
+    572
+   ],
+   "toothsTopY": 576,
+   "lum": 36.1,
+   "kind": "the draw gums"
+  }
+ ]
+}
