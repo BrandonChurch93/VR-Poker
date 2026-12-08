@@ -289,3 +289,24 @@ STATED by Donnie's second (his mail of 2:51 PM MT): the join's fit on the same f
 is the join's fit, not this one: this one carries edgeBack at film's right corner (m4) and rough's wallsIn.
 
 Every number in this file above this paragraph was read on the pair of 3304148b and is not read again here.
+
+## Dec 8, 2026: a CANDIDATE, edgeBackIn at both corners (the lead's B4148 (3)); no reader has seen it
+
+`edgeBackIn` (the tool's knob of 4af11355a) on both tiers at the corners' turns (0.4375 to 0.5625 at his right,
+0.9375 to 0.0625 at his left): film 8 mm in mouthSmileLeft and 8 mm in mouthSmileRight, rough 4 mm and 4 mm, at
+the shape's weight 1; at rest the piece's copies stay on the lip's edge. upperRowWideIn.film stays 1.19. Film's
+edgeBack of 2 mm at his right corner (m4) and rough's wallsIn stay.
+
+MEASURED (`pipeline/mouth/build.sh donnie 47ee8bddd2060d87542e61af85031f98cf38040c`, then `sha256sum`, Dec 8,
+3:34 to 3:35 PM MT): film 561451fe023c..., 7,733,320 B; rough e7fbf723b47c..., 3,489,380 B. The points moved, by
+the built records: film 16 at his right (x -36.5 to -29.5 mm) and 9 + 7 at his left (x 29.9 to 37.4); rough 8 and
+5 + 4.
+
+MEASURED on the same values built on the OLD head pair of 3304148b (trial s1, film 7a6a5bc5, rough 61ca47e5, laid
+on 9fb3d6fd1; tests/scene.donnie.mouth-neck, mouth-reach, mouth-speech in the unit project, 3:09 PM MT): film,
+both neck rows pass; rough, both neck rows red at 2 mouths (D1.164.json frame 36: 2 and 6 px; D1.149.json frame
+7: 4 and 5 px) where the same move at rest read 24 mouths; film's reach 0.811 from the seat and 0.806 from the
+face against the bar's 0.80 (0.796 and 0.792 without the knob: the opening reads 3 and 2 columns narrower at the
+picture's left, the teeth's columns do not move); rough's reach passes (0.791, 0.782).
+
+UNKNOWN at this commit: every row on the new head pair; the far-frame rows; any reader.

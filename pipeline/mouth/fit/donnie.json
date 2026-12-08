@@ -331,6 +331,19 @@
   ]
  },
  "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 to 1.9 mm behind; 6 px at tick 40). The piece's copies of the loop's points at turns 0.495 to 0.52 go 2 mm straight back at rest; the skin's own points do not move. MEASURED by tests/world.donnie.fardots.test.ts on fafa093e with this head as the row's trial (Dec 8, 12:02:50 to 12:14:39 PM MT): the piece before the skin 0, 130, 119, 0 px at ticks 40, 71, 100, 125 against 6, 152, 140, 2; ticks 71 and 100 stay red. Film alone: rough names no edgeBack and its file is byte for byte as it was.",
+ "edgeBackIn": {
+  "film": [
+   {"turnFrom": 0.4375, "turnTo": 0.5625, "shapes": {"mouthSmileLeft": 8.0, "mouthSmileRight": 8.0}},
+   {"turnFrom": 0.9375, "turnTo": 1.0, "shapes": {"mouthSmileLeft": 8.0, "mouthSmileRight": 8.0}},
+   {"turnFrom": 0.0, "turnTo": 0.0625, "shapes": {"mouthSmileLeft": 8.0, "mouthSmileRight": 8.0}}
+  ],
+  "rough": [
+   {"turnFrom": 0.4375, "turnTo": 0.5625, "shapes": {"mouthSmileLeft": 4.0, "mouthSmileRight": 4.0}},
+   {"turnFrom": 0.9375, "turnTo": 1.0, "shapes": {"mouthSmileLeft": 4.0, "mouthSmileRight": 4.0}},
+   {"turnFrom": 0.0, "turnTo": 0.0625, "shapes": {"mouthSmileLeft": 4.0, "mouthSmileRight": 4.0}}
+  ]
+ },
+ "edgeBackInNote": "B4148 (3), Dec 8, 2026, a CANDIDATE, not read by a reader: the piece's copies of the lip loop's points at both corners (turns 0.4375 to 0.5625 at his right, 0.9375 to 0.0625 at his left) go straight back in mouthSmileLeft and in mouthSmileRight, 8 mm each on film and 4 mm each on rough at the shape's weight 1, and stay on the lip's edge at rest. The same move at rest (edgeBack, trials kd and kw: film 12 mm, rough 6 mm) took the piece from before the skin at the corners in the far frame and turned the neck rows red at his spoken mouths (tests/scene.donnie.mouth-neck, MEASURED on trial pairs laid on 9fb3d6fd1, Dec 8, 2:55 to 3:05 PM MT: no value from 2 mm up held on either tier). The numbers of this candidate are in pipeline/mouth/README.md.",
  "oldInsideColourOff": {
   "under": 0.05
  }

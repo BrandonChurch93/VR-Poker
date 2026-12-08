@@ -553,6 +553,78 @@
    ]
   }
  ],
+ "edgeBackIn": [
+  {
+   "turnFrom": 0.4375,
+   "turnTo": 0.5625,
+   "shapes": {
+    "mouthSmileLeft": 4.0,
+    "mouthSmileRight": 4.0
+   },
+   "points": [
+    7058,
+    7086,
+    7087,
+    7088,
+    7089,
+    7090,
+    7091,
+    7092
+   ],
+   "xMm": [
+    -32.3,
+    -29.0,
+    -31.8,
+    -34.6,
+    -35.5,
+    -36.3,
+    -35.6,
+    -35.3
+   ]
+  },
+  {
+   "turnFrom": 0.9375,
+   "turnTo": 1.0,
+   "shapes": {
+    "mouthSmileLeft": 4.0,
+    "mouthSmileRight": 4.0
+   },
+   "points": [
+    7072,
+    7073,
+    7074,
+    7075,
+    7076
+   ],
+   "xMm": [
+    36.2,
+    35.7,
+    35.4,
+    35.0,
+    29.9
+   ]
+  },
+  {
+   "turnFrom": 0.0,
+   "turnTo": 0.0625,
+   "shapes": {
+    "mouthSmileLeft": 4.0,
+    "mouthSmileRight": 4.0
+   },
+   "points": [
+    7068,
+    7069,
+    7070,
+    7071
+   ],
+   "xMm": [
+    32.9,
+    34.7,
+    36.5,
+    37.9
+   ]
+  }
+ ],
  "oneLight": {
   "toward": [
    0.0,
@@ -716,7 +788,7 @@
  "after": {
   "triangles": 12300,
   "points": 7093,
-  "bytes": 3486932,
+  "bytes": 3487104,
   "pieceTriangles": 851,
   "piecePoints": 552,
   "bandTriangles": 49,
