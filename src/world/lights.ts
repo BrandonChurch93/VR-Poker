@@ -772,6 +772,40 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const uHandFillColor = { value: new THREE.Vector3(0, 0, 0) };
   /** B3216 (2) / m143: cone-outside directional overhead-bulb key on raised player-hand skin only. */
   const uHandBulbPos = { value: new THREE.Vector3(0, 1.61, 0) };
+  /** B3391: reach-gated gain (0 when not reaching near a man's head -> 0 px moved in any non-reach still). */
+  const uHandReachGainLeft = { value: 0 };
+  const uHandReachGainRight = { value: 0 };
+  const handSkinMeshes: { left: THREE.Mesh | null; right: THREE.Mesh | null } = { left: null, right: null };
+  const handReachTmpBox = new THREE.Box3();
+  const handReachTmpCenter = new THREE.Vector3();
+  const REACH_MAN_HEADS: readonly (readonly [number, number, number])[] = [
+    [0.0, 1.3, -0.78],
+    [-0.86, 1.3, 0.0],
+    [0.86, 1.3, 0.0],
+  ];
+  const computeHandReachGain = (mesh: THREE.Mesh | null): number => {
+    if (!mesh || !mesh.visible) return 0;
+    mesh.updateWorldMatrix(true, false);
+    handReachTmpBox.setFromObject(mesh);
+    if (handReachTmpBox.isEmpty()) return 0;
+    const topY = handReachTmpBox.max.y;
+    if (topY <= 1.15) return 0;
+    handReachTmpBox.getCenter(handReachTmpCenter);
+    let minDist = Infinity;
+    for (const [hx, hy, hz] of REACH_MAN_HEADS) {
+      const d = Math.hypot(handReachTmpCenter.x - hx, topY - hy, handReachTmpCenter.z - hz);
+      if (d < minDist) minDist = d;
+    }
+    if (minDist >= 0.78) return 0;
+    const yT = Math.min(1, Math.max(0, (topY - 1.15) / 0.1));
+    const dT = Math.min(1, Math.max(0, (0.78 - minDist) / 0.22));
+    return yT * yT * (3 - 2 * yT) * (dT * dT * (3 - 2 * dT));
+  };
+  if (typeof window !== "undefined") {
+    (
+      window as unknown as { __getHandReachGains?: () => { left: number; right: number } }
+    ).__getHandReachGains = () => ({ left: uHandReachGainLeft.value, right: uHandReachGainRight.value });
+  }
   const HAND_FAN_KEY_GAIN = 3.0;
   const HAND_FILL_STRENGTH = 0.38;
   const headFeltSeen = new WeakSet<THREE.Material>();
@@ -1041,6 +1075,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
         const isCuff = HAND_CUFF_LIFT_NAMES.has(o.name);
         if (!isFill && !isCuff) return;
         const m = o as THREE.Mesh;
+        if (o.name === "left_hand" || o.name === "left_hand_clay") handSkinMeshes.left = m;
+        if (o.name === "right_hand" || o.name === "right_hand_clay") handSkinMeshes.right = m;
+        const uReachGain = o.name.startsWith("left_") ? uHandReachGainLeft : uHandReachGainRight;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat || handSeen.has(mat)) continue;
@@ -1056,6 +1093,32 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const hcDesat = PLAYER_HAND_CUFF_GRADE.desat;
           const cuffLiftGlsl = `float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), ${hcDesat.toFixed(4)}) * vec3(${hcR.toFixed(4)}, ${hcG.toFixed(4)}, ${hcB.toFixed(4)});`;
+          const reachSleeveGlsl = [
+            "if (uHandReachGain > 0.0001 && lampOn > 0.5) {",
+            "  float rDirY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));",
+            "  if (rDirY > 0.18) {",
+            "    float rComp = (0.18 + (rDirY - 0.18) * 0.40) / rDirY;",
+            "    reflectedLight.directDiffuse *= mix(1.0, rComp, uHandReachGain);",
+            "  }",
+            "  float rShad = smoothstep(0.24, 0.02, rDirY);",
+            "  vec3 rTopV = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);",
+            "  float rWrap = 0.55 + 0.45 * clamp(dot(geometryNormal, rTopV) * 0.5 + 0.5, 0.0, 1.0);",
+            "  reflectedLight.indirectDiffuse += diffuseColor.rgb * (vec3(1.15, 1.08, 1.02) * rWrap * rShad) * uHandReachGain;",
+            "}",
+          ].join("\n");
+          const reachSkinGlsl = [
+            "if (uHandReachGain > 0.0001 && dot(uHandFillColor, vec3(1.0)) > 0.0001) {",
+            "  float rSkinY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));",
+            "  if (rSkinY > 0.34) {",
+            "    float rComp = (0.34 + (rSkinY - 0.34) * 0.35) / rSkinY;",
+            "    reflectedLight.directDiffuse *= mix(1.0, rComp, uHandReachGain);",
+            "  }",
+            "  float rShad = smoothstep(0.24, 0.02, rSkinY);",
+            "  vec3 rTopV = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);",
+            "  float rWrap = 0.55 + 0.45 * clamp(dot(geometryNormal, rTopV) * 0.5 + 0.5, 0.0, 1.0);",
+            "  reflectedLight.indirectDiffuse += diffuseColor.rgb * (vec3(0.18, 0.16, 0.14) * rWrap * rShad) * uHandReachGain;",
+            "}",
+          ].join("\n");
           const fanKeyGlsl = [
             "if (hfShadow > 0.001) {",
             "  float wHCos = dot(normalize(vHandWorldPos - uHandBulbPos), vec3(0.0, -1.0, 0.0));",
@@ -1079,11 +1142,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV2${hasPartAttr ? "|sleeveV1|skinLiftV1" : isSkin ? "|skinLiftV1" : ""}`}`;
+            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV2${hasPartAttr ? "|sleeveV1|skinLiftV1" : isSkin ? "|skinLiftV1" : ""}`}|reachV1`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHandFillColor = uHandFillColor;
             shader.uniforms.uHandBulbPos = uHandBulbPos;
+            shader.uniforms.uHandReachGain = uReachGain;
             if (hasPartAttr) {
               let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
                 "attribute float _part;",
@@ -1101,6 +1165,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
                 "uniform vec3 uHandFillColor;",
                 "uniform vec3 uHandBulbPos;",
+                "uniform float uHandReachGain;",
                 "varying float vHandPart;",
                 "varying vec3 vHandWorldPos;",
               ]);
@@ -1128,17 +1193,22 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
     vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
     reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+    ${reachSleeveGlsl}
   } else {
     reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));
     if (vHandPart < 0.5) {
       ${fanKeyGlsl}
+      ${reachSkinGlsl}
     }
   }
 }`,
               );
               shader.fragmentShader = fs;
             } else if (isCuff) {
-              let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", ["uniform vec3 uHandFillColor;"]);
+              let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+                "uniform vec3 uHandFillColor;",
+                "uniform float uHandReachGain;",
+              ]);
               fs = injectBlockOnce(
                 fs,
                 "#include <map_fragment>",
@@ -1158,6 +1228,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
   vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
   reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+  ${reachSleeveGlsl}
 }`,
               );
               shader.fragmentShader = fs;
@@ -1174,6 +1245,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               }
               let frag = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
                 "uniform vec3 uHandFillColor;",
+                "uniform float uHandReachGain;",
                 ...(isSkin ? ["uniform vec3 uHandBulbPos;", "varying vec3 vHandWorldPos;"] : []),
               ]);
               if (isSkin) {
@@ -1190,7 +1262,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 frag,
                 "#include <lights_fragment_end>",
                 "world.lights:handSkinLight",
-                `{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));${isSkin ? `\n${fanKeyGlsl}` : ""}\n}`,
+                `{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));${isSkin ? `\n${fanKeyGlsl}\n${reachSkinGlsl}` : ""}\n}`,
               );
             }
           };
@@ -1199,6 +1271,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       });
     }
     handScanCalls++;
+    uHandReachGainLeft.value = now.lamp > 0 ? computeHandReachGain(handSkinMeshes.left) : 0;
+    uHandReachGainRight.value = now.lamp > 0 ? computeHandReachGain(handSkinMeshes.right) : 0;
     HELD_CARD_FILL_YOU_FROM_UNIFORM.value.set(
       HELD_CARD_FILL_YOU_FROM_POINT[0],
       HELD_CARD_FILL_YOU_FROM_POINT[1],
