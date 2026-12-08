@@ -30,9 +30,14 @@ NOT MEASURED: `CHEEK_BELOW_EYES_M` and `FOLLOW_THROUGH_SECONDS` changed upward, 
 `TOUCH_AGAIN_SECONDS` on either side and `REST_HAND_MPS` downward had no row until Dec 7, 2026, 6:23 PM MT. The
 three rows of tests/shop.touch-again.test.ts hold them (MEASURED then: 3 of 3 pass with nothing changed; with
 `TOUCH_AGAIN_SECONDS` at 0.001 the first fails, at 60 the second, with `REST_HAND_MPS` at 0.0001 the third; one row
-each, the file put back after each). The rows read what the shop HEARD (`ShopSystem.heardByHands`), not the events
-alone: the shop's engine raises no second `hands.hair.donnie` for hair still messed up 21 ticks later, so with
-`TOUCH_AGAIN_SECONDS` at 0.001 the events alone stayed one.
+each, the file put back after each). The rows read what the shop HEARD (`ShopSystem.heardByHands`) and the sound it
+then asked for (`ShopEngine.sounds`, id `hair.ruffle` from Donnie), not the events alone. MEASURED Dec 7, 2026,
+6:46 PM MT, with `TOUCH_AGAIN_SECONDS` at 0.001: the hand was off him 21 ticks, the shop heard a second ruffle 64
+ticks after the first and asked for the sound twice, and `hands.hair.donnie` was raised once; at 60 the second row
+read one ruffle, one sound, one event. STATED by reading: the one event is the shop's own temper, not the hands
+(`src/shop/temper.ts`, `resolveTemperEvent`: two acts of one event less than `talk.betweenCausesSeconds`, 1.5 s,
+90 ticks, apart are one act and raise nothing, while `src/shop/engine.ts`, `handOnMan`, asks for the sound each
+time). So between `TOUCH_AGAIN_SECONDS` (0.5 s) and 1.5 s a second landing sounds and no man answers it.
 
 `OVER_RAIL_M` (0.1 m; one of the eight the lead accepted in B2842, 6) is gone with b9c66550: the man of a hand
 that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
