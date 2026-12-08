@@ -8,7 +8,7 @@ import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Input
 import { HAND_SIDES } from "../core/world";
 import { eggDepth } from "./egg";
 import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
-import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
+import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
@@ -30,6 +30,21 @@ const SLIDE_AGAIN_TICKS = 30;
 /** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
 const CLOSE_RISE_M = 0.004;
 
+/**
+ * GOING ROUND A MAN (the lead's B3570 (1), a trial). MEASURED before it (tests/hands.keepout-step.test.ts on a merge
+ * with the table's 1c03c4dd): the fan carried through the middle of a man's head at 20 and 40 mm a tick, the wrist
+ * stood held at his surface while the real hand went through him, then came after from 355 to 513 mm off at the
+ * catch-up speed, 50 mm a tick. Now, from the first tick a man holds it, the wrist goes along his surface toward
+ * where the real hand comes out of him (the real hand's own line on, to the first place the hand is free; where the
+ * real hand stands still inside him, the nearest free place), and steps no more than `stepM`, or `ofScript` times
+ * the real hand's own step where that is more, until it stands on the real hand again.
+ */
+export const ROUND = { stepM: 0.025, ofScript: 1.25, aheadM: 0.04, aheadSteps: 25, sideM: 0.03, sideSteps: 20, sideMinM: 0.005 };
+/** The held fan against the men: half a card's long side (the table's round thing for a card), and what the cards' middles stand apart, metres. */
+export const FAN_MEN = { cardM: 0.0445, spreadM: 0.02 };
+/** The eight ways across the real hand's line that are tried for the side to go round by: up first, down last. */
+const ROUND_SIDES = [0, 1, 7, 2, 6, 3, 5, 4];
+
 /** The way out of an ellipsoid, written by eggDepth and read at once. */
 const EGG_OUT: Vec3 = [0, 0, 1];
 const finiteEgg = (q: Quat, half: Vec3): boolean =>
@@ -38,7 +53,7 @@ const finiteEgg = (q: Quat, half: Vec3): boolean =>
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
   wrist: Vec3,
-  offsets: { d: Vec3; r: number }[],
+  offsets: { d: Vec3; r: number; men?: boolean }[],
   feltY: number,
   tableRadius: number,
   solids: Solid[],
@@ -62,7 +77,7 @@ export const keepOut = (
       const c = add(p, o.d);
       const r = Math.hypot(c[0], c[2]);
       // the table: a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)
-      if (r <= tableRadius) {
+      if (!o.men && r <= tableRadius) {
         const surfaceY = rail && r > rail.feltRadius ? feltY + rail.railRise : feltY;
         if (c[1] - o.r < surfaceY) {
           const depth = surfaceY - (c[1] - o.r);
@@ -94,7 +109,7 @@ export const keepOut = (
             push = scale(len(away) > 1e-9 ? norm(away) : [0, 0, 1], depth);
             pusher = { name: s.name, at: c };
           }
-        } else {
+        } else if (!o.men) {
           for (let a = 0; a < 3; a++) {
             if (!Number.isFinite(s.min[a]) || !Number.isFinite(s.max[a])) continue;
             const low = s.min[a] + o.r - c[a];
@@ -234,9 +249,9 @@ const handColliderOffsets = (
   heldShape: ThingShape | null,
   thingInHand: Pose | null,
   around = 0,
-): { d: Vec3; r: number }[] => {
+): { d: Vec3; r: number; men?: boolean }[] => {
   const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
-  const offsets: { d: Vec3; r: number }[] = [
+  const offsets: { d: Vec3; r: number; men?: boolean }[] = [
     { d: [0, 0, 0], r: HAND.wristRadius },
     { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
     ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
@@ -247,6 +262,12 @@ const handColliderOffsets = (
   }
   if (heldShape && thingInHand) {
     offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    // THE FAN AGAINST A MAN, AS THE TABLE HAS IT (a trial, B3570 (1)): the table keeps each card of the held fan out
+    // of a man's head as an upright round thing, FAN_MEN.cardM wide and tall from its middle (things.ts, keepOut
+    // from cards.ts's poseFan), and puts a card that is in it on the head's top or out of its nearest side, a jump
+    // of up to 127 mm in one tick as the hand goes over him. So the hand keeps the fan that far out of the men
+    // itself: one ball about the fan's place, against the men alone (not the felt, the rail or the walls).
+    if (heldShape.count !== undefined) offsets.push({ d: rot(q, thingInHand.p), r: Math.hypot(FAN_MEN.cardM, FAN_MEN.cardM) + FAN_MEN.spreadM, men: true });
   }
   return offsets;
 };
@@ -334,6 +355,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.tapAt = -1;
       m.cardsTap = null;
       m.blockedBy = null;
+      m.roundMan = false;
+      m.roundWay = undefined;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -636,8 +659,100 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
-    const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    let toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    // GOING ROUND A MAN (ROUND above): from the first tick a man holds the hand back
+    if (m.roundMan || (kept.moved && heldBackBy(kept.by, solids) !== null)) {
+      const out = (p: Vec3) => keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
+      // (2 um under, so that the place as tidy3 writes it steps no more than the bar)
+      const stepMost = Math.max(ROUND.stepM, ROUND.ofScript * dist(m.real.p, was.real.p)) - 2e-6;
+      // where to: the real hand where it is free; else where its own line on comes out of the man; else the nearest free place
+      let aim = m.real.p;
+      const atReal = out(m.real.p);
+      if (atReal.moved) {
+        aim = atReal.p;
+        const went = sub(m.real.p, was.real.p);
+        const speed = len(went);
+        if (speed > 1e-4 && heldBackBy(atReal.by, solids) !== null) {
+          let free = false;
+          for (let k = 1; k <= ROUND.aheadSteps && !free; k++) {
+            const on = add(m.real.p, scale(went, (ROUND.aheadM * k) / speed));
+            const there = out(on);
+            aim = there.p;
+            free = !there.moved;
+          }
+          // THE SIDE TO GO ROUND BY, chosen once, on the first tick he holds the hand: from the middle of the real
+          // hand's way through him, the way across it on which the hand is soonest free of everything (up first)
+          if (!m.roundMan && free) {
+            const line = scale(went, 1 / speed);
+            const mid = lerp3(m.real.p, aim, 0.5);
+            let e1 = sub([0, 1, 0], scale(line, line[1]));
+            if (len(e1) < 1e-6) e1 = [1, 0, 0];
+            e1 = norm(e1);
+            const e2 = cross(line, e1);
+            let least = Infinity;
+            m.roundWay = undefined;
+            for (const j of ROUND_SIDES) {
+              const a = (j * Math.PI) / 4;
+              const u = add(scale(e1, Math.cos(a)), scale(e2, Math.sin(a)));
+              for (let k = 1; k <= ROUND.sideSteps && k * ROUND.sideM < least; k++) {
+                if (!out(add(mid, scale(u, k * ROUND.sideM))).moved) {
+                  least = k * ROUND.sideM;
+                  m.roundWay = { via: tidy3(add(mid, scale(u, least))), line: tidy3(line) };
+                }
+              }
+            }
+          }
+        }
+      }
+      if (!m.roundMan && !(atReal.moved && heldBackBy(atReal.by, solids) !== null)) m.roundWay = undefined;
+      // first to the place beside him, until the wrist is level with it along the real hand's line
+      if (m.roundWay) {
+        if (dot(sub(curWristP, m.roundWay.via), m.roundWay.line) >= -ROUND.sideMinM || dist(curWristP, m.roundWay.via) <= stepMost) m.roundWay = undefined;
+        else aim = m.roundWay.via;
+      }
+      const way = sub(aim, curWristP);
+      const far = len(way);
+      // one step along `dir`, shortened until the kept wrist steps no more than stepMost
+      const stepped = (dir: Vec3, most: number) => {
+        let s = most;
+        let pre = add(curWristP, scale(dir, s));
+        let k = out(pre);
+        for (let i = 0; i < 10 && dist(k.p, curWristP) > stepMost + 1e-9; i++) {
+          s *= 0.7;
+          pre = add(curWristP, scale(dir, s));
+          k = out(pre);
+        }
+        return { pre, k };
+      };
+      if (far <= 1e-9) {
+        toward = curWristP;
+        kept = out(toward);
+      } else {
+        const straight = stepped(scale(way, 1 / far), Math.min(far, stepMost));
+        let best = straight;
+        if (straight.k.moved) {
+          // the man's surface is in the way: along it, toward the aim; straight at it, over the top
+          const push = sub(straight.k.p, straight.pre);
+          const n = len(push) > 1e-9 ? norm(push) : ([0, 1, 0] as Vec3);
+          let along = sub(way, scale(n, dot(way, n)));
+          if (len(along) < 1e-3 * far) along = sub([0, 1, 0], scale(n, n[1]));
+          if (len(along) < 1e-6) along = [n[2], 0, -n[0]];
+          const round = stepped(norm(along), stepMost);
+          if (dist(round.k.p, aim) < dist(straight.k.p, aim)) best = round;
+        }
+        toward = best.pre;
+        kept = best.k;
+        // never over the bar: a man who comes at the hand faster than that pushes it only so far this tick
+        const st = dist(kept.p, curWristP);
+        if (st > stepMost + 1e-9) {
+          toward = add(curWristP, scale(sub(kept.p, curWristP), stepMost / st));
+          kept = { ...kept, p: toward };
+        }
+      }
+      m.roundMan = dist(kept.p, m.real.p) > 1e-9;
+      if (!m.roundMan) m.roundWay = undefined;
+    }
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
     // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
     // taken by a hand that reaches it: the ring and little fingers, which the stack does not stop, closed under the

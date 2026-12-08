@@ -68,6 +68,18 @@ export interface HandMore {
    * by the table, the rail or a wall). See `heldBackBy` in system.ts for how the part is read.
    */
   blockedBy: HeldBackBy | null;
+  /**
+   * GOING ROUND A MAN (the lead's B3570 (1), a trial): true from the first tick a man holds the clay hand back until
+   * the wrist stands on the real one again. While it is true the wrist goes along the man's surface toward where the
+   * real hand comes out of him, no more than ROUND.stepM (or ROUND.ofScript times the real hand's own step) a tick.
+   */
+  roundMan?: boolean;
+  /**
+   * The way round him, chosen on the first tick he holds the hand: `via`, a place beside the middle of the real
+   * hand's way through him where the hand is free of everything, and `line`, the real hand's own way on that tick.
+   * The wrist goes to `via` first; once it is level with it along `line`, this is cleared and it goes on to the real hand.
+   */
+  roundWay?: { via: Vec3; line: Vec3 } | undefined;
   /** How far the clay hand is from the real one, metres. */
   lag: number;
   /** The fingers were closed the tick before (so a grab needs a fresh close, not a hand that arrives closed). */
