@@ -1080,4 +1080,29 @@ and two, 2668 and 2694, down 3.6 mm: those two are the wedge's point. `stretch.p
 6 mm (the ones that bridge the two lips at points 85, 84, 952, 945) are not the wedge (left out: 588 stays 588).
 `zerotarget.py` (named targets set to nothing in a /tmp copy): with mouthSmileLeft and mouthSmileRight off the wedge
 still hangs below the lip's edge (seen), so it is not the smile's shape. The mend is the head's builder's; mailed to
-him 8:15 and 8:24 PM MT.
+him at 8:15 PM MT and again before the clock read 8:22 PM MT (the second mail's own first line says 8:24 PM: that
+time was written without a clock read and is wrong).
+
+## Sal, the lower teeth at the laugh by parts (B3126 (6); Dec 7, 2026): LT2, LT3
+
+The readers of m117 (ka7): no lower teeth seen where R shows them (x 329 to 455, y 160 to 170 in R). MEASURED on fitB's
+rough (blob a33471d6, his pair of 69909600a) at D2.10 frame 9 on the game's own take, close 13.3 degrees upright: the
+lower row seen 0 px; with the skin left out (MASKNOSKIN=1 `maskhead.py`) it stands whole, 15,453 px at x 411 to 675,
+y 667 to 739; its top line is at y 671 to 674 where the lower lip's upper edge is at y 659 to 663 (x 540 to 570): 11 to
+13 px under the lip's edge. From the seat's eye (26.3 degrees upright): top y 613 to 614, lip's edge y 606 to 610. So
+the row is in the piece and is hidden by the lip; nothing of the piece stands before it.
+
+Why, in the fit: rough.lowerShiftMm -8.696 and rough.lowerRowUpAtJawOpenMm -9.5 (L2, B2434 (4), set on an older pair
+and on the laugh's still, where the row showed too much). With -9.5 the teeth meet the mouth's floor at jawOpen and
+`make_room` steps them back up 3.85 to 7.1 mm; -5.0 moves the row's top 0 to 1 px (the steps back shrink to 1.1 to
+4.1 mm), so that number does little until the steps back are gone.
+
+`ltfit.sh <name> <mm> [plain]` fits fitB with that one number changed (rough alone; fitB itself comes out byte for
+byte) and `ltread.py` reads the lower row's px in the part mask:
+- LT2, 2.0 (rough blob 3c9232d6): close 151 px, 55 columns, tallest 4 px; seat 65 px; no tooth stepped back.
+- LT3, 5.0 (rough blob a481073d): close 921 px at x 498 to 601 (104 columns), tallest 13 px, median 10 px, lower px over
+  upper px 0.10; seat 275 px, 53 columns, tallest 8 px, 0.15; 0 points through the flesh over 16 faces; 11,709 triangles,
+  875 the piece's. R's strip is 126 px wide and about 10 px tall.
+Not read by the readers yet: the sheet by lot fitB beside LT3 is with the lead. Not drawn: film, the laugh's still, the
+other lines. The head's builder is drawing an edit of the lower lip's edge (B3127 (4)); the number is to be set again
+on the head he names.
