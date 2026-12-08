@@ -43,7 +43,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   review: ["review.words", "review.note", "review.stops.*.shows", "review.stops.2.accepts"],
   export: ["export.pattern"],
   elevenlabs: ["elevenlabs.capWords", "elevenlabs.capWordsDec7", "elevenlabs.capRule", "elevenlabs.voiceModel", "elevenlabs.voiceModelWords", "elevenlabs.soundModel", "elevenlabs.priceTest.note", "elevenlabs.soundFormats", "elevenlabs.checks.sameWords.note", "elevenlabs.checks.sameWords.same.*.said", "elevenlabs.checks.sameWords.same.*.heard", "elevenlabs.checks.sameWords.same.*.added", "elevenlabs.checks.sameWords.wordless.note", "elevenlabs.checks.sameWords.wordless.syllables", "elevenlabs.checks.sameWords.wordless.breath", "elevenlabs.checks.sameWords.wordless.breathNote", "elevenlabs.checks.note", "elevenlabs.capNote", "elevenlabs.capNoteWords", "elevenlabs.directionWords", "elevenlabs.takesPerSound", "elevenlabs.voices.Sal.name", "elevenlabs.voices.Vince.name", "elevenlabs.voices.Donnie.name", "elevenlabs.order"],
-  music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap"],
+  music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap", "music.radio.*.isrc", "music.radio.*.sha256", "music.radio.*.what", "music.radio.*.page", "music.tape.isrc", "music.tape.sha256", "music.tape.what", "music.tape.page"],
   acting: ["acting.words", "acting.frequentActions", "acting.note"],
   settled: ["settled.*.id", "settled.*.point", "settled.*.from"],
 };
