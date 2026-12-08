@@ -2,9 +2,9 @@
  "in": "donnie-head.rough.glb",
  "head": {
   "trianglesBefore": 12300,
-  "pointsBefore": 7080,
+  "pointsBefore": 7093,
   "trianglesAfter": 11840,
-  "pointsAfter": 6772
+  "pointsAfter": 6785
  },
  "material": "donnie_clay_teeth",
  "teeth_upper": {
@@ -19,7 +19,7 @@
   "shapes": 16,
   "trianglesLeftInTheHeadWithOnlySomeOfTheirPointsMarked": 0
  },
- "bytesBefore": 3467136,
- "bytesAfter": 3469396,
+ "bytesBefore": 3486936,
+ "bytesAfter": 3489208,
  "drawsAdded": 2
 }
