@@ -181,6 +181,12 @@ export const evenStepM = (w: WayIn): number => w.wayM / Math.max(1, new Set(w.on
 
 /** The puppet's actions that play a push clip: he is drawn through them here from their first tick, so the tick before his stacks are stamped is seen. */
 const PUSH_ACTIONS: ReadonlySet<string> = new Set(["ante", "call", "raise", "push a bet"]);
+// The actions the first tick's read counts: the four above and "match the keys", which plays the push-a-bet clip
+// with stacks of his own (Dec 8, 2026: the wrist's row counted Vince's one of seed 3, tick 98,900, and this read
+// left it out; the lead's B3307 (3) (c)). The rows' own list above is as it was.
+// Seen on Dec 8: with the action alone added the one of Vince's was still left out, since on its first tick no
+// stack of his is in the world yet and the tick was passed over before this read; the read is made there too now.
+const FIRST_TICK_ACTIONS: ReadonlySet<string> = new Set([...PUSH_ACTIONS, "match the keys"]);
 
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
@@ -234,6 +240,13 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
       const live = mine.filter((t) => !open.get(`${t.id}|${t.data.mvFirst}`)?.landed);
       if (live.length === 0 && !PUSH_ACTIONS.has(String((w.men as unknown as Record<string, { action: string }>)[who]!.action))) {
         wristWas[who] = null;
+        // "match the keys" with no stack of his in the world yet, on its first tick: the first tick's read alone
+        // is made (the reach's share as drawn); the rows' own measures stay off this tick as they were.
+        const sl = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[who]!;
+        if (FIRST_TICK_ACTIONS.has(sl.action) && sl.actionSince === w.tick) {
+          const shown = seated.men[who].drawAt(w, w.tick) as { reached?: { share: number } | null };
+          firstWas[who] = { since: w.tick, action: sl.action, stamped: false, share: shown.reached ? shown.reached.share : 0 };
+        }
         continue;
       }
       const man = seated.men[who];
@@ -261,7 +274,7 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
           if (later && !was.stamped) f.unstampedLater++;
           if (later && was.stamped && f.first.length < 4) f.first.push(`seed ${seed} tick ${was.since}, his "${was.action}": share ${was.share.toFixed(3)} on the first tick, ${share.toFixed(3)} on the tick after`);
         }
-        firstWas[who] = PUSH_ACTIONS.has(sl.action) && sl.actionSince === w.tick ? { since: w.tick, action: sl.action, stamped: mine.some((t) => typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number"), share } : null;
+        firstWas[who] = FIRST_TICK_ACTIONS.has(sl.action) && sl.actionSince === w.tick ? { since: w.tick, action: sl.action, stamped: mine.some((t) => typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number"), share } : null;
       }
       man.root.updateMatrixWorld(true);
       const seen = new Set<THREE.Skeleton>();
