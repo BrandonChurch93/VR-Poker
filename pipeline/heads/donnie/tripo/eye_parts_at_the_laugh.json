@@ -1,0 +1,256 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_parts_print.py",
+ "reader": "pipeline/heads/donnie/tripo/dark_over_the_opening.py",
+ "what": "B3315 (4): the laugh's still from the seat by parts: as the page draws it; the eye aim off (the two eyeball nodes at no turn, the eyeLook shapes at 0); the lids at rest (cheekSquintLeft/Right and the eyeBlink, eyeSquint, eyeWide shapes at 0); both. left and right are the picture's. Nothing here is a row.",
+ "boxes": {
+  "copy": "left=1684,338,1762,374;right=1850,344,1903,372",
+  "stills": "left=696,366,768,420;right=830,366,920,420",
+  "rowsBox": "left=700,378,764,414;right=834,378,916,414"
+ },
+ "tiers": {
+  "rough": {
+   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "stills": {
+    "asis": {
+     "pngSha256": "972ff256764277eebd968d5be00ba702d0018a46381ecd46cdba670c437b4130",
+     "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": false,
+      "lidsAtRest": false
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 252,
+       "whitePx": 296,
+       "openingPx": 548,
+       "darkOverOpening": 0.46,
+       "openingsWidthPx": 51,
+       "openingsTallestColumnPx": 19,
+       "tallestOverWidth": 0.373,
+       "whiteLeftOfTheDiscOverWidth": 0.49,
+       "whiteRightOfTheDiscOverWidth": 0.098,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 286,
+       "whitePx": 312,
+       "openingPx": 598,
+       "darkOverOpening": 0.478,
+       "openingsWidthPx": 54,
+       "openingsTallestColumnPx": 18,
+       "tallestOverWidth": 0.333,
+       "whiteLeftOfTheDiscOverWidth": 0.333,
+       "whiteRightOfTheDiscOverWidth": 0.148,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "balls": {
+     "pngSha256": "723841b6c14ef704717d5de6eaea346cd74c95fe027ea73f53d6e064a07eb4ea",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": true,
+      "lidsAtRest": false
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 276,
+       "whitePx": 236,
+       "openingPx": 512,
+       "darkOverOpening": 0.539,
+       "openingsWidthPx": 51,
+       "openingsTallestColumnPx": 18,
+       "tallestOverWidth": 0.353,
+       "whiteLeftOfTheDiscOverWidth": 0.275,
+       "whiteRightOfTheDiscOverWidth": 0.235,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 309,
+       "whitePx": 288,
+       "openingPx": 597,
+       "darkOverOpening": 0.518,
+       "openingsWidthPx": 52,
+       "openingsTallestColumnPx": 18,
+       "tallestOverWidth": 0.346,
+       "whiteLeftOfTheDiscOverWidth": 0.192,
+       "whiteRightOfTheDiscOverWidth": 0.308,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "lids": {
+     "pngSha256": "e188f2a1898aab497f647178d31ebc4527391592b926c3ae971a526f4cb2b9d1",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": false,
+      "lidsAtRest": true
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 427,
+       "whitePx": 473,
+       "openingPx": 900,
+       "darkOverOpening": 0.474,
+       "openingsWidthPx": 52,
+       "openingsTallestColumnPx": 26,
+       "tallestOverWidth": 0.5,
+       "whiteLeftOfTheDiscOverWidth": 0.462,
+       "whiteRightOfTheDiscOverWidth": 0.058,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 496,
+       "whitePx": 526,
+       "openingPx": 1022,
+       "darkOverOpening": 0.485,
+       "openingsWidthPx": 57,
+       "openingsTallestColumnPx": 27,
+       "tallestOverWidth": 0.474,
+       "whiteLeftOfTheDiscOverWidth": 0.368,
+       "whiteRightOfTheDiscOverWidth": 0.175,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "both": {
+     "pngSha256": "bda33f78f530e13c7c98bab8f3477e0c870e120f1352fa0f3afabe3cbc8501d4",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": true,
+      "lidsAtRest": true
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 415,
+       "whitePx": 424,
+       "openingPx": 839,
+       "darkOverOpening": 0.495,
+       "openingsWidthPx": 51,
+       "openingsTallestColumnPx": 26,
+       "tallestOverWidth": 0.51,
+       "whiteLeftOfTheDiscOverWidth": 0.255,
+       "whiteRightOfTheDiscOverWidth": 0.275,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 468,
+       "whitePx": 513,
+       "openingPx": 981,
+       "darkOverOpening": 0.477,
+       "openingsWidthPx": 57,
+       "openingsTallestColumnPx": 26,
+       "tallestOverWidth": 0.456,
+       "whiteLeftOfTheDiscOverWidth": 0.246,
+       "whiteRightOfTheDiscOverWidth": 0.298,
+       "boxsEdgeTouched": false
+      }
+     }
+    }
+   },
+   "asisInTheRowsBox": {
+    "left": {
+     "darkPx": 252,
+     "whitePx": 296,
+     "openingPx": 548,
+     "darkOverOpening": 0.46,
+     "openingsWidthPx": 51,
+     "openingsTallestColumnPx": 19,
+     "tallestOverWidth": 0.373,
+     "whiteLeftOfTheDiscOverWidth": 0.49,
+     "whiteRightOfTheDiscOverWidth": 0.098,
+     "boxsEdgeTouched": false
+    },
+    "right": {
+     "darkPx": 286,
+     "whitePx": 312,
+     "openingPx": 598,
+     "darkOverOpening": 0.478,
+     "openingsWidthPx": 54,
+     "openingsTallestColumnPx": 18,
+     "tallestOverWidth": 0.333,
+     "whiteLeftOfTheDiscOverWidth": 0.333,
+     "whiteRightOfTheDiscOverWidth": 0.148,
+     "boxsEdgeTouched": false
+    }
+   }
+  }
+ },
+ "copyOfF3": {
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "eyes": {
+   "left": {
+    "darkPx": 484,
+    "whitePx": 163,
+    "openingPx": 647,
+    "darkOverOpening": 0.748,
+    "openingsWidthPx": 44,
+    "openingsTallestColumnPx": 18,
+    "tallestOverWidth": 0.409,
+    "whiteLeftOfTheDiscOverWidth": 0.25,
+    "whiteRightOfTheDiscOverWidth": 0.023,
+    "boxsEdgeTouched": false
+   },
+   "right": {
+    "darkPx": 539,
+    "whitePx": 187,
+    "openingPx": 726,
+    "darkOverOpening": 0.742,
+    "openingsWidthPx": 53,
+    "openingsTallestColumnPx": 18,
+    "tallestOverWidth": 0.34,
+    "whiteLeftOfTheDiscOverWidth": 0.151,
+    "whiteRightOfTheDiscOverWidth": 0.245,
+    "boxsEdgeTouched": true
+   }
+  }
+ }
+}
