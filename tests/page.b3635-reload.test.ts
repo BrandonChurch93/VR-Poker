@@ -32,8 +32,20 @@
 //     page reloaded 127.95 s after the seat, pictures given, waits 58.56 s all the same; a film page
 //     reloaded before sitting commits in 0.23 s.
 //   So the wait is the rest of one picture of the seated table being drawn by this machine's software
-//   drawing; the reload is taken when that picture is done. Whether a machine with a graphics card shows
-//   it: UNKNOWN (none was read).
+//   drawing; the reload is taken when that picture is done.
+// ROUGH ON THIS MACHINE SITS AT THE BAR (MEASURED Dec 8, 2026, software drawing, the same built folder):
+//   4.46 s at 8:53 AM (passes) and 5.17 s at 10:08 AM (RED against 5 s). No mend is made and the bar is
+//   not moved; why the two reads differ is UNKNOWN.
+// ON A GRAPHICS CARD (MEASURED Dec 8, 2026, 9:34 to 10:04 AM MT, outside the repo and NOT by this file run
+// there: two jobs on one cloud machine, headless Chrome with --use-angle=vulkan, the same built folder,
+// ?sw=0, 1280x720, this row's own steps; the page names its drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA
+// Tesla T4 (0x00001EB8)), NVIDIA)"):
+//   film: the reload commits after 0.17, 0.22, 0.22 s (three reloads, median 0.22 s) and 0.17 s in the
+//     first job; a seated film page is given 341 pictures in 12 s there (61 to 66 s a picture here).
+//   rough: 0.11, 0.09, 0.18 s (three reloads, median 0.11 s). The first job's one rough reload read
+//     5.34 s, over the bar; it did not come again in seven later rough reloads (0.08 to 0.18 s); its
+//     cause is UNKNOWN.
+//   Any other card, a headed browser, a headset: UNKNOWN (none was read).
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -120,7 +132,7 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     }
   };
 
-  it("film: the reload of a seated page is committed within 5 s (red here: software drawing, 16 drawings a picture; with a graphics card UNKNOWN)", async () => {
+  it("film: the reload of a seated page is committed within 5 s (red here: software drawing, 16 drawings a picture; on a Tesla T4 card 0.17 to 0.22 s in four reads outside this file; other cards UNKNOWN)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 
