@@ -2125,3 +2125,30 @@ b8d3e54cf (the join's tree with the same four files), laid in /tmp/wt231 by file
 - tests/hands.playthrough.test.ts 6 passed of 6, 69.64 s (70.3 s), exit 0.
 No time limit lengthened, no test skipped, no mark changed. Each ran alone; nothing drew beside them (a git push of the fit's commit ran beside the first
 seconds of the faces' group, after the three).
+The two groups, each alone, project `unit` (no browser file), on the scratch merge b8d3e54cf (the fit on the join's tip) and, as the control, on the
+join's tip e568d02a5 itself (groups.sh; its pair is e07e39699's), 9:47 to 9:50 AM MT. MEASURED:
+| group | on the join's tip e568d02a5 | with the fit 127892bc2 on it |
+|---|---|---|
+| tests/faces. (57 files, 237 rows) | 4 files failed, 4 rows failed, 227 passed, 6 expected fail; 87.20 s | 3 files failed, 3 rows failed, 228 passed, 6 expected fail; 88.86 s |
+| tests/head. (13 files, 27 rows) | 2 files, 2 rows failed, 24 passed, 1 expected fail | 2 files, 2 rows failed, 24 passed, 1 expected fail; 3.61 s |
+The rows red, by name:
+- tests/faces.smile-scowl.test.ts 'Sal smile ...': tip "Sal film smile eye L ratio 0.808 outside [0.536, 0.736]"; with the fit PASSED (film smile L 0.654, R 0.654).
+- tests/faces.laugh-squeeze.test.ts 'Sal (F1.03): peak lid opening ...': tip "Sal film L lid ratio 0.769"; with the fit the lids read L 0.654, R 0.577, inside, and
+  the row stops at its next line: "Sal film laugh mouth opening delta 0.1672 IOD (13.81mm) < 0.176". RED.
+- tests/faces.laugh-shapes.test.ts 'Sal hits B1230 (1) / B1231 (6) ...': tip "Sal film L laugh eye ratio 0.769"; with the fit lids L 0.654, R 0.615, inside, and
+  "Sal film laugh mouth opening delta 0.1672 IOD < 0.176". RED. The lines after it in the row, not reached: film lip gap 0.1858 against at least 0.19; rough
+  opening 0.1646 against 0.176; rough gap 0.1756 against 0.19.
+- tests/faces.vince-laugh-v1.test.ts: "Vince rough laugh lip gap 0.2568 IOD > 0.25" on both (not Sal's; red on the tip).
+- tests/head.sal-b2814-l75-lid-split.test.ts: tip "film R F1.03 archPx -4.040" against at least -1.0; with the fit -1.669. RED on both.
+- tests/head.sal-b2960c-laugh-undereye-patches.test.ts: "film dark albedo verts (< 115 Lum): expected 12 to be 0" on both.
+Whose the mouth's opening is (gatectl.sh m76u: the same tree with his UNFITTED pair of 7649f817d put in, film blob 360764c6, rough 25b4b53f, the three
+faces files and the head's rows, the fitted pair put back after and checked by blob): the two laugh rows fail the same line with "0.1665 IOD (13.76mm) <
+0.176"; film gap 0.1927, rough opening 0.1640, rough gap 0.1823; smile-scowl passed; lids as above. So the opening under 0.176 is in his pair before the fit
+on the join's tree (the fit: +0.0007 on film, +0.0006 on rough); the lip gap is lower with the fit by 0.0069 IOD on film (0.1927 to 0.1858, 0.57 mm:
+across the row's 0.19) and by 0.0067 on rough (0.1823 to 0.1756, under 0.19 on both). The same numbers stood under the lids' line on e07e39699 (the logs
+rows.e07.log and gatectl.salT.log of about 4:00 AM MT by their file times: 0.1672 / 0.1858 fitted, 0.1665 / 0.1927 unfitted, his 8739fea96): hidden then,
+since the row stops at its first line; this README did not name them before now (a fault of those reads). His mail STATES the three files pass on 7649f817d: that is his branch's tree, which differs from the join's tip in 67 files of
+src/faces, public/faces and the two test files; which of them moves the opening is UNKNOWN. Why the fit lowers the gap by 0.57 mm is UNKNOWN, not looked into.
+FAULT of laytree.sh: the test tree's audio/sfx and audio/music are links to the clone's, and the tool's skip list names only out, references, node_modules
+and .tools; laying the join's tip wrote audio/sfx/cuts/rocket.launch.piece1.wav and audio/sfx/source/rocket.launch.take1.third.wav into the clone, untracked,
+in no commit.
