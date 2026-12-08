@@ -369,7 +369,7 @@ export const system: System = {
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
-    stepLetGoRest(things, homeOf);
+    stepLetGoRest(things, homeOf, headsOf(world.men));
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
 
