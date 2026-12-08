@@ -307,7 +307,9 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;
     writeFileSync(join(distDir, audioIndexRel), indexBuf);
-    for (const file of oggFiles) rmSync(file);
+    // B3663 (2): the .ogg files stay where they are, as single files beside the packs. The page before the
+    // packs asks for every sound singly under audio/opus/, and a visitor may have it open across a publish;
+    // this page reads a sound from its pack and asks for the single file only when the pack does not give it.
   }
 
   const sizes = {};
