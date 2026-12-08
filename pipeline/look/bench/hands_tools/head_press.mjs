@@ -46,6 +46,8 @@ const eyesTo = a.flag("eyes", "page");
 const reachOn = a.flag("reach", "off") === "on";
 // --views seat: the still from the seat alone (the two close stills left out). Left out: all three.
 const seatOnly = a.flag("views", "all") === "seat";
+// --lights one: a print. After the still from the seat, the same tick drawn once for each light of the page's scene
+// with the others not drawn, and once with none (<name>_seat_light_<n>_<light>.png); the lights are put back.
 // --arm off: after the still from the seat, one still more of each place with the player's right arm out of the
 // way of his head (the lead's B3882 (3): "the same still drawn with no player arm"). The page has no way to leave a
 // hand out of its drawing and a wrist goes no faster than the hands let it, so the right wrist is led by scripted
@@ -54,6 +56,8 @@ const seatOnly = a.flag("views", "all") === "seat";
 // the wrist went, how many steps it took and how far his head's solid moved and turned over them. The left hand
 // stays where it was.
 const armOff = a.flag("arm", "on") === "off";
+const lightsOne = a.flag("lights", "all") === "one";
+if (lightsOne && !seatOnly) { console.error("--lights one goes with --views seat"); process.exit(2); }
 if (armOff && !seatOnly) { console.error("--arm off goes with --views seat: the close stills are drawn before the arm is led away"); process.exit(2); }
 const seatOf = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat;
 const shoulder = [0.2, seatOf.tableHeightM + 0.3, seatOf.tableDiameterM / 2 + 0.3];
@@ -237,11 +241,40 @@ try {
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${name}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${name}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+    if (lightsOne) {
+      // a print (the lead's B3944 (1)): the same tick drawn once for each light of the page's scene with every other
+      // light not drawn, and once with none; nothing of the page's code is changed and every light is put back
+      const lights = await page.evaluate(() => {
+        const L = window.vrPokerWorld?.lights;
+        if (!L || !L.group) return null;
+        let top = L.group;
+        while (top.parent) top = top.parent;
+        const all = [];
+        top.traverse((o) => { if (o.isLight) all.push(o); });
+        window.__handsLights = all;
+        return { lights: all.map((o) => ({ name: o.name || "(no name)", type: o.type, intensity: o.intensity, visible: o.visible, colour: o.color ? o.color.getHexString() : null, ground: o.groundColor ? o.groundColor.getHexString() : null, at: o.getWorldPosition(o.position.clone()).toArray(), castShadow: !!o.castShadow })), environment: !!top.environment, environmentIntensity: top.environmentIntensity ?? null, background: top.background ? (top.background.isColor ? top.background.getHexString() : "a picture") : null };
+      });
+      if (!lights) console.log(`${tier} ${man} ${place}: --lights one: the page hands out no lights (window.vrPokerWorld.lights)`);
+      else {
+        for (let i = -1; i < lights.lights.length; i++) {
+          await page.evaluate((i) => { window.__handsLights.forEach((o, k) => { if (o.userData.handsWas === undefined) o.userData.handsWas = o.visible; o.visible = k === i && o.userData.handsWas; }); }, i);
+          const png = await page.evaluate(() => window.vrPoker.still("eyes"));
+          const kept = await page.evaluate(() => window.__handsLights.map((o) => o.visible));
+          const label = i < 0 ? "none" : `${String(i).padStart(2, "0")}_${lights.lights[i].name.replace(/[^A-Za-z0-9]+/g, "-")}`;
+          writeFileSync(`${out}/${name}_seat_light_${label}.png`, pngOf(png));
+          writeFileSync(`${out}/${name}_seat_light_${label}.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat with ${i < 0 ? "no light of the scene drawn" : `only the light ${lights.lights[i].name} (${lights.lights[i].type}) drawn`}: the others set not to be seen for this one drawing and put back after (a print; nothing of the page's code changed)`, tier, preset, seed, man, format: "1360x765", pressed: got, light: i < 0 ? null : lights.lights[i], drawnAfterTheStill: kept, scene: lights }, null, 1));
+          n += 1;
+        }
+        await page.evaluate(() => { window.__handsLights.forEach((o) => { o.visible = o.userData.handsWas; delete o.userData.handsWas; }); delete window.__handsLights; });
+        console.log(`${tier} ${man} ${place}: lights one at a time: ${lights.lights.map((l, i) => `${i} ${l.name} ${l.type} ${Number(l.intensity).toFixed(3)}${l.visible ? "" : " (not seen as the page has it)"}`).join("; ")}; environment ${lights.environment ? `yes (${lights.environmentIntensity})` : "none"}`);
+      }
+    }
     if (armOff) {
       const gone = await page.evaluate(({ man }) => {
         const v = window.vrPoker;
         const AWAY = [0.3, 0.8, 0.62];
-        const was = v.state().men[man].headDrawn;
+        const live = v.state().men[man].headDrawn;
+        const was = { p: [...live.p], q: [...live.q] }; // a copy: the page hands out its own live object (until Dec 8 12:14 PM MT this read 0.00 mm at every place)
         const q = v.state().hands.right.wrist.q;
         let w = null, steps = 0, off = Infinity;
         while (steps < 80 && off > 0.005) {
