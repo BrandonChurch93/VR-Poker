@@ -2476,3 +2476,27 @@ describe("Donnie's rough head through the join's mouth fit: 0 px of his body sta
     });
   }
 });
+
+/**
+ * B3388, the row first: vertices of the head draw that stand on one place at rest and are carried apart by jawOpen. Vertex 3167 (a
+ * lining row's) over the skin's vertex 486 stood 2.68 mm apart at jawOpen 1 and let the body show inside the open mouth on the join's
+ * two neck rows (B3357); two more sets of rough stand apart the same way where those rows do not count them. gap_at_one_rest_place.py
+ * reads every set of two or more vertices within 0.0001 mm of one another at rest and says, at jawOpen 1, the length between the
+ * corners of the box round the set's moves, in mm, and writes gap_at_one_rest_place_jaw_open.json. This builder's own bar, named to
+ * the lead: no set over 0.1 mm on either tier (the sets of the eyelid mesh stand 0.09 mm apart at most and are not what this row
+ * is for). The reading must be of this very head file. The row does not say whether a gap shows on the page or how the mouth looks.
+ */
+describe("Donnie's head draw at jawOpen 1: no vertices that stand on one place at rest are carried over 0.1 mm apart (B3388)", () => {
+  const file = `${DIR}/gap_at_one_rest_place_jaw_open.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: the largest gap of a set at jawOpen 1 is no more than 0.1 mm, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const e = (doc.files ?? {})[`donnie-head.${tier}.glb`];
+      expect(e && e.headSha256 === own && doc.shape === "jawOpen", `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) in gap_at_one_rest_place_jaw_open.json`).toBeTruthy();
+      const over = e.sets.filter((s) => s.gapMm > 0.1);
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, jawOpen 1: ${e.setsThatShareAPlaceAtRest} sets share a place at rest, ${e.setsOver} are carried over ${doc.overMm} mm apart, the largest ${e.largestGapMm} mm; over 0.1 mm: ${over.map((s) => `vertices ${s.vertices.join(", ")} ${s.gapMm} mm at ${s.restMm.join(", ")} mm`).join("; ") || "none"}; bar 0.1 mm`);
+      expect(e.largestGapMm, over.map((s) => `vertices ${s.vertices.join(", ")}: ${s.gapMm} mm`).join("; ")).toBeLessThanOrEqual(0.1);
+    });
+  }
+});
