@@ -2061,3 +2061,21 @@ to say the game, drawing the head's front faces only, shows the piece through th
 the opening's left corner in all three lit stills (picture po_donnie_rough.png). It is a thing of the corner's skin, not of the depth of slivers: STATED from the mask's cyan; whose it is to mend is not mine to say.
 So: the offset by slope clears every dot of the edge-on kind in the three frames read (Vince rough 9 of 9, Donnie rough 15 of 15; Vince film had none), at factor 1
 with 0 px moved inside Vince's rough opening; and leaves Donnie's corner as it was. Three frames, one tick a man: not a claim for any other frame.
+
+## Sal, the readers' finds on sheet m228 as rows, read red before any mend (salfinds.py; 9:23 AM MT, Dec 8)
+The stills are sheet up4's own (the game's take F1.03 frame 124, tree b09bcdfe5, bench browser; base = Sal's pair of e07e3969, rough 83ab2495, film 9347f9cd;
+UC and UB the two trial kinds), no new draw for the rows; two new draws (rough, the part mask and the part mask with the skin left out, maskhead.py) to say whose two of the finds are.
+`python3 salfinds.py <paint.png> +base=<dir> UC=<dir> UB=<dir>`: exit 1, 12 rows outside on base (the listing is salfinds.base.txt). MEASURED:
+| row | the readers' find | the copy by the rule | base rough front / seat | base film front / seat | bar | whose (by part) |
+|---|---|---|---|---|---|---|
+| 1 the gap through the upper row | (3): a V 25-26 px wide at mid height, rows 1-2 | 0.065 (0.016 with the cells' saturation and Lum over 90) | 0.074 / 0.081 OUTSIDE | 0.004 / 0.000 | at most 0.020 of the row's width | the head's skin seen from behind: in the box x 188-223, y 85-129 of the front cell 497 px cyan, 512 upper row; with the skin left out 1,502 upper row, 0 cyan (seat: 115 and 93; 299 and 0). Not the piece. |
+| 3 the lower strip's light over the lip's | (4): 0.97-1.005 rough, 1.09-1.135 film, copy 1.285 | 1.312 | no lower row / no lower row OUTSIDE (UC 0.975 / 0.945, UB 0.956 / 0.944) | 1.064 / 1.073 | 1.050 to 1.575 | the piece's lower row |
+| 4 the lower strip's upper edge, range over width | (5): a bump 3-6 px high with a notch left of it; copy within 3 px over 117 | 0.014 (0.025 the other way) | no lower row OUTSIDE (UC 0.050 / 0.055, UB 0.045 / 0.031) | 0.125 (a strip 8 px wide) / 0.083 OUTSIDE | at most 0.031 | UNKNOWN: no mask of UC or UB drawn on this take |
+| 5 the pointed piece by the stick | (h) 5: tip about x 490, y 162-165 | 0.011 | 0.141 (38 px at x 479) / 0.133 OUTSIDE | 0.170 (46 px at x 477) / 0.171 OUTSIDE | at most 0.050 of the upper row's width | the head's skin, front faces: in the box x 478-495, y 155-204 of the rough front cell the mask is skin grey at 460 px, the dark and the lining the rest. Not the piece. |
+What the rule does not do as the readers do, said plainly: row 1 read with up3count.py's colours for the copy calls the copy's shaded seam between two teeth
+(7 px, darkest 122,84,63) a notch of 0.065, over the bar, where both readers call the copy's row unbroken; with the cells' saturation and Lum over 90 it reads 0.016.
+The readers decide (B1489): the copy is unbroken, and the row is held on the cells only. Find (h) 8, the count of upper teeth (7-8 against 5): NO ROW: a count of
+dark lines along the row's middle height reads the copy as 2 teeth where the readers count 5. Next for it: a head for the proof with each tooth of the upper row
+its own flat colour, and the count of colours seen.
+Rows 1 and 5 are Sal's head's builder's to mend (the same wedge as B3011 (3) / B3126 (4) on D2.10; the lip's corner by the stick); rows 3 and 4 are the piece's.
+No mend made. No head file touched.
