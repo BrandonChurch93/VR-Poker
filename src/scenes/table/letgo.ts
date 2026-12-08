@@ -1813,6 +1813,33 @@ const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
 };
 
 /**
+ * The trial (LET_GO_TRIAL): the thing stays where it is, still, on a way of no length (so no fall steps it and
+ * no hand's push moves it), with the number of the share whose fall is owed and the speed the hand gave it.
+ */
+const stayOwed = (things: ThingsSlice, t: Thing, next: number, said: string): void => {
+  t.heldBy = null;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  startGoWay(things, t, [[t.p[0], t.p[1], t.p[2], 0]], t.q);
+  t.data.goN = LET_GO.shares.length + 2;
+  t.where = "air";
+  t.data.letGoOwed = next;
+  t.data.letGoOwedV = said;
+};
+/** No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between. */
+const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Home, st: readonly Standing[], heads?: HeadsSaid): void => {
+  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
+  const goal = goalOf(things.list, t, home);
+  if (!goal) {
+    dropAs(t, [0, 0, 0], [0, 0, 0]);
+    return;
+  }
+  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
+  if (kindOf(t.kind).tips) t.data.tip = false;
+  startGoWay(things, t, way.pts, goal.q, way.turnOn);
+};
+
+/**
  * A hand lets one of the five things go (queries.ts, release): false when `t` is none of them, and the caller
  * drops it as before. `home` is where it belongs (queries.ts, homeOf).
  */
@@ -1836,20 +1863,19 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
     const tryV: Vec3 = [most[0] * share, most[1] * share, most[2] * share];
     const tryW: Vec3 = [w[0] * share, w[1] * share, w[2] * share];
     why = whyNoFall(things, t, tryV, tryW, st, clock);
-    if (why !== null) continue;
+    if (why !== null) {
+      // The trial (LET_GO_TRIAL): the next share's fall is owed to the next tick; the thing stays where it is.
+      if (LET_GO_TRIAL.spread && i + 1 < LET_GO.shares.length) {
+        stayOwed(things, t, i + 1, `${most[0]},${most[1]},${most[2]},${w[0]},${w[1]},${w[2]}`);
+        t.data.letGoOwedNew = true;
+        return true;
+      }
+      continue;
+    }
     dropAs(t, tryV, tryW);
     return true;
   }
-  // No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between.
-  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
-  const goal = goalOf(things.list, t, home);
-  if (!goal) {
-    dropAs(t, [0, 0, 0], [0, 0, 0]);
-    return true;
-  }
-  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
-  if (kindOf(t.kind).tips) t.data.tip = false;
-  startGoWay(things, t, way.pts, goal.q, way.turnOn);
+  goHomeUnlet(things, t, why, home, st, heads);
   return true;
 };
 
@@ -2038,7 +2064,7 @@ const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat
   return slideWay(st, [t.p[0], t.p[2]], goal.at, r);
 };
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew"]) if (key in t.data) delete t.data[key];
 };
 /**
  * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
@@ -2068,7 +2094,7 @@ export const forgetLetGo = (t: Thing): void => forget(t);
  * free place nearest it), the two cards by the way home of cards.ts where that
  * way passes no standing thing, the others by a slide on the felt. After `stepFreeThings`. The ids that went on.
  */
-export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home): string[] => {
+export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home, heads?: HeadsSaid): string[] => {
   const went: string[] = [];
   // Walked by its number and asked for its kind first: only the five kinds are ever marked let go (letGo,
   // liftedWay's caller, sendRefusedHome), and asking every thing of the list for `data.letGo` made 82 MB a
@@ -2077,6 +2103,30 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
   for (let i = 0; i < all.length; i++) {
     const t = all[i];
     if (!t || !KINDS_LET_GO.has(t.kind) || t.data?.letGo !== true || !hasKind(t.kind)) continue;
+    // The trial (LET_GO_TRIAL): a fall is owed. One a tick, none on the tick it was let go (its first was played in it).
+    if (t.data.letGoOwed !== undefined) {
+      if (t.data.letGoOwedNew === true) {
+        delete t.data.letGoOwedNew;
+        continue;
+      }
+      const next = Number(t.data.letGoOwed);
+      const said = String(t.data.letGoOwedV).split(",").map(Number);
+      delete t.data.letGoOwed;
+      delete t.data.letGoOwedV;
+      // Taken again, or no longer on its way of no length: nothing is owed, it is as it is.
+      if (t.heldBy !== null || t.where !== "air" || !t.data.path || typeof t.data.goN !== "number" || !(next >= 1) || !(next < LET_GO.shares.length) || said.length !== 6 || !said.every(Number.isFinite)) continue;
+      dropGoWay(t);
+      t.data.path = false;
+      const share = LET_GO.shares[next]!;
+      const tryV: Vec3 = [said[0]! * share, said[1]! * share, said[2]! * share];
+      const tryW: Vec3 = [said[3]! * share, said[4]! * share, said[5]! * share];
+      const st = standingOf(all, t);
+      const why = whyNoFall(things, t, tryV, tryW, st, clockNumbers());
+      if (why === null) dropAs(t, tryV, tryW);
+      else if (next + 1 < LET_GO.shares.length) stayOwed(things, t, next + 1, said.join(","));
+      else goHomeUnlet(things, t, why, homeOf(things, t), st, heads);
+      continue;
+    }
     if (t.heldBy !== null || t.where === "hand" || t.data.path || !t.asleep) {
       if ("letGoRest" in t.data) delete t.data.letGoRest;
       if ("letGoPlan" in t.data) delete t.data.letGoPlan;
