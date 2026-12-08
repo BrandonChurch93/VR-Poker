@@ -1938,9 +1938,42 @@ const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: n
  * where it was on that tick; it came to lie at (0.1848, 0.3407), 36.05 mm clear of the keys' outline at the
  * place on along their heading, and the keys had turned from a way that was free.
  */
-interface Stander { g: Thing; x: number; z: number; r: number; hg: number }
-const standersFor = (list: readonly Thing[], t: Thing, h: number): Stander[] => {
+/**
+ * THE FLAT OF AN EMPTY HAND (the lead's B4055, Dec 8, 2026: "slipOffCard knows a hand as it knows a standing
+ * thing (the other of its two places, or a stop short of the hand)"). The circle a hand pushes with and how
+ * far under and over its grip point it reaches: queries.ts, HAND.pushRadiusM and HAND.palmBelowM read these
+ * two, so that there is one number of each. A standing thing on its way off a card reads the empty hand that
+ * pushed it, where the table last read that hand (`handWas`), as one more standing thing of that radius and
+ * that height: while the hand still stands where it pushed from, and beside the thing, not over its top.
+ * So the way back into that hand is shut, and the thing takes the other place along its heading or the
+ * nearest of the sixteen ways. NOT in it (said to the lead): a hand that did not push it, a flat thing.
+ * MEASURED before it, a bought beer over the house card's east edge under an open hand led level to its place
+ * at 0.2 and 0.6 m/s and stopped there: it slid back through the still hand, its axis 0.9 and 1.9 mm from the
+ * grip point, to 84.1 mm on the player's side of where it stood (tests/table.offcardhand.test.ts).
+ */
+export const HAND_FLAT = { radiusM: 0.045, belowM: 0.025 } as const;
+const BOTH_HANDS = ["left", "right"] as const;
+interface Stander { y: number; x: number; z: number; r: number; hg: number }
+const standersFor = (things: ThingsSlice, t: Thing, h: number): Stander[] => {
+  const list = things.list;
   const out: Stander[] = [];
+  for (const side of BOTH_HANDS) {
+    const hand = things.handWas?.[side];
+    if (!hand || hand.holds !== null) continue;
+    const p = hand.p;
+    if (!Number.isFinite(p[0]) || !Number.isFinite(p[1]) || !Number.isFinite(p[2])) continue;
+    // A hand over the thing's top is no wall: the thing goes under it (a hand that came down on an ashtray's
+    // place, tests/table.hand-arrives). A hand whose grip point is under its top stands beside it.
+    if (p[1] >= t.p[1] + halfOf(t)) continue;
+    // Only the hand that pushed it and still stands where it pushed it from (`byX`, `byZ`: queries.ts, pushWith;
+    // its circle still covers that place). A hand that has gone on, and a hand that never pushed it (one at
+    // rest far along its heading), is not known: tests/table.rankingput reads the ways along a heading free
+    // by the things alone, and that row is not turned by this.
+    const bx = t.data.byX;
+    const bz = t.data.byZ;
+    if (typeof bx !== "number" || typeof bz !== "number" || hyp2(p[0] - bx, p[2] - bz) >= HAND_FLAT.radiusM) continue;
+    out.push({ y: p[1], x: p[0], z: p[2], r: HAND_FLAT.radiusM, hg: HAND_FLAT.belowM });
+  }
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
     if (!g || g === t || !isFree(g) || isFlat(g)) continue;
@@ -1954,7 +1987,7 @@ const standersFor = (list: readonly Thing[], t: Thing, h: number): Stander[] => 
       x += (g.v[0] / speed) * far;
       z += (g.v[2] / speed) * far;
     }
-    out.push({ g, x, z, r: radiusOf(g), hg: halfOf(g) });
+    out.push({ y: g.p[1], x, z, r: radiusOf(g), hg: halfOf(g) });
   }
   return out;
 };
@@ -1972,11 +2005,10 @@ const inAStandingThing = (standers: readonly Stander[], t: Thing, x: number, z: 
   let out: 0 | 1 | 2 = 0;
   for (let i = 0; i < standers.length; i++) {
     const s = standers[i]!;
-    const g = s.g;
     const dx = s.x - x;
     const dz = s.z - z;
     if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
-    if (t.p[1] - h >= g.p[1] + s.hg || g.p[1] - s.hg >= t.p[1] + h) continue;
+    if (t.p[1] - h >= s.y + s.hg || s.y - s.hg >= t.p[1] + h) continue;
     const far = hyp2(dx, dz);
     if (far >= r + s.r) continue;
     if (far <= hyp2(s.x - px, s.z - pz)) return 2;
@@ -2006,11 +2038,14 @@ const forgetOffCard = (t: Thing): void => {
   if ("offHead" in t.data) delete t.data.offHead;
   if ("headX" in t.data) delete t.data.headX;
   if ("headZ" in t.data) delete t.data.headZ;
+  if ("byX" in t.data) delete t.data.byX;
+  if ("byZ" in t.data) delete t.data.byZ;
 };
 /**
  * What a thing near the card keeps in its own data, beside the three above: `pushed`, true on the tick a hand
  * pushed it (queries.ts, pushWith), and `headX`, `headZ`, the way it last moved along the table (a unit
- * length), kept until it sleeps or falls straight down.
+ * length), kept until it sleeps or falls straight down; `byX`, `byZ`, where the hand that last pushed it
+ * stood on that tick (pushWith), kept until it sleeps or is let go anew (standersFor: B4055).
  */
 let rankingAt = -1;
 let houseAt = -1;
@@ -2064,7 +2099,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
   const az = qTurn(card.q, [0, 0, 1]);
   const stands = !self && !isFlat(t);
   let read: Stander[] | null = null;
-  const standers = (): Stander[] => (read ??= standersFor(list, t, h));
+  const standers = (): Stander[] => (read ??= standersFor(things, t, h));
   // SLID OR PUSHED OVER THE CARD (B1396, 3 a and b): where it would come to lie by itself, slowed by the felt
   // as stepOne slows it. Clear of the card there: it goes on as it goes, and lies where it would with no
   // card. On the card there: it goes on along its own heading (the way it slides, or the way it last
