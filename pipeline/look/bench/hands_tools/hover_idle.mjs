@@ -5,6 +5,9 @@
 // address (?handsHover=1 or 0, src/hands/sources/mouse.ts, HOVER.onArm); left out, the page is as it is by itself
 // (on since B1256, 3). Nothing of the page is changed,
 // hidden or moved. Writes the PNG and its record (both wrists' places in the room, metres).
+// --down <degrees>: one still more from the seat's eye place (0, 1.2, 0.9), field of view 70, looking that many
+// degrees below level toward the table (vrPoker.setCamera, set back after): it holds both sleeves at rest. It is
+// written beside the first as <out less .png>_down<degrees>.png with its own record.
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -16,6 +19,7 @@ const tier = a.flag("tier", "rough");
 const hoverAsked = a.flag("hover", "");
 const hover = hoverAsked === "" ? "as the page is" : hoverAsked === "1" ? "1" : "0";
 const preset = a.flag("preset", "hand.before-draw");
+const down = Number(a.flag("down", "0"));
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(dirname(out), { recursive: true });
@@ -40,6 +44,13 @@ try {
   const eyes = await page.evaluate(() => window.vrPoker.still("eyes"));
   writeFileSync(out, pngOf(eyes));
   writeFileSync(out + ".record.json", JSON.stringify({ ...made, what: "live play, nothing held, no key pressed, the pointer never moved: one still from the eyes once the wrists stand still", tier, preset, format: "1360x765", handsHover: hover, idle }, null, 1));
+  if (down > 0) {
+    const r = (down * Math.PI) / 180;
+    const png = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, 70); const p = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return p; }, { place: [0, 1.2, 0.9], aim: [0, 1.2 - Math.sin(r), 0.9 - Math.cos(r)] });
+    const downOut = out.replace(/\.png$/, "") + `_down${down}.png`;
+    writeFileSync(downOut, pngOf(png));
+    writeFileSync(downOut + ".record.json", JSON.stringify({ ...made, what: `live play, nothing held, no key pressed, the pointer never moved: one still from the seat's eye place (0, 1.2, 0.9), field of view 70, looking ${down} degrees below level toward the table, once the wrists stand still`, tier, preset, format: "1360x765", handsHover: hover, idle }, null, 1) + "\n");
+  }
   console.log(`still after ${idle.ticks} ticks, tier ${tier}, hover ${hover}, right wrist ${idle.rightWrist.map((n) => n.toFixed(3)).join(" ")}, ${out}`);
 } catch (e) { console.error(String(e).slice(0, 400)); code = 1; } finally { await close(); }
 process.exit(code);
