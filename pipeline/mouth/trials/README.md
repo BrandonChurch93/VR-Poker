@@ -2416,3 +2416,27 @@ between +0.5 and +1 degrees, so the take's head at f124 is taken to stand within
 (UNKNOWN). Not read here: whether a raised row or a dropped rim keeps 0 points through the flesh on the 16 faces (the fit prints that), and what the
 other poses show of it (rest, speech). Nothing in the fit is changed; either is a recipe change by lot on one sheet for all three men (B3532 (1)), and
 a drop of the lip's rim is the head's file (B3746 (4)). Outputs /tmp/mi/row/lowstrip.{film,rough}156.e*.txt; picture /tmp/mi/out/lowstrip_film156.png.
+
+## B3787: one rule for the opening in farpo.py, farpo_lit.py, fardots.py and fardots_any.py (opening.py; 11:31 AM MT, Dec 8; no draw)
+`opening.py`: of "the piece shows" (mask against nomask, more than 8 in a channel) every joined piece (8 ways) of 50 px or more is opening, holes
+filled, grown 2 px (a 3 by 3 square, twice); a joined piece under 50 px is dots wherever it stands. It is farpo_lit.py's rule, now one function that
+all four tools call; the older rule in three of them was the largest joined piece alone (and in fardots.py's flat pair, joined 4 ways and grown by a
+cross). MEASURED, old tool against new on the stills still on disk (/tmp/mouth-proof/fardots; the old files kept in /tmp/mi/oldtools):
+
+| pair | old: opening px, dots | new: pieces taken, opening px, dots |
+|---|---|---|
+| v (Vince rough, base) | 5,663, 9 | [4,748], 5,663, 9 |
+| e2 (Vince rough) | 5,663, 4 | [4,748], 5,663, 4 |
+| vt58 (Vince rough) | 5,676, 2 | [4,801], 5,676, 2 |
+| samp (Vince rough, cover 0.25) | 5,520, 0 | [4,601], 5,520, 0 |
+| s227 (Sal rough) | 3,959, 0 | [3,146], 3,959, 0 |
+| d71 (Donnie rough, tick 71) | 7,387, 9 | [6,180], 7,387, 9 |
+| dfilm (Donnie film) | 7,452, 0 | [6,249], 7,452, 0 |
+| vfilm (Vince film) | 5,750, 29 | [4,820, 290], 6,199, 0 |
+| why/dj (Donnie rough, far_why --split, base; farpo.py) | 3,908, 246 | [2,783, 230], 4,314, 16 |
+
+Two counts move with the rule and both by a second part of 50 px or more that is now opening: Vince's film 29 to 0 (a joined part of 290 px), and
+farpo.py's Donnie 246 to 16 (the 230 px of the right corner; 16 is what farpo_lit.py printed before). Whether Vince's 290 px part is opening as a
+reader sees it is not read here: the rule says so by its size alone. fardots.py's flat pair on v, s227, d71: dots 9, 0, 9 old and new; its opening
+grows (5,463 to 5,663; 3,836 to 3,959; 7,161 to 7,387 px) with the 8 ways and the square growth, and its second print by the lit stills on d71 goes
+86 to 69. farpo_lit.py's print on why/dj is byte for byte the same before and after.

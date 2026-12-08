@@ -7,12 +7,10 @@ the opening that differ by more than 8, their joined pieces and boxes. No draw."
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from opening import opening
 md, nomask, pd, litnp, stem = sys.argv[1:6]; least = int(sys.argv[6]) if len(sys.argv) > 6 else 50
 L = lambda p: np.asarray(Image.open(p).convert('RGB')).astype(int); nm = L(nomask); ln = L(litnp); mb = L(f'{md}/{stem}_base.png')
-show = np.abs(mb - nm).max(2) > 8; l, n = ndi.label(show, np.ones((3, 3))); sz = ndi.sum(show, l, range(1, n + 1)); op = np.zeros_like(show)
-for i in range(n):
-    if sz[i] >= least: op |= l == i + 1
-op = ndi.binary_dilation(ndi.binary_fill_holes(op), np.ones((3, 3)), iterations=2); print(f"the opening: joined pieces of {least} px or more {sorted((int(s) for s in sz if s >= least), reverse=True)}, {int(op.sum())} px with holes filled and grown 2")
+show = np.abs(mb - nm).max(2) > 8; op, taken = opening(show, least); print(f"the opening: joined pieces of {least} px or more {taken}, {int(op.sum())} px with holes filled and grown 2")
 def boxes(m):
     l2, n2 = ndi.label(m, np.ones((3, 3))); return [f"{int((l2[sl] == i + 1).sum())} px in x {sl[1].start}-{sl[1].stop - 1}, y {sl[0].start}-{sl[0].stop - 1}" for i, sl in enumerate(ndi.find_objects(l2))]
 for t in ('base', 'split_po0', 'split_po1', 'split_po2'):
