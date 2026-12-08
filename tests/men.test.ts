@@ -9,6 +9,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import type { ManState, World } from "../src/core/world";
+import { laughSpanOf } from "../src/scenes/men/laughs";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
 import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
@@ -90,11 +91,18 @@ interface Read {
   /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
   releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
   /**
-   * Every line begun that has an act of the puppet's table, the puppet step it is first seen on, and whether the
+   * Every line begun that has an act of the puppet's table, the puppet step the act is read on, and whether the
    * man began the act on that step. `gameHas` is what the game has him at on that very step: the action of the
    * game (kind "game") his state holds there that began on that step or is not yet over; null when it holds none.
+   * THE STEP READ (the lead's B4027 (1), Dec 8, 2026: "For an act whose line is a row of the table, the row reads
+   * the first step at or after the line's first tick + startAt; the bar stays as it is"): the step the line is
+   * first seen on; for a laugh whose line is a row of the table of beats (src/scenes/men/laughbeats.json), the
+   * first step at or after the line's first tick + the row's startAt, where the puppet begins that laugh
+   * (src/scenes/men/laughs.ts, laughWaits and laughStepOf). `waited` is how many ticks after the step the line
+   * was first seen on that is: 0 for every act that is not such a row. `found` is false where no such step came
+   * while he still said the line (the same ruling's guard: "the row is red (an empty read never passes)").
    */
-  acts: { man: ManName; lineId: string; action: string; tick: number; done: boolean; gameHas: string | null }[];
+  acts: { man: ManName; lineId: string; action: string; tick: number; waited: number; found: boolean; done: boolean; gameHas: string | null }[];
   jsonSafe: boolean;
 }
 
@@ -138,6 +146,26 @@ const readNight = (seed: number): Read => {
   const lastStart: Partial<Record<ManName, string>> = {};
   const line: Partial<Record<ManName, { id: string; since: number; opened: boolean }>> = {};
   let everyTickUntil = EVERY_TICK_FIRST;
+
+  // The act of a line that waits for its step (see `acts` above): read on the step it is due on, or on the step
+  // his line is found over if that comes first.
+  const actDue: Partial<Record<ManName, { lineId: string; action: string; seen: number; due: number }>> = {};
+  const settleAct = (man: ManName, s: ManState, tick: number): void => {
+    const d = actDue[man];
+    if (!d || (tick < d.due && s.lineId === d.lineId)) return;
+    actDue[man] = undefined;
+    const game = actionOf(s.action).kind === "game" && s.actionSince <= tick && tick < s.actionUntil;
+    r.acts.push({
+      man,
+      lineId: d.lineId,
+      action: d.action,
+      tick,
+      waited: tick - d.seen,
+      found: s.lineId === d.lineId && tick >= d.due,
+      done: s.action === d.action && s.actionSince === tick,
+      gameHas: game ? `${s.action}, an action of the game, ticks ${s.actionSince} to ${s.actionUntil}${s.actionSince === tick ? " (begun on this step)" : ""}` : null,
+    });
+  };
 
   const played = playMenNight({
     seed,
@@ -183,6 +211,7 @@ const readNight = (seed: number): Read => {
           }
         }
         if (onStep) {
+          if (s.lineId === null) settleAct(man, s, tick);
           const pose = poseOf(s, tick, world.seed, CHARACTERS[man]);
           const sig = signature(pose);
           hash.update(sig);
@@ -199,17 +228,11 @@ const readNight = (seed: number): Read => {
               r.spoke[man].lines++;
               const act = CHARACTERS[man].flags.acts[s.lineId];
               if (act) {
-                const game = actionOf(s.action).kind === "game" && s.actionSince <= tick && tick < s.actionUntil;
-                r.acts.push({
-                  man,
-                  lineId: s.lineId,
-                  action: act.action,
-                  tick,
-                  done: s.action === act.action && s.actionSince === tick,
-                  gameHas: game ? `${s.action}, an action of the game, ticks ${s.actionSince} to ${s.actionUntil}${s.actionSince === tick ? " (begun on this step)" : ""}` : null,
-                });
+                const span = act.action === "laugh" ? laughSpanOf(s.lineId) : null;
+                actDue[man] = { lineId: s.lineId, action: act.action, seen: tick, due: Math.max(tick, s.lineSince + (span?.startAt ?? 0)) };
               }
             }
+            settleAct(man, s, tick);
             const l = line[man];
             if (l && !l.opened && pose.mouthOpen > 0) {
               l.opened = true;
@@ -632,7 +655,7 @@ describe("the men: what they do", () => {
     }
   });
 
-  it("a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line", () => {
+  it("a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it on the step read: the step he begins the line on; for a laugh whose line is a row of the table of beats, the first step at or after the line's first tick + the row's startAt", () => {
     const lines = JSON.parse(readFileSync(join(__dirname, "..", "script", "lines.json"), "utf8")) as { id: string; speaker: string; kind: string; text: string | null; detail: string | null }[];
     const byId = new Map(lines.map((l) => [l.id, l]));
     for (const man of MEN) {
@@ -656,9 +679,12 @@ describe("the men: what they do", () => {
     // act not done on the line's first step is allowed only when his state holds an action of the game there, and
     // the row names it. No allowance by number: an act not done with no such thing is a fault, 0 of them.
     // The nights are this file's own (playMenNight, silent lengths: no list of the sound is read here).
+    // The guard of B4027 (1): an act whose step never came inside its line is a fault of its own, 0 of them.
+    expect(begun.filter((x) => !x.found).map((x) => `seed ${x.seed}, tick ${x.tick}, ${x.man}, line ${x.lineId}, act "${x.action}": the line was over before the step it is read on`)).toEqual([]);
     const missed = begun.filter((x) => !x.done);
     for (const x of missed) console.log(`ACT NOT DONE seed ${x.seed}, tick ${x.tick}, ${x.man}, line ${x.lineId}, act "${x.action}": the game has him at ${x.gameHas ?? "NOTHING"}`);
-    console.log(`MEASURED (seeds ${SEEDS.join(", ")}, silent lengths): ${begun.length} lines with an act begun, the act done on the line's first step in ${begun.length - missed.length}, not done in ${missed.length}, of them with no action of the game on that step ${missed.filter((x) => x.gameHas === null).length}.`);
+    for (const x of begun.filter((y) => y.waited > 0)) console.log(`ACT READ ON ITS ROW'S STEP seed ${x.seed}, ${x.man}, line ${x.lineId}, act "${x.action}": read on tick ${x.tick}, ${x.waited} ticks after the step the line was first seen on; done ${x.done}`);
+    console.log(`MEASURED (seeds ${SEEDS.join(", ")}, silent lengths): ${begun.length} lines with an act begun, the act done on the step it is read on (the line's first; a laugh on a row of the table of beats, the row's own first step) in ${begun.length - missed.length}, not done in ${missed.length}, of them with no action of the game on that step ${missed.filter((x) => x.gameHas === null).length}.`);
     expect(missed.filter((x) => x.gameHas === null).map((x) => `seed ${x.seed}, tick ${x.tick}, ${x.man}, line ${x.lineId}, act "${x.action}"`)).toEqual([]);
     // And the act is done at all: the row does not pass on nights where no act was ever done.
     expect(begun.length - missed.length).toBeGreaterThan(0);
