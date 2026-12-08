@@ -277,7 +277,9 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   const d = t.data;
   const lagging = d.roundX === t.p[0] && d.roundZ === t.p[2];
   const ran = lagging ? HELD_ROUND.gain * hyp3(pose.p[0] - Number(d.roundHx), pose.p[1] - Number(d.roundHy), pose.p[2] - Number(d.roundHz)) : 0;
-  if (heads && heldRound(heads, t.p, out, half, radiusOf(t), lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM)) {
+  const went = heads ? heldRound(heads, t.p, out, half, radiusOf(t), lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, null, pose.p, lagging ? Number(d.roundSide ?? 0) : 0) : 0;
+  if (went !== 0) {
+    d.roundSide = went === 2 ? 1 : went === 3 ? -1 : 0;
     d.roundX = out[0];
     d.roundZ = out[2];
     d.roundHx = pose.p[0];
@@ -285,6 +287,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
     d.roundHz = pose.p[2];
   } else if ("roundX" in d) {
     delete d.roundX;
+    delete d.roundSide;
     delete d.roundZ;
     delete d.roundHx;
     delete d.roundHy;
