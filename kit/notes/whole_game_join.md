@@ -4512,3 +4512,12 @@ Local over c003eb87, not pushed to the line: 24 first-parent commits (git log --
 REFUSED by B446 (3:51 PM): the hands' fe33dcb0 (agent/blender-hands-mend-mousepress): read on its own tree, not on a merge with the tip; 122 commits and 268 files over the merge-base 44b61844; six conflicts by git merge-tree. Asked for a branch cut from the pushed tip.
 
 READ so far on the wrist's 891dd1a4: tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; tests/scene.sal.draw-cost 3 of 3, 101.23 s.
+
+### Heartbeat, clock read 4:03 PM MT, Dec 8
+- MEASURED: pushed `agent/whole-game-upper` is still c003eb87a8a8c45f5f1128511128cc44d9a5f9e3 (`git ls-remote`, 1 ref). `agent/whole-game-upper-unread` moved on, no force, from b5bccb39 to 767ee1e4d06a3b77066cad2ca5ae2d15b6e3a1d8 (26 first-parent commits over c003eb87 by `git log --first-parent --format=%h c003eb87..767ee1e4 | wc -l`; UNREAD, nobody's base).
+- MEASURED: the film record made again on 476c1ebc (the men's 649e9815): record tool exit 0, 3:57:48 to 4:01:15 PM; one sha256 row moved (src/scenes/sal/puppet/system.ts 41457990 to 2b2cc8c2), no number moved; the join's record commit 6c54a09f8833bd0f3b044fc483d23954067db859; `bash /tmp/reccheck.sh` on it: 15 named, 0 differ.
+- MEASURED: laid the shop's e2cad2a37 as 767ee1e4 (two files, no conflict; marks 43 by the count command over tests/*.test.ts). STATED by the shop: 5 rows of tests/shop.alldraws.browser.test.ts red by name (11, 13, 13, 13, 13 against 10).
+- MEASURED: Sal's head's 5f43d7ff4 laid locally only as a57afc59cdc23815b55f3c5a6374c2a6373ba886 by the lead's B4175 (3): both glbs conflict as binaries, the head's two taken whole; on this link the pair has 5 nodes and no node `mouth` (line's pair before: 6 with `mouth`); record check 15 named, 1 differ (record and made files to be made again over the pair of links). Not pushed anywhere: waits for the first mouth's fitted pair as the link after it.
+- MEASURED on 891dd1a4 (wrist 2b0ef73a + record): tsc exit 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; tests/scene.sal.draw-cost 3 of 3, 101.23 s; 44 unit files 281 passed, 5 expected, 0 failed, 981.84 s. tests/men.headturn and B446's three on it not yet ended.
+- Queue after it, by the lead's B4175 (4): tests/faces.laugh-squeeze and tests/scene.donnie.body-wholestep each alone on c003eb87.
+- NOT MET carried by name: unchanged from the heartbeat before this one.
