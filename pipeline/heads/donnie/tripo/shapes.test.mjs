@@ -2783,15 +2783,15 @@ describe("Donnie's lower lip's left corner at the hold on film, the mouth's piec
  * 26.3 handed to setCamera, in the sheet's cell 580,440 to 1020,680, and on a copy of F3 at 1580,400 to 2020,640: the point = the
  * columns within 0.30 W of the midpoint between the opening's corners whose lip top row is the highest or one px under it; off = (the
  * point's place - the midpoint) / W, under 0 toward the picture's left. The reader's own rule is not in hand: the rule is the second
- * builder's on the columns of reader vq7's method (the tool's header). THE BAR IS THE SECOND BUILDER'S OFFER, written before any mend,
- * for the lead to take or to set otherwise: the copy reads +0.012 W by this rule, so the point within 0.05 W of the middle. The row
- * stands on both drawers and must be of the fitted file of this very head file. It does not say how the lip looks.
+ * builder's on the columns of reader vq7's method (the tool's header). THE BAR, offered by the second builder before any mend and set by
+ * the lead's B4108: 0.05 W, read as the distance from the copy's own reading by this rule (+0.012 W). The row stands on both drawers and
+ * must be of the fitted file of this very head file. It does not say how the lip looks.
  */
 describe("Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088)", () => {
   const file = `${DIR}/lip_point_off_middle_at_the_laugh_fitted_film.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   for (const d of ["gl", "ss"]) {
-    it(`film, his laugh's peak, 26.3 handed to setCamera, drawer ${d}: the point of bare lip stands within 0.05 W of the midpoint between the mouth's corners, read on this head file's fitted file`, () => {
+    it(`film, his laugh's peak, 26.3 handed to setCamera, drawer ${d}: the point of bare lip stands within 0.05 W of where the copy's stands against the midpoint between the mouth's corners, read on this head file's fitted file`, () => {
       expect(doc, `no ${file}`).toBeTruthy();
       const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_film.json`, "utf8"));
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
@@ -2807,8 +2807,47 @@ describe("Donnie's upper lip's point under the mustache stands at the mouth's mi
       expect(doc.copy.cell).toEqual([1580, 400, 2020, 640]);
       const r = s.reading, c = doc.copy.reading;
       expect(typeof r.offOverW, `the reader read no point: ${r.why}`).toBe("number");
-      console.log(`donnie tripo head, film fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's peak: W ${r.W} px, the lip's point at columns ${r.pointsColumnsFromTo} of the cell, ${r.offPx} px = ${r.offOverW} W from the corners' midpoint; the copy's ${c.offOverW} W (bar: within 0.05 W)`);
-      expect(Math.abs(r.offOverW)).toBeLessThanOrEqual(0.05);
+      expect(typeof c.offOverW, `the reader read no point on the copy: ${c.why}`).toBe("number");
+      console.log(`donnie tripo head, film fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's peak: W ${r.W} px, the lip's point at columns ${r.pointsColumnsFromTo} of the cell, ${r.offPx} px = ${r.offOverW} W from the corners' midpoint; the copy's ${c.offOverW} W (bar: within 0.05 W of the copy's)`);
+      expect(Math.abs(r.offOverW - c.offOverW)).toBeLessThanOrEqual(0.05);
+    });
+  }
+});
+
+/**
+ * B4096 (1), row first: blind readers m2 and k1 on sheet m283, the sheet's row 3 (the laugh's hold between its bursts, 26.3 handed to
+ * setCamera, from the seat): the upper lip's lower edge of all three lots bows the other way to the copy's; it hangs 0.054 to 0.061 of
+ * the mouth's width W below the line between the mouth's corners, where the copy of F3 stands 0.018 W above it (STATED by the readers,
+ * as the lead gives it). second_builder/lip_edge_bow.py reads it on the head as the join's fit lays the mouth's piece into it
+ * (fitted_by_the_joins_fit_film.json): the head's own points put where the still's record says they stood; the corners = the two end
+ * points of the loop where the lips' skin ends; the edge at the middle = the lowest px of the upper lip's points within 0.05 W of the
+ * corners' midpoint; bow = (the edge's px y - the corner line's px y there) / W, over 0 = the edge hangs under the line. The readers'
+ * own rule is not in hand: the rule is the second builder's (the tool's header says why it is on points and not on px), so its number
+ * may differ from theirs. The copy has no points; the tool reads it by a px rule beside (+0.002 W). THE BAR IS THE SECOND BUILDER'S
+ * OFFER, written before any trial, for the lead to take or to set otherwise: the edge at the middle not under the corner line by more
+ * than 0.01 W. The row stands on both drawers and must be of the fitted file of this very head file. It does not say how the lip looks.
+ */
+describe("Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1))", () => {
+  const file = `${DIR}/lip_edge_bow_at_the_hold_fitted_film.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const d of ["gl", "ss"]) {
+    it(`film, the laugh's hold, 26.3 handed to setCamera, drawer ${d}: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_film.json`, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+      const s = doc.stills?.[`film_hold_${d}`];
+      expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
+      expect(s.drawerAsked).toBe(d);
+      expect(s.camera.fovDeg).toBe(26.3);
+      expect(s.face.shapes).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 });
+      expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+      expect([doc.upMm, doc.downMm, doc.jawMm]).toEqual([25, 6, 3]);
+      const r = s.reading;
+      expect(typeof r.bowOverW, `the reader read no edge: ${r.why}`).toBe("number");
+      console.log(`donnie tripo head, film fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's hold: W ${r.W} px, corners at ${JSON.stringify(r.cornersPx)}, the edge at ${JSON.stringify(r.edgePx)}, ${r.bowPx} px = ${r.bowOverW} W under the corner line; the copy's ${doc.copy?.reading?.bowOverW} W by the px rule (bar: at most 0.01 W under)`);
+      expect(r.bowOverW).toBeLessThanOrEqual(0.01);
     });
   }
 });

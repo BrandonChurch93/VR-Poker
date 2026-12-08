@@ -1,0 +1,1 @@
+w7F.film.hold.ss|film|/dev/shm/f/w7.n.film.glb|ss|26.3|laughHold|{"mouthSmileLeft":0.75,"mouthSmileRight":0.75,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"mouthLowerDownLeft":0.4,"mouthLowerDownRight":0.4,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}
