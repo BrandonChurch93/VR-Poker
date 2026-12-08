@@ -184,6 +184,26 @@ const turnBetween = (a: number, b: number): number => Math.abs(Math.atan2(Math.s
  * bend the place leaves, radians.
  */
 export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): { elbow: Vec3; swivel: number | null; lifted: number; side: number } => {
+  const solved = elbowSolved(side, wrist, c);
+  // TRIAL (the lead's B3258, 2 and B3313, 2): on a far reach (farReach) the elbow is laid, by that share, on the line
+  // from the wrist to the player's own shoulder, a forearm from the wrist, so the whole sleeve runs straight from the
+  // hand to the shoulder. The solved elbow is kept SLEEVE.elbowBelowEyesM under the eyes: below a wrist held at a
+  // man's brow the forearm stood upright before his face and the piece drawn on to the shoulder bent away at the
+  // elbow. No reach of the player's script is a far one (farReach).
+  const far = farReach(side, wrist, c);
+  if (!(far > 0)) return solved;
+  const toElbow = sub(solved.elbow, wrist.p);
+  const toShoulder = sub(shoulderFor(side, wrist, c), wrist.p);
+  if (!toElbow.every(Number.isFinite) || len(toElbow) < 1e-6 || !toShoulder.every(Number.isFinite) || len(toShoulder) < 1e-6) return solved;
+  const a = norm(toElbow), b = norm(toShoulder);
+  const mixed: Vec3 = [a[0] + (b[0] - a[0]) * far, a[1] + (b[1] - a[1]) * far, a[2] + (b[2] - a[2]) * far];
+  if (len(mixed) < 1e-6) return solved;
+  const line = norm(mixed);
+  const elbow: Vec3 = [wrist.p[0] + line[0] * SLEEVE.forearmM, wrist.p[1] + line[1] * SLEEVE.forearmM, wrist.p[2] + line[2] * SLEEVE.forearmM];
+  const handX = rot(wrist.q, [1, 0, 0]);
+  return { ...solved, elbow, side: Math.abs(Math.asin(Math.max(-1, Math.min(1, dot(handX, line))))) };
+};
+const elbowSolved = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): { elbow: Vec3; swivel: number | null; lifted: number; side: number } => {
   const lean = leanOf(wrist);
   const seat0 = elbowOf(side, c);
   const seat: Vec3 = [seat0[0] + lean[0], seat0[1] + lean[1], seat0[2] + lean[2]];

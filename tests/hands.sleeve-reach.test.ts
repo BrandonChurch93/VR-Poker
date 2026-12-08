@@ -204,6 +204,12 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
       }
       ringBefore = ring;
     }
+    // how near the band's middle line comes to the eyes, and where (a line through the eyes fills the picture)
+    let nearM = Infinity, nearAt = 0, nearDown = 0;
+    for (let z = 0; z <= SLEEVE.endM + 1e-9; z += 0.005) {
+      const m = armEnd("right", wrist, config, 24, z, was).middle;
+      if (far(m, eye) < nearM) { nearM = far(m, eye); nearAt = z; nearDown = eye[1] - m[1]; }
+    }
     const sharePct = (cells.reduce((sum, v) => sum + v, 0) / (GW * GH)) * 100;
     const capAt = inFrame(world, cap.middle);
     console.log(
@@ -212,7 +218,7 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
         `the end cap's middle at x ${capAt.x.toFixed(3)}, y ${capAt.y.toFixed(3)}, ${capAt.ahead.toFixed(3)} m ahead of the eyes, ${far(cap.middle, eye).toFixed(3)} m from them; ` +
         `the first ring from the cuff with no point in the picture: ${Number.isNaN(leaves) ? "none (the band ends inside the picture)" : `${leaves.toFixed(2)} m up the built sleeve`}`,
     );
-    console.log(`[sleeve-reach] the same tick (${drawn ? "as drawn in the browser" : "no head drawn"}): the upper piece's line ${turnDeg.toFixed(2)} degrees off the forearm's at the elbow (drawn ${(aim.stretch ?? 1).toFixed(2)} times its built length); the band's share of the seat's picture ${sharePct.toFixed(1)}% (approved sleeves 2.9% and 1.4%; no bar)`);
+    console.log(`[sleeve-reach] the same tick (${drawn ? "as drawn in the browser" : "no head drawn"}): the upper piece's line ${turnDeg.toFixed(2)} degrees off the forearm's at the elbow (drawn ${(aim.stretch ?? 1).toFixed(2)} times its built length); the band's share of the seat's picture ${sharePct.toFixed(1)}% (approved sleeves 2.9% and 1.4%; no bar); the band's middle line comes nearest the eyes at ${nearM.toFixed(3)} m, ${nearAt.toFixed(3)} m up the built sleeve, ${nearDown.toFixed(3)} m below them`);
     expect(inBox, "points of the sleeve's thinned stretch in the seat's picture inside the box of his head (NOT MET until the sleeve reaches the picture's edge)").toBe(0);
     expect(inPicture, "points of the sleeve's thinned stretch in the seat's picture (NOT MET until the band runs unbroken from the cuff to the picture's edge)").toBe(0);
     expect(turnDeg, "the upper piece's line off the forearm's at the elbow on this far reach, degrees (NOT MET until the far reach is straight)").toBeLessThanOrEqual(1);
