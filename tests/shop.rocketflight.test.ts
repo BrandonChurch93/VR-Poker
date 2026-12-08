@@ -448,3 +448,29 @@ describe("the bottle rocket launched from the floor never goes under the table's
     expect(under, told).toEqual([]);
   });
 });
+
+// A ROCKET THAT DOES NOT LIE ON THE FELT IS NOT LAUNCHED BY A PRESS (the lead's B4028 (1), Dec 8, 2026: "a press is
+// not taken unless the rocket lies on the felt. It is a guard, with a second row beside the red one (a press on a
+// rocket not on the felt raises no launch and no sound)"). The night is that of the row above: the flare has the
+// felt place, Sal serves the rocket to the floor by the seat, and the launch is pressed there.
+describe("a launch pressed on a bottle rocket that does not lie on the felt (B4028 (1))", () => {
+  it("in a night that has the flare on the felt, a rocket bought and served to the floor: the press raises no launch and no sound, and the rocket stays where it lay", () => {
+    const PRESS = 700;
+    const TICKS = 960;
+    const take = makeWorldTake({ preset: "shop.flare", ticks: TICKS, script: [{ tick: 40, presses: ["shop.buy:bottle_rocket"] }, { tick: PRESS, presses: [usePress({ item: "bottle_rocket", kind: "launch" })] }] });
+    const rocketOf = (t: number): Thing | undefined => worldAt(take, t).things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
+    const lay = rocketOf(PRESS - 1);
+    expect(lay, "the rocket is in the room before the press").toBeTruthy();
+    expect(lay!.where, "this row is for a rocket that lies by the floor").toBe("floor");
+    const launches: number[] = [];
+    for (let t = PRESS; t <= TICKS; t++) if (shopRocketOf(worldAt(take, t)) !== null) launches.push(t);
+    const sounds = take.sound.filter((row) => row.id.startsWith("rocket.")).map((row) => `${row.id} on tick ${row.tick - take.startTick}`);
+    const end = rocketOf(TICKS);
+    const moved = end ? far(end.p, lay!.p) : Infinity;
+    const told = `the rocket lay ${lay!.where} at ${lay!.p.map((v) => v.toFixed(3)).join(", ")}; the launch pressed on tick ${PRESS}; ticks on which the shop says a launched rocket: ${launches.length}${launches.length ? ` (from tick ${launches[0]})` : ""}; the rocket's sounds: ${sounds.join(", ") || "none"}; at tick ${TICKS} the rocket ${end ? `${end.where}, ${(moved * 1000).toFixed(1)} mm from where it lay` : "is not in the room"}`;
+    console.log(`MEASURED ${told}`);
+    expect(launches, told).toEqual([]);
+    expect(sounds, told).toEqual([]);
+    expect(moved, told).toBeLessThanOrEqual(0.001);
+  });
+});
