@@ -24,6 +24,13 @@ behind the lip's edge). A still may name "paintSkin", the colour its paint lays 
 (holes.mjs's paint lays it at 188, 188, 188, far_frame.sh's at whose_px.py's own); without it a reader that knows the
 other colour never finds the lip and reads no column. A tier whose reader reads 0 columns is NOT MET by name: a row
 that read nothing is not met.
+
+THE DARK PX'S BAR (lead's B3606 (4), written before the trial it is read on): with FAR_BAND_COPY=<the copy of F2's
+laughing face, png> the same count is read on the copy by the same steps (upper_lip_row.py's cut for the copy's upper
+row of teeth, in its box; the copy holds no paint, so every px that is not of the row is taken as skin): in every column
+of the copy's upper row, the px from the row's top px up to the first px over seamLumOver, upMostPx up at the most. The
+bar is the copy's own share of its columns that hold such a px; a tier is met when the share of its read columns that
+hold a px of the head's own at or under seamLumOver is no greater. Without the copy the count is printed with no bar.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -53,7 +60,7 @@ def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.
     out = {"columnsWithTheUpperRow": int(len(cols)), "columnsRead": read, "columnsThatHoldPxOfTheHeadsOwn": len(own), "fromXToX": [min(at), max(at)] if at else None,
             "theHeadsOwnPx": int(sum(own)), "tallMeanPx": round(float(np.mean(own)), 2) if own else 0.0, "tallGreatestPx": int(max(own)) if own else 0, "theTeethsOwnHeightInThoseColumnsMeanPx": round(float(np.mean(teeth)), 2) if teeth else 0.0,
             "pxByPart": by, "columnsThatHoldPxOfTheFirstMouthsPieces": his, "mixedPx": mixed,
-            "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {"says": "printed with no bar: the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still", "px": int(sum(dk.values())), "columnsThatHoldOne": dcols, "pxByPart": dk, "lumOfTheHeadsOwnPxQuartiles": [round(float(v), 1) for v in np.percentile(lums, [25, 50, 75])] if lums else None}}
+            "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {"says": "the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still. Its bar is the copy's own share of columns where FAR_BAND_COPY names the copy; else it is printed with no bar", "px": int(sum(dk.values())), "columnsThatHoldOne": dcols, "pxByPart": dk, "lumOfTheHeadsOwnPxQuartiles": [round(float(v), 1) for v in np.percentile(lums, [25, 50, 75])] if lums else None}}
     if whole:
         ys, xs = np.nonzero(k == up); m = K["upMostPx"]
         if len(xs):
@@ -62,12 +69,28 @@ def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.
     return out
 
 
+def copy(png):
+    import upper_lip_row as U
+    A = np.asarray(Image.open(png).convert("RGB")).astype(float); x0, y0, x1, y1 = U.K["copyUpperRowBox"]; L = 0.2126 * A[..., 0] + 0.7152 * A[..., 1] + 0.0722 * A[..., 2]
+    teeth = (A[..., 0] - A[..., 2] < U.K["teethRedLessBlueUnder"]) & (A.min(-1) > U.K["teethLeastOver"]); row = np.zeros(teeth.shape, bool); row[y0:y1, x0:x1] = teeth[y0:y1, x0:x1]
+    cols = np.nonzero(row.any(0))[0]; read = 0; dcols = 0; px = 0; least = []
+    for x in cols:
+        t0 = int(np.nonzero(row[:, x])[0].min()); y = t0 - 1; run = []
+        while y >= 0 and t0 - y <= K["upMostPx"] and not L[y, x] > K["seamLumOver"]:
+            run.append(y); y -= 1
+        if t0 - y > K["upMostPx"]: continue
+        read += 1; dcols += 1 if run else 0; px += len(run); least.append(float(L[max(t0 - 6, 0):t0, x].min()))
+    return {"box": U.K["copyUpperRowBox"], "columnsWithTheUpperRow": int(len(cols)), "columnsRead": read, "columnsThatHoldAPxAtOrUnderSeamLumOver": dcols, "px": px,
+            "shareOfTheColumns": round(dcols / max(read, 1), 4), "leastLumInThe6PxOverTheTeeth": round(min(least), 1) if least else None}
+
+
 def main():
     work, pair, game, outp = sys.argv[1:5]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     blob = lambda t: subprocess.run(["git", "-C", HERE, "hash-object", "%s/vince-head.%s.glb" % (pair, t)], capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False,
            "theGamesCommitTheStillsWereDrawnOn": game, "pair": {t: {"blob": blob(t), "bytes": os.path.getsize("%s/vince-head.%s.glb" % (pair, t))} for t in ("film", "rough")}, "reads": K, "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here"}
-    bad = []; stills = json.loads(sys.argv[5]) if len(sys.argv) > 5 else None
+    bad = []; stills = json.loads(sys.argv[5]) if len(sys.argv) > 5 else None; cp = copy(os.environ["FAR_BAND_COPY"]) if os.environ.get("FAR_BAND_COPY") else None
+    if cp: rec["theCopysDarkPx"] = cp; rec["darkPxBar"] = "the share of a tier's read columns that hold a px of the head's own at or under seamLumOver is no greater than the copy's %.4f (%d of %d columns)" % (cp["shareOfTheColumns"], cp["columnsThatHoldAPxAtOrUnderSeamLumOver"], cp["columnsRead"])
     if stills:
         rec["reads"] = {k: v for k, v in K.items() if k not in ("fovDeg", "seed", "tick", "line")}; rec["stills"] = {}
     for st in (stills or [None]):
@@ -77,6 +100,9 @@ def main():
         if r["columnsRead"] == 0: bad.append("%s: the reader read 0 of %d columns of the upper row: the row is not read" % (t, r["columnsWithTheUpperRow"]))
         if r["columnsThatHoldPxOfTheHeadsOwn"] > K["barColumns"]:
             bad.append("%s: %d of %d columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (%.2f px tall on the mean, %d at the most, against teeth %.2f px tall) against 0" % (t, r["columnsThatHoldPxOfTheHeadsOwn"], r["columnsRead"], r["tallMeanPx"], r["tallGreatestPx"], r["theTeethsOwnHeightInThoseColumnsMeanPx"]))
+        dk = r["ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver"]; dk["shareOfTheColumnsRead"] = round(dk["columnsThatHoldOne"] / max(r["columnsRead"], 1), 4)
+        if cp and dk["shareOfTheColumnsRead"] > cp["shareOfTheColumns"]:
+            bad.append("%s: %d of %d columns of the upper row (%.4f) hold a px of the head's own at or under Lum %g between the teeth's top and the lip showing, %d px, against the copy's %d of %d columns (%.4f)" % (t, dk["columnsThatHoldOne"], r["columnsRead"], dk["shareOfTheColumnsRead"], K["seamLumOver"], dk["px"], cp["columnsThatHoldAPxAtOrUnderSeamLumOver"], cp["columnsRead"], cp["shareOfTheColumns"]))
     sh = {}
     for t in ("film", "rough"):
         f = os.path.join(work, "lit", "%s.back.json" % t); sh[t] = json.load(open(f)).get("shadows", "on") if os.path.exists(f) else "on"

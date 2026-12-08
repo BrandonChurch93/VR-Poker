@@ -54,7 +54,7 @@ def lip_px(work, tier):
     return skin & (cls > 0) & (cls < 7), cls, L, c
 
 
-def tier(pair, work, t, spec, jaw=None):
+def tier(pair, work, t, spec, jaw=None, keep=None):
     g = LT.load("%s/vince-head.%s.glb" % (pair, t)); pt = A.parts(g); grp = pt["grp"]; shapes = dict(spec["shapes"])
     if jaw is not None: shapes["jawOpen"] = jaw
     skin = (g["part"][g["tri"]] == 0).all(1); g = dict(g); alltri = g["tri"]; g["tri"] = alltri[skin]; tri = g["tri"]
@@ -72,6 +72,7 @@ def tier(pair, work, t, spec, jaw=None):
         G = grp[tri[ti]]
         for k in range(3): E.setdefault(tuple(sorted((int(G[k]), int(G[(k + 1) % 3])))), []).append(int(ti))
     nb = sorted({tuple(sorted((i, j))) for v in E.values() for i in v for j in v if i < j}); posed = np.array([ang(fq, i, j) for i, j in nb]); rest = np.array([ang(fr, i, j) for i, j in nb]); over = posed > K["apartOverDeg"]
+    if keep is not None: keep.update({"P": P, "Q": Q, "tri": tri, "pairs": nb, "atTheStillDeg": posed, "atRestDeg": rest, "shown": shown})
     kinds = {}
     for ax in (0, 1):
         a = [slice(None)] * 2; b = [slice(None)] * 2; a[ax] = slice(0, -1); b[ax] = slice(1, None); a = tuple(a); b = tuple(b)
