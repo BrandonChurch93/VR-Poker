@@ -19,7 +19,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../src/core/world";
 import { dist, dot, norm, rot, sub } from "../src/hands/math";
-import { SLEEVE, armEnd, elbowFor, shoulderOf, sleeveAim, sleeveAimDrawn, sleeveBrought, sleeveEnd } from "../src/hands/sleeve";
+import { SLEEVE, armEnd, elbowFor, farReach, shoulderFor, shoulderOf, sleeveAim, sleeveAimDrawn, sleeveBrought, sleeveEnd } from "../src/hands/sleeve";
 
 const SEEDS = [1987, 2, 5, 9];
 const TICKS = 9300;
@@ -166,14 +166,27 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
     expect(bad, "the first tick over each bar").toEqual([]);
   });
 
-  it("for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number", () => {
+  // TRIAL BRANCH ALONE (the lead's B3318, 3). The bars of this row are moved for the straight far reach, from what to
+  // what: the elbow's height was "0.20 m or more below the eyes" for every wrist, and is now that for a wrist whose
+  // reach is not a far one (farReach's share s is 0); for s over 0 the bar rises by s times the gap from it up to the
+  // height, at the elbow, of the line from the wrist to the player's own shoulder (the point a forearm from the wrist
+  // on that line), and on a wholly far reach (s is 1) the elbow stands no more than 5 mm over that line. The own-side
+  // bar was "the elbow on its own side of the middle" and gives way by the same share toward the line's own offset
+  // from the middle where the line itself crosses it. Why: on a far reach the whole sleeve is laid straight from the
+  // hand to the shoulder (elbowFor), and an elbow held 0.20 m under the eyes below a hand at a man's brow stood the
+  // forearm upright before his face. No reach of the player's script is a far one.
+  it("for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, both bars giving way by the far reach's share toward the line from the wrist to the shoulder and the elbow no more than 5 mm over that line on a wholly far reach; the sleeve run to it, nothing not a number", () => {
     // a plain seeded stream: the same wrists every run
     let state = 20261205;
     const rnd = () => {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
       return state / 4294967296;
     };
+    const OVER_LINE_M = 0.005;
     let worstY = -Infinity, worstNear = Infinity, worstOff = 0;
+    const count = { near: 0, part: 0, whole: 0, heightBar: 0, heightNoPlace: 0, sideBar: 0, sideNoPlace: 0, overHeight: 0, overLine: 0, overSide: 0 };
+    const most = { overLineWhole: -Infinity, overLinePart: -Infinity, overBar: -Infinity, overSide: -Infinity };
+    const bad: string[] = [];
     for (let i = 0; i < 20000; i++) {
       const side = SIDES[i % 2];
       const p: Vec3 = [-0.8 + rnd() * 1.6, 0.6 + rnd() * 1.0, -0.2 + rnd() * 1.3];
@@ -189,18 +202,45 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
       worstY = Math.max(worstY, e.elbow[1]);
       worstNear = Math.min(worstNear, e.elbow[0] * sx(side));
       worstOff = Math.max(worstOff, off);
-      // how far the elbow has to be below the wrist, and out from it to its own side, to stand inside both bars
-      const down = Math.max(0, p[1] - (EYE_Y - ELBOW_BELOW_EYES_M));
-      const out = Math.max(0, SLEEVE.elbowOwnSideM - p[0] * sx(side));
-      const where = `wrist ${i} (${side}, ${p.map((x) => x.toFixed(2)).join(", ")})`;
+      // the far reach's share, and the line from the wrist to the player's own shoulder at the elbow (a forearm from the wrist)
+      const s = farReach(side, wrist);
+      const toShoulder = norm(sub(shoulderFor(side, wrist), p));
+      const onLine: Vec3 = [p[0] + toShoulder[0] * SLEEVE.forearmM, p[1] + toShoulder[1] * SLEEVE.forearmM, p[2] + toShoulder[2] * SLEEVE.forearmM];
+      if (s <= 0) count.near++;
+      else if (s < 1) count.part++;
+      else count.whole++;
+      const where = `wrist ${i} (${side}, ${p.map((x) => x.toFixed(2)).join(", ")}; far ${s.toFixed(3)})`;
+      // THE HEIGHT. The bar: 0.20 m under the eyes, risen by s times the gap up to the line's own height at the elbow.
+      const base = EYE_Y - ELBOW_BELOW_EYES_M;
+      const bar = base + s * Math.max(0, onLine[1] - base);
       // a hand held more than a forearm above the bar has no place for an elbow under it: straight down is the most
-      if (down <= SLEEVE.forearmM) expect(e.elbow[1], `${where}: the elbow's height`).toBeLessThanOrEqual(EYE_Y - ELBOW_BELOW_EYES_M + 1e-9);
-      // where a forearm reaches inside both of the solve's own bars at once (it keeps 5 mm more under the eyes than
-      // the ruling's 0.20 m), the elbow is on its own side too; where not, the height is kept
-      if (Math.hypot(Math.max(0, p[1] - (EYE_Y - SLEEVE.elbowBelowEyesM)), out) <= SLEEVE.forearmM - 1e-9) expect(e.elbow[0] * sx(side), `${where}: the elbow on its own side`).toBeGreaterThan(0);
+      if (p[1] - bar <= SLEEVE.forearmM) {
+        count.heightBar++;
+        most.overBar = Math.max(most.overBar, e.elbow[1] - bar);
+        if (e.elbow[1] > bar + 1e-9) { count.overHeight++; if (bad.length < 12) bad.push(`${where}: the elbow ${(e.elbow[1] - bar).toFixed(4)} m over its bar ${bar.toFixed(4)}`); }
+      } else count.heightNoPlace++;
+      if (s > 0) {
+        const over = e.elbow[1] - onLine[1];
+        if (s >= 1) {
+          most.overLineWhole = Math.max(most.overLineWhole, over);
+          if (over > OVER_LINE_M + 1e-9) { count.overLine++; if (bad.length < 12) bad.push(`${where}: on a wholly far reach the elbow ${over.toFixed(4)} m over the line`); }
+        } else most.overLinePart = Math.max(most.overLinePart, over);
+      }
+      // THE SIDE. Where a forearm reaches inside both of the solve's own bars at once (it keeps 5 mm more under the
+      // eyes than the ruling's 0.20 m), the elbow is on its own side too; where not, the height is kept. By the far
+      // reach's share the bar gives way toward the line's own offset from the middle, where the line crosses it.
+      const out = Math.max(0, SLEEVE.elbowOwnSideM - p[0] * sx(side));
+      if (Math.hypot(Math.max(0, p[1] - (EYE_Y - SLEEVE.elbowBelowEyesM)), out) <= SLEEVE.forearmM - 1e-9) {
+        count.sideBar++;
+        const sideBar = s * Math.min(0, onLine[0] * sx(side));
+        most.overSide = Math.max(most.overSide, sideBar - e.elbow[0] * sx(side));
+        if (s <= 0 ? !(e.elbow[0] * sx(side) > 0) : e.elbow[0] * sx(side) < sideBar - 1e-9) { count.overSide++; if (bad.length < 12) bad.push(`${where}: the elbow ${(e.elbow[0] * sx(side)).toFixed(4)} m to its own side, bar ${sideBar.toFixed(4)}`); }
+      } else count.sideNoPlace++;
       expect(Math.abs(dist(e.elbow, p) - SLEEVE.forearmM), `${where}: the forearm's length`).toBeLessThanOrEqual(1e-6);
       expect(off, `wrist ${i}: the sleeve from the line to the elbow, degrees`).toBeLessThanOrEqual(0.01);
     }
     console.log(`[arm] 20,000 wrists in a box 1.6 by 1.0 by 1.3 m, turned any way: the elbow's highest ${worstY.toFixed(3)} m, its nearest to the middle ${worstNear.toFixed(3)} m, the sleeve off it at most ${worstOff.toFixed(4)} degrees`);
+    console.log(`[arm] the far reach's share: 0 on ${count.near} wrists, between on ${count.part}, 1 on ${count.whole}. The height's bar read on ${count.heightBar} (no place for an elbow under it on ${count.heightNoPlace}): over it ${count.overHeight}, the most ${(most.overBar * 1000).toFixed(1)} mm (under it when negative). The line: on a wholly far reach the elbow at most ${(most.overLineWhole * 1000).toFixed(2)} mm over it (bar ${OVER_LINE_M * 1000}; over ${count.overLine}); on a part-far reach at most ${(most.overLinePart * 1000).toFixed(1)} mm over it (printed). The side's bar read on ${count.sideBar} (no place on ${count.sideNoPlace}): past it ${count.overSide}, the most ${(most.overSide * 1000).toFixed(1)} mm (inside it when negative)`);
+    expect({ overHeight: count.overHeight, overLine: count.overLine, overSide: count.overSide, first: bad }, "wrists over a bar").toEqual({ overHeight: 0, overLine: 0, overSide: 0, first: [] });
   });
 });
