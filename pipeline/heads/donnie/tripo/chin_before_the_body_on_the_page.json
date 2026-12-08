@@ -912,14 +912,14 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/chin_before_neck.py",
    "tier": "film",
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
     "sha256": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "parents": [
      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
@@ -1949,6 +1949,7 @@
     }
    }
   },
-  "onTheLandedRough": "B2711 (1): rough read again from neck_probe.mjs's dumps of the eight poses on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed by --head on the same scratch checkout b08c7556: every count of rough as on sha256 205d9630; the px of the chin's box seen differ in 9 rows (4350 -> 4388, 485 -> 489, 4353 -> 4393, 485 -> 488, 8753 -> 8916, 966 -> 985, 11343 -> 11347, 1264 -> 1265, 3587 -> 3604). Film's reading stands."
+  "onTheLandedRough": "B2711 (1): rough read again from neck_probe.mjs's dumps of the eight poses on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed by --head on the same scratch checkout b08c7556: every count of rough as on sha256 205d9630; the px of the chin's box seen differ in 9 rows (4350 -> 4388, 485 -> 489, 4353 -> 4393, 485 -> 488, 8753 -> 8916, 966 -> 985, 11343 -> 11347, 1264 -> 1265, 3587 -> 3604). Film's reading stands.",
+  "onFilm33b25fd1": "B3914: film read again on sha256 33b25fd1 on the page tree 3ee7ed37 (neck_probe.mjs's dump of the same eight poses); counted in all 3935 as on c79d6710, each pose and angle the same count; the rough reading is as it stood."
  }
 }
