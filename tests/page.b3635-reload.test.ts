@@ -10,24 +10,25 @@
 // ?sw=0 alike, and again after the seated page's first frames were drawn (first frame 68.73 s after the
 // seat); rough 1.11 to 3.28 s (first frame 4.80 s after the seat).
 //
-// CORRECTION (Dec 8, 2026, 7:47 AM MT). This head said "the page's own script answered each ask from outside
+// CORRECTION (Dec 8, 2026, 7:46 AM MT; its numbers set right 7:47 AM MT). This head said "the page's own script answered each ask from outside
 // in 0.00 to 0.21 s, so the wait is not in the page's script". That was not shown by those asks: an ask from
 // outside is answered while the page's own 100 ms stamps stand still (one gap of 69.09 s read 7:18 AM).
 //
 // THE SECONDS PLACED BY PART (MEASURED Dec 8, 2026, 7:18 to 7:46 AM MT, outside the repo, ?sw=0, the same
 // machine: software drawing, no graphics card; one read each unless a range is given):
 //   the fetches: the ask for the document reaches the server 0.02 to 0.07 s after the reload is asked and is
-//     answered in the same 0.01 s, film and rough; no other ask before the commit.
+//     answered within 0.01 s of that, film and rough; no other ask before the commit.
 //   the old page's own events: beforeunload at 0.01 to 0.02 s, pagehide and visibility hidden at 0.03 to
 //     0.08 s, film and rough. The page's script does no work on them in the game.
 //   the lost context: no webglcontextlost event comes during a reload. Lost by hand first (film, asked 2 s
 //     after the seat): the event comes 62.21 s after the ask, and the reload asked after it commits in 0.06 s.
-//   the worker: the reads above are without it; with it the commit read 60.85 to 76.14 s before the bar.
+//   the worker: not read in this placing (every read here is ?sw=0); before the bar film read 60.85 to
+//     76.14 s with the worker and with ?sw=0 alike.
 //   the rest, film 58.56 to 63.03 s (three reads), rough 2.25 s: between the old page's pagehide and the
-//     commit; the new document's first statement runs 0.01 to 0.02 s after the commit. A seated page left
-//     alone is given its pictures in threes, film every 61.27 to 63.93 s, rough every 3.51 to 3.90 s, its
+//     commit; the new document's first statement runs within 0.02 s of the commit. A seated page left
+//     alone is given its pictures in threes, film 61.27 to 63.70 s apart, rough 3.51 to 3.90 s apart, its
 //     own thread free between them (no gap over 1 s in its 100 ms stamps); in those seconds the browser's
-//     drawing process uses 37 to 38 s of processor time in each 10 s and the page's process about 1 s. A film
+//     drawing process uses 32 to 39 s of processor time in each 10 s and the page's process 0 to 2 s (film). A film
 //     page reloaded 127.95 s after the seat, pictures given, waits 58.56 s all the same; a film page
 //     reloaded before sitting commits in 0.23 s.
 //   So the wait is the rest of one picture of the seated table being drawn by this machine's software
