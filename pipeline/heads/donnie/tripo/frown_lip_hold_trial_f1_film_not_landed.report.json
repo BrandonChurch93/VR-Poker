@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/frown_lip_hold.py",
+ "says": "a trial; it lands nothing",
+ "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+ "tier": "film",
+ "args": {
+  "shapes": [
+   "mouthFrownLeft",
+   "mouthFrownRight"
+  ],
+  "hold": 1.0,
+  "xIn": 10.0,
+  "xOut": 20.0,
+  "yLow": -92.0,
+  "yFull": -86.0,
+  "yNone": -74.0,
+  "zIn": 8.0,
+  "zOut": 20.0
+ },
+ "in": "donnie-head.film.glb",
+ "inSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+ "inBytes": 9906040,
+ "out": "/dev/shm/t/f1.film.glb",
+ "outSha256": "323ea4cc8274298a5356752ee0dd77f1cbd8d866e85636eff2ef55175f8e3cb8",
+ "outBytes": 9906040,
+ "pointsOfTheUpperSide": 402,
+ "pointsWithTheWholeHold": 42,
+ "byShape": {
+  "mouthFrownLeft": {
+   "pointsChanged": 380,
+   "mostAPointsMoveChangedMm": 2.153,
+   "changedXMostMm": 0.0,
+   "changedZMostMm": 0.0
+  },
+  "mouthFrownRight": {
+   "pointsChanged": 380,
+   "mostAPointsMoveChangedMm": 2.136,
+   "changedXMostMm": 0.0,
+   "changedZMostMm": 0.0
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "otherDrawsBytesSame": true
+}
