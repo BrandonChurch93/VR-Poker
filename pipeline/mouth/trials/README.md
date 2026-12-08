@@ -1754,3 +1754,17 @@ The 0 px bar (the laugh, rough, front 13.3, seat 13.3, seat 26.3; plain and mask
 stills; E3 362 px differ (front 149 and 149, seat13 24 and 24, seat26 8 and 8), at his right end of the upper row.
 So: leaving out 11914 clears 5 of the 9 within the 0 px bar; the 4 single px are not cleared within it (E3 is over the bar and still leaves 1).
 Dots on Vince: NOT MET (9 as is; 4 with 11914 left out, a trial, not a mend). Which of E3's 11 an eye sees is UNKNOWN (one trial, not eleven).
+
+### The one more draw, 20 mm farther (7:43 AM MT, Dec 8)
+
+`fardots.sh` and `fardots2.sh` take the eye from env FARFROM (default the seat's 0,1.25,0.898). The eye moved 20 mm away from the mouth's point along
+the line from it (0.01163,1.24998,0.91427; the eye stood 1,228.9 mm from the mouth; a px at the mouth is 0.40 mm), the mouth laid on the same px 768,461.
+MEASURED (flat pair, rough, the opening 5,285 px): as is 12 dots (583,455; 584,466; 584,467; 585,477; 585,478; 519,486; 390,496; 389,498; 387,506;
+386,508; 589,575; 632,630); E2 (11914 left out) 7 dots (the same less the first five). The farther eye does not clear them: NOT MET at both eyes.
+The five along 11914 move with the triangle (4 px) and go when it is left out; the single px stand in other places at the farther eye.
+`vposecheck.py` (this file's depth buffer of the whole frame against the page's flat pair, the head in hand): this file sees the piece nearest at 4,608
+px, the page shows it at 4,757 px, both 4,608, this file only 0, the page only 149 (the 9 dots and 140 px of the opening's rim): the pose is the page's.
+`vseams.py`: the skin's 4,203 points stand at 3,587 places; 474 places hold doubles; 1 comes apart under the frame's shapes (2.45 mm) and no skin edge
+ends at it; the 9 dots stand 4 to 70 px from the nearest open edge of the skin. So by these prints the skin is whole at the dots' px in this file's
+drawing and the piece stands 10 to 80 mm behind it, while the page (rough, with its many-sample edges) shows the piece there at about one sample of the
+px: why is UNKNOWN.

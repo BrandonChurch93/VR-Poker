@@ -10,6 +10,6 @@ python3 /tmp/mi/maskhead.py $H /tmp/fardots/$n.mask.glb > /tmp/fardots/$n.mask.n
 (cd /home/user/workspace/VR-Poker/pipeline/mouth && python3 no_piece.py $H /tmp/fardots/$n.nopiece.glb > /tmp/fardots/$n.nopiece.note 2>&1) || echo "FAILED nopiece $n"
 echo "$n: $M, head $H blob $(git -C /home/user/workspace/VR-Poker hash-object $H | cut -c1-8), mouth at px $AT"
 for k in plain mask nopiece; do h=$H; [ $k != plain ] && h=/tmp/fardots/$n.$k.glb
-  /tmp/mi/slot.sh bash -c "/tmp/mi/guard.sh && cd /tmp/wt26 && node pipeline/mouth/far_frame_man.mjs --man $M --tier rough --head $h --seed 2 --tick 3998 --preset night.open --w 1280 --h 720 --from 0,1.25,0.898 --at $AT --fovs 13.3 --out $O/$k > $O/log.$k.txt 2>&1 || echo FAILED fardots $n $k"
+  /tmp/mi/slot.sh bash -c "/tmp/mi/guard.sh && cd /tmp/wt26 && node pipeline/mouth/far_frame_man.mjs --man $M --tier rough --head $h --seed 2 --tick 3998 --preset night.open --w 1280 --h 720 --from ${FARFROM:-0,1.25,0.898} --at $AT --fovs 13.3 --out $O/$k > $O/log.$k.txt 2>&1 || echo FAILED fardots $n $k"
 done; rm -f /tmp/fardots/$n.mask.glb /tmp/fardots/$n.nopiece.glb
 echo d > /tmp/mi/fardots.$n.done
