@@ -1,16 +1,16 @@
 {
  "tool": "pipeline/heads/donnie/tripo/lining_px_light_and_dark_in_a_box.py",
  "trace": {
-  "file": "tr.pF.film.hold.json",
-  "sha256": "93a6def794b59607eef09473c6bd1c12df540f85cb079c5f1b2054cb05ed20b7"
+  "file": "tr.u2F.film.hold.json",
+  "sha256": "dff02aedba1682d19bc0bf5d6449920e1eb41ea14e5c7a9e402c37d5a33f44bb"
  },
  "still": {
-  "file": "pF.film.hold.png",
-  "sha256": "79371ec01c2f862e0707e4ad8e55ac2dfd88e95c4d6f20bc8b9f2c7f1baafd4e"
+  "file": "u2F.film.hold.png",
+  "sha256": "bc700c040c3d773ed73943637c4138a6484bc6f145ad4cd8d900e56235a8107f"
  },
  "head": {
-  "file": "p.n.film.glb",
-  "sha256": "2bce70721747be1d1fdecfeb6596f27ed541d273ee29d80a6007c258805a701e",
+  "file": "u2.n.film.glb",
+  "sha256": "0b429b75365f88bd3f056ee9e87b61c473cd07506a4e615420cee641cf47bbb2",
   "tier": "film"
  },
  "camera": {
@@ -51,13 +51,13 @@
  ],
  "darkIsLumUnder": 100.0,
  "pxByKind": {
-  "the skin's front": 640,
-  "the mouth's piece laid by the join's fit, part 5": 33,
-  "the upper teeth": 27
+  "the skin's front": 626,
+  "the mouth's piece laid by the join's fit, part 5": 36,
+  "the upper teeth": 38
  },
  "skinsFrontPxWithALiningWithinMmBehind": {
   "mm": 0.5,
-  "px": 16
+  "px": 17
  },
  "liningTriangleRows": {
   "22013": {
@@ -94,6 +94,23 @@
     245.0
    ]
   },
+  "22010": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
+   "px": 5,
+   "underDarkAsLit": 5,
+   "notUnderDarkAsLit": 0,
+   "restYMm": [
+    -82.2,
+    -90.8,
+    -90.8
+   ],
+   "changesAlongTheRows": 0,
+   "changesAt": [],
+   "paintAloneLumLeastMost": [
+    245.0,
+    245.0
+   ]
+  },
   "22012": {
    "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 4,
@@ -125,23 +142,6 @@
     -91.3,
     -91.8,
     -91.2
-   ],
-   "changesAlongTheRows": 0,
-   "changesAt": [],
-   "paintAloneLumLeastMost": [
-    245.0,
-    245.0
-   ]
-  },
-  "22010": {
-   "kind": "the mouth's piece laid by the join's fit, part 5",
-   "px": 2,
-   "underDarkAsLit": 2,
-   "notUnderDarkAsLit": 0,
-   "restYMm": [
-    -82.2,
-    -90.8,
-    -90.8
    ],
    "changesAlongTheRows": 0,
    "changesAt": [],
