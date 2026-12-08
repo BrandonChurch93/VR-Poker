@@ -24,7 +24,13 @@ import {
 import type { ManState, ShopServe, Thing, Vec3 } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
 import { liveOf } from "../../../faces/live";
-import type { Face, FaceWorld, Seat } from "../../../faces/types";
+import type {
+  Accent,
+  Face,
+  FaceWorld,
+  Performance,
+  Seat,
+} from "../../../faces/types";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import {
   cardOnWay,
@@ -611,6 +617,59 @@ const laidAt = (
   };
   return { plan, C, N, H, Qh, look, shoulderLook, seatTurn, toRoom, seat };
 };
+// THE LINE HE SAYS (the lead's B3208 (2)). The drawer's face player is given the file of the line he says, and
+// lays its nods and lifts on his head's pitch and its beats on his breath's depth (src/faces/face.ts, live.ts
+// `breathAt`); asked with no file it lays none, and the sum stood a nod (3 degrees, 10.7 mm of the middle) off
+// the drawn head at each nod's peak. The sum opens no file: what the face player reads of a line's file for the
+// head's turn and the breath is made numbers (headsteps.json `lines`, by sal:headsteps from public/faces), given
+// to it as a file of that line that holds nothing else. NOT in it: the line's curves (his mouth; the jaw a
+// laugh's cap on the pitch reads while the laugh's own ease is not given) and the laugh's sound (its shake).
+const LINES = headSteps.lines as Readonly<Record<string, readonly number[]>>;
+const LINE_ACCENT_KINDS: readonly Accent["kind"][] = ["nod", "lift", "beat"];
+const lineFiles = new Map<string, Performance | null>();
+/** The file of a line as the sum gives it to the face player; null where he says none or the line has no made numbers. */
+const lineFileOf = (
+  id: string | null | undefined,
+  c: ShowcaseConfig,
+): Performance | null => {
+  if (!id) return null;
+  let file = lineFiles.get(id);
+  if (file !== undefined) return file;
+  const row = LINES[id];
+  if (!row || row.length < 1) file = null;
+  else {
+    const hz = headSteps.linesHz;
+    const accents: Accent[] = [];
+    for (let i = 1; i + 4 < row.length; i += 5)
+      accents.push({
+        kind: LINE_ACCENT_KINDS[row[i]!]!,
+        frame: row[i + 1]!,
+        amount: row[i + 2]!,
+        rise: row[i + 3]!,
+        fall: row[i + 4]!,
+      });
+    file = {
+      v: 1,
+      id,
+      man: "Sal",
+      kind: "",
+      silent: false,
+      seconds: row[0]! / hz,
+      hz,
+      frames: row[0]!,
+      timing: { from: "headsteps.json", checked: false },
+      curves: {},
+      words: [],
+      marks: [],
+      steps: { hz: c.faces.stepHz, per: hz / c.faces.stepHz, picks: [] },
+      accents,
+      mood: [],
+      looks: [],
+    };
+  }
+  lineFiles.set(id, file);
+  return file;
+};
 /** 2. The face player asked: the dear part of the sum (the face, and the stand-in's pose for its body words). */
 const turnOf = (
   world: HeadDrawnWorld,
@@ -646,8 +705,8 @@ const turnOf = (
       world: w,
       tick: Math.max(0, tick),
       config: c,
-      performance: null,
-      lastPerformance: null,
+      performance: lineFileOf(w.men.Sal.lineId, c),
+      lastPerformance: lineFileOf(w.men.Sal.lastLineId, c),
       seat: laid.seat,
       body,
       stepped,
