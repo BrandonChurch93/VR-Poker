@@ -135,6 +135,25 @@ export const REST9 = {
     credits: 36,
     budget: 26400,
   },
+  // The lead's mail B4173, Dec 8, 2026: "(1) Your rule for a wordless row bought alone is taken, (i) to (v) ... (2)
+  // Your seven first strings stand as the strings to send, the second strings as the takes again. ... (3) ... With
+  // it read, buy in your order, one take each, the hums last. (4) A miss: a take that gives the sound twice with a
+  // silence of 0.3 s or more between may be cut to one by pipeline/sound/onesound.mjs at no call ... Any other miss
+  // is one take again with the second string. A third call for a row only with my word. ... (5) The hums ... a kind
+  // of their own. Before one is bought, the check's rule for the kind". B4155 (3): "every row is bought once; a take
+  // again is bought only for a row whose first take misses the wordless check, in the list's order, until the cap."
+  // B4117: "The cap on the whole of the 29 is 700 credits (to 25,999), so at least 400 stay for mends after
+  // Brandon's answers." Asked for with `scene --rest <row> --b4173`, the take again with `--miss "<the check
+  // missed>"` beside it; the rows, their order and their two strings are `aloneRule` and the rows of
+  // pipeline/sound/rest/first.json. `humCheck`: the name of the check that holds the rule of the hums' kind; while
+  // it is null no hum is bought. The guard is `b4173Guard`.
+  b4173: {
+    rule: "the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026",
+    tag: "B4173",
+    calls: 2,
+    budget: 25999,
+    humCheck: null,
+  },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
   // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
@@ -747,4 +766,58 @@ export const b3885Guard = (rows, unit, planned, { change = null, sent = null, be
   if (!T) return no(`${unit.key} has ${good.length} takes in the ledger and no file is named for a take after them: the lead is told (${R.rule}).`);
   const named = String(change).trim().replace(/checks? (not )?passed/g, "check").replace(/failed call|refused|thrown away|cut off/gi, "").replace(/;/g, ",").replace(/"/g, "'");
   return { ok: true, charged, sum: charged + planned, n, call: mine.length + 1, stem: T.stem(unit.key), note: `${T.says}: one thing changed from the take before it, ${one.what}: ${named} (sent as ${sent}, the take before it as ${before}), the row's voice and model as before, no setting; ${REST9.reason}: call ${mine.length + 1} of at most ${R.calls} of the row on ${R.tag} (3), which stop at the first take that passes, under the hard stop at ${R.budget} (${R.rule})` };
+};
+
+/**
+ * The guard of B4173 (REST9.b4173): only a row of the list (`list.rows`, in its order; `list.byId[id]` holds the
+ * row's `sentAs`, `again` and `sound`); a first take sends the first string and is bought only when every row before
+ * it in the list has its take of this ruling, measured; a hum only when the check holds the rule of its kind; a take
+ * again (`miss`, the caller's words for the check missed) sends the second string and is bought only when every row
+ * of the list has its first take, for a row whose one take of this ruling is measured and missed, the rows before it
+ * first; never a third call; no call past the cap on the whole ledger; none after a charge more than 10 in 100 over
+ * its plan. A take cut to one sound at no call has "checks passed" as its row's last word and so is not bought
+ * again. Returns { ok, why } or { ok, n, call, stem, note }. Pure.
+ */
+export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss = null, rule = REST9.b4173 } = {}) => {
+  const R = rule;
+  const charged = rest9Charged(rows);
+  const no = (why) => ({ ok: false, charged, why });
+  const total = rows.reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+  const dear = rows.find((r) => isRest9Row(r) && (num(r.credits_charged) ?? 0) > (num(r.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops));
+  if (dear) return no(`${dear.row_id} was charged ${dear.credits_charged} credits against ${dear.planned_credits} planned, more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over: the buying stops and the lead is told (B514).`);
+  const ids = list?.rows ?? [];
+  const at = ids.indexOf(unit.key);
+  const row = list?.byId?.[unit.key];
+  if (at < 0 || !row) return no(`${unit.key} is not a row of the list bought alone by the rule (${ids.join(", ")}; ${R.rule}).`);
+  const says = (r) => (/check not passed|checks passed/.test(r.note) ? (r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") ? "not passed" : "passed") : "not measured");
+  const goodOf = (id) => rows.filter((r) => isRest9Row(r) && r.row_id === id && (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+  const mineOf = (id) => goodOf(id).filter((r) => r.note.includes(R.tag));
+  const open = ids.find((id) => { const g = goodOf(id); return g.length && says(g[g.length - 1]) === "not measured"; });
+  if (open) return no(`${open}: its last take is not measured yet (scene --rest ${open} --b4173 --measure).`);
+  if (row.sound === "a hum" && !R.humCheck) return no(`${unit.key} is a hum, a kind of its own: none is bought before the check holds the rule of the kind, seen red on three takes that are no hum (the lead's mail B4173 (5)).`);
+  const good = goodOf(unit.key);
+  const mine = mineOf(unit.key);
+  if (mine.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: it is not bought again (${R.rule}).`);
+  if (mine.length >= R.calls) return no(`${unit.key} has had its take and its take again of ${R.tag}: a third call for a row only with the lead's word (${R.rule}).`);
+  const again = mine.length === 1;
+  if (!again) {
+    if (miss !== null) return no(`${unit.key} has no take of ${R.tag} to make again: its first take is asked for with --b4173 alone (${R.rule}).`);
+    const before = ids.slice(0, at).find((id) => !mineOf(id).length);
+    if (before) return no(`${unit.key}: ${before} goes first, the list's order (${R.rule}).`);
+    if (sent !== row.sentAs) return no(`${unit.key}: a first take sends the row's first string (${row.sentAs}), not ${sent} (${R.rule}).`);
+  } else {
+    const unbought = ids.find((id) => !mineOf(id).length);
+    if (unbought) return no(`${unit.key}: every row is bought once before any take again, and ${unbought} has no take of ${R.tag} yet (${R.rule}).`);
+    const before = ids.slice(0, at).find((id) => { const m = mineOf(id); return m.length === 1 && says(m[0]) === "not passed"; });
+    if (before) return no(`${unit.key}: ${before} goes first, the list's order: its take missed and it is neither cut to one sound nor bought again (${R.rule}).`);
+    if (typeof miss !== "string" || !miss.trim()) return no(`${unit.key}: a take again names the check its first take missed: --miss "<the check missed>" (${R.rule}).`);
+    if (sent !== row.again) return no(`${unit.key}: a take again sends the row's second string (${row.again}), not ${sent} (${R.rule}).`);
+  }
+  if (total + planned > R.budget) return no(`${unit.key} is planned at ${planned} credits and the ledger stands at ${total}: the call would carry it to ${total + planned}, past ${R.budget}. Stop before this call and mail the lead (${R.rule}).`);
+  const n = good.length + 1;
+  const T = [...REST_TAKES, ...B3885_TAKES][n - 1];
+  if (!T) return no(`${unit.key} has ${good.length} takes in the ledger and no file is named for a take after them: the lead is told (${R.rule}).`);
+  const named = again ? String(miss).trim().replace(/checks? (not )?passed/g, "check").replace(/failed call|refused|thrown away|cut off/gi, "").replace(/;/g, ",").replace(/"/g, "'") : "";
+  const what = again ? `the take again of a wordless row bought alone, its first take a miss (${named}), the row's second string` : "a wordless row bought alone by the rule, the row's first string";
+  return { ok: true, charged, sum: charged + planned, n, call: mine.length + 1, stem: T.stem(unit.key), note: `${T.says}: ${what} (sent as ${sent}), the row's voice and model as before, no setting; ${REST9.reason}: call ${mine.length + 1} of at most ${R.calls} of the row on ${R.tag} (3) and (4), under the cap at ${R.budget} on the whole ledger (${R.rule})` };
 };
