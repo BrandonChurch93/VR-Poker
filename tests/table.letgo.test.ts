@@ -506,4 +506,29 @@ describe("the search for a free place on the felt (B3172, 3)", () => {
     expect(read, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
     expect(differ, "searches whose place differs").toBe(0);
   });
+  it("a search asks its caller's rule (`may`) of no cell that is not free: the rule can be dear (a man's head read down a whole leg), the gap to the things is not", () => {
+    const { world } = night();
+    const list = world.things.list;
+    let searches = 0;
+    let asked = 0;
+    let notFree = 0;
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      for (const near of ASKED) {
+        const cells: [number, number][] = [];
+        freeGridPlaceNear(list, t, t.q, near, Infinity, (x, z) => {
+          cells.push([x, z]);
+          return notThere(x, z);
+        });
+        searches++;
+        asked += cells.length;
+        // Free or not: a search with no rule, asked of that cell alone (no farther than a millionth of a mm).
+        for (const c of cells) if (freeGridPlaceNear(list, t, t.q, c, 1e-9) === null) notFree++;
+      }
+    }
+    console.log(`MEASURED the cells a search asks its caller's rule of: ${searches} searches, ${asked} cells asked, ${notFree} of them not free`);
+    expect(searches, "searches").toBeGreaterThanOrEqual(4 * 50);
+    expect(notFree, "cells asked that are not free").toBe(0);
+  });
 });
