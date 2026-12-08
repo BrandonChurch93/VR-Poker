@@ -8,7 +8,8 @@
   "eyeLookOutLeft",
   "eyeLookOutRight",
   "mouthSmileLeft",
-  "mouthSmileRight"
+  "mouthSmileRight",
+  "jawOpen"
  ],
  "film": {
   "points": 28273,
