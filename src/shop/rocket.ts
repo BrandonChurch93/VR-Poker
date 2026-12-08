@@ -1,0 +1,184 @@
+// The bottle rocket's flight, FIRST STEP (the lead's B3662 (2), Dec 8, 2026). kit/13-SHOP.md, section 5: "A whistle,
+// a pop, and it runs around the room knocking into things". Before this file nothing flew: the bought rocket lay
+// where it was served and two sounds played on the tick of the launch.
+//
+// WHAT THIS STEP IS. The shop says the launch in its own slice of the world (`world.shop.rocket`: which thing,
+// the tick it leaves, the tick its flight ends, the pose it left from); one pure function gives the rocket's pose
+// on any tick from that; the shop's drawer puts the rocket's model on that path in place of at the thing's pose.
+// Because the word rides in the world, any one frame of a take draws it with no history.
+//
+// WHAT IT IS NOT, each a named gap:
+// - The thing itself does not move. By the lead's B357 the table's system alone writes world.things, so the
+//   rocket's row there stays where it lay: a hand can still take what is no longer drawn there. Flying the thing
+//   by this file's path is the table's owner's step. Once the thing is somewhere else than where it left from
+//   (the table has moved it, or a hand has), the drawer draws it at the thing's pose again.
+// - `rocket` is not yet a field of ShopSlice in src/core/world.ts (the engine's owner's file). Until it is, the
+//   shop types it here, and it is absent from the slice on every tick before a launch, so no take without a
+//   launch changes by a byte.
+// - The room is not read: the path is laid from where the rocket lay, away from the seat, by the numbers below,
+//   whatever stands in its way. Nothing is knocked into, no flame, no streak, no pop and no light is drawn, and
+//   the two sound rows stay on the launch tick until the sound's owner fits them.
+import type { Quat, Thing, Vec3, World } from "../core/world";
+import { KINDS } from "../scenes/table/kinds";
+
+/** The shop's word of a launched rocket. */
+export interface ShopRocket {
+  /** The id in world.things of the rocket that was lit. */
+  thing: string;
+  /** The tick of the launch: the last tick it is drawn where it lay. */
+  since: number;
+  /** The tick the flight ends: from then it is drawn at rest at the path's end. */
+  until: number;
+  /** The thing's pose on the tick of the launch. */
+  from: { p: Vec3; q: Quat };
+}
+
+/**
+ * STARTING numbers, STATED by the shop's builder and no one's ruling: the lead's to change.
+ * - seconds 3: the length of the bought sound rocket.skitter (public/audio/manifest.json, "seconds": 3), so the
+ *   sound's cut and the picture can end together.
+ * - skitterSeconds 0.4, skitterM 0.35: it runs along the felt first, a little more than its own length (0.28 m).
+ * - runM 1.9: how far from where it lay it comes down, measured along the floor (the gag's rocket lies 0.14 m on
+ *   the seat's side of the table's middle; the room's back wall is 2.0 m behind the middle).
+ * - topM 1.3: how far above the straight line from start to end the path stands at its top.
+ * NOT the shop's number:
+ * - popSeconds 1.777: the pop in rocket.launch as it ships, MEASURED by the sound's owner Dec 8, 2026 on his
+ *   8f1fa9b8 (a burst, 32 dB in 4 ms, the loudest sample at 1.7769 s). By the lead's B3725 (4) the top of the
+ *   path is on that tick, launch + 107: it climbs under its own fire to the pop and falls from there. If the
+ *   sound's cut is taken back, this time goes with it.
+ */
+export const ROCKET_FLIGHT = { seconds: 3, skitterSeconds: 0.4, skitterM: 0.35, runM: 1.9, topM: 1.3, popSeconds: 1.777 } as const;
+
+/** The rocket's nose in the thing's own frame: the long side of its box, +x (src/shop/props3d.ts, THING_TURN). */
+const NOSE: Vec3 = [1, 0, 0];
+/** The floor's height in the room. */
+const FLOOR_Y = 0;
+/** Moved: farther than this from where it left, the thing is someone else's to place again. */
+const MOVED_M = 0.001;
+
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+const finite4 = (v: unknown): v is Quat => Array.isArray(v) && v.length >= 4 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]) && Number.isFinite(v[3]);
+
+/** The world's word of a launched rocket, or null: none tonight, or a row that is not whole. */
+export const shopRocketOf = (world: Readonly<World> | null | undefined): ShopRocket | null => {
+  const r = (world?.shop as { rocket?: ShopRocket | null } | undefined)?.rocket;
+  if (!r || typeof r !== "object" || typeof r.thing !== "string" || !r.thing) return null;
+  if (!Number.isFinite(r.since) || !Number.isFinite(r.until) || r.until <= r.since) return null;
+  if (!r.from || !finite3(r.from.p) || !finite4(r.from.q)) return null;
+  return r;
+};
+
+/** `v` turned by the quaternion `q`. */
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const cx = y * v[2] - z * v[1];
+  const cy = z * v[0] - x * v[2];
+  const cz = x * v[1] - y * v[0];
+  return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+};
+/** The shortest turn that takes the nose (+x) to the unit vector `b`. */
+const noseTo = (b: Vec3): Quat => {
+  if (b[0] < -0.999999) return [0, 1, 0, 0];
+  const q: Quat = [0, -b[2], b[1], 1 + b[0]];
+  const n = Math.hypot(q[1], q[2], q[3]);
+  return [0, q[1] / n, q[2] / n, q[3] / n];
+};
+const slerp = (a: Quat, b: Quat, k: number): Quat => {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const s = d < 0 ? -1 : 1;
+  d = Math.abs(d);
+  if (d > 0.9995) {
+    const q: Quat = [a[0] + (s * b[0] - a[0]) * k, a[1] + (s * b[1] - a[1]) * k, a[2] + (s * b[2] - a[2]) * k, a[3] + (s * b[3] - a[3]) * k];
+    const n = Math.hypot(q[0], q[1], q[2], q[3]);
+    return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
+  }
+  const th = Math.acos(d);
+  const wa = Math.sin((1 - k) * th) / Math.sin(th);
+  const wb = (s * Math.sin(k * th)) / Math.sin(th);
+  return [a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb];
+};
+
+/**
+ * The way it goes along the floor: the line of its own long side, laid flat, taken toward the far side of the
+ * room from the seat (the seat is on +z). A rocket that stands on end, or lies square across, goes straight away.
+ */
+export const rocketHeading = (r: ShopRocket): Vec3 => {
+  const nose = turned(r.from.q, NOSE);
+  const flat = Math.hypot(nose[0], nose[2]);
+  if (flat < 0.2 || Math.abs(nose[2]) / flat < 0.05) return [0, 0, -1];
+  const sign = nose[2] < 0 ? 1 : -1;
+  return [(sign * nose[0]) / flat, 0, (sign * nose[2]) / flat];
+};
+
+/** The place on the path at `u`, 0 at the launch and 1 at the flight's end. */
+const placeAt = (r: ShopRocket, u: number): Vec3 => {
+  const F = ROCKET_FLIGHT;
+  const h = rocketHeading(r);
+  const p0 = r.from.p;
+  const edge = F.skitterSeconds / F.seconds;
+  if (u <= edge) {
+    // Along the felt, from rest, faster and faster.
+    const k = u / edge;
+    const d = F.skitterM * k * k;
+    return [p0[0] + h[0] * d, p0[1], p0[2] + h[2] * d];
+  }
+  const v = (u - edge) / (1 - edge);
+  const d = F.skitterM + (F.runM - F.skitterM) * v;
+  const endY = FLOOR_Y + Math.min(...KINDS.bottle_rocket.size) / 2;
+  // Up to the pop it climbs, quick off the felt and slower toward the top; from the pop it falls, slow at the
+  // top and faster toward the floor. The top stands topM over the straight line from start to end.
+  const vTop = (F.popSeconds - F.skitterSeconds) / (F.seconds - F.skitterSeconds);
+  const topY = p0[1] + (endY - p0[1]) * vTop + F.topM;
+  const up = 1 - v / vTop;
+  const down = (v - vTop) / (1 - vTop);
+  const y = v <= vTop ? topY - (topY - p0[1]) * up * up : topY - (topY - endY) * down * down;
+  return [p0[0] + h[0] * d, y, p0[2] + h[2] * d];
+};
+
+export type RocketPhase = "before" | "flight" | "ended";
+export interface RocketPose {
+  phase: RocketPhase;
+  p: Vec3;
+  q: Quat;
+}
+
+/**
+ * Where the rocket is on `tick`, by the shop's word alone. Before the launch and on its tick: where it lay. From
+ * the tick after to `until`: on the path, its nose turned from how it lay to the way it goes over the run along
+ * the felt, then along the path. From `until`: at rest at the path's end, flat, its nose the way it went.
+ */
+export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
+  if (!(tick > r.since)) return { phase: "before", p: [r.from.p[0], r.from.p[1], r.from.p[2]], q: [r.from.q[0], r.from.q[1], r.from.q[2], r.from.q[3]] };
+  const span = r.until - r.since;
+  const u = Math.min(1, (tick - r.since) / span);
+  const p = placeAt(r, u);
+  const step = 0.5 / span;
+  const a = placeAt(r, Math.max(0, Math.min(u, 1 - step) - step));
+  const b = placeAt(r, Math.min(1, Math.min(u, 1 - step) + step));
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const along: Vec3 = len > 1e-9 ? [(b[0] - a[0]) / len, (b[1] - a[1]) / len, (b[2] - a[2]) / len] : rocketHeading(r);
+  const flying = noseTo(along);
+  const edge = ROCKET_FLIGHT.skitterSeconds / ROCKET_FLIGHT.seconds;
+  // Come down, it lies flat, its nose the way it went.
+  const q = tick >= r.until ? noseTo(rocketHeading(r)) : u < edge ? slerp(r.from.q, flying, u / edge) : flying;
+  return { phase: tick >= r.until ? "ended" : "flight", p, q };
+};
+
+/**
+ * The list the drawer draws, with the launched rocket where the picture has it. `list` is the drawer's own list
+ * of this draw (it is written into; the thing in world.things is not). In flight the rocket
+ * is in the air and in no hand; after the flight it lies at the path's end for as long as its row in
+ * world.things is still where it left from. Returns true when the rocket's row was replaced.
+ */
+export const placeRocketInList = (list: Thing[], rocket: ShopRocket | null, tick: number): boolean => {
+  if (rocket === null || !(tick > rocket.since)) return false;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (t.id !== rocket.thing) continue;
+    const pose = rocketPoseAt(rocket, tick);
+    if (pose.phase === "ended" && Math.hypot(t.p[0] - rocket.from.p[0], t.p[1] - rocket.from.p[1], t.p[2] - rocket.from.p[2]) > MOVED_M) return false;
+    list[i] = { ...t, p: pose.p, q: pose.q, v: [0, 0, 0], heldBy: null, asleep: pose.phase === "ended", where: pose.phase === "ended" ? "floor" : "air" } as Thing;
+    return true;
+  }
+  return false;
+};

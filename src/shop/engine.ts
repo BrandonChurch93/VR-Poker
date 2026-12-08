@@ -45,6 +45,7 @@ import {
   type ShopSoundHook,
 } from "./catalog";
 import { BLAST_CLOUD_CLEAR_SECONDS, FLARE_SMOKE_CLEAR_SECONDS } from "./flare";
+import { ROCKET_FLIGHT, type ShopRocket } from "./rocket";
 import {
   isValidTick,
   readShopMemory,
@@ -230,6 +231,9 @@ export class ShopEngine {
   private flareShown: ShopFlare | null = null;
   /** The flare a hand struck since world.shop.flare was last written: its id in world.things. */
   private flareStruckThing: string | null = null;
+  /** The launched rocket as the world is told of it (src/shop/rocket.ts), and the launch it was last looked for on. */
+  private rocketShown: ShopRocket | null = null;
+  private rocketLookedTick: number | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped on a gag's last tick (onGagEnd), to be asked for again if the night goes on. */
@@ -818,6 +822,8 @@ export class ShopEngine {
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
     this.flareShown = null;
+    this.rocketShown = null;
+    this.rocketLookedTick = null;
     this.blastShown = null;
   }
 
@@ -1075,6 +1081,33 @@ export class ShopEngine {
     shop.blast = this.blastShown ? keptRecord(this.blastShown, shop.blast) : null;
     shop.flashTick = this.recovery.room.lastCameraFlashTick;
     shop.bangTick = this.recovery.room.startledAtTick;
+    // The launched rocket (src/shop/rocket.ts, the lead's B3662 (2)): said on the tick of the launch, kept for
+    // the night. Which rocket: the newest one bought tonight, where it is in world.things on that tick. Not
+    // yet a field of ShopSlice (the engine's owner's file): absent from the slice until a rocket is lit.
+    const launched = this.recovery.room.rocketLaunchedAtTick;
+    if (launched === null) {
+      this.rocketShown = null;
+      this.rocketLookedTick = null;
+    } else if (this.rocketLookedTick !== launched) {
+      this.rocketLookedTick = launched;
+      this.rocketShown = null;
+      let uid: string | null = null;
+      for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+      const things = world.things?.list;
+      if (uid !== null && Array.isArray(things)) {
+        for (const t of things) {
+          if (t.id !== uid || t.where === "away") continue;
+          this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
+        }
+      }
+    }
+    const withRocket = shop as typeof shop & { rocket?: ShopRocket | null };
+    const shownRocket = this.rocketShown;
+    if (shownRocket === null) {
+      if (withRocket.rocket !== undefined) delete withRocket.rocket;
+    } else if (!withRocket.rocket || withRocket.rocket.since !== shownRocket.since || withRocket.rocket.thing !== shownRocket.thing) {
+      withRocket.rocket = { thing: shownRocket.thing, since: shownRocket.since, until: shownRocket.until, from: { p: [shownRocket.from.p[0], shownRocket.from.p[1], shownRocket.from.p[2]], q: [shownRocket.from.q[0], shownRocket.from.q[1], shownRocket.from.q[2], shownRocket.from.q[3]] } };
+    }
     const prints = this.recovery.room.prints;
     for (let i = 0; i < prints.length; i++) {
       const row = rowAt(this.nowPrints, i, blankPrint);

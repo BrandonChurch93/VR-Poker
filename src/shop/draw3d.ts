@@ -27,6 +27,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
+import { placeRocketInList, shopRocketOf } from "./rocket";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
 
@@ -2511,6 +2512,8 @@ export const buildShopScene = (
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
+    // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).
+    placeRocketInList(list, shopRocketOf(world), world.tick);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;

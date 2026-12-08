@@ -542,6 +542,7 @@ export const applyItemUseAction = (
         sounds.push({ id: "rocket.launch", tick, source: "bottle_rocket" });
         sounds.push({ id: "rocket.skitter", tick, source: "bottle_rocket" });
         recovery.room.startledAtTick = tick;
+        recovery.room.rocketLaunchedAtTick = tick;
         recovery.room.betweenHandsMess.knockedOver = true;
         return { events: [{ event: "use.bottle_rocket.launch" }], sounds, notes };
       }
