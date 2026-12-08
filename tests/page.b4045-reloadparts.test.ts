@@ -1,0 +1,322 @@
+// B4045: the page's own parts on the reload of a seated page, pinned beside tests/page.b3635-reload.test.ts.
+//
+// WHY THIS FILE. The row beside it (bar 5 s from the reload's ask to the commit) is red by name under software
+// drawing: film over 60 s in every read, rough on both sides of 5 s. A print of the reload by parts (below)
+// places those seconds in the browser's drawing process, not in the page. That row stays red by name and its
+// bar does not move. This file holds what the page itself owes on a reload, so that a part of the page's own
+// going over its share is seen on any machine, with or without a graphics card.
+//
+// THE BARS. Written Dec 8, 2026, in a mail to the lead sent between 2:19:54 and 2:23:10 PM MT (the mail gives
+// itself 2:24 PM, a time written without a read of the clock), before this file existed or was read; they
+// do not move afterwards. Film and rough, the neighbour's own steps (?tier=..&seed=7, Cache-Control: no-store,
+// 1280x720, Sit, seated for 2 s, reload). Bars 1 to 5 with ?sw=0 (no worker), bar 6 with the worker in charge:
+//   1. The reload's ask for the document reaches the server within 1 s, and nothing else is asked of the
+//      server before the commit.
+//   2. The reloaded page asks the server for no more requests and no more bytes than the first load did, none
+//      failed. (Both counted from the address or the reload's ask to Sit being offered.)
+//   3. No second decode: the reloaded page's picture decodes are no more than the first load's; in the 2 s
+//      seated the page asks the server for nothing and decodes no picture.
+//   4. The reloaded page makes no more programs (linked shader pairs) than the first load did.
+//   5. An ask of the seated page from outside, made as the reload is about to be asked, is answered within 1 s.
+//   6. With the worker in charge: the reload of the seated page takes at least 90% of the first load's bytes
+//      from the worker's cache (the warm bar of tests/page.b2821.test.ts), none failed.
+// How each is read: the server in this file keeps every ask with its time and bytes; the browser's own order
+// of events says which asks came before the commit; a few lines put into each document before its script
+// count the page's picture decodes (createImageBitmap, HTMLImageElement.decode) and programs (linkProgram).
+// Nothing in src is changed and there is no new switch.
+//
+// THE PRINT THE BARS COME FROM (MEASURED Dec 8, 2026, 2:08 to 2:20 PM MT, a script outside the repo, the same
+// steps with ?sw=0, the folder built from the upper line's dfd75a58; "page" and "drawer" are the processor
+// seconds of the page's process and of the browser's drawing process).
+//   Software drawing, the builder's machine, ONE run a tier ("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device
+//   (Subzero) (0x0000C0DE)), SwiftShader driver)"):
+//     film: first byte 0.03 s; Sit offered 20.07 s (page 12.13 s, drawer 22.67 s): 54 asks, 126.37 MB, 138
+//       picture decodes, 499 picture uploads (3.03 s inside the calls), 101 programs with the page's thread
+//       waiting 9.19 s on the drawer's answers, 4,641 drawing calls (one whole picture of 16 samples).
+//       In the 2 s seated: sound decodes only (516), no drawing call, no ask at the server, no frame given;
+//       an ask of the page answered in 0.01 s. The reload: the document's ask at the server after 0.04 s,
+//       first byte 0.04 s, commit after 66.86 s (page 6.77 s, drawer 239.83 s). The reloaded page: Sit
+//       offered 17.77 s after the commit with the same 54 asks, 126.37 MB, 138 decodes, 499 uploads, 101
+//       programs (waiting 8.93 s). Sit to the first frame with the seat taken 72.65 s; the first seated
+//       picture's calls at 72.94 s (82 picture uploads, 4,620 drawing calls, no fetch, no picture decode, no
+//       program); over 140 s after Sit page 13.31 s, drawer 485.24 s.
+//     rough: first byte 0.03 s; Sit offered 9.66 s (page 6.29 s, drawer 15.22 s): 54 asks, 73.89 MB, 130
+//       picture decodes, 368 uploads, 58 programs (waiting 5.39 s), 80 drawing calls. The reload: commit
+//       after 5.69 s (page 0.80 s, drawer 16.11 s). The reloaded page: Sit offered 10.32 s after the commit,
+//       the same counts. Sit to the first frame with the seat taken 6.73 s.
+//   A Tesla T4 card, a cloud machine, two runs a tier, one job ("ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4
+//   (0x00001EB8)), NVIDIA)"; a launcher outside the repo named by VRPOKER_BROWSER put the card's flags in):
+//     film: first byte 0.01 s; Sit offered 23.12 and 9.75 s; the reload's commit after 0.31 and 0.24 s (page
+//       0.39 and 0.25 s, drawer 0.29 and 0.22 s); the reloaded page's Sit 8.00 and 7.88 s after the commit,
+//       the same counts as on software, the programs' wait 0.60 s (13.58 and 1.67 s on the first load); Sit
+//       to the first frame with the seat taken 0.00 and 0.01 s, the first seated picture's calls at 0.24 and
+//       0.28 s.
+//     rough: Sit offered 13.39 and 5.35 s; the reload's commit after 0.07 and 0.09 s; the reloaded page's Sit
+//       3.97 and 3.95 s after the commit; Sit to the first frame 0.01 and 0.00 s.
+//   The sound decodes at Sit, left out by the script, rough, software, three reloads each way: with them
+//   6.15, 5.86, 5.28 s; without 5.94, 5.26, 5.69 s. No difference seen. (That script's own counting is in the
+//   page; its rough seconds run higher than the neighbour's 4.46 to 5.22 s.)
+//   So: before Sit is offered the page has handed one whole picture to the drawer; under software drawing the
+//   drawer is still drawing it when the reload is asked, and the commit comes when it is done. The page's own
+//   parts are the same on the first load and on the reload, and none is in the wait.
+//   NOT TIMED: the drawer's own split of its seconds (compile, upload, first draw); from inside the page only
+//   the page's calls and the drawer's processor seconds are seen. Any other card, a headed browser, a
+//   headset: UNKNOWN.
+//
+// THE READS OF THIS FILE (every read, with its tree and time).
+//   Dec 8, 2026, ended 2:33:10 PM MT, the builder's machine, software drawing (the name above), this file as
+//   first written over agent/page-brand c4a4e053, the folder built from that same tree (3,879 files,
+//   281,435,564 B): 4 passed (4), 543.44 s.
+//     film, no worker: first load 54 asks, 125.58 MB, 138 picture decodes, 99 programs; seated 2 s 0 asks, 0
+//       picture decodes, the page answered in 0.00 s; the document asked for after 0.04 s, 0 other asks
+//       before the commit; reloaded page 54 asks, 125.58 MB, 138 decodes, 99 programs. (Commit 62.15 s.)
+//     rough, no worker: first load 54 asks, 73.08 MB, 130 decodes, 58 programs; seated 0 asks, 0 decodes,
+//       answered in 0.04 s; the document after 0.01 s, 0 other asks; reloaded page 54 asks, 73.08 MB, 130
+//       decodes, 58 programs. (Commit 4.71 s.)
+//     film, the worker: first load 55 asks, 125.58 MB; reloaded page 4 asks, 1.56 MB at the server, 98.76%
+//       of the first load's bytes not asked of the server again; 138 decodes, 99 programs each. (63.41 s.)
+//     rough, the worker: first load 55 asks, 73.09 MB; reloaded page 4 asks, 1.56 MB, 97.86%; 130 decodes,
+//       58 programs each. (Commit 3.98 s.)
+//   NOT SHOWN by that read: that a case of this file goes red when a part of the page's own goes over (no
+//   read of it against a page made to ask, decode or compile again has been made). On a card: not read.
+//   Bar 6 is read as the bytes the server was not asked for again; the server sends Cache-Control: no-store,
+//   so the browser's own cache holds none of them.
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createServer, type Server } from "node:http";
+import { extname, normalize, resolve } from "node:path";
+import { execSync } from "node:child_process";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Browser, Page } from "playwright-core";
+// @ts-expect-error plain .mjs helper, no types
+import { launch } from "../tools/lib/browser.mjs";
+
+const SEATED_FOR_MS = 2000;
+const DOCUMENT_ASK_BAR_S = 1;
+const PAGE_ANSWER_BAR_S = 1;
+const FROM_CACHE_BAR_PCT = 90;
+const distDir = resolve(process.cwd(), "dist");
+const MIME: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".glb": "model/gltf-binary",
+  ".ogg": "audio/ogg",
+  ".bin": "application/octet-stream",
+};
+
+type Hit = { at: number; path: string; status: number; bytes: number };
+type Counts = { decodes: number; programs: number };
+type PageWindow = {
+  __b4045?: Counts;
+  vrPoker: { seated(): boolean; info(): { renderer?: unknown } };
+};
+
+/** Put into every document before its own script: counts the page's picture decodes and the programs it makes. */
+const countInPage = () => {
+  const c = { decodes: 0, programs: 0 };
+  (window as unknown as { __b4045: typeof c }).__b4045 = c;
+  const bitmap = window.createImageBitmap;
+  if (typeof bitmap === "function") {
+    window.createImageBitmap = function (this: unknown, ...a: unknown[]) {
+      c.decodes++;
+      return (bitmap as (...x: unknown[]) => Promise<ImageBitmap>).apply(this, a);
+    } as typeof window.createImageBitmap;
+  }
+  const decode = HTMLImageElement.prototype.decode;
+  if (typeof decode === "function") {
+    HTMLImageElement.prototype.decode = function (this: HTMLImageElement) {
+      c.decodes++;
+      return decode.call(this);
+    };
+  }
+  for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) {
+    if (!C) continue;
+    const link = C.prototype.linkProgram;
+    C.prototype.linkProgram = function (this: WebGLRenderingContext, p: WebGLProgram) {
+      c.programs++;
+      return link.call(this, p);
+    };
+  }
+};
+
+describe("B4045: the page's own parts on the reload of a seated page (beside the 5 s row; Cache-Control: no-store)", () => {
+  let server: Server;
+  let browser: Browser;
+  let baseUrl = "";
+  let hits: Hit[] = [];
+
+  beforeAll(async () => {
+    if (!existsSync(resolve(distDir, "packs/manifest.json"))) execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
+    server = createServer((req, res) => {
+      const p = decodeURIComponent((req.url || "/").split("?")[0]);
+      const file = resolve(distDir, `.${normalize(p.endsWith("/") ? `${p}index.html` : p)}`);
+      if (!file.startsWith(distDir) || !existsSync(file) || !statSync(file).isFile()) {
+        hits.push({ at: Date.now(), path: p, status: 404, bytes: 0 });
+        res.writeHead(404, { "cache-control": "no-store" });
+        res.end("not found");
+        return;
+      }
+      const body = readFileSync(file);
+      hits.push({ at: Date.now(), path: p, status: 200, bytes: body.length });
+      res.writeHead(200, { "content-type": MIME[extname(file).toLowerCase()] || "application/octet-stream", "content-length": body.length, "cache-control": "no-store" });
+      res.end(body);
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+    baseUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+    const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+    browser = launched.browser;
+    await launched.page.close();
+  }, 240_000);
+
+  afterAll(async () => {
+    await browser?.close();
+    if (server) await new Promise<void>((r) => server.close(() => r()));
+  });
+
+  const sitOffered = (page: Page) =>
+    page.waitForFunction(
+      () => {
+        const b = document.querySelector<HTMLButtonElement>("#sit");
+        return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true";
+      },
+      null,
+      { timeout: 180_000, polling: 100 },
+    );
+  const counts = (page: Page) => page.evaluate(() => ({ ...((window as unknown as PageWindow).__b4045 ?? { decodes: -1, programs: -1 }) }));
+  const mb = (n: number) => (n / 1048576).toFixed(2);
+  const sum = (list: Hit[]) => list.reduce((n, h) => n + h.bytes, 0);
+
+  /** The neighbour's own steps, with every ask at the server and the page's own counts kept at each step. */
+  const read = async (tier: string, worker: boolean) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await context.addInitScript(countInPage);
+      const page = await context.newPage();
+      // The browser's own order of events: every ask the page makes, and each time the page takes a new document.
+      const order: string[] = [];
+      page.on("request", (r) => order.push(`ask ${new URL(r.url()).pathname}`));
+      page.on("framenavigated", (f) => {
+        if (f === page.mainFrame()) order.push("commit");
+      });
+
+      // ---- THE FIRST LOAD ----
+      hits = [];
+      await page.goto(`${baseUrl}/?tier=${tier}&seed=7${worker ? "" : "&sw=0"}`, { waitUntil: "commit", timeout: 120_000 });
+      await sitOffered(page);
+      if (worker) {
+        // The worker in charge and its keeping done: the kept files counted until three looks in a row agree.
+        await page.evaluate(async () => {
+          await navigator.serviceWorker.ready;
+        });
+        let last = -1;
+        let same = 0;
+        const from = Date.now();
+        while (same < 3 && Date.now() - from < 120_000) {
+          const n = await page.evaluate(async () => {
+            let k = 0;
+            for (const b of await caches.keys()) k += (await (await caches.open(b)).keys()).length;
+            return k;
+          });
+          if (n === last) same++;
+          else {
+            same = 0;
+            last = n;
+          }
+          await page.waitForTimeout(300);
+        }
+      }
+      const firstHits = [...hits];
+      const first = await counts(page);
+
+      // ---- SIT, SEATED FOR 2 S ----
+      hits = [];
+      await page.evaluate(() => document.querySelector<HTMLButtonElement>("#sit")!.click());
+      await page.waitForFunction(() => (window as unknown as PageWindow).vrPoker.seated(), null, { timeout: 60_000 });
+      await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
+      const a0 = Date.now();
+      const seated = await counts(page);
+      const pageAnswerS = (Date.now() - a0) / 1000;
+      const machine = await page.evaluate(() => String((window as unknown as PageWindow).vrPoker.info().renderer ?? "unknown"));
+      const seatedHits = [...hits];
+
+      // ---- THE RELOAD ----
+      hits = [];
+      order.length = 0;
+      const t1 = Date.now();
+      await page.reload({ waitUntil: "commit", timeout: 300_000 });
+      const commitS = (Date.now() - t1) / 1000;
+      await sitOffered(page);
+      const reloadHits = [...hits];
+      const reloaded = await counts(page);
+      const doc = reloadHits.find((h) => h.path === "/");
+      const documentAskS = doc ? (doc.at - t1) / 1000 : Number.POSITIVE_INFINITY;
+      const cut = order.indexOf("commit");
+      const beforeCommit = (cut < 0 ? order : order.slice(0, cut)).filter((x) => x !== "ask /");
+
+      const firstBytes = sum(firstHits);
+      const reloadBytes = sum(reloadHits);
+      const fromCachePct = firstBytes > 0 ? (Math.max(0, firstBytes - reloadBytes) / firstBytes) * 100 : 0;
+      console.info(
+        `B4045 ${tier}${worker ? ", the worker in charge" : ""}: first load ${firstHits.length} asks, ${mb(firstBytes)} MB, ${first.decodes} picture decodes, ${first.programs} programs; ` +
+          `seated 2 s: ${seatedHits.length} asks, ${seated.decodes - first.decodes} picture decodes, the page answered in ${pageAnswerS.toFixed(2)} s; ` +
+          `reload: the document asked for after ${documentAskS.toFixed(2)} s, ${beforeCommit.length} other asks before the commit, commit after ${commitS.toFixed(2)} s (the neighbour's bar; not judged here); ` +
+          `reloaded page ${reloadHits.length} asks, ${mb(reloadBytes)} MB (${fromCachePct.toFixed(2)}% of the first load's bytes not asked for again), ${reloaded.decodes} picture decodes, ${reloaded.programs} programs; drawn by: ${machine}`,
+      );
+      return { first, seated, reloaded, firstHits, seatedHits, reloadHits, firstBytes, reloadBytes, fromCachePct, pageAnswerS, documentAskS, beforeCommit };
+    } finally {
+      await context.close();
+    }
+  };
+
+  const noWorker = async (tier: string) => {
+    const r = await read(tier, false);
+    const failed = (list: Hit[]) => list.filter((h) => h.status >= 400).map((h) => `${h.status} ${h.path}`);
+    // The counts are there at all (a page that did not count would pass every "no more than").
+    expect(r.first.decodes, "the first load's picture decodes were counted").toBeGreaterThan(0);
+    expect(r.first.programs, "the first load's programs were counted").toBeGreaterThan(0);
+    // 1
+    expect(r.documentAskS, "bar 1: the reload's ask for the document reaches the server within 1 s").toBeLessThanOrEqual(DOCUMENT_ASK_BAR_S);
+    expect(r.beforeCommit, "bar 1: nothing else is asked of the server before the commit").toEqual([]);
+    // 2
+    expect(failed(r.firstHits), "bar 2: no ask of the first load failed").toEqual([]);
+    expect(failed(r.reloadHits), "bar 2: no ask of the reloaded page failed").toEqual([]);
+    expect(r.reloadHits.length, "bar 2: the reloaded page asks for no more requests than the first load").toBeLessThanOrEqual(r.firstHits.length);
+    expect(r.reloadBytes, "bar 2: the reloaded page asks for no more bytes than the first load").toBeLessThanOrEqual(r.firstBytes);
+    // 3
+    expect(r.reloaded.decodes, "bar 3: the reloaded page decodes no more pictures than the first load").toBeLessThanOrEqual(r.first.decodes);
+    expect(r.seatedHits.map((h) => h.path), "bar 3: in the 2 s seated the page asks the server for nothing").toEqual([]);
+    expect(r.seated.decodes - r.first.decodes, "bar 3: in the 2 s seated the page decodes no picture").toBe(0);
+    // 4
+    expect(r.reloaded.programs, "bar 4: the reloaded page makes no more programs than the first load").toBeLessThanOrEqual(r.first.programs);
+    // 5
+    expect(r.pageAnswerS, "bar 5: an ask of the seated page from outside is answered within 1 s").toBeLessThanOrEqual(PAGE_ANSWER_BAR_S);
+  };
+
+  const withWorker = async (tier: string) => {
+    const r = await read(tier, true);
+    // 6
+    expect(r.reloadHits.filter((h) => h.status >= 400).map((h) => `${h.status} ${h.path}`), "bar 6: no ask of the reloaded page failed").toEqual([]);
+    expect(r.firstBytes, "the first load's bytes were counted").toBeGreaterThan(0);
+    expect(r.fromCachePct, "bar 6: at least 90% of the first load's bytes come from the worker's cache on the reload").toBeGreaterThanOrEqual(FROM_CACHE_BAR_PCT);
+  };
+
+  it("film, no worker: the document is asked for at once and alone, no more requests, bytes, picture decodes or programs than the first load, the page answers (bars 1 to 5)", async () => {
+    await noWorker("film");
+  }, 600_000);
+
+  it("rough, no worker: the document is asked for at once and alone, no more requests, bytes, picture decodes or programs than the first load, the page answers (bars 1 to 5)", async () => {
+    await noWorker("rough");
+  }, 600_000);
+
+  it("film, the worker in charge: the reload takes at least 90% of the first load's bytes from the worker's cache, none failed (bar 6)", async () => {
+    await withWorker("film");
+  }, 600_000);
+
+  it("rough, the worker in charge: the reload takes at least 90% of the first load's bytes from the worker's cache, none failed (bar 6)", async () => {
+    await withWorker("rough");
+  }, 600_000);
+});

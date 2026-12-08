@@ -131,6 +131,7 @@ const BROWSER_TESTS = [
   "tests/page.b3131-idlewire.test.ts",
   "tests/page.b3531-worker.test.ts",
   "tests/page.b3635-reload.test.ts",
+  "tests/page.b4045-reloadparts.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
