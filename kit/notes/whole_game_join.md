@@ -4362,3 +4362,19 @@ Local over 51255446: 11 first-parent commits to c003eb87 (MEASURED 11; this line
 
 The sound's values for the join (STATED by its owner, read on 6189dcc7, written by me only in the link that lays his tip, and seed 1987 only after his read with the men's f81fe18e, B3983 (3)): street off, with the row's file: seed 2 e2a102439332e890 at 67,059 (unmoved); seed 3 8c4ef5b5d9933ec2 at 96,413; seed 1987 ce02366e72ee7eff at 113,921. GAME_ALONE on the join: seed 3 a2783a54a580149d (seeds 2 and 1987 ea2edb93d2ecbb64, d1abd424e7e25f96). Street on (on a scratch merge of c4161835a): seed 2 fd4397abb6f27e6c at 67,079 unmoved; seed 3 1fe516d58ca5864c at 96,453; seed 1987 bd7c4194c24e419f at 113,921. His row needs the street switched off before its first tick once the street lies on the join (that line is mine to write then).
 main on origin read b6e9ca31d08f018ae2d34bf3e65dd188a3a98194 at 12:37 PM by ls-remote (the lead's).
+
+### Heartbeat, clock read 1:01:29 PM MT, Dec 8
+
+PUSHED 12:56 PM: agent/whole-game-upper = dfd75a580d962c86599fdf1294b23e0147a8a893 (tree dbdd4cef…) = Sal's second's 2b803ae4 (the take-off), a WORK TIP. MEASURED on it: tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; 18 unit files 179 of 179, 192.18 s; tests/scene.sal.serve + b798-holdsteps 14 of 14; B446's three 86.54 / 92.87 / 71.45 s. Item 5 NOT MET by name (4.0 mm rough, 6.2 mm film against 2.0 mm, STATED).
+
+LAID LOCAL over c003eb87, not pushed (MEASURED, trailer once each):
+- 06844105784db1b827b052adcb4016c19f0ba8fe = Sal's wrist's 2b0ef73a (man.ts, posedcheck.ts, tests/scene.sal.draw-cost). No conflict; git merged man.ts with the men's dee28196 (merged blob 9f9bae8f; the wrist's afb440a8; the line's before ff9994d0).
+- 891dd1a449c64715798f64797c760e9c5314006b = the join's own record commit: the tool alone on 06844105, 12:57:04 to 1:00:19 PM, rc 0; one sha256 row moved (man.ts), no number. reccheck 0 differ.
+- 15cde8735d2c386ea409e0713d71c47217c326e4 = the page's 95a79816 (titles and head of tests/page.b3635-reload.test.ts).
+Marks 43 on the local top.
+
+MEASURED on 184bca6e (the faces' dafddb6a): tsc 0; tests/faces. 57 files 231 passed, 6 expected, 0 failed, 89.13 s; tests/head. 13 files 24 passed, 1 expected, 2 failed by name (lid-split -1.669 against -1.0; b2960c 12 dark points).
+
+The page's builder, STATED (his 12:57 PM mail): tests/page.b3635-reload read on a cloud machine with a Tesla T4 card, nine runs of the file: film 0.08 to 0.44 s, rough 0.03 to 0.37 s against 5 s; three of the nine on 0d14b368's own folder and row file (film 0.26, 0.29, 0.33 s; rough 0.05, 0.06, 0.06 s). On this machine's software drawing, MEASURED on 0d14b368: film 62.82 s, rough 4.84 s.
+The sound's owner, STATED (12:53 and 12:55 PM): the men's f81fe18e moves no chain of world.game and world.talk on the three seeds, street off or on; seed 1987 stands as mailed. tests/room.street.nights.test.ts lines 34 and 35 take 8c4ef5b5d9933ec2 and ce02366e72ee7eff when the street is laid over the row's file; its second row fell on vitest's 30 s there because the first stopped at seed 3 (UNKNOWN until read with the pins written; no time limit is lengthened).
+For the queue, STATED by the lead (B4007): Vince's pair o is at 33c425c2 on agent/head-vince, not named; when it is, src/scenes/men/lips.measured.json is read again as a link of its own after it, every moved number to the lead.
