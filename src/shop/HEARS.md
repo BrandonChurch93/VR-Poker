@@ -12,7 +12,7 @@ on a side when a row fails with it changed to that side.
 | Constant | Value | What it says | Changed to | Rows of tests/shop.by-hands.test.ts that fail |
 | --- | --- | --- | --- | --- |
 | `HAND_LENGTH_M` | 0.2 m | Fingers that close with the wrist no further than this from a man's own glass have closed on it | 0.02 | "the hand closes on Vince's / Donnie's / Sal's own glass …: hands.grab.glass.<man> once" (3) |
-| `HEAD_TOUCH_M` (A STAND-IN, see below) | 0.13 m | A real wrist no further than this from the middle of a man's built head is on his head, held back or not | 0.02 | "a pat on Sal's bald head", "Donnie's hair messed up" (2) |
+| `HEAD_TOUCH_M` (A STAND-IN, see below; Vince and Donnie alone since the zones read Sal as drawn) | 0.13 m | A real wrist no further than this from the middle of a man's built head is on his head, held back or not | 0.02 | "a pat on Sal's bald head", "Donnie's hair messed up" (2) |
 | | | | 0.6 | "a hand … a hand's breadth clear over Sal's crown … nothing is heard", "a slap on Vince's cheek", "an open hand that comes fast to the cheek of the built Vince", "the hand closes on Sal's own glass" (4) |
 | `FAST_HAND_MPS` | 2 m/s | At or over this speed a hand that lands is a slap (open) or a fist (closed); under it a pat | 20 | "a slap on Vince's cheek", "a fast closed fist at Vince's face", "an open hand that comes fast to the cheek of the built Vince" (3) |
 | | | | 0.01 | "Donnie's hair messed up", "a hand that … rests at the height of Sal's mouth is a pat" (2) |
@@ -85,7 +85,38 @@ held thing is at; the shop has no event for clippers that only run near a man, s
 that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
 seat, and the hands give no man for a hand on the felt or the rail.
 
-## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2)
+## Sal's head is read AS DRAWN (the lead's B2949, 2; B3005)
+
+`world.men.Sal.head` is the stand-in puppet's head: MEASURED, night.later seed 1987, tick 30, it stands 195 mm
+(rough) and 194 mm (film) from the middle of Sal's head as drawn. A man whose system writes
+`world.men.<man>.headDrawn = { p, q, halfM, radiusM }` (Sal, by Sal's second) is read by that instead: a real wrist
+inside the ellipsoid of half sizes `halfM` about `p`, turned by `q`, grown by `HEAD_MARGIN_M` on every axis, is on
+his head; crown, cheek and pat are parted along the drawn head's own up (`CROWN_OVER_EYES_M`, `CHEEK_BELOW_EYES_M`
+from `p`). Vince and Donnie write no `headDrawn` and are read as before, by `HEAD_TOUCH_M` of `world.men.<man>.head`.
+
+| Constant | Value | What it says | Changed to | Rows of tests/shop.drawnhead.test.ts that fail (rough rows only run) |
+| --- | --- | --- | --- | --- |
+| `HEAD_MARGIN_M` | 0.085 m | How far the touch zone stands out of the drawn head's ellipsoid | 0 | "rough files, the crown / the temple: … 20 mm off the drawn skin is said on Sal, once" (2) |
+| | | | 0.03 | NONE of the seven rough rows |
+| | | | 0.14 | NONE of the seven rough rows |
+| | | | 0.2 | "rough files, the crown / the temple / the nape: … 150 mm off the drawn skin is not said" and "the crown: … 20 mm …, once" (4) |
+
+MEASURED Dec 7, 2026, 6:19 to 6:20 PM MT, on the shop's cd110e06 merged with Sal's second's 23c4796a (`halfM`
+164.3, 242.9, 182.1 mm), `npx vitest run --project unit tests/shop.drawnhead.test.ts -t "rough files"` after each
+change, the file put back after each. The number's reason is by the lead's bars (B2948: the slice within 15 mm, the
+ellipsoid within 20 mm of the skin): over 55 mm and under 115 mm, 85 mm the middle. The rows hold it less tightly
+than the bars do, between 0 and 30 mm below and between 140 and 200 mm above: the slice and the ellipsoid stand
+nearer the drawn skin on these rows than the bars allow them to. NOT MEASURED: the film rows with the margin changed.
+
+The fourteen rows of tests/shop.drawnhead.test.ts read Sal as drawn (the head file's skin, laid on tick by tick),
+not the slice: at the crown, a temple and the nape, on both tiers, a real wrist resting 20 mm off the drawn skin is
+said once and one resting 150 mm off it is not.
+
+The first table above is of af8eeb25, before this. Its rows of Sal ("a pat on Sal's bald head", "a hand … clear
+over Sal's crown", "… at the height of Sal's mouth is a pat") are led to his head as drawn now and no longer read
+`HEAD_TOUCH_M`; that table is NOT MEASURED again with the zones on the drawn head.
+
+## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2), for Vince and Donnie alone
 
 The hands' ball of a man's head stood at the table's stand-in eyes (`eyesOf`, the layout), 0.12 to 0.17 m under
 the middle of the built head (MEASURED, night.later seed 1987, tick 60: Sal 1.1218 against 1.2912, Vince 1.2000

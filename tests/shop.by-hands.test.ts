@@ -120,6 +120,22 @@ const endedOf = (world: World, id: string): { where: string; asleep: boolean } =
   const t = world.things.list.find((x) => x.id === id);
   return { where: String(t?.where), asleep: t?.asleep === true };
 };
+
+/**
+ * A place of Sal's head AS DRAWN (world.men.Sal.headDrawn, the lead's B2949): `own` metres from the middle of the
+ * drawn skin along the head's own axes (+x his left, +y up, +z his forward), with `out` metres more along +y past
+ * the top of his head, or along +z past his face, when `past` names one. world.men.Sal.head is the stand-in
+ * puppet's head, 195 mm from the drawn head (tests/shop.drawnhead.test.ts): a row that means Sal's head leads the
+ * hand from here.
+ */
+const onSalsDrawnHead = (world: World, own: Vec3, past: "top" | "face" | null = null, out = 0): Vec3 => {
+  const h = world.men.Sal.headDrawn;
+  expect(h, "world.men.Sal.headDrawn").toBeDefined();
+  const at: Vec3 = [own[0], own[1] + (past === "top" ? h!.halfM[1] + out : 0), own[2] + (past === "face" ? h!.halfM[2] + out : 0)];
+  const r = rot(h!.q, at);
+  return [h!.p[0] + r[0], h!.p[1] + r[1], h!.p[2] + r[2]];
+};
+
 /** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
 const boughtThrownAtVince = (item: string) => {
   const n = nightByHands(`shop.buy:${item}`);
@@ -585,18 +601,20 @@ describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, sect
   // Where the wrist is led: from the middle of the built man's head (world.men.<man>.head), down to the cheek or the
   // shoulder, up to the crown. Until Dec 7, 2026 these rows led it from the table's stand-in eyes, which lie 0.12 to
   // 0.17 m lower: the same five acts and the same five events, aimed at the man the player sees.
-  const rows: readonly [string, Man, Vec3, number, number, boolean, string][] = [
+  // Sal's row is led to his head AS DRAWN (world.men.Sal.headDrawn): 20 mm over the top of it. An offset of null
+  // says so.
+  const rows: readonly [string, Man, Vec3 | null, number, number, boolean, string][] = [
     ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", [0.06, -0.04, 0], 8, 2, false, "hands.slap.vince"],
     ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", [0.06, -0.04, 0], 8, 2, true, "hands.fist.vince"],
     ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", [-0.02, -0.28, 0.14], 40, 30, false, "hands.pat.donnie"],
-    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", [0, 0.1, 0.02], 50, 40, false, "hands.head.sal"],
+    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", null, 50, 40, false, "hands.head.sal"],
     ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", [-0.02, 0.1, 0], 40, 60, false, "hands.hair.donnie"],
   ];
   it.each(rows)("%s", (_name, man, off, ticks, hold, fist, event) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
     const eyes = n.world.men[man].head ?? eyesOf(n.world, man);
-    n.leadRight([eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold, fist);
+    n.leadRight(off === null ? onSalsDrawnHead(n.world, [0, 0, 0], "top", 0.02) : [eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold, fist);
     const got = play(n, 2 * ticks + hold + 120, null, "right");
     expect(
       got.heard.filter((e) => e.startsWith("hands.")),
@@ -612,22 +630,25 @@ describe("a bare hand on a man is placed by the built man's own head, not by the
     expect(h, `world.men.${man}.head`).toBeDefined();
     return h!;
   };
-  it("a hand that comes slowly and rests at the height of Sal's mouth is a pat, not a pat on his bald head", () => {
+  // Sal's two rows are led to his head AS DRAWN (world.men.Sal.headDrawn; the lead's B2949). Until the shop's zones
+  // were aimed at it they were led from world.men.Sal.head, the stand-in 195 mm from the drawn head: "at the height
+  // of Sal's mouth" rested behind his drawn nape, and "0.25 m over his head's middle" inside the drawn head's zone
+  // (world.men.Sal.mouth is the stand-in's too: on tick 30 it stands inside the drawn head, 49 mm behind its middle).
+  it("a hand that comes slowly and rests on Sal's face, 0.08 m under the middle of his head as drawn, is a pat, not a pat on his bald head", () => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    const head = headOf(n.world, "Sal");
-    const mouth = n.world.men.Sal.mouth!;
-    n.leadRight([head[0], mouth[1], head[2] + 0.02], 50, 40);
+    const to = onSalsDrawnHead(n.world, [0, -0.08, 0], "face", 0.02);
+    n.leadRight(to, 50, 40);
     const got = play(n, 2 * 50 + 40 + 120, null, "right");
-    expect(got.heard.filter(onAMan), `the hand at the height ${mouth[1].toFixed(3)} of Sal's mouth (his head's middle ${head[1].toFixed(3)}, the layout's eyes ${eyesOf(n.world, "Sal")[1].toFixed(3)}); the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.pat.sal"]);
+    expect(got.heard.filter(onAMan), `the hand led to (${to.map((v) => v.toFixed(3)).join(", ")}), 20 mm before Sal's face and 0.08 m under the middle of his drawn head; held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.pat.sal"]);
   });
-  it("a hand that comes slowly to rest a hand's breadth clear over Sal's crown (0.25 m over his head's middle) is not on him: nothing is heard", () => {
+  it("a hand that comes slowly to rest clear over Sal's crown (0.15 m over the top of his head as drawn) is not on him: nothing is heard", () => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    const head = headOf(n.world, "Sal");
-    n.leadRight([head[0], head[1] + 0.25, head[2] + 0.02], 50, 40);
+    const to = onSalsDrawnHead(n.world, [0, 0, 0], "top", 0.15);
+    n.leadRight(to, 50, 40);
     const got = play(n, 2 * 50 + 40 + 120, null, "right");
-    expect(got.heard.filter(onAMan), `the hand 0.25 m over the middle of Sal's head; held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual([]);
+    expect(got.heard.filter(onAMan), `the hand led to (${to.map((v) => v.toFixed(3)).join(", ")}), 0.15 m over the top of Sal's drawn head; held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual([]);
   });
   it("an open hand that comes fast to the cheek of the built Vince and goes is a slap", () => {
     const n = nightByHands(null);
