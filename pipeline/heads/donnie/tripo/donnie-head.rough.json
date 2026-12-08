@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3550244,
- "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+ "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -10155,5 +10155,507 @@
    ],
    "ofASkinRow": 0
   }
+ },
+ "upperLipAtTheLaughL7": {
+  "says": "B3297 (2): the rough mouth trial l7 lands (two readers on the lead's sheets m165 and m166, STATED by the lead). Made from the rough file of sha256 dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4 by three steps at the laugh's mix, whose reports are kept below in their order: (a) upper_lip_edge_height_at_a_mix_as_the_other_tiers.py, (b) upper_lip_strip_behind_the_front_at_a_mix.py, (c) lining_first_ring_behind_the_edge_at_a_mix.py. No point at rest moved (the tools write shapes' moves alone).",
+  "sha256Before": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+  "sha256After": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+  "steps": [
+   {
+    "tool": "pipeline/heads/donnie/tripo/upper_lip_edge_height_at_a_mix_as_the_other_tiers.py",
+    "read": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+     "bytes": 3550244
+    },
+    "like": {
+     "file": "donnie-head.film.glb",
+     "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+     "edgePlaces": 36,
+     "leftOutAsATongue": []
+    },
+    "mix": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1,
+     "mouthLowerDownRight": 1,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25
+    },
+    "pair": [
+     "mouthSmileLeft",
+     "mouthSmileRight"
+    ],
+    "fadeMm": [
+     22.0,
+     27.0
+    ],
+    "neverDown": true,
+    "edgePlaces": 22,
+    "leftOutAsATongue": [],
+    "placesMoved": 6,
+    "moved": [
+     {
+      "point": 6539,
+      "copies": 2,
+      "xAtTheMix": -26.9,
+      "heightBefore": -77.62,
+      "upMm": 0.014
+     },
+     {
+      "point": 860,
+      "copies": 2,
+      "xAtTheMix": -20.8,
+      "heightBefore": -78.1,
+      "upMm": 0.173
+     },
+     {
+      "point": 2827,
+      "copies": 3,
+      "xAtTheMix": -21.6,
+      "heightBefore": -79.0,
+      "upMm": 1.288
+     },
+     {
+      "point": 2828,
+      "copies": 2,
+      "xAtTheMix": -7.9,
+      "heightBefore": -80.36,
+      "upMm": 0.891
+     },
+     {
+      "point": 979,
+      "copies": 2,
+      "xAtTheMix": 0.1,
+      "heightBefore": -80.52,
+      "upMm": 0.271
+     },
+     {
+      "point": 2834,
+      "copies": 2,
+      "xAtTheMix": 17.5,
+      "heightBefore": -78.82,
+      "upMm": 1.206
+     }
+    ],
+    "mmOverTheOthersEdgeUnderTheFadesStart": {
+     "before": {
+      "least": -1.29,
+      "most": 1.03
+     },
+     "after": {
+      "least": -0.0,
+      "most": 1.03
+     }
+    },
+    "byShape": {
+     "mouthSmileLeft": {
+      "pointsChanged": 13,
+      "mostMm": 0.826
+     },
+     "mouthSmileRight": {
+      "pointsChanged": 13,
+      "mostMm": 0.906
+     }
+    },
+    "mostAnyOtherShapeChangedMm": 0.0,
+    "pointsAtRestMovedMostMm": 0.0,
+    "wrote": {
+     "file": "a.rough.glb",
+     "sha256": "534286f4726576dabd32929778b0ed0b25bf81179d4b95241246e6a45a7db59b",
+     "bytes": 3550244
+    }
+   },
+   {
+    "tool": "pipeline/heads/donnie/tripo/upper_lip_strip_behind_the_front_at_a_mix.py",
+    "read": {
+     "file": "a.rough.glb",
+     "sha256": "534286f4726576dabd32929778b0ed0b25bf81179d4b95241246e6a45a7db59b",
+     "bytes": 3550244
+    },
+    "mix": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1,
+     "mouthLowerDownRight": 1,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25
+    },
+    "pairs": [
+     [
+      "mouthSmileLeft",
+      "mouthSmileRight"
+     ],
+     [
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight"
+     ],
+     [
+      "cheekSquintLeft",
+      "cheekSquintRight"
+     ],
+     [
+      "jawOpen"
+     ]
+    ],
+    "leanDeg": -40.0,
+    "frontOverMm": 0.3,
+    "frontUnderMm": 3.5,
+    "fadeMm": [
+     40.0,
+     48.0
+    ],
+    "upperLoopPlaces": 22,
+    "stripPlaces": 43,
+    "frontsLowestPlaces": 22,
+    "placesMoved": 43,
+    "laterMostMm": 2.0,
+    "placesWithAMoveLeftOver": 12,
+    "mostLeftOverAtTheMixMm": 0.73,
+    "leftOverInAllMm": 2.62,
+    "mostMoveAtTheMixMm": 2.782,
+    "mmOverTheEdgesHeightAtTheMixUnderTheFadesStart": {
+     "strip": {
+      "before": {
+       "places": 20,
+       "least": -0.11,
+       "median": 1.13,
+       "most": 2.73
+      },
+      "after": {
+       "places": 20,
+       "least": -0.11,
+       "median": 0.0,
+       "most": 0.73
+      }
+     },
+     "frontsLowest": {
+      "before": {
+       "places": 10,
+       "least": 1.72,
+       "median": 2.16,
+       "most": 3.08
+      },
+      "after": {
+       "places": 10,
+       "least": 0.3,
+       "median": 0.3,
+       "most": 0.7
+      }
+     }
+    },
+    "stripsRestNormalLeansUpDeg": {
+     "least": -82.0,
+     "most": -40.7
+    },
+    "frontsLowestRestNormalLeansUpDeg": {
+     "least": -36.0,
+     "median": -30.8,
+     "most": -6.7
+    },
+    "mmOverTheEdgesHeightWithEachPairAloneAtWeight1UnderTheFadesStart": {
+     "mouthSmileLeft,mouthSmileRight": {
+      "strip": {
+       "before": {
+        "least": -0.59,
+        "median": 0.31,
+        "most": 2.51
+       },
+       "after": {
+        "least": -0.59,
+        "median": 0.03,
+        "most": 0.64
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "least": 0.91,
+        "median": 1.93,
+        "most": 3.58
+       },
+       "after": {
+        "least": 0.3,
+        "median": 0.8,
+        "most": 1.47
+       }
+      }
+     },
+     "mouthUpperUpLeft,mouthUpperUpRight": {
+      "strip": {
+       "before": {
+        "least": 0.07,
+        "median": 1.39,
+        "most": 4.97
+       },
+       "after": {
+        "least": 0.07,
+        "median": 0.45,
+        "most": 2.97
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "least": 0.95,
+        "median": 4.19,
+        "most": 7.22
+       },
+       "after": {
+        "least": 0.95,
+        "median": 2.28,
+        "most": 5.22
+       }
+      }
+     },
+     "cheekSquintLeft,cheekSquintRight": {
+      "strip": {
+       "before": {
+        "least": 0.1,
+        "median": 0.56,
+        "most": 1.73
+       },
+       "after": {
+        "least": 0.03,
+        "median": 0.38,
+        "most": 1.37
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "least": 0.67,
+        "median": 1.98,
+        "most": 4.17
+       },
+       "after": {
+        "least": 0.56,
+        "median": 1.74,
+        "most": 3.94
+       }
+      }
+     },
+     "jawOpen": {
+      "strip": {
+       "before": {
+        "least": -0.35,
+        "median": 0.4,
+        "most": 4.92
+       },
+       "after": {
+        "least": -0.35,
+        "median": 0.34,
+        "most": 2.92
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "least": -0.35,
+        "median": 0.98,
+        "most": 2.98
+       },
+       "after": {
+        "least": -0.35,
+        "median": 0.8,
+        "most": 2.72
+       }
+      }
+     }
+    },
+    "byShape": {
+     "cheekSquintLeft": {
+      "pointsChanged": 41,
+      "mostMm": 0.334,
+      "mmAtTheMixInAll": 2.7
+     },
+     "cheekSquintRight": {
+      "pointsChanged": 37,
+      "mostMm": 0.397,
+      "mmAtTheMixInAll": 2.36
+     },
+     "jawOpen": {
+      "pointsChanged": 32,
+      "mostMm": 2.0,
+      "mmAtTheMixInAll": 17.82
+     },
+     "mouthSmileLeft": {
+      "pointsChanged": 26,
+      "mostMm": 1.299,
+      "mmAtTheMixInAll": 9.37
+     },
+     "mouthSmileRight": {
+      "pointsChanged": 26,
+      "mostMm": 1.006,
+      "mmAtTheMixInAll": 10.73
+     },
+     "mouthUpperUpLeft": {
+      "pointsChanged": 40,
+      "mostMm": 1.506,
+      "mmAtTheMixInAll": 6.0
+     },
+     "mouthUpperUpRight": {
+      "pointsChanged": 35,
+      "mostMm": 1.924,
+      "mmAtTheMixInAll": 5.43
+     }
+    },
+    "mostAnyOtherShapeChangedMm": 0.0,
+    "pointsAtRestMovedMostMm": 0.0,
+    "upperLoopsPointsMovedAtTheMixMostMm": 0.0,
+    "points": [
+     641,
+     2843,
+     2864,
+     2869,
+     598,
+     652,
+     6552,
+     6606,
+     6505,
+     6498,
+     6499,
+     900,
+     861,
+     701,
+     744,
+     733,
+     6522,
+     6645,
+     6571,
+     6520,
+     978,
+     1019,
+     6622,
+     845,
+     6487,
+     6555,
+     6607,
+     801,
+     6554,
+     966,
+     6633,
+     6482,
+     6548,
+     6561,
+     6641,
+     608,
+     2816,
+     921,
+     980,
+     6509,
+     6593,
+     1020,
+     837,
+     6519,
+     6559,
+     692,
+     2839
+    ],
+    "wrote": {
+     "file": "b.rough.glb",
+     "sha256": "58ae0c81076d010b6180fbdfbfd64b9fd7ee7ed15b4ba27d90c6a2a873618d62",
+     "bytes": 3550244
+    }
+   },
+   {
+    "tool": "pipeline/heads/donnie/tripo/lining_first_ring_behind_the_edge_at_a_mix.py",
+    "read": {
+     "file": "b.rough.glb",
+     "sha256": "58ae0c81076d010b6180fbdfbfd64b9fd7ee7ed15b4ba27d90c6a2a873618d62",
+     "bytes": 3550244
+    },
+    "mix": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1,
+     "mouthSmileRight": 1,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1,
+     "mouthLowerDownRight": 1,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25
+    },
+    "pair": [
+     "mouthSmileLeft",
+     "mouthSmileRight"
+    ],
+    "overMm": 0.3,
+    "behindMm": 1.0,
+    "reachMm": 6.0,
+    "fadeMm": [
+     40.0,
+     48.0
+    ],
+    "eyeMm": [
+     333.7,
+     -46.3,
+     1115.1
+    ],
+    "edgePlaces": 22,
+    "bandsRows": 36,
+    "firstRingPlaces": 4,
+    "placesMoved": 4,
+    "moved": [
+     {
+      "point": 3158,
+      "copies": 2,
+      "edgePlaces": 8,
+      "upMm": 1.771,
+      "backMm": 7.18,
+      "xAtTheMix": -29.6
+     },
+     {
+      "point": 3160,
+      "copies": 2,
+      "edgePlaces": 5,
+      "upMm": 5.112,
+      "backMm": 2.556,
+      "xAtTheMix": 3.5
+     },
+     {
+      "point": 3161,
+      "copies": 2,
+      "edgePlaces": 5,
+      "upMm": 2.838,
+      "backMm": 3.412,
+      "xAtTheMix": -14.9
+     },
+     {
+      "point": 3171,
+      "copies": 2,
+      "edgePlaces": 8,
+      "upMm": 1.979,
+      "backMm": 5.669,
+      "xAtTheMix": 26.3
+     }
+    ],
+    "rowsOfTheFirstRing": 26,
+    "ofThemWoundTowardTheEyeAtTheMix": {
+     "before": 14,
+     "after": 10
+    },
+    "byShape": {
+     "mouthSmileLeft": {
+      "pointsChanged": 8,
+      "mostMm": 4.369
+     },
+     "mouthSmileRight": {
+      "pointsChanged": 8,
+      "mostMm": 5.672
+     }
+    },
+    "mostAnyOtherShapeChangedMm": 0.0,
+    "pointsAtRestMovedMostMm": 0.0,
+    "pointsOfSkinRowsMovedAtTheMixMostMm": 0.0,
+    "wrote": {
+     "file": "l7.rough.glb",
+     "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+     "bytes": 3550244
+    }
+   }
+  ]
  }
 }
