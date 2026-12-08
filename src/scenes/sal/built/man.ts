@@ -120,6 +120,27 @@ export const BREATH_M = SAL.idle.breathM;
  * after a step and the hold stepped 28.0 mm there (seed 2, tick 42,171; tests/men.salholdstands).
  */
 export const STEP_BREATH_RIDE_M = 0.001;
+/**
+ * The top of the money standing in his stacks' place on the table (stacks, the roll, bills), metres up in the
+ * room; 0 with none. His right hand is lifted clear of it (`liftBlendClearance`). Read from the world's things on
+ * the tick drawn, so it changes on the tick the money lands or leaves, whole step of his body or not
+ * (tests/scene.sal.body-wholestep tells those ticks apart by this number).
+ */
+export const moneyTopInSalsPlace = (world: unknown): number => {
+  const list = (world as { things?: { list?: readonly Thing[] } } | null | undefined)?.things?.list;
+  let top = 0;
+  if (list) {
+    for (const t of list) {
+      if (!t || t.where !== "table") continue;
+      if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
+      if (t.p[0] >= -0.45 && t.p[0] <= -0.04 && t.p[2] >= -0.46 && t.p[2] <= -0.12) {
+        const topY = t.p[1] + (t.kind === "roll" ? 0.052 : 0.032);
+        if (topY > top) top = topY;
+      }
+    }
+  }
+  return top;
+};
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
 
@@ -1466,19 +1487,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
-    if (!touchesMoney || restRightNow > 0) {
-      const list = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
-      if (list) {
-        for (const t of list) {
-          if (!t || t.where !== "table") continue;
-          if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
-          if (t.p[0] >= -0.45 && t.p[0] <= -0.04 && t.p[2] >= -0.46 && t.p[2] <= -0.12) {
-            const topY = t.p[1] + (t.kind === "roll" ? 0.052 : 0.032);
-            if (topY > salStacksTopY) salStacksTopY = topY;
-          }
-        }
-      }
-    }
+    if (!touchesMoney || restRightNow > 0) salStacksTopY = moneyTopInSalsPlace(safeWorld);
     if (blendBase && blendChain.length > 0) {
       const base = blendBase;
       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
@@ -1902,31 +1911,36 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const gone = sinceBodyStep(safeTick, s.actionSince, k);
         if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
       }
+      /** His face as it stood on his body's last step, `gone` ticks ago, on the row his body plays. */
+      const stepFaceAt = (gone: number): Face => {
+        const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
+        return sanitizeFace(
+          faceAt({
+            man: "Sal",
+            world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
+            tick: faceTick - gone,
+            config: c,
+            performance: options.lines?.get(s.lineId) ?? null,
+            lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+            seat,
+            body: {
+              puff: Math.max(toldThen.puff, builtPuffAt(now)),
+              smile: toldThen.smile,
+              brow: toldThen.brow,
+              laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: toldThen.mouthOpen } : undefined,
+            },
+            stepped: man.stepped,
+            head: head.numbers,
+          }),
+        );
+      };
       // Not under a serve's plan: the serve lays his hands itself and the step's face is not read there
       // (`stepRead` below), so the serve pays nothing for it (Sal's scene's second builder's note, Dec 7, 2026).
       if (!play && !man.stepped && !servePlan) {
         const gone = sinceBodyStep(safeTick, s.actionSince, k);
         if (gone > 0 && faceTick >= gone) {
           const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
-          stepFace = sanitizeFace(
-            faceAt({
-              man: "Sal",
-              world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
-              tick: faceTick - gone,
-              config: c,
-              performance: options.lines?.get(s.lineId) ?? null,
-              lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-              seat,
-              body: {
-                puff: Math.max(toldThen.puff, builtPuffAt(now)),
-                smile: toldThen.smile,
-                brow: toldThen.brow,
-                laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: toldThen.mouthOpen } : undefined,
-              },
-              stepped: man.stepped,
-              head: head.numbers,
-            }),
-          );
+          stepFace = stepFaceAt(gone);
           // The quiet read on the same tick as `stepFace`, with the same body and the row his body plays (the
           // men's builder and Sal's wrist's builder, Dec 7, 2026): the calls below read that step's face, so
           // the rim's aim does not move between two steps of his body with the quiet face either.
@@ -1945,6 +1959,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
       if (!stepFace && rimAimed && (performance || lastPerformance)) quietShapes = quietRead(faceWorld, faceTick, bodyTold);
+      // HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864, Dec 7, 2026: "B1298 (4) eased the mouth,
+      // lids, brows and laugh between the 15 Hz steps; it was not to move the body between its steps. ... the
+      // body's reads of the face (the shoulders' turn and the breath on the chest ...) are taken at the body's
+      // whole step whether the face is stepped or smooth; the face's own shapes stay eased"). With his face drawn
+      // smooth, on a tick between two steps of his body the yaw his shoulders are turned by and the breath his
+      // chest is lifted by are those of his face as it stood on his body's last step; what his shoulders do not
+      // turn goes to his eyes, inside their own turn (src/scenes/men/lookhold.ts). Under the sip's own hold of
+      // his shoulders (B1694 (2)) the yaw stands already and is left. Under a serve's plan the step's face is
+      // read here for these two alone. MEASURED before it (tests/scene.sal.body-wholestep, seed 2, c1d5a46d): his
+      // left hold over 0.01 mm on 51,781 of 53,724 off-step ticks, 419 of them over 5 mm, 22.31 mm at the most.
+      if (!play && !man.stepped) {
+        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+        if (gone > 0 && faceTick >= gone) {
+          const then = stepFace ?? stepFaceAt(gone);
+          if (!heldForSip) face = withShouldersHeld(face, then.shoulders.yaw, head.numbers, c);
+          face = withBodyBreath(face, then);
+        }
+      }
     }
     face = sanitizeFace(face);
     // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
