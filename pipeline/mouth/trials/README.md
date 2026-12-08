@@ -2202,7 +2202,7 @@ to 0.736, the right eye 0.002 over the floor in laugh-squeeze); the mouth's numb
 numbers: film lip gap 0.1858 against 0.19, rough opening 0.1646 against 0.176, rough gap 0.1756 against 0.19. faces.smile-scowl 6 of 6 (film smile L
 0.577, R 0.615). No browser file run (B2057). laytree.sh's list of linked folders is now read off the tree (B3824 (6)).
 
-## B3824 (3): what in the fit takes 0.57 mm off Sal's laugh lip gap (10:12 AM MT, Dec 8; no mend, no head file touched)
+## B3824 (3): what in the fit takes 0.57 mm off Sal's laugh lip gap (10:11 AM MT, Dec 8; no mend, no head file touched)
 `cd /tmp/wt231 && node_modules/.bin/tsx /tmp/mi/lipgap.mts unfitted_film=<his file> fitted_film=<the fitted file>` (and the rough pair): the sets of
 tests/faces.sheet-reader.ts's measureMouth built by its own lines, the reader's own numbers printed beside (equal to 4 places on all four heads), the
 deciding points printed. Pair of 62b89bc60, the laugh's pose of tests/faces.laugh-squeeze.test.ts (F1.03, tick 160; jawOpen 0.240). MEASURED, film:
@@ -2212,14 +2212,14 @@ deciding points printed. Pair of 62b89bc60, the laugh's pose of tests/faces.laug
 | 6443, the lower lip's highest at the pose (x 3.57 mm) | -81.52, -86.28 mm | -80.76, -85.95 mm | 0.76 mm up | 0.33 mm up |
 Gap 15.92 mm (0.1927 IOD) on his file, 15.35 mm (0.1858) fitted: 0.24 + 0.33 = 0.57 mm. Rough: 15.50 mm (0.1823) to 14.93 mm (0.1756), 0.57 mm, the
 upper point 2859 / 2853 at x -7.88 mm rest y -80.69 to -81.23. No point of the piece is in the sets (_PART 0 only), and the sets hold the same skin
-points in both files (uFront 151 and 145 on film: his file's 6 more are skin of the mouth he ships, taken out by the fit; none decides).
+points in both files (uFront 151 and 145 on film: which his file's 6 more are is UNKNOWN, not printed; none decides).
 THE CAUSE, read in the fit's own report and code, not a guess: the fit's closing of the rest lips (fit_mouth_first.py close_rest_lips, B1383 (2) (iii):
 the lips' skin about the slit moved together at rest so no slit shows the row behind; film 375 skin points moved, at most 1.0 mm; rough 211) and its
 giving back in jawOpen's step (step 3b: jawOpen's delta on the moved points less the move over `giveBackClosingAtJawOpen`, 0.43 in fit/sal.json: at
 jawOpen 0.43 and above the lips stand where the head's builder left them). The laugh's jawOpen is 0.240 since B3163 (3) (it was 0.45): 0.240 / 0.43 =
 0.558 of the closing is given back and 0.442 is left: 0.442 x 0.54 = 0.24 mm and 0.442 x 0.76 = 0.34 mm, the two numbers MEASURED above.
-What it is not: the opening line (0.1672 against 0.176) is not the fit's: his file reads 0.1665 and the fitted 0.1672 (the outer sets' means move
-0.40 mm at rest and at the pose alike). Picture lipgap_film.png (lipgap_plot.py: the read points, x against y, rest and pose, both files).
+What it is not: the opening line (0.1672 against 0.176) is not the fit's: his file reads 0.1665 and the fitted 0.1672 (the upper outer set stands 0.45 mm lower at rest and
+0.40 mm lower at the pose, 63 points on his file and 54 fitted; the lower outer set the same 7 points, unmoved). Picture lipgap_film.png (lipgap_plot.py: the read points, x against y, rest and pose, both files).
 A mend would be one number of Sal's fit (giveBackClosingAtJawOpen 0.43 to the laugh's 0.24, or lower): the lips then stand as his file's at the laugh
 (film 0.1927 by his file, over 0.19; rough 0.1823 by his file, under 0.19 with or without the fit), and jawOpen's step on the moved points grows
 (the report's largestAddedOpeningAtJawOpen0749Mm, 0.742 mm now, would be 2.12 mm at 0.24), which is what tests/scene.sal.lip-rim.test.ts (a) and the
