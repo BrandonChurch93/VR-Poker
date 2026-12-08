@@ -590,6 +590,7 @@ def main():
         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float); ends_back = None
         V[upper_rows, 0] *= float(ur.get("x", 1.0))
         V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
+        y_base = V[:, 1].copy()                                  # the heights before the roots' and the ends' knobs, for `edgeByTier` alone
         # rootsByTier {tier: {"fromMm": y, "k": k}}: on that tier the row's heights over y (the piece's own millimetres
         # above the biting edge, before the scale) grow k times instead of `y` times, so that the roots stand nearer
         # the lip's edge. For a tier whose row has no points between its teeth's middle and their roots (rough: none
@@ -640,6 +641,54 @@ def main():
             if ac: report["upperRowRoots"]["rowAcrossMm"] = [round(float(V[upper_rows, 0].min()), 2), round(float(V[upper_rows, 0].max()), 2)]
         V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
         if ends_back is not None: V[upper_rows, 2] -= ends_back
+        # edgeByTier {tier: {"underMm": u, "teeth": n, "tipMm": t, "level": l, "notchMm": d, "wideMm": w, "flatMm": f,
+        # "stepMm": s}} (B3292 (1), (2)):
+        # the biting edge of the upper row, tooth by tooth (a tooth is one joined part of the piece's part 1; its edge is
+        # its points under u of the piece's own millimetres; `teeth` n: the n teeth nearest the middle line alone).
+        # `tipMm` t: no edge point of a tooth stands more than t under the middle (median) of its tooth's edge, so that a
+        # canine authored as one point is a tip as wide as its tooth. `level` l (0 to 1): the lift the knobs above give
+        # the edge's points (`across`, `ends`) is, by that share, the tooth's own mean lift at each of its points, so
+        # that an edge that rises toward the row's ends rises tooth by tooth and not as one slope. `notchMm` d over
+        # `wideMm` w: where two teeth meet, the edge's points within w of the meeting side rise toward d over the
+        # higher of the two teeth's edges, whole at the side and by nothing at w: a notch between two tips. `flatMm` f:
+        # no edge point of a tooth stands more than f over the middle of its tooth's edge either, so that a tip is a
+        # level run and no point. `stepMm` s: a notch climbs no more than s over its own tooth's edge, so that a tooth
+        # beside a far higher one does not end in a step. A fit without the knob, or a tier it does not name, is left
+        # byte for byte as it was.
+        eg_ed = (ur.get("edgeByTier") or {}).get(a.tier)
+        if eg_ed:
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.csgraph import connected_components
+            eg_pf = piece["f"].astype(int); eg_P0 = piece["v"].astype(float); eg_ky = float(ur.get("y", 1.0))
+            eg_u, eg_lab = connected_components(coo_matrix((np.ones(len(eg_pf) * 3), (np.r_[eg_pf[:, 0], eg_pf[:, 1], eg_pf[:, 2]], np.r_[eg_pf[:, 1], eg_pf[:, 2], eg_pf[:, 0]])), shape=(len(V), len(V))), directed=False)
+            eg_teeth = []
+            for eg_c in np.unique(eg_lab[pp == 1]):
+                eg_m = np.nonzero((eg_lab == eg_c) & (pp == 1))[0]; eg_e = eg_m[eg_P0[eg_m, 1] < float(eg_ed.get("underMm", 1.6))]
+                if len(eg_e): eg_teeth.append((float(eg_P0[eg_m, 0].mean()), eg_e))
+            eg_teeth.sort(key=lambda t: abs(t[0]))
+            if "teeth" in eg_ed: eg_teeth = eg_teeth[:int(eg_ed["teeth"])]
+            eg_teeth.sort(key=lambda t: t[0])
+            eg_moved = 0; eg_levels = []
+            for _eg_x0, eg_e in eg_teeth:
+                eg_y_was = V[eg_e, 1].copy(); eg_lift = V[eg_e, 1] - y_base[eg_e]; eg_own = (eg_P0[eg_e, 1] - np.median(eg_P0[eg_e, 1])) * eg_ky
+                eg_kept = np.maximum(eg_own, -float(eg_ed["tipMm"]) * eg_ky) if "tipMm" in eg_ed else eg_own
+                if "flatMm" in eg_ed: eg_kept = np.minimum(eg_kept, float(eg_ed["flatMm"]) * eg_ky)
+                V[eg_e, 1] = y_base[eg_e] + (eg_kept - eg_own) + eg_lift + float(eg_ed.get("level", 0.0)) * (eg_lift.mean() - eg_lift)
+                eg_levels.append(float(np.median(V[eg_e, 1]))); eg_moved += int((np.abs(V[eg_e, 1] - eg_y_was) > 1e-9).sum())
+            if eg_ed.get("notchMm"):
+                eg_wide = float(eg_ed.get("wideMm", 1.0)); eg_y_new = {}
+                for eg_k in range(len(eg_teeth)):
+                    eg_e = eg_teeth[eg_k][1]; eg_x = eg_P0[eg_e, 0]; eg_y = V[eg_e, 1].copy()
+                    for eg_nb, eg_d in ((eg_k - 1, eg_x - eg_x.min()), (eg_k + 1, eg_x.max() - eg_x)):
+                        if eg_nb < 0 or eg_nb >= len(eg_teeth): continue
+                        eg_w = np.clip(1.0 - eg_d / max(1e-9, eg_wide), 0.0, 1.0); eg_top = max(eg_levels[eg_k], eg_levels[eg_nb]) + float(eg_ed["notchMm"])
+                        if "stepMm" in eg_ed: eg_top = min(eg_top, eg_levels[eg_k] + float(eg_ed["stepMm"]))
+                        eg_y = np.maximum(eg_y, V[eg_e, 1] + (eg_top - V[eg_e, 1]) * eg_w)
+                    eg_y_new[eg_k] = eg_y
+                for eg_k, eg_y in eg_y_new.items():
+                    eg_e = eg_teeth[eg_k][1]; eg_moved += int((np.abs(eg_y - V[eg_e, 1]) > 1e-9).sum()); V[eg_e, 1] = eg_y
+            report["upperRowEdge"] = {"tier": a.tier, **eg_ed, "teethRead": len(eg_teeth), "edgePoints": int(sum(len(t[1]) for t in eg_teeth)), "pointMoves": eg_moved,
+                                      "levelsMm": [round(eg_v - sh[1] - float(ur.get("upMm", 0.0)), 2) for eg_v in eg_levels]}
         report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
