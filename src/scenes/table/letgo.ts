@@ -877,9 +877,10 @@ export const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, nea
         SEARCH_TALLY.cells++;
         if (d > mostM || d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
         if (!onFelt(x, z, r)) continue;
-        if (may && !may(x, z)) continue;
         const poly = base.map((p): Flat => [p[0] + x, p[1] + z]);
         if (leastGapTo(poly, [x, z], r, blockers, want) < want) continue;
+        // The caller's rule last, of free cells alone: it can be dear (a man's head read down a whole leg).
+        if (may && !may(x, z)) continue;
         least = d;
         bx = ix;
         bz = iz;
