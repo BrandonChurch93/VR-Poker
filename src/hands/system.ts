@@ -171,17 +171,7 @@ const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 const FIST_INDEX_SHORT = 0.25;
 /** A fist: the last three fingers closed and the index curled in with them. A pinch, whose index stays out on the thumb, is not one. */
 const isFist = (h: Pick<HandInput, "curl">) => fistOf(h.curl) >= T.grabFist && h.curl[1] >= fistOf(h.curl) - FIST_INDEX_SHORT;
-/**
- * A POINTING HAND IS NOT A CLOSED HAND (the lead's B3415, 4). The last three fingers curled in, the index out straight
- * and no pinch is the hand that presses the watch's button (CURLS.point, index 0); it closes on nothing and takes
- * nothing. MEASURED before this on the join's tree: the right hand pressing the watch read as closed, and the top
- * card of the fan in the left hand, 25.1 mm from its grip point (the reach is 42 mm), went over to it.
- * POINT_INDEX_MOST is how far the index may be curled and the hand still point: the scripted hand coming from rest
- * has it at 0.09 when the last three pass the fist's bar; a controller's squeeze alone holds it at 0.75.
- */
-const POINT_INDEX_MOST = 0.15;
-const isPointing = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch < T.grabPinch && fistOf(h.curl) >= T.grabFist && h.curl[1] <= POINT_INDEX_MOST;
-const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || (fistOf(h.curl) >= T.grabFist && !isPointing(h));
+const isClosed = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch >= T.grabPinch || fistOf(h.curl) >= T.grabFist;
 const isOpen = (h: Pick<HandInput, "pinch" | "curl">) => h.pinch <= T.releasePinch && fistOf(h.curl) <= T.releaseFist;
 
 const same3 = (a: Vec3, b: Vec3) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
@@ -458,6 +448,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (wants !== "" && s.id !== wants) return false;
           // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
           if (mansOwn(s)) return false;
+          // A CARD OUT OF THE FAN THE OTHER HAND HOLDS is drawn by a pinch of thumb and index (ruling B650, 3), and by
+          // nothing else: a hand closed by its last three fingers alone (a pointing hand come to press the watch on
+          // the wrist that holds the fan, a fist carried by) takes none. MEASURED on the join's tree, whose table
+          // offers the fan's cards to the other hand: with the fan's hold of 7f9c3ea0 the top card lies 25.1 mm from
+          // the pressing hand's grip point (the reach is 42 mm) and the pointing hand took it
+          // (tests/hands.twohand.test.ts, "right did not accidentally grab a card while tapping watch").
+          if (wants === "" && s.where === "hand" && s.kind === "card" && inPinch < T.grabPinch) return false;
           if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
