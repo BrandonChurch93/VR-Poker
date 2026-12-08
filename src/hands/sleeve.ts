@@ -71,6 +71,8 @@ export const SLEEVE = {
   wristBendMostDeg: 75,
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
+  /** A TRIAL (the lead's B3801 (1)): a wrist above the eyes' height less this, metres, sets that floor aside; there the elbow is held under the wrist's own height (elbowTop). */
+  elbowHighM: 0.2,
   elbowOwnSideM: 0.02,
 } as const;
 
@@ -146,8 +148,18 @@ export const shoulderFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = 
   return [at[0] + by[0], at[1] + by[1], at[2] + by[2]];
 };
 
-/** The elbow's floor under the eyes, metres: SLEEVE.elbowBelowEyesM, but for a trial's flag that is off unless asked (./reach.ts, ELBOW_FLOOR_TRIAL). */
-const elbowFloorM = (): number => (ELBOW_FLOOR_TRIAL.off ? -9 : SLEEVE.elbowBelowEyesM);
+/**
+ * THE MOST HEIGHT THE ELBOW MAY HAVE FOR A WRIST, metres over the floor of the room. The elbow's floor under the eyes
+ * (SLEEVE.elbowBelowEyesM, ruling B650 (2)) for a wrist at or below the eyes' height less SLEEVE.elbowHighM. A TRIAL
+ * (the lead's B3801 (1), on its own branch): for a wrist above that height the floor is set aside and the elbow is
+ * held under the wrist's own height instead, by the 5 mm the two numbers differ, so the top does not step as the
+ * wrist crosses. (And the older trial's flag, off unless asked, sets it aside everywhere: ./reach.ts, ELBOW_FLOOR_TRIAL.)
+ */
+const elbowTop = (wrist: ArmPose, c: ShowcaseConfig): number => {
+  const eyes = c.seat.eyeHeightM + leanOf(wrist)[1];
+  if (ELBOW_FLOOR_TRIAL.off) return eyes + 9;
+  return Math.max(eyes - SLEEVE.elbowBelowEyesM, wrist.p[1] - (SLEEVE.elbowBelowEyesM - SLEEVE.elbowHighM));
+};
 
 export const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
 
@@ -188,7 +200,7 @@ export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = con
   const S = shoulderFor(side, wrist, c);
   const U = SLEEVE.upperArmM;
   const F = SLEEVE.forearmM;
-  const top = c.seat.eyeHeightM + lean[1] - elbowFloorM();
+  const top = elbowTop(wrist, c);
   /** Down and to its own side, the forearm kept its length. */
   const held = (e: Vec3): Vec3 => {
     const v = sub(e, wrist.p);
@@ -430,7 +442,7 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
   // the mean line stands at this tick's wrist, which may have risen since: the place a forearm up it is kept as far
   // below the eyes as the solved elbow is (SLEEVE.elbowBelowEyesM), by tipping the line down on its own heading
   const line = norm(mean);
-  const most = (c.seat.eyeHeightM + leanOf(wrist)[1] - elbowFloorM() - wrist.p[1]) / SLEEVE.forearmM;
+  const most = (elbowTop(wrist, c) - wrist.p[1]) / SLEEVE.forearmM;
   const flat = Math.hypot(line[0], line[2]);
   const along = Math.sqrt(Math.max(0, 1 - most * most)) / Math.max(flat, 1e-9);
   // (and clear of the men's heads this tick's wrist carries: the mean of lines that each go round a head can pass through it)
