@@ -23,8 +23,14 @@ import {
 } from "../../../core/config";
 import type { ManState, ShopServe, Thing, Vec3 } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
-import { liveOf } from "../../../faces/live";
-import type { Face, FaceWorld, Seat } from "../../../faces/types";
+import { breathAt, liveOf } from "../../../faces/live";
+import type {
+  Accent,
+  Face,
+  FaceWorld,
+  Performance,
+  Seat,
+} from "../../../faces/types";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import {
   cardOnWay,
@@ -56,8 +62,8 @@ import {
   type SipLipsRow,
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
-import { MAX_SERVE_LEAN_RAD, servePlanAt } from "./serve";
-import { takeOffLeanAt, type ShopTakeOff } from "./takeoff";
+import { MAX_SERVE_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+import { TAKE_OFF_TICKS, takeOffLeanAt, type ShopTakeOff } from "./takeoff";
 
 type Q = [number, number, number, number];
 const STEP = 13;
@@ -253,39 +259,100 @@ const shouldersOf = (p: Now): number[] => {
     out.push(all[lo * 6 + i]! + (all[hi * 6 + i]! - all[lo * 6 + i]!) * u);
   return out;
 };
-/** Radians the serve leans him on this tick; 0 where the drawer does not lean him. */
+/**
+ * B3291 (2): the take-off (world.shop.takeOff) as his step last saw it named, and `tick`: the tick the world
+ * stood on after that step. The men step before the shop (src/core/world.ts, SYSTEM_ORDER), so a take-off the
+ * shop calls off on its step to tick T was still named on his step to T: `tick` is T, the first tick the world
+ * shows no take-off, which is the tick the drawer's tracker starts its run back on (./takeoff.ts
+ * `makeTakeOffTracker`, `abortTick`), from the age it drew on the tick before (`abortAge`).
+ */
+export interface TakeOffSeen {
+  thing: string;
+  since: number;
+  tick: number;
+}
+/**
+ * The take-off the drawer's tracker runs backward on `tick`, said as the field the shop would name for that age
+ * (`since` is `tick` less the age the reach has run back to), or null: the shop names one itself, none was seen,
+ * it was past the touch when the shop named it no more (no run back: the tracker's own rule), or the run back
+ * has run out.
+ */
+export const takeOffRunBackOf = (
+  seen: Readonly<TakeOffSeen> | null | undefined,
+  tick: number,
+): ShopTakeOff | null => {
+  if (!seen) return null;
+  const abortAge = seen.tick - 1 - seen.since;
+  if (!(abortAge >= 0 && abortAge < TAKE_OFF_TICKS.touch)) return null;
+  const elapsed = tick - seen.tick;
+  if (!(elapsed >= 0 && elapsed <= abortAge)) return null;
+  return { thing: seen.thing, since: tick - (abortAge - elapsed) };
+};
+
+/**
+ * Radians the serve or the take-off leans him on this tick; 0 where the drawer does not lean him. The serve's is
+ * ./serve.ts `serveLeanAt`, the function the drawer asks (B3114): the lean in from the start of his "serve", out
+ * under an action that cuts it, and on after the shop's serve has ended until his hand is home. Where that gives
+ * no plan for his arm the drawer asks his take-off, whose lean is its own (./takeoff.ts `takeOffLeanAt`).
+ */
 export const serveLeanOf = (
   world: HeadDrawnWorld,
   tick: number,
   c: ShowcaseConfig,
   plan: Plan,
   toRoom: (v: Vec3) => Vec3,
+  seen?: Readonly<TakeOffSeen> | null,
 ): number => {
-  const serve =
-    world.men.Sal.action === "serve" ? (world.shop?.serve ?? null) : null;
-  const takeOff = serve ? null : (world.shop?.takeOff ?? null);
-  if (!serve && !takeOff) return 0;
-  let arms = shouldersOf(plan.now);
-  if (plan.base && plan.chain.length > 0) {
-    arms = shouldersOf(plan.base);
-    for (let bi = plan.chain.length - 1; bi >= 0; bi--) {
-      const seg = plan.chain[bi]!;
-      const to = shouldersOf(seg.pose);
-      arms = arms.map((v, i) => v + (to[i]! - v) * seg.weight);
-    }
-  }
+  const man: ServingMan = world.men.Sal;
+  // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
+  const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
+  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+    return 0;
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
   const things = world.things?.list as readonly Thing[] | undefined;
-  const shoulders = {
-    L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
-    R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+  let made: { L: Vec3; R: Vec3 } | undefined;
+  const shoulders = (): { L: Vec3; R: Vec3 } => {
+    if (made) return made;
+    let arms = shouldersOf(plan.now);
+    if (plan.base && plan.chain.length > 0) {
+      arms = shouldersOf(plan.base);
+      for (let bi = plan.chain.length - 1; bi >= 0; bi--) {
+        const seg = plan.chain[bi]!;
+        const to = shouldersOf(seg.pose);
+        arms = arms.map((v, i) => v + (to[i]! - v) * seg.weight);
+      }
+    }
+    made = {
+      L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
+      R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+    };
+    return made;
   };
-  const leanRad = serve
-    ? (servePlanAt(serve, things, safeTick, c, shoulders, headSteps.palmReachM)
-        ?.leanRad ?? 0)
-    : takeOffLeanAt(takeOff, things, safeTick, shoulders, headSteps.palmReachM);
+  const served = serveLeanAt(
+    man,
+    world.shop?.serve ?? null,
+    things,
+    safeTick,
+    c,
+    shoulders,
+    headSteps.palmReachM,
+  );
+  let leanRad = served ? served.leanRad : 0;
+  if (!served?.plan && takeOff && Number.isFinite(takeOff.since)) {
+    // As the drawer: a take-off's lean is its own while its plan runs (its 228 ticks); else the lean of a serve
+    // another action has cut, on its way out.
+    const age = safeTick - takeOff.since;
+    if (age >= 0 && age < TAKE_OFF_TICKS.rest)
+      leanRad = takeOffLeanAt(
+        takeOff,
+        things,
+        safeTick,
+        shoulders(),
+        headSteps.palmReachM,
+      );
+  }
   return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, leanRad));
 };
 
@@ -416,6 +483,17 @@ export interface HeadDrawn {
    * while the cigar is in his hand.
    */
   mouth: Vec3;
+  /**
+   * His cigar as it is drawn (the lead's B3208 (2)). `atMouth`: it is drawn in his mouth (the drawer's word,
+   * man.ts `Shown.cigar`, is "head"); false from the step his hand takes it up to the step it is back, and while
+   * it glides back to his mouth out of a pose that was cut with it in his hand. `p`: its near end, in the room,
+   * metres: `mouth` itself while it is at his mouth; in his hand the near end as the pose of his performance's
+   * step carries it (headsteps.json `cigarHeld`, a made number a step); on the glide, the straight way from there
+   * to `mouth` by the glide's share. NOT in it: the lips' ride the hand keeps at the take and at the return, the
+   * hand's own way while a cut pose is eased out, and the serve's lean (tests/scene.sal.cigar-drawn.test.ts
+   * prints how far the drawn near end stands from `p`).
+   */
+  cigar: { p: Vec3; atMouth: boolean };
   /** The face player's turn the sum was made with (left out where a row gave a whole face). */
   turn?: HeadTurn;
 }
@@ -431,6 +509,11 @@ export interface HeadDrawnOptions {
   bodyWords?: boolean;
   /** The face player's own turn, given: the face player is not asked (the drawer's three are still laid). */
   turn?: HeadTurn;
+  /**
+   * B3291 (2): the take-off as his last step saw it named (`TakeOffSeen`), for the run back of one called off
+   * before the touch. His system keeps it (src/scenes/sal/index.ts); left out, the sum knows no run back.
+   */
+  takeOffSeen?: Readonly<TakeOffSeen> | null;
 }
 const MIDDLE = headSteps.middleOwn as Vec3;
 const HALF = headSteps.halfM as Vec3;
@@ -448,6 +531,48 @@ export const mouthDrawnOf = (p: Readonly<Vec3>, q: readonly number[]): Vec3 => {
   return [p[0] + x, p[1] + y, p[2] + z];
 };
 const UP: Vec3 = [0, 1, 0];
+const CIGAR_HELD = headSteps.cigarHeld as Readonly<
+  Record<string, readonly number[]>
+>;
+/** The near end of his cigar in his hand at a step of a performance (the man's own axes); null where none is made. */
+const cigarHeldAt = (p: Now): Vec3 | null => {
+  const row = CIGAR[p.name];
+  const all = CIGAR_HELD[p.name];
+  if (!row || !all || all.length < 3 || p.as !== "PLAYS") return null;
+  const most = all.length / 3 - 1;
+  const at = Math.max(
+    0,
+    Math.min(most, (Number.isFinite(p.step) ? p.step : row.out) - row.out),
+  );
+  const lo = Math.floor(at);
+  const hi = Math.min(most, lo + 1);
+  const u = at - lo;
+  const n = (i: number): number =>
+    all[lo * 3 + i]! + (all[hi * 3 + i]! - all[lo * 3 + i]!) * u;
+  return [n(0), n(1), n(2)];
+};
+/** HeadDrawn.cigar of a plan: see there. */
+const cigarDrawnOf = (
+  plan: Plan,
+  mouth: Vec3,
+  toRoom: (v: Vec3) => Vec3,
+): HeadDrawn["cigar"] => {
+  if (plan.cigar === "head") return { p: mouth, atMouth: true };
+  const held = cigarHeldAt(plan.cigarGlide ? plan.cigarGlide.from : plan.now);
+  if (!held) return { p: mouth, atMouth: false };
+  const h = toRoom(held);
+  const w = plan.cigarGlide
+    ? Math.max(0, Math.min(1, plan.cigarGlide.weight))
+    : 0;
+  return {
+    p: [
+      h[0] + (mouth[0] - h[0]) * w,
+      h[1] + (mouth[1] - h[1]) * w,
+      h[2] + (mouth[2] - h[2]) * w,
+    ],
+    atMouth: false,
+  };
+};
 
 /**
  * The face player's own turn of his head and shoulders and his breath on a tick, before the drawer's three:
@@ -510,7 +635,7 @@ const laidAt = (
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
   // The serve's lean, before the face player is asked (see above): about spine_1, about the room's +x.
-  const lean = serveLeanOf(world, tick, c, plan, toRoom);
+  const lean = serveLeanOf(world, tick, c, plan, toRoom, o.takeOffSeen);
   if (lean > 1e-5) {
     const about = qAbout(qTurn(qBack(seatTurn), [1, 0, 0]), lean);
     const leaned = (v: Vec3): Vec3 =>
@@ -528,6 +653,93 @@ const laidAt = (
     eyeHalfM: headSteps.eyeHalfM,
   };
   return { plan, C, N, H, Qh, look, shoulderLook, seatTurn, toRoom, seat };
+};
+// THE LINE HE SAYS (the lead's B3208 (2)). The drawer's face player is given the file of the line he says, and
+// lays its nods and lifts on his head's pitch and its beats on his breath's depth (src/faces/face.ts, live.ts
+// `breathAt`); asked with no file it lays none, and the sum stood a nod (3 degrees, 10.7 mm of the middle) off
+// the drawn head at each nod's peak. The sum opens no file: what the face player reads of a line's file for the
+// head's turn and the breath is made numbers (headsteps.json `lines`, by sal:headsteps from public/faces), given
+// to it as a file of that line that holds nothing else. NOT in it: the line's curves (his mouth; the jaw a
+// laugh's cap on the pitch reads while the laugh's own ease is not given) and the laugh's sound (its shake).
+const LINES = headSteps.lines as Readonly<Record<string, readonly number[]>>;
+const LINE_ACCENT_KINDS: readonly Accent["kind"][] = ["nod", "lift", "beat"];
+const lineFiles = new Map<string, Performance | null>();
+/** The file of a line as the sum gives it to the face player; null where he says none or the line has no made numbers. */
+const lineFileOf = (
+  id: string | null | undefined,
+  c: ShowcaseConfig,
+): Performance | null => {
+  if (!id) return null;
+  let file = lineFiles.get(id);
+  if (file !== undefined) return file;
+  const row = LINES[id];
+  if (!row || row.length < 1) file = null;
+  else {
+    const hz = headSteps.linesHz;
+    const accents: Accent[] = [];
+    for (let i = 1; i + 4 < row.length; i += 5)
+      accents.push({
+        kind: LINE_ACCENT_KINDS[row[i]!]!,
+        frame: row[i + 1]!,
+        amount: row[i + 2]!,
+        rise: row[i + 3]!,
+        fall: row[i + 4]!,
+      });
+    file = {
+      v: 1,
+      id,
+      man: "Sal",
+      kind: "",
+      silent: false,
+      seconds: row[0]! / hz,
+      hz,
+      frames: row[0]!,
+      timing: { from: "headsteps.json", checked: false },
+      curves: {},
+      words: [],
+      marks: [],
+      steps: { hz: c.faces.stepHz, per: hz / c.faces.stepHz, picks: [] },
+      accents,
+      mood: [],
+      looks: [],
+    };
+  }
+  lineFiles.set(id, file);
+  return file;
+};
+/** The face player's breath on a tick, with no face asked: `breathAt` of the tick and the file of the line he says. */
+const breathOfStep = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+): { chest: number; depth: number } => {
+  const s = world.men.Sal;
+  return breathAt(
+    world,
+    "Sal",
+    tick,
+    c,
+    lineFileOf(s.lineId, c) ?? lineFileOf(s.lastLineId, c),
+  );
+};
+/**
+ * B2864: the breath the sum lifts his chest by where it is not the face player's of the tick: with his face drawn
+ * smooth, on a tick between two steps of his body, his face's breath of his body's last step. Null on a tick his
+ * body steps and where his face is drawn in steps (the breath is then the turn's own, `HeadTurn` 4 and 5).
+ */
+export const stepBreathAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): { chest: number; depth: number } | null => {
+  if (o.stepped !== false) return null;
+  const k = clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz;
+  const gone = sinceBodyStep(tick, world.men.Sal.actionSince, k);
+  const at = Math.max(0, tick);
+  if (!(gone > 0 && at >= gone)) return null;
+  const then = breathOfStep(world, at - gone, c);
+  return { chest: then.chest, depth: then.depth };
 };
 /** 2. The face player asked: the dear part of the sum (the face, and the stand-in's pose for its body words). */
 const turnOf = (
@@ -564,8 +776,8 @@ const turnOf = (
       world: w,
       tick: Math.max(0, tick),
       config: c,
-      performance: null,
-      lastPerformance: null,
+      performance: lineFileOf(w.men.Sal.lineId, c),
+      lastPerformance: lineFileOf(w.men.Sal.lastLineId, c),
       seat: laid.seat,
       body,
       stepped,
@@ -689,6 +901,27 @@ export const headDrawnAt = (
           c,
         );
     }
+    // HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864; the wrist's 9fd54abbe in man.ts): with his
+    // face drawn smooth, on a tick between two steps of his body the yaw his shoulders are turned by and the
+    // breath his chest is lifted by are those of his face as it stood on his body's last step, on the row his
+    // body plays. Under the sip's own hold the yaw stands already. The face player is not asked a second time:
+    // the shoulders' yaw is its look's alone (src/faces/face.ts, `shoulders: look.shoulders`) and its breath is
+    // `breathAt` of the tick and the line's file.
+    if (o.stepped === false) {
+      const gone = sinceBodyStep(tick, s.actionSince, k);
+      const at = Math.max(0, tick);
+      if (gone > 0 && at >= gone) {
+        if (!heldForSip)
+          live = withShouldersHeld(
+            live,
+            shouldersYawAt(world, "Sal", at - gone, c, seat, headSteps.numbers),
+            headSteps.numbers,
+            c,
+          );
+        const then = breathOfStep(world, at - gone, c);
+        live = { ...live, breath: { chest: then.chest, depth: then.depth } };
+      }
+    }
     face = live;
   }
   if (o.lookLaid) {
@@ -733,12 +966,14 @@ export const headDrawnAt = (
   const qLen = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
   const p = toRoom(own);
   const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];
+  const mouth = mouthDrawnOf(p, qn);
   return {
     p,
     q: qn,
     halfM: [HALF[0], HALF[1], HALF[2]],
     radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
-    mouth: mouthDrawnOf(p, qn),
+    mouth,
+    cigar: cigarDrawnOf(plan, mouth, toRoom),
     ...(turnUsed ? { turn: turnUsed } : {}),
   };
 };

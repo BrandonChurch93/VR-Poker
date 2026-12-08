@@ -2,12 +2,24 @@
 // Loads Donnie's built body GLB (skeleton, seated/table actions, clean clay stand-in head on donnie_head_mount)
 // with graceful fallback to the procedural stand-in if assets are unavailable.
 import { DONNIE } from "./character";
+import { withHeadDrawn } from "../sal/puppet/drawnhead";
 import { cutByHisOwnLine, makeManSystem } from "../sal/puppet/system";
 import { businessGate } from "../men/known";
 import { builtDonnie } from "./built";
+import { HEAD_DRAWN_SIZE, headDrawnAt, headDrawnNextAt } from "./built/headdrawn";
 import { clipSteps, longestSteps } from "./built/played";
 
 // What is drawn decides the length (the lead's ruling B520 (2)): each action lasts as long as the performance
 // of the body's file that is drawn for it, and a business he picks himself begins only if it can end before
 // his next action that is already known. The game's own waits (`busyUntil`) are not moved.
-export const system = makeManSystem(DONNIE, { drawer: builtDonnie(), clipSteps, businessMayBegin: businessGate("Donnie", longestSteps, cutByHisOwnLine) });
+//
+// world.men.Donnie.headDrawn (where his built head is drawn: ./built/headdrawn.ts, src/scenes/men/headsum.ts; the lead's
+// B2943 (2), B2948, B3338 (1), B3369) is not written: Sal's second's wrapper (../sal/puppet/drawnhead.ts) lays a read
+// on his row, summed the first time something reads it in a tick, with the face smooth as the game's page draws it.
+export const system = withHeadDrawn(
+  makeManSystem(DONNIE, { drawer: builtDonnie(), clipSteps, businessMayBegin: businessGate("Donnie", longestSteps, cutByHisOwnLine) }),
+  "Donnie",
+  (world, tick, ctx) => headDrawnAt(world, tick, ctx.config),
+  (world, tick, ctx) => headDrawnNextAt(world, tick, ctx.config),
+  HEAD_DRAWN_SIZE,
+);

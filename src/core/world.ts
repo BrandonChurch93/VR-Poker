@@ -428,8 +428,12 @@ export interface ManState {
    * tick after: his mouth as it is drawn, the place in his lips where the near end of his own thing (Sal's
    * cigar) sits, carried by the drawn head as a fixed point of it (the lips' ride as he speaks is not in it;
    * tests/scene.sal.mouth-drawn.test.ts). `mouth` above stays the stand-in's. Left out by a sum that gives none.
+   * `cigar` (the lead's B3208 (2)): where his own thing is drawn. `atMouth`: it is drawn in his mouth; false while
+   * it is drawn in his own hand or on its way back from it. `p`: its near end, room space, metres (`mouth` itself
+   * while it is at his mouth). A reader that hears a hand at his mouth as a hold of it reads `atMouth` and `p`
+   * (tests/scene.sal.cigar-drawn.test.ts). Left out by a sum that gives none.
    */
-  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; mouth?: Vec3; next?: { p: Vec3; q: [number, number, number, number]; mouth?: Vec3 } };
+  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; mouth?: Vec3; cigar?: { p: Vec3; atMouth: boolean }; next?: { p: Vec3; q: [number, number, number, number]; mouth?: Vec3 } };
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */

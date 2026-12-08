@@ -19,7 +19,7 @@
 // What this does not do (STATED): the look was read before the trunk was turned, so the head and the eyes ride
 // the laugh and are not aimed again from the leaned head, as they are when his action is the laugh.
 import * as THREE from "three";
-import { laughOverOf, type LaughSlice } from "./laughs";
+import type { LaidOver } from "./laughs";
 import { solveArm } from "./reach";
 
 /** The bones the laugh is laid on. */
@@ -176,43 +176,6 @@ export const makeLaughOver = (
   return self;
 };
 
-/** What a drawer reads of a man's slice for the overlay. */
-export interface OverBefore {
-  action: string;
-  variant: number;
-  since: number;
-  line?: string | null;
-  lineSince?: number;
-}
-export interface OverSlice extends LaughSlice {
-  before: OverBefore | null;
-}
-
-export interface LaidOver {
-  name: string;
-  step: number;
-  size: number;
-  /** True: past the clip's last step its last step is held (the laugh he was in goes on and ends); else the clip goes round. */
-  held?: boolean;
-}
-
-/**
- * What a drawer lays on a tick; null: nothing. The clip and its step go on from the laugh he was in where the
- * action before this one was this row's laugh (the laugh's end, B1581 (3); a laugh the game's action cut); where
- * it was not (an action of the game held him from before the row's first beat, B1581 (2)) the clip is picked by
- * the row's first tick and its steps are counted from the step the laugh would have begun on.
- */
-export const laidOverOf = (s: Readonly<OverSlice>, tick: number, k: number, clipOf: (variant: number, was: Readonly<OverBefore> | null) => string | null): LaidOver | null => {
-  const over = laughOverOf(s, tick, k);
-  if (!over) return null;
-  // The laugh he was in under this line: begun on the row's own beat, or sooner by the game's own reaction to
-  // the line (MEASURED seed 1987 tick 51684, D2.38 begun 51680: taken for another clip before this, Sal's head
-  // went 0.39 rad in one step at the laugh's end).
-  const was = s.before && s.before.action === "laugh" && s.before.since >= s.lineSince ? s.before : null;
-  // `clipOf` is given the laugh he was in: the drawer answers the clip that laugh played (a line's own act where
-  // the laugh began with its line: MEASURED the same night, Sal under D2.38 plays `sal.act.D2.38.1`; with the
-  // puppet's laugh clip laid in its place his head went 0.3897 rad in the step the game cut the laugh).
-  const name = clipOf(was ? was.variant : Math.floor(s.lineSince / k), was);
-  if (name === null) return null;
-  return was ? { name, step: Math.floor((Math.floor(tick / k) * k - was.since) / k), size: over.size, held: true } : { name, step: over.step, size: over.size };
-};
+// What a drawer lays on a tick (`laidOverOf`) and what it reads for it are in ./laughs.ts, which loads no three.js:
+// a man's system sums his drawn head with them (src/scenes/men/headsum.ts).
+export { laidOverOf, type LaidOver, type OverBefore, type OverSlice } from "./laughs";

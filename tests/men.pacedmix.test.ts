@@ -20,6 +20,17 @@
 // The first drawn step of a going-over takes a fifth of the gap at the most wherever a way under the aim begins so
 // (tests/men.clips.test.ts: a change is gone over, never cut); only where none does, any share.
 // The bar's own number is 60 (B843 (2)); nothing here is tuned toward it.
+//
+// THE STEPS A CUTTER'S CLIP IS BEHIND ARE COUNTED FROM THE TICK IT IS FIRST DRAWN (the lead's B2679 (2), Dec 7,
+// 2026): "Line 349 counts the steps behind from the tick the cutter's clip is first drawn as its zero (the way
+// home's length taken off; 0 where no walk is drawn); the bar stays 2." Where a sip's own steps home are drawn
+// before the cutter's clip (`home` drawn steps, counted in each pair: the way's length differs with the cut's
+// step), the step the clip is held against is the one it would stand on drawn alone from a start `home` steps
+// later; where no walk is drawn that is its own start, as it was. The same for the arm that holds no glass. The
+// bar is HELD_MOST_STEPS as it was. It was the action's own clock for every pair: with the walk-out (a
+// performance that cut a sip joined at its own first step after the steps home; the holds' builder's hunks in
+// src/scenes/men/drawn.ts and sip.ts, laid with this row by the lead's B2708) that count read the walk's length,
+// MEASURED Dec 7 by him and by the men's builder: Vince 11, Donnie 12, against 2.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
@@ -153,6 +164,12 @@ interface Walk {
   /** Pairs in which the cutter's clip stood behind its own step on some drawn step of the going-over, and the most steps it stood behind. */
   heldPairs: number;
   mostBehind: number;
+  /** The pair of `mostBehind`; the pairs in which a sip's steps home were drawn before the cutter's clip, and the most such steps (B2679 (2): the clip's zero). */
+  mostBehindOf: string;
+  walkPairs: number;
+  longestHome: number;
+  /** No bar: the most steps a drawn cutter's clip stands ahead of the step counted from that zero. */
+  mostAhead: number;
   /** Pairs whose going-over never came to the new performance alone on its own step in the steps walked. */
   unended: number;
   /** Pairs with an arm ahead in the going-over (`Drawn.ahead`); pairs in which the arm that holds no glass left the sip's steps home at the cut (`Drawn.arm`), and the most steps it stood behind the performance. */
@@ -202,6 +219,7 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
   const over: Over[] = [];
   let longest: Over = { sip: "", cut: 0, cutter: "", hand: "", mm: 0, at: "" };
   let pairs = 0, longestSteps = 0, longestOf = "", heldPairs = 0, mostBehind = 0, unended = 0, aheadPairs = 0, armPairs = 0, armBehind = 0;
+  let walkPairs = 0, longestHome = 0, mostBehindOf = "", mostAhead = 0;
   const armOf: string[] = [];
   const arm = { L: 0, R: 1 };
   for (const sip of sips) {
@@ -216,6 +234,17 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
         // the same start with nothing before it: the performance's own step on each tick
         const alone = { ...none, action: cut.action, variant: cut.variant, actionSince: since };
         let mixedSteps = 0, ended = false, ahead = false, armBehindHere = -1, prevArm = -1;
+        // The clip's zero (B2679 (2)): the drawn steps of this pair before the cutter's clip is first drawn (the
+        // sip's own steps home; 0 where no walk is drawn, and where the cutter's clip is never drawn, as his rest).
+        let home = 0;
+        for (let j = 0; j < OVER_MOST_STEPS + 24; j++) {
+          const d = P.performanceAt(s1 as never, since + j * K, K, P.CLIP_NAMES) as Drawn;
+          if (d.name === cut.name) {
+            home = j;
+            break;
+          }
+        }
+        let aheadHere = 0;
         // the cutter's own step drawn on the drawn step before (-1: none of it yet), and how far behind its own step it stood at the most
         let prevCut = -1, behind = 0;
         // (a sip's own steps to rest are up to 13, then the going-over)
@@ -227,7 +256,8 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
           was = now;
           // The clip's own step, where this drawn step takes just one step of the cutter's clip: the bar is no lower than it (B1472 (3)).
           let own = [0, 0];
-          const its = P.performanceAt(alone as never, since + j * K, K, P.CLIP_NAMES) as Drawn;
+          // The cutter's clip drawn alone from its zero (before the zero: the start not yet begun, as it is drawn there).
+          const its = P.performanceAt(alone as never, since + (j - home) * K, K, P.CLIP_NAMES) as Drawn;
           if (d.ahead) ahead = true;
           // The arm that left the sip at the cut: where it takes one step of the cutter's clip, that wrist's bar is no lower than the clip's own step.
           if (d.arm) {
@@ -244,6 +274,8 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
           } else prevArm = -1;
           if (d.name === cut.name) {
             behind = Math.max(behind, its.name === d.name ? its.step - d.step : 0);
+            // (no bar: the steps the drawn clip stands AHEAD of that zero, said in the record)
+            aheadHere = Math.max(aheadHere, its.name === d.name ? d.step - its.step : 0);
             if (prevCut >= 0 && d.step === prevCut + 1) {
               man.pose(d.name, d.step - 1);
               const a = read();
@@ -278,7 +310,11 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
           armOf.push(`${sip.name} after its step ${c} by ${cut.name} (${armBehindHere} behind)`);
         }
         if (behind > 0) heldPairs += 1;
+        if (behind > mostBehind) mostBehindOf = `${sip.name} after its step ${c} by ${cut.name}, ${home} steps home drawn first`;
+        mostAhead = Math.max(mostAhead, aheadHere);
         mostBehind = Math.max(mostBehind, behind);
+        if (home > 0) walkPairs += 1;
+        longestHome = Math.max(longestHome, home);
         if (mixedSteps > longestSteps) {
           longestSteps = mixedSteps;
           longestOf = `${sip.name} after its step ${c} by ${cut.name}`;
@@ -286,7 +322,7 @@ const walkNow = async (who: (typeof MEN)[number], tier: "rough" | "film"): Promi
       }
     }
   }
-  return { pairs, over, longest, longestSteps, longestOf, heldPairs, mostBehind, unended, aheadPairs, armPairs, armBehind, armOf };
+  return { pairs, over, longest, longestSteps, longestOf, heldPairs, mostBehind, mostBehindOf, walkPairs, longestHome, mostAhead, unended, aheadPairs, armPairs, armBehind, armOf };
 };
 
 describe("the arms' table the pacing reads (src/scenes/<man>/built/arms.json)", () => {
@@ -319,7 +355,8 @@ describe("a cut of a sip against 60 mm a wrist step (B1456 (5), B1472 (3)): the 
           `MEASURED ${who.who} ${tier}: ${r.pairs} pairs of a sip's step and a cutter. Pairs with a wrist step over ${BAR_MM} mm that the going-over makes: in fifths ${say(fifths)}; paced ${say(r)}` +
             `. Paced, the longest step ${r.longest.mm.toFixed(2)} mm (${r.longest.hand} wrist, ${r.longest.sip} after its step ${r.longest.cut} by ${r.longest.cutter}: ${r.longest.at})` +
             `; the longest going-over ${r.longestSteps} puppet steps = ${r.longestSteps * K} ticks (${r.longestOf}); in fifths ${fifths.longestSteps} steps` +
-            `; the cutter's clip held behind its own step in ${r.heldPairs} pairs, ${r.mostBehind} steps behind at the most, and on its own step again when each going-over ends (0 ticks later; ${r.unended} pairs not ended in the steps walked)` +
+            `; the cutter's clip held behind its own step, counted from the tick it is first drawn (B2679 (2)), in ${r.heldPairs} pairs, ${r.mostBehind} steps behind at the most${r.mostBehindOf ? ` (${r.mostBehindOf})` : ""}, and on its own step again when each going-over ends (0 ticks later; ${r.unended} pairs not ended in the steps walked)` +
+            `; a sip's steps home drawn before the cutter's clip in ${r.walkPairs} pairs, ${r.longestHome} steps at the most; the drawn clip AHEAD of the step counted from that zero by ${r.mostAhead} steps at the most (no bar)` +
             `; an arm ahead in the going-over in ${r.aheadPairs} pairs; the arm that holds no glass left the sip's steps home at the cut in ${r.armPairs} pairs, ${r.armBehind} steps behind the performance at the most${r.armOf.length ? `: ${r.armOf.join("; ")}` : ""}`,
         );
         for (const o of r.over) console.log(`MEASURED over ${who.who} ${tier}: ${o.hand} wrist ${o.mm.toFixed(1)} mm, ${o.sip} after its step ${o.cut} by ${o.cutter}: ${o.at}`);
@@ -346,8 +383,8 @@ describe("a cut of a sip against 60 mm a wrist step (B1456 (5), B1472 (3)): the 
         for (const h of ["left", "right"])
           expect(pairsOver(r, h) - (h === "right" ? reachPairs : 0), `${who.who} ${tier}, ${h} wrist: pairs of ${r.pairs} with a step over ${BAR_MM} mm (or over the clip's own step where that is over it)${h === "right" ? ", the reach's clips apart" : ""}`).toBe(0);
         // "the going-over at most 8 steps (32 ticks)"; the clip held no more than 2 steps and on its own step again at the end.
-        expect(r.mostBehind).toBeLessThanOrEqual(HELD_MOST_STEPS);
-        expect(r.armBehind).toBeLessThanOrEqual(HELD_MOST_STEPS);
+        expect(r.mostBehind, `the cutter's clip's steps behind its own step, from the tick it is first drawn (${r.mostBehindOf})`).toBeLessThanOrEqual(HELD_MOST_STEPS);
+        expect(r.armBehind, "the arm that left the sip at the cut: steps behind the performance on the action's own clock").toBeLessThanOrEqual(HELD_MOST_STEPS);
         expect(r.unended, "pairs whose going-over does not end on the performance's own step").toBe(0);
         expect(r.longestSteps).toBeLessThanOrEqual(OVER_MOST_STEPS);
       });

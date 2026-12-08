@@ -12,13 +12,14 @@
 // Written to src/scenes/sal/built/headsteps.json; tests/scene.sal.headsteps.test.ts holds the file equal to
 // this tool on both tiers.
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { config } from "../../../core/config";
 import { emptyWorld } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
+import { readPerformance } from "../../../faces/performance";
 import type { HeadNumbers } from "../../../faces/types";
 import type { BuiltSal } from "./man";
 import { cigarRootOf, cigarTipNow } from "./measure";
@@ -80,7 +81,61 @@ export interface HeadSteps {
    * before it leans him (`ServeRig.measureRestShoulders`).
    */
   shoulders: Record<string, number[]>;
+  /**
+   * Where the near end of his cigar is drawn while it is in his hand (the lead's B3208 (2)): for each performance
+   * of ./cigar.json, 3 numbers a step from its step `out` up to the step before its `back` (the man's own axes,
+   * to the millimetre), drawn with the pose of that step alone and a face that moves nothing.
+   */
+  cigarHeld: Record<string, number[]>;
+  /**
+   * What the face player reads of the file of a line Sal says for his head's turn and his breath (the lead's
+   * B3208 (2): a line's nod pitches his head, its beats deepen his breath), from public/faces: for each line
+   * whose file says the man is Sal, its frames, then 5 numbers an accent of a kind in LINE_ACCENT_KINDS (the
+   * kind's place in that list, the frame, the amount, the rise, the fall). `linesHz`: the frames a second of
+   * every one of them (the tool stops if two differ).
+   */
+  linesHz: number;
+  lines: Record<string, number[]>;
 }
+/** The kinds of a line's accents the head's turn and the breath read (src/faces/face.ts, live.ts `breathAt`). */
+export const LINE_ACCENT_KINDS = ["nod", "lift", "beat"] as const;
+/** The lines Sal says, as HeadSteps.lines holds them, read from public/faces on this machine. */
+export const linesOnDisk = (): {
+  hz: number;
+  lines: Record<string, number[]>;
+} => {
+  const dir = repoPath("public", "faces");
+  const lines: Record<string, number[]> = {};
+  let hz = 0;
+  for (const file of readdirSync(dir)
+    .filter((n) => n.endsWith(".json"))
+    .sort()) {
+    const raw = JSON.parse(readFileSync(join(dir, file), "utf8")) as {
+      man?: unknown;
+      accents?: unknown;
+    };
+    if (raw.man !== "Sal" || !Array.isArray(raw.accents)) continue;
+    const p = readPerformance(raw, (words) => {
+      throw new Error(`sal:headsteps: ${words}`);
+    });
+    if (!p || `${p.id}.json` !== file)
+      throw new Error(
+        `sal:headsteps: public/faces/${file} is not the file of the line it is named for`,
+      );
+    if (hz && p.hz !== hz)
+      throw new Error(
+        `sal:headsteps: public/faces/${file} has ${p.hz} frames a second, the lines before it ${hz}`,
+      );
+    hz = p.hz;
+    const row: number[] = [p.frames];
+    for (const a of p.accents) {
+      const kind = (LINE_ACCENT_KINDS as readonly string[]).indexOf(a.kind);
+      if (kind >= 0) row.push(kind, a.frame, a.amount, a.rise, a.fall);
+    }
+    lines[p.id] = row;
+  }
+  return { hz, lines };
+};
 export const HEAD_STEPS_FILE = join(
   dirname(fileURLToPath(import.meta.url)),
   "headsteps.json",
@@ -192,6 +247,8 @@ export const headStepsOf = (
   still.breath = { ...still.breath, chest: 0 };
   const clips: Record<string, number[]> = {};
   const shoulders: Record<string, number[]> = {};
+  const cigarHeld: Record<string, number[]> = {};
+  const said = linesOnDisk();
   // A serve's rig of its own, as the man's own is made (./man.ts): its measure of the shoulders and of the reach.
   const rig = makeServeRig(root, man.body);
   const spine1 = root.getObjectByName("spine_1");
@@ -203,8 +260,25 @@ export const headStepsOf = (
     const row: number[] = [];
     const arms: number[] = [];
     for (let step = 0; step < clip.steps; step++) {
-      man.drawAt(world, 0, { play: { name, step }, face: still });
+      const shown = man.drawAt(world, 0, { play: { name, step }, face: still });
       root.updateMatrixWorld(true);
+      // The cigar in his hand: its near end as this step's pose carries it.
+      const cRow = man.cigar[name];
+      if (
+        cRow &&
+        cRow.steps === clip.steps &&
+        step >= cRow.out &&
+        step < cRow.back
+      ) {
+        if (shown.cigar !== cRow.hand)
+          throw new Error(
+            `sal:headsteps: at ${name} step ${step} the drawer has the cigar at "${shown.cigar}", the record says his hand ${cRow.hand}`,
+          );
+        const p = root.worldToLocal(
+          new THREE.Vector3(...cigarTipNow(man.head, cigarRoot)),
+        );
+        (cigarHeld[name] ??= []).push(r3(p.x), r3(p.y), r3(p.z));
+      }
       back.copy(root.getWorldQuaternion(new THREE.Quaternion())).invert();
       for (const bone of [chest, man.body.neck, man.body.head]) {
         const p = root.worldToLocal(placeOf(bone));
@@ -276,6 +350,9 @@ export const headStepsOf = (
     poses: { kinds: kinds.length, first, same },
     clips,
     shoulders,
+    cigarHeld,
+    linesHz: said.hz,
+    lines: said.lines,
   };
 };
 const sha256 = (file: string): string =>
@@ -296,7 +373,7 @@ export const headStepsOnDisk = async (
 };
 /** The file's text: one performance a line. */
 export const headStepsText = (h: HeadSteps): string => {
-  const { clips, shoulders, ...rest } = h;
+  const { clips, shoulders, cigarHeld, lines, ...rest } = h;
   const head = JSON.stringify(rest, null, 1).replace(/\n\}$/, "");
   const rows = Object.entries(clips).map(
     ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
@@ -304,7 +381,13 @@ export const headStepsText = (h: HeadSteps): string => {
   const arms = Object.entries(shoulders).map(
     ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
   );
-  return `${head},\n "clips": {\n${rows.join(",\n")}\n },\n "shoulders": {\n${arms.join(",\n")}\n }\n}\n`;
+  const held = Object.entries(cigarHeld).map(
+    ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
+  );
+  const spoken = Object.entries(lines).map(
+    ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
+  );
+  return `${head},\n "clips": {\n${rows.join(",\n")}\n },\n "shoulders": {\n${arms.join(",\n")}\n },\n "cigarHeld": {\n${held.join(",\n")}\n },\n "lines": {\n${spoken.join(",\n")}\n }\n}\n`;
 };
 
 const main = async (): Promise<void> => {
