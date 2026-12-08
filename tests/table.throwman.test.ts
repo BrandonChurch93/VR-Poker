@@ -1228,6 +1228,103 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     }
   }, 60000);
 
+  // A HAND THAT JITTERS AT HIS SEAT'S AXIS (the lead's B3665 (3), Dec 8, 2026). A side once taken round his post is
+  // held while the hand is within HELD_ROUND.sideHeldM of his seat's axis (things.ts, heldRound). With the hand
+  // there and not still, the nearest side of his post swings round from tick to tick and the thing goes on and on
+  // the way it went. The camera is carried straight to Vince's seat's axis at 1.0 m (in his post, under his
+  // shoulders); then for 120 ticks the hand is at a new place each tick within 5 mm of the axis; then it is still
+  // 200 ticks. Read from the tick the hand is in him: how far the camera turns round his axis in all (every
+  // tick's turn summed, whichever way), its travel, and on how many ticks it is behind.
+  const jitterAtAxis = (hop: (k: number, next: () => number) => [number, number]) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = UPRIGHT;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const kind = "camera";
+    const t: Thing = makeThing(world.things, kind, [0.2, TABLE.feltY + kindOf(kind).size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+    step(5);
+    const o = HAND.gripOffset;
+    const from: Vec3 = [-0.2, 1.3, 0.25];
+    let at: Vec3 = from;
+    const hand = (p: Vec3) => {
+      at = p;
+      world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    hand(from);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const half = kindOf(kind).size[1] / 2;
+    const alone = () => keepOut(at, half, radiusOf(t), headsOf(world.men));
+    const ang = (p: readonly number[]) => Math.atan2(p[2] - SEAT[1], p[0] - SEAT[0]);
+    const off = (p: readonly number[]) => Math.hypot(p[0] - SEAT[0], p[2] - SEAT[1]);
+    let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    let turned = 0;
+    let travel = 0;
+    let behind = 0;
+    let entered = false;
+    const one = () => {
+      step(1);
+      if (far3(alone(), at) > 1e-9) entered = true;
+      if (entered) {
+        travel += far3(t.p, was);
+        if (far3(t.p, alone()) > 0.001) behind++;
+        if (off(t.p) < 0.5 && off(was) < 0.5) {
+          let da = ang(t.p) - ang(was);
+          if (da > Math.PI) da -= 2 * Math.PI;
+          else if (da <= -Math.PI) da += 2 * Math.PI;
+          turned += Math.abs(da);
+        }
+      }
+      was = [t.p[0], t.p[1], t.p[2]];
+    };
+    const to: Vec3 = [SEAT[0], 1.0, SEAT[1]];
+    const n = Math.ceil(far3(from, to) / 0.02);
+    for (let i = 1; i <= n; i++) {
+      const u = i / n;
+      hand([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, from[2] + (to[2] - from[2]) * u]);
+      one();
+    }
+    // The test's own numbers from a seed, the same every run.
+    let sd = 1987;
+    const next = () => {
+      sd = (sd + 0x6d2b79f5) | 0;
+      let x = Math.imul(sd ^ (sd >>> 15), 1 | sd);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let k = 0; k < 120; k++) {
+      const [dx, dz] = hop(k, next);
+      hand([SEAT[0] + dx, 1.0, SEAT[1] + dz]);
+      one();
+    }
+    for (let k = 0; k < 200; k++) one();
+    return { rounds: turned / (2 * Math.PI), travel, behind, held: world.hands.right.holds === t.id, end: far3(t.p, alone()) };
+  };
+  it("a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: from the tick the hand is in him the camera turns round his axis less than one whole round in all", () => {
+    const J = 0.005;
+    const way = Math.atan2(SEAT[1] - 0.25, SEAT[0] + 0.2);
+    const anywhere = jitterAtAxis((_k, next) => {
+      const a = next() * 2 * Math.PI;
+      const r = J * Math.sqrt(next());
+      return [Math.cos(a) * r, Math.sin(a) * r];
+    });
+    const across = jitterAtAxis((k) => [Math.cos(way + Math.PI / 2) * (k % 2 === 0 ? J : -J), Math.sin(way + Math.PI / 2) * (k % 2 === 0 ? J : -J)]);
+    const along = jitterAtAxis((k) => [Math.cos(way) * (k % 2 === 0 ? J : -J), Math.sin(way) * (k % 2 === 0 ? J : -J)]);
+    const say = (g: ReturnType<typeof jitterAtAxis>) => `${g.rounds.toFixed(2)} whole rounds, ${(g.travel * 1000).toFixed(0)} mm, behind on ${g.behind} ticks, at the end ${(g.end * 1000).toFixed(1)} mm from its place`;
+    console.log(`MEASURED the table alone, a camera in the right hand taken at 20 mm a tick straight to Vince's seat's axis at 1.0 m, his head upright, then the hand at a new place each tick for 120 ticks within 5 mm of the axis, then still 200 ticks; read from the tick the hand is in him. Headset: UNKNOWN.\n  anywhere within 5 mm (the row's bar: less than one whole round): ${say(anywhere)}\n  hopping 5 mm to one side and the other across the hand's way (printed, no bar): ${say(across)}\n  hopping 5 mm on and back along the hand's way (printed, no bar): ${say(along)}`);
+    expect(anywhere.held, "the camera is in the hand").toBe(true);
+    expect(anywhere.rounds, "anywhere within 5 mm of his axis: whole rounds the camera turns round his axis").toBeLessThan(1);
+  }, 60000);
+
   // LETGO'S WAYS AGAINST HIS HEAD (the lead's B3042 (4), B3065 (4)). A thing one of the five lets go where no
   // fall is let goes to its home on a computed way (letgo.ts, liftedWay): straight, or up, level and down, round
   // a man's post (roundMen). The way is not read against his drawn head. Here the keys are held beside Vince's
