@@ -2262,3 +2262,75 @@ Beside the count, deciding nothing: of the page's nine dots at this frame (rough
 The row and the page pull apart on film: the row counts 31 where the page's film mask shows 0 dots on the head at this frame. So the row is of what the
 piece's make can change (how many of its triangles stand so), not of what one frame shows; the frame's count stays above, as ruled, and stays the bar.
 What lets one sample through is still UNKNOWN. One frame, one tick, one man: Donnie's and Sal's poses are not written (no page was up to print them).
+
+## B3824 (2), again: Sal's head's pair of f223ba58d fitted as 3bb49e61a: UNNAMED, stays where it is (10:22 AM MT, Dec 8; B3866 (1))
+The same two commands on b92247d4b's tree, his f223ba58d (agent/sal-b3794-b2814-b2960c; over 62b89bc60 the rough file alone, skin points 2674 and 2700):
+commit 3bb49e61a50e2b6cda8d448dbfdf582361dd6621 on agent/mouth-inside-fit-73f2 (parents b92247d4b, f223ba58d). Out: film 31b9219782a0…, 5,375,784 B
+(b92247d4b's bytes); rough 1db14f4a64dc…, 3,350,536 B; 0 points through the flesh on 16 faces, both tiers.
+A FAULT of mine: Report 152 said the fit "ran by the same two commands" while the second, bytes_record.py, was still running; it ended rc 0 after the
+mail. The commit was made after it ended.
+MEASURED on the scratch merge f5d5d850c (e568d02a5 + 3bb49e61a, unpushed): tsc 0 (4.9 s); tests/table.dealjoin 5 of 5 (84.27 s);
+tests/shop.economy-stress 12 of 12 (94.88 s); tests/hands.playthrough 6 of 6 (71.13 s); the group tests/faces. 3 failed, 228 passed, 6 expected fail
+(237); the group tests/head. 26 passed, 1 expected fail (27). The three red: laugh-shapes "Sal film laugh mouth opening delta 0.1672 IOD < 0.176",
+laugh-squeeze "… 0.1672 IOD (13.81mm) < 0.176", vince-laugh-v1 "Vince rough laugh lip gap 0.2568 IOD > 0.25". Every "MEASURED … Sal" line equal to the
+run on b92247d4b's merge. A second run on the join's next tip (0ba42e74a = c833bf2be + 3bb49e61a) was killed with the turn at tests/shop.economy-stress
+(exit 143 at 21.4 s: the machine's, not a test's failure) and is not run again: the lead closed the branch (B3866 (1): 3bb49e61a unnamed, not carried;
+the next fit on a new branch from 127892bc2). Its two vitest folders in /tmp were shown to be that run's (born at the two files' starts, no vitest alive)
+and removed.
+
+## What the fit moves on the head's own skin, and Sal's eyes between two head tips (fitskin.py, fitskin2.py, eyeprint.py; 10:51 AM MT, Dec 8; no draw)
+`python3 pipeline/mouth/trials/fitskin.py <unfitted head.glb> <fitted head.glb>`: which of the head's own skin points the fit moves, at rest and in
+every shape. `fitskin2.py <unfitted> <fitted> [eyesY mm]`: NORMAL, COLOR_0, TEXCOORD_0 and the normal's steps at the matched skin points.
+`eyeprint.py <tier> <unfitted A> <fitted A> <unfitted B> <fitted B>`: the same inside the two eye boxes (the rest box of the head's points whose
+eyeBlinkLeft / Right step is over a tenth of the shape's greatest, widened 3 mm), at rest and at the blink's half, between two fitted pairs, between
+their two head tips, and between each tip and its fitted pair. The files are read out of git into /tmp and removed after.
+Asked by the join (1415) and the lead (B3874): c70989236, the join's lay of e07e39699, turns tests/scene.sal.lid-rim.browser (blink_half eyeL),
+tests/faces.sal-laugh-eye-arch (film eyeL share) and the smile row of tests/faces.smile-scowl, green on be55fc0b.
+MEASURED:
+- (a) be55fc0b's pair (film blob ede9e074, rough 8a93a493) is the fit 9795b8123 of Sal's head's builder's 5e7c5e7b2; e07e39699 is the fit of his
+  8739fea96. Two different head tips.
+- (b) between the two fitted pairs, in the eye boxes (film L: x -1.4 to 73.2, y -21.3 to 23.6, z 7.6 to 53.2 mm):
+
+| tier | points in the boxes | differ over 0.01 mm at rest (Sal's left, right) | greatest | at the blink's half (left, right) | greatest | eyeBlinkLeft's step differs | eyeBlinkRight's | NORMAL differs | TEXCOORD_0 | COLOR_0 | images |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| film | 2,255 | 170 (87, 83) | 5.062 mm | 235 (115, 120) | 5.004 mm | 80 points, 1.90 mm | 80, 2.16 mm | 414 | 68 | 0 | 5 of 7 equal |
+| rough | 2,040 | 53 (22, 31) | 5.737 mm | 253 (178, 75) | 5.737 mm | 178 points, 1.82 mm | 59, 2.64 mm | 407 | 15 | 0 | 5 of 7 equal |
+
+  Materials, textures and samplers equal; both eyeballs' bytes equal. Film only: the new pair carries a normal's step, not zero at 251 to 260 points in
+  the boxes, in mouthSmileLeft/Right and cheekSquintLeft/Right; the old pair none. The same comparison between the two UNFITTED tips gives the same
+  numbers to the digit on both tiers.
+- (c) each head tip against its own fitted pair, film and rough, both pairs: in the eye boxes 0 points differ at rest, 0 at the blink's half, 0 shapes'
+  steps differ, NORMAL, COLOR_0, TEXCOORD_0 and _PART equal at every point, the eyeballs' and the cigar's bytes equal, 7 of 7 images equal, materials
+  and the nodes' places equal. The same on 7649f817d against 127892bc2 over every skin point above rest y -35.6 mm (film 17,230 points, rough 3,748).
+- what the fit's two commands write outside the mouth's own parts (8739fea96 -> e07e39699): skin points moved at rest, film 367, rough 203 (the
+  same two counts on 7649f817d -> 127892bc2), all at the lips (x -26.9 to 33.3, y -85.4 to -75.7 mm; at most 1.000 mm), with their steps in 50 / 49 shapes and,
+  at 97 / 52 of them, NORMAL and TEXCOORD_0 (y -82.4 to -78.0 mm); the head's old inside-of-mouth points dropped and the piece put in (37,534 -> 26,221
+  points film; 6,975 -> 6,525 rough); one node, "mouth"; on film a zero normal's step for the 65 shapes where the head tip carries a normal's step in 4
+  of 69 (those four kept equal, 0 points differ). STATED from the loader's source (three 0.185, GLTFLoader.js lines 2371 to 2374): where one shape has
+  a normal's step and another has none, the loader gives the other the mesh's rest normal as its step; the zero steps are there so that it does not.
+So: the two pairs stand on different head tips and the fit leaves the eyes alone; by the lead's rule (B3874) the lid-rim row and the eye-arch row are
+Sal's head's builder's, on what changed between 5e7c5e7b2 and 8739fea96. UNKNOWN: which of his changes moves which row (no browser file is run here,
+B2057). A pointer only: the lid-rim row's moved side by the join's read is rough's left eye (181.2 -> 189.5), and rough's left box is where the blink's
+half differs most (178 of 253 points); rough carries no normal's step in either pair.
+
+## B3866: film's row 4 on the bench: the lower teeth's tops made level (lowtops.py, lowlevel.py; 10:51 AM MT, Dec 8; /tmp only, no head file in a tree)
+`python3 pipeline/mouth/trials/lowtops.py <head.glb> <shape=w,...> [--bin 2.0]`: in a pose, each lower tooth's top against the lower lip's crest seen
+from straight before, and against the row's own line. No draw. `lowlevel.py <fitted.glb> <out.glb> [--over 0] [--span 3]`: a bench copy with the lower
+teeth's tops pressed to the row's median top (rest places only). `salfinds_film.py`: salfinds.py with the film cells alone and no cell of the approved
+copy in its picture (the copy's numbers are still read, from /tmp/apcopy).
+MEASURED before any draw (lowtops, the laugh pose of lipgap.mts, 127892bc2's pair): film, 0 of 12 lower teeth stand over the lip's crest; the nearest
+(tooth 9, x +16.7 mm) is 0.95 mm under it; the canines 4 and 9 stand 0.47 and 0.66 mm over the row's line (rough 1.03 and 0.95; rough's teeth 2.6 to
+4.9 mm under the crest). The copy's lower strip is 69 px under an upper row of 92 (0.75 of its width); the film's 8 px under 270 (0.03).
+The trial FL: film head dd4b91b2, teeth 4 to 9 pressed down 0.42, 0.17, 0.10, 0.40, 0.24, 0.83 mm (198 points). One draw, film, front and seat, F1.03
+f124 (load 0.07, 6,804 MB free at its start).
+
+| cell | row 4 before | row 4 after | bar |
+|---|---|---|---|
+| film front | 1 px over 8 = 0.125 | no lower row (0 px) | at most 0.031: NOT MET (nothing to read) |
+| film seat | 3 px over 36 = 0.083 | 1 px over 28 = 0.036 | NOT MET by 0.005 |
+
+Rows 1 and 5 unchanged (front notch 0.004, rise 0.170); row 3 on the front goes red with it (no lower row). Whole front frame: 35 px differ by more
+than 8, all at x 612 to 622, y 663 to 666. SEEN at 6x (frame box 540,620-690,690): the pale chip on the lip's edge in the base cell is absent in the
+trial's; a thin pale line near the right edge stands in both.
+What it says: level tops take the sliver away and leave no lower strip. A strip as the copy's needs the row about 1 mm and more over the lip's crest
+across its width: the row's height or the lip's, not its evenness. Nothing in the fit is changed; a knob for it is a recipe change by lot (B3532 (1)).
