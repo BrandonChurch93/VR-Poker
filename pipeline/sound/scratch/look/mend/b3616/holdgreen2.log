@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/tools.sampler.test.ts (40 tests) 19417ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2213ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  2643ms
+     ✓ lowers the one gain of the whole sound until the peak read back after the coder is at or under the limit  301ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  2785ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  9781ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  846ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  452ms
+ ✓ |unit| tests/livesound.gagids.test.ts (3 tests) 13ms
+
+ Test Files  2 passed (2)
+      Tests  42 passed | 1 expected fail (43)
+   Start at  13:03:52
+   Duration  52.04s (transform 1.91s, setup 0ms, import 52.07s, tests 19.43s, environment 0ms)
+

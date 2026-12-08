@@ -1,0 +1,28 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1189ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 627 lines on the list, 627 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2540ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2130ms
+ ✓ |unit| tests/livesound.player.test.ts (43 tests) 1724ms
+     ✓ plays the static of the radio's gap through the same small speaker, at the beds' level less its trim (M57)  484ms
+stdout | tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it
+The first load of the shipped list (first set): 1.72 MB of the button's share, 1.88 MB fetched in all when the button's share was in; 20.81 MB when nothing was left to load; 5 music items on the list, 5 not fetched.
+
+ ✓ |unit| tests/livesound.radio.test.ts (9 tests) 2871ms
+     ✓ gives the same order for the same seed and another for another seed  889ms
+     ✓ brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room  1131ms
+     ✓ holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it  440ms
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at the place in its file the night has come to: held 30 ticks here, it starts 500 ms into its file
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 500 ms into its file (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (5 tests) 155ms
+
+ Test Files  5 passed (5)
+      Tests  97 passed (97)
+   Start at  13:42:45
+   Duration  3.89s (transform 1.02s, setup 0ms, import 1.54s, tests 8.48s, environment 1ms)
+

@@ -357,6 +357,7 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
         source: "extinguisher",
         key: "ext.blast",
         action: "play",
+        loop: true,
       },
     ]);
     expect(engine.recovery.room.flareLitUntilTick).toBeNull();

@@ -380,3 +380,31 @@ describe("a fingertip against the card", () => {
     expect(resting).toEqual([]);
   });
 });
+
+// NO HAND JUMPS INTO THE FRAME (the lead's B3642 (2), Dec 8, 2026, from the hands' unit's find). A take holds the
+// world before its first step (state 0) and draws frame 0 from it; the live page draws that state too, standing
+// still, before Sit down. The script began at its own rest whatever the world held, so both wrists stepped
+// 120.9 mm on tick 1, between a take's frame 0 and frame 1. The bar is the hands' 60 mm a tick, by the lead's word.
+describe("the card's scripted hands begin where the world has the wrists (B3642 (2))", () => {
+  const MOST_WRIST_STEP_MM = 60;
+  const FIRST_TICKS = 120;
+  it.each(cardPlayNames())("shop.card.%s: over the take's first 120 ticks no wrist steps more than 60 mm in one tick, the step from the world's state before the first tick counted", (name) => {
+    const take = makeWorldTake({ preset: presetOfCardPlay(name), ticks: FIRST_TICKS });
+    let big = { mm: 0, tick: 0, side: "left" as HandSide };
+    const first: string[] = [];
+    for (let t = 1; t <= FIRST_TICKS; t++) {
+      const before = worldAt(take, t - 1);
+      const after = worldAt(take, t);
+      for (const side of ["left", "right"] as const) {
+        const mm = far(after.hands[side].wrist.p, before.hands[side].wrist.p) * 1000;
+        if (mm > big.mm) big = { mm, tick: t, side };
+        if (t <= 2) first.push(`tick ${t} ${side} ${mm.toFixed(1)} mm`);
+      }
+    }
+    const w0 = worldAt(take, 0);
+    const told = `shop.card.${name}: state 0 (before the first step) left wrist (${w0.hands.left.wrist.p.map((v) => v.toFixed(3)).join(", ")}), tracked ${w0.hands.left.tracked}, right (${w0.hands.right.wrist.p.map((v) => v.toFixed(3)).join(", ")}), tracked ${w0.hands.right.tracked}; ${first.join("; ")}; the largest step of a wrist over ticks 1 to ${FIRST_TICKS}: ${big.mm.toFixed(1)} mm, the ${big.side} wrist on tick ${big.tick}`;
+    console.log(`MEASURED ${told}`);
+    expect(big.mm, told).toBeLessThanOrEqual(MOST_WRIST_STEP_MM);
+  });
+});
+

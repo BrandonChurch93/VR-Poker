@@ -786,12 +786,20 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
  * when the hand goes faster than half of that: then by `gain` times the hand's own step, so that it comes
  * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
  */
-export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
+export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14, postPace: 1.15, sideHeldM: 0.072 } as const;
 /** heldRound's: is the thing at (x, y, z) in this head, with each of its `parts` (three numbers a part, from its own middle) read as the thing's own outline there. */
 const partsMeet = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
   if (parts === null) return headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK);
   for (let k = 0; k < parts.length; k += 3) {
     if (headMeets(hd, x + parts[k], z + parts[k + 2], y + parts[k + 1] - half, y + parts[k + 1] + half, radius, HEAD_SLACK)) return true;
+  }
+  return false;
+};
+/** heldRound's: is the thing at (x, y, z), or one of its `parts`, in this man's post: under `top` (his shoulders with his head said, else at every height), nearer his seat's axis than his post and its own radius, as `keepOut` reads it. */
+const partsInPost = (m: { readonly x: number; readonly z: number; readonly r: number }, top: number, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
+  if (parts === null) return y - half < top - POST_TOP_SLACK && hyp2(x - m.x, z - m.z) < m.r + radius;
+  for (let k = 0; k < parts.length; k += 3) {
+    if (y + parts[k + 1] - half < top - POST_TOP_SLACK && hyp2(x + parts[k] - m.x, z + parts[k + 2] - m.z) < m.r + radius) return true;
   }
   return false;
 };
@@ -818,13 +826,22 @@ const partsClear = (p: Readonly<Vec3>, half: number, radius: number, heads: read
  * written anew and true given back; else `out` is left as it is. Nothing is made here.
  * With `parts` (the fan's cards: three numbers a part, from the thing's own middle), the thing is all of them,
  * each with the outline `half` and `radius`: it is in a head, or in a solid, where one of them is.
+ * AND ROUND HIS POST UNDER HIS SHOULDERS (Dec 8, 2026): under his shoulders a man is his post, and the hand
+ * through his seat's axis put the thing at the post's far side in one tick as it did at his head (the fan
+ * 441.8 to 608.8 mm, tests/table.throwman). The same is done at his post, round his seat's axis; a head is
+ * read first. His post is wider than his head and the way round it longer: round his post it goes by
+ * `postPace` times `stepM`. And a side once taken is held: with `sits` (where the hand has the thing, before it
+ * is kept out) within `sideHeldM` of his seat's axis, seen from above, where the nearest side swings round
+ * from tick to tick, it goes on the way `side` says (1 or -1: the way it went round his post on the tick
+ * before; 0 for none) and does not turn back. Given back: 0 when `out` is left as it is; 2 or 3 when it went
+ * round a post, the one way or the other (the caller keeps it as `side` 1 or -1); 1 else.
  */
-export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null): boolean => {
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null, sits: Readonly<Vec3> | null = null, side = 0): 0 | 1 | 2 | 3 => {
   const ox = out[0];
   const oy = out[1];
   const oz = out[2];
   const far = hyp2(ox - was[0], oz - was[2]);
-  if (!(far > stepM)) return false;
+  if (!(far > stepM)) return 0;
   const heads = headSolidsOf(headsSaid);
   const level = Math.abs(oy - was[1]) <= stepM;
   const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
@@ -878,21 +895,61 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     out[0] = cx + ux * hi;
     out[2] = cz + uz * hi;
     // In his post, another head, a wall or a top there: as `keepOut` put it.
-    if (partsClear(out, half, radius, heads, parts)) return true;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
     out[0] = ox;
     out[2] = oz;
-    return false;
+    return 0;
   }
-  if (!lagging) return false;
-  // Round his head and not yet in the hand: straight on toward it.
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    // His post goes up to his shoulders with his head said, else to every height (keepOut).
+    const top = i < heads.length && heads[i].on ? heads[i].y - heads[i].up : Infinity;
+    const dWas = hyp2(was[0] - m.x, was[2] - m.z);
+    if (!(dWas > 1e-6)) continue;
+    // It was at his post's side: one step nearer his seat's axis it is in the post.
+    const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
+    if (!partsInPost(m, top, was[0] + (m.x - was[0]) * near, oy, was[2] + (m.z - was[2]) * near, half, radius, parts)) continue;
+    // And the straight way to where it is put goes through his post.
+    let through = false;
+    for (let k = 1; k < n && !through; k++) through = partsInPost(m, top, was[0] + ((ox - was[0]) * k) / n, oy, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
+    if (!through) continue;
+    const a0 = Math.atan2(was[2] - m.z, was[0] - m.x);
+    let turn = Math.atan2(oz - m.z, ox - m.x) - a0;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    else if (turn <= -Math.PI) turn += 2 * Math.PI;
+    // The side taken is held while the hand is at his seat's axis.
+    if (side !== 0 && sits !== null && turn * side < 0 && hyp2(sits[0] - m.x, sits[2] - m.z) <= HELD_ROUND.sideHeldM) turn += side * 2 * Math.PI;
+    const way = turn < 0 ? 3 : 2;
+    const most = (stepM * HELD_ROUND.postPace) / dWas;
+    if (turn > most) turn = most;
+    else if (turn < -most) turn = -most;
+    const ux = Math.cos(a0 + turn);
+    const uz = Math.sin(a0 + turn);
+    let lo = 0;
+    let hi = m.r + radius + reach + HELD_ROUND.stepM;
+    for (let k = 0; k < HELD_ROUND.halvings; k++) {
+      const mid = (lo + hi) / 2;
+      if (partsInPost(m, top, m.x + ux * mid, oy, m.z + uz * mid, half, radius, parts)) lo = mid;
+      else hi = mid;
+    }
+    out[0] = m.x + ux * hi;
+    out[2] = m.z + uz * hi;
+    // In a head, a wall or a top there: as `keepOut` put it.
+    if (partsClear(out, half, radius, heads, parts)) return way;
+    out[0] = ox;
+    out[2] = oz;
+    return 0;
+  }
+  if (!lagging) return 0;
+  // Round his head or his post and not yet in the hand: straight on toward it.
   out[0] = was[0] + ((ox - was[0]) * stepM) / far;
   out[2] = was[2] + ((oz - was[2]) * stepM) / far;
   out[1] = was[1] + ((oy - was[1]) * stepM) / far;
-  if (partsClear(out, half, radius, heads, parts)) return true;
+  if (partsClear(out, half, radius, heads, parts)) return 1;
   out[0] = ox;
   out[1] = oy;
   out[2] = oz;
-  return false;
+  return 0;
 };
 
 // ---- making and waking ----

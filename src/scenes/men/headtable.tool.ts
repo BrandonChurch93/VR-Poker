@@ -4,11 +4,12 @@
 // eyes, in the head root's own axes. `--check` writes nothing and fails when a file on disk is not what it would
 // write. The lead's rulings B2943 (2), B2948 and B3338 (1): world.men.<man>.headDrawn (src/scenes/men/headsum.ts).
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "../../core/config";
-import type { HeadTable } from "./headsum";
+import { readPerformance } from "../../faces/performance";
+import { LINE_ACCENT_KINDS, type HeadTable } from "./headsum";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");
@@ -23,7 +24,36 @@ const blobOf = (file: string): string => execFileSync("git", ["hash-object", joi
 const r6 = (x: number): number => Math.round(x * 1e6) / 1e6 + 0;
 const r5 = (x: number): number => Math.round(x * 1e5) / 1e5 + 0;
 
-type Read = Omit<HeadTable, "about" | "from" | "roughApart">;
+type Read = Omit<HeadTable, "about" | "from" | "roughApart" | "linesHz" | "lines">;
+
+/**
+ * The lines a man says, as HeadTable.lines holds them, read from public/faces on this machine (the lead's B3455 (2),
+ * B3525 (2); Sal's the same way: src/scenes/sal/built/headsteps.tool.ts, `linesOnDisk`). A file that is not the
+ * file of the line it is named for, or whose frames a second are not the others', is an error.
+ */
+export const linesOnDisk = (name: "Vince" | "Donnie"): { hz: number; lines: Record<string, number[]> } => {
+  const dir = join(repo, "public", "faces");
+  const lines: Record<string, number[]> = {};
+  let hz = 0;
+  for (const file of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+    const raw = JSON.parse(readFileSync(join(dir, file), "utf8")) as { man?: unknown; accents?: unknown };
+    if (raw.man !== name || !Array.isArray(raw.accents)) continue;
+    const p = readPerformance(raw, (words) => {
+      throw new Error(`headtable: ${words}`);
+    });
+    if (!p || `${p.id}.json` !== file) throw new Error(`headtable: public/faces/${file} is not the file of the line it is named for`);
+    if (hz && p.hz !== hz) throw new Error(`headtable: public/faces/${file} has ${p.hz} frames a second, the lines before it ${hz}`);
+    hz = p.hz;
+    const row: number[] = [p.frames];
+    for (const a of p.accents) {
+      const kind = (LINE_ACCENT_KINDS as readonly string[]).indexOf(a.kind);
+      if (kind >= 0) row.push(kind, a.frame, a.amount, a.rise, a.fall);
+    }
+    lines[p.id] = row;
+  }
+  if (!hz) throw new Error(`headtable: no line of ${name} in public/faces`);
+  return { hz, lines };
+};
 
 /** What one tier's files give. A bone over his head that a performance moves, or a part that is not where this reading takes it to be, is an error. */
 const readOf = async (man: (typeof HEAD_TABLE_MEN)[number], tier: Tier): Promise<Read> => {
@@ -189,10 +219,18 @@ export const headTableText = async (man: (typeof HEAD_TABLE_MEN)[number]): Promi
     "from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and " +
     "half sizes stand off, metres, and (`lateM`) the most a length of `late` differs in the film body. `late`: what his reach counts the late steps of a push's " +
     "clip from (src/scenes/men/reach.ts, `lateTable`; src/scenes/men/latestep.ts), from the ROUGH body on his seat (the tier the game's page draws). " +
+    "`linesHz`, `lines`: the lines he says, by id, from public/faces: the file's frames, then five numbers for each nod, lift and beat of it (the kind's " +
+    "place in that list, the frame, the amount, the rise, the fall), which the face player lays on his head's pitch and his breath (the lead's B3455 (2)). " +
     "tests/men.headdrawn.test.ts holds it equal to the files.";
   const from = Object.fromEntries((["body", "head"] as const).flatMap((part) => (["film", "rough"] as const).map((tier) => [`${part}.${tier}`, `${partFile(man, part, tier)} blob ${blobOf(partFile(man, part, tier))}`])));
-  const table: HeadTable = { about, from, ...film, late: rough.late, roughApart };
-  return `${JSON.stringify(table, null, 1)}\n`;
+  const said = linesOnDisk(man === "vince" ? "Vince" : "Donnie");
+  const table: HeadTable = { about, from, ...film, late: rough.late, roughApart, linesHz: said.hz, lines: {} };
+  // The lines last, a line a row: the rest as before.
+  const text = JSON.stringify(table, null, 1);
+  const end = ' "lines": {}\n}';
+  if (!text.endsWith(end)) throw new Error(`${man}: the table's text does not end with its lines`);
+  const rows = Object.entries(said.lines).map(([id, row]) => `  ${JSON.stringify(id)}: ${JSON.stringify(row)}`);
+  return `${text.slice(0, -end.length)} "lines": {\n${rows.join(",\n")}\n }\n}\n`;
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

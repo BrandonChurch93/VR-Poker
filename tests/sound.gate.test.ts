@@ -11,6 +11,9 @@ import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// @ts-expect-error plain .mjs modules, no types
+import { thirdHoldOf } from "../pipeline/sound/lib/thirdhold.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const J = (f: string) => JSON.parse(readFileSync(join(root, f), "utf8"));
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
@@ -125,11 +128,15 @@ describe("the Phase 5 gate's table, counted again", () => {
     const calls = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? s.keep : s.takes);
     const label = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? "piece" : "take");
     const passed = (n: string) => n.lastIndexOf("checks passed") > n.lastIndexOf("check not passed");
-    const mine = (s: (typeof shop)[number], n: number) => ledger.notes.filter((r) => r.id === s.id && new RegExp(`\\b${label(s)} ${n} of\\b`).test(r.note));
+    // A third take on the lead's word (its note begins "third take of the row") is read with the row's first take.
+    // One the lead holds (pipeline/sound/lib/thirdhold.mjs; B3628: rocket.launch) is not through though its note
+    // says the checks passed: nothing of it ships, and its credits are counted with the held.
+    const isThird = (n: string) => /^third take of the row\b/.test(n);
+    const mine = (s: (typeof shop)[number], n: number) => ledger.notes.filter((r) => r.id === s.id && (new RegExp(`\\b${label(s)} ${n} of\\b`).test(r.note) || (label(s) === "take" && n === 1 && isThird(r.note))));
     const isRemake = (n: string) => /^remake of (take|piece)/.test(n);
-    const isThrough = (s: (typeof shop)[number], n: number) => mine(s, n).some((r) => passed(r.note));
+    const isThrough = (s: (typeof shop)[number], n: number) => mine(s, n).some((r) => passed(r.note) && !(isThird(r.note) && thirdHoldOf(s.id, n)));
     // Held for good: the take and its one remake are both paid for and neither passed. No call is owed for it.
-    const isHeld = (s: (typeof shop)[number], n: number) => !isThrough(s, n) && mine(s, n).some((r) => !isRemake(r.note)) && mine(s, n).some((r) => isRemake(r.note));
+    const isHeld = (s: (typeof shop)[number], n: number) => !isThrough(s, n) && mine(s, n).some((r) => !isRemake(r.note) && !isThird(r.note)) && mine(s, n).some((r) => isRemake(r.note));
     const numbers = (s: (typeof shop)[number]) => Array.from({ length: calls(s) }, (_, i) => i + 1);
     const owed = (s: (typeof shop)[number]) => numbers(s).filter((n) => !isThrough(s, n) && !isHeld(s, n)).length;
     const waits = shop.filter((s) => owed(s) > 0);

@@ -121,7 +121,7 @@ export const heldCostsOf = (text, ids) => {
   const col = (name) => head.indexOf(name);
   const [iRow, iCharged, iNote] = [col("row_id"), col("credits_charged"), col("note")];
   if (iRow < 0 || iCharged < 0 || iNote < 0) throw new Error(`The ledger has no column row_id, credits_charged or note; its first line is: ${head.join(",")}`);
-  const out = new Map(ids.map((id) => [id, { calls: 0, takes: 0, remakes: 0, creditsCharged: 0, failed: 0, checksNotPassed: [], lines: [] }]));
+  const out = new Map(ids.map((id) => [id, { calls: 0, takes: 0, remakes: 0, thirds: 0, thirdsFailed: 0, creditsCharged: 0, failed: 0, checksNotPassed: [], lines: [] }]));
   rows.forEach((r, i) => {
     const e = out.get(r[iRow]);
     if (!e || i === 0) return;
@@ -130,10 +130,13 @@ export const heldCostsOf = (text, ids) => {
     e.lines.push(i + 1);
     if (/^remake of take \d+/.test(note)) e.remakes += 1;
     else if (/^take \d+/.test(note)) e.takes += 1;
+    // A third take on the lead's word (the ledger's row begins "third take of the row"; pipeline/sound/lib/thirdword.mjs).
+    const third = /^(third|fourth|fifth) take of the row\b/.test(note);
+    if (third) e.thirds += 1;
     const charged = Number(r[iCharged]);
     if (Number.isFinite(charged)) e.creditsCharged += charged;
     const not = /check not passed: ([^;]+);/.exec(note);
-    if (not) { e.failed += 1; if (!e.checksNotPassed.includes(not[1].trim())) e.checksNotPassed.push(not[1].trim()); }
+    if (not) { e.failed += 1; if (third) e.thirdsFailed += 1; if (!e.checksNotPassed.includes(not[1].trim())) e.checksNotPassed.push(not[1].trim()); }
   });
   return out;
 };
@@ -148,7 +151,11 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const heldWordsOf = (row, cost) => {
   if (!cost) return `${row.id}: waiting. No file of it ships. The ledger (${LEDGER}) is not on this tree: why, and what it cost, UNKNOWN.`;
   if (!cost.calls) return `${row.id}: waiting. No file of it ships. The ledger (${LEDGER}) has no call for it: nothing was bought for it.`;
-  const all = cost.failed === cost.calls && cost.checksNotPassed.length === 1 && cost.remakes === cost.takes && cost.takes > 0;
-  const why = all ? `Every take and its one remake failed the check "${cost.checksNotPassed[0]}"` : `${cost.failed} of its ${plural(cost.calls, "call")} failed a check${cost.checksNotPassed.length ? ` (${cost.checksNotPassed.map((c) => `"${c}"`).join(", ")})` : ""}`;
-  return `${row.id}: waiting. ${why} (${plural(cost.takes, "take")}, ${plural(cost.remakes, "remake")}). Cost: ${plural(cost.creditsCharged, "credit")} charged, for ${plural(cost.calls, "call")}.`;
+  // A third take on the lead's word is told apart: it is no take and no remake of the kit's two buys.
+  const thirds = cost.thirds ?? 0;
+  const thirdsFailed = cost.thirdsFailed ?? 0;
+  const all = cost.failed - thirdsFailed === cost.calls - thirds && cost.checksNotPassed.length === 1 && cost.remakes === cost.takes && cost.takes > 0;
+  const ofThird = !thirds ? "" : thirdsFailed === thirds ? `, and so did ${plural(thirds, "third take")} bought on the lead's word` : `; ${plural(thirds, "third take")} bought on the lead's word passed the checks as they stand and does not ship (it is held: the row's record says why)`;
+  const why = all ? `Every take and its one remake failed the check "${cost.checksNotPassed[0]}"${ofThird}` : `${cost.failed} of its ${plural(cost.calls, "call")} failed a check${cost.checksNotPassed.length ? ` (${cost.checksNotPassed.map((c) => `"${c}"`).join(", ")})` : ""}`;
+  return `${row.id}: waiting. ${why} (${plural(cost.takes, "take")}, ${plural(cost.remakes, "remake")}${thirds ? `, ${plural(thirds, "third take")}` : ""}). Cost: ${plural(cost.creditsCharged, "credit")} charged, for ${plural(cost.calls, "call")}.`;
 };

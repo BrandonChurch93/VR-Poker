@@ -12,7 +12,7 @@ on a side when a row fails with it changed to that side.
 | Constant | Value | What it says | Changed to | Rows of tests/shop.by-hands.test.ts that fail |
 | --- | --- | --- | --- | --- |
 | `HAND_LENGTH_M` | 0.2 m | Fingers that close with the wrist no further than this from a man's own glass have closed on it | 0.02 | "the hand closes on Vince's / Donnie's / Sal's own glass …: hands.grab.glass.<man> once" (3) |
-| `HEAD_TOUCH_M` (A STAND-IN, see below; Vince and Donnie alone since the zones read Sal as drawn) | 0.13 m | A real wrist no further than this from the middle of a man's built head is on his head, held back or not | 0.02 | "a pat on Sal's bald head", "Donnie's hair messed up" (2) |
+| `HEAD_TOUCH_M` (A STAND-IN; GONE Dec 8, 2026, B3339: see THE STAND-INS WENT OUT below) | was 0.13 m | A real wrist no further than this from the middle of a man's built head was on his head, held back or not | 0.02 | the rows are led to the head as drawn now and read `HEAD_MARGIN_M` |
 | | | | 0.6 | "a hand … a hand's breadth clear over Sal's crown … nothing is heard", "a slap on Vince's cheek", "an open hand that comes fast to the cheek of the built Vince", "the hand closes on Sal's own glass" (4) |
 | `FAST_HAND_MPS` | 2 m/s | At or over this speed a hand that lands is a slap (open) or a fist (closed); under it a pat | 20 | "a slap on Vince's cheek", "a fast closed fist at Vince's face", "an open hand that comes fast to the cheek of the built Vince" (3) |
 | | | | 0.01 | "Donnie's hair messed up", "a hand that … rests at the height of Sal's mouth is a pat" (2) |
@@ -53,14 +53,14 @@ default of the shop's builder, the lead's to move.
 
 | Constant | Value | What it says | Where it comes from | Rows of tests/shop.by-hands.test.ts that hold it |
 | --- | --- | --- | --- | --- |
-| `MUSTACHE_REACH_M` | 0.1 m | Clippers no further than this from Donnie's mouth cut his mustache, else his mullet | A trial's bar (B3301 (1)(b)). Its measure, his nose's underside to his lip on the head as built, is 17.7 mm (film) and 14.3 mm (rough), given Dec 8, 1:54 AM MT; the number does not follow it today (the paragraph DONNIE'S HEAD'S NUMBERS below). MEASURED Dec 7, 11:05 PM MT: under his nose 26 mm from his mouth, at the top of his head 168 mm | "the clippers run under Donnie's nose cut his mustache"; "clippers already running, brought under Donnie's nose"; "at the height of the top of Donnie's head … cut his mullet" (seen failing with the reach tried at 0.25) |
+| `MUSTACHE_REACH_M` (A STAND-IN; GONE Dec 8, 2026, B3339) | was 0.1 m | Clippers no further than this from `world.men.Donnie.mouth` cut his mustache, else his mullet | A trial's bar (B3301 (1)(b)); old 0.1, new: none, his mustache is his own box on his head as drawn (DONNIE'S MUSTACHE IS ON HIS HEAD AS DRAWN below) | the rows of his mustache as drawn |
 | `CLIPPERS_BLADE_M` | 0.06 m | The middle of the clippers to the far edge of the blade | MEASURED from `src/shop/props3d.ts`, `buildClippers`: 0.059 | the three below, through the sum |
-| `CLIPPERS_CUT_REACH_M` | `HEAD_TOUCH_M + CLIPPERS_BLADE_M` (0.19 m) | Running clippers cut a man's hair only within this of it (B3301 (4)) | A sum: the ball of a head plus the blade | "running clippers brought over Donnie's / Vince's / Sal's head cut nothing until they are within CLIPPERS_CUT_REACH_M of his hair, and then cut it once" (3). The rows hold a bar of their own, 0.19 m: seen failing Dec 8, 12:56 AM MT with the blade tried at 0.3 (a cut 399 to 427 mm off) and at -0.1 (no cut) |
+| `CLIPPERS_CUT_REACH_M` (A STAND-IN; GONE Dec 8, 2026, B3339) | was `HEAD_TOUCH_M + CLIPPERS_BLADE_M` (0.19 m) | Running clippers cut the hair of a man whose head was not given as drawn only within this of `world.men.<man>.head` (B3301 (4)) | A sum: the ball of a head plus the blade | The rows are "running clippers brought to Donnie's / Vince's / Sal's crown as drawn cut nothing until the blade (CLIPPERS_BLADE_M) reaches the skin of his head as drawn, and then cut it once" (3). Before: the rows held a bar of their own, 0.19 m: seen failing Dec 8, 12:56 AM MT with the blade tried at 0.3 (a cut 399 to 427 mm off) and at -0.1 (no cut) |
 
 SAL'S HAIR IS ON HIS HEAD AS DRAWN (the lead's B3370, Dec 8, 2026). Where a man's head is given as drawn
-(`world.men.<man>.headDrawn`; Sal's today) running clippers are at his hair inside the ellipsoid of that head grown
+(`world.men.<man>.headDrawn`; Sal's then, all three since the men's 8ff99f92) running clippers are at his hair inside the ellipsoid of that head grown
 by `CLIPPERS_BLADE_M` (0.06 m) on every axis, asked for under the gate of `DRAWN_HEAD_ASK_M`. Not the middle of his
-head as drawn with `CLIPPERS_CUT_REACH_M`: his half sizes are 164.3, 242.9 and 182.1 mm, so 0.19 m from the middle is
+head as drawn with the 0.19 m of the stand-in (`CLIPPERS_CUT_REACH_M`, gone): his half sizes are 164.3, 242.9 and 182.1 mm, so 0.19 m from the middle is
 53 mm under the top of his head. MEASURED Dec 8, 1:23 to 1:42 AM MT (tests/shop.drawnhead-asks.test.ts, his staged
 serve and take-off, 888 ticks): with the stand-in, clippers 0.15 m over the middle of his head as drawn were not at
 his hair on 417 ticks and cut six times; clippers 30 mm past the top of his head as drawn were at his hair on no
@@ -83,11 +83,37 @@ left, +y up, +z out of the face; the root 0, 0, 0.072 from its parent). The nose
 (-0.0552, -0.1000, 0.0078) to (0.0565, -0.0612, 0.0398), middle (0.0006, -0.0806, 0.0238). The hair's box, film:
 (-0.1285, -0.1626, -0.2564) to (0.1280, 0.1768, 0.0201); the hair under y -0.040 (his cut, not a rule): middle
 (-0.0003, -0.1013, -0.1916), half sizes 0.1282, 0.0613, 0.0607. UNKNOWN from him: the head's place in the room.
-`MUSTACHE_REACH_M` does NOT follow the nose-to-lip measure today (old 0.1, new 0.1): that measure is the height of
+`MUSTACHE_REACH_M` (gone since, B3339) did NOT follow the nose-to-lip measure (old 0.1, new 0.1): that measure is the height of
 the band on his skin, the number is the reach of the clippers' middle from a loose stand-in mouth. MEASURED 2:09 AM
 MT with it tried at 0.0177 and at 0.0263: both rows of the clippers under his nose fail (the hands bring them to
 98 mm from his mouth at the cut). What follows the head is the rule: the two boxes above grown by the blade, read
 through his head as drawn in the world, in the stand-ins' own commit (B3339 (2)).
+
+DONNIE'S MUSTACHE IS ON HIS HEAD AS DRAWN (the lead's B3339 and B3452, Dec 8, 2026; the men's builder's 8ff99f92
+writes `world.men.Donnie.headDrawn` and `world.men.Vince.headDrawn`). `zoneOf` reads the place of the clippers in
+the node `donnie_head`: the turn `q` undone from the middle `p`, `middleOwn` of `src/scenes/donnie/built/head.json`
+put back, `DONNIE_HEAD_NODE_Z_M` (0.072 m, the node's own translation in both files) taken off. Inside
+`DONNIE_MUSTACHE_BOX_M` (the box above) grown by `CLIPPERS_BLADE_M` on every side it is his mustache, else his
+mullet. Whether a cut is heard at all is every man's rule: the clippers inside the ellipsoid of his head as drawn
+grown by the blade, or at Donnie's mustache. The hair's box above is NOT read by the shop yet. STATED, a sum from
+his numbers and not a run: on the middle of his back the mullet's box ends 53 mm outside the ellipsoid at its
+lowest, and clippers 30 mm behind that tip stand 4 mm outside the ellipsoid grown by the blade, so they would cut
+nothing; UNKNOWN until a row plays it (the row is the next one written, red first if the run agrees).
+MEASURED Dec 8, 2026, night.later seed 1987:
+- 2:51 AM MT, 6,000 ticks: the stand-in mouth (`world.men.Donnie.mouth`) stands 27.9 to 337.5 mm from the middle of
+  his mustache as drawn (111.9 mm on tick 30); the middle of his head as drawn stands at most 113.4 mm from his eyes
+  of the layout (Vince's 166.1 mm, Sal's 253.2 mm in those ticks; `DRAWN_HEAD_LEAN_M` is 0.42 m).
+- 2:55 AM MT, red before the mend: the clippers led to 0.03 m before his upper lip as drawn were held by the hands
+  50 mm before the box of his mustache, 187 mm from the stand-in mouth; the shop heard `use.clippers.mullet.donnie`.
+  After: `use.clippers.mustache.donnie`, once. Running clippers brought there: the mustache, 59 mm outside the box.
+- 2:56 AM MT, the growth of the box tried at 0.03 (the first row red) and at 0.12 (the forehead's row, 97 mm
+  outside the box, and the brought-in row red).
+- 2:33 AM MT, red with the men's branch under the shop's and no change of the shop: the two rows that led running
+  clippers to 0.15 m over `world.men.<man>.head` for Vince and Donnie (their hair is read at the skin of the head as
+  drawn once it is given, B3404 (2)(a)); they are led to the crown as drawn now, as Sal's is.
+Where Donnie's head is not given as drawn nothing of his is cut (the stand-in, `MUSTACHE_REACH_M` of
+`world.men.Donnie.mouth`, went out in the stand-ins' own commit: THE STAND-INS WENT OUT below). UNKNOWN: the
+mustache's box of the rough head (his head's builder gave the film's).
 
 MEASURED Dec 8, 2026, 12:44 AM MT, before the reach (a cut was heard when running clippers came within
 `HEAD_REACH_M`, 0.4 m, of a man's eyes of the layout): 442 mm (Donnie), 416 mm (Vince), 399 mm (Sal) from the middle
@@ -105,7 +131,8 @@ seat, and the hands give no man for a hand on the felt or the rail.
 `world.men.<man>.headDrawn = { p, q, halfM, radiusM }` (Sal, by Sal's second) is read by that instead: a real wrist
 inside the ellipsoid of half sizes `halfM` about `p`, turned by `q`, grown by `HEAD_MARGIN_M` on every axis, is on
 his head; crown, cheek and pat are parted along the drawn head's own up (`CROWN_OVER_EYES_M`, `CHEEK_BELOW_EYES_M`
-from `p`). Vince and Donnie write no `headDrawn` and are read as before, by `HEAD_TOUCH_M` of `world.men.<man>.head`.
+from `p`). Vince and Donnie wrote no `headDrawn` then and were read by `HEAD_TOUCH_M` of `world.men.<man>.head`;
+they write one since the men's 8ff99f92 and are read as Sal is (THE STAND-INS WENT OUT below).
 
 | Constant | Value | What it says | Changed to | Rough rows of tests/shop.drawnhead.test.ts that fail | Film rows that fail |
 | --- | --- | --- | --- | --- | --- |
@@ -171,7 +198,73 @@ UNKNOWN: any other move of his that leans his head further than the take-off doe
 take-off are read. The named fallback if a third move breaks the bound (B3240 (3)): a held thing asks with no
 first look (the gate-free road), not taken today.
 
-## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2), for Vince and Donnie alone
+## DONNIE'S MULLET HANGS BEHIND HIS HEAD AS DRAWN (the lead's B3452 and B3482, 5; Dec 8, 2026)
+
+`headDrawn.halfM` is the box of the head's SKIN; his hair reaches further back. His head's builder's measure
+(agent/head-donnie cceda017, the film head at rest, in the node `donnie_head`): the hair under y -0.040 has its
+middle at (-0.0003, -0.1013, -0.1916) and half sizes 0.1282, 0.0613, 0.0607, so its back stands at z -0.2523,
+157 mm behind the middle of his head as drawn, where the skin's box is 142.1 mm deep. Running clippers are at
+Donnie's hair inside the ellipsoid of his head as drawn grown by `CLIPPERS_BLADE_M`, OR inside that box
+(`DONNIE_MULLET_BOX_M`) grown by `CLIPPERS_BLADE_M` on every side. No new bar: the box is his head's builder's, the
+growth is the blade. The part is his mullet there (the box of his mustache is on the other side of his head).
+
+| Row (tests/shop.by-hands.test.ts) | Seen failing | After |
+|---|---|---|
+| "running clippers brought behind Donnie's neck, 45 mm behind the back of his mullet … cut his mullet once, when the blade reaches it" | 3:14 AM MT: the blade reached his mullet (the clippers within 0.06 m of its box) on the lead's tick 118; the cut was heard on tick 141, when his head had come back to them. 3:15 AM MT with the back of the box tried at -0.2223 (the cut on tick 141) and at -0.3123 (the cut on tick 106, the clippers 116 mm from the box) | the cut on tick 118, the clippers 55 mm from the box |
+
+STATED: the hands brought the clippers to 25 mm behind the box where 45 mm was asked (the held clippers stand off
+the wrist and the hand turns a little on the way); the clay hand was held back on 0 of 60 ticks.
+
+BOTH TIERS, ONE BOX (the lead's B3505 (6): "if they differ by more than 10 mm on any side, the rule reads the tier's
+own box"). MEASURED Dec 8, 2026, 3:43 AM MT from the two files of the tree (tests/shop.by-hands.test.ts, "the box of
+his hair under y -0.040"; the film's node `hair`, the rough's points of `_PART` 6), in the node `donnie_head`:
+
+| Hair under y -0.040 | min | max | points |
+|---|---|---|---|
+| film | (-0.1285, -0.1626, -0.2523) | (0.1280, -0.0400, -0.1309) | 2,415 |
+| rough | (-0.1272, -0.1645, -0.2511) | (0.1288, -0.0403, -0.1304) | 577 |
+| apart, mm (min x, y, z; max x, y, z) | 1.3, 1.9, 1.2 | 0.9, 0.3, 0.5 | |
+
+The most is 1.9 mm, under 10 mm: the rule reads one box, the film's. Seen failing 3:44 AM MT, both rows, with the back
+of the shop's box tried at -0.2633. STATED: the rough file names no part; 6 is taken as his hair by its bounds.
+UNKNOWN still: the box of his mustache on the rough head (paint on the skin; no mesh or part of its own).
+
+WHETHER AN ARM GETS THERE (the hands' builder's print, MEASURED by him 3:41 AM MT, src/hands/sleeve.ts and reach.ts;
+no change): toward (1.073, 1.188, 0.021) the right shoulder over the seat is 1.248 m off and the left 1.554 m; by
+the model's own body (0.56 m of arm, 0.35 m of lean at the most) the right hand is 0.34 m short and the left 0.64 m.
+The hands' code holds no hand back by arm length ("the hand is where its source says, always"), so a source that
+goes there is heard. UNKNOWN: a real seated player's arm and lean; he would have to stand or lean about 0.7 m.
+A HAND THAT SHAKES ON THE EDGE between his mustache and his mullet (B3482): six crossings in 27 ticks raised
+`clip.buzz` from Donnie 5 times, the gaps 3, 7, 3, 7 ticks, and `use.clippers.skin.donnie` once (the temper takes
+the rest as one act). The page holds no rule for raising `clip.buzz` again (kit/12-SOUND.md, kit/13-SHOP.md,
+sound/sounds.json: a row of kind `loop`, "while the clippers run"), so the count holds no bar.
+
+## THE STAND-INS WENT OUT (the lead's B3339, Dec 8, 2026)
+
+All three men write `world.men.<man>.headDrawn` since the men's builder's 8ff99f92 (Vince's and Donnie's `p` within
+15 mm of the drawn head's middle on three nights since his b7923ddb, STATED by him). In a commit of their own the
+shop's rules stopped reading `world.men.<man>.head` and `world.men.Donnie.mouth`:
+
+| Gone | Was | Now |
+|---|---|---|
+| `HEAD_TOUCH_M` 0.13 m | a real wrist within it of `world.men.<man>.head` was on his head | inside the ellipsoid of his head as drawn grown by `HEAD_MARGIN_M` (0.085 m), as Sal's |
+| `CLIPPERS_CUT_REACH_M` 0.19 m | running clippers within it of `world.men.<man>.head` cut his hair | inside the ellipsoid of his head as drawn grown by `CLIPPERS_BLADE_M` (0.06 m), as Sal's (B3404: no new number) |
+| `MUSTACHE_REACH_M` 0.1 m | clippers within it of `world.men.Donnie.mouth` were at his mustache | inside his mustache's own box in the node `donnie_head`, grown by `CLIPPERS_BLADE_M` |
+| crown and cheek by the room's height over `world.men.<man>.head` | | along the drawn head's own up from `headDrawn.p` |
+
+A man whose system writes no `headDrawn`: no touch on his head and no cut is heard by the shop's own measure; the
+hands' witness (`blockedBy.man`) still names a pat on him. KEPT, each the lead's to turn: `manAt` falls to his eyes
+of the layout (the table's, not the puppet's); and the second side of the first look's gate still reads
+`world.men.<man>.head` within `DRAWN_HEAD_ASK_M` (a guard's side with a row of its own, not a rule that places
+anything). UNKNOWN: no row plays a night whose man writes no `headDrawn`.
+
+MEASURED Dec 8, 2026, 2:51 AM MT (night.later seed 1987): on tick 30 the stand-in head stood 54.6 mm (Vince) and
+46.8 mm (Donnie) from `headDrawn.p`; over 6,000 ticks `world.men.Donnie.mouth` stood 27.9 to 337.5 mm from the
+middle of his mustache as drawn. tests/shop.touch-again.test.ts is led to Donnie's crown as drawn and counts "on him"
+by the ellipsoid grown by `HEAD_MARGIN_M`; MEASURED 3:07 AM MT, its guards still fail when the shop's numbers are
+changed: `TOUCH_AGAIN_SECONDS` at 0.001 (1 of 4 red) and at 60 (2 red), `REST_HAND_MPS` at 0.0001 (1 red).
+
+## `HEAD_TOUCH_M` was a stand-in (the lead's B2911, 2), for Vince and Donnie alone (GONE: the section above)
 
 The hands' ball of a man's head stood at the table's stand-in eyes (`eyesOf`, the layout), 0.12 to 0.17 m under
 the middle of the built head (MEASURED, night.later seed 1987, tick 60: Sal 1.1218 against 1.2912, Vince 1.2000
@@ -180,3 +273,22 @@ against 1.3493, Donnie 1.1770 against 1.2941), so a hand on the built crown is h
 join as of this note), `HEAD_TOUCH_M` hears that hand by the shop's own measure. Its 0.13 m is the hands' old
 radius. It is struck in the commit that takes the hands' head ball under the shop's branch: `blockedBy.man` alone
 is the witness again, and the guard is that the two crown rows pass with it out.
+
+## THE NEAR SIDE OF HIS MULLET, FROM A SEATED ARM (the lead's B3517 (6), Dec 8, 2026)
+
+MEASURED 4:05 to 4:07 AM MT by the row of tests/shop.by-hands.test.ts ("by a seated arm of the hands' model"): the
+right shoulder over the seat is (0.200, 1.040, 0.900) (src/hands/sleeve.ts, shoulderOf); the place of his mullet's
+box nearest it is (0.892, 1.129, 0.130) in the room, (0.128, -0.163, -0.131) in his head's own file (its lower
+front corner on his left), 1.039 m from the shoulder. The clippers stand 82 mm off the wrist. The model's arm is
+0.56 m of bones and 0.35 m of lean, 0.91 m; the wrist was wanted 0.986 m out. Led to the end of that arm, the middle
+of the clippers comes within 76 mm of the box and 88 mm of the skin of his head as drawn: the blade (60 mm) ends
+16 mm short of the box.
+
+SEEN FAILING first: the shop said `use.clippers.mullet.donnie` with the clippers 83 mm from the box and 97 mm from
+his skin. The box was grown by the blade on each axis by itself, which lets in a place off a corner up to 104 mm
+from it. Now the blade reaches a box when the place is no further than the blade from it, measured straight (both
+boxes: his mullet's and his mustache's). After: the shop says nothing on that lead.
+
+UNKNOWN: a real player's arm and lean. The corner of the box is a corner of a box, not of the hair: whether hair is
+there is not read.
+

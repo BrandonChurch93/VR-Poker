@@ -643,6 +643,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
   let sy = 0;
   let sz = 0;
   let round = false;
+  let side = 0;
   for (let pass = 0; pass < 2; pass++) {
     for (let k = 0; k < tries; k++) {
       let most = 0;
@@ -678,7 +679,12 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     FAN_OUT[0] = lead.p[0];
     FAN_OUT[1] = lead.p[1];
     FAN_OUT[2] = lead.p[2];
-    if (!heldRound(heads, FAN_WAS, FAN_OUT, CARD_LONG / 2, CARD_LONG / 2, lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, FAN_PARTS)) break;
+    FAN_AT[0] = FAN_SAT[3 * mid];
+    FAN_AT[1] = FAN_SAT[3 * mid + 1];
+    FAN_AT[2] = FAN_SAT[3 * mid + 2];
+    const went = heldRound(heads, FAN_WAS, FAN_OUT, CARD_LONG / 2, CARD_LONG / 2, lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, FAN_PARTS, FAN_AT, lagging ? Number(d.roundSide ?? 0) : 0);
+    if (went === 0) break;
+    side = went === 2 ? 1 : went === 3 ? -1 : 0;
     round = true;
     sx = FAN_OUT[0] - FAN_SAT[3 * mid];
     sy = FAN_OUT[1] - FAN_SAT[3 * mid + 1];
@@ -687,6 +693,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
   if (lead) {
     const d = lead.data;
     if (round) {
+      d.roundSide = side;
       d.roundX = lead.p[0];
       d.roundZ = lead.p[2];
       d.roundHx = hold.p[0];
@@ -694,6 +701,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
       d.roundHz = hold.p[2];
     } else if ("roundX" in d) {
       delete d.roundX;
+      delete d.roundSide;
       delete d.roundZ;
       delete d.roundHx;
       delete d.roundHy;

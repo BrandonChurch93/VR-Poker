@@ -1,0 +1,15 @@
+diff --git a/src/sound/loader.ts b/src/sound/loader.ts
+index 1f26b5859..5504eed27 100644
+--- a/src/sound/loader.ts
++++ b/src/sound/loader.ts
+@@ -497,8 +497,10 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
+       const size = (manifest.items[job.id].pieces[job.piece]?.seconds ?? 0) * (options.decodedLineBytesPerSecond ?? 0);
+       if (decodedLineBytes + expected + size <= lineBudget && decodedLineBytes + expected < lineBudget) {
+         expected += size;
++        finishButton(job); // TRIAL (the joiner's 1302): the button's share ends at a line's fetch; its decode is the bounded wait's
+         await decodeLine(key, job.id, url, false);
+         expected -= size;
++        return;
+       }
+     } else {
+       try {

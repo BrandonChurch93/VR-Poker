@@ -47,7 +47,7 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     const list = shipped();
     const want = Object.entries(list.items).filter(([, item]) => item.kind === "sound" || item.kind === "loop").map(([id]) => id).sort();
     expect(Object.keys(file().orders)).toEqual(want);
-    expect(want.length).toBe(130);
+    expect(want.length).toBe(131); // 130, and rocket.launch since the lead's B3654 B (its one piece ships as a cut of its third take)
     // Every order names each of the sound's shipped pieces once.
     for (const id of want) expect([...file().orders[id]].sort((a, b) => a - b), id).toEqual(list.items[id].pieces.map((_, i) => i));
   });
@@ -86,16 +86,20 @@ describe("src/sound/ranked.json, the order of every sound's pieces from soft to 
     expect(t.rankedCounts(t.rankedOrders(madeUp))).toEqual({ sounds: 4, several: 3, byPeak: 2, moved: 2 });
   });
 
-  it("today's counts, MEASURED on the shipped list: 130 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1", () => {
+  it("today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1", () => {
     const f = file();
-    expect(f.counts).toEqual({ sounds: 130, several: 98, byPeak: 98, moved: 73 });
+    expect(f.counts).toEqual({ sounds: 131, several: 98, byPeak: 98, moved: 73 });
     expect(f.inCutOrder).toEqual([]);
     expect(f.orders["cards.deal"]).toEqual([0, 3, 4, 2, 1]);
-    // One sound ships fewer pieces than the planner's list promises: the file has the shipped count.
+    // Two sounds ship fewer pieces than the planner's list promises: the file has the shipped count. rocket.launch
+    // is the second since the lead's B3654 B: its row asks two takes, one ships (a cut of its third take), and
+    // its take 2 stays not shipped.
     const fewer = Object.keys(f.orders).filter((id) => SOUND.get(id) && SOUND.get(id)!.pieces !== f.orders[id].length);
-    expect(fewer).toEqual(["beer.cap"]);
+    expect(fewer).toEqual(["beer.cap", "rocket.launch"]);
     expect(f.orders["beer.cap"]).toEqual([0]);
     expect(SOUND.get("beer.cap")!.pieces).toBe(2);
+    expect(f.orders["rocket.launch"]).toEqual([0]);
+    expect(SOUND.get("rocket.launch")!.pieces).toBe(2);
   });
 });
 
@@ -187,9 +191,9 @@ describe("the sounding span of a shipped sound, with no number written by hand (
         pieces++;
       });
     }
-    // MEASURED today: 117 sounds that are not loops, 290 pieces, every one with a span.
-    expect(f.spanCounts).toEqual({ sounds: 117, pieces: 290, without: [] });
-    expect(pieces).toBe(290);
+    // MEASURED today: 118 sounds that are not loops, 291 pieces, every one with a span.
+    expect(f.spanCounts).toEqual({ sounds: 118, pieces: 291, without: [] });
+    expect(pieces).toBe(291);
     expect(t.spanCounts(t.soundingSpans(raw()))).toEqual(f.spanCounts);
   });
 
@@ -207,7 +211,9 @@ describe("the sounding span of a shipped sound, with no number written by hand (
   });
 
   it("gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have", () => {
-    for (const id of ["bed.room_tone", "tape.hiss", "A6.11", "radio.apero_hour", "tape.load", "rocket.launch", "no.such.sound", "constructor", "__proto__"]) expect(soundingSpanOf(id), id).toBeNull();
+    // rocket.launch was among the ids not shipped until the lead's B3654 B; its one piece ships now and has its span.
+    expect(soundingSpanOf("rocket.launch")).toEqual({ start: 0.11, end: 1.93, seconds: 3 });
+    for (const id of ["bed.room_tone", "tape.hiss", "A6.11", "radio.apero_hour", "tape.load", "no.such.sound", "constructor", "__proto__"]) expect(soundingSpanOf(id), id).toBeNull();
     expect(soundingSpanOf("street.siren_pass", 1)).toBeNull();
     expect(soundingSpanOf("street.siren_pass", -1)).toBeNull();
     expect(soundingSpanOf("cards.deal", 0.5)).toBeNull();

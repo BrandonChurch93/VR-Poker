@@ -1,0 +1,443 @@
+diff --git a/src/talk/engine.ts b/src/talk/engine.ts
+index f261e4c13..77141a2e2 100644
+--- a/src/talk/engine.ts
++++ b/src/talk/engine.ts
+@@ -184,6 +184,15 @@ export interface Talk {
+   tell(h: Happening): Said[];
+   /** Step the talk to a tick with nothing new. Answers with what started since the last call. */
+   step(tick: number): Said[];
++  /**
++   * The rows that started on this tick as not loaded are asked of the sound once more; a row whose sound is in
++   * now gets its file's length and is no longer marked `notLoaded` (the lead's B2286 (3)). For the night's
++   * first step alone: the game tells the talk of the night's start while the night is made, so the night's first
++   * row starts before the first tick is stepped, and on the page before any file can be in. A row is read again
++   * once; calling this again on the same tick does nothing. It moves no clock, draws nothing and starts nothing.
++   * Where no `lineReady` was given (a capture) it does nothing. Answers with the rows that were found in.
++   */
++  readAgain(): string[];
+   /** The plain hook for the night: step to the tick, take in what happened on it, answer with the lines. */
+   hook(tick: number, happenings?: readonly Happening[]): Said[];
+   /** May this seat act now? A man does not move while he is saying a line, and the game's own calls are said first. */
+@@ -280,6 +289,12 @@ export const createTalk = (options: TalkOptions): Talk => {
+   let lastLine: string | null = null;
+   let lastStart: { tick: number; cause: number; play: Play | null } | null = null;
+   let quietFrom = 0;
++  /**
++   * The rows that started on this tick from the first one that started as not loaded, in their order, each with
++   * what its start wrote from its length (readAgain(), below). `silent` is true on a row started as not loaded;
++   * the rows after it are kept for the quiet's count alone. Emptied when the tick moves on.
++   */
++  let silentNow: { v: Voice; said: Said; silent: boolean; end: number; quietBefore: number; ante: boolean }[] = [];
+   let lastFillerMan: Man | null = null;
+   let armed = new Map<string, number>(); // name -> the last hand it holds for
+   let n: Record<string, number> = {};
+@@ -314,6 +329,7 @@ export const createTalk = (options: TalkOptions): Talk => {
+   let keysIn = false;
+ 
+   const resetNight = () => {
++    silentNow = [];
+     saidTonight = new Set();
+     reserved = new Set();
+     saidAt = new Map();
+@@ -680,10 +696,13 @@ export const createTalk = (options: TalkOptions): Talk => {
+     speaking.push({ lineId: item.lineId, speaker: row.speaker as Man, start: now, end, level: play.level, play, under, cut: false, nudged: false });
+     emit(play, item, row.kind === "line" ? "line" : row.kind === "cue" ? "cue" : "sound", now, end);
+     out[out.length - 1].speaker = row.speaker as Man;
++    /** True where this row's end sets the ante nudges' clock (below). */
++    const ante = !antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01");
+     if (!loaded) {
+       out[out.length - 1].notLoaded = true;
+       note(item.moment.id, `${item.lineId} is said silent with its caption: its sound is not loaded and the moment has no other line that is`);
+     }
++    if (!loaded || silentNow.length) silentNow.push({ v: speaking[speaking.length - 1], said: out[out.length - 1], silent: !loaded, end, quietBefore: quietFrom, ante });
+     reserved.delete(item.lineId);
+     saidTonight.add(item.lineId);
+     saidAt.set(item.lineId, now);
+@@ -710,7 +729,7 @@ export const createTalk = (options: TalkOptions): Talk => {
+     }
+     // The ante nudges count from the end of Sal's ante call. On the first hand of the first night the
+     // call is E1.23 and E2.01 follows it and tells the player how to pay: they count from the end of E2.01.
+-    if (!antePaid && (item.moment.id === "A1.m01" || item.lineId === "E1.23" || item.lineId === "E2.01")) armAnteNudges(end - now);
++    if (ante) armAnteNudges(end - now);
+     afterSaid(play, item);
+     // A line of another play has the floor now: an exchange that had started is cut and dropped for
+     // the night; a story pauses between its entries (kit/11-TALK.md, section 4, Interruption).
+@@ -792,9 +811,61 @@ export const createTalk = (options: TalkOptions): Talk => {
+       asked: true,
+       ...(loaded ? {} : { notLoaded: true as const }),
+     });
++    if (!loaded || silentNow.length) silentNow.push({ v: speaking[speaking.length - 1], said: out[out.length - 1], silent: !loaded, end, quietBefore: quietFrom, ante: false });
+     lastStart = { tick: now, cause: a.cause, play: null };
+     quietFrom = Math.max(quietFrom, end);
+   };
++  // ---- the night's first row, read once more (the lead's B2286 (3)) ------------------------------
++  // The game tells the talk of the night's start while the night is made, so the night's first row starts
++  // before the first tick is stepped. On the page the night is made before any file can be in, and "Sit down"
++  // waits for the first files: by the first tick the row's sound is in, and the reading made at the making
++  // would leave the night's first line silent on every night. So the talk's system asks this once, on the
++  // night's first step, before anything else is asked of the talk on that tick.
++  //
++  // What a start writes from the row's length is written again from the file's length, and nothing else:
++  // the row's own end, the end on the row handed out (not yet taken into the world), the end its play counts
++  // its next entry from, the tick a sound under the line is due on, the tick the quiet is counted from, and
++  // the ante nudges' clock. The night is then the night whose files were in from the making
++  // (tests/talk.startreading.test.ts holds that word for word).
++  const readAgain = (): string[] => {
++    const read: string[] = [];
++    if (!options.lineReady) return read;
++    // The quiet's start as the starts of this tick left it, counted again below with the new ends.
++    const quietOf = (endOf: (s: (typeof silentNow)[number]) => number) => silentNow.reduce((q, s) => Math.max(q, endOf(s)), silentNow[0]?.quietBefore ?? quietFrom);
++    const quietWas = quietOf((s) => s.end);
++    const newEnd = new Map<Voice, number>();
++    for (const s of silentNow) {
++      const { v, said } = s;
++      if (!s.silent) continue;
++      // Not a row that was stopped or has ended since, and only on the tick it started on.
++      if (v.cut || v.start !== now || !speaking.includes(v) || said.endTick !== v.end) continue;
++      if (!ready(v.lineId)) continue;
++      const old = v.end;
++      const end = v.start + lengthTicks(v.lineId, false);
++      v.end = end;
++      said.endTick = end;
++      delete said.notLoaded;
++      if (!v.under && v.play.lastEnd === old) v.play.lastEnd = end;
++      // A sound under this line was set to come at a share of the line's length (tryStart()).
++      const underOld = v.start + Math.round((old - v.start) * TUNING.underLineAt);
++      for (const u of unders) if (u.play === v.play && u.at === underOld) u.at = v.start + Math.round((end - v.start) * TUNING.underLineAt);
++      newEnd.set(v, end);
++      // The ante nudges count from the row's end: each timer that still waits is set again, in its place.
++      if (s.ante)
++        G.anteNudgeSeconds.forEach((seconds, i) => {
++          const t = timers.find((x) => x.key === `ante.${i}`);
++          if (t) t.at = now + ticks(seconds + (end - now) / hz);
++        });
++      note(v.play.moment.id, `${v.lineId} was read once more on the night's first step: its sound is in now, and it is said with its file's length (${end - v.start} ticks, not the silent ${old - v.start})`);
++      read.push(v.lineId);
++    }
++    // The quiet is counted from the last end among this tick's starts and what stood before them: counted again
++    // with the new ends, where nothing but those starts has set it since.
++    if (read.length && quietFrom === quietWas) quietFrom = quietOf((s) => newEnd.get(s.v) ?? s.end);
++    // Once only: nothing is read a third time.
++    silentNow = [];
++    return read;
++  };
+   const sayLine = (lineId: string, tick = now): { ok: boolean; said: Said[] } => {
+     const row = LINE.get(lineId);
+     if (!row || !(MEN as readonly string[]).includes(row.speaker)) return { ok: false, said: [] };
+@@ -1417,6 +1488,7 @@ export const createTalk = (options: TalkOptions): Talk => {
+   const advance = (to: number) => {
+     while (now < to) {
+       now++;
++      if (silentNow.length) silentNow = [];
+       tickWork();
+     }
+   };
+@@ -1475,6 +1547,7 @@ export const createTalk = (options: TalkOptions): Talk => {
+       return taken;
+     },
+     sayLine,
++    readAgain,
+     get tick() {
+       return now;
+     },
+diff --git a/src/talk/system.ts b/src/talk/system.ts
+index 6debcf98e..2a83fffed 100644
+--- a/src/talk/system.ts
++++ b/src/talk/system.ts
+@@ -141,6 +141,20 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
+   // Lines asked for since the last step. They are handed to the talk engine inside the system's own step,
+   // after the game has stepped the tick, so the talk's clock is never moved from outside the tick order.
+   let wanted: string[] = [];
++  // THE NIGHT'S FIRST ROW IS READ ONCE MORE ON THE NIGHT'S FIRST STEP (the lead's B2286 (3), road (i)).
++  // The game tells the talk of the night's start while the night is made, so the night's first row is started,
++  // and its sound asked for, before the first tick is stepped. The page's order is: night made, files in, first
++  // tick. Read at the making alone, that row would be silent on every night of the page. So the first thing
++  // asked of the talk once the night is made (the game's first call of its step, or this system's own step) asks
++  // the engine to read once more the rows it started at the making: a row whose sound is in by then is said with
++  // its file's length and is not marked. Once a night, and never in a capture (no question is asked there).
++  let made = false;
++  let readOnce = false;
++  const readFirstRows = () => {
++    if (!made || readOnce || !talk) return;
++    readOnce = true;
++    talk.talk.readAgain();
++  };
+   const join: TalkJoin = {
+     talk: () => talk,
+     sayLine: (_world, lineId) => {
+@@ -154,7 +168,9 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
+     hook: (world, ctx) => {
+       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
+       joins.set(world, join);
+-      talk = talkForANight({
++      made = false;
++      readOnce = false;
++      const night = talkForANight({
+         seed: world.seed,
+         memory: { ...world.talk.memory, heard: [...world.talk.memory.heard] },
+         config: ctx.config,
+@@ -168,13 +184,33 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
+         salBald: options.salBald,
+         donnieMustacheWhole: options.donnieMustacheWhole,
+       });
+-      return talk;
++      talk = night;
++      // What the game is handed: the night's talk itself, with the first rows read once more before the first
++      // thing the game asks of it after the night is made.
++      return {
++        ...night,
++        tell: (e, v) => {
++          readFirstRows();
++          return night.tell(e, v);
++        },
++        step: (tick, v) => {
++          readFirstRows();
++          return night.step(tick, v);
++        },
++        mayMove: (seat, tick, v) => {
++          readFirstRows();
++          return night.mayMove(seat, tick, v);
++        },
++      };
+     },
+     system: {
+       name: "talk",
+       slot: "talk",
+       init(world) {
+         joins.set(world, join);
++        // The game's init runs before this one (it steps earlier): the night is made, and what the talk is asked
++        // from here on is asked on a tick.
++        made = true;
+         world.talk.started = [];
+         world.talk.speaking = [];
+         world.talk.coming = [];
+@@ -184,6 +220,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
+         const t = world.talk;
+         t.started = [];
+         if (!talk) return;
++        readFirstRows();
+         for (const lineId of wanted) talk.sayLine(lineId, tick);
+         wanted = [];
+         for (const said of talk.takeSaid()) {
+diff --git a/tests/talk.startreading.test.ts b/tests/talk.startreading.test.ts
+new file mode 100644
+index 000000000..893675f28
+--- /dev/null
++++ b/tests/talk.startreading.test.ts
+@@ -0,0 +1,216 @@
++// The reading of a row's sound at its start, and the night's first row (the lead's B2264 and B2286).
++//
++// The talk asks the sound once, where a row starts, whether the row's files are in, and makes the row's length
++// from the answer (src/talk/engine.ts, start()). The game tells the talk of the night's start while the night is
++// MADE, so the night's first row starts there, before the first tick is stepped. On the page the night is made
++// before any file can be in, and "Sit down" waits for the button's share: by the first tick the first row's
++// files are in. So the rows the talk started while the night was made are read once more on the night's first
++// step, the reading and the length made again together (B2286 (3), road (i)).
++//
++// Nothing here waits on wall time: every tick is stepped. Nothing random: the seeds are named.
++import { readFileSync } from "node:fs";
++import { describe, expect, test, vi } from "vitest";
++import { config } from "../src/core/config";
++import { createEngine } from "../src/core/engine";
++import { makeSystems } from "../src/core/systems";
++import type { Mode, SpokenLine, World } from "../src/core/world";
++import { gameSystem } from "../src/game/system";
++import { lineSecondsFrom, type Manifest } from "../src/sound/manifest";
++import { silentSeconds, talkJoin } from "../src/talk";
++import { LINES } from "../src/talk/data";
++
++// Whole nights through the engine's real table, men, room, sound and ui: many ticks of work, no waiting.
++vi.setConfig({ testTimeout: 600000 });
++
++const hz = config.clock.tickHz;
++const text = (v: unknown) => JSON.stringify(v);
++const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as Manifest;
++/** A row's length as the shipped list has it, in seconds; undefined for a row with no file. */
++const fromList = lineSecondsFrom(list);
++const fileTicks = (id: string) => Math.max(1, Math.round((fromList(id) as number) * hz));
++const silentTicks = (id: string) => Math.max(1, Math.round(silentSeconds(id) * hz));
++const SEEDS = [2, 3, 1987] as const;
++/** The row that opens a first night (MEASURED on seeds 2, 3 and 1987). */
++const FIRST = "E1.01";
++
++interface Question {
++  id: string;
++  /** Was the night still being made when the talk asked? */
++  making: boolean;
++  /** The world's tick when it asked. */
++  tick: number;
++  answer: boolean;
++}
++
++/**
++ * A live night in the engine with the talk's own system and its hook in the game, as the page has it; every
++ * other system is the engine's own. `filesIn(tick, making)` is what the sound answers for every row.
++ */
++const liveNight = (seed: number, filesIn: (tick: number, making: boolean) => boolean, mode: Mode = "live", nightsPlayed = 0) => {
++  const asked: Question[] = [];
++  let world: World | null = null;
++  const join = talkJoin({
++    lineSeconds: fromList,
++    lineReady: (id) => {
++      const making = world === null;
++      const tick = world?.tick ?? 0;
++      const answer = filesIn(tick, making);
++      asked.push({ id, making, tick, answer });
++      return answer;
++    },
++  });
++  const game = gameSystem({ hook: join.hook });
++  const systems = makeSystems().systems.map((s) => (s.name === "game" ? game : s.slot === "talk" ? join.system : s));
++  const engine = createEngine({
++    seed,
++    mode,
++    preset: "night.first",
++    config,
++    systems,
++    autoplay: true,
++    before: (w) => {
++      if (nightsPlayed) w.talk.memory = { ...w.talk.memory, nightsPlayed };
++    },
++  });
++  world = engine.world;
++  return { join, engine, world: engine.world, asked };
++};
++const playRows = (world: World, id: string) => world.sound.events.filter((r) => r.kind === "line" && r.action === "play" && r.id === id);
++/** The field the page's mend puts on a started line and on its play row (B2264 (2)); undefined on a tree without it. */
++const stamp = (line: SpokenLine) => (line as { notLoaded?: boolean }).notLoaded;
++const mark = (row: object) => (row as { silent?: boolean }).silent;
++
++describe("the night's first row is read once more on the night's first step (B2286 (3))", () => {
++  test("the row's own two lengths differ, so the rows below can tell them apart", () => {
++    expect(fromList(FIRST)).toBeDefined();
++    expect(fileTicks(FIRST)).not.toBe(silentTicks(FIRST));
++    console.log(`MEASURED ${FIRST}: the file's length ${fileTicks(FIRST)} ticks, the silent length ${silentTicks(FIRST)} ticks`);
++  });
++
++  for (const seed of SEEDS) {
++    test(`seed ${seed}, the page's order (night made with no file in, every file in, first tick): ${FIRST} is not stamped, its play row is not marked, its length is the file's`, () => {
++      // Not in while the night is made; in from then on, before the first tick is stepped.
++      const n = liveNight(seed, (_tick, making) => !making);
++      // The night is made: the talk has started the row and read it as not in. Nothing is in the world yet.
++      const atMaking = n.asked.filter((q) => q.id === FIRST);
++      expect(atMaking.length).toBeGreaterThan(0);
++      expect(atMaking.every((q) => q.making && !q.answer)).toBe(true);
++      expect(n.world.talk.started.length).toBe(0);
++      const saidAtMaking = n.join.talk()!.talk.saying().find((v) => v.lineId === FIRST)!;
++      expect(saidAtMaking.endTick - saidAtMaking.startTick).toBe(silentTicks(FIRST));
++
++      n.engine.step(1);
++      const started = n.world.talk.started;
++      expect(started.map((l) => l.lineId)).toEqual([FIRST]);
++      const line = started[0];
++      expect(line.startTick).toBe(0);
++      expect(line.endTick - line.startTick).toBe(fileTicks(FIRST));
++      expect(stamp(line)).toBeUndefined();
++      expect("notLoaded" in line).toBe(false);
++      // The talk's own count of the row agrees with the world's.
++      const saying = n.join.talk()!.talk.saying().find((v) => v.lineId === FIRST)!;
++      expect(saying.endTick).toBe(line.endTick);
++      // Its play row is written once, on the row's tick, and is not marked.
++      const rows = playRows(n.world, FIRST);
++      expect(rows.length).toBe(1);
++      expect(rows[0].tick).toBe(0);
++      expect(mark(rows[0])).toBeUndefined();
++      // Read once more, and once only: one question about the row after the making, answered "in".
++      const after = n.asked.filter((q) => q.id === FIRST && !q.making);
++      expect(after.length).toBe(1);
++      expect(after[0].answer).toBe(true);
++      expect(after[0].tick).toBe(0);
++      // And never a third time for a row begun: the question is not asked of it again while it is said.
++      n.engine.step(fileTicks(FIRST) - 1);
++      expect(n.asked.filter((q) => q.id === FIRST && !q.making).length).toBe(1);
++    });
++  }
++
++  for (const seed of SEEDS) {
++    const ticks = seed === 2 ? Infinity : 12000;
++    test(`seed ${seed}: the page's order gives the night whose files were in from the making, word for word, world.talk and world.game (${ticks === Infinity ? "the whole night" : `the first ${ticks} ticks`})`, () => {
++      const page = liveNight(seed, (_tick, making) => !making);
++      const allIn = liveNight(seed, () => true);
++      let stepped = 0;
++      while (!allIn.world.game.over && stepped < ticks) {
++        page.engine.step(500);
++        allIn.engine.step(500);
++        stepped += 500;
++        expect(text(page.world.talk), `seed ${seed}, world.talk by tick ${page.world.tick}`).toBe(text(allIn.world.talk));
++        expect(text(page.world.game), `seed ${seed}, world.game by tick ${page.world.tick}`).toBe(text(allIn.world.game));
++      }
++      expect(page.world.talk.said).toBeGreaterThan(20);
++      expect(page.world.game.over).toBe(allIn.world.game.over);
++      console.log(`MEASURED seed ${seed}: the page's order and files in from the making are the same world.talk and world.game through tick ${page.world.tick}; ${page.world.talk.said} rows said; night over ${page.world.game.over}`);
++    });
++  }
++
++  test("a row whose files are still not in on the first step stays as it started: its silent length, and a file that comes in later changes nothing of it", () => {
++    for (const seed of SEEDS) {
++      // In from the world's tick 5 on: after the first step, inside the row's length.
++      const n = liveNight(seed, (tick, making) => !making && tick >= 5);
++      n.engine.step(1);
++      const line = n.world.talk.started.find((l) => l.lineId === FIRST) as SpokenLine;
++      expect(line).toBeDefined();
++      expect(line.endTick - line.startTick).toBe(silentTicks(FIRST));
++      const after = n.asked.filter((q) => q.id === FIRST && !q.making);
++      expect(after.length).toBe(1);
++      expect(after[0].answer).toBe(false);
++      n.engine.step(60);
++      const still = n.world.talk.speaking.find((l) => l.lineId === FIRST) as SpokenLine;
++      expect(still.endTick - still.startTick).toBe(silentTicks(FIRST));
++      expect(n.join.talk()!.talk.saying().find((v) => v.lineId === FIRST)!.endTick).toBe(still.endTick);
++      expect(n.asked.filter((q) => q.id === FIRST && !q.making).length).toBe(1);
++      expect(playRows(n.world, FIRST).length).toBe(1);
++    }
++  });
++
++  test("a later night (one night played before): whatever the talk starts while the night is made is read once more too, and the night is the one whose files were in from the making", () => {
++    for (const seed of SEEDS) {
++      const page = liveNight(seed, (_tick, making) => !making, "live", 1);
++      const allIn = liveNight(seed, () => true, "live", 1);
++      const begun = page.join
++        .talk()!
++        .talk.saying()
++        .map((v) => v.lineId);
++      page.engine.step(1);
++      allIn.engine.step(1);
++      for (const line of page.world.talk.started) {
++        if (fromList(line.lineId) !== undefined) expect(line.endTick - line.startTick, `${line.lineId}`).toBe(fileTicks(line.lineId));
++        expect(stamp(line)).toBeUndefined();
++      }
++      for (let i = 0; i < 12; i++) {
++        page.engine.step(500);
++        allIn.engine.step(500);
++        expect(text(page.world.talk), `seed ${seed}, world.talk by tick ${page.world.tick}`).toBe(text(allIn.world.talk));
++        expect(text(page.world.game), `seed ${seed}, world.game by tick ${page.world.tick}`).toBe(text(allIn.world.game));
++      }
++      console.log(`MEASURED seed ${seed}, a second night: rows begun while the night was made: ${begun.join(", ") || "none"}; the same as files in from the making through tick ${page.world.tick}`);
++    }
++  });
++
++  test("in a capture nothing is asked of the sound, at the making or on the first step", () => {
++    const n = liveNight(2, () => false, "capture");
++    n.engine.step(300);
++    expect(n.asked.length).toBe(0);
++    const line = n.world.talk.speaking.find((l) => l.lineId === FIRST) ?? n.world.talk.started.find((l) => l.lineId === FIRST);
++    expect(playRows(n.world, FIRST).length).toBe(1);
++    void line;
++  });
++});
++
++describe("the reading is of the row's own name (B2286 (5))", () => {
++  // src/talk/system.ts: a wordless row (a cue or a sound) with no file of its own would play the file of its
++  // `sound_id` in its place. The talk's reading at the start is of the row's own name, not of the name that
++  // plays. No row takes that road today. This row counts them and fails the day the count leaves 0: on that
++  // day the reading must be made of the name that plays.
++  test("no wordless row plays its sound_id in place of its own name: 0 of the wordless rows", () => {
++    const wordless = LINES.filter((l) => l.kind === "cue" || l.kind === "sound");
++    const own = wordless.filter((l) => fromList(l.id) !== undefined);
++    const named = wordless.filter((l) => fromList(l.id) === undefined && !!l.sound_id && fromList(l.sound_id) !== undefined);
++    const none = wordless.length - own.length - named.length;
++    console.log(`MEASURED wordless rows ${wordless.length}: ${own.length} with a file of their own, ${named.length} that would play their sound_id's file, ${none} with no file`);
++    expect(wordless.length).toBeGreaterThan(0);
++    expect(named.map((l) => `${l.id} -> ${l.sound_id}`)).toEqual([]);
++  });
++});

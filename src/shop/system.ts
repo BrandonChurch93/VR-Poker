@@ -78,6 +78,17 @@ export interface ShopSystem extends System {
    * its wait. False when the name is no gag. One gag runs at a time; a new one takes the place of the old.
    */
   playGag(name: string): boolean;
+  /**
+   * THE TAKE TELLS THE SHOP ITS LAST TICK (the lead's B3605 (2), B3633). `lastTick` is the LAST STEPPED tick of the
+   * take, INCLUSIVE, as the world's tick: night.startTick + ticks - 1 for a take of `ticks` ticks (src/core/engine.ts
+   * gives a step tick = world.tick and raises world.tick after it, so a take of 1,860 ticks from tick 0 steps ticks
+   * 0 to 1859). night.startTick + ticks is one tick late: no step is given it and nothing would be written.
+   * Told it, the shop writes the stop rows of its loops that still sound on that tick (cause night ended; nothing
+   * that makes them sound is changed) and none on the last tick of a gag's own length, so a take longer than its
+   * gag holds no stop and play pair there. A night that is told nothing (live play, the headset) ends its gag's
+   * loops on the gag's last tick as before. It holds for the night it is told to; a tick already stepped does nothing.
+   */
+  takeEndsAt(lastTick: number): void;
   /** The gag that is running or has run this night, and how many of its steps are done; null with none. */
   gag(): { readonly name: string; readonly done: number; readonly steps: number } | null;
   /** Presses of the shop that did nothing this night, with the reason. */
@@ -458,7 +469,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let heardThrows = new Set<string>();
   let workMemory = newWorkMemory();
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
-  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  // `endsAt`: the last tick of the gag's own length (SHOP_GAGS[name].seconds from its first tick), the night's last
+  // tick for the shop's loops (the lead's B3553 (1)); null until the gag's first tick.
+  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null; endsAt: number | null } | null = null;
+  // The take's last stepped tick, inclusive, when the take has told it (takeEndsAt); null in a night told nothing.
+  let takeLast: number | null = null;
   let touch: CardTouchReader = createCardTouchReader(baseConfig);
   const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
     const out: string[] = [];
@@ -540,8 +555,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     gives,
     playGag(name: string): boolean {
       if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
-      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
+      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null, endsAt: null };
       return true;
+    },
+    takeEndsAt(lastTick: number): void {
+      takeLast = Number.isFinite(lastTick) ? Math.floor(lastTick) : null;
     },
     gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
     refusedPresses: () => refused,
@@ -562,6 +580,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       heardThrows = new Set();
       workMemory = newWorkMemory();
       gag = null;
+      takeLast = null;
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
     },
@@ -656,6 +675,18 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
+
+      // NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1)). The night is over for the shop from the tick its gate
+      // reads it over (the game's view: a leave, a bust, the keys' hand; no press and no use of the hands is taken
+      // from then on, so nothing the player does could stop a loop any more). A gag's night has no such end: it is
+      // the gag's own length, and its last tick ends the loops the gag left running.
+      if (gag !== null && gag.endsAt === null) gag.endsAt = safeTick + Math.round(SHOP_GAGS[gag.name].seconds * engine.config.clock.tickHz) - 1;
+      // On a gag's last tick nothing that sounds is changed, and the voices are asked for again if a further tick
+      // is stepped: a take may be named longer than its gag (engine.onGagEnd; the lead's B3586 (1)).
+      if (gate.nightOver) engine.onNightEnd();
+      // A take that has told its last stepped tick (takeEndsAt; the lead's B3633) ends the loops there instead, and
+      // the gag's own length writes nothing: no stop and play pair in a take longer than its gag.
+      else if (takeLast !== null ? safeTick === takeLast : gag !== null && safeTick === gag.endsAt) engine.onGagEnd();
 
       // Take up the events raised before or during this tick. The game is given them on the next tick.
       dispatchNewEvents(safeTick);
