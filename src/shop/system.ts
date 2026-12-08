@@ -664,7 +664,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // from then on, so nothing the player does could stop a loop any more). A gag's night has no such end: it is
       // the gag's own length, and its last tick ends the loops the gag left running.
       if (gag !== null && gag.endsAt === null) gag.endsAt = safeTick + Math.round(SHOP_GAGS[gag.name].seconds * engine.config.clock.tickHz) - 1;
-      if (gate.nightOver || (gag !== null && safeTick === gag.endsAt)) engine.onNightEnd();
+      // On a gag's last tick nothing that sounds is changed, and the voices are asked for again if a further tick
+      // is stepped: a take may be named longer than its gag (engine.onGagEnd; the lead's B3586 (1)).
+      if (gate.nightOver) engine.onNightEnd();
+      else if (gag !== null && safeTick === gag.endsAt) engine.onGagEnd();
 
       // Take up the events raised before or during this tick. The game is given them on the next tick.
       dispatchNewEvents(safeTick);

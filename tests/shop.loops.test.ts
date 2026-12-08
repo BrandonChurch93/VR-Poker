@@ -202,4 +202,46 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
     expect(causes, told).toEqual(["night ended"]);
   });
+
+  // A TAKE NAMED LONGER THAN ITS GAG (the lead's B3586 (1), Dec 8, 2026). The shop ends its loops on the last tick of
+  // a gag's own length because a gag's night says no end of its own (B3553 (1), B3554 (b)); the world does not tell
+  // the shop how long a take is. A take of the gag's preset may be named longer than the gag (MEASURED Dec 8, 2026,
+  // 5:15 AM MT, from the records committed under pipeline/look/bench: stills of the film tier of the preset
+  // shop.lighter at tick 4,440, the gag buy.lighter being 1,140 ticks). In such a take the night goes on, and a
+  // loop whose source still runs must sound on: it is asked for again on the tick after the gag's last, under the
+  // same key, and what made it run is not changed (the tape plays on, the flare burns on).
+  const PAST_THE_GAG_TICKS = 300;
+  it.each([
+    ["use.boombox.play", "tape.hiss", null],
+    ["use.flare.strike", "flare.burn", { item: "flare", kind: "strike" }],
+  ] as const)("the gag %s in a take named longer than the gag: %s, stopped on the gag's last tick (cause night ended), is asked for again on the next tick under the same key, and is not stopped again while its source runs (B3586 (1))", (name, id, lateUse) => {
+    const ticks = SHOP_GAGS[name]!.seconds * 60;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    const tickBefore = world.tick;
+    const shop = night.set.shop.engine();
+    // The flare of its own gag has burnt down before the gag's end (20 s of the gag's 40): it is struck again
+    // 60 ticks before the gag's last tick, so that it burns across it.
+    for (let t = 0; t < ticks; t++) {
+      if (lateUse !== null && t === ticks - 60) shop.useItem(lateUse);
+      night.engine.step(1);
+    }
+    const runsAtTheGagsEnd = id === "tape.hiss" ? world.shop.boomboxPlaying : shop.recovery.room.flareLitUntilTick !== null;
+    for (let t = 0; t < PAST_THE_GAG_TICKS; t++) night.engine.step(1);
+    const runsAfter = id === "tape.hiss" ? world.shop.boomboxPlaying : shop.recovery.room.flareLitUntilTick !== null;
+    const all = world.sound.events.filter((e) => e.id === id).map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    // The rows from the last play row before the gag's end on.
+    const from = all.map((r) => r.action === "play" && r.tick < ticks - 1).lastIndexOf(true);
+    const rows = all.slice(Math.max(0, from));
+    const told = `the gag's own length is ${ticks} ticks, the take ${ticks + PAST_THE_GAG_TICKS}; its source ran at the gag's end: ${runsAtTheGagsEnd}, and ${PAST_THE_GAG_TICKS} ticks after: ${runsAfter}; in the sound's log from its last play row before the gag's end: ${rows.map((r) => `${id} ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || `no ${id} row`}`;
+    console.log(`MEASURED ${told}`);
+    expect(runsAtTheGagsEnd, told).toBe(true);
+    expect(runsAfter, `${told}; what made it run is to run on`).toBe(true);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop", "play"]);
+    expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
+    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
+    expect(rows[2]!.tick - rows[1]!.tick, told).toBe(1);
+    expect(rows[2]!.loop, told).toBe(true);
+    expect(rows[2]!.key, told).toBe(rows[0]!.key);
+  });
 });
