@@ -273,3 +273,22 @@ against 1.3493, Donnie 1.1770 against 1.2941), so a hand on the built crown is h
 join as of this note), `HEAD_TOUCH_M` hears that hand by the shop's own measure. Its 0.13 m is the hands' old
 radius. It is struck in the commit that takes the hands' head ball under the shop's branch: `blockedBy.man` alone
 is the witness again, and the guard is that the two crown rows pass with it out.
+
+## THE NEAR SIDE OF HIS MULLET, FROM A SEATED ARM (the lead's B3517 (6), Dec 8, 2026)
+
+MEASURED 4:05 to 4:07 AM MT by the row of tests/shop.by-hands.test.ts ("by a seated arm of the hands' model"): the
+right shoulder over the seat is (0.200, 1.040, 0.900) (src/hands/sleeve.ts, shoulderOf); the place of his mullet's
+box nearest it is (0.892, 1.129, 0.130) in the room, (0.128, -0.163, -0.131) in his head's own file (its lower
+front corner on his left), 1.039 m from the shoulder. The clippers stand 82 mm off the wrist. The model's arm is
+0.56 m of bones and 0.35 m of lean, 0.91 m; the wrist was wanted 0.986 m out. Led to the end of that arm, the middle
+of the clippers comes within 76 mm of the box and 88 mm of the skin of his head as drawn: the blade (60 mm) ends
+16 mm short of the box.
+
+SEEN FAILING first: the shop said `use.clippers.mullet.donnie` with the clippers 83 mm from the box and 97 mm from
+his skin. The box was grown by the blade on each axis by itself, which lets in a place off a corner up to 104 mm
+from it. Now the blade reaches a box when the place is no further than the blade from it, measured straight (both
+boxes: his mullet's and his mustache's). After: the shop says nothing on that lead.
+
+UNKNOWN: a real player's arm and lean. The corner of the box is a corner of a box, not of the hair: whether hair is
+there is not read.
+

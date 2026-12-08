@@ -28,6 +28,8 @@ import { config } from "../src/core/config";
 import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
+import { BOUND, REACH } from "../src/hands/reach";
+import { shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
@@ -844,6 +846,93 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(reached, told).not.toBeNull();
     expect(cuts[0]!.tick, told).toBeLessThanOrEqual(reached! + 1);
     expect(cuts.every((c) => c.fromHairM <= CUT_AT_MULLET_BAR_M), `${told}; the row's bar ${CUT_AT_MULLET_BAR_M} m`).toBe(true);
+  });
+  // THE NEAR SIDE OF HIS MULLET, FROM A SEATED ARM (the lead's B3517 (6)). The row behind his neck leads the hand to
+  // a place no seated arm reaches by the hands' own model (the hands' builder's print, Dec 8, 2026, 3:41 AM MT). This
+  // row leads the RIGHT hand, the nearer one, as far as that model's arm goes: from the shoulder over the seat
+  // (src/hands/sleeve.ts, shoulderOf) along the straight line to the place of his mullet's box nearest that
+  // shoulder, the wrist no further from the shoulder than the two bones (BOUND.armM) and the lean at the most
+  // (REACH.leanMostM) together, and no further than brings the middle of the clippers to that place.
+  it("running clippers brought toward the near side of Donnie's mullet by a seated arm of the hands' model (the right shoulder over the seat, the two bones and the lean at the most) cut nothing before the blade is at his hair (the skin of his head as drawn or the box of his mullet): his mullet once if the blade reaches it, nothing if the arm ends short", () => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "right", thing: id! }]);
+    play(n, 150, id, "right");
+    const head = world.hands.head.p;
+    n.leadAndWorkOnce("right", [head[0] + 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    const on = play(n, 2 * 30 + 30 + 10, id, "right");
+    const fromHair = (p: readonly number[]): number => {
+      const v = inDonniesNode(world, p);
+      return Math.hypot(...v.map((c, i) => Math.max(DONNIE_HAIR.min[i]! - c, 0, c - DONNIE_HAIR.max[i]!)));
+    };
+    const S = shoulderOf("right");
+    const sNode = inDonniesNode(world, S);
+    const nearNode = sNode.map((c, i) => Math.min(Math.max(c, DONNIE_HAIR.min[i]!), DONNIE_HAIR.max[i]!)) as Vec3;
+    const near = onDrawnHead(world, "Donnie", donnieOwn(nearNode));
+    const wrist = world.hands.more?.right?.real?.p;
+    const held = world.hands.more?.right?.thing?.p;
+    expect(wrist && held, "the right hand's real wrist and the place of the thing it holds").toBeTruthy();
+    const off: Vec3 = [held![0] - wrist![0], held![1] - wrist![1], held![2] - wrist![2]];
+    const want: Vec3 = [near[0] - off[0], near[1] - off[1], near[2] - off[2]];
+    const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    const ARM_M = BOUND.armM + REACH.leanMostM;
+    const d = far(want, S);
+    const f = Math.min(1, ARM_M / d);
+    const to: Vec3 = [S[0] + (want[0] - S[0]) * f, S[1] + (want[1] - S[1]) * f, S[2] + (want[2] - S[2]) * f];
+    const TICKS = 120;
+    n.leadTo("right", to, TICKS, 60);
+    let seen = night.set.shop.dispatchedEvents().length;
+    /** How far past the skin of his head as drawn a place is, along the line from its middle, metres, and whether it is within the row's bar of it. */
+    const fromSkin = (p: readonly number[]): { m: number; within: boolean } => {
+      const h = world.men.Donnie.headDrawn!;
+      const v = rot([-h.q[0], -h.q[1], -h.q[2], h.q[3]], [p[0]! - h.p[0], p[1]! - h.p[1], p[2]! - h.p[2]]);
+      const k = Math.hypot(v[0] / h.halfM[0], v[1] / h.halfM[1], v[2] / h.halfM[2]);
+      const grown = Math.hypot(v[0] / (h.halfM[0] + CUT_AT_DRAWN_HAIR_BAR_M), v[1] / (h.halfM[1] + CUT_AT_DRAWN_HAIR_BAR_M), v[2] / (h.halfM[2] + CUT_AT_DRAWN_HAIR_BAR_M));
+      return { m: k > 0 ? Math.hypot(v[0], v[1], v[2]) * (1 - 1 / k) : -Math.min(...h.halfM), within: grown <= 1 };
+    };
+    const heard: { event: string; tick: number; boxM: number; skinM: number; atHair: boolean }[] = [];
+    let nearestBox = Infinity;
+    let nearestSkin = Infinity;
+    let heldBack = 0;
+    let wristFar = 0;
+    /** The lead's first tick on which the blade was at his hair by the row's own measure. */
+    let reached: number | null = null;
+    for (let k = 0; k < 2 * TICKS + 60 + 60; k++) {
+      night.engine.step(1);
+      const p = world.hands.more?.right?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
+      const boxM = fromHair(p);
+      const skin = fromSkin(p);
+      const atHair = boxM <= CUT_AT_MULLET_BAR_M || skin.within;
+      nearestBox = Math.min(nearestBox, boxM);
+      nearestSkin = Math.min(nearestSkin, skin.m);
+      if (reached === null && atHair) reached = k + 1;
+      const w = world.hands.more?.right?.real?.p;
+      if (w && k < 2 * TICKS + 60) wristFar = Math.max(wristFar, far(w, S));
+      if (k >= TICKS && k < TICKS + 60 && world.hands.more?.right?.blocked) heldBack++;
+      const all = night.set.shop.dispatchedEvents();
+      for (const e of all.slice(seen)) if (e.event.startsWith("use.") || e.event.startsWith("hands.")) heard.push({ event: e.event, tick: k + 1, boxM, skinM: skin.m, atHair });
+      seen = all.length;
+    }
+    const xyz = (v: readonly number[]) => `(${v.map((c) => c.toFixed(3)).join(", ")})`;
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; the right shoulder over the seat ${xyz(S)}; the place of his mullet's box nearest it ${xyz(near)} in the room, ${xyz(nearNode)} in his head's own file, ${far(near, S).toFixed(3)} m from the shoulder; the clippers stand ${mm(far(off, [0, 0, 0]))} mm off the wrist, so the wrist was wanted ${d.toFixed(3)} m from the shoulder; the model's arm is ${BOUND.armM} m of bones and ${REACH.leanMostM} m of lean, ${ARM_M.toFixed(2)} m; the wrist was led in ${TICKS} ticks to ${xyz(to)} and back, and went ${wristFar.toFixed(3)} m from the shoulder at the most; the middle of the clippers came within ${mm(nearestBox)} mm of the box of his mullet and ${mm(nearestSkin)} mm of the skin of his head as drawn at the nearest; the blade was at his hair (within ${CUT_AT_MULLET_BAR_M} m of the box, or within ${CUT_AT_DRAWN_HAIR_BAR_M} m of the skin) first on the lead's tick ${reached ?? "none"}; the hands held the hand back on ${heldBack} of the 60 ticks it stayed; the shop said: ${heard.map((c) => `${c.event} on tick ${c.tick}, ${mm(c.boxM)} mm from the box, ${mm(c.skinM)} mm from the skin`).join(", ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    expect(on.heard.filter(onAMan), told).toEqual([]);
+    expect(wristFar, `${told}; the wrist is to stay within the model's arm`).toBeLessThanOrEqual(ARM_M + 0.001);
+    // SEEN FAILING Dec 8, 2026, 4:05 AM MT: the shop said use.clippers.mullet.donnie on the lead's tick 118 with the
+    // middle of the clippers 83 mm from the box of his mullet and 97 mm from his skin, the blade (60 mm) at neither:
+    // the shop's box was grown by the blade on each axis by itself, and the arm comes at it off a corner.
+    expect(heard.every((c) => c.atHair), `${told}; no cut before the blade is at his hair`).toBe(true);
+    expect(heard.map((c) => c.event), told).toEqual(reached === null ? [] : ["use.clippers.mullet.donnie"]);
+    if (reached !== null) expect(heard[0]!.tick, told).toBeLessThanOrEqual(reached + 1);
   });
   // THE FRAME. The shop reads his mustache in the node `donnie_head` of his head's own file, reached from
   // world.men.Donnie.headDrawn by src/scenes/donnie/built/head.json and DONNIE_HEAD_NODE_Z_M. This row reads both

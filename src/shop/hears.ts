@@ -298,12 +298,18 @@ export const DONNIE_HEAD_NODE_Z_M = 0.072;
  * (tests/shop.by-hands.test.ts, "behind Donnie's neck").
  */
 export const DONNIE_MULLET_BOX_M = { min: [-0.1285, -0.1626, -0.2523], max: [0.1279, -0.04, -0.1309] } as const;
-/** Whether a place is inside a box of the node `donnie_head` grown by the blade (CLIPPERS_BLADE_M) on every side, his head as drawn given. */
+/**
+ * Whether the blade reaches a box of the node `donnie_head`, his head as drawn given: the place is no further than
+ * the blade (CLIPPERS_BLADE_M) from the box, measured straight. (Until Dec 8, 2026, 4:05 AM MT the box was grown by
+ * the blade on each axis by itself, which lets in a place off a corner up to 104 mm from the box: clippers brought
+ * toward the near side of his mullet by a seated arm cut it 83 mm from its box, 97 mm from his skin; the lead's
+ * B3301 (4): "a cut that sounds before the blade is at the hair is a thing he did not do".)
+ */
 const inDonniesBox = (drawn: DrawnHead, at: Vec3, box: { readonly min: readonly number[]; readonly max: readonly number[] }): boolean => {
   const d = inHeadsAxes(drawn, at);
   const m = donnieHead.middleOwn;
   const node = [d[0] + m[0]!, d[1] + m[1]!, d[2] + m[2]! - DONNIE_HEAD_NODE_Z_M];
-  return node.every((v, i) => v >= box.min[i]! - CLIPPERS_BLADE_M && v <= box.max[i]! + CLIPPERS_BLADE_M);
+  return Math.hypot(...node.map((v, i) => Math.max(box.min[i]! - v, 0, v - box.max[i]!))) <= CLIPPERS_BLADE_M;
 };
 /**
  * Whether a place is AT DONNIE'S MUSTACHE AS DRAWN (the lead's B3339 and B3301 (1)(b): the rule follows the head):
