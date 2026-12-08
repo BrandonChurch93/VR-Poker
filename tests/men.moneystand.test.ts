@@ -13,7 +13,8 @@
 // THE ROW. With the glass in the hand at the cut (grab < c < back, c the sip's step on the drawn step before the
 // cut), a cutter whose clip the reach takes to his money (a clip with a row in src/scenes/men/pushsteps.ts, read
 // through the Book as the drawer reads it: `ownStepOf(name, 0)` is not null) is drawn late by the steps until the
-// glass stands and no more: c - grab going back down (c < top), back - max(c, lowers) going on. Every other cutter
+// glass stands and MONEY_OUT_STEPS of the walk away after it (B3136 (3); 0 put the hand through the glass, see
+// sip.ts) and no more: c - grab going back down (c < top), back - max(c, lowers) going on. Every other cutter
 // of the game and every reaction, and a money move that cuts where the glass is not in the hand, is late by the
 // whole way as before. The counts here are written out by hand, not read from `wayToStandOf`, so the row holds
 // the function too. What this row does NOT hold: that the hand so freed does not pass through the standing glass,
@@ -23,7 +24,7 @@ import { describe, expect, it } from "vitest";
 import type { ManState } from "../src/core/world";
 import * as donnie from "../src/scenes/donnie/built/played";
 import { PUSH_STEPS } from "../src/scenes/men/pushsteps";
-import { OUT_MOST_STEPS, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
+import { MONEY_OUT_STEPS, OUT_MOST_STEPS, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import * as vince from "../src/scenes/vince/built/played";
 
@@ -102,7 +103,8 @@ const read = (who: (typeof MEN)[number], want: "money, the glass in the hand" | 
         const kind = !cutter.pushes ? "any other cutter" : stands !== null ? "money, the glass in the hand" : "money, the glass not in the hand";
         if (kind !== want) continue;
         const whole = (wayHomeOf(row, c) ?? []).length;
-        const steps = kind === "money, the glass in the hand" ? stands! : whole;
+        // the steps until the glass stands, then MONEY_OUT_STEPS of the walk away, or what the whole way has of it
+        const steps = kind === "money, the glass in the hand" ? stands! + Math.min(MONEY_OUT_STEPS, whole - stands!) : whole;
         const late = lateOf(P, sip, c, cutter);
         out.cuts += 1;
         const at = `${sip.name} cut after step ${c} by ${cutter.name}`;
@@ -128,7 +130,7 @@ describe("a money move that cuts a sip is joined on the step the glass stands (B
     }
   });
   for (const who of MEN) {
-    it(`${who.who}: a money move that cuts a sip with the glass in his hand is drawn late by the steps until the glass stands and no more`, () => {
+    it(`${who.who}: a money move that cuts a sip with the glass in his hand is drawn late by the steps until the glass stands, MONEY_OUT_STEPS of the walk away, and no more`, () => {
       const r = read(who, "money, the glass in the hand");
       console.log(`${who.who}: money moves cutting a sip with the glass in the hand: ${r.cuts} cuts read, ${r.wrong.length} not late by the steps until the glass stands; the latest ${r.mostTicks} ticks (${r.mostAt})${r.wrong.length ? `; the first: ${r.wrong[0]}` : ""}`);
       expect(r.cuts).toBeGreaterThan(100);
