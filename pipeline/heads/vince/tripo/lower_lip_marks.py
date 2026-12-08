@@ -52,8 +52,9 @@ def masks(work, tier):
     return R.piece(full, red), red, U.lum(A), c, red | green | mag | yel | white
 
 
-def tier(work, t):
+def tier(work, t, lum=None):
     op, row, L, c, own = masks(work, t)
+    if lum is not None: L = lum   # a print's own picture of the same cut (scratch/slide_try.py)
     if op is None: return None
     cols = np.nonzero(op.any(0))[0]; w = len(cols); rc = np.nonzero(row.any(0))[0]; mid = int((rc.min() + rc.max()) // 2); n = int(round(K["rowsShareOfTheWidth"] * w)); h = int(round(K["columnsShareEachSide"] * w)); to = int(round(K["dipToShare"] * w))
     dip = np.zeros(L.shape, bool); seam = np.zeros(L.shape, bool); kink = np.zeros(L.shape, bool); shelf = {}; ends = {}

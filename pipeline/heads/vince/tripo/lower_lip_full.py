@@ -25,6 +25,10 @@ THE LINE'S ENVELOPE, by tier ("lineEnvelope"): "window" is the reading above (th
 reading jumps from point to point and the slide with it); "knots" lays the line's x into bins of "lineKnotM", takes each
 bin's lowest (for the slide) or highest (for the rim) line point and reads between those straight from knot to knot.
 
+THE RISE IN STAGES ("riseKnots", a list of [t in m, share] from [0, 0] to [holdM, 1], or one such list a tier, a tier
+left out or None being the one smooth rise to "riseM" above): b goes smoothly from knot to knot and stands still where two knots carry one share, so a stretch of
+skin can ride down whole, as long as it was, while the skin over it and under it takes the stretch.
+
 No list grows: a point that is not already in a list it would be written into is left, counted under "left", and the
 tool ends with 1. No rest place, no colour, no facing, no other shape changes; the file's bytes stay as they are.
 Writes "zero +changes" only when git status is empty.
@@ -36,11 +40,19 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import at_still as A, lip_teeth_row as LT, faces_gap as FG
 C = {"into": ["mouthSmileLeft", "mouthSmileRight"], "slideDownM": {"film": 0.004, "rough": 0.004}, "riseM": 0.0075, "holdM": 0.0085, "endM": 0.024, "xFullM": 0.014, "xEndM": 0.028, "lineWindowM": 0.003,
      "rimUpAtJawOpenM": {"film": 0.0, "rough": 0.0}, "rimFullToM": 0.004, "rimEndM": 0.010, "withTheJawUnderM": -0.008, "frontOverZM": 0.03,
-     "lineEnvelope": {"film": "window", "rough": "window"}, "lineKnotM": 0.006}
+     "lineEnvelope": {"film": "window", "rough": "window"}, "lineKnotM": 0.006, "riseKnots": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 LAUGH = json.load(open(os.path.join(HERE, "scratch", "dark_line.onf4a01da7.json")))["shapes"]
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}
 ss = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+
+
+def rise(t, tier):
+    k = C["riseKnots"]; k = k.get(tier) if isinstance(k, dict) else k
+    if not k: return float(ss(t / C["riseM"])) if t <= C["riseM"] else 1.0
+    for (t0, b0), (t1, b1) in zip(k[:-1], k[1:]):
+        if t <= t1: return float(b0 + (b1 - b0) * ss((t - t0) / (t1 - t0))) if t1 > t0 else float(b1)
+    return float(k[-1][1])
 
 
 def fields(g, tier):
@@ -59,7 +71,7 @@ def fields(g, tier):
     for i in near:
         if not pt["sb"][i] and not pt["line"][i] and C["slideDownM"][tier]:
             t = env(i, np.min) - P[i, 1]
-            if t > 0: slide[i] = C["slideDownM"][tier] * a[i] * (ss(t / C["riseM"]) if t <= C["riseM"] else 1.0 if t <= C["holdM"] else 1 - ss((t - C["holdM"]) / (C["endM"] - C["holdM"])))
+            if t > 0: slide[i] = C["slideDownM"][tier] * a[i] * (rise(t, tier) if t <= C["holdM"] else 1 - ss((t - C["holdM"]) / (C["endM"] - C["holdM"])))
         if C["rimUpAtJawOpenM"][tier] and g["T"]["jawOpen"][i, 1] < C["withTheJawUnderM"]:
             t = env(i, np.max) - P[i, 1]; rim[i] = C["rimUpAtJawOpenM"][tier] * a[i] * (1.0 if t <= C["rimFullToM"] else 1 - ss((t - C["rimFullToM"]) / (C["rimEndM"] - C["rimFullToM"])))
     return slide, rim
