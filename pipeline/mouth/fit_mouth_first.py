@@ -1038,6 +1038,41 @@ def main():
         q_v = (1 - q_s) * pn[np.array(spread_rows)] + q_s * q_to
         pn[np.array(spread_rows)] = q_v / np.maximum(np.linalg.norm(q_v, axis=1), 1e-12)[:, None]
         report["tongueSpread"]["normalsToTop"] = {"share": q_s, "toward": [round(float(x), 3) for x in q_to], "pointsTurned": len(spread_rows)}
+    # rowNormals {part: share} (B3214 (5)(a): "three or four narrow grey slats with black slots" at the upper row's left end): each crown of
+    # a row is lit by its own corners' normals, so a back tooth seen from the side runs from black at its far corner to pale at its near one,
+    # tooth after tooth. With `rowNormals` the named row's points that face outward take, by `share`, the row's own outward direction at
+    # their place (the arch read as half an ellipse through the row's points: across (x - middle) / A^2, front to back (z - back) / B^2),
+    # keeping their own up-and-down share; points that face the tongue keep their own. A turn of the light, laid before normalsUp: no point
+    # moves and no stored colour changes. A dict by tier gives each tier its own; a part's value may be {"share", "from", "to"}: the share
+    # grows from none at z `from` to whole at `to` and behind. A fit without the knob is left as it was.
+    rn = fit.get("rowNormals")
+    if rn:
+        rn = rn.get(a.tier, rn) if isinstance(rn.get(a.tier), dict) else rn
+        said_rn = {}
+        for prt, shr in rn.items():
+            if prt in ("film", "rough"):
+                continue
+            ramp = shr if isinstance(shr, dict) else None; shr = float(ramp["share"]) if ramp else float(shr)
+            if not shr:
+                continue
+            sel = np.nonzero(pp == int(prt))[0]; Xs = np.concatenate([X, Qc])[sel].astype(float)
+            cx = 0.5 * (Xs[:, 0].min() + Xs[:, 0].max()); Ah = max(0.5 * (Xs[:, 0].max() - Xs[:, 0].min()), 1e-9); zb = Xs[:, 2].min(); Bd = max(Xs[:, 2].max() - zb, 1e-9)
+            out = np.stack([(Xs[:, 0] - cx) / Ah ** 2, np.zeros(len(sel)), (Xs[:, 2] - zb) / Bd ** 2], 1); out /= np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
+            own = pn[sel]; faces_out = (own * out).sum(1) > 0.0; hor = np.linalg.norm(own[:, [0, 2]], axis=1)
+            # {"toward": [x, 0, z]} (B3269 (2): "the left end sinks into deep shade and stands as a blunt dark block"; "the last tooth's mean Lum at least 75"):
+            # the outward-facing points are turned toward this one direction (the front teeth's, [0, 0, 1]) in place of the row's own outward one, so that
+            # the back teeth stand in the front teeth's light; which points face outward is still read from the row's own outward direction.
+            if ramp and "toward" in ramp:
+                tw = np.array(ramp["toward"], float); tw[1] = 0.0; out = np.tile(tw / max(np.linalg.norm(tw), 1e-12), (len(sel), 1))
+            v = out * hor[:, None]; v[:, 1] = own[:, 1]
+            sh = np.full(len(sel), shr)
+            if ramp and "from" in ramp:  # {"share": s, "from": z, "to": z}: none at `from`, the whole share at `to` and behind it (the piece's own mm, 0 at the front teeth, as teethBackShade)
+                zt = np.clip((float(ramp["from"]) - piece["v"].astype(float)[sel, 2]) / (float(ramp["from"]) - float(ramp["to"])), 0, 1); sh = shr * zt * zt * (3 - 2 * zt)
+            v = (1 - sh)[:, None] * own + sh[:, None] * v; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+            faces_out &= sh > 0
+            pn[sel[faces_out]] = v[faces_out]
+            said_rn[str(prt)] = {"share": float(shr), **({"from": float(ramp["from"]), "to": float(ramp["to"])} if ramp and "from" in ramp else {}), **({"toward": [float(x) for x in ramp["toward"]]} if ramp and "toward" in ramp else {}), "points": int(len(sel)), "turned": int(faces_out.sum())}
+        report["rowNormals"] = said_rn
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
     # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
@@ -1150,6 +1185,27 @@ def main():
         hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
         pc[own5] *= hs_g[own5][:, None]
         report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
+    # hollowSides {"fromMm": a, "toMm": b, "cap": [r, g, b]} (B3080 (3), B3104, lead, Dec 7, 2026: "the three-cornered dark red piece at Vince's
+    # picture-left corner at the laugh is painted as part 5, the hollow ... no px of part 5 with red over 50 in the two corner boxes at the laugh's
+    # still"; off unless a fit names it): toward the two corners of the mouth the hollow's own colours (not the lip loop's copies) are brought down
+    # to `cap` (linear, before the texel, as hollowFloor's), a channel each: a point keeps its colour up to `fromMm` across from the hollow's
+    # middle (rest, the head's frame; the middle of its own points' reach across) and stands at min(its colour, cap) from `toMm` on, eased between.
+    # Laid after hollowShade, so that the lift B2296 (4) gave the hollow's floor stays at the middle, where the tongue and the lower row stand before
+    # it, and goes at the corners, where the cheek's wall and the floor beside the tongue are seen bare. MEASURED on VT28 (the room's still at the
+    # laugh's peak, lit beside unlit, pipeline/mouth/trials/hollowparts.py): the corner px with red over 50 are the hollow's own points, none the lip
+    # loop's copies; their paint is 162 to 217 red where the rest's is 86 to 150, and the light's share on the two groups is near alike. A dict by
+    # tier gives each tier its own.
+    if "hollowSides" in fit:
+        sd = fit["hollowSides"]; sd = sd.get(a.tier, sd) if isinstance(sd.get(a.tier), dict) else sd
+        own5 = np.concatenate([pp == 5, np.zeros(L, bool)]); xall = newP[n_old:n_old + n_new + L, 0].astype(float)
+        sd_cx = (xall[own5].min() + xall[own5].max()) / 2
+        sd_s = np.clip((np.abs(xall - sd_cx) - float(sd["fromMm"]) / 1000) / max((float(sd["toMm"]) - float(sd["fromMm"])) / 1000, 1e-9), 0, 1); sd_s = sd_s * sd_s * (3 - 2 * sd_s)
+        cap_c = np.array(sd["cap"], float) * gain / texel
+        was5 = pc[own5].copy()
+        pc[own5] = (1 - sd_s[own5])[:, None] * was5 + sd_s[own5][:, None] * np.minimum(was5, cap_c)
+        report["hollowSides"] = {"fromMm": float(sd["fromMm"]), "toMm": float(sd["toMm"]), "cap": [float(x) for x in sd["cap"]], "middleMm": round(float(sd_cx) * 1000, 1),
+                                 "points": int(own5.sum()), "pointsTouched": int((sd_s[own5] > 0).sum()), "pointsAtTheCap": int((sd_s[own5] >= 1).sum()),
+                                 "pointsBroughtDown": int((pc[own5] < was5 - 1e-12).any(1).sum())}
     # tongueDown {"back": g, "front": g} (B2396 (2), (3): both readers on sheet j34: "a lit salmon tongue with a hard edge
     # stands 14 to 31 px above the lower teeth against a flat dark hollow, where the copy of F1 shows no tongue shape at
     # all, only a soft dark hollow"): the tongue's own colours times a number that runs from `front` at the tongue's tip
