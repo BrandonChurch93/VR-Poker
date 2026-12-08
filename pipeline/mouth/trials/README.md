@@ -1410,3 +1410,43 @@ teeth and 18 of the lower gum; the one edge over is a gum's, its ends 11 mm apar
 2.018 mm against 2.0. NOT named. His pair of 5b5c4448c fitted (salfit2.sh): film blob 668902eb, rough blob 76069b3c;
 0 points through the flesh over 16 faces; by lipedge.py his unfitted pair reads 5.14 mm (14 edges over) on film and
 8.19 mm (27) on rough, and the gum's edge with the fit 3.29 mm.
+
+## B3395 (1), (2), B3411 (2): the count by parts, the dark band by parts, the piece's own edge row (Dec 8, 2:05 AM)
+
+`vang.sh <kind> <tier> <degrees...>` draws Vince's laugh's peak with each upper tooth in its own flat colour from eyes turned about
+the aim toward his left (0 = the seat's own line; the seat's eye stands 16.3 degrees to his right at rest by `viewang.py`, so 16.3 is
+his face's front); `countrow.py` now also prints the row's columns, the place of the front pair's middle in the row and the row's
+width in front pairs; `f2count.py` reads the same from a /tmp copy of F2 (lines between teeth = dips of the row's Lum by column).
+MEASURED on pair 85191cf9's head, the light's tree f214057cc, his switch off, 13.3 degrees upright:
+
+| | teeth left / right of the front pair | front pair's middle in the row | row in front pairs |
+|---|---|---|---|
+| the copy F2 | 2 / 3 by dips (the left end tooth 21 px wide holds a fainter line the reader's eye takes as a third) | 0.49 | 2.50 |
+| VT58 rough, eye turned 0 (the seat) | 5 / 2 | 0.67 | 2.88 |
+| VT58 rough, 8 | 5 / 3 | 0.60 | 2.66 |
+| VT58 rough, 16.3 (his face's front) | 4 / 3 (the fourth 40 px, 3 columns) | 0.52 | 2.45 |
+| VT58 rough, 24 | 2 / 4 (the row's left end stands on the reading box's edge x 420: the 2 is a floor) | 0.40 | 2.48 |
+| VT58 film, 0 | 5 / 3 | 0.66 | 2.99 |
+| VT58 film, 16.3 | 4 / 3 (the fourth 69 px, 6 columns) | 0.53 | 2.60 |
+| VT59 rough, 16.3 | 3 / 3 | 0.51 | 2.42 |
+| VT60 rough, 16.3 | 3 / 3 | 0.52 | 2.49 |
+| VT60 film, 16.3 | 3 / 3 | 0.52 | 2.63 |
+
+So the view's angle makes the front pair's place and the count's lean to the left: the place goes 0.0092 of the row per degree and
+reaches 0.50 near 17.6 degrees; from his face's front the row is as wide in front pairs as the copy's (the opening's width does not
+make it) and stands within 0.03 of the copy's place (the row's turn in the head does not make it). Sheet `b3395_angle_sheet.png`.
+
+`bandparts.py <name> <tree> <plain> <mask>`: the px with Lum under 60 from 14 px over the upper row's top line to the row's middle,
+by the part mask. MEASURED VT58 at the seat's eye, 13.3 degrees: rough 1,824 px, by column median 8 px (0.26 of the row's height),
+99 percent the head's skin seen from its front (median colour 73, 31, 22), 16 px the upper row's own; film 2,045 px, median 9 px
+(0.31), 98 percent the head's skin seen from its front, 0 px the row's own, 0 px gums. The band is the upper lip's own lower part
+in shade, not teeth in the lip's shadow and not gum.
+
+`pieceedge.py <head.glb>...`: this builder's row for the piece's edges at jawOpen in the lip-rim test's box (bar 3.0 mm), the whole
+piece printed after it as a number. MEASURED: fff6b674e's film RED 3.15 mm (1 edge, gums, 11.3 mm long at rest, a turn of 16.0
+degrees; to split 2 triangles), its rough GREEN 2.65; 5b5c4448c's fit: film RED 3.29 (2 gum edges, 10.8 and 11.3 mm long), rough
+RED 6.50 (one hollow edge 8.4 mm long). The whole piece: film 355 edges over 3.0 mm (gums 185, hollow 151, tongue 19; 980
+triangles to split them all), rough 197 (627 triangles: 875 to 1,502, over the cap of 900).
+`siplip.py <head.glb>...`: the points the sip-glass test takes as the lower lip (moved by mouthRollLower over half the greatest
+move), by part: 093b2f614's film as named 717 (skin 287, the piece it came with 430); fitted 273 (skin 258, hollow 15).
+`laytree.sh` no longer writes or reads under out/, references/, node_modules/, .tools/ of the laid tree (links to the clone's).

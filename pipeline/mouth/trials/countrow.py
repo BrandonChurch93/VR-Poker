@@ -21,4 +21,6 @@ left = [t for t in teeth if t[0] < r0 and t[1] >= 40]; right = [t for t in teeth
 say = lambda t: f"{t[1]} px, x {t[2]}-{t[3]}, tallest {t[4]}, colour {t[5]}"
 ok = len(left) <= 3
 print(f"COUNTROW {name}, read under {tree}: front pair {int(red.sum())} px, x {r0}-{r1}; teeth that show left of it {len(left)} (at most 3): {'GREEN' if ok else 'RED'}; right of it {len(right)}; flat colours under 40 px {len(small)}\n  left: " + " | ".join(say(t) for t in left) + "\n  right: " + " | ".join(say(t) for t in right))
+allx = [t for t in teeth if t[1] >= 40]; x0 = min([r0] + [t[2] for t in allx]); x1 = max([r1] + [t[3] for t in allx]); ry = np.nonzero(red.any(1))[0]
+print(f"  the row x {x0}-{x1} ({x1 - x0 + 1} px wide); the front pair's middle x {(r0 + r1) / 2:.0f} stands at {((r0 + r1) / 2 - x0) / max(1, x1 - x0):.2f} of the row; the front pair {r1 - r0 + 1} px wide, {int(ry.max() - ry.min() + 1)} px high; the row is {(x1 - x0 + 1) / (r1 - r0 + 1):.2f} front pairs wide")
 sys.exit(0 if ok else 1)
