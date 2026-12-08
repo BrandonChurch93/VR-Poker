@@ -68,9 +68,13 @@ const WITHIN_400_M = 0.03;
 const MOVE_OVER_400_M = 0.005;
 const CROWN_WITHIN_M = 0.02;
 const WITHIN_NIGHT_M = 0.015;
+/** The lead's B3525 (2): over the ticks of a line he says, the sum within this of the drawn head's point. 0.05 mm. */
+const LINE_WITHIN_M = 0.00005;
 const mm = (m: number): string => (m * 1000).toFixed(1);
 /** A move, to the hundredth of a millimetre: the two largest moves are held against each other. */
 const mm2 = (m: number): string => (m * 1000).toFixed(2);
+/** To the thousandth of a millimetre: the line bar is 0.05 mm (the lead's B3435: "no number is rounded to pass"). */
+const mm3 = (m: number): string => (m * 1000).toFixed(3);
 
 type Read = { p: number[]; q: number[]; halfM: number[]; radiusM: number; next?: { p: number[]; q: number[] } };
 type Shown = { now: { name: string; step: number }; drawn: { name: string; step: number; as: string }; laughOver?: number };
@@ -157,6 +161,12 @@ interface Sum {
   laughOff: number;
   laughOffMost: number;
   laughOffFar: number;
+  /**
+   * p against the POINT of the drawn head where the table's box's middle is (head.json, `middleOwn`: the point the sum
+   * sums), by the line he says on the tick (the lead's B3455 (2), B3525 (2)), and on the ticks he says none.
+   */
+  lines: Record<string, { ticks: number; far: number; farAt: number }>;
+  quiet: { ticks: number; far: number; farAt: number };
 }
 
 /** A night stepped tick by tick; on every tick each man is drawn and the world's slice of his head read against the drawn head. */
@@ -168,12 +178,12 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
   const night = startNight({ preset: preset as never, seed, mode: "capture", ...(ticks === undefined ? { autoplay: true } : {}) });
   const world = (): World => night.engine.world as World;
   const of = {} as Record<Man, Sum>;
-  for (const who of MEN) of[who] = { ticks: 0, none: 0, over: 0, far: 0, farAt: -1, mean: 0, moveSlice: 0, moveSliceAt: -1, moveDrawn: 0, moveDrawnAt: -1, crown: 0, crownAt: -1, nextTicks: 0, nextFar: 0, nextFarAt: -1, nextOver: 0, startTicks: 0, startFar: 0, startFarAt: -1, startOver: 0, oldMean: 0, oldFar: 0, late: 0, poseOff: 0, poseOffAt: -1, laugh: 0, laughOff: 0, laughOffMost: 0, laughOffFar: 0 };
+  for (const who of MEN) of[who] = { ticks: 0, none: 0, over: 0, far: 0, farAt: -1, mean: 0, moveSlice: 0, moveSliceAt: -1, moveDrawn: 0, moveDrawnAt: -1, crown: 0, crownAt: -1, nextTicks: 0, nextFar: 0, nextFarAt: -1, nextOver: 0, startTicks: 0, startFar: 0, startFarAt: -1, startOver: 0, oldMean: 0, oldFar: 0, late: 0, poseOff: 0, poseOffAt: -1, laugh: 0, laughOff: 0, laughOffMost: 0, laughOffFar: 0, lines: {}, quiet: { ticks: 0, far: 0, farAt: -1 } };
   const sliceWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
   const drawnWas: Record<Man, THREE.Vector3 | null> = { Vince: null, Donnie: null };
   const nextWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
   const sinceWas: Record<Man, number> = { Vince: -1, Donnie: -1 };
-  const middle = new THREE.Vector3(), crown = new THREE.Vector3(), up = new THREE.Vector3(), turn = new THREE.Quaternion(), q = new THREE.Quaternion();
+  const middle = new THREE.Vector3(), point = new THREE.Vector3(), crown = new THREE.Vector3(), up = new THREE.Vector3(), turn = new THREE.Quaternion(), q = new THREE.Quaternion();
   const until = ticks === undefined ? 400000 : ticks;
   for (let n = 0; n < until && !world().game.over; n++) {
     night.engine.step(1);
@@ -220,6 +230,13 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
       }
       const p = read.p;
       const d = Math.hypot(p[0]! - middle.x, p[1]! - middle.y, p[2]! - middle.z);
+      // The line he says: p against the drawn head's point where the table's box's middle is.
+      man.head.root.localToWorld(point.fromArray(TABLES[who].middleOwn));
+      const dp = Math.hypot(p[0]! - point.x, p[1]! - point.y, p[2]! - point.z);
+      const lineId = (w.men[who] as unknown as { lineId: string | null }).lineId;
+      const said = lineId ? (s.lines[lineId] ??= { ticks: 0, far: 0, farAt: -1 }) : s.quiet;
+      said.ticks++;
+      if (dp > said.far) { said.far = dp; said.farAt = w.tick; }
       if (laughApart > 1e-9) s.laughOffFar = Math.max(s.laughOffFar, d);
       s.mean += d;
       if (d > within) s.over++;
@@ -263,6 +280,17 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
   return { over: world().game.over, endTick: world().tick, of };
 };
 
+/** No bar: how far p stands from the drawn head's point where the table's box's middle is, on the ticks he says a line and on the ticks he says none. */
+const saidLines = (s: Sum): string => {
+  const rows = Object.entries(s.lines);
+  const ticks = rows.reduce((n, [, l]) => n + l.ticks, 0);
+  const worst = rows.reduce<[string, { ticks: number; far: number; farAt: number }] | null>((m, r) => (!m || r[1].far > m[1].far ? r : m), null);
+  return (
+    `p from the drawn head's point where the table's box's middle is, on the ${ticks} ticks he says one of ${rows.length} lines ${worst ? `${mm3(worst[1].far)} mm at the most (${worst[0]}, tick ${worst[1].farAt})` : "none said"}` +
+    `, over 0.05 mm on ${rows.filter(([, l]) => l.far > LINE_WITHIN_M).length} of the ${rows.length} lines; on the ${s.quiet.ticks} ticks he says none ${mm3(s.quiet.far)} mm at the most (tick ${s.quiet.farAt})`
+  );
+};
+
 const saidOf = (who: Man, tier: Tier, s: Sum, within: number): string =>
   `MEASURED ${who}, ${tier} (${fileOf(who, "head", tier)}; ${fileOf(who, "body", tier)}), ${s.ticks} ticks: world.men.${who}.headDrawn ` +
   (s.none === s.ticks
@@ -271,7 +299,8 @@ const saidOf = (who: Man, tier: Tier, s: Sum, within: number): string =>
       `q carries the crown ${mm(s.crown)} mm off the drawn head's at the most (tick ${s.crownAt}); next, read the tick before: ${mm(s.nextFar)} mm at the most (tick ${s.nextFarAt}), over ${mm(within)} mm on ${s.nextOver} of ${s.nextTicks} ticks no action of his starts on; on the ${s.startTicks} ticks one starts ${mm(s.startFar)} mm at the most (tick ${s.startFarAt}), over on ${s.startOver}`) +
   `. The old slice (head, the stand-in's): a mean ${mm(s.oldMean)} mm from it, ${mm(s.oldFar)} mm at the most.` +
   ` The tables: the drawer draws a later step of a push's clip on ${s.late} ticks; the pose the sum lays is not the one drawn on ${s.poseOff} ticks${s.poseOff > 0 ? ` (the first: tick ${s.poseOffAt})` : ""}; ` +
-  `a laugh is laid over his action on ${s.laugh} ticks, the size the sum lays is not the drawer's on ${s.laughOff}${s.laughOff > 0 ? ` (${s.laughOffMost.toFixed(3)} of the whole at the most; p ${mm(s.laughOffFar)} mm off at the most on them)` : ""}.`;
+  `a laugh is laid over his action on ${s.laugh} ticks, the size the sum lays is not the drawer's on ${s.laughOff}${s.laughOff > 0 ? ` (${s.laughOffMost.toFixed(3)} of the whole at the most; p ${mm(s.laughOffFar)} mm off at the most on them)` : ""}.` +
+  ` The line he says: ${saidLines(s)}.`;
 
 describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369)", () => {
   for (const tier of ["rough", "film"] as const) {
@@ -356,6 +385,23 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
       }
     }, 900_000);
   }
+
+  // THE LINE HE SAYS (the lead's B3455 (2), B3525 (2): "a row red first (the sum from the drawn head's point within
+  // 0.05 mm over F1.33's ticks on seed 3), then the mend that gives the sum the line's file"). NOT MET, by name.
+  // MEASURED on this tree, 5:15 AM MT, Dec 8, 2026, seed 3 (102,170 ticks), the 472 ticks Donnie says F1.33 (a laugh
+  // of 27 beats): the sum 2.867 mm at the most from the drawn head's point where the table's box's middle is (tick
+  // 27588), against 0.05 mm. The sum holds no line's file, so the face player lays none of its nods and lifts on
+  // his head's pitch and none of its beats on his breath. The row reads the night the rows above read (run alone it
+  // reads the night itself); the point is the one the sum sums (head.json, `middleOwn`, the film head's box's
+  // middle) on the head as drawn, so the rough head's own middle is not in it. PRINTED BESIDE IT, NO BAR, in each
+  // man's line of every whole night above: the same distance over every line he says and over the ticks he says none.
+  it.fails("NOT MET (B3525 (2); read on the line: 2.867 mm at the most on the 472 ticks he says it, tick 27588): Donnie's line F1.33 on the whole night of seed 3 (night.first, rough, list read), drawn smooth: on every tick he says it p stands within 0.05 mm of the drawn head's point where the table's box's middle is", async () => {
+    const night = await nightOf(3);
+    const said = night.of.Donnie.lines["F1.33"];
+    expect(said?.ticks ?? 0, "ticks Donnie says F1.33 on the night of seed 3").toBeGreaterThan(0);
+    console.log(`MEASURED Donnie, rough (${fileOf("Donnie", "head", "rough")}; ${fileOf("Donnie", "body", "rough")}), night.first seed 3, the ${said!.ticks} ticks he says F1.33: p ${mm3(said!.far)} mm at the most from the drawn head's point (tick ${said!.farAt})`);
+    expect(said!.far, `p ${mm3(said!.far)} mm from the drawn head's point at the most on the ${said!.ticks} ticks he says F1.33 (tick ${said!.farAt})`).toBeLessThanOrEqual(LINE_WITHIN_M);
+  }, 900_000);
 });
 
 const TABLES = { Vince: vinceTable, Donnie: donnieTable } as const;
