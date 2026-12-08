@@ -1,0 +1,475 @@
+{
+ "what": "shapes.test.mjs read with DONNIE_HEAD_DIR on a copy of this folder with trial w4mB of rough in rough's place (under /tmp, NOT landed, named to no one) and every reading the suite takes for rough made again on it (file readers, the eyes' and the mouth's page readings on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, six box_px_what readings, the lit px readings, the three composites, the chin's probe). Film as landed (film B, sha256 4fb2acfb..., is built under /tmp and was not laid: every film reading would have to be made again). B3185 (2), B3200.",
+ "trial": {
+  "w4m": {
+   "sha256": "1eb6a30ee16c423dd8aa3dc60953fa7bbfdfca2a053684ab1b2c7d6f8feb8873",
+   "bytes": 3542804,
+   "madeBy": "shapes_and_colours_as_another_file.py --glb w4.rough.glb (sha256 8619b6ae...) --as donnie-head.rough.glb (the landed, sha256 22389dbb...) --shapes cheekSquintLeft,cheekSquintRight --colours"
+  },
+  "w4mB": {
+   "sha256": "2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716",
+   "bytes": 3542804,
+   "madeBy": "ball_disc_paint.py on w4m --middle 0.135,0.094,0.132 --pupil 0.1837,0.1276,0.1798 --disc 0.245,0.17,0.24 (trial B of the pupil's disc, sheet m138)"
+  }
+ },
+ "whereTheTwoCheekShapesChangeFirstEntered": {
+  "STATED_byTheCommittedRecord": "candidate_rough_at_the_laugh_readings_not_landed.json (commit 5c3baf6e413d7b27391390f055bde31c43fd45d7): k1.rough.glb sha256 7e8c223a... by eye_moves_from_film.py (cheekSquintLeft, cheekSquintRight; 363 points in the patch) on the landed rough; the 5 colours (vertices 2867, 2868, 2869, 6494, 6528) by points_paint_own_in_place.py in candidate c1 sha256 1e80142c...; both files are removed",
+  "MEASURED_onTheFilesKept": {
+   "w3_and_w4": "229 / 238 vertices (3.72 / 6.18 mm), 5 colours",
+   "lidTrials_s2_and_k1b": "94 / 94 vertices (3.1 / 4.03 mm), 0 colours",
+   "discTrialA_rough": "0 vertices, 0 colours"
+  }
+ },
+ "counts": {
+  "landed": {
+   "failed": 153,
+   "passedWithTheTwoRowsWrittenToFail": 99,
+   "passedLessThoseTwo": 97,
+   "of": 252
+  },
+  "w4": {
+   "failed": 146,
+   "passedWithTheTwoRowsWrittenToFail": 106,
+   "passedLessThoseTwo": 104,
+   "of": 252
+  },
+  "w4mB": {
+   "failed": 152,
+   "passedWithTheTwoRowsWrittenToFail": 100,
+   "passedLessThoseTwo": 98,
+   "of": 252
+  }
+ },
+ "the32Rows": {
+  "says": "the rows that pass on the landed rough and need a reading of the trial (rough_trial_w4_suite_rows_not_landed.json)",
+  "of": 32,
+  "w4mBPassed": 27,
+  "w4mBFailed": 5,
+  "w4Passed": 31,
+  "w4Failed": 1,
+  "rows": {
+   "Donnie's rough head made from Brandon's file (DIR/donnie-head.rough.glb) is there, and it is the file its json names": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's mustache's ends and thickness on the page against F3's with a quarter's room (B2338 (9)) rough, at rest, from the seat at 26.3 degrees upright: each end hangs no more than 0.127 of the mustache's width under the mouth's line, each tip is 0.028 of it wide or more, the middle half is no more than 0.174 high, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's height on the page is no more than 0.140 of the mustache's rest width (B2338 (8)) rough, at rest, from the seat at 26.3 degrees upright: the lower lip's rows on the three columns are no more than 0.140 of the mustache's rest width, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at rest: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at rest: in the head's own paint, with no light, the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at rest: in the head's own paint, with no light, the rim's rows are no brighter than the lip's other rows on the three columns, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's doubled triangles that lie under the skin at rest stay under it at the laugh's peak (B2445 (3)) rough, at the laugh's peak, as the seat's camera sees the head: 0 doubled pairs that lie under the skin at rest stand just in front of it, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's height on the page is no more than 0.140 of the mustache's rest width (B2338 (8)) rough, at the laugh's peak, from the seat at 26.3 degrees upright: the lower lip's rows on the three columns are no more than 0.140 of the mustache's rest width, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.64 of the lip's body and no more than lum 219 on the three columns, read on this head file": {
+    "w4mB": "failed",
+    "w4": "failed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's top band on rough reads as film's on the same view (B2419 (3)) rough, at the laugh's peak: in the head's own paint, with no light, the band's lum is no more than 2 of 255 over film's on the same view, read on these head files": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip is redder than the skin under it (B2338 (8)) rough, at the laugh's peak: in the head's own paint, with no light, the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at the laugh's peak: in the head's own paint, with no light, the rim's rows are no brighter than the lip's other rows on the three columns, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3)) rough, eyeball_L, up: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lids' edge on the file: its own step, and beside his painted eye's lower end (B1824 (1), (2) as corrected by B1844 (6)) rough, eyeball_L: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lids' edge on the file: its own step, and beside his painted eye's lower end (B1824 (1), (2) as corrected by B1844 (6)) rough, eyeball_R: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, from the seat, rest 13.3 gl: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, from the seat, rest 17 ss: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, from the seat, rest 26.3 gl: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1)) rough, from the seat, rest 26.3 ss: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (4)) rough, the frame's own pitch, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's laugh on the page: no px of the head file stands as an island enclosed by the black of the open mouth (B2791 (1)) rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE in islands enclosed by the opening's black in two draws of three, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look at his cards (frame 33), the picture's left eye 2 px inside its ends: each edge under 1.3 px from the line through its two neighbours and nothing crosses the ball, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (4)) rough, the look at his cards, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid": {
+    "w4mB": "failed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) rough: (b) held on the player from the seat, 13.3 handed to setCamera: near-black px in the nose corner's box 0": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) rough: (b) held on the player from the seat, 26.3 handed to setCamera: near-black px in the nose corner's box 0": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's lower lip keeps its thickness in the laugh (B2266 (5)) rough: at the laugh's peak the lower lip's painted band on the cuts x = 0, +6 and -6 mm stands no higher than 0.140 of the mustache's rest width, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4)) rough: at the look at the cards as the page shows it (frame 33) each eye shows both the pupil and the disc, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than his (B2072 (3)) rough: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his": {
+    "w4mB": "failed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's points that share a place at rest stay on one place (B2319 (3)) rough: the draw head keeps 713 sets of points that share a place or more, read on this head file": {
+    "w4mB": "passed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's iris ring on the page, by the light's reader (B1721) rough: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file": {
+    "w4mB": "failed",
+    "w4": "passed",
+    "landed": "passed"
+   },
+   "Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3)) rough: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file": {
+    "w4mB": "failed",
+    "w4": "passed",
+    "landed": "passed"
+   }
+  }
+ },
+ "rowsThatPassOnW4AndFailOnW4mB": {
+  "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's": "AssertionError: expected 0.10545672388799879 to be less than 0.006",
+  "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_R: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's": "AssertionError: expected 0.10545672388799879 to be less than 0.006",
+  "Donnie's iris ring on the page, by the light's reader (B1721) rough: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file": "AssertionError: expected 4.9 to be greater than or equal to 8.5",
+  "Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3)) rough: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file": "AssertionError: expected 1.8 to be greater than or equal to 25",
+  "Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than his (B2072 (3)) rough: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his": "AssertionError: no reading of this rough head file (sha256 2c7b8a6e) in eye_opening_on_the_file.json: expected undefined to be truthy",
+  "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid": "AssertionError: no reading of this rough head file (sha256 2c7b8a6e) in disc_against_his_on_the_file.json: expected undefined to be truthy",
+  "Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2)) rough, the laugh's widest face, 26.3 from the seat, both drawers: 0 lit px with black on two opposite sides in two draws of three that the HEAD FILE draws, read on this head file (the px the mouth's own draw shows, or that stand beside it, are said and are the second mouth's builder's row, B2757 (2))": "AssertionError: expected 1 to be +0 // Object.is equality"
+ },
+ "rowsThatFailOnW4AndPassOnW4mB": [
+  "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look held on the player: 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file"
+ ],
+ "rowsThatPassOnTheLandedAndFailOnW4mB": {
+  "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's": "AssertionError: expected 0.10545672388799879 to be less than 0.006",
+  "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_R: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's": "AssertionError: expected 0.10545672388799879 to be less than 0.006",
+  "Donnie's iris ring on the page, by the light's reader (B1721) rough: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file": "AssertionError: expected 4.9 to be greater than or equal to 8.5",
+  "Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3)) rough: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file": "AssertionError: expected 1.8 to be greater than or equal to 25",
+  "Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than his (B2072 (3)) rough: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his": "AssertionError: no reading of this rough head file (sha256 2c7b8a6e) in eye_opening_on_the_file.json: expected undefined to be truthy",
+  "Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4)) rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid": "AssertionError: no reading of this rough head file (sha256 2c7b8a6e) in disc_against_his_on_the_file.json: expected undefined to be truthy",
+  "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8)) rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.64 of the lip's body and no more than lum 219 on the three columns, read on this head file": "AssertionError: expected 219.7 to be less than or equal to 219"
+ },
+ "rowsThatFailOnTheLandedAndPassOnW4mB": [
+  "Donnie's lids' edge across the ball at the look held on the player from the seat (B1787 (3) (b), (d); B1803) rough: the lower lid's edge steps under 2 px in every column and nothing crosses the ball, read on this head file",
+  "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2)) rough, the look held on the player: 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "Donnie's open mouth on the page: no black piece beside the opening and no skin-coloured row from deep under the skin (B2512 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 lit px drawn in the skin's paint in the mouth's opening from a row that lies 10 mm or more under the skin at rest, read on this head file",
+  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+  "Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3)) rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file"
+ ],
+ "rowsThatFailForWantOfADisc": {
+  "says": "B3200: not changed; named with what each counts. The copy is a picture, so a row that reads the FILE has no count on it; what was counted on the copy of F3's eyes is written beside.",
+  "onTheCopyOfF3": {
+   "pxUnderLum20InTheDarkPartOfEachEye": {
+    "byReaderTz4_STATED": [
+     0,
+     9
+    ],
+    "byThisBranchsReader_MEASURED_earlier": [
+     0,
+     1
+    ]
+   },
+   "darkPatchLum_STATED_tz4": [
+    39,
+    42
+   ],
+   "ringLum_MEASURED_earlier": [
+    41.7,
+    47.5
+   ],
+   "aDiscToldFromTheRing": "none (tz4, STATED)"
+  },
+  "rows": [
+   {
+    "row": "Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1)) rough eyeball_L and rough eyeball_R (2 rows)",
+    "counts": "on the file: the greatest linear luma of the ball's points within 6 degrees of its axis; bar under 0.006",
+    "w4mB": 0.1055,
+    "w4": "under 0.006 (passes)"
+   },
+   {
+    "row": "Donnie's iris ring on the page, by the light's reader (B1721) rough",
+    "counts": "the light's reader's step of L from the pupil to the ring on the eyes' still; bar at least 8.5 (and ring L 14.2 to 24.7)",
+    "w4mB": {
+     "ringL": 17.3,
+     "pupilL": 12.4,
+     "step": 4.9
+    },
+    "w4": {
+     "ringL": 16.1,
+     "pupilL": 0.4,
+     "step": 15.7
+    }
+   },
+   {
+    "row": "Donnie's iris ring parted from the pupil ... at 26.3 degrees from the seat (B1844 (3)) rough: the ring's lum is 25 or more over the pupil's in both eyes",
+    "counts": "ring Lum less pupil Lum on the page's still, each eye; bar at least 25",
+    "w4mB": [
+     {
+      "pupilLum": 28.8,
+      "ringLum": 30.6,
+      "ringOverPupil": 1.8
+     },
+     {
+      "pupilLum": 27.2,
+      "ringLum": 30.4,
+      "ringOverPupil": 3.2
+     }
+    ],
+    "w4": "32.6 in the picture's left eye (passes)"
+   },
+   {
+    "row": "Donnie's eyes at rest on the file ... (B2072 (3)) rough: each eye's seen area is no more than his painted eye's",
+    "counts": "eye_opening.py: each ball's seen area through the lids against his painted eye's, on the file; it finds each ball's forward from the points under luma 0.006",
+    "w4mB": "no reading: no point under 0.006, the reader stops (ZeroDivisionError)",
+    "onTheSamePointsWithTheLandedDisc_w4": {
+     "eyeball_L": {
+      "area": 0.971,
+      "high": 0.973,
+      "wide": 0.97
+     },
+     "eyeball_R": {
+      "area": 0.983,
+      "high": 0.991,
+      "wide": 0.987
+     },
+     "LAgainstR": 1.029,
+     "hisLAgainstR": 1.042
+    }
+   },
+   {
+    "row": "Donnie's eyes: each painted disc on his painted disc ... (B2150 (4)) rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle",
+    "counts": "disc_against_his.py: the middle of the points under luma 0.006 against his disc's middle, mm; bar 0.5",
+    "w4mB": "no reading: no point under 0.006 (NaN; not laid)",
+    "onTheSamePointsWithTheLandedDisc_w4": {
+     "eyeball_L": 0.13,
+     "eyeball_R": 0.08
+    }
+   }
+  ]
+ },
+ "theRowThatFailsForTheFiveColours": {
+  "row": "Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2)) rough",
+  "w4": {
+   "gl": 0,
+   "ss": 0
+  },
+  "w4mB": {
+   "gl": {
+    "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
+    "drawer": "gl",
+    "pxHeldInTwoDrawsOfThree": 4,
+    "theHeadFiles": 1,
+    "theMouthsOwnDraw": 2,
+    "besideTheMouthsDraw": 1,
+    "metNoTriangle": 0
+   },
+   "ss": {
+    "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
+    "drawer": "ss",
+    "pxHeldInTwoDrawsOfThree": 18,
+    "theHeadFiles": 4,
+    "theMouthsOwnDraw": 8,
+    "besideTheMouthsDraw": 6,
+    "metNoTriangle": 0
+   }
+  },
+  "pxOfTheHeadFilesDraw": {
+   "gl": [
+    {
+     "at": [
+      766,
+      568
+     ],
+     "triangleRow": 8899,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      858,
+      558
+     ],
+     "triangleRow": 8927,
+     "owner": "head"
+    }
+   ],
+   "ss": [
+    {
+     "at": [
+      749,
+      539
+     ],
+     "triangleRow": 8903,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      752,
+      543
+     ],
+     "triangleRow": 8901,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      766,
+      568
+     ],
+     "triangleRow": 8899,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      837,
+      544
+     ],
+     "triangleRow": 8926,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      839,
+      543
+     ],
+     "triangleRow": 8926,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      847,
+      540
+     ],
+     "triangleRow": 8925,
+     "owner": "besideTheMouth"
+    },
+    {
+     "at": [
+      870,
+      548
+     ],
+     "triangleRow": 2920,
+     "owner": "head"
+    },
+    {
+     "at": [
+      869,
+      549
+     ],
+     "triangleRow": 2918,
+     "owner": "head"
+    },
+    {
+     "at": [
+      874,
+      543
+     ],
+     "triangleRow": 2920,
+     "owner": "head"
+    },
+    {
+     "at": [
+      878,
+      539
+     ],
+     "triangleRow": 2920,
+     "owner": "head"
+    }
+   ]
+  },
+  "says": "triangle rows 2918 and 2920 (4 px, ss) are made of vertices 2868, 2869, 6494, 6528: four of the five vertices whose colours w4 carried and w4m has as the landed file has them; the gl px lies on row 8927 (vertices 5124, 5139, 5125), none of the five"
+ },
+ "theLowerLipsRim": {
+  "row": "lower lip's top rim at the laugh (B2338 (8)) rough",
+  "w4mB": "AssertionError: expected 0.094 to be greater than or equal to 0.095",
+  "says": "as on w4 (Lum 219.7 against 219): the two cheek shapes and the five colours do not carry it"
+ },
+ "sheet": {
+  "file": "donnie_eyes_and_mouth_at_the_laugh_from_the_seat_copy_of_F3_left_then_two_by_lot_rough_26.3_gl_full_size_m50.png",
+  "sha256": "f59b574df641d8ba3a780ad340989e860716a93ef1a436d736d4880dc80d93be",
+  "says": "by lot; the key goes to the lead alone"
+ }
+}
