@@ -2069,10 +2069,27 @@ def build_denim_cuff(side, level):
     # shoulder's line (BTN_LINE: share of the radius, height), the second lies inside the disc, unseen.
     # tests/hands.cuff-button.test.ts holds the height and the top's rise; its row 3 (the top 2 mm or more over the
     # cloth as the page seats it) is why the disc is not thinner: at 2.6 mm the film's left hand read 2.00.
+    #
+    # THE RIM (rulings B2840, 1 and 2; B2971, 4: "the cuff's button a flat dark oval ... that reads as a hole", "a
+    # plain brown disc where the copy has a rim"). The disc's line had no rim: flat to 0.8 of the radius and a
+    # shoulder from there. Now a rim stands round a sunk face: the face is flat out to BTN_FACE_SHARE of the radius
+    # and lies BTN_LIP (0.5 mm) under the rim's crest; at its edge a groove falls BTN_GROOVE (0.25 mm) more over
+    # 0.45 mm, and from the groove's foot a slope 0.75 mm wide rises to the crest (MEASURED without the groove: the
+    # slope's open share reads 0.94 against the face's 0.98, too little to tell a ring from the seat);
+    # the crest runs from 0.80 to 0.93 of the radius (1 mm) at the height the top had (so the button's height, its
+    # top over the cloth and its width are as they were); a rounded shoulder falls from there to the edge at
+    # 0.75 mm and a wall straight down to 0.5 mm, over the cone's upper edge. Why these widths: with the watch up
+    # the button is about 28 px across from the seat at 1360 px (MEASURED), 0.5 mm to a pixel; a lip 0.25 mm high
+    # and 0.6 mm wide, tried first, read as one pixel a few levels lighter. The same seven rings: the one that lay
+    # inside the disc, unseen, at 0.6 of the radius is now on the seen side.
     BTN_UNDER, BTN_EDGE, BTN_TOP = -0.0014, 0.00055, 0.0013
     BTN_FOOT_SHARE = 0.80
-    BTN_LINE = ((0.45, BTN_TOP), (0.80, BTN_TOP - 0.00002), (0.93, BTN_TOP - 0.0002), (1.0, BTN_EDGE),
-                (0.97, BTN_EDGE - 0.00035), (0.60, 0.0), (0.30, 0.0))
+    BTN_LIP = 0.0005
+    BTN_FACE_SHARE = 0.64
+    BTN_FACE = BTN_TOP - BTN_LIP
+    BTN_GROOVE = 0.00025
+    BTN_LINE = ((BTN_FACE_SHARE, BTN_FACE), (0.70, BTN_FACE - BTN_GROOVE), (0.80, BTN_TOP), (0.93, BTN_TOP - 0.00003),
+                (1.0, 0.00075), (1.0, 0.0005), (0.30, 0.0))
     bmesh.ops.create_cone(
         bm_btn,
         cap_ends=True,
@@ -2089,7 +2106,7 @@ def build_denim_cuff(side, level):
         for iu, vert in enumerate(ring):
             th_b = 2.0 * math.pi * (iu / float(btn_segs))
             vert.co = Vector((btn_r * share * math.cos(th_b), btn_r * share * math.sin(th_b), height))
-    btn_top.co = Vector((0.0, 0.0, BTN_TOP))
+    btn_top.co = Vector((0.0, 0.0, BTN_FACE))
     btn_foot.co = Vector((0.0, 0.0, 0.0))
     add_ellipsoid_bm(bm_btn, (0.0, 0.0, -0.0005), (btn_r * 0.30, btn_r * 0.30, 0.0004), u_segs=btn_segs, v_segs=6)
     cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
