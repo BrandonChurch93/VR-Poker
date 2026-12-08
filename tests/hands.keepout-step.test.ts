@@ -25,12 +25,25 @@
 // ticks) are the hands' builder's own choice.
 // A man whose row carries no headDrawn is NOT MET by name, as in tests/hands.head-drawn.test.ts: the men's commits
 // write it, and this branch does not hold them.
+//
+// THE FAN AND HIS POST (the lead's B3584 (2)). The table has each man as a round post of SEATS.<man>.solidRadius about
+// his seat's axis under his shoulders (things.ts, keepOut) and holds each card of a held fan out of it as an upright
+// round thing 44.5 mm wide and tall from its middle; the hands have him there as a ball of 0.22 m, 0.35 m under his
+// eyes. MEASURED on a scratch merge with agent/blender-table 1c03c4dd, the fan carried through Vince's seat's axis at
+// 0.9 and 1.0 m: the middle card's place by the wrist alone stood up to 176.6 mm inside his post, on 12 to 35 ticks,
+// and the table then took the card round his post at 1.62 to 2.37 times the world's wrist's step (24.3 to 48.3 mm, in
+// the first bar), which is over the table's bar for it (58.7 against 50 mm at 20 mm a tick; 114.2 and 109.7 against
+// 100 at 40). THE BAR, written here before any mend: on no tick does a card's place by the wrist alone (the five
+// cards, each as it sat by the wrist on the tick before the carry) stand more than 1 mm inside his post, a card
+// counting as in it where its middle is nearer his seat's axis than solidRadius + 44.5 mm and its lower end (its
+// middle - 44.5 mm) is under his head's lower end as headDrawn has it on that tick. The 1 mm is the hands' builder's
+// own choice. The first bar (the wrist's step) is asked on these carries too.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { scriptedSource, type ScriptRow } from "../src/core/inputs";
 import type { Quat, Vec3 } from "../src/core/world";
-import { FAN_ID, HAND } from "../src/scenes/table";
+import { FAN_ID, HAND, SEATS } from "../src/scenes/table";
 import { readTheList } from "../src/sound/testing/listread";
 
 type Drawn = { p: Vec3; q: Quat; halfM: Vec3 };
@@ -40,7 +53,21 @@ const PAST_M = 0.35, LEAD = 80, AFTER = 60;
 const STEP_MOST_M = 0.025, STEP_MOST_OF_SCRIPT = 1.25;
 const OFF_MOST_OF_R = 1.3, BACK_M = 0.005, BACK_SPARE_TICKS = 6;
 
-const carried = (man: Man, speed: number) => {
+const CARD_M = 0.0445, IN_POST_M = 0.001;
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx];
+};
+/** How far a drawn head reaches under its middle: its half sizes along its own axes, turned by q. */
+const headDown = (d: Drawn): number => {
+  const [x, y, z, w] = d.q;
+  const l = Math.hypot(x, y, z, w) || 1;
+  const a = [2 * (x * y + z * w), l * l - 2 * (x * x + z * z), 2 * (y * z - x * w)].map((v) => v / (l * l));
+  return Math.hypot(a[0]! * d.halfM[0], a[1]! * d.halfM[1], a[2]! * d.halfM[2]);
+};
+
+const carried = (man: Man, speed: number, axisY: number | null = null) => {
   const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
   const world = n.engine.world;
   const d0 = (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
@@ -48,8 +75,9 @@ const carried = (man: Man, speed: number) => {
   const p0: Vec3 = [d0.p[0], d0.p[1], d0.p[2]];
   const o = HAND.gripOffset, t0 = world.tick;
   const from: Vec3 = [p0[0] < 0 ? -0.2 : 0.2, 1.3, 0.25];
-  const len = far(from, p0);
-  const to = from.map((f, k) => p0[k]! + ((p0[k]! - f) * PAST_M) / len) as Vec3;
+  const aim: Vec3 = axisY === null ? p0 : [SEATS[man].at[0], axisY, SEATS[man].at[1]];
+  const len = far(from, aim);
+  const to = from.map((f, k) => aim[k]! + ((aim[k]! - f) * PAST_M) / len) as Vec3;
   const steps = Math.max(1, Math.ceil(far(from, to) / speed));
   const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
   const at0 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k]!, 0) / Math.max(1, mine.length) + (k === 1 ? 0.01 : 0)) as Vec3;
@@ -68,7 +96,12 @@ const carried = (man: Man, speed: number) => {
   let was: Vec3 | null = null, want: Vec3 | null = null, held = false;
   let most = 0, mostAt = -1, off = 0, offAt = -1, over = 0;
   // the second bar: the first tick of touch, R, and the last tick the wrist stands over BACK_M from the script
-  const mid: Vec3 = [p0[0] - o[0], p0[1] - o[1], p0[2] - o[2]];
+  const mid: Vec3 = [aim[0] - o[0], aim[1] - o[1], aim[2] - o[2]];
+  // the fan and his post: each card as it sits by the wrist on the tick before the carry
+  const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.heldBy !== null);
+  let sat: Vec3[] | null = null;
+  let inPost = 0, deepest = 0, deepestAt = -1;
+  const postR = SEATS[man].solidRadius + CARD_M;
   let touchAt = -1, R = 0, lastOff = -1;
   const bar = Math.max(STEP_MOST_M, STEP_MOST_OF_SCRIPT * speed);
   const overAt: string[] = [];
@@ -79,6 +112,20 @@ const carried = (man: Man, speed: number) => {
     if (world.hands.right.holds === FAN_ID) held = true;
     const w = world.hands.right.wrist.p;
     const now: Vec3 = [w[0], w[1], w[2]];
+    const wq = world.hands.right.wrist.q;
+    if (i === LEAD + 1) sat = fan().map((t) => turned([-wq[0], -wq[1], -wq[2], wq[3]], [t.p[0] - w[0], t.p[1] - w[1], t.p[2] - w[2]]));
+    const d = (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+    if (sat && d && i > LEAD + 1) {
+      const under = d.p[1] - headDown(d);
+      let deep = 0;
+      for (const r of sat) {
+        const c = turned(wq, r);
+        const at: Vec3 = [w[0] + c[0], w[1] + c[1], w[2] + c[2]];
+        if (at[1] - CARD_M < under) deep = Math.max(deep, postR - Math.hypot(at[0] - SEATS[man].at[0], at[2] - SEATS[man].at[1]));
+      }
+      if (deep > IN_POST_M) inPost++;
+      if (deep > deepest) { deepest = deep; deepestAt = i; }
+    }
     if (was && i > LEAD + 1) {
       const st = far(now, was);
       if (st > most) { most = st; mostAt = i; }
@@ -89,7 +136,7 @@ const carried = (man: Man, speed: number) => {
     was = now;
   }
   const backBar = LEAD + steps + Math.ceil(Math.max(0, 0.713 * R - 0.07) / speed) + BACK_SPARE_TICKS;
-  return { held, most, mostAt, off, offAt, over, overAt, bar, ticks: LEAD + steps + AFTER, touchAt, R, lastOff, backBar, last: LEAD + steps };
+  return { held, most, mostAt, off, offAt, over, overAt, bar, ticks: LEAD + steps + AFTER, touchAt, R, lastOff, backBar, last: LEAD + steps, cards: sat ? sat.length : 0, inPost, deepest, deepestAt };
 };
 
 describe("the world hand's step under keepOut: the fan carried through the middle of a man's head in a night (B3544 (3))", () => {
@@ -114,5 +161,23 @@ describe("the world hand's step under keepOut: the fan carried through the middl
     }
     console.log(`[keepout-step] a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of a man's head as the world says it:\n  ${lines.join("\n  ")}`);
     expect(off, "carries on which the world's wrist steps over the bar").toEqual([]);
+  }, 120_000);
+
+  it(`the same night, the fan carried through Vince's seat's axis under his shoulders at 0.9 and 1.0 m, at 20 and 40 mm a tick and ${PAST_M} m past: on no tick a card's place by the wrist alone more than ${IN_POST_M * 1000} mm inside his post, and no step of the world's wrist over the first bar`, async () => {
+    await readTheList();
+    const lines: string[] = [], off: string[] = [];
+    for (const y of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04]) {
+        const g = carried("Vince", speed, y);
+        const said = `Vince's seat's axis at ${y.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        if (!g) { lines.push(`${said}: world.men.Vince.headDrawn is not written`); off.push(`${said}: headDrawn is not written (NOT MET until the men's commits)`); continue; }
+        lines.push(`${said}: the fan in the hand ${g.held}, ${g.cards} cards; ${g.ticks} ticks; a card's place by the wrist alone inside his post on ${g.inPost} ticks, ${(g.deepest * 1000).toFixed(1)} mm in at the most (tick ${g.deepestAt}); the world's wrist steps ${(g.most * 1000).toFixed(1)} mm at the most (tick ${g.mostAt}; the bar ${(g.bar * 1000).toFixed(1)}), over it on ${g.over} ticks; from where the script has it ${(g.off * 1000).toFixed(1)} mm at the most`);
+        if (!g.held || g.cards !== 5) off.push(`${said}: the fan is not in the hand with 5 cards (${g.cards})`);
+        if (g.inPost > 0) off.push(`${said}: a card's place inside his post on ${g.inPost} ticks, ${(g.deepest * 1000).toFixed(1)} mm`);
+        if (g.most > g.bar) off.push(`${said}: the wrist steps ${(g.most * 1000).toFixed(1)} mm`);
+      }
+    }
+    console.log(`[keepout-step] a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through Vince's post under his shoulders:\n  ${lines.join("\n  ")}`);
+    expect(off, "carries on which the fan's place stands in his post, or the wrist steps over the bar").toEqual([]);
   }, 120_000);
 });
