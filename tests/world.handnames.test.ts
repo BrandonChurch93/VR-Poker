@@ -103,7 +103,7 @@ describe("B1236 (1): player hand mesh names in lights.ts", () => {
 
     for (const name of filmFillNames) {
       const mat = filmMeshes[name].material as THREE.MeshStandardMaterial;
-      expect(mat.customProgramCacheKey(), name).toContain("|handFillV1");
+      expect(mat.customProgramCacheKey(), name).toContain("|handFillV2");
       expect(mat.customProgramCacheKey(), name).not.toContain("|sleeveV1");
     }
     for (const name of filmCuffNames) {
@@ -111,7 +111,7 @@ describe("B1236 (1): player hand mesh names in lights.ts", () => {
       expect(mat.customProgramCacheKey(), name).toContain("|handCuffLiftV1");
     }
 
-    // Rough tier with _part attribute gets |handFillV1|sleeveV1
+    // Rough tier with _part attribute gets |handFillV2|sleeveV1
     const roughScene = new THREE.Scene();
     const roughLights = buildLights(roughScene, [0.46, 1.44, -2.35]);
     for (const name of ["left_hand", "right_hand"]) {
@@ -125,7 +125,7 @@ describe("B1236 (1): player hand mesh names in lights.ts", () => {
     for (const name of ["left_hand", "right_hand"]) {
       const m = roughScene.getObjectByName(name) as THREE.Mesh;
       const mat = m.material as THREE.MeshStandardMaterial;
-      expect(mat.customProgramCacheKey(), name).toContain("|handFillV1|sleeveV1");
+      expect(mat.customProgramCacheKey(), name).toContain("|handFillV2|sleeveV1");
     }
   });
 });
