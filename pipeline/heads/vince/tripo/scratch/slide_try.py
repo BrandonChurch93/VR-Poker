@@ -9,12 +9,14 @@ every point is projected before and after (at_still.py), the move in px is sprea
 still is carried down by it. lower_lip_marks.py then counts on that picture as it counts on a drawn one, the opening's
 end taken where the base pair has it (so the print holds for a tier whose line does not move: film, and rough with no
 rim's part). A stand-in: it knows nothing of what the move uncovers or hides. Its first row, "asTheToolWithNoNumbers",
-is to be laid beside the drawn pair of the same step to say how far the stand-in is off. Writes nothing."""
+is to be laid beside the drawn pair of the same step to say how far the stand-in is off. Under each trial: the shelf
+in the fall alone (lower_lip_marks.py) in the readers' box, and every third column whose run there is over the bar,
+with the run's px and its rows under the opening's end. Writes nothing."""
 import sys, json, numpy as np
 sys.dont_write_bytecode = True; sys.path.insert(0, '/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo')
 from scipy.interpolate import LinearNDInterpolator
 import at_still as A, lip_teeth_row as LT, lower_lip_full as F, lower_lip_marks as M
-pair, work, specf, trials = sys.argv[1:5]; spec = json.load(open(specf)); trials = json.loads(trials); C0 = dict(F.C)
+M.KEEP = {}; pair, work, specf, trials = sys.argv[1:5]; spec = json.load(open(specf)); trials = json.loads(trials); C0 = dict(F.C)
 for tier in ("film", "rough"):
     g = LT.load("%s/vince-head.%s.glb" % (pair, tier)); n = len(g["P"]); num = g["extras"]["partNumbers"]; skin = g["part"] == num["skin"]
     Q0 = A.lay(g, spec["shapes"]); p0 = A.proj(Q0, spec["world"], spec["cam"]); op, row, L, c, own = M.masks(work, tier)
@@ -30,5 +32,7 @@ for tier in ("film", "rough"):
             if np.abs(d[:, x]).max() < 0.05: continue
             to = ys + d[:, x]; o = np.argsort(to, kind="stable"); L2[:, x] = np.interp(ys, to[o], L[:, x][o])
         r = M.tier(work, tier, lum=L2); mid = r["middleColumnInTheStill"] - c[0]; e = int(np.nonzero(op[:, mid])[0].max()) + 1; col = L2[e:e + 48, mid - 2:mid + 3].mean(1)
-        print("  %s %s: slide points %d (greatest %.2f mm, %.1f px at the still), rim points %d | shelf in the readers' box %s | all columns %s | kink px %s | lump %s" % (tier, name, int((slide > 0).sum()), slide.max() * 1000, dy.max(), int((rim > 0).sum()), json.dumps(r["theShelf"]["inTheReadersBox"]), json.dumps({k: r["theShelf"]["allColumns"][k] for k in ("shelfColumns", "longestRunPx", "medianRunPx")}), json.dumps(r["theCreases"]["allColumns"]), json.dumps(r.get("theLump"))))
+        print("  %s %s: slide points %d (greatest %.2f mm, %.1f px at the still), rim points %d | shelf in the readers' box %s | in the fall alone, box %s | all columns %s | kink px %s | lump %s" % (tier, name, int((slide > 0).sum()), slide.max() * 1000, dy.max(), int((rim > 0).sum()), json.dumps(r["theShelf"]["inTheReadersBox"]), json.dumps({k: r["theShelf"]["inTheFallAlone"]["inTheReadersBox"][k] for k in ("shelfColumns", "longestRunPx", "medianRunPx")}), json.dumps({k: r["theShelf"]["allColumns"][k] for k in ("shelfColumns", "longestRunPx", "medianRunPx")}), json.dumps(r["theCreases"]["allColumns"]), json.dumps(r.get("theLump"))))
         print("      Lum down the middle from the opening's end: " + " ".join("%d" % round(v) for v in col))
+        k = M.KEEP[tier]; bar = M.K["shelfOverShare"] * k["width"]; xs = sorted(k["fall"])
+        print("      in the fall alone, by column of the still (x: run px @ rows under the opening's end; only runs over the bar %.1f px): " % bar + " ".join("%d:%d@%d" % (x + c[0], k["fall"][x][0], k["fall"][x][1] - k["ends"][x]) for x in xs if k["fall"][x][0] > bar and x % 3 == 0))
