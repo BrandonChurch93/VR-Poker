@@ -89,6 +89,18 @@
 //     count in row (3): the row's width over the mouth's width, read by the same rule on the copy ..., within 0.04.
 //     The fall row stays beside it."): the copy's 0.735, so that the corners are not met by a row cut short.
 //
+// (9) THE TAPER (B3304, lead, Dec 8, 2026, 12:16 AM MT: "The upper row does not thin toward its ends: left tenth over
+//     middle tenth 0.79 to 0.83 against the copy's 0.44 ... The order after B3292's notches: the ends' taper (row red
+//     first: end height over middle height against the copy's 0.44)"; B3314 (5): "Write your taper row on tenths as
+//     you said and print the copy by your own read beside it; the bar is the copy's by the row's own rule, not my
+//     0.44."). One rule for the copy and the build, the row as lit of (7): a column's height is its px of the row;
+//     the mean height of the leftmost tenth of the row's columns and of the rightmost tenth, each over the mean
+//     height of the middle tenth. The copy of F3 by the same rule (their builder's /tmp/s69/copytenth.py): 118
+//     columns, a tenth 12: 7.4 and 11.7 px over 16.8 px: 0.443 and 0.697; its end columns 2 and 8 px. At other Lum
+//     cuts the copy reads 0.458 and 0.711 (90), 0.388 and 0.745 (110), 0.317 and 0.525 (120). Reader tz4 on sheet
+//     m166, by his own rule: 0.44 and 0.70. The bar: within TAPER_WITHIN of the copy's two, their builder's
+//     proposal after the outer 8 in 100's 0.06 (B3270 (3)(a)); the lead's to set.
+//
 // (8) THE INSIDE'S BLACK, a print with no bar (B3304 (1), lead, Dec 8, 2026, 12:16 AM MT: "the inside is flat black, 3,971 to
 //     3,988 px at exactly 0,0,0, where the copy's is dark red (56,18,17) with a lit pink floor. I asked the light
 //     whether it is his tree or your piece's material"): the px of the box at exactly 0, 0, 0 as lit, the mean colour of
@@ -164,6 +176,11 @@ const CORNER_COPY_GAPS = "14.5 and 0 px at 60, 15.5 and 27 at 70, 16.5 and 30.5 
 const CORNER_ROW_LUM = 100;
 const CORNER_ROW_GREEN = 0.7;
 const CORNER_SKIP = 6;
+/** (9), B3304, B3314 (5): the row as lit, the mean height of a tenth of its columns at each end over the middle tenth; the copy by the same rule. */
+const TAPER_LEFT_COPY = 0.443;
+const TAPER_RIGHT_COPY = 0.697;
+/** (9): their builder's proposal, as the outer 8 in 100's (B3270 (3)(a)); the lead's to set. */
+const TAPER_WITHIN = 0.06;
 /** (6), B3292 (2): a low point no wider than this many columns, inside the row, is a tip drawn as a point. */
 const POINT_COLUMNS = 4;
 
@@ -183,7 +200,7 @@ interface Read {
   slitsUnder07: number;
   ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number; outerColumns: number; leftOuterTall: number; rightOuterTall: number };
   edge: { levelRun: number; fromX: number; y: number; lowPoints: number; lows: { from: number; to: number; y: number }[]; steps: { x: number; by: number }[] };
-  corner: { rowFirst: number; rowLast: number; rowPx: number; leftGap: number; rightGap: number; atCuts: [number, number, number][] };
+  corner: { rowFirst: number; rowLast: number; rowPx: number; leftGap: number; rightGap: number; atCuts: [number, number, number][]; tenth: { columns: number; left: number; right: number; middle: number; endLeft: number; endRight: number } };
   black: { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] };
   fall: { leftOuterLight: number; leftInnerLight: number; rightOuterLight: number; rightInnerLight: number; leftOuterTall: number; leftInnerTall: number; rightOuterTall: number; rightInnerTall: number };
   meshesSwapped: number;
@@ -323,7 +340,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [] }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -360,12 +377,12 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         const steps: { x: number; by: number }[] = [];
         for (let i = 1; i < cols.length; i++) if (cols[i]!.x === cols[i - 1]!.x + 1 && cols[i]!.end !== cols[i - 1]!.end) steps.push({ x: cols[i]!.x, by: cols[i]!.end - cols[i - 1]!.end });
         // (7) the corners, on the picture as lit: the row by Lum and green over red round a px of its middle tooth, then the dark outward of each end
-        const corner = ((): { rowFirst: number; rowLast: number; rowPx: number; leftGap: number; rightGap: number; atCuts: [number, number, number][] } => {
+        const corner = ((): { rowFirst: number; rowLast: number; rowPx: number; leftGap: number; rightGap: number; atCuts: [number, number, number][]; tenth: { columns: number; left: number; right: number; middle: number; endLeft: number; endRight: number } } => {
           const bw = x1 - x0, bh = y1 - y0;
           const rowLike = (x: number, y: number): boolean => { const i = (y * WW + x) * 4; return lum(lamps, x, y) > a.cornerLum && lamps[i + 1]! > a.cornerGreen * lamps[i]!; };
           const mc = cols[cols.length >> 1]!; const sx = mc.x, sy = (mc.top + mc.end) >> 1;
           const inRow = new Uint8Array(bw * bh);
-          if (!rowLike(sx, sy)) return { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [] };
+          if (!rowLike(sx, sy)) return { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } };
           const stack: number[] = [sx, sy]; inRow[(sy - y0) * bw + (sx - x0)] = 1; let rowPx = 0, rf = sx, rl = sx;
           while (stack.length) {
             const y = stack.pop()!, x = stack.pop()!; rowPx++; rf = Math.min(rf, x); rl = Math.max(rl, x);
@@ -389,7 +406,13 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
             gaps.sort((p, q) => p - q);
             return gaps.length ? (gaps[(gaps.length - 1) >> 1]! + gaps[gaps.length >> 1]!) / 2 : 0;
           };
-          return { rowFirst: rf, rowLast: rl, rowPx, leftGap: gapAt(rf, -1, a.dark), rightGap: gapAt(rl, 1, a.dark), atCuts: a.cornerCuts.map((cut: number): [number, number, number] => [cut, gapAt(rf, -1, cut), gapAt(rl, 1, cut)]) };
+          // (9) the taper: the row as lit, column by column (a column's height is its px of the row), a tenth of its columns at each end over the middle tenth
+          const tall: number[] = [];
+          for (let x = rf; x <= rl; x++) { let n = 0; for (let y = y0; y < y1; y++) n += inRow[(y - y0) * bw + (x - x0)]!; tall.push(n); }
+          const tk = Math.max(1, Math.round(tall.length * 0.1)), ta = (tall.length - tk) >> 1;
+          const meanOf = (v: number[]): number => v.reduce((p, q) => p + q, 0) / Math.max(1, v.length);
+          const tenth = { columns: tk, left: +meanOf(tall.slice(0, tk)).toFixed(1), right: +meanOf(tall.slice(tall.length - tk)).toFixed(1), middle: +meanOf(tall.slice(ta, ta + tk)).toFixed(1), endLeft: tall[0]!, endRight: tall[tall.length - 1]! };
+          return { tenth, rowFirst: rf, rowLast: rl, rowPx, leftGap: gapAt(rf, -1, a.dark), rightGap: gapAt(rl, 1, a.dark), atCuts: a.cornerCuts.map((cut: number): [number, number, number] => [cut, gapAt(rf, -1, cut), gapAt(rl, 1, cut)]) };
         })();
         // (8), no bar: the px of the box that stand at exactly 0, 0, 0 as lit, and what the same px are with the paint alone
         const black = ((): { lit: number; paintToo: number; paint: [number, number, number]; inside: number; insideBlack: number; by: number[]; insideBy: number[]; insideColour: [number, number, number]; at: [number, number, number, number] } => {
@@ -548,6 +571,15 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       console.log(`[mouthpage] ${tier} steps and points on ${head}: inside the row (the outermost ${outer} columns at each end left out) ${steps.length} steps of ${STEP_PX} px or more${steps.length ? ` (${stepsSaid}; a plus is a step down the picture)` : ""}; ${points.length} low points of ${POINT_COLUMNS} columns or fewer${points.length ? ` (${points.map(where).join("; ")})` : ""}; the copy 0 and 0; no bar: the largest step of the whole edge ${r.edge.steps.reduce((q, t) => Math.max(q, Math.abs(t.by)), 0)} px`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ steps: steps.length, points: points.length }, `steps: ${stepsSaid || "none"}; points: ${points.map(where).join("; ") || "none"}`).toEqual({ steps: 0, points: 0 });
+    }, 480_000);
+    it(`${tier}: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within ${TAPER_WITHIN} of the copy's ${TAPER_LEFT_COPY} at the picture's left and ${TAPER_RIGHT_COPY} at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set)`, async () => {
+      const { read: r, head } = await of(tier);
+      const t = r.corner.tenth;
+      const left = +(t.left / Math.max(1, t.middle)).toFixed(3), right = +(t.right / Math.max(1, t.middle)).toFixed(3);
+      console.log(`[mouthpage] ${tier} taper on ${head}: the row as lit on x ${r.corner.rowFirst - BOX.x0} to ${r.corner.rowLast - BOX.x0}, a tenth ${t.columns} columns: left ${t.left} px, right ${t.right} px, middle ${t.middle} px: ${left} and ${right} (the copy 7.4 and 11.7 px over 16.8 px: ${TAPER_LEFT_COPY} and ${TAPER_RIGHT_COPY}, within ${TAPER_WITHIN}); no bar: the end columns ${t.endLeft} and ${t.endRight} px (the copy 2 and 8 px)`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(r.corner.rowPx, "the row as lit is found round its middle tooth").toBeGreaterThan(200);
+      expect({ left: Math.abs(left - TAPER_LEFT_COPY) <= TAPER_WITHIN, right: Math.abs(right - TAPER_RIGHT_COPY) <= TAPER_WITHIN }, `the end tenths stand ${left} (left) and ${right} (right) of the middle tenth's height`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within ${CORNER_WITHIN} of the copy's ${CORNER_LEFT_BAR} at the picture's left and ${CORNER_RIGHT_BAR} at its right, and his row's width within ${CORNER_WITHIN} of the copy's ${CORNER_ROW_SHARE_COPY} of the mouth's (B3270 (3)(b), B3292 (3), B3314 (1) and (2))`, async () => {
       const { read: r, head } = await of(tier);
