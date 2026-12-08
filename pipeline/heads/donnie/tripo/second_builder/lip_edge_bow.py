@@ -18,6 +18,9 @@ at the record's weights, the camera's place, aim and the number handed to setCam
   corners' rest line (not the nose). THE EDGE AT THE MIDDLE = of the upper lip's points whose px x stands within 0.05 W of the
   corners' midpoint: the lowest px in the picture (the lip's foot as the camera sees it). bow = (the edge's px y - the corner line's
   px y at the midpoint) / W; over 0 = the edge hangs under the corner line; under 0 = it stands over it.
+The rule does not ask whether the edge's point is SEEN: at the laugh's peak the lowest such point stands behind the teeth (read
+there, the number is not the seen edge's). At the laugh's hold the edge's px y stands within 1 px of the upper teeth's top row in
+the still (538.2 against 538 to 539 on the fitted file 2da45963, llvmpipe); the row reads the hold alone.
 HEAD.glb must be the file the still's record names (the fitted file when the still was drawn of it).
 THE COPY of F3 (a copy outside the tree, never a file inside references/approved/) has no points; it is read on its px by reader
 vq7's opening (Lum = 0.299 R + 0.587 G + 0.114 B; tooth px G/R >= 0.74 and Lum >= 80 and R < 245; dark px Lum < 60; the opening = the
