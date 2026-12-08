@@ -64,7 +64,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "boxMm": [
     -60.0,
     -170.0,
@@ -156,8 +156,8 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.98
    },
    "laugh": {
-    "places": 26858,
-    "mm2": 1678.6,
+    "places": 26879,
+    "mm2": 1679.9,
     "meanColour": [
      87,
      48,
@@ -184,7 +184,7 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 13.77
    },
    "laughAsPartsOfRest": {
-    "mm2": 0.889,
+    "mm2": 0.89,
     "width": 1.074,
     "meanHeightOverTheMiddleHalf": 0.811
    },
@@ -204,8 +204,8 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 11500,
-     "mm2": 718.8,
+     "places": 11540,
+     "mm2": 721.2,
      "meanColour": [
       87,
       49,
@@ -232,7 +232,7 @@
      "meanHeightMmOverTheMiddleHalfOfTheWidth": 3.56
     },
     "laughAsPartsOfRest": {
-     "mm2": 0.381,
+     "mm2": 0.382,
      "width": 1.074,
      "meanHeightOverTheMiddleHalf": 0.21
     }
@@ -253,8 +253,8 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 29578,
-     "mm2": 1848.6,
+     "places": 29611,
+     "mm2": 1850.7,
      "meanColour": [
       87,
       48,
@@ -281,14 +281,14 @@
      "meanHeightMmOverTheMiddleHalfOfTheWidth": 15.82
     },
     "laughAsPartsOfRest": {
-     "mm2": 0.979,
+     "mm2": 0.98,
      "width": 1.074,
      "meanHeightOverTheMiddleHalf": 0.932
     }
    }
   },
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "boxMm": [
     -60.0,
     -170.0,
@@ -380,10 +380,10 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.68
    },
    "laugh": {
-    "places": 29317,
-    "mm2": 1832.3,
+    "places": 29446,
+    "mm2": 1840.4,
     "meanColour": [
-     85,
+     86,
      48,
      53
     ],
@@ -400,17 +400,17 @@
      "-0.25": 18.0,
      "-0.15": 15.5,
      "-0.07": 13.5,
-     "0.07": 13.0,
-     "0.15": 15.5,
-     "0.25": 18.75,
+     "0.07": 13.25,
+     "0.15": 15.75,
+     "0.25": 19.0,
      "0.35": 14.0
     },
-    "meanHeightMmOverTheMiddleHalfOfTheWidth": 14.43
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 14.55
    },
    "laughAsPartsOfRest": {
-    "mm2": 0.998,
+    "mm2": 1.002,
     "width": 1.079,
-    "meanHeightOverTheMiddleHalf": 0.865
+    "meanHeightOverTheMiddleHalf": 0.872
    },
    "underTheMixHeHadBefore": {
     "laughShapes": {
@@ -428,14 +428,14 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 16303,
-     "mm2": 1018.9,
+     "places": 16738,
+     "mm2": 1046.1,
      "meanColour": [
       84,
       47,
       52
      ],
-     "meanLuminance": 55.1,
+     "meanLuminance": 55.2,
      "boxMm": [
       -60.0,
       -83.5,
@@ -448,17 +448,17 @@
       "-0.25": 5.5,
       "-0.15": 6.25,
       "-0.07": 2.75,
-      "0.07": 1.25,
+      "0.07": 1.75,
       "0.15": 5.5,
-      "0.25": 8.25,
-      "0.35": 10.5
+      "0.25": 9.0,
+      "0.35": 11.0
      },
-     "meanHeightMmOverTheMiddleHalfOfTheWidth": 4.22
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 4.45
     },
     "laughAsPartsOfRest": {
-     "mm2": 0.555,
+     "mm2": 0.57,
      "width": 1.079,
-     "meanHeightOverTheMiddleHalf": 0.253
+     "meanHeightOverTheMiddleHalf": 0.267
     }
    },
    "underThePeakOfFcd7ef3a6": {
@@ -477,8 +477,8 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 31441,
-     "mm2": 1965.1,
+     "places": 31541,
+     "mm2": 1971.3,
      "meanColour": [
       86,
       48,
@@ -497,24 +497,24 @@
       "-0.25": 19.5,
       "-0.15": 17.75,
       "-0.07": 15.75,
-      "0.07": 15.5,
-      "0.15": 17.75,
+      "0.07": 15.75,
+      "0.15": 18.0,
       "0.25": 20.25,
       "0.35": 15.0
      },
-     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.56
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.65
     },
     "laughAsPartsOfRest": {
-     "mm2": 1.07,
+     "mm2": 1.073,
      "width": 1.079,
-     "meanHeightOverTheMiddleHalf": 0.993
+     "meanHeightOverTheMiddleHalf": 0.998
     }
    }
   }
  },
  "paintAtRestAgainstBrandonsFile": {
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "boxMm": [
     -52.0,
     -150.0,
@@ -591,7 +591,7 @@
    }
   },
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "boxMm": [
     -52.0,
     -150.0,
@@ -668,5 +668,5 @@
    }
   }
  },
- "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here."
+ "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here. B3437 (2): the five runs again on rough sha256 0ede6f9a and film sha256 c79d6710 (reread_paint_front.sh, laid in by reread_paint_front_compose.py); rough: 26 values differ from the reading of fa1c1f2c, film: 10 from the reading of e5d84f06; rest's numbers are the same on both tiers."
 }
