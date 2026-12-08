@@ -903,6 +903,70 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     ]);
   }, 60000);
 
+  // A HELD THING AT A HEAD (the lead's B3267 (3), Dec 7, 2026: "A held thing is put out of a head 0.25 mm past
+  // the skin; the row reads the 576 places a case, the held place against the skin, red on the tip before the
+  // mend."). MEASURED on 0e990052: of 576 places of the hand about Vince's leaning head, your glass let go at
+  // 28 and the keys sent at 9 had a head's skin inside their outline, by 0.2 mm at the most, and only at the
+  // place they were held at: a held thing in a head is put at the skin itself, and "in the head" is read with a
+  // slack of a tenth of a millimetre. The places: 12 heights from 1.00 m, 50 mm apart; at each, 12 ways round
+  // his head's middle at 0.05, 0.1, 0.2 and 0.3 m from it. The thing is held there 20 ticks and read where it
+  // is held, as the rows above read a way: does a point of a head's skin (61 by 120 of them a head) stand
+  // inside its round outline.
+  const heldPlaces = (kind: "keys" | "glass") => {
+    let moved = 0;
+    let met = 0;
+    let deepest = 0;
+    const lines: string[] = [];
+    const d = HEADS3[MEN3.indexOf("Vince")]!;
+    for (let h = 0; h < 12; h++) for (const rad of [0.05, 0.1, 0.2, 0.3]) for (let a = 0; a < 12; a++) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      MEN3.forEach((name, k) => ((world.men[name] as unknown as { headDrawn?: Drawn }).headDrawn = HEADS3[k]));
+      system.init(world, ctx);
+      for (let tick = 0; tick < 3; tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+      const from: Vec3 = [d.p[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, d.p[2] + rad * Math.sin((a * Math.PI) / 6)];
+      const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+      const o = HAND.gripOffset;
+      world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+      world.hands.right.pinch = 1;
+      world.hands.right.holds = t.id;
+      for (let tick = 3; tick < 23; tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+      const half = halfOf(t);
+      const r = radiusOf(t);
+      if (far3(t.p, from) > 1e-6) moved++;
+      let inBy = -Infinity;
+      for (let k = 0; k < HEADS3.length; k++) {
+        for (const q of SKINS3[k]!) {
+          const up = half - Math.abs(q[1] - t.p[1]);
+          if (up < 0) continue;
+          const flat = r - Math.sqrt((q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2);
+          if (flat < 0) continue;
+          inBy = Math.max(inBy, Math.min(up, flat));
+        }
+      }
+      if (inBy < 0) continue;
+      met++;
+      deepest = Math.max(deepest, inBy);
+      if (lines.length < 6) lines.push(`the hand at (${from.map((v) => v.toFixed(3)).join(", ")}), held at (${t.p.map((v) => v.toFixed(4)).join(", ")}): a head's skin ${(inBy * 1000).toFixed(2)} mm inside its outline`);
+    }
+    return { moved, met, deepest, lines };
+  };
+  it("a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline", () => {
+    const glass = heldPlaces("glass");
+    const keys = heldPlaces("keys");
+    console.log(`MEASURED held 20 ticks at 576 places about Vince's leaning head (the three men's heads said leaning):\n  your glass: moved from the hand at ${glass.moved} places; a head's skin inside its outline at ${glass.met}, the deepest ${(glass.deepest * 1000).toFixed(2)} mm\n    ${glass.lines.join("\n    ")}\n  the keys: moved from the hand at ${keys.moved} places; a head's skin inside their outline at ${keys.met}, the deepest ${(keys.deepest * 1000).toFixed(2)} mm\n    ${keys.lines.join("\n    ")}`);
+    expect(glass.moved, "your glass: places where it was put out of the hand's place").toBeGreaterThan(0);
+    expect(keys.moved, "the keys: places where they were put out of the hand's place").toBeGreaterThan(0);
+    expect(glass.met, "your glass: places with a head's skin inside its outline where it is held").toBe(0);
+    expect(keys.met, "the keys: places with a head's skin inside their outline where they are held").toBe(0);
+  }, 120000);
+
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     for (let i = 0; i < 200; i++) n.engine.step(1);

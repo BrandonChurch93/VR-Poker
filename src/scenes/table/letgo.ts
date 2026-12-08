@@ -118,8 +118,11 @@ export const LET_GO = {
  * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026). `edgeWalks` and `edgeThings`: the same of the walk a falling
  * piece makes for a standing thing's edge to come down on. `sameAsks` and `sameLooks`: how often the pile's
  * rule was asked at the very place it was last asked at, and how often of those it looked through the things again.
+ * `talls` and `gaps`: in the fall's own rule, read before every tick played ahead (whyNoFall, `clear`), how often
+ * the height of the thing as it is turned was worked out, and how often a standing thing's outline was asked
+ * for its gap to the thing's middle (the lead's B3211 (3)).
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, talls: 0, gaps: 0 };
 /**
  * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
  * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
@@ -176,6 +179,8 @@ const standingOf = (list: readonly Thing[], t: Thing, piles = false): Standing[]
   }
   return out;
 };
+/** Counted for the rows: the times a standing thing's outline was asked for its gap to a point (clearanceAt, clearOfOne). */
+let outlineGaps = 0;
 /** The least gap, seen from above, from a circle of radius `r` at (x, z) to the outlines of the standing things whose tops are over `under`. */
 const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, under = -Infinity): number => {
   let least = Infinity;
@@ -183,6 +188,7 @@ const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, u
     if (under >= g.top - 1e-6) continue;
     // Never nearer than its circle says: the outline is asked only where the circle could tell.
     if (hyp2(x - g.x, z - g.z) - g.r - r >= least) continue;
+    outlineGaps++;
     const d = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
     if (d < least) least = d;
   }
@@ -245,6 +251,7 @@ const clearOfOne = (g: Standing, x: number, z: number, r: number, need: number, 
   const d = pointGap(g.poly, x, z) - r;
   if (d >= need + POINT_GAP_SLACK_M) return true;
   if (d < need - POINT_GAP_SLACK_M) return false;
+  outlineGaps++;
   return !(gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r < need);
 };
 
@@ -379,15 +386,37 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
   const mm = `${LET_GO.standClearM * 1000} mm`;
+  const tallQ: [number, number, number, number] = [NaN, NaN, NaN, NaN];
+  let tallOnSide = false;
+  let tall = 0;
   const clear = (atRest = false): string | null => {
     const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
-    const under = copy.p[1] - halfTallOf(copy);
+    // How tall it is as it is turned: halfTallOf reads its kind, its turn and whether it lies on its side, and
+    // nothing else. Worked out when one of those is new; else the number of the tick before, which is the same.
+    const cq = copy.q;
+    const onSide = copy.data?.tip === true;
+    if (!(cq[0] === tallQ[0] && cq[1] === tallQ[1] && cq[2] === tallQ[2] && cq[3] === tallQ[3] && onSide === tallOnSide)) {
+      tallQ[0] = cq[0];
+      tallQ[1] = cq[1];
+      tallQ[2] = cq[2];
+      tallQ[3] = cq[3];
+      tallOnSide = onSide;
+      AHEAD_TALLY.talls++;
+      tall = halfTallOf(copy);
+    }
+    const under = copy.p[1] - tall;
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => hyp2(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
     if (atRest ? !whole() : hyp2(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
-      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) {
+      // clearBy says whether clearanceAt's least gap is under the margin, the same answer on every asking, and
+      // asks an outline only where the thing's circle cannot tell (clearanceAt asked the first standing thing's
+      // outline on every tick, whatever its circle said).
+      const gaps = outlineGaps;
+      const near = !clearBy(st, copy.p[0], copy.p[2], r, LET_GO.standClearM, under);
+      AHEAD_TALLY.gaps += outlineGaps - gaps;
+      if (near) {
         // Which one: read only now that the fall is refused.
         let which = "";
         let least = Infinity;
