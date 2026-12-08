@@ -1,0 +1,39 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/two_trials_together.py",
+ "epsMm": 0.001,
+ "base": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+ "one": {
+  "c10": "cf7dd04beac5c1221cfbdeb3393881c76eb8406841b312967404875c19c4ad8f"
+ },
+ "two": {
+  "m0": "a554eb8f4a6bdf3369e98f126303b8372f4a0d011e97cbb1855c26f1a639f6e6"
+ },
+ "both": "736c39a96f56513aa622073c79b30801ceaed29060ded89d0b8d54a7989bec26",
+ "shapesMovedByOne": {
+  "viseme_aa": 398
+ },
+ "shapesMovedByTwo": {
+  "viseme_aa": 444
+ },
+ "verticesBothMoveInOneShape": 0,
+ "largestMmBothAgainstBasePlusTheTwoMoves": 0.0,
+ "largestMoveMm": {
+  "c10": 8.061,
+  "m0": 0.54
+ },
+ "headOfBothAgainstBase": {
+  "restPointsSame": true,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "colourSame": true,
+  "uvSame": true
+ },
+ "otherDrawsSame": {
+  "eyeball_L": true,
+  "eyeball_R": true,
+  "hair": true,
+  "gums": true,
+  "teeth_lower": true,
+  "teeth_upper": true
+ }
+}
