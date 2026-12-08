@@ -665,6 +665,302 @@ async function measureFrame(
   }, [dataUrl, tieYRange[0], tieYRange[1]]);
 }
 
+// B4129, B4138 & B4153 (1): THE COLLAR BESIDE HIS JAW. The copy of V1 shows the collar's wings standing beside the jaw
+// with the jaw before them. The two readers of sheet m291 (the lead's B4129): the copy's upright run beside the jaw is
+// 0.42 W left and 0.32 W right (W the collar's whole width), as it stood 0.14 to 0.19; a first trial of the form
+// reached the run, and its upper edge lay over the jaw's side (0.12 to 0.21 of its px were face skin).
+// The row is read in Node from the built files of the tree: the man alone as drawn at tick 0, by a depth raster of his
+// meshes (each px's first surface, the materials' sides kept) from two eyes, the close camera of the readers' sheet
+// (768 x 768) and the seat's eye as the page sets it at tick 0 (1280 x 960, 70 degrees).
+//   The collar is the two wings: the islands of the cloth mesh (rough sal_body, film sal_shirt; islands by a shared
+//   place of the file) that are cream, whose lowest point lies at 0.92 to 0.96 m of the file, whose highest lies at or
+//   over 1.05 m and that are under 0.2 m wide. The row asks 2 of them on each tier.
+//   THE COUNT (the lead's B4153 (1)): of the collar's px in view, the share that are face px with the collar not
+//   drawn, at most 0.02. A face px is a px of the mesh "head" at or over the head-file height FACE_FROM (0 at the
+//   file's lowest point, 1 at its highest). The height's source: the neck under the standing collar is the head's own
+//   mesh, so head px at any height cannot be the count (MEASURED on 7a376865, rough, close: 0.391 of the collar's px
+//   as it stands); the neck's px under the standing collar lie at heights 0.388 to 0.435 on rough (0.388 to 0.439 on
+//   film, 8 px at or over 0.436), so the face begins just over them. The share at any height is printed beside it.
+//   THE RUN (the readers' rule): the collar's upper edge is its top px in view of each column; of the columns whose
+//   edge lies within 0.03 W of a head px in view, (lowest - highest edge row + 1) / W, left and right of the middle of
+//   the collar's box in the picture; at least 0.30 W left and 0.24 W right.
+const JAW_VIEWS = {
+  close: { eye: [0, 1.25, 0.9], aim: [0.03, 1.16, -0.58], fov: 30, w: 768, h: 768 },
+  seat: { eye: [0, 1.2, 0.9], aim: [0, 1.0246, -0.0845], fov: 70, w: 1280, h: 960 },
+} as const;
+const FACE_FROM: Record<"rough" | "film", number> = { rough: 0.436, film: 0.436 };
+const COLLAR_OVER_FACE_MOST = 0.02;
+const JAW_RUN_LEFT_LEAST = 0.30;
+const JAW_RUN_RIGHT_LEAST = 0.24;
+const RUN_NEAR_W = 0.03;
+const WING_LOW_M = [0.92, 0.96] as const;
+const WING_HIGH_FROM_M = 1.05;
+const WING_WIDE_UNDER_M = 0.2;
+const COLLAR_WINGS_ASKED = 2;
+
+type JawView = "close" | "seat";
+interface JawSideRead {
+  /** The collar's px in view, and its whole width in px (outer edge to outer edge). */
+  collarPx: number;
+  widthPx: number;
+  /** Of the collar's px, those that are face px (head px at or over FACE_FROM) with the collar not drawn. */
+  overFacePx: number;
+  /** Of the collar's px, those that are head px at any height with the collar not drawn (a print). */
+  overHeadPx: number;
+  /** The upright run of the upper edge beside the jaw over the width, left and right of the picture. */
+  runLeft: number;
+  runRight: number;
+}
+interface JawSide {
+  wings: number;
+  /** The head-file heights of the head px under the collar (collar not drawn) from the close camera: lowest, highest. */
+  views: Record<JawView, JawSideRead>;
+}
+
+async function jawSideOf(tier: "rough" | "film"): Promise<JawSide> {
+  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+  const man = await joinFromDisk(tier);
+  try {
+    seatSal(man, config);
+    man.drawAt(worldAt(take, 0), 0);
+    man.root.updateMatrixWorld(true);
+    const shown = (o: THREE.Object3D): boolean => {
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+      return true;
+    };
+    const meshes: THREE.Mesh[] = [];
+    man.root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || !shown(m)) return;
+      const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+      if (mat.transparent && mat.opacity < 0.5) return;
+      meshes.push(m);
+    });
+    const head = meshes.find((m) => m.name === "head");
+    const cloth = meshes.find((m) => m.name === CLOTH_MESH[tier]);
+    if (!head) throw new Error(`${tier}: no mesh named "head" on the built man`);
+    if (!cloth) throw new Error(`${tier}: no mesh named "${CLOTH_MESH[tier]}" on the built man`);
+
+    // The wings: islands of the cloth's cream faces, joined by a shared place of the file.
+    const file = cloth.geometry.getAttribute("position");
+    const colour = cloth.geometry.getAttribute("color");
+    const index = cloth.geometry.index;
+    const count = file.count;
+    const root = new Int32Array(count);
+    for (let i = 0; i < count; i++) root[i] = i;
+    const find = (a: number): number => {
+      while (root[a] !== a) {
+        root[a] = root[root[a]!]!;
+        a = root[a]!;
+      }
+      return a;
+    };
+    const join = (a: number, b: number): void => {
+      a = find(a);
+      b = find(b);
+      if (a !== b) root[b] = a;
+    };
+    const placed = new Map<string, number>();
+    for (let i = 0; i < count; i++) {
+      const key = `${Math.round(file.getX(i) * 20000)},${Math.round(file.getY(i) * 20000)},${Math.round(file.getZ(i) * 20000)}`;
+      const was = placed.get(key);
+      if (was === undefined) placed.set(key, i);
+      else join(was, i);
+    }
+    const faces = (index ? index.count : count) / 3;
+    const corner = (f: number, k: number): number => (index ? index.getX(f * 3 + k) : f * 3 + k);
+    for (let f = 0; f < faces; f++) {
+      join(corner(f, 0), corner(f, 1));
+      join(corner(f, 0), corner(f, 2));
+    }
+    const cream = (i: number): boolean => tier === "film" || !colour || (colour.getX(i) > 0.55 && colour.getY(i) > 0.4);
+    const boxes = new Map<number, { points: number; creamPoints: number; y0: number; y1: number; x0: number; x1: number }>();
+    for (let i = 0; i < count; i++) {
+      const r = find(i);
+      let box = boxes.get(r);
+      if (!box) {
+        box = { points: 0, creamPoints: 0, y0: Infinity, y1: -Infinity, x0: Infinity, x1: -Infinity };
+        boxes.set(r, box);
+      }
+      box.points++;
+      if (cream(i)) box.creamPoints++;
+      box.y0 = Math.min(box.y0, file.getY(i));
+      box.y1 = Math.max(box.y1, file.getY(i));
+      box.x0 = Math.min(box.x0, file.getX(i));
+      box.x1 = Math.max(box.x1, file.getX(i));
+    }
+    const wingRoots = new Set<number>();
+    for (const [r, box] of boxes) {
+      if (box.creamPoints * 2 < box.points) continue;
+      if (box.y0 < WING_LOW_M[0] || box.y0 > WING_LOW_M[1] || box.y1 < WING_HIGH_FROM_M || box.x1 - box.x0 >= WING_WIDE_UNDER_M) continue;
+      wingRoots.add(r);
+    }
+
+    const headBox = new THREE.Box3().setFromBufferAttribute(head.geometry.getAttribute("position") as THREE.BufferAttribute);
+    const v = new THREE.Vector3();
+    const eyeSpace = new THREE.Vector3();
+    // each mesh's points as drawn (skinned), in the room
+    const drawnAt = meshes.map((m) => {
+      const n = m.geometry.getAttribute("position").count;
+      const out = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+        out.set([v.x, v.y, v.z], i * 3);
+      }
+      return out;
+    });
+    const views = {} as Record<JawView, JawSideRead>;
+    for (const name of ["close", "seat"] as const) {
+      const view = JAW_VIEWS[name];
+      const W: number = view.w;
+      const H: number = view.h;
+      const cam = new THREE.PerspectiveCamera(view.fov, W / H, 0.05, 30);
+      cam.position.set(view.eye[0], view.eye[1], view.eye[2]);
+      cam.lookAt(view.aim[0], view.aim[1], view.aim[2]);
+      cam.updateMatrixWorld(true);
+      cam.updateProjectionMatrix();
+      // Two depth rasters of the man: all his meshes, and all but the wings. kind: 1 a wing, 2 the head, 3 another mesh.
+      const depthAll = new Float32Array(W * H).fill(Infinity);
+      const kindAll = new Uint8Array(W * H);
+      const depthBare = new Float32Array(W * H).fill(Infinity);
+      const kindBare = new Uint8Array(W * H);
+      const heightBare = new Float32Array(W * H);
+      for (let k = 0; k < meshes.length; k++) {
+        const m = meshes[k]!;
+        const room = drawnAt[k]!;
+        const at = m.geometry.getAttribute("position");
+        const idx = m.geometry.index;
+        const n = at.count;
+        const sx = new Float32Array(n);
+        const sy = new Float32Array(n);
+        const sz = new Float32Array(n);
+        const high = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          v.set(room[i * 3]!, room[i * 3 + 1]!, room[i * 3 + 2]!);
+          const behind = eyeSpace.copy(v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near;
+          v.project(cam);
+          sx[i] = (v.x * 0.5 + 0.5) * W;
+          sy[i] = (1 - (v.y * 0.5 + 0.5)) * H;
+          sz[i] = behind ? NaN : v.z;
+          if (m === head) high[i] = (at.getY(i) - headBox.min.y) / (headBox.max.y - headBox.min.y);
+        }
+        const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+        const flipped = m.matrixWorld.determinant() < 0;
+        const tris = (idx ? idx.count : n) / 3;
+        for (let f = 0; f < tris; f++) {
+          const a = idx ? idx.getX(f * 3) : f * 3;
+          const b = idx ? idx.getX(f * 3 + 1) : f * 3 + 1;
+          const c = idx ? idx.getX(f * 3 + 2) : f * 3 + 2;
+          const az = sz[a]!;
+          const bz = sz[b]!;
+          const cz = sz[c]!;
+          if (Number.isNaN(az) || Number.isNaN(bz) || Number.isNaN(cz)) continue;
+          const ax = sx[a]!;
+          const ay = sy[a]!;
+          const bx = sx[b]!;
+          const by = sy[b]!;
+          const cx = sx[c]!;
+          const cy = sy[c]!;
+          // twice the signed area on the screen (y down): under 0 = the face's front is to the camera
+          const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+          if (area === 0) continue;
+          const front = area < 0 !== flipped;
+          if (mat.side === THREE.FrontSide && !front) continue;
+          if (mat.side === THREE.BackSide && front) continue;
+          const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+          const x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+          const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+          const y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+          if (x0 > x1 || y0 > y1) continue;
+          const wing = m === cloth && wingRoots.has(find(a));
+          const kind = wing ? 1 : m === head ? 2 : 3;
+          for (let y = y0; y <= y1; y++) {
+            const py = y + 0.5;
+            for (let x = x0; x <= x1; x++) {
+              const px = x + 0.5;
+              const wa = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area;
+              const wb = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area;
+              const wc = 1 - wa - wb;
+              if (wa < 0 || wb < 0 || wc < 0) continue;
+              const z = wa * az + wb * bz + wc * cz;
+              const at2 = y * W + x;
+              if (z < depthAll[at2]!) {
+                depthAll[at2] = z;
+                kindAll[at2] = kind;
+              }
+              if (!wing && z < depthBare[at2]!) {
+                depthBare[at2] = z;
+                kindBare[at2] = kind;
+                heightBare[at2] = kind === 2 ? wa * high[a]! + wb * high[b]! + wc * high[c]! : 0;
+              }
+            }
+          }
+        }
+      }
+      let collarPx = 0;
+      let overFacePx = 0;
+      let overHeadPx = 0;
+      let left = W;
+      let right = -1;
+      const top = new Int32Array(W).fill(-1);
+      for (let y = H - 1; y >= 0; y--) {
+        for (let x = 0; x < W; x++) {
+          const at2 = y * W + x;
+          if (kindAll[at2] !== 1) continue;
+          collarPx++;
+          top[x] = y;
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+          if (kindBare[at2] === 2) {
+            overHeadPx++;
+            if (heightBare[at2]! >= FACE_FROM[tier]) overFacePx++;
+          }
+        }
+      }
+      const widthPx = right >= left ? right - left + 1 : 0;
+      const near = RUN_NEAR_W * widthPx + 1;
+      const reach = Math.ceil(near);
+      const middle = (left + right) / 2;
+      const run = (from: number, to: number): number => {
+        let high = Infinity;
+        let low = -Infinity;
+        for (let x = from; x <= to; x++) {
+          const y = top[x]!;
+          if (y < 0) continue;
+          let beside = false;
+          for (let dy = -reach; dy <= reach && !beside; dy++) {
+            const yy = y + dy;
+            if (yy < 0 || yy >= H) continue;
+            for (let dx = -reach; dx <= reach; dx++) {
+              const xx = x + dx;
+              if (xx < 0 || xx >= W || dx * dx + dy * dy > near * near) continue;
+              if (kindAll[yy * W + xx] === 2) {
+                beside = true;
+                break;
+              }
+            }
+          }
+          if (!beside) continue;
+          high = Math.min(high, y);
+          low = Math.max(low, y);
+        }
+        return widthPx > 0 && low >= high ? (low - high + 1) / widthPx : 0;
+      };
+      views[name] = {
+        collarPx,
+        widthPx,
+        overFacePx,
+        overHeadPx,
+        runLeft: widthPx > 0 ? run(left, Math.ceil(middle) - 1) : 0,
+        runRight: widthPx > 0 ? run(Math.ceil(middle), right) : 0,
+      };
+    }
+    return { wings: wingRoots.size, views };
+  } finally {
+    man.dispose();
+  }
+}
+
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
   const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
   const restStripes: Partial<Record<"rough" | "film", TieStripeMetrics>> = {};
@@ -893,6 +1189,31 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(TURNED_UPPER_SIDE_MOST, "B3387 (2): the bar of the turned pose is not set").not.toBeNull();
     for (const tier of ["rough", "film"] as const) expect(turned[tier]!.upperSide, `${tier} upper side, rays`).toBeLessThanOrEqual(TURNED_UPPER_SIDE_MOST!);
   });
+
+  it("B4129 & B4153 (1): at rest the collar's wings stand beside his jaw with the jaw before them, close and from the seat on both tiers (collar px over face skin at most 0.02; upright run at least 0.30 W left, 0.24 W right)", async () => {
+    const got: Partial<Record<"rough" | "film", JawSide>> = {};
+    for (const tier of ["rough", "film"] as const) {
+      const read = await jawSideOf(tier);
+      got[tier] = read;
+      for (const view of ["close", "seat"] as const) {
+        const r = read.views[view];
+        console.log(
+          `MEASURED B4129 ${tier} ${view}: ${read.wings} wings, ${r.collarPx} collar px, W ${r.widthPx} px; over face px (head at or over height ${FACE_FROM[tier]}, collar not drawn) ${r.overFacePx} = ${(r.overFacePx / Math.max(1, r.collarPx)).toFixed(3)}; over head px at any height ${r.overHeadPx} = ${(r.overHeadPx / Math.max(1, r.collarPx)).toFixed(3)} (a print); upright run beside the jaw ${r.runLeft.toFixed(3)} W left, ${r.runRight.toFixed(3)} W right`,
+        );
+      }
+    }
+    for (const tier of ["rough", "film"] as const) {
+      const read = got[tier]!;
+      expect(read.wings, `${tier}: wings found among the cloth's islands`).toBe(COLLAR_WINGS_ASKED);
+      for (const view of ["close", "seat"] as const) {
+        const r = read.views[view];
+        expect(r.collarPx, `${tier} ${view}: collar px in view`).toBeGreaterThan(0);
+        expect(r.overFacePx / r.collarPx, `${tier} ${view}: collar px over face skin, share of ${r.collarPx}`).toBeLessThanOrEqual(COLLAR_OVER_FACE_MOST);
+        expect(r.runLeft, `${tier} ${view}: upright run beside the jaw, left, in W`).toBeGreaterThanOrEqual(JAW_RUN_LEFT_LEAST);
+        expect(r.runRight, `${tier} ${view}: upright run beside the jaw, right, in W`).toBeGreaterThanOrEqual(JAW_RUN_RIGHT_LEAST);
+      }
+    }
+  }, 240_000);
 
   it("B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers", () => {
     for (const tier of ["rough", "film"] as const) {
