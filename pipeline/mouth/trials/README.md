@@ -2334,3 +2334,42 @@ than 8, all at x 612 to 622, y 663 to 666. SEEN at 6x (frame box 540,620-690,690
 trial's; a thin pale line near the right edge stands in both.
 What it says: level tops take the sliver away and leave no lower strip. A strip as the copy's needs the row about 1 mm and more over the lip's crest
 across its width: the row's height or the lip's, not its evenness. Nothing in the fit is changed; a knob for it is a recipe change by lot (B3532 (1)).
+
+## B3866 (2): Sal's head's pair of 8988bf209 fitted as 6281d4279 on the new branch agent/mouth-inside-fit-b3852 (11:04 AM MT, Dec 8)
+The same two commands, each run to its end before the commit (build.sh rc 0, then bytes_record.py rc 0), on 127892bc2's tree; nothing in the fit, its
+tool or its recipe changed. Head: Sal's head's builder's 8988bf209 (agent/sal-b3846-7649-mouth; over 7649f817d, 0870edbfc the rough's two upper-lip
+points for m228 row 1, then the lower lip's right-corner spike on both tiers for m228 row 5, as he states them). Commit
+6281d4279aad78bb5d495d3f2ab832aa6e2f9aee, parents 127892bc2 and 8988bf209; neither b92247d4b nor 3bb49e61a among its forebears. Out: film sha256
+994c2f9fc044…, 5,344,872 B; rough b473b3677c3a…, 3,350,540 B; 0 points through the flesh on 16 faces, both tiers; piece 4,231 / 875 triangles.
+MEASURED on the scratch merge 2430dfe0d (the join's c833bf2be + 6281d4279, unpushed): tsc 0 (4.6 s); tests/table.dealjoin 5 of 5 (82.93 s);
+tests/shop.economy-stress 12 of 12 (92.51 s); tests/hands.playthrough 6 of 6 (69.75 s); the group tests/faces. 2 failed, 229 passed, 6 expected fail
+(237); the group tests/head. 2 failed, 24 passed, 1 expected fail (27). The four red: laugh-shapes and laugh-squeeze "Sal film laugh mouth opening
+delta 0.1672 IOD < 0.176"; head.sal-b2814-l75-lid-split "film R F1.03 archPx: expected -1.669… to be greater than or equal to -1";
+head.sal-b2960c-laugh-undereye-patches "film dark albedo verts (< 115 Lum): expected 12 to be +0". All four stood with the same numbers on 127892bc2's
+merge; none of Sal's MEASURED lines (98 in faces, 30 in head) differs from that run. The two head rows are of the head's own file:
+`python3 pipeline/mouth/trials/undereye_read.py <head.glb>...` (the b2960c test's own read, copied) gives darkAlb 12, minAlbLum 23.9, harshNrm 8 on the
+UNFITTED film of 7649f817d and of 8988bf209 and on each fitted file. Also MEASURED, outside the groups read for a named pair: tests/scene.sal.lip-rim's
+B1705 (3)(a) is red on this line's head tips themselves (greatest edge parting at jawOpen 1: film 5.14 mm, rough 8.19 on 7649f817d and 7.44 on
+8988bf209, bar 3.0; the same on each fitted pair).
+
+## B3866: the one bench trial of giveBackClosingAtJawOpen 0.43 -> 0.24 (11:10 AM MT, Dec 8; /tmp only, no head file in a branch's tree, no recipe changed)
+One key of a copy of pipeline/mouth/fit/sal.json changed; `fit_mouth_first.py --fit <the copy>` on 8988bf209's pair, both tiers (film ef3b1842a30b,
+5,344,872 B; rough 31f4c5067db2, 3,350,540 B). Base: 6281d4279's pair. Read by lipgap.mts (the laugh rows' own reader), the fit's count, the group
+tests/faces. and tests/scene.sal.lip-rim, tests/scene.sal.sip-glass with the trial's pair laid in the scratch test tree (the base pair laid back after).
+
+| | laugh lip gap, film (bar at least 0.19) | rough | laugh mouth opening, film (bar at least 0.176) | rough |
+|---|---|---|---|---|
+| the head tip unfitted (8988bf209) | 0.1927 IOD (15.92 mm) | 0.1823 (15.50 mm) | 0.1665 (13.76 mm) | 0.1640 (13.94 mm) |
+| base (6281d4279, give back at 0.43) | 0.1858 (15.35 mm) | 0.1756 (14.93 mm) | 0.1672 (13.81 mm) | 0.1646 (14.00 mm) |
+| trial (give back at 0.24) | 0.1927 (15.92 mm) | 0.1823 (15.50 mm) | 0.1672 (13.81 mm) | 0.1646 (14.00 mm) |
+
+MEASURED beside it: 0 points through the flesh on 16 faces, both tiers; the group tests/faces. 2 failed, 229 passed, 6 expected fail, the same two
+rows with the same line (opening 0.1672 < 0.176); tests/scene.sal.sip-glass 5 of 5; tests/scene.sal.lip-rim 2 failed, 4 passed on the trial and on
+the base alike (B1705 (3)(a) film 5.14 mm, rough 7.44 mm: the head tip's own, above; the dark-between-strip-and-rim rows 0 px and the islands rows 0 on
+both). Other lines that move with the trial: Sal's smile gap film 0.2016 -> 0.2085, rough 0.1907 -> 0.1974 IOD; widest spoken gap film 23.70 ->
+24.28 mm (h/w 0.258 -> 0.264), rough 23.25 -> 24.08 mm (0.242 -> 0.250); A10.23 corrSpoken 0.564 -> 0.578, peak gap 19.77 -> 20.00 mm; C7.02 0.7760
+-> 0.7841; C12.01 0.2019 -> 0.2089; G4.02 0.2483 -> 0.2498.
+What it says: the knob gives the laugh's lip gap back to the head tip's own, to the digit (film +0.57 mm, over 0.19; rough still under 0.19 as the
+head tip itself is), and does not touch the opening, which is what the two red rows fail on first and which is under 0.176 on the head tip before any
+fit (0.1665 film, 0.1640 rough). So the two rows cannot go green by the fit: the opening is the head's. No draw was made; how the mouth reads in a
+picture at 0.24 is UNKNOWN. Nothing is changed in the recipe: if wanted, it is a recipe change, to all three men by lot on one sheet (B3532 (1)).
