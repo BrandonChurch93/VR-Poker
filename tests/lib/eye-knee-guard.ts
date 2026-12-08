@@ -7,6 +7,12 @@ export type StillContextCheck = {
   label: string;
 };
 
-export function assertStillContextAlive(_check: StillContextCheck): void {
-  // Unguarded baseline (matches pre-B3565 behavior where lost context silently returns black pixels).
+export function assertStillContextAlive(check: StillContextCheck): void {
+  const reasons: string[] = [];
+  if (check.contextLost) reasons.push("webglcontextlost");
+  if (check.isContextLost) reasons.push("gl.isContextLost()=true");
+  if (check.maxRgb === 0) reasons.push("all-black still (maxRgb=0)");
+  if (reasons.length > 0) {
+    throw new Error(`LOST CONTEXT: ${check.label} (${reasons.join(", ")})`);
+  }
 }
