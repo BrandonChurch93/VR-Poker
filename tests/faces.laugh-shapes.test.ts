@@ -109,6 +109,18 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     expect(shapes.browInnerUp ?? 0).toBeCloseTo(0.90, 2);
   });
 
+  // B3644 (2): Vince laugh peak opening ceiling against F2 (0.293 IOD); red at the page's jawOpen 0.50
+  // (film 0.3649 / rough 0.3893 IOD > 0.330) and green at 0.36 (film 0.2925 / rough 0.3142 IOD).
+  it("B3644 (2): Vince laugh peak lip gap stays <= 0.330 IOD and mouth opening delta <= 0.290 IOD on both tiers", () => {
+    const shapes = peakLaughShapes("Vince");
+    for (const tier of TIERS) {
+      const r = loadHeadPictureReader(resolve(`public/assets/men/vince-head.${tier}.glb`));
+      const mouth = r.measureMouth(deformMesh(r.head, shapes));
+      expect(mouth.mouthGapIod, `Vince ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD > 0.330`).toBeLessThanOrEqual(0.330);
+      expect(mouth.dMouthOpenIod, `Vince ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD > 0.290`).toBeLessThanOrEqual(0.290);
+    }
+  });
+
   // B1493 (4) & B1550 (3): Vince laugh peak chin drop within 15% of F2's ([0.0806, 0.1091] IOD) and front teeth rows gap within 0.03 of F2's 0.151 ([0.121, 0.181] IOD) on both tiers.
   // B1580 (7)(b) landed Vince laugh jawOpen 0.324: built on 57d1c55d film chin drop 0.1111 IOD > 0.1091 (superseded by B1580 (7)(b); Vince head/faces).
   it.fails("Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3))", () => {
