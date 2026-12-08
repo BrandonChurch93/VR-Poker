@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, SLEEVE_WEAVE_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -27,6 +27,12 @@ export interface ClayHandRig {
    */
   elbow?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
   upperArm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3; restS?: THREE.Vector3 };
+  /**
+   * A trial (sleeve.ts, SLEEVE.weaveAgain): the stretch of the piece above the elbow as the hand's own cloth
+   * materials read it, and the picture's rate along the built arm (per metre) for each material that was given the
+   * rule. Set with the pose; 1 inside the arm's reach.
+   */
+  sleeveWeave?: { stretch: { value: number }; perM: Record<string, number> };
   /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
    * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
@@ -223,6 +229,8 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
   thinSleeveEnd(root);
+  const weave = weaveAgain(root);
+  if (weave) rig.sleeveWeave = weave;
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
@@ -268,6 +276,63 @@ function thinSleeveEnd(root: THREE.Object3D): void {
       m.needsUpdate = true;
     }
   });
+}
+
+/**
+ * A trial (the lead's B3882, 1; sleeve.ts, SLEEVE.weaveAgain): each material named there that draws the sleeve's
+ * piece above the elbow is given the rule that lays its pictures again along that piece where it is drawn longer.
+ * The picture's rate along the built arm is read from the mesh itself: the middle one of the second picture place's
+ * changes over the built metres along the edges that run up the arm above the elbow's blend. Null where no material is named.
+ */
+function weaveAgain(root: THREE.Object3D): ClayHandRig["sleeveWeave"] | null {
+  const stretch = { value: 1 };
+  const perM: Record<string, number> = {};
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
+    const uv = mesh.isMesh ? (mesh.geometry?.getAttribute?.("uv") as THREE.BufferAttribute | undefined) : undefined;
+    if (!place || !uv || SHADOW_HAND.test(mesh.name)) return;
+    const from = ARM.forearmM + ARM.elbowBlendM;
+    const index = mesh.geometry.getIndex?.();
+    if (!index) return;
+    // each triangle's edge that runs up the arm more than across it, above the elbow's blend: the picture place's
+    // change over the built metres; the middle one of them all (an edge across a seam of the picture is far off it)
+    const rates: number[] = [];
+    for (let t = 0; t + 2 < index.count; t += 3) {
+      for (let e = 0; e < 3; e++) {
+        const i = index.getX(t + e), j = index.getX(t + ((e + 1) % 3));
+        const dz = place.getZ(j) - place.getZ(i);
+        if (!(place.getZ(i) > from) || !(place.getZ(j) > from) || Math.abs(dz) < 1e-4) continue;
+        if (Math.abs(dz) < Math.hypot(place.getX(j) - place.getX(i), place.getY(j) - place.getY(i))) continue;
+        rates.push((uv.getY(j) - uv.getY(i)) / dz);
+      }
+    }
+    if (rates.length < 3) return;
+    rates.sort((x, y) => x - y);
+    const rate = rates[rates.length >> 1]!;
+    for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const m = one as unknown as (Compiled & { name?: string }) | undefined;
+      if (!m || !ARM.weaveAgain.test(m.name ?? "") || m.userData?.sleeveWeave !== undefined) continue;
+      const before = m.onBeforeCompile;
+      const key = m.customProgramCacheKey;
+      m.onBeforeCompile = (shader, renderer) => {
+        before?.call(m, shader, renderer);
+        if (!shader.vertexShader.includes(MAIN) || !shader.vertexShader.includes(SLEEVE_WEAVE_GLSL.after)) {
+          throw new Error(`hands: the sleeve's cloth cannot be laid again along its longer piece: the program of ${mesh.name || "a hand's mesh"} has no place for the rule.`);
+        }
+        (shader.uniforms ??= {})[SLEEVE_WEAVE_GLSL.uniform] = stretch;
+        shader.vertexShader = shader.vertexShader
+          .replace(MAIN, `${SLEEVE_WEAVE_GLSL.vertexHead}\n${MAIN}`)
+          .replace(SLEEVE_WEAVE_GLSL.after, `${SLEEVE_WEAVE_GLSL.after}\n\t${SLEEVE_WEAVE_GLSL.vertexBody(rate)}`);
+      };
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-weave.${rate.toFixed(5)}`;
+      m.userData = m.userData ?? {};
+      m.userData.sleeveWeave = rate;
+      m.needsUpdate = true;
+      perM[m.name ?? ""] = rate;
+    }
+  });
+  return Object.keys(perM).length ? { stretch, perM } : null;
 }
 
 /** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
@@ -741,6 +806,7 @@ export function poseClayHand(
     put(rig.upperArm, arm ? arm.upper : forearm);
     // past the arm's reach the piece above the elbow is drawn longer along the arm's line (sleeve.ts, SLEEVE.farShortM)
     if (rig.upperArm?.restS) stretchUpTheArm(rig.upperArm.bone, rig.upperArm.restQ, rig.upperArm.restS, arm ? arm.stretch : 1);
+    if (rig.sleeveWeave) rig.sleeveWeave.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
