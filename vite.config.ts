@@ -65,6 +65,9 @@ const BROWSER_TESTS = [
   // tests/world.donnie.mouthbox opens a page and draws both tiers (the light's 4afd7ee6); listed here by the
   // joiner by rule 7 (a new browser test file goes into this list), as the lead's B2345 (5b) rules for such files.
   "tests/world.donnie.mouthbox.test.ts",
+  // tests/world.donnie.mouthpage opens a page and draws both tiers (the second mouth's builder, B3074 (3) and B3108:
+  // the page's own counts on his upper teeth); listed by its builder by rule 7 (a new browser test file goes into this list).
+  "tests/world.donnie.mouthpage.test.ts",
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.sal.bodymask.test.ts",
