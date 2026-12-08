@@ -260,6 +260,36 @@ const shouldersOf = (p: Now): number[] => {
   return out;
 };
 /**
+ * B3291 (2): the take-off (world.shop.takeOff) as his step last saw it named, and `tick`: the tick the world
+ * stood on after that step. The men step before the shop (src/core/world.ts, SYSTEM_ORDER), so a take-off the
+ * shop calls off on its step to tick T was still named on his step to T: `tick` is T, the first tick the world
+ * shows no take-off, which is the tick the drawer's tracker starts its run back on (./takeoff.ts
+ * `makeTakeOffTracker`, `abortTick`), from the age it drew on the tick before (`abortAge`).
+ */
+export interface TakeOffSeen {
+  thing: string;
+  since: number;
+  tick: number;
+}
+/**
+ * The take-off the drawer's tracker runs backward on `tick`, said as the field the shop would name for that age
+ * (`since` is `tick` less the age the reach has run back to), or null: the shop names one itself, none was seen,
+ * it was past the touch when the shop named it no more (no run back: the tracker's own rule), or the run back
+ * has run out.
+ */
+export const takeOffRunBackOf = (
+  seen: Readonly<TakeOffSeen> | null | undefined,
+  tick: number,
+): ShopTakeOff | null => {
+  if (!seen) return null;
+  const abortAge = seen.tick - 1 - seen.since;
+  if (!(abortAge >= 0 && abortAge < TAKE_OFF_TICKS.touch)) return null;
+  const elapsed = tick - seen.tick;
+  if (!(elapsed >= 0 && elapsed <= abortAge)) return null;
+  return { thing: seen.thing, since: tick - (abortAge - elapsed) };
+};
+
+/**
  * Radians the serve or the take-off leans him on this tick; 0 where the drawer does not lean him. The serve's is
  * ./serve.ts `serveLeanAt`, the function the drawer asks (B3114): the lean in from the start of his "serve", out
  * under an action that cuts it, and on after the shop's serve has ended until his hand is home. Where that gives
@@ -271,9 +301,11 @@ export const serveLeanOf = (
   c: ShowcaseConfig,
   plan: Plan,
   toRoom: (v: Vec3) => Vec3,
+  seen?: Readonly<TakeOffSeen> | null,
 ): number => {
   const man: ServingMan = world.men.Sal;
-  const takeOff = world.shop?.takeOff ?? null;
+  // B3291 (2): with no take-off named, the one his reach runs back from, as the drawer's tracker holds it.
+  const takeOff = world.shop?.takeOff ?? takeOffRunBackOf(seen, tick);
   if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
     return 0;
   const safeTick = Number.isFinite(tick)
@@ -477,6 +509,11 @@ export interface HeadDrawnOptions {
   bodyWords?: boolean;
   /** The face player's own turn, given: the face player is not asked (the drawer's three are still laid). */
   turn?: HeadTurn;
+  /**
+   * B3291 (2): the take-off as his last step saw it named (`TakeOffSeen`), for the run back of one called off
+   * before the touch. His system keeps it (src/scenes/sal/index.ts); left out, the sum knows no run back.
+   */
+  takeOffSeen?: Readonly<TakeOffSeen> | null;
 }
 const MIDDLE = headSteps.middleOwn as Vec3;
 const HALF = headSteps.halfM as Vec3;
@@ -598,7 +635,7 @@ const laidAt = (
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
   // The serve's lean, before the face player is asked (see above): about spine_1, about the room's +x.
-  const lean = serveLeanOf(world, tick, c, plan, toRoom);
+  const lean = serveLeanOf(world, tick, c, plan, toRoom, o.takeOffSeen);
   if (lean > 1e-5) {
     const about = qAbout(qTurn(qBack(seatTurn), [1, 0, 0]), lean);
     const leaned = (v: Vec3): Vec3 =>

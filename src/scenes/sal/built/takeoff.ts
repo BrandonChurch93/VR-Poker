@@ -343,6 +343,12 @@ export interface TakeOffTracker {
     palmReachM: number,
   ): ServePlan | null;
   reset(): void;
+  /**
+   * B3291 (2): true while the tracker holds a take-off or the run back of one called off before the touch. The
+   * drawer asks `planAt` on a tick the shop names nothing for as long as this says so: the run back is the
+   * tracker's own, and the shop's field is right to be null from the call on.
+   */
+  held(): boolean;
 }
 
 /**
@@ -357,6 +363,9 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
     reset() {
       active = null;
       rewind = null;
+    },
+    held() {
+      return active !== null || rewind !== null;
     },
     planAt(takeOff, things, tick, restShoulder, restHold, palmReachM) {
       if (!Number.isFinite(tick)) return null;
