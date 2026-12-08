@@ -106,3 +106,50 @@ What the rows are not:
   row; no line of the men's files was moved. It is red: Vince is not at 0 and Donnie loses his 0.
 - UNKNOWN: why yaw 0 reads 365 and -20 reads 11, and whether the 11 at -20 are the turn too (with the band 0
   the from-rest number is read with the band 0 as well, so that pair shows nothing).
+
+## Settled: the 11 at yaw -20 are the turn too (B3218 (4) (a), Dec 7, 2026)
+
+MEASURED on 34977c1d (a scratch dump, Vince rough, the band as the game has it):
+
+- All 11 are sip.2 cut after step 51 by the 11 money cutters, drawn step 2, the clip's step 1, mix 0.20: 83.06 mm
+  against 82.05 mm from rest; the turn goes -19.952 to -19.835 degrees, 0.117 degrees on the step.
+- Drawn steps at -20 whose own step from rest is over 60 mm, by how far the turn moved on them: 0.00 degrees:
+  953 steps, 0 over the bar; 0.11: 275 steps, 0 over (the most 0.99 mm over the own step); 0.12: 11 steps, 11 over.
+- At yaw 0, the larger groups (the dump has the small ones): 0.00: 151 steps, 0 over; 0.25: 244 steps, 217 over; 0.26: 46 of 46; 1.07: 88 of 88; 1.50: 192 of 192
+  (91.07 mm, 8.36 mm over the own step); 0.28 and 0.29: 288 and 178 steps, 0 over (that movement is in the
+  from-rest step too).
+
+So yaw 0 reads 365 and -20 reads 11 because at -20 the turn moves at most 0.12 degrees on such steps and at 0 it
+moves 0.25, 1.07 and 1.5.
+
+## The hold's point with the hand empty: a row, and what moves on its red steps (B3218 (4) (b), B3245)
+
+The row is `tests/men.emptyhold.test.ts`; its header has the bar, the ruling and the numbers by man and look.
+Red by name: Vince at yaw 0, 1,364 drawn steps in 748 of 4,532 cuts, the longest 60.5 mm against 55.3 mm on the
+whole sip. The 65.3 mm of the trial (F) is on no commit and is not today's number.
+
+MEASURED on 2b726f5f (a scratch dump, Vince rough, the band as the game has it):
+
+| sip.2, yaw 0 | step 46 | 47 | 48 | 49 | 50 |
+|---|---|---|---|---|---|
+| the whole sip: the turn moves, degrees | 1.206 | 1.203 | 1.199 | 1.196 | 0.524 |
+| the whole sip: the hold's point's step, mm | 52.67 | 54.25 | 55.25 | 54.90 | 57.25 |
+| cut after step 42 by call the ante.0: the turn moves, degrees | 0.250 | 0.250 | 0.250 | 0.250 | 0.250 |
+| cut after step 42: the hold's point's step, mm | 57.38 | 59.20 | 60.47 | 60.35 | 59.19 |
+| cut after step 42: the wrist's step, mm (the whole sip's) | 52.74 (48.38) | 52.70 (48.19) | 52.66 (48.01) | 52.63 (47.85) | 52.59 (50.88) |
+
+- All 1,364 steps over the bar lie where the turn moved 0.25 degrees and the whole sip's own turn is 1.09, 1.10
+  or 1.20 degrees (308 of 352, 352 of 1,056 and 704 of 1,056 drawn steps; the most 5.46 mm over the whole sip's
+  own step). Every other group reads 0 over the bar.
+- At yaw -20 the same cut reads the whole sip's numbers to two decimals on every drawn step; 0 over the bar.
+
+So on these steps the turn moves less than the sip's own (the look's band of 0.25 degrees a step where the whole
+sip turns back 1.1 to 1.2), not more. What the band-0 count is not: with both paces at 0 the row reads 0 over
+the bar (2 failed | 71 passed, the two expected fails meeting the bar), but the whole sip then has no turn and
+its own steps grow (Vince yaw 0: over 60 mm on 14,256 drawn steps against 4,972, the longest 61.6 mm against
+61.5); the 0 came from the measure moving. A count, not a proof, and no mend. No line of the men's files was
+moved for any of these reads.
+
+On the men's builder's 27cde4d1 (agent/men-roadb-line), read once: the row reads the same 1,364 in 748; the
+whole-degree read -20 to 20 has no wrist step over 60 mm (Donnie 59.5 mm at yaw 20.0, Vince 57.7 mm at -18.9);
+`tests/men.moneyfar.test.ts` 248 of 663 at yaw 0 (84.6 mm against 83.0) and 11 at -20.
