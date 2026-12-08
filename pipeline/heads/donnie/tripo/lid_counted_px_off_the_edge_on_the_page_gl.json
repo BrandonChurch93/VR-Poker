@@ -1,0 +1,71 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_counted_px_row.py",
+ "reader": "pipeline/heads/donnie/tripo/lid_edge_page.py",
+ "stills": "pipeline/heads/donnie/tripo/lid_edge_stills.mjs",
+ "readings": {
+  "rough": {
+   "cards": {
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "checkout": {
+     "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+     "parents": [
+      "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+     ],
+     "changedFiles": 0
+    },
+    "camera": {
+     "fovDeg": 13.3
+    },
+    "seed": 2,
+    "tick": 4545,
+    "action": "look at his cards",
+    "cut": {
+     "x": 520,
+     "y": 380,
+     "w": 340,
+     "h": 140
+    },
+    "eyeShapesThePageHadSet": null,
+    "drawer": {
+     "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxSamples": 8
+    },
+    "draws": [
+     {
+      "a4Sha256": "3cd72bab3e310211a545db916cfffba5aba9b507ee94e92b631941648fc126b3",
+      "counted": 27,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 27,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 195,
+       "eyeball_R": 110
+      }
+     },
+     {
+      "a4Sha256": "3cd72bab3e310211a545db916cfffba5aba9b507ee94e92b631941648fc126b3",
+      "counted": 27,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 27,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 195,
+       "eyeball_R": 110
+      }
+     },
+     {
+      "a4Sha256": "3cd72bab3e310211a545db916cfffba5aba9b507ee94e92b631941648fc126b3",
+      "counted": 27,
+      "countedThatTouchNoPxOfABall": [],
+      "countedOnTheOpeningsOwnEdge": 27,
+      "openingsWholeEdgePx": {
+       "eyeball_L": 195,
+       "eyeball_R": 110
+      }
+     }
+    ],
+    "touchNoneInTwoDrawsOfThree": [],
+    "count": 0
+   }
+  }
+ }
+}

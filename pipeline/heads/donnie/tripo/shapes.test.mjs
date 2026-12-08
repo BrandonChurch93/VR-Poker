@@ -681,9 +681,19 @@ describe("Donnie's eyes at rest: the dark part of each eye is one whole piece (B
  * lid_edge_on_the_page_26_3.json from the stills (lid_edge.py --step 1.3; pupil_mark.py --whole-ball's counting copy). The row at 17
  * degrees above stands as it was read; these are the rows a change of the lids is held to. Every reading must be of this very head file.
  * The rows do not say how the eye looks.
+ * B3884 (4), two cases for the rows that count px the software drawer alone draws (MEASURED on rough 0ede6f9a: at the look at his cards
+ * and at the shut eye the px stand on SwiftShader's stills and on none of the machine's GL's; by trace the skin faces the camera there and
+ * the ball stands 6 to 25 mm behind it): the case on the machine's GL (llvmpipe) reads lid_edge_on_the_page_26_3_gl.json, written by the
+ * same lid_page_rows.py from stills drawn with --drawer gl, under the bar as it is; the case on the software drawer reads the json as it
+ * was, under the same bar, and its title names it red by name on software drawing with its count. No bar is moved and no row is dropped.
  */
 describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2))", () => {
   const page = JSON.parse(readFileSync(`${DIR}/lid_edge_on_the_page_26_3.json`, "utf8"));
+  const pageGl = JSON.parse(readFileSync(`${DIR}/lid_edge_on_the_page_26_3_gl.json`, "utf8"));
+  // B3884 (4): the cells that have the two cases, and the two drawers' words in the titles.
+  const twoCases = (tier, what) => tier === "rough" && (what === "cards" || what === "blink");
+  const onGl = ", on the machine's GL";
+  const onSoftware = (n) => `, on the software drawer (red by name on software drawing: it reads ${n} px there)`;
   for (const tier of ["film", "rough"]) {
     const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
     for (const [look, says] of [["held", "the look held on the player"], ["cards", "the look at his cards (frame 33)"]]) {
@@ -704,14 +714,20 @@ describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both
     }
     for (const [look, says] of [["held", "the look held on the player"], ["cards", "the look at his cards (frame 33)"]]) {
       // B1787 (3) (c), the pale specks: the head's builder's own bar until the lead rules another; it binds no one else.
-      it(`${tier}, ${says}: 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file`, () => {
-        const r = page.tiers[tier];
-        expect(r?.[look]?.ballSeenAwayFromTheOpening, `no reading of the ${tier} head's specks at ${says} in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+      const specks = (doc, name, drawer) => () => {
+        const r = doc.tiers[tier];
+        expect(r?.[look]?.ballSeenAwayFromTheOpening, `no reading of the ${tier} head's specks at ${says} in ${name}`).toBeTruthy();
         const s = r[look].ballSeenAwayFromTheOpening;
-        console.log(`donnie tripo head, ${tier}, ball seen away from the opening at ${says} from the seat at 26.3 degrees upright: ${s.px} px${s.at.map((q) => `, at ${q.px.join(",")} luma ${q.lumaInTheHeadFilesStill}`).join("")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+        console.log(`donnie tripo head, ${tier}, ball seen away from the opening at ${says} from the seat at 26.3 degrees upright${drawer}: ${s.px} px${s.at.map((q) => `, at ${q.px.join(",")} luma ${q.lumaInTheHeadFilesStill}`).join("")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
         expect(r.headSha256).toBe(own());
+        expect(r[look].camera.fovDeg).toBe(26.3);
         expect(s.px).toBe(0);
-      });
+      };
+      const bar = "0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file";
+      if (twoCases(tier, look)) {
+        it(`${tier}, ${says}${onGl}: ${bar}`, specks(pageGl, "lid_edge_on_the_page_26_3_gl.json", onGl));
+        it(`${tier}, ${says}${onSoftware(page.tiers[tier]?.[look]?.ballSeenAwayFromTheOpening?.px)}: ${bar}`, specks(page, "lid_edge_on_the_page_26_3.json", ", on the software drawer"));
+      } else it(`${tier}, ${says}: ${bar}`, specks(page, "lid_edge_on_the_page_26_3.json", ""));
     }
     // B1844 (7), B1860 (1): the picture's left eye at the look at his cards is some 12 px wide and half behind the nose's bridge. The two edge
     // rows above stay written as they are. This row is what a seat's camera can read there, the head's builder's own default until the lead
@@ -729,16 +745,21 @@ describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both
       expect(e.upperEdgeFromTheLineThroughItsTwoNeighbours.greatestPx).toBeLessThan(1.3);
       expect(e.crossedPx).toBe(0);
     });
-    it(`${tier}, eyeBlink 1: 0 px of the ball show from the seat, read on this head file`, () => {
-      const r = page.tiers[tier];
-      expect(r?.blink, `no reading of the ${tier} head at eyeBlink 1 in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+    const shut = (doc, name, drawer) => () => {
+      const r = doc.tiers[tier];
+      expect(r?.blink, `no reading of the ${tier} head at eyeBlink 1 in ${name}`).toBeTruthy();
       const eyes = r.blink.eyesFromThePicturesLeft;
-      console.log(`donnie tripo head, ${tier}, eyeBlink 1 from the seat at 26.3 degrees upright, read in ${r.blink.checkout.slice(0, 8)}: ball px showing ${eyes.map((e) => e.ballPxShowing).join(" and ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      console.log(`donnie tripo head, ${tier}, eyeBlink 1 from the seat at 26.3 degrees upright${drawer}, read in ${r.blink.checkout.slice(0, 8)}: ball px showing ${eyes.map((e) => e.ballPxShowing).join(" and ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
       expect(r.headSha256).toBe(own());
       expect(r.blink.camera.fovDeg).toBe(26.3);
       expect(eyes.length).toBe(2);
       for (const e of eyes) expect(e.ballPxShowing).toBe(0);
-    });
+    };
+    const shutBar = "0 px of the ball show from the seat, read on this head file";
+    if (twoCases(tier, "blink")) {
+      it(`${tier}, eyeBlink 1${onGl}: ${shutBar}`, shut(pageGl, "lid_edge_on_the_page_26_3_gl.json", onGl));
+      it(`${tier}, eyeBlink 1${onSoftware((page.tiers[tier]?.blink?.eyesFromThePicturesLeft ?? []).map((e) => e.ballPxShowing).join(" and "))}: ${shutBar}`, shut(page, "lid_edge_on_the_page_26_3.json", ", on the software drawer"));
+    } else it(`${tier}, eyeBlink 1: ${shutBar}`, shut(page, "lid_edge_on_the_page_26_3.json", ""));
   }
 });
 
@@ -842,22 +863,35 @@ describe("Donnie's lower lids on the page at the look at his cards, rough: the p
  * writes lid_counted_px_off_the_edge_on_the_page.json from three draws a tier and frame. "At rest" is read on the page's own shapes
  * (B1569 (5)): the preset's first frames, before he looks at his cards, with the eye shapes the page itself had set written beside the
  * reading. The reading must be of this very head file on a checkout with 0 changed files. The row does not say how the eye looks.
+ * B3884 (4), two cases where the software drawer alone draws the counted px (MEASURED on rough 0ede6f9a at the look at his cards: 7 on
+ * SwiftShader in each of three draws, 0 on the machine's GL in each of three): the case on the machine's GL (llvmpipe) reads
+ * lid_counted_px_off_the_edge_on_the_page_gl.json, written by the same lid_counted_px_row.py from three draws of lid_edge_stills.mjs
+ * with --drawer gl, under the bar as it is, and asks that the drawer's own name says llvmpipe; the case on the software drawer reads the
+ * json as it was, under the same bar, and its title names it red by name on software drawing with its count. No bar is moved and no row
+ * is dropped.
  */
 describe("Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2))", () => {
   const file = `${DIR}/lid_counted_px_off_the_edge_on_the_page.json`;
   const page = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { readings: {} };
+  const pageGl = JSON.parse(readFileSync(`${DIR}/lid_counted_px_off_the_edge_on_the_page_gl.json`, "utf8"));
   for (const tier of ["rough", "film"]) {
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
     for (const [frame, says] of [["first", "the preset's first frames (the page's nearest to rest)"], ["cards", "the look at his cards"]]) {
-      it(`${tier}, ${says}: 0 counted px off the opening's edge in two draws of three`, () => {
-        const r = page.readings?.[tier]?.[frame];
-        expect(r, `no reading of the ${tier} head at ${says} in lid_counted_px_off_the_edge_on_the_page.json`).toBeTruthy();
-        console.log(`donnie tripo head, ${tier}, ${says}, 13.3 handed to setCamera: counted px that touch no px of a ball in each draw ${JSON.stringify(r.draws.map((d) => d.countedThatTouchNoPxOfABall.length))}, standing in two draws of three ${r.count} ${JSON.stringify(r.touchNoneInTwoDrawsOfThree)} (bar 0); counted on the opening's own edge ${JSON.stringify(r.draws.map((d) => d.countedOnTheOpeningsOwnEdge))} (no bar)`);
+      const counted = (doc, name, drawer, drawerSays) => () => {
+        const r = doc.readings?.[tier]?.[frame];
+        expect(r, `no reading of the ${tier} head at ${says} in ${name}`).toBeTruthy();
+        if (drawerSays) expect(r.drawer.renderer).toMatch(drawerSays);
+        console.log(`donnie tripo head, ${tier}, ${says}, 13.3 handed to setCamera${drawer}: counted px that touch no px of a ball in each draw ${JSON.stringify(r.draws.map((d) => d.countedThatTouchNoPxOfABall.length))}, standing in two draws of three ${r.count} ${JSON.stringify(r.touchNoneInTwoDrawsOfThree)} (bar 0); counted on the opening's own edge ${JSON.stringify(r.draws.map((d) => d.countedOnTheOpeningsOwnEdge))} (no bar)`);
         expect(r.headSha256).toBe(own);
         expect(r.checkout.changedFiles).toBe(0);
         expect(r.draws.length).toBe(3);
         expect(r.count).toBe(0);
-      });
+      };
+      const bar = "0 counted px off the opening's edge in two draws of three";
+      if (tier === "rough" && frame === "cards") {
+        it(`${tier}, ${says}, on the machine's GL: ${bar}`, counted(pageGl, "lid_counted_px_off_the_edge_on_the_page_gl.json", ", on the machine's GL", /llvmpipe/));
+        it(`${tier}, ${says}, on the software drawer (red by name on software drawing: it reads ${page.readings?.[tier]?.[frame]?.count} px there): ${bar}`, counted(page, "lid_counted_px_off_the_edge_on_the_page.json", ", on the software drawer", /SwiftShader/));
+      } else it(`${tier}, ${says}: ${bar}`, counted(page, "lid_counted_px_off_the_edge_on_the_page.json", "", null));
     }
   }
 });
