@@ -1,4 +1,4 @@
-// far_why.mjs: far_frame_man.mjs with the prints and the one-change draws of B3746 (3): the switches of the head's material as the page compiled it; --alpha1; --samples0.
+// far_why.mjs: far_frame_man.mjs with the prints and the one-change draws of B3746 (3): the switches of the head's material as the page compiled it; --alpha1; --samples0; --split <skin's triangles>,<all triangles> [--polyoffsets 0,1,2] (B3776).
 // far_frame_man.mjs: far_frame.mjs with --man Vince|Sal|Donnie (B3571 (5): the row for all three men); the rest as below.
 // A frame of the engine's own night with a head file of Vince's given to the page in place of the tier's (lead's B2956 (3)).
 // far_frame.sh copies this into the scratch worktree's pipeline/mouth and runs it there:
@@ -65,6 +65,13 @@ try {
     console.log(`alpha1: ${did} materials changed`); await shot("alpha1");
     const after = await page.evaluate(() => { const rend = window.__seen.find((x) => x && x.isWebGLRenderer); const gl = rend.getContext(); const out = []; for (const sc of window.__seen.filter((x) => x && x.isScene)) sc.traverse((m) => { if (!m.isMesh || !m.geometry || !Object.keys(m.geometry.attributes || {}).some((k) => k.toLowerCase() === "_part")) return; for (const mat of Array.isArray(m.material) ? m.material : [m.material]) { const pp = rend.properties.get(mat); const src = pp && pp.currentProgram ? gl.getShaderSource(pp.currentProgram.fragmentShader) : ""; out.push(src.trim().split("\n").slice(-3).join(" | ").slice(0, 200)); } }); return out; });
     console.log("alpha1: the compiled last lines now: " + JSON.stringify(after));
+  }
+  if (flag("split")) { // B3776: the head's one draw parted in two by index range (skin's triangles first, pieceafter.py's order), the second range with a copy of the material; then that copy's polygonOffset by slope, one factor a still
+    const [skinT, totT] = nums(flag("split"));
+    for (const f of nums(flag("polyoffsets", "0,1,2"))) { const did = await page.evaluate(({ skinT, totT, f }) => { const out = []; for (const sc of window.__seen.filter((x) => x && x.isScene)) sc.traverse((m) => { if (!m.isMesh || !m.geometry || !m.geometry.index || m.geometry.index.count !== totT * 3 || !Object.keys(m.geometry.attributes).some((k) => k.toLowerCase() === "_part")) return;
+        if (!Array.isArray(m.material)) { const a = m.material; const b = a.clone(); b.onBeforeCompile = a.onBeforeCompile; b.customProgramCacheKey = a.customProgramCacheKey; b.userData = a.userData; b.name = a.name + "|piece"; m.geometry.clearGroups(); m.geometry.addGroup(0, skinT * 3, 0); m.geometry.addGroup(skinT * 3, (totT - skinT) * 3, 1); m.material = [a, b]; }
+        const b = m.material[1]; b.polygonOffset = f !== 0; b.polygonOffsetFactor = f; b.polygonOffsetUnits = 0; out.push({ mesh: m.name, materials: m.material.map((x) => `${x.type} ${x.name} polygonOffset ${x.polygonOffset} factor ${x.polygonOffsetFactor} units ${x.polygonOffsetUnits}`), groups: m.geometry.groups }); }); return out; }, { skinT, totT, f });
+      console.log(`split po${f}: ` + JSON.stringify(did)); await shot(`split_po${f}`); }
   }
   console.log(JSON.stringify(back));
 } finally {

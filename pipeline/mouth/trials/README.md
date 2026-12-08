@@ -2006,3 +2006,35 @@ NOT MET at all four ticks. The dots move with the frame: no px is a dot at two o
 neighbours, as are 644,607 and 645,604); with the mouth nearly shut (tick 4,010) there are most. So leaving out the triangle behind a dot (E2's kind; Fb and Fc above) clears that frame's dot and not the next frame's:
 STATED, from four frames. What the piece's make can change is how many of its triangles stand edge-on behind skin at a sample's place; what lets
 one sample through (the drawer's rule) is still UNKNOWN.
+
+## B3776: a depth offset by slope on the piece's draws alone, Vince (far_why.mjs --split; 9:04 AM MT, Dec 8)
+The trial, one change: the head's one draw is parted in two by index range (piecelast.py: every triangle with no corner in _PART 1 to 5 first, then
+every triangle with a corner in it; rough 9,454 + 3,192 of 12,646, film 38,937 + 11,663 of 50,600; the head's builder's parts 6 and 7 stay in the first),
+the second range drawn with a copy of the head's material, and that copy's polygonOffset set on (factor 1, units 0; then factor 2). Nothing in a head file,
+nothing in a material of the game: far_why.mjs does it in the page of the bench browser, tree b09bcdfe5, Vince's far frame (seed 2, night.open, tick 3,998,
+eye 0,1.25,0.898, mouth's point at 768,461, 13.3 degrees upright, 1,280 by 720), head f12b7c71 (rough) and 94558afb (film), one page at a time.
+As run it is a second draw on the head (bar 6 says none): a trial by number, not a thing to ship as it stands.
+MEASURED (farpo.py; the nomask still is far_why.mjs's own of the same frame; picture farpo_paint.py):
+| still | dots (the piece shows outside the opening) | px that differ from the base by more than 8, inside the opening | outside |
+|---|---|---|---|
+| rough mask, base (one draw) | 9: 671,443 579,447 580,458 581,469 581,470 582,480 383,497 654,594 627,635 | - | - |
+| rough mask, parted, no offset | 9, the same nine | 0 | 0 |
+| rough mask, factor 1 | 0 | 0 | 9, the nine dots, each now the skin's grey |
+| rough mask, factor 2 | 0 | 6 (553,536 to 572,545, one slanted line: 3 the gum's pink grown paler toward the lining's white, 3 the lining) | 9, the nine dots |
+| rough lit, parted, no offset | - | 0 (0 px differ at all) | 0 |
+| rough lit, factor 1 | - | 0 | 9, the nine dots (greatest difference 36) |
+| rough lit, factor 2 | - | 18 (550,534 to 578,548, the same slanted line at the lower lip's inner edge: 8 px from 157,55,49 to 22,2,2, the lining's dark where the gum's edge was; 10 px the gum's edge darker by about 25) | 9, the nine dots |
+| film mask, base | on the head 0 | - | - |
+| film mask, parted, no offset | on the head 0 | 0 | 0 |
+| film mask, factor 1 | on the head 0 | 1 (642,523: 241,174,173 to 242,183,182) | 0 |
+| film mask, factor 2 | on the head 0 | 5 (672,514 673,514 673,515 675,517 at the upper row's red edge; 642,523) | 0 |
+Bars of B3776 on Vince: dots 0: MET by count at factor 1 and at factor 2 (rough 9 to 0; film 0 on the head). Inside the opening at most 20 px a still:
+MET by count at factor 1 (rough 0 and 0, film mask 1) and at factor 2 (rough mask 6, rough lit 18, film mask 5). Film lit: NOT DRAWN yet. Donnie: NOT DRAWN yet.
+By the rule's letter the film mask's stills (all four alike, the base too) have 265 px in one joined piece at the frame's lower edge, x 351 to 380, y 707 to 719,
+where the mask's still is 209,164,115 and the nomask's 230,189,146: neither is a colour of the mask, the thing is 240 px under the mouth and not the head.
+What it is: UNKNOWN (STATED guess: the head's shadow on the body, lighter where the nomask head has no piece). The same px differ in far_frame_man.mjs's two film stills.
+The five px at 440-451, 163-168 that differ between fardots.sh's nomask still and far_why.mjs's (both nomask, the same head) are the hair's edge: a difference
+between two runs of the same frame, MEASURED 5 px; the nomask still used here is far_why.mjs's.
+What factor 2 costs: where the gum is seen nearly edge-on at the lower lip's inner edge its own slope pushes it behind the lining (the piece's parts are offset
+against one another too, each by its own slope), a line of 18 px in the lit still. Factor 1 moves 0 px inside the opening on rough.
+Fault: the first ordered heads made for this trial (pieceafter.py's order) had parts 6 and 7 in the second range; none was drawn or used for a number; piecelast.py replaces it here.
