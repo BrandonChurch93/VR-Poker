@@ -1499,5 +1499,6 @@ builder reaches references/ or out/ of the clone through a scratch tree. The pag
 src/core/validate.ts through tools/lib/facts.mjs, asks whether each approved picture's file exists; MEASURED 2:21 AM: 8 draws
 failed with "the approved picture ... is missing"), so the three trees that draw or test (wtL, wt26, wt231) now link `references`
 to /tmp/aptree/references: a copy of references/approved taken from git's objects (`git archive HEAD references | tar -x`, 15 OK
-against the manifest, set read-only), not from the clone's working files. Still walked through links, read only: node_modules and
-.tools (vitest, tsc, the page's server), audio, pipeline/look.
+against the manifest, set read-only), not from the clone's working files. Still walked through links to the clone:
+node_modules and .tools (vitest, tsc, the page's server), audio, pipeline/look. Not read-only: vitest writes its results file under
+the clone's node_modules/.vite through the link (MEASURED Dec 8: written that day); an ignored cache, nothing tracked.
