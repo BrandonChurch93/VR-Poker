@@ -1063,7 +1063,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(keys.met, "the keys: places with a head's skin inside their outline where they are held").toBe(0);
   }, 120000);
 
-  it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
+  // The mark "NOT MET (B2950)" stood on this row until the men's builder's world.men.{Vince, Donnie}.headDrawn
+  // (agent/men-headdrawn-on-sal2, 8ff99f92) was merged; struck by the lead's B3410 (Dec 8, 2026), after the mark
+  // was read failing on the merge (the body passing).
+  it("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     for (let i = 0; i < 200; i++) n.engine.step(1);
     const men = n.engine.world.men as unknown as Record<string, { headDrawn?: Drawn } | undefined>;
