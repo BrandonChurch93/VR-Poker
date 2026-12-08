@@ -42,8 +42,22 @@
 //     an empty file public/perplexity-symbol.png: RED by bar B.   An empty file public/mark.svg: RED by bar B.
 //     an <svg> with a <path> put into index.html: RED by bar C.
 //     an empty file public/Other-Face.woff2: RED by bar D.
-//   NEVER SEEN RED: bar B and bar D by a file the build itself makes (the throwaways were under public/); bar
-//   C by "image/svg" alone, and by a drawing in the script.
+//   Ended 4:13:00 PM MT, on a local merge of 8ae89e71 with agent/whole-game-upper c003eb87 (84ddff0d, tree
+//     4c5870a5, not pushed): 5 passed (5), 1.51 s. The word once, in the main script, as the name; 4 files from
+//     the build and 3,862 under public/, 0 named as a logo or .svg; drawn 0, 0, 0; the shop's two type files.
+//   Ended 4:37:54 PM MT, on a local merge of bca8c2e8 with agent/whole-game-upper 891dd1a4 (7ead3f9c, tree
+//     bfb88690, not pushed): 5 passed (5), 1.59 s.
+//   THE SECOND MADE-RED READS (B4198 (3d)), 4:23:03 to 4:23:09 PM MT, on 8ae89e71, each read once, one throwaway
+//   line at the end of src/main.ts and one stand-in file under src/standin/, each taken out again and none
+//   committed. This row builds in memory and reads no built folder, so the stand-in was put where the build
+//   itself makes it:
+//     a 6,000-byte src/standin/perplexity-logo.png imported by the script (the build made it as a fifth file):
+//       RED by bar B, and bar A red with it (2 against 1: the made file's name stands in the script).
+//     a 6,000-byte src/standin/Other-Face.ttf imported the same way: RED by bar D.
+//     an <svg> with a <path> as a string in the script: RED by bar C.
+//     "data:image/svg+xml" alone as a string in the script: RED by bar C.
+//   NEVER SEEN RED: nothing is left on this list. (Before B4198 (3d) it held: bar B and bar D by a file the
+//   build itself makes; bar C by "image/svg" alone, and by a drawing in the script.)
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "vite";
