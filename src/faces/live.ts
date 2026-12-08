@@ -949,13 +949,11 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
     pulse: {
       // B3163 (3) (m125 J24) lowered jawOpen 0.45 -> 0.24, mouthLowerDown 0.16 -> 0.04;
-      // B3829 (2) (m260): jawOpen 0.24 -> 0.30, mouthLowerDownLeft/Right 0.04 -> 0.08;
-      // B3894 (2) / B3927 (m262, ty8 & vq7 both carry p9): mouthLowerDownLeft 0.08 -> 0.40,
-      // mouthLowerDownRight 0.08 -> 0.00 so Sal's lower-lip upper edge slopes toward the cigar
-      // (film 0.1935 / 0.2091 IOD, rough 0.1923 / 0.2018 IOD; +3.04 / +3.35 deg lower-lip slope).
+      // B3829 (2) (m260) & B4048: jawOpen 0.30, mouthLowerDownLeft/Right 0.08 / 0.08 (dafddb6a's values;
+      // stays inside B797 (2) <= 0.20 bar on tests/faces.laugh-squeeze line 433).
       jawOpen: 0.30,
-      mouthLowerDownLeft: 0.40,
-      mouthLowerDownRight: 0.00,
+      mouthLowerDownLeft: 0.08,
+      mouthLowerDownRight: 0.08,
       mouthUpperUpLeft: 0.12,
       mouthUpperUpRight: 0.12,
       sal_laughUpperLip: 0.35,
