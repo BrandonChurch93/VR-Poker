@@ -575,11 +575,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     for (const r of low.rows) expect(r.seat, "a card, from his seat's axis").toBeGreaterThanOrEqual(SEATS.Vince.solidRadius + cardLong / 2 - 0.001);
   }, 60000);
 
-  // NOT MET (B3065 (4), Dec 7, 2026): each card is kept out alone, so the fan parts (381.5 mm leaning, 255.5 mm
-  // upright, 46.0 mm at his post). The mend that moves the fan whole reads this row green, but costs +17 in 100
-  // on the step where the fan is held in his head (the step's bar is 5 in 100), so it is not landed; it stands
-  // on agent/blender-table-fan-trial.
-  it.fails("the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm: NOT MET (B3065 (4))", () => {
+  // The fan is moved whole (cards.ts, poseFan; the lead's B3087 (1), Dec 7, 2026). Each card kept out alone
+  // parted them: 381.5 mm leaning, 255.5 mm upright, 46.0 mm at his post. The cost of the path that runs only
+  // while the fan is put into a man is judged alone: +17 in 100 on that step (0.0389 against 0.0329 ms).
+  it("the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm", () => {
     const places: [string, Drawn, Vec3][] = [
       ["the middle of his drawn head, leaning", LEANING, [LEANING.p[0], LEANING.p[1], LEANING.p[2]]],
       ["the middle of his drawn head, upright", UPRIGHT, [UPRIGHT.p[0], UPRIGHT.p[1], UPRIGHT.p[2]]],
