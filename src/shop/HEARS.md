@@ -20,16 +20,19 @@ on a side when a row fails with it changed to that side.
 | | | | -0.5 | "a slap on Vince's cheek", "a pat on Donnie's shoulder", "a hand that … rests at the height of Sal's mouth is a pat", "an open hand that comes fast to the cheek of the built Vince" (4) |
 | `CHEEK_BELOW_EYES_M` | 0.15 m | A fast open hand no lower than this under the middle of the built head is at the cheek | 0.01 | "a slap on Vince's cheek", "an open hand that comes fast to the cheek of the built Vince" (2) |
 | `REST_HAND_MPS` | 0.1 m/s | A slow hand has come to rest at or under this speed: where it rests names the act | 50 | "Donnie's hair messed up" (1) |
-| | | | 0.0001 | NONE: 48 pass. NOT GUARDED on this side |
+| | | | 0.0001 | NONE of tests/shop.by-hands.test.ts (48 pass). GUARDED since by tests/shop.touch-again.test.ts: "a hand that comes to rest on Donnie's crown and drifts there at 0.03 m a second is heard WHILE it rests" (heard as a pat when it left, on tick 104) |
 | `FOLLOW_THROUGH_SECONDS` | 1 s | A hand that let a thing go is not heard on a man for this long after | 0.01 | the thirteen "<thing>: the shop raises … once" of a bought thing thrown at Vince, "a die of the room thrown at Donnie", "the room's lighter thrown at Sal" (15) |
-| `TOUCH_AGAIN_SECONDS` | 0.5 s | A hand that came off a man is not heard on a man again for this long; one closing on one glass is heard once in it | 0.001 | NONE: 48 pass. NOT GUARDED |
-| | | | 60 | NONE: 48 pass. NOT GUARDED |
+| `TOUCH_AGAIN_SECONDS` | 0.5 s | A hand that came off a man is not heard on a man again for this long; one closing on one glass is heard once in it | 0.001 | NONE of tests/shop.by-hands.test.ts (48 pass). GUARDED since by tests/shop.touch-again.test.ts: "… on him again inside half a second is ONE act" (the shop heard two ruffles) |
+| | | | 60 | NONE of tests/shop.by-hands.test.ts (48 pass). GUARDED since by tests/shop.touch-again.test.ts: "… rests on him again two seconds later is a SECOND act" (the shop heard one ruffle) |
 
 NOT MEASURED: `CHEEK_BELOW_EYES_M` and `FOLLOW_THROUGH_SECONDS` changed upward, `HAND_LENGTH_M` changed upward.
 
-What is not guarded has no row yet: `TOUCH_AGAIN_SECONDS` on either side (a hand that comes off a man and on again
-inside half a second is one act; a second pat two seconds later is a second act) and `REST_HAND_MPS` downward. Rows
-for them are the shop's builder's to write; none is written as of this note.
+`TOUCH_AGAIN_SECONDS` on either side and `REST_HAND_MPS` downward had no row until Dec 7, 2026, 6:23 PM MT. The
+three rows of tests/shop.touch-again.test.ts hold them (MEASURED then: 3 of 3 pass with nothing changed; with
+`TOUCH_AGAIN_SECONDS` at 0.001 the first fails, at 60 the second, with `REST_HAND_MPS` at 0.0001 the third; one row
+each, the file put back after each). The rows read what the shop HEARD (`ShopSystem.heardByHands`), not the events
+alone: the shop's engine raises no second `hands.hair.donnie` for hair still messed up 21 ticks later, so with
+`TOUCH_AGAIN_SECONDS` at 0.001 the events alone stayed one.
 
 `OVER_RAIL_M` (0.1 m; one of the eight the lead accepted in B2842, 6) is gone with b9c66550: the man of a hand
 that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
