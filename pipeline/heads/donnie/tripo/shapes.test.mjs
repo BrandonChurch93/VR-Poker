@@ -2357,3 +2357,32 @@ describe("Donnie's eyes at the copy's size: the dark middle and the ring stand a
     }
   }
 });
+
+/**
+ * B3247 (4), the eye's dark size, the row first: at his laugh's peak from the seat each eye's dark part is about half the size of the copy
+ * of F3's. darkPxOfTheBox of ring_and_middle_at_the_copys_size.py counts, in the same hand-drawn box round each eye, the px with r under
+ * 115 and g under 95 (of 255): the copy 491 / 499, the stills 205 to 306. dark_px_of_a_box.py counts the same px and says how they lie
+ * (eye_dark_px_of_the_box_in_F3s_copy.json: the copy's dark is 32 / 34 px across at its widest row and 18 px at its tallest column).
+ * The band is this builder's, named to the lead: one row of the copy's dark at its widest each way (32 px for the picture's left eye,
+ * 34 for the right), which is what one px more or less of a hand-drawn box's height can add or take. Each eye is held against the
+ * copy's same eye, on both drawers. The reading must be of this very head file. The row does not say which px are the ball's and which
+ * a lid's, nor how the eye looks.
+ */
+describe("Donnie's eyes at the copy's size: each eye's dark part is as large as the copy of F3's (B3247 (4))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/eye_ring_and_middle_at_the_copys_size.json`, "utf8"));
+  const copy = JSON.parse(readFileSync(`${DIR}/eye_dark_px_of_the_box_in_F3s_copy.json`, "utf8")).eyes;
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}, his laugh's peak, 26.3 from the seat, both drawers: each eye's dark px of its box are within one row of the copy's dark at its widest of the copy of F3's, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const t = doc.tiers[tier];
+      expect(t && t.headSha256 === own && t.gl && t.ss, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) on both drawers in eye_ring_and_middle_at_the_copys_size.json`).toBeTruthy();
+      expect(doc.copyOfF3.eyes.left.darkPxOfTheBox === copy.left.darkPx && doc.copyOfF3.eyes.right.darkPxOfTheBox === copy.right.darkPx, "the two readers count the copy's dark px alike").toBe(true);
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, dark px of the box, the picture's left / right eye: gl ${t.gl.eyes.left.darkPxOfTheBox} / ${t.gl.eyes.right.darkPxOfTheBox}, ss ${t.ss.eyes.left.darkPxOfTheBox} / ${t.ss.eyes.right.darkPxOfTheBox}; the copy of F3 ${copy.left.darkPx} / ${copy.right.darkPx}; band ${copy.left.widestRowPx} / ${copy.right.widestRowPx} px each way`);
+      for (const drawer of ["gl", "ss"]) {
+        for (const eye of ["left", "right"]) {
+          expect(Math.abs(t[drawer].eyes[eye].darkPxOfTheBox - copy[eye].darkPx), `drawer ${drawer}, the picture's ${eye} eye: ${t[drawer].eyes[eye].darkPxOfTheBox} px against the copy's ${copy[eye].darkPx}`).toBeLessThanOrEqual(copy[eye].widestRowPx);
+        }
+      }
+    });
+  }
+});
