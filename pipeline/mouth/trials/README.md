@@ -2373,3 +2373,46 @@ What it says: the knob gives the laugh's lip gap back to the head tip's own, to 
 head tip itself is), and does not touch the opening, which is what the two red rows fail on first and which is under 0.176 on the head tip before any
 fit (0.1665 film, 0.1640 rough). So the two rows cannot go green by the fit: the opening is the head's. No draw was made; how the mouth reads in a
 picture at 0.24 is UNKNOWN. Nothing is changed in the recipe: if wanted, it is a recipe change, to all three men by lot on one sheet (B3532 (1)).
+
+## B3893 (3) / B3900 (a): Sal's head's pair of 156c8682 fitted as f7bf99f0d on agent/mouth-inside-fit-b3852 (11:17 AM MT, Dec 8; pushed, NOT named)
+The same two commands, each run to its end before the commit (build.sh rc 0, then bytes_record.py rc 0), on 6281d4279's tree; nothing in the fit, its
+tool or its recipe changed. Head: Sal's head's builder's 156c8682fb8e909fe679d732ea5d68415578bf25 (agent/sal-b3846-7649-mouth; over 8988bf209 the film
+file alone, the texels of its colour and normal maps, as he states it; in film sha256 2477a821c91e…, 9,405,012 B; rough fe1931b2179d…, unchanged).
+Commit f7bf99f0d0bc032b2acd51ad930a0fc64e81ba61, parents 6281d4279 and 156c8682; neither b92247d4b nor 3bb49e61a among its forebears. Out: film sha256
+72b58e7143d8…, 5,375,420 B (blob 15bd6d77); rough b473b3677c3a…, 3,350,540 B (blob 715e45b1, 6281d4279's byte for byte); 0 points through the flesh on
+16 faces, both tiers; piece 4,231 / 875 triangles. Not named to the joiner until the lid rim row's read on that tip is mailed (B3893 (3), B3900 (a)).
+MEASURED on the scratch merge c868f4684 (the join's c833bf2be + f7bf99f0d, unpushed): tsc 0 (4.3 s); tests/table.dealjoin 5 of 5 (81.11 s);
+tests/shop.economy-stress 12 of 12 (89.62 s); tests/hands.playthrough 6 of 6 (69.62 s); the group tests/faces. 2 failed, 229 passed, 6 expected fail
+(237): the same two laugh rows with the same line, "Sal film laugh mouth opening delta 0.1672 IOD < 0.176"; the group tests/head. 1 failed, 25 passed,
+1 expected fail (27): head.sal-b2814-l75-lid-split "film R F1.03 archPx: expected -1.669… >= -1" stays; head.sal-b2960c's film row (12 dark albedo
+points on 6281d4279) passes on this pair. Three of Sal's scene files alone on it: lip-rim B1705 (3)(a) film 5.14 mm, rough 7.44 mm against 3.0 (red on
+the head's own files unfitted, the same numbers); rough-lid-dots-and-crease (b) "rough L rim p10 lum: expected 129.6586 to be <= 98"; lid-edge-and-glint
+all rows pass. lipgap.mts on it: gap film 0.1858 IOD (15.35 mm), rough 0.1756 (14.93); opening 0.1672 (13.81 mm), 0.1646 (14.00).
+
+## B3893 (2): what raise of the lower row, or drop of the lower lip's rim, gives a lower strip at the laugh's peak (lowstrip.py; no draw; 11:26 AM MT)
+`python3 pipeline/mouth/trials/lowstrip.py <head.glb> <shape=w,...> [--col 0.5] [--elev 0] [--h 0.2] [--to 6] [--plot out.png --title t]`: the lines
+of the upper lip's rim, the lower lip's crest, the upper row's tips and the lower row's tops by columns of 0.5 mm, in the pose named, seen level from
+before or from --elev degrees over the level; the seen strip's share of the upper row's seen width for each raise and each drop. The pose: the 22
+shapes lipgap.mts prints for F1.03 tick 160 (jawOpen 0.24, smiles 0.78, frowns 0.4, shrug 0.6, sal_cigarClench 1, …). Heads: f7bf99f0d's pair.
+Check of the lines: rim over crest in the middle |x| < 8 mm is 16.21 mm on film (the faces' reader's gap there 15.35), 15.68 on rough (14.93).
+MEASURED, level view: film, upper row seen across 58.0 mm (x -21.2 to +36.2; the cigar's side is shut), 0.215 mm a px of the film front cell's 270;
+lower tops against the crest over the open width: least -4.41, median -2.43, greatest +0.02 mm; no strip column as it stands (the cell's 8 px of 270
+= 0.03). Rough: tops -5.00 / -3.86 / -2.13 mm.
+
+| share of the upper row's width | film: raise or drop, mm | rough: raise, drop, mm |
+|---|---|---|
+| 0.25 | 1.05 | 3.20, 3.05 |
+| 0.39 (m260's copy count; film by the table's steps) | 2.0 (0.388) | between 3.2 and 4.1 |
+| 0.50 | 2.75 | 4.10, 4.05 |
+| 0.75 | 3.35 (median seen height 1.1 mm; 0.862 at 3.5) | 4.70, 4.50 |
+
+A raise and a drop of the same mm read the same to 0.05 mm on film in this view (they part only where the upper tips close the window). At rest the
+rows stand 7.79 mm apart in height on film (lower tops' highest y -83.40, upper tips' lowest -75.61; nearest approach 8.72 mm), 9.18 mm on rough
+(9.92); with the lower row raised 3.5 mm the nearest approach at rest is 5.43 mm on film, so the rows do not meet. Room between lower tops and upper
+tips at the pose: least 13.68 mm.
+How much the view's height decides (film): from 5 degrees over the level the strip already stands at 0.414 with no raise (0.75 at 1.70 mm); from 5
+under, 0.75 needs 5.10 mm; at +0.5 / +1 / +1.5 / +2 degrees the share with no raise is 0.009 / 0.155 / 0.224 / 0.241. The front cell's 0.03 lies
+between +0.5 and +1 degrees, so the take's head at f124 is taken to stand within about a degree of level to the front camera; its matrix was not read
+(UNKNOWN). Not read here: whether a raised row or a dropped rim keeps 0 points through the flesh on the 16 faces (the fit prints that), and what the
+other poses show of it (rest, speech). Nothing in the fit is changed; either is a recipe change by lot on one sheet for all three men (B3532 (1)), and
+a drop of the lip's rim is the head's file (B3746 (4)). Outputs /tmp/mi/row/lowstrip.{film,rough}156.e*.txt; picture /tmp/mi/out/lowstrip_film156.png.
