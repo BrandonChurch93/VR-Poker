@@ -62,6 +62,17 @@
 //     53,055, 89,971 and 75,418): a row beside it, at pass as it stands.
 //     The box rows read his arm again on a tick his elbow moved with his hold standing (they did not before this
 //     commit; MEASURED the same with it: a point inside on 0 ticks, least room 2.89, 0.10 and 1.46 mm).
+//     THE STACKS HE HAS WON (the lead's B3077 (2), B3123): a stack won from another man keeps that man's id and
+//     stands in his stacks' place; the clear reads `stack.Sal.*` alone. The row reads them where the table DRAWS
+//     them (`drawnOnMove`, his hand's steps registered as on the page), not where the world has them: a stack on
+//     a move of his is drawn at rest 26 ticks before to 44 after the world's path is done (MEASURED by a scratch,
+//     8:19 to 8:35 PM MT, Dec 7, seeds 2, 1987, 3; his let go is 56 ticks before to 40 after the world's end; no
+//     touch is named at his seat). MEASURED 8:38 to 8:45 PM MT: a point inside a drawn won stack's box on 4, 120
+//     and 182 ticks, deeper than 2 mm on 0, 52 and 132, the deepest 0.83, 2.99 and 2.99 mm: NOT MET by name on
+//     seeds 1987 and 3; at pass on seed 2 as it stands. The world's count is printed beside it (8, 123, 184 ticks
+//     inside; 4, 58, 123 over 2 mm): 4, 6 and 9 of its ticks are of a stack the world has standing and the table
+//     does not draw there yet. A stack of HIS drawn standing where the world does not have it standing (521,
+//     1,633 and 577 ticks with one): a point inside on 0 ticks; a reading, printed, no row.
 // (C) THE TALK ROWS. His left hold over 0.01 mm on an off-step tick that stands (0.01 mm) when the tick is drawn
 //     again with the world's talk as it stood the tick before is the talk's: the step's face of B2350 (4) is read
 //     from this tick's world, not from his last step's. Seed 1987, tick 110,119, 0.023 mm, in a sip: NOT MET.
@@ -77,8 +88,10 @@ import { config } from "../src/core/config";
 import { sinceBodyStep } from "../src/scenes/men/lookhold";
 import { moneyTopInSalsPlace, seatSal } from "../src/scenes/sal/built/man";
 import { moneyOnWay, moneyTopWithWay } from "../src/scenes/sal/built/moneyway";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { kindOf } from "../src/scenes/table/kinds";
+import { drawnOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
 /** The furthest a hold may go in one tick between two steps of his body, mm (the lead's B2864). */
@@ -90,11 +103,11 @@ const MONEY_MOST_MM = 5;
 /** The deepest a point of his right forearm, cuff or hand may stand inside a standing stack's box, mm (B1344 (3)'s own bar, tests/scene.sal.sip-glass: "0 steps > 2 mm"). */
 const BOX_MOST_MM = 2;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
-/** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET. */
+/** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET, the won stacks' row is NOT MET. */
 const NIGHTS = [
-  [2, 40_000, 300_000, false],
-  [1987, 70_000, 480_000, true],
-  [3, 60_000, 480_000, false],
+  [2, 40_000, 300_000, false, false],
+  [1987, 70_000, 480_000, true, true],
+  [3, 60_000, 480_000, false, true],
 ] as const;
 
 interface HoldRead { over: number; over5: number; mid: number; most: number; where: string; first: string[] }
@@ -119,6 +132,10 @@ interface NightRead {
   /** His right elbow (the joint `forearm_R` turns about) on the off-step ticks: the money's, and every other. */
   elbow: { money: ElbowRead; other: ElbowRead };
   inPlaceBox: { stacks: number; over0: number; overBar: number; deepest: number; where: string; first: string[]; closest: number; closestWhere: string };
+  /** The same against every stack under another man's id DRAWN standing in his stacks' place (the table's `drawnOnMove`, his hand's steps registered as on the page). */
+  drawnWon: { stacks: number; over0: number; overBar: number; deepest: number; where: string; first: string[]; closest: number; closestWhere: string; byAction: Map<string, number> };
+  /** The same against a stack of HIS drawn standing where the world does not have it standing (it is drawn late or early): a reading. */
+  drawnOwn: { ticks: number; over0: number; overBar: number; deepest: number; where: string };
 }
 interface ElbowRead { ticks: number; over: number; over1: number; over5: number; most: number; where: string; first: string[] }
 interface Standing { id: string; where?: string; p: readonly number[]; q: readonly number[] }
@@ -138,6 +155,9 @@ const readNight = async (seed: number): Promise<NightRead> => {
   await readTheList();
   const man = await joinFromDisk("rough", { stepped: false });
   seatSal(man, config);
+  // His hand's steps, registered as the page registers them (src/scenes/sal/built/index.ts): the table draws a
+  // stack on a move of his by them (`drawnOnMove`). The drawer of his body does not read them.
+  const unregSteps = registerSalHandSteps(man, config);
   expect(man.stepped, "his face is drawn smooth, as on the page").toBe(false);
   const left = man.body.holds.L as THREE.Object3D;
   const right = man.body.holds.R as THREE.Object3D;
@@ -149,7 +169,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const wasE = new THREE.Vector3(), atE = new THREE.Vector3();
   const blankElbow = (): ElbowRead => ({ ticks: 0, over: 0, over1: 0, over5: 0, most: 0, where: "", first: [] });
   const blank = (): HoldRead => ({ over: 0, over5: 0, mid: 0, most: 0, where: "", first: [] });
-  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() } };
+  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byTop: [], bySet: [], money: [], byTalk: [], inBox: { points: 0, ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "", byAction: new Map(), first: [], closest: Infinity, closestWhere: "" }, inPlaceBox: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "" }, landing: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, drawnWon: { stacks: 0, over0: 0, overBar: 0, deepest: 0, where: "", first: [], closest: Infinity, closestWhere: "", byAction: new Map() }, drawnOwn: { ticks: 0, over0: 0, overBar: 0, deepest: 0, where: "" }, elbow: { money: blankElbow(), other: blankElbow() } };
   // THE SECOND HALF OF THE MONEY ROWS (the lead's B2905 (A), B2926 (2)): every point of the drawn skin that his right
   // forearm, cuff or hand carries (a weight over 0.01 on one of the 17 bones of B1344 (3), as tests/scene.sal.sip-glass
   // picks them), against the box of every stack of his standing on the table (`where` "table"; the stack kind's own
@@ -205,6 +225,33 @@ const readNight = async (seed: number): Promise<NightRead> => {
     }
     return { mm: deep * 1000, id, room: room * 1000, roomId, n: stacks.length };
   };
+  // THE STACKS AS THE TABLE DRAWS THEM (the lead's B3077 (2), B3123; the reading of 8:19 to 8:35 PM MT, Dec 7).
+  // A stack on a move of his is drawn by his hand's steps, not where the world has it: it stands where it lay
+  // until his hand's touch, rides his hold, and lands after his let go (src/scenes/table/onmove.ts). MEASURED:
+  // drawn at rest 13 to 44 ticks after the world's path is done on a push of his, 21 before to 44 after on a
+  // pull. `won`: every stack under another man's id drawn standing (not hidden; standing before the touch,
+  // landed, or at rest where the world has it) in his stacks' place. `own`: a stack of his drawn standing
+  // where the world does not have it standing.
+  const drawnStanding = (): { won: Standing[]; own: Standing[]; sig: string } => {
+    const won: Standing[] = [], own: Standing[] = [];
+    let sig = "";
+    for (const t of world.things.list) {
+      if (!t || t.kind !== "stack") continue;
+      const dr = drawnOnMove(world, t, world.tick);
+      const standsWorld = t.where === "table";
+      if (dr ? dr.hidden || (dr.part !== "stands" && dr.part !== "landed") : !standsWorld) continue;
+      const p = dr ? dr.p : t.p, q = dr ? dr.q : t.q;
+      const st: Standing = { id: t.id, p: [p[0], p[1], p[2]], q: [q[0], q[1], q[2], q[3]] };
+      const mine = t.id.startsWith("stack.Sal.");
+      if (!mine ? !inHisPlace(st) : !dr || (standsWorld && Math.hypot(p[0] - t.p[0], p[1] - t.p[1], p[2] - t.p[2]) <= 1e-5)) continue;
+      (mine ? own : won).push(st);
+      sig += `${t.id}:${p[0].toFixed(5)},${p[1].toFixed(5)},${p[2].toFixed(5)};`;
+    }
+    return { won, own, sig };
+  };
+  let drawnWonWas: Deep = { mm: 0, id: "", room: Infinity, roomId: "", n: 0 };
+  let drawnOwnWas: Deep = { mm: 0, id: "", room: Infinity, roomId: "", n: 0 };
+  let drawnSigWas = "";
   let boxWas: Deep = { mm: 0, id: "", room: Infinity, roomId: "", n: 0 };
   let placeWas: Deep = { mm: 0, id: "", room: Infinity, roomId: "", n: 0 };
   let placeSetWas = "";
@@ -314,9 +361,48 @@ const readNight = async (seed: number): Promise<NightRead> => {
     // standing) or the set of his standing stacks changed (and on every whole step):
     // on the other ticks his arm and the stacks stand as they did, and the depth is the tick before's.
     const placeSet = world.things.list.filter((t) => t && t.where === "table" && t.kind === "stack" && !t.id.startsWith("stack.Sal.") && inHisPlace(t)).map((t) => t.id).join(",");
-    if (!has || !offStep || at.distanceTo(wasR) * 1000 > HOLD_MOST_MM || elbowMm > HOLD_MOST_MM || sets.length > 0 || placeSet !== placeSetWas) {
+    const armMoved = !has || !offStep || at.distanceTo(wasR) * 1000 > HOLD_MOST_MM || elbowMm > HOLD_MOST_MM;
+    if (armMoved || sets.length > 0 || placeSet !== placeSetWas) {
       boxWas = deepestInAStack(false);
       placeWas = deepestInAStack(true);
+    }
+    // The drawn boxes: read again when his arm moved or what is drawn standing changed (a stack, or its place).
+    const drawn = drawnStanding();
+    if (armMoved || drawn.sig !== drawnSigWas) {
+      drawnWonWas = deepestIn(drawn.won);
+      drawnOwnWas = deepestIn(drawn.own);
+    }
+    drawnSigWas = drawn.sig;
+    {
+      const b = out.drawnWon;
+      if (drawnWonWas.n > b.stacks) b.stacks = drawnWonWas.n;
+      if (drawnWonWas.room < b.closest) {
+        b.closest = drawnWonWas.room;
+        b.closestWhere = `${drawnWonWas.room.toFixed(2)} mm from ${drawnWonWas.roomId} at ${where}`;
+      }
+      if (drawnWonWas.mm > 0) {
+        b.over0++;
+        const said = `${drawnWonWas.mm.toFixed(2)} mm in ${drawnWonWas.id} at ${where}, ${sinceBodyStep(world.tick, s.actionSince, K)} after his step`;
+        if (drawnWonWas.mm > BOX_MOST_MM) {
+          b.overBar++;
+          b.byAction.set(s.action, (b.byAction.get(s.action) ?? 0) + 1);
+          if (b.first.length < 6) b.first.push(said);
+        }
+        if (drawnWonWas.mm > b.deepest) {
+          b.deepest = drawnWonWas.mm;
+          b.where = said;
+        }
+      }
+      const o = out.drawnOwn;
+      if (drawn.own.length > 0) o.ticks++;
+      if (drawnOwnWas.mm > 0) {
+        o.over0++;
+        if (drawnOwnWas.mm > BOX_MOST_MM) o.overBar++;
+        if (drawnOwnWas.mm > o.deepest) {
+          o.deepest = drawnOwnWas.mm;
+          o.where = `${drawnOwnWas.mm.toFixed(2)} mm in ${drawnOwnWas.id} at ${where}`;
+        }
+      }
     }
     placeSetWas = placeSet;
     clearWayWas = clearWay;
@@ -412,6 +498,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
     talkWas = talkNow();
     has = true;
   }
+  unregSteps();
   man.dispose();
   for (const [side, r] of [["left", out.left], ["right", out.right]] as const) {
     console.log(
@@ -423,6 +510,8 @@ const readNight = async (seed: number): Promise<NightRead> => {
   console.log(`BODY WHOLESTEP seed ${seed}, his left hold on the ticks it stands with the talk of the tick before (the talk rows'): ${out.byTalk.length}${out.byTalk.length ? `: ${out.byTalk.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the points of his right forearm, cuff and hand inside a standing stack's box of his: ${out.inBox.points} points, ${out.inBox.ticks} ticks read; the least room between a point and a box ${out.inBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inBox.over0}; deeper than ${BOX_MOST_MM} mm on ${out.inBox.overBar}; the deepest ${out.inBox.deepest.toFixed(2)} mm${out.inBox.where ? ` (${out.inBox.where})` : ""}${out.inBox.overBar ? `; by his action: ${[...out.inBox.byAction].map(([a, v]) => `"${a}" ${v.ticks} ticks, the deepest ${v.where}`).join(" | ")}; the first: ${out.inBox.first.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack standing in his stacks' place under another man's id (the clear reads stack.Sal.* alone): ${out.inPlaceBox.stacks} such stacks at the most at once; the least room ${out.inPlaceBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inPlaceBox.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.inPlaceBox.overBar}; the deepest ${out.inPlaceBox.deepest.toFixed(2)} mm${out.inPlaceBox.where ? ` (${out.inPlaceBox.where})` : ""}${out.inPlaceBox.first.length ? `; the first: ${out.inPlaceBox.first.join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack under another man's id DRAWN standing in his stacks' place (the table's drawnOnMove, his hand's steps registered): ${out.drawnWon.stacks} such stacks at the most at once; the least room ${out.drawnWon.closestWhere || "none within 30 mm"}; a point inside on ${out.drawnWon.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.drawnWon.overBar}${out.drawnWon.overBar ? ` (by his action: ${[...out.drawnWon.byAction].map(([a, n]) => `"${a}" ${n}`).join(", ")})` : ""}; the deepest ${out.drawnWon.deepest.toFixed(2)} mm${out.drawnWon.where ? ` (${out.drawnWon.where})` : ""}${out.drawnWon.first.length ? `; the first: ${out.drawnWon.first.join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his DRAWN standing where the world does not have it standing (a reading; no row): ${out.drawnOwn.ticks} ticks with such a stack; a point inside on ${out.drawnOwn.over0}; deeper than ${BOX_MOST_MM} mm on ${out.drawnOwn.overBar}; the deepest ${out.drawnOwn.deepest.toFixed(2)} mm${out.drawnOwn.where ? ` (${out.drawnOwn.where})` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his on the last tick of its way, at the place it will stand: ${out.landing.stacks} such stacks; a point inside on ${out.landing.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.landing.overBar}; the deepest ${out.landing.deepest.toFixed(2)} mm${out.landing.where ? ` (${out.landing.where})` : ""}`);
   for (const [which, e] of [["the money's", out.elbow.money], ["every other", out.elbow.other]] as const) {
     console.log(`BODY WHOLESTEP seed ${seed}, his right elbow on ${which} off-step ticks: ${e.ticks} ticks; moved over ${HOLD_MOST_MM} mm on ${e.over} (over 5 mm ${e.over5}, 1 to 5 mm ${e.over1}); the largest ${e.most.toFixed(2)} mm${e.where ? ` at ${e.where}` : ""}${e.first.length ? `; the first: ${e.first.join(" | ")}` : ""}`);
@@ -488,7 +577,7 @@ const worldPoints = (g: ArmPoints, each: (x: number, y: number, z: number) => vo
 };
 
 describe("Sal's body between its whole steps, his face drawn smooth (B2864)", () => {
-  for (const [seed, least, limit, talkNotMet] of NIGHTS) {
+  for (const [seed, least, limit, talkNotMet, wonNotMet] of NIGHTS) {
     it(
       `night.first seed ${seed}: on every off-step tick his left hold and his right hold go no further than ${HOLD_MOST_MM} mm, but for the ticks told apart by measure: the money's (his right hold) and the talk's (his left)`,
       async () => {
@@ -543,6 +632,17 @@ describe("Sal's body between its whole steps, his face drawn smooth (B2864)", ()
         const e = n.elbow.other;
         expect(e.ticks, "off-step ticks read").toBeGreaterThan(least);
         expect(e.over, `off-step ticks, not the money's, his right elbow moved over ${HOLD_MOST_MM} mm on; the largest: ${e.most.toFixed(2)} mm at ${e.where}; the first: ${e.first.join(" | ")}`).toBe(0);
+      },
+      limit,
+    );
+
+    (wonNotMet ? it.fails : it)(
+      `night.first seed ${seed}: on every tick drawn no point of his right forearm, cuff or hand stands deeper than ${BOX_MOST_MM} mm inside the box of a stack he has won (another man's id), drawn standing in his stacks' place as the table draws it${wonNotMet ? ": NOT MET (B3077 (2)): the clear reads stack.Sal.* alone, and reads the world's place, not the drawn one" : ""}`,
+      async () => {
+        const n = await nightOf(seed);
+        expect(n.drawnWon.stacks, "stacks under another man's id drawn standing in his stacks' place, at the most at once").toBeGreaterThan(0);
+        expect(n.drawnWon.closest, "the least room between a point and such a stack's box, mm: the measure read his arm at them").toBeLessThan(30);
+        expect(n.drawnWon.overBar, `ticks with a point deeper than ${BOX_MOST_MM} mm inside the drawn box of a stack he has won; the deepest: ${n.drawnWon.where}; the first: ${n.drawnWon.first.join(" | ")}`).toBe(0);
       },
       limit,
     );
