@@ -27,6 +27,9 @@
 // row's change alone, where a line that waits for the line before it is counted held; 56, 28 and 42 with this
 // row's change too. pipeline/sound/heldlines.mjs prints them).
 //
+// The room for decoded lines (96 MB) is not raised for it (the lead's B3783 (3)(a)): on each night the most
+// decoded lines alive stay inside it.
+//
 // What is real and what is made up in the nights: pipeline/sound/lib/heldnight.mjs. The samples are the
 // shipped opus file of the line, decoded by ffmpeg. Nobody here can hear: this is a count of samples.
 // A whole night is long: each seed is one row with its own time limit, measured on the build machine.
@@ -68,7 +71,7 @@ const notPlayed = (h: { id: string; offsetTicks: number; intoSeconds: number }):
   return over;
 };
 
-type Run = { factor: number; held: Held[]; never: { id: string }[]; rows: { key: string | null; readAt: number; stop?: boolean; id: string }[] };
+type Run = { factor: number; mostMb: number; held: Held[]; never: { id: string }[]; rows: { key: string | null; readAt: number; stop?: boolean; id: string }[] };
 type Held = { id: string; tick: number; key: string | null; readAt: number; offsetTicks: number; intoSeconds: number; seconds: number | null; when: number; stopAt: number | null; heldTicks: number };
 // One night for each seed, run once and read by both rows.
 const nights = new Map<number, Promise<Run[]>>();
@@ -124,6 +127,9 @@ describe("a held line of a night is played from its own first sample (B3745 (2))
         for (const r of runs) {
           const later = laterLines(r, clock.tickHz) as { id: string; tick: number; momentId: string; heldTicks: number; ticksAfterFirst: number }[];
           expect(later.length, `seed ${seed}, decode x${r.factor}: ${later.length} later lines of a row are held; the first: ${JSON.stringify(later.slice(0, 3))}`).toBe(0);
+          // The room is not raised for it (the lead's B3783 (3)(a)): the most decoded lines alive, read after every
+          // decode that lands, stay inside the loader's room.
+          expect(r.mostMb, `seed ${seed}, decode x${r.factor}: the most MB of decoded lines alive`).toBeLessThanOrEqual(TUNING.decodedLinesMb);
         }
       },
       240_000,
