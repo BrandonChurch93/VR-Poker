@@ -1,0 +1,110 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, it } from "vitest";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { HandSide, Quat, Vec3, World } from "../src/core/world";
+import { qConj, rot } from "../src/hands/math";
+import { captureClayHandRest } from "../src/hands/clay-pose";
+import { SLEEVE, armEnd, armAimDrawn, elbowFor, shoulderFor, shoulderOf, type ArmPose } from "../src/hands/sleeve";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { PAGE_EYES_TURN } from "../pipeline/look/bench/hands_tools/press_read";
+
+const ASPECT = 16 / 9;
+const TICKS = 7400;
+type Eye = { p: Vec3; q: [number, number, number, number] };
+const inFrame = (eye: Eye, p: Readonly<Vec3>) => {
+  const d = rot(qConj(eye.q), [p[0] - eye.p[0], p[1] - eye.p[1], p[2] - eye.p[2]]);
+  const t = Math.tan((config.formats.seatFovDegrees * Math.PI) / 360);
+  return { x: d[0] / (-d[2] * t * ASPECT), y: d[1] / (-d[2] * t), ahead: -d[2] };
+};
+const shows = (f: { x: number; y: number; ahead: number }) => f.ahead > 0.01 && Math.abs(f.x) <= 1 && Math.abs(f.y) <= 1;
+const far = (a: Readonly<Vec3>, c: Readonly<Vec3>) => Math.hypot(a[0] - c[0], a[1] - c[1], a[2] - c[2]);
+const f3 = (v: Readonly<number[]>) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+const out: string[] = [];
+const say = (s: string) => { out.push(s); };
+
+const study = (name: string, side: HandSide, wrist: ArmPose, was: ArmPose[], eye: Eye) => {
+  const S = shoulderFor(side, wrist, config);
+  const e = armEnd(side, wrist, config, 24, SLEEVE.endM, was);
+  const E = e.elbow;
+  const L = far(S, E);
+  const fwd = rot(eye.q, [0, 0, -1]);
+  say(`== ${name}: ${side} wrist ${f3(wrist.p)}, shoulder ${f3(S)}, ${far(S, wrist.p).toFixed(3)} m apart; cloth's elbow ${f3(E)}, ${L.toFixed(3)} m from the shoulder; lifted ${elbowFor(side, wrist, config).lifted.toFixed(3)}; eyes ${f3(eye.p)} looking ${f3(fwd)} (down ${(Math.asin(-fwd[1]) * 180 / Math.PI).toFixed(1)} deg)`);
+  const fS = inFrame(eye, S), fE = inFrame(eye, E), fW = inFrame(eye, wrist.p), fC = inFrame(eye, e.middle);
+  say(`   in the frame (x, y, ahead): wrist ${f3([fW.x, fW.y, fW.ahead])}, elbow ${f3([fE.x, fE.y, fE.ahead])}, cap as it ships ${f3([fC.x, fC.y, fC.ahead])}, shoulder ${f3([fS.x, fS.y, fS.ahead])}`);
+  // the line elbow -> shoulder: rings of radius as the cap's, each 10 mm; which lie in the picture
+  const u: Vec3 = [(S[0] - E[0]) / L, (S[1] - E[1]) / L, (S[2] - E[2]) / L];
+  const a0: Vec3 = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const n1v: Vec3 = [u[1] * a0[2] - u[2] * a0[1], u[2] * a0[0] - u[0] * a0[2], u[0] * a0[1] - u[1] * a0[0]];
+  const l1 = Math.hypot(...n1v); const n1: Vec3 = [n1v[0] / l1, n1v[1] / l1, n1v[2] / l1];
+  const n2: Vec3 = [u[1] * n1[2] - u[2] * n1[1], u[2] * n1[0] - u[0] * n1[2], u[0] * n1[1] - u[1] * n1[0]];
+  const ring = (s: number): Vec3[] => Array.from({ length: 24 }, (_, i) => {
+    const a = (i / 24) * 2 * Math.PI, r = SLEEVE.endHalfWideM;
+    return [E[0] + u[0] * s + (n1[0] * Math.cos(a) + n2[0] * Math.sin(a)) * r, E[1] + u[1] * s + (n1[1] * Math.cos(a) + n2[1] * Math.sin(a)) * r, E[2] + u[2] * s + (n1[2] * Math.cos(a) + n2[2] * Math.sin(a)) * r] as Vec3;
+  });
+  let lastIn = -1, firstOut = NaN;
+  const row: string[] = [];
+  for (let s = 0; s <= L + 0.3 + 1e-9; s += 0.01) {
+    const n = ring(s).filter((p) => shows(inFrame(eye, p))).length;
+    if (n > 0) lastIn = s;
+    row.push(`${n}`);
+  }
+  for (let s = 0; s <= L + 0.3 + 1e-9 && Number.isNaN(firstOut); s += 0.01) if (ring(s).every((p) => !shows(inFrame(eye, p)))) firstOut = s;
+  say(`   rings on the line elbow to shoulder (and 0.3 m on past it), each 10 mm, points of 24 in the picture: ${row.join(" ")}`);
+  say(`   last ring with a point in the picture ${lastIn.toFixed(2)} m from the elbow (the shoulder is at ${L.toFixed(3)}); first ring wholly out ${Number.isNaN(firstOut) ? "none" : firstOut.toFixed(2)}`);
+  const built = SLEEVE.endM - SLEEVE.forearmM;
+  for (const [nm, endAt] of [["M1 cap 0.04 short of the shoulder", L - 0.04], ["M2 thinning begins at the shoulder", (L) * built / (built - SLEEVE.thinM)], ["M3 thinning begins 0.04 short", (L - 0.04) * built / (built - SLEEVE.thinM)]] as [string, number][]) {
+    const k = endAt / built;
+    let pts = 0, inP = 0;
+    for (let z = SLEEVE.endM - SLEEVE.thinM; z <= SLEEVE.endM + 1e-9; z += 0.01) for (const p of ring((z - SLEEVE.forearmM) * k)) { pts++; if (shows(inFrame(eye, p))) inP++; }
+    say(`   ${nm}: stretch ${k.toFixed(3)}; thinned from ${((built - SLEEVE.thinM) * k).toFixed(3)} to ${(built * k).toFixed(3)} m from the elbow; of ${pts} points ${inP} in the picture`);
+  }
+};
+
+describe("scratch: the sleeve's end, where it could go", () => {
+  it("prints", { timeout: 200_000 }, async () => {
+    await readTheList();
+    const night = startNight({ preset: "hand.whole", seed: 1987 });
+    const world = night.engine.world as World;
+    const before: Record<HandSide, ArmPose[]> = { left: [], right: [] };
+    let best: any = null;
+    for (let t = 1; t <= TICKS; t++) {
+      night.engine.step(1);
+      for (const side of ["left", "right"] as HandSide[]) {
+        const w0 = world.hands[side].wrist;
+        const reach = far(w0.p, shoulderOf(side, config));
+        if (!best || reach > best.reach) {
+          const heads = tablePort.headsDrawn?.(world) ?? [];
+          const eye = world.hands.head;
+          best = { side, tick: world.tick, reach, wrist: { p: [...w0.p], q: [...w0.q], heads }, was: before[side].map((x) => ({ ...x, heads })), eye: { p: [...eye.p], q: [...eye.q] } };
+        }
+        before[side].unshift({ p: [w0.p[0], w0.p[1], w0.p[2]], q: [w0.q[0], w0.q[1], w0.q[2], w0.q[3]] });
+        before[side].length = Math.min(before[side].length, SLEEVE.easeTicks - 1);
+      }
+    }
+    study(`night, tick ${best.tick}`, best.side, best.wrist, best.was, best.eye);
+    const head = { c: [-0.003364989763992519, 1.176147396332648, -0.6450213140422332] as Vec3, q: [0.19191220546393908, 0.000910070333826499, -0.0001779616159976018, 0.9814116595474182] as Quat, half: [0.1643, 0.2429, 0.1821] as Vec3 };
+    const wrist: ArmPose = { p: [0.07800439130794048, 1.2544922159921648, -0.45064587525848954], q: [0.6379769604268616, 0.15705188129224912, -0.2538988665680705, 0.7098277749584874], heads: [{ c: head.c, r: Math.max(...head.half), q: head.q, half: head.half }] };
+    const seat = shoulderOf("right", config);
+    study("press P5", "right", wrist, [], { p: [0, config.seat.eyeHeightM, seat[2]], q: [...PAGE_EYES_TURN] as any });
+    // the upper-arm bone's rest
+    const g = globalThis as Record<string, unknown>;
+    g.window = globalThis; g.self = globalThis; g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+    for (const side of ["left", "right"]) {
+      const buf = fs.readFileSync(path.resolve(process.cwd(), `public/models/hands/${side}-hand.rough.glb`));
+      const root = (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
+      captureClayHandRest(root);
+      root.traverse((o) => {
+        if (o.name === "upper-arm" || o.name === "forearm") {
+          const q = o.quaternion; const z = new THREE.Vector3(0, 0, 1).applyQuaternion(q), x = new THREE.Vector3(1, 0, 0).applyQuaternion(q), y = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+          say(`   ${side} ${o.name}: parent ${o.parent?.name} (${o.parent?.type}), position ${f3(o.position.toArray())}, scale ${f3(o.scale.toArray())}, its x ${f3(x.toArray())}, y ${f3(y.toArray())}, z ${f3(z.toArray())} in the parent's frame; parent's q ${f3(o.parent!.quaternion.toArray())} p ${f3(o.parent!.position.toArray())}`);
+        }
+      });
+    }
+    fs.writeFileSync("/tmp/wp/sf/print.txt", out.join("\n") + "\n");
+  });
+});

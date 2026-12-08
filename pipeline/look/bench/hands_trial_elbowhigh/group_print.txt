@@ -1,0 +1,18 @@
+The whole hands' group on agent/blender-hands-trial-elbowhigh 298f629c5498eef883dcda20d3ff98d6d5740881, read 10:40 to 10:49 AM MT, Dec 8, 2026
+command: npx vitest run --project unit --project nights tests/hands. (json reporter)
+30 failed | 511 passed | 1 skipped (542), 90 files; the tree clean before and after
+failed rows by file:
+  1 hands.betpile-men.test.ts
+  1 hands.buycard.test.ts
+  1 hands.fan-cover.test.ts
+  6 hands.head-drawn.test.ts
+  3 hands.head-forearm.test.ts
+  2 hands.keepout-step.test.ts
+  1 hands.letgo-named.test.ts
+  2 hands.mouse-freeplace.test.ts
+  1 hands.mouse-reach-two.test.ts
+  1 hands.mouse-reach.test.ts
+  6 hands.press-place.test.ts
+  2 hands.sleeve-far.test.ts
+  2 hands.sleeve-reach.test.ts
+  1 hands.stroke-calls.test.ts
