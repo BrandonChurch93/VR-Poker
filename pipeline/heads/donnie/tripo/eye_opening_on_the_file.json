@@ -1790,6 +1790,99 @@
     "wide": 1.019,
     "white": 1.056
    }
+  },
+  "film_sha256_33b25fd1": {
+   "file": "donnie-head.film.glb",
+   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.3,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.7,
+     "areaMm2": 304.49,
+     "discSeenMm2": 205.38,
+     "whiteSeenMm2": 99.11,
+     "whitePastTheDiscOnTheNoseSideMm2": 38.16,
+     "whitePastTheDiscOnTheOuterSideMm2": 47.95,
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "againstHis": {
+      "area": 0.991,
+      "high": 0.991,
+      "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.9,
+     "highMm": 13.8,
+     "highAtThePupilsMiddleColumnMm": 13.8,
+     "areaMm2": 311.83,
+     "discSeenMm2": 207.18,
+     "whiteSeenMm2": 104.65,
+     "whitePastTheDiscOnTheNoseSideMm2": 43.58,
+     "whitePastTheDiscOnTheOuterSideMm2": 45.82,
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "againstHis": {
+      "area": 0.974,
+      "high": 0.98,
+      "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
+     }
+    }
+   },
+   "eyeball_L_against_eyeball_R": {
+    "area": 1.024,
+    "high": 1.007,
+    "highAtThePupilsMiddleColumn": 1.007,
+    "wide": 1.019,
+    "white": 1.056
+   }
   }
  }
 }
