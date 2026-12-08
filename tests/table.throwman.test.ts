@@ -788,7 +788,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // handed no heads. Read on every tick of the 240 after the let-go, as wayHome reads it and against each of the
   // three heads: is the thing's middle in a head, and does a head's skin come inside its round outline. The
   // places are written by Vince's seat (ahead: toward the table's middle; right: his own right) and turned
-  // about the table's middle to each man's. (Not read here: the leg down onto a place under a head.)
+  // about the table's middle to each man's. (c3) reads the leg down onto a place under a head.
   const MEN3 = ["Sal", "Vince", "Donnie"] as const;
   /** The turn about the table's middle that carries Vince's seat to this man's. */
   const turnTo = (man: (typeof MEN3)[number]) => Math.atan2(-SEATS[man].facing[1], SEATS[man].facing[0]);
@@ -893,6 +893,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       ["held under his head's bulge (50 mm behind its middle, 100 mm to its right, at 1.10 m), sent to the felt's middle", [-0.05, 1.1, 0.1], [0, 0.1]],
       ["held under his head's bulge (50 mm behind its middle, 100 mm to its left, at 1.10 m), sent to the felt's middle", [-0.05, 1.1, -0.1], [0, 0.1]],
       ["held under his head's bulge (100 mm to its right, at 1.10 m), sent across his front", [0, 1.1, 0.1], [-0.42, -0.1]],
+    ]);
+  }, 60000);
+  it("(c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline", () => {
+    readWays("the sent keys' leg down onto a place under a head", "keys", [
+      ["held 0.30 m ahead of his head's middle, at 1.30 m, sent to the felt 113 mm ahead of his head's middle", [0.3, 1.3, 0], [-0.45, 0]],
+      ["held over his head's top, at 1.55 m, sent to the felt 113 mm ahead of his head's middle", [0, 1.55, 0], [-0.45, 0]],
+      ["held 0.20 m to his head's right, at 1.10 m, sent to the felt 113 mm ahead of his head's middle", [0, 1.1, 0.2], [-0.45, 0]],
     ]);
   }, 60000);
 
