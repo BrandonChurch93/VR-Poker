@@ -68,11 +68,24 @@ export const headDrawnKind = (made: HeadDrawn | undefined | null): "egg" | "ball
   return Number.isFinite(made.radiusM) && made.radiusM > 0 ? "ball" : null;
 };
 
+/** The same two readings with `next` handed in, so that a caller reads headDrawn.next ONCE (it may be a sum made when it is read). */
+export const headDrawnMiddleOf = (made: HeadDrawn, next: HeadDrawn["next"]): Readonly<Vec3> => (next && finite(next.p, 3) ? next.p : made.p);
+export const headDrawnTurnOf = (made: HeadDrawn, next: HeadDrawn["next"]): Readonly<Quat> | undefined => (next && finite(next.p, 3) && finite(next.q, 4) ? next.q : made.q);
+
 /** Where the hands' step reads the head's middle: headDrawn.next.p when it is written and finite, else headDrawn.p. */
-export const headDrawnMiddle = (made: HeadDrawn): Readonly<Vec3> => (made.next && finite(made.next.p, 3) ? made.next.p : made.p);
+export const headDrawnMiddle = (made: HeadDrawn): Readonly<Vec3> => headDrawnMiddleOf(made, made.next);
 
 /** The turn the hands' step reads: headDrawn.next.q when next.p and it are written and finite, else headDrawn.q. */
-export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => (made.next && finite(made.next.p, 3) && finite(made.next.q, 4) ? made.next.q : made.q);
+export const headDrawnTurn = (made: HeadDrawn): Readonly<Quat> | undefined => headDrawnTurnOf(made, made.next);
+
+/**
+ * THE GATE (the lead's B3099, Dec 7, 2026): the hands read a man's head only where a hand can reach it, on a call
+ * on which one of the player's two wrists, as it stands in the world, is within this many metres of that man's eyes
+ * of the layout. On any other call nothing of his row is read (world.men.<man>.headDrawn may be a sum made when it is
+ * read: 0.07 to 0.08 ms a sum, MEASURED by Sal's second, against 6,000 calls on 3,000 ticks) and his head's solid
+ * stays at its last place.
+ */
+export const HEAD_GATE_M = 0.6;
 
 /** The row's headDrawn, when it is written in either form. */
 export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {
