@@ -1,0 +1,1049 @@
+{
+ "what": "B3061 (3): two trials under /tmp that lay the single trials over one another, NOT landed, named to no one. a = the edge trial (cheekSquint's moves spread under each ball, shape_moves_spread_under_the_lid.py) with the normal picture's lean times 0.35 under the lower rim; b = a with the colour picture times 0.82 under the lower rim (lid_band_colour_picture.py). b changes the skin's colour at rest, a and b the skin's normal picture at rest (B970).",
+ "trials": {
+  "a_film": {
+   "read": {
+    "sha256": "59e75d71243145a1aefd5c703cef233e831806bf8caf2a39c1ef90783b65e1dc"
+   },
+   "whichPicture": "normal",
+   "times": 0.35,
+   "wrote": {
+    "file": "/tmp/k1/a.film.glb",
+    "sha256": "8773dee3a02aefcee9a3546fe59c7438857636552789c78056bbe70a4cac3688",
+    "bytes": 9862784
+   }
+  },
+  "b_film": {
+   "read": {
+    "sha256": "8773dee3a02aefcee9a3546fe59c7438857636552789c78056bbe70a4cac3688"
+   },
+   "whichPicture": "colour",
+   "times": 0.82,
+   "wrote": {
+    "file": "/tmp/k1/b.film.glb",
+    "sha256": "2b9e6499224eb764fda3a5f8abfe0c02887d214f6fa1a821baba55113841e700",
+    "bytes": 9865144
+   }
+  },
+  "a_rough": {
+   "read": {
+    "sha256": "2a3f45fbd8c69196319edd96f39db62818aca35fc75eea245c7c98dd3e9ec764"
+   },
+   "whichPicture": "normal",
+   "times": 0.35,
+   "wrote": {
+    "file": "/tmp/k1/a.rough.glb",
+    "sha256": "3a4c3f93e7559174710873f94a58fc58e26e909e47a9a51b03c623b42dfcb498",
+    "bytes": 3529428
+   }
+  },
+  "b_rough": {
+   "read": {
+    "sha256": "3a4c3f93e7559174710873f94a58fc58e26e909e47a9a51b03c623b42dfcb498"
+   },
+   "whichPicture": "colour",
+   "times": 0.82,
+   "wrote": {
+    "file": "/tmp/k1/b.rough.glb",
+    "sha256": "dfb2007e002f8ba48f831ff4bc9b02c5f75893f4ee34ad4f939b816febc2badd",
+    "bytes": 3533776
+   }
+  }
+ },
+ "rollUnderTheLid_atTheLaugh_13.3_gl_1280x720_cell_430,235,869,420_rows_30,62": {
+  "a_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 45,
+    "rollLum": {
+     "mean": 220.0,
+     "middle": 219.3
+    },
+    "foldLum": {
+     "mean": 136.5,
+     "middle": 134.8
+    },
+    "rollsHeightPx": {
+     "mean": 20.3,
+     "middle": 20.0
+    },
+    "riseOver2Px": {
+     "mean": 45.7,
+     "middle": 52.0
+    },
+    "riseOver4Px": {
+     "mean": 55.3,
+     "middle": 61.7
+    },
+    "lightestAfterTheFold": {
+     "mean": 212.2,
+     "middle": 211.9
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 6.3,
+     "middle": 6.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     48.8,
+     191.5,
+     212.6,
+     212.1,
+     213.5,
+     211.0,
+     208.1,
+     205.5,
+     204.4,
+     203.2,
+     201.3,
+     196.3,
+     190.6,
+     183.8,
+     175.1,
+     166.8,
+     159.3,
+     152.5,
+     146.0,
+     143.9,
+     144.1,
+     146.8,
+     150.1,
+     154.0,
+     165.2,
+     179.8,
+     188.9,
+     193.9,
+     196.9,
+     200.9,
+     205.1,
+     206.1,
+     206.7,
+     207.3,
+     207.2,
+     207.2,
+     207.4,
+     207.3,
+     207.1,
+     207.1,
+     207.0,
+     207.1,
+     207.3,
+     207.6,
+     208.2,
+     209.0,
+     209.4,
+     209.6,
+     209.7,
+     209.9,
+     210.2,
+     210.2,
+     210.0,
+     209.7,
+     209.2,
+     208.3,
+     207.6,
+     206.4,
+     205.2,
+     204.1,
+     202.8
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 43,
+    "rollLum": {
+     "mean": 229.5,
+     "middle": 232.6
+    },
+    "foldLum": {
+     "mean": 132.1,
+     "middle": 129.2
+    },
+    "rollsHeightPx": {
+     "mean": 24.3,
+     "middle": 22.0
+    },
+    "riseOver2Px": {
+     "mean": 39.6,
+     "middle": 42.6
+    },
+    "riseOver4Px": {
+     "mean": 54.7,
+     "middle": 58.3
+    },
+    "lightestAfterTheFold": {
+     "mean": 201.1,
+     "middle": 202.5
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 6.6,
+     "middle": 6.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     59.0,
+     186.1,
+     214.0,
+     215.9,
+     215.1,
+     212.8,
+     212.0,
+     212.4,
+     210.5,
+     207.9,
+     204.6,
+     199.7,
+     194.6,
+     188.4,
+     179.5,
+     166.8,
+     151.2,
+     143.6,
+     141.3,
+     139.9,
+     138.8,
+     137.6,
+     136.5,
+     137.0,
+     139.9,
+     148.2,
+     165.4,
+     181.2,
+     190.9,
+     196.1,
+     198.9,
+     200.4,
+     200.6,
+     199.8,
+     198.1,
+     196.7,
+     195.8,
+     194.5,
+     192.9,
+     191.8,
+     192.1,
+     193.0,
+     193.7,
+     193.5,
+     193.2,
+     193.2,
+     193.4,
+     194.1,
+     194.6,
+     195.0,
+     195.2,
+     194.6,
+     193.1,
+     190.9,
+     188.5,
+     187.1,
+     186.0,
+     184.7,
+     182.9,
+     181.4,
+     179.9
+    ]
+   }
+  ],
+  "b_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 45,
+    "rollLum": {
+     "mean": 201.9,
+     "middle": 201.9
+    },
+    "foldLum": {
+     "mean": 112.8,
+     "middle": 107.1
+    },
+    "rollsHeightPx": {
+     "mean": 19.2,
+     "middle": 18.0
+    },
+    "riseOver2Px": {
+     "mean": 50.4,
+     "middle": 54.3
+    },
+    "riseOver4Px": {
+     "mean": 67.3,
+     "middle": 72.1
+    },
+    "lightestAfterTheFold": {
+     "mean": 212.2,
+     "middle": 211.9
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 7.0,
+     "middle": 7.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     56.3,
+     179.1,
+     195.7,
+     191.8,
+     190.7,
+     186.6,
+     184.3,
+     180.7,
+     179.2,
+     177.6,
+     174.7,
+     169.6,
+     163.8,
+     155.2,
+     144.9,
+     136.1,
+     128.4,
+     121.3,
+     115.9,
+     117.6,
+     122.0,
+     129.0,
+     136.7,
+     146.3,
+     163.1,
+     177.7,
+     186.9,
+     192.8,
+     196.9,
+     201.0,
+     205.0,
+     206.0,
+     206.8,
+     207.3,
+     207.1,
+     207.4,
+     207.4,
+     207.2,
+     207.0,
+     207.0,
+     207.0,
+     207.1,
+     207.4,
+     207.8,
+     208.4,
+     209.1,
+     209.5,
+     209.7,
+     209.7,
+     209.9,
+     210.1,
+     210.1,
+     210.0,
+     209.6,
+     209.0,
+     208.2,
+     207.4,
+     206.2,
+     205.0,
+     203.8,
+     202.6
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 43,
+    "rollLum": {
+     "mean": 213.7,
+     "middle": 208.5
+    },
+    "foldLum": {
+     "mean": 142.5,
+     "middle": 164.1
+    },
+    "rollsHeightPx": {
+     "mean": 32.1,
+     "middle": 41.0
+    },
+    "riseOver2Px": {
+     "mean": 23.8,
+     "middle": 11.3
+    },
+    "riseOver4Px": {
+     "mean": 33.7,
+     "middle": 19.0
+    },
+    "lightestAfterTheFold": {
+     "mean": 196.0,
+     "middle": 196.1
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 9.1,
+     "middle": 9.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     91.7,
+     147.8,
+     161.2,
+     163.5,
+     162.3,
+     160.3,
+     160.9,
+     165.5,
+     170.2,
+     175.1,
+     179.8,
+     181.2,
+     181.1,
+     179.8,
+     176.7,
+     170.6,
+     162.9,
+     159.5,
+     159.0,
+     159.5,
+     160.8,
+     162.2,
+     163.7,
+     165.7,
+     168.3,
+     173.5,
+     183.8,
+     191.4,
+     195.4,
+     197.4,
+     198.4,
+     198.6,
+     198.1,
+     197.6,
+     196.5,
+     195.0,
+     193.6,
+     190.9,
+     187.3,
+     185.1,
+     184.8,
+     185.0,
+     183.9,
+     182.8,
+     182.1,
+     181.0,
+     181.4,
+     182.9,
+     184.5,
+     185.9,
+     187.4,
+     189.1,
+     190.6,
+     191.0,
+     189.9,
+     189.8,
+     190.2,
+     189.8,
+     188.3,
+     186.5,
+     185.5
+    ]
+   }
+  ],
+  "a_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 45,
+    "rollLum": {
+     "mean": 229.5,
+     "middle": 229.8
+    },
+    "foldLum": {
+     "mean": 150.6,
+     "middle": 147.7
+    },
+    "rollsHeightPx": {
+     "mean": 19.3,
+     "middle": 20.0
+    },
+    "riseOver2Px": {
+     "mean": 57.0,
+     "middle": 57.2
+    },
+    "riseOver4Px": {
+     "mean": 57.5,
+     "middle": 57.4
+    },
+    "lightestAfterTheFold": {
+     "mean": 215.6,
+     "middle": 214.1
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 3.9,
+     "middle": 3.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     28.5,
+     209.2,
+     225.8,
+     226.0,
+     225.8,
+     222.7,
+     217.8,
+     211.3,
+     207.1,
+     204.1,
+     201.0,
+     197.0,
+     190.9,
+     185.4,
+     178.5,
+     169.6,
+     161.3,
+     166.0,
+     174.9,
+     176.3,
+     174.8,
+     174.8,
+     174.5,
+     179.8,
+     195.3,
+     204.1,
+     204.1,
+     202.1,
+     200.6,
+     201.1,
+     202.3,
+     203.1,
+     203.9,
+     205.0,
+     205.6,
+     206.5,
+     206.8,
+     207.0,
+     207.3,
+     207.8,
+     208.5,
+     209.0,
+     209.6,
+     209.9,
+     209.9,
+     209.9,
+     209.9,
+     209.9,
+     209.7,
+     209.3,
+     209.0,
+     208.3,
+     207.4,
+     206.3,
+     205.2,
+     204.1,
+     203.1,
+     201.8,
+     200.0,
+     198.1,
+     195.9
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 44,
+    "rollLum": {
+     "mean": 229.6,
+     "middle": 232.1
+    },
+    "foldLum": {
+     "mean": 132.1,
+     "middle": 134.8
+    },
+    "rollsHeightPx": {
+     "mean": 23.5,
+     "middle": 22.0
+    },
+    "riseOver2Px": {
+     "mean": 45.0,
+     "middle": 42.5
+    },
+    "riseOver4Px": {
+     "mean": 57.3,
+     "middle": 54.8
+    },
+    "lightestAfterTheFold": {
+     "mean": 200.0,
+     "middle": 200.8
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 5.4,
+     "middle": 5.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     29.3,
+     202.8,
+     219.1,
+     218.5,
+     216.6,
+     214.2,
+     208.3,
+     204.2,
+     202.8,
+     199.1,
+     192.4,
+     184.6,
+     177.5,
+     169.7,
+     161.1,
+     150.3,
+     142.3,
+     140.8,
+     139.4,
+     138.0,
+     136.7,
+     137.7,
+     139.0,
+     142.7,
+     146.8,
+     154.6,
+     172.9,
+     187.0,
+     193.1,
+     195.7,
+     196.2,
+     195.4,
+     194.6,
+     194.2,
+     194.0,
+     193.0,
+     192.3,
+     193.6,
+     194.4,
+     193.4,
+     192.7,
+     193.2,
+     194.6,
+     195.9,
+     196.3,
+     195.9,
+     195.5,
+     194.5,
+     192.4,
+     189.2,
+     186.0,
+     185.3,
+     185.6,
+     184.2,
+     183.4,
+     183.9,
+     183.6,
+     183.1,
+     183.4,
+     184.5,
+     185.6
+    ]
+   }
+  ],
+  "b_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "columnsWithAnEdge": 45,
+    "columnsRead": 36,
+    "rollLum": {
+     "mean": 218.6,
+     "middle": 219.4
+    },
+    "foldLum": {
+     "mean": 121.9,
+     "middle": 114.4
+    },
+    "rollsHeightPx": {
+     "mean": 16.7,
+     "middle": 17.0
+    },
+    "riseOver2Px": {
+     "mean": 64.8,
+     "middle": 64.2
+    },
+    "riseOver4Px": {
+     "mean": 70.8,
+     "middle": 70.5
+    },
+    "lightestAfterTheFold": {
+     "mean": 212.8,
+     "middle": 211.9
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 8.5,
+     "middle": 8.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     28.5,
+     193.0,
+     213.9,
+     212.2,
+     211.0,
+     206.5,
+     199.0,
+     189.7,
+     183.1,
+     180.2,
+     175.4,
+     171.4,
+     165.7,
+     160.5,
+     153.4,
+     143.9,
+     135.1,
+     142.4,
+     154.6,
+     158.9,
+     159.7,
+     161.9,
+     163.5,
+     171.2,
+     189.1,
+     199.7,
+     200.7,
+     199.5,
+     198.8,
+     200.0,
+     201.6,
+     202.8,
+     203.8,
+     204.9,
+     205.6,
+     206.5,
+     206.8,
+     207.0,
+     207.3,
+     207.8,
+     208.5,
+     209.0,
+     209.6,
+     209.9,
+     209.9,
+     209.9,
+     209.9,
+     209.9,
+     209.7,
+     209.3,
+     209.0,
+     208.3,
+     207.4,
+     206.3,
+     205.2,
+     204.1,
+     203.1,
+     201.8,
+     200.0,
+     198.1,
+     195.9
+    ]
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "columnsWithAnEdge": 44,
+    "columnsRead": 41,
+    "rollLum": {
+     "mean": 208.9,
+     "middle": 203.5
+    },
+    "foldLum": {
+     "mean": 149.8,
+     "middle": 165.7
+    },
+    "rollsHeightPx": {
+     "mean": 32.0,
+     "middle": 39.0
+    },
+    "riseOver2Px": {
+     "mean": 22.0,
+     "middle": 12.2
+    },
+    "riseOver4Px": {
+     "mean": 30.8,
+     "middle": 18.6
+    },
+    "lightestAfterTheFold": {
+     "mean": 195.9,
+     "middle": 195.3
+    },
+    "pxOfTheClimbTo0.8": {
+     "mean": 8.9,
+     "middle": 9.0
+    },
+    "meanLumByPxUnderTheEdge": [
+     81.2,
+     133.0,
+     141.8,
+     146.1,
+     146.0,
+     142.2,
+     137.6,
+     136.3,
+     140.7,
+     148.4,
+     156.8,
+     168.2,
+     175.1,
+     176.3,
+     175.8,
+     174.4,
+     171.4,
+     171.0,
+     169.6,
+     168.7,
+     169.0,
+     169.8,
+     170.8,
+     172.4,
+     173.8,
+     177.5,
+     187.5,
+     193.1,
+     195.3,
+     196.5,
+     196.8,
+     196.9,
+     195.8,
+     194.9,
+     192.8,
+     190.3,
+     186.4,
+     184.5,
+     184.0,
+     182.7,
+     182.2,
+     180.7,
+     180.3,
+     182.4,
+     184.7,
+     186.4,
+     188.9,
+     191.7,
+     192.2,
+     191.5,
+     190.3,
+     190.2,
+     190.9,
+     190.9,
+     190.0,
+     188.8,
+     188.3,
+     188.4,
+     188.2,
+     186.9,
+     184.9
+    ]
+   }
+  ]
+ },
+ "lidSkinAgainstTheWhite_rows_30,52": {
+  "a_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     251,
+     193,
+     166
+    ],
+    "lidLum": 207.3,
+    "whitePx": 30,
+    "whiteRgb": [
+     250,
+     226,
+     217
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -24.7
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     253,
+     211,
+     191
+    ],
+    "lidLum": 221.1,
+    "whitePx": 83,
+    "whiteRgb": [
+     254,
+     226,
+     214
+    ],
+    "whiteLum": 233.1,
+    "lidMinusWhiteLum": -12.0
+   }
+  ],
+  "b_film": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     238,
+     169,
+     136
+    ],
+    "lidLum": 186.0,
+    "whitePx": 30,
+    "whiteRgb": [
+     250,
+     226,
+     217
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -46.0
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     251,
+     194,
+     168
+    ],
+    "lidLum": 208.1,
+    "whitePx": 23,
+    "whiteRgb": [
+     252,
+     227,
+     219
+    ],
+    "whiteLum": 233.8,
+    "lidMinusWhiteLum": -25.7
+   }
+  ],
+  "a_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     253,
+     207,
+     184
+    ],
+    "lidLum": 218.2,
+    "whitePx": 43,
+    "whiteRgb": [
+     250,
+     225,
+     215
+    ],
+    "whiteLum": 231.4,
+    "lidMinusWhiteLum": -13.2
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     253,
+     210,
+     188
+    ],
+    "lidLum": 220.3,
+    "whitePx": 75,
+    "whiteRgb": [
+     254,
+     226,
+     213
+    ],
+    "whiteLum": 232.9,
+    "lidMinusWhiteLum": -12.6
+   }
+  ],
+  "b_rough": [
+   {
+    "columns": [
+     90,
+     134
+    ],
+    "lidPx": 360,
+    "lidRgb": [
+     247,
+     186,
+     157
+    ],
+    "lidLum": 201.1,
+    "whitePx": 35,
+    "whiteRgb": [
+     249,
+     225,
+     216
+    ],
+    "whiteLum": 231.2,
+    "lidMinusWhiteLum": -30.1
+   },
+   {
+    "columns": [
+     319,
+     362
+    ],
+    "lidPx": 352,
+    "lidRgb": [
+     249,
+     192,
+     165
+    ],
+    "lidLum": 205.8,
+    "whitePx": 14,
+    "whiteRgb": [
+     251,
+     225,
+     216
+    ],
+    "whiteLum": 232.0,
+    "lidMinusWhiteLum": -26.2
+   }
+  ]
+ },
+ "note": "on b the reader's fold at the picture-right eye is another px than on the landed file (roll's height 41 and 39 px against 24 and 22): its rise there is not the same edge's",
+ "copyOfF3_atItsOwnPx": {
+  "riseOver2CopyPx": [
+   77.5,
+   50.5
+  ],
+  "climbCopyPx": [
+   3,
+   4
+  ],
+  "onePagePxIsCopyPx": 0.64
+ },
+ "sheet": {
+  "name": "donnie_eyes_at_the_laugh_from_the_seat_copy_of_F3_left_then_three_by_lot_film_over_rough_13.3_gl_full_size_m46.png",
+  "keyTo": "the lead alone"
+ }
+}
