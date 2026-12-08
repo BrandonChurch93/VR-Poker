@@ -109,12 +109,13 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
 };
 
 /**
- * B2869 (1): Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from each
- * man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
- * of the horizontal lid opening at their widest glances. Vertical bounds (up/down) are untouched.
+ * B2869 (1) / B3309: Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from
+ * each man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
+ * of the horizontal lid opening at their widest glances. Sal keeps HEAD_NUMBERS_STATED (30/32) so
+ * rough whole-blink occlusion holds at 0 px (B2123 (2) / B3309). Vertical bounds (up/down) untouched.
  */
 export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
-  Sal: { in: 25, out: 29 },
+  Sal: { in: 30, out: 32 },
   Vince: { in: 21, out: 25 },
   Donnie: { in: 20, out: 22 },
 };
@@ -471,7 +472,7 @@ const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, 
  * B2177 (1): Turns up to this many degrees keep `faces.live.headSeconds` (0.5 s); wider turns lengthen the
  * head's ease proportionally so no 4-tick drawn step stands over the 0.24 rad pin.
  */
-const HEAD_TURN_EASE_REF_DEG = 50;
+const HEAD_TURN_EASE_REF_DEG = 49.5;
 
 /** Nominal seated eye position for a man from config.seat (same geometry as plainSeatedHead). */
 const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
