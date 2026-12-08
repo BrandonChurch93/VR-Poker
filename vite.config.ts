@@ -41,6 +41,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   host: ["host.whileBuilding", "host.after", "host.xrCheck", "host.note"],
   quality: ["quality.pickedOn", "quality.measures.note"],
   review: ["review.words", "review.note"],
+  export: ["export.pattern"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
