@@ -71,8 +71,16 @@ export const SLEEVE = {
   wristBendMostDeg: 75,
   /** The elbow is never nearer the height of the eyes than this (the ruling's 0.20 m and 5 mm), nor nearer the middle of the table than elbowOwnSideM, metres (ruling B650, 2). */
   elbowBelowEyesM: 0.205,
-  /** A TRIAL (the lead's B3801 (1)): a wrist above the eyes' height less this, metres, sets that floor aside; there the elbow is held under the wrist's own height (elbowTop). */
-  elbowHighM: 0.2,
+  /**
+   * A TRIAL (the lead's B3801 (1), narrowed by B3845 (1)). The floor above stands as written for every wrist up to
+   * elbowFloorToM over the floor of the room: the highest wrist of hand.whole on seeds 1987, 2, 5 and 9 (MEASURED
+   * 1.0680 m: seed 2, the right wrist, step 6379) and a margin of 0.032 m, so the ordinary night does not move. From
+   * elbowAsideFromM up the elbow may stand as high as the wrist's own height less elbowUnderWristM (a palm laid on a
+   * man's head). Between the two the top goes smoothly from the one to the other (elbowTop).
+   */
+  elbowFloorToM: 1.1,
+  elbowAsideFromM: 1.24,
+  elbowUnderWristM: 0.005,
   elbowOwnSideM: 0.02,
 } as const;
 
@@ -150,15 +158,21 @@ export const shoulderFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = 
 
 /**
  * THE MOST HEIGHT THE ELBOW MAY HAVE FOR A WRIST, metres over the floor of the room. The elbow's floor under the eyes
- * (SLEEVE.elbowBelowEyesM, ruling B650 (2)) for a wrist at or below the eyes' height less SLEEVE.elbowHighM. A TRIAL
- * (the lead's B3801 (1), on its own branch): for a wrist above that height the floor is set aside and the elbow is
- * held under the wrist's own height instead, by the 5 mm the two numbers differ, so the top does not step as the
- * wrist crosses. (And the older trial's flag, off unless asked, sets it aside everywhere: ./reach.ts, ELBOW_FLOOR_TRIAL.)
+ * (SLEEVE.elbowBelowEyesM, ruling B650 (2)) for a wrist at or below SLEEVE.elbowFloorToM. A TRIAL (the lead's B3801
+ * (1) and B3845 (1), on its own branch): from SLEEVE.elbowAsideFromM up the floor is set aside and the elbow is held
+ * under the wrist's own height instead, by SLEEVE.elbowUnderWristM; between the two heights the top goes from the one
+ * to the other by a smoothstep on the wrist's height, so it neither steps nor kinks as the wrist rises. The two
+ * heights are the room's, not the leaned eyes': the night's wrists were measured in the room. (And the older trial's
+ * flag, off unless asked, sets the floor aside everywhere: ./reach.ts, ELBOW_FLOOR_TRIAL.)
  */
 const elbowTop = (wrist: ArmPose, c: ShowcaseConfig): number => {
   const eyes = c.seat.eyeHeightM + leanOf(wrist)[1];
   if (ELBOW_FLOOR_TRIAL.off) return eyes + 9;
-  return Math.max(eyes - SLEEVE.elbowBelowEyesM, wrist.p[1] - (SLEEVE.elbowBelowEyesM - SLEEVE.elbowHighM));
+  const floor = eyes - SLEEVE.elbowBelowEyesM;
+  const u = Math.max(0, Math.min(1, (wrist.p[1] - SLEEVE.elbowFloorToM) / (SLEEVE.elbowAsideFromM - SLEEVE.elbowFloorToM)));
+  if (!(u > 0)) return floor;
+  const k = u * u * (3 - 2 * u);
+  return floor * (1 - k) + (wrist.p[1] - SLEEVE.elbowUnderWristM) * k;
 };
 
 export const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
