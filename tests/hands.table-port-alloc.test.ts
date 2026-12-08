@@ -32,6 +32,7 @@ import { realTablePort } from "../src/hands/table-port";
 import {
   LINE,
   ROOM,
+  SEATS,
   TABLE,
   cardsOf,
   eyesOf,
@@ -162,7 +163,11 @@ const was = {
   // it stands in the world, is within 0.6 m of his eyes of the layout; on any other call his head's solid is the
   // one of the last call that read it in this world (a world not seen before, or seen at a later tick, begins with
   // the ball of his radius at the layout's eyes). Written out here from the ruling's own words.
-  solids: (world: Readonly<World>): Solid[] => [
+  // HIS POST (the lead's B3584 (2), Dec 8, 2026: the held fan is kept out of the table's post): after the walls, one
+  // post a man as the table has him under his shoulders, written out from the table's own names: about his seat's
+  // place (SEATS.<man>.at) with SEATS.<man>.solidRadius, up to his head's lower end, which is his head's solid's
+  // middle less its radius (a ball) or less what its half sizes turned by q reach down (an ellipsoid).
+  solids: (world: Readonly<World>): Solid[] => withPosts([
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
       let seen = headsSeen.get(world);
@@ -206,8 +211,24 @@ const was = {
       min: [ROOM.x0, 0, ROOM.z0],
       max: [ROOM.x1, ROOM.ceiling, ROOM.z1],
     },
-  ],
+  ]),
 };
+
+function withPosts(solids: Solid[]): Solid[] {
+  return [
+    ...solids,
+    ...(["Sal", "Vince", "Donnie"] as const).map((name, i): Solid => {
+      const head = solids[2 * i]!;
+      if (head.kind !== "ball") throw new Error(`${name}: his head's solid is not a ball`);
+      let down = head.r;
+      if (head.q && head.half) {
+        const [x, y, z, w] = head.q;
+        down = Math.hypot(2 * (x * y + z * w) * head.half[0], (1 - 2 * (x * x + z * z)) * head.half[1], 2 * (y * z - x * w) * head.half[2]);
+      }
+      return { kind: "post", name: `${name}.post`, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius, top: head.c[1] - down };
+    }),
+  ];
+}
 
 const post = (
   session: inspector.Session,
