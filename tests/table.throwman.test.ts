@@ -409,13 +409,15 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       worst = Math.max(worst, most);
       lines.push(`${kind} ${(most * 1000).toFixed(1)} mm (over 1.0 m ${(got.over * 1000).toFixed(1)} mm, lower ${(got.low * 1000).toFixed(1)} mm)`);
     }
-    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; NOT MET (B3006 (2)), the bar 50 mm: ${lines.join("; ")}`);
+    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; the bar 50 mm (the bar as it stood, B3006 (2)): ${lines.join("; ")}`);
     expect(worst, "the largest sideways step in a tick at any height").toBeLessThanOrEqual(0.05);
   };
-  it.fails("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+  // TRIAL (B3042 (3), Dec 7, 2026): with a thing stopped on an edge it comes down on (things.ts, movePiece) the
+  // two rows read met (upright 25.8 mm, leaning 27.9 mm), so their marks "NOT MET (B3006 (2))" are struck here.
+  it("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
     atEveryHeight("upright", UPRIGHT);
   }, 60000);
-  it.fails("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+  it("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
     atEveryHeight("leaning", LEANING);
   }, 60000);
 
@@ -553,7 +555,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
       return { off, inHead, seat };
     });
-    return { rows, line: `${cards.length} cards, the hand at (${to.map((v) => v.toFixed(3)).join(", ")}): from where each sat by the hand ${rows.map((r) => (r.off * 1000).toFixed(1)).join(", ")} mm; middles in his head ${rows.filter((r) => r.inHead).length}; from his seat's axis ${rows.map((r) => (r.seat * 1000).toFixed(0)).join(", ")} mm` };
+    // How far the fan has parted: each card against the middle card, beside how they sat by the hand.
+    const mid = Math.floor(cards.length / 2);
+    const parted = cards.map((t, i) => far3([t.p[0] - cards[mid].p[0], t.p[1] - cards[mid].p[1], t.p[2] - cards[mid].p[2]], [sat[i][0] - sat[mid][0], sat[i][1] - sat[mid][1], sat[i][2] - sat[mid][2]]));
+    return { rows, parted, line: `parted from the middle card by ${parted.map((v) => (v * 1000).toFixed(1)).join(", ")} mm; ${cards.length} cards, the hand at (${to.map((v) => v.toFixed(3)).join(", ")}): from where each sat by the hand ${rows.map((r) => (r.off * 1000).toFixed(1)).join(", ")} mm; middles in his head ${rows.filter((r) => r.inHead).length}; from his seat's axis ${rows.map((r) => (r.seat * 1000).toFixed(0)).join(", ")} mm` };
   };
   it("the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm", () => {
     const got = fanCarried(UPRIGHT, [SEAT[0], 1.9, SEAT[1]]);
@@ -570,6 +575,23 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     console.log(`MEASURED the fan in the right hand carried from over the felt to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright: ${low.line}`);
     const cardLong = kindOf("card").size[2];
     for (const r of low.rows) expect(r.seat, "a card, from his seat's axis").toBeGreaterThanOrEqual(SEATS.Vince.solidRadius + cardLong / 2 - 0.001);
+  }, 60000);
+
+  // The fan is moved whole (cards.ts, poseFan; the lead's B3087 (1), Dec 7, 2026). Each card kept out alone
+  // parted them: 381.5 mm leaning, 255.5 mm upright, 46.0 mm at his post. The cost of the path that runs only
+  // while the fan is put into a man is judged alone: +17 in 100 on that step (0.0389 against 0.0329 ms).
+  it("the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm", () => {
+    const places: [string, Drawn, Vec3][] = [
+      ["the middle of his drawn head, leaning", LEANING, [LEANING.p[0], LEANING.p[1], LEANING.p[2]]],
+      ["the middle of his drawn head, upright", UPRIGHT, [UPRIGHT.p[0], UPRIGHT.p[1], UPRIGHT.p[2]]],
+      ["0.1 m from his seat's axis at 0.9 m, his drawn head upright", UPRIGHT, [SEAT[0] + 0.1, 0.9, SEAT[1]]],
+    ];
+    const got = places.map(([said, d, to]) => ({ said, got: fanCarried(d, to) }));
+    console.log(`MEASURED the fan in the right hand carried from over the felt:\n  ${got.map((g) => `to ${g.said}: ${g.got.line}`).join("\n  ")}`);
+    for (const g of got) {
+      for (const r of g.got.rows) expect(r.inHead, `${g.said}: a card's middle in his head`).toBe(false);
+      for (const v of g.got.parted) expect(v, `${g.said}: a card, parted from the middle card`).toBeLessThanOrEqual(0.005);
+    }
   }, 60000);
 
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
