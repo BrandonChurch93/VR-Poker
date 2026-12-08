@@ -43,6 +43,7 @@ ACTION["ask for cards"] = () => (standIn("vince.action.swap-cards"), swap());
  */
 const ACTS: Flags["acts"] = {
   "C6.21": { action: "laugh", flag: () => standIn("vince.act.C6.21") }, // the one time Vince laughs
+  "D2.r04": { action: "laugh", flag: () => standIn("vince.action.laugh") }, // the script's cue for his one laugh sound (F1.17), said under Donnie's D2.78: the body laughs with it (B3772 (2))
   "E1.06": { action: "nod", flag: () => standIn("vince.act.E1.06") }, // a small nod
 };
 
