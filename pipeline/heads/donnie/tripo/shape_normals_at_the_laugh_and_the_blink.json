@@ -4,7 +4,7 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "points": 15756,
    "skinPoints": 10898,
    "skinTriangles": 18675,
@@ -47,23 +47,23 @@
      "largestTurnOfTheSurfaceDeg": 173.1,
      "allOfTheHead": {
       "pointsTheFaceMoves": 9637,
-      "offOver5Deg": 5402,
-      "offOver10Deg": 3887,
-      "offOver20Deg": 2065,
-      "offOver30Deg": 1123,
+      "offOver5Deg": 5403,
+      "offOver10Deg": 3897,
+      "offOver20Deg": 2101,
+      "offOver30Deg": 1168,
       "largestOffDeg": 154.2,
-      "meanOffDeg": 13.14,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 39678.8
+      "meanOffDeg": 13.28,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 39622.5
      },
      "inTheBox": {
       "pointsTheFaceMoves": 799,
-      "offOver5Deg": 768,
-      "offOver10Deg": 706,
-      "offOver20Deg": 399,
-      "offOver30Deg": 202,
+      "offOver5Deg": 769,
+      "offOver10Deg": 716,
+      "offOver20Deg": 435,
+      "offOver30Deg": 247,
       "largestOffDeg": 137.7,
-      "meanOffDeg": 25.63,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5057.8
+      "meanOffDeg": 27.28,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5001.5
      }
     },
     "blink": {
