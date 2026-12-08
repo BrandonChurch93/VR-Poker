@@ -39,3 +39,7 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   at his c95321fa, sparse worktree /tmp/w/mi) on a fitted film head,
   at that tree's own pose. jobs/u1_film_laugh.jobs.txt,
   u1_film_laugh_trace.sh: the laugh's stills and trace of trial u1.
+- laugh_sheet_rows.py: rows file for lot_sheet.py of the laugh sheet
+  on film (peak at 26.3 and 70, hold at 26.3). jobs/u1_*_stills.
+  jobs.txt: their stills (u1_sheet_stills: the whole list; drawn in
+  parts: rough, hold, film 70, ss).
