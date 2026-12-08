@@ -240,6 +240,11 @@ export interface ServePlan {
   underTable: boolean;
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
+  /**
+   * Where the hold's target stands once the grip is whole (B3714 (2b)): given while the hand closes on a thing
+   * it does not yet carry, so the fingers close toward the hold solved there and not toward the family's curls.
+   */
+  gripAt?: Vec3;
 }
 
 /** Finds the active served thing in `world.things.list` for `serve.uid`, if spawned. */
@@ -1132,6 +1137,8 @@ interface FingerChain {
   bones: (THREE.Object3D | null)[];
   restQ: THREE.Quaternion[];
   savedQ: THREE.Quaternion[];
+  /** The fingers of the hold solved at `plan.gripAt` (B3714 (2b)); read only while `gripEndSide` names this hand. */
+  endQ: THREE.Quaternion[];
   /** Real skinned-mesh extremal vertex samples for each phalanx bone (true 4-bone LBS evaluation). */
   samples: (BoneSkinSamples | null)[];
 }
@@ -1171,6 +1178,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         bones,
         restQ: bones.map((b) => (b ? b.quaternion.clone() : new THREE.Quaternion())),
         savedQ: bones.map(() => new THREE.Quaternion()),
+        endQ: bones.map(() => new THREE.Quaternion()),
         samples,
       };
     });
@@ -1723,9 +1731,16 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     }
 
     if (!enforceClearance) {
+      const toSolvedHold = gripEndSide === side;
       for (const chain of chains) {
-        const [c0, c1, c2] = base[chain.name];
-        setChain(chain, c0, c1, c2, 0, 0);
+        if (toSolvedHold) {
+          // B3714 (2b): the blend's end is the hold solved at the touch's pose (`plan.gripAt`), the pose the
+          // fingers take at the tick he first carries, so that tick is no step.
+          for (let j = 0; j < 3; j++) chain.bones[j]?.quaternion.copy(chain.endQ[j]!);
+        } else {
+          const [c0, c1, c2] = base[chain.name];
+          setChain(chain, c0, c1, c2, 0, 0);
+        }
         if (gw < 1 - 1e-4) {
           for (let j = 0; j < 3; j++) {
             const b = chain.bones[j];
@@ -2079,7 +2094,39 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refresh();
   };
 
+  // B3714 (2b): the bones a solve may turn (this arm, and whatever the wrist guard touches), kept to be put back.
+  const allBones: THREE.Object3D[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Bone).isBone) allBones.push(o);
+  });
+  const keptBoneQ: THREE.Quaternion[] = allBones.map(() => new THREE.Quaternion());
+  /** The hand whose chains' `endQ` hold this call's solved hold; null outside a closing blend. */
+  let gripEndSide: ServeSide | null = null;
+
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
+    gripEndSide = null;
+    const g = plan.grip;
+    const closing = g && plan.gripAt && !plan.carrying ? clamp(g.weight, 0, 1) : 0;
+    if (g && plan.gripAt && closing > 1e-4 && closing < 1 - 1e-4 && clamp(plan.armWeight, 0, 1) > 1e-4 && allBones.length > 0) {
+      // Solve the whole hold where the grip will be whole, keep its fingers, and put every bone back: nothing
+      // is carried from one call to the next, so a draw of any tick alone gives what the run gives.
+      for (let i = 0; i < allBones.length; i++) keptBoneQ[i]!.copy(allBones[i]!.quaternion);
+      solveArm({ ...plan, target: plan.gripAt, armWeight: 1, carrying: true, grip: { ...g, weight: 1 } }, afterWristGuard);
+      for (const chain of arms[plan.side].chains) {
+        for (let j = 0; j < 3; j++) {
+          const b = chain.bones[j];
+          if (b) chain.endQ[j]!.copy(b.quaternion);
+        }
+      }
+      for (let i = 0; i < allBones.length; i++) allBones[i]!.quaternion.copy(keptBoneQ[i]!);
+      root.updateMatrixWorld(true);
+      gripEndSide = plan.side;
+    }
+    solveArm(plan, afterWristGuard);
+    gripEndSide = null;
+  };
+
+  const solveArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
     // Always clear per-tick warm cache and restore the clavicles to rest so `applyArm` is 100% pure and
     // stateless across frames (Test #4 take-cut determinism).
     // The finger chains are NOT set to their bind pose here (B3714 (2)): the drawer (./man.ts) writes the clip's

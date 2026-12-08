@@ -183,7 +183,7 @@ export const takeOffPlanAtAge = (
       leanRad: reachLeanRad * u,
       carrying: false,
       underTable: false,
-      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW), gripAt: pTouch } : {}),
     };
   }
 
@@ -199,6 +199,7 @@ export const takeOffPlanAtAge = (
       carrying: false,
       underTable: false,
       grip: makeGrip(snap.restP, snap.restQ, 0.5 + 0.5 * u),
+      gripAt: pTouch,
     };
   }
 
