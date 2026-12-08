@@ -357,6 +357,10 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
   // Inside the circle that fits in the box: held, however the box is turned.
   const least = Math.min(kind.size[0], kind.size[2]) / 2;
   if (d2 <= least * least) return true;
+  // Past the box's own corner: not held, however the box is turned. (Turned, the place is as far from the
+  // middle as before but for the last bits of the sum, and a place inside the box is no farther than its
+  // corner; the hair of one part in a thousand million is wider than those bits, so the answer is the same.)
+  if (d2 > ((kind.size[0] * kind.size[0] + kind.size[2] * kind.size[2]) / 4) * (1 + 1e-9)) return false;
   PILE_TALLY.turns++;
   const yaw = yawOf(g.q);
   const c = Math.cos(yaw);
