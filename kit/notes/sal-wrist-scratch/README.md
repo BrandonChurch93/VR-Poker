@@ -71,6 +71,11 @@ lead is drawn from a committed tree with nothing changed and nothing untracked i
   two trees are compared with `cmp`. env `SEEDS`, `TIER`, `LABEL`, `VALS=<ticks>` (the whole numbers of those
   draws). `mend_wrist.py` is the edit that became aebab15f; `row.drawcostnight.ts` the first draft of
   tests/scene.sal.draw-cost-night.
+- `cost5_hook.py` (with `cost4_hook.py` laid first, read by `zz.cost4`, `AT=<tick> END=<tick>`): the times
+  and counts inside clearStandingGlass and clearRightStandingProps in sip.ts: each measure by what asks it and
+  whether it finds him in, the solves, the tree updates, the stages. `mend_pen.py` is the edit that became
+  cf5d986b. `cost6_hook.py` with `zz.left.test.ts`: whether the left's measure after the arm is put back
+  before stage 2 returns the first measure's two numbers again (not yet read).
 - The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
   reachbegin, starts, still, tick, unseen, vince, donnie, ...).
 - `importers.txt`, `warp.fn.txt`: notes.
