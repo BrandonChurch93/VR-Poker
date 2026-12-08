@@ -113,10 +113,10 @@ export const wholeLaughTurns = (
 };
 
 /**
- * Makes the body's part of the overlay: the laugh clips' turns of the trunk against the home pose. The home pose is
- * read HERE, where the overlay is made (a drawer makes it at the man's making, outside any draw), and a step's turns
- * the first time that step is asked (below). `pose` writes a performance's step on every bone; the bones are left
- * as they were after each read. Null: the body has not the bones.
+ * Makes the body's part of the overlay: the laugh clips' turns of the trunk against the home pose. The home pose and
+ * every step of every laugh clip are read HERE, where the overlay is made (a drawer makes it at the man's making,
+ * outside any draw): no draw reads a laugh pose (below). `pose` writes a performance's step on every bone; the bones
+ * are left as they were after each read. Null: the body has not the bones.
  */
 export const makeLaughOver = (
   man: LaughOverMan,
@@ -128,12 +128,17 @@ export const makeLaughOver = (
   const trunk = TRUNK.map((n) => bone(n));
   const arms = (["L", "R"] as const).map((side) => ({ side, upper: bone(`upper_arm_${side}`), fore: bone(`forearm_${side}`), hand: bone(`hand_${side}`) }));
   if (trunk.some((b) => !b) || arms.some((a) => !a.upper || !a.fore || !a.hand)) return null;
-  // THE TURNS ARE READ AS THEY ARE LAID (the lead's B3717 (3), B3754, B3772 (1), Dec 8, 2026). The whole build in the
-  // first draw that lays a laugh over (the home pose and every step of every laugh clip: Sal 216 poses through his
-  // guarded pose, 39.2 to 61.1 ms in that one draw on six reads; Donnie 151 poses, 1.3 to 3.2 ms) is not made any
-  // more: the home pose is read where the overlay is made, and a step's turns the first time that step is laid or
-  // taken off, with the same `pose` and the same sums as `wholeLaughTurns`, the bones put back as they stood.
-  // tests/men.laughbuild holds the count of poses a draw and the turns against the whole build's, bit for bit.
+  // NO DRAW READS A LAUGH POSE (the lead's B3717 (3), B3754, B3772 (1), B3791 (1), B3832 (1), Dec 8, 2026). The whole
+  // build used to fall in the first draw that laid a laugh over (the home pose and every step of every laugh clip:
+  // Sal 216 poses through his guarded pose, 39.2 to 61.1 ms in that one draw on six reads; Donnie 151 poses, 1.3 to
+  // 3.2 ms). Read a step at a time as it was laid, a draw still read up to 3 (Sal, night.first seed 1987, tick 25044:
+  // the laid step and two carried ones in the first draw of an overlay, with no draw before it to read ahead in).
+  // So every step is read here, where the overlay is made, with the same `pose` and the same sums as
+  // `wholeLaughTurns`, the bones put back as they stood: the cost is paid once a man at his making (MEASURED three
+  // seeds, 9:44 AM MT Dec 8, a gate's lane beside it: Sal rough 36.8 to 37.1 ms, film 39.2 to 44.8 ms; Donnie rough
+  // 1.3 to 1.5 ms, film 2.2 to 2.3 ms), 216 and 151 poses where a night asks 26 to 61 of Sal and 14 to 27 of Donnie.
+  // `rowOf` keeps its read for a step not yet read, which no step is after the making.
+  // tests/men.laughbuild holds the count of poses a draw (0) and the turns against the whole build's, bit for bit.
   const turns = new Map<string, (THREE.Quaternion[] | undefined)[]>();
   for (const [name, steps] of laughs) turns.set(name, new Array<THREE.Quaternion[] | undefined>(Math.max(0, Math.floor(steps))));
   const stood = man.bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
@@ -160,6 +165,8 @@ export const makeLaughOver = (
     if (!rows || !Number.isInteger(at) || at < 0 || at >= rows.length) return null;
     return (rows[at] ??= read(name, at, () => trunk.map((b, i) => ref[i]!.clone().multiply(b!.quaternion))));
   };
+  // Every step, here, at the making, outside any draw.
+  for (const [name, rows] of turns) for (let at = 0; at < rows.length; at++) rowOf(name, at);
   const _q = new THREE.Quaternion();
   const none = new THREE.Quaternion();
   const held = [...trunk, ...arms.flatMap((a) => [a.upper, a.fore, a.hand])].map((b) => ({ b: b!, q: new THREE.Quaternion() }));

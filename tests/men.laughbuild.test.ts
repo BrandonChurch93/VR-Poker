@@ -26,6 +26,17 @@
 // most) with the number in its title; no bar moved." So two rows of this file are red by name: rough and film,
 // Sal, seed 1987.
 //
+// WITH EVERY STEP READ AT THE MAN'S MAKING (the lead's B3832 (1), Dec 8, 2026: "Try 1 is taken as the second commit
+// over e0df671e: every step read at his making, 0 poses in any draw"): at tick 25,044 the three poses fall in the
+// FIRST draw of an overlay (the draw of the overlay before it is tick 14,676), so there is no earlier draw to read a
+// pose ahead in. src/scenes/men/laughover.ts now reads the home pose and every step where the overlay is made.
+// MEASURED Dec 8, 2026, 9:44 AM MT (scratch, a gate's lane beside it; seeds 2, 1987, 3): the most poses in one draw
+// none (0), every man, seed and tier; poses at the making Sal 216, Donnie 151, where a night's draws lay or take
+// off 26 to 61 of Sal's (with the home pose) and 14 to 27 of Donnie's; ms in the making, once a man: Sal rough 36.8,
+// 37.1, 36.9, film 39.2, 40.0, 44.8; Donnie rough 1.5, 1.3, 1.3, film 2.3, 2.3, 2.2; turns off the whole build's 0
+// of 1,505 and 0 of 1,050. No row of this file is red by name any more; bar (a) stands at 2 and is not moved. Each
+// read prints the making's ms and the count made against the count the night asks.
+//
 // The read: night.first seeds 2, 1987 and 3 (the lead's B3791 (1): "The row reads all three seeds"), each tier,
 // stepped whole; Sal and Donnie are drawn on every tick on which a laugh may be laid over (`laidOverOf` of the
 // man's slice is not null), which is every draw that can touch the overlay. The
@@ -34,7 +45,7 @@
 import type * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 type Made = { man: { root: unknown; bones: readonly unknown[] }; pose: (name: string, step: number) => void; laughs: ReadonlyMap<string, number>; home: { name: string; step: number }; body: { turnsAt(name: string, step: number): readonly THREE.Quaternion[] | null } | null };
-const seen = vi.hoisted(() => ({ poses: {} as Record<string, number>, ms: {} as Record<string, number>, made: {} as Record<string, unknown>, carried: {} as Record<string, number[]> }));
+const seen = vi.hoisted(() => ({ poses: {} as Record<string, number>, ms: {} as Record<string, number>, made: {} as Record<string, unknown>, carried: {} as Record<string, number[]>, asked: {} as Record<string, Set<string>> }));
 vi.mock("../src/scenes/men/laughover", async (original) => {
   const real = await original<typeof import("../src/scenes/men/laughover")>();
   return {
@@ -53,6 +64,15 @@ vi.mock("../src/scenes/men/laughover", async (original) => {
         ...made,
         over: (laid: Parameters<typeof made.over>[0], carried: Parameters<typeof made.over>[1] = []) => {
           if (laid && laid.size > 0) (seen.carried[who] ??= []).push(carried.length);
+          // (which steps the night's draws lay or take off: the laid step by the clip's steps, or held on its last;
+          // a carried one held on its last, as `over` takes them)
+          if (laid && laid.size > 0 && laughs.has(laid.name)) {
+            const held = (name: string, step: number): number => Math.min(Math.floor(laughs.get(name)!) - 1, Math.max(0, Math.floor(step)));
+            const n = Math.floor(laughs.get(laid.name)!);
+            const asked = (seen.asked[who] ??= new Set<string>());
+            asked.add(`${laid.name} ${laid.held === true ? held(laid.name, laid.step) : ((Math.floor(laid.step) % n) + n) % n}`);
+            for (const c of carried) if (laughs.has(c.name) && c.share !== 0) asked.add(`${c.name} ${held(c.name, c.step)}`);
+          }
           return made.over(laid, carried);
         },
       };
@@ -81,14 +101,14 @@ type Man = (typeof MEN)[number];
 const POSES_A_DRAW_MOST = 2;
 const K = Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
 
-interface Read { draws: number; built: boolean; most: number; mostAt: string; mostMs: number; all: number; inDraws: number; carried: string; clips: number; steps: number; off: number; offAt: string; compared: number }
+interface Read { inMs: number; asked: number; draws: number; built: boolean; most: number; mostAt: string; mostMs: number; all: number; inDraws: number; carried: string; clips: number; steps: number; off: number; offAt: string; compared: number }
 const reads = new Map<string, Promise<Record<Man, Read>>>();
 const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
   let r = reads.get(`${SEED} ${tier}`);
   if (!r) {
     r = (async () => {
       await readTheList();
-      for (const who of MEN) { seen.poses[who] = 0; seen.ms[who] = 0; seen.carried[who] = []; delete seen.made[who]; }
+      for (const who of MEN) { seen.poses[who] = 0; seen.ms[who] = 0; seen.carried[who] = []; seen.asked[who] = new Set<string>(); delete seen.made[who]; }
       const seated = await seatMen(tier);
       seated.enter();
       const sal = await joinFromDisk(tier);
@@ -98,7 +118,7 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
         Donnie: (w) => seated.men.Donnie.drawAt(w, w.tick),
       };
       const out = {} as Record<Man, Read>;
-      for (const who of MEN) out[who] = { draws: 0, built: false, most: 0, mostAt: "", mostMs: 0, all: 0, inDraws: 0, carried: "", clips: 0, steps: 0, off: 0, offAt: "", compared: 0 };
+      for (const who of MEN) out[who] = { inMs: 0, asked: 0, draws: 0, built: false, most: 0, mostAt: "", mostMs: 0, all: 0, inDraws: 0, carried: "", clips: 0, steps: 0, off: 0, offAt: "", compared: 0 };
       try {
         const night = startNight({ preset: "night.first" as never, seed: SEED, mode: "capture", autoplay: true });
         const world = (): World => night.engine.world as World;
@@ -113,6 +133,7 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
             o.draws++;
             const asked = seen.poses[who]! - had;
             o.inDraws += asked;
+            o.inMs += seen.ms[who]! - hadMs;
             if (asked > o.most) { o.most = asked; o.mostMs = seen.ms[who]! - hadMs; o.mostAt = `${asked} poses in the draw of tick ${w.tick}, ${o.mostMs.toFixed(1)} ms in them`; }
           }
         }
@@ -122,6 +143,7 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
           const o = out[who];
           const made = seen.made[who] as Made | undefined;
           o.all = seen.poses[who]!;
+          o.asked = seen.asked[who]?.size ?? 0;
           const handed = seen.carried[who] ?? [];
           const by = new Map<number, number>();
           for (const n of handed) by.set(n, (by.get(n) ?? 0) + 1);
@@ -153,7 +175,7 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
       }
       for (const who of MEN) {
         const o = out[who];
-        console.log(`LAUGHBUILD ${tier} night.first seed ${SEED} ${who}: ${o.draws} draws on ticks where a laugh may be laid over; the overlay ${o.built ? "built" : "NOT built"}; poses it asked in all ${o.all}, of them ${o.all - o.inDraws} outside the draws (at his making); ${o.carried}; the most in one draw: ${o.mostAt || "none"}; ${o.clips} clips, ${o.steps} steps; turns compared with the whole build ${o.compared}, off ${o.off}${o.off ? ` (the first: ${o.offAt})` : ""}`);
+        console.log(`LAUGHBUILD ${tier} night.first seed ${SEED} ${who}: ${o.draws} draws on ticks where a laugh may be laid over; the overlay ${o.built ? "built" : "NOT built"}; poses it asked in all ${o.all}, of them ${o.all - o.inDraws} outside the draws (at his making, the home pose and every step: ${(seen.ms[who]! - o.inMs).toFixed(1)} ms in them) against ${o.asked} steps the night's draws lay or take off (${o.asked + 1} with the home pose); ${o.carried}; the most in one draw: ${o.mostAt || "none"}; ${o.clips} clips, ${o.steps} steps; turns compared with the whole build ${o.compared}, off ${o.off}${o.off ? ` (the first: ${o.offAt})` : ""}`);
       }
       return out;
     })();
@@ -162,16 +184,14 @@ const readOf = (SEED: Seed, tier: Tier): Promise<Record<Man, Read>> => {
   return r;
 };
 
-/** (c), a number and no bar: the build's ms in one draw, six reads (seeds 2, 1987, 3; rough and film), Dec 8, 2026, 8:14 AM MT. */
+/** (c), a number and no bar: the build's ms in one draw as it was, six reads (seeds 2, 1987, 3; rough and film), Dec 8, 2026, 8:14 AM MT; and at the making now, 9:44 AM MT. */
 const MS: Record<Man, string> = {
-  Sal: " (no bar: the whole build in one draw 216 poses, 39.2 to 61.1 ms on six reads)",
-  Donnie: " (no bar: the whole build in one draw 151 poses, 1.3 to 3.2 ms on six reads)",
+  Sal: " (no bar: the whole build was in one draw, 216 poses, 39.2 to 61.1 ms on six reads; at his making now, rough 36.8 to 37.1 ms, film 39.2 to 44.8 ms)",
+  Donnie: " (no bar: the whole build was in one draw, 151 poses, 1.3 to 3.2 ms on six reads; at his making now, rough 1.3 to 1.5 ms, film 2.2 to 2.3 ms)",
 };
 
-/** Rows that stand red by name, by the lead's ruling, with their number. */
-const RED: Record<string, string> = {
-  "1987 Sal": "; RED BY NAME, the lead's B3791 (1): 3 poses against 2 in the draw of tick 25,044, 0.4 ms rough and 0.5 ms film in them on the read of 9:10 AM MT, Dec 8, 2026 (the two laugh poses of his chain taken off and the step laid, none read before); the bar is not moved",
-};
+/** Rows that stand red by name, by the lead's ruling, with their number: none since every step is read at the making (B3832 (1)). */
+const RED: Record<string, string> = {};
 
 for (const seed of SEEDS) describe(`B3717 (3), B3754, B3791 (1): what the laugh's overlay asks of a draw (night.first seed ${seed}, Sal and Donnie drawn on every tick where a laugh may be laid over)`, () => {
   for (const tier of TIERS) {
