@@ -3331,3 +3331,13 @@ All MEASURED unless marked. (This heartbeat is 12 minutes late: the last was 6:4
 - MEASURED on 4e5e30f7 (the page's 70e2416b, local): tsc exit 0; `npx vitest run --project unit <6 files>`: 33 of 33, 77.38 s. Its browser rows are being read.
 - Refused (1037): the second mouth's 3dc773a6 (its parent 21ee77ff8 not named; no tsc, no three files). Not laid until the lead's word names its marks: the shop's e7ef2395 (two new marks in tests/shop.drawnhead, STATED by him). Taken, to be laid last: the table's 91515967 (no new mark; tests/table.throwman 4 marks to 2).
 - UNKNOWN: the three projects whole on any tip after be27df5d (the third reader's browser group on be27df5d began 7:34 PM).
+
+### Line at 8:15 PM MT, Dec 7 (clock read 8:15:34 PM in its own step)
+
+- MEASURED: `agent/whole-game-inhand` is 4e5e30f7f590476340746ff425890920aaa4c00b (pushed 8:14 PM): the page's 70e2416b over 7e135607. Not a join tip.
+- MEASURED on 4e5e30f7: `npx tsc --noEmit` exit 0; `npx vitest run --project unit <6 files>`: 33 of 33, 77.38 s; `npm run build` exit 0, dist 231 MB; `--project browser tests/engine.headset.test`: 1 file, 8 of 8, 383.59 s; `--project browser tests/page.firstframe`: 1 file, 9 of 9, 423.66 s; `--project browser tests/page.opaquesort`: 1 file, 5 of 5, 501.07 s (film id-swap row 164,198 ms of 360,000). Marks 42 lines in 18 files.
+- MEASURED on b1456bc0 (the page's e2da083c, local): tsc exit 0; `--project unit <9 files>`: 97 of 97, 78.68 s; its browser rows are being read.
+- MEASURED: the local line after a9fa4617, real merges, not pushed: fc2693c0 (shop's e7ef2395; marks 44 in 19), e7ee80c8 (second mouth's 46ea2cdb), 5c1724ca (table's 91515967; marks 42 in 19), 362ae138 (light's 3ddfc329), 018682d9 (wrist's 2eb762b2 with 46d68c99; marks 41 in 19), b365cacc (Sal's head's ad069335 by 822cafe7). The film record is owed on b365cacc as the join's own commit. cc31bc7a (the earlier lay of 3ddfc329) is a dropped order, never pushed.
+- Named and not laid, waiting: the page's 8d8078d7 (src/core/packs.ts, the lead's word asked), Sal's second's 80f8c892 (the lead's word asked), the table's 636b35ab and the shop's eefc57cd (after the record), the hands' 215f6f6a (B2971 (6) hold; 6 rows red by design). Refused by B446 and named again with the line: Sal's head's ad069335.
+- MEASURED by the third reader on be27df5d: tests/page.opaquesort film id-swap row fell on a closed browser at 128,628 ms; he reads it alone at his group's end.
+- UNKNOWN: the three projects whole on any tip after be27df5d.
