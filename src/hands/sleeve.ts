@@ -52,6 +52,12 @@ export const SLEEVE = {
    */
   thinM: 0.1,
   /**
+   * The cuff: the cloth from the wrist to this far up the arm, metres (the band with the button on it; measured on
+   * the built hands, public/models/hands/*.film.glb: the denim's rings stand close to here and the button at 0.018
+   * to 0.032). tests/hands.sleeve-crown.test.ts counts the sleeve from here on.
+   */
+  cuffM: 0.06,
+  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -560,6 +566,11 @@ export const sleeveEnd = (wrist: Pose, forearm: Pose, n = 24): { middle: Vec3; r
 };
 
 /** How far the sleeve's cloth is thinned at `z` metres up the arm from the wrist: 0 whole, 1 nothing left (ruling B823). */
+/** How far a wrist stands from its shoulder, metres. The arm's two bones span SLEEVE.upperArmM + SLEEVE.forearmM. */
+export const reachOf = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number => len(sub(wrist.p, shoulderFor(side, wrist, c)));
+/** Up to how far from the wrist the sleeve's cloth is drawn for this wrist, metres: the whole built sleeve. */
+export const sleeveDrawnM = (_side: HandSide, _wrist: ArmPose, _c: ShowcaseConfig = config): number => SLEEVE.endM;
+
 export const sleeveThin = (z: number): number => Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
 
 const half2 = (x: number, y: number): number => {
