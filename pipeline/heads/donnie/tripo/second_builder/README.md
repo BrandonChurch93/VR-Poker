@@ -23,3 +23,14 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   tests/faces.smile-scowl.test.ts samples it (npx tsx, in the join).
 - f1_sheet_rows.py: rows file for lot_sheet.py of the frown sheet.
 - jobs/: the jobs files and the faces file the stills were drawn by.
+- film_lids_draw.sh FRAME N: one draw of the film lids' stills with
+  each png's clock (run from scratch as /dev/shm/rr3/lids.sh).
+  film_lids_first_draw_1.times.txt: the first draw's clocks (epoch
+  seconds): 1,019 s whole, 161 s a png, 335 s from start to the
+  first png, 41 s to close.
+- chin_rough_laugh_stills.sh, chin_trace.sh: the rough laugh's two
+  stills and trace_box.py's trace of the chin's lower part of the
+  film laugh, for chin_depth_and_dark_band.py and
+  chin_band_lit_and_unlit.py.
+- jobs/fitted_scowl_stills_jobs.txt: the scowl at 26.3 on the fitted
+  files of the pair, f2, f2+m15 and f1 (stills_by_jobs.sh).
