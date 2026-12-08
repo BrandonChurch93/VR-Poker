@@ -1,0 +1,272 @@
+{
+ "what": "B2966 (the 54 px): trial r3 of rough under /tmp, NOT landed, named to no one = trial r1 (points_moves_filled_from_around.py on the candidate sha256 1e80142c) with lining points 3163 and 6614 put 1.5 mm behind their loop points at the laugh (lining_ring_stands_behind_the_loop.py); sha256 7554113d. Read by box_px_what.py on gl, 26.3, 1600x900.",
+ "readings": {
+  "r3_laugh": {
+   "headSha256": "7554113d082f9e519717b0da379f3b6425681b10554b393beb38a3d3eefc1a86",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "skinDrawnInsideTheOpening": {
+    "px": 33,
+    "groups": [
+     {
+      "px": 12,
+      "box": [
+       730,
+       543,
+       736,
+       553
+      ]
+     },
+     {
+      "px": 9,
+      "box": [
+       726,
+       533,
+       729,
+       539
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 5,
+    "rowsWithTheMostPx": {
+     "3800": 6,
+     "3799": 6,
+     "3769": 4,
+     "3796": 4,
+     "1131": 4,
+     "1130": 3,
+     "3911": 2,
+     "3912": 2
+    }
+   },
+   "theOpening": {
+    "box": [
+     724,
+     524,
+     876,
+     595
+    ],
+    "px": 7267
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2048,
+    "the skin": 347,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   }
+  },
+  "r3_widest": {
+   "headSha256": "7554113d082f9e519717b0da379f3b6425681b10554b393beb38a3d3eefc1a86",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "skinDrawnInsideTheOpening": {
+    "px": 54,
+    "groups": [
+     {
+      "px": 23,
+      "box": [
+       750,
+       578,
+       758,
+       588
+      ]
+     },
+     {
+      "px": 12,
+      "box": [
+       755,
+       619,
+       761,
+       623
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       758,
+       589,
+       759,
+       597
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       754,
+       613,
+       758,
+       617
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       779,
+       631,
+       782,
+       632
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 6,
+    "rowsWithTheMostPx": {
+     "2887": 9,
+     "1082": 6,
+     "3769": 6,
+     "3781": 6,
+     "3778": 6,
+     "3822": 4,
+     "6381": 4,
+     "3882": 2
+    }
+   },
+   "theOpening": {
+    "box": [
+     749,
+     560,
+     852,
+     637
+    ],
+    "px": 6067
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 3857,
+    "the head's own lining": 1497,
+    "the skin": 735,
+    "no triangle": 206,
+    "a skin row from under the skin at rest, no skin close behind": 16
+   }
+  },
+  "r3_jaw1": {
+   "headSha256": "7554113d082f9e519717b0da379f3b6425681b10554b393beb38a3d3eefc1a86",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "skinDrawnInsideTheOpening": {
+    "px": 10,
+    "groups": [
+     {
+      "px": 5,
+      "box": [
+       778,
+       607,
+       783,
+       608
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       784,
+       608,
+       788,
+       610
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 9,
+    "rowsWithTheMostPx": {
+     "1131": 5,
+     "1130": 3,
+     "1132": 2
+    }
+   },
+   "theOpening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4400
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2974,
+    "the skin": 1071,
+    "the head's own lining": 997,
+    "no triangle": 300,
+    "a pair's row": 17,
+    "a skin row from under the skin at rest, no skin close behind": 1,
+    "a row that lies under the skin at rest": 1
+   }
+  }
+ },
+ "against": {
+  "candidate_laugh_px": 54,
+  "r1_laugh_px": 33,
+  "r2_laugh_px": 34
+ },
+ "traceOfTheCorner_box_716,526,746,566_onR3": {
+  "pxWithNoTriangle": [
+   [
+    734,
+    553
+   ],
+   [
+    735,
+    554
+   ],
+   [
+    735,
+    555
+   ],
+   [
+    736,
+    556
+   ]
+  ],
+  "litLiningRowsWithTheMostPx": {
+   "8839": 8,
+   "7940": 6,
+   "7939": 5,
+   "7941": 4
+  },
+  "skinRows": {
+   "3800": 11,
+   "3799": 7
+  }
+ },
+ "read": "r3 has the same 33 px and groups as r1 and 4 px with no triangle that r1 has not: the ring step is not kept. On r1 the 12 px at 730..736 x 543..553 (rows 3800, 3799) lie between lit lining px of rows 7939, 7940, 7941 (points 6513, 6612, 3163, 6614, 3164) and the opening; the 9 px at 726..729 x 533..539 are rows 3769 and 3796 (points 447, 355, 419; 2805, 6594, 2807).",
+ "twins": "places shared by two or more points of the head's draw: 713; places whose points part at the laugh by over 0.01 mm: 28, all round the eyes (the lids' lining), none at the mouth, the same on the landed rough, the candidate and r1"
+}
