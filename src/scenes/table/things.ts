@@ -132,9 +132,20 @@ export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
  * table no farther than `takesM` from its place, and going no faster than `slideSpeed` (it is not on a way of
  * its own: knocked, pushed), slides into its seat at `slideSpeed` (`drawToSeat`, each tick before the things
  * are stepped). `takesM` and `slideSpeed` are the table's builder's numbers, read from no picture.
+ *
+ * PUT, NOT THROWN (the lead's B3960 (1): "let go within 40 mm of its seat and the hand led level away at once
+ * at 5, 10, 20 and 60 mm a tick, the bowl ends in its seat after 240 ticks"). What a hand lets go leaves with
+ * the mean of the hand's last four ticks (queries.ts, throwOf), so a hand that opens and is led away on the
+ * same tick gave the bowl a quarter of its speed (MEASURED: 0.15 m/s at 10 mm a tick, 0.90 m/s at 60; from
+ * 30 mm off the bowl ended 48.0 and 181.5 mm from its place). The bowl let go over its seat (`nearItsSeat`: no
+ * farther than `takesM` from its place, flat) by a hand that stood until that tick (the mean of the ticks
+ * before it no faster than `slideSpeed`, flat) is put: it leaves with the ticks before only, the tick of the
+ * opening counted as standing (queries.ts, putAtSeat). A hand that moved before it opened throws as ever.
  */
 export const BOWL_SEAT = { nearM: 0.005, holdsUnder: 0.6, stillSpeed: 0.001, takesM: 0.04, slideSpeed: 0.15 };
 const BOWL_SEAT_AT = placeOf("peanut_bowl").parts[0]!.at;
+/** Is this the bowl of peanuts, upright, no farther than `takesM` from its seat, flat (in a hand or not, at any height)? */
+export const nearItsSeat = (t: Thing): boolean => t.kind === "peanut_bowl" && !tipped(t) && hyp2(t.p[0] - BOWL_SEAT_AT[0], t.p[2] - BOWL_SEAT_AT[1]) <= BOWL_SEAT.takesM;
 export const inItsSeat = (t: Thing): boolean =>
   t.kind === "peanut_bowl" && t.where === "table" && t.heldBy === null && !tipped(t) &&
   t.p[0] - BOWL_SEAT_AT[0] <= BOWL_SEAT.nearM && BOWL_SEAT_AT[0] - t.p[0] <= BOWL_SEAT.nearM &&
