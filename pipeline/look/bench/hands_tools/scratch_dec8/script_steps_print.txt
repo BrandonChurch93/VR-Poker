@@ -1,0 +1,18 @@
+A SCRIPTED SOURCE'S WRIST, EVERY TICK IT STEPS OVER 60 MM (the lead's B3634 (2)). Dec 8. Numbers, no row.
+Tool: pipeline/look/bench/hands_tools/script_steps.ts (npx tsx ... --seed <n> --out <file>), on agent/blender-hands e2f7bfcc. The step is the source's wrist as the hands' system has it (moreOf(world).<side>.real) from one tick to the next; in the frame = the wrist or the grip's point inside the seat's lens (70 degrees upright, 16 by 9) from the head as the world has it, on the tick before or the tick of the step.
+
+THE MADE-UP PLAYER'S HANDS, preset hand.whole (one whole hand from the night's first ante and on into the next), 9,300 ticks a seed:
+  seed 1987: 0 ticks over 60 mm; the most in one tick: left 34.3 mm, right 32.8 mm
+  seed 2: 0 ticks over 60 mm; the most in one tick: left 34.9 mm, right 32.5 mm
+  seed 5: 0 ticks over 60 mm; the most in one tick: left 38.7 mm, right 37.6 mm
+  seed 9: 0 ticks over 60 mm; the most in one tick: left 36.6 mm, right 38 mm
+  beside the four, preset review.hand, seed 1987, 9,300 ticks: 0 ticks over 60 mm; the most left 36.8, right 35.5 mm
+
+BESIDE WHAT WAS ASKED, the shop's house card by hand (src/shop/cardhands.ts, not the hands' script), seed 1987:
+  shop.card.in-hand, 960 ticks: tick 1 (the take's tick 1), left hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (-0.25, -0.96) of the frame's half width and height
+  shop.card.in-hand, 960 ticks: tick 1 (the take's tick 1), right hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (0.25, -0.96) of the frame's half width and height
+  shop.card.held, 480 ticks: tick 1 (the take's tick 1), left hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (-0.25, -0.96) of the frame's half width and height
+  shop.card.held, 480 ticks: tick 1 (the take's tick 1), right hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (0.25, -0.96) of the frame's half width and height
+  shop.card.where-it-lies, 720 ticks: tick 1 (the take's tick 1), left hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (-0.25, -0.96) of the frame's half width and height
+  shop.card.where-it-lies, 720 ticks: tick 1 (the take's tick 1), right hand, 120.9 mm (drawn 120.9 mm), no line in play, before out, after in (0.25, -0.96) of the frame's half width and height
+  That is the take's first tick in each: both wrists go 120.9 mm from where the world has them at the start to the script's rest, at the frame's lower edge (0.96 of the way down).
