@@ -20,6 +20,14 @@
 //        picture inside the box of his head (the box round the solid's skin as the seat sees it);
 //   (a2) the band is unbroken from the cuff to the picture's edge: no point of the thinned stretch is in the picture
 //        at all.
+//
+// TWO ROWS. A night in node draws no man, so the port hands the sleeve no head to go round and its line runs to the
+// seat. In the browser the sleeve's line is turned clear of his head as it is drawn (sleeve.ts, clearOfHeads), and a
+// mend that met the first row alone still left the band ending in mid-air over the felt on a drawn still (MEASURED,
+// trial edd960f3, 11:14 PM MT). So the second row reads the same night with the head and the wrist as the browser
+// had them on that tick: DRAWN below, copied from the record beside the still of
+// pipeline/look/bench/hands_tools/head_press.mjs (rough, 1360x765, the heads' tree, held tick 399).
+//
 // What this file does not read: the hand's skin that shows from the seat (the lead's (b): a count of pixels, printed
 // by pipeline/look/bench/hands_tools on a drawn still), and whether a man's head hides the sleeve.
 import { describe, expect, it } from "vitest";
@@ -34,6 +42,11 @@ import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 
 type Ball = Extract<Solid, { kind: "ball" }>;
+/** Sal's head as drawn and the right wrist held on it, from the record of the still (pressed.headDrawn, pressed.rightWrist). */
+const DRAWN = {
+  head: { p: [0.0342358967021479, 1.1621259275285574, -0.6435238644821785] as Vec3, q: [0.2567240633934654, 0.12265073587796277, -0.03286416562958305, 0.9581072481099461] as [number, number, number, number], half: [0.1643, 0.2429, 0.1821] as Vec3 },
+  wrist: [0.0677944, 1.4084779, -0.5329576] as Vec3,
+};
 const ASPECT = 16 / 9;
 const LEAD = 20;
 const HOLD = 400;
@@ -75,7 +88,10 @@ const boxOf = (world: Readonly<World>, b: Ball): { x0: number; x1: number; y0: n
 };
 
 describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))", () => {
-  it("the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399: no point of the sleeve's thinned stretch is in the seat's picture, in the box of his head or anywhere", async () => {
+  it.each([
+    ["no head drawn (the night as node has it)", false],
+    ["his head and the wrist as the browser drew them", true],
+  ] as const)("the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399, %s: no point of the sleeve's thinned stretch is in the seat's picture, in the box of his head or anywhere", async (_name, drawn) => {
     await readTheList();
     const night = startNight({ preset: "night.later", seed: 1987 });
     const world = night.engine.world as World;
@@ -115,9 +131,9 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
       keep();
     }
     night.engine.step(1); // held tick 399
-    const b = headOf(world);
-    const heads = tablePort.headsDrawn?.(world) ?? [];
-    const at = world.hands.right.wrist;
+    const b: Ball = drawn ? { ...headOf(world), c: DRAWN.head.p, r: Math.max(...DRAWN.head.half), q: DRAWN.head.q, half: DRAWN.head.half } : headOf(world);
+    const heads = drawn ? [{ c: b.c, r: b.r, q: b.q, half: b.half }] : (tablePort.headsDrawn?.(world) ?? []);
+    const at = { p: drawn ? DRAWN.wrist : world.hands.right.wrist.p, q: world.hands.right.wrist.q };
     const wrist: ArmPose = { p: [at.p[0], at.p[1], at.p[2]], q: [at.q[0], at.q[1], at.q[2], at.q[3]], heads };
     const was = before.map((x) => ({ ...x, heads }));
     const box = boxOf(world, b);
@@ -144,7 +160,7 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
     const cap = armEnd("right", wrist, config, 24, SLEEVE.endM, was);
     const capAt = inFrame(world, cap.middle);
     console.log(
-      `[sleeve-reach] the crown, seed 1987, held tick 399 (the solid ${b.q && b.half ? "an ellipsoid" : "a ball"}): the wrist ${far(at.p, eye).toFixed(3)} m from the eyes, the sleeve ${SLEEVE.endM} m long; ` +
+      `[sleeve-reach] the crown, seed 1987, held tick 399 (${drawn ? "his head and the wrist as drawn in the browser" : `no head drawn, the solid ${b.q && b.half ? "an ellipsoid" : "a ball"}`}): the wrist ${far(at.p, eye).toFixed(3)} m from the eyes, the sleeve ${SLEEVE.endM} m long; ` +
         `of ${points} points of the thinned stretch ${inPicture} in the seat's picture, ${inBox} of them in the box of his head (x ${box.x0.toFixed(3)} to ${box.x1.toFixed(3)}, y ${box.y0.toFixed(3)} to ${box.y1.toFixed(3)}); ` +
         `the end cap's middle at x ${capAt.x.toFixed(3)}, y ${capAt.y.toFixed(3)}, ${capAt.ahead.toFixed(3)} m ahead of the eyes, ${far(cap.middle, eye).toFixed(3)} m from them; ` +
         `the first ring from the cuff with no point in the picture: ${Number.isNaN(leaves) ? "none (the band ends inside the picture)" : `${leaves.toFixed(2)} m up the built sleeve`}`,
