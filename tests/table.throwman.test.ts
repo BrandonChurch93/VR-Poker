@@ -623,6 +623,9 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // A HELD THING THROUGH HIS POST UNDER HIS SHOULDERS (the table's list, Dec 8, 2026). Under his shoulders a man
   // is his post, and a held thing's way round (heldRound) went round heads only: the hand through his seat's
   // axis put the thing at the post's far side in one tick. The bars are the row's above, at his head.
+  // Round his post it goes at 2.3 times the hand's, not the bar's own 2.5 (the lead's B3569 (3)): MEASURED at
+  // 20 mm a tick, at 2.5 times this camera's step read 50.9 mm and the fan's 52.3 mm against 50; at 2.4 times
+  // the fan's read 50.3 mm. No bar moved.
   it("carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear", () => {
     const lines: string[] = [];
     const got: { said: string; speed: number; g: ReturnType<typeof carriedPast> }[] = [];
@@ -635,6 +638,33 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       }
     }
     console.log(`MEASURED a camera held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.most, `${said}: its largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+      expect(g.offMost, `${said}: from the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // LOWERED THROUGH HIS SHOULDERS' LINE INSIDE HIS POST (the table's list, Dec 8, 2026). Over his shoulders a man
+  // is his head only, and a leaning head is not over his seat: a held thing stands over his post untouched, and on
+  // the tick its underside comes under his shoulders `keepOut` puts it out at his post's side. The bars are those
+  // of the row above, at his post under an upright head at 0.9 and 1.0 m.
+  /** The carries that come down through his shoulders' line inside his post: his head, and the height at his seat's axis. */
+  const SHOULDER_CARRIES: readonly (readonly [string, Drawn, number])[] = [["upright", UPRIGHT, 1.1], ["leaning", LEANING, 1.1], ["leaning", LEANING, 1.0]];
+  it("lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof carriedPast> }[] = [];
+    for (const [name, d, h] of SHOULDER_CARRIES) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = carriedPast(d, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `${name}, through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks; away from a hand clear of him on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED a camera held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
     for (const { said, speed, g } of got) {
       expect(g.most, `${said}: its largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
       expect(g.offMost, `${said}: from the hand at the most`).toBeLessThanOrEqual(0.4);
@@ -830,6 +860,9 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // 2026). Under his shoulders a man is his post (things.ts, keepOut), and the fan's way round (heldRound) went
   // round heads only: carried through his seat's axis the fan was put at the post's far side in one tick, as it
   // was at his head before the fan's mend. The bars are the fan's own, of the row above.
+  // THE PACE ROUND HIS POST (the lead's B3543 (2), B3569 (3)): 2.3 times the hand's (HELD_ROUND.postPace 1.15 on
+  // the 2 times of his head), not the bar's own 2.5. MEASURED at 20 mm a tick: at 2.5 times the fan's step read
+  // 52.3 mm and the camera's 50.9 mm against 50; at 2.4 times the fan's read 50.3 mm. No bar moved.
   it("the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear", () => {
     const lines: string[] = [];
     const got: { said: string; speed: number; g: ReturnType<typeof fanCarriedPast> }[] = [];
@@ -842,6 +875,31 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       }
     }
     console.log(`MEASURED the fan held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.parted, `${said}: a card, parted from the middle card`).toBeLessThanOrEqual(0.005);
+      expect(g.offMost, `${said}: from where it sits by the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 60000);
+
+  // THE FAN LOWERED THROUGH HIS SHOULDERS' LINE INSIDE HIS POST: the same carries as the camera's row above
+  // (SHOULDER_CARRIES), the bars those of the fan's row at his post.
+  it("the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past: no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; never over 0.4 m from where it sits by the hand; at the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanCarriedPast> }[] = [];
+    for (const [name, d, h] of SHOULDER_CARRIES) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = fanCarriedPast(d, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `${name}, through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: the middle card's largest step ${(g.most * 1000).toFixed(1)} mm; from where it sits by the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; a card's middle in his head on ${g.inHead} ticks; parted from the middle card by ${(g.parted * 1000).toFixed(1)} mm at the most; away from a hand clear of him on ${g.clearTicks} ticks; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED the fan held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
     for (const { said, speed, g } of got) {
       expect(g.n, `${said}: cards in the fan`).toBe(5);
       expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
