@@ -1,7 +1,7 @@
 {
  "tool": "pipeline/heads/donnie/tripo/wedge_and_dash_px.py",
  "checkout": {
-  "commit": "218a04c9b5c769fb81a86b63f348f16b11f61a3f",
+  "commit": "833c34bbd759819464d176353bc094f83bd83de9",
   "filesThatDifferFromTheCommit": 0
  },
  "still": "NAME.rough.x3.rest.rest.png: rest, 26.3 handed to the camera, 1920x1080",
@@ -31,7 +31,7 @@
    "his": {
     "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
     "drawer": "swiftshader",
-    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "pagesFilesThatDifferFromTheCommit": 0,
     "stillSha256": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
     "wedge": {
@@ -74,11 +74,11 @@
     }
    },
    "head": {
-    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
     "drawer": "swiftshader",
-    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "pagesFilesThatDifferFromTheCommit": 0,
-    "stillSha256": "5d65e9734f29b1c2d4d85d5e187db7821905df7851f679c24417c0f16a5ef343",
+    "stillSha256": "045d0a241610cc2f0b80e728af8e5ac926fb6ccf54705d2de032cdc1d82c3773",
     "wedge": {
      "px": 187,
      "lum_mean": 116.33,
@@ -247,7 +247,7 @@
    "his": {
     "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
     "drawer": "gl",
-    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "pagesFilesThatDifferFromTheCommit": 0,
     "stillSha256": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
     "wedge": {
@@ -290,11 +290,11 @@
     }
    },
    "head": {
-    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
     "drawer": "gl",
-    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesCommit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "pagesFilesThatDifferFromTheCommit": 0,
-    "stillSha256": "0614e34ce02547ed9da908928bf8b99ed8ca02129207b8fc192cec5de5f783f3",
+    "stillSha256": "9fb995483488e87397e95459019df43570a77abfe088fb93fdf118cb64f43ebc",
     "wedge": {
      "px": 187,
      "lum_mean": 116.31,
