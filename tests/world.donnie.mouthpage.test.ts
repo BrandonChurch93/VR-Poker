@@ -31,6 +31,25 @@
 //     light 0.77 to 0.78 and 0.72 to 0.75; outer columns' height over the inner ones' 0.44 to 0.45 and 0.49 to 0.53,
 //     printed here with no bar). Their builder's proposal, the lead's to set.
 //
+// (5) THE ROW'S OWN LIGHT (B3215 (4)(b)): the mean Lum of the row over its outline, as lit, no more than the copy's 155
+//     (readers ka7 and tz4 on sheets m140 and m145: 153 and 155 against 201 to 219 in the built cells; their builder's
+//     read of the copy 155 to 156). Printed beside it with no bar: the same px on the paint-alone picture, which says
+//     how much of the lit number is the teeth's own colour before any lamp.
+//
+// THE OUTLINE (B3249 (1), lead, Dec 7, 2026, 10:23 PM MT: "yes; the reader alone, no bar touched"). The row's outline
+// is drawn: a third picture with his teeth_upper draw in flat white and every other draw of his head in flat black
+// (each with its own picture kept, for what it cuts away). As first written the outline was the paint-alone px over
+// Lum 0.55 of 255 with saturation under 0.3, which hangs on the teeth's own colour: a row as dark as the copy's (Lum
+// 155) with shaded ends loses px from it (a trial at teethLight 0.55: 1,621 px for 1,766, the row's light 183.3 for
+// 174.4, the left's fall 0.975 for 0.773). DONNIE_MOUTHPAGE_OUTLINE=paint reads by that first outline still. The
+// tree's pair of dd5f0699 by both, paint | node: rough 1,981 px | 2,047 px, level run 32 | 37 px, ends' height 0.838
+// and 1.000 | 0.869 and 0.983, fall 0.773 and 0.809 | 0.783 and 0.560, row's light 196.9 | 193.5, dark over the tops
+// 476 | 644 px, slits 12 | 11 columns, ends' light 0.991 and 0.804 | 0.974 and 0.774; film 2,465 | 2,533 px, level run
+// 13 | 14 px, ends' height 0.904 and 0.934 | 0.915 and 0.995, fall 0.758 and 0.615 | 0.763 and 0.601, row's light
+// 177.0 | 174.2, dark over the tops 242 | 302 px, slits 8 | 9 columns, ends' light 1.021 and 0.811 | 1.012 and 0.782.
+// No bar is moved; the rows red by the one are red by the other, but for rough's fall into the corners, whose red
+// side changes (the right by paint, the left by node).
+//
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
 import { describe, expect, it } from "vitest";
@@ -70,6 +89,8 @@ const END_FALL_COLUMNS = 5;
 const END_FALL_PX = 20;
 const END_FALL_LEFT_BAR = 0.78;
 const END_FALL_RIGHT_BAR = 0.75;
+/** B3215 (4)(b): the copy's upper row, mean Lum over its outline (readers ka7 and tz4: 153 and 155). */
+const ROW_LUM_BAR = 155;
 
 interface Read {
   columns: number;
@@ -77,6 +98,7 @@ interface Read {
   last: number;
   outlinePx: number;
   rowLight: number;
+  rowPaint: number;
   rowMedian: number;
   darkOverTops: number;
   darkColumns: number;
@@ -84,7 +106,7 @@ interface Read {
   darkAboveOutline: number;
   slits: number[];
   slitsUnder07: number;
-  ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number };
+  ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number; outerColumns: number; leftOuterTall: number; rightOuterTall: number };
   edge: { levelRun: number; fromX: number; y: number; lowPoints: number };
   fall: { leftOuterLight: number; leftInnerLight: number; rightOuterLight: number; rightInnerLight: number; leftOuterTall: number; leftInnerTall: number; rightOuterTall: number; rightInnerTall: number };
   meshesSwapped: number;
@@ -126,7 +148,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
       await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
       await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
-      const read = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number; fallColumns: number; fallPx: number }): Promise<Read> => {
+      const read = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number; fallColumns: number; fallPx: number; outline: string }): Promise<Read> => {
         /* eslint-disable @typescript-eslint/no-explicit-any */
         const win = window as any;
         const api = win.vrPoker;
@@ -161,6 +183,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           return g.getImageData(0, 0, c.width, c.height).data;
         };
         let lamps: Uint8ClampedArray, paint: Uint8ClampedArray; let meshesSwapped = 0;
+        let mask: Uint8ClampedArray | null = null;
         const swapped: [any, any][] = [];
         try {
           lamps = await pixels(api.still("eyes"));
@@ -172,6 +195,17 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
             meshesSwapped++;
           });
           paint = await pixels(api.still("eyes"));
+          if (a.outline === "node") {
+            let upperDraws = 0;
+            for (const [o, was] of swapped) {
+              const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper";
+              if (up) upperDraws++;
+              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: up ? 0xffffff : 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alphaTest ?? 0, toneMapped: false });
+              o.material = Array.isArray(was) ? was.map(flat) : flat(was);
+            }
+            if (!upperDraws) throw new Error("no teeth_upper draw under donnie_head_mount");
+            mask = await pixels(api.still("eyes"));
+          }
         } finally {
           for (const [o, mat] of swapped) o.material = mat;
           meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
@@ -179,6 +213,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         const WW = 1600;
         const lum = (d: Uint8ClampedArray, x: number, y: number): number => { const i = (y * WW + x) * 4; return 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!; };
         const tooth = (x: number, y: number): boolean => {
+          if (mask) return lum(mask, x, y) > 127;
           const i = (y * WW + x) * 4; const r = paint[i]!, g = paint[i + 1]!, b = paint[i + 2]!;
           const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
           return lum(paint, x, y) > 0.55 * 255 && (hi - lo) / (hi + 1e-6) < 0.3;
@@ -188,16 +223,16 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (tooth(x, y)) { yMin = Math.min(yMin, y); yMax = Math.max(yMax, y); }
         const yMid = (yMin + yMax) >> 1;
         const cols: { x: number; top: number; end: number; light: number }[] = [];
-        let outlinePx = 0, lightSum = 0;
+        let outlinePx = 0, lightSum = 0, paintSum = 0;
         for (let x = x0; x < x1; x++) {
           let top = -1;
           for (let y = y0; y < y1; y++) if (tooth(x, y)) { top = y; break; }
           if (top < 0 || top > yMid) continue;
           let end = top; while (end + 1 < y1 && tooth(x, end + 1)) end++;
-          let s = 0; for (let y = top; y <= end; y++) s += lum(lamps, x, y);
+          let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -218,6 +253,9 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           return { light: s / Math.max(1, n), tall: n / Math.max(1, to - from) };
         };
         const left = band(0, sixth), right = band(cols.length - sixth, cols.length), middle = band(third, cols.length - third);
+        // the outermost 8 in 100 of the columns at each end (the readers' "ends" on sheets m130 and m145), height alone
+        const outer = Math.max(1, Math.round(cols.length * 0.08));
+        const leftOuter = band(0, outer), rightOuter = band(cols.length - outer, cols.length);
         // the lower edge: the longest run of neighbouring columns whose last tooth px stands on one y, and the count of its low points
         // (a column, or a level run of them, with a higher edge at both sides)
         let levelRun = 0, runFromX = 0, runY = 0, lowPoints = 0;
@@ -236,13 +274,13 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         return {
           fall: { leftOuterLight: +lo.light.toFixed(1), leftInnerLight: +li.light.toFixed(1), rightOuterLight: +ro.light.toFixed(1), rightInnerLight: +ri.light.toFixed(1), leftOuterTall: +lo.tall.toFixed(1), leftInnerTall: +li.tall.toFixed(1), rightOuterTall: +ro.tall.toFixed(1), rightInnerTall: +ri.tall.toFixed(1) },
           edge: { levelRun, fromX: runFromX, y: runY, lowPoints },
-          ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1) },
-          columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
+          ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1), outerColumns: outer, leftOuterTall: +leftOuter.tall.toFixed(1), rightOuterTall: +rightOuter.tall.toFixed(1) },
+          columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
         };
         /* eslint-enable @typescript-eslint/no-explicit-any */
-      }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX });
+      }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX, outline: process.env.DONNIE_MOUTHPAGE_OUTLINE === "paint" ? "paint" : "node" });
       return { read, head: trial ? `the trial head ${trial}` : "the tree's own head" };
     } finally {
       await ctx.close();
@@ -285,6 +323,7 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
     }, 480_000);
     it(`${tier}: the lower edge of his upper row runs level for no more px than the copy's (${LEVEL_RUN_BAR} px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)`, async () => {
       const { read: r, head } = await of(tier);
+      console.log(`[mouthpage] ${tier} outline: ${process.env.DONNIE_MOUTHPAGE_OUTLINE === "paint" ? "the paint-alone px over Lum 0.55" : "the teeth_upper draw in flat white"}, ${r.outlinePx} px in ${r.columns} columns`);
       console.log(`[mouthpage] ${tier} lower edge on ${head}: longest level run ${r.edge.levelRun} px (x ${r.edge.fromX - BOX.x0} to ${r.edge.fromX - BOX.x0 + r.edge.levelRun - 1}, y ${r.edge.y - BOX.y0}), ${r.edge.lowPoints} low points, ${r.columns} columns`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.edge.levelRun, `the lower edge runs level for ${r.edge.levelRun} px from x ${r.edge.fromX - BOX.x0} at y ${r.edge.y - BOX.y0}, with ${r.edge.lowPoints} low points along the row`).toBeLessThanOrEqual(LEVEL_RUN_BAR);
@@ -293,7 +332,7 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       const { read: r, head } = await of(tier);
       const e = r.ends;
       const left = +(e.leftTall / Math.max(1, e.middleTall)).toFixed(3), right = +(e.rightTall / Math.max(1, e.middleTall)).toFixed(3);
-      console.log(`[mouthpage] ${tier} ends' height on ${head}: left ${e.leftTall} px, right ${e.rightTall} px, middle ${e.middleTall} px: ${left} and ${right} of the middle (bars ${END_TALL_LEFT_BAR} and ${END_TALL_RIGHT_BAR}), ${e.columns} columns a band`);
+      console.log(`[mouthpage] ${tier} ends' height on ${head}: left ${e.leftTall} px, right ${e.rightTall} px, middle ${e.middleTall} px: ${left} and ${right} of the middle (bars ${END_TALL_LEFT_BAR} and ${END_TALL_RIGHT_BAR}), ${e.columns} columns a band; no bar: the outermost ${e.outerColumns} columns (8 in 100 of the row) ${e.leftOuterTall} and ${e.rightOuterTall} px: ${(e.leftOuterTall / Math.max(1, e.middleTall)).toFixed(2)} and ${(e.rightOuterTall / Math.max(1, e.middleTall)).toFixed(2)} of the middle (the lead's aim for the trial 0.45 to 0.55, B3215 (4)(a); the copy by their builder's read 0.39 and 0.64 to 0.65)`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_TALL_LEFT_BAR, right: right <= END_TALL_RIGHT_BAR }, `the end bands stand ${left} (left) and ${right} (right) of the middle's height`).toEqual({ left: true, right: true });
     }, 480_000);
@@ -304,6 +343,13 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       console.log(`[mouthpage] ${tier} fall into the corners on ${head}: light, lum of 255, left ${f.leftOuterLight} over ${f.leftInnerLight}, right ${f.rightOuterLight} over ${f.rightInnerLight}: ${left} and ${right} (bars ${END_FALL_LEFT_BAR} and ${END_FALL_RIGHT_BAR}); no bar: the outer columns' height over the inner ones' ${(f.leftOuterTall / Math.max(1, f.leftInnerTall)).toFixed(2)} and ${(f.rightOuterTall / Math.max(1, f.rightInnerTall)).toFixed(2)} (${f.leftOuterTall} over ${f.leftInnerTall} px, ${f.rightOuterTall} over ${f.rightInnerTall} px; the copy 0.44 to 0.45 and 0.49 to 0.53)`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_FALL_LEFT_BAR, right: right <= END_FALL_RIGHT_BAR }, `the light at the row's outermost columns stands ${left} (left) and ${right} (right) of the light ${END_FALL_PX} px further in`).toEqual({ left: true, right: true });
+    }, 480_000);
+    it(`${tier}: his upper row as lit is no lighter than the copy's (a mean Lum of ${ROW_LUM_BAR} over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b))`, async () => {
+      const { read: r, head } = await of(tier);
+      const lit = +(r.rowLight * 255).toFixed(1), paint = +(r.rowPaint * 255).toFixed(1);
+      console.log(`[mouthpage] ${tier} row's light on ${head}: as lit a mean Lum of ${lit} over ${r.outlinePx} px (bar ${ROW_LUM_BAR}); no bar: the same px with the paint alone ${paint}, the lit over the paint ${(lit / Math.max(1, paint)).toFixed(2)}`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(lit, `the upper row as lit stands at a mean Lum of ${lit} (its paint alone ${paint})`).toBeLessThanOrEqual(ROW_LUM_BAR);
     }, 480_000);
   }
 });
