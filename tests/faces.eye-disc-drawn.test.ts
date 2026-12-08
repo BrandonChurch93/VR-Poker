@@ -573,9 +573,9 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         }
       }, 180_000);
 
-      // B3014 (3) / B3015 / B3029 (1): film Donnie nose-sum is NOT MET (built 3.0 px vs <= 2.5 px bar on
-      // db9ba1f1: picL +9.0 px toward nose, picR -6.0 px away; threshold 7aff8c2ef and bar 2.5 stay;
-      // Donnie's head's builder mends it). Rough passes at 2.0 px.
+      // B3059 (2c): film Donnie nose-sum is NOT MET (built 3.0 px vs <= 2.5 px bar on db9ba1f1:
+      // picL +9.0 px toward nose, picR -6.0 px away; threshold 7aff8c2ef and bar 2.5 stay;
+      // the aim, the faces' owner, B3059). Rough passes at 2.0 px.
       const donnieNoseTest = tier === "film" ? it.fails : it;
       donnieNoseTest(`Donnie (${tier}): two discs' steps toward the nose add up to <= 2.5 px (B2295 (2))`, () => {
         expect(donnie.picLeft.discW, `${tier} Donnie picL disc visible`).toBeGreaterThan(10);

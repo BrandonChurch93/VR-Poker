@@ -894,6 +894,7 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       browDownRight: 0.0,
       noseSneerLeft: 0.14,
       noseSneerRight: 0.14,
+      sal_laughUpperLip: 0.65,
     },
     pulse: {
       jawOpen: 0.45,
@@ -901,6 +902,7 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       mouthLowerDownRight: 0.16,
       mouthUpperUpLeft: 0.12,
       mouthUpperUpRight: 0.12,
+      sal_laughUpperLip: 0.35,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
