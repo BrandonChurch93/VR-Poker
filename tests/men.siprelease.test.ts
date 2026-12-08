@@ -189,7 +189,8 @@ describe("the head's step while a sip gives the look back, over whole nights of 
 
 // THE WRISTS' STEPS AFTER `back` (the lead's B2182 (5), Dec 7, 2026: Donnie's far wrists; the seam with the men's
 // builder: before the grab his, after `back` the holds' builder's). The file is the tool's reading of every sip
-// whole and cut after each step at 13 turns of the look's shoulders on both tiers, held to the tree by
+// whole and cut after each step at 15 asked turns of the look's shoulders on both tiers (9 different yaws a man; 13
+// asked and 8 yaws, 52 rows, until the lead's B2979 (2) added Vince's -17 and Donnie's 19), held to the tree by
 // `npx tsx src/scenes/men/sipyaw.tool.ts --check`; this row reads the file and walks nothing. Each wrist's steps
 // stand in it by where in the sip they are drawn. The bar is the file's own, 60 mm in one drawn step.
 // MEASURED before Donnie's own release (SIP_RELEASE.Donnie in src/scenes/men/sip.ts), rough, the look's shoulders'
@@ -203,7 +204,7 @@ describe("the wrists' steps after `back` at every turn of the look (src/scenes/m
   const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; rows: YawRow[] };
   it("no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look", () => {
     expect(file.barMm).toBe(60);
-    expect(file.rows.length).toBe(52);
+    expect(file.rows.length).toBe(60);
     const over: string[] = [];
     for (const r of file.rows) for (const side of ["R", "L"] as const) {
       const w = r[side];

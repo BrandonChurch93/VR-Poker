@@ -147,8 +147,9 @@ describe("a sip cut by his rest after each of its steps goes to rest by the clip
 });
 
 // EVERY TURN OF THE LOOK, BY THE TOOL'S ROWS (Dec 7, 2026). The walk above stands at one turn of the look. The file
-// is the tool's reading of every sip whole and cut after each step at 13 turns of the look's shoulders from -20 to
-// +20 degrees, held to the tree by `npx tsx src/scenes/men/sipyaw.tool.ts --check` (in the men's builder's gate
+// is the tool's reading of every sip whole and cut after each step at 15 asked turns of the look's shoulders from
+// -20 to +20 degrees (9 different yaws a man: a look asked beyond his span stands at its end; 13 asked turns and 8
+// yaws until the lead's B2979 (2), which added Vince's -17 and Donnie's 19; the rows went from 52 to 60), held to the tree by `npx tsx src/scenes/men/sipyaw.tool.ts --check` (in the men's builder's gate
 // from this commit on; it was in none from 24f4926a to 286262e2, and the file stood stale there). This row reads
 // the file and walks nothing. The bar is the file's own, 60 mm (B843 (2)).
 // Donnie's right wrist is not in this row: its steps before the grab at 12.1, 15.9 and 20.0 degrees stood over the
@@ -161,7 +162,7 @@ describe("the wrists at every turn of the look, whole sips and sips cut after ea
   const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; rows: YawRow[] };
   it("no step of Vince's two wrists or of Donnie's left wrist is over 60 mm, on either tier, at any turn of the look", () => {
     expect(file.barMm).toBe(60);
-    expect(file.rows.length).toBe(52);
+    expect(file.rows.length).toBe(60);
     const over: string[] = [];
     const longest: Record<string, number> = {};
     for (const r of file.rows) for (const side of r.man === "Vince" ? (["R", "L"] as const) : (["L"] as const)) {
@@ -170,7 +171,7 @@ describe("the wrists at every turn of the look, whole sips and sips cut after ea
       longest[key] = Math.max(longest[key] ?? 0, w.longestMm);
       if (w.stepsOver > 0 || w.longestMm > file.barMm) over.push(`${r.man} ${r.tier} ${r.yawAtRest} ${side}: ${w.stepsOver} steps over ${file.barMm} mm, the longest ${w.longestMm} mm`);
     }
-    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, the longest wrist step over its 13 turns of the look: ${Object.entries(longest).map(([k, v]) => `${k} ${v} mm`).join("; ")}`);
+    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, the longest wrist step over its 15 asked turns of the look (9 different yaws a man): ${Object.entries(longest).map(([k, v]) => `${k} ${v} mm`).join("; ")}`);
     expect(over).toEqual([]);
   });
 });
