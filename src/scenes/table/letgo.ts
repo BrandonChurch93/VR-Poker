@@ -1917,6 +1917,90 @@ const wayMeetsAHead = (heads: HeadsSaid, from: Vec3, pts: readonly Pt[], half: n
   }
   return false;
 };
+/**
+ * THE REST STEP'S WAY FROM UNDER A HEAD (the lead's B3724 (2), Dec 8, 2026). A thing let go that lies where it
+ * may not stay under a man's leaning head (Sal's is over the felt at 0.93 m in a night), with a bought thing
+ * standing between it and its home, was lifted over that thing straight up through his head (MEASURED: your
+ * glass, the two cards and the refused keys, up to 19 of 27 places by Sal's edge, 6 ticks with the middle in
+ * his head). Its way is found from a place aside: at its own height, then from up to `lifts` lifts of `stepM`
+ * at its place, none into a head; a leg aside begun nearer a standing thing than a leg may come goes no nearer
+ * than it began (as at a man's post). The search is spread over the ticks after the one that found the way
+ * meets a head (asideStep: one lift a tick, and at most one way on from a place aside read in a tick), the
+ * thing lying where it is until a clear way is found; with none at any lift it lies there and the rest step
+ * tries again (LET_GO.tries). "A way that lifts a thing straight up through a head is never the answer."
+ */
+const REST_ASIDE = { lifts: 6, stepM: 0.03 } as const;
+const REST_ASIDE_PER = WAY_ASIDE.ways * WAY_ASIDE.rings;
+/** What a way takes the thing as (liftedWay's own reading): its reach and half height, and those the heads are read with. */
+const wayDimsOf = (t: Thing, to: Flat, endQ: Quat, heads: HeadsSaid): { r: number; half: number; hr: number; hh: number } => {
+  const ghost = ghostAt(t, to, endQ);
+  const turns = turnBetween(qUnit(t.q), qUnit(endQ)) > 1;
+  const size = kindOf(t.kind).size;
+  const ball = hyp3(size[0], size[1], size[2]) / 2;
+  const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
+  const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
+  const tight = headTopOnLeg(heads, t.p[0], t.p[1], t.p[2], t.p[0], t.p[1], t.p[2], half, r, LET_GO.sampleM) !== -Infinity;
+  return { r, half, hr: tight ? radiusOf(t) : r, hh: tight ? halfOf(t) : half };
+};
+/**
+ * One tick of the search from place number `c` on (a lift's `REST_ASIDE_PER` places, lift after lift). `way`:
+ * the clear way found. Else `next`: the place to go on from on the next tick, or -1 when no lift is left.
+ */
+const asideStep = (list: readonly Thing[], t: Thing, st: readonly Standing[], to: Flat, endQ: Quat, heads: HeadsSaid, c: number): { way: { pts: Pt[]; turnOn: number } | null; next: number } => {
+  const { r, half, hr, hh } = wayDimsOf(t, to, endQ, heads);
+  const from = t.p;
+  const railY = TABLE.feltY + TABLE.railRise;
+  const pass = Math.floor(c / REST_ASIDE_PER);
+  if (!(pass >= 0) || pass > REST_ASIDE.lifts) return { way: null, next: -1 };
+  const ay = from[1] + pass * REST_ASIDE.stepM;
+  if (pass > 0 && headTopOnLeg(heads, from[0], from[1], from[2], from[0], ay, from[2], hh, hr, LET_GO.sampleM) !== -Infinity) return { way: null, next: -1 };
+  const c0 = clearanceAt(st, from[0], from[2], r, ay - half);
+  for (let n = c - pass * REST_ASIDE_PER; n < REST_ASIDE_PER; n++) {
+    const k = Math.floor(n / WAY_ASIDE.ways) + 1;
+    const d = k * WAY_ASIDE.stepM;
+    const a = (2 * Math.PI * (n % WAY_ASIDE.ways)) / WAY_ASIDE.ways;
+    const q: Vec3 = [from[0] + d * Math.cos(a), ay, from[2] + d * Math.sin(a)];
+    if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
+    if (headTopOnLeg(heads, from[0], ay, from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
+    let clear = true;
+    for (let i = 1; i <= k && clear; i++) {
+      const x = from[0] + (q[0] - from[0]) * (i / k);
+      const z = from[2] + (q[2] - from[2]) * (i / k);
+      if (c0 >= LET_GO.standClearM ? !clearBy(st, x, z, r, LET_GO.standClearM, ay - half) : clearanceAt(st, x, z, r, ay - half) < c0 - 1e-9) clear = false;
+      else if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius && ay - half < railY + LET_GO.liftClearM) clear = false;
+    }
+    if (!clear) continue;
+    // The one way on read in this tick.
+    const on = liftedWay(list, t, st, to, endQ, heads, -Infinity, q);
+    if (wayMeetsAHead(heads, q, on.pts, half, r)) return { way: null, next: pass * REST_ASIDE_PER + n + 1 };
+    on.pts.unshift([q[0], q[1], q[2], 0]);
+    if (pass > 0) on.pts.unshift([from[0], ay, from[2], 0]);
+    return { way: { pts: on.pts, turnOn: on.turnOn < 0 ? -1 : on.turnOn + (pass > 0 ? 2 : 1) }, next: -1 };
+  }
+  return { way: null, next: pass < REST_ASIDE.lifts ? (pass + 1) * REST_ASIDE_PER : -1 };
+};
+/**
+ * The rest step's way over what stands between: begun now where it meets no head (and with no heads handed
+ * on, as ever). Where it would carry the thing through a head, no way is begun: the place it is to go to is
+ * kept (`letGoAside`) and stepLetGoRest searches from the next tick on. True when a way was begun.
+ */
+const startRestOver = (things: ThingsSlice, list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat }, heads: HeadsSaid | undefined): boolean => {
+  const st = standingOf(list, t);
+  if (!heads) {
+    const over = liftedWay(list, t, st, goal.at, goal.q);
+    startGoWay(things, t, over.pts, goal.q, over.turnOn);
+    return true;
+  }
+  // (`start` at its own place: over the heads on its level stretch, with no search aside in this tick.)
+  const over = liftedWay(list, t, st, goal.at, goal.q, heads, -Infinity, [t.p[0], t.p[1], t.p[2]]);
+  const dims = wayDimsOf(t, goal.at, goal.q, heads);
+  if (!wayMeetsAHead(heads, t.p, over.pts, dims.hh, dims.hr)) {
+    startGoWay(things, t, over.pts, goal.q, over.turnOn);
+    return true;
+  }
+  t.data.letGoAside = JSON.stringify({ at: goal.at, q: goal.q, c: 0 });
+  return false;
+};
 
 /**
  * Where a thing that cannot stay goes: its home if it is free; else the free place nearest its home and within
@@ -2284,7 +2368,7 @@ const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat
   return slideWay(st, [t.p[0], t.p[2]], goal.at, r);
 };
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew", "letGoAside"]) if (key in t.data) delete t.data[key];
 };
 /**
  * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
@@ -2351,9 +2435,25 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
       if ("letGoRest" in t.data) delete t.data.letGoRest;
       if ("letGoPlan" in t.data) delete t.data.letGoPlan;
       if ("letGoStamp" in t.data) delete t.data.letGoStamp;
+      if ("letGoAside" in t.data) delete t.data.letGoAside;
       continue;
     }
     if (t.where !== "table") { forget(t); continue; } // on the floor: the rule of the strays (queries.ts, bringBackStrays)
+    // Its way would go through a head (startRestOver): one tick of the search from a place aside (asideStep).
+    // It lies where it is until a clear way is found; with none at any lift, the next try begins after its rest.
+    if (typeof t.data.letGoAside === "string") {
+      const kept = JSON.parse(t.data.letGoAside) as { at: Flat; q: Quat; c: number };
+      const got = heads ? asideStep(things.list, t, standingOf(things.list, t), kept.at, kept.q, heads, kept.c) : null;
+      if (got && got.way) {
+        delete t.data.letGoAside;
+        went.push(t.id);
+        startGoWay(things, t, got.way.pts, kept.q, got.way.turnOn);
+      } else if (got && got.next >= 0) {
+        kept.c = got.next;
+        t.data.letGoAside = JSON.stringify(kept);
+      } else delete t.data.letGoAside;
+      continue;
+    }
     const home = homeOf(things, t);
     const atHome = home !== null && hyp2(t.p[0] - home.at[0], t.p[2] - home.at[1]) < 1e-4;
     const pastHisLine = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
@@ -2392,26 +2492,27 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
     t.data.letGoRule = refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(list, t) ?? "it lies free"}`;
-    went.push(t.id);
     if (isFlat(t)) {
       // The two cards: the way home of cards.ts, where it passes under no standing thing; else over them.
       const r = Math.max(reachOf(t), reachOf(ghostAt(t, goal.at, goal.q)));
-      if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) startHomeWay(things, t, goal.at, goal.q);
-      else {
+      if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) {
+        went.push(t.id);
+        startHomeWay(things, t, goal.at, goal.q);
+      } else {
         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
-        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
-        startGoWay(things, t, over.pts, goal.q, over.turnOn);
+        if (startRestOver(things, list, t, goal, heads)) went.push(t.id);
       }
       continue;
     }
     const way = plan && plan.way !== undefined ? plan.way : slideHomeOf(list, t, goal, tipsUp);
     if (tipsUp) t.data.tip = false;
     const there = ghostAt(t, goal.at, goal.q);
-    if (way) startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
-    else {
+    if (way) {
+      went.push(t.id);
+      startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
+    } else {
       t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
-      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
-      startGoWay(things, t, over.pts, goal.q, over.turnOn);
+      if (startRestOver(things, list, t, goal, heads)) went.push(t.id);
     }
   }
   return went;

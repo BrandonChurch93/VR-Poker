@@ -1,0 +1,56 @@
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index ae1be16f8..1e75b739b 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -268,16 +268,48 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
+   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
+   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
+   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+-  const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
++  let half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
++  // TRIAL: a held box is kept out by the reach of its own box as the hand turns it.
++  let radius = radiusOf(t);
++  if (kindOf(t.kind).shape === "box" && !isCard(t)) {
++    const size = kindOf(t.kind).size;
++    const a = size[0] / 2;
++    const b = size[1] / 2;
++    const c = size[2] / 2;
++    const qx = pose.q[0];
++    const qy = pose.q[1];
++    const qz = pose.q[2];
++    const qw = pose.q[3];
++    const r00 = (1 - 2 * (qy * qy + qz * qz)) * a;
++    const r01 = 2 * (qx * qy - qz * qw) * b;
++    const r02 = 2 * (qx * qz + qy * qw) * c;
++    const r10 = 2 * (qx * qy + qz * qw) * a;
++    const r11 = (1 - 2 * (qx * qx + qz * qz)) * b;
++    const r12 = 2 * (qy * qz - qx * qw) * c;
++    const r20 = 2 * (qx * qz - qy * qw) * a;
++    const r21 = 2 * (qy * qz + qx * qw) * b;
++    const r22 = (1 - 2 * (qx * qx + qy * qy)) * c;
++    const up = Math.abs(r10) + Math.abs(r11) + Math.abs(r12);
++    let out2 = 0;
++    for (let k = 0; k < 4; k++) {
++      const sb = k & 1 ? -1 : 1;
++      const sc = k & 2 ? -1 : 1;
++      const x = r00 + sb * r01 + sc * r02;
++      const z = r20 + sb * r21 + sc * r22;
++      if (x * x + z * z > out2) out2 = x * x + z * z;
++    }
++    if (up > half) half = up;
++    if (Math.sqrt(out2) > radius) radius = Math.sqrt(out2);
++  }
+   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
+-  const out = keepOut(pose.p, half, radiusOf(t), heads);
++  const out = keepOut(pose.p, half, radius, heads);
+   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
+   // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
+   // where the hand had it then. They hold only while it is still there.)
+   const d = t.data;
+   const lagging = d.roundX === t.p[0] && d.roundZ === t.p[2];
+   const ran = lagging ? HELD_ROUND.gain * hyp3(pose.p[0] - Number(d.roundHx), pose.p[1] - Number(d.roundHy), pose.p[2] - Number(d.roundHz)) : 0;
+-  const went = heads ? heldRound(heads, t.p, out, half, radiusOf(t), lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, null, pose.p, lagging ? Number(d.roundSide ?? 0) : 0) : 0;
++  const went = heads ? heldRound(heads, t.p, out, half, radius, lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM, null, pose.p, lagging ? Number(d.roundSide ?? 0) : 0) : 0;
+   if (went !== 0) {
+     d.roundSide = went === 2 ? 1 : went === 3 ? -1 : 0;
+     d.roundX = out[0];
