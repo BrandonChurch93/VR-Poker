@@ -1,0 +1,30 @@
+WHAT A TILING DENIM FOR THE ROUGH SLEEVE'S PIECE ABOVE THE ELBOW ALONE WOULD COST (the lead's B3932 (3)). A print, no build.
+Dec 8, 2026, 12:14 PM MT. Files as on a2289820e598714fc82cbd72156188da5c35edab.
+
+MEASURED, the rough hand as it ships
+- public/models/hands/right-hand.rough.glb 1,779,968 bytes, left 1,822,684. One mesh of one material (hand_rough;
+  9,644 / 10,120 triangles) and a shadow mesh; the left has the watch's dial besides. Three pictures of one sheet,
+  1280 x 768: normal 602,835 bytes, colour 482,103, orm 74,321 (PNG, held in each hand's file).
+- The piece above the elbow (rest z from 0.26 m): 166 triangles, 899.5 cm2 of cloth, on 22.84 in 100 of the sheet
+  (u 0.575-0.975, v 0.312-0.979): 224,500 px, 15.8 px a cm (1,580 px a metre).
+- The film's denim: one tile 1024 x 1024 (colour 1,090,741 bytes, normal 1,004,581, rough 335,037), laid 3.475 times
+  a metre along the arm: 3,558 px a metre.
+- One sample of a rough frame at the night's farthest wrist (hand.whole, seed 1987, frame 3660): 76 draws, 171,063
+  triangles; the still of 4 samples at 1360 x 765 drawn in 18.5 to 18.9 s on the software drawer (two stills drawn at
+  once on 4 cores).
+
+RECKONED from those (STATED, nothing built)
+- The tile at the sheet's own px a metre: 0.288 m x 1,580 = 455 px, so 512 x 512. The film's colour tile made
+  512 x 512: 630,162 bytes PNG (124,267 JPEG q90); 256 x 256 (half the sheet's px a metre): 147,032 PNG (21,301 JPEG);
+  128 x 128: 19,693 PNG (2,974 JPEG). In the drawer's memory with its smaller copies: 1.40 MB, 0.35 MB, 0.09 MB.
+  Colour alone: the sheet's normal and orm of that piece would stay stretched; a tile each for them is the same again.
+  Twice the bytes if each hand's file holds its own, as the sheet is held now.
+- Draws, two roads. (a) The 166 triangles cut off as a piece of their own with a material of their own: 1 draw more a
+  hand and a sample, 76 to 78 (the shadow meshes draw as now), 1 program more. (b) The hand's own material given the
+  tile as a second picture and the rule in its program (as the film's trial 584955bb does with the cloth's own
+  pictures): 0 draws more, 1 picture more bound, 1 lookup more on each px of the hand's material or a branch for the piece.
+- ms on the software drawer: UNKNOWN, not measured (it needs the build). What is measured beside it: the film's trial,
+  which is road (b) without a new picture, drew the same frame in 100.8 s against 105.7 s without it (16 samples, 283
+  draws a sample): no cost seen above the run's own spread. By the frame's mean (18.7 s over 4 samples and 76 draws:
+  61 ms a draw, most of it px, not draws) road (a) is 2 draws in 76, under 3 in 100 of a frame if a draw of 166
+  triangles cost the mean; the piece's px are drawn either way.

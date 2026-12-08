@@ -1,0 +1,149 @@
+{
+ "made": "Dec 8, 2026, 11:50 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "a2289820e598714fc82cbd72156188da5c35edab",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:30:30:-60:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); then the right wrist led by scripted inputs to (0.3, 0.8, 0.62), low by the table's edge on the player's right, the night 27 steps on, and one still from the eyes in the seat: the same view with the player's right arm out of the way of his head",
+ "tier": "rough",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "pat:30:30:-60:20",
+  "tick": 420,
+  "ticksLed": 20,
+  "ticksHeld": 399,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.0035074443784477148,
+    1.2105418060019493,
+    -0.7082110095426059
+   ],
+   "q": [
+    0.05516778324864847,
+    0.0007889337836834757,
+    -4.359012508216824e-05,
+    0.9984767855963483
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  },
+  "askedWrist": [
+   0.10295937410422674,
+   1.342260579820176,
+   -0.5775063871386867
+  ],
+  "askedWristTurn": [
+   0.559254614987047,
+   0.3526333880150341,
+   -0.20976013381137582,
+   0.7203364877167905
+  ],
+  "rightWrist": [
+   0.1097695,
+   1.3458256,
+   -0.5710654
+  ],
+  "rightWristTurn": [
+   0.5592546,
+   0.3526334,
+   -0.2097601,
+   0.7203365
+  ],
+  "pat": {
+   "fwdDeg": 30,
+   "sideDeg": 30,
+   "turnDeg": -60,
+   "heelDeg": 20
+  },
+  "wristFromAskedM": 0.010028633950821096,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "hair",
+   "speed": 0.0362791,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.0701303238261525,
+   1.3885742938810428,
+   -0.606657386498295
+  ],
+  "closeCamera": {
+   "place": [
+    -0.10432922650221801,
+    1.1982148491685536,
+    -0.23811003932567526
+   ],
+   "aim": [
+    0.0701303238261525,
+    1.3885742938810428,
+    -0.606657386498295
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    -0.2589767402830525,
+    1.6954637323168278,
+    -0.6039347168546805
+   ],
+   "aim": [
+    0.0701303238261525,
+    1.3885742938810428,
+    -0.606657386498295
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "ledAway": {
+  "tick": 447,
+  "steps": 27,
+  "asked": [
+   0.3,
+   0.8,
+   0.62
+  ],
+  "rightWrist": [
+   0.3,
+   0.8,
+   0.62
+  ],
+  "wristFromAskedM": 0,
+  "headMovedM": 0,
+  "headTurnedDeg": 0,
+  "headDrawn": {
+   "p": [
+    -0.0035074443784477148,
+    1.2129421652571448,
+    -0.7082110095426059
+   ],
+   "q": [
+    0.05516778324864847,
+    0.0007889337836834757,
+    -4.359012508216824e-05,
+    0.9984767855963483
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  }
+ },
+ "jpeg": "q90 of the tool's PNG, 1360 x 765"
+}

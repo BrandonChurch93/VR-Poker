@@ -1,0 +1,48 @@
+THE PRESS'S FACE BAR, CLAUSES (i) AND (ii) OF THE LEAD'S B3882 (3). A print, no row. Dec 8, 2026, 12:14 PM MT.
+Stills: read tree a2289820e598714fc82cbd72156188da5c35edab (agent/blender-hands-read-sal-press), clean before and after,
+node pipeline/look/bench/hands_tools/head_press.mjs --tier <rough|film> --hold 399 --views seat --arm off --places pat:30:30:-30:20[,pat:30:30:-60:20]
+1360 x 765 from the seat's eyes; each place drawn twice: with the arm at the pressed tick 420, and with the right wrist led
+away to (0.3, 0.8, 0.62) (24 and 27 steps on).
+
+HOW COUNTED (all MEASURED unless said)
+- Sal's head (skin and ears, no neck): the px of the NO-ARM still that are skin by colour (R over 150, R less G over 55,
+  G less B over 5), the joined piece holding the forehead (px 680,215), holes filled (so brows, eyes, mouth and the part
+  of the cigar over the skin count), cut at the collar's line y 349. The dark hair at his sides is not counted.
+  Looked at on an overlay at 3x: the piece is the head's skin and both ears and nothing else.
+- The arm (hand and sleeve): the px where the hands' reader (pipeline/look/bench/hands_tools/press_read.ts, maskOf) draws
+  the hand or the cloth in front of all else, with the page's own wrist of the still's record. Not the px that differ
+  between the two stills: those take in the arm's shade on his face and his face's own moving (at 30,30,-60,20: 1403 px
+  rough and 1617 px film of the head outside the arm differ by more than 16 of 255).
+- The boxes, picked by eye on the no-arm still at 4x, px of 1360 x 765, the same on both tiers (his head stands the same
+  in all four no-arm stills): eye at the picture's left x 642-671 y 249-262; eye at the picture's right x 690-719
+  y 249-262 (both with the lids; the opening alone of the right one: x 694-716 y 251-260); nose x 666-694 y 262-293;
+  mouth x 652-709 y 299-316.
+
+                       head px  covered px  (i) share   (ii) px covered in: eye left | eye right (with lids; opening alone) | nose | mouth
+rough 30,30,-60,20      13529      1031      0.076        0 | 19 of 420; 0 of 230 | 0 | 0
+film  30,30,-60,20      13757      1089      0.079        0 | 23 of 420; 0 of 230 | 0 | 0
+rough 30,30,-30,20 (P5) 13482      2620      0.194        0 | 333 of 420; 206 of 230 | 0 | 0
+film  30,30,-30,20 (P5) 13720      2657      0.194        0 | 331 of 420; 205 of 230 | 0 | 0
+
+READ AGAINST THE BAR
+- 30,30,-60,20: (i) 0.076 / 0.079 against 0.10: under. (ii): 0 px of the eye's opening, the nose and the mouth; the
+  arm's edge stands at px x 716 in rows 249 to 262, on the outer corner of the eye at the picture's right: 19 / 23 px
+  of that eye's box when the lids are in the box. Whether (ii) is met hangs on the box: with the opening alone, met by
+  0 to 1 px; with the lids, NOT MET.
+- 30,30,-30,20 (P5, closed by B3882 (2)): (i) 0.194 against 0.10, over; (ii) the eye at the picture's right covered on
+  206 / 205 of its opening's 230 px. NOT MET on both. A FIND with it: at P5 his head under the hand is not where it is
+  with no arm: the still's record gives headDrawn at the pressed tick p (-0.0034, 1.1761, -0.6450), q x 0.1919, and
+  with the arm led away p (-0.0035, 1.2125, -0.7082), q x 0.0552: 73 mm apart and 16 degrees turned (he ducks under the
+  hand). So P5's count lays the arm over a head that stands elsewhere when the arm is there; it is the count the bar's
+  words ask for, not a count of what the pressed still shows. At 30,30,-60,20 the two heads stand 2.4 mm apart, 0.0 degrees.
+- A FAULT OF THE TOOL, found by this: head_press.mjs --arm off prints "his head's solid moved 0.00 mm and turned 0.000
+  degrees" at every place; it reads the head before and after from one live object. The records' own numbers above are
+  right (they are copied when written). To be mended in the tool.
+
+WHY THE ROW'S (d) READ 0.057 TO 0.079 WHERE THE READERS COUNT ABOUT 0.18 (P5)
+(d) of press_read.ts is another share: the px of the head's SOLID (the ellipsoid world.men.Sal.headDrawn, halves 0.164,
+0.243, 0.182 m) that lie below a line 0.199 m under its crown, covered by the arm, over all the solid's px below that
+line. A hand on the skull above the line is not counted at all, the base is the ellipsoid (12,935 to 14,197 px seen
+beside the arm, more than the drawn head's 13,482 to 13,757 with the arm's part added), and the solid is where the
+head stands under the hand, not where it stands with no arm. Today's reader on these stills: (d) 0.072 / 0.071 at P5
+and 0.008 / 0.008 at 30,30,-60,20, against (i) 0.194 and 0.076 / 0.079.
