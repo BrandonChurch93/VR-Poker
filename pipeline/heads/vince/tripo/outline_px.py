@@ -22,7 +22,13 @@ under againstTheBaseInHand with no bar of their own: no bar and no box moves.
 With OUTLINE_BY_FACE=1 (lead's B3669 (1)) the cut and the boxes are not carried to another game's still as they were
 laid: each is cut again, a tier, by the face's own place on the still of the pair before (face_place.py: the mouth's
 corners and the upper row's ends found on that tier's paint), and the places and the cut and boxes as cut are written
-into the record. No bar moves. Without it nothing changes."""
+into the record. No bar moves. Without it nothing changes.
+With OUTLINE_BAND_ON_BEFORE=1 (lead's B3730 (2): "on c the outline's first line is read over the band, the band's px
+counted as inside the mouth, so a step that takes the band away is not read as the lip moving") the px of the band on
+the still of the pair before (band_px.py: over the upper row, the head's skin behind the lips, on the loop and seen
+from behind, with the mixed px of the edges between) are counted into the opening of the FIRST outline on that still
+alone. The second outline, the trial's still and the base in hand's are read as before. No bar moves. Without it
+nothing changes."""
 import sys, os, json, numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, binary_erosion
@@ -31,7 +37,8 @@ before, trial, outp, commit, changes = sys.argv[1:6]
 BOXES = json.loads(sys.argv[6]) if len(sys.argv) > 6 else []
 INBAR = json.loads(sys.argv[7]) if len(sys.argv) > 7 and sys.argv[7] not in ('', '-') else None
 BASE = sys.argv[8] if len(sys.argv) > 8 else None
-BYFACE = os.environ.get('OUTLINE_BY_FACE') == '1'; CUT0, BOXES0 = CUT, BOXES; ASCUT = {}
+BYFACE = os.environ.get('OUTLINE_BY_FACE') == '1'; CUT0, BOXES0 = CUT, BOXES; ASCUT = {}; BAND = os.environ.get('OUTLINE_BAND_ON_BEFORE') == '1'; BANDPX = {}
+if BAND: sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import band_px as BP
 if BYFACE: sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import face_place as FP
 
 
@@ -65,6 +72,9 @@ for t in ('film', 'rough'):
     if BYFACE:
         here = FP.places('%s/paint/vince_%s_cam_laugh.png' % (before, t)); CUT = tuple(FP.cut(list(CUT0), here, FP.FIRST[t])); BOXES = [FP.cut(bx, here, FP.FIRST[t]) for bx in BOXES0]; ASCUT[t] = {'places': here, 'cutPx': list(CUT), 'boxesPx': BOXES}
     a0, b0 = masks(before, t); a1, b1 = masks(trial, t)
+    if BAND:
+        bm = BP.band('%s/paint/vince_%s_cam_laugh.png' % (before, t))[CUT[1]:CUT[3], CUT[0]:CUT[2]]; BANDPX[t] = {'pxOfTheBandInTheCut': int(bm.sum()), 'columnsThatHoldIt': int(bm.any(0).sum()), 'ofThemNotInTheOpeningBefore': int((bm & ~a0).sum())}; a0 = a0 | bm
+        bt = BP.band('%s/paint/vince_%s_cam_laugh.png' % (trial, t))[CUT[1]:CUT[3], CUT[0]:CUT[2]]; BANDPX[t]['printedBesideWithNoBar'] = {'says': "the trial's own band px, which the rule does not count into the trial's opening, and what the first outline would read with them counted in on both stills", 'pxOfTheBandOnTheTrialsStill': int(bt.sum()), 'columnsThatHoldIt': int(bt.any(0).sum()), 'firstOutlinesShiftPxWithTheBandCountedOnBothStills': shift(a0, a1 | bt), **({'outsideTheBoxes': shift(a0, a1 | bt, ~inside(a0.shape)), 'insideTheBoxes': shift(a0, a1 | bt, inside(a0.shape))} if BOXES else {})}
     rows[t] = {'allTheSkinAgainstTheMouthsParts': {'shiftPx': shift(a0, a1), 'pxOfTheOpeningBeforeAndAfter': [int(a0.sum()), int(a1.sum())], 'pxThatDiffer': int((a0 ^ a1).sum())},
                'theSkinBeforeTheLine': {'shiftPx': shift(b0, b1), 'pxBeforeAndAfter': [int(b0.sum()), int(b1.sum())], 'pxThatDiffer': int((b0 ^ b1).sum())}}
     if BOXES:
@@ -80,6 +90,6 @@ for t in ('film', 'rough'):
         if v['shiftPx'] is None or v['shiftPx'] > BAR: over.append('%s %s: %s px against %s' % (t, k, v['shiftPx'], BAR))
         if 'barPxInsideTheBoxes' in v and (v['shiftPxInsideTheBoxes'] is None or v['shiftPxInsideTheBoxes'] > v['barPxInsideTheBoxes']): over.append('%s %s inside the boxes: %s px against %s' % (t, k, v['shiftPxInsideTheBoxes'], v['barPxInsideTheBoxes']))
 rec = {'what': __doc__.split('\n', 2)[2].strip().replace('\n', ' '), 'commit': commit, 'changes': 'zero +changes' if str(changes) == '0' else '%s +changes' % changes, 'headMirrored': False, 'cutPx': CUT0, 'barPx': BAR, **({'theBarIsReadOutsideTheseBoxesPx': BOXES0} if BOXES0 else {}), **({'theCutAndTheBoxesCutAgainByTheFacesOwnPlaceOnTheStillOfThePairBefore': {'why': "lead's B3669 (1); face_place.py; cutPx and the boxes above are as laid on the first still, these are the ones read", 'firstPlaces': FP.FIRST, **ASCUT}} if BYFACE else {}), **({'barsPxInsideTheBoxesByOutline': INBAR} if INBAR is not None else {}),
-       'laugh': os.environ.get('OUTLINE_LAUGH_SAYS') or 'starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it (eyeBlinkLeft and Right 0.0534, read from the head on the page of heads\' b09bcdfe5)', **({'theBaseInHandsWork': BASE} if BASE else {}), 'rows': rows, 'notMet': over}
+       **({'theBandOnTheStillOfThePairBeforeCountedIntoTheFirstOutlinesOpening': {'why': "lead's B3730 (2); band_px.py; the first outline's pxOfTheOpeningBeforeAndAfter and pxThatDiffer are counted with it", **BANDPX}} if BAND else {}), 'laugh': os.environ.get('OUTLINE_LAUGH_SAYS') or 'starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it (eyeBlinkLeft and Right 0.0534, read from the head on the page of heads\' b09bcdfe5)', **({'theBaseInHandsWork': BASE} if BASE else {}), 'rows': rows, 'notMet': over}
 json.dump(rec, open(outp, 'w'), indent=1)
 print('outline_px:', 'NOT MET: ' + '; '.join(over) if over else 'MET', {t: {k: [v['shiftPx']] + ([v['shiftPxInsideTheBoxes']] if 'shiftPxInsideTheBoxes' in v else []) for k, v in rows[t].items()} for t in rows}, {t: {k: v['againstTheBaseInHand']['shiftPxOfTheWholeOutline'] for k, v in rows[t].items()} for t in rows} if BASE else '')
