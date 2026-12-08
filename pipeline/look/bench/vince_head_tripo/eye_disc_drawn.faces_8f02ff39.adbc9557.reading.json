@@ -1,0 +1,79 @@
+{
+ "what": "the faces' owner's drawn row tests/faces.eye-disc-drawn.test.ts, read on Vince's second eye trial pair laid into public/assets/men of a scratch tree at his commit; nothing of his changed; 640x480 at 13.3 degrees upright, held on the player, preset hand.before-draw seed 1987, tick 60",
+ "readAt": {
+  "thisBranchCommit": "adbc9557ef5024f40945e76d61fc602f5935d606",
+  "changes": "zero +changes",
+  "theFacesOwnersCommit": "8f02ff39abe2471ee0ecea7be8af4dc1f7c0f053"
+ },
+ "headMirrored": false,
+ "barPx": 7,
+ "pair": {
+  "builtFrom": "0c42043f076e2e199e9144976ae9aeccca3e9847 (the same tree as adbc9557)",
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "02dce9943b354864f1bc4c030d4d304075f59957",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e",
+  "named": false
+ },
+ "vitestExit": 1,
+ "tiers": {
+  "rough": {
+   "tick": 60,
+   "hisRightEyePictureLeft": {
+    "openingPx": [
+     255,
+     343
+    ],
+    "discPx": [
+     281,
+     316
+    ],
+    "stepTowardPictureLeftPx": 0.5
+   },
+   "hisLeftEyePictureRight": {
+    "openingPx": [
+     459,
+     531
+    ],
+    "discPx": [
+     467,
+     504
+    ],
+    "stepTowardPictureLeftPx": 9.5
+   },
+   "mostPx": 9.5,
+   "met": false
+  },
+  "film": {
+   "tick": 60,
+   "hisRightEyePictureLeft": {
+    "openingPx": [
+     256,
+     343
+    ],
+    "discPx": [
+     281,
+     315
+    ],
+    "stepTowardPictureLeftPx": 1.5
+   },
+   "hisLeftEyePictureRight": {
+    "openingPx": [
+     457,
+     531
+    ],
+    "discPx": [
+     467,
+     504
+    ],
+    "stepTowardPictureLeftPx": 8.5
+   },
+   "mostPx": 8.5,
+   "met": false
+  }
+ },
+ "testsLine": [
+  "Test Files  1 failed (1)",
+  "Tests  1 failed | 2 passed | 1 expected fail (4)"
+ ],
+ "againstTheFirstTrialPairOf138bdecc": "every px of the four openings and the four discs is the same as on the first trial pair (eye_disc_drawn.faces_8f02ff39.reading.json)",
+ "blinkStandsInIt": "UNKNOWN: his test does not say"
+}

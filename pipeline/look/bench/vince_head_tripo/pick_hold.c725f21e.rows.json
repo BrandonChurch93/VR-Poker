@@ -1,0 +1,5183 @@
+{
+ "what": "Where the toothpick stands against the two rows of teeth at every pose (lead's B2710 (4) and B2752 (4)). F2, read on a copy by the head's builder's eye (2400 x 1792 px, 0.6064 mm a px): of its four faces only the laugh has the mouth open, and there the stick's inner end lies at px about (1820, 562), give or take 3 px, against the lower edge of the upper left teeth (that edge runs x 1820 to 1838 at y 556 to 562); the stick crosses the lower row's end at about (1832, 580) and the lip's corner at about (1843, 585). So the stick is bound to the head: its one place is against the upper row. Files only, both tiers. THE POSES: rest; each face of pipeline/heads/vince/presets.json (faces and more); tripo.json's toothpick.faces.laughAtJaw050 at each share of facesAt; and each shape the file holds, alone at 1 (mouthClose, which is made to stand with jawOpen, with jawOpen at 1). In each the head is laid in the pose and the stick is moved by the page's own rule (the node's rest place and the sum of weight times the file's extras.rideM; a move only; no rideM, no move). Read: the least distance from a point of the stick to a point of the upper row, to a point of the lower row and to a point of the skin; how far the stick has moved from its rest place; the stick's inner end (the end of its own long axis that stands farther in) against the upper row's lower edge and the lower row's upper edge within besideMm of it in x. THE MOUTH IS CLOSED in a pose where the lips stand no more than closedWithinMm farther apart than at rest: in each upright slice lipsSliceMm wide at lipsReadAtXMm (the mouth's middle and 10 mm to each side, away from the stick), the lowest showing skin point of the upper lip less the highest of the lower lip, the greatest of the slices (the upper lip is the skin that jawOpen moves by less than half its greatest step; showing skin is the skin that the head node's extras.skinBehindTheLips does not list; a slice reads the points in front of lipsInFrontOfM and between lipsOverM and lipsUnderM at rest). The rows of teeth are not used to say it: they are tucked by many shapes. BOUND: at every pose the stick's surface stands at most bar.fromTheRowAtMostMm from the upper row; and with the mouth closed, from the lower row as well. That a stick is IN a tooth is another row's (B1796 (7)); that no lip lies on it is the px row's (B1886).",
+ "commit": "c725f21e961449c3434dc33ded7efd306555fc01",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/pick_hold.py <folder with the pair> <out json> <commit> <changes>",
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785"
+ },
+ "bar": {
+  "fromTheRowAtMostMm": 1.0
+ },
+ "barNote": "RULED by the lead's B2710 (4) and B2752 (4): bound to the head, 1.0 mm against the upper row at every pose, against both rows only with the mouth closed. No rows nearer and no turning stick are asked of anyone.",
+ "besideMm": 2.5,
+ "netOnTheStickMm": 0.25,
+ "wideNetOnTheStickMm": 1.0,
+ "howTheDistanceIsRead": "Surface to surface: from places all over the stick's own triangles (its points and a net no wider than netOnTheStickMm on each triangle) to the triangles of the row or of the skin, 0 where they cross. A wider net (wideNetOnTheStickMm) first finds where the least can lie and the narrow one reads it there. A net of 0.25 mm reads at most 0.15 mm too far. The row first read (de76df07) measured from the stick's 60 points to the rows' points and read too far by up to 0.9 mm, since the stick has no point between 1.5 and 20 mm of its length and the rows' points stand apart: that reading is withdrawn.",
+ "closedWithinMm": 0.5,
+ "theLipsAreRead": {
+  "lipsReadAtXMm": [
+   -10,
+   0,
+   10
+  ],
+  "lipsSliceMm": 3.0,
+  "lipsInFrontOfM": 0.015,
+  "lipsUnderM": -0.088,
+  "lipsOverM": -0.14
+ },
+ "f2": {
+  "copyPx": [
+   2400,
+   1792
+  ],
+  "mmAPx": 0.6064,
+  "theLaughsInnerEndPx": [
+   1820,
+   562
+  ],
+  "giveOrTakePx": 3,
+  "theUpperLeftTeethsLowerEdgePx": {
+   "x": [
+    1820,
+    1838
+   ],
+   "y": [
+    556,
+    562
+   ]
+  },
+  "crossesTheLowerRowsEndPx": [
+   1832,
+   580
+  ],
+  "crossesTheLipsCornerPx": [
+   1843,
+   585
+  ],
+  "outerTipPx": [
+   1891,
+   604
+  ],
+  "readBy": "the head's builder's eye on an 8x crop of a copy outside the tree"
+ },
+ "theLaugh": {
+  "startTick": null,
+  "blinkStandsInIt": false,
+  "note": "files only: the laugh is tripo.json's toothpick.faces.laughAtJaw050 laid on the file at each share of facesAt; no clock runs, so no tick and no blink"
+ },
+ "theWorst": {
+  "film": {
+   "posesRead": 78,
+   "ofThemWithTheMouthClosed": 48,
+   "posesNotMet": 75,
+   "farthestFromTheUpperRow": [
+    39.25,
+    "shape jawOpen"
+   ],
+   "farthestFromTheLowerRowWithTheMouthClosed": [
+    72.18,
+    "shapes jawOpen and mouthClose"
+   ],
+   "theSticksGreatestMoveFromItsRestPlace": [
+    50.1,
+    "shape jawOpen"
+   ],
+   "shapesTheFileGivesARide": 62
+  },
+  "rough": {
+   "posesRead": 78,
+   "ofThemWithTheMouthClosed": 48,
+   "posesNotMet": 78,
+   "farthestFromTheUpperRow": [
+    42.44,
+    "shape jawOpen"
+   ],
+   "farthestFromTheLowerRowWithTheMouthClosed": [
+    72.2,
+    "shapes jawOpen and mouthClose"
+   ],
+   "theSticksGreatestMoveFromItsRestPlace": [
+    52.54,
+    "shape jawOpen"
+   ],
+   "shapesTheFileGivesARide": 63
+  }
+ },
+ "rows": {
+  "film": {
+   "rest": {
+    "shapes": {},
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "preset rest": {
+    "shapes": {
+     "eyeLookDownLeft": 0.12,
+     "eyeLookDownRight": 0.12,
+     "mouthPressLeft": 0.3,
+     "mouthPressRight": 0.3,
+     "mouthFrownLeft": 0.25,
+     "mouthFrownRight": 0.3,
+     "browOuterUpLeft": 0.25,
+     "vince_toothpickBite": 0.5
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.46,
+    "theSticksInnerEndM": [
+     0.02233,
+     -0.10229,
+     0.05193
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -2.86,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.96,
+     "toTheLowerRow": 9.57,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.64,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.34,
+     "theRowsStandApartMm": -2.3,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.83,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.4
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.96 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.57 mm from the lower row against 1.0"
+    ]
+   },
+   "preset laugh": {
+    "shapes": {
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "jawOpen": 0.3,
+     "mouthUpperUpLeft": 0.35,
+     "mouthUpperUpRight": 0.35,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "eyeSquintLeft": 0.9,
+     "eyeSquintRight": 0.9,
+     "eyeBlinkLeft": 0.15,
+     "eyeBlinkRight": 0.15,
+     "browInnerUp": 0.3,
+     "browOuterUpLeft": 0.3,
+     "browOuterUpRight": 0.3
+    },
+    "theSticksMoveFromItsRestPlaceMm": 21.95,
+    "theSticksInnerEndM": [
+     0.03111,
+     -0.11767,
+     0.03825
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 31.99,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.78,
+     "toTheLowerRow": 10.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 9.27,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.47,
+     "theRowsStandApartMm": 13.74,
+     "theInnerEndBehindTheUpperRowsFrontMm": 0.02,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.37
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.78 mm from the upper row against 1.0"
+    ]
+   },
+   "preset scowl": {
+    "shapes": {
+     "browDownLeft": 1.0,
+     "browDownRight": 1.0,
+     "mouthFrownLeft": 1.0,
+     "mouthFrownRight": 1.0,
+     "mouthShrugLower": 0.8,
+     "mouthShrugUpper": 0.3,
+     "mouthPressLeft": 0.3,
+     "mouthPressRight": 0.3,
+     "eyeSquintLeft": 0.1,
+     "eyeSquintRight": 0.1,
+     "noseSneerLeft": 0.6,
+     "noseSneerRight": 0.6,
+     "eyeWideLeft": 0.35,
+     "eyeWideRight": 0.35
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.42,
+    "theSticksInnerEndM": [
+     0.02434,
+     -0.09542,
+     0.05921
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.05,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 13.1,
+     "toTheLowerRow": 19.53,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -15.52,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 11.95,
+     "theRowsStandApartMm": -3.57,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.1,
+     "theInnerEndBehindTheLowerRowsFrontMm": -21.96
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 13.10 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 19.53 mm from the lower row against 1.0"
+    ]
+   },
+   "preset sideEye": {
+    "shapes": {
+     "eyeLookOutLeft": 0.9,
+     "eyeLookInRight": 0.9,
+     "browOuterUpLeft": 1.0,
+     "browInnerUp": 0.1,
+     "browDownRight": 1.0,
+     "eyeWideRight": 0.4,
+     "eyeSquintLeft": 0.2,
+     "mouthDimpleLeft": 0.4,
+     "mouthPressLeft": 0.4,
+     "mouthSmileLeft": 0.2,
+     "mouthFrownRight": 0.35,
+     "mouthShrugLower": 0.25
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.13,
+    "theSticksInnerEndM": [
+     0.02406,
+     -0.09889,
+     0.05295
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -3.95,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.55,
+     "toTheLowerRow": 12.89,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -12.05,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.48,
+     "theRowsStandApartMm": -3.57,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.85,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.71
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.55 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.89 mm from the lower row against 1.0"
+    ]
+   },
+   "preset smile": {
+    "shapes": {
+     "mouthSmileLeft": 0.7,
+     "mouthSmileRight": 0.7,
+     "cheekSquintLeft": 0.7,
+     "cheekSquintRight": 0.7,
+     "eyeSquintLeft": 0.35,
+     "eyeSquintRight": 0.35,
+     "mouthDimpleLeft": 0.2,
+     "mouthDimpleRight": 0.2,
+     "browOuterUpLeft": 0.2,
+     "browOuterUpRight": 0.2,
+     "vince_toothpickBite": 0.5
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.04,
+    "theSticksInnerEndM": [
+     0.0283,
+     -0.0971,
+     0.04615
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.83,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.61,
+     "toTheLowerRow": 11.91,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -12.99,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 10.01,
+     "theRowsStandApartMm": -2.98,
+     "theInnerEndBehindTheUpperRowsFrontMm": -1.07,
+     "theInnerEndBehindTheLowerRowsFrontMm": -14.12
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.61 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 11.91 mm from the lower row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x0.25": {
+    "shapes": {
+     "jawOpen": 0.125,
+     "mouthSmileLeft": 0.25,
+     "mouthSmileRight": 0.25,
+     "mouthLowerDownLeft": 0.125,
+     "mouthLowerDownRight": 0.125,
+     "mouthUpperUpLeft": 0.04,
+     "mouthUpperUpRight": 0.04,
+     "cheekSquintLeft": 0.125,
+     "cheekSquintRight": 0.125,
+     "noseSneerLeft": 0.0275,
+     "noseSneerRight": 0.0275,
+     "eyeSquintLeft": 0.1425,
+     "eyeSquintRight": 0.1425
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.86,
+    "theSticksInnerEndM": [
+     0.02366,
+     -0.10892,
+     0.04815
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.53,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 0.0,
+     "toTheLowerRow": 9.84,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -2.02,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.83,
+     "theRowsStandApartMm": 2.81,
+     "theInnerEndBehindTheUpperRowsFrontMm": -1.04,
+     "theInnerEndBehindTheLowerRowsFrontMm": -14.27
+    },
+    "met": true,
+    "notMet": []
+   },
+   "laughAtJaw050 x0.5": {
+    "shapes": {
+     "jawOpen": 0.25,
+     "mouthSmileLeft": 0.5,
+     "mouthSmileRight": 0.5,
+     "mouthLowerDownLeft": 0.25,
+     "mouthLowerDownRight": 0.25,
+     "mouthUpperUpLeft": 0.08,
+     "mouthUpperUpRight": 0.08,
+     "cheekSquintLeft": 0.25,
+     "cheekSquintRight": 0.25,
+     "noseSneerLeft": 0.055,
+     "noseSneerRight": 0.055,
+     "eyeSquintLeft": 0.285,
+     "eyeSquintRight": 0.285
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.72,
+    "theSticksInnerEndM": [
+     0.02592,
+     -0.11343,
+     0.04351
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 17.2,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 1.89,
+     "toTheLowerRow": 10.9,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 2.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.16,
+     "theRowsStandApartMm": 8.65,
+     "theInnerEndBehindTheUpperRowsFrontMm": 3.6,
+     "theInnerEndBehindTheLowerRowsFrontMm": -12.98
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 1.89 mm from the upper row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x0.75": {
+    "shapes": {
+     "jawOpen": 0.375,
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "mouthLowerDownLeft": 0.375,
+     "mouthLowerDownRight": 0.375,
+     "mouthUpperUpLeft": 0.12,
+     "mouthUpperUpRight": 0.12,
+     "cheekSquintLeft": 0.375,
+     "cheekSquintRight": 0.375,
+     "noseSneerLeft": 0.0825,
+     "noseSneerRight": 0.0825,
+     "eyeSquintLeft": 0.4275,
+     "eyeSquintRight": 0.4275
+    },
+    "theSticksMoveFromItsRestPlaceMm": 20.58,
+    "theSticksInnerEndM": [
+     0.02818,
+     -0.11795,
+     0.03886
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 25.87,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.4,
+     "toTheLowerRow": 12.53,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 7.86,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.88,
+     "theRowsStandApartMm": 15.73,
+     "theInnerEndBehindTheUpperRowsFrontMm": 6.22,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.87
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.40 mm from the upper row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x1.0": {
+    "shapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "mouthUpperUpLeft": 0.16,
+     "mouthUpperUpRight": 0.16,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "eyeSquintLeft": 0.57,
+     "eyeSquintRight": 0.57
+    },
+    "theSticksMoveFromItsRestPlaceMm": 27.44,
+    "theSticksInnerEndM": [
+     0.03043,
+     -0.12247,
+     0.03422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 34.53,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 12.41,
+     "toTheLowerRow": 14.26,
+     "toTheSkin": 0.06
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 14.07,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.99,
+     "theRowsStandApartMm": 21.06,
+     "theInnerEndBehindTheUpperRowsFrontMm": 4.05,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.99
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 12.41 mm from the upper row against 1.0"
+    ]
+   },
+   "shape eyeBlinkLeft": {
+    "shapes": {
+     "eyeBlinkLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.17,
+    "theSticksInnerEndM": [
+     0.02148,
+     -0.10453,
+     0.05287
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.99,
+     "toTheLowerRow": 8.99,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.41,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.72,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.8,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.33
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.99 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.99 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookDownLeft": {
+    "shapes": {
+     "eyeLookDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.04,
+    "theSticksInnerEndM": [
+     0.02143,
+     -0.10441,
+     0.05282
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.95,
+     "toTheLowerRow": 8.96,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.52,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.84,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.75,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.28
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.95 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.96 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookInLeft": {
+    "shapes": {
+     "eyeLookInLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookOutLeft": {
+    "shapes": {
+     "eyeLookOutLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.08,
+    "theSticksInnerEndM": [
+     0.02137,
+     -0.10433,
+     0.05276
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.9,
+     "toTheLowerRow": 8.92,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.61,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.92,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.7,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.23
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.90 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.92 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookUpLeft": {
+    "shapes": {
+     "eyeLookUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeSquintLeft": {
+    "shapes": {
+     "eyeSquintLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.45,
+    "theSticksInnerEndM": [
+     0.02162,
+     -0.10473,
+     0.05301
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.12,
+     "toTheLowerRow": 9.1,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.2,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.52,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.9,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.47
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.12 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.10 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeWideLeft": {
+    "shapes": {
+     "eyeWideLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeBlinkRight": {
+    "shapes": {
+     "eyeBlinkRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.17,
+    "theSticksInnerEndM": [
+     0.02148,
+     -0.10453,
+     0.05287
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.99,
+     "toTheLowerRow": 8.99,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.41,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.72,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.8,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.33
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.99 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.99 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookDownRight": {
+    "shapes": {
+     "eyeLookDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.04,
+    "theSticksInnerEndM": [
+     0.02143,
+     -0.10441,
+     0.05282
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.95,
+     "toTheLowerRow": 8.96,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.52,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.84,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.75,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.28
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.95 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.96 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookInRight": {
+    "shapes": {
+     "eyeLookInRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.08,
+    "theSticksInnerEndM": [
+     0.02137,
+     -0.10433,
+     0.05276
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.9,
+     "toTheLowerRow": 8.92,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.61,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.92,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.7,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.23
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.90 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.92 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookOutRight": {
+    "shapes": {
+     "eyeLookOutRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookUpRight": {
+    "shapes": {
+     "eyeLookUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeSquintRight": {
+    "shapes": {
+     "eyeSquintRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.47,
+    "theSticksInnerEndM": [
+     0.02162,
+     -0.10475,
+     0.05301
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.12,
+     "toTheLowerRow": 9.1,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.19,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.51,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.91,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.48
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.12 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.10 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeWideRight": {
+    "shapes": {
+     "eyeWideRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.04,
+    "theSticksInnerEndM": [
+     0.02138,
+     -0.10438,
+     0.05277
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.9,
+     "toTheLowerRow": 8.91,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.56,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.88,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.7,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.23
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.90 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.91 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawForward": {
+    "shapes": {
+     "jawForward": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.15,
+    "theSticksInnerEndM": [
+     0.02107,
+     -0.10393,
+     0.06393
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 1.36,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 14.24,
+     "toTheLowerRow": 8.39,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.51,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.69,
+     "theRowsStandApartMm": 4.17,
+     "theInnerEndBehindTheUpperRowsFrontMm": -18.13,
+     "theInnerEndBehindTheLowerRowsFrontMm": -7.71
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 14.24 mm from the upper row against 1.0"
+    ]
+   },
+   "shape jawLeft": {
+    "shapes": {
+     "jawLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.58,
+    "theSticksInnerEndM": [
+     0.03491,
+     -0.10301,
+     0.05276
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.53,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 11.59,
+     "toTheLowerRow": 9.56,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.1,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.68,
+     "theRowsStandApartMm": 1.58,
+     "theInnerEndBehindTheUpperRowsFrontMm": -19.88,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.59
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 11.59 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.56 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawRight": {
+    "shapes": {
+     "jawRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.13,
+    "theSticksInnerEndM": [
+     0.00961,
+     -0.10421,
+     0.0556
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.15,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.41,
+     "toTheLowerRow": 11.24,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.02,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.49,
+     "theRowsStandApartMm": 0.47,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.61,
+     "theInnerEndBehindTheLowerRowsFrontMm": -11.84
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.41 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 11.24 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawOpen": {
+    "shapes": {
+     "jawOpen": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 50.1,
+    "theSticksInnerEndM": [
+     0.02205,
+     -0.14897,
+     0.02991
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 48.94,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 39.25,
+     "toTheLowerRow": 17.31,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 38.03,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 10.41,
+     "theRowsStandApartMm": 48.43,
+     "theInnerEndBehindTheUpperRowsFrontMm": 17.19,
+     "theInnerEndBehindTheLowerRowsFrontMm": -14.58
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 39.25 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthFunnel": {
+    "shapes": {
+     "mouthFunnel": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 16.25,
+    "theSticksInnerEndM": [
+     0.01952,
+     -0.11238,
+     0.06682
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 21.3,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 16.45,
+     "toTheLowerRow": 19.68,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 3.33,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": -3.13,
+     "theRowsStandApartMm": 0.2,
+     "theInnerEndBehindTheUpperRowsFrontMm": -17.6,
+     "theInnerEndBehindTheLowerRowsFrontMm": -21.67
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 16.45 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthPucker": {
+    "shapes": {
+     "mouthPucker": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 15.84,
+    "theSticksInnerEndM": [
+     0.01683,
+     -0.10295,
+     0.06789
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 3.08,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 17.37,
+     "toTheLowerRow": 20.92,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.66,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.42,
+     "theRowsStandApartMm": -0.24,
+     "theInnerEndBehindTheUpperRowsFrontMm": -17.92,
+     "theInnerEndBehindTheLowerRowsFrontMm": -22.27
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 17.37 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthLeft": {
+    "shapes": {
+     "mouthLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 19.54,
+    "theSticksInnerEndM": [
+     0.03953,
+     -0.09974,
+     0.04721
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.76,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 12.25,
+     "toTheLowerRow": 18.47,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.43,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 14.66,
+     "theRowsStandApartMm": 8.24,
+     "theInnerEndBehindTheUpperRowsFrontMm": -23.83,
+     "theInnerEndBehindTheLowerRowsFrontMm": -34.46
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 12.25 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 18.47 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRight": {
+    "shapes": {
+     "mouthRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 27.34,
+    "theSticksInnerEndM": [
+     -0.00558,
+     -0.1049,
+     0.05719
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.76,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 2.7,
+     "toTheLowerRow": 4.76,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.64,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.49,
+     "theRowsStandApartMm": -1.15,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.01,
+     "theInnerEndBehindTheLowerRowsFrontMm": -6.01
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 2.70 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 4.76 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthSmileLeft": {
+    "shapes": {
+     "mouthSmileLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.24,
+    "theSticksInnerEndM": [
+     0.02771,
+     -0.09828,
+     0.04754
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.07,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.83,
+     "toTheLowerRow": 11.49,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -11.82,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.84,
+     "theRowsStandApartMm": -2.98,
+     "theInnerEndBehindTheUpperRowsFrontMm": -2.46,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.53
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.83 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 11.49 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthSmileRight": {
+    "shapes": {
+     "mouthSmileRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.32,
+    "theSticksInnerEndM": [
+     0.0229,
+     -0.10306,
+     0.05163
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.29,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.7,
+     "toTheLowerRow": 9.24,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.88,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.35,
+     "theRowsStandApartMm": -3.53,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.53,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.1
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.70 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.24 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthFrownLeft": {
+    "shapes": {
+     "mouthFrownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.89,
+    "theSticksInnerEndM": [
+     0.02256,
+     -0.10587,
+     0.05296
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.45,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.14,
+     "toTheLowerRow": 9.15,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.06,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.76,
+     "theRowsStandApartMm": -2.3,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.86,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.43
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.14 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.15 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthFrownRight": {
+    "shapes": {
+     "mouthFrownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.47,
+    "theSticksInnerEndM": [
+     0.02168,
+     -0.10478,
+     0.05284
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.33,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.98,
+     "toTheLowerRow": 8.98,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.16,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.47,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.31
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.98 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.98 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthDimpleLeft": {
+    "shapes": {
+     "mouthDimpleLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 3.9,
+    "theSticksInnerEndM": [
+     0.02363,
+     -0.10194,
+     0.05074
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.75,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.55,
+     "toTheLowerRow": 9.4,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -9.0,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.47,
+     "theRowsStandApartMm": -3.53,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.64,
+     "theInnerEndBehindTheLowerRowsFrontMm": -13.5
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.55 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.40 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthDimpleRight": {
+    "shapes": {
+     "mouthDimpleRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.96,
+    "theSticksInnerEndM": [
+     0.02186,
+     -0.10375,
+     0.05226
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.62,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.72,
+     "toTheLowerRow": 8.96,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.19,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.51,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.15,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.72
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.72 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.96 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthStretchLeft": {
+    "shapes": {
+     "mouthStretchLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.94,
+    "theSticksInnerEndM": [
+     0.02671,
+     -0.105,
+     0.05019
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.52,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.64,
+     "toTheLowerRow": 9.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.1,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.11,
+     "theRowsStandApartMm": -2.98,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.11,
+     "theInnerEndBehindTheLowerRowsFrontMm": -12.95
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.64 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.34 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthStretchRight": {
+    "shapes": {
+     "mouthStretchRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.21,
+    "theSticksInnerEndM": [
+     0.02248,
+     -0.10446,
+     0.05224
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.37,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.75,
+     "toTheLowerRow": 9.01,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.48,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.18,
+     "theRowsStandApartMm": -2.3,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.13,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.7
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.75 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.01 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRollLower": {
+    "shapes": {
+     "mouthRollLower": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 9.4,
+    "theSticksInnerEndM": [
+     0.02385,
+     -0.10073,
+     0.04449
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -4.44,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 0.0,
+     "toTheLowerRow": 6.44,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -9.36,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.68,
+     "theRowsStandApartMm": -2.69,
+     "theInnerEndBehindTheUpperRowsFrontMm": 2.85,
+     "theInnerEndBehindTheLowerRowsFrontMm": -7.25
+    },
+    "met": false,
+    "notMet": [
+     "the mouth closed, the stick stands 6.44 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRollUpper": {
+    "shapes": {
+     "mouthRollUpper": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.35,
+    "theSticksInnerEndM": [
+     0.02128,
+     -0.10468,
+     0.05261
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -5.94,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.34,
+     "toTheLowerRow": 8.64,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.26,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.58,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.55,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.08
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.34 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.64 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthShrugLower": {
+    "shapes": {
+     "mouthShrugLower": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.64,
+    "theSticksInnerEndM": [
+     0.02325,
+     -0.09495,
+     0.05934
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -10.49,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 12.88,
+     "toTheLowerRow": 19.54,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -15.98,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.45,
+     "theRowsStandApartMm": -3.53,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.24,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.88
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 12.88 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 19.54 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthShrugUpper": {
+    "shapes": {
+     "mouthShrugUpper": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.6,
+    "theSticksInnerEndM": [
+     0.02162,
+     -0.10388,
+     0.05301
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 9.49,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.3,
+     "toTheLowerRow": 9.39,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.06,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.37,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.9,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.47
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.30 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthPressLeft": {
+    "shapes": {
+     "mouthPressLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.91,
+    "theSticksInnerEndM": [
+     0.02125,
+     -0.10163,
+     0.0537
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.89,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.32,
+     "toTheLowerRow": 10.8,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -9.3,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.62,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.64,
+     "theInnerEndBehindTheLowerRowsFrontMm": -11.17
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.32 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 10.80 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthPressRight": {
+    "shapes": {
+     "mouthPressRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.63,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.10382,
+     0.05304
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.68,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.28,
+     "toTheLowerRow": 9.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.12,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.43,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.98,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.5
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.28 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.34 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthLowerDownLeft": {
+    "shapes": {
+     "mouthLowerDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.81,
+    "theSticksInnerEndM": [
+     0.02146,
+     -0.10985,
+     0.05077
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.01,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 1.62,
+     "toTheLowerRow": 6.14,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -1.09,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": -0.59,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.71,
+     "theInnerEndBehindTheLowerRowsFrontMm": -8.24
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 1.62 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthLowerDownRight": {
+    "shapes": {
+     "mouthLowerDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.03,
+    "theSticksInnerEndM": [
+     0.02217,
+     -0.10625,
+     0.05314
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.52,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.09,
+     "toTheLowerRow": 8.97,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.69,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.01,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.03,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.6
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.09 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthUpperUpLeft": {
+    "shapes": {
+     "mouthUpperUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.62,
+    "theSticksInnerEndM": [
+     0.02188,
+     -0.10293,
+     0.05326
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.0,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.83,
+     "toTheLowerRow": 10.1,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.01,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.33,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.16,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.73
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.83 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthUpperUpRight": {
+    "shapes": {
+     "mouthUpperUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.6,
+    "theSticksInnerEndM": [
+     0.02172,
+     -0.104,
+     0.05312
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.83,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.41,
+     "toTheLowerRow": 9.49,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.93,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.25,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.01,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.58
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.41 mm from the upper row against 1.0"
+    ]
+   },
+   "shape browDownLeft": {
+    "shapes": {
+     "browDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.05,
+    "theSticksInnerEndM": [
+     0.02137,
+     -0.10443,
+     0.05276
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.88,
+     "toTheLowerRow": 8.89,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.51,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.83,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.7,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.23
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.88 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.89 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browDownRight": {
+    "shapes": {
+     "browDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.1,
+    "theSticksInnerEndM": [
+     0.02134,
+     -0.10435,
+     0.05273
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.86,
+     "toTheLowerRow": 8.87,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.58,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.9,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.67,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.19
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.86 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.87 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browInnerUp": {
+    "shapes": {
+     "browInnerUp": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.33,
+    "theSticksInnerEndM": [
+     0.02155,
+     -0.10465,
+     0.05294
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.05,
+     "toTheLowerRow": 9.04,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.28,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.6,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.83,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.4
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.05 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.04 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browOuterUpLeft": {
+    "shapes": {
+     "browOuterUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.16,
+    "theSticksInnerEndM": [
+     0.02148,
+     -0.10451,
+     0.05287
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.0,
+     "toTheLowerRow": 9.0,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.43,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.74,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.81,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.34
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.00 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.00 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browOuterUpRight": {
+    "shapes": {
+     "browOuterUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.18,
+    "theSticksInnerEndM": [
+     0.02146,
+     -0.10456,
+     0.05285
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.96,
+     "toTheLowerRow": 8.96,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.38,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.7,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.79,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.32
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.96 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.96 mm from the lower row against 1.0"
+    ]
+   },
+   "shape cheekPuff": {
+    "shapes": {
+     "cheekPuff": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 16.48,
+    "theSticksInnerEndM": [
+     0.01703,
+     -0.10256,
+     0.06858
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.69,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 18.13,
+     "toTheLowerRow": 21.71,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.05,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.81,
+     "theRowsStandApartMm": -0.24,
+     "theInnerEndBehindTheUpperRowsFrontMm": -18.6,
+     "theInnerEndBehindTheLowerRowsFrontMm": -22.96
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 18.13 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 21.71 mm from the lower row against 1.0"
+    ]
+   },
+   "shape cheekSquintLeft": {
+    "shapes": {
+     "cheekSquintLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.59,
+    "theSticksInnerEndM": [
+     0.02164,
+     -0.10435,
+     0.05226
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.35,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.52,
+     "toTheLowerRow": 8.64,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.59,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.91,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.15,
+     "theInnerEndBehindTheLowerRowsFrontMm": -9.72
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.52 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.64 mm from the lower row against 1.0"
+    ]
+   },
+   "shape cheekSquintRight": {
+    "shapes": {
+     "cheekSquintRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.26,
+    "theSticksInnerEndM": [
+     0.02136,
+     -0.10427,
+     0.05257
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.21,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.74,
+     "toTheLowerRow": 8.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.67,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.99,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.51,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.04
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape noseSneerLeft": {
+    "shapes": {
+     "noseSneerLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.89,
+    "theSticksInnerEndM": [
+     0.02145,
+     -0.10162,
+     0.05356
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.26,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.26,
+     "toTheLowerRow": 10.78,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -9.32,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.64,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.5,
+     "theInnerEndBehindTheLowerRowsFrontMm": -11.03
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.26 mm from the upper row against 1.0"
+    ]
+   },
+   "shape noseSneerRight": {
+    "shapes": {
+     "noseSneerRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.86,
+    "theSticksInnerEndM": [
+     0.02146,
+     -0.10357,
+     0.05302
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.19,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.33,
+     "toTheLowerRow": 9.45,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.37,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.69,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.95,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.48
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.33 mm from the upper row against 1.0"
+    ]
+   },
+   "shape tongueOut": {
+    "shapes": {
+     "tongueOut": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.51,
+    "theSticksInnerEndM": [
+     0.02482,
+     -0.11737,
+     0.05117
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 17.47,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.92,
+     "toTheLowerRow": 15.0,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 6.43,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.57,
+     "theRowsStandApartMm": 9.01,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.06,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.64
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.92 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_sil": {
+    "shapes": {
+     "viseme_sil": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.92,
+     "toTheLowerRow": 8.93,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.92 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 8.93 mm from the lower row against 1.0"
+    ]
+   },
+   "shape viseme_PP": {
+    "shapes": {
+     "viseme_PP": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.89,
+    "theSticksInnerEndM": [
+     0.02104,
+     -0.09925,
+     0.04995
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -9.03,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 2.63,
+     "toTheLowerRow": 9.76,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.19,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 10.0,
+     "theRowsStandApartMm": 1.81,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.15,
+     "theInnerEndBehindTheLowerRowsFrontMm": -7.42
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 2.63 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.76 mm from the lower row against 1.0"
+    ]
+   },
+   "shape viseme_FF": {
+    "shapes": {
+     "viseme_FF": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.2,
+    "theSticksInnerEndM": [
+     0.02094,
+     -0.10031,
+     0.04346
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 1.96,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 0.0,
+     "toTheLowerRow": 8.88,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.13,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.1,
+     "theRowsStandApartMm": 4.96,
+     "theInnerEndBehindTheUpperRowsFrontMm": 2.34,
+     "theInnerEndBehindTheLowerRowsFrontMm": -2.56
+    },
+    "met": true,
+    "notMet": []
+   },
+   "shape viseme_TH": {
+    "shapes": {
+     "viseme_TH": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 18.36,
+    "theSticksInnerEndM": [
+     0.0243,
+     -0.12177,
+     0.04762
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 24.95,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 9.46,
+     "toTheLowerRow": 13.6,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 10.83,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.2,
+     "theRowsStandApartMm": 13.03,
+     "theInnerEndBehindTheUpperRowsFrontMm": -0.51,
+     "theInnerEndBehindTheLowerRowsFrontMm": -19.24
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 9.46 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_DD": {
+    "shapes": {
+     "viseme_DD": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 8.67,
+    "theSticksInnerEndM": [
+     0.02211,
+     -0.11237,
+     0.04946
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 13.53,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 1.62,
+     "toTheLowerRow": 9.54,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 1.43,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.25,
+     "theRowsStandApartMm": 5.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -2.35,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.73
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 1.62 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_kk": {
+    "shapes": {
+     "viseme_kk": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.56,
+    "theSticksInnerEndM": [
+     0.02291,
+     -0.11643,
+     0.04672
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 15.18,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 3.94,
+     "toTheLowerRow": 10.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 5.49,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.16,
+     "theRowsStandApartMm": 8.65,
+     "theInnerEndBehindTheUpperRowsFrontMm": 0.38,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.72
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 3.94 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_CH": {
+    "shapes": {
+     "viseme_CH": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.95,
+    "theSticksInnerEndM": [
+     0.01987,
+     -0.11496,
+     0.06177
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 23.83,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 12.55,
+     "toTheLowerRow": 17.99,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 5.91,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": -0.45,
+     "theRowsStandApartMm": 5.46,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.55,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.2
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 12.55 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_SS": {
+    "shapes": {
+     "viseme_SS": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.78,
+    "theSticksInnerEndM": [
+     0.02659,
+     -0.10661,
+     0.04903
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 9.39,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 2.32,
+     "toTheLowerRow": 9.38,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.48,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.5,
+     "theRowsStandApartMm": -0.98,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.94,
+     "theInnerEndBehindTheLowerRowsFrontMm": -12.86
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 2.32 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_nn": {
+    "shapes": {
+     "viseme_nn": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.85,
+    "theSticksInnerEndM": [
+     0.02191,
+     -0.10976,
+     0.0505
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.48,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 1.51,
+     "toTheLowerRow": 9.55,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -1.18,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.76,
+     "theRowsStandApartMm": 3.58,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.39,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.68
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 1.51 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_RR": {
+    "shapes": {
+     "viseme_RR": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.0,
+    "theSticksInnerEndM": [
+     0.01957,
+     -0.11405,
+     0.05969
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 17.5,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 10.29,
+     "toTheLowerRow": 17.28,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 5.0,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.57,
+     "theRowsStandApartMm": 7.57,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.47,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.5
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 10.29 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_aa": {
+    "shapes": {
+     "viseme_aa": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 32.1,
+    "theSticksInnerEndM": [
+     0.02224,
+     -0.13326,
+     0.03877
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 34.87,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 21.48,
+     "toTheLowerRow": 12.6,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 22.33,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.96,
+     "theRowsStandApartMm": 29.29,
+     "theInnerEndBehindTheUpperRowsFrontMm": 8.34,
+     "theInnerEndBehindTheLowerRowsFrontMm": -12.55
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 21.48 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_E": {
+    "shapes": {
+     "viseme_E": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 17.49,
+    "theSticksInnerEndM": [
+     0.02621,
+     -0.11816,
+     0.04313
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 20.35,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.53,
+     "toTheLowerRow": 10.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 8.07,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.92,
+     "theRowsStandApartMm": 11.99,
+     "theInnerEndBehindTheUpperRowsFrontMm": 3.97,
+     "theInnerEndBehindTheLowerRowsFrontMm": -13.95
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.53 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_I": {
+    "shapes": {
+     "viseme_I": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.27,
+    "theSticksInnerEndM": [
+     0.02745,
+     -0.10919,
+     0.04602
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 11.17,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 0.93,
+     "toTheLowerRow": 10.63,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -0.9,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.91,
+     "theRowsStandApartMm": 4.01,
+     "theInnerEndBehindTheUpperRowsFrontMm": -0.94,
+     "theInnerEndBehindTheLowerRowsFrontMm": -13.17
+    },
+    "met": true,
+    "notMet": []
+   },
+   "shape viseme_O": {
+    "shapes": {
+     "viseme_O": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 23.07,
+    "theSticksInnerEndM": [
+     0.01906,
+     -0.1269,
+     0.05728
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 34.38,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 17.12,
+     "toTheLowerRow": 21.99,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 16.29,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.4,
+     "theRowsStandApartMm": 19.69,
+     "theInnerEndBehindTheUpperRowsFrontMm": -7.81,
+     "theInnerEndBehindTheLowerRowsFrontMm": -23.47
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 17.12 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_U": {
+    "shapes": {
+     "viseme_U": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 17.97,
+    "theSticksInnerEndM": [
+     0.01694,
+     -0.11419,
+     0.06719
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 19.97,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 16.66,
+     "toTheLowerRow": 24.83,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 3.58,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.74,
+     "theRowsStandApartMm": 9.32,
+     "theInnerEndBehindTheUpperRowsFrontMm": -17.21,
+     "theInnerEndBehindTheLowerRowsFrontMm": -26.7
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 16.66 mm from the upper row against 1.0"
+    ]
+   },
+   "shape vince_toothpickBite": {
+    "shapes": {
+     "vince_toothpickBite": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 4.29,
+    "theSticksInnerEndM": [
+     0.02255,
+     -0.10117,
+     0.05021
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -2.33,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 2.88,
+     "toTheLowerRow": 9.02,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -9.77,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.47,
+     "theRowsStandApartMm": -2.3,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.1,
+     "theInnerEndBehindTheLowerRowsFrontMm": -7.67
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 2.88 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 9.02 mm from the lower row against 1.0"
+    ]
+   },
+   "shapes jawOpen and mouthClose": {
+    "shapes": {
+     "jawOpen": 1.0,
+     "mouthClose": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.69,
+    "theSticksInnerEndM": [
+     0.02302,
+     -0.09435,
+     0.04952
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -9.48,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 4.4,
+     "toTheLowerRow": 72.18,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -16.58,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 63.8,
+     "theRowsStandApartMm": 47.22,
+     "theInnerEndBehindTheUpperRowsFrontMm": -2.42,
+     "theInnerEndBehindTheLowerRowsFrontMm": -34.19
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 4.40 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 72.18 mm from the lower row against 1.0"
+    ]
+   }
+  },
+  "rough": {
+   "rest": {
+    "shapes": {},
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "preset rest": {
+    "shapes": {
+     "eyeLookDownLeft": 0.12,
+     "eyeLookDownRight": 0.12,
+     "mouthPressLeft": 0.3,
+     "mouthPressRight": 0.3,
+     "mouthFrownLeft": 0.25,
+     "mouthFrownRight": 0.3,
+     "browOuterUpLeft": 0.25,
+     "vince_toothpickBite": 0.5
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.09,
+    "theSticksInnerEndM": [
+     0.02163,
+     -0.10316,
+     0.05331
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -4.42,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.32,
+     "toTheLowerRow": 12.68,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.29,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.77,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.82,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.69
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.32 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.68 mm from the lower row against 1.0"
+    ]
+   },
+   "preset laugh": {
+    "shapes": {
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "jawOpen": 0.3,
+     "mouthUpperUpLeft": 0.35,
+     "mouthUpperUpRight": 0.35,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "eyeSquintLeft": 0.9,
+     "eyeSquintRight": 0.9,
+     "eyeBlinkLeft": 0.15,
+     "eyeBlinkRight": 0.15,
+     "browInnerUp": 0.3,
+     "browOuterUpLeft": 0.3,
+     "browOuterUpRight": 0.3
+    },
+    "theSticksMoveFromItsRestPlaceMm": 23.24,
+    "theSticksInnerEndM": [
+     0.03008,
+     -0.11993,
+     0.03894
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 28.22,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 11.36,
+     "toTheLowerRow": 12.33,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 12.75,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.41,
+     "theRowsStandApartMm": 15.16,
+     "theInnerEndBehindTheUpperRowsFrontMm": -0.51,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.99
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 11.36 mm from the upper row against 1.0"
+    ]
+   },
+   "preset scowl": {
+    "shapes": {
+     "browDownLeft": 1.0,
+     "browDownRight": 1.0,
+     "mouthFrownLeft": 1.0,
+     "mouthFrownRight": 1.0,
+     "mouthShrugLower": 0.8,
+     "mouthShrugUpper": 0.3,
+     "mouthPressLeft": 0.3,
+     "mouthPressRight": 0.3,
+     "eyeSquintLeft": 0.1,
+     "eyeSquintRight": 0.1,
+     "noseSneerLeft": 0.6,
+     "noseSneerRight": 0.6,
+     "eyeWideLeft": 0.35,
+     "eyeWideRight": 0.35
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.21,
+    "theSticksInnerEndM": [
+     0.02277,
+     -0.09552,
+     0.06003
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -2.92,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 14.59,
+     "toTheLowerRow": 21.49,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -12.93,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.41,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -17.54,
+     "theInnerEndBehindTheLowerRowsFrontMm": -24.42
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 14.59 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 21.49 mm from the lower row against 1.0"
+    ]
+   },
+   "preset sideEye": {
+    "shapes": {
+     "eyeLookOutLeft": 0.9,
+     "eyeLookInRight": 0.9,
+     "browOuterUpLeft": 1.0,
+     "browInnerUp": 0.1,
+     "browDownRight": 1.0,
+     "eyeWideRight": 0.4,
+     "eyeSquintLeft": 0.2,
+     "mouthDimpleLeft": 0.4,
+     "mouthPressLeft": 0.4,
+     "mouthSmileLeft": 0.2,
+     "mouthFrownRight": 0.35,
+     "mouthShrugLower": 0.25
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.58,
+    "theSticksInnerEndM": [
+     0.02331,
+     -0.09987,
+     0.05455
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -4.84,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 9.6,
+     "toTheLowerRow": 15.52,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.58,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 7.99,
+     "theRowsStandApartMm": -0.59,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.06,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.93
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 9.60 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 15.52 mm from the lower row against 1.0"
+    ]
+   },
+   "preset smile": {
+    "shapes": {
+     "mouthSmileLeft": 0.7,
+     "mouthSmileRight": 0.7,
+     "cheekSquintLeft": 0.7,
+     "cheekSquintRight": 0.7,
+     "eyeSquintLeft": 0.35,
+     "eyeSquintRight": 0.35,
+     "mouthDimpleLeft": 0.2,
+     "mouthDimpleRight": 0.2,
+     "browOuterUpLeft": 0.2,
+     "browOuterUpRight": 0.2,
+     "vince_toothpickBite": 0.5
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.97,
+    "theSticksInnerEndM": [
+     0.02713,
+     -0.09843,
+     0.04785
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -4.63,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.32,
+     "toTheLowerRow": 13.22,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -8.33,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 9.14,
+     "theRowsStandApartMm": 0.81,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.42,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.2
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.32 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.22 mm from the lower row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x0.25": {
+    "shapes": {
+     "jawOpen": 0.125,
+     "mouthSmileLeft": 0.25,
+     "mouthSmileRight": 0.25,
+     "mouthLowerDownLeft": 0.125,
+     "mouthLowerDownRight": 0.125,
+     "mouthUpperUpLeft": 0.04,
+     "mouthUpperUpRight": 0.04,
+     "cheekSquintLeft": 0.125,
+     "cheekSquintRight": 0.125,
+     "noseSneerLeft": 0.0275,
+     "noseSneerRight": 0.0275,
+     "eyeSquintLeft": 0.1425,
+     "eyeSquintRight": 0.1425
+    },
+    "theSticksMoveFromItsRestPlaceMm": 7.28,
+    "theSticksInnerEndM": [
+     0.02311,
+     -0.10991,
+     0.04932
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.72,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.38,
+     "toTheLowerRow": 12.85,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 1.46,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.31,
+     "theRowsStandApartMm": 5.77,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.83,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.08
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.38 mm from the upper row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x0.5": {
+    "shapes": {
+     "jawOpen": 0.25,
+     "mouthSmileLeft": 0.5,
+     "mouthSmileRight": 0.5,
+     "mouthLowerDownLeft": 0.25,
+     "mouthLowerDownRight": 0.25,
+     "mouthUpperUpLeft": 0.08,
+     "mouthUpperUpRight": 0.08,
+     "cheekSquintLeft": 0.25,
+     "cheekSquintRight": 0.25,
+     "noseSneerLeft": 0.055,
+     "noseSneerRight": 0.055,
+     "eyeSquintLeft": 0.285,
+     "eyeSquintRight": 0.285
+    },
+    "theSticksMoveFromItsRestPlaceMm": 14.55,
+    "theSticksInnerEndM": [
+     0.0252,
+     -0.11487,
+     0.04443
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 15.45,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.05,
+     "toTheLowerRow": 13.32,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 6.43,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.71,
+     "theRowsStandApartMm": 12.14,
+     "theInnerEndBehindTheUpperRowsFrontMm": -1.94,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.55
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.05 mm from the upper row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x0.75": {
+    "shapes": {
+     "jawOpen": 0.375,
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "mouthLowerDownLeft": 0.375,
+     "mouthLowerDownRight": 0.375,
+     "mouthUpperUpLeft": 0.12,
+     "mouthUpperUpRight": 0.12,
+     "cheekSquintLeft": 0.375,
+     "cheekSquintRight": 0.375,
+     "noseSneerLeft": 0.0825,
+     "noseSneerRight": 0.0825,
+     "eyeSquintLeft": 0.4275,
+     "eyeSquintRight": 0.4275
+    },
+    "theSticksMoveFromItsRestPlaceMm": 21.83,
+    "theSticksInnerEndM": [
+     0.02728,
+     -0.11984,
+     0.03954
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 23.17,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 10.78,
+     "toTheLowerRow": 13.92,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 13.09,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.19,
+     "theRowsStandApartMm": 19.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -1.1,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.96
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 10.78 mm from the upper row against 1.0"
+    ]
+   },
+   "laughAtJaw050 x1.0": {
+    "shapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "mouthUpperUpLeft": 0.16,
+     "mouthUpperUpRight": 0.16,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "eyeSquintLeft": 0.57,
+     "eyeSquintRight": 0.57
+    },
+    "theSticksMoveFromItsRestPlaceMm": 29.1,
+    "theSticksInnerEndM": [
+     0.02937,
+     -0.1248,
+     0.03465
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 30.89,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 15.73,
+     "toTheLowerRow": 14.5,
+     "toTheSkin": 0.01
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 17.63,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.84,
+     "theRowsStandApartMm": 24.47,
+     "theInnerEndBehindTheUpperRowsFrontMm": 3.79,
+     "theInnerEndBehindTheLowerRowsFrontMm": -22.27
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 15.73 mm from the upper row against 1.0"
+    ]
+   },
+   "shape eyeBlinkLeft": {
+    "shapes": {
+     "eyeBlinkLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.16,
+    "theSticksInnerEndM": [
+     0.0211,
+     -0.10505,
+     0.0543
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.87,
+     "toTheLowerRow": 12.89,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.4,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.88,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.81,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.53
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.87 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.89 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookDownLeft": {
+    "shapes": {
+     "eyeLookDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.06,
+    "theSticksInnerEndM": [
+     0.02105,
+     -0.10498,
+     0.05425
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.79,
+     "toTheLowerRow": 12.83,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.47,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.95,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.76,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.48
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.79 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.83 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookInLeft": {
+    "shapes": {
+     "eyeLookInLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookOutLeft": {
+    "shapes": {
+     "eyeLookOutLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.09,
+    "theSticksInnerEndM": [
+     0.02095,
+     -0.10491,
+     0.05415
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.65,
+     "toTheLowerRow": 12.72,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.02,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.66,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.38
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.65 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.72 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookUpLeft": {
+    "shapes": {
+     "eyeLookUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeSquintLeft": {
+    "shapes": {
+     "eyeSquintLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.55,
+    "theSticksInnerEndM": [
+     0.02134,
+     -0.10525,
+     0.05454
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.22,
+     "toTheLowerRow": 13.18,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.2,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.68,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.05,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.93
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.22 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.18 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeWideLeft": {
+    "shapes": {
+     "eyeWideLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.04,
+    "theSticksInnerEndM": [
+     0.02104,
+     -0.10492,
+     0.05424
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.77,
+     "toTheLowerRow": 12.83,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.53,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.01,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.75,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.46
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.77 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.83 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeBlinkRight": {
+    "shapes": {
+     "eyeBlinkRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.16,
+    "theSticksInnerEndM": [
+     0.0211,
+     -0.10505,
+     0.0543
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.87,
+     "toTheLowerRow": 12.89,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.4,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.88,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.81,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.53
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.87 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.89 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookDownRight": {
+    "shapes": {
+     "eyeLookDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.06,
+    "theSticksInnerEndM": [
+     0.02105,
+     -0.10498,
+     0.05425
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.79,
+     "toTheLowerRow": 12.83,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.47,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.95,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.76,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.48
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.79 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.83 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookInRight": {
+    "shapes": {
+     "eyeLookInRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.09,
+    "theSticksInnerEndM": [
+     0.02095,
+     -0.10491,
+     0.05415
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.65,
+     "toTheLowerRow": 12.72,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.02,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.66,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.38
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.65 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.72 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookOutRight": {
+    "shapes": {
+     "eyeLookOutRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeLookUpRight": {
+    "shapes": {
+     "eyeLookUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeSquintRight": {
+    "shapes": {
+     "eyeSquintRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.57,
+    "theSticksInnerEndM": [
+     0.02136,
+     -0.10526,
+     0.05455
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.24,
+     "toTheLowerRow": 13.2,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.19,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.67,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.06,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.94
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.24 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.20 mm from the lower row against 1.0"
+    ]
+   },
+   "shape eyeWideRight": {
+    "shapes": {
+     "eyeWideRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.04,
+    "theSticksInnerEndM": [
+     0.02101,
+     -0.10491,
+     0.05421
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.73,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.02,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.72,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.73 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawForward": {
+    "shapes": {
+     "jawForward": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.69,
+    "theSticksInnerEndM": [
+     0.02195,
+     -0.10605,
+     0.06682
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 1.03,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 19.33,
+     "toTheLowerRow": 12.7,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -2.4,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.23,
+     "theRowsStandApartMm": 1.82,
+     "theInnerEndBehindTheUpperRowsFrontMm": -24.33,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.96
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 19.33 mm from the upper row against 1.0"
+    ]
+   },
+   "shape jawLeft": {
+    "shapes": {
+     "jawLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 13.49,
+    "theSticksInnerEndM": [
+     0.03446,
+     -0.10391,
+     0.05385
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.57,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 15.13,
+     "toTheLowerRow": 12.62,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -2.52,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.34,
+     "theRowsStandApartMm": 1.81,
+     "theInnerEndBehindTheUpperRowsFrontMm": -21.45,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.94
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 15.13 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.62 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawRight": {
+    "shapes": {
+     "jawRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.19,
+    "theSticksInnerEndM": [
+     0.00919,
+     -0.10483,
+     0.05715
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.54,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.89,
+     "toTheLowerRow": 15.03,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.38,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.61,
+     "theRowsStandApartMm": -0.77,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.03,
+     "theInnerEndBehindTheLowerRowsFrontMm": -19.86
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.89 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 15.03 mm from the lower row against 1.0"
+    ]
+   },
+   "shape jawOpen": {
+    "shapes": {
+     "jawOpen": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 52.54,
+    "theSticksInnerEndM": [
+     0.02185,
+     -0.15116,
+     0.02924
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 49.12,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 42.44,
+     "toTheLowerRow": 17.21,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 42.72,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.71,
+     "theRowsStandApartMm": 51.43,
+     "theInnerEndBehindTheUpperRowsFrontMm": 13.25,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.55
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 42.44 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthFunnel": {
+    "shapes": {
+     "mouthFunnel": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 16.34,
+    "theSticksInnerEndM": [
+     0.01967,
+     -0.11368,
+     0.06796
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 22.61,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 20.6,
+     "toTheLowerRow": 24.21,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 7.07,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": -1.8,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -25.78,
+     "theInnerEndBehindTheLowerRowsFrontMm": -30.19
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 20.60 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthPucker": {
+    "shapes": {
+     "mouthPucker": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 15.95,
+    "theSticksInnerEndM": [
+     0.01718,
+     -0.10342,
+     0.06962
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 6.42,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 20.3,
+     "toTheLowerRow": 24.35,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 3.09,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.57,
+     "theRowsStandApartMm": 7.66,
+     "theInnerEndBehindTheUpperRowsFrontMm": -27.44,
+     "theInnerEndBehindTheLowerRowsFrontMm": -28.54
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 20.30 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthLeft": {
+    "shapes": {
+     "mouthLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 19.97,
+    "theSticksInnerEndM": [
+     0.03957,
+     -0.10095,
+     0.048
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.3,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 13.57,
+     "toTheLowerRow": 20.25,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.05,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 13.61,
+     "theRowsStandApartMm": 7.56,
+     "theInnerEndBehindTheUpperRowsFrontMm": -24.53,
+     "theInnerEndBehindTheLowerRowsFrontMm": -36.0
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 13.57 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 20.25 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRight": {
+    "shapes": {
+     "mouthRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 27.64,
+    "theSticksInnerEndM": [
+     -0.00625,
+     -0.10523,
+     0.05876
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.58,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.18,
+     "toTheLowerRow": 7.51,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 16.45,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.6,
+     "theRowsStandApartMm": 29.05,
+     "theInnerEndBehindTheUpperRowsFrontMm": -14.52,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.83
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.18 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 7.51 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthSmileLeft": {
+    "shapes": {
+     "mouthSmileLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 9.27,
+    "theSticksInnerEndM": [
+     0.0268,
+     -0.09954,
+     0.04938
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.17,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.32,
+     "toTheLowerRow": 13.64,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.21,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.32,
+     "theRowsStandApartMm": 1.1,
+     "theInnerEndBehindTheUpperRowsFrontMm": -8.36,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.73
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.32 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.64 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthSmileRight": {
+    "shapes": {
+     "mouthSmileRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.2,
+    "theSticksInnerEndM": [
+     0.02255,
+     -0.10376,
+     0.05317
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -2.07,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.67,
+     "toTheLowerRow": 12.82,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.69,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.17,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.68,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.56
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.67 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.82 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthFrownLeft": {
+    "shapes": {
+     "mouthFrownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.85,
+    "theSticksInnerEndM": [
+     0.02203,
+     -0.10649,
+     0.05431
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.56,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.51,
+     "toTheLowerRow": 13.23,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -1.96,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 1.44,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.82,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.7
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.51 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.23 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthFrownRight": {
+    "shapes": {
+     "mouthFrownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.52,
+    "theSticksInnerEndM": [
+     0.02136,
+     -0.10531,
+     0.05434
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.94,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.06,
+     "toTheLowerRow": 13.01,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.14,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.62,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.85,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.72
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.06 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.01 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthDimpleLeft": {
+    "shapes": {
+     "mouthDimpleLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 3.41,
+    "theSticksInnerEndM": [
+     0.02282,
+     -0.10291,
+     0.05216
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.07,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.06,
+     "toTheLowerRow": 12.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.95,
+     "theRowsStandApartMm": -0.59,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.67,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.54
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.06 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.34 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthDimpleRight": {
+    "shapes": {
+     "mouthDimpleRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.92,
+    "theSticksInnerEndM": [
+     0.02136,
+     -0.10432,
+     0.05363
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.85,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.37,
+     "toTheLowerRow": 12.58,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.13,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.61,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.14,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.02
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.37 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.58 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthStretchLeft": {
+    "shapes": {
+     "mouthStretchLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 5.46,
+    "theSticksInnerEndM": [
+     0.02567,
+     -0.10584,
+     0.0515
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.81,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.87,
+     "toTheLowerRow": 12.97,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -2.61,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.02,
+     "theRowsStandApartMm": -0.59,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.01,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.89
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.87 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.97 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthStretchRight": {
+    "shapes": {
+     "mouthStretchRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.2,
+    "theSticksInnerEndM": [
+     0.02205,
+     -0.10503,
+     0.05363
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -1.47,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.75,
+     "toTheLowerRow": 12.76,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.41,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.89,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.14,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.01
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.75 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.76 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRollLower": {
+    "shapes": {
+     "mouthRollLower": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.42,
+    "theSticksInnerEndM": [
+     0.02064,
+     -0.09939,
+     0.04425
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -13.64,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 0.0,
+     "toTheLowerRow": 7.12,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -7.22,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.49,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -3.64,
+     "theInnerEndBehindTheLowerRowsFrontMm": -6.48
+    },
+    "met": false,
+    "notMet": [
+     "the mouth closed, the stick stands 7.12 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthRollUpper": {
+    "shapes": {
+     "mouthRollUpper": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.77,
+    "theSticksInnerEndM": [
+     0.02074,
+     -0.10557,
+     0.05388
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -6.18,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 9.18,
+     "toTheLowerRow": 12.25,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.98,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.31,
+     "theRowsStandApartMm": 2.33,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.14,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.1
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 9.18 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.25 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthShrugLower": {
+    "shapes": {
+     "mouthShrugLower": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 11.78,
+    "theSticksInnerEndM": [
+     0.02264,
+     -0.09555,
+     0.06113
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -11.68,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 15.44,
+     "toTheLowerRow": 22.28,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -12.9,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.38,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -18.64,
+     "theInnerEndBehindTheLowerRowsFrontMm": -25.52
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 15.44 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 22.28 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthShrugUpper": {
+    "shapes": {
+     "mouthShrugUpper": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.24,
+    "theSticksInnerEndM": [
+     0.02111,
+     -0.10474,
+     0.05431
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 9.4,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.85,
+     "toTheLowerRow": 12.97,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.7,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.18,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.82,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.7
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.85 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthPressLeft": {
+    "shapes": {
+     "mouthPressLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.53,
+    "theSticksInnerEndM": [
+     0.02079,
+     -0.10259,
+     0.05514
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -2.34,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.4,
+     "toTheLowerRow": 14.06,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.02,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 9.29,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -14.52,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.36
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.40 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 14.06 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthPressRight": {
+    "shapes": {
+     "mouthPressRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.57,
+    "theSticksInnerEndM": [
+     0.02103,
+     -0.10446,
+     0.05451
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -3.99,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.96,
+     "toTheLowerRow": 13.15,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.99,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.47,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.02,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.74
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.96 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 13.15 mm from the lower row against 1.0"
+    ]
+   },
+   "shape mouthLowerDownLeft": {
+    "shapes": {
+     "mouthLowerDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 7.86,
+    "theSticksInnerEndM": [
+     0.02306,
+     -0.11252,
+     0.05382
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 4.08,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 9.96,
+     "toTheLowerRow": 14.15,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 4.07,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": -4.67,
+     "theRowsStandApartMm": -0.59,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.33,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.21
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 9.96 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthLowerDownRight": {
+    "shapes": {
+     "mouthLowerDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.72,
+    "theSticksInnerEndM": [
+     0.02015,
+     -0.10551,
+     0.05283
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.99,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.2,
+     "toTheLowerRow": 11.09,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -1.1,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.37,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.22,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.06
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.20 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthUpperUpLeft": {
+    "shapes": {
+     "mouthUpperUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 1.23,
+    "theSticksInnerEndM": [
+     0.02143,
+     -0.10386,
+     0.05462
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 4.73,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.25,
+     "toTheLowerRow": 13.59,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -4.59,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.07,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.13,
+     "theInnerEndBehindTheLowerRowsFrontMm": -19.01
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.25 mm from the upper row against 1.0"
+    ]
+   },
+   "shape mouthUpperUpRight": {
+    "shapes": {
+     "mouthUpperUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.76,
+    "theSticksInnerEndM": [
+     0.01953,
+     -0.10316,
+     0.05273
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.91,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.66,
+     "toTheLowerRow": 11.33,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.46,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.73,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.55,
+     "theInnerEndBehindTheLowerRowsFrontMm": -14.96
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.66 mm from the upper row against 1.0"
+    ]
+   },
+   "shape browDownLeft": {
+    "shapes": {
+     "browDownLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.11,
+    "theSticksInnerEndM": [
+     0.02108,
+     -0.10488,
+     0.05428
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.82,
+     "toTheLowerRow": 12.89,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.57,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.05,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.79,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.5
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.82 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.89 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browDownRight": {
+    "shapes": {
+     "browDownRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.11,
+    "theSticksInnerEndM": [
+     0.02101,
+     -0.10484,
+     0.05421
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.72,
+     "toTheLowerRow": 12.81,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.61,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.09,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.72,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.72 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.81 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browInnerUp": {
+    "shapes": {
+     "browInnerUp": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.31,
+    "theSticksInnerEndM": [
+     0.02118,
+     -0.10514,
+     0.05438
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.99,
+     "toTheLowerRow": 12.98,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.3,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.79,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.89,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.77
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.99 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.98 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browOuterUpLeft": {
+    "shapes": {
+     "browOuterUpLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.09,
+    "theSticksInnerEndM": [
+     0.02104,
+     -0.10503,
+     0.05424
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.78,
+     "toTheLowerRow": 12.81,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.42,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.9,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.75,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.46
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.78 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.81 mm from the lower row against 1.0"
+    ]
+   },
+   "shape browOuterUpRight": {
+    "shapes": {
+     "browOuterUpRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.06,
+    "theSticksInnerEndM": [
+     0.02103,
+     -0.105,
+     0.05423
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.77,
+     "toTheLowerRow": 12.81,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.45,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.93,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.74,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.46
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.77 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.81 mm from the lower row against 1.0"
+    ]
+   },
+   "shape cheekPuff": {
+    "shapes": {
+     "cheekPuff": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 16.41,
+    "theSticksInnerEndM": [
+     0.01688,
+     -0.10319,
+     0.07
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.92,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 20.62,
+     "toTheLowerRow": 24.62,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 2.86,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.8,
+     "theRowsStandApartMm": 7.66,
+     "theInnerEndBehindTheUpperRowsFrontMm": -27.82,
+     "theInnerEndBehindTheLowerRowsFrontMm": -28.91
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 20.62 mm from the upper row against 1.0"
+    ]
+   },
+   "shape cheekSquintLeft": {
+    "shapes": {
+     "cheekSquintLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.61,
+    "theSticksInnerEndM": [
+     0.02116,
+     -0.10488,
+     0.05362
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.17,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.29,
+     "toTheLowerRow": 12.39,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.57,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.05,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.13,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.01
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.29 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.39 mm from the lower row against 1.0"
+    ]
+   },
+   "shape cheekSquintRight": {
+    "shapes": {
+     "cheekSquintRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.34,
+    "theSticksInnerEndM": [
+     0.02091,
+     -0.10478,
+     0.05393
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.29,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.43,
+     "toTheLowerRow": 12.54,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.67,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.15,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.44,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.16
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.43 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.54 mm from the lower row against 1.0"
+    ]
+   },
+   "shape noseSneerLeft": {
+    "shapes": {
+     "noseSneerLeft": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 2.47,
+    "theSticksInnerEndM": [
+     0.02106,
+     -0.1026,
+     0.05499
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 4.38,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.43,
+     "toTheLowerRow": 14.08,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.85,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.33,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -12.5,
+     "theInnerEndBehindTheLowerRowsFrontMm": -17.22
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.43 mm from the upper row against 1.0"
+    ]
+   },
+   "shape noseSneerRight": {
+    "shapes": {
+     "noseSneerRight": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 3.23,
+    "theSticksInnerEndM": [
+     0.0193,
+     -0.10267,
+     0.05268
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 7.29,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.54,
+     "toTheLowerRow": 11.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.94,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 9.21,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.5,
+     "theInnerEndBehindTheLowerRowsFrontMm": -14.91
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.54 mm from the upper row against 1.0"
+    ]
+   },
+   "shape tongueOut": {
+    "shapes": {
+     "tongueOut": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 14.66,
+    "theSticksInnerEndM": [
+     0.02492,
+     -0.11904,
+     0.05314
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 17.8,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 13.88,
+     "toTheLowerRow": 19.64,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 10.59,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 1.55,
+     "theRowsStandApartMm": 12.14,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.65,
+     "theInnerEndBehindTheLowerRowsFrontMm": -24.26
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 13.88 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_sil": {
+    "shapes": {
+     "viseme_sil": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 0.0,
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 0.0,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.74,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.74 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 12.79 mm from the lower row against 1.0"
+    ]
+   },
+   "shape viseme_PP": {
+    "shapes": {
+     "viseme_PP": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.05,
+    "theSticksInnerEndM": [
+     0.0202,
+     -0.09969,
+     0.05132
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -12.9,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.29,
+     "toTheLowerRow": 11.57,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.92,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 12.19,
+     "theRowsStandApartMm": 5.27,
+     "theInnerEndBehindTheUpperRowsFrontMm": -10.7,
+     "theInnerEndBehindTheLowerRowsFrontMm": -13.54
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.29 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 11.57 mm from the lower row against 1.0"
+    ]
+   },
+   "shape viseme_FF": {
+    "shapes": {
+     "viseme_FF": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 7.87,
+    "theSticksInnerEndM": [
+     0.02143,
+     -0.10253,
+     0.04673
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -5.13,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 1.85,
+     "toTheLowerRow": 10.05,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -5.92,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 8.52,
+     "theRowsStandApartMm": 2.6,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.24,
+     "theInnerEndBehindTheLowerRowsFrontMm": -12.73
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 1.85 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 10.05 mm from the lower row against 1.0"
+    ]
+   },
+   "shape viseme_TH": {
+    "shapes": {
+     "viseme_TH": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 19.35,
+    "theSticksInnerEndM": [
+     0.02368,
+     -0.12313,
+     0.04816
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 25.07,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 14.18,
+     "toTheLowerRow": 16.59,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 14.68,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 1.53,
+     "theRowsStandApartMm": 16.21,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.67,
+     "theInnerEndBehindTheLowerRowsFrontMm": -21.44
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 14.18 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_DD": {
+    "shapes": {
+     "viseme_DD": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 9.46,
+    "theSticksInnerEndM": [
+     0.02164,
+     -0.11355,
+     0.05034
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 13.66,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 7.25,
+     "toTheLowerRow": 12.98,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 5.1,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 1.65,
+     "theRowsStandApartMm": 6.75,
+     "theInnerEndBehindTheUpperRowsFrontMm": -7.85,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.5
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 7.25 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_kk": {
+    "shapes": {
+     "viseme_kk": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 14.49,
+    "theSticksInnerEndM": [
+     0.02236,
+     -0.11767,
+     0.04743
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 15.13,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 8.74,
+     "toTheLowerRow": 13.22,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 9.22,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.72,
+     "theRowsStandApartMm": 11.95,
+     "theInnerEndBehindTheUpperRowsFrontMm": -4.94,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.28
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 8.74 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_CH": {
+    "shapes": {
+     "viseme_CH": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 14.25,
+    "theSticksInnerEndM": [
+     0.01994,
+     -0.11633,
+     0.06272
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 25.31,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 17.06,
+     "toTheLowerRow": 21.74,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 9.71,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 0.49,
+     "theRowsStandApartMm": 10.2,
+     "theInnerEndBehindTheUpperRowsFrontMm": -20.54,
+     "theInnerEndBehindTheLowerRowsFrontMm": -28.37
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 17.06 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_SS": {
+    "shapes": {
+     "viseme_SS": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.85,
+    "theSticksInnerEndM": [
+     0.02571,
+     -0.10785,
+     0.05016
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.88,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.85,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -0.6,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.05,
+     "theRowsStandApartMm": 1.44,
+     "theInnerEndBehindTheUpperRowsFrontMm": -7.67,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.62
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.85 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_nn": {
+    "shapes": {
+     "viseme_nn": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 6.49,
+    "theSticksInnerEndM": [
+     0.02142,
+     -0.11083,
+     0.05151
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 8.6,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.68,
+     "toTheLowerRow": 12.99,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 2.39,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.29,
+     "theRowsStandApartMm": 4.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.02,
+     "theInnerEndBehindTheLowerRowsFrontMm": -18.58
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.68 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_RR": {
+    "shapes": {
+     "viseme_RR": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 12.29,
+    "theSticksInnerEndM": [
+     0.01956,
+     -0.11531,
+     0.06066
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 19.05,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 14.83,
+     "toTheLowerRow": 20.51,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 8.7,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.48,
+     "theRowsStandApartMm": 12.17,
+     "theInnerEndBehindTheUpperRowsFrontMm": -18.48,
+     "theInnerEndBehindTheLowerRowsFrontMm": -27.67
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 14.83 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_aa": {
+    "shapes": {
+     "viseme_aa": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 33.82,
+    "theSticksInnerEndM": [
+     0.02185,
+     -0.13497,
+     0.03868
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 34.99,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 24.76,
+     "toTheLowerRow": 14.34,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 26.52,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.13,
+     "theRowsStandApartMm": 30.65,
+     "theInnerEndBehindTheUpperRowsFrontMm": 3.81,
+     "theInnerEndBehindTheLowerRowsFrontMm": -19.22
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 24.76 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_E": {
+    "shapes": {
+     "viseme_E": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 18.57,
+    "theSticksInnerEndM": [
+     0.02541,
+     -0.11964,
+     0.04375
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 19.9,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 10.2,
+     "toTheLowerRow": 13.36,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 11.19,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.49,
+     "theRowsStandApartMm": 14.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -1.26,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.21
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 10.20 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_I": {
+    "shapes": {
+     "viseme_I": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 10.6,
+    "theSticksInnerEndM": [
+     0.0265,
+     -0.11049,
+     0.04704
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 10.57,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.69,
+     "toTheLowerRow": 13.36,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 3.74,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.49,
+     "theRowsStandApartMm": 8.23,
+     "theInnerEndBehindTheUpperRowsFrontMm": -6.02,
+     "theInnerEndBehindTheLowerRowsFrontMm": -19.15
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.69 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_O": {
+    "shapes": {
+     "viseme_O": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 23.88,
+    "theSticksInnerEndM": [
+     0.01926,
+     -0.1285,
+     0.05772
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 36.27,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 21.29,
+     "toTheLowerRow": 24.53,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 21.89,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 3.11,
+     "theRowsStandApartMm": 25.0,
+     "theInnerEndBehindTheUpperRowsFrontMm": -15.54,
+     "theInnerEndBehindTheLowerRowsFrontMm": -33.62
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 21.29 mm from the upper row against 1.0"
+    ]
+   },
+   "shape viseme_U": {
+    "shapes": {
+     "viseme_U": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 17.92,
+    "theSticksInnerEndM": [
+     0.01733,
+     -0.11542,
+     0.06828
+    ],
+    "theLipsStandFartherApartThanAtRestMm": 23.34,
+    "theMouthIsClosed": false,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 20.71,
+     "toTheLowerRow": 27.73,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 13.28,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.14,
+     "theRowsStandApartMm": 15.41,
+     "theInnerEndBehindTheUpperRowsFrontMm": -26.09,
+     "theInnerEndBehindTheLowerRowsFrontMm": -32.16
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 20.71 mm from the upper row against 1.0"
+    ]
+   },
+   "shape vince_toothpickBite": {
+    "shapes": {
+     "vince_toothpickBite": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 4.01,
+    "theSticksInnerEndM": [
+     0.02163,
+     -0.10203,
+     0.05152
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -4.2,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 5.95,
+     "toTheLowerRow": 11.53,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.41,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 5.89,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -9.03,
+     "theInnerEndBehindTheLowerRowsFrontMm": -15.91
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 5.95 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 11.53 mm from the lower row against 1.0"
+    ]
+   },
+   "shapes jawOpen and mouthClose": {
+    "shapes": {
+     "jawOpen": 1.0,
+     "mouthClose": 1.0
+    },
+    "theSticksMoveFromItsRestPlaceMm": 9.84,
+    "theSticksInnerEndM": [
+     0.02217,
+     -0.09573,
+     0.05096
+    ],
+    "theLipsStandFartherApartThanAtRestMm": -0.14,
+    "theMouthIsClosed": true,
+    "leastFromTheSticksSurfaceMm": {
+     "toTheUpperRow": 6.75,
+     "toTheLowerRow": 72.2,
+     "toTheSkin": 0.0
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -12.72,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 64.15,
+     "theRowsStandApartMm": 51.43,
+     "theInnerEndBehindTheUpperRowsFrontMm": -8.47,
+     "theInnerEndBehindTheLowerRowsFrontMm": -42.27
+    },
+    "met": false,
+    "notMet": [
+     "the stick stands 6.75 mm from the upper row against 1.0",
+     "the mouth closed, the stick stands 72.20 mm from the lower row against 1.0"
+    ]
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film, rest: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, rest: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, preset rest: the stick stands 3.96 mm from the upper row against 1.0",
+  "film, preset rest: the mouth closed, the stick stands 9.57 mm from the lower row against 1.0",
+  "film, preset laugh: the stick stands 7.78 mm from the upper row against 1.0",
+  "film, preset scowl: the stick stands 13.10 mm from the upper row against 1.0",
+  "film, preset scowl: the mouth closed, the stick stands 19.53 mm from the lower row against 1.0",
+  "film, preset sideEye: the stick stands 6.55 mm from the upper row against 1.0",
+  "film, preset sideEye: the mouth closed, the stick stands 12.89 mm from the lower row against 1.0",
+  "film, preset smile: the stick stands 4.61 mm from the upper row against 1.0",
+  "film, preset smile: the mouth closed, the stick stands 11.91 mm from the lower row against 1.0",
+  "film, laughAtJaw050 x0.5: the stick stands 1.89 mm from the upper row against 1.0",
+  "film, laughAtJaw050 x0.75: the stick stands 7.40 mm from the upper row against 1.0",
+  "film, laughAtJaw050 x1.0: the stick stands 12.41 mm from the upper row against 1.0",
+  "film, shape eyeBlinkLeft: the stick stands 3.99 mm from the upper row against 1.0",
+  "film, shape eyeBlinkLeft: the mouth closed, the stick stands 8.99 mm from the lower row against 1.0",
+  "film, shape eyeLookDownLeft: the stick stands 3.95 mm from the upper row against 1.0",
+  "film, shape eyeLookDownLeft: the mouth closed, the stick stands 8.96 mm from the lower row against 1.0",
+  "film, shape eyeLookInLeft: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape eyeLookInLeft: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape eyeLookOutLeft: the stick stands 3.90 mm from the upper row against 1.0",
+  "film, shape eyeLookOutLeft: the mouth closed, the stick stands 8.92 mm from the lower row against 1.0",
+  "film, shape eyeLookUpLeft: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape eyeLookUpLeft: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape eyeSquintLeft: the stick stands 4.12 mm from the upper row against 1.0",
+  "film, shape eyeSquintLeft: the mouth closed, the stick stands 9.10 mm from the lower row against 1.0",
+  "film, shape eyeWideLeft: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape eyeWideLeft: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape eyeBlinkRight: the stick stands 3.99 mm from the upper row against 1.0",
+  "film, shape eyeBlinkRight: the mouth closed, the stick stands 8.99 mm from the lower row against 1.0",
+  "film, shape eyeLookDownRight: the stick stands 3.95 mm from the upper row against 1.0",
+  "film, shape eyeLookDownRight: the mouth closed, the stick stands 8.96 mm from the lower row against 1.0",
+  "film, shape eyeLookInRight: the stick stands 3.90 mm from the upper row against 1.0",
+  "film, shape eyeLookInRight: the mouth closed, the stick stands 8.92 mm from the lower row against 1.0",
+  "film, shape eyeLookOutRight: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape eyeLookOutRight: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape eyeLookUpRight: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape eyeLookUpRight: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape eyeSquintRight: the stick stands 4.12 mm from the upper row against 1.0",
+  "film, shape eyeSquintRight: the mouth closed, the stick stands 9.10 mm from the lower row against 1.0",
+  "film, shape eyeWideRight: the stick stands 3.90 mm from the upper row against 1.0",
+  "film, shape eyeWideRight: the mouth closed, the stick stands 8.91 mm from the lower row against 1.0",
+  "film, shape jawForward: the stick stands 14.24 mm from the upper row against 1.0",
+  "film, shape jawLeft: the stick stands 11.59 mm from the upper row against 1.0",
+  "film, shape jawLeft: the mouth closed, the stick stands 9.56 mm from the lower row against 1.0",
+  "film, shape jawRight: the stick stands 4.41 mm from the upper row against 1.0",
+  "film, shape jawRight: the mouth closed, the stick stands 11.24 mm from the lower row against 1.0",
+  "film, shape jawOpen: the stick stands 39.25 mm from the upper row against 1.0",
+  "film, shape mouthFunnel: the stick stands 16.45 mm from the upper row against 1.0",
+  "film, shape mouthPucker: the stick stands 17.37 mm from the upper row against 1.0",
+  "film, shape mouthLeft: the stick stands 12.25 mm from the upper row against 1.0",
+  "film, shape mouthLeft: the mouth closed, the stick stands 18.47 mm from the lower row against 1.0",
+  "film, shape mouthRight: the stick stands 2.70 mm from the upper row against 1.0",
+  "film, shape mouthRight: the mouth closed, the stick stands 4.76 mm from the lower row against 1.0",
+  "film, shape mouthSmileLeft: the stick stands 4.83 mm from the upper row against 1.0",
+  "film, shape mouthSmileLeft: the mouth closed, the stick stands 11.49 mm from the lower row against 1.0",
+  "film, shape mouthSmileRight: the stick stands 3.70 mm from the upper row against 1.0",
+  "film, shape mouthSmileRight: the mouth closed, the stick stands 9.24 mm from the lower row against 1.0",
+  "film, shape mouthFrownLeft: the stick stands 4.14 mm from the upper row against 1.0",
+  "film, shape mouthFrownLeft: the mouth closed, the stick stands 9.15 mm from the lower row against 1.0",
+  "film, shape mouthFrownRight: the stick stands 3.98 mm from the upper row against 1.0",
+  "film, shape mouthFrownRight: the mouth closed, the stick stands 8.98 mm from the lower row against 1.0",
+  "film, shape mouthDimpleLeft: the stick stands 3.55 mm from the upper row against 1.0",
+  "film, shape mouthDimpleLeft: the mouth closed, the stick stands 9.40 mm from the lower row against 1.0",
+  "film, shape mouthDimpleRight: the stick stands 3.72 mm from the upper row against 1.0",
+  "film, shape mouthDimpleRight: the mouth closed, the stick stands 8.96 mm from the lower row against 1.0",
+  "film, shape mouthStretchLeft: the stick stands 3.64 mm from the upper row against 1.0",
+  "film, shape mouthStretchLeft: the mouth closed, the stick stands 9.34 mm from the lower row against 1.0",
+  "film, shape mouthStretchRight: the stick stands 3.75 mm from the upper row against 1.0",
+  "film, shape mouthStretchRight: the mouth closed, the stick stands 9.01 mm from the lower row against 1.0",
+  "film, shape mouthRollLower: the mouth closed, the stick stands 6.44 mm from the lower row against 1.0",
+  "film, shape mouthRollUpper: the stick stands 5.34 mm from the upper row against 1.0",
+  "film, shape mouthRollUpper: the mouth closed, the stick stands 8.64 mm from the lower row against 1.0",
+  "film, shape mouthShrugLower: the stick stands 12.88 mm from the upper row against 1.0",
+  "film, shape mouthShrugLower: the mouth closed, the stick stands 19.54 mm from the lower row against 1.0",
+  "film, shape mouthShrugUpper: the stick stands 4.30 mm from the upper row against 1.0",
+  "film, shape mouthPressLeft: the stick stands 5.32 mm from the upper row against 1.0",
+  "film, shape mouthPressLeft: the mouth closed, the stick stands 10.80 mm from the lower row against 1.0",
+  "film, shape mouthPressRight: the stick stands 4.28 mm from the upper row against 1.0",
+  "film, shape mouthPressRight: the mouth closed, the stick stands 9.34 mm from the lower row against 1.0",
+  "film, shape mouthLowerDownLeft: the stick stands 1.62 mm from the upper row against 1.0",
+  "film, shape mouthLowerDownRight: the stick stands 4.09 mm from the upper row against 1.0",
+  "film, shape mouthUpperUpLeft: the stick stands 4.83 mm from the upper row against 1.0",
+  "film, shape mouthUpperUpRight: the stick stands 4.41 mm from the upper row against 1.0",
+  "film, shape browDownLeft: the stick stands 3.88 mm from the upper row against 1.0",
+  "film, shape browDownLeft: the mouth closed, the stick stands 8.89 mm from the lower row against 1.0",
+  "film, shape browDownRight: the stick stands 3.86 mm from the upper row against 1.0",
+  "film, shape browDownRight: the mouth closed, the stick stands 8.87 mm from the lower row against 1.0",
+  "film, shape browInnerUp: the stick stands 4.05 mm from the upper row against 1.0",
+  "film, shape browInnerUp: the mouth closed, the stick stands 9.04 mm from the lower row against 1.0",
+  "film, shape browOuterUpLeft: the stick stands 4.00 mm from the upper row against 1.0",
+  "film, shape browOuterUpLeft: the mouth closed, the stick stands 9.00 mm from the lower row against 1.0",
+  "film, shape browOuterUpRight: the stick stands 3.96 mm from the upper row against 1.0",
+  "film, shape browOuterUpRight: the mouth closed, the stick stands 8.96 mm from the lower row against 1.0",
+  "film, shape cheekPuff: the stick stands 18.13 mm from the upper row against 1.0",
+  "film, shape cheekPuff: the mouth closed, the stick stands 21.71 mm from the lower row against 1.0",
+  "film, shape cheekSquintLeft: the stick stands 3.52 mm from the upper row against 1.0",
+  "film, shape cheekSquintLeft: the mouth closed, the stick stands 8.64 mm from the lower row against 1.0",
+  "film, shape cheekSquintRight: the stick stands 3.74 mm from the upper row against 1.0",
+  "film, shape cheekSquintRight: the mouth closed, the stick stands 8.79 mm from the lower row against 1.0",
+  "film, shape noseSneerLeft: the stick stands 5.26 mm from the upper row against 1.0",
+  "film, shape noseSneerRight: the stick stands 4.33 mm from the upper row against 1.0",
+  "film, shape tongueOut: the stick stands 6.92 mm from the upper row against 1.0",
+  "film, shape viseme_sil: the stick stands 3.92 mm from the upper row against 1.0",
+  "film, shape viseme_sil: the mouth closed, the stick stands 8.93 mm from the lower row against 1.0",
+  "film, shape viseme_PP: the stick stands 2.63 mm from the upper row against 1.0",
+  "film, shape viseme_PP: the mouth closed, the stick stands 9.76 mm from the lower row against 1.0",
+  "film, shape viseme_TH: the stick stands 9.46 mm from the upper row against 1.0",
+  "film, shape viseme_DD: the stick stands 1.62 mm from the upper row against 1.0",
+  "film, shape viseme_kk: the stick stands 3.94 mm from the upper row against 1.0",
+  "film, shape viseme_CH: the stick stands 12.55 mm from the upper row against 1.0",
+  "film, shape viseme_SS: the stick stands 2.32 mm from the upper row against 1.0",
+  "film, shape viseme_nn: the stick stands 1.51 mm from the upper row against 1.0",
+  "film, shape viseme_RR: the stick stands 10.29 mm from the upper row against 1.0",
+  "film, shape viseme_aa: the stick stands 21.48 mm from the upper row against 1.0",
+  "film, shape viseme_E: the stick stands 6.53 mm from the upper row against 1.0",
+  "film, shape viseme_O: the stick stands 17.12 mm from the upper row against 1.0",
+  "film, shape viseme_U: the stick stands 16.66 mm from the upper row against 1.0",
+  "film, shape vince_toothpickBite: the stick stands 2.88 mm from the upper row against 1.0",
+  "film, shape vince_toothpickBite: the mouth closed, the stick stands 9.02 mm from the lower row against 1.0",
+  "film, shapes jawOpen and mouthClose: the stick stands 4.40 mm from the upper row against 1.0",
+  "film, shapes jawOpen and mouthClose: the mouth closed, the stick stands 72.18 mm from the lower row against 1.0",
+  "rough, rest: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, rest: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, preset rest: the stick stands 7.32 mm from the upper row against 1.0",
+  "rough, preset rest: the mouth closed, the stick stands 12.68 mm from the lower row against 1.0",
+  "rough, preset laugh: the stick stands 11.36 mm from the upper row against 1.0",
+  "rough, preset scowl: the stick stands 14.59 mm from the upper row against 1.0",
+  "rough, preset scowl: the mouth closed, the stick stands 21.49 mm from the lower row against 1.0",
+  "rough, preset sideEye: the stick stands 9.60 mm from the upper row against 1.0",
+  "rough, preset sideEye: the mouth closed, the stick stands 15.52 mm from the lower row against 1.0",
+  "rough, preset smile: the stick stands 6.32 mm from the upper row against 1.0",
+  "rough, preset smile: the mouth closed, the stick stands 13.22 mm from the lower row against 1.0",
+  "rough, laughAtJaw050 x0.25: the stick stands 5.38 mm from the upper row against 1.0",
+  "rough, laughAtJaw050 x0.5: the stick stands 6.05 mm from the upper row against 1.0",
+  "rough, laughAtJaw050 x0.75: the stick stands 10.78 mm from the upper row against 1.0",
+  "rough, laughAtJaw050 x1.0: the stick stands 15.73 mm from the upper row against 1.0",
+  "rough, shape eyeBlinkLeft: the stick stands 7.87 mm from the upper row against 1.0",
+  "rough, shape eyeBlinkLeft: the mouth closed, the stick stands 12.89 mm from the lower row against 1.0",
+  "rough, shape eyeLookDownLeft: the stick stands 7.79 mm from the upper row against 1.0",
+  "rough, shape eyeLookDownLeft: the mouth closed, the stick stands 12.83 mm from the lower row against 1.0",
+  "rough, shape eyeLookInLeft: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, shape eyeLookInLeft: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape eyeLookOutLeft: the stick stands 7.65 mm from the upper row against 1.0",
+  "rough, shape eyeLookOutLeft: the mouth closed, the stick stands 12.72 mm from the lower row against 1.0",
+  "rough, shape eyeLookUpLeft: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, shape eyeLookUpLeft: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape eyeSquintLeft: the stick stands 8.22 mm from the upper row against 1.0",
+  "rough, shape eyeSquintLeft: the mouth closed, the stick stands 13.18 mm from the lower row against 1.0",
+  "rough, shape eyeWideLeft: the stick stands 7.77 mm from the upper row against 1.0",
+  "rough, shape eyeWideLeft: the mouth closed, the stick stands 12.83 mm from the lower row against 1.0",
+  "rough, shape eyeBlinkRight: the stick stands 7.87 mm from the upper row against 1.0",
+  "rough, shape eyeBlinkRight: the mouth closed, the stick stands 12.89 mm from the lower row against 1.0",
+  "rough, shape eyeLookDownRight: the stick stands 7.79 mm from the upper row against 1.0",
+  "rough, shape eyeLookDownRight: the mouth closed, the stick stands 12.83 mm from the lower row against 1.0",
+  "rough, shape eyeLookInRight: the stick stands 7.65 mm from the upper row against 1.0",
+  "rough, shape eyeLookInRight: the mouth closed, the stick stands 12.72 mm from the lower row against 1.0",
+  "rough, shape eyeLookOutRight: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, shape eyeLookOutRight: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape eyeLookUpRight: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, shape eyeLookUpRight: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape eyeSquintRight: the stick stands 8.24 mm from the upper row against 1.0",
+  "rough, shape eyeSquintRight: the mouth closed, the stick stands 13.20 mm from the lower row against 1.0",
+  "rough, shape eyeWideRight: the stick stands 7.73 mm from the upper row against 1.0",
+  "rough, shape eyeWideRight: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape jawForward: the stick stands 19.33 mm from the upper row against 1.0",
+  "rough, shape jawLeft: the stick stands 15.13 mm from the upper row against 1.0",
+  "rough, shape jawLeft: the mouth closed, the stick stands 12.62 mm from the lower row against 1.0",
+  "rough, shape jawRight: the stick stands 6.89 mm from the upper row against 1.0",
+  "rough, shape jawRight: the mouth closed, the stick stands 15.03 mm from the lower row against 1.0",
+  "rough, shape jawOpen: the stick stands 42.44 mm from the upper row against 1.0",
+  "rough, shape mouthFunnel: the stick stands 20.60 mm from the upper row against 1.0",
+  "rough, shape mouthPucker: the stick stands 20.30 mm from the upper row against 1.0",
+  "rough, shape mouthLeft: the stick stands 13.57 mm from the upper row against 1.0",
+  "rough, shape mouthLeft: the mouth closed, the stick stands 20.25 mm from the lower row against 1.0",
+  "rough, shape mouthRight: the stick stands 6.18 mm from the upper row against 1.0",
+  "rough, shape mouthRight: the mouth closed, the stick stands 7.51 mm from the lower row against 1.0",
+  "rough, shape mouthSmileLeft: the stick stands 7.32 mm from the upper row against 1.0",
+  "rough, shape mouthSmileLeft: the mouth closed, the stick stands 13.64 mm from the lower row against 1.0",
+  "rough, shape mouthSmileRight: the stick stands 7.67 mm from the upper row against 1.0",
+  "rough, shape mouthSmileRight: the mouth closed, the stick stands 12.82 mm from the lower row against 1.0",
+  "rough, shape mouthFrownLeft: the stick stands 8.51 mm from the upper row against 1.0",
+  "rough, shape mouthFrownLeft: the mouth closed, the stick stands 13.23 mm from the lower row against 1.0",
+  "rough, shape mouthFrownRight: the stick stands 8.06 mm from the upper row against 1.0",
+  "rough, shape mouthFrownRight: the mouth closed, the stick stands 13.01 mm from the lower row against 1.0",
+  "rough, shape mouthDimpleLeft: the stick stands 7.06 mm from the upper row against 1.0",
+  "rough, shape mouthDimpleLeft: the mouth closed, the stick stands 12.34 mm from the lower row against 1.0",
+  "rough, shape mouthDimpleRight: the stick stands 7.37 mm from the upper row against 1.0",
+  "rough, shape mouthDimpleRight: the mouth closed, the stick stands 12.58 mm from the lower row against 1.0",
+  "rough, shape mouthStretchLeft: the stick stands 7.87 mm from the upper row against 1.0",
+  "rough, shape mouthStretchLeft: the mouth closed, the stick stands 12.97 mm from the lower row against 1.0",
+  "rough, shape mouthStretchRight: the stick stands 7.75 mm from the upper row against 1.0",
+  "rough, shape mouthStretchRight: the mouth closed, the stick stands 12.76 mm from the lower row against 1.0",
+  "rough, shape mouthRollLower: the mouth closed, the stick stands 7.12 mm from the lower row against 1.0",
+  "rough, shape mouthRollUpper: the stick stands 9.18 mm from the upper row against 1.0",
+  "rough, shape mouthRollUpper: the mouth closed, the stick stands 12.25 mm from the lower row against 1.0",
+  "rough, shape mouthShrugLower: the stick stands 15.44 mm from the upper row against 1.0",
+  "rough, shape mouthShrugLower: the mouth closed, the stick stands 22.28 mm from the lower row against 1.0",
+  "rough, shape mouthShrugUpper: the stick stands 7.85 mm from the upper row against 1.0",
+  "rough, shape mouthPressLeft: the stick stands 8.40 mm from the upper row against 1.0",
+  "rough, shape mouthPressLeft: the mouth closed, the stick stands 14.06 mm from the lower row against 1.0",
+  "rough, shape mouthPressRight: the stick stands 7.96 mm from the upper row against 1.0",
+  "rough, shape mouthPressRight: the mouth closed, the stick stands 13.15 mm from the lower row against 1.0",
+  "rough, shape mouthLowerDownLeft: the stick stands 9.96 mm from the upper row against 1.0",
+  "rough, shape mouthLowerDownRight: the stick stands 6.20 mm from the upper row against 1.0",
+  "rough, shape mouthUpperUpLeft: the stick stands 8.25 mm from the upper row against 1.0",
+  "rough, shape mouthUpperUpRight: the stick stands 5.66 mm from the upper row against 1.0",
+  "rough, shape browDownLeft: the stick stands 7.82 mm from the upper row against 1.0",
+  "rough, shape browDownLeft: the mouth closed, the stick stands 12.89 mm from the lower row against 1.0",
+  "rough, shape browDownRight: the stick stands 7.72 mm from the upper row against 1.0",
+  "rough, shape browDownRight: the mouth closed, the stick stands 12.81 mm from the lower row against 1.0",
+  "rough, shape browInnerUp: the stick stands 7.99 mm from the upper row against 1.0",
+  "rough, shape browInnerUp: the mouth closed, the stick stands 12.98 mm from the lower row against 1.0",
+  "rough, shape browOuterUpLeft: the stick stands 7.78 mm from the upper row against 1.0",
+  "rough, shape browOuterUpLeft: the mouth closed, the stick stands 12.81 mm from the lower row against 1.0",
+  "rough, shape browOuterUpRight: the stick stands 7.77 mm from the upper row against 1.0",
+  "rough, shape browOuterUpRight: the mouth closed, the stick stands 12.81 mm from the lower row against 1.0",
+  "rough, shape cheekPuff: the stick stands 20.62 mm from the upper row against 1.0",
+  "rough, shape cheekSquintLeft: the stick stands 7.29 mm from the upper row against 1.0",
+  "rough, shape cheekSquintLeft: the mouth closed, the stick stands 12.39 mm from the lower row against 1.0",
+  "rough, shape cheekSquintRight: the stick stands 7.43 mm from the upper row against 1.0",
+  "rough, shape cheekSquintRight: the mouth closed, the stick stands 12.54 mm from the lower row against 1.0",
+  "rough, shape noseSneerLeft: the stick stands 8.43 mm from the upper row against 1.0",
+  "rough, shape noseSneerRight: the stick stands 5.54 mm from the upper row against 1.0",
+  "rough, shape tongueOut: the stick stands 13.88 mm from the upper row against 1.0",
+  "rough, shape viseme_sil: the stick stands 7.74 mm from the upper row against 1.0",
+  "rough, shape viseme_sil: the mouth closed, the stick stands 12.79 mm from the lower row against 1.0",
+  "rough, shape viseme_PP: the stick stands 5.29 mm from the upper row against 1.0",
+  "rough, shape viseme_PP: the mouth closed, the stick stands 11.57 mm from the lower row against 1.0",
+  "rough, shape viseme_FF: the stick stands 1.85 mm from the upper row against 1.0",
+  "rough, shape viseme_FF: the mouth closed, the stick stands 10.05 mm from the lower row against 1.0",
+  "rough, shape viseme_TH: the stick stands 14.18 mm from the upper row against 1.0",
+  "rough, shape viseme_DD: the stick stands 7.25 mm from the upper row against 1.0",
+  "rough, shape viseme_kk: the stick stands 8.74 mm from the upper row against 1.0",
+  "rough, shape viseme_CH: the stick stands 17.06 mm from the upper row against 1.0",
+  "rough, shape viseme_SS: the stick stands 6.85 mm from the upper row against 1.0",
+  "rough, shape viseme_nn: the stick stands 6.68 mm from the upper row against 1.0",
+  "rough, shape viseme_RR: the stick stands 14.83 mm from the upper row against 1.0",
+  "rough, shape viseme_aa: the stick stands 24.76 mm from the upper row against 1.0",
+  "rough, shape viseme_E: the stick stands 10.20 mm from the upper row against 1.0",
+  "rough, shape viseme_I: the stick stands 5.69 mm from the upper row against 1.0",
+  "rough, shape viseme_O: the stick stands 21.29 mm from the upper row against 1.0",
+  "rough, shape viseme_U: the stick stands 20.71 mm from the upper row against 1.0",
+  "rough, shape vince_toothpickBite: the stick stands 5.95 mm from the upper row against 1.0",
+  "rough, shape vince_toothpickBite: the mouth closed, the stick stands 11.53 mm from the lower row against 1.0",
+  "rough, shapes jawOpen and mouthClose: the stick stands 6.75 mm from the upper row against 1.0",
+  "rough, shapes jawOpen and mouthClose: the mouth closed, the stick stands 72.20 mm from the lower row against 1.0"
+ ]
+}

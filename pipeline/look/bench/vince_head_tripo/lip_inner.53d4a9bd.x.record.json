@@ -1,0 +1,90 @@
+{
+ "what": "A trial by places (lead's B3422 (3) b and B3442: the dark band between the upper lip and the upper row at the far frame; the first mouth reads it as the upper lip's own inner face), made on a pair that is already built, in jawOpen's move alone. Why: the skin behind the upper lip (the collar from the line's own points back to the mouth's loop) hangs under the line's own points in the rest places, where the lower lip hides it; when the jaw opens it stands under the lip's edge and before the upper teeth, and draws dark. The collar's points that do not go with the jaw (jawOpen's own move at the point is less than jawShareUnder of the lower line's mean come-down) and stand between the upper line's ends are read with jawOpen laid at atJawOpen and no other shape, in the head's own frame (y up, z to the front). A point's bound is the greatest height of the upper line's own points within acrossM of its place across, plus leaveM, plus backRise for every unit it stands behind the line (so that an eye under the mouth's height by up to atan(backRise) does not see it). A point under its bound comes up onto it by the head's y alone, and goes back by backPerUp of that rise. Toward each end of the line the step fades to nothing over cornerFadeM. The move is written into jawOpen's list divided by atJawOpen, so it is whole at atJawOpen and one line in jawOpen. The line's own points stay; no point of the skin before the line moves. Places are taken as one across a seam. No point is added, no rest place, no facing, no colour and no texel changes; each file keeps its count of bytes. A point that is not in jawOpen's list stays and is counted. tuckUnderTheCrest, where true (the same means for the rest of the band: on rough the band is the lip's lowest row of triangles, from its first row that faces forward down to the line's own points, which face down and draw dark; on film the rows of the lip's underside between them): the bound is read from the lip's crest instead of from the line. The crest is the points of the upper lip's skin before the line that face forward (rest facing's y at or over facingYOver), stand no more than crestMostM over the line and share a triangle with the line's own points, with the collar or with a point of the lip that faces down; its lower edge at a place across is the least height of them in a bin of binM, joined across. The line's own points of the upper lip, the collar and the lip's points that face down under crestMostM come up onto that edge (plus leaveM and backRise for every unit behind the crest) where they stand under it. So the lip's edge as the eye sees it is the crest's at every jawOpen from atJawOpen up, and what faces down lies behind it; the crest and every point that faces forward stay. The line's own points move in jawOpen's list alone: their rest places, facings and colours stay (they are not shaded). collarShare (one number, or one for each tier by name; lead's B3504 (1): where the collar's own rise shifts a tier's outline at the laugh's still by more than 2.0 px, the collar's rise is cut on that tier before the line's own points get any) multiplies the collar's rise. theLinesOwnRiseShare (the same form; lead's B3476: a variant in which the line's own points rise only as far as rough's outline stays within 2.0 px), where over 0 and tuckUnderTheCrest is false: the collar's rise is read from the line as above, the tuck's rise is read from the crest as above and multiplied by this share, and each point takes the greater of the two; so the line's own points and the lip's points that face down move by that share of the way to the crest's edge and no further. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "atJawOpen": 0.3,
+  "jawShareUnder": 0.5,
+  "leaveM": 0.0003,
+  "backRise": 0.2,
+  "backPerUp": 0.0,
+  "acrossM": 0.004,
+  "cornerFadeM": 0.006,
+  "riseMostM": 0.012,
+  "tuckUnderTheCrest": false,
+  "facingYOver": -2,
+  "crestMostM": 0.012,
+  "binM": 0.003,
+  "frontZOverM": 0.02,
+  "hangMostM": 0.006,
+  "collarShare": {
+   "film": 1.0,
+   "rough": 0.1
+  },
+  "theLinesOwnRiseShare": {
+   "film": 1.0,
+   "rough": 0.0
+  }
+ },
+ "film": {
+  "theCrestsPlaces": 24,
+  "theCrestsLowerEdgeOverTheLineM": {
+   "least": -0.0011419376978317464,
+   "middle": 0.0009762410993023468,
+   "greatest": 0.0015701212986573426
+  },
+  "pointsOfTheLipThatFaceDown": 0,
+  "theLinesOwnPointsRead": 78,
+  "theUpperLinesOwnPlaces": 38,
+  "collarShare": 1.0,
+  "theLinesOwnRiseShare": 1.0,
+  "pointsOfTheCollarRead": 236,
+  "ofThemUnderTheLineAtAtJawOpen": 182,
+  "greatestHangUnderTheLineM": 0.004431985830888163,
+  "pointsMoved": 287,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestRiseWithTheStepWholeM": 0.004910329520242268,
+  "meanRiseM": 0.0022871051600817506,
+  "theLinesOwnPointsMoved": 31,
+  "pointsOfTheSkinBeforeTheLineMoved": 0,
+  "ofThemThatFaceForward": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "e2598ac1f825c7bf914ed46b0c8607a14d4a09f6",
+   "c443e45862169d19070faed7be81d89c215105cd"
+  ],
+  "sha256After": "3501af1e10d0beef33dc7be92791ef0642a2c5898f05e528366b0a2d606a4a51"
+ },
+ "rough": {
+  "theUpperLinesOwnPlaces": 17,
+  "collarShare": 0.1,
+  "theLinesOwnRiseShare": 0.0,
+  "pointsOfTheCollarRead": 38,
+  "ofThemUnderTheLineAtAtJawOpen": 12,
+  "greatestHangUnderTheLineM": 0.002773964757579961,
+  "pointsMoved": 18,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestRiseWithTheStepWholeM": 0.00046177025567245155,
+  "meanRiseM": 0.00016001671185058975,
+  "theLinesOwnPointsMoved": 0,
+  "pointsOfTheSkinBeforeTheLineMoved": 0,
+  "ofThemThatFaceForward": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "4f2cea0df94d0adfb9cbf13563f093517ce545bb",
+   "bd96d8ac80bda74ce9ef160ec50f299398b09b95"
+  ],
+  "sha256After": "3099c13b3f766fbac39e24faaff55a38a1739e083695c5932a5f9ad908cd68f8"
+ }
+}

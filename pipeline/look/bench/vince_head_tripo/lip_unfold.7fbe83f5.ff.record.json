@@ -1,0 +1,96 @@
+{
+ "what": "A trial by places (lead's B3447 (4), B3606 (6): one trial in the laugh's shapes alone against lip_fold_row.py's row: neighbouring triangles of the upper lip stand closer than 20 degrees at the laugh's still, 0 px at rest), made on a pair that is already built. The file is laid with what the page lays at the laugh's still (lip_fold_row.json's weights). THE PLACE: the triangles of the head's skin before the line whose rest middle stands within acrossMostM of the middle across, between yFromToM in height, before frontZOverM, and not under the upper line there (the upper lip, the skin under the nose and beside the corners; not the lower lip, not the skin behind the lips). With a fifth word, the work of the laugh's stills of the same pair, THE PLACE is instead the row's own: the triangles lip_fold_row.py tells show on the upper lip's px at the laugh's still, and no other. THE STEP, at the still: as long as a pair of the place's triangles that share an edge stands more than toDeg apart, every point of such a pair that may move goes step of the way, along its own facing at the still, toward the middle of the points it shares an edge with (and alongTheSkin of that share of the way across its facing); never further than moveMostM from where the laugh puts it now. Where the points in hand come to rest (no point moves stillUnderM in a round) and a pair still stands over, the points that share an edge with the points of the pairs still over move with them from there on, one ring further each time, ringsMost rings at the most. A point of no pair over the angle, and of no ring about one, does not move in that round. A point may move when it is not one of the line's own points, not of the skin behind the lips, and stands in mouthSmileLeft's or mouthSmileRight's list with every copy of its place. WHERE IT IS WRITTEN: the point's move at the still goes into mouthSmileLeft's and mouthSmileRight's lists (laid at weight 1 each at the laugh's still), shared by how far each of the two moves the point now (all into the one list it stands in, where it stands in one). So it is whole at the laugh's still and goes with the smile: every face that lays mouthSmile takes its share of it; jawOpen's list and every other shape stay. The line's own points stay; no point is added, no rest place, no facing, no colour and no texel changes; each file keeps its count of bytes. Places are taken as one across a seam. A point that would have to move and may not is counted. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "7fbe83f5e1ea3bd34b6541990fd3636d7eaefd9a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "apartOverDeg": 20.0,
+  "toDeg": 17.0,
+  "step": 0.5,
+  "rounds": 1500,
+  "moveMostM": 0.003,
+  "alongTheSkin": 0.3,
+  "stillUnderM": 2e-06,
+  "ringsMost": 6,
+  "acrossMostM": 0.045,
+  "yFromToM": [
+   -0.112,
+   -0.07
+  ],
+  "frontZOverM": 0.04,
+  "underTheLineM": 0.0005,
+  "into": [
+   "mouthSmileLeft",
+   "mouthSmileRight"
+  ],
+  "tiers": [
+   "film"
+  ]
+ },
+ "thePlace": "the row's own: the triangles lip_fold_row.py tells show on the upper lip at the laugh's still",
+ "thePlacesWork": "/dev/shm/vh/work/8b3461e8/lit_s",
+ "laidAtTheStill": {
+  "eyeBlinkLeft": 0.0534,
+  "eyeLookDownLeft": 0.17875,
+  "eyeLookInLeft": 0.6476,
+  "eyeSquintLeft": 0.57,
+  "eyeBlinkRight": 0.0534,
+  "eyeLookDownRight": 0.17875,
+  "eyeLookOutRight": 0.44616,
+  "eyeSquintRight": 0.57,
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "mouthLowerDownLeft": 0.5,
+  "mouthLowerDownRight": 0.5,
+  "mouthUpperUpLeft": 0.16,
+  "mouthUpperUpRight": 0.16,
+  "browInnerUp": 0.9,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "noseSneerLeft": 0.11,
+  "noseSneerRight": 0.11
+ },
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it",
+ "film": {
+  "thePlacesTriangles": 376,
+  "pairsOfThemThatShareAnEdge": 489,
+  "pairsOverTheAngle": {
+   "atRest": 26,
+   "atTheLaughsStillBefore": 27,
+   "atTheLaughsStillAfterAsWritten": 0,
+   "withTheSmileAloneBefore": 22,
+   "withTheSmileAloneAfter": 14
+  },
+  "greatestAngleDeg": {
+   "atRest": 44.9,
+   "atTheLaughsStillBefore": 105.6,
+   "atTheLaughsStillAfterAsWritten": 19.1
+  },
+  "rounds": 626,
+  "ringsJoined": 6,
+  "placesMoved": 487,
+  "pointsWritten": 570,
+  "placesThatWouldHaveToMoveAndMayNot": 0,
+  "ofThemTheLinesOwn": 0,
+  "moveAtTheStillMm": {
+   "middle": 1.729,
+   "greatest": 3.0
+  },
+  "theLinesOwnPointsMoved": 0,
+  "restPlacesMoved": 0,
+  "greatestOffWhatTheStepAskedMm": 0.0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "9a42574320bb29b28731a0e3b805aec720f54071",
+   "e06bcee5caa7b4cc09427b90c2754032a03e9f41"
+  ],
+  "sha256After": "b7bd06e7cba0c29db2ef68cb6b061669e9d5ada26c6bbfa2a65961add514e9a6"
+ },
+ "rough": {
+  "copiedByteForByte": true
+ }
+}

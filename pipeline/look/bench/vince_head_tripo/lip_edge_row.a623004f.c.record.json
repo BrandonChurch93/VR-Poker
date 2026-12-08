@@ -1,0 +1,236 @@
+{
+ "what": "The upper lip's lower edge over the upper teeth at the laugh's still, as one curve (lead's B3312, from a reader's words on m171: a trial's \"lip's edge is stepped, with an angular notch\", the copy's \"one curve\", 3 steps in 117 columns by his count; lead's B3316 (2)).",
+ "commit": "a623004f6c9ab39b334716a29243368b17e3e16e",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "reads": {
+  "stepPx": 2,
+  "medianAcrossColumns": 5,
+  "fallOverPx": 3,
+  "fallWindowUpPx": 12,
+  "ofUpperLipRow": {
+   "bandShareOfTheRowsWidth": 0.06,
+   "litShare": 0.6,
+   "darkUnderLum": 25,
+   "seamUnderLum": 40,
+   "teethRedLessBlueUnder": 45,
+   "teethLeastOver": 95,
+   "copyUpperRowBox": [
+    540,
+    535,
+    690,
+    582
+   ],
+   "cut": [
+    400,
+    330,
+    880,
+    690
+   ],
+   "paintSkin": [
+    208,
+    191,
+    191
+   ]
+  }
+ },
+ "work": "out/work/vince_tripo/31cc6566/lit_m3",
+ "theCopy": {
+  "theUpperRowsWidthPx": 134,
+  "columnByColumn": {
+   "columns": 132,
+   "steps": 20,
+   "stepsA100Columns": 15.15,
+   "theStepsAtXAndPx": [
+    [
+     548,
+     -2
+    ],
+    [
+     549,
+     13
+    ],
+    [
+     551,
+     -12
+    ],
+    [
+     555,
+     2
+    ],
+    [
+     556,
+     -3
+    ],
+    [
+     557,
+     3
+    ],
+    [
+     559,
+     -2
+    ],
+    [
+     560,
+     2
+    ],
+    [
+     561,
+     2
+    ],
+    [
+     570,
+     2
+    ],
+    [
+     571,
+     14
+    ],
+    [
+     572,
+     -15
+    ],
+    [
+     579,
+     2
+    ],
+    [
+     631,
+     -14
+    ],
+    [
+     644,
+     -2
+    ],
+    [
+     646,
+     -2
+    ],
+    [
+     647,
+     4
+    ],
+    [
+     648,
+     -3
+    ],
+    [
+     669,
+     6
+    ],
+    [
+     671,
+     -8
+    ]
+   ],
+   "offOneCurveGreatestPx": 13.4,
+   "offOneCurveGreatestAtX": 630,
+   "offOneCurveGreatestAsAShareOfTheColumns": 0.1017
+  },
+  "medianAcross": {
+   "columns": 132,
+   "steps": 3,
+   "stepsA100Columns": 2.27,
+   "theStepsAtXAndPx": [
+    [
+     561,
+     2
+    ],
+    [
+     644,
+     -2
+    ],
+    [
+     671,
+     -2
+    ]
+   ],
+   "offOneCurveGreatestPx": 2.2,
+   "offOneCurveGreatestAtX": 540,
+   "offOneCurveGreatestAsAShareOfTheColumns": 0.0164
+  }
+ },
+ "barStepsA100Columns": 2.27,
+ "barOffOneCurveGreatestPx": 2.2,
+ "tiers": {
+  "film": {
+   "theUpperRowsWidthPx": 272,
+   "columnByColumn": {
+    "columns": 272,
+    "steps": 4,
+    "stepsA100Columns": 1.47,
+    "theStepsAtXAndPx": [
+     [
+      497,
+      -2
+     ],
+     [
+      498,
+      2
+     ],
+     [
+      504,
+      2
+     ],
+     [
+      554,
+      2
+     ]
+    ],
+    "offOneCurveGreatestPx": 5.1,
+    "offOneCurveGreatestAtX": 554,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.0187
+   },
+   "medianAcross": {
+    "columns": 272,
+    "steps": 1,
+    "stepsA100Columns": 0.37,
+    "theStepsAtXAndPx": [
+     [
+      504,
+      2
+     ]
+    ],
+    "offOneCurveGreatestPx": 4.8,
+    "offOneCurveGreatestAtX": 556,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.0177
+   }
+  },
+  "rough": {
+   "theUpperRowsWidthPx": 269,
+   "columnByColumn": {
+    "columns": 269,
+    "steps": 2,
+    "stepsA100Columns": 0.74,
+    "theStepsAtXAndPx": [
+     [
+      561,
+      -8
+     ],
+     [
+      562,
+      8
+     ]
+    ],
+    "offOneCurveGreatestPx": 8.1,
+    "offOneCurveGreatestAtX": 561,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.03
+   },
+   "medianAcross": {
+    "columns": 269,
+    "steps": 0,
+    "stepsA100Columns": 0.0,
+    "theStepsAtXAndPx": [],
+    "offOneCurveGreatestPx": 3.9,
+    "offOneCurveGreatestAtX": 647,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.0144
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film: the lip's lower edge stands 4.8 px off one curve at the most against the copy's 2.2",
+  "rough: the lip's lower edge stands 3.9 px off one curve at the most against the copy's 2.2"
+ ]
+}

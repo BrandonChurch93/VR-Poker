@@ -1,0 +1,506 @@
+{
+ "what": "Lead's B1579 (6): Vince's eyes at eyeBlink 1 by the page's own blink, frame 0 of hand.before-draw from the seat at 3x, read with Donnie's head's builder's seat_men.mjs, floor_rows.py and eye_seen.py as they stand at agent/head-donnie 5a67929f9dfbc713505f9634b48bef77a0970661 (copied outside the tree, no line changed), on the pair of 92b619c6ba05891f79489cc23589354b1e5c7787 standing in a scratch worktree of the heads' merge bf79c0dd5e70b9c3cbb453cc23544cdf26fdd19f. A read, not a proof: the scratch worktree held 6 changed files (the head's two files, a bench tool, a patched capture api).",
+ "thePageSetAtFrame0": {
+  "eyeBlinkLeft": 0.35,
+  "eyeLookInLeft": 0.9,
+  "eyeLookUpLeft": 0.4666,
+  "eyeBlinkRight": 0.35,
+  "eyeLookOutRight": 0.9,
+  "eyeLookUpRight": 0.4666,
+  "headMountPitchDownDeg": 14.96
+ },
+ "rowsByHisReader": {
+  "rough": [
+   {
+    "still": "vince.rough.floorAsThePageGives.png",
+    "tier": "rough",
+    "frame": 0,
+    "cell": "floorAsThePageGives",
+    "thePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownLeft": 0,
+     "eyeLookDownRight": 0
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "headMountPitchDownDeg": 14.96,
+    "nearEye": {
+     "ball": "eyeball_R",
+     "ballPx": [
+      543.9,
+      356.7
+     ],
+     "box": [
+      493,
+      358,
+      601,
+      386
+     ],
+     "openPx": 2113,
+     "tallPx": 27,
+     "widePx": 109,
+     "darkPx": 106,
+     "darkShare": 0.05,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 90.3
+    },
+    "farEye": {
+     "ball": "eyeball_L",
+     "ballPx": [
+      731.7,
+      363.1
+     ],
+     "box": [
+      727,
+      359,
+      789,
+      388
+     ],
+     "openPx": 1259,
+     "tallPx": 24,
+     "widePx": 61,
+     "darkPx": 357,
+     "darkShare": 0.284,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 95.0
+    }
+   },
+   {
+    "still": "vince.rough.fullBlink.png",
+    "tier": "rough",
+    "frame": 0,
+    "cell": "fullBlink",
+    "thePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownLeft": 0,
+     "eyeLookDownRight": 0
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    },
+    "headMountPitchDownDeg": 14.96,
+    "nearEye": {
+     "ball": "eyeball_R",
+     "ballPx": [
+      543.9,
+      356.7
+     ],
+     "box": [
+      537,
+      382,
+      573,
+      386
+     ],
+     "openPx": 103,
+     "tallPx": 4,
+     "widePx": 35,
+     "darkPx": 19,
+     "darkShare": 0.184,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 92.2
+    },
+    "farEye": {
+     "ball": "eyeball_L",
+     "ballPx": [
+      731.7,
+      363.1
+     ],
+     "box": [
+      729,
+      372,
+      766,
+      386
+     ],
+     "openPx": 162,
+     "tallPx": 6,
+     "widePx": 17,
+     "darkPx": 7,
+     "darkShare": 0.043,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 86.1
+    }
+   }
+  ],
+  "film": [
+   {
+    "still": "vince.film.floorAsThePageGives.png",
+    "tier": "film",
+    "frame": 0,
+    "cell": "floorAsThePageGives",
+    "thePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownLeft": 0,
+     "eyeLookDownRight": 0
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35
+    },
+    "headMountPitchDownDeg": 14.96,
+    "nearEye": {
+     "ball": "eyeball_R",
+     "ballPx": [
+      543.9,
+      356.7
+     ],
+     "box": [
+      492,
+      356,
+      601,
+      384
+     ],
+     "openPx": 2177,
+     "tallPx": 25,
+     "widePx": 110,
+     "darkPx": 142,
+     "darkShare": 0.065,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 90.1
+    },
+    "farEye": {
+     "ball": "eyeball_L",
+     "ballPx": [
+      731.7,
+      363.1
+     ],
+     "box": [
+      727,
+      358,
+      789,
+      388
+     ],
+     "openPx": 1291,
+     "tallPx": 25,
+     "widePx": 61,
+     "darkPx": 389,
+     "darkShare": 0.301,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 92.0
+    }
+   },
+   {
+    "still": "vince.film.fullBlink.png",
+    "tier": "film",
+    "frame": 0,
+    "cell": "fullBlink",
+    "thePageSet": {
+     "eyeBlinkLeft": 0.35,
+     "eyeBlinkRight": 0.35,
+     "eyeLookDownLeft": 0,
+     "eyeLookDownRight": 0
+    },
+    "eyeBlinkDrawn": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    },
+    "headMountPitchDownDeg": 14.96,
+    "nearEye": {
+     "ball": "eyeball_R",
+     "ballPx": [
+      543.9,
+      356.7
+     ],
+     "box": [
+      539,
+      371,
+      596,
+      385
+     ],
+     "openPx": 134,
+     "tallPx": 4,
+     "widePx": 31,
+     "darkPx": 30,
+     "darkShare": 0.224,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 80.1
+    },
+    "farEye": {
+     "ball": "eyeball_L",
+     "ballPx": [
+      731.7,
+      363.1
+     ],
+     "box": [
+      729,
+      370,
+      764,
+      387
+     ],
+     "openPx": 149,
+     "tallPx": 7,
+     "widePx": 17,
+     "darkPx": 31,
+     "darkShare": 0.208,
+     "whiteAboveTheDiscPx": 0,
+     "whiteAboveTheDiscMostInOneColumnPx": 0,
+     "restsMeanLuminance": 89.8
+    }
+   }
+  ]
+ },
+ "theLidsEdgesTravelMmAtWeight1ByLidTravelPy": {
+  "eyeBlinkLeft": {
+   "left upper": {
+    "filmUpMm": -14.64,
+    "roughUpMm": -14.1,
+    "roughOverFilm": 0.963,
+    "filmForwardMm": 0.54,
+    "roughForwardMm": 0.58
+   }
+  },
+  "eyeLookDownLeft": {
+   "left upper": {
+    "filmUpMm": -11.68,
+    "roughUpMm": -11.64,
+    "roughOverFilm": 0.997,
+    "filmForwardMm": 0.69,
+    "roughForwardMm": 0.46
+   },
+   "left lower": {
+    "filmUpMm": -4.37,
+    "roughUpMm": -4.43,
+    "roughOverFilm": 1.014,
+    "filmForwardMm": -1.28,
+    "roughForwardMm": -1.3
+   },
+   "right lower": {
+    "filmUpMm": -0.31,
+    "roughUpMm": -0.29,
+    "roughOverFilm": 0.935,
+    "filmForwardMm": -0.08,
+    "roughForwardMm": -0.09
+   }
+  },
+  "eyeLookInLeft": {
+   "left upper": {
+    "filmUpMm": 0.61,
+    "roughUpMm": 0.49,
+    "roughOverFilm": 0.803,
+    "filmForwardMm": 1.68,
+    "roughForwardMm": 1.49
+   },
+   "left lower": {
+    "filmUpMm": 0.56,
+    "roughUpMm": 0.53,
+    "roughOverFilm": 0.946,
+    "filmForwardMm": -0.11,
+    "roughForwardMm": -0.12
+   }
+  },
+  "eyeLookOutLeft": {
+   "left upper": {
+    "filmUpMm": -1.29,
+    "roughUpMm": -1.27,
+    "roughOverFilm": 0.984,
+    "filmForwardMm": -0.68,
+    "roughForwardMm": -0.73
+   },
+   "left lower": {
+    "filmUpMm": -0.36,
+    "roughUpMm": -0.34,
+    "roughOverFilm": 0.944,
+    "filmForwardMm": -0.42,
+    "roughForwardMm": -0.38
+   }
+  },
+  "eyeLookUpLeft": {
+   "left upper": {
+    "filmUpMm": 7.78,
+    "roughUpMm": 7.75,
+    "roughOverFilm": 0.996,
+    "filmForwardMm": 1.55,
+    "roughForwardMm": 1.94
+   },
+   "left lower": {
+    "filmUpMm": 2.71,
+    "roughUpMm": 2.66,
+    "roughOverFilm": 0.982,
+    "filmForwardMm": 0.39,
+    "roughForwardMm": 0.38
+   }
+  },
+  "eyeBlinkRight": {
+   "right upper": {
+    "filmUpMm": -13.97,
+    "roughUpMm": -14.53,
+    "roughOverFilm": 1.04,
+    "filmForwardMm": 0.91,
+    "roughForwardMm": 0.66
+   },
+   "right lower": {
+    "filmUpMm": 0.42,
+    "roughUpMm": 0.46,
+    "roughOverFilm": 1.095,
+    "filmForwardMm": -0.14,
+    "roughForwardMm": -0.05
+   }
+  },
+  "eyeLookDownRight": {
+   "right upper": {
+    "filmUpMm": -12.06,
+    "roughUpMm": -11.76,
+    "roughOverFilm": 0.975,
+    "filmForwardMm": 0.71,
+    "roughForwardMm": 0.33
+   },
+   "right lower": {
+    "filmUpMm": -4.5,
+    "roughUpMm": -4.38,
+    "roughOverFilm": 0.973,
+    "filmForwardMm": -1.43,
+    "roughForwardMm": -1.44
+   }
+  },
+  "eyeLookOutRight": {
+   "right upper": {
+    "filmUpMm": -1.21,
+    "roughUpMm": -1.02,
+    "roughOverFilm": 0.843,
+    "filmForwardMm": -1.0,
+    "roughForwardMm": -0.7
+   }
+  },
+  "eyeLookUpRight": {
+   "right upper": {
+    "filmUpMm": 7.86,
+    "roughUpMm": 7.61,
+    "roughOverFilm": 0.968,
+    "filmForwardMm": 2.09,
+    "roughForwardMm": 2.29
+   },
+   "right lower": {
+    "filmUpMm": 2.46,
+    "roughUpMm": 2.4,
+    "roughOverFilm": 0.976,
+    "filmForwardMm": 0.41,
+    "roughForwardMm": 0.4
+   }
+  }
+ },
+ "theOpeningsHeightAtTheBallsMiddleColumnStraightAheadByLidTravelPy": {
+  "rest": {
+   "left": {
+    "film": 14.08,
+    "rough": 14.01,
+    "roughOverFilm": 0.995
+   },
+   "right": {
+    "film": 14.08,
+    "rough": 14.01,
+    "roughOverFilm": 0.995
+   }
+  },
+  "blink1": {
+   "left": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   },
+   "right": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   }
+  },
+  "frame0page": {
+   "left": {
+    "film": 10.43,
+    "rough": 10.54,
+    "roughOverFilm": 1.011
+   },
+   "right": {
+    "film": 10.33,
+    "rough": 10.08,
+    "roughOverFilm": 0.976
+   }
+  },
+  "frame0blink1": {
+   "left": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   },
+   "right": {
+    "film": 2.0,
+    "rough": 1.0,
+    "roughOverFilm": 0.5
+   }
+  },
+  "up1blink1": {
+   "left": {
+    "film": 4.75,
+    "rough": 5.04,
+    "roughOverFilm": 1.061
+   },
+   "right": {
+    "film": 5.61,
+    "rough": 4.93,
+    "roughOverFilm": 0.879
+   }
+  },
+  "in1blink1": {
+   "left": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   },
+   "right": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   }
+  },
+  "out1blink1": {
+   "left": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   },
+   "right": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   }
+  },
+  "down1blink1": {
+   "left": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   },
+   "right": {
+    "film": 0.0,
+    "rough": 0.0,
+    "roughOverFilm": null
+   }
+  }
+ },
+ "theBallsPxInFrontOfTheHeadFromTheSeatAt6xHeadTurned30AndPitched15DownRoughByWhitePxPy": {
+  "blink1": {
+   "left": 41,
+   "right": 0
+  },
+  "blink1WithFrame0sLooks": {
+   "left": 1830,
+   "right": 2771
+  },
+  "blink1WithEyeLookUp1": {
+   "left": 3989,
+   "right": 4890
+  }
+ },
+ "read": "eyeBlink at 1 alone shuts both eyes straight ahead on both tiers (0 mm). The page's blink keeps the look's shapes; eyeLookUp lifts the upper lid's edge 7.8 mm at 1 and the lower lid's 2.7, so with eyeLookUp 0.4666 the lids stand apart at eyeBlink 1."
+}

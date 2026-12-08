@@ -1,0 +1,395 @@
+{
+ "what": "The dark band between the upper lip and the upper teeth at the far frame (lead's B3382 (2), B3422 (3)): the engine's night, seed 2, tick 3,998 (Vince speaks line D5.08, his face turned to Donnie), from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "b7aa349f8afbc4922366e6a616e4575dad09ca7f",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "pair": {
+  "film": {
+   "blob": "9a42574320bb29b28731a0e3b805aec720f54071",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "8a8b419f0b25f33722ccd21276984643abbab22b",
+   "bytes": 3540812
+  }
+ },
+ "reads": {
+  "seamLumOver": 40,
+  "upMostPx": 40,
+  "barColumns": 0
+ },
+ "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here",
+ "stills": {
+  "speechJawOpen": {
+   "says": "the widest jawOpen the page gives Vince in speech, 0.3843 (line C6.07, frame 14: STATED by the faces' owner, B3341), laid alone",
+   "lit": "lit/%s.speechJawOpen.at13p3.lit.png",
+   "paint": "paint/%s.speechJawOpen.at13p3.lit.png",
+   "paintSkin": [
+    188,
+    188,
+    188
+   ],
+   "film": {
+    "columnsWithTheUpperRow": 138,
+    "columnsRead": 138,
+    "columnsThatHoldPxOfTheHeadsOwn": 138,
+    "fromXToX": [
+     282,
+     425
+    ],
+    "theHeadsOwnPx": 965,
+    "tallMeanPx": 6.99,
+    "tallGreatestPx": 14,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 6.25,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 459,
+     "theHeadsSkinBeforeTheLine": 500,
+     "theHeadsSkinSeenFromBehind": 6,
+     "mixed": 6,
+     "theMouthsLining": 9
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 2,
+    "mixedPx": 6,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      242,
+      327,
+      466,
+      418
+     ],
+     "pxByPart": {
+      "upperTeeth": 862,
+      "lowerTeeth": 0,
+      "tongue": 170,
+      "gums": 5403,
+      "theMouthsLining": 1243,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 1173,
+      "theHeadsSkinSeenFromBehind": 7
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 698
+    }
+   },
+   "rough": {
+    "columnsWithTheUpperRow": 72,
+    "columnsRead": 72,
+    "columnsThatHoldPxOfTheHeadsOwn": 72,
+    "fromXToX": [
+     319,
+     401
+    ],
+    "theHeadsOwnPx": 621,
+    "tallMeanPx": 8.62,
+    "tallGreatestPx": 12,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 4.28,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 621,
+     "mixed": 16
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 0,
+    "mixedPx": 16,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      279,
+      326,
+      442,
+      417
+     ],
+     "pxByPart": {
+      "upperTeeth": 308,
+      "lowerTeeth": 0,
+      "tongue": 129,
+      "gums": 3361,
+      "theMouthsLining": 1362,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 1790,
+      "theHeadsSkinSeenFromBehind": 0
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 158
+    }
+   }
+  },
+  "speechAa": {
+   "says": "behind_px.json's speechAa, viseme_aa at 1 and nothing else: a trial in jawOpen's move alone does not reach it",
+   "lit": "lit/%s.speechAa.at13p3.lit.png",
+   "paint": "paint/%s.speechAa.at13p3.lit.png",
+   "paintSkin": [
+    188,
+    188,
+    188
+   ],
+   "film": {
+    "columnsWithTheUpperRow": 150,
+    "columnsRead": 150,
+    "columnsThatHoldPxOfTheHeadsOwn": 145,
+    "fromXToX": [
+     277,
+     428
+    ],
+    "theHeadsOwnPx": 1589,
+    "tallMeanPx": 10.96,
+    "tallGreatestPx": 18,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 10.52,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 213,
+     "theHeadsSkinBeforeTheLine": 1348,
+     "theHeadsSkinSeenFromBehind": 28,
+     "mixed": 5,
+     "theMouthsLining": 7
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 2,
+    "mixedPx": 5,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      237,
+      321,
+      469,
+      418
+     ],
+     "pxByPart": {
+      "upperTeeth": 1560,
+      "lowerTeeth": 0,
+      "tongue": 0,
+      "gums": 6362,
+      "theMouthsLining": 1826,
+      "theHeadsSkinOnTheMouthsLoop": 19,
+      "theHeadsSkinBehindTheLips": 653,
+      "theHeadsSkinSeenFromBehind": 48
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 435
+    }
+   },
+   "rough": {
+    "columnsWithTheUpperRow": 136,
+    "columnsRead": 136,
+    "columnsThatHoldPxOfTheHeadsOwn": 136,
+    "fromXToX": [
+     273,
+     415
+    ],
+    "theHeadsOwnPx": 664,
+    "tallMeanPx": 4.88,
+    "tallGreatestPx": 13,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 8.55,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 664,
+     "mixed": 18,
+     "theMouthsLining": 13
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 13,
+    "mixedPx": 18,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      233,
+      322,
+      456,
+      417
+     ],
+     "pxByPart": {
+      "upperTeeth": 1163,
+      "lowerTeeth": 0,
+      "tongue": 17,
+      "gums": 6552,
+      "theMouthsLining": 1977,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 1868,
+      "theHeadsSkinSeenFromBehind": 0
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 474
+    }
+   }
+  },
+  "smileParted01": {
+   "says": "Vince's smile as src/faces/live.ts lays it at 1 (SMILE_MIX_BY_MAN.Vince; it holds no jawOpen: the page's smile keeps his lips shut) with jawOpen 0.1 put in by this tool so that the lips part",
+   "lit": "lit/%s.smileParted01.at13p3.lit.png",
+   "paint": "paint/%s.smileParted01.at13p3.lit.png",
+   "paintSkin": [
+    188,
+    188,
+    188
+   ],
+   "film": {
+    "columnsWithTheUpperRow": 156,
+    "columnsRead": 156,
+    "columnsThatHoldPxOfTheHeadsOwn": 156,
+    "fromXToX": [
+     263,
+     425
+    ],
+    "theHeadsOwnPx": 2723,
+    "tallMeanPx": 17.46,
+    "tallGreatestPx": 26,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 8.6,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 1544,
+     "theHeadsSkinBeforeTheLine": 1179,
+     "mixed": 11,
+     "gums": 7
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 1,
+    "mixedPx": 11,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      223,
+      319,
+      466,
+      418
+     ],
+     "pxByPart": {
+      "upperTeeth": 1342,
+      "lowerTeeth": 0,
+      "tongue": 75,
+      "gums": 305,
+      "theMouthsLining": 11,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 2976,
+      "theHeadsSkinSeenFromBehind": 0
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 2054
+    }
+   },
+   "rough": {
+    "columnsWithTheUpperRow": 234,
+    "columnsRead": 234,
+    "columnsThatHoldPxOfTheHeadsOwn": 234,
+    "fromXToX": [
+     199,
+     437
+    ],
+    "theHeadsOwnPx": 2325,
+    "tallMeanPx": 9.94,
+    "tallGreatestPx": 14,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 7.97,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 2325,
+     "mixed": 54
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 0,
+    "mixedPx": 54,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      159,
+      299,
+      478,
+      416
+     ],
+     "pxByPart": {
+      "upperTeeth": 1865,
+      "lowerTeeth": 0,
+      "tongue": 72,
+      "gums": 173,
+      "theMouthsLining": 116,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 3633,
+      "theHeadsSkinSeenFromBehind": 5
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 326
+    }
+   }
+  },
+  "smileParted02": {
+   "says": "the same smile with jawOpen 0.2 put in by this tool",
+   "lit": "lit/%s.smileParted02.at13p3.lit.png",
+   "paint": "paint/%s.smileParted02.at13p3.lit.png",
+   "paintSkin": [
+    188,
+    188,
+    188
+   ],
+   "film": {
+    "columnsWithTheUpperRow": 243,
+    "columnsRead": 243,
+    "columnsThatHoldPxOfTheHeadsOwn": 243,
+    "fromXToX": [
+     190,
+     439
+    ],
+    "theHeadsOwnPx": 2679,
+    "tallMeanPx": 11.02,
+    "tallGreatestPx": 20,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 9.21,
+    "pxByPart": {
+     "theHeadsSkinBeforeTheLine": 1064,
+     "theHeadsSkinBehindTheLips": 1614,
+     "mixed": 11,
+     "theHeadsSkinSeenFromBehind": 1,
+     "theMouthsLining": 9,
+     "gums": 2
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 2,
+    "mixedPx": 11,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      150,
+      302,
+      480,
+      418
+     ],
+     "pxByPart": {
+      "upperTeeth": 2238,
+      "lowerTeeth": 0,
+      "tongue": 139,
+      "gums": 1917,
+      "theMouthsLining": 353,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 3140,
+      "theHeadsSkinSeenFromBehind": 2
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 1674
+    }
+   },
+   "rough": {
+    "columnsWithTheUpperRow": 246,
+    "columnsRead": 246,
+    "columnsThatHoldPxOfTheHeadsOwn": 244,
+    "fromXToX": [
+     187,
+     437
+    ],
+    "theHeadsOwnPx": 2019,
+    "tallMeanPx": 8.27,
+    "tallGreatestPx": 12,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 11.03,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 2013,
+     "theHeadsSkinBeforeTheLine": 6,
+     "mixed": 51
+    },
+    "columnsThatHoldPxOfTheFirstMouthsPieces": 0,
+    "mixedPx": 51,
+    "withinUpMostPxOfTheUpperRow": {
+     "boxPx": [
+      147,
+      301,
+      478,
+      417
+     ],
+     "pxByPart": {
+      "upperTeeth": 2697,
+      "lowerTeeth": 0,
+      "tongue": 141,
+      "gums": 1411,
+      "theMouthsLining": 601,
+      "theHeadsSkinOnTheMouthsLoop": 0,
+      "theHeadsSkinBehindTheLips": 3346,
+      "theHeadsSkinSeenFromBehind": 2
+     },
+     "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": 277
+    }
+   }
+  }
+ },
+ "bar": "0 columns on each tier",
+ "met": false,
+ "notMet": [
+  "speechJawOpen film: 138 of 138 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (6.99 px tall on the mean, 14 at the most, against teeth 6.25 px tall) against 0",
+  "speechJawOpen rough: 72 of 72 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (8.62 px tall on the mean, 12 at the most, against teeth 4.28 px tall) against 0",
+  "speechAa film: 145 of 150 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (10.96 px tall on the mean, 18 at the most, against teeth 10.52 px tall) against 0",
+  "speechAa rough: 136 of 136 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (4.88 px tall on the mean, 13 at the most, against teeth 8.55 px tall) against 0",
+  "smileParted01 film: 156 of 156 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (17.46 px tall on the mean, 26 at the most, against teeth 8.60 px tall) against 0",
+  "smileParted01 rough: 234 of 234 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (9.94 px tall on the mean, 14 at the most, against teeth 7.97 px tall) against 0",
+  "smileParted02 film: 243 of 243 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (11.02 px tall on the mean, 20 at the most, against teeth 9.21 px tall) against 0",
+  "smileParted02 rough: 244 of 246 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (8.27 px tall on the mean, 12 at the most, against teeth 11.03 px tall) against 0"
+ ]
+}

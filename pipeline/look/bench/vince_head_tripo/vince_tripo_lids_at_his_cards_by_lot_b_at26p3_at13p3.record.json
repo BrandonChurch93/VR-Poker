@@ -1,0 +1,209 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_lids_at_his_cards_by_lot_b_at26p3_at13p3.jpg",
+ "commit": "85191cf93d310283f156554357230d20db9931a6",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": "each row: the lettered cell is his file as it came, at rest (his file has no shapes), standing where the built head stands in the same room, light, place and box (holes.mjs --raw); the two numbered cells are the two pairs below in an order drawn by lot for that row, in the face the row names; the key is with the lead alone and in no file of the tree",
+ "rows": [
+  {
+   "row": 1,
+   "hisFilesCell": "A",
+   "theTwoByLot": [
+    "1",
+    "2"
+   ],
+   "tier": "film",
+   "lookDownOfBothLids": 0.18,
+   "uprightDeg": 26.3
+  },
+  {
+   "row": 2,
+   "hisFilesCell": "B",
+   "theTwoByLot": [
+    "3",
+    "4"
+   ],
+   "tier": "film",
+   "lookDownOfBothLids": 0.18,
+   "uprightDeg": 13.3
+  },
+  {
+   "row": 3,
+   "hisFilesCell": "C",
+   "theTwoByLot": [
+    "5",
+    "6"
+   ],
+   "tier": "film",
+   "lookDownOfBothLids": 0.45,
+   "uprightDeg": 26.3
+  },
+  {
+   "row": 4,
+   "hisFilesCell": "D",
+   "theTwoByLot": [
+    "7",
+    "8"
+   ],
+   "tier": "film",
+   "lookDownOfBothLids": 0.45,
+   "uprightDeg": 13.3
+  },
+  {
+   "row": 5,
+   "hisFilesCell": "E",
+   "theTwoByLot": [
+    "9",
+    "10"
+   ],
+   "tier": "rough",
+   "lookDownOfBothLids": 0.18,
+   "uprightDeg": 26.3
+  },
+  {
+   "row": 6,
+   "hisFilesCell": "F",
+   "theTwoByLot": [
+    "11",
+    "12"
+   ],
+   "tier": "rough",
+   "lookDownOfBothLids": 0.18,
+   "uprightDeg": 13.3
+  },
+  {
+   "row": 7,
+   "hisFilesCell": "G",
+   "theTwoByLot": [
+    "13",
+    "14"
+   ],
+   "tier": "rough",
+   "lookDownOfBothLids": 0.45,
+   "uprightDeg": 26.3
+  },
+  {
+   "row": 8,
+   "hisFilesCell": "H",
+   "theTwoByLot": [
+    "15",
+    "16"
+   ],
+   "tier": "rough",
+   "lookDownOfBothLids": 0.45,
+   "uprightDeg": 13.3
+  }
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false
+ },
+ "theTwoPairsByLot": [
+  {
+   "commit": "559f87b5bb19e9beea082e1a5a58fbafa5e013e4",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "224ba00197b25efd966050c0dbe2d134bd6f0369",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "68d887f7992d13ac2850bc735273f33a700206bf"
+  },
+  {
+   "commit": "85191cf93d310283f156554357230d20db9931a6",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00"
+  }
+ ],
+ "faces": {
+  "d018": {
+   "shapes": {
+    "eyeLookDownLeft": 0.18,
+    "eyeLookDownRight": 0.18,
+    "eyeLookOutLeft": 0.2187,
+    "eyeLookInRight": 0.9
+   },
+   "eyesAtRest": 1,
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 7.0,
+     "pitchDownDeg": 23.4
+    },
+    "right": {
+     "yawToHisLeftDeg": 27.0,
+     "pitchDownDeg": 23.4
+    }
+   },
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1
+  },
+  "d045": {
+   "shapes": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookDownRight": 0.45,
+    "eyeLookOutLeft": 0.2187,
+    "eyeLookInRight": 0.9
+   },
+   "eyesAtRest": 1,
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 7.0,
+     "pitchDownDeg": 23.4
+    },
+    "right": {
+     "yawToHisLeftDeg": 27.0,
+     "pitchDownDeg": 23.4
+    }
+   },
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1
+  },
+  "rest": {
+   "shapes": {},
+   "eyesAtRest": 1,
+   "gameTurn": {
+    "yawDeg": 2.53,
+    "pitchDeg": 28.0,
+    "neckShare": 0.4
+   },
+   "probeEyes": 1
+  }
+ },
+ "noTickRuns": true,
+ "blinkStandsInIt": false,
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "follows": "the 13.3 stills follow aimInHeadM; the 26.3 stills look at the room's point where it stands at this turn of the head, lidCardsLot.aimHeadInTheRoomM",
+  "aimHeadInTheRoomM": [
+   -0.7138,
+   1.3324,
+   0.0021
+  ],
+  "uprightDegOfTheStills": [
+   26.3,
+   13.3
+  ],
+  "pxOfAStill": 1920,
+  "box": "boxInBallGaps 2.6 times the px between the two balls' middles wide, about the point midway between them, 1040 by 600 px a cell; the 26.3 cells are enlarged about twice (Lanczos) to fill the same cell"
+ },
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "game": {
+  "scratchWorktreeCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb"
+  ]
+ }
+}

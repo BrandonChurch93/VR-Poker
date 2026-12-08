@@ -1,0 +1,144 @@
+{
+ "what": "the faces' owner's drawn row tests/faces.eye-disc-drawn.test.ts, read on two of Vince's pairs laid into public/assets/men of a scratch tree at his commit; nothing of his changed; 640x480 at 13.3 degrees upright, held on the player, preset hand.before-draw seed 1987, tick 60",
+ "readAt": {
+  "thisBranchCommit": "2142610c809edcf8b6db2c4289e376548348e5f7",
+  "changes": "zero +changes",
+  "theFacesOwnersCommit": "8f02ff39abe2471ee0ecea7be8af4dc1f7c0f053"
+ },
+ "headMirrored": false,
+ "barPx": 7,
+ "pairs": [
+  {
+   "commit": "c6730e3f90d91e9ad46af777a87c7090f3388fb2",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "6c33a267b7ef43a46d213b40e9aa38a3f06fc8a9",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "c561acd530d39be3ff5596eedb0e16fec4598218",
+   "vitestExit": 0,
+   "tiers": {
+    "rough": {
+     "tick": 60,
+     "hisRightEyePictureLeft": {
+      "openingPx": [
+       255,
+       343
+      ],
+      "discPx": [
+       281,
+       318
+      ],
+      "stepTowardPictureLeftPx": -0.5
+     },
+     "hisLeftEyePictureRight": {
+      "openingPx": [
+       459,
+       531
+      ],
+      "discPx": [
+       467,
+       506
+      ],
+      "stepTowardPictureLeftPx": 8.5
+     },
+     "mostPx": 8.5,
+     "met": false
+    },
+    "film": {
+     "tick": 60,
+     "hisRightEyePictureLeft": {
+      "openingPx": [
+       256,
+       343
+      ],
+      "discPx": [
+       281,
+       317
+      ],
+      "stepTowardPictureLeftPx": 0.5
+     },
+     "hisLeftEyePictureRight": {
+      "openingPx": [
+       457,
+       531
+      ],
+      "discPx": [
+       468,
+       506
+      ],
+      "stepTowardPictureLeftPx": 7.0
+     },
+     "mostPx": 7.0,
+     "met": true
+    }
+   },
+   "testsLine": [
+    "Test Files  1 passed (1)",
+    "Tests  3 passed | 1 expected fail (4)"
+   ]
+  },
+  {
+   "commit": "138bdeccbadb97a7b3f13af499be8271463dd1c5",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "568cebed3d8b6ed51832693b01c1e4d3fdc68cc8",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "d4322c2ae5cf32ad3e614ec5fe364529a14d57f3",
+   "vitestExit": 1,
+   "tiers": {
+    "rough": {
+     "tick": 60,
+     "hisRightEyePictureLeft": {
+      "openingPx": [
+       255,
+       343
+      ],
+      "discPx": [
+       281,
+       316
+      ],
+      "stepTowardPictureLeftPx": 0.5
+     },
+     "hisLeftEyePictureRight": {
+      "openingPx": [
+       459,
+       531
+      ],
+      "discPx": [
+       467,
+       504
+      ],
+      "stepTowardPictureLeftPx": 9.5
+     },
+     "mostPx": 9.5,
+     "met": false
+    },
+    "film": {
+     "tick": 60,
+     "hisRightEyePictureLeft": {
+      "openingPx": [
+       256,
+       343
+      ],
+      "discPx": [
+       281,
+       315
+      ],
+      "stepTowardPictureLeftPx": 1.5
+     },
+     "hisLeftEyePictureRight": {
+      "openingPx": [
+       457,
+       531
+      ],
+      "discPx": [
+       467,
+       504
+      ],
+      "stepTowardPictureLeftPx": 8.5
+     },
+     "mostPx": 8.5,
+     "met": false
+    }
+   },
+   "testsLine": [
+    "Test Files  1 failed (1)",
+    "Tests  1 failed | 2 passed | 1 expected fail (4)"
+   ]
+  }
+ ]
+}

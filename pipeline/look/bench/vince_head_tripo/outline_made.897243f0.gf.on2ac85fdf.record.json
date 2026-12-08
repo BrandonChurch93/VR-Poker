@@ -1,0 +1,228 @@
+{
+ "what": "outline_made.py <work of lip_crest_lit.sh> <scratch folder> <out json> <commit> <changes> <json list of boxes> <json of bars inside the boxes>\n\nThe made case of outline_px's cut and boxes cut again by the face's own place (lead's B3669 (1): \"shown red on a made\ncase before its reading counts\"). The work's own paints are read against themselves moved whole across the picture:\n  0 px   both outlines of both tiers must read 0 and MET;\n  3 px   both outlines must read over the bar of 2.0 outside the boxes (NOT MET), and the second outline inside the\n         boxes must stand at or under its 6.0;\n  7 px   the second outline must read over its 6.0 inside the boxes too.\nRead by outline_px.py itself with OUTLINE_BY_FACE=1. A line reads red on the made case when all three hold; a tier whose\ncut holds no px of an outline (shiftPx null) has no reading on this still and is written so by name. Exit 0 when the\nthree cases were read, whatever they say. The made paints stand in the scratch folder and go nowhere else.",
+ "commit": "897243f087097e56bf39d7c2fadcf55260501a28",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "work": "/dev/shm/vh/work2/c9584faf/lit_gf",
+ "theCutAndTheBoxesCutAgain": {
+  "why": "lead's B3669 (1); face_place.py; cutPx and the boxes above are as laid on the first still, these are the ones read",
+  "firstPlaces": {
+   "film": {
+    "cornerLeft": [
+     439,
+     444.5
+    ],
+    "rowsLeftEnd": [
+     453,
+     443.0
+    ],
+    "rowsRightEnd": [
+     724,
+     461.5
+    ],
+    "cornerRight": [
+     744,
+     458.0
+    ]
+   },
+   "rough": {
+    "cornerLeft": [
+     452,
+     445.5
+    ],
+    "rowsLeftEnd": [
+     455,
+     446.0
+    ],
+    "rowsRightEnd": [
+     723,
+     470.5
+    ],
+    "cornerRight": [
+     738,
+     444.5
+    ]
+   }
+  },
+  "film": {
+   "places": {
+    "cornerLeft": [
+     348,
+     440.5
+    ],
+    "rowsLeftEnd": [
+     392,
+     455.5
+    ],
+    "rowsRightEnd": [
+     651,
+     455.0
+    ],
+    "cornerRight": [
+     704,
+     421.5
+    ]
+   },
+   "cutPx": [
+    309,
+    321,
+    840,
+    681
+   ],
+   "boxesPx": [
+    [
+     491,
+     321,
+     511,
+     681
+    ]
+   ]
+  },
+  "rough": {
+   "places": {
+    "cornerLeft": [
+     357,
+     440.5
+    ],
+    "rowsLeftEnd": [
+     392,
+     449.5
+    ],
+    "rowsRightEnd": [
+     654,
+     447.0
+    ],
+    "cornerRight": [
+     701,
+     429.0
+    ]
+   },
+   "cutPx": [
+    305,
+    320,
+    843,
+    680
+   ],
+   "boxesPx": [
+    [
+     492,
+     320,
+     511,
+     680
+    ]
+   ]
+  }
+ },
+ "cases": {
+  "moved 0 px": {
+   "rows": {
+    "film": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 0.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 0.0,
+      "shiftPxInsideTheBoxes": 0.0,
+      "shiftPxOfTheWholeOutline": 0.0
+     }
+    },
+    "rough": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 0.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 0.0,
+      "shiftPxInsideTheBoxes": 0.0,
+      "shiftPxOfTheWholeOutline": 0.0
+     }
+    }
+   },
+   "notMet": []
+  },
+  "moved 3 px": {
+   "rows": {
+    "film": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 3.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 3.0,
+      "shiftPxInsideTheBoxes": 3.0,
+      "shiftPxOfTheWholeOutline": 3.0
+     }
+    },
+    "rough": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 3.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 3.0,
+      "shiftPxInsideTheBoxes": 3.0,
+      "shiftPxOfTheWholeOutline": 3.0
+     }
+    }
+   },
+   "notMet": [
+    "film allTheSkinAgainstTheMouthsParts: 3.0 px against 2.0",
+    "film theSkinBeforeTheLine: 3.0 px against 2.0",
+    "rough allTheSkinAgainstTheMouthsParts: 3.0 px against 2.0",
+    "rough theSkinBeforeTheLine: 3.0 px against 2.0"
+   ]
+  },
+  "moved 7 px": {
+   "rows": {
+    "film": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 7.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 7.0,
+      "shiftPxInsideTheBoxes": 7.0,
+      "shiftPxOfTheWholeOutline": 7.0
+     }
+    },
+    "rough": {
+     "allTheSkinAgainstTheMouthsParts": {
+      "shiftPx": 7.0,
+      "shiftPxInsideTheBoxes": null,
+      "shiftPxOfTheWholeOutline": null
+     },
+     "theSkinBeforeTheLine": {
+      "shiftPx": 7.0,
+      "shiftPxInsideTheBoxes": 7.0,
+      "shiftPxOfTheWholeOutline": 7.0
+     }
+    }
+   },
+   "notMet": [
+    "film allTheSkinAgainstTheMouthsParts: 7.0 px against 2.0",
+    "film theSkinBeforeTheLine: 7.0 px against 2.0",
+    "film theSkinBeforeTheLine inside the boxes: 7.0 px against 6.0",
+    "rough allTheSkinAgainstTheMouthsParts: 7.0 px against 2.0",
+    "rough theSkinBeforeTheLine: 7.0 px against 2.0",
+    "rough theSkinBeforeTheLine inside the boxes: 7.0 px against 6.0"
+   ]
+  }
+ },
+ "readsRedOnTheMadeCase": {
+  "film": {
+   "allTheSkinAgainstTheMouthsParts": true,
+   "theSkinBeforeTheLine": true
+  },
+  "rough": {
+   "allTheSkinAgainstTheMouthsParts": true,
+   "theSkinBeforeTheLine": true
+  }
+ },
+ "linesWithNoReadingOnThisStill": []
+}

@@ -1,0 +1,968 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_disc_at_his_cards_three_cells_at13p3.jpg",
+ "commit": "aa83debf3c4860c0397a60b0d692b41585e22800",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "what": "one row of three cells a tier (row 1 film, row 2 rough), every cell the page's own draw of the same tick of hand.deal seed 2, at which his look is at his cards and no blink stands; the cells carry letters only, `cells` says which is which",
+ "theHeadsCommit": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "theFacesCommit": "5989bf68fd01277ff4e632ded97c7f7a6f68d8ab",
+ "tick": 5000,
+ "blinkStandsInIt": false,
+ "notAsAsked": [],
+ "thePair": {
+  "heldAt": "pipeline/heads/vince/tripo/built/",
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": {
+   "blob": "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+   "sha256": "4aeed55d339aa5f1ed4a0b715e08f5590484371a84c3c29a39ea2ffa3b7e565c"
+  },
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": {
+   "blob": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00",
+   "sha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2"
+  }
+ },
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false
+ },
+ "vincesEntryOnTheFacesCommit": {
+  "itsOwn": true,
+  "laidByThisRun": false,
+  "src/faces/heads.own.json": {
+   "Vince": {
+    "eyeOwnFrom": "rest",
+    "what": "B2232 (3): each eyeball's painted-disc axis is its node-local +z, so eyeOwnDegrees is derived directly from eyeRest (eyeball_L / eyeball_R node.rotation in the loaded GLB) with no hardcoded numbers; works for 559f87b5 and 85191cf9 alike."
+   }
+  }
+ },
+ "theFacesCommitsFileHeldEntriesFor": [
+  "Donnie",
+  "Vince"
+ ],
+ "scratchWorktreeChanged": {
+  "onTheHeadsCommit": [
+   " M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb"
+  ],
+  "onTheFacesCommit": [
+   " M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb"
+  ]
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "uprightDeg": 13.3,
+  "pxOfAStill": 1920,
+  "box": "boxInBallGaps 2.6 times the px between the two balls' middles wide, about the point midway between them, 1040 by 600 px a cell"
+ },
+ "howThePxAreRead": "cards_cells.mjs: the page's scene at that tick drawn again through the still's lens without light, one ball with its own painted picture and all else plain blue; once with all parts of the head drawn, once with every part of the head but that ball left undrawn; px of a still, not of a cell (a cell's px is cellPxAStillPx squared times as many); not read on his file, which has no ball: in his file's cells `balls` holds only where the hidden built head's balls stand, and discWithNoLookLaid... is the angle his painted eye stands at",
+ "cells": {
+  "A": {
+   "tier": "film",
+   "what": "his file as it came, standing where the built head stands at that tick, on the heads' commit",
+   "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.07923,
+      0.02553,
+      0.01513,
+      0.99641
+     ],
+     "discOffTheLineToTheLookPointDeg": 33.36,
+     "discFromTheLineToTheLensDeg": 63.12,
+     "discsMiddlePx": [
+      1160.6,
+      985.59
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.88,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 56.98
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.08584,
+      0.05459,
+      -0.01387,
+      0.99472
+     ],
+     "discOffTheLineToTheLookPointDeg": 30.52,
+     "discFromTheLineToTheLensDeg": 64.28,
+     "discsMiddlePx": [
+      712.71,
+      1006.11
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.84,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.21
+    }
+   },
+   "pxRead": null,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  },
+  "B": {
+   "tier": "film",
+   "what": "the pair of this tree on the heads' commit",
+   "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.07923,
+      0.02553,
+      0.01513,
+      0.99641
+     ],
+     "discOffTheLineToTheLookPointDeg": 33.36,
+     "discFromTheLineToTheLensDeg": 63.12,
+     "discsMiddlePx": [
+      1160.6,
+      985.59
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.88,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 56.98,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 1170,
+       "darkDiscsPx": 678,
+       "discsMiddlePx": [
+        1179.1,
+        954.4
+       ],
+       "discsBoxPx": [
+        29,
+        35
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        215,
+        200,
+        203
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        225,
+        146,
+        108
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        12,
+        6,
+        4
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 102807,
+       "darkDiscsPx": 6125,
+       "discsMiddlePx": [
+        1147.1,
+        967.8
+       ],
+       "discsBoxPx": [
+        106,
+        127
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        245,
+        227,
+        226
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.889
+     }
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.08584,
+      0.05459,
+      -0.01387,
+      0.99472
+     ],
+     "discOffTheLineToTheLookPointDeg": 30.52,
+     "discFromTheLineToTheLensDeg": 64.28,
+     "discsMiddlePx": [
+      712.71,
+      1006.11
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.84,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.21,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 13791,
+       "darkDiscsPx": 3360,
+       "discsMiddlePx": [
+        691.2,
+        997.8
+       ],
+       "discsBoxPx": [
+        97,
+        69
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        246,
+        227,
+        227
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        233,
+        153,
+        114
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        9,
+        4,
+        2
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 117899,
+       "darkDiscsPx": 5471,
+       "discsMiddlePx": [
+        698.6,
+        986.7
+       ],
+       "discsBoxPx": [
+        103,
+        129
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        247,
+        228,
+        227
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.386
+     }
+    }
+   },
+   "pxRead": {
+    "stillPx": [
+     1920,
+     1920
+    ],
+    "darkUnderLumaOf255": 128
+   },
+   "hisFileStandsIn": null
+  },
+  "C": {
+   "tier": "film",
+   "what": "the pair of this tree on the faces' commit (see vincesEntryOnTheFacesCommit)",
+   "theHeadsCommitDrawnOn": "5989bf68fd01277ff4e632ded97c7f7a6f68d8ab",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.20292,
+      -0.03216,
+      -0.00064,
+      0.97867
+     ],
+     "discOffTheLineToTheLookPointDeg": 18.19,
+     "discFromTheLineToTheLensDeg": 63.3,
+     "discsMiddlePx": [
+      1120.28,
+      1022.52
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.88,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 56.98,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 1164,
+       "darkDiscsPx": 128,
+       "discsMiddlePx": [
+        1172.6,
+        967.6
+       ],
+       "discsBoxPx": [
+        9,
+        26
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        236,
+        218,
+        219
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        215,
+        134,
+        97
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        31,
+        14,
+        9
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 102821,
+       "darkDiscsPx": 6107,
+       "discsMiddlePx": [
+        1111.9,
+        1001.7
+       ],
+       "discsBoxPx": [
+        132,
+        99
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        245,
+        227,
+        226
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.979
+     }
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.20236,
+      0.08338,
+      -0.0137,
+      0.97566
+     ],
+     "discOffTheLineToTheLookPointDeg": 16.74,
+     "discFromTheLineToTheLensDeg": 73.1,
+     "discsMiddlePx": [
+      691.69,
+      1041.77
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.84,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.21,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 13795,
+       "darkDiscsPx": 1976,
+       "discsMiddlePx": [
+        697.5,
+        1006.6
+       ],
+       "discsBoxPx": [
+        86,
+        62
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        246,
+        227,
+        227
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        233,
+        153,
+        114
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        16,
+        7,
+        5
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 109788,
+       "darkDiscsPx": 3100,
+       "discsMiddlePx": [
+        681.2,
+        1021.5
+       ],
+       "discsBoxPx": [
+        116,
+        106
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        247,
+        228,
+        227
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.363
+     }
+    }
+   },
+   "pxRead": {
+    "stillPx": [
+     1920,
+     1920
+    ],
+    "darkUnderLumaOf255": 128
+   },
+   "hisFileStandsIn": null
+  },
+  "D": {
+   "tier": "rough",
+   "what": "his file as it came, standing where the built head stands at that tick, on the heads' commit",
+   "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.07923,
+      0.02553,
+      0.01513,
+      0.99641
+     ],
+     "discOffTheLineToTheLookPointDeg": 33.61,
+     "discFromTheLineToTheLensDeg": 62.96,
+     "discsMiddlePx": [
+      1160.91,
+      984.83
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.8,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 57.23
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.08584,
+      0.05459,
+      -0.01387,
+      0.99472
+     ],
+     "discOffTheLineToTheLookPointDeg": 30.82,
+     "discFromTheLineToTheLensDeg": 64.19,
+     "discsMiddlePx": [
+      713.31,
+      1005.18
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.81,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.51
+    }
+   },
+   "pxRead": null,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  },
+  "E": {
+   "tier": "rough",
+   "what": "the pair of this tree on the heads' commit",
+   "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.07923,
+      0.02553,
+      0.01513,
+      0.99641
+     ],
+     "discOffTheLineToTheLookPointDeg": 33.61,
+     "discFromTheLineToTheLensDeg": 62.96,
+     "discsMiddlePx": [
+      1160.91,
+      984.83
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.8,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 57.23,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 1168,
+       "darkDiscsPx": 656,
+       "discsMiddlePx": [
+        1178.8,
+        954.4
+       ],
+       "discsBoxPx": [
+        31,
+        33
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        215,
+        200,
+        203
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        224,
+        145,
+        108
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        9,
+        4,
+        3
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 102490,
+       "darkDiscsPx": 6075,
+       "discsMiddlePx": [
+        1146.8,
+        967.9
+       ],
+       "discsBoxPx": [
+        106,
+        127
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        245,
+        227,
+        226
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.892
+     }
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.08584,
+      0.05459,
+      -0.01387,
+      0.99472
+     ],
+     "discOffTheLineToTheLookPointDeg": 30.82,
+     "discFromTheLineToTheLensDeg": 64.19,
+     "discsMiddlePx": [
+      713.31,
+      1005.18
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.81,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.51,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 13090,
+       "darkDiscsPx": 3630,
+       "discsMiddlePx": [
+        692.4,
+        995.4
+       ],
+       "discsBoxPx": [
+        99,
+        75
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        245,
+        227,
+        227
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        234,
+        155,
+        116
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        3,
+        2,
+        1
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 117512,
+       "darkDiscsPx": 5427,
+       "discsMiddlePx": [
+        698.5,
+        986.5
+       ],
+       "discsBoxPx": [
+        104,
+        129
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        247,
+        228,
+        227
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.331
+     }
+    }
+   },
+   "pxRead": {
+    "stillPx": [
+     1920,
+     1920
+    ],
+    "darkUnderLumaOf255": 128
+   },
+   "hisFileStandsIn": null
+  },
+  "F": {
+   "tier": "rough",
+   "what": "the pair of this tree on the faces' commit (see vincesEntryOnTheFacesCommit)",
+   "theHeadsCommitDrawnOn": "5989bf68fd01277ff4e632ded97c7f7a6f68d8ab",
+   "tick": 5000,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkin": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    536,
+    1388,
+    1221
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 0.8758,
+   "balls": {
+    "left": {
+     "middlePx": [
+      1022.87,
+      874.43
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.20292,
+      -0.03216,
+      -0.00064,
+      0.97867
+     ],
+     "discOffTheLineToTheLookPointDeg": 18.45,
+     "discFromTheLineToTheLensDeg": 63.12,
+     "discsMiddlePx": [
+      1120.72,
+      1021.91
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 60.8,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 57.23,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 1149,
+       "darkDiscsPx": 109,
+       "discsMiddlePx": [
+        1172.5,
+        967.2
+       ],
+       "discsBoxPx": [
+        9,
+        26
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        236,
+        218,
+        219
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        216,
+        135,
+        98
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        18,
+        9,
+        6
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 102432,
+       "darkDiscsPx": 6064,
+       "discsMiddlePx": [
+        1111.5,
+        1001.8
+       ],
+       "discsBoxPx": [
+        132,
+        100
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        245,
+        227,
+        226
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.982
+     }
+    },
+    "right": {
+     "middlePx": [
+      566.21,
+      882.21
+     ],
+     "radiusM": 0.028,
+     "turnInItsParent": [
+      0.20236,
+      0.08338,
+      -0.0137,
+      0.97566
+     ],
+     "discOffTheLineToTheLookPointDeg": 17.05,
+     "discFromTheLineToTheLensDeg": 72.98,
+     "discsMiddlePx": [
+      692.46,
+      1041.02
+     ],
+     "discWithNoLookLaidFromTheLineToTheLensDeg": 47.81,
+     "discWithNoLookLaidOffTheLineToTheLookPointDeg": 55.51,
+     "px": {
+      "asDrawn": {
+       "ballsPx": 13039,
+       "darkDiscsPx": 1928,
+       "discsMiddlePx": [
+        697,
+        1006.3
+       ],
+       "discsBoxPx": [
+        90,
+        64
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        246,
+        227,
+        227
+       ],
+       "meanColourOfTheWhitesPxInThePagesStill": [
+        234,
+        154,
+        115
+       ],
+       "meanColourOfTheDiscsPxInThePagesStill": [
+        6,
+        3,
+        2
+       ]
+      },
+      "withTheHeadsOtherPartsUndrawn": {
+       "ballsPx": 109382,
+       "darkDiscsPx": 3064,
+       "discsMiddlePx": [
+        681.3,
+        1021.3
+       ],
+       "discsBoxPx": [
+        116,
+        106
+       ],
+       "meanOfTheWhitesPxInThePaintedPictureItself": [
+        247,
+        228,
+        227
+       ]
+      },
+      "shareOfTheDiscBehindOtherPartsOfTheHead": 0.371
+     }
+    }
+   },
+   "pxRead": {
+    "stillPx": [
+     1920,
+     1920
+    ],
+    "darkUnderLumaOf255": 128
+   },
+   "hisFileStandsIn": null
+  }
+ }
+}

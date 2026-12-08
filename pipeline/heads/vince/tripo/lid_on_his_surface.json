@@ -1,0 +1,10 @@
+{
+ "what": "the skin over the upper lids against his surface, at rest (lead's B2172 (3), B2255 (2), (5): both blind readers name a flat slab on top of the near upper lid on film, in both pairs). Read on each tier: the points of the head's skin (_part of the skin) within withinM of an eyeball's middle and over it by aboveM or more, whose nearest place of his surface is skin and within reachM; of those, how many stand over overM before his surface along his surface's own facing, and the most any stands before it. His surface is his file's own places within withinM + hisSurfaceBeyondM of a ball's middle, in the head's frame as tripo.json's frame gives it; a place's facing is its own triangles', its kind the kinds' file's (1 is skin). The points that stand over lie along the top of the upper lid, 8 to 30 mm over the ball's middle (MEASURED on 85191cf9's pair; the ball's radius is 28 mm). A point of the lid's inner side, which lies under his surface, is not counted: only standing before his surface is. Nothing is drawn.",
+ "withinM": 0.045,
+ "aboveM": 0.008,
+ "reachM": 0.004,
+ "overM": 0.0005,
+ "hisSurfaceBeyondM": 0.01,
+ "bar": {"film": {"pointsStandingOver": 0}, "rough": null},
+ "barNote": "film: no such point stands over overM before his surface. rough: read and said, not bound (the readers name the slab on film; on rough they name a flat dark patch)"
+}
