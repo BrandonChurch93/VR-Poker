@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/tools.media.test.ts (32 tests) 59263ms
+     ✓ mixes by the numbers of mix: the program level, the peak limit, the voices over the rest; skips a missing file; the same in gives the same bytes  1469ms
+     ✓ never gives a voice a gain that puts its own peak over mix.truePeakMaxDb (Decision B50): the smaller of the two gains, said in the levels  531ms
+     ✓ the radio's speaker: the band is the live player's own numbers, on the music and on the static, one channel at its place, and it feeds the room  1646ms
+     ✓ levels a piece that plays through a band by its loudness after that band, from the list, and stops where the list has no such number (M39, kit/addenda/011)  5675ms
+     ✓ sets a bed shorter than one 0.4 s block by its class like a long one: its loudness is of the whole file, with no gate  543ms
+     ✓ loads a piece of music as the game does: the list's shipped file, first set first, and its source only after (Decision B64)  4234ms
+     ✓ plays the piece and not the whole source: the stretch the record names, at the level it ships at, when the row says and not later  1155ms
+     ✓ plays a piece's own cut whole, with no gain and no fade added, and names the road each sound took  837ms
+     ✓ mixes a take with one sound there and one missing: the missing one is logged and skipped, exit 0, the same bytes twice  3533ms
+     ✓ gives silence, and no failure, for a take whose sounds have no file at all  1425ms
+     ✓ draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted  37113ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  13:34:16
+   Duration  59.80s (transform 265ms, setup 0ms, import 336ms, tests 59.26s, environment 0ms)
+
