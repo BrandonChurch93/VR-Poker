@@ -16,11 +16,15 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-/** The rows of the list (B1556 (1): 19) and the three rows of kind line of B1560 (3). */
+/**
+ * The rows of the list (B1556 (1): 19), the three rows of kind line of B1560 (3), and D2.r04 (the lead's B4018 (1),
+ * Dec 8, 2026: Vince's one breath out through the nose, a cue of one beat; B1556 had it out of the list).
+ */
 export const ROWS = [
   "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
   "B2.r01", "D1.r01", "D2.r02", "D1.r03", "G5.r01", "B6.r01", "D1.r02", "C10.r01",
   "D2.10", "D2.38", "D2.78",
+  "D2.r04",
 ] as const;
 
 export interface BeatRow {
