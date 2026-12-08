@@ -33,6 +33,8 @@ const BROWSER_TESTS = [
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
+  // the hands' row on the 1 px checker of the lower left sleeve (the lead's B4176, 2): it opens a page.
+  "tests/hands.sleeve-checker.browser.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
