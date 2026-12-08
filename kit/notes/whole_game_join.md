@@ -4406,3 +4406,22 @@ LAID LOCAL over e1e12ac9: 14 first-parent commits (git log --first-parent --form
 The back reader's unit whole on 6189dcc7, END (STATED, 1:25 PM): 675 files (657 passed, 15 with a failed row, 3 skipped whole), 5,984 rows: 5,874 passed, 24 failed, 54 expected, 32 skipped, 4,943 s; no row fell on time. The 24: 16 on the list, the six marked rows, tests/ui.portraits 1, tests/join.portraits 1. He reads the unit whole on 184bca6e since 1:31 PM.
 Vince's head's 8d789e90: B446's line came 1:32 PM (tsc 0 on his merge with 184bca6e, 8 conflicts all in his own files, his side; 83.16 / 91.96 / 70.16 s, STATED). NOT LAID until the lead's word on B3769 (2) / B3814 (235429c4, babaf161).
 MEASURED on d2843fb4 so far: tsc 0; build 0 (277 MB, 3,881 files); tests/page.b3663-opusfiles 2 of 2; tests/page.b2821 3 of 3, 116.57 s.
+
+### Heartbeat, clock read 2:09:40 PM MT, Dec 8 (late: the one before was 1:40 PM, 29 minutes; the rule is 20; my miss)
+
+PUSHED since 1:40 PM, each a WORK TIP, fast-forward, read back by ls-remote:
+- 1:50 PM d2843fb478cea407962c5f064d0e00c76577bb76 (the page's 34209cd1). MEASURED: tsc 0; build 0 (277 MB, 3,881 files); tests/page.b3663-opusfiles 2 of 2; tests/page.b2821 3 of 3 116.57 s; worker file 3 of 3 119.82 s; tests/page.b3635-reload 0 of 2 ON TIME, by name (film 64.57 s, rough 5.22 s against 5 s).
+- 1:58 PM 2a5611b4af821f27318e1156a4486275f890ad06 (Sal's second's 40e1d2d0; marks 45). MEASURED: tsc 0; tests/scene.sal.b2611-brow-holes.browser 4 of 4 220.72 s (OFF the list); B446's three 82.00 / 91.09 / 69.95 s.
+- 2:03 PM efd8ddfc703d96e0eda6c594fe5b0784694bccac (the table's 8d21e79f). MEASURED: tsc 0; unit 21 files, 204 passed, 1 failed by name (tests/table.throwman 0.0710 against 0.05), 1 expected, 223.48 s; serve file 10 of 10.
+
+RED-BY-NAME LIST, changes: OFF tests/scene.sal.b2611 (from 2a5611b4). ON by the lead's B4047: tests/faces.laugh-squeeze line 433 (Sal's mouthLowerDownLeft 0.40 against 0.20; mover 791aad6e, laid local as 8ddecc25; owner the faces; STATED by him, not yet read here). ON by B4024 (5): tests/page.b3635-reload film and rough on time. To come with the faces' link by B4024 (2): tests/faces.vince-pick-teeth-slit.browser film close row (11 lit px against 0).
+
+LAID LOCAL over baecaeab (the light's 6db866b3; his record tool on it 1:40:24 to 1:43:46 PM moved 0 lines):
+- 635d4ad6dccb3cd2a444ba2ac6e5ee113c8c7ced = Vince's head's 8d789e90 (the lead's B4024 (1), B4040). 525 commits, 1,725 files; 8 conflicts, his list, his side byte for byte; public film 9a83d8be, rough 85eb304c; Sal's two unchanged (6d8f5bd2, 83ab2495); no src file. ONE MARK comes with it (marks 43 to 44): tests/faces.head.vince.test.ts line 861, frontRow (it.fails on a head built by fit_head.py). The lead's word on it is asked; not pushed before it.
+- fe7bb40606138b03d5d8f7b2f71c2e92817603bc = the table's 51a18d04 (one file, tests/table.struck.test.ts; refused at 2:03 PM by B446, named again 2:08 PM on a merge with efd8ddfc: tsc 0; 88.57 / 97.78 / 74.00 s, STATED).
+The made files are queued on fe7bb406 alone (lips.measured.json to be a link of its own, B4007).
+
+TAKEN, not yet laid: the light's 7f6b4f3ce5bc3e18e2e68e1c03343c47de623b56 (B446 on a merge with efd8ddfc, STATED: tsc 0; 76.64 / 89.53 / 97.17 s; carries e1c80d77); the holds' 806bc55c52d17449fed38ebac1057c0d4fa5ec6f (B446 on merges with 184bca6e and e1e12ac9, STATED).
+NOT LAID: the faces' 5a335239 (the lead's B4040, B4047: its owner puts one commit over it setting Sal's two pulse weights back to 0.08 and names that tip; its two Vince head files 962f9717 / c8eaaa7a are the built pair of Vince's a9b06209, the 67 mm stick).
+
+The third reader's browser whole on 6189dcc7, END 1:55 PM (STATED): 61 files, 250 rows: 225 passed, 11 failed (all on the list), 14 expected, 7,466.67 s. He reads the browser whole on efd8ddfc since 2:05 PM.
