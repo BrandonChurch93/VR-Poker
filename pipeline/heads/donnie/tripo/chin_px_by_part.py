@@ -2,7 +2,7 @@
 """chin_px_by_part.py: whose are the px of the row "the body is drawn before no px of the chin's skin" (chin_before_neck.py, B2103 (4))? (reads only; numpy)
 
     python3 chin_px_by_part.py --tier rough --dump DIR/dump.rough --glb donnie-head.rough.glb [--film-dump DIR/dump.film] [--lay TRIAL.glb]
-        [--face 'NAME={"viseme_aa":1}' ...] [--fovs 26.3] [--out r.json]
+        [--face 'NAME={"viseme_aa":1}' ...] [--line public/faces/A6.79.json --frames 171,...] [--fovs 26.3] [--out r.json]
 
 WHY (the lead, B3485 (2)): print whose px they are by parts on both tiers before any trial.
 WHAT IT READS: the same dump of the page and the same count as chin_before_neck.py (its camera, its raster, its chin's box -60,60,-145,-96 facing
@@ -16,6 +16,7 @@ BY PARTS, for the counted px of each pose and angle:
 THE HEAD LAID HERE (no browser): the points of the draw `head` that no shape moves give the head's frame in the room at a pose (the turn and
 the shift that lay the file's rest on the dump); the draw's points are then laid as rest + sum(weight x shape) through that frame. The most a
 point laid so misses the dump's own point at the dump's own face is printed (mm) with the count of that lay beside the dump's count.
+--line FACES.json --frames N,... lays a spoken line's own frames (each curve's byte at the frame over 255) as faces named `line ID frame N`.
 --face NAME=JSON lays another face at each look of the dump (the look and the body as dumped, the head's other draws as dumped at the look's
 widest speech) and counts it the same way; --lay TRIAL.glb lays a trial head file's draw `head` (same triangles) instead of --glb's.
 --cut S,Z0,Z1,WHAT[,X0,X1] (a what-if, no file is built): the laid draw's jawOpen and viseme_aa lose a share of their move before the lay: every point
@@ -31,7 +32,7 @@ from chin_before_neck import camera
 import glbedit
 
 ap = argparse.ArgumentParser(); ap.add_argument('--tier', required=True); ap.add_argument('--dump', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--film-dump', default=''); ap.add_argument('--lay', default='')
-ap.add_argument('--face', action='append', default=[]); ap.add_argument('--fovs', default='26.3'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--out', default=''); ap.add_argument('--cut', default=''); a = ap.parse_args()
+ap.add_argument('--face', action='append', default=[]); ap.add_argument('--fovs', default='26.3'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--out', default=''); ap.add_argument('--cut', default=''); ap.add_argument('--line', default=''); ap.add_argument('--frames', default=''); a = ap.parse_args()
 for p in (a.dump, a.glb, a.film_dump, a.lay): assert '/references/' not in os.path.abspath(p or '.')
 BOX = [-60, 60, -145, -96]; sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
@@ -97,6 +98,11 @@ def parts(P, fov, pose, face):
 
 doc = dict(tool='pipeline/heads/donnie/tripo/chin_px_by_part.py', tier=a.tier, headSha256=sha(a.glb), laid=(dict(file=os.path.basename(a.lay), sha256=sha(a.lay)) if a.lay else 'the head file itself'), checkout=meta['checkout'], body=meta['body'], chinsBoxAtRestMm=BOX, leastMm=a.least, filmDump=bool(a.film_dump), cut=(dict(keeps=cs, fromZMm=cz0, toZMm=cz1, of=cw, easedByDistanceFromTheMiddleMm=(cx or None), shapes=['jawOpen', 'viseme_aa'], says='a what-if laid here; no file is built') if a.cut else None), poses=[])
 extra = [(s.split('=', 1)[0], json.loads(s.split('=', 1)[1])) for s in a.face]
+if a.line:                                                                 # --line FACES.json --frames 171,...: a spoken line's own frames as faces (each curve's bytes over 255, the weights of 0 left out)
+    import base64
+    L = json.load(open(a.line)); C = {k: (base64.b64decode(v) if isinstance(v, str) else bytes([v]) * L['frames']) for k, v in L['curves'].items()}   # a number is one byte held the whole line
+    for fr in [int(v) for v in a.frames.split(',')]: extra.append((f"line {L['id']} frame {fr}", {k: round(b[fr] / 255, 4) for k, b in C.items() if b[fr]}))
+    doc['line'] = dict(file=os.path.basename(a.line), sha256=sha(a.line), id=L['id'], frames=L['frames'], hz=L['hz'], weights="each curve's byte at the frame over 255")
 for p in meta['poses']:
     if not (isinstance(p, dict) and p.get('drawn') and os.path.exists(os.path.join(a.dump, p['name'] + '.f32'))): continue
     P = np.fromfile(os.path.join(a.dump, p['name'] + '.f32'), np.float32).reshape(-1, 3).astype(np.float64); face = p.get('face') or {}
