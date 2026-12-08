@@ -22,16 +22,28 @@
 //      tick before cannot know it: those ticks are printed, with no bar).
 //   2. (B2948) every tick of the whole nights of seeds 2, 1987 and 3 (night.first, rough, the sound's list read,
 //      B810): `p` within 15 mm of the drawn head's middle; the slice's largest move in one tick no more than the
-//      drawn head's own largest.
+//      drawn head's own largest. From one read of each night, two rows (the lead's B3435): the 15 mm row, and the
+//      move row.
 //   3. the read is Sal's second's (src/scenes/sal/puppet/drawnhead.ts): not listed among his row's fields, so the
 //      state's bytes are the same whether it was read or not; asked twice in a tick it says the same; its half sizes
 //      are the head's table's and its radius the least of them.
 //   4. the head's tables (src/scenes/<man>/built/head.json) are what src/scenes/men/headtable.tool.ts gives from the
 //      body's and the head's files, and the sum's own copy of the reach's `lookTickBefore` gives what the reach's gives.
 //   5. WHAT THE SUM LEAVES OUT, MEASURED, no bar (ticks 1 to 3,000 of night.first, seed 1987, rough): the file of the
-//      line he says (the system holds none), the reach's later step of a push's clip, Donnie's laugh laid over the
-//      action he is in. Printed: how far p stands as the world holds it, with the lines' files given to the sum, and
-//      with the drawn pose given too; and the same sum asked in steps against the man drawn in steps.
+//      line he says (the system holds none). Printed: how far p stands as the world holds it, with the lines' files
+//      given to the sum, and with the drawn pose given too; and the same sum asked in steps against the man drawn in
+//      steps.
+//   6. THE TWO TABLES (the lead's B3408 (1): "the late step's count and the laugh's trunk turns as tables"; said Dec 8,
+//      2026, before the nights were read with them): on every tick of the three whole nights the pose the sum lays
+//      (src/scenes/men/latestep.ts, from head.json's `late`) is the clip and the step the drawer draws: 0 ticks
+//      differ. head.json's `late` is the rough body's reach's own (`Reach.lateTable`), and the count from it gives the
+//      reach's own count (`lateOf`) on a grid of tops over the table for every clip of a push. The laugh's size the
+//      sum lays against the drawer's is printed with no bar (the drawer lays less where an arm cannot follow the
+//      trunk: src/scenes/men/laughover.ts; the sum lays the size whole).
+//      KNOWN (the lead's B3435), MEASURED Dec 8, 2026: the late steps' table is the ROUGH body's, the tier the game's
+//      page draws. The film body's lengths stand off it by 3.77 mm at the most for Vince and 0.33 mm for Donnie
+//      (head.json, `lateM`): on the film tier a push whose way stands that near a whole count of steps is counted a
+//      step more or fewer than the film man is drawn. No row here reads the pose on the film tier over a push.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
@@ -39,13 +51,14 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
-import { headDrawnAt as donnieHeadAt } from "../src/scenes/donnie/built/headdrawn";
+import { headDrawnAt as donnieHeadAt, headLaidAt as donnieLaidAt } from "../src/scenes/donnie/built/headdrawn";
 import donnieTable from "../src/scenes/donnie/built/head.json";
 import { lookTickBeforeOf } from "../src/scenes/men/headsum";
 import { HEAD_TABLE_MEN, headTableFile, headTableText } from "../src/scenes/men/headtable.tool";
-import { lookTickBefore } from "../src/scenes/men/reach";
+import { LATE_PUSH_KINDS, LATE_TOP, lateOnTop, type LateTable } from "../src/scenes/men/latestep";
+import { lookTickBefore, PUSH_KINDS, TOP } from "../src/scenes/men/reach";
 import { lineOnDisk, repoPath } from "../src/scenes/sal/built/testing";
-import { headDrawnAt as vinceHeadAt } from "../src/scenes/vince/built/headdrawn";
+import { headDrawnAt as vinceHeadAt, headLaidAt as vinceLaidAt } from "../src/scenes/vince/built/headdrawn";
 import vinceTable from "../src/scenes/vince/built/head.json";
 import { forgetNoSteps } from "../src/scenes/table/handsteps";
 import { readTheList } from "../src/sound/testing/listread";
@@ -60,7 +73,9 @@ const mm = (m: number): string => (m * 1000).toFixed(1);
 const mm2 = (m: number): string => (m * 1000).toFixed(2);
 
 type Read = { p: number[]; q: number[]; halfM: number[]; radiusM: number; next?: { p: number[]; q: number[] } };
-type BuiltHead = { root: THREE.Object3D; stepped: boolean; head: { root: THREE.Object3D }; drawAt(world: World, tick: number): unknown };
+type Shown = { now: { name: string; step: number }; drawn: { name: string; step: number; as: string }; laughOver?: number };
+type BuiltHead = { root: THREE.Object3D; stepped: boolean; head: { root: THREE.Object3D }; drawAt(world: World, tick: number): Shown };
+const LAID = { Vince: vinceLaidAt, Donnie: donnieLaidAt } as const;
 
 /** The file of a man's part with its blob as git names it (the lead's B1774 (3), B1854 (3)). */
 const fileOf = (who: Man, part: "body" | "head", tier: Tier): string => {
@@ -133,6 +148,15 @@ interface Sum {
   /** The old slice (`head`, the stand-in's): how far it stands from the drawn head's middle. */
   oldMean: number;
   oldFar: number;
+  /** Ticks the drawer draws another step than his book's (the reach's later step of a push's clip), and ticks the pose the sum lays is not the clip and step drawn. */
+  late: number;
+  poseOff: number;
+  poseOffAt: number;
+  /** Ticks the drawer lays a laugh over his action; ticks the size the sum lays is not the drawer's (by over 1e-9), the most the two differ, and the most p stands off on those ticks. */
+  laugh: number;
+  laughOff: number;
+  laughOffMost: number;
+  laughOffFar: number;
 }
 
 /** A night stepped tick by tick; on every tick each man is drawn and the world's slice of his head read against the drawn head. */
@@ -144,7 +168,7 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
   const night = startNight({ preset: preset as never, seed, mode: "capture", ...(ticks === undefined ? { autoplay: true } : {}) });
   const world = (): World => night.engine.world as World;
   const of = {} as Record<Man, Sum>;
-  for (const who of MEN) of[who] = { ticks: 0, none: 0, over: 0, far: 0, farAt: -1, mean: 0, moveSlice: 0, moveSliceAt: -1, moveDrawn: 0, moveDrawnAt: -1, crown: 0, crownAt: -1, nextTicks: 0, nextFar: 0, nextFarAt: -1, nextOver: 0, startTicks: 0, startFar: 0, startFarAt: -1, startOver: 0, oldMean: 0, oldFar: 0 };
+  for (const who of MEN) of[who] = { ticks: 0, none: 0, over: 0, far: 0, farAt: -1, mean: 0, moveSlice: 0, moveSliceAt: -1, moveDrawn: 0, moveDrawnAt: -1, crown: 0, crownAt: -1, nextTicks: 0, nextFar: 0, nextFarAt: -1, nextOver: 0, startTicks: 0, startFar: 0, startFarAt: -1, startOver: 0, oldMean: 0, oldFar: 0, late: 0, poseOff: 0, poseOffAt: -1, laugh: 0, laughOff: 0, laughOffMost: 0, laughOffFar: 0 };
   const sliceWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
   const drawnWas: Record<Man, THREE.Vector3 | null> = { Vince: null, Donnie: null };
   const nextWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
@@ -157,10 +181,24 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
     for (const who of MEN) {
       const s = of[who];
       const man = seated.men[who] as unknown as BuiltHead;
-      man.drawAt(w, w.tick);
+      const shown = man.drawAt(w, w.tick);
       man.root.updateMatrixWorld(true);
       man.head.root.localToWorld(middle.copy(box[who].middle));
       s.ticks++;
+      // The two tables: the pose the sum lays against the one drawn, and the laugh's size.
+      const laidBySum = LAID[who](w, w.tick, config);
+      if (shown.drawn.name !== shown.now.name || shown.drawn.step !== shown.now.step) s.late++;
+      if (laidBySum.name !== shown.drawn.name || laidBySum.step !== shown.drawn.step) {
+        s.poseOff++;
+        if (s.poseOffAt < 0) s.poseOffAt = w.tick;
+      }
+      const laughDrawn = shown.laughOver ?? 0;
+      if (laughDrawn > 0) s.laugh++;
+      const laughApart = Math.abs(laughDrawn - laidBySum.laugh);
+      if (laughApart > 1e-9) {
+        s.laughOff++;
+        s.laughOffMost = Math.max(s.laughOffMost, laughApart);
+      }
       const state = w.men[who] as unknown as { head?: number[]; headDrawn?: Read; actionSince: number };
       if (state.head) {
         const d = Math.hypot(state.head[0]! - middle.x, state.head[1]! - middle.y, state.head[2]! - middle.z);
@@ -182,6 +220,7 @@ const readNight = async (tier: Tier, preset: string, seed: number, ticks: number
       }
       const p = read.p;
       const d = Math.hypot(p[0]! - middle.x, p[1]! - middle.y, p[2]! - middle.z);
+      if (laughApart > 1e-9) s.laughOffFar = Math.max(s.laughOffFar, d);
       s.mean += d;
       if (d > within) s.over++;
       if (d > s.far) { s.far = d; s.farAt = w.tick; }
@@ -230,7 +269,9 @@ const saidOf = (who: Man, tier: Tier, s: Sum, within: number): string =>
     ? `IS NOT THERE on ${s.none} of ${s.ticks} ticks`
     : `p a mean ${mm(s.mean)} mm from the drawn head's middle, ${mm(s.far)} mm at the most (tick ${s.farAt}), over ${mm(within)} mm on ${s.over} ticks${s.none > 0 ? `, not there on ${s.none}` : ""}; its largest move in a tick ${mm2(s.moveSlice)} mm (tick ${s.moveSliceAt}), the drawn head's ${mm2(s.moveDrawn)} mm (tick ${s.moveDrawnAt}); ` +
       `q carries the crown ${mm(s.crown)} mm off the drawn head's at the most (tick ${s.crownAt}); next, read the tick before: ${mm(s.nextFar)} mm at the most (tick ${s.nextFarAt}), over ${mm(within)} mm on ${s.nextOver} of ${s.nextTicks} ticks no action of his starts on; on the ${s.startTicks} ticks one starts ${mm(s.startFar)} mm at the most (tick ${s.startFarAt}), over on ${s.startOver}`) +
-  `. The old slice (head, the stand-in's): a mean ${mm(s.oldMean)} mm from it, ${mm(s.oldFar)} mm at the most.`;
+  `. The old slice (head, the stand-in's): a mean ${mm(s.oldMean)} mm from it, ${mm(s.oldFar)} mm at the most.` +
+  ` The tables: the drawer draws a later step of a push's clip on ${s.late} ticks; the pose the sum lays is not the one drawn on ${s.poseOff} ticks${s.poseOff > 0 ? ` (the first: tick ${s.poseOffAt})` : ""}; ` +
+  `a laugh is laid over his action on ${s.laugh} ticks, the size the sum lays is not the drawer's on ${s.laughOff}${s.laughOff > 0 ? ` (${s.laughOffMost.toFixed(3)} of the whole at the most; p ${mm(s.laughOffFar)} mm off at the most on them)` : ""}.`;
 
 describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369)", () => {
   for (const tier of ["rough", "film"] as const) {
@@ -249,28 +290,36 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
     }, 240_000);
   }
 
-  // THE 15 mm ROW IS RED IN THIS COMMIT (the lead's B3413, Dec 8, 2026: "the whole-night row carried as a NOT MET mark
-  // that names B3413, both causes and their numbers ... strike the mark in a later commit, red first"; B3435: "From
-  // one read of each night (seeds 2, 1987, 3) two rows ... the move row is carried alone as NOT MET by name with its
-  // number ... Red first: the red row's commit, then the mends each in a commit of its own"). The mark is off the
-  // 15 mm row here and the sum is as it was: the row fails on all three seeds. MEASURED Dec 8, 2026, 1:46 to 1:59 AM
-  // MT, the three nights read whole (night.first, rough, list read; vince-head.rough.glb blob f12b7c71, vince-body.rough.glb
-  // blob 7f999dd3, donnie-head.rough.glb blob 87ba5dbd, donnie-body.rough.glb blob 1d932e15), p from the drawn head's middle:
-  //   seed 2 (71,632 ticks):     Vince a mean 1.3 mm, 32.8 mm at the most (tick 32180), over 15 mm on 206 ticks;
-  //                              Donnie a mean 1.3 mm, 53.0 mm at the most (tick 4332), over on 81 ticks.
-  //   seed 1987 (122,309 ticks): Vince a mean 1.2 mm, 32.8 mm (tick 63184), over on 199 ticks;
-  //                              Donnie a mean 1.3 mm, 35.6 mm (tick 38932), over on 246 ticks.
-  //   seed 3 (102,170 ticks):    Vince a mean 1.3 mm, 32.8 mm (tick 75188), over on 375 ticks;
-  //                              Donnie a mean 1.2 mm, 48.2 mm (tick 86330), over on 64 ticks.
-  // THE TWO CAUSES, both a part the sum leaves out (src/scenes/men/headsum.ts, "NOT IN IT"):
+  // THE 15 mm ROW'S MARK OF B3413 IS STRUCK HERE; THE MOVE ROW IS CARRIED ALONE, NOT MET BY NAME (the lead's B3413,
+  // Dec 8, 2026: "the whole-night row carried as a NOT MET mark that names B3413, both causes and their numbers ...
+  // strike the mark in a later commit, red first"; B3408 (1): "go on with try 2 (the late step's count and the laugh's
+  // trunk turns as tables); the 15 mm bar stands"; B3435: "From one read of each night (seeds 2, 1987, 3) two rows: the
+  // 15 mm row's NOT MET mark is struck only if all three seeds read 0 ticks over 15 mm on the commit you push; the move
+  // row is carried alone as NOT MET by name with its number ... No bar is moved and no number is rounded to pass").
+  // The three nights read whole (night.first, rough, list read; vince-head.rough.glb blob f12b7c71, vince-body.rough.glb
+  // blob 7f999dd3, donnie-head.rough.glb blob 87ba5dbd, donnie-body.rough.glb blob 1d932e15), p from the drawn head's
+  // middle, BEFORE (MEASURED Dec 8, 2026, 1:46 to 1:59 AM MT) > WITH THE TWO TABLES (MEASURED 2:14 to 2:31 AM MT):
+  //   seed 2 (71,632 ticks):     Vince 32.8 mm at the most, over 15 mm on 206 ticks > 4.3 mm (tick 16572), 0 ticks;
+  //                              Donnie 53.0 mm, 81 ticks > 7.1 mm (tick 26995), 0 ticks.
+  //   seed 1987 (122,309 ticks): Vince 32.8 mm, 199 ticks > 4.3 mm (tick 30578), 0 ticks;
+  //                              Donnie 35.6 mm, 246 ticks > 7.3 mm (tick 28683), 0 ticks.
+  //   seed 3 (102,170 ticks):    Vince 32.8 mm, 375 ticks > 4.3 mm (tick 90743), 0 ticks;
+  //                              Donnie 48.2 mm, 64 ticks > 7.2 mm (tick 1311), 0 ticks.
+  // THE TWO CAUSES, each a part the sum left out, and what the sum has for each now:
   //   1. Vince: the reach's later step of a push's clip (src/scenes/men/reach.ts, `drawnOf`). MEASURED seed 2, ticks
-  //      32179 to 32181: raise.2 is drawn on its step 20 where his book says step 22; the sum 29.5 to 32.8 mm off,
-  //      and 1.1 mm off with the drawn step given to it.
+  //      32179 to 32181: raise.2 drawn on its step 20 where his book says step 22; the sum 29.5 to 32.8 mm off.
+  //      NOW: src/scenes/men/latestep.ts counts the step from head.json's `late` (the reach's own numbers).
   //   2. Donnie: his laugh laid over the action he is in (src/scenes/men/laughover.ts). MEASURED seed 2, ticks 4331 to
   //      4359: a laugh laid whole under the line D1.r02, the sum 41.4 to 53.0 mm off; on tick 4360, the laugh over, 1.4 mm.
-  // THE MOVE ROW, NOT MET BY NAME (B3413, B3435): the slice's largest move in a tick prints 50.8 mm against the drawn
-  // head's own 50.7 mm for Vince on seeds 1987 (tick 35200) and 3 (tick 50784); on seed 2 the two print the same
-  // (29.7 mm). Donnie's is under his drawn head's own on all three (24.3 / 41.9, 25.0 / 31.7, 24.5 / 27.4 mm).
+  //      NOW: the sum lays the laugh's turns of spine_1, spine_2 and chest (src/scenes/men/headsum.ts, `standOver`).
+  // THE MOVE ROW, NOT MET (B3413, B3435), MEASURED 2:14 to 2:31 AM MT, the slice's largest move in a tick against the
+  // drawn head's own largest, both on the same tick:
+  //   seed 2:    Vince 29.72 against 29.69 mm (tick 33592), 0.03 mm over; Donnie 41.82 against 41.88 mm (tick 4360).
+  //   seed 1987: Vince 50.81 against 50.74 mm (tick 35200), 0.07 mm over; Donnie 31.72 against 31.73 mm (tick 38952).
+  //   seed 3:    Vince 50.80 against 50.74 mm (tick 50784), 0.07 mm over; Donnie 27.36 against 27.36 mm (tick 27864).
+  // Its cause, MEASURED on seed 2's tick 33592 (2:28 AM MT): head.json holds the FILM head's box, whose middle stands
+  // 1.14 mm from the rough head's that this row reads; the point of the drawn rough head where the film box's middle
+  // is moves 29.729 mm on that tick, the slice 29.724 mm, the rough head's own middle 29.694 mm.
   // The bars are the lead's (B2948) and stand: 15 mm on every tick, and no larger move than the drawn head's own.
   // ONE READ OF EACH NIGHT, TWO ROWS: the second row reads what the first read (run alone it reads the night itself).
   const nights = new Map<number, ReturnType<typeof readNight>>();
@@ -288,13 +337,14 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
     return read;
   };
   for (const seed of [2, 1987, 3]) {
-    it(`every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle`, async () => {
+    it(`every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn`, async () => {
       const night = await nightOf(seed);
       expect(night.over, "the night is over").toBe(true);
       for (const who of MEN) {
         const s = night.of[who];
         expect(s.none, `${who}: ticks on which world.men.${who}.headDrawn is not there`).toBe(0);
         expect(s.over, `${who}: ticks p stands over 15 mm from the drawn head's middle (the most ${mm(s.far)} mm, tick ${s.farAt})`).toBe(0);
+        expect(s.poseOff, `${who}: ticks the pose the sum lays is not the clip and step drawn (the first: tick ${s.poseOffAt})`).toBe(0);
       }
     }, 900_000);
 
@@ -345,6 +395,32 @@ describe("the read of world.men.{Vince, Donnie}.headDrawn and the tables it is s
     }
   }, 120_000);
 
+  it("head.json's late steps' table is the rough body's reach's own, and the count from it gives the reach's count on a grid of tops for every clip of a push", async () => {
+    const { seated } = await seatOf("rough");
+    expect([...LATE_PUSH_KINDS].sort(), "the kinds of a push").toEqual([...PUSH_KINDS].sort());
+    expect([...LATE_TOP], "the stamps of the top").toEqual([...TOP]);
+    for (const who of MEN) {
+      const reach = seated.reach[who];
+      const table = TABLES[who].late as unknown as LateTable;
+      expect(JSON.stringify(reach.lateTable()) === JSON.stringify(table), `${who}: head.json's late against the rough body's reach's lateTable()`).toBe(true);
+      let tops = 0, late = 0, most = 0, differ = 0;
+      for (const [name, clip] of Object.entries(table.clips)) {
+        expect(reach.lateOf(name, null)!.late, `${who}, ${name}: no top`).toBe(lateOnTop(table, clip, null));
+        for (let x = -0.6; x <= 0.6001; x += 0.04) for (let z = -0.6; z <= 0.6001; z += 0.04) for (const y of [0.74, 0.76, 0.78, 0.82, 0.9]) {
+          const top = [x, y, z] as const;
+          const own = reach.lateOf(name, top)!.late;
+          const counted = lateOnTop(table, clip, top);
+          tops++;
+          if (own > 0) late++;
+          most = Math.max(most, own);
+          if (own !== counted) differ++;
+        }
+      }
+      console.log(`MEASURED ${who}, rough (${fileOf(who, "body", "rough")}): head.json's late equal to the reach's lateTable(); ${Object.keys(table.clips).length} clips of a push, ${tops} tops on the grid (x, z from -0.6 to 0.6 m by 0.04; y 0.74 to 0.9 m), late on ${late} of them (${most} steps at the most): the count from the table differs from the reach's lateOf on ${differ}`);
+      expect(differ, `${who}: tops on which the count from the table is not the reach's`).toBe(0);
+    }
+  }, 120_000);
+
   it("the sum's copy of the reach's lookTickBefore gives what the reach's gives", () => {
     let n = 0;
     for (const actionSince of [0, 1, 2, 77, 4000]) for (const lookSince of [undefined, 0, 1, 76, 77, 78, 3999, 4000, 5000]) {
@@ -385,7 +461,7 @@ describe("the read of world.men.{Vince, Donnie}.headDrawn and the tables it is s
         man.head.root.localToWorld(middle.copy(box[who].middle));
         far(3, SUMS[who](w, w.tick, config, { stepped: true, lines }).p);
         man.stepped = false;
-        const shown = man.drawAt(w, w.tick) as { now: { name: string; step: number }; drawn: { name: string; step: number; as: string }; laughOver?: number };
+        const shown = man.drawAt(w, w.tick);
         man.root.updateMatrixWorld(true);
         man.head.root.localToWorld(middle.copy(box[who].middle));
         const d0 = far(0, (w.men[who] as unknown as { headDrawn: Read }).headDrawn.p);
