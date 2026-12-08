@@ -95,17 +95,23 @@ const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: 
 };
 /** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
 export const FAN_UP = {
-  look: { out: 0.25, above: 0.24, z: 0.52 },
+  // TRIAL (the lead's B3415 (5), B3440): toward the fan's box in H5's copy. The place stood at out 0.25, above 0.24,
+  // z 0.52 (0.505 m from the seat's eyes); it is brought 0.77 of the way in along the line of sight (0.389 m; one card
+  // in H5 is about 1.3 times as large in the frame as it was in the build) and then 21.6 mm lower (at 24.5 mm lower
+  // the wrist stands 1.7 mm under the elbow and the arm's row of tests/hands.fan-hold.test.ts is red). The left
+  // hand's tip-back 30 to 15 and lean 25 to 40. lookNear 0.76 to 0.987 keeps the fan, while the other hand draws
+  // from it, as far from the eyes as it was (0.384 m).
+  look: { out: 0.1925, above: 0.269, z: 0.6074 },
   /**
    * While the other hand draws a card from it the fan is held nearer: this share of the way out from the seat's eyes
    * along the line of sight to its place at the look, so it stands at the same place in the seat's picture, and the
    * other hand's wrist comes to any of its cards within 0.50 m of its own shoulder (ruling B732, 2: at 1 the pinch
    * point is 0.654 m from that shoulder and the hand is 0.09 m long from the wrist to the pinch).
    */
-  lookNear: 0.76,
+  lookNear: 0.987,
   /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
-  lookBackDeg: { left: 30, right: 25 },
-  lookLeanDeg: { left: 25, right: 14 },
+  lookBackDeg: { left: 15, right: 25 },
+  lookLeanDeg: { left: 40, right: 14 },
   /** The faces turned this far from the line to the eyes, away from the table's middle, degrees: at 0 the man across on the other side has them at 0.21 to 0.23 (the table calls 0.2 shown), at 15 at 0.07. */
   lookAwayDeg: 15,
   show: { out: 0.3, above: 0.41, z: 0.6 },
