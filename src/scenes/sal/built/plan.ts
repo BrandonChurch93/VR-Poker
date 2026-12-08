@@ -5,8 +5,9 @@
 // down to `const own = head.own;`; the chain: `if (!play && !carryingCutSip) {` down to `cutReachShare`), statement
 // for statement (the lines wrapped anew), with what reads the body's file handed in (`PlanDeps`). man.ts still runs its own lines today (the
 // wrist's builder has a line open across them); tests/scene.sal.head-slice.test.ts holds this file's plan
-// against the one `drawAt` shows (`Shown.mix`). The one thing left behind is the cigar's glide between hands,
-// which reads three.js matrices.
+// against the one `drawAt` shows (`Shown.mix`). Of the cigar's glide from a hand back to his mouth
+// the plan says the word (`cigar`, `cigarGlide`: which hand, out of which pose, its share of the way; the lead's
+// B3208 (2)); the glide's own matrices, which read three.js, stay in man.ts.
 //
 // Read by ./headdrawn.ts, which writes world.men.Sal.headDrawn on a machine that holds no file (B2923 (3)).
 import type { ManState } from "../../../core/world";
@@ -96,6 +97,14 @@ export interface Plan {
   base: Now | null;
   /** The poses laid over `base`, newest first: each is laid over the mix below it by its weight, from the last to the first. */
   chain: { pose: Now; weight: number }[];
+  /** Where the drawer has his cigar (man.ts `Shown.cigar`): in his mouth ("head") or in a hand. */
+  cigar: "head" | "L" | "R";
+  /**
+   * The cigar on its way from a hand to his mouth while he eases out of the pose that held it (man.ts
+   * `cigarGlide`, the chain's): the pose it was held in, and its share of the way to his mouth (0 in the hand,
+   * 1 at his mouth). Null where it is not on that way.
+   */
+  cigarGlide: { hand: "L" | "R"; from: Now; weight: number } | null;
 }
 
 export const planAt = (
@@ -450,6 +459,15 @@ export const planAt = (
   // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
   // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
   // which frames were drawn before.
+  const cigarWanted = (p: Now): "head" | "L" | "R" => {
+    const steps = cigar[p.name];
+    const clip = clips.get(p.name);
+    if (!steps || !clip || clip.steps !== steps.steps || p.as !== "PLAYS")
+      return "head";
+    return p.step >= steps.out && p.step < steps.back ? steps.hand : "head";
+  };
+  const want = cutSipCigarReturn >= 1 ? "head" : cigarWanted(now);
+  let cigarGlide: Plan["cigarGlide"] = null;
   const blendChain: { pose: Now; weight: number }[] = [];
   let mixTopElapsed = -1;
   let mixTopSteps = TRANSITION_BLEND_STEPS;
@@ -532,6 +550,15 @@ export const planAt = (
           blendChain.push({ pose: curNow, weight });
           blendBase = prev;
           blendBaseAction = history[hi]!.action;
+          if (!cigarGlide && want === "head") {
+            const prevHand = cigarWanted(prev);
+            if (prevHand !== "head" && cigar[prev.name])
+              cigarGlide = {
+                hand: prevHand,
+                from: prev,
+                weight: 1 - carryWeight,
+              };
+          }
           curNow = prev;
           curTick = curStart - k;
           curStart = history[hi]!.since;
@@ -565,10 +592,17 @@ export const planAt = (
       }
     }
   }
-  void cutSipCigarReturn;
   void carriedClear;
   void mixTopElapsed;
   void mixTopSteps;
   void blendBaseAction;
-  return { rawNow, now, carryingCutSip, base: blendBase, chain: blendChain };
+  return {
+    rawNow,
+    now,
+    carryingCutSip,
+    base: blendBase,
+    chain: blendChain,
+    cigar: cigarGlide ? cigarGlide.hand : want,
+    cigarGlide,
+  };
 };

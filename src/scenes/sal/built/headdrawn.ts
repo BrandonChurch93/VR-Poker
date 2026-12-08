@@ -445,6 +445,17 @@ export interface HeadDrawn {
    * while the cigar is in his hand.
    */
   mouth: Vec3;
+  /**
+   * His cigar as it is drawn (the lead's B3208 (2)). `atMouth`: it is drawn in his mouth (the drawer's word,
+   * man.ts `Shown.cigar`, is "head"); false from the step his hand takes it up to the step it is back, and while
+   * it glides back to his mouth out of a pose that was cut with it in his hand. `p`: its near end, in the room,
+   * metres: `mouth` itself while it is at his mouth; in his hand the near end as the pose of his performance's
+   * step carries it (headsteps.json `cigarHeld`, a made number a step); on the glide, the straight way from there
+   * to `mouth` by the glide's share. NOT in it: the lips' ride the hand keeps at the take and at the return, the
+   * hand's own way while a cut pose is eased out, and the serve's lean (tests/scene.sal.cigar-drawn.test.ts
+   * prints how far the drawn near end stands from `p`).
+   */
+  cigar: { p: Vec3; atMouth: boolean };
   /** The face player's turn the sum was made with (left out where a row gave a whole face). */
   turn?: HeadTurn;
 }
@@ -477,6 +488,48 @@ export const mouthDrawnOf = (p: Readonly<Vec3>, q: readonly number[]): Vec3 => {
   return [p[0] + x, p[1] + y, p[2] + z];
 };
 const UP: Vec3 = [0, 1, 0];
+const CIGAR_HELD = headSteps.cigarHeld as Readonly<
+  Record<string, readonly number[]>
+>;
+/** The near end of his cigar in his hand at a step of a performance (the man's own axes); null where none is made. */
+const cigarHeldAt = (p: Now): Vec3 | null => {
+  const row = CIGAR[p.name];
+  const all = CIGAR_HELD[p.name];
+  if (!row || !all || all.length < 3 || p.as !== "PLAYS") return null;
+  const most = all.length / 3 - 1;
+  const at = Math.max(
+    0,
+    Math.min(most, (Number.isFinite(p.step) ? p.step : row.out) - row.out),
+  );
+  const lo = Math.floor(at);
+  const hi = Math.min(most, lo + 1);
+  const u = at - lo;
+  const n = (i: number): number =>
+    all[lo * 3 + i]! + (all[hi * 3 + i]! - all[lo * 3 + i]!) * u;
+  return [n(0), n(1), n(2)];
+};
+/** HeadDrawn.cigar of a plan: see there. */
+const cigarDrawnOf = (
+  plan: Plan,
+  mouth: Vec3,
+  toRoom: (v: Vec3) => Vec3,
+): HeadDrawn["cigar"] => {
+  if (plan.cigar === "head") return { p: mouth, atMouth: true };
+  const held = cigarHeldAt(plan.cigarGlide ? plan.cigarGlide.from : plan.now);
+  if (!held) return { p: mouth, atMouth: false };
+  const h = toRoom(held);
+  const w = plan.cigarGlide
+    ? Math.max(0, Math.min(1, plan.cigarGlide.weight))
+    : 0;
+  return {
+    p: [
+      h[0] + (mouth[0] - h[0]) * w,
+      h[1] + (mouth[1] - h[1]) * w,
+      h[2] + (mouth[2] - h[2]) * w,
+    ],
+    atMouth: false,
+  };
+};
 
 /**
  * The face player's own turn of his head and shoulders and his breath on a tick, before the drawer's three:
@@ -762,12 +815,14 @@ export const headDrawnAt = (
   const qLen = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
   const p = toRoom(own);
   const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];
+  const mouth = mouthDrawnOf(p, qn);
   return {
     p,
     q: qn,
     halfM: [HALF[0], HALF[1], HALF[2]],
     radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
-    mouth: mouthDrawnOf(p, qn),
+    mouth,
+    cigar: cigarDrawnOf(plan, mouth, toRoom),
     ...(turnUsed ? { turn: turnUsed } : {}),
   };
 };

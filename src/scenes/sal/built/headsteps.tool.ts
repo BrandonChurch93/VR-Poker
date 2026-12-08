@@ -80,6 +80,12 @@ export interface HeadSteps {
    * before it leans him (`ServeRig.measureRestShoulders`).
    */
   shoulders: Record<string, number[]>;
+  /**
+   * Where the near end of his cigar is drawn while it is in his hand (the lead's B3208 (2)): for each performance
+   * of ./cigar.json, 3 numbers a step from its step `out` up to the step before its `back` (the man's own axes,
+   * to the millimetre), drawn with the pose of that step alone and a face that moves nothing.
+   */
+  cigarHeld: Record<string, number[]>;
 }
 export const HEAD_STEPS_FILE = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -192,6 +198,7 @@ export const headStepsOf = (
   still.breath = { ...still.breath, chest: 0 };
   const clips: Record<string, number[]> = {};
   const shoulders: Record<string, number[]> = {};
+  const cigarHeld: Record<string, number[]> = {};
   // A serve's rig of its own, as the man's own is made (./man.ts): its measure of the shoulders and of the reach.
   const rig = makeServeRig(root, man.body);
   const spine1 = root.getObjectByName("spine_1");
@@ -203,8 +210,25 @@ export const headStepsOf = (
     const row: number[] = [];
     const arms: number[] = [];
     for (let step = 0; step < clip.steps; step++) {
-      man.drawAt(world, 0, { play: { name, step }, face: still });
+      const shown = man.drawAt(world, 0, { play: { name, step }, face: still });
       root.updateMatrixWorld(true);
+      // The cigar in his hand: its near end as this step's pose carries it.
+      const cRow = man.cigar[name];
+      if (
+        cRow &&
+        cRow.steps === clip.steps &&
+        step >= cRow.out &&
+        step < cRow.back
+      ) {
+        if (shown.cigar !== cRow.hand)
+          throw new Error(
+            `sal:headsteps: at ${name} step ${step} the drawer has the cigar at "${shown.cigar}", the record says his hand ${cRow.hand}`,
+          );
+        const p = root.worldToLocal(
+          new THREE.Vector3(...cigarTipNow(man.head, cigarRoot)),
+        );
+        (cigarHeld[name] ??= []).push(r3(p.x), r3(p.y), r3(p.z));
+      }
       back.copy(root.getWorldQuaternion(new THREE.Quaternion())).invert();
       for (const bone of [chest, man.body.neck, man.body.head]) {
         const p = root.worldToLocal(placeOf(bone));
@@ -276,6 +300,7 @@ export const headStepsOf = (
     poses: { kinds: kinds.length, first, same },
     clips,
     shoulders,
+    cigarHeld,
   };
 };
 const sha256 = (file: string): string =>
@@ -296,7 +321,7 @@ export const headStepsOnDisk = async (
 };
 /** The file's text: one performance a line. */
 export const headStepsText = (h: HeadSteps): string => {
-  const { clips, shoulders, ...rest } = h;
+  const { clips, shoulders, cigarHeld, ...rest } = h;
   const head = JSON.stringify(rest, null, 1).replace(/\n\}$/, "");
   const rows = Object.entries(clips).map(
     ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
@@ -304,7 +329,10 @@ export const headStepsText = (h: HeadSteps): string => {
   const arms = Object.entries(shoulders).map(
     ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
   );
-  return `${head},\n "clips": {\n${rows.join(",\n")}\n },\n "shoulders": {\n${arms.join(",\n")}\n }\n}\n`;
+  const held = Object.entries(cigarHeld).map(
+    ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
+  );
+  return `${head},\n "clips": {\n${rows.join(",\n")}\n },\n "shoulders": {\n${arms.join(",\n")}\n },\n "cigarHeld": {\n${held.join(",\n")}\n }\n}\n`;
 };
 
 const main = async (): Promise<void> => {
