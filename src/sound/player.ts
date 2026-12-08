@@ -598,7 +598,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
     }
     // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
-    const fade = row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
+    // A loop comes in over no less than the least fade (the lead's B3593 (2)): three of the shop's five loop files
+    // are over -40 dBFS at the sample a loop starts on, and their rows ask for no rise. A longer rise in a row
+    // stands as written; a row that is no loop is as before.
+    const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(now, offset);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null };
@@ -653,7 +656,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.action === "stop") {
       waiting.delete(row.key);
       const v = keyed.get(row.key);
-      if (v && v.row.id === row.id) end(v, row.fadeTicks / clock.tickHz);
+      // The least fade of any stop row is TUNING.stopFadeSeconds (the lead's B3593 (2)(b)): a row that asks for
+      // none, or for less, ended its voice on a step. A longer fade in a row stands as written.
+      if (v && v.row.id === row.id) end(v, Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds));
       return;
     }
     const v = keyed.get(row.key);
