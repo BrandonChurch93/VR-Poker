@@ -38,7 +38,7 @@ HEADS = ("theHeadsSkinBeforeTheLine", "theHeadsSkinBehindTheLips", "theHeadsSkin
 def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.png", whole=False, skin=None):
     A = np.asarray(Image.open(os.path.join(work, lit % t)).convert("RGB")).astype(float); P = np.asarray(Image.open(os.path.join(work, paint % t)).convert("RGB")).astype(int)
     L = 0.2126 * A[..., 0] + 0.7152 * A[..., 1] + 0.0722 * A[..., 2]; old = W.K["paintSkin"]; W.K["paintSkin"] = skin or old; k = W.classes(P); W.K["paintSkin"] = old; up = W.NAMES.index("upperTeeth"); heads = [W.NAMES.index(n) for n in HEADS]
-    cols = np.nonzero((k == up).any(0))[0]; by = {}; own = []; teeth = []; his = 0; mixed = 0; read = 0; at = []
+    cols = np.nonzero((k == up).any(0))[0]; by = {}; own = []; teeth = []; his = 0; mixed = 0; read = 0; at = []; dk = {}; dcols = 0; lums = []
     for x in cols:
         ys = np.nonzero(k[:, x] == up)[0]; t0 = int(ys.min()); y = t0 - 1; run = []
         while y >= 0 and t0 - y <= K["upMostPx"] and not (k[y, x] == 0 and L[y, x] > K["seamLumOver"]):
@@ -47,10 +47,13 @@ def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.
         read += 1; h = [yy for yy in run if k[yy, x] in heads]; o = [yy for yy in run if k[yy, x] >= 0 and k[yy, x] not in heads]; m = [yy for yy in run if k[yy, x] < 0]
         for yy in run: nm = W.NAMES[k[yy, x]] if k[yy, x] >= 0 else "mixed"; by[nm] = by.get(nm, 0) + 1
         if h: own.append(len(h)); teeth.append(len(ys)); at.append(int(x))
+        d = [yy for yy in h if L[yy, x] <= K["seamLumOver"]]; dcols += 1 if d else 0; lums += [float(L[yy, x]) for yy in h]
+        for yy in d: dk[W.NAMES[k[yy, x]]] = dk.get(W.NAMES[k[yy, x]], 0) + 1
         his += 1 if o else 0; mixed += len(m)
     out = {"columnsWithTheUpperRow": int(len(cols)), "columnsRead": read, "columnsThatHoldPxOfTheHeadsOwn": len(own), "fromXToX": [min(at), max(at)] if at else None,
             "theHeadsOwnPx": int(sum(own)), "tallMeanPx": round(float(np.mean(own)), 2) if own else 0.0, "tallGreatestPx": int(max(own)) if own else 0, "theTeethsOwnHeightInThoseColumnsMeanPx": round(float(np.mean(teeth)), 2) if teeth else 0.0,
-            "pxByPart": by, "columnsThatHoldPxOfTheFirstMouthsPieces": his, "mixedPx": mixed}
+            "pxByPart": by, "columnsThatHoldPxOfTheFirstMouthsPieces": his, "mixedPx": mixed,
+            "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {"says": "printed with no bar: the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still", "px": int(sum(dk.values())), "columnsThatHoldOne": dcols, "pxByPart": dk, "lumOfTheHeadsOwnPxQuartiles": [round(float(v), 1) for v in np.percentile(lums, [25, 50, 75])] if lums else None}}
     if whole:
         ys, xs = np.nonzero(k == up); m = K["upMostPx"]
         if len(xs):
