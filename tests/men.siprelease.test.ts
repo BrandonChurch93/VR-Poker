@@ -51,7 +51,11 @@
 // MEASURED when the row was rewritten (three nights, 311 such steps of his): with the common fall for his head 33
 // steps' parts over 0.20 rad, the largest 0.2216 (sip.2 step 30); with his head's own five fifths none, the largest
 // 0.1710 (sip.2 step 29); the mount drawn with the drawn face handed in at most 0.000384 rad from the mount as
-// drawn, in both. The whole
+// drawn, in both. MEASURED again on the tree as it stands (5b25f055: his face's first read in a tick takes the
+// shoulders' share for the head too, and the second, drawn, read the head's own; src/scenes/donnie/built/man.ts):
+// none over 0.20 rad, the largest 0.1706 (sip.2 step 29: seed 2 tick 11,844 and seed 1987 tick 7,080; seed 3's
+// largest 0.1645, sip.3 step 34), the reader's own check 0.000384 rad; the 0.1710 above was read before that line.
+// The whole
 // step is still read and printed: one over 0.20 rad is printed by name with its tick and does not fail this row
 // (the 0.24 row above still fails on a whole step). MEASURED lines say how far the mount drawn with the drawn face
 // handed in stands from the mount as drawn (the reader's own check; it holds no bar).
