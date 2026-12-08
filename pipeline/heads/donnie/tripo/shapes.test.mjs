@@ -2453,3 +2453,26 @@ describe("Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width 
     });
   }
 });
+
+/**
+ * B3357, the row first: the join's two neck rows of rough turned red with the rough file of 08250668 (trial w4mB's steps w3, w4).
+ * neck_rows_on_the_join.py reads them on this folder's raw rough head through the join's own mouth fit, in a tree of the join
+ * (tests/scene.donnie.mouth-neck.test.ts there: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his
+ * head as the frame stands it and 30 degrees down), and writes neck_px_in_the_mouth_on_the_join.json. The bar is the join's: 0 px
+ * of his body inside the opening. The reading must be of this very head file. The row does not say how the mouth looks.
+ */
+describe("Donnie's rough head through the join's mouth fit: 0 px of his body stand inside the opening on the join's two neck rows (B3357)", () => {
+  const file = `${DIR}/neck_px_in_the_mouth_on_the_join.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const [key, says] of [["asTheFrameStandsIt", "his head down on his cards as the frame stands it"], ["down30", "his head 30 degrees down"]]) {
+    it(`rough, ${says}: 0 px of his body inside the opening at the 38 mouths, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+      const e = doc.landed;
+      expect(e && e.rawSha256 === own && e.rows && e.rows[key], `no reading of this rough head file (sha256 ${own.slice(0, 8)}) in neck_px_in_the_mouth_on_the_join.json`).toBeTruthy();
+      const r = e.rows[key];
+      console.log(`donnie tripo head, rough, sha256 ${own.slice(0, 8)}, fitted ${e.fittedSha256.slice(0, 8)}, the join's tree ${e.joinsTree.slice(0, 8)}, ${says}: ${r.mouths} mouths, ${r.px} px; bar 0`);
+      expect(r.px, r.at.join("; ")).toBe(0);
+      expect(r.status).toBe("passed");
+    });
+  }
+});

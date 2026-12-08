@@ -1,0 +1,54 @@
+{
+ "trials": {},
+ "tool": "pipeline/heads/donnie/tripo/neck_rows_on_the_join.py",
+ "what": "the join's two neck rows of rough (tests/scene.donnie.mouth-neck.test.ts of the join's tree) on a raw rough head file through the join's own mouth fit: px of his body inside the opening at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), bar 0",
+ "landed": {
+  "rawSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+  "fittedSha256": "93f15389da907dfbea823c77878ddb1c9781d8da301b0c17d63806c468d47490",
+  "joinsTree": "d177b4b32badf079cf0828ab829f12eb89059273",
+  "rows": {
+   "asTheFrameStandsIt": {
+    "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+    "status": "failed",
+    "mouths": 12,
+    "px": 41,
+    "at": [
+     "4 px at D2.78.json frame 21",
+     "4 px at D2.83.json frame 62",
+     "5 px at E1.08.json frame 19",
+     "4 px at E1.10.json frame 17",
+     "2 px at E5.08.json frame 32",
+     "2 px at E5.08.json frame 49",
+     "3 px at D2.78.json frame 22",
+     "4 px at D2.83.json frame 63",
+     "3 px at E1.08.json frame 20",
+     "3 px at E1.10.json frame 18",
+     "5 px at E5.08.json frame 33",
+     "2 px at E5.08.json frame 66"
+    ]
+   },
+   "down30": {
+    "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+    "status": "failed",
+    "mouths": 14,
+    "px": 41,
+    "at": [
+     "3 px at D2.78.json frame 21",
+     "3 px at D2.83.json frame 62",
+     "2 px at E1.08.json frame 19",
+     "1 px at E1.10.json frame 17",
+     "5 px at E5.08.json frame 32",
+     "3 px at E5.08.json frame 49",
+     "3 px at D2.78.json frame 22",
+     "1 px at D2.83.json frame 63",
+     "5 px at E1.08.json frame 20",
+     "3 px at E1.10.json frame 18",
+     "2 px at E5.08.json frame 33",
+     "2 px at E5.08.json frame 66",
+     "4 px at the laugh's peak",
+     "4 px at the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))"
+    ]
+   }
+  }
+ }
+}
