@@ -1,0 +1,14 @@
+{
+ "what": "the stills band_stills.sh draws for far_band_row.py's fifth word (lead's B3451): Vince's head on his body in the game's page, from the seat's eye of the laugh's still, 13.3 degrees upright aimed at the point of the head's own that behind_px.json names, 720 px square (54.1 px a degree, the far frame's own), the head turned as the game turns it to the seat; each face laid by its shapes alone, no tick runs and no blink stands in it.",
+ "place": [0, 1.25, 0.898],
+ "aimHead": [0.0, -0.105, 0.05],
+ "uprightDeg": 13.3,
+ "px": 720,
+ "gameTurn": {"yawDeg": -30, "pitchDeg": 0, "neckShare": 0.4},
+ "faces": {
+  "speechJawOpen": {"says": "the widest jawOpen the page gives Vince in speech, 0.3843 (line C6.07, frame 14: STATED by the faces' owner, B3341), laid alone", "shapes": {"jawOpen": 0.3843}},
+  "speechAa": {"says": "behind_px.json's speechAa, viseme_aa at 1 and nothing else: a trial in jawOpen's move alone does not reach it", "shapes": {"viseme_aa": 1.0}},
+  "smileParted01": {"says": "Vince's smile as src/faces/live.ts lays it at 1 (SMILE_MIX_BY_MAN.Vince; it holds no jawOpen: the page's smile keeps his lips shut) with jawOpen 0.1 put in by this tool so that the lips part", "shapes": {"mouthSmileLeft": 0.65, "mouthSmileRight": 0.65, "cheekSquintLeft": 0.42, "cheekSquintRight": 0.42, "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2, "browOuterUpLeft": 0.1, "browOuterUpRight": 0.1, "browInnerUp": 0.08, "jawOpen": 0.1}},
+  "smileParted02": {"says": "the same smile with jawOpen 0.2 put in by this tool", "shapes": {"mouthSmileLeft": 0.65, "mouthSmileRight": 0.65, "cheekSquintLeft": 0.42, "cheekSquintRight": 0.42, "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2, "browOuterUpLeft": 0.1, "browOuterUpRight": 0.1, "browInnerUp": 0.08, "jawOpen": 0.2}}
+ }
+}

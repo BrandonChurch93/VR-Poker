@@ -15,6 +15,12 @@ no dark between lip and teeth in its side rows: STATED by the lead's two readers
 with no bar: how tall the head's own px stand in a column against the teeth's own height, the px by part, the columns
 that hold px of the first mouth's pieces, and the mixed px.
 Writes "zero +changes" only when git status is empty.
+
+A fifth word (lead's B3451) reads the same band on other stills of the same pair instead of the far frame: a JSON list of
+{"name", "lit", "paint", "says"}, lit and paint being paths under <work> with %s where the tier stands. Each still's
+rows go under "stills" by name with the same bar of 0 columns; beside them, with no bar, the px by part within upMostPx
+of the upper row's own px and, of the head's skin behind the lips there, the px at or under seamLumOver (the dark px
+behind the lip's edge).
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -26,8 +32,8 @@ K = {"seamLumOver": W.K["seamLumOver"], "upMostPx": W.K["upMostPx"], "barColumns
 HEADS = ("theHeadsSkinBeforeTheLine", "theHeadsSkinBehindTheLips", "theHeadsSkinOnTheMouthsLoop", "theHeadsSkinSeenFromBehind")
 
 
-def tier(work, t):
-    A = np.asarray(Image.open("%s/lit/vince_%s_cam13.3.png" % (work, t)).convert("RGB")).astype(float); P = np.asarray(Image.open("%s/paint/vince_%s_cam13.3.png" % (work, t)).convert("RGB")).astype(int)
+def tier(work, t, lit="lit/vince_%s_cam13.3.png", paint="paint/vince_%s_cam13.3.png", whole=False):
+    A = np.asarray(Image.open(os.path.join(work, lit % t)).convert("RGB")).astype(float); P = np.asarray(Image.open(os.path.join(work, paint % t)).convert("RGB")).astype(int)
     L = 0.2126 * A[..., 0] + 0.7152 * A[..., 1] + 0.0722 * A[..., 2]; k = W.classes(P); up = W.NAMES.index("upperTeeth"); heads = [W.NAMES.index(n) for n in HEADS]
     cols = np.nonzero((k == up).any(0))[0]; by = {}; own = []; teeth = []; his = 0; mixed = 0; read = 0; at = []
     for x in cols:
@@ -39,9 +45,15 @@ def tier(work, t):
         for yy in run: nm = W.NAMES[k[yy, x]] if k[yy, x] >= 0 else "mixed"; by[nm] = by.get(nm, 0) + 1
         if h: own.append(len(h)); teeth.append(len(ys)); at.append(int(x))
         his += 1 if o else 0; mixed += len(m)
-    return {"columnsWithTheUpperRow": int(len(cols)), "columnsRead": read, "columnsThatHoldPxOfTheHeadsOwn": len(own), "fromXToX": [min(at), max(at)] if at else None,
+    out = {"columnsWithTheUpperRow": int(len(cols)), "columnsRead": read, "columnsThatHoldPxOfTheHeadsOwn": len(own), "fromXToX": [min(at), max(at)] if at else None,
             "theHeadsOwnPx": int(sum(own)), "tallMeanPx": round(float(np.mean(own)), 2) if own else 0.0, "tallGreatestPx": int(max(own)) if own else 0, "theTeethsOwnHeightInThoseColumnsMeanPx": round(float(np.mean(teeth)), 2) if teeth else 0.0,
             "pxByPart": by, "columnsThatHoldPxOfTheFirstMouthsPieces": his, "mixedPx": mixed}
+    if whole:
+        ys, xs = np.nonzero(k == up); m = K["upMostPx"]
+        if len(xs):
+            y0, y1, x0, x1 = max(0, int(ys.min()) - m), int(ys.max()) + m + 1, max(0, int(xs.min()) - m), int(xs.max()) + m + 1; kk = k[y0:y1, x0:x1]; sb = kk == W.NAMES.index("theHeadsSkinBehindTheLips")
+            out["withinUpMostPxOfTheUpperRow"] = {"boxPx": [x0, y0, x1, y1], "pxByPart": {n: int((kk == i).sum()) for i, n in enumerate(W.NAMES) if n != "theHeadsSkinBeforeTheLine"}, "theHeadsSkinBehindTheLipsPxAtOrUnderSeamLumOver": int((sb & (L[y0:y1, x0:x1] <= K["seamLumOver"])).sum())}
+    return out
 
 
 def main():
@@ -49,13 +61,21 @@ def main():
     blob = lambda t: subprocess.run(["git", "-C", HERE, "hash-object", "%s/vince-head.%s.glb" % (pair, t)], capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False,
            "theGamesCommitTheStillsWereDrawnOn": game, "pair": {t: {"blob": blob(t), "bytes": os.path.getsize("%s/vince-head.%s.glb" % (pair, t))} for t in ("film", "rough")}, "reads": K, "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here"}
-    bad = []
-    for t in ("film", "rough"):
-        r = rec[t] = tier(work, t)
+    bad = []; stills = json.loads(sys.argv[5]) if len(sys.argv) > 5 else None
+    if stills:
+        rec["reads"] = {k: v for k, v in K.items() if k not in ("fovDeg", "seed", "tick", "line")}; rec["stills"] = {}
+    for st in (stills or [None]):
+      for t in ("film", "rough"):
+        if st: r = tier(work, t, st["lit"], st["paint"], True); rec["stills"].setdefault(st["name"], {"says": st.get("says", ""), "lit": st["lit"], "paint": st["paint"]})[t] = r; t = st["name"] + " " + t
+        else: r = rec[t] = tier(work, t)
         if r["columnsThatHoldPxOfTheHeadsOwn"] > K["barColumns"]:
             bad.append("%s: %d of %d columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (%.2f px tall on the mean, %d at the most, against teeth %.2f px tall) against 0" % (t, r["columnsThatHoldPxOfTheHeadsOwn"], r["columnsRead"], r["tallMeanPx"], r["tallGreatestPx"], r["theTeethsOwnHeightInThoseColumnsMeanPx"]))
     rec["bar"] = "0 columns on each tier"; rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
-    for t in ("film", "rough"): print("far_band_row", t, json.dumps(rec[t]))
+    if stills:
+        for n, v in rec["stills"].items():
+            for t in ("film", "rough"): print("far_band_row", n, t, json.dumps(v[t]))
+    else:
+        for t in ("film", "rough"): print("far_band_row", t, json.dumps(rec[t]))
     print("far_band_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)))
 
 
