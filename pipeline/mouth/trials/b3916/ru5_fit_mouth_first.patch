@@ -1,0 +1,32 @@
+diff --git a/pipeline/mouth/fit_mouth_first.py b/pipeline/mouth/fit_mouth_first.py
+index 3f337d84f..9b425c532 100644
+--- a/pipeline/mouth/fit_mouth_first.py
++++ b/pipeline/mouth/fit_mouth_first.py
+@@ -702,6 +702,27 @@ def main():
+             # lowerRowUpMm {"<shape>": mm} (B2215 (2): the tongue meets the lip with no teeth between at the widest speech; off
+             # unless named): the same lift as lowerRowUpAtJawOpenMm, for any named shape at its weight 1
+             dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpMm"][nm]) * 0.001, 0.0])
++        if nm in fit.get("lowerTopsByColumnIn", {}):
++            # lowerTopsByColumnIn {"<shape>": {"atWeight": w, "columns": [[x mm, raise mm], ...]}} (B3978 (2), a trial; off unless
++            # named): the lower row and its gum raised by column across the row (the head's x), by the listed mm at the shape's
++            # weight w, so that the row's tops are held a set height over the lower lip's crest where that shape pulls the lip down
++            # (heldrow.py writes the columns from lowstrip.py's lines). The row is bent by it; no tooth is moved in x or z.
++            lt = fit["lowerTopsByColumnIn"][nm]; cx = np.array(lt["columns"], float); sel = (pp == 2) | ((pp == 4) & (pj > 0.5))
++            dX[i][sel, 1] += np.interp(X[sel, 0] * 1000.0, cx[:, 0], cx[:, 1]) * 0.001 / float(lt["atWeight"])
++        if nm in fit.get("lowerRowTurnIn", {}):
++            # lowerRowTurnIn {"<shape>": {"atWeight": w, "pitchDeg": b, "axisBehindFrontMm": d, "rollDeg": a, "rollAtXMm": x}} (B4003 (a),
++            # B4002; a trial; off unless named): the lower row and its gum turned as one stiff thing: each point takes, at the shape's
++            # weight w, the step it takes in that turn. pitch: about a level axis across the head, d mm behind the row's front at its
++            # tops' height, the front teeth up; roll: about the line of sight through x at the tops' height, Sal's left end down.
++            # No tooth is bent or sheared at w (the step is a turn's; at other weights it is that step scaled).
++            tn = fit["lowerRowTurnIn"][nm]; sel = (pp == 2) | ((pp == 4) & (pj > 0.5)); row = X[pp == 2]
++            b = np.radians(float(tn.get("pitchDeg", 0))); a2 = np.radians(float(tn.get("rollDeg", 0)))
++            piv = np.array([float(tn.get("rollAtXMm", 0)) * 0.001, row[:, 1].max(), row[:, 2].max() - float(tn.get("axisBehindFrontMm", 0)) * 0.001])
++            q = X[sel] - piv
++            q1 = np.stack([q[:, 0], q[:, 1] * np.cos(b) + q[:, 2] * np.sin(b), -q[:, 1] * np.sin(b) + q[:, 2] * np.cos(b)], 1)
++            q2 = np.stack([q1[:, 0] * np.cos(a2) + q1[:, 1] * np.sin(a2), -q1[:, 0] * np.sin(a2) + q1[:, 1] * np.cos(a2), q1[:, 2]], 1)
++            q2[:, 1] += float(tn.get("upMm", 0)) * 0.001   # upMm: the whole row and gum raised by this at w, after the turn (one stiff move)
++            dX[i][sel] += (q2 - q) / float(tn["atWeight"])
+         if nm in slide:
+             dX[i] += pj[:, None] * np.array(slide[nm])
+         for k, wgt in tongue_by_shape.get(nm, {}).items():

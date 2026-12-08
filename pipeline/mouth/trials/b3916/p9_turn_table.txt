@@ -1,0 +1,68 @@
+## turn 3 degrees about x +15 (fitted)
+p9t3 film e0: width share 0.372, height share 0.26 (median 1.31 mm, greatest 2.68)  | least -8.57, median -1.36, greatest +2.68 mm
+p9t3 film e0.44: width share 0.399, height share 0.31 (median 1.53 mm, greatest 2.85)  | least -8.27, median -1.19, greatest +2.85 mm
+p9t3 rough e0: width share 0.289, height share 0.10 (median 0.53 mm, greatest 1.63)  | least -6.00, median -2.38, greatest +1.64 mm
+p9t3 rough e0.44: width share 0.304, height share 0.13 (median 0.71 mm, greatest 1.80)  | least -5.67, median -2.23, greatest +1.80 mm
+rows' nearest approach, film:
+  rest: rows' nearest approach 8.72 mm; lower row's highest top over the upper row's lowest tip -7.79 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 27.87 mm; lower row's highest top over the upper row's lowest tip -25.96 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.57 mm; lower row's highest top over the upper row's lowest tip -17.49 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 14.12 mm; lower row's highest top over the upper row's lowest tip -13.15 mm; shapes the file lacks: none
+film piece triangles 4231 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (285, 2.6), 'face jawOpen1': (292, 3.1)}
+rows' nearest approach, rough:
+  rest: rows' nearest approach 9.92 mm; lower row's highest top over the upper row's lowest tip -9.18 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 29.52 mm; lower row's highest top over the upper row's lowest tip -28.05 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.16 mm; lower row's highest top over the upper row's lowest tip -16.59 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 14.26 mm; lower row's highest top over the upper row's lowest tip -12.77 mm; shapes the file lacks: none
+rough piece triangles 875 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (108, 7.85), 'mouthPucker': (1, 1.1), 'mouthPressRight': (1, 0.85), 'mouthDimple both': (4, 1.1), 'face jawOpen1': (39, 1.85)}
+## turn 5 degrees about x +15 (fitted)
+p9t5 film e0: width share 0.360, height share 0.22 (median 1.11 mm, greatest 2.57)  | least -5.98, median -0.37, greatest +2.57 mm
+p9t5 film e0.44: width share 0.379, height share 0.27 (median 1.33 mm, greatest 2.73)  | least -5.68, median -0.11, greatest +2.73 mm
+p9t5 rough e0: width share 0.215, height share 0.08 (median 0.44 mm, greatest 1.49)  | least -4.35, median -1.57, greatest +1.50 mm
+p9t5 rough e0.44: width share 0.244, height share 0.10 (median 0.53 mm, greatest 1.66)  | least -4.02, median -1.38, greatest +1.66 mm
+rows' nearest approach, film:
+  rest: rows' nearest approach 8.72 mm; lower row's highest top over the upper row's lowest tip -7.79 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 27.88 mm; lower row's highest top over the upper row's lowest tip -25.99 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.57 mm; lower row's highest top over the upper row's lowest tip -17.49 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 13.04 mm; lower row's highest top over the upper row's lowest tip -11.83 mm; shapes the file lacks: none
+film piece triangles 4231 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (285, 2.6), 'face jawOpen1': (292, 3.1)}
+rows' nearest approach, rough:
+  rest: rows' nearest approach 9.92 mm; lower row's highest top over the upper row's lowest tip -9.18 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 29.45 mm; lower row's highest top over the upper row's lowest tip -27.98 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.16 mm; lower row's highest top over the upper row's lowest tip -16.59 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 13.28 mm; lower row's highest top over the upper row's lowest tip -11.63 mm; shapes the file lacks: none
+rough piece triangles 875 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (108, 7.85), 'mouthPucker': (1, 1.1), 'mouthPressRight': (1, 0.85), 'mouthDimple both': (4, 1.1), 'face jawOpen1': (39, 1.85)}
+## turn 7 degrees about x +15 (fitted)
+p9t7 film e0: width share 0.584, height share 0.18 (median 0.91 mm, greatest 2.45) | least -10.35, median +0.68, greatest +2.45 mm
+p9t7 film e0.44: width share 0.599, height share 0.23 (median 1.12 mm, greatest 2.61) | least -10.05, median +0.93, greatest +2.62 mm
+p9t7 rough e0: width share 0.147, height share 0.10 (median 0.56 mm, greatest 1.36)  | least -7.18, median -0.74, greatest +1.36 mm
+p9t7 rough e0.44: width share 0.162, height share 0.13 (median 0.70 mm, greatest 1.52)  | least -6.84, median -0.57, greatest +1.53 mm
+rows' nearest approach, film:
+  rest: rows' nearest approach 8.72 mm; lower row's highest top over the upper row's lowest tip -7.79 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 27.89 mm; lower row's highest top over the upper row's lowest tip -25.95 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.57 mm; lower row's highest top over the upper row's lowest tip -17.49 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 11.55 mm; lower row's highest top over the upper row's lowest tip -10.20 mm; shapes the file lacks: none
+film piece triangles 4231 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (285, 2.6), 'face jawOpen1': (292, 3.1)}
+rows' nearest approach, rough:
+  rest: rows' nearest approach 9.92 mm; lower row's highest top over the upper row's lowest tip -9.18 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 29.38 mm; lower row's highest top over the upper row's lowest tip -27.90 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.16 mm; lower row's highest top over the upper row's lowest tip -16.59 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 11.91 mm; lower row's highest top over the upper row's lowest tip -10.40 mm; shapes the file lacks: none
+rough piece triangles 875 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (108, 7.85), 'mouthPucker': (1, 1.1), 'mouthPressRight': (1, 0.85), 'mouthLowerDownLeft': (4, 1.1), 'mouthDimple both': (4, 1.1), 'face jawOpen1': (39, 1.85)}
+## turn 9 degrees about x +15 (fitted)
+p9t9 film e0: width share 0.676, height share 0.31 (median 1.53 mm, greatest 2.66)  | least -7.02, median +0.68, greatest +2.65 mm
+p9t9 film e0.44: width share 0.764, height share 0.27 (median 1.33 mm, greatest 2.97)  | least -6.73, median +0.88, greatest +2.98 mm
+p9t9 rough e0: width share 0.390, height share 0.10 (median 0.55 mm, greatest 1.22)  | least -5.80, median -0.00, greatest +1.22 mm
+p9t9 rough e0.44: width share 0.463, height share 0.13 (median 0.70 mm, greatest 1.39)  | least -5.46, median +0.16, greatest +1.39 mm
+rows' nearest approach, film:
+  rest: rows' nearest approach 8.72 mm; lower row's highest top over the upper row's lowest tip -7.79 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 27.90 mm; lower row's highest top over the upper row's lowest tip -25.85 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.57 mm; lower row's highest top over the upper row's lowest tip -17.49 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 9.94 mm; lower row's highest top over the upper row's lowest tip -8.58 mm; shapes the file lacks: none
+film piece triangles 4231 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (285, 2.6), 'face jawOpen1': (292, 3.1)}
+rows' nearest approach, rough:
+  rest: rows' nearest approach 9.92 mm; lower row's highest top over the upper row's lowest tip -9.18 mm; shapes the file lacks: none
+  speechWidest: rows' nearest approach 29.30 mm; lower row's highest top over the upper row's lowest tip -27.82 mm; shapes the file lacks: none
+  smile: rows' nearest approach 18.16 mm; lower row's highest top over the upper row's lowest tip -16.59 mm; shapes the file lacks: none
+  laugh: rows' nearest approach 10.52 mm; lower row's highest top over the upper row's lowest tip -8.76 mm; shapes the file lacks: none
+rough piece triangles 875 ; points through the flesh 0 over 16 faces; room made on teeth: {'jawOpen': (108, 7.85), 'mouthPucker': (1, 1.1), 'mouthPressRight': (1, 0.85), 'mouthLowerDownLeft': (6, 2.35), 'mouthDimple both': (4, 1.1), 'face jawOpen1': (39, 1.85)}

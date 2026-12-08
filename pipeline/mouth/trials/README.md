@@ -2636,3 +2636,72 @@ nearest approach rest 8.72 / 9.92, speechWidest 27.92 / 29.64, smile 18.57 / 18.
 have to move is the lip's pose (the faces'): the crest slopes about 0.19 mm a mm under the seen part at p9. A stiff turn of the whole row reads inside
 on paper at -6.8 degrees (film) and -11.3 (rough), the two cameras wanting different turns; not tried. `trio.py` makes the lead's picture (drawn cells
 alone).
+
+## B4002 / B4003 / B4008: tz4's rules as a tool, the stiff move RU5 for k4, and the stiff turn's table for p9 (1:20 PM MT, Dec 8; nothing landed, recipe unchanged)
+
+RULED (B4002, B4003, B4008): RU2 does not land; RU3 is dropped; RU4 (the bent row) goes to no reader: teeth do not bend. What stands is NOT MET at k4 and
+at p9. The begun bent "lens" row for k4 (`lensrow.py`, never fitted, never drawn) is kept here only as the record of a dropped form.
+
+`tz4read.py` reads a drawn take by reader tz4's own rules, taken from his file tz4_m272.txt ("RULES USED", items 1, 2, 3, 8), on the sheet's own cells:
+tooth px = G over 0.78 R, B over 0.5 R, Lum over 70, left of the cigar; upper row = joined pieces ending at or above y112; lower strip = the pieces below.
+Set by the builder where his file names no number: the cigar's left edge (x490 close, x430 seat) and the least piece counted (20 px). MEASURED: with
+those it prints his numbers for RU2's four cells (width 1.02 / 1.03 / 0.48 / 0.46; greatest 0.61 / 0.61 / 0.50 / 0.48; px 0.346 / 0.343 / 0.214 /
+0.213) and for what stands (0.11, 0.07, none, none). Bars (B4002): width 0.50 to 0.70; greatest 0.25 to 0.40; px 0.11 to 0.20; the right end 3 px or
+less with no upright cut; no thread 5 px tall left of the part.
+
+The fit's new key (scratch, `b3916/ru5_fit_mouth_first.patch`, the whole difference of fit_mouth_first.py over f7bf99f0d's, RU4's key included):
+`lowerRowTurnIn {"<shape>": {"atWeight": w, "pitchDeg": b, "axisBehindFrontMm": d, "rollDeg": a, "rollAtXMm": x, "upMm": u}}`: the lower row and its
+jaw-side gum moved as one stiff thing at the shape's weight w. `lowstrip.py --turn b,d,a,x[,u]` makes the same move on a built file with no fit;
+`turnone.sh` and `turnread.sh` print it; `stiffscan.py` scans it on lowstrip's lines.
+
+k4, RU5 (`b3916/sal.RU5.json`): in jawOpen at 0.30, front teeth up 4 degrees about an axis 30 mm behind the row's front (both tiers), then 1.0 mm up
+(film) / 2.75 mm (rough). MEASURED on the drawn take by tz4read.py:
+
+| cell | width (0.50 to 0.70) | greatest (0.25 to 0.40) | px (0.11 to 0.20) | right end | thread |
+|---|---|---|---|---|---|
+| film close | 0.33 NOT MET | 0.29 (9 over 31) MET | 0.049 NOT MET | 2 px, no cut MET | one piece 5 px tall NOT MET |
+| film seat | 0.25 NOT MET | 0.26 (8 over 31) MET | 0.040 NOT MET | 1 px, no cut MET | none MET |
+| rough close | none NOT MET | none NOT MET | 0 NOT MET | - | - |
+| rough seat | none NOT MET | none NOT MET | 0 NOT MET | - | - |
+
+0 points through the flesh over 16 faces on both tiers; piece 4,231 / 875 triangles. RU5a before it (`b3916/sal.RU5a.json`: 8 degrees film, 10.5
+rough, 3 degrees roll; fitted, not drawn) read 0.239 wide on film and none on rough by lowstrip: at jawOpen 1 that turn is 27 to 35 degrees and the
+fit's room-making pushed single teeth up to 9.6 mm.
+
+WHY THE NO-FIT TABLE READ HIGH (MEASURED, a print inside the fit at four places): the key's step arrives whole (rough, jawOpen at 1, the centre tops:
+-25.72 mm as it stands, -10.11 with RU5, the keyed 15.6 mm). But as it stands the fit's room-making (make_room) already lifts those tops by 7.16 mm and
+sets them 2.13 mm back at jawOpen 1, because the row keyed 9.5 to 10 mm down meets the mouth's floor there; with the row raised it no longer does.
+So the net rise at the laugh's 0.30 is 2.53 mm, not 4.68, and what stands at the laugh is a row partly held up by room-making, tooth by tooth. A
+no-fit read of a jawOpen move is therefore true only on a file where room-making does not act on the row; on RU5's own file it does not (rough) or by
+1.1 mm at jawOpen 1 (film).
+
+No stiff move of the row at k4 on film reached, by lowstrip, a width over 0.50 with no gaps and a greatest height under 0.40 of the upper teeth's:
+the lip's crest stands high at the middle and dips near x -17 mm, so a wider strip either opens a broken thread on Sal's right or lifts the tall part.
+
+p9, the stiff turn (B4003 (a); `p9turns.sh`): the lower row and its gum turned as one stiff thing in mouthLowerDownLeft at p9's 0.40 about the line of
+sight through x +15 mm (Sal's left end down), the same turn on both tiers; the pivot's x is the builder's choice by scan. Each turn FITTED (f7bf99f0d's
+json with the one key), then read. MEASURED (lowstrip: width share, height share; level / seat 0.44 degrees):
+
+| turn | film level | film seat | rough level | rough seat | tops over the crest, film level: median, greatest mm | rows' nearest approach at p9 film / rough mm | through the flesh (16 faces) | room made on a tooth in mouthLowerDownLeft |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 0.372, 0.26 | 0.399, 0.31 | 0.289, 0.10 | 0.304, 0.13 | -1.36, +2.68 | 14.12 / 14.26 | 0 / 0 | none |
+| 5 | 0.360, 0.22 | 0.379, 0.27 | 0.215, 0.08 | 0.244, 0.10 | -0.37, +2.57 | 13.04 / 13.28 | 0 / 0 | none |
+| 7 | 0.584, 0.18 | 0.599, 0.23 | 0.147, 0.10 | 0.162, 0.13 | +0.68, +2.45 | 11.55 / 11.91 | 0 / 0 | rough 4 points, 1.1 mm at weight 1 |
+| 9 | 0.676, 0.31 | 0.764, 0.27 | 0.390, 0.10 | 0.463, 0.13 | +0.68, +2.65 | 9.94 / 10.52 | 0 / 0 | rough 6 points, 2.35 mm at weight 1 |
+
+Piece 4,231 / 875 triangles in all four. The least turn whose height share lies inside 0.17 to 0.25 on film at both cameras is 7 degrees; 5 degrees
+is outside at the seat (0.27). Rough is NOT MET at every turn (height share 0.08 to 0.13; width 0.147 to 0.463). At p9's own pose (not one of the fit's
+16 faces) through.py counts 0 points through on both tiers at 7 degrees. 7 degrees DRAWN (take F1.03 f124, night.first, seed 1987), read by
+cellshare.py rule 4 (boxes 390,475,870,725 and 490,508,700,643) and by tz4read.py:
+
+| cell | cellshare width, height share | as it stands | tz4's rules: width, greatest, px | as it stands |
+|---|---|---|---|---|
+| film close | 0.667, 0.289 | 0.374, 0.526 | 0.97, 0.44 (12 over 27), 0.189 | 0.37, 0.52, 0.175 |
+| film seat | 0.664, 0.300 | 0.381, 0.500 | 0.97, 0.44, 0.182 | 0.37, 0.52, 0.171 |
+| rough close | 0.157, 0.136 | 0.315, 0.273 | 0.17, 0.21, 0.026 | 0.34, 0.28, 0.100 |
+| rough seat | 0.147, 0.200 | 0.301, 0.300 | 0.13, 0.18, 0.023 | 0.33, 0.29, 0.099 |
+
+NOT MET by name, 7 degrees drawn: film's width by cellshare (0.667 / 0.664 against 0.52 to 0.61) and its height share (0.289 / 0.300 against 0.17 to
+0.25); by tz4's rules film's width (0.97: the strip's box runs the upper row's whole width, in two parts with a gap) and its greatest height (0.44);
+rough's width and px at both cameras and its height at the close cell. SEEN on the drawn film cells: two pale parts with a gap between, one lying on
+the lip's edge at the mouth's left, one thin at the right; rough shows one short sliver.

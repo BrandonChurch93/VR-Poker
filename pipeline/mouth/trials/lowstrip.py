@@ -24,6 +24,12 @@ def main():
     src = sys.argv[1]; wts = {k: float(v) for k, v in (kv.split('=') for kv in sys.argv[2].split(','))}
     col, elev, h, to, ref = opt('--col', 0.5), opt('--elev', 0.0), opt('--h', 0.2), opt('--to', 6.0), opt('--ref', 0.75)
     R, P, part, F, jaw, miss = read(src, wts); e = np.radians(elev); ce, se = np.cos(e), np.sin(e)
+    if '--turn' in sys.argv:   # --turn pitchDeg,axisBehindFrontMm,rollDeg,rollAtXMm: the lower row turned as one stiff thing at the pose (the fit's lowerRowTurnIn), no fit
+        tv = [float(v) for v in sys.argv[sys.argv.index('--turn') + 1].split(',')]; tb, td, ta, tx = tv[:4]; tup = tv[4] if len(tv) > 4 else 0.0; lo_ = part == 2; row = P[lo_]; tb, ta = np.radians(tb), np.radians(ta)
+        piv = np.array([tx * 0.001, row[:, 1].max(), row[:, 2].max() - td * 0.001]); q = row - piv
+        q1 = np.stack([q[:, 0], q[:, 1] * np.cos(tb) + q[:, 2] * np.sin(tb), -q[:, 1] * np.sin(tb) + q[:, 2] * np.cos(tb)], 1)
+        P = P.copy(); P[lo_] = piv + np.stack([q1[:, 0] * np.cos(ta) + q1[:, 1] * np.sin(ta), -q1[:, 0] * np.sin(ta) + q1[:, 1] * np.cos(ta), q1[:, 2]], 1)
+        P[lo_, 1] += tup * 0.001   # a fifth number: the whole row raised by so many mm after the turn (the fit's upMm)
     X = P[:, 0] * 1000; V = (P[:, 1] * ce - P[:, 2] * se) * 1000
     up, lo = part == 1, part == 2; line = (R[up, 1].min() + R[lo, 1].max()) / 2; zback = P[lo, 2].min(); near = (np.abs(P[:, 0]) < 0.06) & (P[:, 2] > zback) & (part == 0)
     half = opt('--half', 45.0); x0 = -half; n = int(2 * half / col); xc = x0 + (np.arange(n) + 0.5) * col
