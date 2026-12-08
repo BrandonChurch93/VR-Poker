@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3550240,
- "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+ "bytes": 3550244,
+ "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -9141,17 +9141,17 @@
   }
  },
  "liningBandsNormalsAtTheLaugh": {
-  "says": "B3247 (1): the rough file's lining band over the tooth tops at the laugh, by lining_normals_at_a_mix.py --own-rim --rows-the-eye-sees on the rough file of sha256 22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5 (the same step as film's): the rim's points get their own copies for the lining's rows, with a normal turned toward the seat's eye at the laugh's mix; no point moved, no skin row changed, no point of a skin row changed (by the tool's report below)",
-  "readSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "says": "B3247 (1), (3): the rough file's lining band over the tooth tops at the laugh, by lining_normals_at_a_mix.py --own-rim --rows-the-eye-sees on trial w4mB (sha256 2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716): the rim's points get their own copies for the lining's rows, with a normal turned toward the seat's eye at the laugh's mix; no point moved, no skin row changed, no point of a skin row changed (by the tool's report below)",
+  "readSha256": "2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716",
   "report": {
    "tool": "pipeline/heads/donnie/tripo/lining_normals_at_a_mix.py",
    "read": {
-    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "sha256": "2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716",
     "bytes": 3542804
    },
    "written": {
-    "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
-    "bytes": 3550240
+    "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+    "bytes": 3550244
    },
    "mix": {
     "jawOpen": 0.6,
@@ -9255,13 +9255,13 @@
       -0.177
      ],
      "normalAfter": [
-      0.145,
-      0.12,
-      0.982
+      0.172,
+      -0.922,
+      0.347
      ],
-     "turnedDeg": 106.6,
+     "turnedDeg": 31.6,
      "rowsRoundIt": 4,
-     "normalAfterTowardTheEye": 0.985
+     "normalAfterTowardTheEye": 0.354
     },
     {
      "point": 3161,
@@ -9276,13 +9276,13 @@
       -0.002
      ],
      "normalAfter": [
-      -0.205,
-      0.047,
-      0.978
+      -0.181,
+      -0.553,
+      0.813
      ],
-     "turnedDeg": 92.5,
+     "turnedDeg": 56.2,
      "rowsRoundIt": 4,
-     "normalAfterTowardTheEye": 0.869
+     "normalAfterTowardTheEye": 0.702
     },
     {
      "point": 3171,
@@ -9297,13 +9297,13 @@
       -0.055
      ],
      "normalAfter": [
-      0.35,
-      -0.608,
-      0.712
+      0.2,
+      -0.952,
+      0.233
      ],
-     "turnedDeg": 55.8,
+     "turnedDeg": 21.0,
      "rowsRoundIt": 6,
-     "normalAfterTowardTheEye": 0.763
+     "normalAfterTowardTheEye": 0.252
     }
    ],
    "rimsOwnCopies": [
@@ -9321,12 +9321,12 @@
       0.057
      ],
      "normal": [
-      0.555,
-      -0.682,
-      0.477
+      0.221,
+      -0.959,
+      0.18
      ],
-     "awayDeg": 50.2,
-     "normalTowardTheEye": 0.587,
+     "awayDeg": 20.7,
+     "normalTowardTheEye": 0.206,
      "rowsRoundIt": 2
     },
     {
@@ -9387,12 +9387,12 @@
       0.379
      ],
      "normal": [
-      0.214,
-      0.03,
-      0.976
+      0.197,
+      -0.9,
+      0.388
      ],
-     "awayDeg": 68.7,
-     "normalTowardTheEye": 0.998,
+     "awayDeg": 5.9,
+     "normalTowardTheEye": 0.403,
      "rowsRoundIt": 3
     },
     {
@@ -9431,12 +9431,12 @@
       0.362
      ],
      "normal": [
-      -0.014,
-      0.377,
-      0.926
+      0.085,
+      -0.834,
+      0.545
      ],
-     "awayDeg": 90.9,
-     "normalTowardTheEye": 0.892,
+     "awayDeg": 12.6,
+     "normalTowardTheEye": 0.521,
      "rowsRoundIt": 3
     },
     {
@@ -9458,12 +9458,12 @@
       0.371
      ],
      "normal": [
-      0.02,
-      0.68,
-      0.733
+      0.232,
+      -0.676,
+      0.699
      ],
-     "awayDeg": 110.9,
-     "normalTowardTheEye": 0.727,
+     "awayDeg": 25.9,
+     "normalTowardTheEye": 0.717,
      "rowsRoundIt": 2
     },
     {
@@ -9502,12 +9502,12 @@
       0.223
      ],
      "normal": [
-      0.484,
-      -0.801,
-      0.352
+      0.211,
+      -0.968,
+      0.137
      ],
-     "awayDeg": 31.2,
-     "normalTowardTheEye": 0.447,
+     "awayDeg": 13.6,
+     "normalTowardTheEye": 0.162,
      "rowsRoundIt": 2
     },
     {
@@ -9546,12 +9546,12 @@
       0.303
      ],
      "normal": [
-      0.489,
-      -0.735,
-      0.471
+      0.138,
+      -0.968,
+      0.21
      ],
-     "awayDeg": 30.3,
-     "normalTowardTheEye": 0.565,
+     "awayDeg": 7.6,
+     "normalTowardTheEye": 0.213,
      "rowsRoundIt": 2
     },
     {
@@ -9568,15 +9568,592 @@
       0.141
      ],
      "normal": [
-      0.567,
-      -0.659,
-      0.494
+      0.217,
+      -0.963,
+      0.16
      ],
-     "awayDeg": 46.7,
-     "normalTowardTheEye": 0.609,
+     "awayDeg": 16.1,
+     "normalTowardTheEye": 0.186,
      "rowsRoundIt": 2
     }
    ]
+  }
+ },
+ "roughTrialW4mB": {
+  "says": "B3247 (3): trial w4mB of rough (sha256 2c7b8a6e..., read on the whole suite in rough_trial_w4m_with_disc_B_suite_read_not_landed.json), made from the rough file of sha256 22389dbb... by the steps whose reports are kept below (w3 and w4: points_ride_with_points.py at the mouth's corner; w4m: the two cheekSquint shapes and five colours set back as that rough file's, shapes_and_colours_as_another_file.py; disc B: ball_disc_paint.py on the two balls' paint). The reports of the steps before w3 (from sha256 22389dbb... to sha256 3f790f11...) were not kept; what those steps left is read below as the arrays that differ from the rough file before this one (sha256 3fd6ca0c...), which carries the same lining step on sha256 22389dbb.... The lining's step (liningBandsNormalsAtTheLaugh) was run again on w4mB, so the lining's normals follow this file's own shapes.",
+  "reportsKept": [
+   {
+    "tool": "pipeline/heads/donnie/tripo/points_ride_with_points.py",
+    "added": "6614:0.958,0.000,-0.287;6512:1.437,0.000,-0.430;6544:2.203,0.000,-0.660;6611:2.203,0.000,-0.660;356:-0.623,0.000,0.187;2803:-0.479,0.000,0.143;2814:-0.671,0.000,0.201;6538:-0.671,0.000,0.201;6540:-0.671,0.000,0.201;742:-0.286,0.040,-0.957;6604:-0.286,0.040,-0.957;2809:-0.286,0.040,-0.957",
+    "read": {
+     "file": "w1.rough.glb",
+     "sha256": "3f790f112be5ef67b162ca5ad63161ed56541cd0dcc18dae8cb1d0f3fef81ddd",
+     "bytes": 3543184
+    },
+    "shapes": "all",
+    "into": "viseme_aa",
+    "part": 1.0,
+    "mix": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    },
+    "named": [
+     {
+      "point": 6614,
+      "pointsAtItsPlace": [
+       6613,
+       6614
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       0.96,
+       0.0,
+       -0.29
+      ]
+     },
+     {
+      "point": 6512,
+      "pointsAtItsPlace": [
+       6512,
+       6513
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       1.44,
+       0.0,
+       -0.43
+      ]
+     },
+     {
+      "point": 6544,
+      "pointsAtItsPlace": [
+       6543,
+       6544
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       2.2,
+       0.0,
+       -0.66
+      ]
+     },
+     {
+      "point": 6611,
+      "pointsAtItsPlace": [
+       6611,
+       6612
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       2.2,
+       0.0,
+       -0.66
+      ]
+     },
+     {
+      "point": 356,
+      "pointsAtItsPlace": [
+       356
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.62,
+       0.0,
+       0.19
+      ]
+     },
+     {
+      "point": 2803,
+      "pointsAtItsPlace": [
+       859,
+       2803,
+       2852
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.48,
+       0.0,
+       0.14
+      ]
+     },
+     {
+      "point": 2814,
+      "pointsAtItsPlace": [
+       700,
+       2814
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.67,
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "point": 6538,
+      "pointsAtItsPlace": [
+       6538
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.67,
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "point": 6540,
+      "pointsAtItsPlace": [
+       6540
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.67,
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "point": 742,
+      "pointsAtItsPlace": [
+       742,
+       2812,
+       3105
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.29,
+       0.04,
+       -0.96
+      ]
+     },
+     {
+      "point": 6604,
+      "pointsAtItsPlace": [
+       6604,
+       6605
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.29,
+       0.04,
+       -0.96
+      ]
+     },
+     {
+      "point": 2809,
+      "pointsAtItsPlace": [
+       2809,
+       3104
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.29,
+       0.04,
+       -0.96
+      ]
+     }
+    ],
+    "shapesWhoseBytesChanged": [
+     "viseme_aa"
+    ],
+    "pointsAtRestMoved": 0,
+    "wrote": {
+     "file": "f7.rough.glb",
+     "sha256": "26492d887ae9a97c1130a7e43da94ada68b37de15bc771b881d15fd94b6fedc9",
+     "bytes": 3543180
+    }
+   },
+   {
+    "tool": "pipeline/heads/donnie/tripo/points_ride_with_points.py",
+    "added": "566:-0.143,0.020,-0.479",
+    "read": {
+     "file": "w3.rough.glb",
+     "sha256": "26492d887ae9a97c1130a7e43da94ada68b37de15bc771b881d15fd94b6fedc9",
+     "bytes": 3543180
+    },
+    "shapes": "all",
+    "into": "jawOpen",
+    "part": 1.0,
+    "mix": {
+     "jawOpen": 1
+    },
+    "named": [
+     {
+      "point": 566,
+      "pointsAtItsPlace": [
+       566,
+       2774
+      ],
+      "ridesWith": null,
+      "standsFromItAtRestMm": null,
+      "itsMoveAtTheMixStoodFromTheOthersMm": null,
+      "addedMoveAtTheMixMm": [
+       -0.14,
+       0.02,
+       -0.48
+      ]
+     }
+    ],
+    "shapesWhoseBytesChanged": [
+     "jawOpen"
+    ],
+    "pointsAtRestMoved": 0,
+    "wrote": {
+     "file": "j1.rough.glb",
+     "sha256": "8619b6aed79ee0696dceb6dcc9dbc579cad9e06e69aca85923e1edc602c7d53d",
+     "bytes": 3543180
+    }
+   },
+   {
+    "tool": "pipeline/heads/donnie/tripo/shapes_and_colours_as_another_file.py",
+    "read": {
+     "file": "w4.rough.glb",
+     "sha256": "8619b6aed79ee0696dceb6dcc9dbc579cad9e06e69aca85923e1edc602c7d53d",
+     "bytes": 3543180
+    },
+    "asTheFile": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+     "bytes": 3542804
+    },
+    "shapes": {
+     "cheekSquintLeft": {
+      "pointsWhoseMoveDiffered": 229,
+      "mostMm": 3.72
+     },
+     "cheekSquintRight": {
+      "pointsWhoseMoveDiffered": 238,
+      "mostMm": 6.18
+     }
+    },
+    "coloursTaken": true,
+    "pointsWhoseColourDiffered": [
+     2867,
+     2868,
+     2869,
+     6494,
+     6528
+    ],
+    "everyOtherShapeAsRead": true,
+    "pointsAtRestMoved": 0,
+    "normalsChanged": 0,
+    "otherDrawsArraysReadTheSame": 28,
+    "wrote": {
+     "file": "w4m.rough.glb",
+     "sha256": "1eb6a30ee16c423dd8aa3dc60953fa7bbfdfca2a053684ab1b2c7d6f8feb8873",
+     "bytes": 3542804
+    }
+   },
+   {
+    "tool": "pipeline/heads/donnie/tripo/ball_disc_paint.py",
+    "read": {
+     "file": "w4m.rough.glb",
+     "sha256": "1eb6a30ee16c423dd8aa3dc60953fa7bbfdfca2a053684ab1b2c7d6f8feb8873",
+     "bytes": 3542804
+    },
+    "middle": "0.135,0.094,0.132",
+    "pupil": "0.1837,0.1276,0.1798",
+    "pupilToDeg": 4.6,
+    "disc": "0.245,0.17,0.24",
+    "discToDeg": 20.5,
+    "edgeTimes": 1.0,
+    "balls": {
+     "eyeball_L": {
+      "points": 110,
+      "pointsWhoseColourChanged": 37,
+      "pointsUnderLuminance0006After": 0,
+      "rings": [
+       {
+        "degOffThePupilsMiddle": 0.0,
+        "points": 1,
+        "was": [
+         0.004,
+         0.003,
+         0.003
+        ],
+        "now": [
+         0.135,
+         0.094,
+         0.132
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 10.5,
+        "points": 12,
+        "was": [
+         0.004,
+         0.003,
+         0.003
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 11.3,
+        "points": 12,
+        "was": [
+         0.468,
+         0.195,
+         0.18
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 19.6,
+        "points": 12,
+        "was": [
+         0.256,
+         0.096,
+         0.095
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 20.8,
+        "points": 12,
+        "was": [
+         0.459,
+         0.199,
+         0.18
+        ],
+        "now": [
+         0.459,
+         0.199,
+         0.18
+        ]
+       }
+      ]
+     },
+     "eyeball_R": {
+      "points": 110,
+      "pointsWhoseColourChanged": 49,
+      "pointsUnderLuminance0006After": 0,
+      "rings": [
+       {
+        "degOffThePupilsMiddle": 0.0,
+        "points": 1,
+        "was": [
+         0.004,
+         0.003,
+         0.003
+        ],
+        "now": [
+         0.135,
+         0.094,
+         0.132
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 10.5,
+        "points": 12,
+        "was": [
+         0.004,
+         0.003,
+         0.003
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 11.3,
+        "points": 12,
+        "was": [
+         0.468,
+         0.195,
+         0.18
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 18.7,
+        "points": 12,
+        "was": [
+         0.36,
+         0.143,
+         0.143
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       },
+       {
+        "degOffThePupilsMiddle": 20.1,
+        "points": 12,
+        "was": [
+         0.471,
+         0.198,
+         0.185
+        ],
+        "now": [
+         0.245,
+         0.17,
+         0.24
+        ]
+       }
+      ]
+     }
+    },
+    "pointsMoved": 0,
+    "changesTheBallsPaintAtRest": true,
+    "wrote": {
+     "file": "/tmp/w4m/w4mB.rough.glb",
+     "sha256": "2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716",
+     "bytes": 3542804
+    }
+   }
+  ],
+  "arraysThatDifferFromTheRoughFileBefore": {
+   "tool": "pipeline/heads/donnie/tripo/arrays_differ.py",
+   "a": {
+    "file": "/tmp/n3/n3.rough.glb",
+    "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3"
+   },
+   "b": {
+    "file": "/tmp/w4n/w4mBn.rough.glb",
+    "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4"
+   },
+   "draws": {
+    "eyeball_L": {
+     "arraysRead": 4,
+     "arraysThatDiffer": [
+      "COLOR_0"
+     ]
+    },
+    "eyeball_R": {
+     "arraysRead": 4,
+     "arraysThatDiffer": [
+      "COLOR_0"
+     ]
+    },
+    "head": {
+     "arraysRead": 65,
+     "arraysThatDiffer": [
+      "NORMAL",
+      "jawOpen.POSITION",
+      "mouthLowerDownRight.POSITION",
+      "mouthSmileLeft.POSITION",
+      "mouthSmileRight.POSITION",
+      "mouthUpperUpRight.POSITION",
+      "viseme_aa.POSITION"
+     ],
+     "hairPointsInA": 1586
+    },
+    "mouth": {
+     "arraysRead": 20,
+     "arraysThatDiffer": [],
+     "hairPointsInA": 0
+    }
+   },
+   "picturesThatDiffer": [],
+   "picturesRead": [
+    "donnie_clay_face-colour.rough",
+    "donnie_clay_face-normal.rough",
+    "donnie_clay_face-roughness.trial"
+   ]
+  },
+  "shapesThatDifferFromTheRoughFileBefore": {
+   "jawOpen": {
+    "points": 39,
+    "ofASkinRow": 18,
+    "mostMm": 14.14
+   },
+   "mouthSmileLeft": {
+    "points": 2,
+    "ofASkinRow": 1,
+    "mostMm": 0.46
+   },
+   "mouthSmileRight": {
+    "points": 25,
+    "ofASkinRow": 19,
+    "mostMm": 4.41
+   },
+   "mouthLowerDownRight": {
+    "points": 25,
+    "ofASkinRow": 19,
+    "mostMm": 2.29
+   },
+   "mouthUpperUpRight": {
+    "points": 25,
+    "ofASkinRow": 19,
+    "mostMm": 5.23
+   },
+   "viseme_aa": {
+    "points": 50,
+    "ofASkinRow": 36,
+    "mostMm": 10.59
+   }
+  },
+  "normalsThatDifferFromTheRoughFileBefore": {
+   "points": [
+    3160,
+    3161,
+    3171,
+    6664,
+    6667,
+    6669,
+    6671,
+    6673,
+    6675,
+    6676
+   ],
+   "apartDeg": [
+    75.2,
+    36.3,
+    35.4,
+    30.5,
+    66.8,
+    79.1,
+    86.7,
+    22.2,
+    28.7,
+    33.2
+   ],
+   "ofASkinRow": 0
   }
  }
 }
