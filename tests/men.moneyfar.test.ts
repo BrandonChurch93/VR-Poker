@@ -16,11 +16,14 @@
 //
 // NOT MET, BY NAME, Vince at both looks on both tiers. MEASURED by this file on its own commit, over the men's
 // builder's ef31785a (the numbers the rows print):
-//   rough, yaw 0.0:   365 of 663 cuts with a right-wrist step over the bar; the longest in the going-over 91.1 mm
+//   rough, yaw 0.0:   369 of 663 cuts with a right-wrist step over the bar; the longest in the going-over 91.1 mm
 //                     against 83.0 mm from rest; in the clip itself 12 steps, the longest 67.4 mm against 60.2 mm.
 //   rough, yaw -20.0:  11 of 663 cuts; the longest in the going-over 83.1 mm against 82.1 mm from rest.
 //   film:             the same counts and millimetres at both looks.
 // Donnie, the green twin: 0 of 481 cuts at yaw 0.0 and at yaw 20.0, on both tiers. Either man's left wrist: 0.
+// (369 was 365 until d35c67ac: the code let a step whose own step from rest stood between 59 and 60 mm go to its
+// own plus 1.0 mm, which the bar above does not; the lead's B3409 (3), "The header stands; the code is mended to
+// the header". Read on d35c67ac: 4 more of Vince's cuts at yaw 0.0 on each tier; yaw -20.0 and Donnie unmoved.)
 // First counted by a scratch copy of the tool (no commit); these rows are the read of record. The steps are the
 // men's drawn steps (src/scenes/men/drawn.ts, the men's builder's file): the mend is his, and no line of it is
 // in this commit.
