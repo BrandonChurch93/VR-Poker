@@ -1,0 +1,7 @@
+{"note": "Vince's far frame: far_frame.mjs, seed 2, preset night.open, tick 3,998 (the head's world matrix and the shapes not 0 as Vince's head's builder STATED them at 3:54 AM MT Dec 8 and as vposecheck.py read against the page's stills; the same numbers as vsliver.py's). matrix is column-major, as three.js holds it.",
+ "man": "Vince", "tick": 3998,
+ "matrix": [0.019524, -0.000999, -0.999809, 0, -0.021504, 0.999768, -0.001418, 0, 0.999578, 0.021527, 0.019498, 0, -0.743853, 1.337498, 0.001551, 1],
+ "shapes": {"eyeBlinkLeft": 0.02887, "eyeBlinkRight": 0.02887, "eyeLookDownLeft": 0.09664, "eyeLookDownRight": 0.09664, "eyeLookInLeft": 0.01616, "eyeLookInRight": 0.10499, "eyeSquintLeft": 0.41569, "eyeSquintRight": 0.41569, "jawOpen": 0.32941, "mouthPressLeft": 0.13725, "mouthPressRight": 0.13725, "browDownLeft": 0.34118, "browDownRight": 0.34118, "noseSneerLeft": 0.16863, "noseSneerRight": 0.16863, "vince_toothpickBite": 1.0},
+ "eye": [0, 1.25, 0.898], "aim": [-0.7558, 1.29153, -0.07227], "fov": 13.3, "w": 1280, "h": 720,
+ "dots": [[671, 443], [579, 447], [580, 458], [581, 469], [581, 470], [582, 480], [383, 497], [654, 594], [627, 635]],
+ "dotsNote": "the nine dots of the page's rough mask still at this frame, head f12b7c71 (fardots_any.py), for a print beside the count; they decide nothing here"}

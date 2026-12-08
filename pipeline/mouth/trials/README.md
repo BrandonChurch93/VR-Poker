@@ -2243,3 +2243,22 @@ MEASURED: front cell 6 px in 1 piece, x 390 to 395, y 213 to 214 (lit there abou
 the lower lip's top edge, the second at about x 427 to 445, y 215 to 216 and under the mask's threshold; the first stands where rough UC's bump stands
 (x 390 to 406). So film's base shows the lower row's tops over the lip at the laugh by 1 to 3 px; rough's base shows none; UC and UB show the bump.
 The mend (the lower row's tops set down in the fit, one change, bench first) is not begun.
+
+## B3787 (b): the node row of the dots' cause, RED on base (10:18 AM MT, Dec 8)
+`node pipeline/mouth/trials/edgeon_row.mjs <head.glb> pipeline/mouth/trials/far_pose.vince3998.json [--thin 0.25] [--list n]`: no browser, no page, about
+2 s a head. The head's one draw is posed as the far frame has it (the pose's file: the head's world matrix, the shapes not 0, eye, aim, 13.3 degrees,
+1,280 by 720) and every px's four sample places (STATED the usual four) are read by the file's own depth buffer. A triangle of the piece (_PART 1 to 5)
+that faces the eye is counted at a sample place it holds if it stands behind the skin there by less than its own depth's change over one px: where a
+slope-1 offset is what would keep it behind. The row's number: the counted triangles thinner than a quarter px in the picture; bar 0; exit 1 over 0.
+MEASURED on the join's Vince (rough f12b7c71, film 94558afb):
+| head | the piece's triangles facing the eye | counted | the row: counted and thinner than 0.25 px | by part |
+|---|---|---|---|---|
+| rough | 1,588 | 13 at 89 sample places | 12 at 86 sample places: RED | upper row 3, lower row 2, tongue 0, gum 3, hollow 4 |
+| film | 5,636 | 31 at 69 sample places | 31 at 69 sample places: RED | upper row 3, lower row 7, tongue 1, gum 4, hollow 16 |
+Rough's longest: 11914 (upper row; 60.5 px long, 0.237 px thin; 30 sample places, x 579 to 583, y 442 to 490; 15.7 to 21.4 mm behind the skin; its depth
+changes 27 to 28 mm over one px), then 9770 (hollow, 9 places), 11099 (lower row, 9), 8862, 10906, 10959 (6 each), 9767, 12619 (5 each).
+Beside the count, deciding nothing: of the page's nine dots at this frame (rough) 6 have a counted triangle with a sample place in the dot's own px
+(the five of 11914's line, and 627,635 by 8862), 2 more within one px (671,443 by 9767; 383,497 by 10959), 1 has none (654,594).
+The row and the page pull apart on film: the row counts 31 where the page's film mask shows 0 dots on the head at this frame. So the row is of what the
+piece's make can change (how many of its triangles stand so), not of what one frame shows; the frame's count stays above, as ruled, and stays the bar.
+What lets one sample through is still UNKNOWN. One frame, one tick, one man: Donnie's and Sal's poses are not written (no page was up to print them).
