@@ -4,6 +4,7 @@
 // on the whole-game join (Dec 4, 2026; kit/notes/whole_game_join.md) beside the stand-in balls of ./draw.ts, which
 // it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
+import { MeshDepthMaterial } from "three";
 import { loadGlb } from "../core/prefetch";
 import { config, type ShowcaseConfig } from "../core/config";
 import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
@@ -113,7 +114,7 @@ export const loadBuiltHands = async (
   );
   // the rough tier: one set of sheets on the card for both hands (ruling B1043, 3), before the first draw
   if (stage.tier !== "film") shareHandSheets(scenes[HAND_SIDES.indexOf("left")]!, scenes[HAND_SIDES.indexOf("right")]!);
-  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!)])) as Record<HandSide, ClayHandRig>;
+  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!, { shadowMaterial: () => new MeshDepthMaterial() })])) as Record<HandSide, ClayHandRig>;
   stage.root.add(rigs.left.root, rigs.right.root);
   let disposed = false;
   return {

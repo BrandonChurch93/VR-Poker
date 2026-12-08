@@ -654,5 +654,13 @@ export const SLEEVE_THIN_GLSL = {
     "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
   ].join("\n"),
   // past the cuff's rim the end, and the thinning before it, stand uSleeveCut nearer the wrist; the cuff is never cut
+  /**
+   * The lamp's shadow pass (the lead's B3741, 2): cloth that is not drawn casts nothing. The pass's own material of a
+   * mesh that carries the rule leaves out the cloth past the cuff's rim that the cut has taken whole; with no cut it
+   * draws all it drew before, the thinned stretch too.
+   */
+  shadowKey: `hands.sleeve-cut-shadow.${SLEEVE.cuffM.toFixed(4)}.${SLEEVE.endM.toFixed(4)}`,
+  shadowFragmentHead: ["varying float vSleeveZ;", "uniform float uSleeveCut;"].join("\n"),
+  shadowFragmentBody: `if ( uSleeveCut > 0.0 && vSleeveZ > ${SLEEVE.cuffM.toFixed(4)} && vSleeveZ + uSleeveCut >= ${SLEEVE.endM.toFixed(4)} ) discard;`,
   fragmentBody: `if ( clamp( ( vSleeveZ + ( vSleeveZ > ${SLEEVE.cuffM.toFixed(4)} ? uSleeveCut : 0.0 ) - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`,
 } as const;
