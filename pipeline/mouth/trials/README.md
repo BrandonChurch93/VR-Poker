@@ -2173,3 +2173,31 @@ A first page of this trial set the offset on the hands' materials too (the rule 
 far_ticks.mjs now prints each change of a man's action: seed 2, night.open, to tick 9,000: sips at Vince 1,104-1,272, 5,348-5,480, 6,428-6,560; Sal
 4,192-4,444, 4,928-5,228, 6,332-6,564; Donnie 5,896-6,048, 7,428-7,572. No laugh line of Sal's is among the spoken lines to tick 9,000 (the six lines:
 E3.04, A1.06, A1.10, A1.11, D5.01, D5.08).
+
+## B3824 (2): Sal's head's pair of 62b89bc60 fitted (10:10 AM MT, Dec 8)
+His commit 62b89bc60 (agent/sal-b3794-b2814-b2960c) is 7649f817d with the film file alone changed, two commits (in: film sha256 f0f4cd24, 9,457,388 B;
+rough 0388439a, the same bytes). The fit, in /tmp/wtfit on 127892bc2's tree, nothing of the fit, its tool or its recipe changed:
+`bash pipeline/mouth/build.sh sal 62b89bc604caf3f4426cc8611caf92c26fb27304 public/assets/men` (115 s) then
+`python3 pipeline/mouth/bytes_record.py sal 62b89bc604caf3f4426cc8611caf92c26fb27304 public/assets/men` (landed true). MEASURED: film out sha256
+31b9219782a04658c134da75f360964988bfaad2da01b32fddb533d77a1b31f7 (blob dbb6cefc), 5,375,784 B; rough out 4147d553f5b0... (blob 83ab2495), the same bytes
+as before; 0 points of the piece through the flesh on 16 faces on both tiers (the fit's own count).
+Fit commit b92247d4be14f730fa98ae63ecf1ddeeaeaf5852 on agent/mouth-inside-fit-73f2 (parents 127892bc2, 62b89bc60; four files). The join's newest pushed
+tip: e568d02a5 still. Scratch merge, never pushed: 25161ad8c, laid by files (11,947 on disk, 0 differing by blob), fit76rows.sh m62:
+- tsc --noEmit: exit 0, 0 errors.
+- tests/table.dealjoin.test.ts 5 of 5, 83.46 s; tests/shop.economy-stress.test.ts 12 of 12, 93.00 s; tests/hands.playthrough.test.ts 6 of 6, 71.56 s.
+- group tests/faces.: 3 failed | 228 passed | 6 expected fail (237), 88 s wall. Group tests/head.: 0 failed | 26 passed | 1 expected fail (27), 4 s
+  (127892bc2's merge and the tip: 2 | 24 | 1): tests/head.sal-b2814 5 of 5 and tests/head.sal-b2960c 2 of 2 (film darkAlb=0 minAlbLum=118.6 harshNrm=0
+  minNrmG=114) pass now.
+The three red and every printed line of the two laugh rows:
+- faces.laugh-squeeze > Sal (F1.03): "Sal film laugh mouth opening delta 0.1672 IOD (13.81mm) < 0.176". film L pic rat=0.577 low=0.423 up=0.000
+  maxH/pupil=1.00@0.01D | R rat=0.538 low=0.538 up=-0.077 maxH/pupil=1.14@-0.11D | oldVertex L rat=0.602 low=0.419 up=-0.020, R rat=0.533 low=0.542
+  up=-0.074 | dOpen=0.1672 IOD (13.81mm) gap=0.1858 IOD (15.35mm). rough L rat=0.583 low=0.417 up=0.000 maxH/pupil=1.07@0.10D | R rat=0.542 low=0.500
+  up=-0.042 maxH/pupil=1.00@-0.14D | dOpen=0.1646 IOD (14.00mm) gap=0.1756 IOD (14.93mm).
+- faces.laugh-shapes > Sal hits B1230 (1) / B1231 (6): "Sal film laugh mouth opening delta 0.1672 IOD < 0.176". film L rat=0.577 low=0.423 up=0.000
+  maxH/pupil=1.07@0.05D | R rat=0.577 low=0.538 up=-0.115 maxH/pupil=1.07@-0.16D | dMouthOpen=0.1672 mouthGap=0.1858. rough L rat=0.583 low=0.417
+  up=0.000 maxH/pupil=1.14@0.14D | R rat=0.542 low=0.500 up=-0.042 maxH/pupil=1.00@-0.16D | dMouthOpen=0.1646 mouthGap=0.1756.
+- faces.vince-laugh-v1: "Vince rough laugh lip gap 0.2568 IOD > 0.25" (on the tip too).
+Against 127892bc2 the film lids in the laugh moved (L 0.654 to 0.577; R 0.577 to 0.538 in laugh-squeeze, 0.615 to 0.577 in laugh-shapes; band 0.536
+to 0.736, the right eye 0.002 over the floor in laugh-squeeze); the mouth's numbers did not. Not reached by the test and under their bars by the printed
+numbers: film lip gap 0.1858 against 0.19, rough opening 0.1646 against 0.176, rough gap 0.1756 against 0.19. faces.smile-scowl 6 of 6 (film smile L
+0.577, R 0.615). No browser file run (B2057). laytree.sh's list of linked folders is now read off the tree (B3824 (6)).
