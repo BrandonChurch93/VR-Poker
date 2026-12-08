@@ -7,13 +7,15 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, sleeveDrawnM, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
 export interface ClayHandRig {
   root: THREE.Object3D;
+  /** How much shorter than built this hand's cloth is drawn, metres, as its materials read it (sleeve.ts, sleeveDrawnM; SLEEVE_THIN_GLSL.cutUniform). */
+  sleeveCut?: { value: number };
   bones: Record<string, THREE.Bone>;
   restQ: Record<string, THREE.Quaternion>;
   /**
@@ -222,7 +224,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
-  thinSleeveEnd(root);
+  rig.sleeveCut = thinSleeveEnd(root);
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
@@ -239,7 +241,9 @@ const CLIP = "#include <clipping_planes_fragment>";
  * and is not thinned. No shape, no file and no draw is added. A program without the two places the rule goes into
  * is an error thrown by name, not a sleeve drawn whole.
  */
-function thinSleeveEnd(root: THREE.Object3D): void {
+function thinSleeveEnd(root: THREE.Object3D): { value: number } {
+  // this hand's own number (the two hands are two files and share no material; a material met again keeps its first hand's)
+  const cut = { value: 0 };
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     const place = mesh.isMesh ? (mesh.geometry?.getAttribute?.("position") as THREE.BufferAttribute | undefined) : undefined;
@@ -259,6 +263,7 @@ function thinSleeveEnd(root: THREE.Object3D): void {
         }
         // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
         (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
+        shader.uniforms[SLEEVE_THIN_GLSL.cutUniform] = cut;
         shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
         shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };
@@ -268,6 +273,7 @@ function thinSleeveEnd(root: THREE.Object3D): void {
       m.needsUpdate = true;
     }
   });
+  return cut;
 }
 
 /** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
@@ -716,6 +722,8 @@ export function poseClayHand(
     const heads = (wrist as ArmPose | undefined)?.heads;
     const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean, heads }, before);
     if (arm) forearm = arm.forearm;
+    // a wrist past the arm's two bones: the cloth beyond the arm's own length is not drawn (sleeve.ts, sleeveDrawnM); a forearm given is drawn whole
+    if (rig.sleeveCut) rig.sleeveCut.value = arm ? ARM.endM - sleeveDrawnM(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean, heads }) : 0;
     const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
       if (!part) return;
       const q = pose?.q ? qSafe(pose.q) : ([0, 0, 0, 1] as const);

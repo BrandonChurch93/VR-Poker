@@ -568,8 +568,14 @@ export const sleeveEnd = (wrist: Pose, forearm: Pose, n = 24): { middle: Vec3; r
 /** How far the sleeve's cloth is thinned at `z` metres up the arm from the wrist: 0 whole, 1 nothing left (ruling B823). */
 /** How far a wrist stands from its shoulder, metres. The arm's two bones span SLEEVE.upperArmM + SLEEVE.forearmM. */
 export const reachOf = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number => len(sub(wrist.p, shoulderFor(side, wrist, c)));
-/** Up to how far from the wrist the sleeve's cloth is drawn for this wrist, metres: the whole built sleeve. */
-export const sleeveDrawnM = (_side: HandSide, _wrist: ArmPose, _c: ShowcaseConfig = config): number => SLEEVE.endM;
+/**
+ * Up to how far from the wrist the sleeve's cloth is drawn for this wrist, metres (the lead's B3710, 2 b and c: a
+ * trial). A wrist no farther from its shoulder than the arm's two bones: the whole built sleeve. Past that the cloth
+ * is drawn shorter by as much as the wrist stands past the two bones, and never shorter than the cuff: an arm of
+ * 0.56 m has no cloth to show beyond its own length. The hand and the cuff are drawn as they are at every reach.
+ */
+export const sleeveDrawnM = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): number =>
+  Math.max(SLEEVE.cuffM, Math.min(SLEEVE.endM, SLEEVE.endM - Math.max(0, reachOf(side, wrist, c) - (SLEEVE.upperArmM + SLEEVE.forearmM))));
 
 export const sleeveThin = (z: number): number => Math.max(0, Math.min(1, (z - (SLEEVE.endM - SLEEVE.thinM)) / SLEEVE.thinM));
 
@@ -624,7 +630,9 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number, share = 0): 
  * to the files or to the shapes.
  */
 export const SLEEVE_THIN_GLSL = {
-  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
+  key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples.cut-past-${SLEEVE.cuffM.toFixed(4)}`,
+  /** The uniform that carries how much shorter than built this hand's cloth is drawn, metres (SLEEVE.endM - sleeveDrawnM): one for each hand. */
+  cutUniform: "uSleeveCut",
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
   shutterUniform: "uSleeveShutter",
   vertexHead: "varying float vSleeveZ;",
@@ -632,8 +640,10 @@ export const SLEEVE_THIN_GLSL = {
   fragmentHead: [
     "varying float vSleeveZ;",
     "uniform float uSleeveShutter;",
+    "uniform float uSleeveCut;",
     "float sleeveHalf2( vec2 p ) { vec2 a = mod( floor( p ), 2.0 ); return fract( a.x * 0.5 + a.y * 0.75 ); }",
     "float sleeveThinLevel( vec2 p ) { return sleeveHalf2( p ) + sleeveHalf2( p * 0.5 ) * 0.25; }",
   ].join("\n"),
-  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`,
+  // past the cuff's rim the end, and the thinning before it, stand uSleeveCut nearer the wrist; the cuff is never cut
+  fragmentBody: `if ( clamp( ( vSleeveZ + ( vSleeveZ > ${SLEEVE.cuffM.toFixed(4)} ? uSleeveCut : 0.0 ) - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutter ) ) discard;`,
 } as const;
