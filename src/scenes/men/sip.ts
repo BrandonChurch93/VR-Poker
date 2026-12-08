@@ -124,6 +124,27 @@ export const wayHomeOf = (row: Readonly<SipRow>, step: number): number[] | null 
   return out;
 };
 
+/**
+ * THE WAY TO THE STEP THE GLASS STANDS, AND NO FURTHER (a TRIAL: the lead's B3128 and B3129, Dec 7, 2026: "give
+ * him the tick the glass stands, so that a money move after a cut sip can start from there and not from rest").
+ * For a cutter whose hand the reach takes to his money (src/scenes/men/drawn.ts, `homeOf`). `step` is the sip's
+ * step on the drawn step before the cut. The answer is `wayHomeOf`'s steps up to and with the one the glass
+ * stands on (`grab` going back down, `back` going on) and none of the walk away from it; null where the glass
+ * is not in the hand (at or before `grab`, at or after `back`: there `wayHomeOf` is drawn as for any cutter).
+ * COMPUTED Dec 7 on the men's builder's ef31785a: Vince 1 to 11 steps (4 to 44 ticks) where `wayHomeOf` takes 12
+ * to 22; Donnie 1 to 9 (4 to 36 ticks) where it takes 6 to 15. NOT HELD HERE: that the hand, leaving the hold by
+ * the going-over and the reach and not by the clip's own steps, stays out of the standing glass (B2623 (1) laid
+ * the walk away for that) and inside 60 mm a drawn step; read on the trial by tests/men.sipcuts and the
+ * whole-degree read.
+ */
+export const wayToStandOf = (row: Readonly<SipRow>, step: number): number[] | null => {
+  if (step <= row.grab || step >= row.back) return null;
+  const out: number[] = [];
+  if (step < row.top) for (let s = step - 1; s >= row.grab; s--) out.push(s);
+  else for (let s = Math.max(step, row.lowers) + 1; s <= row.back; s++) out.push(s);
+  return out;
+};
+
 /** The most drawn steps any way home of a sip takes. */
 export const longestWayHome = (row: Readonly<SipRow>): number => Math.max(row.top - 1 - row.grab + row.grab - Math.max(0, row.grab - OUT_MOST_STEPS), row.back - row.lowers + Math.min(row.steps - 1, row.back + OUT_MOST_STEPS) - row.back);
 

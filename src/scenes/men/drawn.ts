@@ -3,7 +3,7 @@
 // action begins first, the scene goes over in a blend of 0.2 s or more, never a cut to the home pose."
 // No three.js here: Node tools and tests read it. Vince's and Donnie's played.ts give their own book.
 import type { ManState } from "../../core/world";
-import { longestWayToRest, wayHomeOf, wayToRestOf, type SipRow } from "./sip";
+import { longestWayToRest, wayHomeOf, wayToRestOf, wayToStandOf, type SipRow } from "./sip";
 
 /**
  * Puppet steps a change of performance is mixed over. STARTING NUMBER: 4 steps at 15 a second. The step the
@@ -192,9 +192,19 @@ export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: numb
  * sip): all the way to rest, `wayToRestOf`, so the hand goes home where a whole sip takes it and not straight
  * through what stands between (B1027 (4), B1134 (3)). Any other action: to the glass's place only, `wayHomeOf`,
  * so the game's order waits for the glass and no longer (B706 (3)).
+ *
+ * A MONEY MOVE (a TRIAL: the lead's B3128 and B3129, Dec 7, 2026; the holds' builder's hunk, agreed with the
+ * men's builder): a start whose drawn clip the reach takes to his money (`Book.ownStepOf`: a touch ahead of its
+ * first step) that cuts a sip with the glass in the hand waits for the glass to stand and no longer,
+ * `wayToStandOf`: the walk away from the glass (B2623 (1)) is not drawn under it. Where the glass is not in the
+ * hand at the cut it is drawn as any other cutter.
  */
-const homeOf = (row: Readonly<SipRow>, step: number, start: Readonly<StartOf>): number[] | null =>
-  start.action === "idle" ? wayToRestOf(row, step) : wayHomeOf(row, step);
+const homeOf = (book: Book, row: Readonly<SipRow>, step: number, start: Readonly<StartOf>, k: number, names: ReadonlySet<string>): number[] | null => {
+  if (start.action === "idle") return wayToRestOf(row, step);
+  const name = book.nameOf(start, k, names);
+  const money = name !== null && (book.ownStepOf?.(name, 0) ?? null) !== null;
+  return (money ? wayToStandOf(row, step) : null) ?? wayHomeOf(row, step);
+};
 
 /**
  * `beforesLong`, where `befores` is its head, as the puppet writes the two on every start (tests/men.pacebefore:
@@ -255,7 +265,7 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     // through what stands between; it goes by the clip's own steps as a later cut does, and what was left of
     // its own gap is carried as it stood).
     const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-    const home = row ? homeOf(row, from.step, start) : null;
+    const home = row ? homeOf(book, row, from.step, start, k, names) : null;
     // THE CUTTER JOINED AT ITS OWN FIRST STEP (the lead's B2620 (1), laid by his B2679 (2) and B2708, Dec 7,
     // 2026; written by the holds' builder, laid on this file by the men's builder): a performance that cut a
     // sip is joined at its own first step when the sip's steps home are drawn, not at the step its clock has
@@ -300,7 +310,7 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     if (start.action === "idle") return 0;
     const from = at(prev, i + 1, start.since - k);
     const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-    const home = row ? homeOf(row, from.step, start) : null;
+    const home = row ? homeOf(book, row, from.step, start, k, names) : null;
     return home ? home.length * k : 0;
   };
   return { history, at, lateOf };
@@ -716,10 +726,10 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
   if (s.action !== "idle") {
     const left = lateOf(startOf(s), 0);
     const row0 = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-    if (left > 0 && !(row0 && homeOf(row0, from.step, startOf(s)))) return { step: left / k, before: at(prev, 1, s.actionSince + left - k), from };
+    if (left > 0 && !(row0 && homeOf(book, row0, from.step, startOf(s), k, names))) return { step: left / k, before: at(prev, 1, s.actionSince + left - k), from };
   }
   const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
-  const home = row ? homeOf(row, from.step, startOf(s)) : null;
+  const home = row ? homeOf(book, row, from.step, startOf(s), k, names) : null;
   if (home && home.length > 0) {
     const start = startOf(s);
     // (B2620 (1), B2623 (2)(b), B2679 (2), B2708: the holds' builder's hunk, laid on this file by the men's builder.)
