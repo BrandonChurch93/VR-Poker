@@ -126,6 +126,33 @@ stand-in eyes; before, the shop heard nothing; after, `use.clippers.sides.sal`. 
 from `headDrawn.p` on tick 30. STATED: the middle of the head, not his eyes as drawn (no slice gives those); for
 Vince and Donnie `eyesOf` stays, 149 and 121 mm under the middle of their built heads on that tick.
 
+## The shop asks for Sal's head as drawn only near him (`DRAWN_HEAD_ASK_M`; the lead's B3143, B3179, B3240)
+
+The shop's first look at `world.men.Sal.headDrawn` is open only when a wrist or a held thing is within
+`DRAWN_HEAD_ASK_M` of his eyes of the layout (`eyesOf`) OR of `world.men.Sal.head`; a night at rest asks 0 times.
+The number is a sum, not a bare number (B3240 (1)):
+
+| Constant | Value | What it says | Its measure |
+| --- | --- | --- | --- |
+| `HEAD_REACH_M` | 0.4 m | A held thing is at a man within this of the middle of his head (`manAt`) | (the first table above) |
+| `DRAWN_HEAD_LEAN_M` | 0.42 m | The furthest the middle of his head as drawn is taken to lean from his eyes of the layout | 405.5 mm at the most, Sal's take-off of a bought thing, tick 704 (the same middle 434.7 mm from `world.men.Sal.head` there, 289.3 mm in his serve) |
+| `DRAWN_HEAD_ASK_M` | `HEAD_REACH_M + DRAWN_HEAD_LEAN_M` (0.82 m) | How near his eyes of the layout, or his stand-in head, a place must be before the shop looks | never smaller than the hands' gate (0.76 m, `HEAD_GATE_M` of src/hands/head-ball.ts where that file is on the tree) |
+
+MEASURED Dec 7, 2026, night.later seed 1987, on Sal's second's a12e5c7c, tests/shop.drawnhead-asks.test.ts
+(`npx vitest run --project unit tests/shop.drawnhead-asks.test.ts`, 7 rows):
+- At 0.75 the row "never smaller than the hands' gate" failed (0.75 against 0.76; 9:30 PM MT), and a wrist 755 mm
+  from his eyes of the layout and 930 mm from `world.men.Sal.head` asked 0 times (8 after).
+- At 0.76 a thing 0.39 m from the middle of his head as drawn, on the side away from his eyes of the layout, was
+  not at Sal on 58 ticks of his take-off (642 to 699), the thing up to 795.5 mm from his eyes of the layout (10:12
+  PM MT). At the sum it is at Sal on all 888 ticks.
+- THE LEAN'S BOUND: the row reads the greatest lean over the staged serve and take-off and fails by name over
+  0.42 m. Seen failing 10:27 PM MT with the row's bar tried at 0.40 (405.5 mm against 0.4 m): a red by a lowered
+  bar, not by a move. It prints the measured lean on every run.
+
+UNKNOWN: any other move of his that leans his head further than the take-off does; only the staged serve and
+take-off are read. The named fallback if a third move breaks the bound (B3240 (3)): a held thing asks with no
+first look (the gate-free road), not taken today.
+
 ## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2), for Vince and Donnie alone
 
 The hands' ball of a man's head stood at the table's stand-in eyes (`eyesOf`, the layout), 0.12 to 0.17 m under

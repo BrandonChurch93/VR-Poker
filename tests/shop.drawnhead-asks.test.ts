@@ -8,10 +8,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import type { World } from "../src/core/world";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
 import { startNight } from "../src/capture/worldtake";
 import { eyesOf } from "../src/scenes/table/layout";
-import { DRAWN_HEAD_ASK_M, manAt, newWorkMemory, touchesHeard } from "../src/shop/hears";
+import { DRAWN_HEAD_ASK_M, DRAWN_HEAD_LEAN_M, HEAD_REACH_M, manAt, newWorkMemory, touchesHeard } from "../src/shop/hears";
 
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
@@ -138,5 +140,81 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     console.log(`MEASURED ${told}`);
     expect(apart, told).toBeGreaterThan(0.005);
     expect(c.asked.times, told).toBeGreaterThan(0);
+  });
+
+  // THE TAKE-OFF'S LEAN (Sal's second's a12e5c7c carries it in his sum; MEASURED Dec 7, 2026, 10:12 PM MT): staged as
+  // his tests/scene.sal.head-takeoff.test.ts stages it (Buy for the clippers on tick 30, world.shop.takeOff named
+  // for the bought thing from tick 601, 228 ticks). On every tick a thing is put 0.39 m from the middle of his head
+  // as drawn (within the shop's reach of 0.4 m of it), on the side away from his eyes of the layout.
+  // RED Dec 7, 2026, 10:12 PM MT with DRAWN_HEAD_ASK_M 0.76: not at Sal on 58 ticks (642 to 699), the thing up to
+  // 795.5 mm from his eyes of the layout. Passes at 0.80 and at 0.82 (10:13 PM MT).
+  /** The staged serve and take-off, read once for the two rows under it. */
+  let stagedRead: { ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farStandIn: number; thingFarEyes: number; since: number } | undefined;
+  const staged = () => {
+    if (stagedRead) return stagedRead;
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+    let n = 0;
+    night.setSource({
+      name: "scripted",
+      gripBlend: 1,
+      at(tick: number, w: Readonly<World>): Inputs {
+        const inputs = hands.at(tick, w);
+        if (n === 30) inputs.presses.push("shop.buy:clippers");
+        n++;
+        return inputs;
+      },
+    } as unknown as InputSource);
+    const eyes = eyesOf("Sal") as Vec3;
+    const read = { ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farStandIn: 0, thingFarEyes: 0 };
+    const look = (): void => {
+      const p = world.men.Sal.headDrawn?.p;
+      if (!p) return;
+      read.ticks += 1;
+      const fromEyes = dist(p, eyes);
+      if (fromEyes > read.farEyes) { read.farEyes = fromEyes; read.farEyesTick = world.tick; }
+      read.farStandIn = Math.max(read.farStandIn, dist(p, world.men.Sal.head as Vec3));
+      const away: Vec3 = fromEyes > 1e-6 ? [(p[0] - eyes[0]) / fromEyes, (p[1] - eyes[1]) / fromEyes, (p[2] - eyes[2]) / fromEyes] : [0, 1, 0];
+      const thing: Vec3 = [p[0] + away[0] * 0.39, p[1] + away[1] * 0.39, p[2] + away[2] * 0.39];
+      read.thingFarEyes = Math.max(read.thingFarEyes, dist(thing, eyes));
+      if (manAt(world, thing) !== "Sal") { read.missed += 1; if (read.firstMissed < 0) read.firstMissed = world.tick; read.lastMissed = world.tick; }
+    };
+    for (let i = 0; i < 600; i++) { night.engine.step(1); look(); }
+    const bought = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+    expect(bought, "the bought thing lies on the table on tick 600").toBeDefined();
+    const since = world.tick + 1;
+    for (let i = 0; i < 228 + 60; i++) {
+      night.engine.step(1);
+      (world.shop as { takeOff: unknown }).takeOff = world.tick - since < 227 ? { thing: bought!.id, since } : null;
+      look();
+    }
+    stagedRead = { ...read, since };
+    return stagedRead;
+  };
+  const stagedTold = (read: NonNullable<typeof stagedRead>): string =>
+    `${read.ticks} ticks read (the serve, then the take-off from tick ${read.since}): the middle of his head as drawn at most ${(read.farEyes * 1000).toFixed(1)} mm from his eyes of the layout (tick ${read.farEyesTick}) and ${(read.farStandIn * 1000).toFixed(1)} mm from world.men.Sal.head; the thing at most ${(read.thingFarEyes * 1000).toFixed(1)} mm from his eyes of the layout; not at Sal on ${read.missed} ticks${read.missed ? ` (${read.firstMissed} to ${read.lastMissed})` : ""}`;
+
+  it("through Sal's serve and his take-off of the clippers, a thing 0.39 m from the middle of his head as drawn on the side away from his eyes of the layout is at Sal on every tick", () => {
+    const read = staged();
+    const told = stagedTold(read);
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.missed, told).toBe(0);
+  });
+
+  // THE LEAN'S BOUND (the lead's B3240 (2), Dec 7, 2026). DRAWN_HEAD_ASK_M is HEAD_REACH_M plus a bound on how far
+  // the middle of his head as drawn leans from his eyes of the layout. A move of his that leans it further than the
+  // bound must show red here by name, not go unseen. The bar is this row's own number, the lead's: 0.42 m.
+  // RED Dec 7, 2026, 10:27 PM MT with the bar tried at 0.40: the lean 405.5 mm against 0.4 m; put back to 0.42 after.
+  const LEAN_BOUND_BAR_M = 0.42;
+  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.42 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
+    const read = staged();
+    const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.farEyes, `${told}. A MOVE OF HIS LEANS HIS HEAD FURTHER THAN THE BOUND: the shop's look shuts before its own reach ends`).toBeLessThanOrEqual(LEAN_BOUND_BAR_M);
+    expect(DRAWN_HEAD_LEAN_M, told).toBe(LEAN_BOUND_BAR_M);
+    expect(DRAWN_HEAD_ASK_M, told).toBe(HEAD_REACH_M + DRAWN_HEAD_LEAN_M);
   });
 });
