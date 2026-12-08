@@ -12,17 +12,25 @@
 // their own): the head file is drawn twice in flat colours that take no light, once as it is (pipeline/mouth/maskhead.py,
 // then join_variants.py teethflat: the skin one grey, each part of the mouth's piece and each row of teeth a colour of its
 // own) and once with the piece's triangles and the teeth's made to nothing (join_variants.py nopiece, then the same two).
-// The piece shows at a px where the two stills differ by more than 8 in a channel. The opening is the largest 4-joined
-// piece of those px, its holes filled, grown 2 px. A dot is a px where the piece shows outside the opening: the inside
-// of his mouth seen through his skin, or before it.
+// The piece shows at a px where the two stills differ by more than 8 in a channel. A dot is a px where the piece shows
+// outside the opening: the inside of his mouth seen through his skin, or before it.
+//
+// THE OPENING (B3880 (1), lead, Dec 8, 11:01 AM MT: "every joined piece that holds teeth colours or lies within 2 px of
+// the lips' line counts as the opening"): the largest 4-joined piece of the px where the piece shows, its holes filled,
+// grown 2 px (the first rule, kept), and with it every other 4-joined piece that (a) holds a px within 48 in each
+// channel of a teeth row's flat colour (255,0,0 or 0,255,0) in the still with the piece, or (b) lies, every px of it by
+// its middle, within 2 px of the lips' line. THE LIPS' LINE: the edges of the mouth's piece whose two ends lie at rest
+// on points of his skin (the rim the piece is sewn to), each point taken from the page as the game poses it at that
+// tick and carried to px by the camera the still is drawn with. If the page gives no such edge the row fails by name.
+// Why: with his lips all but shut (tick 125) the slit between them shows in several pieces, and the first rule counted
+// all but the largest as dots. The count by the first rule alone is printed beside each row, with no bar.
 //
 // THE SAMPLES: the row is read with the samples the tier ships (what the page asks of GL, printed). Beside it, a print
 // with no bar: the same count with every multisample store the page asks of GL given 0 samples (the first mouth's
 // far_why.mjs switch). A dot that stands with the samples off is a whole px; one that stands only with them on is one
 // sample or more of a px.
 //
-// The bar is 0 at each of the four ticks on each tier: eight rows. At tick 125 his mouth is all but shut and the opening
-// by this rule is a few px; what shows of the piece beside it counts as dots there as anywhere. The head read is the
+// The bar is 0 at each of the four ticks on each tier: eight rows. The head read is the
 // tree's own head of the tier, or the file named by DONNIE_FARDOTS_ROUGH or DONNIE_FARDOTS_FILM (a trial, by hand).
 // The rows judge no look.
 import { describe, expect, it } from "vitest";
@@ -73,8 +81,8 @@ const aimFor = (p: Vec): Vec => {
   return aim.map((v) => Math.round(v * 1e5) / 1e5);
 };
 
-interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[] }
-interface Dots { shows: number; pieces: number[]; opening: number; dots: { x: number; y: number; with: number[]; without: number[] }[] }
+interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[] }
+interface Dots { shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; dots: { x: number; y: number; with: number[]; without: number[] }[] }
 interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots }[]> }
 
 /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
@@ -105,6 +113,8 @@ async function readTier(tier: Tier): Promise<Read> {
       try {
         await page.addInitScript((s0: boolean) => {
           const w = window as any; w.__rbs = [];
+          // three's own notice of each scene it makes (the far-frame tool's way to the posed head)
+          w.__seen = []; const tgt = new EventTarget(); tgt.addEventListener("observe", (e) => w.__seen.push((e as CustomEvent).detail)); w.__THREE_DEVTOOLS__ = tgt;
           const o = WebGL2RenderingContext.prototype.renderbufferStorageMultisample;
           WebGL2RenderingContext.prototype.renderbufferStorageMultisample = function (this: WebGL2RenderingContext, tg: number, n: number, f: number, wd: number, ht: number) { w.__rbs.push(n); return o.call(this, tg, s0 ? 0 : n, f, wd, ht); };
         }, off);
@@ -124,9 +134,33 @@ async function readTier(tier: Tier): Promise<Read> {
           const aim = aimFor(at.mouth);
           const got = await page.evaluate((c: { eye: number[]; aim: number[]; fov: number }) => {
             const w = window as any; w.vrPoker.setCamera(c.eye, c.aim, c.fov);
-            return { url: w.vrPoker.still("eyes") as string, asked: Array.from(new Set(w.__rbs as number[])) };
+            const url = w.vrPoker.still("eyes") as string;
+            // the lips' line: the piece's edges whose two ends lie at rest on points of the skin, as posed now (world places, six numbers an edge)
+            const rim: number[] = [];
+            for (const sc of (w.__seen as any[]).filter((x) => x && x.isScene)) sc.traverse((root: any) => {
+              if (root.name !== "donnie.built") return;
+              root.traverse((s: any) => {
+                const g = s.geometry; if (!s.isMesh || !g || !g.index || typeof s.getVertexPosition !== "function") return;
+                const pk = Object.keys(g.attributes).find((k) => k.toLowerCase() === "_part"); if (!pk) return;
+                const part = g.attributes[pk].array as ArrayLike<number>; const pos = g.attributes.position.array as ArrayLike<number>; const n = g.attributes.position.count as number;
+                const key = (i: number): string => `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`;
+                const skin = new Set<string>(); for (let i = 0; i < n; i++) if (Math.round(part[i]!) === 0) skin.add(key(i));
+                const on = new Uint8Array(n); for (let i = 0; i < n; i++) if (Math.round(part[i]!) !== 0 && skin.has(key(i))) on[i] = 1;
+                const idx = g.index.array as ArrayLike<number>; const done = new Set<string>(); s.updateWorldMatrix(true, false); const v = s.position.clone();
+                const place = (i: number): number[] => { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); return [v.x, v.y, v.z]; };
+                for (let t = 0; t + 2 < idx.length; t += 3) {
+                  const tri = [idx[t]!, idx[t + 1]!, idx[t + 2]!]; if (tri.some((i) => Math.round(part[i]!) === 0)) continue;
+                  for (const [a, b] of [[tri[0]!, tri[1]!], [tri[1]!, tri[2]!], [tri[2]!, tri[0]!]] as const) {
+                    if (!on[a] || !on[b]) continue; const k = a < b ? `${a},${b}` : `${b},${a}`; if (done.has(k)) continue; done.add(k); rim.push(...place(a), ...place(b));
+                  }
+                }
+              });
+            });
+            return { url, asked: Array.from(new Set(w.__rbs as number[])), rim };
           }, { eye: EYE, aim, fov: FOV });
-          out.push({ ...at, ...got });
+          const segs: number[] = [];
+          for (let k = 0; k + 5 < got.rim.length; k += 6) segs.push(...pxOf(got.rim.slice(k, k + 3), aim), ...pxOf(got.rim.slice(k + 3, k + 6), aim));
+          out.push({ ...at, url: got.url, asked: got.asked, rim: segs });
         }
         return out;
       } finally { await ctx.close(); }
@@ -142,7 +176,8 @@ async function readTier(tier: Tier): Promise<Read> {
         for (let i = 0; i < TICKS.length; i++) {
           const a = withPiece[i]!, b = without[i]!;
           if (a.tick !== TICKS[i] || b.tick !== TICKS[i]) throw new Error(`the page stands at tick ${a.tick} and ${b.tick}, not ${TICKS[i]}`);
-          const d: Dots = await bench.evaluate(async (u: { a: string; b: string; W: number; H: number }) => {
+          if (a.rim.length < 4) throw new Error(`the page gave no edge of the lips' line at tick ${a.tick}`);
+          const d: Dots = await bench.evaluate(async (u: { a: string; b: string; W: number; H: number; rim: number[] }) => {
             const pixels = async (url: string): Promise<Uint8ClampedArray> => {
               const img = new Image();
               await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
@@ -182,10 +217,27 @@ async function readTier(tier: Tier): Promise<Read> {
                 op = nx;
               }
             }
+            // the dots by the first rule alone, counted before the other pieces join the opening
+            let first = 0; for (let i = 0; i < N; i++) if (flat[i] && !op[i]) first++;
+            // B3880 (1): every other piece that holds a teeth colour, or lies whole within 2 px of the lips' line, is the opening too
+            const teethAt = (i: number): boolean => { const r = A[i * 4]!, g = A[i * 4 + 1]!, b = A[i * 4 + 2]!; return (r >= 207 && g <= 48 && b <= 48) || (r <= 48 && g >= 207 && b <= 48); };
+            const fromLine = (i: number): number => {
+              const qx = (i % Wd) + 0.5, qy = Math.floor(i / Wd) + 0.5; let best = Infinity;
+              for (let k = 0; k + 3 < u.rim.length; k += 4) {
+                const ax = u.rim[k]!, ay = u.rim[k + 1]!, dx = u.rim[k + 2]! - ax, dy = u.rim[k + 3]! - ay; const L = dx * dx + dy * dy;
+                const t = L === 0 ? 0 : Math.min(1, Math.max(0, ((qx - ax) * dx + (qy - ay) * dy) / L)); best = Math.min(best, Math.hypot(ax + dx * t - qx, ay + dy * t - qy));
+              }
+              return best;
+            };
+            const holds = new Uint8Array(sizes.length); const far = new Float64Array(sizes.length);
+            for (let i = 0; i < N; i++) { const id = lab[i]!; if (!id || id === big) continue; if (teethAt(i)) holds[id] = 1; const dl = fromLine(i); if (dl > far[id]!) far[id] = dl; }
+            const byTeeth: number[] = [], byLine: number[] = [];
+            for (let id = 1; id < sizes.length; id++) { if (id === big) continue; if (holds[id]) byTeeth.push(sizes[id]!); else if (far[id]! <= 2) byLine.push(sizes[id]!); else holds[id] = 2; }
+            for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && holds[id] !== 2) op[i] = 1; }
             let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[] }[] = [];
             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!] }); }
-            return { shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, dots };
-          }, { a: a.url, b: b.url, W, H });
+            return { shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, dots };
+          }, { a: a.url, b: b.url, W, H, rim: a.rim });
           read.way[way].push({ tick: a.tick, lineId: a.lineId, asked: a.asked, d });
         }
       }
@@ -205,13 +257,14 @@ describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 
     if (!reads.has(tier)) reads.set(tier, readTier(tier));
     return reads.get(tier)!;
   };
+  const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by the lips' line ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces`;
   const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
       it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; beside it with no bar, the same with the samples off)`, async () => {
         const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
-        console.log(`[fardots] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}, the samples as shipped (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px; dots ${t.d.dots.length}: ${said(t.d)}`);
-        console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px; dots ${off.d.dots.length}: ${said(off.d)}`);
+        console.log(`[fardots] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}, the samples as shipped (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px${also(t.d)}; dots ${t.d.dots.length}: ${said(t.d)}; by the first rule alone (the largest piece only) ${t.d.first}`);
+        console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px${also(off.d)}; dots ${off.d.dots.length}: ${said(off.d)}; by the first rule alone ${off.d.first}`);
         expect(t.lineId, "the tick stands inside his line").toBe(LINE);
         expect(t.d.dots.length, `dots at ${said(t.d)}`).toBeLessThanOrEqual(DOTS_BAR);
       }, 900_000);
