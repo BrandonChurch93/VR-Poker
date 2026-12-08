@@ -145,6 +145,25 @@ const placeAt = (r: ShopRocket, u: number): Vec3 => {
   return [p0[0] + h[0] * d, y, p0[2] + h[2] * d];
 };
 
+/**
+ * IT LEAVES THE FELT TAIL-LAST (the lead's B3834 (2)). `along` is the way the path goes at `p`; the rod's middle
+ * is at `p` and its tail half its length behind. While it climbs to the pop, the nose is let no further up than
+ * keeps the tail as high as it lay: the middle rises off the felt, the nose lifts about the tail, and the tail
+ * comes off last, when the middle is high enough over where it lay for the rod to point along the path. Before:
+ * the rod turned along the path about its middle on the tick it left the felt, the middle still 20 mm over it,
+ * and its tail went down through the table for six ticks (85 mm under at the worst; the test's row).
+ */
+const tailLast = (r: ShopRocket, u: number, p: Vec3, along: Vec3): Vec3 => {
+  if (u > ROCKET_FLIGHT.popSeconds / ROCKET_FLIGHT.seconds || !(along[1] > 0)) return along;
+  const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+  const most = Math.max(0, Math.min(1, (p[1] - r.from.p[1]) / half));
+  if (along[1] <= most) return along;
+  const flat = Math.hypot(along[0], along[2]);
+  const h: Vec3 = flat > 1e-9 ? [along[0] / flat, 0, along[2] / flat] : rocketHeading(r);
+  const level = Math.sqrt(1 - most * most);
+  return [h[0] * level, most, h[2] * level];
+};
+
 export type RocketPhase = "before" | "flight" | "ended";
 export interface RocketPose {
   phase: RocketPhase;
@@ -167,7 +186,7 @@ export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
   const b = placeAt(r, Math.min(1, Math.min(u, 1 - step) + step));
   const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
   const along: Vec3 = len > 1e-9 ? [(b[0] - a[0]) / len, (b[1] - a[1]) / len, (b[2] - a[2]) / len] : rocketHeading(r);
-  const flying = noseTo(along);
+  const flying = noseTo(tailLast(r, u, p, along));
   const edge = ROCKET_FLIGHT.skitterSeconds / ROCKET_FLIGHT.seconds;
   // Come down, it lies flat, its nose the way it went.
   const q = tick >= r.until ? noseTo(rocketHeading(r)) : u < edge ? slerp(r.from.q, flying, u / edge) : flying;
