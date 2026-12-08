@@ -185,6 +185,16 @@ const END_FALL_COLUMNS = 5;
 const END_FALL_PX = 20;
 const END_FALL_LEFT_BAR = 0.78;
 const END_FALL_RIGHT_BAR = 0.75;
+/** B3747 (2), the lead, Dec 8: "The bar of a mean Lum of 140 to 155 is withdrawn by me: it passes the cell two readers put farther from the copy
+ *  and fails the one they put nearer, because the copy stands under another light. Restated as the readers measured it: the upper teeth's mean Lum
+ *  over the lower lip's mean Lum, on film at the laugh from his face's front, within 0.05 of the copy's read by the same rule". The copy's number is
+ *  read off a copy in /tmp (never the approved folder) by pipeline/mouth/teethlip.py: upper strip 1,857 px at a mean Lum of 157.1,
+ *  lip box x 142 to 174, y 125 to 146 of the sheet's cut at 135.1 (reader m2 on sheet m245: 157.1, 136.2, 1.154; reader mo2: 1.12 to 1.17). */
+const TEETH_OVER_LIP_COPY = 1.163;
+const TEETH_OVER_LIP_WITHIN = 0.05;
+/** B3766 (1), the lead: "the readers' weights (0.299, 0.587, 0.114), as you plan, since the band 1.10 to 1.20 was read with them. The title says so, and the
+ *  page's weights' number (1.203 on the copy) is printed beside as data." No bar stands on this number. */
+const TEETH_OVER_LIP_COPY_PAGE_WEIGHTS = 1.203;
 /** B3215 (4)(b): the copy's upper row, mean Lum over its outline (readers ka7 and tz4: 153 and 155). */
 const ROW_LUM_BAR = 155;
 /** B3270 (2), lead: "Row (b) gets a floor beside its ceiling so that a row darker than the copy reads red too: as lit at
@@ -227,6 +237,8 @@ const STRAY_BAR = 0;
 
 interface Read {
   columns: number;
+  /** (12), B3747 (2): the upper teeth's mean Lum over the lower lip's, by the readers' Lum weights. */
+  teethLip: { teeth: number; lip: number; ratio: number; pageRatio: number; under: string; wide: number; first: number; last: number; top: number; crease: number; box: number[]; lowerColumns: number };
   first: number;
   last: number;
   outlinePx: number;
@@ -439,7 +451,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkBy: [], darkPaintBy: [], darkLitBy: [], darkUnderBy: [], darkInOutline: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 }, leftOut };
+        if (!cols.length) return { teethLip: { teeth: 0, lip: 0, ratio: 0, pageRatio: 0, under: "", wide: 0, first: 0, last: 0, top: 0, crease: 0, box: [0, 0, 0, 0], lowerColumns: 0 }, columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkBy: [], darkPaintBy: [], darkLitBy: [], darkUnderBy: [], darkInOutline: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 }, leftOut };
         // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
         const stray = { px: 0, columns: 0, first: 0, last: 0 };
         for (const c of cols) {
@@ -569,8 +581,65 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           const cc = cols.slice(from, from + a.fallColumns);
           return { light: cc.reduce((q, c) => q + c.light, 0) / Math.max(1, cc.length), tall: cc.reduce((q, c) => q + (c.end - c.top + 1), 0) / Math.max(1, cc.length) };
         };
+        // (12) B3747 (2), the lead: "the upper teeth's mean Lum over the lower lip's mean Lum, on film at the laugh from his face's front, within 0.05 of
+        // the copy's read by the same rule". The rule is reader m2's on sheet m245, written out (pipeline/mouth/teethlip.py reads the copy by it):
+        //   Lum = 0.299 R + 0.587 G + 0.114 B, the readers' weights (the rows above keep the page's 0.2126, 0.7152, 0.0722);
+        //   the upper teeth = the teeth_upper node's outline (the rows' own, B3270 (1)); on the copy, which holds no node, the 4-joined piece of
+        //     teeth-coloured px (hue 17 to 45, sat under 0.47, Lum 90 or over) that is his upper row;
+        //   the opening = the upper teeth and the dark (Lum under 50) of the picture as lit, 8-joined to them inside the box; its width W;
+        //   the lip's top = in each of the opening's 7 middle columns, going down from the opening's lowest px, the row under the first run of
+        //     teeth-coloured px that begins within 0.35 W (his lower row as the picture shows it; the same rule on the copy), under the opening's
+        //     lowest px where the column holds no such run; the median of the 7. Not the teeth_lower node: MEASURED 8:54 and 8:59 AM, Dec 8, on the
+        //     carried heads at the laugh the parts' picture holds no px of that node in those columns (tongue, then px marked skin), though the
+        //     picture as lit shows a lower row there; the print "the parts' picture in those 7 columns" stays beside the row as data;
+        //   the crease = the darkest row (mean Lum of the 7 columns) in the 0.35 W px under the lip's top; the lip's height = crease less top;
+        //   the lip box = the middle fifth of W wide, the middle 0.7 of the lip's height.
+        const lumR = (d: Uint8ClampedArray, x: number, y: number): number => { const i = (y * WW + x) * 4; return 0.299 * d[i]! + 0.587 * d[i + 1]! + 0.114 * d[i + 2]!; };
+        const teethLip = ((): Read["teethLip"] => {
+          let tSum = 0, tPage = 0, lPage = 0; const inOp = new Uint8Array(bw * (y1 - y0)); const stack: number[] = [];
+          for (const c of cols) for (let y = c.top; y <= c.end; y++) { tSum += lumR(lamps, c.x, y); tPage += lum(lamps, c.x, y); inOp[(y - y0) * bw + (c.x - x0)] = 1; stack.push(c.x, y); }
+          while (stack.length) {
+            const py = stack.pop()!, px = stack.pop()!;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = px + dx, ny = py + dy;
+              if ((!dx && !dy) || nx < x0 || nx >= x1 || ny < y0 || ny >= y1 || inOp[(ny - y0) * bw + (nx - x0)] || lumR(lamps, nx, ny) >= 50) continue;
+              inOp[(ny - y0) * bw + (nx - x0)] = 1; stack.push(nx, ny);
+            }
+          }
+          let oFirst = x1, oLast = x0;
+          for (let x = x0; x < x1; x++) for (let y = y0; y < y1; y++) if (inOp[(y - y0) * bw + (x - x0)]) { if (x < oFirst) oFirst = x; if (x > oLast) oLast = x; break; }
+          const wide = oLast - oFirst + 1, mid = (oFirst + oLast) >> 1; const tops: number[] = []; let lowerColumns = 0; const reach = Math.round(0.35 * wide);
+          // a teeth-coloured px, reader m2's rule on sheet m245: hue 17 to 45 degrees, sat (max - min) / max under 0.47, Lum 90 or over, read on the picture as lit
+          const toothy = (x: number, y: number): boolean => {
+            const i = (y * WW + x) * 4, r = lamps[i]!, g = lamps[i + 1]!, b = lamps[i + 2]!, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+            if (mx <= 0) return false;
+            const d = Math.max(mx - mn, 1e-9), hue = 60 * (mx === r ? ((((g - b) / d) % 6) + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4);
+            return hue >= 17 && hue <= 45 && (mx - mn) / Math.max(mx, 1) < 0.47 && 0.299 * r + 0.587 * g + 0.114 * b >= 90;
+          };
+          for (let x = mid - 3; x <= mid + 3; x++) {
+            let open = y0 - 1;
+            for (let y = y1 - 1; y >= y0; y--) if (inOp[(y - y0) * bw + (x - x0)]) { open = y; break; }
+            let y = open + 1; const stop = Math.min(y1, open + 1 + reach);
+            while (y < stop && !toothy(x, y)) y++;
+            if (y < stop) { while (y + 1 < y1 && toothy(x, y + 1)) y++; lowerColumns++; tops.push(y + 1); } else tops.push(open + 1);
+          }
+          tops.sort((p, q) => p - q); const top = tops[3]!; let crease = top, least = Infinity;
+          for (let y = top; y < Math.min(y1, top + reach); y++) { let m = 0; for (let x = mid - 3; x <= mid + 3; x++) m += lumR(lamps, x, y); if (m < least) { least = m; crease = y; } }
+          // no bar: what the parts' picture holds in the 7 columns from the lip's top down the crease's reach, by its colour code (4 red, 2 green, 1 blue) with the mean colour of each
+          const seen = new Map<number, number[]>();
+          for (let x = mid - 3; x <= mid + 3; x++) for (let y = top; y < Math.min(y1, top + reach); y++) {
+            const i = (y * WW + x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+            const g = seen.get(q) ?? [0, 0, 0, 0]; g[0]!++; g[1]! += partsPic[i]!; g[2]! += partsPic[i + 1]!; g[3]! += partsPic[i + 2]!; seen.set(q, g);
+          }
+          const under = [...seen.entries()].sort((p, q) => p[0] - q[0]).map(([q, g]) => `code ${q}: ${g[0]} px at ${Math.round(g[1]! / g[0]!)},${Math.round(g[2]! / g[0]!)},${Math.round(g[3]! / g[0]!)}`).join("; ");
+          const h = crease - top, bx0 = Math.round(mid - wide / 10), bx1 = Math.round(mid + wide / 10), by0 = Math.round(top + 0.15 * h), by1 = Math.round(top + 0.85 * h);
+          let lSum = 0, lPx = 0; for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) { lSum += lumR(lamps, x, y); lPage += lum(lamps, x, y); lPx++; }
+          const teeth = tSum / Math.max(1, outlinePx), lip = lSum / Math.max(1, lPx);
+          return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), pageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3), under, wide, first: oFirst, last: oLast, top, crease, box: [bx0, bx1, by0, by1], lowerColumns };
+        })();
         const lo = few(0), li = few(a.fallPx), ro = few(cols.length - a.fallColumns), ri = few(cols.length - a.fallColumns - a.fallPx);
         return {
+          teethLip,
           fall: { leftOuterLight: +lo.light.toFixed(1), leftInnerLight: +li.light.toFixed(1), rightOuterLight: +ro.light.toFixed(1), rightInnerLight: +ri.light.toFixed(1), leftOuterTall: +lo.tall.toFixed(1), leftInnerTall: +li.tall.toFixed(1), rightOuterTall: +ro.tall.toFixed(1), rightInnerTall: +ri.tall.toFixed(1) },
           edge: { levelRun, fromX: runFromX, y: runY, lowPoints, lows, steps }, corner, black,
           ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1), outerColumns: outer, leftOuterTall: +leftOuter.tall.toFixed(1), rightOuterTall: +rightOuter.tall.toFixed(1) },
@@ -695,11 +764,22 @@ describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_FALL_LEFT_BAR, right: right <= END_FALL_RIGHT_BAR }, `the light at the row's outermost columns stands ${left} (left) and ${right} (right) of the light ${END_FALL_PX} px further in`).toEqual({ left: true, right: true });
     }, 480_000);
+    if (tier === "film") it(`film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum of the lower lip's box (the middle fifth of the opening's width, the middle 0.7 of the lip's height, from under the first run of teeth-coloured px below the opening (hue 17 to 45, sat under 0.47, Lum 90 or over, the 7 middle columns' median) down to the crease; the opening is the outline and the dark of Lum under 50 joined to it; the crease is the darkest row in the 0.35 of the opening's width under the lip's top), within ${TEETH_OVER_LIP_WITHIN} of the copy's ${TEETH_OVER_LIP_COPY} read by the same boxes with the copy's teeth found by their colour (B3747 (2): the bar of a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} withdrawn by the lead and restated as readers m2 and mo2 measured it on sheet m245; B3766 (1): by the page's weights 0.2126, 0.7152, 0.0722 the copy reads ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}, printed beside as data, no bar)`, async () => {
+      const { read: r, seat, head } = await of(tier);
+      const t = r.teethLip, lit = +(r.rowLight * 255).toFixed(1);
+      console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! - BOX.y0} to ${t.box[3]! - BOX.y0} (the opening x ${t.first - BOX.x0} to ${t.last - BOX.x0}, ${t.wide} px wide; the lip's top at y ${t.top - BOX.y0}, under a run of teeth-coloured px in ${t.lowerColumns} of the 7 middle columns; the crease at y ${t.crease - BOX.y0}; the parts' picture in those 7 columns from the lip's top down the crease's reach: ${t.under}): ${t.ratio} against the copy's ${TEETH_OVER_LIP_COPY} within ${TEETH_OVER_LIP_WITHIN}; no bar: by the page's weights ${t.pageRatio} against the copy's ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}; the withdrawn row's number, a mean Lum of ${lit} by the page's weights (the withdrawn bars ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR})`);
+      beside(tier, seat, (s) => `the upper teeth over the lower lip ${s.teethLip.ratio} (${s.teethLip.teeth} over ${s.teethLip.lip}; by the page's weights ${s.teethLip.pageRatio})`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(t.crease - t.top, "the lower lip is at least 6 px tall from its top to its crease").toBeGreaterThanOrEqual(6);
+      expect(Math.abs(t.ratio - TEETH_OVER_LIP_COPY), `the upper teeth stand at ${t.teeth} and the lower lip at ${t.lip}: ${t.ratio} against the copy's ${TEETH_OVER_LIP_COPY}`).toBeLessThanOrEqual(TEETH_OVER_LIP_WITHIN + 1e-9);
+    }, 480_000);
+    else
     it(`${tier}: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B3270 (2))`, async () => {
       const { read: r, seat, head } = await of(tier);
       const lit = +(r.rowLight * 255).toFixed(1), paint = +(r.rowPaint * 255).toFixed(1);
       console.log(`[mouthpage] ${tier} row's light on ${head}: as lit a mean Lum of ${lit} over ${r.outlinePx} px (bars ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR}); no bar: the same px with the paint alone ${paint}, the lit over the paint ${(lit / Math.max(1, paint)).toFixed(2)}`);
       beside(tier, seat, (s) => `the row's light as lit a mean Lum of ${(s.rowLight * 255).toFixed(1)} over ${s.outlinePx} px`);
+      console.log(`[mouthpage] ${tier} teeth over lip on ${head}, no bar on this tier (the row of B3747 (2) is film's): ${r.teethLip.ratio} (teeth ${r.teethLip.teeth}, lip ${r.teethLip.lip}; the lip's top at y ${r.teethLip.top - BOX.y0}, under a run of teeth-coloured px in ${r.teethLip.lowerColumns} of the 7 middle columns; the crease at y ${r.teethLip.crease - BOX.y0}; the parts' picture in those columns from the lip's top down the crease's reach: ${r.teethLip.under})`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ lit, notLighter: lit <= ROW_LUM_BAR, notFarDarker: lit >= ROW_LUM_FLOOR }, `the upper row as lit stands at a mean Lum of ${lit} (its paint alone ${paint})`).toEqual({ lit, notLighter: true, notFarDarker: true });
     }, 480_000);
