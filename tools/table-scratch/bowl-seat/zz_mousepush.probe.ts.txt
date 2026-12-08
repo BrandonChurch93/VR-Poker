@@ -1,0 +1,75 @@
+// Scratch probe (never a row): what the mouse hand's own take moves on its way to the thing, before it holds it.
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
+import { config } from "../src/core/config";
+import { type InputSource, type Vec3 } from "../src/core/world";
+import { mouseHands } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const N = 300;
+const make = () => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const v1 = gameViews["room.v1"];
+  const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+  const aspect = 1280 / 720;
+  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, aspect), aspect, ahead });
+  night.setSource(mouse as unknown as InputSource);
+  night.engine.step(60);
+  return { night, mouse, world: night.engine.world };
+};
+
+describe("zz mousepush", () => {
+  it("prints", () => {
+    const base = make();
+    const ids = base.world.things.list.filter((t) => /^(stack|roll)\.You\./.test(t.id)).map((t) => t.id);
+    console.log(`ZZ44 the player's money as the night lays it: ${base.world.things.list.filter((t) => /^(stack|roll)\.You\./.test(t.id)).map((t) => `${t.id} (${t.p.map((v) => v.toFixed(3)).join(", ")})`).join("; ")}`);
+    const alone: Map<string, Vec3>[] = [];
+    for (let k = 1; k <= N + 61; k++) {
+      base.night.engine.step(1);
+      alone.push(new Map(base.world.things.list.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3])));
+    }
+    for (const id of ids) {
+      const { night, mouse, world } = make();
+      const thing = world.things.list.find((t) => t.id === id);
+      if (!thing) { console.log(`ZZ45 ${id}: not there`); continue; }
+      const home: Vec3 = [thing.p[0], thing.p[1], thing.p[2]];
+      const s = mouse.screenOf(home);
+      if (!s || Math.abs(s[0]) > 1 || Math.abs(s[1]) > 1) { console.log(`ZZ45 ${id} (${thing.kind}): outside the picture as the eyes start (${s ? s.map((v) => v.toFixed(3)).join(", ") : "no place"})`); continue; }
+      let k = 0;
+      const step = (n: number, see: (k: number) => void) => { for (let i = 0; i < n; i++) { night.engine.step(1); k++; see(k); } };
+      mouse.push(world.tick, { type: "move", x: s[0], y: s[1] });
+      const others = new Map<string, number>();
+      let most = 0;
+      let heldAt = -1;
+      let downAt = -1;
+      let firstOther = -1;
+      const see = (kk: number) => {
+        if (heldAt < 0 && (world.hands.right.holds === id || world.hands.left.holds === id)) heldAt = kk;
+        if (heldAt >= 0) return;
+        most = Math.max(most, far3(thing.p, home));
+        const was = alone[kk - 1]!;
+        for (const t of world.things.list) {
+          if (t.id === id) continue;
+          const h = was.get(t.id);
+          if (!h) continue;
+          const d = far3(t.p, h);
+          if (d > 0.0005 && d > (others.get(t.id) ?? 0)) { others.set(t.id, d); if (firstOther < 0) firstOther = kk; }
+        }
+      };
+      step(60, see);
+      mouse.push(world.tick, { type: "down" });
+      downAt = k;
+      step(N, see);
+      const which = world.hands.right.holds === id ? "right" : world.hands.left.holds === id ? "left" : "no";
+      const was = alone[k - 1]!;
+      const o = [...others.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([i, d]) => {
+        const t = world.things.list.find((x) => x.id === i);
+        const h = was.get(i);
+        return `${i} ${(d * 1000).toFixed(1)}${t && h ? ` (ends ${(far3(t.p, h) * 1000).toFixed(1)} from its place in the night alone, where "${t.where}", upright ${(1 - 2 * (t.q[0] ** 2 + t.q[2] ** 2)).toFixed(2)})` : ""}`;
+      });
+      console.log(`ZZ45 ${id} (${thing.kind}) at (${home.map((v) => v.toFixed(3)).join(", ")}), in the picture at (${s.map((v) => v.toFixed(3)).join(", ")}), the mouse pressed on it and kept down ${N} ticks, the page as it is: ${heldAt < 0 ? "NO HAND HAS IT" : `in the ${which} hand ${heldAt - downAt} ticks after the button`}; before the hold it moved ${(most * 1000).toFixed(1)} mm at most; other things over 0.5 mm from where the night alone has them on the same tick, before the hold: ${others.size}${firstOther >= 0 ? `, the first on tick ${firstOther - 60} from the button` : ""} (mm at most: ${o.join("; ") || "none"})`);
+    }
+  }, 900000);
+});

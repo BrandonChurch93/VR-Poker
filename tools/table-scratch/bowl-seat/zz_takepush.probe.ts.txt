@@ -1,0 +1,84 @@
+// Scratch probe (never a row): what the hands' unit's own take moves on its way to the thing, before it holds it.
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { type InputSource, type Vec3 } from "../src/core/world";
+import { scriptedHands, type HandStep } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+
+const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2);
+
+describe("zz takepush", () => {
+  it("prints", () => {
+    const N = 400;
+    const base = startNight({ preset: "night.later", seed: 1987 });
+    {
+      const hands = scriptedHands(config, tablePort, base.engine.ctx.random, []);
+      base.setSource(hands as unknown as InputSource);
+    }
+    base.engine.step(30);
+    const kinds = new Set<string>();
+    const ids: string[] = [];
+    for (const t of base.engine.world.things.list) {
+      if (t.where !== "table" || t.heldBy !== null) continue;
+      if (t.owner !== "You" && t.owner !== undefined && t.owner !== null) continue;
+      if (kinds.has(t.kind)) continue;
+      kinds.add(t.kind);
+      ids.push(t.id);
+    }
+    // the night with no take asked: where every thing is on each tick
+    const alone: Map<string, Vec3>[] = [];
+    for (let k = 1; k <= N; k++) {
+      base.engine.step(1);
+      alone.push(new Map(base.engine.world.things.list.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3])));
+    }
+    const movedAlone = new Set<string>();
+    for (const [id, p] of alone[N - 1]!) { const a = alone[0]!.get(id); if (a && far3(a, p) > 0.0005) movedAlone.add(id); }
+    console.log(`ZZ42 the night with the hands' unit and no take asked, ${N} ticks: ${movedAlone.size} things end over 0.5 mm from where they were on the first tick`);
+    for (const id of ids) for (const hand of ["right", "left"] as const) {
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+      night.setSource(hands as unknown as InputSource);
+      const world = night.engine.world;
+      night.engine.step(30);
+      const thing = world.things.list.find((t) => t.id === id);
+      if (!thing) { console.log(`ZZ43 ${id}, ${hand}: not there`); continue; }
+      const home: Vec3 = [thing.p[0], thing.p[1], thing.p[2]];
+      let heldAt = -1;
+      let most = 0;
+      let firstMoved = -1;
+      const others = new Map<string, number>();
+      let threw = "";
+      let k = 0;
+      try {
+        (hands as unknown as { add(steps: HandStep[]): void }).add([{ do: "take", hand, thing: id }]);
+        for (k = 1; k <= N; k++) {
+          night.engine.step(1);
+          if (world.hands[hand].holds === id) { heldAt = k; break; }
+          const m = far3(thing.p, home);
+          if (m > 0.0005 && firstMoved < 0) firstMoved = k;
+          most = Math.max(most, m);
+          const was = alone[k - 1]!;
+          for (const t of world.things.list) {
+            if (t.id === id) continue;
+            const h = was.get(t.id);
+            if (!h) continue;
+            const d = far3(t.p, h);
+            if (d > 0.0005 && d > (others.get(t.id) ?? 0)) others.set(t.id, d);
+          }
+        }
+      } catch (e) { threw = (e as Error).message.slice(0, 160); }
+      // 120 ticks more, to see where what was moved ends
+      const kEnd = Math.min(N, (heldAt < 0 ? N : heldAt) + 120);
+      for (let j = (heldAt < 0 ? N : heldAt) + 1; j <= kEnd; j++) night.engine.step(1);
+      const was = alone[kEnd - 1]!;
+      const o = [...others.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([i, d]) => {
+        const t = world.things.list.find((x) => x.id === i);
+        const h = was.get(i);
+        return `${i} ${(d * 1000).toFixed(1)}${t && h ? ` (ends ${(far3(t.p, h) * 1000).toFixed(1)} from its place in the night alone, where "${t.where}", upright ${(1 - 2 * (t.q[0] ** 2 + t.q[2] ** 2)).toFixed(2)})` : ""}`;
+      });
+      console.log(`ZZ43 ${id} (${thing.kind}) at (${home.map((v) => v.toFixed(3)).join(", ")}), the ${hand} hand's own take: ${threw ? `THREW ${threw}` : heldAt < 0 ? `NOT HELD in ${N} ticks` : `held ${heldAt} ticks after it was asked`}; before the hold it moved ${(most * 1000).toFixed(1)} mm at most${firstMoved >= 0 ? ` (first on tick ${firstMoved})` : ""}; other things over 0.5 mm from where the night alone has them on the same tick, before the hold: ${others.size} (mm at most: ${o.join("; ") || "none"})`);
+    }
+  }, 900000);
+});

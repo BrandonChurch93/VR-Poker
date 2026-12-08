@@ -1,0 +1,86 @@
+// Scratch probe: the last row of tests/table.struck.test.ts (the roll of quarters taken by the hands' unit and
+// struck on the rail) asked of a bought beer.
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { TABLE, gripPointOf, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const hz = clock.tickHz;
+const railTop = TABLE.feltY + TABLE.railRise;
+const RAIL_Z = (TABLE.feltRadius + TABLE.radius) / 2;
+const NO_TURN: Quat = [0, 0, 0, 1];
+
+describe("zz lvl", () => {
+  it("prints", () => {
+    const AT: [number, number] = [-0.2, 0.42];
+    {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      system.init?.(world, ctx);
+      for (let tick = 0; tick < 5; tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); }
+      const near = world.things.list.map((t) => ({ t, d: Math.sqrt((t.p[0] - AT[0]) ** 2 + (t.p[2] - AT[1]) ** 2) })).sort((a, b) => a.d - b.d).slice(0, 5).map(({ t, d }) => `${t.id} (${t.kind}, size ${kindOf(t.kind).size.join(" x ")}) at (${t.p[0].toFixed(3)}, ${t.p[2].toFixed(3)}), its middle ${(d * 1000).toFixed(0)} mm off`);
+      console.log(`ZZ30 the five things nearest (${AT.join(", ")}) as the table lays itself; felt radius ${TABLE.feltRadius}: ${near.join("; ")}`);
+    }
+    for (const kind of ["beer_bottle", "glass", "whiskey_bottle"]) {
+      const half = kindOf(kind).size[1] / 2;
+      const lay: Vec3 = [AT[0], TABLE.feltY + half, AT[1]];
+      const aim: Vec3 = [lay[0], lay[1] + Math.min(0.01, half), lay[2]];
+      for (const [wayName, points] of [["level from the player's side, 0.25 m", [[aim[0], aim[1], aim[2] + 0.25], aim]], ["level from the east, 0.25 m", [[aim[0] + 0.25, aim[1], aim[2]], aim]], ["from 0.25 m over it", [[aim[0], aim[1] + 0.25, aim[2]], aim]]] as [string, Vec3[]][]) for (const pace of [0.1, 0.2, 0.6]) {
+        const out: string[] = [];
+        for (const wait of [0, 5, 10, 20, 40, 90]) {
+          const world: World = emptyWorld(config, config.seed);
+          const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+          const hands = handsSystem(tablePort);
+          hands.init?.(world, ctx);
+          system.init?.(world, ctx);
+          let wrist: Vec3 = [0.3, 1.1, 0.75];
+          let thing: Thing | null = null;
+          let heldFrom = -1;
+          let movedBeforeClose = 0;
+          let leastUp = 1;
+          let at = 0;
+          let arrived = -1;
+          let closeAt = -1;
+          let gripOff = -1;
+          let firstAt = -1;
+          let off = false;
+          for (let tick = 0; tick < 1200; tick++) {
+            world.tick = tick;
+            if (tick === 3) thing = makeThing(world.things, kind, lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind === "beer_bottle" ? "beer" : kind } });
+            const inputs = stillInputs(tick, config);
+            const gp = gripPointOf({ p: wrist, q: NO_TURN });
+            if (tick >= 10 && arrived < 0) {
+              const want = points[at]!;
+              const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+              const far = Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2);
+              const k = Math.min(1, (at === 0 ? 0.6 : pace) / hz / Math.max(far, 1e-9));
+              wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+              if (k >= 1) { at++; if (at >= points.length) { arrived = tick; closeAt = tick + wait; } }
+            }
+            const closed = closeAt >= 0 && tick >= closeAt;
+            inputs.hands.right = { tracked: true, wrist: { p: wrist, q: NO_TURN }, pinch: closed ? 1 : 0, curl: [0, 0, 0, 0, 0], joints: null };
+            hands.step(world, inputs, tick, ctx);
+            system.step(world, inputs, tick, ctx);
+            const t = thing;
+            if (t) {
+              const moved = Math.sqrt((t.p[0] - lay[0]) ** 2 + (t.p[2] - lay[2]) ** 2);
+              if (moved > 0.0005 && firstAt < 0) { const g2 = gripPointOf({ p: wrist, q: NO_TURN }); firstAt = Math.sqrt((g2[0] - lay[0]) ** 2 + (g2[2] - lay[2]) ** 2); }
+              if (!closed) movedBeforeClose = moved;
+              if (tick === closeAt) { const g2 = gripPointOf({ p: wrist, q: NO_TURN }); gripOff = Math.sqrt((g2[0] - t.p[0]) ** 2 + (g2[2] - t.p[2]) ** 2); }
+              leastUp = Math.min(leastUp, 1 - 2 * (t.q[0] ** 2 + t.q[2] ** 2));
+              if (t.data.offCardM !== undefined) off = true;
+            }
+            if (heldFrom < 0 && world.hands.right.holds === "bought.1") heldFrom = tick;
+            if (closeAt >= 0 && tick > closeAt + 60) break;
+          }
+          out.push(`${wait}: ${heldFrom >= 0 ? `HELD ${heldFrom - closeAt} after` : "NOT HELD"}, pushed ${(movedBeforeClose * 1000).toFixed(1)}, grip ${(gripOff * 1000).toFixed(1)} off${firstAt >= 0 ? `, first moved with the grip ${(firstAt * 1000).toFixed(1)} off` : ""}${leastUp < 0.99 ? `, least upright ${leastUp.toFixed(2)}` : ""}${off ? ", SLID OFF A CARD" : ""}`);
+        }
+        console.log(`ZZ31 ${kind} (size ${kindOf(kind).size.join(" x ")}) standing on the felt at (${AT.join(", ")}), the open right hand's grip point led ${wayName} to ${Math.min(10, half * 1000).toFixed(0)} mm over its middle at ${pace} m/s, a pinch so many ticks after it is there (mm) | ${out.join(" | ")}`);
+      }
+    }
+  }, 300000);
+});
