@@ -4358,7 +4358,7 @@ RED BY NAME, added by the lead's B3983 (1): tests/world.vince.mouthbox film 1 (8
 tests/scene.donnie.mouth-inside film 1 is a UNIT row (my (1437) called it a browser row: my error).
 
 LAID LOCAL, not pushed: c003eb87a8a8c45f5f1128511128cc44d9a5f9e3 = the table's ded45341 (three commits over 8d21e79f, which stays laid as efd8ddfc; four files; no conflict; trailer once; reccheck 0 differ; marks 43). Taken by B446 (STATED by its builder: tsc 0 on a merge with 0d14b368; the three 76.71 / 91.50 / 70.16 s).
-Local over 51255446: 12 first-parent commits to c003eb87 (git log --first-parent --format=%h 51255446..wg-n5 | wc -l).
+Local over 51255446: 11 first-parent commits to c003eb87 (MEASURED 11; this line first read 12, written before the count was printed: my error, mended in the next commit) (git log --first-parent --format=%h 51255446..wg-n5 | wc -l).
 
 The sound's values for the join (STATED by its owner, read on 6189dcc7, written by me only in the link that lays his tip, and seed 1987 only after his read with the men's f81fe18e, B3983 (3)): street off, with the row's file: seed 2 e2a102439332e890 at 67,059 (unmoved); seed 3 8c4ef5b5d9933ec2 at 96,413; seed 1987 ce02366e72ee7eff at 113,921. GAME_ALONE on the join: seed 3 a2783a54a580149d (seeds 2 and 1987 ea2edb93d2ecbb64, d1abd424e7e25f96). Street on (on a scratch merge of c4161835a): seed 2 fd4397abb6f27e6c at 67,079 unmoved; seed 3 1fe516d58ca5864c at 96,453; seed 1987 bd7c4194c24e419f at 113,921. His row needs the street switched off before its first tick once the street lies on the join (that line is mine to write then).
 main on origin read b6e9ca31d08f018ae2d34bf3e65dd188a3a98194 at 12:37 PM by ls-remote (the lead's).
