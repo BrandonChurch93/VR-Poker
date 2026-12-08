@@ -1,0 +1,40 @@
+{
+ "made": "Dec 8, 2026, 3:52 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "caa7644261ca6dbd843c197bbcb19e3518424e35",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the preset played 2065 ticks as the page plays it, seed 1987: one still from the eyes",
+ "tier": "film",
+ "preset": "hand.whole",
+ "format": "1280x720",
+ "handsHover": "as the page is",
+ "idle": {
+  "ticks": 2065,
+  "tick": 4143,
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightWrist": [
+   0.14,
+   0.825,
+   0.52
+  ],
+  "leftHolds": null,
+  "rightHolds": null,
+  "watchUp": false
+ },
+ "pngSha256": "31b74c7776343acc19545c25858435b5b8c7ad469e6394c904a8bd48057bacf6",
+ "picture": "JPEG quality 90 of the still as drawn (the counts were read on the PNG)"
+}
