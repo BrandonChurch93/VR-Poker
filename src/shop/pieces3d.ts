@@ -120,6 +120,9 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   geometry.setDrawRange(0, 0);
   // Where three.js reads the shape's place among other see-through shapes from: the shape's own place (`at`).
   geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1000);
+  // Its box, set here with its sphere: the pieces move every drawing, and neither is made again from them (the
+  // shape is never left out of a drawing for where it is: `frustumCulled` false).
+  geometry.boundingBox = new THREE.Box3(new THREE.Vector3(-1000, -1000, -1000), new THREE.Vector3(1000, 1000, 1000));
   const material = new THREE.ShaderMaterial({
     name,
     uniforms: { first: { value: first }, second: { value: second } },
