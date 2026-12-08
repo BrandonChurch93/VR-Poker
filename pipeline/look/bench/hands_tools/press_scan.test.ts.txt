@@ -19,7 +19,7 @@ it("the press's place: a search", { timeout: 3_000_000 }, async () => {
   const cut = process.env.PRESS_CUT === "1";
   const you = process.env.PRESS_HEAD === "you";
   const floorOff = process.env.PRESS_FLOOR === "off";
-  const reader = await pressReader(tier, Number(process.env.PRESS_RES ?? 0.5), { head: you ? HEAD_AT_YOU : HEAD_AT_CARDS, floorOff });
+  const reader = await pressReader(tier, Number(process.env.PRESS_RES ?? 0.5), { head: you ? HEAD_AT_YOU : HEAD_AT_CARDS, floorOff, ...(process.env.PRESS_EYES === "crown" ? { eyes: "crown" as const } : {}), ...(process.env.PRESS_LEAN ? { crownFromShoulderM: Number(process.env.PRESS_LEAN) } : {}) });
   const lines: string[] = [];
   lines.push(`[press scan] ${cut ? "the cloth cut by reach (0.56 to 1.02 m)" : "no cut: the whole sleeve drawn"}; ${reader.head}`);
   lines.push("(a) the hand's px in view over its px drawn alone; (b) the same of the four fingers' backs; (c) px of the hand inside the cuff in view and of cloth seen from its inside; (d) share of his face's px covered by hand, cuff or sleeve; (e) the elbow below the eyes' height, m (0.20)");

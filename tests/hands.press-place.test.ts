@@ -15,6 +15,17 @@
 // turn as the press leaves it (pipeline/look/bench/hands_tools/head_press.mjs --places crown).
 //
 // MEASURED when written, red first on as it stands: see the rows' own prints.
+//
+// FROM THE SEAT THE FIVE BARS ARE NOT MEETABLE, AND THE TEN ROWS STAY RED BY NAME (the lead's B3782 (1), Dec 8, 2026;
+// no bar moved, no row taken out). The proof is the search's print, pipeline/look/bench/hands_trial_press/
+// scan_print.txt: 480 poses of the palm on the top of his head, on both of the heads the page draws at that tick (his
+// eyes on his cards, his eyes on the player). MEASURED: (a) to (d) are met on both heads by 20 poses and all five by
+// none; in every one of the 20 the forearm hangs within 30 degrees of plumb under the wrist. Why: the top of his
+// head's solid is 0.19 to 0.25 m above the eyes of the seat and the forearm is 0.26 m, so under a palm on his crown
+// the elbow is at best 0.05 to 0.11 m below the eyes' height, against (e)'s 0.20; and the press is 1.4 to 1.6 m from
+// the shoulder over the seat, against an arm of 0.56 m. A player in a headset who presses Sal's head leans or stands
+// to reach it, and his eyes go with him: the press is judged from there (pipeline/look/bench/hands_trial_press/
+// lean_print.txt), and for the seat one row is to stay, the palm held at his drawn scalp, its bar the lead's to set.
 import { describe, expect, it } from "vitest";
 import { PRESS_BARS, pressReader, type PressRow } from "../pipeline/look/bench/hands_tools/press_read";
 import { readTheList } from "../src/sound/testing/listread";

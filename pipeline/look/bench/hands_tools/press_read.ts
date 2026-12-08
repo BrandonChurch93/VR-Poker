@@ -27,7 +27,8 @@ import type { FiveFingers, Inputs, InputSource, Quat, Vec3, World } from "../../
 import { HAND_PART, poseClayHand } from "../../../../src/hands/clay-pose";
 import { cross, norm, qAxis, qConj, qMul, rot } from "../../../../src/hands/math";
 import { palmPointLocal } from "../../../../src/hands/skeleton";
-import { SLEEVE, elbowFor, shoulderFor, type ArmPose } from "../../../../src/hands/sleeve";
+import { REACH } from "../../../../src/hands/reach";
+import { SLEEVE, elbowFor, shoulderFor, shoulderOf, type ArmPose } from "../../../../src/hands/sleeve";
 import { scriptedHands } from "../../../../src/hands/sources/scripted";
 import { tablePort } from "../../../../src/hands/table-port";
 
@@ -62,7 +63,7 @@ const qOfBasis = (x: Vec3, y: Vec3, z: Vec3): Quat => {
   return [q.x, q.y, q.z, q.w];
 };
 export type PressGot = { alone: number; inView: number; behindHead: number; underCuff: number; underSleeve: number; fbAlone: number; fbInView: number; stump: number; inside: number; faceCovered: number; headCovered: number; flat: number; fbFlat: number; insideZ: [number, number] };
-export type PressRow = { a: number; b: number; psi: number; delta: number; bend: number; elbowBelow: number; hang: number; elbow: Vec3; reach: number; drawnTo: number; g: PressGot; A: number; B: number; C: number; D: number; met: number; wristIn: number; wrist: ArmPose };
+export type PressRow = { a: number; b: number; psi: number; delta: number; bend: number; elbowBelow: number; hang: number; fromShoulder: number; elbow: Vec3; reach: number; drawnTo: number; g: PressGot; A: number; B: number; C: number; D: number; met: number; wristIn: number; wrist: ArmPose };
 
 /**
  * The reader: `res` is the picture's size as a share of 1360 x 765 (px are given as px of 1360 x 765). The list is read by the caller before this (readTheList).
@@ -72,14 +73,17 @@ export type PressRow = { a: number; b: number; psi: number; delta: number; bend:
  * `opt.eyes`: "page" (unless given) is the turn of the eyes the page's stills are drawn with (PAGE_EYES_TURN);
  * "night" is the made-up player's own turn at the press's tick.
  */
-export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?: typeof HEAD_AT_CARDS; floorOff?: boolean; eyes?: "page" | "night" } = {}) => {
+export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?: typeof HEAD_AT_CARDS; floorOff?: boolean; eyes?: "page" | "night" | "crown"; crownFromShoulderM?: number } = {}) => {
   const HEAD = opt.head ?? HEAD_AT_CARDS;
   const nums = SLEEVE as unknown as { elbowBelowEyesM: number };
+  // a leaning player (the lead's B3782 (2)): the eyes and the shoulder go `lean` from their places over the seat. The
+  // unit reckons a lean only on its reach flag (src/hands/reach.ts, REACH.on), which is set for the reckoning and put back.
+  let lean: Vec3 | null = null;
   const floored = <T,>(f: () => T): T => {
-    if (!opt.floorOff) return f();
-    const was = nums.elbowBelowEyesM;
-    nums.elbowBelowEyesM = -9;
-    try { return f(); } finally { nums.elbowBelowEyesM = was; }
+    const was = nums.elbowBelowEyesM, wasOn = REACH.on;
+    if (opt.floorOff) nums.elbowBelowEyesM = -9;
+    if (lean) REACH.on = true;
+    try { return f(); } finally { nums.elbowBelowEyesM = was; REACH.on = wasOn; }
   };
   const W = Math.round(1360 * RES), H = Math.round(765 * RES);
   const PX = 1 / (RES * RES);
@@ -107,6 +111,29 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
   } } as unknown as InputSource);
   night.engine.step(420);
   const eye = { p: [...world.hands.head.p] as Vec3, q: (opt.eyes === "night" ? [...world.hands.head.q] : [...PAGE_EYES_TURN]) as Quat };
+  let crownFromShoulder = NaN;
+  if (opt.crownFromShoulderM !== undefined || opt.eyes === "crown") {
+    // the crown: the top of his head's solid along its own most upright axis
+    const ax = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as Vec3[]).map((e) => rot(HEAD.q, e));
+    const k = [0, 1, 2].reduce((b, i) => (Math.abs(ax[i]![1]) > Math.abs(ax[b]![1]) ? i : b), 0);
+    const sg = Math.sign(ax[k]![1]) || 1;
+    const crown: Vec3 = [HEAD.c[0] + ax[k]![0] * sg * HEAD.half[k]!, HEAD.c[1] + ax[k]![1] * sg * HEAD.half[k]!, HEAD.c[2] + ax[k]![2] * sg * HEAD.half[k]!];
+    const S0 = shoulderOf("right", config);
+    if (opt.crownFromShoulderM !== undefined) {
+      // the seat's eye moved along the line toward his crown, the shoulder with it, until the crown stands D from the shoulder
+      const u = norm([crown[0] - eye.p[0], crown[1] - eye.p[1], crown[2] - eye.p[2]]);
+      const w: Vec3 = [crown[0] - S0[0], crown[1] - S0[1], crown[2] - S0[2]];
+      const wu = dot(w, u), disc = wu * wu - dot(w, w) + opt.crownFromShoulderM * opt.crownFromShoulderM;
+      const t = disc >= 0 ? wu - Math.sqrt(disc) : wu; // no place on the line as near as asked: the nearest
+      lean = [u[0] * t, u[1] * t, u[2] * t];
+      eye.p = [eye.p[0] + lean[0], eye.p[1] + lean[1], eye.p[2] + lean[2]];
+    }
+    crownFromShoulder = Math.hypot(crown[0] - S0[0] - (lean?.[0] ?? 0), crown[1] - S0[1] - (lean?.[1] ?? 0), crown[2] - S0[2] - (lean?.[2] ?? 0));
+    if (opt.eyes === "crown") {
+      const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(...eye.p), new THREE.Vector3(...crown), new THREE.Vector3(0, 1, 0)));
+      eye.q = [q.x, q.y, q.z, q.w];
+    }
+  }
   const restQ = [...world.hands.right.wrist.q] as Quat;
   const curl = [0, 1, 2, 3, 4].map((i) => Math.max(0, Math.min(1, world.hands.right.curl?.[i] ?? 0))) as unknown as FiveFingers;
   const pinch = Math.max(0, Math.min(1, world.hands.right.pinch ?? 0));
@@ -141,7 +168,7 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     let q = qOfBasis(x, N, z);
     if (delta) q = qMul(qAxis(x, rad(delta)), q);
     const pp = rot(q, palmPointLocal("right"));
-    return { p: [P[0] - pp[0], P[1] - pp[1], P[2] - pp[2]], q, heads: [{ c: HEAD.c, r: Math.max(...HEAD.half), q: HEAD.q, half: HEAD.half }] };
+    return { p: [P[0] - pp[0], P[1] - pp[1], P[2] - pp[2]], q, heads: [{ c: HEAD.c, r: Math.max(...HEAD.half), q: HEAD.q, half: HEAD.half }], ...(lean ? { lean } : {}) };
   };
 
   // ---- the head's picture from the seat, once: depth, and which px are his face (below the forehead line) ----
@@ -332,7 +359,8 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     }
     return out;
   };
-  const rowOf = (name: [number, number, number, number], wrist: ArmPose, withFlat: boolean, CUT = false): PressRow => floored(() => {
+  const rowOf = (name: [number, number, number, number], wrist0: ArmPose, withFlat: boolean, CUT = false): PressRow => floored(() => {
+    const wrist: ArmPose = lean ? { ...wrist0, lean } : wrist0;
     const e = elbowFor("right", wrist, config);
     const toElbow = norm([e.elbow[0] - wrist.p[0], e.elbow[1] - wrist.p[1], e.elbow[2] - wrist.p[2]]);
     const bend = deg(Math.acos(Math.max(-1, Math.min(1, dot(rot(wrist.q, [0, 0, 1]), toElbow)))));
@@ -346,17 +374,19 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     const met = (A >= 0.6 ? 1 : 0) + (B >= 0.5 ? 1 : 0) + (C === 0 ? 1 : 0) + (D <= 0.1 ? 1 : 0) + (elbowBelow >= 0.2 || drawnTo <= CUFF_M + 1e-9 ? 1 : 0);
     // how far the forearm's line stands from plumb down under the wrist, degrees: 0 is a forearm that hangs
     const hang = deg(Math.acos(Math.max(-1, Math.min(1, -toElbow[1]))));
-    return { a: name[0], b: name[1], psi: name[2], delta: name[3], bend, elbowBelow, hang, elbow: [e.elbow[0], e.elbow[1], e.elbow[2]], reach, drawnTo, g, A, B, C, D, met, wristIn: 1 - Math.hypot(...wl), wrist };
+    // how far the forearm's line stands from the line from the wrist to the shoulder, degrees: 0 is an arm stretched out from the shoulder
+    const fromShoulder = deg(Math.acos(Math.max(-1, Math.min(1, dot(toElbow, norm([sh[0] - wrist.p[0], sh[1] - wrist.p[1], sh[2] - wrist.p[2]]))))));
+    return { a: name[0], b: name[1], psi: name[2], delta: name[3], bend, elbowBelow, hang, fromShoulder, elbow: [e.elbow[0], e.elbow[1], e.elbow[2]], reach, drawnTo, g, A, B, C, D, met, wristIn: 1 - Math.hypot(...wl), wrist };
   });
   const show = (r: PressRow): string =>
     `fwd ${String(r.a).padStart(3)} side ${String(r.b).padStart(3)} turn ${String(r.psi).padStart(4)} heel ${String(r.delta).padStart(3)} | wrist bent ${r.bend.toFixed(0).padStart(3)} | (a) ${r.A.toFixed(3)} of ${String(Math.round(r.g.alone * PX)).padStart(5)} px` +
     ` | (b) ${r.B.toFixed(3)} of ${String(Math.round(r.g.fbAlone * PX)).padStart(4)}${r.g.fbFlat ? ` (flat on the back ${Math.round(r.g.fbFlat * PX)})` : ""} | (c) ${String(Math.round(r.C)).padStart(5)} (hand in the cuff ${Math.round(r.g.stump * PX)}, cloth's inside ${Math.round(r.g.inside * PX)}${r.g.inside ? `, its place ${r.g.insideZ[0].toFixed(3)} to ${r.g.insideZ[1].toFixed(3)} m from the wrist` : ""})` +
-    ` | (d) ${r.D.toFixed(3)} | (e) ${r.elbowBelow.toFixed(3)} | forearm ${r.hang.toFixed(0).padStart(3)} from plumb | met ${r.met} of 5 | hidden: head ${Math.round(r.g.behindHead * PX)}, cuff ${Math.round(r.g.underCuff * PX)}, sleeve ${Math.round(r.g.underSleeve * PX)} | reach ${r.reach.toFixed(3)} | wrist ${r.wrist.p.map((x) => x.toFixed(3)).join(",")} q ${r.wrist.q.map((x) => x.toFixed(4)).join(",")}${r.wristIn > 0 ? ` | wrist in the solid ${r.wristIn.toFixed(2)}` : ""}`;
+    ` | (d) ${r.D.toFixed(3)} | (e) ${r.elbowBelow.toFixed(3)} | forearm ${r.hang.toFixed(0).padStart(3)} from plumb, ${r.fromShoulder.toFixed(0).padStart(3)} from the line to the shoulder | met ${r.met} of 5 | hidden: head ${Math.round(r.g.behindHead * PX)}, cuff ${Math.round(r.g.underCuff * PX)}, sleeve ${Math.round(r.g.underSleeve * PX)} | reach ${r.reach.toFixed(3)} | wrist ${r.wrist.p.map((x) => x.toFixed(3)).join(",")} q ${r.wrist.q.map((x) => x.toFixed(4)).join(",")}${r.wristIn > 0 ? ` | wrist in the solid ${r.wristIn.toFixed(2)}` : ""}`;
   const standsWrist: ArmPose = { p: STANDS_WRIST, q: restQ, heads: [{ c: HEAD.c, r: Math.max(...HEAD.half), q: HEAD.q, half: HEAD.half }] };
   const bendOf = (wrist: ArmPose): number => floored(() => {
     const e = elbowFor("right", wrist, config);
     return deg(Math.acos(Math.max(-1, Math.min(1, dot(rot(wrist.q, [0, 0, 1]), norm([e.elbow[0] - wrist.p[0], e.elbow[1] - wrist.p[1], e.elbow[2] - wrist.p[2]]))))));
   });
-  const head = `his head with his eyes on ${HEAD === HEAD_AT_YOU ? "the player" : HEAD === HEAD_AT_CARDS ? "his cards" : "(a head given)"}${opt.floorOff ? "; THE ELBOW'S FLOOR SET ASIDE (a print only)" : ""}; tier ${TIER}, ${W} x ${H} (px given as px of 1360 x 765); the eyes ${eye.p.map((x) => x.toFixed(3)).join(", ")}, turned ${deg(2 * Math.asin(-eye.q[0])).toFixed(1)} degrees down (${opt.eyes === "night" ? "the made-up player's" : "the page's stills'"}); the hand's curls ${[...(curl as unknown as number[])].map((x) => x.toFixed(2)).join(" ")}, pinch ${pinch.toFixed(2)}, around ${around.toFixed(2)}; his head's solid in the picture ${Math.round(headPx * PX)} px, his face (below the forehead line, ${FOREHEAD_UNDER_CROWN_M} m under the crown) ${Math.round(facePx * PX)} px; hand's triangles: four fingers ${fingerTris}, their backs ${fbTris}, inside the cuff ${stumpTris}; the cuff's rim at z ${rimZ.toFixed(4)} to ${rimFar.toFixed(4)} round the wrist`;
-  return { eye, standsWrist, wristOf, rowOf, maskOf, show, bendOf, head, W, H };
+  const head = `his head with his eyes on ${HEAD === HEAD_AT_YOU ? "the player" : HEAD === HEAD_AT_CARDS ? "his cards" : "(a head given)"}${opt.floorOff ? "; THE ELBOW'S FLOOR SET ASIDE (a print only)" : ""}; tier ${TIER}, ${W} x ${H} (px given as px of 1360 x 765); the eyes ${eye.p.map((x) => x.toFixed(3)).join(", ")}, turned ${deg(2 * Math.asin(-eye.q[0])).toFixed(1)} degrees down (${opt.eyes === "night" ? "the made-up player's" : opt.eyes === "crown" ? "turned to look at his crown" : "the page's stills'"})${lean ? `; A LEANING PLAYER (a print only): eyes and shoulder moved ${lean.map((x) => x.toFixed(3)).join(", ")} (${Math.hypot(...lean).toFixed(3)} m) along the line from the seat's eyes to his crown, the crown ${crownFromShoulder.toFixed(3)} m from the shoulder (asked ${opt.crownFromShoulderM})` : ""}; the hand's curls ${[...(curl as unknown as number[])].map((x) => x.toFixed(2)).join(" ")}, pinch ${pinch.toFixed(2)}, around ${around.toFixed(2)}; his head's solid in the picture ${Math.round(headPx * PX)} px, his face (below the forehead line, ${FOREHEAD_UNDER_CROWN_M} m under the crown) ${Math.round(facePx * PX)} px; hand's triangles: four fingers ${fingerTris}, their backs ${fbTris}, inside the cuff ${stumpTris}; the cuff's rim at z ${rimZ.toFixed(4)} to ${rimFar.toFixed(4)} round the wrist`;
+  return { eye, standsWrist, wristOf, rowOf, maskOf, show, bendOf, head, W, H, lean, crownFromShoulder };
 };
