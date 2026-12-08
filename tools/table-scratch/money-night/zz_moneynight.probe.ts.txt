@@ -1,0 +1,82 @@
+// scratch probe, not a test of the repo
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+
+const ID = "money.drop";
+const reader = (world: World) => {
+  let seen = 0;
+  const landings: string[] = [];
+  const sounds: string[] = [];
+  let mostOnATick = 0;
+  return {
+    read(i: number) {
+      let here = 0;
+      for (const h of world.things.happened) {
+        if (h.what !== "landed") continue;
+        const t = world.things.list.find((x) => x && x.id === h.id);
+        if (!t || !["stack", "bill", "roll"].includes(t.kind)) continue;
+        landings.push(`${i}: ${t.kind} ${h.id} on ${h.on} ${(h.speed ?? 0).toFixed(2)} m/s`);
+      }
+      const ev = world.sound.events;
+      for (let k = seen; k < ev.length; k++) if (ev[k]!.id === ID) { sounds.push(`${i}: gain ${ev[k]!.gain.toFixed(3)}`); here++; }
+      seen = ev.length;
+      mostOnATick = Math.max(mostOnATick, here);
+    },
+    out: () => ({ landings, sounds, mostOnATick }),
+  };
+};
+
+describe("zz money.drop in a night", () => {
+  it("N1 a night played by the game's own player, no hands' script: how often money.drop sounds", () => {
+    for (const [preset, seed, ticks] of [["night.first", 2, 7200], ["night.later", 1987, 7200]] as const) {
+      const night = startNight({ preset, seed });
+      const world = night.engine.world;
+      const r = reader(world);
+      for (let i = 0; i < ticks; i++) { night.engine.step(1); r.read(i); }
+      const o = r.out();
+      console.log(`ZZMONEY N1 ${preset} seed ${seed}, ${ticks} ticks: money landed rows ${o.landings.length} (${o.landings.slice(0, 6).join("; ") || "none"}); money.drop sounded ${o.sounds.length} times, most on one tick ${o.mostOnATick} (${o.sounds.slice(0, 6).join("; ") || "none"}); sound rows in all ${world.sound.events.length}`);
+    }
+  }, 120000);
+  it("N2 a night by the hands' unit: a stack and the roll taken and tossed, and a stack put down", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+    night.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w) } as unknown as InputSource);
+    night.engine.step(30);
+    const mine = world.things.list.filter((t) => t && t.owner === "You" && ["stack", "roll", "bill"].includes(t.kind) && t.where === "table");
+    console.log(`ZZMONEY N2 the player's money on the table at tick 30: ${mine.map((t) => `${t.kind} ${t.id}`).join(", ") || "none"}`);
+    const r = reader(world);
+    let i = 0;
+    const play = (n: number, what: string, id: string, side: "left" | "right" = "right") => {
+      const before = r.out();
+      const l0 = before.landings.length, s0 = before.sounds.length;
+      let held = 0;
+      for (let k = 0; k < n; k++, i++) { night.engine.step(1); r.read(i); if (world.hands[side].holds === id) held++; }
+      const o = r.out();
+      const t = world.things.list.find((x) => x && x.id === id);
+      console.log(`ZZMONEY N2 ${what}: held ${held} of ${n} ticks; money landed rows ${o.landings.slice(l0).join("; ") || "none"}; money.drop sounded ${o.sounds.slice(s0).join("; ") || "not at all"}; it ends where "${t?.where}" at (${t?.p.map((v) => v.toFixed(3)).join(", ")})`);
+    };
+    const stack = mine.find((t) => t.kind === "stack");
+    const roll = mine.find((t) => t.kind === "roll");
+    if (stack) {
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "toss", hand: "right", toward: [0, 0.1] }, { do: "rest", hand: "right" }]);
+      play(420, `the stack ${stack.id} taken and tossed toward (0, 0.1)`, stack.id);
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "put", hand: "right", at: [0.1, 0.3] }, { do: "rest", hand: "right" }]);
+      play(420, `the stack ${stack.id} taken and put at (0.1, 0.3)`, stack.id);
+      hands.add([{ do: "take", hand: "right", thing: stack.id }, { do: "drop", hand: "right" }, { do: "rest", hand: "right" }]);
+      play(420, `the stack ${stack.id} taken and dropped where the hand is`, stack.id);
+    }
+    if (roll) {
+      hands.add([{ do: "take", hand: "left", thing: roll.id }, { do: "toss", hand: "left", toward: [0, 0.1] }, { do: "rest", hand: "left" }]);
+      play(420, `the roll ${roll.id} taken by the left hand and tossed toward (0, 0.1)`, roll.id, "left");
+      hands.add([{ do: "take", hand: "left", thing: roll.id }, { do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
+      play(420, `the roll ${roll.id} taken by the left hand and dropped where the hand is`, roll.id, "left");
+    }
+    const o = r.out();
+    console.log(`ZZMONEY N2 in all: ${o.landings.length} money landed rows, money.drop sounded ${o.sounds.length} times, most on one tick ${o.mostOnATick}`);
+  }, 120000);
+});

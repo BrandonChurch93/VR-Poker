@@ -1,0 +1,19 @@
+money.drop in a night: a print, no bar. Dec 8, 2026, 9:48 to 9:50 AM MT.
+Read on agent/blender-table 259a93fa (code as b4036210, money.drop in), beside nothing else; no time read. Headset: UNKNOWN.
+
+== first run (N1 two nights by the game's own player; N2 by the hands' unit, the roll asked of the right hand)
+ZZMONEY N1 night.first seed 2, 7200 ticks: money landed rows 3 (3394: stack stack.Donnie.14 on felt 0.00 m/s; 3424: stack stack.Vince.14 on felt 0.00 m/s; 3454: stack stack.Sal.14 on felt 0.00 m/s); money.drop sounded 0 times, most on one tick 0 (none); sound rows in all 127
+ZZMONEY N1 night.later seed 1987, 7200 ticks: money landed rows 3 (223: stack stack.Donnie.14 on felt 0.00 m/s; 253: stack stack.Vince.14 on felt 0.00 m/s; 283: stack stack.Sal.14 on felt 0.00 m/s); money.drop sounded 0 times, most on one tick 0 (none); sound rows in all 110
+ZZMONEY N2 the player's money on the table at tick 30: stack stack.You.0, stack stack.You.1, stack stack.You.2, stack stack.You.3, stack stack.You.4, stack stack.You.5, stack stack.You.6, stack stack.You.7, stack stack.You.8, stack stack.You.9, stack stack.You.10, stack stack.You.11, stack stack.You.12, stack stack.You.13, stack stack.You.14, roll roll.You.0
+ZZMONEY N2 the stack stack.You.0 taken and tossed toward (0, 0.1): held 90 of 420 ticks; money landed rows 140: stack stack.You.0 on felt 1.48 m/s; 193: stack stack.Donnie.14 on felt 0.00 m/s; 223: stack stack.Vince.14 on felt 0.00 m/s; 253: stack stack.Sal.14 on felt 0.00 m/s; money.drop sounded 140: gain 0.951; it ends where "table" at (0.015, 0.743, 0.057)
+ZZMONEY N2 the stack stack.You.0 taken and put at (0.1, 0.3): held 71 of 420 ticks; money landed rows 538: stack stack.You.0 on felt 0.62 m/s; money.drop sounded 538: gain 0.393; it ends where "table" at (0.174, 0.743, 0.300)
+ZZMONEY N2 the stack stack.You.0 taken and dropped where the hand is: held 36 of 420 ticks; money landed rows 915: stack stack.You.0 on felt 0.64 m/s; money.drop sounded 915: gain 0.412; it ends where "table" at (0.174, 0.743, 0.300)
+ZZMONEY N2 the roll roll.You.0 taken and tossed toward (0, 0.1): held 0 of 420 ticks; money landed rows none; money.drop sounded not at all; it ends where "table" at (-0.234, 0.767, 0.238)
+ZZMONEY N2 in all: 6 money landed rows, money.drop sounded 3 times, most on one tick 1
+      Tests  2 passed (2)
+
+== second run, N2 again with the roll asked of the left hand (its last three lines)
+ZZMONEY N2 the roll roll.You.0 taken by the left hand and tossed toward (0, 0.1): held 80 of 420 ticks; money landed rows 1382: roll roll.You.0 on felt 1.39 m/s; 1404: roll roll.You.0 on felt 0.49 m/s; 1552: stack stack.You.13 on felt 0.00 m/s; 1553: stack stack.Sal.14 on felt 0.00 m/s; 1555: stack stack.Vince.14 on felt 0.00 m/s; 1558: stack stack.Donnie.14 on felt 0.00 m/s; 1562: stack stack.You.0 on felt 0.00 m/s; money.drop sounded 1382: gain 0.878; 1404: gain 0.363; it ends where "table" at (0.124, 0.773, -0.279)
+ZZMONEY N2 the roll roll.You.0 taken by the left hand and dropped where the hand is: held 0 of 420 ticks; money landed rows 1748: stack stack.Vince.12 on felt 0.00 m/s; 1983: stack stack.Sal.12 on felt 0.00 m/s; money.drop sounded not at all; it ends where "table" at (0.106, 0.773, -0.475)
+ZZMONEY N2 in all: 15 money landed rows, money.drop sounded 5 times, most on one tick 1
+      Tests  1 passed | 1 skipped (2)
