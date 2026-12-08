@@ -1140,6 +1140,37 @@ describe("Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is
 });
 
 /**
+ * B3542 (1): the frame of line A6.79 where the jaw is open widest (frame 119, jawOpen 0.3412 and no viseme_aa) has a row of its own. The
+ * same reading as the row above (chin_px_by_part.py --line --frames on neck_probe.mjs's dump of the page): the body's px drawn before the
+ * chin's skin, or less than 2 mm behind it. Bar 0. Red first on the pair in hand: rough at the page's largest downward pitch.
+ */
+describe("Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3542 (1))", () => {
+  const LOOKS = [["widestSpeech", "the frame's own pitch"], ["cards+widestSpeech", "the look at his cards"], ["you+widestSpeech", "held on the player"], ["down+widestSpeech", "the page's largest downward pitch"]];
+  for (const tier of ["film", "rough"]) {
+    const file = `${DIR}/chin_px_at_line_A6.79_${tier}.json`;
+    const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    for (const [pose, says] of LOOKS) {
+      for (const fov of [26.3, 70]) {
+        it(`${tier}, ${says}, line A6.79 frame 119, ${fov} handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind`, () => {
+          expect(doc, `no chin_px_at_line_A6.79_${tier}.json`).toBeTruthy();
+          const row = doc.poses.find((x) => x.pose === pose && x.fovDeg === fov);
+          expect(row, `no row for ${pose} at ${fov}`).toBeTruthy();
+          const n = row.otherFacesLaidAtThisLook?.["line A6.79 frame 119"]?.counted;
+          console.log(`donnie tripo head, ${tier}, ${says}, ${fov}, line A6.79 frame 119: ${n} px counted (bar 0); head sha256 ${String(doc.headSha256).slice(0, 8)}, laid: ${typeof doc.laid === "string" ? doc.laid : `a trial, ${doc.laid.sha256.slice(0, 8)}`}`);
+          expect(doc.headSha256).toBe(own);
+          expect(doc.laid).toBe("the head file itself");
+          expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+          expect(doc.leastMm).toBe(2);
+          expect(doc.line.sha256).toBe(createHash("sha256").update(readFileSync("public/faces/A6.79.json")).digest("hex"));
+          expect(n).toBe(0);
+        });
+      }
+    }
+  }
+});
+
+/**
  * B2072 (2), (3): on the trial under his disc both readers read one eye as standing wider open, with white on both sides. The row, on
  * the file, at rest, straight from the front, flat: eye_opening.py reads where each ball shows through the lids (eye_ground.py's own
  * rule) and his painted eye's reach in Brandon's file (only read, never in git), and writes eye_opening_on_the_file.json with each head
