@@ -34,8 +34,10 @@ const seed = Number(a.flag("seed", "1987"));
 const hold = Number(a.flag("hold", "40"));
 const places = a.flag("places", "crown,temple,nape").split(",").map((p) => (p === "brow" ? "forehead" : p));
 const faceUpDeg = Number(a.flag("face-up", "10"));
+// --floor off: a trial's flag of the page (?handsElbowFloorOff=1, src/hands/reach.ts): the elbow's floor under the eyes set aside
+const floorOff = a.flag("floor", "on") === "off";
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
-const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
+const made = { ...record({}), ...(floorOff ? { pageFlag: "handsElbowFloorOff=1 (a trial: the elbow's floor under the eyes set aside)" } : {}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
 
 /** In the page: the night from its start, the wrist led to the place and held; returns the numbers and the close camera. */
@@ -169,7 +171,7 @@ const press = async (page, place, again) =>
   }, { place, again, man, seed, preset, hold, faceUpDeg });
 
 let code = 0;
-const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed) } });
+const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed), ...(floorOff ? { handsElbowFloorOff: "1" } : {}) } });
 try {
   const fresh = await press(page, "crown", false);
   if (fresh.error) throw new Error(fresh.error);

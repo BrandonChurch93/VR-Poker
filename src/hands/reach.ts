@@ -58,6 +58,13 @@ export const REACH: {
  * with the flag on (real table, seed 2, the keys' two rows of the last stroke): Sal's glass moved 78.21 mm. Not a
  * row of the game while the flag is off; it becomes one, with its test, in the commit that turns the flag on.
  */
+/**
+ * A TRIAL, OFF UNLESS ASKED, CARRIED NOWHERE (the lead's B3758; ruling B650 (2) stands): `?handsElbowFloorOff=1` in a
+ * page's address or VRPOKER_HANDS_ELBOW_FLOOR_OFF=1 sets the elbow's floor under the eyes aside (src/hands/sleeve.ts,
+ * SLEEVE.elbowBelowEyesM), so the lead can see in a still what a forearm draws that runs from a wrist above the
+ * eyes' height toward the seat's elbow. Off, nothing reads it.
+ */
+export const ELBOW_FLOOR_TRIAL: { off: boolean } = { off: asked("ELBOW_FLOOR_OFF", "handsElbowFloorOff") };
 export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
 /**
  * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the
