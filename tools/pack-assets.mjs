@@ -93,33 +93,76 @@ export const packDistAssets = ({ distDir, commitSha }) => {
   const packsDir = join(distDir, "packs");
   mkdirSync(packsDir, { recursive: true });
 
-  // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into 1 content-hashed JSON file.
+  const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
+  const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+  const isFirstNightId = (id) => {
+    const block = id.split(".")[0];
+    return FIRST_NIGHT_PARTS.has(block[0]) || FIRST_NIGHT_BLOCKS.has(block);
+  };
+
+  // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into two content-hashed JSON packs:
+  //    - packs/faces.<hash>.json: index + first-night rows + first-night laugh sidecars (needed before Sit down)
+  //    - packs/faces-later.<hash>.json: later-night rows + later-night laugh sidecars (loaded after Sit down)
+  //    Strips non-laugh sidecars and unused provenance fields (readPerformance / readLaughSound parity preserved).
   const facesDir = join(distDir, "faces");
   const indexPath = join(facesDir, "index.json");
   let facesRel = null;
+  let facesLaterRel = null;
   let packedFaceCount = 0;
   let packedSidecarCount = 0;
   if (existsSync(indexPath)) {
     const index = JSON.parse(readFileSync(indexPath, "utf8"));
-    const rows = {};
+    const trimRow = (raw) => {
+      if (!raw || typeof raw !== "object") return raw;
+      const out = { ...raw };
+      delete out.made;
+      if (out.timing && typeof out.timing === "object") {
+        out.timing = {
+          from: out.timing.from,
+          checked: out.timing.checked,
+        };
+      }
+      return out;
+    };
+    const firstRows = {};
+    const laterRows = {};
     for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) {
       const base = relative(facesDir, file);
       if (base === "index.json") continue;
       const id = base.replace(/\.json$/, "");
-      rows[id] = JSON.parse(readFileSync(file, "utf8"));
+      const row = trimRow(JSON.parse(readFileSync(file, "utf8")));
+      if (isFirstNightId(id)) firstRows[id] = row;
+      else laterRows[id] = row;
       packedFaceCount++;
     }
     const sidecars = {};
     const opusDir = join(distDir, "audio", "opus");
     for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) {
-      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.ogg.json" or "audio/opus/voice/F1.01.json"
-      sidecars[key] = JSON.parse(readFileSync(file, "utf8"));
+      const raw = JSON.parse(readFileSync(file, "utf8"));
+      if (
+        !raw ||
+        typeof raw !== "object" ||
+        !Array.isArray(raw.bursts) ||
+        raw.bursts.length === 0 ||
+        !Array.isArray(raw.level30) ||
+        raw.level30.length === 0
+      ) {
+        continue;
+      }
+      const trimmed = { bursts: raw.bursts, level30: raw.level30 };
+      if (typeof raw.seconds === "number" && raw.seconds > 0) trimmed.seconds = raw.seconds;
+      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.json"
+      sidecars[key] = trimmed;
       packedSidecarCount++;
     }
-    const buf = Buffer.from(JSON.stringify({ v: 1, index, rows, sidecars }));
-    const hash = sha8(buf);
-    facesRel = `packs/faces.${hash}.json`;
-    writeFileSync(join(distDir, facesRel), buf);
+    const firstBuf = Buffer.from(JSON.stringify({ v: 1, index, rows: firstRows, sidecars }));
+    facesRel = `packs/faces.${sha8(firstBuf)}.json`;
+    writeFileSync(join(distDir, facesRel), firstBuf);
+
+    const laterBuf = Buffer.from(JSON.stringify({ v: 1, rows: laterRows, sidecars: {} }));
+    facesLaterRel = `packs/faces-later.${sha8(laterBuf)}.json`;
+    writeFileSync(join(distDir, facesLaterRel), laterBuf);
+
     // Remove unpacked duplicates from dist/ so dist/ stays lean.
     for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) rmSync(file);
     for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) rmSync(file);
@@ -217,9 +260,10 @@ export const packDistAssets = ({ distDir, commitSha }) => {
 
   const sizes = {};
   if (facesRel) sizes[facesRel] = statSync(join(distDir, facesRel)).size;
+  if (facesLaterRel) sizes[facesLaterRel] = statSync(join(distDir, facesLaterRel)).size;
   if (audioIndexRel) sizes[audioIndexRel] = statSync(join(distDir, audioIndexRel)).size;
   for (const rel of audioPacks) sizes[rel] = statSync(join(distDir, rel)).size;
-  // Expected cold-load bytes for the loading bar: faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
+  // Expected cold-load bytes for the loading bar: first-night faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
   const totalBytes =
     (facesRel ? sizes[facesRel] : 0) +
     (audioIndexRel ? sizes[audioIndexRel] : 0) +
@@ -229,6 +273,7 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     v: 1,
     commit: commitSha,
     faces: facesRel,
+    facesLater: facesLaterRel,
     audioIndex: audioIndexRel,
     audioPacks,
     sizes,

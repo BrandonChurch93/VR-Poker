@@ -39,6 +39,7 @@ const BROWSER_TESTS = [
   "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.b2821.test.ts",
+  "tests/page.b3131-idlewire.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
