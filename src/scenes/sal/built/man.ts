@@ -234,6 +234,11 @@ export interface Shown {
   look: number;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
+  /**
+   * The mix he was posed from, null where `now` alone posed him: the pose under the chain and the poses laid over
+   * it, newest first, each laid over the mix below it by its weight. The row of ./plan.ts reads it (B2923 (3)).
+   */
+  mix: { base: Now; chain: { pose: Now; weight: number }[] } | null;
 }
 export interface BuiltSal {
   /** Everything of his hangs under this; place it in the room with `seatSal`. */
@@ -252,6 +257,12 @@ export interface BuiltSal {
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
+  /**
+   * True where two steps are the same pose (every bone within 0.1 mm and the same turn, and his right hand's rest
+   * weight the same): what the mix asks before it eases a start. For `npm run sal:headsteps`, which writes it down
+   * for code that holds no file (B2923 (3)). It leaves the bones posed at one of the two.
+   */
+  posesMatch(a: Now, b: Now): boolean;
   /** Disposes every geometry, material, and owned texture under `root` and detaches it from its parent. */
   dispose(): void;
 }
@@ -304,6 +315,7 @@ const DISPOSED_SHOWN: Shown = {
   cigar: "head",
   look: 1,
   order: [],
+  mix: null,
 };
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -2252,7 +2264,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
-    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };
+    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };
   };
 
   const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
@@ -2309,7 +2321,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.parent?.remove(root);
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, posesMatch, dispose };
   return man;
 };
 
