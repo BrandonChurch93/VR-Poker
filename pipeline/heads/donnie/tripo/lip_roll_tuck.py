@@ -8,6 +8,14 @@ Rest points, normals, triangles and every other shape are written as they were (
 
     python3 -B lip_roll_tuck.py --tier film --glb donnie-head.film.glb --out /dev/shm/x.glb [--report r.json]
 
+Two later arguments (none given: the tool writes what it wrote before, byte for byte). --foot-both-sides: the foot line at x
+is the LOWER of its own and the one at -x. The lip's forward-looking points stand thin near the corners (4 in the 6 mm round
+x -42 against 9 round x 42 on film), so one side's foot was read 2.4 mm higher than the other's there and the roll raised past
+the lip's lit band (reader tz4 on sheet m249: the band cut through at a corner).
+--face-x-in A --face-x-out B: the step is whole where the point stands within A mm of the head's middle IN THE FACE, none
+beyond B (the upper teeth of the fitted file stand on x -33.7 to 33.3 mm: outside them no tooth stands behind the roll, and
+raising it shows the lining).
+
 In the head's own frame, mm, y up, z forward, x to his left. IN THE FACE means: rest place + the face's shapes at their weights.
   the upper side   a point of the draw head (the hair, _PART 6, left out) that jawOpen 1 lowers by less than 15 mm, with rest y
                    from --y-low (-93) to --y-high (-70), rest |x| <= --x-out (40), and in the face within --z-back (14) mm in z
@@ -28,7 +36,8 @@ import glbedit, glbio
 LAUGH = {"jawOpen": 0.6, "mouthSmileLeft": 1, "mouthSmileRight": 1, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75, "mouthLowerDownLeft": 1, "mouthLowerDownRight": 1, "mouthUpperUpLeft": 0.25, "mouthUpperUpRight": 0.25}
 ap = argparse.ArgumentParser(); ap.add_argument('--tier', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--report', default=''); ap.add_argument('--face', default=json.dumps(LAUGH)); ap.add_argument('--into', default='mouthLowerDown')
 ap.add_argument('--lean', type=float, default=30.0); ap.add_argument('--x-in', type=float, default=31.0); ap.add_argument('--x-out', type=float, default=40.0); ap.add_argument('--y-low', type=float, default=-93.0); ap.add_argument('--y-high', type=float, default=-70.0)
-ap.add_argument('--front-y', type=float, default=-79.0); ap.add_argument('--z-back', type=float, default=14.0); ap.add_argument('--rise', type=float, default=0.15); ap.add_argument('--keep', type=float, default=0.1); a = ap.parse_args()
+ap.add_argument('--front-y', type=float, default=-79.0); ap.add_argument('--z-back', type=float, default=14.0); ap.add_argument('--rise', type=float, default=0.15); ap.add_argument('--keep', type=float, default=0.1)
+ap.add_argument('--foot-both-sides', action='store_true'); ap.add_argument('--face-x-in', type=float, default=0.0); ap.add_argument('--face-x-out', type=float, default=0.0); a = ap.parse_args()
 for p in (a.glb, a.out): assert '/references/' not in os.path.abspath(p)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); ss = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); face = json.loads(a.face); u = 1000.0
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); mi_, pr_ = glbio.mesh(J, B, 'head')
@@ -47,7 +56,9 @@ gx = np.arange(np.floor(F[iu, 0].min()), np.ceil(F[iu, 0].max()) + 1.0); gy = np
 for n, x in enumerate(gx):
     near = fi[np.abs(F[fi, 0] - x) <= 2.5]
     if len(near): j = near[np.argmin(F[near, 1])]; gy[n] = F[j, 1]; gz[n] = F[j, 2]
-ok = ~np.isnan(gy); gy = np.interp(gx, gx[ok], gy[ok]); gz = np.interp(gx, gx[ok], gz[ok]); box = np.ones(5) / 5.0; pad = lambda v: np.convolve(np.concatenate([[v[0]] * 2, v, [v[-1]] * 2]), box, 'valid'); gy = pad(gy); gz = pad(gz)
+ok = ~np.isnan(gy); gy = np.interp(gx, gx[ok], gy[ok]); gz = np.interp(gx, gx[ok], gz[ok]);
+if a.foot_both_sides: g0 = gy.copy(); gy = np.minimum(g0, np.interp(-gx, gx, g0))   # the lower of the two sides' foot at each |x|: the step is never larger than the lower-standing side's
+box = np.ones(5) / 5.0; pad = lambda v: np.convolve(np.concatenate([[v[0]] * 2, v, [v[-1]] * 2]), box, 'valid'); gy = pad(gy); gz = pad(gz)
 key = {}; 
 for i in iu: key.setdefault(tuple(np.round(P[i], 3)), []).append(i)
 step = np.zeros(len(P)); places = 0
@@ -55,6 +66,7 @@ for k, idx in key.items():
     if front[idx].any(): continue
     i = idx[0]; y0 = float(np.interp(F[i, 0], gx, gy)); z0 = float(np.interp(F[i, 0], gx, gz)); want = y0 + a.rise * max(0.0, z0 - F[i, 2]) + a.keep * (F[i, 1] - foot[i])
     d = (want - F[i, 1]) * (1 - ss((abs(P[i, 0]) - a.x_in) / (a.x_out - a.x_in)))
+    if a.face_x_out > 0: d *= 1 - ss((abs(F[i, 0]) - a.face_x_in) / (a.face_x_out - a.face_x_in))
     if d > 1e-4: step[idx] = d; places += 1
 wl = ss((P[:, 0] + 6.0) / 12.0); old = S.copy(); S[kL][:, 1] += step * wl / face[a.into + 'Left'] / u; S[kR][:, 1] += step * (1 - wl) / face[a.into + 'Right'] / u
 if set(pr_['attributes']) <= {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}:
@@ -80,7 +92,7 @@ else:                                                          # a draw with row
     Jw['buffers'][0]['byteLength'] = len(ob); glbio.save(a.out, Jw, bytes(ob)); by = "the two shapes' sparse lists alone written again, every other byte range carried"
 J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); S3 = np.asarray(m3['S'], np.float64); S0 = np.asarray(m['S'], np.float64); ch = (np.abs(S3[kL] - S0[kL]).max(1) > 0) | (np.abs(S3[kR] - S0[kR]).max(1) > 0)
 F3 = np.asarray(m3['P'], np.float64) * u + sum(face[k] * S3[names.index(k)] * u for k in face if k in names); mv = F3 - F
-rep = dict(tool='pipeline/heads/donnie/tripo/lip_roll_tuck.py', says='a trial; it lands nothing', writtenBy=by, tier=a.tier, face=face, args=dict(into=a.into, lean=a.lean, xIn=a.x_in, xOut=a.x_out, yLow=a.y_low, yHigh=a.y_high, frontY=a.front_y, zBack=a.z_back, rise=a.rise, keep=a.keep),
+rep = dict(tool='pipeline/heads/donnie/tripo/lip_roll_tuck.py', says='a trial; it lands nothing', writtenBy=by, tier=a.tier, face=face, args=dict(into=a.into, lean=a.lean, xIn=a.x_in, xOut=a.x_out, footBothSides=a.foot_both_sides, faceXIn=a.face_x_in, faceXOut=a.face_x_out, yLow=a.y_low, yHigh=a.y_high, frontY=a.front_y, zBack=a.z_back, rise=a.rise, keep=a.keep),
            **{'in': os.path.basename(a.glb)}, inSha256=sha(a.glb), inBytes=os.path.getsize(a.glb), out=a.out, outSha256=sha(a.out), outBytes=os.path.getsize(a.out), pointsOfTheUpperSide=int(up.sum()), frontPoints=int(front.sum()),
            footLineYInTheFaceLeastMost=[round(float(gy.min()), 2), round(float(gy.max()), 2)], footLineYInTheFaceEvery6Mm={str(int(x)): round(float(y), 1) for x, y in zip(gx[::6], gy[::6])}, placesTakenUp=places, pointsChanged=int(ch.sum()), ofThemPointsOfSkinRows=int((ch & skinpt).sum()), ofThemFrontPoints=int((ch & front).sum()),
            inTheFaceMostAPointMovesMm=round(float(np.abs(mv).max()), 3), inTheFaceMeanMoveOfTheChangedMm=round(float(np.abs(mv[ch, 1]).mean()), 3) if ch.any() else 0.0, changedXMostMm=round(float(np.abs(mv[:, 0]).max()), 6), changedZMostMm=round(float(np.abs(mv[:, 2]).max()), 6),
