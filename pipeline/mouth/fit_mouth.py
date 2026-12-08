@@ -1059,6 +1059,11 @@ def main():
             cx = 0.5 * (Xs[:, 0].min() + Xs[:, 0].max()); Ah = max(0.5 * (Xs[:, 0].max() - Xs[:, 0].min()), 1e-9); zb = Xs[:, 2].min(); Bd = max(Xs[:, 2].max() - zb, 1e-9)
             out = np.stack([(Xs[:, 0] - cx) / Ah ** 2, np.zeros(len(sel)), (Xs[:, 2] - zb) / Bd ** 2], 1); out /= np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
             own = pn[sel]; faces_out = (own * out).sum(1) > 0.0; hor = np.linalg.norm(own[:, [0, 2]], axis=1)
+            # {"toward": [x, 0, z]} (B3269 (2): "the left end sinks into deep shade and stands as a blunt dark block"; "the last tooth's mean Lum at least 75"):
+            # the outward-facing points are turned toward this one direction (the front teeth's, [0, 0, 1]) in place of the row's own outward one, so that
+            # the back teeth stand in the front teeth's light; which points face outward is still read from the row's own outward direction.
+            if ramp and "toward" in ramp:
+                tw = np.array(ramp["toward"], float); tw[1] = 0.0; out = np.tile(tw / max(np.linalg.norm(tw), 1e-12), (len(sel), 1))
             v = out * hor[:, None]; v[:, 1] = own[:, 1]
             sh = np.full(len(sel), shr)
             if ramp and "from" in ramp:  # {"share": s, "from": z, "to": z}: none at `from`, the whole share at `to` and behind it (the piece's own mm, 0 at the front teeth, as teethBackShade)
@@ -1066,7 +1071,7 @@ def main():
             v = (1 - sh)[:, None] * own + sh[:, None] * v; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
             faces_out &= sh > 0
             pn[sel[faces_out]] = v[faces_out]
-            said_rn[str(prt)] = {"share": float(shr), **({"from": float(ramp["from"]), "to": float(ramp["to"])} if ramp and "from" in ramp else {}), "points": int(len(sel)), "turned": int(faces_out.sum())}
+            said_rn[str(prt)] = {"share": float(shr), **({"from": float(ramp["from"]), "to": float(ramp["to"])} if ramp and "from" in ramp else {}), **({"toward": [float(x) for x in ramp["toward"]]} if ramp and "toward" in ramp else {}), "points": int(len(sel)), "turned": int(faces_out.sum())}
         report["rowNormals"] = said_rn
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the

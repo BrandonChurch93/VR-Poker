@@ -1305,3 +1305,14 @@ builder's own way (the readers' cuts may differ). Under the light's tree f214057
 All three: 0 points through the flesh over 11 faces; 10,302 / 43,171 triangles. NOT MET: the rise to the right does
 not move with the back teeth (at 0.88 to 0.93 of the row's width the seat's eye sees the far side's front teeth); the
 last tooth's Lum and the dark at the corner are the light on the back teeth, not their shape.
+
+VT51 = VT50 + one change (B3269 (2), the back upper teeth's shade): rowNormals row 1, share 0.7, from -6 to -14 mm,
+`toward` [0,0,1] on both tiers (the back teeth take the light as the front teeth do; replaces VT42's outward turn on
+rough). `toward` is new in fit_mouth.py; without it a recipe fits as before (MEASURED: VT47's rough refits to blob
+37d8b3f1). Fits: rough 2c9e76cd, film 6642b64a on Vince's pair of 85191cf93; 0 points through the flesh over 11 faces;
+10,302 / 43,171 triangles. MEASURED on the light's tree f214057cc, his switch off, 13.3 degrees upright (stagerow.py,
+slatrow.py, teethrow.py; VT50 -> VT51): last tooth's mean Lum rough 27 -> 99, film 58 -> 116 (bar at least 75);
+slots rough 1 -> 1 (under Lum 90: 36 % -> 7 %), film 2 -> 0; dark at the corner by my own cut 104 -> 72, 88 -> 62 (bar
+at most 10; my cut reads higher than the readers did); upper row's median Lum rough 176 -> 182 (copy 168, within 10:
+NOT MET by 4), film 180 -> 181 (NOT MET by 3). Px over 8 apart from VT50: 2,341 rough, 1,463 film (2,214 and 1,339 on
+the upper row). Sheet by lot: b3269_backteeth_sheet.png sha256 09ec84af...; key with the lead alone.
