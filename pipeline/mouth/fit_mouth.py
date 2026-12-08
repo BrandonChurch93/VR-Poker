@@ -612,7 +612,18 @@ def main():
             y_now[over] = f0 * ky + (y_now[over] / ky - f0) * kx[over]
             # "across".upMm: the whole row and its gum stand that many millimetres higher at x1 and beyond, rising evenly from
             # x0: the biting edge bows up toward the ends, as the copy's end teeth show shorter than its middle ones.
-            if ac and ac.get("upMm"): y_now = y_now + float(ac["upMm"]) * t_
+            # "upMm" [a, b] (B3125): a at the side where the piece's x is under 0, b at the other, since the copy's lower edge
+            # rises more at one end than at the other. One number is both sides, byte for byte as it was.
+            # "upFromMm" x, "upToMm" x' and "upPower" p (B3141): the lift begins at x in place of x0, is whole at x' in place of
+            # x1 and rises as the p-th power of the way between, so that the biting edge can leave the level at the row's
+            # middle and at its ends as the copy's arc does. Absent, the lift runs from x0 to x1 evenly, byte for byte as it was.
+            tu = t_ if ac else None
+            if ac and ("upFromMm" in ac or "upToMm" in ac or "upPower" in ac):
+                u0 = float(ac.get("upFromMm", ac["fromMm"])); u1 = float(ac.get("upToMm", ac["toMm"]))
+                tu = np.clip((np.abs(V[upper_rows, 0]) - u0) / max(1e-9, u1 - u0), 0.0, 1.0) ** float(ac.get("upPower", 1.0))
+            if ac and isinstance(ac.get("upMm"), (list, tuple)):
+                y_now = y_now + np.where(V[upper_rows, 0] < 0, float(ac["upMm"][0]), float(ac["upMm"][1])) * tu
+            elif ac and ac.get("upMm"): y_now = y_now + float(ac["upMm"]) * tu
             V[upper_rows, 1] = y_now + sh[1] + up0
             report["upperRowRoots"] = {"tier": a.tier, **rb, "pointsOver": int(over.sum()), "ofTheRowAndItsGum": int(upper_rows.sum())}
             if ac: report["upperRowRoots"]["rowAcrossMm"] = [round(float(V[upper_rows, 0].min()), 2), round(float(V[upper_rows, 0].max()), 2)]

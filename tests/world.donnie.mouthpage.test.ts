@@ -13,6 +13,14 @@
 //     as a mean over the column's own stretch of the outline, is under SLIT_SHARE of the row's median. A bar for rough
 //     (0 columns); on film a reading with no bar until a reader sees slits on film.
 //
+// (3) THE ENDS OF THE ROW (B3074 (3), ka7's (b)): the light of the row's end bands (a sixth of its columns at each end)
+//     over the light of its middle third. In the copy the end teeth dim into the shade (ka7 on m110: Lum 133 at the
+//     left and 114 at the right against 158 in the middle: 0.84 and 0.72); in the cells he reads 166 to 172 and 168 to
+//     173 against 199 on rough, 188 to 194 and 162 to 166 against 185 to 186 on film. The two bars are the copy's two
+//     shares, their builder's proposal and the lead's to set. Beside it, no bar: the bands' height against the middle's.
+//     NOT a row here: how far the row ends from each corner; by ka7's count that is near the copy's (16 and 14 px on
+//     rough, 16 and 13 on film, against the copy's 16 and about 20).
+//
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
 import { describe, expect, it } from "vitest";
@@ -40,6 +48,11 @@ const SLIT_SHARE = 0.8;
 const SLIT_ENDS = 6;
 const DARK_OVER_TOPS_BAR = 0;
 const SLIT_COLUMNS_BAR = 0;
+/** The copy's end bands over its middle by reader ka7 on sheet m110 (Lum 133 and 114 against 158), left and right in the picture. */
+const END_LIGHT_LEFT_BAR = 0.84;
+const END_LIGHT_RIGHT_BAR = 0.72;
+/** B3141: the longest level run of the upper row's lower edge. Reader mo2 on sheet m122: 37 px in every column of the lot against 14 px in the copy of F3. */
+const LEVEL_RUN_BAR = 14;
 
 interface Read {
   columns: number;
@@ -54,6 +67,8 @@ interface Read {
   darkAboveOutline: number;
   slits: number[];
   slitsUnder07: number;
+  ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number };
+  edge: { levelRun: number; fromX: number; y: number; lowPoints: number };
   meshesSwapped: number;
   shapesSet: number;
 }
@@ -164,7 +179,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           let s = 0; for (let y = top; y <= end; y++) s += lum(lamps, x, y);
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, meshesSwapped, shapesSet };
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -177,7 +192,26 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           darkOverTops += n; if (n) darkColumns++; darkTallest = Math.max(darkTallest, n);
           for (let y = c.top - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) darkAboveOutline++;
         }
+        // the end bands (a sixth of the row's columns each) and the middle third: light as a mean over the outline's px, height as a mean over the columns
+        const sixth = Math.round(cols.length / 6), third = Math.round(cols.length / 3);
+        const band = (from: number, to: number): { light: number; tall: number } => {
+          let s = 0, n = 0;
+          for (const c of cols.slice(from, to)) for (let y = c.top; y <= c.end; y++) { s += lum(lamps, c.x, y); n++; }
+          return { light: s / Math.max(1, n), tall: n / Math.max(1, to - from) };
+        };
+        const left = band(0, sixth), right = band(cols.length - sixth, cols.length), middle = band(third, cols.length - third);
+        // the lower edge: the longest run of neighbouring columns whose last tooth px stands on one y, and the count of its low points
+        // (a column, or a level run of them, with a higher edge at both sides)
+        let levelRun = 0, runFromX = 0, runY = 0, lowPoints = 0;
+        for (let i = 0; i < cols.length;) {
+          let j = i; while (j + 1 < cols.length && cols[j + 1]!.x === cols[j]!.x + 1 && cols[j + 1]!.end === cols[i]!.end) j++;
+          if (j - i + 1 > levelRun) { levelRun = j - i + 1; runFromX = cols[i]!.x; runY = cols[i]!.end; }
+          if (i > 0 && j + 1 < cols.length && cols[i - 1]!.end < cols[i]!.end && cols[j + 1]!.end < cols[i]!.end) lowPoints++;
+          i = j + 1;
+        }
         return {
+          edge: { levelRun, fromX: runFromX, y: runY, lowPoints },
+          ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1) },
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
@@ -215,6 +249,20 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the page's count of the slits: ${r.slits.length} columns of ${r.columns} lit under ${SLIT_SHARE} of the row's median (${runsOf(r.slits.map((x) => x - BOX.x0))}, counted from the box's left edge at x ${BOX.x0}); under 0.7: ${r.slitsUnder07}; the row's light ${r.rowLight} of white as a mean, ${r.rowMedian} as the columns' median${tier === "rough" ? `; bar ${SLIT_COLUMNS_BAR}` : "; no bar"}`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       if (tier === "rough") expect(r.slits.length, `columns lit under ${SLIT_SHARE} of the row's median: ${runsOf(r.slits.map((x) => x - BOX.x0))}`).toBeLessThanOrEqual(SLIT_COLUMNS_BAR);
+    }, 480_000);
+    it(`${tier}: the end bands of his upper row are no lighter against its middle third than the copy's (${END_LIGHT_LEFT_BAR} at the picture's left, ${END_LIGHT_RIGHT_BAR} at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set)`, async () => {
+      const { read: r, head } = await of(tier);
+      const e = r.ends;
+      const left = +(e.leftLight / Math.max(1, e.middleLight)).toFixed(3), right = +(e.rightLight / Math.max(1, e.middleLight)).toFixed(3);
+      console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the ends of his upper row (${e.columns} columns at each end against the middle third): light, lum of 255, left ${e.leftLight}, right ${e.rightLight}, middle ${e.middleLight}: ${left} and ${right} of the middle (bars ${END_LIGHT_LEFT_BAR} and ${END_LIGHT_RIGHT_BAR}, the copy's 133 and 114 against 158); no bar: the bands' height in px, left ${e.leftTall}, right ${e.rightTall}, middle ${e.middleTall} (the copy's first tooth about 9 px by the same reader)`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect({ left: left <= END_LIGHT_LEFT_BAR, right: right <= END_LIGHT_RIGHT_BAR }, `the end bands stand at ${left} (left) and ${right} (right) of the middle's light`).toEqual({ left: true, right: true });
+    }, 480_000);
+    it(`${tier}: the lower edge of his upper row runs level for no more px than the copy's (${LEVEL_RUN_BAR} px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)`, async () => {
+      const { read: r, head } = await of(tier);
+      console.log(`[mouthpage] ${tier} lower edge on ${head}: longest level run ${r.edge.levelRun} px (x ${r.edge.fromX - BOX.x0} to ${r.edge.fromX - BOX.x0 + r.edge.levelRun - 1}, y ${r.edge.y - BOX.y0}), ${r.edge.lowPoints} low points, ${r.columns} columns`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(r.edge.levelRun, `the lower edge runs level for ${r.edge.levelRun} px from x ${r.edge.fromX - BOX.x0} at y ${r.edge.y - BOX.y0}, with ${r.edge.lowPoints} low points along the row`).toBeLessThanOrEqual(LEVEL_RUN_BAR);
     }, 480_000);
   }
 });
