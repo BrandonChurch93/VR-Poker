@@ -366,9 +366,11 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUn
  * How often the pile's rule walked a list, and how many things those lists held (the lead's B3211 (3), Dec 7,
  * 2026: "a row red first that counts list reads per tick played ahead (a count, not a time)"). A count for
  * whoever measures; the table reads neither. `edgeWalks` and `edgeThings`: the same count of the walk a falling
- * piece makes for a standing thing's edge to come down on (movePiece).
+ * piece makes for a standing thing's edge to come down on (movePiece). `sameAsks`: how often, in a fall played
+ * ahead, the rule was asked at the very place (x, z) it was last asked at; `sameLooks`: how often of those it
+ * looked through the things again.
  */
-export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0 };
+export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0 };
 /** No place: `pileAt` asks of a place the thing is not at yet. */
 const NOT_THERE_YET = 1e9;
 /** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
@@ -402,6 +404,9 @@ let nearFrom: readonly Thing[] | null = null;
 const nearList: Thing[] = [];
 let nearX = NaN;
 let nearZ = NaN;
+/** The place (x, z) the pile's rule was last asked at in this fall. */
+let askedX = NaN;
+let askedZ = NaN;
 // The other walk of a tick played ahead is a falling piece's, for a standing thing's edge to come down on
 // (movePiece). What it can come down on is the same things through the whole fall: those not flat that lie on
 // the table or the floor, in no hand and on no way. `edgeList` holds them in the list's own order, read from
@@ -414,6 +419,8 @@ export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   nearFrom = list;
   nearX = NaN;
   nearZ = NaN;
+  askedX = NaN;
+  askedZ = NaN;
   nearList.length = 0;
   edgeList.length = 0;
   edgeRead = false;
@@ -463,6 +470,14 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
 };
 const pileUnderAt = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   const list = nearOf === null ? all : nearTo(all, self, x, z);
+  if (nearOf !== null && self === nearOf && all === nearFrom) {
+    if (x === askedX && z === askedZ) {
+      PILE_TALLY.sameAsks++;
+      PILE_TALLY.sameLooks++;
+    }
+    askedX = x;
+    askedZ = z;
+  }
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
   let top = -Infinity;

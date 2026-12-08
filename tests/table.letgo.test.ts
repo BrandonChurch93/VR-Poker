@@ -368,7 +368,7 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   const tally = { ...AHEAD_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
-  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, listLong };
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, listLong };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -436,6 +436,24 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     console.log(`MEASURED the things read for an edge to come down on in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
     expect(walks, "walks for an edge in all").toBeGreaterThan(SLOW_AT.length);
     expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
+  });
+  // The pile's rule asked twice at one place (the lead's B3241 (3), Dec 7, 2026). In a tick played ahead it is
+  // asked at each step's start, after each piece, and at the tick's end; a thing that falls straight down is
+  // asked of at one place (x, z) through its whole fall, at other heights. What covers a place does not change
+  // with the height asked at, nor while the fall is played.
+  it("the pile's rule, asked again at the place it was last asked at, does not look through the things again: the keys let go from a still hand at those six places", () => {
+    const lines: string[] = [];
+    let asks = 0;
+    let looks = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      asks += a.sameAsks;
+      looks += a.sameLooks;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.walks} walks, ${a.sameAsks} of them asked at the place last asked at, ${a.sameLooks} of those looked through the things again; ${(a.things / a.ticks).toFixed(1)} things a tick`);
+    }
+    console.log(`MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(asks, "times asked at the place last asked at").toBeGreaterThan(100);
+    expect(looks, "times of those the rule looked through the things again").toBe(0);
   });
   it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at four heights", () => {
     const { world } = night();
