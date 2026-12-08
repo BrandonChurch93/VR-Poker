@@ -1201,3 +1201,20 @@ Px over 8 apart from VT34: 9,460 rough / 9,006 film, 8,943 / 8,222 of them on th
 `vlsheet.py` takes VLTREE (B3183 (7)): the stills are then vl4.sh's and each label names the tree they were drawn on, in
 two lines. `proofb29.mjs` here takes `--vincemouth 0` (the light's trial's switch). Kept for laying again: merge 31 is
 b09bcdfe5 (the tree /tmp/wt26); the sheets drawn over it are m120 and m129.
+
+## VT39 (the hollow darker), VT40 (the upper row's lower edge), VT41 (the working kind laid together)
+
+Each is one change on the working kind VT34, read under the light's tree f214057cc with his switch off, 13.3 degrees.
+VT39 (B3205 (4), second): hollowShade bottom film 10.0 -> 3.6 (VT36's film file, blob 468db337), rough 3.6 -> 2.2 (blob
+243d3be5). `hollowrow.py` (now for either tier): VT34 rough Lum 29, 62 % under Lum 40: GREEN; VT34 film 50, 35 %: RED;
+VT39 rough 22, 70 %: GREEN; VT39 film 27, 66 %: GREEN (the copy 28, 65 %). The inside's mean Lum, as the readers count
+it: rough 43.7 -> 39.5, film 54.7 -> 41.3 (the readers' copy 32 to 41). The hollow's px with red over 90: rough 1,629 ->
+732, film 4,062 -> 1,044. The dark part's colour stays redder than the copy's (39, 6, 3 rough and 50, 8, 5 film against
+38, 13, 12): NOT MET, not touched.
+VT40 (B3205 (4), third): the piece made with --upperEdgeY 0,0.35,0.9,1.7,2.4,3.15 --upperCanineBlunt (VT31's arc at 0.7
+of its rise). vedge.py, the bow at the picture's left / right end in cell px: VT34's shape 20 / 20 rough, 18 / 16 film;
+VT31's whole arc 54 / 48, 54 / 58; VT40 40 / 46 rough, 40 / 24 film; the readers' copy 40 and 48. Rough blob 4341a56f,
+film blob 50218905. The film's right end (24) is NOT MET.
+VT41: VT34 with VT33's right corner (hollowSides caps; two readers of m129) and VT36's film lift: the working kind as
+the lead's B3205 (1), B3214 (1) and (3) set it. Not named to the joiner.
+All: 0 points through flesh over 11 faces; 10,302 / 43,171 triangles, the piece 848 / 4,234. Trials, never shipped.
