@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/line_on_the_join_row.py",
  "reader": "pipeline/heads/donnie/tripo/line_above_the_tooth_tops.py",
  "what": "rough, the laugh's peak from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the 4 px right above it; counted: the columns where one of those 4 px is under Lum 40. Read on the head file of this line, with the mouth fitted.",
- "headSha256": "64ea41dd80c34e2648c36ba7ade8c9b0c2856f9cfea41511486fce16912d95aa",
+ "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
  "gl": {
   "still": {
    "file": "rough.laugh.png",
-   "sha256": "068ed9e18fe1737c2338d79dcf1c7811904fe3423352d319b529a1ecc6530166"
+   "sha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed"
   },
   "pageTreeTheStillWasDrawnIn": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -124,7 +124,7 @@
  "ss": {
   "still": {
    "file": "rough.laugh.ss.png",
-   "sha256": "388904183d627cd92163c563c8b505c7ace86ee52bf41a9625cd16d41c17c688"
+   "sha256": "8c242040dcd2b0892a791a0210a167b0794479662f349ad5701f45e6eec463ed"
   },
   "pageTreeTheStillWasDrawnIn": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
