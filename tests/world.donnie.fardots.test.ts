@@ -19,7 +19,9 @@
 // the lips' line counts as the opening"): the largest 4-joined piece of the px where the piece shows, its holes filled,
 // grown 2 px (the first rule, kept), and with it every other 4-joined piece that (a) holds a px within 48 in each
 // channel of a teeth row's flat colour (255,0,0 or 0,255,0) in the still with the piece, or (b) lies, every px of it by
-// its middle, within 2 px of the lips' line. THE LIPS' LINE: the edges of the mouth's piece whose two ends lie at rest
+// its middle, within 1 px of the lips' line (B3934 (1), lead, Dec 8, 11:59 AM MT: "clause (b) at 1 px in place of 2 (your
+// corner px lie 0.1 to 0.7 px from it)"; each row's title says how many px clause (b) took when the row was read on
+// the heads named in TOOK_ON, and each row's line prints the live count). THE LIPS' LINE: the edges of the mouth's piece whose two ends lie at rest
 // on points of his skin (the rim the piece is sewn to), each point taken from the page as the game poses it at that
 // tick and carried to px by the camera the still is drawn with. If the page gives no such edge the row fails by name.
 // Why: with his lips all but shut (tick 125) the slit between them shows in several pieces, and the first rule counted
@@ -64,6 +66,11 @@ const FAR_TICK = 71;
 const TICKS = [40, FAR_TICK, 100, 125];
 const LINE = "E3.04";
 const DOTS_BAR = 0;
+// clause (b) of the opening: a piece counts when every px of it lies, by its middle, within this many px of the lips' line (B3934 (1))
+const LINE_PX = 1;
+// what clause (b) took, in px, when the rows were read on the heads named in TOOK_ON (each row's line prints the live count beside it)
+const TOOK: Record<"rough" | "film", Record<number, number>> = { rough: { 40: 1, 71: 4, 100: 6, 125: 0 }, film: { 40: 0, 71: 0, 100: 0, 125: 8 } };
+const TOOK_ON: Record<"rough" | "film", string> = { rough: "rough bb3f2c36", film: "film b48f5f03" };
 type Tier = "rough" | "film";
 const headOf = (tier: Tier): string => {
   const file = path.resolve((tier === "rough" ? process.env.DONNIE_FARDOTS_ROUGH : process.env.DONNIE_FARDOTS_FILM) ?? path.join(ROOT, `public/assets/men/donnie-head.${tier}.glb`));
@@ -197,7 +204,7 @@ async function readTier(tier: Tier): Promise<Read> {
           const a = withPiece[i]!, b = without[i]!;
           if (a.tick !== TICKS[i] || b.tick !== TICKS[i]) throw new Error(`the page stands at tick ${a.tick} and ${b.tick}, not ${TICKS[i]}`);
           if (a.rim.length < 4) throw new Error(`the page gave no edge of the lips' line at tick ${a.tick}`);
-          const d: Dots = await bench.evaluate(async (u: { a: string; b: string; W: number; H: number; rim: number[] }) => {
+          const d: Dots = await bench.evaluate(async (u: { a: string; b: string; W: number; H: number; rim: number[]; linePx: number }) => {
             const pixels = async (url: string): Promise<Uint8ClampedArray> => {
               const img = new Image();
               await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
@@ -239,7 +246,7 @@ async function readTier(tier: Tier): Promise<Read> {
             }
             // the dots by the first rule alone, counted before the other pieces join the opening
             let first = 0; for (let i = 0; i < N; i++) if (flat[i] && !op[i]) first++;
-            // B3880 (1): every other piece that holds a teeth colour, or lies whole within 2 px of the lips' line, is the opening too
+            // B3880 (1), B3934 (1): every other piece that holds a teeth colour, or lies whole within LINE_PX of the lips' line, is the opening too
             const teethAt = (i: number): boolean => { const r = A[i * 4]!, g = A[i * 4 + 1]!, b = A[i * 4 + 2]!; return (r >= 207 && g <= 48 && b <= 48) || (r <= 48 && g >= 207 && b <= 48); };
             const fromLine = (i: number): number => {
               const qx = (i % Wd) + 0.5, qy = Math.floor(i / Wd) + 0.5; let best = Infinity;
@@ -252,12 +259,12 @@ async function readTier(tier: Tier): Promise<Read> {
             const holds = new Uint8Array(sizes.length); const far = new Float64Array(sizes.length);
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (!id || id === big) continue; if (teethAt(i)) holds[id] = 1; const dl = fromLine(i); if (dl > far[id]!) far[id] = dl; }
             const byTeeth: number[] = [], byLine: number[] = [];
-            for (let id = 1; id < sizes.length; id++) { if (id === big) continue; if (holds[id]) byTeeth.push(sizes[id]!); else if (far[id]! <= 2) byLine.push(sizes[id]!); else holds[id] = 2; }
+            for (let id = 1; id < sizes.length; id++) { if (id === big) continue; if (holds[id]) byTeeth.push(sizes[id]!); else if (far[id]! <= u.linePx) byLine.push(sizes[id]!); else holds[id] = 2; }
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && holds[id] !== 2) op[i] = 1; }
             let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[] }[] = [];
             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!] }); }
             return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, dots };
-          }, { a: a.url, b: b.url, W, H, rim: a.rim });
+          }, { a: a.url, b: b.url, W, H, rim: a.rim, linePx: LINE_PX });
           // B3880 (2): the px where the piece shows, read at their middles from the head as the page poses it
           const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
           for (let k = 0; k + 1 < d.showsAt.length; k += 2) pxs.push([d.showsAt[k]!, d.showsAt[k + 1]!]);
@@ -285,11 +292,11 @@ const of = (tier: Tier): Promise<Read> => {
 };
 
 describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 1280 x 720, captions=0, his mouth's point at 640,400 at 13.3 degrees): the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2))", () => {
-  const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by the lips' line ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces`;
+  const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by clause (b), within ${LINE_PX} px of the lips' line, ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces`;
   const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
-      it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; beside it with no bar, the same with the samples off)`, async () => {
+      it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; clause (b) took ${TOOK[tier][tick]} px on ${TOOK_ON[tier]}; beside it with no bar, the same with the samples off)`, async () => {
         const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
         console.log(`[fardots] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}, the samples as shipped (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px${also(t.d)}; dots ${t.d.dots.length}: ${said(t.d)}; by the first rule alone (the largest piece only) ${t.d.first}`);
         console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px${also(off.d)}; dots ${off.d.dots.length}: ${said(off.d)}; by the first rule alone ${off.d.first}`);
