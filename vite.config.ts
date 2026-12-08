@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { pageFacts } from "./tools/lib/facts.mjs";
@@ -27,29 +28,60 @@ const facts = (): Plugin => {
 // tests/page.b3361-unreadkeys.test.ts (a key not read is not carried; a key read is there) and
 // tests/page.b3343-brandstrings.test.ts (no chat address, no kit file name).
 const THE_PAGE_READS: Record<string, readonly string[]> = { manager: [], repo: ["hostedFileMaxMb"] };
+// B3389 (a): THE WORDS OF THE OTHER GROUPS THAT THE PAGE DOES NOT READ. Notes, quoted words and names written for
+// the people and the tools of the build, a group a line; each key below holds a string (or a list of strings) that
+// no file of the page's script reads, by tests/page.b3389-unreadstrings.test.ts, which is red when one of them is
+// read and when a string the page does not read is carried. `*` stands for every entry of a list. The key is
+// left out; what it stood in stays, empty if it held nothing else. A number is never on this list.
+const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
+  slug: ["slug"],
+  kind: ["kind"],
+  plan: ["plan"],
+  seedNote: ["seedNote"],
+  host: ["host.whileBuilding", "host.after", "host.xrCheck", "host.note"],
+  quality: ["quality.pickedOn", "quality.measures.note"],
+  review: ["review.words", "review.note"],
+  export: ["export.pattern"],
+  elevenlabs: ["elevenlabs.capWords", "elevenlabs.capWordsDec7", "elevenlabs.capRule", "elevenlabs.voiceModel", "elevenlabs.voiceModelWords", "elevenlabs.soundModel", "elevenlabs.priceTest.note", "elevenlabs.soundFormats", "elevenlabs.checks.sameWords.note", "elevenlabs.checks.sameWords.same.*.said", "elevenlabs.checks.sameWords.same.*.heard", "elevenlabs.checks.sameWords.same.*.added", "elevenlabs.checks.sameWords.wordless.note", "elevenlabs.checks.sameWords.wordless.syllables", "elevenlabs.checks.sameWords.wordless.breath", "elevenlabs.checks.sameWords.wordless.breathNote", "elevenlabs.checks.note", "elevenlabs.capNote", "elevenlabs.capNoteWords", "elevenlabs.directionWords", "elevenlabs.takesPerSound"],
+  music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap"],
+  acting: ["acting.words", "acting.frequentActions", "acting.note"],
+};
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
+type Group = Record<string, unknown>;
+const leaveOut = (inside: unknown, keys: string[], dotted: string, fail: (words: string) => never): void => {
+  if (inside === null || typeof inside !== "object") fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
+  if (keys[0] === "*") { for (const one of inside as unknown[]) leaveOut(one, keys.slice(1), dotted, fail); return; }
+  if (!(keys[0] in (inside as Group))) fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
+  if (keys.length === 1) delete (inside as Group)[keys[0]];
+  else leaveOut((inside as Group)[keys[0]], keys.slice(1), dotted, fail);
+};
+/** config/showcase.json as the built page takes it. */
+const forThePage = (whole: Record<string, Group | undefined>, fail: (words: string) => never): Record<string, Group | undefined> => {
+  for (const [group, kept] of Object.entries(THE_PAGE_READS)) {
+    const all = whole[group];
+    if (!all) fail(`vite.config.ts, pageConfig: config/showcase.json has no group ${group}`);
+    for (const key of kept) if (!(key in all)) fail(`vite.config.ts, pageConfig: config/showcase.json has no key ${group}.${key}`);
+    if (kept.length) whole[group] = Object.fromEntries(kept.map((key) => [key, all[key]]));
+    else delete whole[group];
+  }
+  for (const dotted of Object.values(THE_PAGE_DOES_NOT_READ).flat()) leaveOut(whole, dotted.split("."), dotted, fail);
+  return whole;
+};
+const has = (whole: unknown, dotted: string): boolean => dotted.split(".").reduce<unknown>((v, k) => (v !== null && typeof v === "object" ? (v as Group)[k] : undefined), whole) !== undefined;
 const pageConfig = (): Plugin => ({
   name: "vr-poker-page-config",
   apply: "build",
   enforce: "pre",
   transform(code, id) {
-    if (fileOf(id).endsWith("/config/showcase.json")) {
-      const whole = JSON.parse(code) as Record<string, Record<string, unknown> | undefined>;
-      for (const [group, kept] of Object.entries(THE_PAGE_READS)) {
-        const all = whole[group];
-        if (!all) this.error(`vite.config.ts, pageConfig: config/showcase.json has no group ${group}`);
-        for (const key of kept) if (!(key in all)) this.error(`vite.config.ts, pageConfig: config/showcase.json has no key ${group}.${key}`);
-        if (kept.length) whole[group] = Object.fromEntries(kept.map((key) => [key, all[key]]));
-        else delete whole[group];
-      }
-      return { code: JSON.stringify(whole), map: null };
-    }
+    const fail = (words: string): never => this.error(words);
+    if (fileOf(id).endsWith("/config/showcase.json")) return { code: JSON.stringify(forThePage(JSON.parse(code), fail)), map: null };
     if (fileOf(id).endsWith("/src/core/required-keys.json")) {
+      // The startup check's list as the built page takes it: a key that was left out above is not asked for. A key
+      // that config/showcase.json itself lacks stays on the list, so the built page still stops on it.
+      const onDisk = readFileSync(new URL("./config/showcase.json", import.meta.url), "utf8");
+      const page = forThePage(JSON.parse(onDisk), fail);
       const list = JSON.parse(code) as { keys: string[] };
-      list.keys = list.keys.filter((dotted) => {
-        const [group, key] = dotted.split(".");
-        return !(group in THE_PAGE_READS) || THE_PAGE_READS[group].includes(key);
-      });
+      list.keys = list.keys.filter((dotted) => has(page, dotted) || !has(JSON.parse(onDisk), dotted));
       return { code: JSON.stringify(list), map: null };
     }
     return null;

@@ -71,8 +71,10 @@ describe("B3361 (2): the built script carries no key of manager or repo that the
     expect(sources.some((s) => s.file === "src/core/validate.ts"), "src/core/validate.ts is one of them").toBe(true);
     expect(texts.some((t) => t.name.endsWith(".js") && t.text.length > 1_000_000), "the page's main script came out of the build").toBe(true);
     for (const group of GROUPS) expect(Object.keys(onDisk[group]).length, `${CONFIG}: ${group}`).toBeGreaterThan(5);
-    // Nothing outside the two groups is touched by what the row reads.
-    for (const key of Object.keys(onDisk)) if (!(GROUPS as readonly string[]).includes(key)) expect(taken[key], `${key}, as the build takes it`).toEqual(onDisk[key]);
+    // Outside the two groups nothing but words is touched: every number, yes-or-no and list of them is as on disk.
+    // (The words of the other groups that the page does not read are left out since B3389 (a); tests/page.b3389-unreadstrings holds those.)
+    const noWords = (v: unknown): unknown => (Array.isArray(v) ? v.map(noWords) : v !== null && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => typeof x !== "string" && !(Array.isArray(x) && x.every((one) => typeof one === "string"))).map(([k, x]) => [k, noWords(x)])) : v);
+    for (const key of Object.keys(onDisk)) if (!(GROUPS as readonly string[]).includes(key) && typeof onDisk[key] !== "string") expect(noWords(taken[key]), `${key}, as the build takes it, its words aside`).toEqual(noWords(onDisk[key]));
   });
 
   it("no file of the page's script takes a group whole", () => {
