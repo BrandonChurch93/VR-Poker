@@ -1150,6 +1150,27 @@ def main():
         hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
         pc[own5] *= hs_g[own5][:, None]
         report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
+    # hollowSides {"fromMm": a, "toMm": b, "cap": [r, g, b]} (B3080 (3), B3104, lead, Dec 7, 2026: "the three-cornered dark red piece at Vince's
+    # picture-left corner at the laugh is painted as part 5, the hollow ... no px of part 5 with red over 50 in the two corner boxes at the laugh's
+    # still"; off unless a fit names it): toward the two corners of the mouth the hollow's own colours (not the lip loop's copies) are brought down
+    # to `cap` (linear, before the texel, as hollowFloor's), a channel each: a point keeps its colour up to `fromMm` across from the hollow's
+    # middle (rest, the head's frame; the middle of its own points' reach across) and stands at min(its colour, cap) from `toMm` on, eased between.
+    # Laid after hollowShade, so that the lift B2296 (4) gave the hollow's floor stays at the middle, where the tongue and the lower row stand before
+    # it, and goes at the corners, where the cheek's wall and the floor beside the tongue are seen bare. MEASURED on VT28 (the room's still at the
+    # laugh's peak, lit beside unlit, pipeline/mouth/trials/hollowparts.py): the corner px with red over 50 are the hollow's own points, none the lip
+    # loop's copies; their paint is 162 to 217 red where the rest's is 86 to 150, and the light's share on the two groups is near alike. A dict by
+    # tier gives each tier its own.
+    if "hollowSides" in fit:
+        sd = fit["hollowSides"]; sd = sd.get(a.tier, sd) if isinstance(sd.get(a.tier), dict) else sd
+        own5 = np.concatenate([pp == 5, np.zeros(L, bool)]); xall = newP[n_old:n_old + n_new + L, 0].astype(float)
+        sd_cx = (xall[own5].min() + xall[own5].max()) / 2
+        sd_s = np.clip((np.abs(xall - sd_cx) - float(sd["fromMm"]) / 1000) / max((float(sd["toMm"]) - float(sd["fromMm"])) / 1000, 1e-9), 0, 1); sd_s = sd_s * sd_s * (3 - 2 * sd_s)
+        cap_c = np.array(sd["cap"], float) * gain / texel
+        was5 = pc[own5].copy()
+        pc[own5] = (1 - sd_s[own5])[:, None] * was5 + sd_s[own5][:, None] * np.minimum(was5, cap_c)
+        report["hollowSides"] = {"fromMm": float(sd["fromMm"]), "toMm": float(sd["toMm"]), "cap": [float(x) for x in sd["cap"]], "middleMm": round(float(sd_cx) * 1000, 1),
+                                 "points": int(own5.sum()), "pointsTouched": int((sd_s[own5] > 0).sum()), "pointsAtTheCap": int((sd_s[own5] >= 1).sum()),
+                                 "pointsBroughtDown": int((pc[own5] < was5 - 1e-12).any(1).sum())}
     # tongueDown {"back": g, "front": g} (B2396 (2), (3): both readers on sheet j34: "a lit salmon tongue with a hard edge
     # stands 14 to 31 px above the lower teeth against a flat dark hollow, where the copy of F1 shows no tongue shape at
     # all, only a soft dark hollow"): the tongue's own colours times a number that runs from `front` at the tongue's tip

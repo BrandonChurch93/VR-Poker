@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "50a8b70a0f1b1f8ed70c831e0a71800c8c58cba46e0c9da7e37f638f37d539b2",
- "inFromCommit": "1d64e7eb8615f3417978299b763a47a0d35536b2",
+ "inSha256": "a6f1f1d019a8927745e8067e5b50a265a8f83db773cbad36d18b42362015cfc0",
+ "inFromCommit": "b776c2a7d9c89db56b6d8ea9a34ce73fcb5597ba",
  "before": {
   "triangles": 12366,
   "points": 6975,

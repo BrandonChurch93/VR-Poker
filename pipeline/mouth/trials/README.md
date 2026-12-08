@@ -1029,3 +1029,35 @@ Vince, B2897 (4): the ragged pale strip along the upper lip's edge at film's lef
 mask (130 px skin, 6 skin from behind, 1 lining). B2897 (3): VT28's upper row the readers' way, room rough 194, 169, 162
 Lum 176 sat 0.16, room film 193, 167, 150 Lum 173 sat 0.22 (the copy 188, 169, 155; bar within 10 Lum, sat under 0.24).
 `vlsheet.py` takes VLROWS=room,seat and `vb29s.sh` draws the seat at 26.3 degrees for the sheet VT24 against VT28.
+
+## Vince, the hollow at the two corners (B3080 (3), B3104; Dec 7, 2026): VT33
+
+The lead's row: "no px of part 5 with red over 50 in the two corner boxes at the laugh's still". `hollowred.py <plain still>
+<part mask's still>` reads it on the game's room still at the laugh's peak (the seat's eye, 13.3 degrees upright,
+1280 x 720): part 5 from the mask less its 1 px rim; picture-left box x 430 to 560, y 410 to 530 (Vince's head's
+builder's), picture-right the same size ending 10 px past the opening's last column.
+
+MEASURED on VT28 (the base), red over 50 of the hollow's px in the box: film picture-left 266 of 1,915, picture-right
+1,953 of 3,618; rough 0 of 2,341 and 2,474 of 3,904. By parts (`hollowparts.py`, the same frame lit and unlit with
+`unlithead.py`; `maskhollow.py` tells the lip loop's copies from the hollow's own points): every red px in the boxes is
+the hollow's own points', none the lip loop's copies; their paint (unlit) is 162, 49, 47 rough and 192 to 217 red film
+where the rest of the hollow's is 86 to 93 rough and 134 to 150 film; lit red over unlit red is 0.52 against 0.46
+rough and 0.28 to 0.35 against 0.21 to 0.27 film. So it is the paint (hollowShade's lift and the hollow's gain, laid
+for a floor that was to read lighter, B2296 (4)), seen bare at the corners where no tongue or row stands before it.
+
+`fit_mouth.py` takes a new key `hollowSides {"fromMm", "toMm", "cap"}` (off unless a fit names it; the tool without it
+writes VT28's rough file byte for byte, blob b4fade87): the hollow's own colours are brought down to `cap` (linear) from
+`fromMm` across from the hollow's middle to `toMm`. VT33 = VT28 with it at 26 to 40 mm, cap 0.09, 0.0225, 0.019 rough
+and 0.2, 0.05, 0.043 film. `capsides.py` lays the same on a fitted file with no fit (a preview: at 26 to 40 mm it
+writes VT33's rough file byte for byte, blob e0a1cd65; at 10 to 24 mm rough reads 0 px too).
+
+MEASURED on VT33 (rough blob e0a1cd65, film blob c7255c2f): the row reads 0 px in both boxes on both tiers; whole still
+0 px rough, 505 of 8,065 film (the middle, which keeps its lift); the hollow's median 37, 5, 4 rough and 35, 5, 3 film
+(VT28: 45, 7, 5 and 46, 6, 4); 0 points through the flesh over 11 faces; 848 and 4,234 triangles. px over 8 apart from
+VT28: rough room 4,512, seat 1,135; film room 4,674, seat 1,150, all inside the opening. The other rows as VT28's
+(`v33rows.sh VT33`). Not read by the readers yet: the sheet by lot VT28 beside VT33 is with the lead.
+
+Also here: `toolcheck.sh`, `toolcheck2.sh`, `toolgate.sh` (B3056 (1): the trials' tool on the join's inputs; it ends
+with an error on Donnie's recipe and is laid on the join beside the join's tool as `fit_mouth_first.py`, commit
+9dab85513 on agent/mouth-inside-inhand-2); `lipgap.py`, `holdtarget.py`, `notchcmp.py` (Sal's V notch, B3011 (3):
+fitBQ); `vaa2.sh` and `vlsheet.py` with the widest spoken shape as a row (VLROWS=room,seat,aa).
