@@ -9,8 +9,9 @@
 // THE MEMO BY TICK (B3088 (2)). Nothing is written on a tick. After the system's own init and step a READ is
 // laid on the man's row of the world: `headDrawn` is a property that is asked, not held. The first time something
 // reads its p, q or mouth after his step the sum is made and kept; every later read until his next step gets the
-// same object. `next` is made the same way, the first time it is read, and alone: a reader of `next`, halfM and
-// radiusM makes one sum. A night nobody reads his head in makes no sum.
+// same sum. The read itself is ONE object for the night (B3174 (2)): nothing is made on a tick but the sum.
+// `next` is made the same way, the first time it is read, and alone: a reader of `next`, halfM and radiusM makes
+// one sum. A night nobody reads his head in makes no sum.
 //   - The read is not listed among his row's fields (not enumerable), so the state's bytes (JSON, a copy, a
 //     take) do not hold it and are the same whether it was read or not. A world made from a take has no read:
 //     Sal's is `headDrawnOf(world, config)` of src/scenes/sal/built/headdrawn.ts.
@@ -100,50 +101,111 @@ export const withHeadDrawn = (
   size?: HeadDrawnSize,
 ): System => {
   // What is kept, by world (a night's own; nothing of it is in the world's state): the row the read is laid on,
-  // the tick his state stands on, and the read once it has been asked for, with the world's tick it was asked on.
-  // The world's tick goes on after ALL the systems of a step: a read made by a system that steps after the men
-  // (his state a tick on, the systems after him not yet) is kept for that step alone, so that a read after the
-  // step is the sum of the whole world of that tick whoever read before.
+  // the tick his state stands on, and ONE read for the night with the sums it has made for the tick it stands on.
+  //
+  // THE READ IS MADE ONCE (the lead's B3174 (2)). A reader on every tick (the table's `headsOf` asks p and q of
+  // every man each step) was given a new read on each tick: six Object.defineProperty and their closures, which
+  // in a whole night cost more than the sum itself (MEASURED by the shop's builder, 67,059 ticks: 350 ms of
+  // making against 303 ms of sums, and the garbage collector 185 ms more). Now nothing is made on a tick but the
+  // sum, the first time p, q or mouth is asked on it; a second ask on the same tick gets the kept sum.
+  //
+  // WHAT A SUM IS KEPT FOR: his state's tick (`tick`, set after each of his steps) and the world's tick it was
+  // asked on. The world's tick goes on after ALL the systems of a step: a sum asked by a system that steps after
+  // the men (his state a tick on, the systems after him not yet) is kept for that step alone, so that a read
+  // after the step is the sum of the whole world of that tick whoever read before. A read that is HELD over a
+  // step is the same one read: it says the tick it is asked on.
   interface Kept {
     row: object | null;
     tick: number;
     ctx: Ctx;
-    read: HeadDrawnRead | undefined;
-    readOn: number;
+    /** His state's tick and the world's tick the kept sums are of; `stale` after each of his steps. */
+    sumOf: number;
+    sumOn: number;
+    stale: boolean;
+    own: HeadDrawnSummed | undefined;
+    next: HeadDrawnRead["next"];
+    read: HeadDrawnRead;
   }
   const keptOf = new WeakMap<object, Kept>();
+  const halfM: HeadDrawnRead["halfM"] | undefined = size
+    ? [size.halfM[0], size.halfM[1], size.halfM[2]]
+    : undefined;
+  const keptFor = (world: World, T: number, ctx: Ctx): Kept => {
+    const k: Kept = {
+      row: null,
+      tick: T,
+      ctx,
+      sumOf: T,
+      sumOn: -1,
+      stale: true,
+      own: undefined,
+      next: undefined,
+      read: undefined as unknown as HeadDrawnRead,
+    };
+    // The kept sums are let go when his state or the world has gone a tick on since they were made.
+    const settle = (): void => {
+      if (k.stale || k.sumOf !== k.tick || k.sumOn !== world.tick) {
+        k.stale = false;
+        k.sumOf = k.tick;
+        k.sumOn = world.tick;
+        k.own = undefined;
+        k.next = undefined;
+      }
+    };
+    const mine = (): HeadDrawnSummed => {
+      settle();
+      return (k.own ??= sum(world, k.sumOf, k.ctx));
+    };
+    // The same six, in the same order, as `headRead` lays them: listed (a copy or the bytes of the READ hold
+    // p, q, halfM, radiusM, mouth and next), while the read itself is not listed on his row.
+    k.read = {
+      get p() {
+        return mine().p;
+      },
+      get q() {
+        return mine().q;
+      },
+      get halfM() {
+        return halfM ?? mine().halfM;
+      },
+      get radiusM() {
+        return size ? size.radiusM : mine().radiusM;
+      },
+      get mouth() {
+        return mine().mouth;
+      },
+      get next() {
+        settle();
+        if (!k.next) {
+          const n = next
+            ? next(world, k.sumOf, k.ctx)
+            : sum(world, k.sumOf + 1, k.ctx);
+          k.next = { p: n.p, q: n.q, ...(n.mouth ? { mouth: n.mouth } : {}) };
+        }
+        return k.next;
+      },
+    };
+    return k;
+  };
   const lay = (world: World, T: number, ctx: Ctx): void => {
     const s = world.men[man];
     if (!s) return;
     let kept = keptOf.get(world);
     if (!kept) {
-      kept = { row: null, tick: T, ctx, read: undefined, readOn: -1 };
+      kept = keptFor(world, T, ctx);
       keptOf.set(world, kept);
     }
     const k = kept;
     k.tick = T;
     k.ctx = ctx;
-    k.read = undefined;
+    k.stale = true;
     // The read is laid once on his row, and again if his system has made the row anew.
     if (k.row === s) return;
     k.row = s;
     Object.defineProperty(s, "headDrawn", {
       enumerable: false,
       configurable: true,
-      get: (): HeadDrawnRead => {
-        if (!k.read || k.readOn !== world.tick) {
-          const T0 = k.tick;
-          const on = world.tick;
-          k.readOn = on;
-          k.read = headRead(
-            () => sum(world, T0, k.ctx),
-            () => (next ? next(world, T0, k.ctx) : sum(world, T0 + 1, k.ctx)),
-            () => k.tick === T0 && world.tick === on,
-            size,
-          );
-        }
-        return k.read;
-      },
+      get: (): HeadDrawnRead => k.read,
     });
   };
   return {

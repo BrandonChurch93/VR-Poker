@@ -252,3 +252,54 @@ describe("the face player's turn of Sal's head does not read the body's words of
     }, 300000);
   }
 });
+
+// (f) THE READ IS MADE ONCE FOR A MAN (the lead's B3174 (2), Dec 7, 2026, 9:12 PM MT). The table asks p and q of
+// every man's headDrawn on every tick (src/scenes/table/things.ts, `headsOf`). MEASURED by the shop's builder on
+// the join's tree with 80f8c892: a new read (six Object.defineProperty and their closures) was made on every
+// tick asked; in a whole night of 67,059 ticks that making cost more than the sum (350 ms against 303 ms, and
+// 185 ms more of the garbage collector). The row: a reader who asks on every tick is given ONE read all night,
+// the sum is still made once a tick however many ask, and that one read, held, says the tick it is asked on.
+describe("B3174 (2): Sal's read is one thing for the night: no read is made a tick, and a second ask on a tick costs nothing", () => {
+  it(`night.later seed 1987, ${TICKS} ticks, p and q asked twice on every tick`, async () => {
+    await readTheList();
+    const { night, world } = nightOf(1987);
+    const reads = new Set<object>();
+    const first = world.men.Sal.headDrawn as Read;
+    let off = 0;
+    let most = 0;
+    let asks = 0;
+    let mostAsks = 0;
+    for (let i = 0; i <= TICKS; i++) {
+      if (i > 0) night.engine.step(1);
+      const before = asked.Sal;
+      const a = world.men.Sal.headDrawn as Read;
+      const p1 = a.p;
+      const q1 = a.q;
+      const once = asked.Sal - before;
+      const b = world.men.Sal.headDrawn as Read;
+      const same = b.p === p1 && b.q === q1;
+      const twice = asked.Sal - before;
+      reads.add(a);
+      reads.add(b);
+      asks += twice;
+      mostAsks = Math.max(mostAsks, twice - once);
+      // The read taken on tick 0 and held: what it says now against the whole sum of this tick.
+      const whole = headDrawnAt(world, world.tick, config, { stepped: false });
+      const d = Math.max(
+        far(first.p, whole.p),
+        far(fore(first.p, first.q), fore(whole.p, whole.q)),
+      );
+      if (d > 0 || !same) off++;
+      most = Math.max(most, d);
+    }
+    console.log(
+      `MEASURED (f) night.later seed 1987, ticks 0..${TICKS}: reads made over the night for a reader on every tick ${reads.size}; asks of the face player by the second ask of a tick, most ${mostAsks}; ticks the read held from tick 0 is not that tick's sum (or a second ask gave another p or q) ${off} (most ${(most * 1000).toFixed(1)} mm)`,
+    );
+    expect(reads.size, "reads made over the night").toBe(1);
+    expect(
+      mostAsks,
+      "asks of the face player by a second ask on one tick",
+    ).toBe(0);
+    expect(off, "ticks the held read is not that tick's sum").toBe(0);
+  }, 300000);
+});
