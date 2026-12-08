@@ -1,10 +1,10 @@
 {
  "tool": "pipeline/heads/donnie/tripo/chin_depth_and_dark_band.py",
- "toolSha256": "8c693c1490b3ebe4e4d9ce89b2dab331755383595db14ee0713dac3437a4e1b5",
- "says": "the pair in hand's film head (raw, its own mouth draws) at his laugh's peak from the seat at 26.3, the page tree's stills of the film laugh's px job; the chin's cut of sheet m223 (600,520 to 1040,760) and the copy of F3 at m223's box",
+ "toolSha256": "aba49ac122934dc598212a29570639a774af5491f782e523832e6de7258d76e4",
+ "says": "the pair in hand's film head (raw, its own mouth draws) at his laugh's peak from the seat at 26.3, the page tree's stills; the chin's cut of sheet m223 (600,520 to 1040,760) and the copy of F3 at m223's box",
  "rules": "reader ty8's for sheet m223, as this tool's text writes them",
  "checkout": {
-  "commit": "0677d6f3016ff09bfa902ae6bd37fa43a44e4af7",
+  "commit": "78ca09a2ad1592d524fc799e0576fe350db1c60f",
   "filesThatDifferFromTheCommit": 0
  },
  "copy": {
@@ -17,6 +17,15 @@
    733
   ],
   "reading": {
+   "bandByTheChinsBrightestRow": {
+    "halfway": 139.6,
+    "rowsFromTo": [
+     143,
+     233
+    ],
+    "px": 91,
+    "overW": 0.535
+   },
    "W": 170,
    "insideXFromTo": [
     124,
@@ -118,6 +127,15 @@
     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
    },
    "reading": {
+    "bandByTheChinsBrightestRow": {
+     "halfway": 140.5,
+     "rowsFromTo": [
+      175,
+      188
+     ],
+     "px": 14,
+     "overW": 0.094
+    },
     "W": 149,
     "insideXFromTo": [
      127,
@@ -212,6 +230,15 @@
     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
    },
    "reading": {
+    "bandByTheChinsBrightestRow": {
+     "halfway": 141.3,
+     "rowsFromTo": [
+      174,
+      188
+     ],
+     "px": 15,
+     "overW": 0.101
+    },
     "W": 149,
     "insideXFromTo": [
      127,
