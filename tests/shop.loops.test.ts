@@ -185,7 +185,11 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
   });
   // The night of a gag has no night_ended: it is the gag's own length (SHOP_GAGS[name].seconds, the preset's
   // seconds), and it is played here as the sound's owner's row plays it (tests/livesound.looprows.test.ts).
-  it("the gag use.boombox.play played for its own length: tape.hiss, still running, gets a stop row under its key on the night's last tick, and the shop's hook says its cause: night ended (B3553 (1))", () => {
+  // THE BAR MOVED BY THE LEAD'S WORD (B3774 (4), Dec 8, 2026: "The boombox's stop row comes 3 ticks sooner"): the
+  // row held the stop row on the night's last tick, not before it. The hiss's stop row now comes its own fade
+  // before that tick (the row of B3774 (4) below holds the tick itself); this row holds that it is there, under
+  // its key, no more than the fade before the night's last tick, and its cause.
+  it("the gag use.boombox.play played for its own length: tape.hiss, still running, gets a stop row under its key no more than its fade before the night's last tick, and the shop's hook says its cause: night ended (B3553 (1), B3774 (4))", () => {
     const name = "use.boombox.play";
     const ticks = SHOP_GAGS[name]!.seconds * 60;
     const night = startNight({ preset: presetOfGag(name) });
@@ -198,10 +202,37 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     console.log(`MEASURED ${told}`);
     expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
     expect(rows[1]!.key, told).toBe(rows[0]!.key);
-    // The row's own bar: on the last tick, not before it (the tape is to be heard for the whole of the gag).
+    // The row's own bar: no sooner than the stop's fade before the last tick (the tape is to be heard for as much
+    // of the gag as the fade leaves), and not after the gag.
+    const fade = Math.max(1, Math.round(TUNING.stopFadeSeconds * 60));
     expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
-    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
+    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1 + fade);
     expect(causes, told).toEqual(["night ended"]);
+  });
+
+  // NO LOOP VOICE IS ALIVE AT A GAG'S LAST TICK (the lead's B3774 (4), Dec 8, 2026: "The boombox's stop row comes 3
+  // ticks sooner so that 0 of 24 loop voices are alive at the gag's last tick"). A stop row of the shop carries the
+  // sound's own stop fade (B3593 (2)): max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, 3 at 0.05 s and 60
+  // ticks, and the player ends the voice over those ticks. Written on the gag's last tick, the hiss's stop row left
+  // its voice sounding 50 ms past the gag (MEASURED by the sound's owner through the real player over the 125 gags:
+  // 1 of the 24 loop voices alive at its gag's last tick, use.boombox.play's tape.hiss). The row holds the log's own
+  // numbers: the stop row's tick and its fade end on the gag's last stepped tick, and not before it (the tape is to
+  // be heard for as much of the gag as the fade leaves).
+  it("the gag use.boombox.play played for its own length: tape.hiss's stop row and its fade end on the gag's last stepped tick, the stop row its own fadeTicks sooner than that tick (B3774 (4))", () => {
+    const name = "use.boombox.play";
+    const ticks = SHOP_GAGS[name]!.seconds * 60;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    for (let t = 0; t < ticks; t++) night.engine.step(1);
+    const last = ticks - 1;
+    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - night.startTick, key: e.key, fadeTicks: e.fadeTicks }));
+    const stop = rows.find((r) => r.action === "stop");
+    const told = `the gag's night is ${ticks} ticks, its last stepped tick ${last} (counted from night.startTick); in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}, fadeTicks ${r.fadeTicks}`).join("; ") || "no tape.hiss row"}; the stop row's fade ends on tick ${stop ? stop.tick + (stop.fadeTicks ?? 0) : "none"}, ${stop ? stop.tick + (stop.fadeTicks ?? 0) - last : "no"} ticks after the gag's last`;
+    console.log(`MEASURED ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(stop!.key, told).toBe(rows[0]!.key);
+    expect(stop!.fadeTicks, told).toBe(Math.max(1, Math.round(TUNING.stopFadeSeconds * 60)));
+    expect(stop!.tick + stop!.fadeTicks!, told).toBe(last);
   });
 
   // A TAKE NAMED LONGER THAN ITS GAG (the lead's B3586 (1), Dec 8, 2026). The shop ends its loops on the last tick of
@@ -215,7 +246,11 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
   it.each([
     ["use.boombox.play", "tape.hiss", null],
     ["use.flare.strike", "flare.burn", { item: "flare", kind: "strike" }],
-  ] as const)("the gag %s in a take named longer than the gag: %s, stopped on the gag's last tick (cause night ended), is asked for again on the next tick under the same key, and is not stopped again while its source runs (B3586 (1))", (name, id, lateUse) => {
+  // THE BAR MOVED FOR THE HISS BY THE LEAD'S WORD (B3774 (4)): its stop row comes its fade before the gag's last
+  // tick, and it is asked for again on the first tick past the gag, not on the tick after its stop row (the three
+  // ticks between are the gag's own: a voice asked for again there would be alive on the gag's last tick). The
+  // flare's bar stands as it stood.
+  ] as const)("the gag %s in a take named longer than the gag: %s, stopped at the gag's end (cause night ended; the hiss its fade before the last tick, the flare on it), is asked for again on the first tick past the gag under the same key, and is not stopped again while its source runs (B3586 (1), B3774 (4))", (name, id, lateUse) => {
     const ticks = SHOP_GAGS[name]!.seconds * 60;
     const night = startNight({ preset: presetOfGag(name) });
     const world = night.engine.world;
@@ -239,9 +274,10 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(runsAtTheGagsEnd, told).toBe(true);
     expect(runsAfter, `${told}; what made it run is to run on`).toBe(true);
     expect(rows.map((r) => r.action), told).toEqual(["play", "stop", "play"]);
-    expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
-    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
-    expect(rows[2]!.tick - rows[1]!.tick, told).toBe(1);
+    const ahead = id === "tape.hiss" ? Math.max(1, Math.round(TUNING.stopFadeSeconds * 60)) : 0;
+    expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(ahead);
+    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1 + ahead);
+    expect(rows[2]!.tick - rows[1]!.tick, told).toBe(1 + ahead);
     expect(rows[2]!.loop, told).toBe(true);
     expect(rows[2]!.key, told).toBe(rows[0]!.key);
   });
