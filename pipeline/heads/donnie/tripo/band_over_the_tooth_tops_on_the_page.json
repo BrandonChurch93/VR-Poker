@@ -4,13 +4,62 @@
  "what": "at the laugh's peak from the seat (place 0,1.25,0.898, aim 0.827,1.26,0, the look held on the player), 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the run of px under Lum 40 right above it (the band). Counted: the columns that hold a band of 1 px or more, and the band's px.",
  "tiers": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "gl": {
     "still": {
-     "file": "n3.film.laugh.png",
-     "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83"
+     "file": "film.laugh.png",
+     "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61"
     },
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "columnsWithATeethsTop": 137,
+    "columnsLeftOutForARunOverTheReach": 0,
+    "columnsWithABand": 0,
+    "bandPx": 0,
+    "bandsGreatestHeightPx": 0,
+    "bandsMedianHeightPx": 0.0,
+    "bandsMeanLum": null,
+    "lumOfThe3PxAboveTheToothsTop": 100.1,
+    "columnsWithABandAtX": []
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f"
+    },
+    "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
     "face": {
      "name": "laughPeakA62f",
@@ -51,56 +100,7 @@
     "bandsGreatestHeightPx": 0,
     "bandsMedianHeightPx": 0.0,
     "bandsMeanLum": null,
-    "lumOfThe3PxAboveTheToothsTop": 97.4,
-    "columnsWithABandAtX": []
-   },
-   "ss": {
-    "still": {
-     "file": "n3.film.laugh.ss.png",
-     "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7"
-    },
-    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
-    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-    "face": {
-     "name": "laughPeakA62f",
-     "shapes": {
-      "jawOpen": 0.6,
-      "mouthSmileLeft": 1,
-      "mouthSmileRight": 1,
-      "cheekSquintLeft": 0.75,
-      "cheekSquintRight": 0.75,
-      "mouthLowerDownLeft": 1,
-      "mouthLowerDownRight": 1,
-      "mouthUpperUpLeft": 0.25,
-      "mouthUpperUpRight": 0.25,
-      "browOuterUpLeft": 0.34,
-      "browOuterUpRight": 0.38,
-      "browInnerUp": 0.36
-     },
-     "shapesSetOnHowManyMeshes": {
-      "jawOpen": 3,
-      "mouthSmileLeft": 1,
-      "mouthSmileRight": 1,
-      "mouthLowerDownLeft": 1,
-      "mouthLowerDownRight": 1,
-      "mouthUpperUpLeft": 1,
-      "mouthUpperUpRight": 1,
-      "browInnerUp": 1,
-      "browOuterUpLeft": 1,
-      "browOuterUpRight": 1,
-      "cheekSquintLeft": 1,
-      "cheekSquintRight": 1
-     },
-     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
-    },
-    "columnsWithATeethsTop": 133,
-    "columnsLeftOutForARunOverTheReach": 0,
-    "columnsWithABand": 0,
-    "bandPx": 0,
-    "bandsGreatestHeightPx": 0,
-    "bandsMedianHeightPx": 0.0,
-    "bandsMeanLum": null,
-    "lumOfThe3PxAboveTheToothsTop": 95.4,
+    "lumOfThe3PxAboveTheToothsTop": 100.8,
     "columnsWithABandAtX": []
    }
   },
