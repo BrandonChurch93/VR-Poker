@@ -238,3 +238,11 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
 - Then: folds at the fingers' joints (a row red first: 0 against the copy's 4 on three lines), with the watch's pose at the rest curl as a trial of two cells by lot (nothing committed before two readers answer); the little finger; the nails; the lumps on the curled hand (weights or normal picture: say which first); one still with the occlusion picture off.
 - Not to move: the rest pose (B3142 (5)). Like for like against H5 is the built hand holding the fan from the seat: read finger over breadth there with finger_read.py.
 - The hem stays NOT MET (fall 2.8, 6.4, 4.8, 5.9 px against 1.8) and keeps its place after the rows.
+
+## 9:07 PM MT, Dec 7: the gate at 0.76 m is in; the lead's B3166 is next
+
+- Gate: rows red 2af1d8f8, gate d21d252d (twins 52fe1af7, 4e009dd0 on agent/blender-hands-inhand-i, named to the joiner; chain on 12378ef1; reading tree with 80f8c892: 25ead414). Mailed 9:06 PM.
+- The lead's B3166 (2): the pose goes first. A pose trial at the hold H5 shows (the left hand, side grip, back and thumb to the eye, the cards deep in the hand, fingers behind), by lot against today's, a copy of H5 at the left, film and rough from the seat, sheet as PNG to the lead with the key to him alone. Uncommitted. The rest pose is not moved.
+- Today's hold from the seat: node pipeline/look/bench/hands_tools/fan_page.mjs --out DIR --name N --tier film|rough [--switch 1 for the left hand]; film takes about 4 minutes. MEASURED on 9593d1ac (right hand): thumb over breadth 0.62 against H5's 0.86; the built hand shows its open palm below the cards, H5's cards sit deep in the hand.
+- The fan's hold lives in src/hands/grips.ts (FAN_HOLD_WIDE, reckoned by hands_tools/hold_fit.ts --refit, --slide moves the plate in the fan's own plane) and src/hands/poses.ts (FAN_UP, lookPose); tests/hands.fan-hold.test.ts measures every row.
+- After it: the watch's curl trial (B3142 (6)), then folds at the fingers' joints as a trial of their own with a row red first.
