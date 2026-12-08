@@ -28,6 +28,9 @@
 //   (g) the film right hand given the film tile names the rule on the sleeve's own material and on no other; the
 //       program is given no `_part` (the film sleeve's mesh has none); the line's row is the mesh's own on the
 //       forearm; the stretch handed to the program is the arm's to the power 1 - SLEEVE_TILE_PULL on both tiers.
+//   (h) on both tiers the tile is half the weave's width (47 ribs) with its first columns mixed toward the columns
+//       that follow it on the sheet, and is laid a whole number of times round the sleeve (3: `fine` 1.5), so the
+//       weave closes round the sleeve; rows (a), (b), (f) read the cut by that rule.
 // The stills of the trial are in pipeline/look/bench/hands_trial_roughtile/. No bar of another test is moved.
 // RESTATED with the film tier, rows of this trial's own: (c) "the stretch handed to the program is the arm's own"
 // is now "the arm's to the power 1 - SLEEVE_TILE_PULL" (the tile is pulled along by the rest: sleeve.ts says why);
@@ -97,22 +100,34 @@ const PLAIN_ROWS = [240, 650] as const;
 const FILM_PLAIN_ROWS = [18, 820] as const;
 const FILM_THREAD_ROWS = [843, 844, 858, 859, 987, 988, 1001, 1002] as const;
 /** The worst px of a tile off what its sheet's rows give by the cut's rule, of 255. */
-const offTheSheet = (tile: Picture, sheet: Picture, of: SleeveTileOf): number => {
+const offTheSheet = (tile: Picture, sheet: Picture, of: SleeveTileOf, fadeColumns: number): number => {
   const [w, h] = of.px;
+  // a px of the sheet's row `row` in the cut's column x: the first `fadeColumns` columns are mixed toward the
+  // columns that follow the cut's last one on the sheet
+  const columns = (row: number, x: number, c: number): number => {
+    const own = sheet.rgb[(row * sheet.width + of.firstColumn + x) * 3 + c]!;
+    if (x >= fadeColumns) return own;
+    const share = 1 - (x + 1) / (fadeColumns + 1);
+    return own * (1 - share) + sheet.rgb[(row * sheet.width + of.firstColumn + w + x) * 3 + c]! * share;
+  };
   let worst = 0;
   for (let y = 0; y < h; y++) {
     const k = y - (h - FADE);
     const mix = k >= 0 ? (k + 1) / (FADE + 1) : 0;
     for (let x = 0; x < w; x++) {
       for (let c = 0; c < 3; c++) {
-        const own = sheet.rgb[((of.firstRow + y) * sheet.width + of.firstColumn + x) * 3 + c]!;
-        const up = k >= 0 ? sheet.rgb[((of.firstRow - FADE + k) * sheet.width + of.firstColumn + x) * 3 + c]! : own;
+        const own = columns(of.firstRow + y, x, c);
+        const up = k >= 0 ? columns(of.firstRow - FADE + k, x, c) : own;
         worst = Math.max(worst, Math.abs(tile.rgb[(y * w + x) * 3 + c]! - (own * (1 - mix) + up * mix)));
       }
     }
   }
   return worst;
 };
+/** The columns mixed at the cut's start (cut_sleeve_tile.py holds the same numbers). */
+const FADE_COLUMNS = { rough: 24, film: 48 } as const;
+/** How many times the tile goes round the sleeve where the sheet's weave goes once. */
+const timesRound = (of: SleeveTileOf): number => (of.roundPx / of.px[0]) * of.fine;
 /** The mean step of Lum across a tile's two joins and between neighbours inside it. */
 const joinsOf = (tile: Picture) => {
   const { width: w, height: h } = tile;
@@ -162,19 +177,10 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
     const tile = decodePng(fs.readFileSync(path.resolve(process.cwd(), "public", SLEEVE_TILE.file)));
     const sheet = sheetOf("right-hand.rough.glb", "rough_sheet_colour");
     const [w, h] = SLEEVE_TILE.px;
-    const first = SLEEVE_TILE.firstRow, x0 = SLEEVE_TILE.firstColumn;
-    let worst = 0;
-    for (let y = 0; y < h; y++) {
-      const k = y - (h - FADE);
-      const mix = k >= 0 ? (k + 1) / (FADE + 1) : 0;
-      for (let x = 0; x < w; x++) {
-        for (let c = 0; c < 3; c++) {
-          const own = sheet.rgb[((first + y) * sheet.width + x0 + x) * 3 + c]!;
-          const up = k >= 0 ? sheet.rgb[((first - FADE + k) * sheet.width + x0 + x) * 3 + c]! : own;
-          worst = Math.max(worst, Math.abs(tile.rgb[(y * w + x) * 3 + c]! - (own * (1 - mix) + up * mix)));
-        }
-      }
-    }
+    const first = SLEEVE_TILE.firstRow;
+    const worst = offTheSheet(tile, sheet, SLEEVE_TILE, FADE_COLUMNS.rough);
+    expect(SLEEVE_TILE.firstColumn + w + FADE_COLUMNS.rough, "the last column of the sheet that the tile reads, inside the weave's own width").toBeLessThanOrEqual(SLEEVE_TILE.firstColumn + SLEEVE_TILE.roundPx);
+    expect(timesRound(SLEEVE_TILE), "times the tile goes round the sleeve: a whole number, so it closes").toBe(3);
     console.log(`[sleeve-tile] (a) the tile ${tile.width} x ${tile.height}, ${fs.statSync(path.resolve(process.cwd(), "public", SLEEVE_TILE.file)).size} bytes; the sheet ${sheet.width} x ${sheet.height}; rows ${first - FADE} to ${first + h - 1} of the sheet are read, the island's plain rows are ${PLAIN_ROWS[0]} to ${PLAIN_ROWS[1]}; the worst px off what the sheet gives: ${worst.toFixed(2)} of 255`);
     expect([tile.width, tile.height], "the tile's size").toEqual([w, h]);
     expect([sheet.width, sheet.height], "the sheet's size").toEqual([...SLEEVE_TILE.sheetPx]);
@@ -229,7 +235,7 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
         }
       });
       const rowAtTop = (named!.v0 + named!.perM * topM) * SLEEVE_TILE.sheetPx[1];
-      const tilesAMetre = Math.abs(named!.perM) * SLEEVE_TILE.sheetPx[1] / SLEEVE_TILE.px[1];
+      const tilesAMetre = Math.abs(named!.perM) * SLEEVE_TILE.sheetPx[1] / SLEEVE_TILE.px[1] * SLEEVE_TILE.fine;
       poseClayHand(rig, "right", wrist, 0, [0, 0, 0, 0, 0]);
       const stretch = armAim("right", wrist, config).stretch;
       // another hand's block, put in right after the sheet's lookup as the light's grade of the cuff is
@@ -305,7 +311,9 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
     const sheet = sheetOf("right-hand.film.glb", "denim_color");
     const [w, h] = SLEEVE_TILE_FILM.px;
     const firstRead = SLEEVE_TILE_FILM.firstRow - FADE, lastRead = SLEEVE_TILE_FILM.firstRow + h - 1;
-    const worst = offTheSheet(tile, sheet, SLEEVE_TILE_FILM);
+    const worst = offTheSheet(tile, sheet, SLEEVE_TILE_FILM, FADE_COLUMNS.film);
+    expect(SLEEVE_TILE_FILM.firstColumn + w + FADE_COLUMNS.film, "the last column of the sheet that the tile reads").toBeLessThanOrEqual(SLEEVE_TILE_FILM.sheetPx[0]);
+    expect(timesRound(SLEEVE_TILE_FILM), "times the film tile goes round the sleeve: a whole number, so it closes").toBe(3);
     const j = joinsOf(tile);
     // thread px by the sheet's own colour: redder than blue. The sheet's thread rows hold hundreds; the tile none.
     const warm = (p: Picture, y: number): number => { let n = 0; for (let x = 0; x < p.width; x++) { const i = (y * p.width + x) * 3; if (p.rgb[i]! > p.rgb[i + 2]! * 1.05 && p.rgb[i]! > 110) n++; } return n; };
@@ -360,7 +368,7 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       expect(others, "materials other than the cloth's that were given the rule").toBe(0);
       expect(program.vertexShader.includes("_part"), "the film program names _part").toBe(false);
       expect(program.vertexShader.includes(`uniform float ${SLEEVE_TILE_GLSL.stretchUniform};`) && program.vertexShader.includes("vSleeveTile = vec3("), "the vertex program carries the tile's place").toBe(true);
-      expect(program.vertexShader.includes(`* ${SLEEVE_TILE_FILM.sheetPx[1].toFixed(1)} - ${SLEEVE_TILE_FILM.firstRow.toFixed(1)} ) / ${SLEEVE_TILE_FILM.px[1].toFixed(1)}`), "the tile's rows are the film cut's").toBe(true);
+      expect(program.vertexShader.includes(`* ${SLEEVE_TILE_FILM.sheetPx[1].toFixed(1)} - ${SLEEVE_TILE_FILM.firstRow.toFixed(1)} ) / ${SLEEVE_TILE_FILM.px[1].toFixed(1)} * ${SLEEVE_TILE_FILM.fine.toFixed(4)}`), "the tile's rows are the film cut's, laid finer by `fine`").toBe(true);
       expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup stands before the sheet's own").toBeLessThan(program.fragmentShader.indexOf("#include <map_fragment>"));
       expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup in the fragment program").toBeGreaterThanOrEqual(0);
       expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);

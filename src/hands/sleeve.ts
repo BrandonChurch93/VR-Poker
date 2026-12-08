@@ -724,10 +724,19 @@ export const SLEEVE_WEAVE_GLSL = {
 export const SLEEVE_TILE = {
   file: "models/hands/sleeve-tile.rough.png",
   /** The tile's size and where it was cut from the sheet (cut_sleeve_tile.py holds the same numbers). */
-  px: [512, 256] as const,
+  px: [256, 256] as const,
   sheetPx: [1280, 768] as const,
   firstColumn: 736,
   firstRow: 300,
+  /** The weave's own width on the sheet, px: once round the sleeve (94 ribs). */
+  roundPx: 512,
+  /**
+   * How much finer than the sheet's the tile's weave is laid, both ways. The tile is half the weave's width (47
+   * ribs), so with 1.5 it goes three times round the sleeve: 141 ribs round against the sheet's 94. Why: read in the
+   * stills at the far press the sheet's own fineness stands 0.029 to 0.032 of the sleeve's width from line to line
+   * with the lines near 40 degrees off the length; H5's copy 0.017 to 0.021.
+   */
+  fine: 1.5,
   fromM: 0.24,
   toM: 0.27,
   /** `_part` of the cuff's and the sleeve's vertices (clay-pose.ts, HAND_PART.cuff). */
@@ -739,21 +748,23 @@ export const SLEEVE_TILE = {
  * again along the longer piece, and with them the cuff band's rows: MEASURED on the colour picture, thread in rows
  * 843-844, 858-859, 987-988 and 1001-1002, the band's dark rows from 821, and pale rows 0-17 and 1008-1023, all of
  * which come round once a picture. The tile is 512 rows of the plain cloth between them (rows 256 to 767: 67 ribs),
- * the whole width. Only the colour is tiled (B4032 (1)): the normal and the roughness stay the sheet's, laid again.
+ * half the width (columns 0 to 511: 47 ribs). Only the colour is tiled (B4032 (1)): the normal and the roughness stay the sheet's, laid again.
  * The film sleeve's mesh has no `_part`: every vertex of it is cloth, so the tile's share goes by the place up the
  * arm alone.
  */
 export const SLEEVE_TILE_FILM = {
   file: "models/hands/sleeve-tile.film.png",
-  px: [1024, 512] as const,
+  px: [512, 512] as const,
   sheetPx: [1024, 1024] as const,
   firstColumn: 0,
   firstRow: 256,
+  roundPx: 1024,
+  fine: SLEEVE_TILE.fine,
   fromM: SLEEVE_TILE.fromM,
   toM: SLEEVE_TILE.toM,
   part: null as number | null,
 } as const;
-export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
+export type SleeveTileOf = { readonly file: string; readonly px: readonly [number, number]; readonly sheetPx: readonly [number, number]; readonly firstColumn: number; readonly firstRow: number; readonly roundPx: number; readonly fine: number; readonly fromM: number; readonly toM: number; readonly part: number | null };
 /**
  * How the tile is laid along the piece above the elbow where it is drawn longer (armAim's `stretch`): the piece is
  * `stretch` times its built length, and the tile is pulled along by stretch ^ SLEEVE_TILE_PULL and laid again by the
@@ -767,12 +778,15 @@ export type SleeveTileOf = { readonly file: string; readonly px: readonly [numbe
  *     drawn metre;
  *   pull 0.5: film 19, 25, 25, 34 degrees, 140 to 165 lines a drawn metre, 22 to 28 lines across the face, 0.034 to
  *     0.040 of the width apart; rough 18, 20, 24, 29 degrees, 0.036 to 0.037.
- * The tangent of the angle goes as the lines a drawn metre, so 0.2 is set from the 0.5 reading for 40 degrees in the
- * two middle bands (32 near, 51 far). The lines stand closer or farther with the angle only: once round the sleeve
- * the tile's lines stay about 0.030 of the width apart at 40 degrees, wider than the copy's.
+ *   pull 0.2, the tile once round (d61ddb15): rough 30, 35, 39, 47 degrees, 240 to 297 lines a drawn metre, 0.029 to
+ *     0.032 of the width apart.
+ * The tangent of the angle goes as the lines a drawn metre against the lines round, so 0.13 is set from the 0.2
+ * reading for 41 degrees between the two middle bands (reckoned from the reading: 34, 39, 43, 51 near to far; the
+ * angle changes along the piece because the eye sees its near end closer). The lines' distance apart is the tile's
+ * `fine` (above), which leaves the angle as it is.
  * (A reckoning from a tube fitted to the still's depths stood here before and did not hold against the stills.)
  */
-export const SLEEVE_TILE_PULL = 0.2;
+export const SLEEVE_TILE_PULL = 0.13;
 /** What the hand's program is handed for a piece drawn `stretch` times its built length (1 inside the reach). */
 export const sleeveTileStretch = (stretch: number): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - SLEEVE_TILE_PULL) : 1);
 /**
@@ -795,8 +809,8 @@ export const SLEEVE_TILE_GLSL = {
   vertexBody: (v0: number, perM: number, of: SleeveTileOf = SLEEVE_TILE): string =>
     [
       `float sleeveTileUp = position.z + ( uSleeveTileStretch - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} );`,
-      `vSleeveTile = vec3( ( uv.x * ${of.sheetPx[0].toFixed(1)} - ${of.firstColumn.toFixed(1)} ) / ${of.px[0].toFixed(1)}, ` +
-        `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${of.sheetPx[1].toFixed(1)} - ${of.firstRow.toFixed(1)} ) / ${of.px[1].toFixed(1)}, ` +
+      `vSleeveTile = vec3( ( uv.x * ${of.sheetPx[0].toFixed(1)} - ${of.firstColumn.toFixed(1)} ) / ${of.px[0].toFixed(1)} * ${of.fine.toFixed(4)}, ` +
+        `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${of.sheetPx[1].toFixed(1)} - ${of.firstRow.toFixed(1)} ) / ${of.px[1].toFixed(1)} * ${of.fine.toFixed(4)}, ` +
         `${of.part === null ? "" : `( abs( _part - ${of.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * `}smoothstep( ${of.fromM.toFixed(4)}, ${of.toM.toFixed(4)}, position.z ) );`,
     ].join("\n\t"),
   fragmentHead: ["uniform sampler2D uSleeveTile;", "varying vec3 vSleeveTile;"].join("\n"),
