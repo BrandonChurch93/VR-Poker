@@ -553,6 +553,46 @@
    ]
   }
  ],
+ "edgeBack": [
+  {
+   "turnFrom": 0.4375,
+   "turnTo": 0.5625,
+   "mm": 6.0,
+   "points": [
+    7045,
+    7073,
+    7074,
+    7075,
+    7076,
+    7077,
+    7078,
+    7079
+   ]
+  },
+  {
+   "turnFrom": 0.9375,
+   "turnTo": 1.0,
+   "mm": 6.0,
+   "points": [
+    7059,
+    7060,
+    7061,
+    7062,
+    7063
+   ]
+  },
+  {
+   "turnFrom": 0.0,
+   "turnTo": 0.0625,
+   "mm": 6.0,
+   "points": [
+    7055,
+    7056,
+    7057,
+    7058
+   ]
+  }
+ ],
  "oneLight": {
   "toward": [
    0.0,
@@ -852,7 +892,7 @@
   },
   "aaWidest": {
    "points": 217,
-   "pointsBySteepRays": 217,
+   "pointsBySteepRays": 216,
    "byPart": {
     "1": 2,
     "2": 153,
