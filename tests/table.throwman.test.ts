@@ -918,7 +918,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // row, the fan taken by name, lifted to over the felt, then carried at `speed` a tick through the middle of
   // Vince's head where world.men.Vince.headDrawn says it on the tick the carry begins, and `past` on. Each tick
   // is read against the head the world says on that tick.
-  const fanInNight = (speed: number, past: number, man: "Vince" | "Donnie" = "Vince") => {
+  // With `axisY` the carry is not through his head but through his seat's axis at that height (his post).
+  const fanInNight = (speed: number, past: number, man: "Vince" | "Donnie" = "Vince", axisY: number | null = null) => {
     const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
     const world = n.engine.world;
     const head = (): Drawn | undefined => (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
@@ -930,8 +931,9 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const LEAD = 80;
     // Over the felt, on the man's side of the table's middle.
     const from: Vec3 = [p0[0] < 0 ? -0.2 : 0.2, 1.3, 0.25];
-    const len = far3(from, p0);
-    const to: Vec3 = [p0[0] + ((p0[0] - from[0]) * past) / len, p0[1] + ((p0[1] - from[1]) * past) / len, p0[2] + ((p0[2] - from[2]) * past) / len];
+    const aim: Vec3 = axisY === null ? p0 : [SEATS[man].at[0], axisY, SEATS[man].at[1]];
+    const len = far3(from, aim);
+    const to: Vec3 = [aim[0] + ((aim[0] - from[0]) * past) / len, aim[1] + ((aim[1] - from[1]) * past) / len, aim[2] + ((aim[2] - from[2]) * past) / len];
     const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
     const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
     const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
@@ -1021,6 +1023,31 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
     }
   }, 120000);
+
+  // THROUGH HIS POST IN A NIGHT (the lead's B3538 (2), B3569, Dec 8, 2026: "the fan through his post in a night on
+  // this tip, print first, then a row with its bar written before any mend"). The same night and script, the
+  // carry through Vince's seat's axis under his shoulders. The bar is the night row's own, as it stands for his
+  // head: 50 mm or 2.5 times the script's hand.
+  it("on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 and 40 mm a tick and 0.35 m past, goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanInNight> }[] = [];
+    for (const h of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04]) {
+        const g = fanInNight(speed, 0.35, "Vince", h);
+        const said = `through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: his head said ${g.said}; the fan in the hand ${g.held}, ${g.n} cards; ${g.ticks} ticks; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script); a card's middle in his head on ${g.inHead} ticks; his head moved ${(g.headMoved * 1000).toFixed(1)} mm at the most`);
+      }
+    }
+    console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through Vince's post under his shoulders:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.said, `${said}: the world says Vince's drawn head`).toBe(true);
+      expect(g.held, `${said}: the fan is in the hand`).toBe(true);
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 240000);
 
   // A PRINT, NO BAR (the lead's B3483 (1), Dec 8, 2026: "print the same at 80 and 160 mm a tick and on Donnie's
   // head, no bar"). What is held here is only that the read was made: the world says the head and the fan is in
