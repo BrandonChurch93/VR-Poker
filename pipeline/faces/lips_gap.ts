@@ -41,6 +41,14 @@ const meanY = (b: Float32Array): number => {
 export function loadHeadLipModel(man: Speaker, tier: "film" | "rough" = "film"): HeadLipModel {
   const glbPath = resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`);
   const rd = loadHeadPictureReader(glbPath);
+  return buildHeadLipModel(man, glbPath, rd);
+}
+
+export function buildHeadLipModel(
+  man: Speaker,
+  glbPath: string,
+  rd: ReturnType<typeof loadHeadPictureReader>,
+): HeadLipModel {
   const head = rd.head;
   const ecy = (meanY(rd.eyeL.base) + meanY(rd.eyeR.base)) / 2;
   let minZ = Infinity;
@@ -51,18 +59,111 @@ export function loadHeadLipModel(man: Speaker, tier: "film" | "rough" = "film"):
     if (z > maxZ) maxZ = z;
   }
   const zMid = (minZ + maxZ) / 2;
-  const jawD = head.targets.get("jawOpen");
+  // B3234 (2): ground upper and lower lip sets on the rest mesh's own topology (not jawOpen),
+  // so an upper-lip trial that moves downward in jawOpen is never sorted into the lower lip set.
+  // In the front middle strip (|x| < 12 mm, narrow enough that mouth corners do not bridge the slit),
+  // weld coincident UV-seam vertices (0.05 mm) and BFS from the upper border (philtrum/nose) and
+  // lower border (chin): upper-lip and lower-lip vertices form two disjoint connected components.
+  const nV = head.base.length / 3;
+  const inStrip = new Uint8Array(nV);
+  let stripMinY = Infinity;
+  let stripMaxY = -Infinity;
+  for (let v = 0; v < nV; v++) {
+    const rx = head.base[v * 3]!;
+    const ry = head.base[v * 3 + 1]!;
+    const rz = head.base[v * 3 + 2]!;
+    if (head.part && head.part[v] !== 0) continue;
+    if (Math.abs(rx) < 0.012 && ry < ecy - 0.03 && ry > ecy - 0.175 && rz > zMid + 0.02) {
+      inStrip[v] = 1;
+      if (ry < stripMinY) stripMinY = ry;
+      if (ry > stripMaxY) stripMaxY = ry;
+    }
+  }
+  const keyToRep = new Map<string, number>();
+  const repOf = new Int32Array(nV);
+  for (let v = 0; v < nV; v++) {
+    if (!inStrip[v]) {
+      repOf[v] = v;
+      continue;
+    }
+    const k = `${Math.round(head.base[v * 3]! * 20000)},${Math.round(head.base[v * 3 + 1]! * 20000)},${Math.round(head.base[v * 3 + 2]! * 20000)}`;
+    let r = keyToRep.get(k);
+    if (r === undefined) {
+      r = v;
+      keyToRep.set(k, r);
+    }
+    repOf[v] = r;
+  }
+  const adj = new Map<number, number[]>();
+  const addEdge = (u: number, w: number) => {
+    const ru = repOf[u]!;
+    const rw = repOf[w]!;
+    if (ru === rw) return;
+    let au = adj.get(ru);
+    if (!au) {
+      au = [];
+      adj.set(ru, au);
+    }
+    au.push(rw);
+    let aw = adj.get(rw);
+    if (!aw) {
+      aw = [];
+      adj.set(rw, aw);
+    }
+    aw.push(ru);
+  };
+  for (let t = 0; t < head.indices.length; t += 3) {
+    const a = head.indices[t]!;
+    const b = head.indices[t + 1]!;
+    const c = head.indices[t + 2]!;
+    if (inStrip[a] && inStrip[b]) addEdge(a, b);
+    if (inStrip[b] && inStrip[c]) addEdge(b, c);
+    if (inStrip[c] && inStrip[a]) addEdge(c, a);
+  }
+  const bfs = (seeds: number[]): Uint8Array => {
+    const vis = new Uint8Array(nV);
+    const q: number[] = [];
+    for (const s of seeds) {
+      const rs = repOf[s]!;
+      if (!vis[rs]) {
+        vis[rs] = 1;
+        q.push(rs);
+      }
+    }
+    for (let h = 0; h < q.length; h++) {
+      const nbs = adj.get(q[h]!);
+      if (!nbs) continue;
+      for (const nb of nbs) {
+        if (!vis[nb]) {
+          vis[nb] = 1;
+          q.push(nb);
+        }
+      }
+    }
+    return vis;
+  };
+  const topSeeds: number[] = [];
+  const botSeeds: number[] = [];
+  for (let v = 0; v < nV; v++) {
+    if (!inStrip[v]) continue;
+    const ry = head.base[v * 3 + 1]!;
+    if (ry > stripMaxY - 0.015) topSeeds.push(v);
+    if (ry < stripMinY + 0.015) botSeeds.push(v);
+  }
+  const visTop = bfs(topSeeds);
+  const visBot = bfs(botSeeds);
   const upSkin: number[] = [];
   const loSkin: number[] = [];
-  for (let i = 0; i < head.base.length; i += 3) {
+  for (let v = 0; v < nV; v++) {
+    const i = v * 3;
     const rx = head.base[i]!;
     const ry = head.base[i + 1]!;
     const rz = head.base[i + 2]!;
     if (Math.abs(rx) >= 0.008 || ry >= ecy - 0.045 || ry <= ecy - 0.145 || rz <= zMid + 0.04) continue;
-    if (head.part && head.part[i / 3] !== 0) continue;
-    const jdy = jawD ? jawD[i + 1]! : 0;
-    if (jdy > -0.004) upSkin.push(i);
-    if (jdy < -0.008) loSkin.push(i);
+    if (head.part && head.part[v] !== 0) continue;
+    const rv = repOf[v]!;
+    if (visTop[rv] && !visBot[rv]) upSkin.push(i);
+    else if (visBot[rv] && !visTop[rv]) loSkin.push(i);
   }
   const uSeam = upSkin.filter((i) => head.base[i + 1]! < ecy - 0.06);
   let lMaxZ = -Infinity;
