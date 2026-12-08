@@ -274,3 +274,18 @@ The head pair is still that of 3304148b. The head's builder names a newer pair (
 NOT MET, by name: no upper teeth are seen at the widest speech shape on either tier (the lead's look at
 s56, 3:00 PM MT); the dark band between the upper lip and the teeth; the slits between rough's end teeth;
 the end teeth as tall as the middle ones; the tongue. No reader has seen this kind.
+
+## Dec 8, 2026: the fit on Donnie's second's film ecafd11e (the lead's B4128)
+
+The fit as it stood at 9fb3d6fd1 (no value of `fit/donnie.json` changed, no line of the tool) is built on the head
+pair of agent/head-donnie-second 47ee8bddd2060d87542e61af85031f98cf38040c (film in ecafd11e3a5d..., 9,909,776 B, his
+carry w7F; rough in 0ede6f9a0444..., 3,550,244 B).
+
+MEASURED (`pipeline/mouth/build.sh donnie 47ee8bddd2060d87542e61af85031f98cf38040c`, then `sha256sum`, Dec 8,
+3:15 to 3:16 PM MT): film cfd90922a0a3..., 7,732,912 B; rough e1c79833fd57..., 3,489,212 B. `built/bytes.json`
+names them, with `from` and `readAt` at 47ee8bddd, which is not in this branch's own history.
+
+STATED by Donnie's second (his mail of 2:51 PM MT): the join's fit on the same film gives 2da45963, 7,733,064 B. That
+is the join's fit, not this one: this one carries edgeBack at film's right corner (m4) and rough's wallsIn.
+
+Every number in this file above this paragraph was read on the pair of 3304148b and is not read again here.
