@@ -670,6 +670,14 @@ const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
   }
 };
 
+/** The two side spots, for a thing that comes down on an edge of one (movePiece). */
+const EDGE_BOXES = [SIDE_TABLE, CRATE] as const;
+/** A rim that is over a top by less than this is not on it: a tenth of a millimetre. */
+const EDGE_RIM_M = 1e-4;
+/** A thing whose underside is no more than this over a top stands on it: a thousandth of a millimetre. */
+const EDGE_ON_M = 1e-6;
+/** No thing that is not flat reaches further than this from its middle, and no faller: a quick no. */
+const EDGE_FAR_M = 0.5;
 /** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
 const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick: number | undefined, heads: readonly Readonly<HeadSolid>[]) => {
   const half = halfOf(t);
@@ -910,6 +918,80 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       cameOn = i;
     }
   }
+  // IT COMES DOWN ON AN EDGE (the lead's B3042 (3), a trial): a thing over a top at the piece's start, whose
+  // middle is beside that top and whose rim is over it, is not let fall beside it and put out of its side in
+  // one piece (MEASURED 65.6 mm in a tick for a boombox at the table's edge and at the crate's, 64.5 mm for a
+  // camera on the ashtray). Its fall stops on the top's edge, and it slips off the edge at SIM.railSlipSpeed
+  // at the least unless it is going on over the top faster than that. The tops: the table's rim from outside,
+  // the two side spots, and a thing that is not flat and lies on the table or the floor.
+  // Only a thing that comes DOWN on the edge: one falling faster than SIM.bounceMin and steeper than it goes
+  // sideways, or one that was stopped on that same edge in its last piece (plain state on the thing,
+  // `data.edge`: the top's name) or last landed on that top (`data.on`), and is still at its height. A thing
+  // thrown level that dips under a top beside it meets the side as it always did, and a thing let go level
+  // with a standing thing's top inside its outline is not stood on it (tests/table.restahead: it goes home).
+  const stood = typeof t.data.edge === "string" ? t.data.edge : "";
+  // (Not falling in this piece, it keeps what it stood on: a tick's later pieces after a stop have no fall.)
+  let edge = dy < 0 ? "" : stood;
+  if (onMan < 0 && cameOn < 0 && dy < 0 && under > top + SIM.eps) {
+    let stop = -Infinity;
+    let ox = 0;
+    let oz = 0;
+    let onWhat = "";
+    const low = y - half;
+    const railTop = TABLE.feltY + TABLE.railRise;
+    // It comes down: faster than a landing is said (SIM.bounceMin), and steeper than it goes sideways.
+    const steep = -t.v[1] > SIM.bounceMin && hyp2(t.v[0], t.v[2]) < -t.v[1];
+    if (under >= railTop - SIM.eps && low < railTop && (steep || ((stood === "rail" || t.data.on === "rail") && under <= railTop + EDGE_ON_M))) {
+      const now = hyp2(x, z);
+      if (now >= TABLE.radius && now < TABLE.radius + r - EDGE_RIM_M) { stop = railTop; ox = x / now; oz = z / now; onWhat = "rail"; }
+    }
+    for (let i = 0; i < EDGE_BOXES.length; i++) {
+      const b = EDGE_BOXES[i];
+      const name = i === 0 ? "side table" : "crate";
+      if (under < b.top - SIM.eps || low >= b.top || b.top <= stop || !(steep || ((stood === name || t.data.on === name) && under <= b.top + EDGE_ON_M))) continue;
+      if (!(x > b.x0 - r + EDGE_RIM_M && x < b.x1 + r - EDGE_RIM_M && z > b.z0 - r + EDGE_RIM_M && z < b.z1 + r - EDGE_RIM_M)) continue;
+      // (Its middle is beside the box, or the box's top would be the top under it.)
+      const outX0 = x - (b.x0 - r);
+      const outX1 = b.x1 + r - x;
+      const outZ0 = z - (b.z0 - r);
+      const outZ1 = b.z1 + r - z;
+      const least = Math.min(outX0, outX1, outZ0, outZ1);
+      stop = b.top;
+      ox = least === outX0 ? -1 : least === outX1 ? 1 : 0;
+      oz = ox !== 0 ? 0 : least === outZ0 ? -1 : 1;
+      onWhat = name;
+    }
+    const list = things.list;
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (!g || g === t || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p)) continue;
+      const gx = x - g.p[0];
+      const gz = z - g.p[2];
+      if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
+      if (g.data?.path || !hasKind(g.kind) || isFlat(g)) continue;
+      const gTop = g.p[1] + halfOf(g);
+      if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
+      const d = hyp2(gx, gz);
+      if (d >= r + radiusOf(g) - EDGE_RIM_M) continue;
+      // (A hair over its top: `pushApart` reads two things at the same height as one in the other.)
+      stop = gTop + SIM.eps;
+      if (d > 1e-9) { ox = gx / d; oz = gz / d; } else { ox = 1; oz = 0; }
+      onWhat = g.id;
+    }
+    if (stop > top && stop !== -Infinity) {
+      edge = onWhat;
+      y = stop + half;
+      const fall = -t.v[1];
+      if (fall > SIM.bounceMin) sayImpact(things, t, onWhat === "rail" || onWhat === "side table" || onWhat === "crate" ? "landed" : "hit", [x, y, z], fall, onWhat, tick);
+      t.v[1] = 0;
+      const out = t.v[0] * ox + t.v[2] * oz;
+      if (out > -SIM.railSlipSpeed && out < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - out) * ox;
+        t.v[2] += (SIM.railSlipSpeed - out) * oz;
+      }
+    }
+  }
+  if (edge !== stood) t.data.edge = edge;
   if (y - half <= top) {
     y = top + half;
     const fall = -t.v[1];
