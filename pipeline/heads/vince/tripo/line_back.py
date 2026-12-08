@@ -11,6 +11,9 @@ changes (lead's B2956 (4)). No point is added, no rest place and no texel change
 (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not
 in jawOpen's list stays. The lead's limits (0 px changed at rest; the lips' outline at the laugh's still shifting by no
 more than 2 px) are read by rest_diff.sh and outline_px.py.
+With upperAtTheCornersAlone true (lead's B3121 (7): one corner trial, the outline's 2 px limit lifted inside the two
+corner boxes alone) the points over the upper row move at the two corners alone, by the same fromM and fullM as the
+points that go with the jaw; between the corners the line keeps its places.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
@@ -42,7 +45,7 @@ def one(src, dst):
             if not lineg[a]: nb.setdefault(int(a), set()).update(int(b) for b in t if lineg[b])
     dg = np.zeros((n, 3)); d = np.zeros((n, 3)); moved = 0; stays = 0; most = 0.0; upper = 0
     for a in np.nonzero(lineg)[0]:
-        up = J[a, 1] > C["upperOverM"]; w = 1.0 if up else float(np.clip((abs(P[a, 0]) - C["fromM"]) / (C["fullM"] - C["fromM"]), 0, 1)); w = w * w * (3 - 2 * w)
+        up = J[a, 1] > C["upperOverM"]; w = 1.0 if up and not C.get("upperAtTheCornersAlone") else float(np.clip((abs(P[a, 0]) - C["fromM"]) / (C["fullM"] - C["fromM"]), 0, 1)); w = w * w * (3 - 2 * w)
         if w > 0: dg[a] = w * C["backM"] * np.array([0.0 if up else C["outM"] * np.sign(P[a, 0]), 0.0, -1.0]); upper += int(up)
     for a, ls in nb.items(): dg[a] = dg[sorted(ls)].mean(0)
     for a in np.nonzero(np.abs(dg).max(1) > 0)[0]:
