@@ -166,7 +166,21 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
     expect(bad, "the first tick over each bar").toEqual([]);
   });
 
-  it("for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number", () => {
+  // ROW (ii), REWRITTEN (the lead's B3845 (1), Dec 8, 2026; a trial, branch agent/blender-hands-trial-elbowhigh). The
+  // floor under the eyes (ruling B650 (2)) stands as it was for every wrist up to FLOOR_TO_M over the floor of the room:
+  // the highest wrist of hand.whole on seeds 1987, 2, 5 and 9 (MEASURED 1.0680 m: seed 2, the right wrist, step 6379)
+  // and a margin of 0.032 m. From ASIDE_FROM_M up the elbow may stand as high as the wrist's own height less 5 mm (a
+  // palm laid on a man's head: tests/hands.elbow-high.test.ts). Between the two the bar goes smoothly from the one to
+  // the other (elbowBar below: a smoothstep on the wrist's height). The bars' numbers are written here, not read from
+  // the code.
+  it("for a hand anywhere a headset can put it, turned any way: with the wrist at or below 1.10 m the elbow 0.20 m or more below the eyes; with the wrist at or above 1.24 m the elbow 5 mm or more below the wrist; between, under the bar that goes smoothly from the one to the other; on its own side, the sleeve run to it, nothing not a number", () => {
+    const FLOOR_TO_M = 1.1, ASIDE_FROM_M = 1.24, UNDER_WRIST_M = 0.005;
+    const elbowBar = (wristY: number): number => {
+      const u = Math.max(0, Math.min(1, (wristY - FLOOR_TO_M) / (ASIDE_FROM_M - FLOOR_TO_M)));
+      const k = u * u * (3 - 2 * u);
+      return (EYE_Y - ELBOW_BELOW_EYES_M) * (1 - k) + (wristY - UNDER_WRIST_M) * k;
+    };
+    let worstOver = -Infinity, worstOverAt = "", high = 0;
     // a plain seeded stream: the same wrists every run
     let state = 20261205;
     const rnd = () => {
@@ -194,13 +208,15 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
       const out = Math.max(0, SLEEVE.elbowOwnSideM - p[0] * sx(side));
       const where = `wrist ${i} (${side}, ${p.map((x) => x.toFixed(2)).join(", ")})`;
       // a hand held more than a forearm above the bar has no place for an elbow under it: straight down is the most
-      if (down <= SLEEVE.forearmM) expect(e.elbow[1], `${where}: the elbow's height`).toBeLessThanOrEqual(EYE_Y - ELBOW_BELOW_EYES_M + 1e-9);
+      if (p[1] > FLOOR_TO_M) high++;
+      if (e.elbow[1] - elbowBar(p[1]) > worstOver && (p[1] > FLOOR_TO_M || down <= SLEEVE.forearmM)) { worstOver = e.elbow[1] - elbowBar(p[1]); worstOverAt = `${where}, the elbow at ${e.elbow[1].toFixed(3)} m against ${elbowBar(p[1]).toFixed(3)}`; }
+      if (p[1] > FLOOR_TO_M || down <= SLEEVE.forearmM) expect(e.elbow[1], `${where}: the elbow's height against the bar for a wrist at ${p[1].toFixed(3)} m`).toBeLessThanOrEqual(elbowBar(p[1]) + 1e-9);
       // where a forearm reaches inside both of the solve's own bars at once (it keeps 5 mm more under the eyes than
       // the ruling's 0.20 m), the elbow is on its own side too; where not, the height is kept
       if (Math.hypot(Math.max(0, p[1] - (EYE_Y - SLEEVE.elbowBelowEyesM)), out) <= SLEEVE.forearmM - 1e-9) expect(e.elbow[0] * sx(side), `${where}: the elbow on its own side`).toBeGreaterThan(0);
       expect(Math.abs(dist(e.elbow, p) - SLEEVE.forearmM), `${where}: the forearm's length`).toBeLessThanOrEqual(1e-6);
       expect(off, `wrist ${i}: the sleeve from the line to the elbow, degrees`).toBeLessThanOrEqual(0.01);
     }
-    console.log(`[arm] 20,000 wrists in a box 1.6 by 1.0 by 1.3 m, turned any way: the elbow's highest ${worstY.toFixed(3)} m, its nearest to the middle ${worstNear.toFixed(3)} m, the sleeve off it at most ${worstOff.toFixed(4)} degrees`);
+    console.log(`[arm] 20,000 wrists in a box 1.6 by 1.0 by 1.3 m, turned any way (${high} of them above ${FLOOR_TO_M} m): the elbow's highest ${worstY.toFixed(3)} m, its nearest to the bar for its wrist ${(-worstOver * 1000).toFixed(1)} mm under it (${worstOverAt}), its nearest to the middle ${worstNear.toFixed(3)} m, the sleeve off it at most ${worstOff.toFixed(4)} degrees`);
   });
 });
