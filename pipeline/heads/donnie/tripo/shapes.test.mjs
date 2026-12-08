@@ -2423,3 +2423,33 @@ describe("Donnie's eyes at the laugh: the dark's share of the opening and the wh
     }
   }
 });
+
+/**
+ * B3325 (3), the row first: the dark disc's width over the opening's width, both eyes, both tiers, the look held on the player,
+ * 13.3 handed to setCamera (1600 x 900, the laugh's peak from the seat), both drawers. The lead's bar: between 0.67 and 0.78.
+ * disc_width_over_the_opening_row.py writes eye_disc_width_over_the_opening_at_13_3.json with dark_over_the_opening.py as it stands
+ * (the disc's width is the widest row of dark px, the opening's width the columns that hold a px of the opening). Beside it the copy
+ * of F3 by the same reader at its own size. The reading must be of this very head file. The row does not say how the eye looks.
+ */
+describe("Donnie's eyes at the laugh, 13.3 from the seat: the dark disc's width over the opening's width stands between 0.67 and 0.78 (B3325 (3))", () => {
+  const file = `${DIR}/eye_disc_width_over_the_opening_at_13_3.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { tiers: {}, copyOfF3: { eyes: { left: {}, right: {} } } };
+  const copy = doc.copyOfF3.eyes;
+  const key = "discWidthOverOpeningWidth";
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}, his laugh's peak, the look held on the player, 13.3 from the seat, both drawers: each eye's dark disc is 0.67 to 0.78 of its opening's width, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const t = doc.tiers[tier];
+      expect(t && t.headSha256 === own && t.gl && t.ss, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) on both drawers in eye_disc_width_over_the_opening_at_13_3.json`).toBeTruthy();
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, the disc's width over the opening's, the picture's left / right eye: gl ${t.gl.eyes.left[key]} / ${t.gl.eyes.right[key]}, ss ${t.ss.eyes.left[key]} / ${t.ss.eyes.right[key]}; the copy of F3 ${copy.left[key]} / ${copy.right[key]}; bar 0.67 to 0.78`);
+      for (const drawer of ["gl", "ss"]) {
+        for (const eye of ["left", "right"]) {
+          const e = t[drawer].eyes[eye];
+          expect(e.boxsEdgeTouched, `drawer ${drawer}, the picture's ${eye} eye: the opening touches the box's edge`).toBeFalsy();
+          expect(e[key], `drawer ${drawer}, the picture's ${eye} eye`).toBeGreaterThanOrEqual(0.67);
+          expect(e[key], `drawer ${drawer}, the picture's ${eye} eye`).toBeLessThanOrEqual(0.78);
+        }
+      }
+    });
+  }
+});
