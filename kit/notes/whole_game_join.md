@@ -4496,3 +4496,19 @@ READ on the table's lay c003eb87 so far: tsc 0; tests/table. unit 79 files, 1,00
 
 The queue: P41 to P54 (the links up to the page's 065f8364), then P55 the wrist's 71f78d5e, P56 the light's a3f0ea04, P57 the shop's 55253400.
 The sound's owner (3:28 PM, STATED): agent/pipeline-sound = 7280aa65, tests and one export over 3a3013cb; nothing asked. Not laid: b45517e2 and what stands on it wait for his values and B446's line.
+
+## 3:52 PM MT, Dec 8 (clock read 3:52:04 PM before this was written)
+
+PUSHED 3:39 PM (MEASURED, read back by git ls-remote): agent/whole-game-upper = c003eb87a8a8c45f5f1128511128cc44d9a5f9e3 (tree 2f8c8d8175545ab17c338d79c28291a5316331fb), a WORK TIP: the table's ded45341, four files. Marks 43. Reads on it, each alone: tsc 0; tests/table.dealjoin 5 of 5, 82.54 s; tests/shop.economy-stress 12 of 12, 92.25 s; tests/hands.playthrough 6 of 6, 69.03 s; tests/table. unit 79 files, 1,009 rows: 1,007 passed, 1 expected, 1 failed (tests/table.throwman 0.0710 against 0.05, by name), 674.81 s; three hands/livesound files 21 of 21; nights tests/scene.sal.serve 10 of 10, tests/shop.takeoff-table 18 of 18.
+
+The lead's B4157 (2) and B4163: the unread top is pushed as agent/whole-game-upper-unread (no force, UNREAD, nobody's base) = b5bccb393d9c5930aa4670699e7ed474a1186033 now; the back reader takes the unit and nights reads of d0a7d7bf, 0c9b3958, 71f78d5e and 55253400 from about 4:20 PM; a row leaves my queue only when his counts for that link are in my hands; at 4:30 PM I read them myself if he has not begun.
+
+LAID LOCALLY since 3:34 PM, each its own link, no conflict, trailer once (MEASURED):
+- 28d4196e68cb0b809baac8cc04cae7a2079d23fc = Sal's wrist's e8085ade (two test files; the six reach rows restated; two lines "(reachNotMet ? it.fails : it)(" come out, each a row over three seeds; my count of lines 44 -> 42; taken off by their owner by the lead's B4029 (1), B4156 (1)).
+- b5bccb393d9c5930aa4670699e7ed474a1186033 = the table's 7bdb9d98 (three files: the flare's and the rocket's first places).
+- 476c1ebc182284b237ce914ca321eca1ec6da5f5 = the men's 649e9815 (13 commits, seven files; one mark comes in with it, tests/men.laughsaid.test.ts line 106, its owner's by the lead's B4069 (2), B4100; my count 42 -> 43; reported to the lead). The record's 15 files 1 differ (src/scenes/sal/puppet/system.ts): the record's tool is queued alone, then the join's record commit.
+Local over c003eb87, not pushed to the line: 24 first-parent commits (git log --first-parent --format=%h c003eb87..wg-n5 | wc -l), top 476c1ebc.
+
+REFUSED by B446 (3:51 PM): the hands' fe33dcb0 (agent/blender-hands-mend-mousepress): read on its own tree, not on a merge with the tip; 122 commits and 268 files over the merge-base 44b61844; six conflicts by git merge-tree. Asked for a branch cut from the pushed tip.
+
+READ so far on the wrist's 891dd1a4: tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; tests/scene.sal.draw-cost 3 of 3, 101.23 s.
