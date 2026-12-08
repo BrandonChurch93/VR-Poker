@@ -2265,18 +2265,26 @@ describe("Donnie's lower lid's edge at his laugh's peak against the copy of F3: 
  * page's still from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the run of px
  * under Lum 40 right above it. Counted: the columns that hold such a band. The copy of F3 holds 0 of 116 by the same reader. Bar on film:
  * 0 columns on both drawers, read on this very head file (band_over_the_tooth_tops_row.py writes band_over_the_tooth_tops_on_the_page.json
- * and stops on a still of another head file). Rough's count is printed where it was read, against no bar. The row does not say how the
+ * and stops on a still of another head file). Rough: the same row, bar 0 on both drawers (B3247 (1)). The row does not say how the
  * mouth looks.
  */
-describe("Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops on film (B3227 (1))", () => {
+describe("Donnie's laugh on the page: no band under Lum 40 stands right above the tooth tops (B3227 (1), B3247 (1))", () => {
   const file = `${DIR}/band_over_the_tooth_tops_on_the_page.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { tiers: {} };
   it("film, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a band under Lum 40 right above a tooth's top, read on this head file", () => {
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
     const t = doc.tiers.film;
     expect(t && t.headSha256 === own, `no reading of this film head file (sha256 ${own.slice(0, 8)}) in band_over_the_tooth_tops_on_the_page.json`).toBeTruthy();
-    const rough = doc.tiers.rough;
-    console.log(`donnie tripo head, film, sha256 ${own.slice(0, 8)}, the laugh's peak, 26.3 from the seat: columns with a band under Lum 40 right above a tooth's top gl ${t.gl.columnsWithABand} of ${t.gl.columnsWithATeethsTop} (${t.gl.bandPx} px), ss ${t.ss.columnsWithABand} of ${t.ss.columnsWithATeethsTop} (${t.ss.bandPx} px); bar 0 on both; the copy of F3 ${doc.copyOfF3?.columnsWithABand} of ${doc.copyOfF3?.columnsWithATeethsTop}${rough ? `; rough (sha256 ${rough.headSha256.slice(0, 8)}, no bar) gl ${rough.gl.columnsWithABand} of ${rough.gl.columnsWithATeethsTop} (${rough.gl.bandPx} px), ss ${rough.ss.columnsWithABand} of ${rough.ss.columnsWithATeethsTop} (${rough.ss.bandPx} px)` : ""}`);
+    console.log(`donnie tripo head, film, sha256 ${own.slice(0, 8)}, the laugh's peak, 26.3 from the seat: columns with a band under Lum 40 right above a tooth's top gl ${t.gl.columnsWithABand} of ${t.gl.columnsWithATeethsTop} (${t.gl.bandPx} px), ss ${t.ss.columnsWithABand} of ${t.ss.columnsWithATeethsTop} (${t.ss.bandPx} px); bar 0 on both; the copy of F3 ${doc.copyOfF3?.columnsWithABand} of ${doc.copyOfF3?.columnsWithATeethsTop}`);
+    expect(t.gl.columnsWithABand, "drawer gl").toBe(0);
+    expect(t.ss.columnsWithABand, "drawer ss").toBe(0);
+  });
+  // B3247 (1): the same row on rough, the row first (the landed rough reads 40 columns gl, 36 ss).
+  it("rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a band under Lum 40 right above a tooth's top, read on this head file", () => {
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    const t = doc.tiers.rough;
+    expect(t && t.headSha256 === own, `no reading of this rough head file (sha256 ${own.slice(0, 8)}) in band_over_the_tooth_tops_on_the_page.json`).toBeTruthy();
+    console.log(`donnie tripo head, rough, sha256 ${own.slice(0, 8)}, the laugh's peak, 26.3 from the seat: columns with a band under Lum 40 right above a tooth's top gl ${t.gl.columnsWithABand} of ${t.gl.columnsWithATeethsTop} (${t.gl.bandPx} px), ss ${t.ss.columnsWithABand} of ${t.ss.columnsWithATeethsTop} (${t.ss.bandPx} px); bar 0 on both; the copy of F3 ${doc.copyOfF3?.columnsWithABand} of ${doc.copyOfF3?.columnsWithATeethsTop}`);
     expect(t.gl.columnsWithABand, "drawer gl").toBe(0);
     expect(t.ss.columnsWithABand, "drawer ss").toBe(0);
   });
