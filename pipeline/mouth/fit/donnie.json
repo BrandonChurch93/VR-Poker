@@ -321,6 +321,16 @@
   ]
  },
  "wallsInNote": "B3788 (1), B3859 (2), Dec 8, 2026: on rough the hollow's ring 1 at the bottom (turns 0.714 and 0.786, two points) stood up to 0.84 mm before the skin of his chin in the far frame (triangle 11741 of the head's draw at tick 100 of E3.04, and 11739 beside it at tick 40): dots under his lower lip. The two points go 2.5 mm toward the hollow's middle at rest. MEASURED by tests/world.donnie.fardots.test.ts on ea4567a4 with this head as a trial: no dot at the chin at ticks 40, 71 and 100; 4.0 mm reads the same. Rough alone: film names no wallsIn and its file is byte for byte as it was.",
+ "edgeBack": {
+  "film": [
+   {
+    "turnFrom": 0.495,
+    "turnTo": 0.52,
+    "mm": 2.0
+   }
+  ]
+ },
+ "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 to 1.9 mm behind; 6 px at tick 40). The piece's copies of the loop's points at turns 0.495 to 0.52 go 2 mm straight back at rest; the skin's own points do not move. MEASURED by tests/world.donnie.fardots.test.ts on fafa093e with this head as the row's trial (Dec 8, 12:02:50 to 12:14:39 PM MT): the piece before the skin 0, 130, 119, 0 px at ticks 40, 71, 100, 125 against 6, 152, 140, 2; ticks 71 and 100 stay red. Film alone: rough names no edgeBack and its file is byte for byte as it was.",
  "oldInsideColourOff": {
   "under": 0.05
  }
