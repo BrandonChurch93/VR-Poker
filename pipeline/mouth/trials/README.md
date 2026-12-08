@@ -1703,7 +1703,7 @@ The row is red without the fit (every shot outside both bars in all three reads)
 e07e39699's own files, rough 12 to 11 and 13 to 13. Between e07e39699 and fbc3cc5d, with the same pair, only film F1.03 moves (12 to 10; its 1-column step 5
 to 3). The lay's message of e07e39699 did not name this row: it had not been read there (a fault of that message).
 
-## B3660 (2) and B3677 (2), (3): four prints on Vince, the lip-step's px (7:16 AM MT, 8 December)
+## B3660 (2) and B3677 (2), (3): four prints on Vince, the lip-step's px (7:13 AM MT by the clock, 8 December; this heading first said 7:16, a time written without reading the clock: a fault, mended in the next commit)
 
 Vince, ty8's four finds on m227, each a print first by `vwidth.py`'s MORE line (`VWVIEWS=front,seat13,seat26 python3 vwidth.py <paint> +base=<dir> VT58=<dir>`;
 stills of `vrow.sh`, laugh, 1,080 px; nothing new drawn). Bars are my choice, the cheapest to undo: the copy's own number within 20 percent (place, pink),
