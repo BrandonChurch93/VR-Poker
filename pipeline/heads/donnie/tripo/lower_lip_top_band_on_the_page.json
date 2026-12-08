@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 33b25fd1 (agent/head-donnie-second 92beef09e). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "says": "a scratch commit never pushed (the second builder's, Dec 8): the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the pair of agent/head-donnie a6d55268 laid over public/assets/men/ (the same page as b08c7556 of the reading before, made again on the second builder's machine). The four stills were drawn on it with this folder's head files handed to ring_still.mjs by --head: rough sha256 0ede6f9a and film sha256 ecafd11e (agent/head-donnie-second 47ee8bddd). The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -227,7 +227,7 @@
    }
   },
   "film": {
-   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
    "head": "donnie-head.film.glb",
    "rest": {
     "still": "film.rest.png",
@@ -324,19 +324,19 @@
    },
    "laugh": {
     "still": "film.laugh.png",
-    "stillSha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
+    "stillSha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
      "halfWidthPx": 38,
-     "mustacheRestWidthPx": 190.3,
-     "middleColumnX": 780,
+     "mustacheRestWidthPx": 190.2,
+     "middleColumnX": 778,
      "bandRows": 4,
      "tracedRowsY": [
       552,
-      621
+      620
      ],
-     "pxTraced": 5390,
+     "pxTraced": 5313,
      "lipsRules": {
       "mustachePaintLumUnder": 90.0,
       "lipPaintRedLessGreenAtLeast": 84.0,
@@ -351,7 +351,7 @@
     "columnsWithTheBand": 77,
     "columnsTraced": 77,
     "bandsTopY": {
-     "least": 566,
+     "least": 563,
      "most": 596
     },
     "band": {
@@ -359,18 +359,18 @@
      "onTheStill": {
       "meanColour": [
        254.8,
-       176.3,
-       149.1
+       176.5,
+       149.3
       ],
-      "lum": 191.0,
+      "lum": 191.2,
       "partWhoseRedIs255": 0.948,
       "partWhoseRedIs250OrMore": 0.984,
-      "greenOverRed": 0.692
+      "greenOverRed": 0.693
      },
      "theHeadsOwnPaintThere": {
       "meanColour": [
        209.2,
-       106.4,
+       106.3,
        107.5
       ],
       "lum": 128.3,
@@ -383,21 +383,21 @@
      }
     },
     "body": {
-     "px": 1328,
+     "px": 1319,
      "onTheStill": {
       "meanColour": [
-       236.8,
-       146.0,
-       115.2
+       237.2,
+       146.9,
+       116.1
       ],
-      "lum": 163.1,
-      "partWhoseRedIs255": 0.154,
-      "partWhoseRedIs250OrMore": 0.269,
-      "greenOverRed": 0.617
+      "lum": 163.9,
+      "partWhoseRedIs255": 0.169,
+      "partWhoseRedIs250OrMore": 0.283,
+      "greenOverRed": 0.62
      },
      "theHeadsOwnPaintThere": {
       "meanColour": [
-       217.2,
+       217.1,
        119.5,
        117.0
       ],
@@ -405,13 +405,13 @@
       "greenOverRed": 0.55
      },
      "leansUpDeg": {
-      "mean": 0.9,
+      "mean": 1.0,
       "least": -42.4,
       "most": 51.4
      }
     },
     "bandOverBody": {
-     "lumOnTheStill": 1.171,
+     "lumOnTheStill": 1.167,
      "lumOfThePaint": 0.916
     }
    }
