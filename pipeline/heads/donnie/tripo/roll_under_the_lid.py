@@ -4,6 +4,8 @@
 In a picture, or a cell cut from it (--cell x0,y0,x1,y1, ends counted), for each px column of each named run of columns
 (--columns "a,b;c,d", one run an eye) it takes
   - the edge: the lowest px under Lum 120 between the rows --rows y0,y1 (the ball's dark at the lower lid, as lid_level_runs.py);
+    a column whose lowest such px is the last row with the px under it dark too is not read and is counted (its dark runs on
+    under the rows: a fold under Lum 120 was taken for the ball's edge there before this line was written);
   - the roll: the lightest px in the first third of the --reach px under the edge (its Lum);
   - the fold under the roll: the darkest px after that, inside the reach (its Lum, its px under the edge = the roll's height);
   - the roll's lower edge: after the fold, the greatest rise in Lum over 2 px and over 4 px, and the px the Lum takes to climb
@@ -35,12 +37,14 @@ def both(v):
 
 eyes = []
 for c in a.columns.split(";"):
-    c0, c1 = [int(v) for v in c.split(",")]; cols = []; profs = []
+    c0, c1 = [int(v) for v in c.split(",")]; cols = []; profs = []; out_of_rows = 0
     for x in range(c0, c1 + 1):
         ys = np.nonzero(L[r0:r1 + 1, x] < a.lum)[0]
         if not len(ys):
             continue
         e = int(ys.max()) + r0
+        if e == r1 and e + 1 < H and L[e + 1, x] < a.lum:
+            out_of_rows += 1; continue                           # the dark runs on under the rows: not the ball's edge (a fold under Lum 120 was taken for it before)
         if e + a.reach >= H:
             continue
         p = L[e:e + a.reach + 1, x]; profs.append(p)           # p[0] is the edge's px
@@ -55,7 +59,7 @@ for c in a.columns.split(";"):
                      "riseOver2Px": round(float(max(aft[i + 2] - aft[i] for i in range(len(aft) - 2))), 1),
                      "riseOver4Px": round(float(max(aft[i + 4] - aft[i] for i in range(len(aft) - 4))), 1),
                      "lightestAfterTheFold": round(top, 1), "pxOfTheClimbTo0.8": climb})
-    eyes.append({"columns": [c0, c1], "columnsWithAnEdge": len(profs), "columnsRead": len(cols),
+    eyes.append({"columns": [c0, c1], "columnsWithAnEdge": len(profs), "columnsRead": len(cols), "columnsWhoseDarkRunsOutOfTheRows": out_of_rows,
                  **{k: both([q[k] for q in cols]) for k in ("rollLum", "foldLum", "rollsHeightPx", "riseOver2Px", "riseOver4Px", "lightestAfterTheFold", "pxOfTheClimbTo0.8")},
                  "meanLumByPxUnderTheEdge": [round(float(v), 1) for v in np.mean(profs, axis=0)] if profs else [],
                  "byColumn": cols})
