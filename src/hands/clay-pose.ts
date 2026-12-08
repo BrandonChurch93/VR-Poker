@@ -379,7 +379,7 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["slee
       const key = m.customProgramCacheKey;
       m.onBeforeCompile = (shader, renderer) => {
         before?.call(m, shader, renderer);
-        if (!shader.vertexShader.includes(MAIN) || !shader.vertexShader.includes(SLEEVE_TILE_GLSL.after) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(SLEEVE_TILE_GLSL.fragmentAfter)) {
+        if (!shader.vertexShader.includes(MAIN) || !shader.vertexShader.includes(SLEEVE_TILE_GLSL.after) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(SLEEVE_TILE_GLSL.fragmentBefore)) {
           throw new Error(`hands: the sleeve's tile cannot be drawn: the program of ${mesh.name || "a hand's mesh"} has no place for the rule.`);
         }
         (shader.uniforms ??= {})[SLEEVE_TILE_GLSL.stretchUniform] = stretch;
@@ -389,7 +389,7 @@ function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["slee
           .replace(SLEEVE_TILE_GLSL.after, `${SLEEVE_TILE_GLSL.after}\n\t${SLEEVE_TILE_GLSL.vertexBody(v0, perM)}`);
         shader.fragmentShader = shader.fragmentShader
           .replace(MAIN, `${SLEEVE_TILE_GLSL.fragmentHead}\n${MAIN}`)
-          .replace(SLEEVE_TILE_GLSL.fragmentAfter, `${SLEEVE_TILE_GLSL.fragmentAfter}\n\t${SLEEVE_TILE_GLSL.fragmentBody}`);
+          .replace(SLEEVE_TILE_GLSL.fragmentBefore, `${SLEEVE_TILE_GLSL.fragmentBody}\n\t${SLEEVE_TILE_GLSL.fragmentBefore}`);
       };
       m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${v0.toFixed(6)}.${perM.toFixed(6)}`;
       m.userData = m.userData ?? {};

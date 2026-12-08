@@ -14,7 +14,9 @@
 //       inside the tile);
 //   (c) the rough right hand given the tile names the rule (sleeveTile); the sheet's place along the forearm that
 //       it carries is the mesh's own (the line's row at every vertex of the forearm's sleeve from 0.06 m up the arm
-//       to the island's top is within 1 row of the vertex's own; one tile is 256 rows); the hand's program has the tile's lookup after the sheet's and both
+//       to the island's top is within 1 row of the vertex's own; one tile is 256 rows); the hand's program has the tile's lookup BEFORE the sheet's own, so that a block
+//       another hand puts in after the sheet's lookup (the light's grade of the cuff, src/world/lights.ts) is done to
+//       the tile's colour too, and both
 //       uniforms are the rig's; at a far press the stretch handed to the program is the arm's own;
 //   (d) with no tile handed in the rough hand names no such rule and its program is not touched; the film hand
 //       names none with a tile handed in (it is not the one-mesh hand);
@@ -192,10 +194,14 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       const tilesAMetre = Math.abs(named!.perM) * SLEEVE_TILE.sheetPx[1] / SLEEVE_TILE.px[1];
       poseClayHand(rig, "right", wrist, 0, [0, 0, 0, 0, 0]);
       const stretch = armAim("right", wrist, config).stretch;
+      // another hand's block, put in right after the sheet's lookup as the light's grade of the cuff is
+      program.fragmentShader = program.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n\tdiffuseColor.rgb *= vec3( 0.5 ); // a grade");
       const lookupAt = program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`);
+      const sheetAt = program.fragmentShader.indexOf("#include <map_fragment>");
+      const gradeAt = program.fragmentShader.indexOf("// a grade");
       console.log(
         `[sleeve-tile] (c) the sheet's place along the forearm by the mesh: v = ${named!.v0.toFixed(4)} + (${named!.perM.toFixed(4)}) a metre; at the island's top, ${topM.toFixed(4)} m up the arm: row ${rowAtTop.toFixed(1)} (the island's top row ${PLAIN_ROWS[0]}); over ${read} vertices of the forearm's sleeve the line is at most ${rowsOff.toFixed(2)} rows off the vertex's own; ` +
-          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)}; the tile's lookup ${lookupAt >= 0 ? "stands after" : "is not after"} the sheet's`,
+          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)}; the tile's lookup ${lookupAt >= 0 && lookupAt < sheetAt ? "stands before" : "is not before"} the sheet's own, and a block put in after the sheet's lookup ${lookupAt >= 0 && lookupAt < gradeAt ? "comes after the tile's" : "does not come after the tile's"}`,
       );
       expect(read, "vertices of the forearm's sleeve read").toBeGreaterThan(500);
       expect(rowsOff, "the line's row off a vertex's own, rows of the sheet").toBeLessThanOrEqual(ROWS_OFF_MOST);
@@ -203,7 +209,9 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       expect(named!.perM, "the sheet's rows run up the sheet as the arm goes up").toBeLessThan(0);
       expect(program.vertexShader.includes("attribute float _part;") && program.vertexShader.includes(`uniform float ${SLEEVE_TILE_GLSL.stretchUniform};`) && program.vertexShader.includes("vSleeveTile = vec3("), "the vertex program has the part, the stretch and the tile's place").toBe(true);
       expect(program.vertexShader.includes(`( ${SLEEVE_TILE_GLSL.stretchUniform} - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} )`), "the tile's place goes on up the piece above the elbow by the stretch").toBe(true);
-      expect(lookupAt, "the tile's lookup in the fragment program").toBeGreaterThan(program.fragmentShader.indexOf("#include <map_fragment>"));
+      expect(lookupAt, "the tile's lookup in the fragment program").toBeGreaterThanOrEqual(0);
+      expect(lookupAt, "the tile's lookup stands before the sheet's own").toBeLessThan(sheetAt);
+      expect(gradeAt, "a block put in after the sheet's lookup comes after the tile's").toBeGreaterThan(sheetAt);
       expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
       expect(program.uniforms[SLEEVE_TILE_GLSL.stretchUniform], "the program's stretch is the rig's").toBe(named!.stretch);
       expect(stretch, "the arm's stretch at the press").toBeGreaterThan(1);
