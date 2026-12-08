@@ -1,0 +1,59 @@
+seed 2, decode x1: 398 line rows, 56 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 15.6 ms, median 32.9 ms, most 155.1 ms.
+  lose sound over -45 dB: 1 of 56; over 10 ms of it: 0; over 50 ms: 0; over 100 ms: 0
+    B12.19 (tick 71391): starts 17 ms in; its head is silent for 15.6 ms; 1.4 ms of sound over -45 dB not played, the loudest sample in it -44.9 dB
+seed 2, decode x4: 398 line rows, 56 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 15.6 ms, median 32.9 ms, most 155.1 ms.
+  lose sound over -45 dB: 20 of 56; over 10 ms of it: 13; over 50 ms: 0; over 100 ms: 0
+    F1.32 (tick 21483): starts 67 ms in; its head is silent for 19.7 ms; 47.3 ms of sound over -45 dB not played, the loudest sample in it -26.1 dB
+    E2.01 (tick 3220): starts 67 ms in; its head is silent for 24.7 ms; 42.3 ms of sound over -45 dB not played, the loudest sample in it -20.4 dB
+    B13.05 (tick 28061): starts 50 ms in; its head is silent for 23.5 ms; 26.5 ms of sound over -45 dB not played, the loudest sample in it -41.4 dB
+    A13.08 (tick 39167): starts 50 ms in; its head is silent for 25.6 ms; 24.4 ms of sound over -45 dB not played, the loudest sample in it -31.2 dB
+    D2.113 (tick 26917): starts 50 ms in; its head is silent for 29.0 ms; 21.0 ms of sound over -45 dB not played, the loudest sample in it -17.0 dB
+seed 2, decode x10: 398 line rows, 56 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 15.6 ms, median 32.9 ms, most 155.1 ms.
+  lose sound over -45 dB: 46 of 56; over 10 ms of it: 39; over 50 ms: 16; over 100 ms: 3
+    E2.01 (tick 3220): starts 150 ms in; its head is silent for 24.7 ms; 125.3 ms of sound over -45 dB not played, the loudest sample in it -9.0 dB
+    F1.32 (tick 21483): starts 133 ms in; its head is silent for 19.7 ms; 113.3 ms of sound over -45 dB not played, the loudest sample in it -19.3 dB
+    A13.08 (tick 39167): starts 133 ms in; its head is silent for 25.6 ms; 107.4 ms of sound over -45 dB not played, the loudest sample in it -12.7 dB
+    E2.03 (tick 17469): starts 133 ms in; its head is silent for 37.9 ms; 95.1 ms of sound over -45 dB not played, the loudest sample in it -8.7 dB
+    B3.05 (tick 22238): starts 117 ms in; its head is silent for 31.6 ms; 85.4 ms of sound over -45 dB not played, the loudest sample in it -24.0 dB
+seed 3, decode x1: 544 line rows, 97 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 32.8 ms, most 155.1 ms.
+  lose sound over -45 dB: 5 of 97; over 10 ms of it: 2; over 50 ms: 0; over 100 ms: 0
+    F1.33 (tick 27407): starts 17 ms in; its head is silent for 3.8 ms; 13.3 ms of sound over -45 dB not played, the loudest sample in it -34.4 dB
+    F1.03 (tick 81659): starts 33 ms in; its head is silent for 22.3 ms; 10.8 ms of sound over -45 dB not played, the loudest sample in it -42.0 dB
+    D3.08 (tick 55278): starts 17 ms in; its head is silent for 7.4 ms; 9.6 ms of sound over -45 dB not played, the loudest sample in it -39.4 dB
+    F1.35 (tick 11423): starts 17 ms in; its head is silent for 8.7 ms; 8.3 ms of sound over -45 dB not played, the loudest sample in it -38.8 dB
+    D2.07 (tick 56466): starts 17 ms in; its head is silent for 12.4 ms; 4.6 ms of sound over -45 dB not played, the loudest sample in it -42.9 dB
+seed 3, decode x4: 544 line rows, 97 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 32.8 ms, most 155.1 ms.
+  lose sound over -45 dB: 39 of 97; over 10 ms of it: 25; over 50 ms: 2; over 100 ms: 0
+    F1.33 (tick 27407): starts 67 ms in; its head is silent for 3.8 ms; 63.3 ms of sound over -45 dB not played, the loudest sample in it -29.0 dB
+    F1.03 (tick 81659): starts 83 ms in; its head is silent for 22.3 ms; 60.8 ms of sound over -45 dB not played, the loudest sample in it -32.3 dB
+    E2.01 (tick 3220): starts 67 ms in; its head is silent for 24.7 ms; 42.3 ms of sound over -45 dB not played, the loudest sample in it -20.4 dB
+    D2.31 (tick 89194): starts 67 ms in; its head is silent for 25.7 ms; 41.3 ms of sound over -45 dB not played, the loudest sample in it -8.1 dB
+    F1.35 (tick 11423): starts 50 ms in; its head is silent for 8.7 ms; 41.3 ms of sound over -45 dB not played, the loudest sample in it -29.2 dB
+seed 3, decode x10: 544 line rows, 97 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 32.8 ms, most 155.1 ms.
+  lose sound over -45 dB: 81 of 97; over 10 ms of it: 70; over 50 ms: 30; over 100 ms: 6
+    F1.33 (tick 27407): starts 167 ms in; its head is silent for 3.8 ms; 163.3 ms of sound over -45 dB not played, the loudest sample in it -23.6 dB
+    F1.03 (tick 81659): starts 183 ms in; its head is silent for 22.3 ms; 160.8 ms of sound over -45 dB not played, the loudest sample in it -12.0 dB
+    E2.01 (tick 3220): starts 150 ms in; its head is silent for 24.7 ms; 125.3 ms of sound over -45 dB not played, the loudest sample in it -9.0 dB
+    D2.31 (tick 89194): starts 150 ms in; its head is silent for 25.7 ms; 124.3 ms of sound over -45 dB not played, the loudest sample in it -1.0 dB
+    F1.35 (tick 11423): starts 133 ms in; its head is silent for 8.7 ms; 124.3 ms of sound over -45 dB not played, the loudest sample in it -24.7 dB
+seed 1987, decode x1: 665 line rows, 117 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 31.3 ms, most 155.1 ms.
+  lose sound over -45 dB: 7 of 117; over 10 ms of it: 3; over 50 ms: 0; over 100 ms: 0
+    F1.33 (tick 11863): starts 17 ms in; its head is silent for 3.8 ms; 13.3 ms of sound over -45 dB not played, the loudest sample in it -34.4 dB
+    F1.03 (tick 24523): starts 33 ms in; its head is silent for 22.3 ms; 10.8 ms of sound over -45 dB not played, the loudest sample in it -42.0 dB
+    F1.03 (tick 103591): starts 33 ms in; its head is silent for 22.3 ms; 10.8 ms of sound over -45 dB not played, the loudest sample in it -42.0 dB
+    F1.35 (tick 50267): starts 17 ms in; its head is silent for 8.7 ms; 8.3 ms of sound over -45 dB not played, the loudest sample in it -38.8 dB
+    A10.08 (tick 121370): starts 17 ms in; its head is silent for 8.8 ms; 8.2 ms of sound over -45 dB not played, the loudest sample in it -41.6 dB
+seed 1987, decode x4: 665 line rows, 117 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 31.3 ms, most 155.1 ms.
+  lose sound over -45 dB: 48 of 117; over 10 ms of it: 29; over 50 ms: 3; over 100 ms: 0
+    F1.33 (tick 11863): starts 67 ms in; its head is silent for 3.8 ms; 63.3 ms of sound over -45 dB not played, the loudest sample in it -29.0 dB
+    F1.03 (tick 24523): starts 83 ms in; its head is silent for 22.3 ms; 60.8 ms of sound over -45 dB not played, the loudest sample in it -32.3 dB
+    F1.03 (tick 103591): starts 83 ms in; its head is silent for 22.3 ms; 60.8 ms of sound over -45 dB not played, the loudest sample in it -32.3 dB
+    B5.09 (tick 72641): starts 67 ms in; its head is silent for 24.0 ms; 43.0 ms of sound over -45 dB not played, the loudest sample in it -28.8 dB
+    E2.01 (tick 3220): starts 67 ms in; its head is silent for 24.7 ms; 42.3 ms of sound over -45 dB not played, the loudest sample in it -20.4 dB
+seed 1987, decode x10: 665 line rows, 117 held (0 of them start inside their file by their own row). Silence at the head of the held files (first sample over -45 dB): least 3.8 ms, median 31.3 ms, most 155.1 ms.
+  lose sound over -45 dB: 97 of 117; over 10 ms of it: 80; over 50 ms: 32; over 100 ms: 9
+    F1.33 (tick 11863): starts 167 ms in; its head is silent for 3.8 ms; 163.3 ms of sound over -45 dB not played, the loudest sample in it -23.6 dB
+    F1.03 (tick 24523): starts 183 ms in; its head is silent for 22.3 ms; 160.8 ms of sound over -45 dB not played, the loudest sample in it -12.0 dB
+    F1.03 (tick 103591): starts 183 ms in; its head is silent for 22.3 ms; 160.8 ms of sound over -45 dB not played, the loudest sample in it -12.0 dB
+    B5.09 (tick 72641): starts 150 ms in; its head is silent for 24.0 ms; 126.0 ms of sound over -45 dB not played, the loudest sample in it -9.1 dB
+    E2.01 (tick 3220): starts 150 ms in; its head is silent for 24.7 ms; 125.3 ms of sound over -45 dB not played, the loudest sample in it -9.0 dB
