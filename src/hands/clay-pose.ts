@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_LONG, SLEEVE_LONG_GLSL, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_CLOTH_GLSL, SLEEVE_LONG, SLEEVE_LONG_GLSL, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, sleeveClothOf, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -249,6 +249,14 @@ function thinSleeveEnd(root: THREE.Object3D): void {
     let far = false;
     for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
     if (!far) return;
+    // TRIAL (the lead's B3313, 3): the cloth of this mesh, read from its own numbers (sleeve.ts, sleeveClothOf): on
+    // the rough tier's one mesh the cloth's vertices are named by `_part`
+    const sheet = mesh.geometry.getAttribute("uv") as THREE.BufferAttribute | undefined;
+    const part = mesh.geometry.getAttribute("_part") as THREE.BufferAttribute | undefined;
+    const own: number[] = [];
+    if (sheet) for (let i = 0; i < place.count; i++) if (!part || Math.round(part.getX(i)) === HAND_PART.cuff) own.push(i);
+    const cloth = sheet ? sleeveClothOf(own.length, (i) => place.getZ(own[i]!), (i) => sheet.getY(own[i]!)) : null;
+    const clothIs = { value: new Float32Array([cloth?.at ?? 0, cloth?.perM ?? 0, cloth ? cloth.perM * cloth.runM : 0, cloth?.ringM ?? 0]) };
     for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
       const m = one as unknown as Compiled | undefined;
       if (!m || m.userData?.sleeveThin === SLEEVE_THIN_GLSL.key) continue;
@@ -261,18 +269,19 @@ function thinSleeveEnd(root: THREE.Object3D): void {
         }
         // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
         (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
-        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${SLEEVE_CLOTH_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}\n\t${SLEEVE_CLOTH_GLSL.vertexBody}`);
+        shader.uniforms[SLEEVE_CLOTH_GLSL.uniform] = clothIs;
         // TRIAL (the lead's B3258, 2): a piece drawn longer keeps its cloth's way out (sleeve.ts, SLEEVE_LONG_GLSL);
         // a program that does not turn its normals by the bones has no place for it and is left as it is
         if (shader.vertexShader.includes(SLEEVE_LONG_GLSL.after)) {
           shader.uniforms[SLEEVE_LONG_GLSL.uniform] = SLEEVE_LONG;
           shader.vertexShader = shader.vertexShader
             .replace(MAIN, `${SLEEVE_LONG_GLSL.vertexHead}\n${MAIN}`)
-            .replace(SLEEVE_LONG_GLSL.after, `${SLEEVE_LONG_GLSL.after}\n${SLEEVE_LONG_GLSL.vertexBody}`);
+            .replace(SLEEVE_LONG_GLSL.after, `${SLEEVE_LONG_GLSL.after}\n${SLEEVE_LONG_GLSL.vertexBody}\n${SLEEVE_CLOTH_GLSL.vertexLong}`);
         }
-        shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
+        shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${SLEEVE_CLOTH_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };
-      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}|${SLEEVE_LONG_GLSL.key}`;
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}|${SLEEVE_LONG_GLSL.key}|${SLEEVE_CLOTH_GLSL.key}`;
       m.userData = m.userData ?? {};
       m.userData.sleeveThin = SLEEVE_THIN_GLSL.key;
       m.needsUpdate = true;

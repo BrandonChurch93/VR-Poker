@@ -714,6 +714,92 @@ export const SLEEVE_LONG_GLSL = {
   ].join("\n"),
 } as const;
 
+/**
+ * TRIAL (the lead's B3313, 3): THE CLOTH ON A PIECE DRAWN LONGER. The cloth's sheet is laid on the sleeve as it is
+ * built, so a piece drawn `stretch` times longer has its ribs drawn that many times longer too (MEASURED,
+ * tests/hands.sleeve-ribs.test.ts on its red commit: 5.86 to 8.50 times the forearm's at stretch 7.68 on the rough
+ * files, 1.95 to 65.76 on the film's). The rule: on a point that is drawn further up the arm than it is built
+ * (moreM over 0) the cloth is not looked up at the sheet's v as built but at the v of the place where the point is
+ * DRAWN: perM (the forearm's own v for a metre) times its drawn distance from the ring where the sheet turns back,
+ * laid back and forth over the forearm's own plain cloth (runM of it down from that ring), as a mirror does, so
+ * that no line is cut and neither the hem's band nor another part of the rough tier's one sheet is drawn there.
+ * A point with moreM 0 keeps the sheet's v as built: no number of a frame without a far reach changes.
+ */
+export const SLEEVE_CLOTH = {
+  /** The forearm's own plain cloth, metres down the arm from the ring where the sheet turns back. */
+  runM: 0.2,
+  /** Rings are read from here up the arm (below it are the cuff and its band). */
+  fromM: 0.1,
+} as const;
+/** What a sleeve's cloth says of itself: the v at the ring where the sheet turns back, that ring's place, v for a metre on the forearm, and the plain cloth's run. */
+export type SleeveCloth = { at: number; ringM: number; perM: number; runM: number };
+/**
+ * Read from a mesh's own numbers (`n` vertices of cloth, each one's place up the arm and its v on the sheet): the
+ * ring with the least v from SLEEVE_CLOTH.fromM up is where the sheet turns back; the forearm's v for a metre is
+ * read ring to ring between fromM and the start of the elbow's blend. Null when the mesh has no such sleeve.
+ */
+export const sleeveClothOf = (n: number, z: (i: number) => number, v: (i: number) => number): SleeveCloth | null => {
+  const rings = new Map<number, number>();
+  for (let i = 0; i < n; i++) {
+    const at = z(i);
+    if (!(at >= SLEEVE_CLOTH.fromM)) continue;
+    const k = Math.round(at * 2000) / 2000;
+    const had = rings.get(k);
+    const one = v(i);
+    if (had === undefined || one < had) rings.set(k, one);
+  }
+  const list = [...rings.entries()].sort((a, b) => a[0] - b[0]);
+  if (list.length < 3) return null;
+  const turn = list.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const fore = list.filter(([at]) => at > SLEEVE_CLOTH.fromM && at <= SLEEVE.forearmM - SLEEVE.elbowBlendM + 1e-6);
+  if (fore.length < 2) return null;
+  const first = fore[0]!, last = fore[fore.length - 1]!;
+  const perM = Math.abs(last[1] - first[1]) / (last[0] - first[0]);
+  if (!(perM > 0) || !Number.isFinite(perM)) return null;
+  return { at: turn[1], ringM: turn[0], perM, runM: SLEEVE_CLOTH.runM };
+};
+/**
+ * The cloth's run at a point, in the sheet's v from the ring where it turns back, signed up the arm and not folded:
+ * with moreM over 0 the drawn place's; with 0 the sheet's as built.
+ */
+export const sleeveClothRun = (v: number, z: number, moreM: number, cloth: SleeveCloth): number =>
+  moreM > 0 ? cloth.perM * (z + moreM - cloth.ringM) : (z < cloth.ringM ? -1 : 1) * (v - cloth.at);
+/** The v the program looks the cloth up at (the twin of SLEEVE_CLOTH_GLSL's sleeveFold). */
+export const sleeveClothV = (v: number, z: number, moreM: number, cloth: SleeveCloth): number => {
+  if (!(moreM > 0)) return v;
+  const span = cloth.perM * cloth.runM;
+  const x = Math.abs(sleeveClothRun(v, z, moreM, cloth));
+  const m = x - Math.floor(x / (2 * span)) * 2 * span;
+  return cloth.at + (m > span ? 2 * span - m : m);
+};
+/** The names of the places a material's program looks its sheets up at; each is folded by the same rule. */
+const SLEEVE_CLOTH_UVS = ["vMapUv", "vNormalMapUv", "vRoughnessMapUv", "vMetalnessMapUv", "vAoMapUv", "vEmissiveMapUv", "vSheenColorMapUv", "vSheenRoughnessMapUv", "vSpecularMapUv", "vSpecularColorMapUv", "vSpecularIntensityMapUv", "vClearcoatMapUv", "vClearcoatNormalMapUv", "vClearcoatRoughnessMapUv"] as const;
+export const SLEEVE_CLOTH_GLSL = {
+  key: "hands.sleeve-cloth.1",
+  /** vec4: the v at the turn, v for a metre, the plain cloth's span in v (0: no rule), the turn's ring up the arm. */
+  uniform: "uSleeveCloth",
+  vertexHead: "varying float vSleeveMore;",
+  vertexBody: "vSleeveMore = 0.0;",
+  /** Goes in after SLEEVE_LONG_GLSL's own line, where the bones' sum is known: how much further up the drawn sleeve this vertex stands. */
+  vertexLong: [
+    "#ifdef USE_SKINNING",
+    `\tif ( uSleeveLong > 0.5 ) vSleeveMore = max( 0.0, ( length( mat3( skinMatrix ) * vec3( 0.0, 0.0, 1.0 ) ) - 1.0 ) * ( position.z - ${SLEEVE.forearmM.toFixed(4)} ) );`,
+    "#endif",
+  ].join("\n"),
+  fragmentHead: [
+    "varying float vSleeveMore;",
+    "uniform vec4 uSleeveCloth;",
+    "vec2 sleeveFold( vec2 uv ) {",
+    "\tif ( vSleeveMore <= 0.0 || uSleeveCloth.z <= 0.0 ) return uv;",
+    "\tfloat sleeveRun = abs( uSleeveCloth.y * ( vSleeveZ + vSleeveMore - uSleeveCloth.w ) );",
+    "\tfloat sleeveIn = mod( sleeveRun, 2.0 * uSleeveCloth.z );",
+    "\treturn vec2( uv.x, uSleeveCloth.x + ( sleeveIn > uSleeveCloth.z ? 2.0 * uSleeveCloth.z - sleeveIn : sleeveIn ) );",
+    "}",
+    // a name is not opened again inside its own meaning, so each sheet's place reads through the rule from here on
+    ...SLEEVE_CLOTH_UVS.map((name) => `#define ${name} sleeveFold( ${name} )`),
+  ].join("\n"),
+} as const;
+
 export const SLEEVE_THIN_GLSL = {
   key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
