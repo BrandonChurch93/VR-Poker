@@ -39,11 +39,20 @@ edge does not pass under the upper teeth's lower edge; the step is one line in j
 share / 1 of itself at jawOpen 1): a point's come-down is held back so that with jawOpen at 1 and the laugh laid it
 stands no lower on the seat's picture than the upper teeth's lower edge, read as lip_teeth_row.py reads it at every
 place across that the point's edges reach, plus that leave. A point so held comes less than the whole way at the laugh.
+face and into, where both are given (lead's B3637 and B3669 (2): the laugh that counts is the one the join draws, and
+its jawOpen is not the 0.5 the step was whole at; a step in jawOpen's list is whole at one weight of the jaw alone):
+face is every weight the page lays at the still (page_weights.sh's "shapes"), laid instead of presets.json's laugh,
+so the step is read on the face as the page draws it, with whatever part of an earlier step in jawOpen stands at that
+weight; into is the names of the shapes whose lists take the move instead of jawOpen's. A point's come-down is parted
+among them by the size of each one's own move at that point (a point in one list alone gives it all to that one) and
+each part is divided by that shape's weight in face, so the step is whole where those shapes stand at face's weights,
+at any jawOpen, and nothing of it is laid where they are 0. share and laughJawOpen are not read then. jawOpen's list
+stays as it is. A point that is in none of the lists stays and is counted.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None, "face": None, "into": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -66,7 +75,11 @@ def one(src, dst):
         out[ix] = np.frombuffer(bytes(raw), "<f4", sp["count"] * 3, o).reshape(-1, 3); return ix, out, o
     ix, J, o = moves("jawOpen"); assert ix is not None and "bufferView" not in g["accessors"][pr["targets"][names.index("jawOpen")]["POSITION"]], "jawOpen's moves are not a sparse list: not this tool's to change"
     val = J[ix].astype("<f4"); slot = np.full(n, -1); slot[ix] = np.arange(len(ix))
-    laugh = dict(json.load(open(os.path.join(HERE, "..", "presets.json")))["faces"]["laugh"]); laugh["jawOpen"] = C["laughJawOpen"]; Q = P.copy()
+    INTO = list(C["into"] or []); assert bool(INTO) == bool(C["face"]), "face and into go together"
+    if INTO:
+        assert not C["jawsMoveNotUnderM"] and C["notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM"] is None and "jawOpen" not in INTO; laugh = {k: float(w) for k, w in C["face"].items()}; assert all(laugh.get(k, 0) > 0 for k in INTO), "a shape in into stands at 0 in face"
+    else: laugh = dict(json.load(open(os.path.join(HERE, "..", "presets.json")))["faces"]["laugh"]); laugh["jawOpen"] = C["laughJawOpen"]
+    Q = P.copy()
     for k, w in laugh.items():
         if k in names: Q += w * (J if k == "jawOpen" else moves(k)[1])
     sb = np.zeros(n, bool); sb[np.array(ex["skinBehindTheLips"], int)] = True; sb &= part == 0
@@ -117,11 +130,17 @@ def one(src, dst):
         cap = np.where(np.isfinite(fg2[grp]), np.minimum((fg2[grp] + C["notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM"] - v1g) / (C["share"] * uy), 0.0), -np.inf)
         capped = (dy < cap) & (np.arange(n) == grp); dy = np.maximum(dy, cap)
     dy = dy[grp] * (part == 0)                                                                      # copies go with their place
-    want = np.abs(dy) > 1e-9; mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
+    want = np.abs(dy) > 1e-9
+    if INTO:
+        ls = [moves(k) for k in INTO]; assert all(l[0] is not None for l in ls), "a list in into is not sparse: not this tool's to change"
+        size = np.array([np.linalg.norm(l[1], axis=1) * np.isin(np.arange(n), l[0]) for l in ls]); mv = want & (size.sum(0) > 0); part_ = size / np.where(size.sum(0) > 0, size.sum(0), 1.0)
+        for k, (ixk, Dk, ok), pk in zip(INTO, ls, part_):
+            vk = Dk[ixk].astype("<f4"); vk[:, 1] += np.where(mv[ixk], dy[ixk] * pk[ixk] / laugh[k], 0.0).astype("<f4"); raw[ok:ok + vk.nbytes] = vk.tobytes()
+    else: mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
     open(dst, "wb").write(bytes(raw))
     under = mv & (dg[grp] | (h <= hc))
     return {"theUpperLinesOwnPlaces": int(len(L)), "pointsOfTheUpperLipOverTheLine": int(lip.sum()), "theCrestsPlaces": int(len(F)), "theCrestsHeightM": {"least": float(h[F].min()), "middle": float(np.median(h[F])), "greatest": float(h[F].max())}, "pointsThatFaceDown": int((dg[grp] & lip).sum()),
-            "theLipsLowestEdgeUnderTheLineM": {"greatest": float(-base.min()), "middle": float(-np.median(base))}, "pointsMoved": int(mv.sum()), "ofThemUnderTheCrest": int(under.sum()), "pointsNotInJawOpensListThatStay": int((want & (slot < 0)).sum()), "greatestComeDownWithTheStepWholeM": float(-dy[mv].min()) if mv.any() else 0.0,
+            "theLipsLowestEdgeUnderTheLineM": {"greatest": float(-base.min()), "middle": float(-np.median(base))}, "pointsMoved": int(mv.sum()), "ofThemUnderTheCrest": int(under.sum()), "pointsNotInJawOpensListThatStay": int((want & ~mv).sum()), "greatestComeDownWithTheStepWholeM": float(-dy[mv].min()) if mv.any() else 0.0,
             "theLinesOwnPointsMoved": int((mv & line).sum()), "placesHeldBackSoThatTheLipStaysOverTheTeethsEdgeAtJawOpen1": int(capped.sum()), "coloursChanged": 0, "restPlacesMoved": 0,
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip() for p in (src, dst)], "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
 
