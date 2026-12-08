@@ -1,0 +1,77 @@
+// A scratch probe, not a test of the repo. It was put before row (c1) in a copy of tests/table.throwman.test.ts
+// (tests/zz_glassman.test.ts, never committed) and uses that file's own MEN3, HEADS3, SKINS3, turnTo, flatTurned,
+// system, clock; `qTurnY` (1 - 2(x^2 + z^2) of a turn) was added at the copy's head.
+  it("ZZ PRINT your glass let go at a man", () => {
+    const lines: string[] = [];
+    // off: from the middle of the man's leaning head, by Vince's seat (x ahead toward the table's middle, y the height itself, z his right); move: metres a tick for `n` ticks before the let-go
+    const cases: readonly (readonly [string, Vec3, Vec3, number])[] = [
+      ["held still 0.35 m before his head's middle at 1.28 m", [0.35, 1.28, 0], [0, 0, 0], 0],
+      ["carried at 60 mm a tick toward his head, let go 0.35 m before its middle at 1.28 m", [0.71, 1.28, 0], [-0.06, 0, 0], 6],
+      ["carried at 60 mm a tick toward his head, let go 0.23 m before its middle at 1.28 m", [0.59, 1.28, 0], [-0.06, 0, 0], 6],
+      ["held still before his chest, 0.25 m before his seat's axis at 1.00 m", [0.296 - 0.25 - 0.296 + 0.296, 1.0, 0], [0, 0, 0], 0],
+      ["carried at 60 mm a tick toward his chest, let go 0.25 m before his seat's axis at 1.00 m", [0.25 + 0.36, 1.0, 0], [-0.06, 0, 0], 6],
+      ["the hand pushed on to his seat's axis at 1.00 m (the glass kept out at his post), let go there", [0.25, 1.0, 0], [-0.05, 0, 0], 5],
+    ];
+    for (const man of MEN3) for (const [what, off, move, n] of cases) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      MEN3.forEach((name, k) => ((world.men[name] as unknown as { headDrawn?: Drawn }).headDrawn = HEADS3[k]));
+      system.init(world, ctx);
+      let tick = 0;
+      const step = () => { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+      for (let i = 0; i < 3; i++) step();
+      const a = turnTo(man);
+      const k0 = MEN3.indexOf(man);
+      const mid = HEADS3[k0]!.p;
+      // the seat's axis is 0.296 m behind the leaning head's middle; for the chest cases `off[0]` is from the seat's axis
+      const chest = off[1] < 1.1;
+      const ax = chest ? off[0] - 0.296 : off[0];
+      const by = flatTurned(a, ax, off[2]);
+      const mv = flatTurned(a, move[0], move[2]);
+      const t = world.things.list.find((g) => g.kind === "glass" && g.owner === "You") as Thing;
+      const o = HAND.gripOffset;
+      const wr: Vec3 = [mid[0] + by[0] - o[0], off[1] - o[1], mid[2] + by[1] - o[2]];
+      world.hands.right.wrist = { p: [wr[0], wr[1], wr[2]], q: [0, 0, 0, 1] };
+      world.hands.right.pinch = 1;
+      world.hands.right.holds = t.id;
+      for (let i = 0; i < 20; i++) step();
+      const level0 = JSON.stringify(t.data.level ?? t.data.drink ?? null);
+      for (let i = 0; i < n; i++) {
+        wr[0] += mv[0]; wr[2] += mv[1];
+        world.hands.right.wrist = { p: [wr[0], wr[1], wr[2]], q: [0, 0, 0, 1] };
+        step();
+      }
+      const held: Vec3 = [t.p[0], t.p[1], t.p[2]];
+      const seat = SEATS[man];
+      world.hands.right.pinch = 0;
+      world.hands.right.holds = null;
+      let onWay = 0, air = 0, inHead = 0, meets = 0, most = 0, rested = -1;
+      const rows: string[] = [];
+      let v0 = "";
+      let last: Vec3 = [t.p[0], t.p[1], t.p[2]];
+      for (let i = 0; i < 360; i++) {
+        step();
+        if (i === 0) v0 = `(${t.v.map((x) => x.toFixed(2)).join(", ")})`;
+        for (const h of world.things.happened) if (h.id === t.id) rows.push(`${h.what} on ${h.on}${typeof (h as { speed?: number }).speed === "number" ? ` ${(h as { speed?: number }).speed!.toFixed(2)} m/s` : ""} (tick ${i})`);
+        if (t.data.path) onWay++;
+        else if (t.where === "air") air++;
+        most = Math.max(most, far3(last, t.p));
+        last = [t.p[0], t.p[1], t.p[2]];
+        if (rested < 0 && t.asleep && !t.data.path) rested = i;
+        const half = halfOf(t), r = radiusOf(t);
+        let mid1 = false, skin1 = false;
+        for (let k = 0; k < HEADS3.length; k++) {
+          const d = HEADS3[k]!;
+          const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+          const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+          if (at < 1) mid1 = true;
+          else if (!skin1 && at < 3 && SKINS3[k]!.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) skin1 = true;
+        }
+        if (mid1) inHead++;
+        if (mid1 || skin1) meets++;
+      }
+      void seat;
+      lines.push(`${man}: ${what}: held at (${held.map((x) => x.toFixed(3)).join(", ")}) at the let-go; its speed on the tick after ${v0} m/s; ${onWay} ticks on a way, ${air} ticks free in the air; at rest ${rested} ticks after the let-go; largest step ${(most * 1000).toFixed(0)} mm; ${inHead} ticks with its middle in a head, ${meets} with a head's skin inside its outline; the table's rows for it: ${rows.join(", ") || "none"}; it ends at (${t.p.map((x) => x.toFixed(3)).join(", ")}) where "${t.where}", upright ${qTurnY(t.q).toFixed(3)}; the drink ${level0} before, ${JSON.stringify(t.data.level ?? t.data.drink ?? null)} after`);
+    }
+    console.log(`ZZPRINT your glass let go at a man, the three heads said leaning, 360 ticks read after each let-go:\n${lines.join("\n")}`);
+  }, 120000);
