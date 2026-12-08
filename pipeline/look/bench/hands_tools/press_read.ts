@@ -7,8 +7,10 @@
 //   (a) the hand's px in view over its px drawn alone from the same eye;
 //   (b) the same of the backs of the four fingers (triangles of the four fingers' bones whose side at rest faces the
 //       hand's +y: the palm faces -y);
-//   (c) px, in view, of the hand's part that lies inside the cuff (past the cuff's rim toward the elbow) and of cloth
-//       seen from its inside (its outward side turned from the eye): what an open ring shows;
+//   (c) px, in view, of the hand's part that lies inside the cuff (5 mm or more past the cuff's rim toward the elbow,
+//       the rim taken where it is farthest up the arm round the wrist: it is not square to the arm) and of cloth seen
+//       from its inside (its outward side turned from the eye; the button is no cloth and has no inside): what an
+//       open ring shows;
 //   (d) the share of his face's px (the solid below his forehead line, 0.199 m under the crown along the solid's own
 //       up) that hand, cuff or sleeve stand before;
 //   (e) how far the elbow is below the eyes' height, metres.
@@ -45,7 +47,7 @@ const qOfBasis = (x: Vec3, y: Vec3, z: Vec3): Quat => {
   const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)));
   return [q.x, q.y, q.z, q.w];
 };
-export type PressGot = { alone: number; inView: number; behindHead: number; underCuff: number; underSleeve: number; fbAlone: number; fbInView: number; stump: number; inside: number; faceCovered: number; headCovered: number; flat: number; fbFlat: number };
+export type PressGot = { alone: number; inView: number; behindHead: number; underCuff: number; underSleeve: number; fbAlone: number; fbInView: number; stump: number; inside: number; faceCovered: number; headCovered: number; flat: number; fbFlat: number; insideZ: [number, number] };
 export type PressRow = { a: number; b: number; psi: number; delta: number; bend: number; elbowBelow: number; reach: number; drawnTo: number; g: PressGot; A: number; B: number; C: number; D: number; met: number; wristIn: number; wrist: ArmPose };
 
 /** The reader: `res` is the picture's size as a share of 1360 x 765 (px are given as px of 1360 x 765). The list is read by the caller before this (readTheList). */
@@ -137,10 +139,12 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
   const clay = await loadClay("right", TIER);
   const groupAt = new Map<number, string>();
   clay.index.forEach((i, k) => groupAt.set(i, clay.group[k]!));
-  type M = { mesh: THREE.SkinnedMesh; kinds: Int8Array; tri: Int32Array; flag: Uint8Array; out: Int8Array; pts: Float32Array; skinned: boolean };
+  type M = { mesh: THREE.SkinnedMesh; button: Uint8Array; kinds: Int8Array; tri: Int32Array; flag: Uint8Array; out: Int8Array; pts: Float32Array; skinned: boolean };
   const meshes: M[] = [];
   clay.rig.root.updateMatrixWorld(true);
   let rimZ = Infinity;
+  // the cuff's rim round the wrist, by 15 degrees about the hand's z: the rim is not square to the arm
+  const rimBy = new Float32Array(24).fill(Infinity);
   clay.rig.root.traverse((ob) => {
     const mesh = ob as THREE.SkinnedMesh;
     if (!mesh.isMesh || !mesh.visible) return;
@@ -149,18 +153,26 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
     const part = mesh.geometry.getAttribute("_part");
     const named = /clay|nail/i.test(mesh.name) ? 1 : /denim/i.test(mesh.name) ? -1 : /button/i.test(mesh.name) ? 2 : 0;
     const kinds = new Int8Array(at.count);
+    const button = new Uint8Array(at.count);
     const drawnTo = SLEEVE.endM;
     for (let i = 0; i < at.count; i++) {
       const what = part ? Math.round(part.getX(i)) : -9;
       let k = part ? (what === HAND_PART.clay || what === HAND_PART.nails ? 1 : what === HAND_PART.cuff ? -1 : what === HAND_PART.button ? 2 : 0) : named;
-      if (k === -1) { rimZ = Math.min(rimZ, at.getZ(i)); k = at.getZ(i) <= CUFF_M ? 2 : at.getZ(i) < drawnTo ? 3 : 0; }
+      if (k === 2) button[i] = 1;
+      if (k === -1) {
+        rimZ = Math.min(rimZ, at.getZ(i));
+        const bin = Math.floor(((Math.atan2(at.getY(i), at.getX(i)) + Math.PI) / (2 * Math.PI)) * 24) % 24;
+        rimBy[bin] = Math.min(rimBy[bin]!, at.getZ(i));
+        k = at.getZ(i) <= CUFF_M ? 2 : at.getZ(i) < drawnTo ? 3 : 0;
+      }
       kinds[i] = k;
     }
-    meshes.push({ mesh, kinds, tri: new Int32Array(0), flag: new Uint8Array(0), out: new Int8Array(0), pts: new Float32Array(at.count * 3), skinned: !!mesh.isSkinnedMesh });
+    meshes.push({ mesh, button, kinds, tri: new Int32Array(0), flag: new Uint8Array(0), out: new Int8Array(0), pts: new Float32Array(at.count * 3), skinned: !!mesh.isSkinnedMesh });
   });
   // the cloth's middle line at rest, by 1 cm of the hand's z: for which side of the cloth is its outside
   const mid = new Map<number, [number, number, number]>();
   for (const m of meshes) { const at = m.mesh.geometry.getAttribute("position"); for (let i = 0; i < at.count; i++) if (m.kinds[i]! >= 2) { const k = Math.round(at.getZ(i) * 100); const e = mid.get(k) ?? [0, 0, 0]; e[0] += at.getX(i); e[1] += at.getY(i); e[2]++; mid.set(k, e); } }
+  const rimFar = Math.max(...[...rimBy].filter((x) => x < Infinity));
   let fbTris = 0, fingerTris = 0, stumpTris = 0;
   for (const m of meshes) {
     const at = m.mesh.geometry.getAttribute("position"), index = m.mesh.geometry.getIndex()!;
@@ -179,11 +191,12 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
         const gs = [i0, i1, i2].map((i) => (m.mesh === clay.mesh ? groupAt.get(i) : undefined));
         const finger = gs.every((g) => g === "index" || g === "middle" || g === "ring" || g === "little");
         if (finger) { fingerTris++; if (n.y > 0) { f |= 1; fbTris++; } } // the hand's frame: the palm faces -y, so the back faces +y
-        if (Math.min(a.z, b.z, c.z) > rimZ + 0.005) { f |= 2; stumpTris++; }
+        if (Math.min(a.z, b.z, c.z) > rimFar + 0.005) { f |= 2; stumpTris++; }
       } else {
         const cz = (a.z + b.z + c.z) / 3, e = mid.get(Math.round(cz * 100));
         const rx = (a.x + b.x + c.x) / 3 - (e ? e[0] / e[2] : 0), ry = (a.y + b.y + c.y) / 3 - (e ? e[1] / e[2] : 0);
         s = n.x * rx + n.y * ry >= 0 ? 1 : -1;
+        if (m.button[i0] || m.button[i1] || m.button[i2]) s = 0; // the button is no cloth: no side of it is an inside
       }
       tri.push(i0, i1, i2, kind); flag.push(f); out.push(s);
     }
@@ -195,6 +208,7 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
   const v = new THREE.Vector3();
   const hDepth = new Float32Array(W * H), cDepth = new Float32Array(W * H);
   const hFlag = new Uint8Array(W * H), cKind = new Uint8Array(W * H), cInside = new Uint8Array(W * H);
+  const cZ = new Float32Array(W * H);
   /** Draws the posed file through `view`: the hand into hDepth / hFlag, the cloth into cDepth / cKind / cInside. Depth in the eye's -z. */
   const draw = (view: THREE.Matrix4, from: THREE.Vector3, drawnTo: number) => {
     hDepth.fill(Infinity); cDepth.fill(Infinity); hFlag.fill(0); cKind.fill(0); cInside.fill(0);
@@ -240,7 +254,7 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
           const k = y * W + x;
           if (z < depth[k]!) {
             depth[k] = z;
-            if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; }
+            if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; cZ[k] = (at.getZ(i0) + at.getZ(i1) + at.getZ(i2)) / 3; }
           }
         }
       }
@@ -251,11 +265,11 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
     poseClayHand(clay.rig, "right", wrist, pinch, curl, around, undefined, was);
     clay.rig.root.updateMatrixWorld(true);
     draw(seat, eyeAt, drawnTo);
-    const g: PressGot = { alone: 0, inView: 0, behindHead: 0, underCuff: 0, underSleeve: 0, fbAlone: 0, fbInView: 0, stump: 0, inside: 0, faceCovered: 0, headCovered: 0, flat: 0, fbFlat: 0 };
+    const g: PressGot = { alone: 0, inView: 0, behindHead: 0, underCuff: 0, underSleeve: 0, fbAlone: 0, fbInView: 0, stump: 0, inside: 0, faceCovered: 0, headCovered: 0, flat: 0, fbFlat: 0, insideZ: [Infinity, -Infinity] };
     for (let k = 0; k < W * H; k++) {
       const d = hDepth[k]!, c = cDepth[k]!, h = headDepth[k]!;
       if (h < Infinity && Math.min(d, c) < h) { g.headCovered++; if (face[k]) g.faceCovered++; }
-      if (c < Infinity && c < d && c < h && cInside[k]) g.inside++;
+      if (c < Infinity && c < d && c < h && cInside[k]) { g.inside++; g.insideZ[0] = Math.min(g.insideZ[0], cZ[k]!); g.insideZ[1] = Math.max(g.insideZ[1], cZ[k]!); }
       if (!(d < Infinity)) continue;
       g.alone++;
       const fb = (hFlag[k]! & 1) !== 0;
@@ -294,13 +308,13 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1) => {
   };
   const show = (r: PressRow): string =>
     `fwd ${String(r.a).padStart(3)} side ${String(r.b).padStart(3)} turn ${String(r.psi).padStart(4)} heel ${String(r.delta).padStart(3)} | wrist bent ${r.bend.toFixed(0).padStart(3)} | (a) ${r.A.toFixed(3)} of ${String(Math.round(r.g.alone * PX)).padStart(5)} px` +
-    ` | (b) ${r.B.toFixed(3)} of ${String(Math.round(r.g.fbAlone * PX)).padStart(4)}${r.g.fbFlat ? ` (flat on the back ${Math.round(r.g.fbFlat * PX)})` : ""} | (c) ${String(Math.round(r.C)).padStart(5)} (hand in the cuff ${Math.round(r.g.stump * PX)}, cloth's inside ${Math.round(r.g.inside * PX)})` +
+    ` | (b) ${r.B.toFixed(3)} of ${String(Math.round(r.g.fbAlone * PX)).padStart(4)}${r.g.fbFlat ? ` (flat on the back ${Math.round(r.g.fbFlat * PX)})` : ""} | (c) ${String(Math.round(r.C)).padStart(5)} (hand in the cuff ${Math.round(r.g.stump * PX)}, cloth's inside ${Math.round(r.g.inside * PX)}${r.g.inside ? `, its place ${r.g.insideZ[0].toFixed(3)} to ${r.g.insideZ[1].toFixed(3)} m from the wrist` : ""})` +
     ` | (d) ${r.D.toFixed(3)} | (e) ${r.elbowBelow.toFixed(3)} | met ${r.met} of 5 | hidden: head ${Math.round(r.g.behindHead * PX)}, cuff ${Math.round(r.g.underCuff * PX)}, sleeve ${Math.round(r.g.underSleeve * PX)} | reach ${r.reach.toFixed(3)} | wrist ${r.wrist.p.map((x) => x.toFixed(3)).join(",")} q ${r.wrist.q.map((x) => x.toFixed(4)).join(",")}${r.wristIn > 0 ? ` | wrist in the solid ${r.wristIn.toFixed(2)}` : ""}`;
   const standsWrist: ArmPose = { p: STANDS_WRIST, q: restQ, heads: [{ c: HEAD.c, r: Math.max(...HEAD.half), q: HEAD.q, half: HEAD.half }] };
   const bendOf = (wrist: ArmPose): number => {
     const e = elbowFor("right", wrist, config);
     return deg(Math.acos(Math.max(-1, Math.min(1, dot(rot(wrist.q, [0, 0, 1]), norm([e.elbow[0] - wrist.p[0], e.elbow[1] - wrist.p[1], e.elbow[2] - wrist.p[2]]))))));
   };
-  const head = `tier ${TIER}, ${W} x ${H} (px given as px of 1360 x 765); the eyes ${eye.p.map((x) => x.toFixed(3)).join(", ")}; the hand's curls ${[...(curl as unknown as number[])].map((x) => x.toFixed(2)).join(" ")}, pinch ${pinch.toFixed(2)}, around ${around.toFixed(2)}; his head's solid in the picture ${Math.round(headPx * PX)} px, his face (below the forehead line, ${FOREHEAD_UNDER_CROWN_M} m under the crown) ${Math.round(facePx * PX)} px; hand's triangles: four fingers ${fingerTris}, their backs ${fbTris}, inside the cuff ${stumpTris}; the cuff's rim at z ${rimZ.toFixed(4)}`;
+  const head = `tier ${TIER}, ${W} x ${H} (px given as px of 1360 x 765); the eyes ${eye.p.map((x) => x.toFixed(3)).join(", ")}; the hand's curls ${[...(curl as unknown as number[])].map((x) => x.toFixed(2)).join(" ")}, pinch ${pinch.toFixed(2)}, around ${around.toFixed(2)}; his head's solid in the picture ${Math.round(headPx * PX)} px, his face (below the forehead line, ${FOREHEAD_UNDER_CROWN_M} m under the crown) ${Math.round(facePx * PX)} px; hand's triangles: four fingers ${fingerTris}, their backs ${fbTris}, inside the cuff ${stumpTris}; the cuff's rim at z ${rimZ.toFixed(4)} to ${rimFar.toFixed(4)} round the wrist`;
   return { eye, standsWrist, wristOf, rowOf, show, bendOf, head, W, H };
 };

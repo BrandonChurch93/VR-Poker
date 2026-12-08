@@ -1,0 +1,50 @@
+// A SEARCH OF THE PRESS'S PLACE (the lead's B3758 (3), Dec 8, 2026). A print, no bar. To run it, copy it to
+// tests/zz_press_scan.test.ts (never committed there) and:
+//   PRESS_OUT=<file> [PRESS_RES=0.5] [PRESS_TIER=rough] [PRESS_CUT=1] [PRESS_LIST="fwd,side,turn,heel;..."] npx vitest run --project unit tests/zz_press_scan.test.ts
+// A grid over the top of Sal's head from the crown forward and toward the pressing hand's own side, the palm on his
+// head at every place, the palm's turn and the heel's lift free; a pose that bends the wrist over 75 degrees against
+// the forearm the game solves for it (elbowFor) is left out. For each pose the five numbers of B3758 (2), as
+// pipeline/look/bench/hands_tools/press_read.ts reads them. PRESS_CUT=1 reads the same with the sleeve's cloth cut by
+// reach (0.56 to 1.02 m, the sleeve-cut trial's rule): for a search only.
+import { writeFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { pressReader, type PressRow } from "../pipeline/look/bench/hands_tools/press_read";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("the press's place: a search", { timeout: 3_000_000 }, async () => {
+  await readTheList();
+  const tier = (process.env.PRESS_TIER ?? "rough") as "rough" | "film";
+  const cut = process.env.PRESS_CUT === "1";
+  const reader = await pressReader(tier, Number(process.env.PRESS_RES ?? 0.5));
+  const lines: string[] = [];
+  lines.push(`[press scan] ${cut ? "the cloth cut by reach (0.56 to 1.02 m)" : "no cut: the whole sleeve drawn"}; ${reader.head}`);
+  lines.push("(a) the hand's px in view over its px drawn alone; (b) the same of the four fingers' backs; (c) px of the hand inside the cuff in view and of cloth seen from its inside; (d) share of his face's px covered by hand, cuff or sleeve; (e) the elbow below the eyes' height, m (0.20)");
+  lines.push(`AS IT STANDS (the wrist of the still's record, the hand's turn as the press leaves it): ${reader.show(reader.rowOf([0, 0, 0, 0], reader.standsWrist, true, cut))}`);
+  const rows: PressRow[] = [];
+  if (process.env.PRESS_LIST) {
+    for (const s of process.env.PRESS_LIST.split(";")) {
+      const n = s.split(",").map(Number) as [number, number, number, number];
+      const r = reader.rowOf(n, reader.wristOf(...n), true, cut);
+      rows.push(r);
+      lines.push(reader.show(r));
+    }
+  } else {
+    const grid = { fwd: (process.env.PRESS_FWD ?? "0,15,30,45,60").split(",").map(Number), side: (process.env.PRESS_SIDE ?? "0,15,30,45").split(",").map(Number), turn: (process.env.PRESS_TURN ?? "-180,-150,-120,-90,-60,-30,0,30,60,90,120,150").split(",").map(Number), heel: (process.env.PRESS_HEEL ?? "0,20").split(",").map(Number) };
+    let over = 0;
+    for (const a of grid.fwd) for (const b of grid.side) for (const psi of grid.turn) for (const delta of grid.heel) {
+      const wrist = reader.wristOf(a, b, psi, delta);
+      if (reader.bendOf(wrist) > 75) { over++; continue; }
+      rows.push(reader.rowOf([a, b, psi, delta], wrist, false, cut));
+    }
+    lines.push(`the grid: fwd ${grid.fwd.join(" ")}; side ${grid.side.join(" ")}; turn ${grid.turn.join(" ")}; heel ${grid.heel.join(" ")}: ${rows.length + over} poses, ${over} left out (the wrist bent over 75 degrees), ${rows.length} read`);
+    for (const r of rows) lines.push(reader.show(r));
+    const best = [...rows].sort((p, q) => q.met - p.met || q.A - p.A).slice(0, 16);
+    lines.push("THE BEST 16 (by rows met, then by (a)):");
+    for (const r of best) lines.push(reader.show(r));
+    const four = rows.filter((r) => r.A >= 0.6 && r.B >= 0.5 && r.C === 0 && r.D <= 0.1).length;
+    lines.push(`of ${rows.length} read: (a) met by ${rows.filter((r) => r.A >= 0.6).length}; (a) to (d) met by ${four}; all five by ${rows.filter((r) => r.met === 5).length}; the most of (e): ${Math.max(...rows.map((r) => r.elbowBelow)).toFixed(3)} m`);
+  }
+  console.log(lines.slice(-18).join("\n"));
+  if (process.env.PRESS_OUT) writeFileSync(process.env.PRESS_OUT, lines.join("\n") + "\n");
+  expect(rows.length).toBeGreaterThan(0);
+});
