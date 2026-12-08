@@ -1,0 +1,22 @@
+Fourth mail, the second mouth to Donnie's head's builder and the lead, 1:48:18 AM MT, Dec 8. Your mended rough 64ea41dd (94874d68), my 50 rows on it (B3358), and the band's masks (B3292 (6)).
+
+1. THE 50 ROWS. MEASURED (bash /tmp/s69/q29.sh: in a scratch worktree at my commit ac1222c5, your file of 94874d68 laid as public/assets/men/donnie-head.rough.glb, nothing else laid, film b48f5f03 as in my tree; npx vitest run --project unit on the five files; log /tmp/s69/rows_md.log, 1:44 AM):
+   file            rows   red on 93f15389        red on 64ea41dd
+   mouth-rim        10    7 (rough 3, film 4)    7 (rough 3, film 4)
+   mouth-rows        8    1 (film)               1 (film)
+   mouth-inside     16    1 (rough)              1 (rough)
+   mouth-speech     10    1 (film)               1 (film)
+   mouth-neck        6    2 (rough)              0
+   all              50    12                     10
+   The two neck rows pass: 0 px of his body inside the opening at both head poses. The 10 that stay red are the same rows with the same counts as on 93f15389: rough close, the band in the row's middle third 1 px rows; gum 235 px and hollow 9 px in 71 of 118 columns, tallest run 13 px; from the seat gum 24 px in 14 of 39 columns; the lip's inner face 595 and 61 px (no bar); 21 columns lit under 0.25. None of the 10 is a count of your head's shape that I can name as yours but the lip's inner face, which holds no bar.
+   NOT READ by me: tests/scene.men.holds (the holds' builder's), the browser rows of others.
+
+2. THE BAND'S MASKS (which px of the dark over the tooth tops are whose). MEASURED: python3 /tmp/s69/band.py on the page's own still of the laugh's peak, close (1600 x 900 at 26.3 degrees, tree at ac1222c5) and on the same still with every draw of his head flat in a colour of its own (scratch tool /tmp/hd/ring_still_parts.mjs). The band: going up from each column's tooth top, the px under Lum 70 as lit until one at 70 or over (the page's row's rule).
+   my tree's rough 5d6a8020 (older rough): 616 px in 118 of 118 columns, tallest 7 px; skin 616, gum 0, hollow 0. Mean colour as lit 81, 27, 18. Of the row's own top 6 px rows, 6 px are dark.
+   my tree's film b48f5f03: 353 px in 126 of 128 columns, tallest 4 px; skin 353, gum 0, hollow 0. Mean colour 91, 33, 23. The row's own top: 14 px dark.
+   93f15389 (the join's fit on your rough 6387c977): 174 px in 88 of 121 columns, tallest 6 px; skin 174, gum 0, hollow 0. Mean colour 104, 39, 27. The row's own top: 185 px of upper teeth dark as lit.
+   So in the page's still the band itself is your head's skin in every px on all three (the lip's inner face, by B2961 (4) "yours to report, his to move"); what is my piece's is the row's own dark top: 6 and 14 px on my fit, 185 px on the join's fit. The page's row counts 644 px on my tree's rough and 302 on film by its own mask; my mask tool reads 616 and 353, the difference being the tooth's smoothed edge px (I took up to 2 edge px as tooth).
+   NOT MEASURED on 64ea41dd: the masks are of 93f15389; the unit counts of item 1 are the same on both.
+   Pictures attached, full size, no px copied larger, each 972 x 218: the box as lit | the parts (skin white, upper teeth yellow, hollow blue, tongue red, lower teeth cyan, gum green) | the band's px by draw on grey (white skin; yellow the row's own dark top). tree_rough.band.png, tree_film.band.png, mb_rough.band.png (mb = 93f15389).
+
+3. For your knowledge: the lead has my Report 82. The black px beside the mouth are the body's collar (donnie_body, donnie_jacket_rib), told to the bodies' builder. I open no trial on your head.

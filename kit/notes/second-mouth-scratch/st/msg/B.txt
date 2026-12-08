@@ -1,0 +1,21 @@
+Donnie far frame: the piece before the skin is read in two classes, the bar of 0 on the near one (B3934 (2), B3961 (1))
+
+Lead, B3961 (1): "The bar of 0 stands on the NEAR class (under 50 mm: the piece stands before the skin it belongs under).
+The far class (the hollow's wall seen through the open mouth with the head's far side behind it: triangle 6942) is printed
+in each row's line with no bar."
+
+Px at ticks 40, 71, 100, 125, the samples as each tier ships them:
+  rough bb3f2c36: all (the bar until now) 0, 25, 16, 0; near 0, 22, 12, 0; far 0, 3, 4, 0.
+  film  b48f5f03: all 6, 152, 140, 2; near 6, 152, 140, 2; far 0, 0, 0, 0.
+Red by name after this: rough at ticks 71 and 100; film at all four ticks. No row that failed passes by it.
+The far class on rough at tick 71 is head triangle 6942 (skin, middle at rest x -89.4, y -89.1, z -131.3 mm, 121.7 to
+122.6 mm behind the hollow's wall): the side of his head on his right, reached again from outside by the eye's line.
+
+pipeline/mouth/piece_before_skin.py now gives, for each counted px, the skin's triangle behind the piece and whether a skin
+triangle with its back to the eye lies between the two; the row prints that count with no bar (rough 24 of 25 and 14 of 16;
+film 5 of 6, 103 of 152, 83 of 140, 1 of 2). The tool also holds the reading of gap points that the second commit after this one uses.
+
+MEASURED on Dec 8, 12:14:44 to 12:29:47 PM MT with the file of the second commit after this one laid over fafa093e; this
+commit's own file was not run alone.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

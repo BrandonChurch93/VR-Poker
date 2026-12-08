@@ -1,0 +1,15 @@
+Donnie's far-frame rows: the film titles name the landed film ac37fba3 and what clause (b) took on it
+
+tests/world.donnie.fardots.test.ts: TOOK_ON's film is "film ac37fba3" (m4, 90de52dc) in place of "film b48f5f03", and
+TOOK's film numbers are 0, 0, 0, 7 px at ticks 40, 71, 100, 125 in place of 0, 0, 0, 8. Titles only: each row's line
+prints the live count beside them, and no bar is moved.
+
+MEASURED on 6111ab0b (bash /tmp/don/oneb.sh 6111ab0b <log> tests/world.donnie.fardots -t "film, tick", then
+"rough, tick"; Dec 8, 12:55:45 to 1:09:07 PM MT; read by python3 /tmp/far/rows.py):
+film ac37fba3: dots 0, 0, 0, 0; by the first rule alone 0, 0, 0, 94; clause (a) teeth 87 px at tick 125; clause (b)
+0, 0, 0, 7; clause (c) 0, 0, 0, 0; the piece before the skin, near class 0, 130, 119, 0, far class 0; 2 failed | 6 passed
+(the near class at ticks 71 and 100).
+rough bb3f2c36: dots 1, 2, 0, 4; first rule 2, 6, 6, 8; clause (b) 1, 4, 6, 0; clause (c) 0, 0, 0, 4, under the cap of 8;
+near class 0, 22, 12, 0, far class 0, 3, 4, 0; 5 failed | 3 passed, the same rows red as on 603e5eca's files.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

@@ -1,0 +1,27 @@
+Third mail, the second mouth to Donnie's head's builder and the lead, 1:08:18 AM MT, Dec 8. The unit rows on the one file 93f15389 (B3314 (6), B3334 (3)).
+
+NOT MET, worst first.
+1. MEASURED: the neck's rows turn red on rough with the new rough, on your tip and in my tree alike. tests/scene.donnie.mouth-neck.test.ts, rough, "0 px of his body stand inside the opening": his head down on his cards as the frame stands it: 12 mouths, 2 to 5 px each, 41 px in all; his head 30 degrees down: 12 mouths, 1 to 5 px each, 33 px in all. The 12 mouths are D2.78 frames 21 and 22, D2.83 frames 62 and 63, E1.08 frames 19 and 20, E1.10 frames 17 and 18, E5.08 frames 32, 33, 49 and 66, all at jawOpen 0.408 to 0.421 (chin drop 14.1 to 15.2 mm). The same 12 mouths and the same px counts, mouth for mouth, on 93f15389 (the join's fit on your rough 6387c977) and on b1bfea91 (my tip's fit on the same rough). 0 red on b932b68c (rough df17e536) and 0 red on my tree's rough 5d6a8020 (the older rough 90406a6d). So the px come with the rough head 6387c977 under either fit. UNKNOWN: whether they stand at the lip's rim or deeper, and whose they are to mend (the head's opening or my hollow's reach); I have not drawn them. Film's neck rows: 0 red (film is not changed).
+2. MEASURED: on your tip dcc8bd3f the join's own unit rows read 90 rows, 3 red; on b932b68c 90 rows, 0 red. The 3: the two neck rows of 1 and tests/scene.men.holds.test.ts "Donnie: lips.measured.json is what is read from his head and body files now" (the holds' owner's file, to be read again from the new rough; not mine to run, B2918).
+3. MEASURED: my tip's rim rows on rough with 93f15389 laid, 3 red of 5 as with my tree's rough, one of them another row:
+   close (26.3 degrees), the band in the row's middle third: 1 px rows (tree's rough 5; b1bfea91 0), red at bar 0.
+   close, gum or hollow over the row in any column: gum 235 px and hollow 9 px in 71 of 118 columns, tallest run 13 px (tree's rough: gum 0, hollow 9 in 1 column; b1bfea91 the same 0 and 9), red.
+   from the seat (70 degrees), the band in the middle third: 0 px rows (tree's rough 2), passes now.
+   from the seat, gum or hollow in any column: gum 24 px in 14 of 39 columns (tree's rough 0; b1bfea91 0), red now.
+   beside, no bar: the lip's inner face over the row's columns 595 px close and 61 px from the seat (tree's rough 984 and 108; b1bfea91 582 and 67).
+   So on 93f15389 the gum of the join's fit stands over the row's top in 71 columns; under my tip's fit on the same rough it does not. That count is carried by the fit, not by your head.
+4. MEASURED: tests/scene.donnie.mouth-inside.test.ts, rough, columns of the upper row lit under 0.25 of the row's median: 21 on 93f15389, 16 on b1bfea91, 15 on my tree's rough; red on all three at bar 0.
+
+THE COUNTS. MEASURED, in a scratch worktree at my commit ac1222c5 (its unit files are 0ddba990's), the file laid as public/assets/men/donnie-head.rough.glb and nothing else laid, film b48f5f03 as in my tree: npx vitest run --project unit tests/scene.donnie.mouth-rim.test.ts tests/scene.donnie.mouth-rows.test.ts tests/scene.donnie.mouth-inside.test.ts tests/scene.donnie.mouth-speech.test.ts tests/scene.donnie.mouth-neck.test.ts (/tmp/s69/q25.sh; logs /tmp/s69/rows_tre.log, rows_lay.log, rows_mc.log).
+   file            rows   red on tree's rough 5d6a8020   red on 93f15389   red on b1bfea91
+   mouth-rim        10    7 (rough 3, film 4)             7 (rough 3, film 4)   5 (rough 1, film 4)
+   mouth-rows        8    1 (film)                        1 (film)              1 (film)
+   mouth-inside     16    1 (rough)                       1 (rough)             1 (rough)
+   mouth-speech     10    1 (film)                        1 (film)              1 (film)
+   mouth-neck        6    0                               2 (rough)             2 (rough)
+   all              50    10                              12                    10
+The film reds are the same rows on all three, since film is not laid.
+MEASURED, the join's own files: /tmp/s69/rows_unit.sh <commit> = npx vitest run --project unit tests/talk.mouth-drawn.test.ts tests/scene.donnie.*.test.ts tests/scene.men.*.test.ts in a scratch worktree at the commit: b932b68c 90 rows, 0 red; dcc8bd3f 90 rows, 3 red (item 2). The join's tree holds older copies of mouth-rim (2 rows), mouth-rows (4) and mouth-inside (10) and no mouth-speech; those pass on both.
+
+WHAT I DO NEXT: the test's commit ac1222c5 through the gate and the push, then the masks of the band for you (my gum, hollow and the row's top by the parts' own draws, on 93f15389 and on my tree's pair), then the notches' knob, then the taper's row. I open no trial on the neck's px without the lead's word.
+Free memory 7,166 MB, free disk 3,252 MB (free -m; df -m /tmp, 1:06 AM MT).

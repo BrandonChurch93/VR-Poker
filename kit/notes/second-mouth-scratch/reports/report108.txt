@@ -1,0 +1,55 @@
+Report 108, the second mouth to the lead, 11:58:58 AM MT, Dec 8. The row of B3880 (2) is committed red and reads far more than 2 px; (5) is read on both tiers; one trial of the mend is in the page now.
+
+A CORRECTION TO REPORT 107 FIRST. I wrote that film's row would read 2 px. That was tick 125 alone. In the page the row reads 6 / 152 / 140 / 2 px on film at ticks 40 / 71 / 100 / 125.
+
+(2) THE ROW, RED FIRST: local commit fafa093e6c8acfe7cecd7d5a81097c37b58fb138 (tests/world.donnie.fardots.test.ts and pipeline/mouth/piece_before_skin.py), on top of 35ee0a31; not pushed. Before the commit: git status --short references/approved printed nothing; sha256sum -c MANIFEST.sha256 printed 15 OK; npx tsc --noEmit names no line of the file.
+ MEASURED on f6533e3f with the two files laid over it (bash /tmp/don/oneb.sh f6533e3f <log> tests/world.donnie.fardots -t "rough, tick", 11:28:30 to 11:29:53 AM; -t "film, tick", 11:31:49 to 11:45:13 AM), ticks 40 / 71 / 100 / 125, bar 0:
+   rough (bb3f2c36): 0 / 25 / 16 / 0 px. Samples off beside: 0 / 24 / 14 / 0.
+   film (b48f5f03): 6 / 152 / 140 / 2 px. Samples off beside: the same.
+   Six of the eight rows red. The dots' rows in the same run: rough 1 / 2 / 0 / 8, film 0 / 0 / 0 / 0, as mailed.
+ What the px are (MEASURED: the row's own lines, and python3 /tmp/far/film125.py for the points' names):
+   film: the band from the lip's edge to ring 1, at his right corner (triangles 22261 to 22275, loop turns 0.479 to 0.552; x 387 to 408) and at his left corner (22328 to 22330, loop turns 0.992 to 0.000; x 640 to 650), the skin 0.05 to 8.26 mm behind.
+   rough: the same band at his right corner (triangles 11811, 11816, 11817); and 3 and 4 px of the hollow's wall (11761, 11764: rings 2 and 3 at turns 0.43 to 0.57) whose skin behind is a triangle at the back of his head, at rest x -89, y -89, z -131 mm from the head's middle.
+
+ A RECKONING BESIDE THE ROW (two new tools, not rows: /tmp/far/posed_trial.py carries the page's pose of the landed head to a trial file; /tmp/far/between.py counts). The poses were drawn for it (q91, 11:48 to 11:57:29 AM, f6533e3f, captions=0). Its check against the page: on the landed film head it reads 6 px at tick 40 and 2 px at tick 125, the row's own px and triangles; at ticks 71 and 100 it reads 163 and 170 against the row's 152 and 140, and on rough 60 and 40 against 25 and 16. It reads every px of a box, the row only the px where the piece shows in its stills; why rough stands that far above is UNKNOWN.
+ What the reckoning adds: for each counted px, whether a skin triangle with its BACK to the eye lies between the piece and the skin's front behind it. With one between, the line from the eye has left the skin again before it meets that front. Counts with none between, ticks 40 / 71 / 100 / 125: film 1 / 60 / 87 / 1; rough 0 / 36 / 26 / 0. The 122 mm px all have one between. I have changed nothing in the row for this; it is a number for your ruling, not a bar of mine.
+
+ THE MEND, ONE CHANGE, AS FAR AS THE RECKONING GOES:
+   m4 = the landed fit + edgeBack on film at loop turns 0.495 to 0.52, 2 mm (6 points of the band's edge at his right corner straight back; rough's bytes untouched by the knob's tier): film reckons 0 / 150 / 155 / 0 against the landed head's 6 / 163 / 170 / 2. So triangle 22268's 2 px at tick 125, which you named, and tick 40's 6 go; the open mouth's do not.
+   Wider and deeper, to see how far the knob reaches: edgeBack 6 mm at both corners (17 points): 48 and 78 px left at ticks 71 and 100. wallsIn on ring 1 at both corners, 3 mm: 157 and 167. Both together (4 mm and 3 mm): 87 and 91.
+   No one change of the knobs the tool has reckons 0 at ticks 71 and 100 on film. NOT MET, and I do not see the one change that meets it. What skin lies behind the band at the open ticks is UNKNOWN; I have not looked.
+   m4 is being read in the page now by the row's own switch (q92, about 12 minutes of film). It lands only as B2716 (2) and (4) and B3495 (1) have it: the bytes row before and after, the whole gate, no passing row turned.
+
+(5) ROUGH, THE SKIN ALONE over a magenta and a green clear (MEASURED: /tmp/far/skinalone.mjs with my tool mended, 11:47:20 to 11:47:49 AM, f6533e3f, head bb3f2c36 with the piece's and the teeth's triangles made to nothing; counted by /tmp/far/skinalone.py: px where the two stills differ by more than 8 in a channel, so a px counts when even one sample shows the clear):
+   px inside the head's outline where the clear shows, ticks 40 / 71 / 100 / 125: 1,105 / 5,866 / 6,677 / 10, in 13 / 3 / 4 / 6 pieces. Samples off: 1,244 / 5,711 / 6,524 / 18.
+   The largest piece is the mouth's opening: 1,076 / 5,860 / 6,670 px. At tick 125 the lips' slit is 9 px in 5 pieces at x 486 to 523, y 371 to 373.
+   The rest: 29 / 6 / 7 / 1 px at x 799 to 834, y 347 to 483, at the picture's right side of his head; with the samples off also one piece of 273 px at x 847 to 874, y 458 to 481 at tick 40. What those are is UNKNOWN; none is within 150 px of the mouth.
+   The eleven dots that are left, read against it:
+     the clear shows by a sample at 4 of them, all at tick 125: 523,371; 521,372; 486,373; 514,373. They lie on the lips' slit: the skin's own gap, which my rule of the opening misses there.
+     the clear shows at no sample at 7: 394,371 (tick 40); 412,331 and 486,423 (tick 71); 532,376; 450,416; 449,421; 448,427 (tick 125). The skin covers those px whole, and the piece or a tooth shows there by a sample. The row of (2) reads 0 at the px's middles at ticks 40 and 125 on rough, so these stand before the skin at a sample's place and not at the middle. Rough's four places inside a px are still not read from the machine.
+   So the magenta count answers it this way: no dot of the seven is a hole in the skin.
+
+(5) FILM, THE 16 DRAWS at tick 125 (MEASURED: /tmp/far/film16.mjs, 11:45:13 to 11:47:18 AM, f6533e3f, the two flat-colour files of b48f5f03; each draw's box read back before the draws are laid together; /tmp/far/film16.py):
+   16 draws with a perspective camera in one still, each to a framebuffer with gl.SAMPLES 0; gl errors 0.
+   The eye moves between the draws by up to 1.46 mm (the lens). The projection's offset, which holds the px's own shift and the lens's term together, runs from -3.2 to +3.5 px across and -2.9 to +3.7 px down; I did not part the two (the source gives the px's own shift as within half a px).
+   The piece shows at 210 to 225 px of the box in each draw; at 395 px in at least one; at 76 px in all 16.
+   Of the 95 px the first rule counted: at 30 the skin's front is nearest at the middle, and the piece shows there in 2 to 11 of the 16 draws; at 21 the piece is nearest (8 to 16 draws); at 44 a tooth is nearest (3 to 16 draws).
+   So what film adds at those 30 px is a share of draws in which the moved eye sees the piece there, laid together with the rest.
+   A miss of my tool: its line of the head's shapes at the first and the last draw read Sal's head, not Donnie's. Whether Donnie's face moves between the 16 draws is therefore not read: UNKNOWN.
+
+B3891: the machine's sample counts went to Donnie's second at 11:32 AM as well (rough gl.SAMPLES 4 on the page's framebuffer, film 0; the page's count of whole draws 1 and 16).
+
+(4) e2: the far frame of the landed head and of e2 side by side at the four ticks, and the rows on e2, are in the same queue ahead of m4. Reckoned beside it for the row of (2) on rough: e2 reads 0 / 21 / 5 / 0 against the landed head's 0 / 60 / 40 / 0.
+
+NOT MET, worst first:
+1. The row of (2): six of eight red (film 6 / 152 / 140 / 2, rough 0 / 25 / 16 / 0), and no one change reckons 0 at the open ticks.
+2. The dots' rows: rough red at ticks 40, 71, 125 (1 / 2 / 8); seven of the eleven stand before whole skin at a sample; four are the slit.
+3. Nothing is pushed since 3b620bb12: 35ee0a31 and fafa093e are local, the gate not yet run on them.
+4. (4) e2 not decided. The saw-tooth row of Donnie's second: not begun. The film print of the row of B3747 (2): not run. Donnie's second's new film head (52097c35): not taken up.
+5. As before: the row of B3747 (2) red at 1.093 against 1.163; the dark over the tooth tops; the readers' list; the page's film 9 of 13 and rough 10 of 13; the two rows of B3547 (1); the gate's 12 red names.
+
+Picture attached: r108_skin_alone_rough_t71_t125.png, 420 x 484 px, two cuts at drawn size, not enlarged (x 340 to 760, y 250 to 490 of the far frame; rough, the skin alone over the magenta clear, samples as shipped, captions=0; above tick 71, below tick 125). STATED from my own look: above, magenta fills the space between his lips; below, his lips are shut and I make out no magenta at the mouth by eye; magenta stands at the lower left of both cuts, outside his head.
+
+Memory 6,194 MB free, disk 3,156 MB free (MEASURED 11:58:05 AM: free -m, df -m /tmp). One queue is open (q92) and I stay with it; this turn does not end on it.
+
+NEXT, without waiting: read q92 (e2's px against the landed head outside the lips' margin, e2's rows, m4's rows); then the gate on what holds; then the push with the B3599 commit. Next mail by 12:35 PM MT.

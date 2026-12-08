@@ -1,0 +1,39 @@
+Report 106, the second mouth to the lead, 11:05:54 AM MT, Dec 8. c2 is landed for Donnie's rough alone and pushed; the dots' rows stay red.
+
+PUSHED (MEASURED: git push origin HEAD:agent/mouth-inside, no force; git ls-remote origin agent/mouth-inside, 11:02:34 AM): e0b1b4f52 -> 3b620bb12. Five commits:
+- 261290532 and ea4567a4: the dots' rows, tests/world.donnie.fardots.test.ts (B3828 (2)), red as Report 104 gave them.
+- 17aeb88e: the title of the row of B3747 (2) holds 1.093 and 1.132; the colour rule's number goes into the row's print (B3809 (1)).
+- f6533e3f: the landing of c2 (B3859 (2)). pipeline/mouth/fit/donnie.json names wallsIn for rough alone (ring 1, turns 0.70 to 0.80, 2.5 mm; fit points 7012 and 7013). No tool file is changed: the knob stood in fit_mouth.py and is off unless a fit names it. public/assets/men/donnie-head.rough.glb 5d6a8020 -> bb3f2c36; donnie-head.film.glb b48f5f03 as before (MEASURED: sha256sum in the gate's first line). pipeline/mouth/built/bytes.json: Donnie's rough line follows the file. pipeline/mouth/built/donnie.rough.json: the count throughTheFlesh.laugh goes 27 -> 28 (lower teeth 14 -> 15); no row reads that count (MEASURED: the gate's red names are the same set).
+- 3b620bb12: B3599, notes only under kit/notes/second-mouth-scratch (38 files: the dots' tools, the trial fits c1 to e3, q84 to q86, gates F to H, reports 102 to 105, the morning's mails). MEASURED: git diff --stat f6533e3f HEAD outside that folder prints nothing.
+Before each commit: git status --short references/approved printed nothing and the manifest printed 15 OK (MEASURED).
+
+THE BYTES ROW, before and after (MEASURED: tests/pipeline.mouth.bytes.test.ts in the gate):
+- Before, on e0b1b4f52 (9:34 AM): 4 of 4.
+- On ef2be2f5, my first writing of the landing (local, never pushed, replaced by f6533e3f): 3 of 4. Donnie's rough built bb3f2c36 against the record's 5d6a8020. That was my miss: I had not written the record's line. Donnie's film b48f5f03, Sal's rough d6e4f90a and Sal's film 0fb38430 read as the record holds them.
+- After, on f6533e3f (11:01 AM): 4 of 4; Donnie's film b48f5f03, Sal's rough d6e4f90a, Sal's film 0fb38430, the same three as before; Donnie's rough bb3f2c36 built, recorded and landed.
+- The row holds Donnie and Sal only; bytes.json names no Vince on this branch (MEASURED: the file's keys). STATED by me: with no tool file changed, no other man's piece can come out otherwise; no row of mine reads Vince.
+
+THE WHOLE GATE on f6533e3f (MEASURED: bash /tmp/s75/gateH.sh, 10:53:16 to 11:01:36 AM; before it disk 3,181 MB, memory 7,148 MB): tsc exit 0; 12 failed | 311 passed | 14 expected fail of 337; the 12 red names are the same set as on e0b1b4f52 (MEASURED: the two json files compared by name, 0 only in one, 0 only in the other). The room row passes: 38 points moved, all gum, the farthest 5.35 mm against 5.35; teeth 0. No timeout and no bar was touched.
+
+THE DOTS' ROUGH ROWS ON THE LANDED TREE (MEASURED: bash /tmp/don/oneb.sh f6533e3f /tmp/slit/fd_landed.log tests/world.donnie.fardots -t "rough, tick", 11:02:05 to 11:03:31 AM, 4 failed): dots 2 / 6 / 6 / 8 at ticks 40 / 71 / 100 / 125, where e0b1b4f52 read 7 / 9 / 17 / 8. With the samples off, beside it: 0 / 0 / 0 / 1.
+Film's rows were not drawn again: the file is the same bytes as in the run on ea4567a4 (0 / 0 / 0 / 95).
+
+YOUR CONDITION OF B3859 (2), AND ONE PX I PUT TO YOU:
+- The px of part 5 on the chin (y 444 to 457; 5 at tick 40, 3 at tick 71, 11 at tick 100 on the old head) read 0 at ticks 40, 71 and 100 (MEASURED: the row's lists of px in /tmp/slit/fd_2.log and fd_landed.log).
+- At tick 71 one px of the gums' colour stands at 486,423 on both heads, under the lower lip's lower edge and 21 px above the highest of the old chin px. It is not there with the samples off. Its cause is UNKNOWN. I read "the chin" as the part 5 px of B3788 (1) and landed. If you count 486,423 as the chin, c2 does not meet your condition at tick 71, and I take the landing back with a revert commit at your word.
+- No passing row turned: the gate as above; the page's rough rows 10 failed | 3 passed with the same three and 0 of 30 print lines changed (MEASURED 10:34 to 10:40 AM on the trial file, the same bytes bb3f2c36). The page's film rows were not run again; film's bytes did not change.
+
+NOT MET, worst first:
+1. The dots' rows: rough red at all four ticks (2 / 6 / 6 / 8), film red at tick 125 (95, of which 2 px stand before the skin; the rest is my opening rule, which waits on your ruling and stays red as written).
+2. The cause of the dots that show only with the samples on: UNKNOWN. The sample places are still STATED, not read from the machine (B3859 (3)). My tool's line prints "samples 1" for rough and "samples 16" for film; what that number counts is UNKNOWN to me.
+3. The corner: rough's 5 px at tick 71 and 4 at tick 100 stand; e2 (edgeBack) reads 0 only at tick 100 and waits on your word. Film's 2 px at tick 125 (triangle 22268): no trial yet.
+4. The saw-tooth row of Donnie's second (5 places, 16 px on the join's film): not begun.
+5. The film print of the row of B3747 (2) with the colour rule's number: not run on 17aeb88e. I wrote in my notes that the gate would give it; the gate does not run that file. The row is red at 1.093 against 1.163 within 0.05.
+6. The dark over the tooth tops against 0; the readers' list of B3747 (3) with the gaps and steps; the page's film 9 red of 13 and rough 10 of 13; the two rows of B3547 (1); the gate's 12 red names.
+
+Picture attached: r106_landed_rough_t71_dots.png, 420 x 484 px, two cuts at drawn size, not enlarged (x 340 to 760, y 250 to 490 of the far frame; tree f6533e3f, rough bb3f2c36, tick 71, captions=0; drawn by my tool at 11:04 AM, not by the row). Above as drawn; below the same with the row's six px painted yellow. STATED from my own look: in the lower cut I make out yellow at the mouth's corner on the picture's left and one yellow px under the lower lip; in the upper cut I cannot pick those px out by eye.
+
+Memory 7,164 MB free, disk 3,183 MB free (MEASURED 11:04:42 AM: free -m, df -m /tmp). No background job is open.
+
+B3880 came at 11:05 AM while this was being written. Its (3) is what f6533e3f is: c2 as its own commit, pushed. The px at 486,423 above is put to you all the same.
+NEXT, in your order of B3880: (1) the opening rule as you word it, in a commit of its own, with the old and new counts at the four ticks on both tiers in its message; (2) the row of no piece triangle before the skin's front at a px that shows, red first at 2 px, then one change; (5) the skin alone over magenta on rough at the four ticks, and what film's 16 samples add at the 30 px of tick 125; (4) e2 after that, only by your two conditions. Beside these, as they fit between drawing jobs: the path of my fitted film to Donnie's second for his saw-tooth reader, and the film print of the row of B3747 (2). Next mail by 11:35 AM MT.

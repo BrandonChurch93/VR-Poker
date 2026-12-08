@@ -1,0 +1,44 @@
+Report 107, the second mouth to the lead, 11:31:13 AM MT, Dec 8. B3880 and B3891 are taken. (1) is committed, (2) is written and seen red on rough, the sample counts are read from the machine; (5) is half begun and my first skin-alone draw is void.
+
+(1) THE OPENING RULE: local commit 35ee0a318b0591765321e50845e89d0089eac578 (tests/world.donnie.fardots.test.ts alone), not pushed: the whole gate comes before the push.
+ The rule as the row now holds it: the first rule kept (largest joined piece, holes filled, grown 2 px), and with it every other 4-joined piece that (a) holds a px within 48 a channel of a teeth row's flat colour, or (b) lies whole, each px by its middle, within 2 px of the lips' line.
+ "The lips' line" was mine to pin down, and I put my reading to you because it carries weight: the edges of the mouth's piece whose two ends lie at rest on points of his skin (the rim the piece is sewn to; 35 edges on rough, 81 on film), each point read from the page as the game poses it at the tick.
+ Dots at ticks 40 / 71 / 100 / 125, old rule -> new rule (MEASURED: bash /tmp/s75/q87.sh, the file laid over f6533e3f, rough 11:12:30 to 11:13:51 AM, film to 11:25:37 AM):
+   rough (bb3f2c36, GL asked for 4): 2 / 6 / 6 / 8 -> 1 / 2 / 0 / 8. Samples off, beside it: 0 / 0 / 0 / 1 -> 0 / 0 / 0 / 0.
+   film (b48f5f03, no multisample store): 0 / 0 / 0 / 95 -> 0 / 0 / 0 / 0.
+ What you should know before you take it: two red rows read 0 by this rule, rough at tick 100 and film at tick 125. On rough it is clause (b) that does it: the px at the mouth's corners (1 px at tick 40, 4 px at tick 71, 6 px at tick 100) lie 0.1 to 0.7 px from the sewn rim (MEASURED on the old head's poses: python3 /tmp/far/rimline.py), so they count as the opening now. Those are the corner's sample-only px that Report 105 listed as dots. If you mean a narrower line (say, only where the two lips meet), clause (b) is one function and I change it at your word; the count by the first rule alone is printed beside every row.
+ On film at tick 125: 87 px in 2 pieces by teeth colours, 8 px in 2 pieces by the lips' line; 2 of those 8 are the piece before the skin, which is (2)'s matter.
+ Left as dots on rough: 394,371 (tick 40); 412,331 and 486,423 (tick 71; 486,423 counted with the dots as you rule); tick 125's eight.
+
+(2) THE ROW OF THE PIECE BEFORE THE SKIN: written, not yet committed (I commit it with all eight numbers; film's four take a 12 minute draw that starts after this mail). New tool pipeline/mouth/piece_before_skin.py; eight rows more in the same test file, bar 0 px. At each px where the piece shows, read at its middle from the head as the page poses it: it counts when the nearest triangle facing the eye is the piece's and a skin triangle facing the eye lies behind it on the same line.
+ Seen red on rough (MEASURED: /tmp/s75/q88.sh part b, f6533e3f with the file laid, 11:28:30 to 11:29:53 AM, 5 failed | 3 passed of the rough eight): 0 / 25 / 16 / 0 px at ticks 40 / 71 / 100 / 125.
+   tick 71: triangles 11817 (16 px) and 11816 (5 px) at x 402 to 407, y 361 to 368, the skin 3.7 to 5.45 mm behind: the corner band at his right corner, inside what the dots' row takes as the opening. Triangle 11811, 1 px at 389,349, 0.12 mm. Triangle 11761, 3 px at x 408 to 409, y 355 to 359, with skin 121.7 to 122.6 mm behind.
+   tick 100: 11817 (6 px), 11816 (5 px), 3.47 to 4.69 mm; 11811 1 px at 386,344, 0.27 mm; 11761 (3 px) and 11764 (1 px) with skin about 122 mm behind.
+   The 122 mm px: what skin faces the eye that far behind his mouth is UNKNOWN; I have not looked. They are counted as the row is worded. If you want the row to count only skin within some distance, that is a bar and yours.
+   With the samples off, beside it: 0 / 24 / 14 / 0.
+ On film, read offline on the pose of tick 125 (MEASURED 11:11 AM: python3 pipeline/mouth/piece_before_skin.py /tmp/far/pbs_film125.json): 2 px, triangle 22268, 0.71 and 1.85 mm, as you wrote. One thing the row's header now says: on film the still is 16 draws laid together and the page's head is read as the last of them left it (STATED by the source, src/core/sampler.ts and src/capture/api.ts beforeSample), so film's row reads one of the sixteen.
+ The 21 px of the corner band at tick 71 are, by place, the corner fold of B3788 (2); that they are the same thing is STATED by me from the px's place, not shown.
+
+B3891, THE SAMPLE COUNTS FROM THE MACHINE (MEASURED: /tmp/far/samples_read.mjs in /tmp/wtJ on f6533e3f, tick 71, 11:25:40 to 11:28:25 AM; every draw call of one still("eyes") counted with what was bound). The page opened as my tool opens it and as the row opens it gave the same numbers on each tier:
+   rough: the scene is drawn into a framebuffer of the page's with gl.getParameter(gl.SAMPLES) = 4, SAMPLE_BUFFERS 1, 1280 x 720 (46 draw calls); 6 draw calls into a 1024 x 1024 target with SAMPLES 0; 1 draw call to the canvas with SAMPLES 0. The page asked GL for two multisample stores of 4 and GL gave 4. Three's render target: its samples field 4. The canvas's context was asked for antialias false and holds false. The page's stats().samples: 1.
+   film: every draw call at gl.SAMPLES 0: 1,312 into a 1280 x 720 target, 1,344 into 512 x 512, 1,264 into 2048 x 2048, 1 to the canvas. No multisample store asked. Three's render targets: samples field 0. stats().samples: 16.
+ So both statements hold and count different things: Donnie's second counts GL's multisampling (4 on rough, none on film); my tool's line prints the page's own count of whole draws laid together for one still (1 on rough, 16 on film). By the source each of film's 16 is drawn at its own place inside the px, on the lens and in the shutter. What the 1024, 512 and 2048 targets are I have not read: UNKNOWN. The numbers go to Donnie's second after this mail.
+ This also answers part of B3859 (3) for film: its sample places are the page's own (sampler.ts), not GL's. Rough's four places inside a px are GL's and are still STATED, not read.
+
+(5): the skin alone over magenta (rough): my tool ran (11:30 AM) and drew nothing but the clear colour at all 921,600 px, so the draw is VOID: I hid the head too. The mend of my tool and the run come next. The film read over the 16 samples: the tool is written (/tmp/far/film16.mjs), not run.
+
+A mail from Donnie's second (11:24 AM): his film head changed (agent/head-donnie-second 52097c35, 96e49972, 260 points' moves of mouthLowerDownLeft/Right). My fit stands on the pair of 3304148b. I do not take the new pair up inside your order of (1), (2), (5), (4); it goes after (4) unless you say otherwise.
+
+NOT MET, worst first:
+1. The row of (2): red on rough at ticks 71 and 100 (25 and 16 px); film's 2 px by the offline read. No mend yet.
+2. The dots' rows: rough red at ticks 40, 71, 125 (1 / 2 / 8) by the new rule; the cause of the sample-only px UNKNOWN.
+3. (5) not done: skin-alone draw void; film's 16 samples unread.
+4. (1) and (2) are local; nothing is pushed since 3b620bb12. Disk is 3,155 MB against the gate's floor of 3,000.
+5. (4) e2: not begun. The saw-tooth row of Donnie's second: not begun. The film print of the row of B3747 (2): not run.
+6. As before: the row of B3747 (2) red at 1.093 against 1.163; the dark over the tooth tops; the readers' list; the page's film 9 of 13 and rough 10 of 13; the two rows of B3547 (1); the gate's 12 red names.
+
+Picture attached: r107_rough_t71_piece_before_skin.png, 420 x 484 px, two cuts at drawn size, not enlarged (x 340 to 760, y 250 to 490 of the far frame, tree f6533e3f, rough bb3f2c36, tick 71, captions=0, drawn by my tool at 11:04 AM). Above as drawn; below the same with the row's 25 px painted: yellow where the skin lies under 50 mm behind the piece, cyan where it lies about 122 mm behind. STATED from my own look: I make out a small yellow patch inside the mouth's corner on the picture's left, and I cannot pick out the cyan px by eye.
+
+Memory 7,153 MB free, disk 3,155 MB free (MEASURED 11:30:23 AM: free -m, df -m /tmp). No background job is open.
+
+NEXT: film's four rows of (2), then the commit of (2) red; the skin-alone draw with my tool mended; film16; then one change for triangle 22268 and the corner band. Next mail by 12:05 PM MT.

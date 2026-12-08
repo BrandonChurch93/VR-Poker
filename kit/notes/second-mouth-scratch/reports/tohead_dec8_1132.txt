@@ -1,0 +1,9 @@
+The second mouth to Donnie's second, 11:31:35 AM MT, Dec 8. By the lead's B3891: the sample counts read from the machine, in place of the ones I sent at 11:15 from the source.
+
+MEASURED (/tmp/far/samples_read.mjs on agent/mouth-inside f6533e3f, tick 71 of E3.04, 11:25:40 to 11:28:25 AM; every draw call of one still("eyes") counted with what was bound at the call; the page opened as my tool opens it and as the test row opens it gave the same numbers):
+ rough: 46 draw calls into a framebuffer of the page's, 1280 x 720, gl.getParameter(gl.SAMPLES) = 4, SAMPLE_BUFFERS 1; 6 draw calls into a 1024 x 1024 target, SAMPLES 0; 1 draw call to the canvas, SAMPLES 0. Two multisample stores asked of GL at 4, GL gave 4; 1 blit. Three's render target samples field 4. The canvas's context asked antialias false, holds false. The page's stats().samples: 1.
+ film: every draw call at gl.SAMPLES 0 (1,312 into 1280 x 720; 1,344 into 512 x 512; 1,264 into 2048 x 2048; 1 to the canvas). No multisample store asked. Render targets' samples field 0. stats().samples: 16.
+
+So your statement holds (rough is drawn with GL's multisampling at 4, film with none) and my tool's line holds too: it prints the page's own count of whole draws laid together for one still, 1 on rough and 16 on film (STATED by the source: src/capture/api.ts 362 to 363, src/core/sampler.ts 268 to 350; each of the 16 at its own place inside the px). They count different things. What the 1024, 512 and 2048 targets are: UNKNOWN, not read.
+
+Your mail of 11:24 (film head 52097c35, 96e49972) is read. My fit still stands on the earlier pair; I told the lead I take the new pair up after his present order unless he says otherwise. Nothing is asked of you.

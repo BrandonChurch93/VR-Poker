@@ -1,0 +1,18 @@
+Donnie far frame: clause (b) of the opening reads at 1 px of the lips' line, not 2 (B3934 (1), B3961 (2))
+
+Lead, B3934 (1): "clause (b) at 1 px in place of 2 (your corner px lie 0.1 to 0.7 px from it) ... The first rule's count
+stays printed beside every row and the row's title says how many px clause (b) took, so the rule hides nothing."
+
+Dots at ticks 40, 71, 100, 125, the samples as each tier ships them:
+  rough bb3f2c36: at 2 px (fafa093e) 1, 2, 0, 8; at 1 px 1, 2, 0, 8; by the first rule alone 2, 6, 6, 8; clause (b) took 1, 4, 6, 0 px.
+  film  b48f5f03: at 2 px 0, 0, 0, 0; at 1 px 0, 0, 0, 0; by the first rule alone 0, 0, 0, 95; clause (b) took 0, 0, 0, 8 px.
+The pieces clause (b) takes lie whole within 0.73 px of the line on rough and 0.70 px on film; the nearest piece it does not
+take lies 3.15 px off (python3 rimline.py over the far frame's poses, Dec 8, 12:03 PM MT).
+
+MEASURED on Dec 8, 12:14:44 to 12:29:47 PM MT with the file of the third commit after this one laid over fafa093e
+(tests/world.donnie.fardots, the browser project, -t "rough, tick" then -t "film, tick"); this commit's own file was not run
+alone. Its counts follow from that run: the line is the same 35 and 81 edges by either reading on these heads, and the 4 px
+that the later clause (c) takes at rough tick 125 are dots here. The rows stay red on rough at ticks 40, 71, 125.
+Each row's title now says what clause (b) took on the head named in it; each row's line prints the live count.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

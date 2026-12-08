@@ -1,0 +1,8 @@
+rough, tick 71: an id draw reckoned from the page's pose; draws read: donnie_body, donnie_sleeves, eyeball_L, eyeball_R, head, teeth_upper, teeth_lower; head triangles of mixed parts left out: 0
+  the corner at the picture's left (his right), x 372 to 431, y 330 to 379 (3000 px):
+    lip/skin (head part 0): 2456 px; the game's still there: Lum under 70 at 1161, 70 to 140 at 628, 140 or over at 667; triangles (119): head 2132 (233 px), head 2179 (148 px), head 264 (141 px), head 3758 (132 px), head 3770 (99 px), head 263 (89 px), head 3778 (88 px), head 2238 (70 px)
+    piece: inside (part 5): 544 px; the game's still there: Lum under 70 at 469, 70 to 140 at 52, 140 or over at 23; triangles (9): head 11761 (257 px), head 11764 (194 px), head 11763 (31 px), head 11817 (24 px), head 11816 (15 px), head 11811 (11 px), head 11812 (6 px), head 11814 (3 px)
+  the corner at the picture's right (his left), x 618 to 677, y 330 to 379 (3000 px):
+    lip/skin (head part 0): 2852 px; the game's still there: Lum under 70 at 1576, 70 to 140 at 781, 140 or over at 495; triangles (74): head 436 (202 px), head 2851 (157 px), head 2197 (142 px), head 482 (139 px), head 1202 (129 px), head 3095 (128 px), head 3936 (114 px), head 2674 (113 px)
+    piece: inside (part 5): 148 px; the game's still there: Lum under 70 at 143, 70 to 140 at 1, 140 or over at 4; triangles (1): head 11750 (148 px)
+   picture /tmp/far/id_rough71.png (488, 408)

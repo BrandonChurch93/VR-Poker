@@ -1,0 +1,12 @@
+tick 40 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 0 px: none
+   of them with no skin's back between: 0 px: none
+tick 71 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 118 px: triangle 22261: 13 px (x 399-405, y 354-356, 1.73 to 5.29 mm); triangle 22263: 5 px (x 401-405, y 357-357, 3.06 to 3.76 mm); triangle 22268: 25 px (x 393-406, y 358-360, 0.58 to 2.19 mm); triangle 22270: 8 px (x 403-406, y 358-361, 0.38 to 1.92 mm); triangle 22271: 8 px (x 399-406, y 359-362, 1.13 to 3.59 mm); triangle 22272: 13 px (x 401-407, y 361-363, 
+   of them with no skin's back between: 80 px: triangle 22261: 6 px (x 399-402, y 355-356, 1.73 to 1.86 mm); triangle 22263: 1 px (x 401-401, y 357-357, 3.57 to 3.57 mm); triangle 22268: 24 px (x 393-405, y 358-360, 1.13 to 2.19 mm); triangle 22270: 7 px (x 403-406, y 358-361, 0.60 to 1.92 mm); triangle 22271: 8 px (x 399-406, y 359-362, 1.13 to 3.59 mm); triangle 22272: 11 px (x 401-405, y 361-363, 
+tick 100 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 118 px: triangle 22261: 6 px (x 398-401, y 349-350, 1.34 to 2.10 mm); triangle 22262: 3 px (x 397-399, y 351-351, 1.16 to 1.34 mm); triangle 22263: 1 px (x 400-400, y 351-351, 0.94 to 0.94 mm); triangle 22264: 3 px (x 401-401, y 351-353, 0.66 to 2.49 mm); triangle 22265: 2 px (x 402-402, y 352-353, 0.81 to 2.41 mm); triangle 22267: 5 px (x 393-402, y 356-357, 0.2
+   of them with no skin's back between: 84 px: triangle 22261: 5 px (x 399-401, y 349-350, 1.34 to 1.85 mm); triangle 22262: 3 px (x 397-399, y 351-351, 1.16 to 1.34 mm); triangle 22263: 1 px (x 400-400, y 351-351, 0.94 to 0.94 mm); triangle 22264: 2 px (x 401-401, y 351-353, 0.66 to 0.89 mm); triangle 22267: 5 px (x 393-402, y 356-357, 0.24 to 2.74 mm); triangle 22268: 28 px (x 390-402, y 357-360, 1
+tick 125 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 0 px: none
+   of them with no skin's back between: 0 px: none

@@ -1,0 +1,20 @@
+Donnie rough: the piece's loop copies at the two corners go 3 mm back (edgeBack; e2), by B3880 (4) and B3961 (3)
+
+The knob edgeBack already stands in fit_mouth.py and is off unless a fit names it; no tool is changed. The fit names it for
+rough: turns 0.45 to 0.56 (his right corner) and 0.97 to 0.99 (beside his left corner), 3 mm.
+public/assets/men/donnie-head.rough.glb: bb3f2c36 -> 12e5a49c. donnie-head.film.glb is not rebuilt to other bytes: b48f5f03.
+
+Row first: the rows of the piece before the skin were seen red on fafa093e (rough 0, 25, 16, 0 px at ticks 40, 71, 100, 125).
+MEASURED with this head as the row's trial (DONNIE_FARDOTS_ROUGH, Dec 8, 12:16:04 to 12:17:30 PM MT), against the landed head:
+  the piece before the skin, near class: 0, 7, 1, 0 against 0, 22, 12, 0; far class 0, 3, 4, 0 on both.
+  dots: 1, 2, 0, 4 on both (the lead's condition: under the reworded line the dots rise at no tick); by the first rule
+  alone 2, 2, 0, 8 against 2, 6, 6, 8.
+The rows stay red: near class at ticks 71 and 100, dots at ticks 40, 71, 125.
+The game's far-frame stills of the two heads (captions=0, ticks 40, 71, 100, 125) differ at 21, 109, 87, 0 px, none of them
+outside 3 px round the space the lips' line closes (cmp_margin.py, 11:57 AM to 12:01 PM MT).
+The page's rough rows (tests/world.donnie.mouthpage -t rough) read 10 failed | 3 passed on both heads, the same three (Dec 8,
+before 11 AM MT, as reported then).
+The titles of the rough dots' rows now say what clause (b) took on this head: 1, 0, 0, 0 px.
+pipeline/mouth/built/bytes.json: Donnie's rough `out` goes bb3f2c36 -> 12e5a49c with the file.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

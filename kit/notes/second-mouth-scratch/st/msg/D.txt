@@ -1,0 +1,22 @@
+Donnie far frame: the lips' slit counts as the opening, clause (c) (B3954 (4))
+
+Lead, B3954 (4): "The four dots on the lips' slit are the skin's own gap: bring the slit into the opening's rule
+(B3934 (1)) and print the rows again. The seven that stand before whole skin at a sample stay a difference on your list."
+
+Clause (c): a joined piece of the dots left by (a) and (b) counts as the opening when every px of it holds a gap point. Of
+8 x 8 points of the px, a gap point is one where the nearest of all triangles on the eye's line (his skin whichever way it
+faces, the piece and the teeth where they face the eye) is the piece's or the teeth's, and the first skin triangle behind
+it has its back to the eye: the line comes in between his lips without meeting his skin. Read from the head as the page
+poses it (pipeline/mouth/piece_before_skin.py, "slit"). Each row prints what (c) took and each dot's gap points of 64.
+
+Dots at ticks 40, 71, 100, 125, the samples as each tier ships them, before -> after:
+  rough bb3f2c36: 1, 2, 0, 8 -> 1, 2, 0, 4; clause (c) takes 0, 0, 0, 4 px in 4 pieces (523,371; 521,372; 486,373; 514,373).
+  film  b48f5f03: 0, 0, 0, 0 -> 0, 0, 0, 0; clause (c) takes 0 px.
+The dots left on rough hold 0 gap points of 64 each: 394,371 (tick 40); 412,331 and 486,423 (tick 71); 532,376, 450,416,
+449,421 and 448,427 (tick 125). The same four px showed the clear by a sample when his skin alone was drawn over a clear
+(skinalone.mjs, 11:47 AM MT), and the seven did not. Rough stays red at ticks 40, 71, 125.
+
+MEASURED on Dec 8 with this commit's files laid over fafa093e (bash oneb.sh, the browser project): rough 12:14:44 to
+12:16:04 PM MT, 5 failed | 3 passed; film 12:17:30 to 12:29:47 PM MT, 4 failed | 4 passed. tsc names no line of the file.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

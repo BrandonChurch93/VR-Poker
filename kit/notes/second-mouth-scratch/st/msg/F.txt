@@ -1,0 +1,17 @@
+Donnie film: the piece's loop copies at his right corner go 2 mm back (edgeBack; m4), by B3954 (2)
+
+Lead, B3954 (2): "m4 (edgeBack 2 mm at 6 points, film) lands if q92 reads ticks 40 and 125 at 0 and turns no passing row,
+with the bytes row and the gate as you say."
+
+The knob edgeBack already stands in fit_mouth.py; no tool is changed. The fit names it for film: turns 0.495 to 0.52, 2 mm.
+public/assets/men/donnie-head.film.glb: b48f5f03 -> ac37fba3. donnie-head.rough.glb is not rebuilt to other bytes: bb3f2c36.
+
+Row first: the rows of the piece before the skin were seen red on fafa093e and on 603e5eca's files (film 6, 152, 140, 2 px at ticks 40, 71, 100, 125; all of the near class).
+MEASURED with this head as the row's trial (DONNIE_FARDOTS_FILM, Dec 8, 12:02:50 to 12:14:39 PM MT, fafa093e's rows):
+  the piece before the skin: 0, 130, 119, 0 against 6, 152, 140, 2; dots 0, 0, 0, 0 on both.
+  2 failed | 6 passed against 4 failed | 4 passed: the rows at ticks 40 and 125 pass; ticks 71 and 100 stay red by name.
+The titles of the film dots' rows still name what clause (b) took on film b48f5f03; the rows have not been read on this head
+with the reworded line and print the live count.
+pipeline/mouth/built/bytes.json: Donnie's film `out` goes b48f5f03 -> ac37fba3 with the file.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

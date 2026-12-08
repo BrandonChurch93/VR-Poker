@@ -1,0 +1,14 @@
+Donnie's far-frame rows: clause (c), the slit, takes no more than 8 px at a tick (B3987 (1))
+
+B3987 (1), lead, Dec 8, 2026, 12:35 PM MT: "Clause (c) stands in your words, with one line added to the row: (c) takes
+no more than 8 px at any tick on either tier, and the row prints what it took (0, 0, 0, 4 on rough; 0 on film)."
+
+tests/world.donnie.fardots.test.ts: SLIT_MOST = 8; each dots row now also asks that the px clause (c) took at its tick
+be 8 or fewer, and its title says so. The row's line printed what clause (c) took before this commit and still does.
+
+MEASURED before this commit, on 603e5eca's row files (Dec 8, 12:14:44 to 12:29:47 PM MT, python3 /tmp/far/rows.py on
+the logs of q93): clause (c) took 0, 0, 0, 4 px on rough bb3f2c36 and 0, 0, 0, 0 on film b48f5f03 at ticks 40, 71, 100,
+125. This is a cap on a clause of the rule, not a mend: no row was red for it and none turns by it. No bar of dots or
+of the piece before the skin is moved.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

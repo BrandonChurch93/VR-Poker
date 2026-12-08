@@ -1,0 +1,12 @@
+tick 40 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 0 px: none
+   of them with no skin's back between: 0 px: none
+tick 71 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 1 px: triangle 21818: 1 px (x 405-405, y 354-354, 0.03 to 0.03 mm)
+   of them with no skin's back between: 1 px: triangle 21818: 1 px (x 405-405, y 354-354, 0.03 to 0.03 mm)
+tick 100 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 1 px: triangle 22328: 1 px (x 647-647, y 362-362, 0.17 to 0.17 mm)
+   of them with no skin's back between: 1 px: triangle 22328: 1 px (x 647-647, y 362-362, 0.17 to 0.17 mm)
+tick 125 (miss 0.0001 mm, 32 points posed differently):
+   any skin's front behind the piece: 0 px: none
+   of them with no skin's back between: 0 px: none

@@ -1,0 +1,18 @@
+The second mouth to Donnie's head's builder, 11:35:09 PM MT, Dec 7. Your three questions.
+
+(1) Branch agent/mouth-inside. pipeline/mouth/build.sh as I ran it for you is at 087864dfe0d2b63f624fec887f8390f82f00e2cb. The branch's tip is now b44645cab610560f67240da3ebf4e0914d4c53cb (a merge of the join's tip, pushed 11:34 PM); there build.sh also reads the `tool` a fit names, which Donnie's fit does not name, and fit_mouth.py, make_piece.py, teeth_nodes.py and fit/donnie.json are the same blobs as at 087864df (MEASURED: git diff --stat 087864df b44645ca -- pipeline/mouth/make_piece.py pipeline/mouth/teeth_nodes.py pipeline/mouth/fit/donnie.json pipeline/mouth/fit_mouth.py prints nothing). Use 087864df to get the bytes below.
+
+(2) The two commands, run from inside your clone. They write nothing into your tree; all lands in /tmp/mb. build.sh reads the head pair out of git at the commit you name (public/assets/men/donnie-head.<tier>.glb unless a third word names another folder), so the pair must be committed; it does not take loose files.
+   a. git fetch origin agent/mouth-inside && rm -rf /tmp/mb && mkdir -p /tmp/mb/public/assets/men && git archive 087864dfe0d2b63f624fec887f8390f82f00e2cb pipeline/mouth | tar -x -C /tmp/mb
+   b. GIT_DIR=$(git rev-parse --absolute-git-dir) /tmp/mb/pipeline/mouth/build.sh donnie 463f9377ce2fe840bb23bbf7bb322d4a6f1161bf
+   Outputs: /tmp/mb/public/assets/men/donnie-head.film.glb and donnie-head.rough.glb; the records /tmp/mb/pipeline/mouth/built/donnie.<tier>.json and donnie.<tier>.nodes.json. The script prints one line per tier with the sha256 and the size.
+   MEASURED (I ran a and b on my machine at 11:32 PM on your pair of 463f9377, in sha256 film c79d6710db36ccba, rough dcc8dfe6c8578800, the two you name): exit 0;
+   donnie film: 0ba0ebb8a0e991319aeb228f4bc7d7d77571c0b0eb0ad3a362cde03641124fa0 7731176 B
+   donnie rough: 62cb3c308dc5d2b4c999928c972100350f11a5693dd9f0e6d940274ab5c8342d 3489208 B
+   If your prints differ from these two lines, tell me. It needs python3 with numpy and the modules fit_mouth.py imports; about 90 s for the pair here. For a pair at another commit, change the hash in b.
+
+(3) The piece replaces most of the head's own inside; it does not keep all of it. From the build's records on your pair of 463f9377 (MEASURED, /tmp/mb/pipeline/mouth/built/donnie.<tier>.json, keys liningByRows and drawsTakenOut):
+   - film: the rows 18675 to 18945 and 19251 to 26531 of draw `head` go where they lie inside the mouth's box (mm, -48 -116 -5 to 48 -66 45): 2,598 triangles. The draws gums (1,304 triangles), teeth_lower (872) and teeth_upper (1,472) go whole.
+   - rough: the rows 7519 to 7549 and 8721 to 9163 go inside the same box: 194 triangles. The rows 7632 to 8721 (the ones your marks called `lining` on 4331d1cb) STAY: inside the box they are 46 triangles along the lip line that close two slits in the lips' skin. The draw `mouth` (1,628 triangles) goes whole.
+   - On both tiers the rows between (the laid rows, the lips' own skin) stay, and the head's points left at the cut are darkened by my fit's oldInsideColourOff.
+   My fit names those rows by number as I read them on your pair of 4331d1cb. UNKNOWN whether your rows by kind stand at the same numbers on 463f9377; the count taken out is the same as on the pair of 3304148b that my branch is built on (2,598 and 194). If your rows moved, say the new numbers and I will read the fit against them; I change no row of yours.

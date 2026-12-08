@@ -1,0 +1,21 @@
+Donnie far frame: the lips' line is read from the skin's own lip loop, not from the piece's sewn rim (B3961 (3))
+
+Lead, B3961 (3): "read it from the skin's own lip loop, not from the piece's sewn rim, so that it does not move when a
+piece is unsewn."
+
+The line: his skin's open edges (an edge one skin triangle alone holds, points that share a rest place taken as one) join
+into loops; the line is every edge of the loop that holds an edge whose two ends are at rest also places of points of the
+mouth's piece. On the landed heads the loop and the sewn rim are the same edges (35 on rough, 81 on film); on a head whose
+piece is moved back at a corner the rim loses edges (e2: 21 of 35; m4: 74 of 81) and the loop does not.
+
+Dots at ticks 40, 71, 100, 125 (clause (b) at 1 px; the 4 slit px of rough tick 125 still counted here):
+  rough bb3f2c36 (c2, landed): 1, 2, 0, 8 by the sewn rim and by the loop; clause (b) takes 1, 4, 6, 0 px.
+  rough 12e5a49c (e2, a trial): by the sewn rim 2, 2, 0, 8 (clause (b) takes 0 px at every tick; fafa093e's rule,
+    11:59 AM to 12:02:50 PM MT); by the loop 1, 2, 0, 8 (clause (b) takes 1, 0, 0, 0 px). By the first rule alone 2, 2, 0, 8.
+  film  b48f5f03: 0, 0, 0, 0 by both; clause (b) takes 0, 0, 0, 8 px.
+The px that rose at tick 40 on e2 under the sewn rim is 392,364; the game's still holds 135,53,39 there on both heads.
+
+MEASURED on Dec 8, 12:14:44 to 12:29:47 PM MT with the file of the next commit laid over fafa093e (rough on c2, rough on
+e2 by DONNIE_FARDOTS_ROUGH, film); this commit's own file was not run alone.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
