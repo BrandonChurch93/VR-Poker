@@ -1535,6 +1535,589 @@
      }
     }
    }
+  },
+  "roughEdgeHeightThenStripThenFirstRingNotLanded": {
+   "says": "a trial rough file under /tmp, not landed, named to no one: three builders in this order on the landed rough (sha256 dcc8dfe6): upper_lip_edge_height_at_a_mix_as_the_other_tiers.py --never-down (like the landed film, sha256 c79d6710), upper_lip_strip_behind_the_front_at_a_mix.py (the four pairs), lining_first_ring_behind_the_edge_at_a_mix.py; shape moves on the head mesh alone; the same reader, box and stills' state as the tiers' entries",
+   "rough": {
+    "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+    "bytes": 3550244,
+    "builtBy": [
+     {
+      "tool": "pipeline/heads/donnie/tripo/upper_lip_edge_height_at_a_mix_as_the_other_tiers.py",
+      "read": {
+       "file": "donnie-head.rough.glb",
+       "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+       "bytes": 3550244
+      },
+      "like": {
+       "file": "donnie-head.film.glb",
+       "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+       "edgePlaces": 36,
+       "leftOutAsATongue": []
+      },
+      "pair": [
+       "mouthSmileLeft",
+       "mouthSmileRight"
+      ],
+      "fadeMm": [
+       22.0,
+       27.0
+      ],
+      "neverDown": true,
+      "edgePlaces": 22,
+      "placesMoved": 6,
+      "moved": [
+       {
+        "point": 6539,
+        "copies": 2,
+        "xAtTheMix": -26.9,
+        "heightBefore": -77.62,
+        "upMm": 0.014
+       },
+       {
+        "point": 860,
+        "copies": 2,
+        "xAtTheMix": -20.8,
+        "heightBefore": -78.1,
+        "upMm": 0.173
+       },
+       {
+        "point": 2827,
+        "copies": 3,
+        "xAtTheMix": -21.6,
+        "heightBefore": -79.0,
+        "upMm": 1.288
+       },
+       {
+        "point": 2828,
+        "copies": 2,
+        "xAtTheMix": -7.9,
+        "heightBefore": -80.36,
+        "upMm": 0.891
+       },
+       {
+        "point": 979,
+        "copies": 2,
+        "xAtTheMix": 0.1,
+        "heightBefore": -80.52,
+        "upMm": 0.271
+       },
+       {
+        "point": 2834,
+        "copies": 2,
+        "xAtTheMix": 17.5,
+        "heightBefore": -78.82,
+        "upMm": 1.206
+       }
+      ],
+      "mmOverTheOthersEdgeUnderTheFadesStart": {
+       "before": {
+        "least": -1.29,
+        "most": 1.03
+       },
+       "after": {
+        "least": -0.0,
+        "most": 1.03
+       }
+      },
+      "byShape": {
+       "mouthSmileLeft": {
+        "pointsChanged": 13,
+        "mostMm": 0.826
+       },
+       "mouthSmileRight": {
+        "pointsChanged": 13,
+        "mostMm": 0.906
+       }
+      },
+      "mostAnyOtherShapeChangedMm": 0.0,
+      "pointsAtRestMovedMostMm": 0.0,
+      "wrote": {
+       "file": "a.rough.glb",
+       "sha256": "534286f4726576dabd32929778b0ed0b25bf81179d4b95241246e6a45a7db59b",
+       "bytes": 3550244
+      }
+     },
+     {
+      "tool": "pipeline/heads/donnie/tripo/upper_lip_strip_behind_the_front_at_a_mix.py",
+      "read": {
+       "file": "a.rough.glb",
+       "sha256": "534286f4726576dabd32929778b0ed0b25bf81179d4b95241246e6a45a7db59b",
+       "bytes": 3550244
+      },
+      "pairs": [
+       [
+        "mouthSmileLeft",
+        "mouthSmileRight"
+       ],
+       [
+        "mouthUpperUpLeft",
+        "mouthUpperUpRight"
+       ],
+       [
+        "cheekSquintLeft",
+        "cheekSquintRight"
+       ],
+       [
+        "jawOpen"
+       ]
+      ],
+      "placesMoved": 43,
+      "placesWithAMoveLeftOver": 12,
+      "mostLeftOverAtTheMixMm": 0.73,
+      "mostMoveAtTheMixMm": 2.782,
+      "byShape": {
+       "cheekSquintLeft": {
+        "pointsChanged": 41,
+        "mostMm": 0.334,
+        "mmAtTheMixInAll": 2.7
+       },
+       "cheekSquintRight": {
+        "pointsChanged": 37,
+        "mostMm": 0.397,
+        "mmAtTheMixInAll": 2.36
+       },
+       "jawOpen": {
+        "pointsChanged": 32,
+        "mostMm": 2.0,
+        "mmAtTheMixInAll": 17.82
+       },
+       "mouthSmileLeft": {
+        "pointsChanged": 26,
+        "mostMm": 1.299,
+        "mmAtTheMixInAll": 9.37
+       },
+       "mouthSmileRight": {
+        "pointsChanged": 26,
+        "mostMm": 1.006,
+        "mmAtTheMixInAll": 10.73
+       },
+       "mouthUpperUpLeft": {
+        "pointsChanged": 40,
+        "mostMm": 1.506,
+        "mmAtTheMixInAll": 6.0
+       },
+       "mouthUpperUpRight": {
+        "pointsChanged": 35,
+        "mostMm": 1.924,
+        "mmAtTheMixInAll": 5.43
+       }
+      },
+      "mostAnyOtherShapeChangedMm": 0.0,
+      "pointsAtRestMovedMostMm": 0.0,
+      "upperLoopsPointsMovedAtTheMixMostMm": 0.0,
+      "wrote": {
+       "file": "b.rough.glb",
+       "sha256": "58ae0c81076d010b6180fbdfbfd64b9fd7ee7ed15b4ba27d90c6a2a873618d62",
+       "bytes": 3550244
+      }
+     },
+     {
+      "tool": "pipeline/heads/donnie/tripo/lining_first_ring_behind_the_edge_at_a_mix.py",
+      "read": {
+       "file": "b.rough.glb",
+       "sha256": "58ae0c81076d010b6180fbdfbfd64b9fd7ee7ed15b4ba27d90c6a2a873618d62",
+       "bytes": 3550244
+      },
+      "pair": [
+       "mouthSmileLeft",
+       "mouthSmileRight"
+      ],
+      "overMm": 0.3,
+      "behindMm": 1.0,
+      "reachMm": 6.0,
+      "fadeMm": [
+       40.0,
+       48.0
+      ],
+      "edgePlaces": 22,
+      "bandsRows": 36,
+      "firstRingPlaces": 4,
+      "placesMoved": 4,
+      "moved": [
+       {
+        "point": 3158,
+        "copies": 2,
+        "edgePlaces": 8,
+        "upMm": 1.771,
+        "backMm": 7.18,
+        "xAtTheMix": -29.6
+       },
+       {
+        "point": 3160,
+        "copies": 2,
+        "edgePlaces": 5,
+        "upMm": 5.112,
+        "backMm": 2.556,
+        "xAtTheMix": 3.5
+       },
+       {
+        "point": 3161,
+        "copies": 2,
+        "edgePlaces": 5,
+        "upMm": 2.838,
+        "backMm": 3.412,
+        "xAtTheMix": -14.9
+       },
+       {
+        "point": 3171,
+        "copies": 2,
+        "edgePlaces": 8,
+        "upMm": 1.979,
+        "backMm": 5.669,
+        "xAtTheMix": 26.3
+       }
+      ],
+      "rowsOfTheFirstRing": 26,
+      "ofThemWoundTowardTheEyeAtTheMix": {
+       "before": 14,
+       "after": 10
+      },
+      "byShape": {
+       "mouthSmileLeft": {
+        "pointsChanged": 8,
+        "mostMm": 4.369
+       },
+       "mouthSmileRight": {
+        "pointsChanged": 8,
+        "mostMm": 5.672
+       }
+      },
+      "mostAnyOtherShapeChangedMm": 0.0,
+      "pointsAtRestMovedMostMm": 0.0,
+      "pointsOfSkinRowsMovedAtTheMixMostMm": 0.0,
+      "wrote": {
+       "file": "l7.rough.glb",
+       "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+       "bytes": 3550244
+      }
+     }
+    ],
+    "gl": {
+     "still": {
+      "file": "rough.laugh.png",
+      "sha256": "972ff256764277eebd968d5be00ba702d0018a46381ecd46cdba670c437b4130"
+     },
+     "box": [
+      700,
+      515,
+      885,
+      615
+     ],
+     "darkIsLumUnder": 40.0,
+     "toothsTopIsTheFirstRunOfPx": 6,
+     "pxReadAboveTheTop": 4,
+     "columnsWithATeethsTop": 167,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 99,
+     "columnsWithALine": 48,
+     "linesDarkPx": 135,
+     "columnsWhereThePxRightAboveIsDark": 22,
+     "medianOfTheLeastLumAbove": 63.7,
+     "leastOfTheLeastLumAbove": 0.0,
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "columnsWithALineAtX": [
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      787,
+      825,
+      843,
+      844,
+      845,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871
+     ],
+     "ofThemAtX749To848": {
+      "columns": 5,
+      "px": 5,
+      "leastLumAbove": [
+       [
+        787,
+        34.7
+       ],
+       [
+        825,
+        37.5
+       ],
+       [
+        843,
+        38.3
+       ],
+       [
+        844,
+        39.0
+       ],
+       [
+        845,
+        39.0
+       ]
+      ]
+     },
+     "ofThemOutsideX749To848": {
+      "columns": 43,
+      "px": 130,
+      "toothsTopYFromTo": [
+       545,
+       571
+      ]
+     }
+    },
+    "ss": {
+     "still": {
+      "file": "rough.laugh.ss.png",
+      "sha256": "e6bd7d9ab320dde76d1e89ea7a143059ba8f28a20a6d6973bef001840bc08068"
+     },
+     "box": [
+      700,
+      515,
+      885,
+      615
+     ],
+     "darkIsLumUnder": 40.0,
+     "toothsTopIsTheFirstRunOfPx": 6,
+     "pxReadAboveTheTop": 4,
+     "columnsWithATeethsTop": 167,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 102,
+     "columnsWithALine": 48,
+     "linesDarkPx": 140,
+     "columnsWhereThePxRightAboveIsDark": 25,
+     "medianOfTheLeastLumAbove": 66.4,
+     "leastOfTheLeastLumAbove": 0.0,
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "columnsWithALineAtX": [
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      752,
+      770,
+      787,
+      824,
+      825,
+      843,
+      844,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      870,
+      871
+     ],
+     "ofThemAtX749To848": {
+      "columns": 8,
+      "px": 16,
+      "leastLumAbove": [
+       [
+        752,
+        0.0
+       ],
+       [
+        770,
+        0.0
+       ],
+       [
+        787,
+        34.7
+       ],
+       [
+        824,
+        32.1
+       ],
+       [
+        825,
+        37.5
+       ],
+       [
+        843,
+        38.3
+       ],
+       [
+        844,
+        39.0
+       ],
+       [
+        848,
+        0.0
+       ]
+      ]
+     },
+     "ofThemOutsideX749To848": {
+      "columns": 40,
+      "px": 124,
+      "toothsTopYFromTo": [
+       547,
+       571
+      ]
+     }
+    },
+    "bandRowsReaderOnTheSameStills": {
+     "gl": {
+      "columnsWithATeethsTop": 105,
+      "columnsLeftOutForARunOverTheReach": 11,
+      "columnsWithABand": 5,
+      "bandPx": 94,
+      "bandsGreatestHeightPx": 24,
+      "bandsMeanLum": 1.5
+     },
+     "ss": {
+      "columnsWithATeethsTop": 101,
+      "columnsLeftOutForARunOverTheReach": 13,
+      "columnsWithABand": 5,
+      "bandPx": 74,
+      "bandsGreatestHeightPx": 25,
+      "bandsMeanLum": 2.1
+     }
+    },
+    "restStillAgainstTheLandedFiles": {
+     "drawer": "gl",
+     "pxThatDiffer": 0,
+     "stills": [
+      "/tmp/l7/s/rough.rest.png",
+      "/tmp/w4n/s/rough.rest.png"
+     ]
+    },
+    "otherFacesGlAgainstTheLandedFiles": {
+     "jawOpen 1": {
+      "pxThatDiffer": 482,
+      "mostAChannel": 120,
+      "box": [
+       742,
+       546,
+       855,
+       588
+      ],
+      "lineColumnsPx": {
+       "landed": [
+        83,
+        291
+       ],
+       "trial": [
+        83,
+        291
+       ]
+      },
+      "bandColumnsPx": {
+       "landed": [
+        5,
+        90
+       ],
+       "trial": [
+        5,
+        96
+       ]
+      }
+     },
+     "widest speech": {
+      "pxThatDiffer": 533,
+      "mostAChannel": 93,
+      "box": [
+       742,
+       548,
+       857,
+       604
+      ],
+      "lineColumnsPx": {
+       "landed": [
+        6,
+        22
+       ],
+       "trial": [
+        6,
+        22
+       ]
+      },
+      "bandColumnsPx": {
+       "landed": [
+        1,
+        24
+       ],
+       "trial": [
+        3,
+        59
+       ]
+      }
+     }
+    },
+    "whatTheReaderTakesOutsideX749To848": "MEASURED on the px: the column's first run of 6 tooth-like px there is the lower teeth (the upper teeth's run is under 6 px or not there) and the px above it are the inside at Lum 0",
+    "ssColumnsWhereTheTopIsNotATooth": {
+     "atX": [
+      752,
+      770,
+      848
+     ],
+     "measured": "the reader's top there is at y 576, 571, 567: px 249,188,158 / 232,189,152 / 255,168,141 of the lower lip under the inside's black; the upper teeth in those columns read 146,100,64 on gl and are not tooth-like to the reader"
+    },
+    "suiteWithTheTrialPair": "shapes.test.mjs with film sha256 5546e5c3 and this rough in a copy folder: 235 failed / 27 passed of 262 against 219 / 43 on the repo; the 16 that flip all name a reading taken on the landed files' sha256"
+   }
   }
  }
 }
