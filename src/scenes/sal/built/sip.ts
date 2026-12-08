@@ -971,7 +971,13 @@ export const makeSipRig = (
       let maxIn = 0;
       let maxTopInY = 0;
       const safeRSq = safeR * safeR;
-      const measure = (): void => {
+      // How deep the deepest point of his left arm's skin stands in the glass (`maxIn`) and how far under its
+      // top (`maxTopInY`). `anyIn`: what a try of stage 1 asks, which is only whether any point is still more
+      // than 0.1 mm inside; it stops at the first one found and places no more points, and its two numbers
+      // are read by nobody (a try that clears returns; where none clears the arm is put back and measured
+      // whole). The tries that found him still in measured every point to the end (the lead's B3371, B3811:
+      // 0.165 ms a draw in the dearest 1,000 ticks of seed 2's night, film).
+      const measure = (anyIn = false): void => {
         maxIn = 0;
         maxTopInY = 0;
         for (let pi = 0; pi < handLPacks.length; pi++) {
@@ -1031,6 +1037,7 @@ export const makeSipRig = (
             const inR = safeR - Math.sqrt(rSq);
             const depth = inR < inY ? inR : inY;
             if (depth > maxIn) maxIn = depth;
+            if (anyIn && maxIn > 1e-4) return;
             const topY = safeHalfY - dy;
             if (topY > maxTopInY) maxTopInY = topY;
           }
@@ -1039,6 +1046,9 @@ export const makeSipRig = (
 
       measure();
       if (maxIn <= 1e-4) return false;
+      // The first measure's two numbers, for stage 2 (see "Restore before Stage 2"). Kept inside this call only.
+      const firstIn = maxIn;
+      const firstTopInY = maxTopInY;
 
       hand.getWorldPosition(_pHandOrig);
       hand.getWorldQuaternion(_qHandOrig);
@@ -1060,7 +1070,7 @@ export const makeSipRig = (
           hand.parent!.getWorldQuaternion(_qParent);
           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
           upper.updateMatrixWorld(true);
-          measure();
+          measure(true);
           if (maxIn <= 1e-4) {
             clearedLift = lift;
             break;
@@ -1080,7 +1090,7 @@ export const makeSipRig = (
             hand.parent!.getWorldQuaternion(_qParent);
             hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
             upper.updateMatrixWorld(true);
-            measure();
+            measure(true);
             if (maxIn <= 1e-4) hi = mid;
             else lo = mid;
           }
@@ -1099,7 +1109,11 @@ export const makeSipRig = (
         fore.quaternion.copy(_qForeOrig);
         hand.quaternion.copy(_qHandLocalOrig);
         upper.updateMatrixWorld(true);
-        measure();
+        // His arm is as it came in (the three turns copied back), so its measure is the first measure's again:
+        // the two numbers are taken from it and the points are not placed a second time (the lead's B3811;
+        // on the three nights every such measure gave the first one's two numbers to the bit).
+        maxIn = firstIn;
+        maxTopInY = firstTopInY;
       }
 
       // Stage 2: smooth hand clearance when elbow swivel alone cannot clear the glass.
