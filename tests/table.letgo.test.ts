@@ -28,7 +28,7 @@ import {
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
 import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceByRows, freeGridPlaceNear } from "../src/scenes/table/letgo";
-import { PILE_TALLY, aheadBegins, aheadEnds, pileAt, pileUnder } from "../src/scenes/table/things";
+import { PILE_TALLY, aheadBegins, aheadEnds, pileAt, pileUnder, stepAlone } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -490,6 +490,72 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     expect(held, "numbers with something under the place").toBeGreaterThan(200);
     expect(differ, "numbers that differ").toBe(0);
     expect(nearRead, "things read from the things near").toBeLessThan(wholeRead / 2);
+  });
+  it("a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying", () => {
+    const { world } = night();
+    const standing = world.things.list.filter((g) => !isFlat(g) && g.heldBy === null && g.where === "table" && !g.data?.path);
+    let falls = 0;
+    let ticks = 0;
+    let differ = 0;
+    let onEdge = 0;
+    let onPile = 0;
+    let whole = 0;
+    let near = 0;
+    const lines: string[] = [];
+    for (const kind of ["keys", "die", "glass", "card", "house_card"]) {
+      const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+      let d = 0;
+      let n = 0;
+      let e = 0;
+      for (let k = 0; k < standing.length + 12; k++) for (let a = 0; a < 4; a++) {
+        // Over a standing thing's rim, a little inside it; or over the felt, going sideways.
+        const g = standing[k];
+        const turn4 = (a * Math.PI) / 2 + 0.3;
+        const from: Vec3 = g && g !== t
+          ? [g.p[0] + 0.8 * radiusOf(g) * Math.cos(turn4), g.p[1] + halfOf(g) + 0.25, g.p[2] + 0.8 * radiusOf(g) * Math.sin(turn4)]
+          : [0.45 * Math.cos(k * 1.7 + a), TABLE.feltY + 0.3, 0.45 * Math.sin(k * 1.7 + a)];
+        const v: Vec3 = g && g !== t ? [0, 0, 0] : [0.9 * Math.cos(turn4), 0, 0.9 * Math.sin(turn4)];
+        const read = (isNear: boolean): string[] => {
+          const copy: Thing = { ...t, p: [from[0], from[1], from[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [v[0], v[1], v[2]], w: [0, 0, 0], data: { ...t.data, path: false }, heldBy: null, asleep: false, where: "air" };
+          const list = world.things.list.map((h) => (h === t ? copy : h));
+          const out: string[] = [];
+          const before = PILE_TALLY.things + PILE_TALLY.edgeThings;
+          if (isNear) aheadBegins(list, copy);
+          try {
+            for (let i = 0; i < 150; i++) {
+              const lies = stepAlone(list, copy, clock);
+              out.push(JSON.stringify([copy.p, copy.q, copy.v, copy.w, copy.where, copy.asleep, copy.data, lies].map((x) => (Object.is(x, -0) ? "-0" : x))));
+              if (!isNear && typeof copy.data.edge === "string" && copy.data.edge !== "" && copy.data.edge !== "rail") e++;
+              if (lies) break;
+            }
+          } finally {
+            aheadEnds();
+          }
+          if (isNear) near += PILE_TALLY.things + PILE_TALLY.edgeThings - before;
+          else {
+            whole += PILE_TALLY.things + PILE_TALLY.edgeThings - before;
+            if (pileUnder(list, copy) > 0) onPile++;
+          }
+          return out;
+        };
+        const one = read(false);
+        const two = read(true);
+        n += one.length;
+        falls++;
+        if (one.length !== two.length) d++;
+        else for (let i = 0; i < one.length; i++) if (one[i] !== two[i]) { d++; break; }
+      }
+      ticks += n;
+      differ += d;
+      onEdge += e;
+      lines.push(`${kind}: ${n} ticks, ${e} of them stopped on a standing thing's edge, ${d} falls differ`);
+    }
+    console.log(`MEASURED falls stepped alone, the things near against the whole list (${standing.length} things stand):\n  ${lines.join("\n  ")}\n  ${falls} falls, ${onPile} end with something flat under them; things read: ${whole} from the whole list, ${near} from the things near`);
+    expect(falls, "falls").toBeGreaterThan(200);
+    expect(onEdge, "ticks stopped on a standing thing's edge").toBeGreaterThan(20);
+    expect(onPile, "falls that end with something flat under them").toBeGreaterThan(5);
+    expect(differ, "falls that differ").toBe(0);
+    expect(near, "things read from the things near").toBeLessThan(whole / 2);
   });
   it("THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off", () => {
     const lines: string[] = [];

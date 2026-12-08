@@ -402,6 +402,12 @@ let nearFrom: readonly Thing[] | null = null;
 const nearList: Thing[] = [];
 let nearX = NaN;
 let nearZ = NaN;
+// The other walk of a tick played ahead is a falling piece's, for a standing thing's edge to come down on
+// (movePiece). What it can come down on is the same things through the whole fall: those not flat that lie on
+// the table or the floor, in no hand and on no way. `edgeList` holds them in the list's own order, read from
+// the list once, the first time a piece of the fall asks.
+const edgeList: Thing[] = [];
+let edgeRead = false;
 /** A fall of `copy` is played ahead on `list` from here on; nothing else of the list moves until `aheadEnds`. */
 export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   nearOf = copy;
@@ -409,12 +415,33 @@ export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
   nearX = NaN;
   nearZ = NaN;
   nearList.length = 0;
+  edgeList.length = 0;
+  edgeRead = false;
 };
-/** The fall is played: the pile's rule walks the whole list again. */
+/** The fall is played: the pile's rule and the falling piece walk the whole list again. */
 export const aheadEnds = (): void => {
   nearOf = null;
   nearFrom = null;
   nearList.length = 0;
+  edgeList.length = 0;
+  edgeRead = false;
+};
+/** The list a falling piece of `self` walks for an edge to come down on: the standing things, while its fall is played ahead; else the list. */
+const edgesFor = (list: readonly Thing[], self: Thing): readonly Thing[] => {
+  if (self !== nearOf || list !== nearFrom) return list;
+  if (!edgeRead) {
+    // The one walk of the whole list (counted as one). The tests are movePiece's own, all but the place's.
+    PILE_TALLY.edgeWalks++;
+    PILE_TALLY.edgeThings += list.length;
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (!g || g === self || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p)) continue;
+      if (g.data?.path || !hasKind(g.kind) || isFlat(g)) continue;
+      edgeList.push(g);
+    }
+    edgeRead = true;
+  }
+  return edgeList;
 };
 /** The list the pile's rule walks for `self` at (x, z): the things near, while its fall is played ahead; else the list. */
 const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): readonly Thing[] => {
@@ -1125,7 +1152,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       oz = ox !== 0 ? 0 : least === outZ0 ? -1 : 1;
       onWhat = name;
     }
-    const list = things.list;
+    const list = nearOf === null ? things.list : edgesFor(things.list, t);
     PILE_TALLY.edgeWalks++;
     PILE_TALLY.edgeThings += list.length;
     for (let i = 0; i < list.length; i++) {
