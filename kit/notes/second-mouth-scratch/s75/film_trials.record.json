@@ -305,6 +305,140 @@
    "unitRed": 5,
    "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm",
    "log": "/tmp/slit/pg_C_f8F08.log"
+  },
+  "f10": {
+   "head": "047d8548e898",
+   "on": "f8",
+   "change": "upperRowWideIn.film.mouthSmileLeft 1.13 -> 1.145",
+   "red": 9,
+   "turned": "none on the page; both film centres rows turn red on the unit rows (-4.0 columns, -3.1 points, bar 3); 7 red of 50",
+   "place": [
+    59.0,
+    61.0
+   ],
+   "columns": 121,
+   "endsHeight": [
+    0.693,
+    0.771
+   ],
+   "outer8": [
+    0.557,
+    0.594
+   ],
+   "taper": [
+    0.559,
+    0.627
+   ],
+   "fall": [
+    0.8,
+    0.8
+   ],
+   "light": 178.2,
+   "darkOverTops": 305,
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm",
+   "ruling": "B3627 (3): dropped",
+   "log": "/tmp/slit/pg_C_f10F08.log"
+  },
+  "rd": {
+   "head": "ca10e1db1253",
+   "on": "f8",
+   "change": "no ends key (edge and smile keys alone)",
+   "red": 9,
+   "turned": "none on the page",
+   "place": [
+    67.0,
+    61.0
+   ],
+   "columns": 129,
+   "endsHeight": [
+    0.974,
+    0.99
+   ],
+   "outer8": [
+    0.937,
+    0.906
+   ],
+   "taper": [
+    0.961,
+    0.983
+   ],
+   "fall": [
+    0.901,
+    0.7
+   ],
+   "corners": [
+    0.097,
+    0.127
+   ],
+   "light": 175.2,
+   "darkOverTops": 352,
+   "lowPoints": 7,
+   "roomRow": "passes: 38 points, gum 5.35 mm, no tooth",
+   "log": "/tmp/slit/pg_D_rdF08.log"
+  },
+  "r6": {
+   "head": "/tmp/hd/r6.film.glb",
+   "on": "f8",
+   "change": "ends.upMm [6, 8.5]",
+   "red": 9,
+   "turned": "none on the page",
+   "place": [
+    66.0,
+    60.0
+   ],
+   "columns": 127,
+   "endsHeight": [
+    0.644,
+    0.796
+   ],
+   "outer8": [
+    0.466,
+    0.613
+   ],
+   "taper": [
+    0.573,
+    0.663
+   ],
+   "fall": [
+    0.766,
+    0.804
+   ],
+   "corners": [
+    0.07,
+    0.125
+   ],
+   "light": 177.7,
+   "darkOverTops": 320,
+   "lowPoints": 6,
+   "roomRow": "red: gum 14.85 mm, no tooth",
+   "log": "/tmp/slit/pg_D_r6F08.log"
+  },
+  "z10": {
+   "on": "b48f5f03 (n7.fit.json)",
+   "change": "upperShiftMm [0,-0.5,0] -> [0,-0.5,1.0]",
+   "red": 9,
+   "turned": "none",
+   "place": [
+    67.0,
+    64.0
+   ],
+   "darkOverTops": 350,
+   "roomRow": "red: gum 5.6 mm",
+   "log": "/tmp/slit/pg_D_z10F08.log"
+  },
+  "y10": {
+   "on": "b48f5f03 (n7.fit.json)",
+   "change": "upperShiftMm [0,-0.5,0] -> [0,0.5,0]",
+   "red": 9,
+   "turned": "none",
+   "place": [
+    67.5,
+    63.5
+   ],
+   "outlinePx": 2280,
+   "darkOverTops": 332,
+   "roomRow": "red: gum 6.85 mm",
+   "log": "/tmp/slit/pg_D_y10F08.log"
   }
  },
  "whyTheLeftEndComesIn": "MEASURED (python3 /tmp/s75/tu.py /tmp/hd/g1.film.glb /tmp/hd/f4.film.glb; the tool's report /tmp/don/t15/f5.film.json against g1.film.json, key roomMade): the ends key lifts in height alone; the tool's later step that makes room in the flesh then moves the lifted left end at rest: 68 points against 38, the farthest 16.1 mm (a gum) against 5.35, two upper teeth at x -24.7 and -24.3 mm by 2.6 and 4.6 mm. In the head's frame the left end's points (x under -24 mm, 113 points) stand 0 to 3.46 mm farther in (mean 2.07); the right end's 111 points moved 0.00 mm across.",
@@ -314,5 +448,289 @@
   "ruling": "B3603 (2)",
   "bar": "at rest no tooth point moved; no gum point farther than 5.35 mm",
   "stands": "no trial that is red by it is offered for landing"
+ },
+ "liftLadder": {
+  "what": "roomMade.rest of the tool's report, film builds of f8's fit with ends.upMm alone changed (q56, q57, q58, Dec 8, 5:56 to 6:08 AM MT)",
+  "rows": [
+   {
+    "upMm": "no ends key",
+    "points": 38,
+    "teeth": 0,
+    "gumFarthestMm": 5.35
+   },
+   {
+    "upMm": [
+     1,
+     0
+    ],
+    "points": 38,
+    "teeth": 0,
+    "gumFarthestMm": 6.1
+   },
+   {
+    "upMm": [
+     2,
+     0
+    ],
+    "points": 38,
+    "teeth": 0,
+    "gumFarthestMm": 7.1
+   },
+   {
+    "upMm": [
+     3,
+     0
+    ],
+    "points": 39,
+    "teeth": 0,
+    "gumFarthestMm": 8.35
+   },
+   {
+    "upMm": [
+     4,
+     0
+    ],
+    "points": 42,
+    "teeth": 0,
+    "gumFarthestMm": 9.35
+   },
+   {
+    "upMm": [
+     6,
+     0
+    ],
+    "points": 45,
+    "teeth": 0,
+    "gumFarthestMm": 11.6
+   },
+   {
+    "upMm": [
+     0,
+     1
+    ],
+    "points": 38,
+    "teeth": 0,
+    "gumFarthestMm": 6.1
+   },
+   {
+    "upMm": [
+     0,
+     2
+    ],
+    "points": 38,
+    "teeth": 0,
+    "gumFarthestMm": 7.35
+   },
+   {
+    "upMm": [
+     0,
+     4
+    ],
+    "points": 41,
+    "teeth": 0,
+    "gumFarthestMm": 9.35
+   },
+   {
+    "upMm": [
+     0,
+     6
+    ],
+    "points": 44,
+    "teeth": 0,
+    "gumFarthestMm": 11.6
+   },
+   {
+    "upMm": [
+     0,
+     8.5
+    ],
+    "points": 47,
+    "teeth": 0,
+    "gumFarthestMm": 14.85
+   },
+   {
+    "upMm": [
+     2,
+     8.5
+    ],
+    "points": 47,
+    "teeth": 0,
+    "gumFarthestMm": 14.85
+   },
+   {
+    "upMm": [
+     4,
+     8.5
+    ],
+    "points": 51,
+    "teeth": 0,
+    "gumFarthestMm": 14.85
+   },
+   {
+    "upMm": [
+     6,
+     8.5
+    ],
+    "points": 54,
+    "teeth": 0,
+    "gumFarthestMm": 14.85
+   },
+   {
+    "upMm": [
+     7,
+     8.5
+    ],
+    "points": 56,
+    "teeth": {
+     "upper x -26.7 z -5.4": 1.35
+    },
+    "gumFarthestMm": 14.85
+   },
+   {
+    "upMm": [
+     8,
+     8.5
+    ],
+    "points": 62,
+    "teeth": {
+     "upper x -25.8 z +1.8": 1.1,
+     "upper x -25.8 z -5.2": 2.6
+    },
+    "gumFarthestMm": 14.85
+   }
+  ],
+  "read": "the farthest gum move is the base's 5.35 mm plus about the lift on either side; no lift passes the room row's gum half; the tooth half holds to a left lift of 6 mm and a right lift of 8.5 mm"
+ },
+ "shiftLadder": {
+  "what": "upperShiftMm on b48's fit (n7.fit.json), film alone (q61)",
+  "rows": [
+   {
+    "upperShiftMm": [
+     0,
+     -0.5,
+     0.5
+    ],
+    "gumFarthestMm": 5.6,
+    "teeth": 0
+   },
+   {
+    "upperShiftMm": [
+     0,
+     -0.5,
+     1.0
+    ],
+    "gumFarthestMm": 5.6,
+    "teeth": 0
+   },
+   {
+    "upperShiftMm": [
+     0,
+     0,
+     0
+    ],
+    "gumFarthestMm": 6.1,
+    "teeth": 0
+   },
+   {
+    "upperShiftMm": [
+     0,
+     0.5,
+     0
+    ],
+    "gumFarthestMm": 6.85,
+    "teeth": 0,
+    "points": 42
+   }
+  ]
+ },
+ "darkOverTopsByParts": {
+  "what": "each px the dark-over-the-tops row counts, looked up on the parts' picture (commit 808c02664's print), 0.8, the face's front",
+  "rows": {
+   "tree rough": {
+    "px": 672,
+    "skin": 668,
+    "upperTeeth": 4,
+    "skinLit": 38.2,
+    "skinPaint": 143.4
+   },
+   "g1 rough": {
+    "px": 73,
+    "skin": 73,
+    "skinLit": 63.5,
+    "skinPaint": 150.8
+   },
+   "tree film b48f5f03": {
+    "px": 349,
+    "skin": 338,
+    "upperTeeth": 11,
+    "skinLit": 45.1,
+    "skinPaint": 148.0
+   },
+   "rd film": {
+    "px": 352,
+    "skin": 340,
+    "upperTeeth": 7,
+    "hollow": 4,
+    "lowerTeeth": 1,
+    "skinLit": 45.0,
+    "skinPaint": 147.3
+   }
+  }
+ },
+ "roughBeforeAfterLift": {
+  "what": "13 page rough rows at 0.8, the front (B3648)",
+  "g0 (n7 with no rough ends key, rough 99558e4c021d)": {
+   "red": 9,
+   "place": [
+    65.5,
+    56.5
+   ],
+   "columns": 123,
+   "endsHeight": [
+    0.913,
+    0.984
+   ],
+   "outer8": [
+    0.842,
+    0.924
+   ],
+   "taper": [
+    0.851,
+    0.952
+   ],
+   "corners": [
+    0.093,
+    0.154
+   ],
+   "light": 157.6,
+   "darkOverTops": 94
+  },
+  "g1 (n7: lift 14.5 / 6, rough 78be11c8)": {
+   "red": 9,
+   "place": [
+    55.5,
+    56.5
+   ],
+   "columns": 113,
+   "endsHeight": [
+    0.597,
+    0.694
+   ],
+   "outer8": [
+    0.387,
+    0.452
+   ],
+   "taper": [
+    0.394,
+    0.564
+   ],
+   "corners": [
+    0.156,
+    0.153
+   ],
+   "light": 156.8,
+   "darkOverTops": 73
+  },
+  "turned": "ends' height to pass; the corners row to red"
  }
 }

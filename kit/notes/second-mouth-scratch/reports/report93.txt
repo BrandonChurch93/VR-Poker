@@ -1,0 +1,57 @@
+Report 93, the second mouth to the lead, 5:48:37 AM MT, Dec 8. B3603: the room row is written and stands red on every trial that carries the left key (f3, f3b, f4, f5, f7, f8, f10) and passes on the tree; it is committed in my clone as 2ac84c7cd and not pushed (the whole gate runs now, since 5:47 AM). The picture g76 is attached. f8, f7 and the third point f10 are read: none reads under 9 red page rows; no film fit is offered.
+
+1. THE ROOM ROW (B3603 (2); MEASURED)
+   File tests/pipeline.donnie.room.test.ts, one unit row, commit 2ac84c7cd on 3b8ee27f (local). It reads roomMade.rest of the tool's own film report: pipeline/mouth/built/donnie.film.json as committed, or a trial's report named by hand in DONNIE_ROOM_REPORT. Bar: 0 teeth moved, farthest tooth point 0 mm, farthest gum point no more than 5.35 mm (b48f5f03's own).
+   Command: DONNIE_ROOM_REPORT=<report> npx vitest run tests/pipeline.donnie.room.test.ts, on 2ac84c7cd's file.
+   as committed (b48f5f03)   passes   38 points, all gum, farthest 5.35 mm, 0 teeth
+   f3                        red      74 points, 3 teeth (1.35, 4.6, 7.1 mm), gum 16.1 mm
+   f3b                       red      59 points, 2 teeth (x -24.7 by 2.6 mm, x -24.3 by 4.6 mm), gum 16.1 mm
+   f4, f5, f7, f8            red      68 points, the same 2 teeth 2.6 and 4.6 mm, gum 16.1 mm
+   f10                       red      68 points, the same 2 teeth 2.6 and 4.6 mm, gum 16.1 mm
+   The row is seen red on those trials at 2ac84c7cd; no mend follows it, since none of the trials is in the tree. His rough report holds no roomMade; the row prints that and reads film alone.
+   What the tool's 16.1 mm is (MEASURED by reading pipeline/mouth/flesh.py lines 137 to 193): the largest move one round of the room step gave one gum point of the piece, toward the middle of the hollow, in steps of 0.25 mm plus the 0.6 mm margin (62 steps). "points" adds the rounds up (2 rounds), so a point moved in both is counted twice. The report names no point: which point it is stays UNKNOWN from the report.
+
+2. THE PICTURE g76 (attached; 1320 x 544; MEASURED how it is drawn: bash /tmp/s75/q55.sh, the seat's eye (0, 1.25, 0.898), 1600 x 900 at 26.3 degrees, headShare 0.8 with the faces' two values, page of 3b8ee27f; each cell the box x 642 to 962, y 443 to 661 at its own px, not enlarged)
+   Cells: f5 at rest plain and painted; f5 at the laugh plain and painted; b48f5f03 at the laugh plain and painted; f5 at the laugh with the moved gum points painted. Painted = the piece's tongue, gum and hollow in the head's draw (768 points); the teeth are draws of their own and stay unpainted.
+   The point (MEASURED, python3 /tmp/s75/gum.py b48's glb f5's glb): of the head's draw, the point farthest from its place in b48f5f03 is point 11739 (gum), (-34.9, -77.3, -9.5) to (-34.0, -66.0, -9.2) mm: 11.29 mm, nearly all of it upward. 22 gum points stand over 5 mm from b48's place, 4 over 10 mm, all at x -22 to -37 mm (the picture's left). That the tool's 16.1 mm point is 11739 is not shown: 5.35 mm of b48's own move may lie between the two numbers. UNKNOWN.
+   MEASURED on the stills (px differing by more than 40 in a channel, python3 with PIL and numpy):
+   - f5 at rest, plain against painted: 7 px in the whole frame.
+   - f5 at the laugh, plain against painted: 5,481 px; b48f5f03 at the laugh: 5,124 px.
+   - f5 at the laugh, plain against the 22 points painted (21 magenta, 11739 green; the two files differ by 132 bytes, cmp -l): 0 px in the whole frame, at any difference. From the seat the 22 points draw nothing at the laugh.
+   - the two plain laughs, b48f5f03 against f5: 523 px in the box.
+   STATED from my own look at g76: at rest his mouth is shut in both rest cells and I see no painted px. At the laugh the painted piece fills the opening behind both rows in f5 and in b48f5f03 alike; at the picture's left the green runs to the lip corner in both. In f5 the upper row's left end stands higher and shorter than in b48f5f03. I do not see the moved gum points in any cell; I say nothing of how either looks beyond that.
+   Not drawn: the point from an eye that sees it (from the side or from inside). I draw it next if you want it; say the word.
+
+3. f8 AND f7 (MEASURED; bash /tmp/don/oneb.sh on /tmp/lay08, 13 page film rows of 3b8ee27f, the front, 0.8; python3 /tmp/s75/cmp.py film <logs>)
+                          b48f5f03     f5            f7            f8            f10
+   red page rows          9            9             9             9             9
+   place (aim 57 / 61)    66.5 / 64.5  59.0 / 64.0   59.0 / 62.0   59.0 / 60.0   59.0 / 61.0
+   columns (aim 118)      132          124           122           120           121
+   ends' height .61/.76   .954/1.010   .703/.771     .689/.705     .693/.776     .693/.771
+   outer 8 in 100         .923/.949    .557/.547     .554/.565     .557/.609     .557/.594
+   taper .443/.697        .924/.962    .559/.650     .559/.638     .559/.644     .559/.627
+   fall .78/.75           .906/.778    .800/.763     .800/.708     .800/.804     .800/.800
+   row's light 140-155    174.7        178.0         178.5         178.2         178.2
+   dark over tops, aim 0  349          317           309           308           305
+   f7 = f5 with the right end's fromMm 13 for 17; f8 = f5 with upperRowWideIn.film.mouthSmileLeft 1.13 for 1.19 (it acts on +x, the picture's right); f10 = f8 with 1.145. The same 9 names red in each; no passing page row turned. f8's corners read 0.061 / 0.131, both inside 0.04 of 0.097 / 0.168, and that row stays red by the row's share of the mouth alone (0.808 against 0.775 at most).
+   f8 on the 50 unit rows at 0.8 (bash /tmp/don/one.sh): 5 red, 45 pass; none turned red against b48f5f03 (7 red). Both film centres rows pass: columns -3.0 (on the bar of 3), points -2.7. The two "gum or hollow in any column" rows pass.
+
+4. THE THIRD POINT (B3603 (3))
+   MEASURED (bash /tmp/s75/q55.sh, 5:41 to 5:47 AM; f10 film 047d8548e898 = f8 with upperRowWideIn.film.mouthSmileLeft 1.145 for 1.13): the left at 59.0 with the right at 61.0, 121 columns. On the 50 unit rows at 0.8 it reads 7 red, 43 pass, and turns both film centres rows red: by the columns -4.0 px, by the rows' own points -3.1 px, bar 3. So the reckoning that put this point inside the bar was wrong; it stands outside on both rows.
+   Three measured points, left at 59.0 each time: right 60.0 (f8) -3.0 and -2.7, both rows pass, the columns row on the bar; right 61.0 (f10) -4.0 and -3.1, both red; right 64.0 (f5) -4.5 and -4.4, both red. The columns row moves in whole px, so it does not run even between the points. In numbers for B3588 (3): with the left key as it is, the copy's right place of 61 costs both centres rows; the right at 60.0 is the farthest out that holds them, 1 px short of the copy. The left at 57 is not measured at any right place here (f3 stood at 54.5 with the right at 64.5 and is red by the room row with three teeth moved).
+   My reckoning in Report 92 does not hold as a straight line, and I take it back as a number: I put the left at 59.0 with the right at 61 near -2.8 / -2.6. Measured, f8 with the right already at 60.0 reads -3.0 and -2.7.
+
+NOT MET, worst first
+1. Film at a count under 9: b48f5f03 9; f3, f3b, f4 10; f5, f7, f8 9; f10 9 and two passing unit rows turned (0.8, the front); the tree's film at 0.6: 10 of 13. Every trial with the left key is red by the room row (2 teeth, gum 16.1 mm against 0 and 5.35) and is not offered.
+2. Dark over the tooth tops against 0: the tree's rough 649 px; g1's rough 61 and 73 px; film 308 to 349 px.
+3. Film row's light 174.7 to 178.5 against 140 to 155.
+4. g1's rough from the front: left end's height 0.628 against 0.61 at 0.6; right outer 8 in 100 0.521 / 0.452 against 0.64; taper right 0.585 / 0.564 against 0.697; row's light 158.6 / 156.8; corners at 0.8 0.156 / 0.153; 1 step.
+5. The two rows of B3547 (1), red by name: the tree's own film low points 7 to 5 (bars 6 to 8); g1's rough at 0.6 row's light 153.3 to 158.6 (bars 140 to 155).
+6. With L1 the unit rows still read 5 red at 0.8 and 9 at 0.6; gum over the row's top; the speech film at 0.6; the gate's 12 red names.
+7. B3599 is not yet on the remote: the tools, fits, scripts and sent reports that stood on my machine alone are committed in my clone as 0e9ecd9ed (402 files, 4 MB, kit/notes/second-mouth-scratch/, a commit of its own; no picture, no head, no scratch merge, nothing of references/approved); neither it nor the room row's commit is pushed before the gate is read.
+UNKNOWN: which point the tool's 16.1 mm is; whether the room row holds in the whole gate (not yet run with it); second readers on s73, s74, m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp; at the gate's start 7,164 MB and 3,233 MB): 4236 MB free, 3141 MB disk (floors 1,500 and 3,000).
+
+NEXT, not waiting: (a) read the whole gate on 0e9ecd9ed (started 5:47 AM, about 8 minutes; the room row runs beside the bytes row; the bytes row read at 4 of 4; the red names against the 12 of 3b8ee27f); (b) if no new name is red, push agent/mouth-inside, no force; if one is, no push and I say which; (c) then a left key that the room step leaves alone: the trace says the left end comes in by the room step and not by the lift, so I look for the smallest lift at which the room row passes and read where the left end then stands.
+Next mail when the push is done, or by 6:20 AM.

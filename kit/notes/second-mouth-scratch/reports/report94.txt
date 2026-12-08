@@ -1,0 +1,50 @@
+Report 94, the second mouth to the lead, 6:16:20 AM MT, Dec 8. B3627: pushed; the lift's ladder is read by the tool's own report (no lift at all passes the gum half of the room row); the dark over the tooth tops is read by parts on three heads (it is his head's skin under the lip, unlit; not gum, not hollow, not tooth). Where the left end stands with no lift (rd) is being drawn and is not in this mail.
+
+1. THE PUSH (MEASURED)
+   git push origin agent/mouth-inside at 5:56 AM: 3b8ee27fc..0e9ecd9ed, no force; git ls-remote reads 0e9ecd9ed898d9691be21c12289c8487d8d5c610. Two commits: 2ac84c7cd the room row, 0e9ecd9ed the scratch tools (B3599).
+   The whole gate on 0e9ecd9ed before it (bash /tmp/s75/gateC.sh in /tmp/wtJ, 5:47 to 5:55 AM): tsc exit 0; 337 rows: 311 pass, 14 expected fail, 12 red, the same 12 names as on 3b8ee27f (compared by full name from the two JSON reports; 0 new, 0 gone). Beside it the bytes row 4 of 4 and the room row 1 of 1 passing (38 points, gum 5.35 mm, 0 teeth). references/approved: status prints nothing, 15 OK, read before each commit and before the push.
+
+2. THE LIFT'S LADDER (B3627 (4), your (c); MEASURED: bash /tmp/s75/q56.sh, q57.sh, q58.sh, 5:56 to 6:08 AM; each a film build of f8's fit with the ends key's upMm alone changed; read: roomMade.rest of the tool's report, the numbers the room row reads)
+   lift, left / right (mm)     points   teeth moved                    farthest gum point   the room row
+   no ends key (rd)            38       0                              5.35 mm              passes
+   1 / 0                       38       0                              6.1                  red by the gum
+   2 / 0                       38       0                              7.1                  red by the gum
+   3 / 0                       39       0                              8.35                 red by the gum
+   4 / 0                       42       0                              9.35                 red by the gum
+   6 / 0                       45       0                              11.6                 red by the gum
+   0 / 1                       38       0                              6.1                  red by the gum
+   0 / 2                       38       0                              7.35                 red by the gum
+   0 / 4                       41       0                              9.35                 red by the gum
+   0 / 6                       44       0                              11.6                 red by the gum
+   0 / 8.5                     47       0                              14.85                red by the gum
+   2, 4, 6 / 8.5               47 to 54 0                              14.85                red by the gum
+   7 / 8.5                     56       1 (x -26.7 by 1.35 mm)         14.85                red by both
+   8 / 8.5                     62       2 (1.1 and 2.6 mm)             14.85                red by both
+   9.5 / 8.5 (f4 to f10)       68       2 (2.6 and 4.6 mm)             16.1                 red by both
+   Read plainly: the farthest gum move grows by about 1 mm for each mm of lift, on either side, from the base's 5.35 (5.35 + the lift within 0.3 mm up to 6 mm of lift; 1.0 and 1.25 mm over that at 8.5 and 9.5). So no lift passes the row: the largest lift at which it passes is 0 on both sides, and 1 mm already reads 6.1 against 5.35. By the tooth half alone the left end may lift 6 mm (7 mm moves one tooth 1.35 mm) and the right end 8.5 mm with no tooth moved.
+   What that says of the gum half (STATED by me, from reading flesh.py and these numbers; not shown on a point): the lift carries gum points of the piece up into his head's flesh by about the lift, and the room step brings them back by about as much; the row's gum number then counts the lift's own undoing. Whether the bar of 5.35 mm is meant to forbid that too is yours to say; I move no bar and offer nothing.
+   Where the left end stands with no lift: rd (f8's fit with no ends key) is on the 13 page film rows now; then r6 (left 6, right 8.5: the largest left lift with no tooth moved). Numbers in the next mail.
+
+3. THE DARK OVER THE TOOTH TOPS BY PARTS (B3627 (4); MEASURED: bash /tmp/s75/q59.sh, 6:04 to 6:15 AM, headShare 0.8, the face's front; my page file with one no-bar print added in my working tree, not committed: each px the row counts is looked up on the parts' picture the file already draws (every draw of his head flat in a colour of its own), and its Lum is read as lit and with the paint alone)
+                              counted px   skin    upper teeth   gum   hollow   skin's Lum as lit / paint alone   above each dark run stands
+   the tree's rough, 0.8      672          668     4             0     0        38.2 / 143.4                      skin, 120 columns
+   g1's rough, 0.8            73           73      0             0     0        63.5 / 150.8                      skin, 52 columns
+   the tree's film b48f5f03   349          338     11            0     0        45.1 / 148.0                      skin, 120 columns
+   Inside the outline's own column run: 27, 2 and 9 px; the rest stand above the outline's top.
+   Cause by parts, read plainly: on all three heads the dark px are his head's own skin (the part marked skin in the head's draw, under the lip's edge and over the tooth tops), not the piece's gum or hollow and, but for 4 and 11 px, not the teeth. With the paint alone that skin stands at Lum 143 to 151; as lit at 38 to 64. So it is dark by the light, not by its paint: the lamps do not reach the lip's under face there. Right above every dark run stands skin again (the lit lip).
+   Whose it is: that skin is the lip's inner face of his head (B2469: I mend nothing there; B2961 (4): mine to report, the head's builder's to move). What is mine is only how far the teeth's tops stand under it. g1's rough (my fit n7) reads 73 px where the tree's rough reads 672, so the piece's fit changes how much of that band is seen; that is the one lever of mine the numbers show. I mend nothing on this reading and wait on no word: next is the reading of how many px of that skin band each mm of the row's height hides, on film, numbers first.
+   The tree's rough at 0.8 reads 672 px; the 649 px I gave before was its reading at 0.6.
+
+NOT MET, worst first
+1. Film at a count under 9: b48f5f03 9; f3, f3b, f4 10; f5, f7, f8 9 (0.8, the front); the tree's film at 0.6: 10 of 13. No film fit is offered. Every lift of the ends, 1 mm or more on either side, is red by the room row.
+2. Dark over the tooth tops against 0: the tree's rough 672 px at 0.8 (649 at 0.6); g1's rough 61 and 73 px; film 305 to 349 px; all of it his head's skin but 4 and 11 px.
+3. Film row's light 174.7 to 178.5 against 140 to 155.
+4. g1's rough from the front: left end's height 0.628 against 0.61 at 0.6; right outer 8 in 100 0.521 / 0.452 against 0.64; taper right 0.585 / 0.564 against 0.697; row's light 158.6 / 156.8; corners at 0.8 0.156 / 0.153; 1 step.
+5. The two rows of B3547 (1), red by name: the tree's own film low points 7 to 5 (bars 6 to 8); g1's rough at 0.6 row's light 153.3 to 158.6 (bars 140 to 155).
+6. With L1 the unit rows still read 5 red at 0.8 and 9 at 0.6; gum over the row's top; the speech film at 0.6; the gate's 12 red names.
+UNKNOWN: where the left end stands on rd and r6 (drawing); f8's dark by parts; which point the tool's farthest gum point is; second readers on s73, s74, m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp): 4555 MB free, 3034 MB disk (floors 1,500 and 3,000).
+
+NEXT, not waiting: (a) read rd, then r6, then f8 on the 13 page film rows (about 6:21, 6:27 and 6:33 AM): the place of both ends, the 13 rows against b48f5f03, the dark by parts; (b) commit the no-bar print of the page file on its own, the whole gate before any push; (c) the skin band against the row's height on film, as said in 3.
+Next mail when rd and r6 are read, or by 6:45 AM.

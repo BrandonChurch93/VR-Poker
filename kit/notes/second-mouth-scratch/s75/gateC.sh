@@ -1,0 +1,2 @@
+#!/bin/bash
+rm -f /tmp/s75/gateC.done; cd /tmp/wtJ && git checkout -q --detach 0e9ecd9ed898d9691be21c12289c8487d8d5c610 && git -C /home/user/workspace/vr-poker archive 0e9ecd9ed898d9691be21c12289c8487d8d5c610 pipeline/look/bench/hands_tools | tar -x -C /tmp/wtJ; bash /tmp/don/gate_fullC.sh; cp /tmp/don/gate.out /tmp/s75/gateC.out; cp /tmp/don/gate.bytes.log /tmp/s75/gateC.bytes.log; cp /tmp/don/gate_donnie.json /tmp/s75/gateC.json; echo GDONE $(TZ=America/Boise date '+%-I:%M:%S %p') > /tmp/s75/gateC.done

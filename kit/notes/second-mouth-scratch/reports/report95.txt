@@ -1,0 +1,66 @@
+Report 95, the second mouth to the lead, 6:42:59 AM MT, Dec 8. B3648: the lift on the drawn rows, both tiers. On film the lift changes the numbers of four rows toward their bars and turns no row; on rough it turns one row to pass and one red; the count stays 9 before and after on both tiers. The left end's place does not come in by the lift itself: 67.0 px with no lift, 66.0 with 6 mm, 59.0 only at 9.5 mm where the room step moves two teeth. The no-bar print is committed in my clone (808c02664), not pushed.
+
+1. FILM, BEFORE AND AFTER THE LIFT (MEASURED: bash /tmp/s75/q60.sh, 6:15 to 6:29 AM, and q55's f8; 13 page film rows, headShare 0.8, the face's front; the three heads are one fit, f8's, with the ends key alone changed; python3 /tmp/s75/cmp.py film <logs>)
+                                  before: rd      after: r6        after: f8        bar
+   lift, left / right (mm)        none            6 / 8.5          9.5 / 8.5
+   the room row                   passes (5.35)   red, gum 14.85   red, gum 16.1, 2 teeth
+   red page rows of 13            9               9                9                the same 9 names; no row turned either way
+   place, left / right (px)       67.0 / 61.0     66.0 / 60.0      59.0 / 60.0      the copy 57 / 61
+   columns                        129             127              120              the copy 118
+   ends' height                   .974 / .990     .644 / .796      .693 / .776      .61 / .76 at most
+   outer 8 in 100                 .937 / .906     .466 / .613      .557 / .609      .39 / .64 within .06
+   taper                          .961 / .983     .573 / .663      .559 / .644      .443 / .697 within .06
+   fall into the corners          .901 / .700     .766 / .804      .800 / .804      .78 / .75 at most
+   ends' light                    .945 / .878     .964 / .912      .998 / .910      .84 / .72 at most
+   corners (dark outward)         .097 / .127     .070 / .125      .061 / .131      .097 / .168 within .04
+   mouth (px)                     165             156.5            148.5
+   row's light                    175.2           177.7            178.2            140 to 155
+   dark over the tops (px)        352             320              308              0
+   low points                     7               6                6                6 to 8
+   steps of 3 px or more          2               2                2                0
+   Read plainly: the lift brings the ends' height, the outer 8 in 100 and the taper most of the way to their bars (the right side inside the bar on the outer 8 and the taper in both r6 and f8; the left side not, in either), and leaves each of those rows red. The fall on the left comes inside at 6 mm (.766) and goes out again at 9.5 (.800); on the right the lift takes it out (.700 to .804). The ends' light and the row's light go the wrong way with the lift. The left end's place moves 1 px for 6 mm of lift and 8 px in all at 9.5 mm: the 7 px between are the room step's two teeth. The right end's place does not move with the lift at all beyond 1 px (61.0 to 60.0).
+   The tree's film b48f5f03 beside (the same file and pose): 9 red; place 66.5 / 64.5; 132 columns; ends' height .954 / 1.010; dark 349.
+
+2. ROUGH, BEFORE AND AFTER THE LIFT (MEASURED: bash /tmp/s75/q59.sh and q63.sh; 13 page rough rows, 0.8, the front; g0 = g1's fit n7 with the rough ends key taken out, rough 99558e4c021d built by build6.sh on the raw rough 0ede6f9a; g1 = with it, lift 14.5 / 6 mm, 78be11c8. Rough has makeRoom false in the tree's fit and in n7, so no room step runs on it and its report holds no roomMade: the room row does not read rough)
+                                  before: g0      after: g1        bar
+   lift, left / right (mm)        none            14.5 / 6
+   red page rows of 13            9               9                one row turns to pass (the ends' height), one turns red (the dark outward of the ends: the corners)
+   place, left / right (px)       65.5 / 56.5     55.5 / 56.5      the copy 57 / 61
+   columns                        123             113              the copy 118
+   ends' height                   .913 / .984     .597 / .694      .61 / .76 at most: passes after
+   outer 8 in 100                 .842 / .924     .387 / .452      .39 / .64 within .06: left inside after, right not
+   taper                          .851 / .952     .394 / .564      .443 / .697 within .06: left inside after, right not
+   fall into the corners          .913 / .791     .847 / .696      .78 / .75 at most
+   ends' light                    .986 / .924     .943 / .921      .84 / .72 at most
+   corners (dark outward)         .093 / .154     .156 / .153      .097 / .168 within .04: the left goes out after
+   row's light                    157.6           156.8            140 to 155
+   dark over the tops (px)        94, all skin    73, all skin     0
+   low points                     7               6                6 to 8
+   steps of 3 px or more          0 (4 low points of 4 columns or fewer)   1
+   Read plainly: on rough, where no room step undoes it, the lift of 14.5 mm brings the left end in 10 px (65.5 to 55.5) with no tooth moved by any step, and the 6 mm on the right moves the right end 0 px. On film 6 mm on the left moves the left end 1 px. The count is 9 both before and after on both tiers.
+
+3. THE DARK OVER THE TOOTH TOPS AGAINST THE ROW'S PLACE, FILM (your (c); MEASURED: bash /tmp/s75/q61.sh and q62.sh; b48f5f03's fit n7 with upperShiftMm alone changed; the by-parts print)
+                                       dark px    skin   upper teeth   the room row's gum number
+   b48f5f03 (upperShiftMm 0, -0.5, 0)  349        338    11            5.35
+   z10: the row 1.0 mm forward         350        337    13            5.6 (red by 0.25 mm)
+   y10: the row 1.0 mm up              332        332    0             6.85 (red by 1.5 mm)
+   rd / r6 / f8 (the lift)             352 / 320 / 308   all skin but 12, 0 and UNKNOWN (f8 not read by parts)
+   Read plainly: 1.0 mm forward hides nothing of the band (349 to 350 px). 1.0 mm up hides 17 px of 349 and the row's outline loses 259 px of 2,539 as its tops go under the lip. Both read 9 red, the same names as b48f5f03, no row turned. So on film the band is not a matter of where the row stands within 1 mm: it is his lip's under face seen from the front, unlit.
+   The other shift builds, by the tool's report alone: 0.5 mm forward reads gum 5.6, 0.5 mm up 6.1, 1.0 mm up 6.85, no tooth moved in any. So every shift of the upper row I have built is red by the room row's gum half, by 0.25 to 1.5 mm. The bar stands; I say only that it leaves the row's place no room on film.
+
+4. COMMITTED, NOT PUSHED (MEASURED: git log)
+   808c02664 on 0e9ecd9ed: tests/world.donnie.mouthpage.test.ts, the by-parts print of the dark over the tops, no bar, no count changed. The whole gate before its push.
+
+NOT MET, worst first
+1. Film at a count under 9: b48f5f03 9; rd, r6, f8 9; z10, y10 9 (0.8, the front); the tree's film at 0.6: 10 of 13. No film fit is offered. Every lift and every shift built is red by the room row.
+2. Dark over the tooth tops against 0: the tree's rough 672 px at 0.8; g1's rough 73; film 308 to 352; his head's skin, unlit, on every head read. Neither the row's place 1 mm forward nor the lift takes it under 300 on film.
+3. Film row's light 174.7 to 178.5 against 140 to 155; the lift raises it.
+4. g1's rough from the front at 0.8: right outer 8 in 100 0.452 against 0.64; taper right 0.564 against 0.697; row's light 156.8; corners 0.156 / 0.153; 1 step; at 0.6 the left end's height 0.628 against 0.61.
+5. The two rows of B3547 (1), red by name: the tree's own film low points 7 to 5 (bars 6 to 8); g1's rough at 0.6 row's light 153.3 to 158.6 (bars 140 to 155).
+6. With L1 the unit rows still read 5 red at 0.8 and 9 at 0.6; gum over the row's top; the speech film at 0.6; the gate's 12 red names.
+UNKNOWN: f8's dark by parts; which lamp or which face of the lip leaves that skin unlit (not yet read); second readers on s73, s74, m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp): 7171 MB free, 3203 MB disk (floors 1,500 and 3,000).
+
+NEXT, not waiting: (a) the whole gate on 808c02664 with the scratch of this stretch (q56 to q63, the ladder's fits, the record) in a commit of its own, then the push; (b) the dark band's cause one step further, by reading and not by mending: for the counted skin px, which of his three lamps reaches them and how the skin's normal stands to each (the page's lamps one at a time), so that the head's builder and the light's builder have numbers; (c) then the film row's light (NOT MET 3) by parts in the same way.
+Next mail when the push is done, or by 7:15 AM.
