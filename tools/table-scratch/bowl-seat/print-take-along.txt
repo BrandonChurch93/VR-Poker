@@ -1,0 +1,16 @@
+ZZTA let go 0 mm off, the open hand waits 0 ticks and is led level west at 5 mm a tick: in the hand 65 ticks; in its seat first 9 ticks after; ends 3.3 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 0 ticks and is led level west at 10 mm a tick: in the hand 65 ticks; in its seat first 14 ticks after; ends 3.4 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 0 ticks and is led level west at 20 mm a tick: in the hand 65 ticks; in its seat first 33 ticks after; ends 4.3 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 0 ticks and is led level west at 60 mm a tick: in the hand 65 ticks; in its seat first never; ends 151.5 mm from its place where "table", in its seat false
+ZZTA let go 0 mm off, the open hand waits 40 ticks and is led level west at 5 mm a tick: in the hand 65 ticks; in its seat first 6 ticks after; ends 0.0 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 40 ticks and is led level west at 10 mm a tick: in the hand 65 ticks; in its seat first 6 ticks after; ends 0.0 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 40 ticks and is led level west at 20 mm a tick: in the hand 65 ticks; in its seat first 6 ticks after; ends 0.0 mm from its place where "table", in its seat true
+ZZTA let go 0 mm off, the open hand waits 40 ticks and is led level west at 60 mm a tick: in the hand 65 ticks; in its seat first 6 ticks after; ends 0.0 mm from its place where "table", in its seat true
+ZZTA let go 30 mm off, the open hand waits 0 ticks and is led level west at 5 mm a tick: in the hand 65 ticks; in its seat first 29 ticks after; ends 3.7 mm from its place where "table", in its seat true
+ZZTA let go 30 mm off, the open hand waits 0 ticks and is led level west at 10 mm a tick: in the hand 65 ticks; in its seat first never; ends 48.0 mm from its place where "table", in its seat false
+ZZTA let go 30 mm off, the open hand waits 0 ticks and is led level west at 20 mm a tick: in the hand 65 ticks; in its seat first never; ends 68.8 mm from its place where "table", in its seat false
+ZZTA let go 30 mm off, the open hand waits 0 ticks and is led level west at 60 mm a tick: in the hand 65 ticks; in its seat first never; ends 181.5 mm from its place where "table", in its seat false
+ZZTA let go 30 mm off, the open hand waits 40 ticks and is led level west at 5 mm a tick: in the hand 65 ticks; in its seat first 24 ticks after; ends 3.6 mm from its place where "table", in its seat true
+ZZTA let go 30 mm off, the open hand waits 40 ticks and is led level west at 10 mm a tick: in the hand 65 ticks; in its seat first 24 ticks after; ends 3.6 mm from its place where "table", in its seat true
+ZZTA let go 30 mm off, the open hand waits 40 ticks and is led level west at 20 mm a tick: in the hand 65 ticks; in its seat first 24 ticks after; ends 3.6 mm from its place where "table", in its seat true
+ZZTA let go 30 mm off, the open hand waits 40 ticks and is led level west at 60 mm a tick: in the hand 65 ticks; in its seat first 24 ticks after; ends 3.6 mm from its place where "table", in its seat true
