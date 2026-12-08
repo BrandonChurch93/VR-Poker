@@ -120,8 +120,16 @@
 // TWO THINGS SEEN ON THE WAY (MEASURED Dec 8, 2026).
 //   Film makes 99 programs on agent/page-brand's tree and 101 on a folder built from the upper line's
 //   dfd75a58, both by this file's own count (film alone on that folder, ended 2:54:46 PM MT: 101 programs,
-//   126.38 MB, first load and reloaded page alike). So the two more are that tree's, not the counting's; which
-//   of the 78 source files that differ between the two trees makes them is UNKNOWN.
+//   126.38 MB, first load and reloaded page alike). So the two more are that tree's, not the counting's.
+//   WHAT THEY ARE (B4130, B4183 (1); MEASURED 3:47 to 3:49 PM MT by a script outside the repo that reads each
+//   program's name and switches as the page links it, film, both folders): two shadow-depth programs
+//   (MeshDepthMaterial) with 69 morph targets and morph normals, Sal's film head's. The file read directly:
+//   public/assets/men/sal-head.film.glb on dfd75a58 has the mesh "head" (material clay_head) with 69 targets,
+//   all 69 with normals (5,344,788 B); on agent/page-brand's tree 68 targets, none with normals
+//   (5,268,096 B). So the cause is that one asset of the men's and mouth's head commits on the upper line
+//   (latest 127892bc), not a source file. Three more programs differ in their text between the two trees
+//   without changing the count (clay_head twice, clay_eye.001). Which commit first made the head 69: not
+//   traced. This row compares a reload with its own first load, so the difference fails no bar.
 //   That read of film alone ended with the file failed though its case passed: the hook that closes the
 //   browser has the runner's own 10 s, and after a film case under software drawing the close ran over
 //   ("Hook timed out in 10000ms"). In the list's order the last case is rough and the hook has passed in
