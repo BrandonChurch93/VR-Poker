@@ -384,7 +384,57 @@ let pileThing: Thing | undefined;
  * were laid there now (a thing on its way lands on the pile, `pathAt`). `layAt` asks the same of where it lays.
  */
 export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, NOT_THERE_YET, z);
-const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
+// ---- a fall played ahead: the things near it (the lead's B3211 (3), Dec 7, 2026) ----
+// While one thing's fall is played ahead (letgo.ts, whyNoFall: a copy of the thing stepped alone, tick after
+// tick, inside one tick of the night) nothing else of the list moves, and the pile's rule counts only what
+// lies within FAR of the place it is asked of, along x and along z. So between `aheadBegins` and `aheadEnds`
+// the rule does not walk the whole list for that copy on every walk (MEASURED before: 4.5 to 5.5 walks a tick
+// played ahead of a list 137 long): `nearList` holds, in the list's own order, the copy and every thing whose
+// middle lies within FAR + NEAR_REACH_M of (nearX, nearZ) along x and along z, and a walk for the copy at a
+// place within NEAR_REACH_M of there walks that. A place farther off reads the list anew about that place.
+// A thing left out lies farther than FAR from every such place, so the rule passes it by either way; the
+// order is the list's, so two at one height are told apart as before. It holds nothing of the game: it is
+// made and dropped inside one call of whyNoFall.
+const NEAR_REACH_M = 0.06;
+let nearOf: Thing | null = null;
+let nearFrom: readonly Thing[] | null = null;
+const nearList: Thing[] = [];
+let nearX = NaN;
+let nearZ = NaN;
+/** A fall of `copy` is played ahead on `list` from here on; nothing else of the list moves until `aheadEnds`. */
+export const aheadBegins = (list: readonly Thing[], copy: Thing): void => {
+  nearOf = copy;
+  nearFrom = list;
+  nearX = NaN;
+  nearZ = NaN;
+  nearList.length = 0;
+};
+/** The fall is played: the pile's rule walks the whole list again. */
+export const aheadEnds = (): void => {
+  nearOf = null;
+  nearFrom = null;
+  nearList.length = 0;
+};
+/** The list the pile's rule walks for `self` at (x, z): the things near, while its fall is played ahead; else the list. */
+const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): readonly Thing[] => {
+  if (self !== nearOf || list !== nearFrom) return list;
+  if (Math.abs(x - nearX) <= NEAR_REACH_M && Math.abs(z - nearZ) <= NEAR_REACH_M) return nearList;
+  if (!Number.isFinite(x) || !Number.isFinite(z)) return list;
+  // Read anew about this place (the one walk of the whole list; counted as one).
+  PILE_TALLY.walks++;
+  PILE_TALLY.things += list.length;
+  const most = FAR + NEAR_REACH_M + 1e-9;
+  nearX = x;
+  nearZ = z;
+  nearList.length = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (g === self || (g && Array.isArray(g.p) && Math.abs(g.p[0] - x) <= most && Math.abs(g.p[2] - z) <= most)) nearList.push(g);
+  }
+  return nearList;
+};
+const pileUnderAt = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
+  const list = nearOf === null ? all : nearTo(all, self, x, z);
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
   let top = -Infinity;

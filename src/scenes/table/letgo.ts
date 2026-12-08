@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -411,18 +411,24 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     }
     return null;
   };
-  for (let n = 0; n < LET_GO.mostTicks; n++) {
-    const why = clear();
-    if (why !== null) return why;
-    const walks = PILE_TALLY.walks;
-    const read = PILE_TALLY.things;
-    const lies = stepAlone(list, copy, clock);
-    AHEAD_TALLY.ticks++;
-    AHEAD_TALLY.walks += PILE_TALLY.walks - walks;
-    AHEAD_TALLY.things += PILE_TALLY.things - read;
-    if (lies) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
+  // Nothing but the copy moves from here to the end of the fall: the pile's rule reads the things near it (things.ts, aheadBegins).
+  aheadBegins(list, copy);
+  try {
+    for (let n = 0; n < LET_GO.mostTicks; n++) {
+      const why = clear();
+      if (why !== null) return why;
+      const walks = PILE_TALLY.walks;
+      const read = PILE_TALLY.things;
+      const lies = stepAlone(list, copy, clock);
+      AHEAD_TALLY.ticks++;
+      AHEAD_TALLY.walks += PILE_TALLY.walks - walks;
+      AHEAD_TALLY.things += PILE_TALLY.things - read;
+      if (lies) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
+    }
+    return `it would not lie within ${LET_GO.mostTicks} ticks`;
+  } finally {
+    aheadEnds();
   }
-  return `it would not lie within ${LET_GO.mostTicks} ticks`;
 };
 
 // ---- a computed way: a line of points, eased, by the thing's own count ----
