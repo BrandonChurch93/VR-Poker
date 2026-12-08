@@ -52,7 +52,7 @@ const W72C_TARGETS: Readonly<Record<"rough" | "film", { L: readonly [number, num
   film: { L: [191.4, 158.6, 151.6], R: [190.7, 160.5, 156.8] },
 };
 
-type ScleraRead = { rgb: [number, number, number]; n: number; px255: number; px235?: number };
+type ScleraRead = { rgb: [number, number, number]; n: number; bn: number; px255: number; px235?: number };
 
 const maxChDiff = (a: readonly [number, number, number], b: readonly [number, number, number]): number =>
   Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
@@ -101,7 +101,7 @@ export const readScleraFromMarkPass = (
       a.bn > 0
         ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
         : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
-    return { rgb, n: a.n, px255: a.px255, px235: a.px235 };
+    return { rgb, n: a.n, bn: a.bn, px255: a.px255, px235: a.px235 };
   };
   return { L: fmt(accL), R: fmt(accR) };
 };
@@ -113,6 +113,8 @@ export const assertVinceEyewhite = (
 ): void => {
   expect(res.L.n, `${label} L sclera px`).toBeGreaterThan(20);
   expect(res.R.n, `${label} R sclera px`).toBeGreaterThan(20);
+  expect(res.L.bn, `${label} L inner sclera px`).toBeGreaterThanOrEqual(10);
+  expect(res.R.bn, `${label} R inner sclera px`).toBeGreaterThanOrEqual(10);
   const tgt = W72C_TARGETS[tier];
   const dL = maxChDiff(res.L.rgb, tgt.L);
   const dR = maxChDiff(res.R.rgb, tgt.R);
@@ -120,8 +122,8 @@ export const assertVinceEyewhite = (
   const dV1L = maxChDiff(res.L.rgb, V1_VIEWER_L);
   const dV1R = maxChDiff(res.R.rgb, V1_VIEWER_R);
   console.log(
-    `MEASURED B2893 ${label}: L=${res.L.n}px (${res.L.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dL.toFixed(1)}, vs V1_L d=${dV1L.toFixed(1)}, >235:${res.L.px235 ?? 0}, 255:${res.L.px255}) ` +
-      `R=${res.R.n}px (${res.R.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dR.toFixed(1)}, vs V1_R d=${dV1R.toFixed(1)}, >235:${res.R.px235 ?? 0}, 255:${res.R.px255}) |L-R|=${dLR.toFixed(1)}`,
+    `MEASURED B2893 ${label}: L=${res.L.n}px (bn=${res.L.bn}, ${res.L.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dL.toFixed(1)}, vs V1_L d=${dV1L.toFixed(1)}, >235:${res.L.px235 ?? 0}, 255:${res.L.px255}) ` +
+      `R=${res.R.n}px (bn=${res.R.bn}, ${res.R.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dR.toFixed(1)}, vs V1_R d=${dV1R.toFixed(1)}, >235:${res.R.px235 ?? 0}, 255:${res.R.px255}) |L-R|=${dLR.toFixed(1)}`,
   );
   expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs w72c_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(6);
   expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs w72c_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(6);
@@ -311,6 +313,26 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     expect(() => assertVinceEyewhite("lit-lid-unseen-white", res)).toThrow(/expected 0 to be greater than 20/);
   });
 
+  it("teeth (B3870 (1)): fails when counted inner sclera px bn < 10 (5-px sample cannot pass)", () => {
+    const px = 80;
+    const lit = new Uint8ClampedArray(px * 4);
+    const mask = new Uint8ClampedArray(px * 4);
+    // 32 marked L pixels, only 5 passing the interior brightness threshold (bn = 5); 40 interior R pixels.
+    for (let i = 0; i < 32; i++) {
+      mask.set([0, 220, 0, 255], i * 4);
+      lit.set(i < 5 ? [192, 159, 152, 255] : [120, 95, 80, 255], i * 4);
+    }
+    for (let i = 32; i < 72; i++) {
+      mask.set([0, 0, 220, 255], i * 4);
+      lit.set([191, 161, 157, 255], i * 4);
+    }
+    const res = readScleraFromMarkPass(lit, mask);
+    expect(res.L.n).toBe(32);
+    expect(res.L.bn).toBe(5);
+    expect(res.R.bn).toBe(40);
+    expect(() => assertVinceEyewhite("film-thin-5px-inner", res, "film")).toThrow(/expected 5 to be greater than or equal to 10/);
+  });
+
   for (const tier of ["rough", "film"] as const) {
     it(
       `keeps both Vince eye whites > 20 sclera px, within 6/ch of w72c, <= 17/ch apart, 0 px > 235, and 0 px at 255 on ${tier} in named rest state`,
@@ -483,7 +505,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
                     a.bn > 0
                       ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
                       : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
-                  return { rgb, n: a.n, px255: a.px255, px235: a.px235 };
+                  return { rgb, n: a.n, bn: a.bn, px255: a.px255, px235: a.px235 };
                 };
                 return { L: fmt(accL), R: fmt(accR) };
               },
