@@ -304,8 +304,8 @@ export const SAL_EYE_LID_SHADE_FILM = {
   sideFloor: 0.72,
   sideLo: 0.58,
   sideHi: 0.90,
-  // B3412: lower-lid rim contact shade on Sal film sclera (matches rough lower-lid rim at blink_half & rest).
-  lowerFloor: 0.76,
+  // B3412 / B3444 (2): lower-lid rim contact shade on Sal film sclera (>= 3 levels margin on both eyes at blink_half).
+  lowerFloor: 0.84,
   lowerLo: -0.10,
   lowerHi: -0.30,
 } as const;
