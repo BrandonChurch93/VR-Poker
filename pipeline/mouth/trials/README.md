@@ -1263,3 +1263,27 @@ differ from VT43's; film 4,350 differ (2,418 over 8) and the dark part goes 50, 
 did not do its work: the floor and the caps hold the hollow's seen px. `insiderow.py` (the lead's B3260 (2) bars: G
 over R at least 0.30, saturation at most 0.78, mean Lum 21.8 to 31.8): VT43 rough 47, 7, 5 (0.16, 0.90, 18.8), film
 58, 10, 6 (0.17, 0.89, 23.6): RED. `vince.VT46.json` = VT43 with the hue [0.9, 2.7, 3.1] on tint, floor and caps.
+
+## The hollow's hue (B3260 (2)): VT46, VT48; VT47, the working kind laid again
+
+VT46 (the hue [0.9, 2.7, 3.1] on tint, floor and caps; rough blob f77cf6af, film 9eeafc1a) overshot: insiderow.py rough
+46, 26, 18 (G over R 0.57, saturation 0.61, mean Lum 31.5), film 56, 31, 22 (0.54, 0.61, 37.3: RED, over 31.8).
+`vince.VT48.json` = VT43 with the hue a tier each, rough [0.9, 1.85, 2.4], film [0.75, 1.65, 2.1], on hollowTint,
+hollowFloor and hollowSides' caps (one change: the hollow's hue); rough blob 7eae384e, film b54b08ee; 0 points through
+the flesh. Under the light's tree f214057cc, his switch off, 13.3 degrees: rough 45, 18, 14: G over R 0.39, saturation
+0.69, mean Lum 25.4: GREEN; film 48, 19, 14: 0.39, 0.70, 27.0: GREEN (VT43: 47, 7, 5 and 58, 10, 6: RED). darkrow.py:
+rough 44, 17, 13, film 40, 16, 12: GREEN. hollowrow.py: rough 28, 70 %; film 32, 60 %: GREEN. Px over 8 apart from
+VT43: 7,801 / 5,665. STATED: the numbers are fitted to this tree's light with the switch off. Sheet by lot
+b3260_hue_sheet.png (sha256 4d48000e...), its key with the lead.
+`vince.VT47.json`, a laying (not one change): VT43 + VT40's upper edge + teethLight 0.74 on both tiers (VT38) +
+rowNormals on rough alone (VT42; on film its last tooth reads darker than VT34's, 57.3 against 67.4 mean Lum over the
+row's leftmost 8 %, so it waits there). Rough blob 37d8b3f1, film 9d9f5345; 0 points through the flesh; 10,302 /
+43,171 triangles. Rows: teethrow.py rough upper median Lum 174: GREEN; film 179: RED by 1. slatrow.py rough 1 slot,
+darkest 13, 40 % under Lum 90: RED on the share; film 2 slots, 27 %: RED. vedge.py bow 40 / 46 rough, 40 / 24 film.
+hollowrow.py rough 20, 71 %; film 27, 68 %: GREEN. insiderow.py RED on both (the hue is VT48's, not laid in).
+heightrow.py 0.107 / 0.102: RED (VT44's lift is not laid in). redpatch.py rough 0 px: GREEN; film 197 (skin 193).
+The teeth's run from lip to edge (B3261 (1)), by the flat-light still of VT28 (the paint alone): upper row top fifth /
+bottom fifth Lum 188 / 200 rough, 209 / 212 film; lit 168 / 151 and 179 / 166, alike with the light's switch on and
+off: the light's, not the paint's.
+Vince's head's builder's film file c (blob a748185e, outside git) with VT34's fit (out blob 6fedffcf): redpatch.py
+102 px: skin 9, hollow 93 (on 94558afb: skin 191, hollow 99).
