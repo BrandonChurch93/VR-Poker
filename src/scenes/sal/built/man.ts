@@ -23,7 +23,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, SIP_LIPS_WINDOWS, sipLipsWeight } from "./sip";
 import { makeHeadFit } from "./headfit";
@@ -1734,10 +1734,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let isTakeOffPlan = false;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
-      const shopServe = s.action === "serve" ? ((safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null) : null;
-      if (shopServe) {
+      // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
+      // after the shop has ended its serve until his hand is home (./serve.ts `serveLeanAt`): no step at a seam.
+      const liveServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
+      const served = serveLeanAt(s, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM);
+      let leanRad = 0;
+      if (served && served.plan) {
         takeOffTracker.reset();
-        servePlan = servePlanAt(shopServe, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
+        servePlan = served.plan;
+        leanRad = served.leanRad;
       } else {
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
         if (shopTakeOff) {
@@ -1755,8 +1760,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           );
           isTakeOffPlan = servePlan !== null;
         }
+        // A take-off's lean is its own; else the lean of a serve another action has cut, on its way out.
+        leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
-      if (servePlan) serveRig.applyLean(servePlan.leanRad);
+      if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
