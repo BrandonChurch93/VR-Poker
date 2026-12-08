@@ -25,6 +25,7 @@ import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
 import { beginDeferredFaces, deferFaces, facesButtonReady } from "./faces/store";
+import { beginDeferredPortraits, deferPortraits, portraitsButtonReady } from "./ui/portraits-defer";
 import { wordTimesList } from "./capture/wordtimes";
 import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
@@ -168,6 +169,7 @@ const makeStage = (): Api => {
         showGameFrame();
         if (mode === "live") {
           sound.beginLoading();
+          void beginDeferredPortraits();
           void beginDeferredFaces();
         }
       }
@@ -314,7 +316,10 @@ const start = async (): Promise<Api> => {
     }
     loadWordTimes();
   }
-  if (mode === "live") deferFaces(true);
+  if (mode === "live") {
+    deferFaces(true);
+    deferPortraits(true);
+  }
   let api: Api;
   try {
     api = makeStage();
@@ -396,7 +401,7 @@ const page: Page = {
           }, 100);
           return started.then(async (api) => {
             try {
-              await Promise.all([sound.buttonReady(), facesButtonReady()]);
+              await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
               const w = api.state() as World | null;
               if (w) await waitForButtonLines(w, sound);
               noteDecodeProgress(1);
@@ -415,7 +420,10 @@ const page: Page = {
   async sitDown(options) {
     // In the press itself, before anything is awaited: a browser lets sound start and WebXR sessions open only from a press.
     let sounds = sound.sitDown();
-    if (mode === "live") void beginDeferredFaces();
+    if (mode === "live") {
+      void beginDeferredFaces();
+      void beginDeferredPortraits();
+    }
     // B2264 (4): ask for the headset session synchronously in the press, before awaiting started or the button shares,
     // so transient user activation is never lost across async waits.
     const xr = options?.headset
@@ -439,7 +447,7 @@ const page: Page = {
     // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
     // and until started or coming opening lines finish decoding (inside the button's own bound).
     if (mode === "live" && SOUND_IS_SHIPPED) {
-      await Promise.all([sound.buttonReady(), facesButtonReady()]);
+      await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
       const wBeforeSit = api.state() as World | null;
       if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
     }
