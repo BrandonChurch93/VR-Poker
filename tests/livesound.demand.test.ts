@@ -56,7 +56,10 @@ const make = async () => {
 };
 
 describe("a line called while its decode has not landed (the lead's B3654 A)", () => {
-  it("is held by the player's rule, not skipped and not counted, and starts when the decode lands, at the place in its file the night has come to: held 30 ticks here, it starts 500 ms into its file", async () => {
+  // THE TRIAL of the lead's B3745 (2) (Dec 8, 2026): before it this row read "at the place in its file the night has
+  // come to: held 30 ticks here, it starts 500 ms into its file". A held line now starts at its own first sample and
+  // runs behind the night by the hold. If the trial is taken back, this row goes back with it.
+  it("is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night", async () => {
     const site = madeUpSite({ sounds: ["bed.room_tone"], lines: ["E1.01"], music: [], lineSeconds: 7.77 });
     const audio = new FakeAudio();
     let release: () => void = () => {};
@@ -99,10 +102,13 @@ describe("a line called while its decode has not landed (the lead's B3654 A)", (
     expect(loader.fileState("E1.01")).toBe("loaded");
     at(2 + heldTicks);
     expect([player.stats().started, player.stats().waitingForFile, player.stats().notLoaded, player.stats().late]).toEqual([1, 0, 0, 0]);
-    const waitedMs = Math.round((audio.starts[0].started?.offset ?? NaN) * 1000);
-    // The made-up clock's own wait, no device's: what it shows is that the line's first 500 ms are not heard.
-    console.log(`E1.01, said on tick 1 while its decode had not landed, was held ${heldTicks} ticks and started ${waitedMs} ms into its file (made-up clock; how that is heard: UNKNOWN)`);
-    expect(waitedMs).toBe(500);
+    const intoMs = Math.round((audio.starts[0].started?.offset ?? NaN) * 1000);
+    const behindMs = Math.round((heldTicks / config.clock.tickHz) * 1000);
+    // The made-up clock's own wait, no device's: what it shows is that no ms of the line is left out, and that the
+    // line runs behind its mouth by the hold.
+    console.log(`E1.01, said on tick 1 while its decode had not landed, was held ${heldTicks} ticks and started ${intoMs} ms into its file, ${behindMs} ms behind the night (made-up clock; how that is heard: UNKNOWN)`);
+    expect(intoMs).toBe(0);
+    expect(behindMs).toBe(500);
   });
 });
 
@@ -172,7 +178,7 @@ describe("a sound asked for before its file is here", () => {
     expect(audio.starts.length).toBe(0);
   });
 
-  it("under a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop or a line held for its file does", async () => {
+  it("under a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does", async () => {
     const { line, audio, player, events, row, at } = await make();
     events.push(row({ tick: 1, id: "ext.blast", key: "ext.blast", source: "extinguisher" }));
     at(2);
