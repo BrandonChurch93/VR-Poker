@@ -4285,3 +4285,21 @@ On a side branch, NOT in the line (B3906): 5d31a462fa378c84ada99e58b644f398c1319
 Reads of the nine on 6189dcc7, MEASURED since 11:05:
 - one command, unit, 16 files (the men's 15 importers of drawn.ts and tests/men.siprelease): 183 passed, 13 expected, 2 failed of 198, 649.63 s. The two by name: tests/men.pacestep (79 of 549, 78 of 550).
 - one command, unit, 5 files (the wrist's importers of sip.ts): 56 passed, 4 expected of 60, 441.98 s.
+
+### Heartbeat, clock read 11:42:26 AM MT, Dec 8
+
+Local over the light's link e1e12ac9, MEASURED, each its own link, no file met, reccheck 15 named 0 differ, trailer once:
+- d2843fb478cea407962c5f064d0e00c76577bb76 = the page's 34209cd1 (four commits over d56e55e3; tests/page.b2821, tests/page.b3635-reload, tools/pack-assets.mjs; named 11:28 AM with tsc 0 and the three 84.92 / 95.94 / 74.29 s). Marks 46.
+- 2a5611b4af821f27318e1156a4486275f890ad06 = Sal's second's 40e1d2d0 (the b2611 mark off, the one test file; refused 11:34 AM for lack of B446's three, taken 11:39 AM when they came: 87.18 / 95.66 / 70.92 s). Marks 45 (command: git grep -n -E '\b(it|test)\.fails' HEAD -- 'tests/*.test.ts' less comment lines | wc -l): the one mark off by its owner's hand.
+
+A failed row on no list, STATED by the back reader 11:33 AM (his browser whole on e568d02a): tests/world.vince.mouthbox, film row, laugh 8,949 dark px against <= 3,500. Mover UNKNOWN. MEASURED by the joiner earlier: 2 of 2 on 2e3f4fe7. The file alone on 6189dcc7 is in the queue before the push.
+STATED by the back reader 11:44 AM: browser whole on e568d02a, one command, 60 files (51 passed, 9 failed), 248 rows: 224 passed, 10 failed, 14 expected, 7,525 s. The ten: world.donnie.eyewhite 2, scene.sal.lower-lip-step.browser 1, scene.sal.lid-rim.browser 1, world.vince.eyewhite film 1, page.b2821 1, faces.sal-laugh-eye-arch 1, scene.sal.b2617 1, scene.sal.b2611 1 (the mark), world.vince.mouthbox 1.
+STATED by the third reader 11:28 AM: nights whole on c833bf2b, 30 files, 207 passed, 1 failed of 208 (scene.sal.b707-sip-look, by name), 3465.58 s.
+
+Reads of the nine on 6189dcc7, MEASURED since 11:23, each one command:
+- unit, 16 files (the mouth's importers): 50 passed, 1 expected, 1 skipped, 5 failed of 57, 164.48 s; the five by name (head.sal-b2814-l75-lid-split 1, scene.sal.lid-edge-and-glint 1, scene.sal.lip-rim 2, scene.sal.rough-lid-dots-and-crease 1).
+- nights: men.headturn 2 of 2 (197.18 s); scene.sal.sip-glass 5 of 5 (19.64 s); shop.takeoff-table 18 of 18 (78.14 s).
+- npm run build exit 0 (dist 277 MB); page.b3663-opusfiles 2 of 2; page.b2821 1 passed, 1 failed of 2 (110.81 s; by name, mover 479f95d0: upgrade 57 requests, 1 failed).
+- B446's three: 5 of 5 (82.42 s), 12 of 12 (90.51 s), 6 of 6 (68.71 s).
+- browser, alone: scene.sal.b2617-laugh-eye-opening.browser 3 passed, 1 failed of 4 (89.10 s): film eyeR 23.3%, eyeL 28.4% against [16.0%, 26.0%] (by name; on e568d02a 28.8% and 33.8%). page.b3635-reload 1 passed, 1 failed of 2 (171.01 s): film 63.29 s against 5 s (by name); rough 4.86 s (passed this read; red by name on time, the page's builder's five reads 4.46 to 5.17 s).
+- The lead's B3869 (4), MEASURED on 6189dcc7 (the first mouth's 127892bc in it): scene.sal.lid-rim.browser stays red, the same numbers (blink_half eyeL rough 189.5 against film 174.2 + 15, +15.3): not turned. faces.sal-laugh-eye-arch film: green (eyeL share 0.752 against >= 0.65, sag/w 0.036 against <= 0.05; on e568d02a 0.634 and 0.062): turned green.
