@@ -1,0 +1,31 @@
+The shop's three marked rows (tests/shop.by-hands.test.ts lines 420, 1339, 1353) run plain, and five probe rows, Dec 8, 2026, 9:40 to 9:47 AM MT.
+Read on a scratch merge (never pushed) 657e639f = agent/blender-table-moneydrop 74e818d8 with the line's e568d02a (it holds the shop's dcea1885). Not alone-timed; no ms is read here. Headset: UNKNOWN.
+
+== the three rows with their marks taken off (in a copy, tests/zz_shop3.test.ts, never committed as a test)
+     × quarters, the roll cracked: loose quarters are made, or use.quarters: NOT MET (B2793): nothing says a held thing struck the rail 1498ms
+     × a peanut is taken out of the bowl and let go over Sal's glass: peanut.in_glass is sent: NOT MET (B2793) 482ms
+     × a peanut is taken out of the bowl and brought to the player's mouth: peanut.eat is sent: NOT MET (B2793) 316ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the quarters did nothing at the table. The hand held it 104 ticks at the take and 300 of 300 while it was led and worked; the shop heard: nothing: expected false to be true // Object.is equality
+AssertionError: no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take: expected [] to not deeply equal []
+AssertionError: no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take: expected [] to not deeply equal []
+      Tests  3 failed | 85 skipped (88)
+
+== probes, the hand led level from its rest into the bowl (no ZZVIA)
+PROBE P1 on the 3rd tick of the closing: grip point (0.816, 0.785, 0.896), the bowl (0.925, 0.765, 0.972) where "air" heldBy null; the hand holds null; blocked false; closedAt 80; peanuts none. After the hand is back: peanuts none; the bowl where "floor" heldBy null; right holds null
+PROBE P2 on the 3rd tick of the closing: grip point (0.816, 0.785, 0.896), the bowl (0.925, 0.765, 0.972) where "air" heldBy null; the hand holds null; blocked false; closedAt 80; peanuts none. peanuts none
+PROBE P3 the quarters bought.1: held 104 of 150 at the take, at (0.250, 0.764, 0.120) when led; the rail's top 0.752 m at radius 0.558; held 122 of 122 while brought down; the table's rows for it: struck on rail; the shop heard: nothing; looseQuartersMade 0; it ends at (0.250, 0.764, 0.120) where "hand" heldBy left
+      Tests  3 passed | 88 skipped (91)
+
+== probes P1, P2, the hand led from 0.25 m over the bowl (ZZVIA=0.25); 0.12 m printed the same
+PROBE P1 on the 3rd tick of the closing: grip point (0.816, 0.785, 0.896), the bowl (0.816, 0.765, 0.896) where "table" heldBy null; the hand holds null; blocked false; closedAt 80; peanuts peanut.0. After the hand is back: peanuts peanut.0, the first at (0.855, 0.746, 0.836) where "table" asleep true heldBy null; the bowl where "table" heldBy null; right holds null
+PROBE P1 glass: the left hand held the peanut 112 of 480 ticks; the table's rows for it: landed on felt; the shop heard: nothing; the peanut ends where "table" at (0.199, 0.746, -0.422); glass.Sal at (0.219, 0.782, -0.380) counts undefined
+PROBE P2 on the 3rd tick of the closing: grip point (0.816, 0.785, 0.896), the bowl (0.816, 0.765, 0.896) where "table" heldBy null; the hand holds null; blocked false; closedAt 80; peanuts peanut.0. peanuts peanut.0
+PROBE P2 mouth: the right hand held the peanut 114 of 180 ticks at the take and 240 of 240 while led to the mouth; world.things.made["peanut.eaten"] undefined; the peanut where "hand" data.eaten undefined; world.game.happenings named peanut.eat 0; the shop heard: nothing; the table's rows for it: none
+      Tests  2 passed | 89 skipped (91)
+
+== probes P4, P5 (ZZVIA=0.25)
+PROBE P4 drop: held 97 of 180 at the take; led 60 ticks toward over the glass and held there: the peanut's nearest to the glass's axis 0 mm at (0.219, 0.983, -0.380), the hand holds peanut.0 at tick 90, at (0.219, 0.983, -0.380); then drop; the table's rows for it: landed on glass.Sal; the shop heard: nothing; the peanut ends where "away" at (0.219, 0.839, -0.380); glass.Sal at (0.219, 0.782, -0.380) counts 1
+PROBE P4 toss: held 97 of 180 at the take; tossed toward the glass's place; the table's rows for it: landed on felt; the shop heard: nothing; the peanut ends where "table" at (0.242, 0.746, -0.294); glass.Sal at (0.219, 0.782, -0.380) counts undefined
+PROBE P5 his row's place (the wrist 70 mm under and 60 mm before the eyes): the peanut's nearest to the mouth 165 mm (eaten within 100 mm), blocked 0 ticks; the peanut where "hand" data.eaten undefined; made["peanut.eaten"] undefined; happenings named peanut.eat 0; the shop's events none of a peanut || the wrist led so the peanut comes to the mouth: the peanut's nearest to the mouth 121 mm (eaten within 100 mm), blocked 0 ticks; the peanut where "away" data.eaten 685; made["peanut.eaten"] 1; happenings named peanut.eat 0; the shop's events none of a peanut
+      Tests  2 passed | 91 skipped (93)
