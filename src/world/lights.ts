@@ -304,6 +304,10 @@ export const SAL_EYE_LID_SHADE_FILM = {
   sideFloor: 0.72,
   sideLo: 0.58,
   sideHi: 0.90,
+  // B3412: lower-lid rim contact shade on Sal film sclera (matches rough lower-lid rim at blink_half & rest).
+  lowerFloor: 0.76,
+  lowerLo: -0.10,
+  lowerHi: -0.30,
 } as const;
 export const SAL_EYE_SCLERA_CAP_FILM = 0.70;
 /** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
@@ -362,6 +366,9 @@ export const injectEyePointShader = (
     readonly sideFloor?: number;
     readonly sideLo?: number;
     readonly sideHi?: number;
+    readonly lowerFloor?: number;
+    readonly lowerLo?: number;
+    readonly lowerHi?: number;
   } | null = null,
   scleraCap = 0,
 ): string => {
@@ -435,6 +442,11 @@ export const injectEyePointShader = (
                 "    vec3 wLidN = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
                 "    float wUpN = dot( wLidN, wUpV );",
                 `    float wLidShade = mix( 1.0, ${lidShade.floor.toFixed(4)}, smoothstep( ${lidShade.lo.toFixed(4)}, ${lidShade.hi.toFixed(4)}, wUpN ) );`,
+                ...(lidShade.lowerFloor !== undefined && lidShade.lowerLo !== undefined && lidShade.lowerHi !== undefined
+                  ? [
+                      `    wLidShade *= mix( 1.0, ${lidShade.lowerFloor.toFixed(4)}, smoothstep( ${(-lidShade.lowerLo).toFixed(4)}, ${(-lidShade.lowerHi).toFixed(4)}, -wUpN ) );`,
+                    ]
+                  : []),
                 ...(lidShade.sideFloor !== undefined && lidShade.sideLo !== undefined && lidShade.sideHi !== undefined
                   ? [
                       "    vec3 wFwdV = normalize( ( modelViewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz );",
@@ -578,6 +590,9 @@ export const tagBuiltEyes = (
       readonly sideFloor?: number;
       readonly sideLo?: number;
       readonly sideHi?: number;
+      readonly lowerFloor?: number;
+      readonly lowerLo?: number;
+      readonly lowerHi?: number;
     } | null =
       underVince && mat.name === "clay_eye"
         ? VINCE_EYE_LID_SHADE
@@ -597,7 +612,7 @@ export const tagBuiltEyes = (
         ? `.st.${t[0].toFixed(3)}.${t[1].toFixed(3)}.${t[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}`
         : "";
     const lidShadeKey = lidShade
-      ? `.ls.${lidShade.floor.toFixed(2)}.${lidShade.lo.toFixed(2)}.${lidShade.hi.toFixed(2)}${lidShade.sideFloor !== undefined ? `.ss.${lidShade.sideFloor.toFixed(2)}` : ""}`
+      ? `.ls.${lidShade.floor.toFixed(2)}.${lidShade.lo.toFixed(2)}.${lidShade.hi.toFixed(2)}${lidShade.sideFloor !== undefined ? `.ss.${lidShade.sideFloor.toFixed(2)}` : ""}${lidShade.lowerFloor !== undefined ? `.ll.${lidShade.lowerFloor.toFixed(2)}` : ""}`
       : "";
     const capKey = scleraCap > 0 ? `.cap.${scleraCap.toFixed(2)}` : "";
     const scleraKey = scleraFill
