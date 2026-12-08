@@ -20,13 +20,13 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Ctx, FrameInfo, Inputs, InputSource, Stage, Vec3, World } from "../src/core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, InputSource, Stage, Vec3, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { buildShopScene } from "../src/shop/draw3d";
 import { usePress } from "../src/shop/gags";
 import type { HouseCardState } from "../src/shop/menu";
-import { shopRocketOf } from "../src/shop/rocket";
+import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
 import { middleOfModel } from "./shop.things-helper";
 
 const closed: HouseCardState = { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null, hoveredItemId: null };
@@ -209,5 +209,147 @@ describe("the seam between the launched bottle rocket and a hand (B4028 (2))", (
     expect(a.undrawn, told).toBe(0);
     expect(a.off.m, told).toBe(0);
     expect(a.most.m, told).toBe(0);
+  });
+});
+
+// THE LAUNCH FROM THE HAND (the lead's B4070 (1), Dec 8, 2026). The hands' own launch is no press: the rocket,
+// held in one hand, is brought to the lit lighter in the other (kit/13-SHOP.md, section 5; src/shop/hears.ts).
+// It starts from the hand and was never measured. The same seam, from the other side: the hand that held the
+// rocket at the launch must hold nothing from the tick the shop says the launch, and the rocket is drawn on the
+// shop's path and at its end and nowhere else.
+//
+// The night is the one of tests/shop.by-hands.test.ts's row ("a thing held to the lit lighter in the other
+// hand"): night.later, seed 1987; the left hand takes the room's lighter and flicks it, the right takes the
+// bought rocket and its wrist is led so that the rocket comes to the flame, stays 90 ticks and is led back.
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean }
+interface FromHand {
+  id: string;
+  /** The shop's word, in the world's own ticks; -1 if no launch was said. */
+  since: number;
+  until: number;
+  from: Vec3;
+  /** Of the ticks after the launch's own to the flight's end: how many, and on how many a hand holds the rocket's thing. */
+  flight: number;
+  held: number;
+  /** Ticks from the launch on with no rocket drawn by the shop's scene. */
+  undrawn: number;
+  /** The drawn rocket's greatest distance from the shop's path, and the tick after the launch. */
+  off: { m: number; k: number };
+  /** From the flight's end on: the drawn rocket's greatest move from one tick to the next. */
+  most: { m: number; k: number };
+  heard: string[];
+}
+const playFromHand = (): FromHand => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world: World = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let n = 0;
+  let lead: Lead | null = null;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: World): Inputs {
+      const inputs = hands.at(tick, w);
+      if (n === 30) inputs.presses.push("shop.buy:bottle_rocket");
+      if (lead && n >= lead.from && n < lead.from + 2 * lead.ticks + lead.hold) {
+        const k = n - lead.from;
+        const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
+        const hand = inputs.hands[lead.side];
+        const p = hand.wrist.p;
+        // The index finger open, closed, open, closed in the first two thirds of the stay: the lighter flicked.
+        if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
+          const h = (k - lead.ticks) / lead.hold;
+          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
+        }
+        hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q: hand.wrist.q };
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+    if (t && t.asleep) id = t.id;
+  }
+  if (id === null) throw new Error("the rocket was not served");
+  night.engine.step(120);
+  const thing = () => world.things.list.find((t) => t.id === id)!;
+  hands.add([{ do: "take", hand: "left", thing: "lighter" }]);
+  night.engine.step(150);
+  hands.add([{ do: "take", hand: "right", thing: id }]);
+  night.engine.step(150);
+  if (world.hands.left.holds !== "lighter" || world.hands.right.holds !== id) throw new Error(`the hands hold ${world.hands.left.holds} and ${world.hands.right.holds}`);
+  lead = { side: "left", from: n, ticks: 2, hold: 60, to: [...world.hands.left.wrist.p] as Vec3, work: true };
+  night.engine.step(80);
+  const flame = world.things.list.find((t) => t.id === "lighter")!.p;
+  const lay = thing().p;
+  const wrist = world.hands.right.wrist.p;
+  lead = { side: "right", from: n, ticks: 40, hold: 90, to: [wrist[0] + flame[0] - lay[0], wrist[1] + flame[1] - lay[1] + 0.05, wrist[2] + flame[2] - lay[2]], work: false };
+  const drawer = buildShopScene(makeStage(), { config } as unknown as Ctx, { createCanvas: () => null });
+  const eventsBefore = night.set.shop.dispatchedEvents().length;
+  const got: FromHand = { id, since: -1, until: -1, from: [0, 0, 0], flight: 0, held: 0, undrawn: 0, off: { m: 0, k: -1 }, most: { m: 0, k: -1 }, heard: [] };
+  let last: Vec3 | null = null;
+  for (let k = 0; k < 700; k++) {
+    night.engine.step(1);
+    const said = shopRocketOf(world);
+    if (!said) continue;
+    if (got.since < 0) {
+      got.since = said.since;
+      got.until = said.until;
+      got.from = [...said.from.p] as Vec3;
+    }
+    const rel = world.tick - said.since;
+    if (world.tick <= said.until) {
+      got.flight++;
+      if (world.hands.left.holds === id || world.hands.right.holds === id || (thing().heldBy ?? null) !== null) got.held++;
+    }
+    drawer.draw(world, frame(world.tick), closed, 500);
+    const model = drawer.activePropsGroup.children.find((c) => c.visible && c.userData.thingId === id);
+    const at = model ? middleOfModel(model) : null;
+    if (at === null) {
+      got.undrawn++;
+      continue;
+    }
+    const m = far(at, rocketPoseAt(said, world.tick).p);
+    if (m > got.off.m) got.off = { m, k: rel };
+    if (world.tick >= said.until) {
+      if (last !== null) {
+        const step = far(at, last);
+        if (step > got.most.m) got.most = { m: step, k: rel };
+      }
+      last = at;
+    }
+  }
+  got.heard = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
+  return got;
+};
+
+describe("the bottle rocket launched from the hand, held to the lit lighter in the other (B4070 (1))", () => {
+  let memo: FromHand | null = null;
+  const got = (): FromHand => (memo ??= playFromHand());
+  const told = (g: FromHand): string =>
+    `the shop heard ${g.heard.join(", ") || "nothing"}; the launch on tick ${g.since}, the flight's end on ${g.until}, from ${xyz(g.from)}; a hand holds the rocket's thing on ${g.held} of the flight's ${g.flight} ticks; ticks with no rocket drawn ${g.undrawn}; the drawn rocket farthest from the shop's path ${(g.off.m * 1000).toFixed(1)} mm at launch + ${g.off.k}; from the flight's end on its greatest move in one tick ${(g.most.m * 1000).toFixed(1)} mm at launch + ${g.most.k}`;
+
+  it("the launch is heard and said by the shop, from where the hand held the rocket", () => {
+    const g = got();
+    console.log(`MEASURED the rocket launched from the hand: ${told(g)}`);
+    expect(g.heard.filter((e) => e === "use.bottle_rocket.launch"), told(g)).toEqual(["use.bottle_rocket.launch"]);
+    expect(g.since, told(g)).toBeGreaterThan(0);
+  });
+
+  it("from the launch on no hand holds the rocket's thing", () => {
+    const g = got();
+    expect(g.flight, told(g)).toBeGreaterThan(0);
+    expect(g.held, told(g)).toBe(0);
+  });
+
+  it("the rocket is drawn on the shop's path on every tick from the launch on, and from the flight's end on it moves 0 mm from one tick to the next", () => {
+    const g = got();
+    expect(g.undrawn, told(g)).toBe(0);
+    expect(g.off.m * 1000, told(g)).toBeLessThan(0.05);
+    expect(g.most.m * 1000, told(g)).toBeLessThan(0.05);
   });
 });
