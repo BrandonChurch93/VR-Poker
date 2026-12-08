@@ -12,11 +12,15 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Ctx, FrameInfo, Stage, Thing, Vec3 } from "../src/core/world";
+import type { Ctx, FrameInfo, Stage, Thing, Vec3, World } from "../src/core/world";
+import { headDrawnAt as donnieHeadAt } from "../src/scenes/donnie/built/headdrawn";
+import { headDrawnAt as salHeadAt } from "../src/scenes/sal/built/headdrawn";
 import { KINDS } from "../src/scenes/table/kinds";
+import { headDrawnAt as vinceHeadAt } from "../src/scenes/vince/built/headdrawn";
 import { buildShopScene } from "../src/shop/draw3d";
 import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { HouseCardState } from "../src/shop/menu";
+import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
 import { middleOfModel } from "./shop.things-helper";
 
 const GAG = "use.bottle_rocket.launch";
@@ -100,5 +104,77 @@ describe("the bottle rocket's flight as the shop draws it (B3662 (2))", () => {
     console.log(`MEASURED ${told}`);
     expect(drawnOn, told).toBe(until - since + 1);
     expect(most.m, told).toBeGreaterThan(length);
+  });
+});
+
+// THE PATH KEEPS CLEAR OF EVERY MAN'S HEAD (the lead's B3774 (3), Dec 8, 2026: "the least clear distance from the
+// rocket to each man's head solids over ticks 350 to 530 ... a row keeps that least distance at or over 0.15 m").
+// The rocket's solid: a rod as long and as thick as the table's kinds row has it (0.28 m, 0.04 m), on the pose the
+// path's pure function gives. A man's head solid: the ellipsoid the table's flight takes for it
+// (src/scenes/table/things.ts: world.men.<man>.headDrawn's p, q and halfM), summed for the take's world by each
+// man's own headDrawnAt. The first print, MEASURED 8:47 AM MT on a8547ce4 (the heading straight away from the
+// seat along the rocket's own long side): Sal 0.0 mm on tick 412, Vince 818 mm on tick 404, Donnie 677 mm on 363.
+describe("the bottle rocket's path keeps clear of every man's head (B3774 (3))", () => {
+  type Q4 = readonly [number, number, number, number];
+  const LEAST_CLEAR_M = 0.15;
+  const turned = (q: Q4, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const cx = y * v[2] - z * v[1];
+    const cy = z * v[0] - x * v[2];
+    const cz = x * v[1] - y * v[0];
+    return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+  };
+  /** From a place in the ellipsoid's own axes to its skin, metres; under nothing when the place is inside it. */
+  const toEllipsoid = (p: Vec3, h: Vec3): number => {
+    const inside = (p[0] / h[0]) ** 2 + (p[1] / h[1]) ** 2 + (p[2] / h[2]) ** 2 < 1;
+    // The nearest place of the skin is x_i = h_i² p_i / (t + h_i²), where the sum of (h_i p_i / (t + h_i²))² is 1.
+    const f = (t: number) => ((h[0] * p[0]) / (t + h[0] ** 2)) ** 2 + ((h[1] * p[1]) / (t + h[1] ** 2)) ** 2 + ((h[2] * p[2]) / (t + h[2] ** 2)) ** 2 - 1;
+    let lo = inside ? -(Math.min(...h) ** 2) + 1e-12 : 0;
+    let hi = inside ? 0 : Math.hypot(...p) * Math.max(...h) + 1;
+    for (let i = 0; i < 100; i++) {
+      const m = (lo + hi) / 2;
+      if (f(m) > 0) lo = m;
+      else hi = m;
+    }
+    const t = (lo + hi) / 2;
+    const d = Math.hypot(p[0] - (h[0] ** 2 * p[0]) / (t + h[0] ** 2), p[1] - (h[1] ** 2 * p[1]) / (t + h[1] ** 2), p[2] - (h[2] ** 2 * p[2]) / (t + h[2] ** 2));
+    return inside ? -d : d;
+  };
+  it("in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, the rocket's solid is never nearer than 0.15 m to the head of Sal, of Vince or of Donnie as drawn", () => {
+    const ticks = SHOP_GAGS[GAG]!.seconds * config.clock.tickHz;
+    const take = makeWorldTake({ preset: presetOfGag(GAG), ticks });
+    const since = take.sound.find((row) => row.id === "rocket.launch")!.tick - take.startTick;
+    const until = since + Math.round(skitterSeconds() * config.clock.tickHz);
+    const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+    const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
+    const heads = {
+      Sal: (w: World, t: number) => salHeadAt(w, t, config, { stepped: false }),
+      Vince: (w: World, t: number) => vinceHeadAt(w, t, config),
+      Donnie: (w: World, t: number) => donnieHeadAt(w, t, config),
+    };
+    const least: Record<string, { m: number; tick: number }> = {};
+    let flew = 0;
+    for (let t = since; t <= until; t++) {
+      const world = worldAt(take, t);
+      const said = shopRocketOf(world);
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
+      if (said && far(pose.p, thing.p) > 2 * half) flew += 1;
+      const axis = turned(pose.q as Q4, [1, 0, 0]);
+      for (const [man, headAt] of Object.entries(heads)) {
+        const h = headAt(world, world.tick);
+        const back: Q4 = [-h.q[0], -h.q[1], -h.q[2], h.q[3]];
+        let near = Infinity;
+        for (let i = 0; i <= 280; i++) {
+          const s = -half + (2 * half * i) / 280;
+          near = Math.min(near, toEllipsoid(turned(back, [pose.p[0] + axis[0] * s - h.p[0], pose.p[1] + axis[1] * s - h.p[1], pose.p[2] + axis[2] * s - h.p[2]]), h.halfM as Vec3));
+        }
+        if (!least[man] || near - thick < least[man].m) least[man] = { m: near - thick, tick: t };
+      }
+    }
+    const told = `launch on tick ${since}, read to tick ${until}; the least clear distance from the rocket's solid to a head as drawn: ${Object.entries(least).map(([man, l]) => `${man} ${(l.m * 1000).toFixed(1)} mm on tick ${l.tick} (launch + ${l.tick - since})`).join("; ")}; the bar ${LEAST_CLEAR_M * 1000} mm`;
+    console.log(`MEASURED ${told}`);
+    expect(flew, `${told}; the path's own word moved the rocket more than its length on this many ticks`).toBeGreaterThan(0);
+    for (const l of Object.values(least)) expect(l.m, told).toBeGreaterThanOrEqual(LEAST_CLEAR_M);
   });
 });

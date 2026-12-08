@@ -15,11 +15,13 @@
 // - `rocket` is not yet a field of ShopSlice in src/core/world.ts (the engine's owner's file). Until it is, the
 //   shop types it here, and it is absent from the slice on every tick before a launch, so no take without a
 //   launch changes by a byte.
-// - The room is not read: the path is laid from where the rocket lay, away from the seat, by the numbers below,
-//   whatever stands in its way. Nothing is knocked into, no flame, no streak, no pop and no light is drawn, and
+// - The room is not read: the path is laid from where the rocket lay, into the gap between Sal and Vince, by the
+//   numbers below, whatever stands in its way but the three men's heads (tests/shop.rocketflight.test.ts keeps
+//   0.15 m clear of each on the gag's take). Nothing is knocked into, no flame, no streak, no pop and no light is drawn, and
 //   the two sound rows stay on the launch tick until the sound's owner fits them.
 import type { Quat, Thing, Vec3, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
+import { SEATS } from "../scenes/table/layout";
 
 /** The shop's word of a launched rocket. */
 export interface ShopRocket {
@@ -99,15 +101,19 @@ const slerp = (a: Quat, b: Quat, k: number): Quat => {
 };
 
 /**
- * The way it goes along the floor: the line of its own long side, laid flat, taken toward the far side of the
- * room from the seat (the seat is on +z). A rocket that stands on end, or lies square across, goes straight away.
+ * The way it goes along the floor: INTO THE GAP BETWEEN SAL AND VINCE (the lead's B3774 (3)), from where it lay
+ * toward the place halfway between their two seats (the table's layout). It went along its own long side, away
+ * from the seat, until the first print of the path against the men's heads as drawn: on the gag's take it
+ * climbed past Sal's face with nothing between its skin and his head's (0.0 mm on launch + 62). It turns from
+ * how it lay to this way over its run along the felt. A rocket that lies on that halfway place goes straight
+ * away from the seat (the seat is on +z).
  */
 export const rocketHeading = (r: ShopRocket): Vec3 => {
-  const nose = turned(r.from.q, NOSE);
-  const flat = Math.hypot(nose[0], nose[2]);
-  if (flat < 0.2 || Math.abs(nose[2]) / flat < 0.05) return [0, 0, -1];
-  const sign = nose[2] < 0 ? 1 : -1;
-  return [(sign * nose[0]) / flat, 0, (sign * nose[2]) / flat];
+  const x = (SEATS.Sal.at[0] + SEATS.Vince.at[0]) / 2 - r.from.p[0];
+  const z = (SEATS.Sal.at[1] + SEATS.Vince.at[1]) / 2 - r.from.p[2];
+  const flat = Math.hypot(x, z);
+  if (!(flat > 0.05)) return [0, 0, -1];
+  return [x / flat, 0, z / flat];
 };
 
 /** The place on the path at `u`, 0 at the launch and 1 at the flight's end. */
