@@ -5,13 +5,16 @@
 // seconds * 60) ticks, and mixed by mixTake of tools/mix.mjs: the same code the clip tool runs. Nothing is drawn.
 // usage (in the clone): node pipeline/sound/reports/levels/count.mjs OUT.jsonl [--only id,id] [--part k/n] [--check] [--kept-ticks] [--wav] [--shipped]
 // --shipped (the lead's B2933 (3)): the mix reads every row from the list's shipped file, the file the page plays.
+// The record's "file" block and the first two stages measure the file the mix read (file.measuredOn names it); the
+// take's length is the source file's on both roads, so the take is the same take.
 // --check and --kept-ticks read the page-made takes kept under /tmp/look/mend/tt24/keep/ when they are there (Test Talk 24).
 // The table and the summary of the records: sum.mjs beside this file.
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { relative } from "node:path";
 const R = new URL("../../../../", import.meta.url).href;
 const { fromSrc } = await import(R + "tools/lib/src.mjs");
-const { mixTake, listenerOf, referenceDistanceM, fallsWithDistance } = await import(R + "tools/mix.mjs");
+const { mixTake, mixerInputOf, listenerOf, referenceDistanceM, fallsWithDistance } = await import(R + "tools/mix.mjs");
 const { truePeakDb, RATE, placeOf, placedDbOf, OWN } = await import(R + "tools/lib/mixer.mjs");
 const { decode } = await import(R + "tools/lib/loader.mjs");
 const { config, at } = await import(R + "tools/lib/paths.mjs");
@@ -58,7 +61,12 @@ for (const id of ids) {
     row.linesInTheTake = ev.filter((r) => r.action === "play").map((r) => `${r.id}@${r.tick - (take.startTick ?? 0)}`);
     row.standIns = take.standIns ?? null;
     if (!mine) throw new Error("the take holds no play row of the line");
-    const m = mixTake(take, cfg, { shipped: process.argv.includes("--shipped") });
+    const shipped = process.argv.includes("--shipped");
+    const m = mixTake(take, cfg, { shipped });
+    // What the mix read for the line: on the shipped road the shipped file as decoded, else the source file.
+    const input = shipped ? mixerInputOf(mine, cfg, { shipped: true }) : null;
+    const measured = input?.samples ?? samples;
+    const measuredOn = input ? relative(at(), input.file) : piece.source;
     row.mixedFrom = m.mixedFrom;
     const s = m.stats;
     const g = s.programGainDb;
@@ -78,15 +86,15 @@ for (const id of ids) {
         seconds: t, side: s.highest.side, db: two(s.highest.sampleDb - g), voicesPartDb: two(s.highest.voicesDb - g), restPartDb: s.highest.restDb === null ? null : two(s.highest.restDb - g), byAVoice: s.highest.byAVoice,
         inTheLine: s.highest.voices.some((v) => v.id === id), nearestWord: w ? w.w : null, wordFromTo: w ? [w.start, w.end] : null, secondsOutsideThatWord: w ? Number(far(w).toFixed(3)) : null,
       },
-      file: { source: piece.source, listedLufs: piece.lufs ?? null, listedPeakDb: piece.peakDb ?? null, truePeakDbMeasured: two(truePeakDb([samples])), samplePeakDbMeasured: two(db(samples.reduce((a, x) => Math.max(a, Math.abs(x)), 0))), road: m.used[key]?.road ?? null },
+      file: { source: piece.source, listedLufs: piece.lufs ?? null, listedPeakDb: piece.peakDb ?? null, measuredOn, truePeakDbMeasured: two(truePeakDb([measured])), samplePeakDbMeasured: two(db(measured.reduce((a, x) => Math.max(a, Math.abs(x)), 0))), road: m.used[key]?.road ?? null },
       gains: {
         levelRuleDb: lv?.gainDb ?? null, levelRuleHeldByItsPeakDb: lv?.heldByItsPeakDb ?? null, levelRuleFrom: lv ? `${lv.lufsFrom}; peak ${lv.peakFrom}` : null,
         rowGainDb: two(db(mine.gain)), fallsWithDistance: fallsWithDistance("voice"), distanceM: played?.distanceM ?? null,
         placedDb: two(placedDbOf(mine.at)), earSplitDb: { left: two(db(place.left)), right: two(db(place.right)) }, source: mine.source ?? null,
       },
       stages: {
-        fileTruePeakDb: two(truePeakDb([samples])),
-        afterLevelRuleDb: two(truePeakDb([samples]) + (played?.fileGainDb ?? NaN)),
+        fileTruePeakDb: two(truePeakDb([measured])),
+        afterLevelRuleDb: two(truePeakDb([measured]) + (played?.fileGainDb ?? NaN)),
         dryInLouderEarSampleDb: own ? two(own.ownHighestDb - g) : null, dryHighestAtSeconds: own?.ownHighestAtSeconds ?? null,
         voicesWithRoomTruePeakDb: two(s.highest.voicesAloneTruePeakDb - g),
         wholeMixTruePeakDb: s.beforeProgram.truePeakDb,

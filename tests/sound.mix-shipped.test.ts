@@ -9,7 +9,9 @@
 // files" (his "a": as before, music alone from the shipped file by Decision B64).
 // Nobody in the build can hear: these are numbers read off the files.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
@@ -93,5 +95,37 @@ describe("the mix from the shipped files (B2933 (3))", () => {
     const b = mixerInputOf(row, cfg, { base: repo, manifest, shipped: true });
     expect(a.by).toBe("the list's shipped file");
     expect(b.file).toBe(a.file);
+  });
+
+  // A FAULT of the ninth owner's, named to the lead Dec 7, 2026: the levels' count with --shipped mixed
+  // from the shipped files but its record's "file" block still measured the source wav. Mended: the block measures
+  // the file the mix read, and names it.
+  it("the levels' count measures, in its record's file block, the file the mix read (D2.r04, both roads)", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sound-count-shipped-"));
+    try {
+      const run = (name: string, more: string[]) => {
+        const out = join(dir, name);
+        execFileSync(process.execPath, [join(repo, "pipeline/sound/reports/levels/count.mjs"), out, "--only", "D2.r04", ...more], { cwd: repo, stdio: "ignore" });
+        return JSON.parse(readFileSync(out, "utf8").trim());
+      };
+      const listed = manifest.items["D2.r04"].pieces[0].peakDb;
+      const b = run("b.jsonl", ["--shipped"]);
+      expect(b.failed).toBeUndefined();
+      expect(b.mixedFrom).toBe(MIXED_FROM.shipped);
+      expect(b.file.measuredOn).toBe("public/audio/opus/voice/D2.r04.ogg");
+      expect(Math.abs(b.file.samplePeakDbMeasured - listed)).toBeLessThanOrEqual(WITHIN_DB);
+      expect(b.stages.fileTruePeakDb).toBe(b.file.truePeakDbMeasured);
+      const a = run("a.jsonl", []);
+      expect(a.failed).toBeUndefined();
+      expect(a.mixedFrom).toBe(MIXED_FROM.source);
+      expect(a.file.measuredOn).toBe("audio/voice/cuts/D2.r04.wav");
+      expect(a.file.source).toBe("audio/voice/cuts/D2.r04.wav");
+      // The two files are not the same samples: the source's peak is more than the bound from the list's here.
+      expect(Math.abs(a.file.samplePeakDbMeasured - listed)).toBeGreaterThan(WITHIN_DB);
+      // The take is the same take on both roads: its length is the source file's.
+      expect(b.ticks).toBe(a.ticks);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
