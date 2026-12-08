@@ -341,7 +341,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
       // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
       const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
-      face = eased(read(), offNow, pace);
+      // SCRATCH (never pushed): the first read takes the shoulders' share for the head too; the second, drawn, the head's own.
+      face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
