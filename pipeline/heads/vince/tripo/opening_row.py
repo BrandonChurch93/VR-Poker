@@ -68,7 +68,8 @@ if __name__ == "__main__":
     work, png, outp = sys.argv[1:4]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K, "theCopy": copy(png), "tiers": {t: pair(work, t) for t in ("film", "rough")}}
     lo, hi = K["theBarHeightAtTheMiddleOverTheWidth"]
-    rec["met"] = {t: bool(rec["tiers"][t] is not None and lo <= rec["tiers"][t]["heightAtTheMiddleAsAShareOfTheWidth"] <= hi) for t in ("film", "rough")}
+    rec["met"] = {t: bool(rec["tiers"][t] is not None and lo <= rec["tiers"][t]["heightAtTheUpperRowsMiddlePx"] / rec["tiers"][t]["widthPx"] <= hi) for t in ("film", "rough")}
+    rec["theBarIsReadOn"] = "the height in px over the width in px as it stands, not on the share rounded to three places that the row prints (till 7ef2f6f4 the rounded share was read: 70 px over 305 px, 0.2295, printed 0.23 and passed for MET against 0.23)"
     json.dump(rec, open(outp, "w"), indent=1)
     for k in ("film", "rough"): print("opening_row", k, "MET" if rec["met"][k] else "NOT MET", "inside %s to %s" % (lo, hi), json.dumps(rec["tiers"][k]))
     print("opening_row the copy", json.dumps(rec["theCopy"]))
