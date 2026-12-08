@@ -136,6 +136,14 @@ describe("a hand reaches level into the bowl of peanuts (B3818, 2)", () => {
 // 1.16 m/s and the bowl goes 89.8 mm; the lighter (0.06 kg) at 0.93 m/s and it goes 2.8 mm; a die (0.005 kg)
 // at 1.09 m/s and it goes 0.1 mm; the glass and the keys are set down, not thrown; the whiskey bottle does not
 // reach it. The bar is the ashtray's: the bowl goes no less than THROWN_MOVES_M, under what it went with no seat.
+// The seat holds under BOWL_SEAT.holdsUnder, 0.6 m/s (the lead's B3871 (1) b: "write in the row's heading where
+// its two ends come from"). Both ends are meetings MEASURED in a night (night.later, seed 1987) by the hit
+// row's own speed, the speed the two close at (things.ts, pushApart). Under it, 0.54 m/s: the cigar box pushed
+// into the seated bowl by the hand led straight from its rest (the reach row's print, "the fastest hit row
+// that names the bowl"). Over it, 0.93 m/s: the slowest of the hands' unit's tosses that meet the bowl, the
+// lighter's (tools/table-scratch/bowl-seat/print-no-seat.txt: "hit lighter on peanut_bowl 0.93"). The 0.37 m/s
+// of the mail of 10:38 AM MT and of 1075a32f's message is another number, the most that cigar box GAVE the bowl with no seat;
+// it is not the speed of a meeting, and the room under 0.6 is 0.06 m/s, not 0.23.
 const THROWN_MOVES_M = 0.08;
 const thrownAt = (id: string, side: "left" | "right") => {
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -240,6 +248,9 @@ const table = () => {
   };
   return { world, rows, step, by, reachLevel, takeAndPutBack };
 };
+// PUT BACK BY HAND. The seat takes the bowl from BOWL_SEAT.takesM, 40 mm, at BOWL_SEAT.slideSpeed, 0.15 m/s:
+// both are the table's builder's numbers and come from no picture (the lead's B3871 (1) d); the lead looks at
+// a strip of the slide and may narrow the 40 mm; the 10 mm of the row stays either way.
 /** Put back by hand this far from its place it comes into its seat, metres; and the ticks it is given (the row's own step count after the let-go). */
 const PUT_BACK_M = 0.03;
 const PUT_BACK_TICKS = 181;
