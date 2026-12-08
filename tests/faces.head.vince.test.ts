@@ -23,6 +23,7 @@ import { describe, expect, it } from "vitest";
 import { posed, readGlb } from "../src/faces/glb";
 import type { GlbPrimitive } from "../src/faces/glb";
 import { rideMOf, rideOf } from "../src/faces/names";
+import * as facesNames from "../src/faces/names";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import { HEAD_NUMBERS_STATED, faceAt } from "../src/faces";
@@ -191,13 +192,27 @@ const rayMeets = (o: readonly number[], d: readonly number[], P: Float32Array, a
  * move a shape (src/faces/names.ts rideOf: a move only, no turn), with the stick's own shapes on it if its mesh carries any.
  * Gives its two ends (the inner one is the nearer to the middle of the face), its thickest radius and places along its
  * middle line every 0.5 mm, all in metres in the head's space.
+ * pose, where given, is the faces' own pose for the thing, laid as src/faces/head.ts lays it: the node's rest place moved
+ * by offsetM and the node turned by turnZRad about z before its own turn (the file's stick node carries no turn of its own).
  */
-const stickOf = (glb: ReturnType<typeof readGlb>, face: Readonly<Record<string, number>>) => {
+type OwnPose = { readonly offsetM: readonly number[]; readonly turnZRad: number };
+const stickOf = (glb: ReturnType<typeof readGlb>, face: Readonly<Record<string, number>>, pose: OwnPose | null = null) => {
   const part = glb.parts.get("toothpick")!;
   const prim = part.primitives[0]!;
   const at = rideOf(part.translation, rideMOf(part.extras) ?? {}, face);
   const Q = posed(prim, face);
   const n = Q.length / 3;
+  if (pose) {
+    const c = Math.cos(pose.turnZRad);
+    const s = Math.sin(pose.turnZRad);
+    for (let i = 0; i < n; i++) {
+      const x = Q[i * 3]!;
+      const y = Q[i * 3 + 1]!;
+      Q[i * 3] = c * x - s * y;
+      Q[i * 3 + 1] = s * x + c * y;
+    }
+    for (let k = 0; k < 3; k++) at[k]! += pose.offsetM[k]!;
+  }
   for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) Q[i * 3 + k]! += at[k]!;
   // its middle line: through the middle of its points along their longest spread (20 steps of the power method)
   const mid = [0, 0, 0];
@@ -442,12 +457,18 @@ for (const tier of ["film", "rough"] as const) {
     const UP = [-0.011, 0.999, 0.034];
     const seen = (v: readonly number[]) => [v[0]! * ACROSS[0]! + v[1]! * ACROSS[1]! + v[2]! * ACROSS[2]!, v[0]! * UP[0]! + v[1]! * UP[1]! + v[2]! * UP[2]!];
 
+    // The stick is read at the faces' own pose, as the page draws it (lead's B3803 (1)): the pose is taken from the faces'
+    // file (src/faces/names.ts, OWN_POSE) where that file has one, and no number of it stands here; where the file has
+    // none the stick is read as the head file lays it, and the print says which.
+    const FACES_OWN_POSE: OwnPose | null = (facesNames as unknown as { OWN_POSE?: Record<string, OwnPose> }).OWN_POSE?.Vince ?? null;
+
     it.skipIf(!there)("the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them", () => {
       const seat = seatOfTheStick();
       if (!seat) return;
+      console.log(`faces: Vince's ${tier} head, the toothpick's four cells are read ${FACES_OWN_POSE ? `at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (${FACES_OWN_POSE.offsetM.map(mm).join(", ")}) mm, turned ${((FACES_OWN_POSE.turnZRad * 180) / Math.PI).toFixed(1)} degrees about z)` : "as the head file lays the stick (src/faces/names.ts has no OWN_POSE in this tree)"}`);
       const rows: Record<string, { thick: boolean; outside: boolean; slope: boolean }> = {};
       for (const [name, f2] of Object.entries(F2S_STICK)) {
-        const stick = stickOf(seat.glb, f2.face);
+        const stick = stickOf(seat.glb, f2.face, FACES_OWN_POSE);
         const P = posed(seat.prim, f2.face);
         let left = seat.rim[0]!;
         let right = seat.rim[0]!;
