@@ -7,9 +7,10 @@
 // The rows read the sound's log itself (world.sound.events), in a night: the use is given to the shop's engine as
 // its system gives it (useItem), and the log is read after the tick has run.
 import { describe, expect, it } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+import { makeWorldTake, startNight } from "../src/capture/worldtake";
 import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { ItemUseAction } from "../src/shop/items";
+import { TUNING } from "../src/sound/tuning";
 
 const RUN_TICKS = 60;
 const ROWS: readonly (readonly [string, string, readonly ItemUseAction[], ItemUseAction])[] = [
@@ -201,5 +202,184 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
     expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
     expect(causes, told).toEqual(["night ended"]);
+  });
+
+  // A TAKE NAMED LONGER THAN ITS GAG (the lead's B3586 (1), Dec 8, 2026). The shop ends its loops on the last tick of
+  // a gag's own length because a gag's night says no end of its own (B3553 (1), B3554 (b)); the world does not tell
+  // the shop how long a take is. A take of the gag's preset may be named longer than the gag (MEASURED Dec 8, 2026,
+  // 5:15 AM MT, from the records committed under pipeline/look/bench: stills of the film tier of the preset
+  // shop.lighter at tick 4,440, the gag buy.lighter being 1,140 ticks). In such a take the night goes on, and a
+  // loop whose source still runs must sound on: it is asked for again on the tick after the gag's last, under the
+  // same key, and what made it run is not changed (the tape plays on, the flare burns on).
+  const PAST_THE_GAG_TICKS = 300;
+  it.each([
+    ["use.boombox.play", "tape.hiss", null],
+    ["use.flare.strike", "flare.burn", { item: "flare", kind: "strike" }],
+  ] as const)("the gag %s in a take named longer than the gag: %s, stopped on the gag's last tick (cause night ended), is asked for again on the next tick under the same key, and is not stopped again while its source runs (B3586 (1))", (name, id, lateUse) => {
+    const ticks = SHOP_GAGS[name]!.seconds * 60;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    const tickBefore = world.tick;
+    const shop = night.set.shop.engine();
+    // The flare of its own gag has burnt down before the gag's end (20 s of the gag's 40): it is struck again
+    // 60 ticks before the gag's last tick, so that it burns across it.
+    for (let t = 0; t < ticks; t++) {
+      if (lateUse !== null && t === ticks - 60) shop.useItem(lateUse);
+      night.engine.step(1);
+    }
+    const runsAtTheGagsEnd = id === "tape.hiss" ? world.shop.boomboxPlaying : shop.recovery.room.flareLitUntilTick !== null;
+    for (let t = 0; t < PAST_THE_GAG_TICKS; t++) night.engine.step(1);
+    const runsAfter = id === "tape.hiss" ? world.shop.boomboxPlaying : shop.recovery.room.flareLitUntilTick !== null;
+    const all = world.sound.events.filter((e) => e.id === id).map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    // The rows from the last play row before the gag's end on.
+    const from = all.map((r) => r.action === "play" && r.tick < ticks - 1).lastIndexOf(true);
+    const rows = all.slice(Math.max(0, from));
+    const told = `the gag's own length is ${ticks} ticks, the take ${ticks + PAST_THE_GAG_TICKS}; its source ran at the gag's end: ${runsAtTheGagsEnd}, and ${PAST_THE_GAG_TICKS} ticks after: ${runsAfter}; in the sound's log from its last play row before the gag's end: ${rows.map((r) => `${id} ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || `no ${id} row`}`;
+    console.log(`MEASURED ${told}`);
+    expect(runsAtTheGagsEnd, told).toBe(true);
+    expect(runsAfter, `${told}; what made it run is to run on`).toBe(true);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop", "play"]);
+    expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
+    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
+    expect(rows[2]!.tick - rows[1]!.tick, told).toBe(1);
+    expect(rows[2]!.loop, told).toBe(true);
+    expect(rows[2]!.key, told).toBe(rows[0]!.key);
+  });
+
+  // A STOP ROW OF THE SHOP SAYS ITS FADE (the lead's B3593 (2), passed by the sound's owner Dec 8, 2026, 5:31 AM MT:
+  // "his stop rows through quiet, 3 ticks, or fadeTicks on his hook ... so the log says what plays"). The sound's
+  // own stop (quiet, src/sound/log.ts) writes max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks: 3 at 0.05 s and
+  // 60 ticks. The shop's stop rows are to carry the same, read from the sound's number, not written again here.
+  // MEASURED by the sound's owner on a038994d over the 125 gags: every stop row of the shop held fadeTicks 0, so
+  // the player ended each voice in 0 s.
+  const STOPS: readonly (readonly [string, readonly ItemUseAction[], readonly ItemUseAction[]])[] = [
+    ["tape.hiss", [{ item: "boombox", kind: "play" }], [{ item: "boombox", kind: "stop" }]],
+    ["tape.music", [{ item: "boombox", kind: "play" }], [{ item: "boombox", kind: "stop" }]],
+    ["ext.blast", [{ item: "extinguisher", kind: "pull_pin" }, { item: "extinguisher", kind: "squeeze", men: [] }], [{ item: "extinguisher", kind: "release" }]],
+    ["clip.buzz", [{ item: "clippers", kind: "switch_on" }], [{ item: "clippers", kind: "switch_off" }]],
+    ["clip.cut", [{ item: "clippers", kind: "switch_on" }, { item: "clippers", kind: "cut", man: "Vince", zone: "hair" }], [{ item: "clippers", kind: "left_hair" }]],
+    ["flare.burn", [{ item: "flare", kind: "strike" }], [{ item: "extinguisher", kind: "pull_pin" }, { item: "extinguisher", kind: "squeeze", men: [] }, { item: "extinguisher", kind: "release" }]],
+    ["spray.stream", [{ item: "hairspray", kind: "spray", men: [], stream: true }], []],
+  ];
+  it.each(STOPS)("%s: the stop row the shop writes carries the sound's own stop fade, max(1, round(TUNING.stopFadeSeconds x tickHz)) ticks, and no stop row of the shop is a cut in 0 ticks (B3593 (2))", (which, starts, ends) => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const id = which === "tape.music" ? night.engine.ctx.config.music.tape.id : which;
+    const want = Math.max(1, Math.round(TUNING.stopFadeSeconds * night.engine.ctx.config.clock.tickHz));
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    for (const use of starts) shop.useItem(use);
+    night.engine.step(RUN_TICKS);
+    for (const use of ends) shop.useItem(use);
+    night.engine.step(RUN_TICKS);
+    const stops = world.sound.events.slice(logBefore).filter((e) => e.id === id && e.action === "stop").map((e) => ({ tick: e.tick - tickBefore, key: e.key, fadeTicks: e.fadeTicks }));
+    const told = `the sound's stop fade is ${TUNING.stopFadeSeconds} s, ${want} ticks; in the sound's log: ${stops.map((r) => `${id} stop on tick ${r.tick}, key ${r.key}, fadeTicks ${r.fadeTicks}`).join("; ") || `no stop row of ${id}`}`;
+    console.log(`MEASURED (${which}) ${told}`);
+    expect(stops.length, told).toBeGreaterThanOrEqual(1);
+    for (const r of stops) expect(r.fadeTicks, told).toBe(want);
+  });
+  // The stop rows the night's end and a gag's last tick write carry it too.
+  it("the stop rows written when the night is over and on a gag's last tick carry the sound's own stop fade (B3593 (2))", () => {
+    const want = Math.max(1, Math.round(TUNING.stopFadeSeconds * 60));
+    const left = startNight({ preset: "night.later", seed: 1987, script: [{ tick: 90, moves: [{ do: "leave" }] }] });
+    left.engine.step(30);
+    left.set.shop.engine().useItem({ item: "flare", kind: "strike" });
+    left.engine.step(300);
+    const name = "use.boombox.play";
+    const gag = startNight({ preset: presetOfGag(name) });
+    for (let t = 0; t < SHOP_GAGS[name]!.seconds * 60; t++) gag.engine.step(1);
+    const stops = [...left.engine.world.sound.events.filter((e) => e.id === "flare.burn"), ...gag.engine.world.sound.events.filter((e) => e.id === "tape.hiss")].filter((e) => e.action === "stop").map((e) => ({ id: e.id, tick: e.tick, fadeTicks: e.fadeTicks }));
+    const told = `the sound's stop fade is ${want} ticks; ${stops.map((r) => `${r.id} stop on tick ${r.tick}, fadeTicks ${r.fadeTicks}`).join("; ") || "no stop row"}`;
+    console.log(`MEASURED ${told}`);
+    expect(stops.map((r) => r.id), told).toEqual(["flare.burn", "tape.hiss"]);
+    for (const r of stops) expect(r.fadeTicks, told).toBe(want);
+  });
+
+  // THE TAKE TELLS THE SHOP ITS LAST TICK (the lead's B3633, Dec 8, 2026; agreed with the engine's owner):
+  // set.shop.takeEndsAt(lastTick). THE CONVENTION: lastTick is the LAST STEPPED tick of the take, inclusive, as the
+  // world's tick: night.startTick + ticks - 1 for a take of `ticks` ticks (src/core/engine.ts: a step is given
+  // tick = world.tick and world.tick is raised after it, so a take of 1,860 ticks from tick 0 steps ticks 0 to
+  // 1859). night.startTick + ticks is one tick late: no step is ever given it. Told its take's last tick, the shop
+  // writes its loops' stop rows there (cause night ended) and nothing at the gag's own length. A night that is told
+  // nothing (live play, the headset) stays as the rows above have it.
+  it.each([
+    ["300 ticks longer than the gag", 300],
+    ["as long as the gag", 0],
+    ["660 ticks shorter than the gag", -660],
+  ] as const)("the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take %s: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633)", (_name, past) => {
+    const name = "use.boombox.play";
+    const gagTicks = SHOP_GAGS[name]!.seconds * 60;
+    const ticks = gagTicks + past;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    expect(world.tick, "the world stands on the night's start tick before the first step").toBe(night.startTick);
+    night.set.shop.takeEndsAt(night.startTick + ticks - 1);
+    for (let t = 0; t < ticks; t++) night.engine.step(1);
+    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - night.startTick, loop: e.loop, key: e.key, fadeTicks: e.fadeTicks }));
+    const causes = causesOf(night.set.shop.engine(), "tape.hiss");
+    const told = `the gag's own length is ${gagTicks} ticks, the take ${ticks}, its last stepped tick ${ticks - 1} (counted from night.startTick); in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}, fadeTicks ${r.fadeTicks}`).join("; ") || "no tape.hiss row"}; the causes on the shop's stop hooks: ${causes.join(", ") || "none"}; world.shop.boomboxPlaying at the end: ${world.shop.boomboxPlaying}`;
+    console.log(`MEASURED ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(rows[1]!.tick, told).toBe(ticks - 1);
+    expect(causes, told).toEqual(["night ended"]);
+    // Nothing that sounds is changed: the tape is drawn playing on the take's last frame.
+    expect(world.shop.boomboxPlaying, told).toBe(true);
+  });
+
+  it("a night with no gag told its take's last tick (set.shop.takeEndsAt): tape.hiss, still running, gets its stop row on that tick, cause night ended, and a tick told that is already past changes nothing (B3633)", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    const rowsNow = () => world.sound.events.slice(logBefore).filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - tickBefore, key: e.key }));
+    // A tick already stepped: no step is given it again, so nothing is written for it.
+    night.set.shop.takeEndsAt(tickBefore - 1);
+    shop.useItem({ item: "boombox", kind: "play" });
+    night.engine.step(40);
+    const before = rowsNow();
+    night.set.shop.takeEndsAt(tickBefore + 59);
+    night.engine.step(20);
+    const rows = rowsNow();
+    const causes = causesOf(shop, "tape.hiss");
+    const told = `40 ticks with a past tick told: ${before.map((r) => `tape.hiss ${r.action} on tick ${r.tick}`).join("; ") || "no tape.hiss row"}; told tick ${59} and stepped to 60: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ") || "no tape.hiss row"}; causes: ${causes.join(", ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(before.map((r) => r.action), told).toEqual(["play"]);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.tick, told).toBe(59);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(causes, told).toEqual(["night ended"]);
+  });
+
+  // THE SEAM AT A GAG'S LENGTH: NOT MET, by name (the lead's B3605 (2), Dec 8, 2026: "one row, an expected fail by
+  // name, that a take stepped past its gag writes no stop and play pair under one key at the gag's length"). The
+  // shop cannot meet it alone: it is not told how long a take is, so it stops its loops on the gag's last tick and
+  // asks for them again on the next (the rows of B3586 (1) above). The row goes through makeWorldTake, the one place
+  // a take's length is known (the lead's B3633), so it is red on the exact seam. The cure is the engine's owner's:
+  // makeWorldTake tells the shop the take's last stepped tick, set.shop.takeEndsAt(night.startTick + ticks - 1)
+  // (src/capture/worldtake.ts, not the shop's); owed before Phase 7's takes. When that call lands this row passes
+  // and the mark comes off. Its second bar keeps a false cure out (a shop that never stops its loops would write no
+  // pair either): the hiss's last row is its stop on the take's last stepped tick.
+  it.fails("the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: NOT MET (B3605 (2)): no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1", () => {
+    const name = "use.boombox.play";
+    const gagTicks = SHOP_GAGS[name]!.seconds * 60;
+    const ticks = gagTicks + PAST_THE_GAG_TICKS;
+    const take = makeWorldTake({ preset: presetOfGag(name), ticks });
+    const rows = take.sound.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - take.startTick, key: e.key }));
+    const pairs = rows.filter((r, i) => r.action === "stop" && rows[i + 1]?.action === "play" && rows[i + 1]!.key === r.key && rows[i + 1]!.tick - r.tick <= 1);
+    const shopAtTheEnd = take.slices.shop[take.slices.shop.length - 1]![1] as { boomboxPlaying: boolean };
+    const told = `the gag's own length is ${gagTicks} ticks, the take ${take.ticks}, its last stepped tick ${take.ticks - 1} (counted from the take's startTick ${take.startTick}); in the take's sound: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ") || "no tape.hiss row"}; shop.boomboxPlaying in the take's last state: ${shopAtTheEnd.boomboxPlaying}`;
+    console.log(`MEASURED ${told}`);
+    // The tape is to play on, and its hiss with it.
+    expect(take.ticks, told).toBe(ticks);
+    expect(shopAtTheEnd.boomboxPlaying, told).toBe(true);
+    expect(rows[0]?.action, told).toBe("play");
+    expect(pairs, told).toEqual([]);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.tick, told).toBe(take.ticks - 1);
   });
 });
