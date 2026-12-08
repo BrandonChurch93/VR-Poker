@@ -75,9 +75,39 @@ describe("a sound asked for before its file is here", () => {
     expect(line.onTheWay().filter((f) => f === "sfx/hit.slap.1").length).toBe(1);
   });
 
-  it("with no key starts at its first sample when its file comes, however late: on a line held to 0.35 files a second 14,286 ms after its row, and three rows of one piece start in the same instant (no latest time is set; the lead's to rule)", async () => {
-    const { line, audio, player, events, row, at } = await make();
-    // Three rows of the same piece, half a second apart, while its file is not here.
+  it("with no key and its file here within TUNING.lateSeconds of its row starts at its first sample; a tick past it, it is counted late and not played (a TRIAL for the lead's B3520 (4), not ruled)", async () => {
+    expect(TUNING.lateSeconds).toBe(0.25);
+    const lastTick = 1 + 1 + TUNING.lateSeconds * config.clock.tickHz;
+    {
+      // Read in the last tick that is on time: 15 ticks after the tick it would have been read in, 0.25 s.
+      const { line, audio, player, events, row, at } = await make();
+      events.push(row({ tick: 1, id: "hit.slap" }));
+      at(2);
+      expect(player.stats().waitingForFile).toBe(1);
+      await line.carry(5);
+      audio.advance(TUNING.lateSeconds);
+      at(lastTick);
+      const stats = player.stats();
+      expect([stats.started, stats.notLoaded, stats.late, stats.waitingForFile]).toEqual([1, 0, 0, 0]);
+      expect(audio.starts.map((s) => s.started?.offset)).toEqual([0]);
+    }
+    {
+      // One tick later: late by the same rule as a row whose file was here all along (`play`).
+      const { line, audio, player, events, row, at } = await make();
+      events.push(row({ tick: 1, id: "hit.slap" }));
+      at(2);
+      await line.carry(5);
+      audio.advance(TUNING.lateSeconds + 1 / config.clock.tickHz);
+      at(lastTick + 1);
+      const stats = player.stats();
+      expect([stats.started, stats.notLoaded, stats.late, stats.waitingForFile]).toEqual([0, 0, 1, 0]);
+      expect(stats.lateRows.map((r) => [r.id, r.tick, r.why])).toEqual([["hit.slap", 1, "came too late"]]);
+      expect(audio.starts.length).toBe(0);
+    }
+  });
+
+  it("with no key and its file 14,286 ms behind its row (a line held to 0.35 files a second) is not played: three rows of one piece half a second apart are each counted late, none starts, and the file is loaded for the next asking (the TRIAL; before it all three started in one instant)", async () => {
+    const { line, audio, loader, player, events, row, at } = await make();
     events.push(row({ tick: 1, id: "hit.slap" }));
     at(2);
     events.push(row({ tick: 31, id: "hit.slap" }));
@@ -85,22 +115,28 @@ describe("a sound asked for before its file is here", () => {
     events.push(row({ tick: 61, id: "hit.slap" }));
     at(62);
     expect(player.stats().started).toBe(0);
-    expect(player.stats().waitingForFile).toBe(3);
     const before = line.ms();
     await line.carry(5);
     const waitedMs = line.ms() - before;
     expect(Math.round(waitedMs)).toBe(14286);
     const ticks = Math.round((waitedMs / 1000) * config.clock.tickHz);
+    expect(ticks).toBe(857);
     audio.advance(waitedMs / 1000);
     at(62 + ticks);
     const stats = player.stats();
-    expect([stats.started, stats.notLoaded, stats.late, stats.waitingForFile]).toEqual([3, 0, 0, 0]);
-    // Each from its first sample, and all three at the one time of the audio's clock.
-    expect(audio.starts.map((s) => s.started?.offset)).toEqual([0, 0, 0]);
-    expect(new Set(audio.starts.map((s) => s.started?.when)).size).toBe(1);
-    // The same row with its file here is counted late after TUNING.lateSeconds and not played.
-    expect(TUNING.lateSeconds).toBe(0.25);
-    expect(ticks).toBe(857);
+    expect([stats.started, stats.notLoaded, stats.late, stats.waitingForFile]).toEqual([0, 0, 3, 0]);
+    expect(stats.lateRows.map((r) => [r.id, r.tick, r.why])).toEqual([
+      ["hit.slap", 1, "came too late"],
+      ["hit.slap", 31, "came too late"],
+      ["hit.slap", 61, "came too late"],
+    ]);
+    expect(audio.starts.length).toBe(0);
+    // The asking was not lost on the loader: the next row of the piece finds its file and plays on time.
+    expect(loader.fileState("hit.slap")).toBe("loaded");
+    events.push(row({ tick: 62 + ticks, id: "hit.slap" }));
+    at(63 + ticks);
+    expect(player.stats().started).toBe(1);
+    expect(audio.starts.map((s) => s.started?.offset)).toEqual([0]);
   });
 
   it("under a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1)", async () => {
