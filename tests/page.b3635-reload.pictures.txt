@@ -46,5 +46,7 @@ was being drawn came back about a picture's length later (63.5 s over the pictur
 Which of the two holds the page's thread until the picture is done: UNKNOWN.
 
 THE MEN'S SIX SWITCHES
-  film with all six at 0 together: NOT READ at the time of this writing (the read is running; its seconds are
-  written here in the next commit). One at a time was not read.
+  film with all six at 0 together (MEASURED 8:25 to 8:31 AM MT; written 8:31 AM MT): 65.72, 63.26 s a picture,
+  290 draws and 1,714,782 triangles a sample: inside the 61.95 to 65.78 s of film as built, so nothing these
+  two pictures can tell apart. Whether each of the six took hold in the picture was not looked at. One at a
+  time was not read.
