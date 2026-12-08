@@ -9,13 +9,19 @@ distance in px from a px of one still's edge to the nearest px of the other stil
 that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers.
 With a sixth word (lead's B3121 (7): a corner trial with the limit lifted inside the two corner boxes alone) the bar is
 read on the px of the edges outside the boxes named, and the shift inside the boxes is written beside it with no bar;
-the boxes are written into the record."""
+the boxes are written into the record.
+With a seventh word, a JSON of {outline's name: px} (lead's B3316 (1): where a point of the line hangs and the mend is
+meant to move it, the outline of the skin before the line may read up to 6.0 px inside the box x 557 to 576 of the still,
+on both tiers; outside it 2.0 stands; the first outline stays 2.0 everywhere): an outline named there is read outside
+the boxes against the bar and inside the boxes against the px named; an outline not named there is read whole against
+the bar, the boxes or no."""
 import sys, json, numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, binary_erosion
 CUT = (400, 330, 880, 690); BAR = 2.0
 before, trial, outp, commit, changes = sys.argv[1:6]
 BOXES = json.loads(sys.argv[6]) if len(sys.argv) > 6 else []
+INBAR = json.loads(sys.argv[7]) if len(sys.argv) > 7 else None
 
 
 def masks(work, tier):
@@ -51,10 +57,12 @@ for t in ('film', 'rough'):
     if BOXES:
         box = inside(a0.shape)
         for k, (m0, m1) in (('allTheSkinAgainstTheMouthsParts', (a0, a1)), ('theSkinBeforeTheLine', (b0, b1))):
-            rows[t][k]['shiftPxOfTheWholeOutline'] = rows[t][k]['shiftPx']; rows[t][k]['shiftPxInsideTheBoxesNoBar'] = shift(m0, m1, box); rows[t][k]['shiftPx'] = shift(m0, m1, ~box)
+            if INBAR is None: rows[t][k]['shiftPxOfTheWholeOutline'] = rows[t][k]['shiftPx']; rows[t][k]['shiftPxInsideTheBoxesNoBar'] = shift(m0, m1, box); rows[t][k]['shiftPx'] = shift(m0, m1, ~box)
+            elif k in INBAR: rows[t][k]['shiftPxOfTheWholeOutline'] = rows[t][k]['shiftPx']; rows[t][k]['shiftPxInsideTheBoxes'] = shift(m0, m1, box); rows[t][k]['barPxInsideTheBoxes'] = INBAR[k]; rows[t][k]['shiftPx'] = shift(m0, m1, ~box)
     for k, v in rows[t].items():
         if v['shiftPx'] is None or v['shiftPx'] > BAR: over.append('%s %s: %s px against %s' % (t, k, v['shiftPx'], BAR))
-rec = {'what': __doc__.split('\n', 2)[2].strip().replace('\n', ' '), 'commit': commit, 'changes': 'zero +changes' if str(changes) == '0' else '%s +changes' % changes, 'headMirrored': False, 'cutPx': CUT, 'barPx': BAR, **({'theBarIsReadOutsideTheseBoxesPx': BOXES} if BOXES else {}),
+        if 'barPxInsideTheBoxes' in v and (v['shiftPxInsideTheBoxes'] is None or v['shiftPxInsideTheBoxes'] > v['barPxInsideTheBoxes']): over.append('%s %s inside the boxes: %s px against %s' % (t, k, v['shiftPxInsideTheBoxes'], v['barPxInsideTheBoxes']))
+rec = {'what': __doc__.split('\n', 2)[2].strip().replace('\n', ' '), 'commit': commit, 'changes': 'zero +changes' if str(changes) == '0' else '%s +changes' % changes, 'headMirrored': False, 'cutPx': CUT, 'barPx': BAR, **({'theBarIsReadOutsideTheseBoxesPx': BOXES} if BOXES else {}), **({'barsPxInsideTheBoxesByOutline': INBAR} if INBAR is not None else {}),
        'laugh': 'starts at tick 1,200, the still stands 60 ticks on; whether a blink stands in it: UNKNOWN', 'rows': rows, 'notMet': over}
 json.dump(rec, open(outp, 'w'), indent=1)
-print('outline_px:', 'NOT MET: ' + '; '.join(over) if over else 'MET', {t: {k: v['shiftPx'] for k, v in rows[t].items()} for t in rows})
+print('outline_px:', 'NOT MET: ' + '; '.join(over) if over else 'MET', {t: {k: [v['shiftPx']] + ([v['shiftPxInsideTheBoxes']] if 'shiftPxInsideTheBoxes' in v else []) for k, v in rows[t].items()} for t in rows})
