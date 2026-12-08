@@ -253,7 +253,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const LAUGH_CLIPS = "donnie.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `donnie.act.${line}.1`));
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
-  let laughOverBody: LaughOverBody | null | undefined;
+  // The laugh's overlay is made here, at his making (the lead's B3772 (1), Dec 8, 2026): its home pose is read outside
+  // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
+  const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
@@ -617,7 +619,6 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // The laugh pose the drawn pose still holds a share of (a going-over out of the laugh: src/scenes/men/drawn.ts).
         const was = (drawn as { from?: { name: string; step: number }; mix?: number });
         const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
-        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
         laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
       }
     }

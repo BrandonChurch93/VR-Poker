@@ -16,6 +16,16 @@
 //       (the every-tick hash of the bones on seeds 2 and 3 is a print beside this file, not a row of it);
 //   (c) the build's ms in one draw stands in the title as a number, no bar.
 //
+// WITH THE HOME POSE READ AT THE MAN'S MAKING and each laugh step read when it is first laid (the lead's B3772 (1),
+// road (i)), MEASURED Dec 8, 2026, 9:08 to 9:12 AM MT, both tiers the same counts: laugh poses a drawer hands the
+// overlay to take off, each time a laugh is laid: Donnie 0 or 1 on every one of 120, 92 and 60 times (seeds 2, 1987,
+// 3); Sal 0 or 1 on 92 of 92 (seed 2), 2 on 24 of 152 (seed 1987), 2 on 12 of 260 (seed 3). The most poses in one
+// draw: Donnie 2 on all three; Sal 2 on seeds 2 and 3 and 3 ON SEED 1987 (tick 25,044: two laugh poses of his blend
+// chain taken off and the step laid, none of the three read before; 0.4 ms rough, 0.5 ms film in them). The lead's
+// B3791 (1): "Donnie's rows land green; Sal's row on seed 1987 stands red by name (3 poses against 2, 0.5 ms at
+// most) with the number in its title; no bar moved." So two rows of this file are red by name: rough and film,
+// Sal, seed 1987.
+//
 // The read: night.first seeds 2, 1987 and 3 (the lead's B3791 (1): "The row reads all three seeds"), each tier,
 // stepped whole; Sal and Donnie are drawn on every tick on which a laugh may be laid over (`laidOverOf` of the
 // man's slice is not null), which is every draw that can touch the overlay. The
@@ -158,8 +168,10 @@ const MS: Record<Man, string> = {
   Donnie: " (no bar: the whole build in one draw 151 poses, 1.3 to 3.2 ms on six reads)",
 };
 
-/** Rows that stand red by name, by the lead's ruling, with their number (none before the mend: every pose row is red then). */
-const RED: Record<string, string> = {};
+/** Rows that stand red by name, by the lead's ruling, with their number. */
+const RED: Record<string, string> = {
+  "1987 Sal": "; RED BY NAME, the lead's B3791 (1): 3 poses against 2 in the draw of tick 25,044, 0.4 ms rough and 0.5 ms film in them on the read of 9:10 AM MT, Dec 8, 2026 (the two laugh poses of his chain taken off and the step laid, none read before); the bar is not moved",
+};
 
 for (const seed of SEEDS) describe(`B3717 (3), B3754, B3791 (1): what the laugh's overlay asks of a draw (night.first seed ${seed}, Sal and Donnie drawn on every tick where a laugh may be laid over)`, () => {
   for (const tier of TIERS) {

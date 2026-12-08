@@ -113,9 +113,10 @@ export const wholeLaughTurns = (
 };
 
 /**
- * Reads the laugh clips' turns of the trunk against the home pose and makes the body's part of the overlay.
- * `pose` writes a performance's step on every bone (the file's pose alone); the bones are left as they were.
- * Null: the body has not the bones.
+ * Makes the body's part of the overlay: the laugh clips' turns of the trunk against the home pose. The home pose is
+ * read HERE, where the overlay is made (a drawer makes it at the man's making, outside any draw), and a step's turns
+ * the first time that step is asked (below). `pose` writes a performance's step on every bone; the bones are left
+ * as they were after each read. Null: the body has not the bones.
  */
 export const makeLaughOver = (
   man: LaughOverMan,
@@ -127,8 +128,38 @@ export const makeLaughOver = (
   const trunk = TRUNK.map((n) => bone(n));
   const arms = (["L", "R"] as const).map((side) => ({ side, upper: bone(`upper_arm_${side}`), fore: bone(`forearm_${side}`), hand: bone(`hand_${side}`) }));
   if (trunk.some((b) => !b) || arms.some((a) => !a.upper || !a.fore || !a.hand)) return null;
-  const turns = wholeLaughTurns(man, pose, laughs, home);
-  if (!turns) return null;
+  // THE TURNS ARE READ AS THEY ARE LAID (the lead's B3717 (3), B3754, B3772 (1), Dec 8, 2026). The whole build in the
+  // first draw that lays a laugh over (the home pose and every step of every laugh clip: Sal 216 poses through his
+  // guarded pose, 39.2 to 61.1 ms in that one draw on six reads; Donnie 151 poses, 1.3 to 3.2 ms) is not made any
+  // more: the home pose is read where the overlay is made, and a step's turns the first time that step is laid or
+  // taken off, with the same `pose` and the same sums as `wholeLaughTurns`, the bones put back as they stood.
+  // tests/men.laughbuild holds the count of poses a draw and the turns against the whole build's, bit for bit.
+  const turns = new Map<string, (THREE.Quaternion[] | undefined)[]>();
+  for (const [name, steps] of laughs) turns.set(name, new Array<THREE.Quaternion[] | undefined>(Math.max(0, Math.floor(steps))));
+  const stood = man.bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  /** The trunk's turns of one posed step, read between the bones kept and put back. */
+  const read = <T>(name: string, step: number, of: () => T): T => {
+    man.bones.forEach((o, i) => {
+      stood[i]!.p.copy(o.position);
+      stood[i]!.q.copy(o.quaternion);
+      stood[i]!.s.copy(o.scale);
+    });
+    pose(name, step);
+    const got = of();
+    man.bones.forEach((o, i) => {
+      o.position.copy(stood[i]!.p);
+      o.quaternion.copy(stood[i]!.q);
+      o.scale.copy(stood[i]!.s);
+    });
+    man.root.updateMatrixWorld(true);
+    return got;
+  };
+  const ref = read(home.name, home.step, () => trunk.map((b) => b!.quaternion.clone().invert()));
+  const rowOf = (name: string, at: number): THREE.Quaternion[] | null => {
+    const rows = turns.get(name);
+    if (!rows || !Number.isInteger(at) || at < 0 || at >= rows.length) return null;
+    return (rows[at] ??= read(name, at, () => trunk.map((b, i) => ref[i]!.clone().multiply(b!.quaternion))));
+  };
   const _q = new THREE.Quaternion();
   const none = new THREE.Quaternion();
   const held = [...trunk, ...arms.flatMap((a) => [a.upper, a.fore, a.hand])].map((b) => ({ b: b!, q: new THREE.Quaternion() }));
@@ -146,7 +177,7 @@ export const makeLaughOver = (
       const rows = turns.get(name);
       if (!rows || rows.length === 0 || size === 0 || !Number.isFinite(size)) return;
       const at = clamped ? Math.min(rows.length - 1, Math.max(0, Math.floor(step))) : ((Math.floor(step) % rows.length) + rows.length) % rows.length;
-      const row = rows[at]!;
+      const row = rowOf(name, at)!;
       const share = Math.min(1, Math.abs(size));
       trunk.forEach((b, i) => {
         _q.copy(none).slerp(row[i]!, share);
@@ -191,7 +222,7 @@ export const makeLaughOver = (
       self.back();
       return 0;
     },
-    turnsAt: (name, step) => turns.get(name)?.[step] ?? null,
+    turnsAt: (name, step) => rowOf(name, step),
   };
   return self;
 };
