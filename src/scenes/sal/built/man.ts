@@ -26,7 +26,7 @@ import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type C
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
-import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -2243,8 +2243,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
     if (!servePlan) {
-      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
-      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
+      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
+      // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
+      // goes on his body's whole steps alone.
+      const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+      const way =
+        moneyWay.length === 0
+          ? moneyWay
+          : moneyWay
+              .filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))
+              .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
+              .filter((m) => m.share > 0)
+              .sort((x, y) => y.share - x.share);
       if (way.length === 0 || clearBones.length === 0) {
         if (sipRig.clearRightStandingProps(safeWorld)) {
           wristGuard.apply();
