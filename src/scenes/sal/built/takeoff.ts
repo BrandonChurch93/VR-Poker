@@ -161,6 +161,19 @@ export const takeOffPlanAtAge = (
     };
   };
 
+  // B3714 (2b), (2c): the take-off's one hold; the same on every tick. It is solved with the thing where he
+  // has it at the start of the way back over the rail, turned as it lay: a place his arm reaches whole. At the
+  // touch the arm may fall short of the hold's target (the clippers at z +0.16: 24 to 26 mm), and a hold solved
+  // there is a hold for a hand that is not where it carries.
+  const heldCenter: Vec3 = [pRailStart[0] - (pTouch[0] - snap.restP[0]), pRailStart[1], pRailStart[2] - (pTouch[2] - snap.restP[2])];
+  const heldTarget = holdTargetFor(heldCenter, snap.kindName, side);
+  const heldAs: NonNullable<ServePlan["heldAs"]> = {
+    target: heldTarget,
+    thingCenter: heldCenter,
+    thingQuat: snap.restQ,
+    leanRad: leanForTarget(heldTarget, (6 * Math.PI) / 180),
+  };
+
   // 1. Reach from rest to touch (0 <= age < 48).
   if (age < TAKE_OFF_TICKS.touch) {
     const u = smoothstep01(age / TAKE_OFF_TICKS.touch);
@@ -183,7 +196,7 @@ export const takeOffPlanAtAge = (
       leanRad: reachLeanRad * u,
       carrying: false,
       underTable: false,
-      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW), heldAs } : {}),
     };
   }
 
@@ -199,6 +212,7 @@ export const takeOffPlanAtAge = (
       carrying: false,
       underTable: false,
       grip: makeGrip(snap.restP, snap.restQ, 0.5 + 0.5 * u),
+      heldAs,
     };
   }
 
@@ -241,6 +255,7 @@ export const takeOffPlanAtAge = (
       carrying: true,
       underTable: false,
       grip: makeGrip(thingCenter, thingQuat, 1),
+      heldAs,
     };
   }
 
@@ -274,7 +289,9 @@ export const takeOffPlanAtAge = (
     }
 
     const leanRad = leanForTarget(target, (leanDeg * Math.PI) / 180);
-    const gripW = age < 190 ? 1 : 1 - smoothstep01((age - 190) / 6);
+    // B3714 (2c): the letting go is six even ticks. Eased at both ends, its middle ticks took 24 hundredths of
+    // the fingers' whole way each (23 mm at a fingertip); even, each takes a sixth.
+    const gripW = age < 190 ? 1 : 1 - clamp((age - 190) / 6, 0, 1);
     return {
       phase: "reaching_under",
       side,
@@ -283,7 +300,7 @@ export const takeOffPlanAtAge = (
       leanRad,
       carrying: true,
       underTable: age >= 162,
-      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW), heldAs } : {}),
     };
   }
 
@@ -380,7 +397,15 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
         rewind = null;
         const liveThing = findThing(things, takeOff.thing);
         if (!active || active.thingId !== takeOff.thing || active.since !== takeOff.since) {
-          const restP: Vec3 = liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32];
+          // B3753 (3): a tracker that first sees the take-off after the touch (a man joined anew, a take cut, a
+          // replay from a tick) reads where the thing stood from what the table keeps on it from the touch on
+          // (data.takeX, takeY, takeZ; as `takeOffLeanAt` below), not from where the hand has carried it to.
+          const d = liveThing?.data;
+          const kept: Vec3 | null =
+            d && d.takeSince === takeOff.since && [d.takeX, d.takeY, d.takeZ].every((v) => typeof v === "number" && Number.isFinite(v))
+              ? [Number(d.takeX), Number(d.takeY), Number(d.takeZ)]
+              : null;
+          const restP: Vec3 = kept ?? (liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32]);
           const restQ: Quat = liveThing ? [liveThing.q[0], liveThing.q[1], liveThing.q[2], liveThing.q[3]] : [0, 0, 0, 1];
           const kindName = liveThing ? liveThing.kind : "glass";
           const side: ServeSide = restP[0] < 0 ? "R" : "L";
