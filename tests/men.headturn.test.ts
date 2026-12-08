@@ -176,9 +176,18 @@ const PIN_WIDTH_RAD = 0.005;
 //     seed 3 Vince:    0.1727 (measured 0.1763, tick 15,304, show his cards)
 //     seed 2 Donnie:   0.1912 (measured 0.1912, tick 58,392, show his cards, line A9.11)
 //   Sal (reported against 0.60, not pinned): seed 2 0.2334 (tick 17,668), seed 1987 0.2236 (tick 54,972), seed 3 0.2236 (tick 94,468).
+// B3234 (3) & B3278 (1) (Dec 7, 2026): smooth spatial player-look head-yaw share (YOU_LOOK_HEAD_SHARE = 0.96,
+// YOU_LOOK_EYE_COMFORT_YAW_DEG = 2) in src/faces/live.ts eliminates the 8-15 deg sidelong eye turn on "You" looks.
+// Bar 0.30 rad and width 0.005 rad untouched (all six measured <= 0.2860 rad < 0.30 rad).
+// MEASURED on agent/faces-without-cap (silent lengths):
+//   Vince:  seed 2 0.1681 -> 0.2220 (tick 59,484, idle); seed 1987 0.1811 -> 0.2860 (tick 27,900, sip);
+//           seed 3 0.1727 -> 0.2398 (tick 95,972, smooth his jacket).
+//   Donnie: seed 2 0.1912 -> 0.2479 (tick 11,744, sip); seed 1987 0.1903 -> 0.2495 (tick 94,732, sip);
+//           seed 3 0.2055 -> 0.2560 (tick 77,316, idle).
+//   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
-  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
+  Vince: { 2: 0.2220, 1987: 0.2860, 3: 0.2398 },
+  Donnie: { 2: 0.2479, 1987: 0.2495, 3: 0.2560 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
