@@ -10,3 +10,9 @@ Notes and scratch tools of Sal's scene's second builder, put here on the lead's 
     numbers and its sheet's draws.
   - `play6.sh`: the playthrough alone, three and three, for the medians (B3521).
   - `perfile.py`: a count per file from vitest's json. `b446.sh`, `b446.both.sh`: the B446 reads.
+  - `draw5.mjs`, `strip.py`: the strip of the take-off's first six ticks on film from the seat (B3600 (2)).
+  - `zz.arm2.test.ts.txt`, `arm2.sh`, `arm2.py`, `arm2.print.txt`: the fingers' print by tick, seated (B3618 (2)).
+  - `trace6.mjs`, `trace7.mjs`, `trace8.mjs`, `tally.py`, `tally7.py`, `trace_sheet.py`: the collar's trace at
+    tick 124 (B3657 (2)): flat colour by mesh, one light at a time, normals, rays.
+  - `zz.befores.test.ts.txt`: a probe of a man's `befores` at a tick of a night (written, not run: the men's
+    builder's cut answered it).

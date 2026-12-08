@@ -59,6 +59,9 @@ The patch: /tmp/k/thirteen/alias.scratch.patch. serve.ts put back (git status --
 
 ## The fingers' line (serve.ts 1732), scratch print, 5:27-5:31 AM MT
 
+THROWN AWAY (7:33 AM MT): this print was made on a man NOT seated (the scratch left seatSal out). Its numbers
+are not to be used. The seated print is in "The fingers' print, seated" below.
+
 Stage: night.later seed 1987, clippers bought on tick 30, named after 600 ticks and NOT called off (220 ticks:
 the thing table at age 0, air at 62, away at 197); the game's draw; side L. Measure: bone <finger>_3_L in the
 frame of hand_L (its scale 1.0; index_1 to index_3 at rest 71.5 mm), the largest step in one tick.
@@ -73,9 +76,63 @@ Other ticks with a tip over 50 mm in one tick, every cell: age 0 (56-62 mm, four
 two fingers a tick: 119 middle 85, 120 ring 96, 121-123 little 82 each on rough), 195-196 (up to 115.6).
 Scratch: /tmp/k/thirteen/zz.fing.test.ts, fing.sh, fing.log.
 
-## What became of it (5:36 AM MT)
+## What became of it (5:35 AM MT; first written "5:36" without a clock read, B2171 (6))
 
 The arm's three lines: committed on the lead's B3600 (2) as b29d3963 on agent/sal2-arm-first-ticks (the row 6 of 6,
 his hand's largest step 40.5 mm). The row that reads src for the same form: tests/scene.sal.slerp-alias.test.ts,
 5bbea398 on agent/sal2-slerp-alias-row, red by serve.ts:1732 alone. The fingers' line is not mended (its tick grows).
 "The shop's 2,251 against 2,235": dropped by the lead's B3600 (5); its words are held by neither of us.
+
+## The whole Sal set on b29d3963 and the naming (5:58-7:02 AM MT)
+
+MEASURED on b29d3963 (FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run
+tests/scene.sal. tests/world.sal.), alone, 3,182.13 s: 89 files: 86 passed, 3 failed; 425 rows: 407 passed,
+15 expected, 3 failed: tests/scene.sal.collar.browser 7 of 8 ("rough tick 124 right: 419 px over the bar of 80",
+"film tick 124 right: 487 px over the bar of 80"), tests/scene.sal.lid-rim.browser 0 of 1,
+tests/scene.sal.whole-blink.browser 0 of 1. The same three files with serve.ts as in 2279e46a4 (415.33 s): the
+same three rows red with the same words, so b29d3963 adds none. B446's three each alone: table.dealjoin 5 of 5
+(65.51 s), shop.economy-stress 12 of 12 (77.54 s), hands.playthrough 6 of 6 (53.83 s). tsc 0. Named to the joiner
+and the wrist's builder at 7:02 AM MT; the joiner laid it locally as a99dd041 (his 1330).
+Why the three are red on the in-hand line and not on the upper line (git only, no run): 2279e46a4 and 4f4bf408
+part at b932b68c; 2279e46a4 lacks 36b7d5dad and 3a90b6bdf (the lid rim's shade, src/world/lights.ts), 33c957b13
+(Sal's eye turn 30/32, src/faces/live.ts: the whole blink's mend) and my collar mend 0732fc79 / 8667207.
+
+## The collar's trace at tick 124 (B3657 (2)), 7:05-7:29 AM MT, no change made
+
+Tree 8bca9306 (agent/whole-game-upper). Tools: scratch/trace6.mjs (as drawn, each mesh a flat colour, the paint
+with no light, back faces, one light at a time with and without its shadow), trace7.mjs (normals to the eye, the
+flat colours with one mesh left out, rays through 3 px a place), trace8.mjs (a ray through every second px of the
+light piece beside the jaw, by the kinds of the B3387 (2) row), tally.py, tally7.py, trace_sheet.py. The readers'
+cell px are the draw's px less (330, 60) (the sheet's close cells are a 560 x 420 crop at 330, 60 of 1024 x 768).
+1. The dark hole (rough, 1,287 px): sal_jacket 1,070, head 186, sal_body 31; all front faces; room 0. The jacket
+   there is 242 mm behind the light bar: its far side seen through the opening. Lit by man-fill-sal 43.9 Lum,
+   lamp-bounce 20.2, man-top-sal 9.1.
+2. The light bar (rough, 788 px): sal_body's cream; 354 of 396 rays on level faces at 1.066-1.072 m in the file =
+   the collar's upper side. Film's side block: 2,232 of 2,281 rays on level faces of sal_shirt at 1.066-1.088 m.
+   One thing on both tiers; the B3387 (2) row of tests/scene.sal.collar.browser counts it (rough 396, film 553).
+3. The near-black sliver (film, 76 px): sal_jacket, front faces, normal to the eye -0.52, -0.83, -0.18 (it looks
+   down and to the neck); every light 0 but lamp-bounce 4.7 Lum. In the film glb at rest 0 of 19,870 jacket
+   triangles have a normal over 80 degrees from their face: the light, not the mesh. (I first wrote "the jacket's
+   normals on a fold" to the lead and took it back.)
+4. The red-brown strip (rough 311 px, film 915): the head's mesh, the side of his neck, its own paint (96, 59, 59
+   and 106, 66, 69 with no light); film: man-top-sal's shadow takes 26 of 80 Lum.
+Lights at that tick (both tiers): man-top-sal 6.2, man-fill-sal 1.88, the other men's four, lamp 4.107, neon 11.94,
+fill (hemisphere, ground #120c08) 1.5, lamp-bounce (hemisphere, ground #000000) 1.176. Shadows: rough the lamp
+alone; film the three man-top lights and the lamp.
+The two blind readers (ka7, vq7) on sheet_b3497_3 (A as it stands, B the rim raised, C raised with shoulders): no
+form carried over A (the lead's B3657 (1)); the two red rows of tests/scene.sal.collar-stand stay where they are.
+
+## The fingers' print, seated (B3618 (2)), 7:31-7:33 AM MT
+
+scratch/zz.arm2.test.ts.txt (run as tests/zz.arm2.test.ts by arm2.sh; seatSal called), arm2.py, arm2.print.txt.
+On b29d3963, a whole take-off of 220 ticks, clippers, night.later seed 1987, side L; fingertip = <finger>_3_L in
+hand_L's frame. As it stands (serve.ts 1732 aliased): ages 40-59 every fingertip 0.0 mm and every finger bone
+0.0 deg while the share runs 0 to 0.990 (the aliased slerp gives back its start); age 60 rough 99.4 mm (thumb),
+film 101.6 (ring). Cloned: ages 41-59 the blend runs (largest tick 7.9 mm at age 44; 76.7 mm and 59.6 deg in
+all), age 60 rough 115.4 mm (middle), film 132.7 (ring). The start (chain.savedQ, the clip's turns, serve.ts
+1718-1723) is held; the END (GRIP_BASE_CURLS, 1726-1727) is not the solved hold he takes at age 60 (carrying,
+enforceClearance). After age 60 the solved hold itself steps: rough ages 61-66: 47.0, 55.9, 34.3, 35.7, 25.9,
+75.4 mm; film 33.0, 12.1, 9.6, 21.1, 38.3, 69.4. A fingertip over 50 mm in a tick: rough ages 0, 60, 62, 66, 68,
+82, 162, 195, 196; film 0, 60, 66, 67, 196. The hand in the room: one tick of 51.9 mm at age 16 (15.8, 17.5,
+18.7, 51.9, 19.6 around it), where the arm's share reaches 1 and the glass guard lets the target go; the same on
+2279e46a4. No row, no bar, no clone laid (the lead's B3618 (2)).
