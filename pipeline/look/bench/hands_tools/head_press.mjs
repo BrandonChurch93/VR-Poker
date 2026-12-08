@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // node pipeline/look/bench/hands_tools/head_press.mjs --out <folder> [--tier rough] [--man Sal] [--preset night.later] [--seed 1987] [--hold 40] [--places crown,temple,nape]
+// (--places takes brow too: on the seat's side of his crown, half way round the skin from the crown toward the seat,
+// the palm laid on the skin there and the fingers up it; not in the list unless named.)
 // The page's own code: the right wrist is led by scripted inputs (the page's own vrPoker.hands) to a place 30 mm
 // inside the skin of the ellipsoid world.men.<man>.headDrawn, at the crown, at the temple on the seat's side and at
 // the nape, as tests/hands.head-drawn.test.ts leads it (20 ticks to get there, the place following headDrawn as
@@ -57,17 +59,36 @@ const press = async (page, place, again) =>
     const rest = [0, 1, 2].filter((i) => i !== crown);
     const nape = most(outward, rest);
     const temple = rest.find((i) => i !== nape);
-    const axis = place === "crown" ? crown : place === "nape" ? nape : temple;
-    const sign = Math.sign(dot(axes[axis], place === "crown" ? up : place === "nape" ? outward : seat)) || 1;
-    const lineOf = (hd) => rot(hd.q, [0, 1, 2].map((i) => (i === axis ? sign : 0)));
+    const axis = place === "crown" || place === "brow" ? crown : place === "nape" ? nape : temple;
+    const sign = Math.sign(dot(axes[axis], place === "crown" || place === "brow" ? up : place === "nape" ? outward : seat)) || 1;
+    // the brow: on the seat's side of his crown, half way round the skin from the crown toward the seat (the lead's
+    // B3258, 2b), the palm laid on the skin there and the fingers up it, so the back of the hand faces the seat
+    const brow = place === "brow";
+    const fore = most(seat, rest);
+    const foreSign = Math.sign(dot(axes[fore], seat)) || 1;
+    const own = [0, 1, 2].map((i) => (i === axis ? sign : brow && i === fore ? foreSign : 0)).map((x) => (brow ? x * Math.SQRT1_2 : x));
+    // the skin's point on that line, and the skin's own way out there, in the room
+    const skinOf = (hd, inM = 0) => { const at = rot(hd.q, own.map((x, i) => x * hd.halfM[i])); const far = Math.hypot(...at); return [0, 1, 2].map((i) => hd.p[i] + at[i] * (1 - inM / far)); };
+    const lineOf = (hd) => unit(rot(hd.q, own.map((x, i) => x / hd.halfM[i])));
     const start = [...w.hands.right.wrist.p];
-    const q = w.hands.right.wrist.q;
+    // the wrist's turn: as the hand came, or for the brow the back of the hand out along the skin's way out and the fingers up the skin
+    const turnOf = (hd) => {
+      const out = lineOf(hd), k = dot(up, out), f = unit([up[0] - out[0] * k, up[1] - out[1] * k, up[2] - out[2] * k]);
+      const z = [-f[0], -f[1], -f[2]], y = out, x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]];
+      const t = x[0] + y[1] + z[2];
+      let qq;
+      if (t > 0) { const r = Math.sqrt(t + 1) * 2; qq = [(y[2] - z[1]) / r, (z[0] - x[2]) / r, (x[1] - y[0]) / r, r / 4]; }
+      else if (x[0] > y[1] && x[0] > z[2]) { const r = Math.sqrt(1 + x[0] - y[1] - z[2]) * 2; qq = [r / 4, (y[0] + x[1]) / r, (z[0] + x[2]) / r, (y[2] - z[1]) / r]; }
+      else if (y[1] > z[2]) { const r = Math.sqrt(1 + y[1] - x[0] - z[2]) * 2; qq = [(y[0] + x[1]) / r, r / 4, (z[1] + y[2]) / r, (z[0] - x[2]) / r]; }
+      else { const r = Math.sqrt(1 + z[2] - x[0] - y[1]) * 2; qq = [(z[0] + x[2]) / r, (z[1] + y[2]) / r, r / 4, (x[1] - y[0]) / r]; }
+      return qq;
+    };
+    const q = brow ? turnOf(h) : w.hands.right.wrist.q;
     let to = start;
     for (let n = 0; n < LEAD + hold; n++) {
       h = head();
       const line = lineOf(h);
-      const reach = h.halfM[axis] - PRESS_M;
-      to = [h.p[0] + line[0] * reach, h.p[1] + line[1] * reach, h.p[2] + line[2] * reach];
+      to = skinOf(h, PRESS_M);
       const u = Math.min(1, (n + 1) / LEAD);
       // as the test leads it: from where the wrist stands toward the place, a share u of the way
       const from = v.state().hands.right.wrist.p;
@@ -76,7 +97,7 @@ const press = async (page, place, again) =>
     }
     h = head();
     const line = lineOf(h);
-    const skin = [h.p[0] + line[0] * h.halfM[axis], h.p[1] + line[1] * h.halfM[axis], h.p[2] + line[2] * h.halfM[axis]];
+    const skin = skinOf(h);
     // the close camera: across the place's line, on the seat's side where that is across; else to the side, a little up
     const toSeat = unit([SEAT[0] - skin[0], SEAT[1] - skin[1], SEAT[2] - skin[2]]);
     const along = dot(toSeat, line);
@@ -114,7 +135,7 @@ try {
     const got = await press(page, place, true);
     if (got.error) throw new Error(got.error);
     const sameAsFresh = place === "crown" ? got.rightWrist.every((x, i) => Math.abs(x - fresh.rightWrist[i]) < 1e-9) && got.tick === fresh.tick : undefined;
-    const what = `the right wrist led by scripted inputs to 30 mm inside the skin of world.men.${man}.headDrawn's ellipsoid at the ${place} and held there`;
+    const what = `the right wrist led by scripted inputs to 30 mm inside the skin of world.men.${man}.headDrawn's ellipsoid at the ${place}${place === "brow" ? " (half way round the skin from the crown toward the seat; the wrist turned so the palm lies on the skin and the fingers point up it)" : ""} and held there`;
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${place}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${place}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
