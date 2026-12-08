@@ -582,14 +582,22 @@ for (const tier of ["film", "rough"] as const) {
     });
 
     it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
-      // The rise: the laugh's fixed weights with jawOpen at 0.50, each times k / 10, the stick where the page lays it
-      // (its rest place plus the sum of weight times the file's move a shape). A crossing: a place where the middle
-      // line, from the stick's inner end to its outer end, passes through a triangle of a row of teeth. What the shut
-      // lips hide is not counted (B1737 (1)): a crossing SHOWS from an eye when the ray from that place towards the eye
-      // meets no triangle of skin as the face poses it; the eyes are the seat's at 3x, along (-0.3222, -0.0354, 0.9460)
-      // in the head's space as the proofs turn the head, and the front's, along (0, 0, 1).
+      // The rise: the faces' own laugh (FACES_OWN_LAUGH), each weight times k / 10, the stick where the page lays it
+      // (its rest place plus the sum of weight times the file's move a shape) at the faces' own pose (lead's B3855 (1);
+      // until then the row read its own laugh with jawOpen at 0.50 and the stick as the head file lays it). A crossing:
+      // a place where the middle line, from the stick's inner end to its outer end, passes through a triangle of a row
+      // of teeth. What the shut lips hide is not counted (B1737 (1)): a crossing SHOWS from an eye when the line from
+      // that place to the eye meets no triangle of skin as the face poses it; the eyes are the seat's as the page poses
+      // the head at the laugh, taken from the faces' file (FACES_SEAT_EYE; until B3855 the eye fixed along
+      // (-0.3222, -0.0354, 0.9460) in the head's space), and the front's, along (0, 0, 1).
       const seat = seatOfTheStick();
       if (!seat) return;
+      const eye = FACES_SEAT_EYE?.("Vince", "laugh") ?? null;
+      if (!eye || !FACES_OWN_LAUGH) console.log(`faces: Vince's ${tier} head, the laugh's rise by tenths: ${!eye ? NO_SEAT_EYE : NO_OWN_LAUGH}; the row is not read`);
+      expect(eye, NO_SEAT_EYE).not.toBeNull();
+      expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      if (!eye || !FACES_OWN_LAUGH) return;
+      const toTheSeat = seatPicture(eye, [0, 0, 0]).toEye;
       const throughARow = (o: readonly number[], e: readonly number[], P: Float32Array, tris: readonly number[]): number[] => {
         const at: number[] = [];
         const cross = (u: readonly number[], v: readonly number[]) => [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
@@ -615,19 +623,17 @@ for (const tier of ["film", "rough"] as const) {
       };
       const through: Record<string, { upperTeeth: number; lowerTeeth: number }> = {};
       const said: string[] = [];
-      const EYES: readonly (readonly number[])[] = [
-        [-0.3222, -0.0354, 0.946],
-        [0, 0, 1],
-      ];
+      const EYES: readonly ((o: readonly number[]) => readonly number[])[] = [toTheSeat, () => [0, 0, 1]];
       for (let k = 0; k <= 10; k++) {
-        const face = Object.fromEntries(Object.entries(LAUGH_AT_JAW_050).map(([n, w]) => [n, (w * k) / 10]));
-        const stick = stickOf(seat.glb, face);
+        const face = Object.fromEntries(Object.entries(FACES_OWN_LAUGH).map(([n, w]) => [n, (w * k) / 10]));
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
         const P = posed(seat.prim, face);
         const e = [stick.outer[0]! - stick.inner[0]!, stick.outer[1]! - stick.inner[1]!, stick.outer[2]! - stick.inner[2]!];
         const skin = seat.kinds.skin!;
         const shows = (along: number): boolean => {
           const o = [stick.inner[0]! + along * e[0]!, stick.inner[1]! + along * e[1]!, stick.inner[2]! + along * e[2]!];
-          return EYES.some((d) => {
+          return EYES.some((towards) => {
+            const d = towards(o);
             for (let t = 0; t < skin.length; t += 3) if (rayMeets(o, d, P, skin[t]!, skin[t + 1]!, skin[t + 2]!)) return false;
             return true;
           });
@@ -640,7 +646,7 @@ for (const tier of ["film", "rough"] as const) {
         const where = (at: number[]) => (at.length ? ` at ${at.map((x) => (x * stick.length * 1000).toFixed(1)).join(", ")} mm from its inner end` : "");
         said.push(`${(k / 10).toFixed(1)}: upper ${up.length}${where(up)} of which ${upShown.length} show, lower ${low.length}${where(low)} of which ${lowShown.length} show`);
       }
-      console.log(`faces: Vince's ${tier} head, the laugh's rise by tenths, times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: ${said.join("; ")}`);
+      console.log(`faces: Vince's ${tier} head, the faces' own laugh's rise by tenths (jawOpen ${(FACES_OWN_LAUGH.jawOpen ?? 0).toFixed(2)} at 1.0), the stick ${poseSaid}, times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: ${said.join("; ")}`);
       expect(through).toEqual(Object.fromEntries(Array.from({ length: 11 }, (_, k) => [(k / 10).toFixed(1), { upperTeeth: 0, lowerTeeth: 0 }])));
     });
 
