@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "5e0886aa2265bbc01ca781898fce6bb92904e16967a0661b4471e1a07540d2ca",
- "inFromCommit": "5e7c5e7b2",
+ "inSha256": "50a8b70a0f1b1f8ed70c831e0a71800c8c58cba46e0c9da7e37f638f37d539b2",
+ "inFromCommit": "1d64e7eb8615f3417978299b763a47a0d35536b2",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -806,20 +806,20 @@
    244,
    233
   ],
-  "hintNormalBend": 0.0,
-  "normalBend": 0.0,
+  "hintNormalBend": 0.008,
+  "normalBend": 0.008,
   "uv": [
-   0.4475,
-   0.4781
+   0.45,
+   0.4881
   ],
   "srgb": [
-   249,
-   245,
+   252,
+   244,
    233
   ],
   "linear": [
-   0.9473,
-   0.9131,
+   0.9734,
+   0.9047,
    0.8148
   ]
  },
@@ -827,18 +827,18 @@
   "share": 1.0,
   "points": 66,
   "meanLinear": [
-   0.5208,
-   0.2129,
-   0.1709
+   0.5217,
+   0.2132,
+   0.1712
   ],
   "darkestLinear": [
-   0.3419,
-   0.1022,
-   0.0782
+   0.3564,
+   0.1046,
+   0.0823
   ],
   "palestLinear": [
    0.5647,
-   0.2462,
+   0.2502,
    0.1981
   ]
  },
@@ -871,7 +871,7 @@
  },
  "teethBroughtDownBy": [
   1.0,
-  1.0075,
+  1.0169,
   1.2418
  ],
  "teethLight": 1.0,
@@ -907,7 +907,7 @@
  "after": {
   "triangles": 11709,
   "points": 6525,
-  "bytes": 3282820,
+  "bytes": 3353244,
   "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
@@ -987,6 +987,15 @@
    "points": 0
   },
   "speechWidest": {
+   "points": 0
+  },
+  "upperLipAlone": {
+   "points": 0
+  },
+  "laughC3bUpperLip": {
+   "points": 0
+  },
+  "laughUpperLip": {
    "points": 0
   }
  }
