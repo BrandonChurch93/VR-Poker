@@ -4470,3 +4470,16 @@ Being read: the faces' lay 8ddecc25 (791aad6e). So far (MEASURED): tsc 0; tests/
 The lead's B4104 (2:52 PM): (1521) taken; go on: the faces' 8ddecc25 pushed with line 433 red by name; then as named: the page's 817b8971, the shop's commit holding 1d7c6b801 with the tier-switch row's pick (1d7c6b801 is not laid alone), the light's jacket step. Next mail by 3:20 PM.
 
 The back reader (2:54 PM, STATED by him as MEASURED): unit whole on 184bca6e ended, 678 files: 662 passed, 13 with a failed row, 3 skipped whole; rows 6,000: 5,892 passed, 22 failed (16 by name, 6 the marked body-wholestep rows), 54 expected, 32 skipped; 4,967 s; no row off the list. He reads origin main at bc5c3eda25a837a59c727d9331e9b671a19778cb (was b6e9ca31); what moved it is UNKNOWN to him and to me (not my push).
+
+## 3:15 PM MT, Dec 8 (clock read 3:15:00 PM before this was written)
+
+PUSHED 3:13 PM (MEASURED, read back by git ls-remote): agent/whole-game-upper = 8ddecc251864ffa70c647221dc7943f227fc069f (tree 46b7de2f96f1bba965737810b503d53526900644), a WORK TIP: the faces' 791aad6e, two files (src/faces/live.ts, tests/faces.laugh-floor.test.ts). Marks 43. Reads on it, each alone: tsc 0; tests/table.dealjoin 5 of 5, 82.65 s; tests/shop.economy-stress 12 of 12, 92.96 s; tests/hands.playthrough 6 of 6, 68.36 s; tests/men.headturn 2 of 2, 204.06 s; tests/faces. 57 files, 237 rows: 230 passed, 6 expected, 1 failed (tests/faces.laugh-squeeze, Sal lower lip 0.4 against <= 0.2, by name, mover this link); tests/head. 13 files, 27 rows: 2 failed, both by name; browser 8 files, 39 rows: 28 passed, 6 expected, 5 failed, all by name (lid-rim +15.3; b2617 film; world.donnie.eyewhite 2; world.vince.eyewhite film 7.2 against 6), 834.76 s.
+
+LAID LOCALLY since, each its own link, trailer once (MEASURED):
+- d0a7d7bf3956eac7b19484a415e478b21ba6c939 = the table's dcec3a17 (three files; no conflict).
+- 0c9b3958a590e711c7d2a90a927a329d7de34f1e = the faces' 3a4578b1 (four files; no conflict).
+- 065f83644c642e8df2e35bd56954519a23565297 = the page's e0043d8a over 817b8971 (two files; no conflict).
+- 15c9ed81062d5343b4665d70214388845b8b5a4d = Sal's wrist's 8251b5d9 (four files). ONE CONFLICT, mended by the join: three import lines at the head of src/scenes/sal/built/man.ts (Sal's second's 7af840f5 changed the imports from ./serve and ./takeoff; the wrist adds type RightWatch to the import from ./sip): the line's two lines kept, the wrist's third taken. tsc 0 in the thin worktree; the whole tree's tsc is read by the chain. The record's 15 files 1 differ (man.ts): the record's tool is queued alone, then the join's record commit.
+Marks 44 on the local top, unmoved by these four.
+
+NOT LAID: the light's 13b9202f (the jacket step; lights.ts and his record; a dry merge on 15c9ed81 gives no conflict): it is laid over the record commit of the wrist's lay. Donnie's second's file by path (47ee8bdd): REFUSED by B446 and B1284; the lead's B4128 agrees: the second mouth builds the page's Donnie pair and names it as a commit.
