@@ -21,9 +21,14 @@
 // channel of a teeth row's flat colour (255,0,0 or 0,255,0) in the still with the piece, or (b) lies, every px of it by
 // its middle, within 1 px of the lips' line (B3934 (1), lead, Dec 8, 11:59 AM MT: "clause (b) at 1 px in place of 2 (your
 // corner px lie 0.1 to 0.7 px from it)"; each row's title says how many px clause (b) took when the row was read on
-// the heads named in TOOK_ON, and each row's line prints the live count). THE LIPS' LINE: the edges of the mouth's piece whose two ends lie at rest
-// on points of his skin (the rim the piece is sewn to), each point taken from the page as the game poses it at that
+// the heads named in TOOK_ON, and each row's line prints the live count). THE LIPS' LINE (B3961 (3), lead, Dec 8,
+// 12:07 PM MT: "read it from the skin's own lip loop, not from the piece's sewn rim, so that it does not move when a
+// piece is unsewn"): his skin's open edges (an edge that one skin triangle alone holds, points that share a rest place
+// taken as one) join into loops; the line is every edge of the loop, or loops, that hold an edge whose two ends are at
+// rest also places of points of the mouth's piece. Each point is taken from the page as the game poses it at that
 // tick and carried to px by the camera the still is drawn with. If the page gives no such edge the row fails by name.
+// (Until B3961 (3) the line was the piece's own edges that lie on skin points; on the landed heads the two are the same
+// 35 edges on rough and 81 on film, and a trial that moves the piece's loop back at a corner loses the old line there.)
 // Why: with his lips all but shut (tick 125) the slit between them shows in several pieces, and the first rule counted
 // all but the largest as dots. The count by the first rule alone is printed beside each row, with no bar.
 //
@@ -159,7 +164,7 @@ async function readTier(tier: Tier): Promise<Read> {
           const got = await page.evaluate((c: { eye: number[]; aim: number[]; fov: number; pose: boolean }) => {
             const w = window as any; w.vrPoker.setCamera(c.eye, c.aim, c.fov);
             const url = w.vrPoker.still("eyes") as string;
-            // the lips' line: the piece's edges whose two ends lie at rest on points of the skin, as posed now (world places, six numbers an edge)
+            // the lips' line: the loop of the skin's open edges that the piece is sewn to, as posed now (world places, six numbers an edge)
             const rim: number[] = []; const meshes: { name: string; world: string; index: string; part: string | null }[] = [];
             const b64 = (arr: Float32Array | Uint32Array): string => { const by = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); let t = ""; for (let i = 0; i < by.length; i += 0x8000) t += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(t); };
             const posed = (s: any, part: ArrayLike<number> | null): void => {
@@ -176,16 +181,25 @@ async function readTier(tier: Tier): Promise<Read> {
                 if (c.pose) posed(s, g.attributes[pk].array as ArrayLike<number>);
                 const part = g.attributes[pk].array as ArrayLike<number>; const pos = g.attributes.position.array as ArrayLike<number>; const n = g.attributes.position.count as number;
                 const key = (i: number): string => `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`;
-                const skin = new Set<string>(); for (let i = 0; i < n; i++) if (Math.round(part[i]!) === 0) skin.add(key(i));
-                const on = new Uint8Array(n); for (let i = 0; i < n; i++) if (Math.round(part[i]!) !== 0 && skin.has(key(i))) on[i] = 1;
-                const idx = g.index.array as ArrayLike<number>; const done = new Set<string>(); s.updateWorldMatrix(true, false); const v = s.position.clone();
+                const ids = new Map<string, number>(); const wid = new Int32Array(n);
+                for (let i = 0; i < n; i++) { const k = key(i); let id = ids.get(k); if (id === undefined) { id = ids.size; ids.set(k, id); } wid[i] = id; }
+                const pieceAt = new Set<number>(); for (let i = 0; i < n; i++) if (Math.round(part[i]!) !== 0) pieceAt.add(wid[i]!);
+                const idx = g.index.array as ArrayLike<number>; s.updateWorldMatrix(true, false); const v = s.position.clone();
                 const place = (i: number): number[] => { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); return [v.x, v.y, v.z]; };
+                // the skin's open edges, points that share a rest place taken as one
+                const held = new Map<string, number[]>();
                 for (let t = 0; t + 2 < idx.length; t += 3) {
-                  const tri = [idx[t]!, idx[t + 1]!, idx[t + 2]!]; if (tri.some((i) => Math.round(part[i]!) === 0)) continue;
+                  const tri = [idx[t]!, idx[t + 1]!, idx[t + 2]!]; if (tri.some((i) => Math.round(part[i]!) !== 0)) continue;
                   for (const [a, b] of [[tri[0]!, tri[1]!], [tri[1]!, tri[2]!], [tri[2]!, tri[0]!]] as const) {
-                    if (!on[a] || !on[b]) continue; const k = a < b ? `${a},${b}` : `${b},${a}`; if (done.has(k)) continue; done.add(k); rim.push(...place(a), ...place(b));
+                    const wa = wid[a]!, wb = wid[b]!; const k = wa < wb ? `${wa},${wb}` : `${wb},${wa}`; const e = held.get(k); if (e) e[0] = e[0]! + 1; else held.set(k, [1, a, b]);
                   }
                 }
+                const open = Array.from(held.values()).filter((e) => e[0] === 1);
+                // joined into loops; the loops that hold an edge the piece is sewn to
+                const up = new Map<number, number>(); const top = (x: number): number => { let r = x; while (up.get(r) !== r) r = up.get(r)!; return r; };
+                for (const e of open) { const wa = wid[e[1]!]!, wb = wid[e[2]!]!; if (!up.has(wa)) up.set(wa, wa); if (!up.has(wb)) up.set(wb, wb); const ra = top(wa), rb = top(wb); if (ra !== rb) up.set(ra, rb); }
+                const lips = new Set<number>(); for (const e of open) if (pieceAt.has(wid[e[1]!]!) && pieceAt.has(wid[e[2]!]!)) lips.add(top(wid[e[1]!]!));
+                for (const e of open) if (lips.has(top(wid[e[1]!]!))) rim.push(...place(e[1]!), ...place(e[2]!));
               });
             });
             return { url, asked: Array.from(new Set(w.__rbs as number[])), rim, meshes };
