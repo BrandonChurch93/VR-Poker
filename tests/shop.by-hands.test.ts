@@ -115,6 +115,11 @@ const onAMan = (e: string) => e.startsWith("hands.") || e.startsWith("use.");
 
 const eyesOf = (world: World, man: Man): Vec3 => tablePort.layout(world).menEyes[man];
 
+/** Where a thing is and whether it lies still. */
+const endedOf = (world: World, id: string): { where: string; asleep: boolean } => {
+  const t = world.things.list.find((x) => x.id === id);
+  return { where: String(t?.where), asleep: t?.asleep === true };
+};
 /** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
 const boughtThrownAtVince = (item: string) => {
   const n = nightByHands(`shop.buy:${item}`);
@@ -131,7 +136,8 @@ const boughtThrownAtVince = (item: string) => {
   const eyes = eyesOf(world, "Vince");
   const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
   hands.add(steps);
-  return { ...play(n, 480, id, "left"), shop: world.shop };
+  const got = play(n, 480, id, "left");
+  return { ...got, shop: world.shop, ended: endedOf(world, id!) };
 };
 /** The room's own thing, taken by the left hand and tossed at the man. */
 const roomsThrownAt = (thing: string, man: Man) => {
@@ -139,7 +145,23 @@ const roomsThrownAt = (thing: string, man: Man) => {
   n.night.engine.step(30);
   const eyes = eyesOf(n.world, man);
   n.hands.add([{ do: "take", hand: "left", thing }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
-  return play(n, 480, thing, "left");
+  const got = play(n, 480, thing, "left");
+  return { ...got, ended: endedOf(n.world, thing) };
+};
+/**
+ * THE GLASS IS NEVER THROWN (the lead's B3359, Dec 8, 2026; his B1295 (3) and B2910 (4) stand; the Trigger List's
+ * block C10, Throwing things, holds no moment of a glass let go at a man). A glass the player lets go toward a man
+ * comes to rest on the table, hits no man, and the shop raises nothing on a man for it.
+ * The check tells a throw from a let-go: SEEN FAILING Dec 8, 2026, 1:26 AM MT when it was given the bought beer
+ * (the table's row "hit on Vince", hands.throw.vince, the bottle on the floor).
+ */
+const neverThrown = (what: string, got: { held: number; heard: string[]; tableRows: string[]; ended: { where: string; asleep: boolean } }): void => {
+  const told = `${what}, taken and tossed at Vince by the hands' own take and toss: the hand held it ${got.held} ticks; it ended ${got.ended.asleep ? "at rest" : "not at rest"} where "${got.ended.where}"; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`;
+  console.log(`MEASURED ${told}`);
+  expect(got.held, told).toBeGreaterThan(0);
+  expect(got.ended, told).toEqual({ where: "table", asleep: true });
+  expect(got.tableRows.filter((r) => r.startsWith("hit on ")), told).toEqual([]);
+  expect(got.heard.filter(onAMan), told).toEqual([]);
 };
 
 describe("each of the eighteen things, bought, taken in the hand and thrown at Vince by the hands' own take and toss: the shop hears it (kit/13-SHOP.md, sections 5 and 6)", () => {
@@ -187,9 +209,12 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
     ["extinguisher", "hands.throw.vince"],
   ];
   it.each(metWithTheTable)("%s: the shop raises %s", isHeard);
-  // Not met: the bought glass thrown at Vince raises no hands.drink.vince.
-  const notMet: readonly [string, string][] = [["glass", "hands.drink.vince"]];
-  it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", isHeard);
+  // The glass is never thrown (B3359). Until Dec 8, 2026 this row stood under a mark as "glass: the shop raises
+  // hands.drink.vince: NOT MET (B2793)"; the lead ruled that no moment answers a glass let go at a man, and the row
+  // says what is ruled.
+  it("glass: let go toward Vince it comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)", () => {
+    neverThrown("the bought glass", boughtThrownAtVince("glass"));
+  });
 
   it("every one of the eighteen has its row above", () => {
     expect([...heard.map((h) => h[0]), "glass", "ball", "camera", "boombox", "extinguisher"].sort()).toEqual(SHOP_ITEMS.map((item) => item.id).sort());
@@ -207,9 +232,10 @@ describe("the room's own things and a man's own thing, by the hands' own take an
     expect(got.heard.filter(onAMan), `the shop heard of ${thing} thrown at ${man}: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
   });
 
-  it.fails("the player's own glass thrown at Vince (a drink in a man's face): NOT MET (B2793)", () => {
-    const got = roomsThrownAt("glass.You", "Vince");
-    expect(got.heard, `the shop did not hear glass.You thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain("hands.drink.vince");
+  // Until Dec 8, 2026 under a mark as "the player's own glass thrown at Vince (a drink in a man's face): NOT MET
+  // (B2793)"; rewritten by the lead's B3359.
+  it("the player's own glass let go toward Vince comes to rest on the table, hits no man, and the shop raises nothing on a man (B3359)", () => {
+    neverThrown("the player's own glass (glass.You)", roomsThrownAt("glass.You", "Vince"));
   });
 
   it.each(["Vince", "Donnie", "Sal"] as const)("the hand closes on %s's own glass (he holds on, pulls back or covers it; it cannot be taken): hands.grab.glass.<man> once", (man) => {
