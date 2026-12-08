@@ -4215,3 +4215,12 @@ Labels: MEASURED by the joiner unless marked STATED or UNKNOWN.
 - MEASURED: (1397) said 9 first-parent links of 8bca9306..e568d02a; `git rev-list --first-parent --count` gives 23. Set right in (1400).
 - STATED by the sound's owner: tests/page.b2821's failed request is the page's old main script (404) on the upgrade load; his reading names link 479f95d0 (page's f0750ca1); not stepped. UNKNOWN until a green and a red link stand next to each other.
 - Movers named: tests/world.vince.eyewhite film, f46038e3 (third reader, MEASURED by him). UNKNOWN: lid-rim's mover.
+
+### Heartbeat, clock read 10:28:19 AM MT, Dec 8
+
+- MEASURED: `agent/whole-game-upper` = c833bf2beb31279b5edf9b7c5c72fa9a3e8e1ea9, pushed 10:25 AM (`git ls-remote origin refs/heads/agent/whole-game-upper` after the push), a fast-forward of e568d02a by four links (31e916c1 holds' 29bfead9; 401f64a5 sound's 19bec3c0; e6dd2932 wrist's 408d5800; c833bf2b faces' 2c4e8d48). A WORK TIP by B3814 / B3821. Marks 46 (44 on e568d02a; the two added lines are the holds' fixed list, word (c)).
+- MEASURED on c833bf2b: tsc 0; `npx vitest run --project unit tests/faces.` 57 files, 228 passed, 6 expected, 3 failed of 237, 84.82 s (all three by name); `tests/head.` 13 files, 24 passed, 1 expected, 2 failed of 27, 3.58 s (both by name); tests/table.dealjoin 82.12 s, tests/shop.economy-stress 92.24 s, tests/hands.playthrough 68.33 s. tests/faces.vince-laugh-v1 green (gap 0.2455 against 0.283).
+- MEASURED by the third reader, said twice: tests/page.b2821's mover on the first-parent line is 479f95d09bec9f8c1dc6992653947e4369c5af97 (lay of the page's f0750ca1); green on 9686c028 next under it.
+- MEASURED by the back reader on e568d02a: tests/faces.sal-laugh-eye-arch film row red (eyeL share 0.634 against 0.65, sag/w 0.062 against 0.05); on no list; mover UNKNOWN; my read alone on 5dd2e808 at 5:11 AM was green (share 0.851).
+- MEASURED, local over c833bf2b: 0651d4b1, 13608f18, 1dee7d3b, 97c82197, 9fdbc70f, 6c540572, 34f855bc, 2c772e2f, 6189dcc7 (money.drop as one link), 8a51cdfbd533c8f08666b63f6925a778ddd14f4c (the sound's 113a7c84; src/sound/player.ts resolved as its owner writes it; PLAYED.md made again, `--check` exit 0; tsc exit 0 on its tree), af4280c7039602546ebdfe9cbd2e3569e3884cbd (Sal's second's 2b803ae4, last). Reccheck 15 named 0 differ on the last two; marks 46. The superseded local lay 155045bb is kept on wg-n5-keep2.
+- Running: lid-rim and eye-arch alone on c7098923 and be55fc0b; then the nine links' reads on 6189dcc7; then the sound's and the take-off's.
