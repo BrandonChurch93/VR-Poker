@@ -440,6 +440,10 @@ const overMiddle = (world: Readonly<World>, man: ManName, at: Vec3): number => {
  * drawn skin. So the margin must be over 20 + 15 + 20 = 55 mm for the near rows to be said with both bars
  * against them, and under 150 - 15 - 20 = 115 mm for the far rows to stay unsaid: 85 mm is the middle of the two.
  * tests/shop.drawnhead.test.ts holds the rows, at the crown, a temple and the nape, on both tiers.
+ * What the rows themselves hold (MEASURED Dec 7, 2026, by changing the number; rough 6:19 to 6:20 PM, film 6:51 to
+ * 6:58 PM MT, halfM 164.3, 242.9, 182.1 mm): at 0 two rows of each tier fail (crown and temple at 20 mm); at 0.03
+ * and at 0.14 none on either tier; at 0.2 four rough rows and five film rows fail. The true edges, between 0 and
+ * 0.03 below and between 0.14 and 0.2 above, are UNKNOWN (src/shop/HEARS.md).
  */
 export const HEAD_MARGIN_M = 0.085;
 /**

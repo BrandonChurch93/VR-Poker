@@ -94,19 +94,21 @@ inside the ellipsoid of half sizes `halfM` about `p`, turned by `q`, grown by `H
 his head; crown, cheek and pat are parted along the drawn head's own up (`CROWN_OVER_EYES_M`, `CHEEK_BELOW_EYES_M`
 from `p`). Vince and Donnie write no `headDrawn` and are read as before, by `HEAD_TOUCH_M` of `world.men.<man>.head`.
 
-| Constant | Value | What it says | Changed to | Rows of tests/shop.drawnhead.test.ts that fail (rough rows only run) |
-| --- | --- | --- | --- | --- |
-| `HEAD_MARGIN_M` | 0.085 m | How far the touch zone stands out of the drawn head's ellipsoid | 0 | "rough files, the crown / the temple: … 20 mm off the drawn skin is said on Sal, once" (2) |
-| | | | 0.03 | NONE of the seven rough rows |
-| | | | 0.14 | NONE of the seven rough rows |
-| | | | 0.2 | "rough files, the crown / the temple / the nape: … 150 mm off the drawn skin is not said" and "the crown: … 20 mm …, once" (4) |
+| Constant | Value | What it says | Changed to | Rough rows of tests/shop.drawnhead.test.ts that fail | Film rows that fail |
+| --- | --- | --- | --- | --- | --- |
+| `HEAD_MARGIN_M` | 0.085 m | How far the touch zone stands out of the drawn head's ellipsoid | 0 | "the crown / the temple: … 20 mm off the drawn skin is said on Sal, once" (2) | the same two (2) |
+| | | | 0.03 | NONE of the seven | NONE of the seven |
+| | | | 0.14 | NONE of the seven | NONE of the seven |
+| | | | 0.2 | "the crown / the temple / the nape: … 150 mm off the drawn skin is not said" and "the crown: … 20 mm …, once" (4) | the three at 150 mm and "the crown / the temple: … 20 mm …, once" (5) |
 
-MEASURED Dec 7, 2026, 6:19 to 6:20 PM MT, on the shop's cd110e06 merged with Sal's second's 23c4796a (`halfM`
-164.3, 242.9, 182.1 mm), `npx vitest run --project unit tests/shop.drawnhead.test.ts -t "rough files"` after each
-change, the file put back after each. The number's reason is by the lead's bars (B2948: the slice within 15 mm, the
+MEASURED Dec 7, 2026, rough 6:19 to 6:20 PM MT and film 6:51 to 6:58 PM MT, on the shop's cd110e06 merged with
+Sal's second's 23c4796a (`halfM` 164.3, 242.9, 182.1 mm), `npx vitest run --project unit
+tests/shop.drawnhead.test.ts -t "rough files"` (and `-t "film files"`) after each change, the file put back after
+each. The number's reason is by the lead's bars (B2948: the slice within 15 mm, the
 ellipsoid within 20 mm of the skin): over 55 mm and under 115 mm, 85 mm the middle. The rows hold it less tightly
 than the bars do, between 0 and 30 mm below and between 140 and 200 mm above: the slice and the ellipsoid stand
-nearer the drawn skin on these rows than the bars allow them to. NOT MEASURED: the film rows with the margin changed.
+nearer the drawn skin on these rows than the bars allow them to. UNKNOWN: the true edges, between 0 and 30 mm
+below and between 140 and 200 mm above, on either tier.
 
 The fourteen rows of tests/shop.drawnhead.test.ts read Sal as drawn (the head file's skin, laid on tick by tick),
 not the slice: at the crown, a temple and the nape, on both tiers, a real wrist resting 20 mm off the drawn skin is
