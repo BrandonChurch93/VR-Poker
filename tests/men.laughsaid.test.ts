@@ -17,6 +17,15 @@
 // The read: night.first, seeds 1987, 2 and 3, the sound's list read, stepped whole to the night's end; nothing is
 // drawn: the men's slices and the talk's are read on every tick. What the face does from the talk alone is NOT read
 // here.
+//
+// VINCE, SINCE THE LEAD'S B4063 (Dec 8, 2026): A READING, NO BAR. His one row of REACTIVE_LAUGH_ROWS, F1.17, ships as
+// its cue D2.r04, and the take is a breath, not a laugh (the sound's owner's measure, his B4057 line: 0.740 s, one
+// level pulse, 0 voiced frames of 61; B1549 keeps a row a laugh at 2 or more voiced pulses). The lead: "D2.r04
+// (F1.17) is a breath ... if you hold none [no breath act], the row plays on the face's one beat alone and no act
+// is built now." So the script's cue said with no laugh of the game under it has no laugh in the body, by rule,
+// and the bar of this file is not asked of him: his sayings are printed with the same counts, and the row holds
+// only that at least one is read. The laughs of the GAME that say the row still run under it (his action the
+// laugh, begun by the game, not by the row): counted in the print, named to the lead, ruled by nobody yet.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -85,7 +94,7 @@ describe("B3772 (2): a laugh row that is said has the body's laugh under it (nig
       for (const man of MEN) expect(n.rows.filter((r) => r.man === man && r.heard).length, man).toBeGreaterThan(0);
     }, 240_000);
     for (const man of MEN) {
-      it(`seed ${seed}, ${man}: said laugh rows with 0 ticks of ${man === "Vince" ? "his action the laugh" : "his action the laugh or a laugh laid over"} under them: no more than ${STILL_MOST}`, async () => {
+      it(man === "Vince" ? `seed ${seed}, Vince: A READING, NO BAR (B4063: his one row, F1.17 as its cue D2.r04, is a breath and the body lays no laugh of the row's under it): his sayings of it are printed with the ticks his action is the laugh under them, and at least one is read` : `seed ${seed}, ${man}: said laugh rows with 0 ticks of his action the laugh or a laugh laid over under them: no more than ${STILL_MOST}`, async () => {
         const n = await nightOf(seed);
         const mine = n.rows.filter((r) => r.man === man);
         const heard = mine.filter((r) => r.heard);
@@ -97,7 +106,8 @@ describe("B3772 (2): a laugh row that is said has the body's laugh under it (nig
           `MEASURED seed ${seed} (the night's end at tick ${n.tick}) ${man}: laugh rows said ${mine.length}, heard ${heard.length} (begun with no file ${mine.length - heard.length}, cut ${heard.filter((r) => r.cut !== null).length}); with 0 ticks of the body's laugh under them ${still.length}; with his action the laugh on 0 ticks ${noAct.length}; of the heard rows' ${ticks} ticks: his action the laugh ${share((r) => r.act)} %, a laugh laid over ${share((r) => r.laid)} %` +
             heard.map((r) => `\n  ${said(r)}`).join(""),
         );
-        expect(still.length, still.map(said).join(" | ")).toBeLessThanOrEqual(STILL_MOST);
+        if (man === "Vince") expect(heard.length, "sayings of his row read (an empty read is red)").toBeGreaterThan(0);
+        else expect(still.length, still.map(said).join(" | ")).toBeLessThanOrEqual(STILL_MOST);
       }, 240_000);
     }
   }

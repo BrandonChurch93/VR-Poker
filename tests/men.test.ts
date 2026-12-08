@@ -665,7 +665,8 @@ describe("the men: what they do", () => {
         // The line is his, the script gives it something to do, and the action is one of the table.
         // What the script gives it to do: a row of kind line carries it in `detail`; a row of kind cue has no words
         // and carries it in `text` (the lead's B4018 (2), Dec 8, 2026: "for a row of kind cue its text is what the
-        // script gives it to do"; D2.r04, Vince's act since f81fe18e, is a cue: "one breath out through the nose").
+        // script gives it to do"). No act of the three men is a cue since the lead's B4063 (D2.r04, a breath, has no
+        // act); the reading stays for one that comes.
         const row = byId.get(lineId);
         expect(row?.speaker, lineId).toBe(man);
         expect(row?.kind === "cue" ? row.text : row?.detail, lineId).toBeTruthy();

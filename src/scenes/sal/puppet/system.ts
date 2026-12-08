@@ -37,7 +37,7 @@ export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> =
     "F1.05",
   ],
   Vince: [
-    "F1.17", // shipped via D2.r04
+    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no row of the table of beats
   ],
   Donnie: [
     "F1.31",
@@ -672,13 +672,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       }
       s.awaits = [];
     }
-    // The act that goes with the line he begins to say, when the game asks nothing of him on this step. Not when
-    // that action of his began with this line: a laugh of the game says its row and starts his laugh on one step,
-    // the slice shows the row on the next, and the act would start the same laugh a second time one step in. An
-    // action of that name begun BEFORE the line is not the line's: the act is laid and begins it anew (C6.21 said
-    // into a laugh of the game plays its own performance, as it did). B3888 (1).
+    // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
-    if (act && !may && !(s.action === act.action && T < s.actionUntil && s.actionSince >= s.lineSince)) may = { action: act.action };
+    if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);
     if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
