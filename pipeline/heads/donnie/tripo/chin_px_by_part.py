@@ -18,6 +18,9 @@ the shift that lay the file's rest on the dump); the draw's points are then laid
 point laid so misses the dump's own point at the dump's own face is printed (mm) with the count of that lay beside the dump's count.
 --face NAME=JSON lays another face at each look of the dump (the look and the body as dumped, the head's other draws as dumped at the look's
 widest speech) and counts it the same way; --lay TRIAL.glb lays a trial head file's draw `head` (same triangles) instead of --glb's.
+--cut S,Z0,Z1,WHAT (a what-if, no file is built): the laid draw's jawOpen and viseme_aa lose a share of their move before the lay: every point
+below y -100 at rest (eased in from -100 to -110) behind z Z1 keeps S of its downward move (WHAT y) or of its downward and backward moves
+(WHAT yz), eased from S at z Z0 and behind to the whole move at z Z1 and in front. It says only what count such a cut would leave.
 A count from a lay is not the row's count: the row's is chin_before_neck.py's on the page's dump. Nothing is drawn, nothing is changed."""
 import argparse, hashlib, json, os, sys
 import numpy as np
@@ -27,7 +30,7 @@ from chin_before_neck import camera
 import glbedit
 
 ap = argparse.ArgumentParser(); ap.add_argument('--tier', required=True); ap.add_argument('--dump', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--film-dump', default=''); ap.add_argument('--lay', default='')
-ap.add_argument('--face', action='append', default=[]); ap.add_argument('--fovs', default='26.3'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--out', default=''); a = ap.parse_args()
+ap.add_argument('--face', action='append', default=[]); ap.add_argument('--fovs', default='26.3'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--out', default=''); ap.add_argument('--cut', default=''); a = ap.parse_args()
 for p in (a.dump, a.glb, a.film_dump, a.lay): assert '/references/' not in os.path.abspath(p or '.')
 BOX = [-60, 60, -145, -96]; sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
@@ -48,6 +51,10 @@ def headfile(p):
 meta, tri, td, tr = sel(a.dump); name = np.array([s['name'] for s in meta['sel']]); side = np.array([s['side'] for s in meta['sel']])[td]; ishead = np.array([s['head'] for s in meta['sel']])[td]
 assert meta['head']['sha256'] == sha(a.glb), 'the dump is not of this head file'
 Pr, T, S, names = headfile(a.glb); Pl, Tl, Sl, namesl = headfile(a.lay) if a.lay else (Pr, T, S, names); assert Tl.shape == T.shape and (Tl == T).all(), 'the trial has other triangles'
+if a.cut:
+    cs, cz0, cz1 = [float(v) for v in a.cut.split(',')[:3]]; cw = a.cut.split(',')[3]; Sl = Sl.copy(); keep = 1 - (1 - cs) * (1 - np.clip((Pl[:, 2] - cz0) / (cz1 - cz0), 0, 1)) * np.clip((-100 - Pl[:, 1]) / 10, 0, 1)
+    for nme in ('jawOpen', 'viseme_aa'):
+        for c in ([1] if cw == 'y' else [1, 2]): Sl[namesl.index(nme)][:, c] *= keep
 mid = Pr[T].mean(1); nz = np.cross(Pr[T[:, 1]] - Pr[T[:, 0]], Pr[T[:, 2]] - Pr[T[:, 0]])[:, 2]; inbox = (mid[:, 0] >= BOX[0]) & (mid[:, 0] <= BOX[1]) & (mid[:, 1] >= BOX[2]) & (mid[:, 1] <= BOX[3]) & (nz > 0)
 skin = name[td] == 'head'; chin = np.zeros(len(tri), bool); chin[skin] = inbox[tr[skin]]; ids = np.arange(len(tri))
 hd = next(i for i, x in enumerate(meta['sel']) if x['name'] == 'head'); h0 = sum(len(x['pointRows']) for x in meta['sel'][:hd]); rows = np.array(meta['sel'][hd]['pointRows']); still = np.abs(S).max((0, 2))[rows] == 0
@@ -87,7 +94,7 @@ def parts(P, fov, pose, face):
     return out
 
 
-doc = dict(tool='pipeline/heads/donnie/tripo/chin_px_by_part.py', tier=a.tier, headSha256=sha(a.glb), laid=(dict(file=os.path.basename(a.lay), sha256=sha(a.lay)) if a.lay else 'the head file itself'), checkout=meta['checkout'], body=meta['body'], chinsBoxAtRestMm=BOX, leastMm=a.least, filmDump=bool(a.film_dump), poses=[])
+doc = dict(tool='pipeline/heads/donnie/tripo/chin_px_by_part.py', tier=a.tier, headSha256=sha(a.glb), laid=(dict(file=os.path.basename(a.lay), sha256=sha(a.lay)) if a.lay else 'the head file itself'), checkout=meta['checkout'], body=meta['body'], chinsBoxAtRestMm=BOX, leastMm=a.least, filmDump=bool(a.film_dump), cut=(dict(keeps=cs, fromZMm=cz0, toZMm=cz1, of=cw, shapes=['jawOpen', 'viseme_aa'], says='a what-if laid here; no file is built') if a.cut else None), poses=[])
 extra = [(s.split('=', 1)[0], json.loads(s.split('=', 1)[1])) for s in a.face]
 for p in meta['poses']:
     if not (isinstance(p, dict) and p.get('drawn') and os.path.exists(os.path.join(a.dump, p['name'] + '.f32'))): continue
