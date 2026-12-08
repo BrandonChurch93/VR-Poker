@@ -1595,7 +1595,9 @@ emptied: 5 px differ (579,447; 580,458; 581,469; 581,470; 582,480), 0 at 70 degr
 
 `up3count.py` also prints the PLACE: the median column of the lower row's columns less the median column of the upper row's, over the upper row's
 width (+ toward the picture's right, the cigar's side). Bar (B3607 (2)): -0.167 to +0.167 from both views on both tiers; a cell with no lower row is
-outside. Red first on the base by name: outside in 4 of 4 cells (exit 1). The copy of F1: -0.087 (by first and last column -0.060).
+outside. Red first on the base by name: outside in 4 of 4 cells (exit 1). The copy of F1: -0.087 (by first and last column -0.060). (Corrected 6:15 AM MT, Dec 8:
+this count of the copy drops the copy's shaded left upper teeth, so its upper row starts too far right; three blind readers put the copy's lower row's ends
+at 0.28 to 0.38 and 0.81 to 0.87 of the upper row's width, a place of about +0.05 to +0.125, and by B1489 the readers decide. The bar still holds the copy.)
 MEASURED, ratio; place (F00 = the faces' owner's head of 4f4bf4082 as it is, film ede9e074, rough 8a93a493; F50, F62 = that head with
 mouthLowerDownLeft/Right held at 0.50 and 0.62 by `bakeshape.py`; all drawn on tree b09bcdfe5):
 
@@ -1615,3 +1617,44 @@ three to six kinds; sheet up5 (UC, UB, F50, F62; sha256 begins be6d065470fa188a)
 
 `vrow.sh <name> <dir of vince-head.<tier>.glb> [tiers]` and `vwidth.py <paint.png> name=dir ...` (B3571 (4)): Vince's lower row's width over the
 mouth's width at the laugh, the rows from the part mask's still, the copy of F2 by colour; the numbers follow in the next entry.
+
+## B3607 (3), B3630: Sal at 0.54 both ways, the ends, and Vince's row by colour (6:15 AM MT, Dec 8)
+
+All stills on tree b09bcdfe5, one draw at a time. `up3count.py` now also prints bar 3's number by its own mask (upper teeth over the opening at the middle;
+the copy 0.289), the lower row's two ENDS as shares of the upper row's width, and reads another take's stills (env UP3TAKE; `saltake2.sh` names the
+take's preset). `look54.sh` and `looksweep.sh` read bar 3 by the repo's own tool (`look.py`, the laugh; the sheet's own number 0.28 by `sheet_teeth.py` on a
+/tmp copy of F1, bar 0.224 to 0.336) on the faces' owner's Sal head (of 4f4bf4082; film ede9e074, rough 8a93a493) with mouthLowerDownLeft/Right held at
+a weight by `bakeshape.py`. Order of cells: rough front / rough seat / film front / film seat.
+
+MEASURED, Sal at 0.54 (bake: film fe836398, rough 5e7ea382):
+- F1.03 f124 (night.later): ratio 0.212 / 0.357 / 0.156 / 0.267 (3 of 4 in 0.15 to 0.35); place +0.113 / +0.115 / +0.074 / +0.079 (4 of 4 in);
+  bar 3 by this mask 0.262 / 0.242 / 0.241 / 0.224 against 0.289 (3 of 4 in; film seat -22.5 percent).
+- D2.10 f9 (night.first; the page's seed 1987, the faces' owner's 1988; takeSha256 a806181b...): as is: no lower strip in 4 of 4, bar 3 0.261 / 0.254 /
+  0.261 / 0.242; at 0.54: ratio 0.219 / 0.333 / 0.121 / 0.188, place +0.114 / +0.150 / +0.044 / +0.041, bar 3 0.220 / 0.197 / 0.210 / 0.197 (0 of 4 in).
+- `look.py`, the laugh, upper teeth over the opening, film seat / film front / rough seat / rough front: as is 0.248 / 0.261 / 0.273 / 0.290; held at
+  0.00: 0.281 / 0.286 / 0.292 / 0.305; 0.10: 0.254 / 0.275 / 0.287 / 0.299; 0.20: 0.242 / 0.259 / 0.278 / 0.278; 0.30: 0.238 / 0.243 / 0.254 / 0.272;
+  0.40: 0.211 / 0.234 / 0.239 / 0.259; 0.46: 0.227 / 0.230 / 0.238 / 0.253; 0.50: 0.218 / 0.224 / 0.247 / 0.251; 0.54: 0.205 / 0.224 / 0.229 / 0.242;
+  0.62: 0.198 / 0.211 / 0.230 / 0.236. Lower row's px on film seat at those weights: 0, 0, 1, 16, 49, 64, 84, 100, 127. Bar 3 at 0.54: NOT MET on film.
+- The two mouthLowerDown shapes of that head move no point of parts 1 to 4; on film they move 2,075 skin points, 423 of them among the 556 that
+  mouthUpperUp moves, by 1.5 mm down on average within 20 mm of the middle and up to 5.3 mm at weight 1. SEEN in `look.py`'s paints at 0.00, 0.30 and
+  0.54: the upper lip's edge comes down over the upper teeth as the weight rises.
+
+MEASURED, the lower row's ends (F1.03 f124): base none / none / 0.84, 0.87 / 0.81, 1.09; UA 0.86, 1.10 / 0.84, 1.13 / 0.83, 1.10 / 0.81, 1.11;
+UC 0.74, 1.12 / 0.72, 1.13 / 0.82, 1.11 / 0.73, 1.11; UB 0.70, 1.12 / 0.65, 1.13 / 0.73, 1.11 / 0.69, 1.11; UL and UH 0.02, 1.12 (the whole length);
+F50 0.39, 0.89 / 0.37, 0.92 / 0.44, 0.75 / 0.39, 0.77; F54 0.38, 0.89 / 0.36, 0.94 / 0.39, 0.76 / 0.38, 0.78; F62 0.27, 0.94 / 0.25, 1.10 / 0.36, 0.85 /
+0.35, 0.86. The base of sheet up3 (the pair of 8739fea96 fitted as in e07e39699; film 9347f9cd, rough 83ab2495) reads bar 3 by `look.py` at
+0.295 / 0.3125 / 0.3135 / 0.334 (film seat, film front, rough seat, rough front).
+
+Vince's row (B3571 (4), B3630 (1)): `vwidth.py` holds the row BY COLOUR on the lit still (the copy's own thresholds inside the opening the part mask
+finds); the by-part line is printed second and holds no row. Stills by `vrow.sh` (VROWVIEWS="seat13:0,1.25,0.898:13.3 seat26:0,1.25,0.898:26.3" beside the
+default front). Copy of F2: 0.405 (a floor; the stick covers the row's right end); bar 0.324 to 0.486. MEASURED, front / seat 13.3 / seat 26.3:
+- base (4f4bf408's public Vince head; film 94558afb, rough f12b7c71) by colour: rough 0.000 / 0.094 / 0.159; film 0.000 / 0.175 / 0.049: outside in 6 of
+  6, red by name (exit 1). By part: rough 0.447 / 0.410 / 0.400; film 0.537 / 0.365 / 0.357.
+- VT58 by colour: rough 0.349 / 0.366 / 0.352; film 0.343 / 0.211 / 0.210 (the two seat cells outside). By part: 0.345 / 0.359 / 0.345; 0.373 / 0.361 / 0.357.
+- The base's teeth do not pass the copy's colour rule: under the part mask its upper row passes at 0.26 (rough front), 0.17 (rough seat 26.3), 0.04 (film
+  front), 0.02 (film seat 26.3), median saturation 0.34 to 0.47 against the rule's 0.30; VT58's passes at 0.90 to 0.95. The row is red on the base for the
+  teeth's colour as much as for the row's width.
+- Joined pieces of the lower row by colour: copy 1; base 0 / 1 / 1, 0 / 1 / 1; VT58 1 / 1 / 1, 2 / 1 / 1. No row is held for a count of 4 blocks: the copy
+  reads 1 by its own thresholds.
+
+`bigtris.py`, `fardots.sh`, `fardots.py` (B3571 (5), the sliver) are written and not yet run; their numbers follow when they are.
