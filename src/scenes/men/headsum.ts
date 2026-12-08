@@ -1,0 +1,409 @@
+// world.men.<man>.headDrawn FOR VINCE AND DONNIE: WHERE A BUILT MAN'S HEAD IS DRAWN, summed when it is read (the
+// lead's B2943 (2), B2948, B3017 (4) and B3338 (1), Dec 7 and 8, 2026).
+//
+// The old slice, world.men.<man>.head, is the stand-in puppet's head (src/scenes/sal/puppet/system.ts), not where
+// the built man's head is drawn. The hands' head ball, the shop's clippers and aim and the table's fan read where
+// his head IS. His system runs where no built file is held and no three.js is loaded, so this is his drawer's sum
+// (src/scenes/<man>/built/man.ts, `drawAt`) done again from made numbers, in the drawer's own order:
+//   1. the pose: what is drawn of him on the tick (src/scenes/men/drawn.ts, `drawnAt`, his own book), laid on the
+//      turns of the bones from the first to `chest` on every step of every performance (the arms' table, arms.json)
+//      by the going-over's own rule (src/scenes/men/mix.ts); `neck`, `head` and the head's mount hang under `chest`
+//      where the head's table has them (head.json: no performance of his file moves them);
+//   2. the face player's turn of his head and shoulders (`faceAt`), asked twice as the drawer asks it (from where
+//      his eyes stand on the pose, then from where they stand once the turn is laid), with the drawer's own work on
+//      it: the bound of a sip's first step (Vince), the share a sip takes off, the pace of the shoulders' turn after
+//      a change of action (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`, ported line for line), and the
+//      shoulders held at his body's whole step where the face is drawn smooth;
+//   3. `applyBody`'s sum (the neck takes its share), the shoulders' yaw about `chest`, the breath's rise;
+//   4. the middle of the box of his head's skin in the head root's own axes (head.json), carried by the mount.
+// NOT IN IT (tests/men.headdrawn.test.ts prints how near it stands with these left out, and holds the bars):
+//   - the file of the line he says (its nods and lifts on the head's pitch): the system holds no line's file;
+//   - the reach's later step of a push's clip (src/scenes/men/reach.ts, `drawnOf`): it is read from his body's file;
+//   - Donnie's laugh laid over the action he is in (src/scenes/men/laughover.ts): three.js, on his bones.
+// It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
+import { clockNumbers, type ShowcaseConfig } from "../../core/config";
+import type { ManState, Vec3 } from "../../core/world";
+import { faceAt } from "../../faces/face";
+import { liveOf, seatHeadYawBounds } from "../../faces/live";
+import type { Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
+import type { Character } from "../sal/puppet/character";
+import { faceBodyOf, frameOf } from "../sal/puppet/pose";
+import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
+import { faceRowWorld, withBodyBreath } from "./facerow";
+import { cardOnWay, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
+
+type Q = [number, number, number, number];
+
+/** src/scenes/<man>/built/head.json, made by src/scenes/men/headtable.tool.ts. */
+export interface HeadTable {
+  about: string;
+  /** The four files it was made from, each with its blob. */
+  from: Record<string, string>;
+  /** The bones from the first to `chest`, the first first. */
+  spine: string[];
+  neck: { at: number[]; q: number[] };
+  head: { at: number[]; q: number[] };
+  mount: { at: number[]; q: number[] };
+  /** The middle and the half sizes of the box of his head's skin, in the head root's own axes, metres. */
+  middleOwn: number[];
+  halfM: number[];
+  boxOf: string[];
+  eyesOwn: { left: number[]; right: number[] };
+  numbers: HeadNumbers;
+  /** His sips' rows by the clip's name, as his drawer reads them from the clips as posed (his man.ts, `sips`). */
+  sips: Record<string, SipRow>;
+  roughApart: { middleM: number; halfM: number; boxOf: string[] };
+}
+
+/** What a man's scene gives the sum (src/scenes/<man>/built/headdrawn.ts). */
+export interface HeadSpec {
+  man: "Vince" | "Donnie";
+  character: Character;
+  book: Book;
+  names: ReadonlySet<string>;
+  /** The arms' table's bones (arms.json, `chain`): each one's name, its parent in the list and its place under it. */
+  chain: { bones: readonly string[]; parent: readonly number[]; at: readonly (readonly number[])[] };
+  table: HeadTable;
+  /** True (Vince): the look's turn is taken off by the two shares of the shoulders' sides (his man.ts, `offs`). Else by the one (`off`). */
+  sides: boolean;
+  /** True (Vince): through a sip the look's whole turn stays inside the bound the face player gave on the sip's first step. */
+  kept: boolean;
+  /** "own" (Vince): his chest rises by his own stepped breath. "face" (Donnie): by the face player's. */
+  breath: "own" | "face";
+  /** True (Donnie): with the face in steps the shoulders are still held between his body's steps while a card is on its way to him. */
+  cardHold: boolean;
+}
+
+export interface HeadSumOptions {
+  /** True: the face in steps of faces.stepHz. Left out or false: smooth, as the game's page draws it. */
+  stepped?: boolean;
+  /** For a row: the baked faces of his lines, as the drawer is given them. Left out, as in his system: none. */
+  lines?: { get(id: string | null | undefined): Performance | null };
+  /** For a row: the pose drawn in place of his book's (the reach's later step of a push's clip). */
+  drawn?: Readonly<Drawn>;
+}
+
+/** His head as drawn on a tick. `q`: the turn of the head's root in the room (x, y, z, w): +z where his face points before any look of the eyes, +y up, +x his left. */
+export interface HeadSummed {
+  p: Vec3;
+  q: Q;
+  halfM: Vec3;
+  radiusM: number;
+}
+
+const UP: Vec3 = [0, 1, 0];
+const NONE: Q = [0, 0, 0, 1];
+const qMul = (a: Readonly<Q>, b: Readonly<Q>): Q => [
+  a[0] * b[3] + a[3] * b[0] + a[1] * b[2] - a[2] * b[1],
+  a[1] * b[3] + a[3] * b[1] + a[2] * b[0] - a[0] * b[2],
+  a[2] * b[3] + a[3] * b[2] + a[0] * b[1] - a[1] * b[0],
+  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+];
+const qTurn = (q: Readonly<Q>, v: Readonly<Vec3>): Vec3 => {
+  const x = q[0], y = q[1], z = q[2], w = q[3];
+  const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+const qAbout = (axis: Readonly<Vec3>, angle: number): Q => {
+  const s = Math.sin(angle / 2);
+  return [axis[0] * s, axis[1] * s, axis[2] * s, Math.cos(angle / 2)];
+};
+const qBack = (q: Readonly<Q>): Q => [-q[0], -q[1], -q[2], q[3]];
+const add = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** The short way from turn a to turn b by t (src/scenes/men/drawn.ts, `turnBetween`; three.js's slerp). */
+const qBetween = (a: Readonly<Q>, b: Readonly<Q>, t: number): Q => {
+  let bx = b[0], by = b[1], bz = b[2], bw = b[3];
+  let cos = a[0] * bx + a[1] * by + a[2] * bz + a[3] * bw;
+  if (cos < 0) { cos = -cos; bx = -bx; by = -by; bz = -bz; bw = -bw; }
+  let ka = 1 - t, kb = t;
+  if (cos < 0.999999) {
+    const half = Math.acos(cos), sin = Math.sin(half);
+    ka = Math.sin((1 - t) * half) / sin;
+    kb = Math.sin(t * half) / sin;
+  }
+  const x = a[0] * ka + bx * kb, y = a[1] * ka + by * kb, z = a[2] * ka + bz * kb, w = a[3] * ka + bw * kb;
+  const n = Math.hypot(x, y, z, w) || 1;
+  return [x / n, y / n, z / n, w / n];
+};
+/** three.js's Euler "YXZ" of (pitch, yaw, roll): yaw about +y, then pitch about +x, then roll about +z. */
+const qOfLook = (pitch: number, yaw: number, roll: number): Q => qMul(qMul(qAbout(UP, yaw), qAbout([1, 0, 0], pitch)), qAbout([0, 0, 1], roll));
+
+/** src/scenes/men/reach.ts, `lookTickBefore` (that file loads three.js; tests/men.headdrawn.test.ts holds the two the same). */
+export const lookTickBeforeOf = (s: { readonly actionSince: number; readonly lookSince?: number }): number => Math.max(s.lookSince ?? 0, s.actionSince - 1);
+
+type Turned = { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } };
+type Bound = { lo: number; hi: number; weight: number };
+type Pace = { before: number; band: number; sip: boolean };
+/** A pose laid: the place and the turn of `chest`, in the man's own axes. */
+type Laid = { C: Vec3; Wc: Q };
+type Entered = { step: number; before: Drawn; from: Drawn };
+
+export interface HeadSum {
+  /** His head as drawn on `tick`, from the world as it stands. */
+  at(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): HeadSummed;
+  /** His head as drawn on the tick after `tick`, from the state of `tick` (what a system that steps before the men reads on its step to that tick). */
+  next(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): HeadSummed;
+  /** The half sizes and the least of them: the same on every tick. */
+  size: { halfM: Vec3; radiusM: number };
+}
+
+export const makeHeadSum = (spec: HeadSpec): HeadSum => {
+  const { man, book, names, table } = spec;
+  const sips: ReadonlyMap<string, SipRow> = new Map(Object.entries(table.sips));
+  // The share of the look's turn and of the breath's rise a sip takes off on a drawn pose (his man.ts, `off`), and
+  // what is taken off the look's turn (`offs` for Vince: by the side of the shoulders' yaw; `off` for Donnie).
+  const offOf = (d: Readonly<Drawn>): number => lookOffAt(sips, d, SIP_RELEASE[man]);
+  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
+  // The bones from the first to `chest` in the arms' table: a straight way, each the next one's parent.
+  const spine = table.spine.map((name) => spec.chain.bones.indexOf(name));
+  spine.forEach((b, i) => {
+    if (b < 0 || spec.chain.parent[b] !== (i === 0 ? -1 : spine[i - 1])) throw new Error(`${man}: the head's table's bone ${table.spine[i]} is not where the arms' table has it`);
+  });
+  const spineAt = spine.map((b) => spec.chain.at[b] as unknown as Vec3);
+  const NECK_AT = table.neck.at as unknown as Vec3, NECK_Q = table.neck.q as unknown as Q;
+  const HEAD_AT = table.head.at as unknown as Vec3, HEAD_Q = table.head.q as unknown as Q;
+  const MOUNT_AT = table.mount.at as unknown as Vec3, MOUNT_Q = table.mount.q as unknown as Q;
+  const MIDDLE = table.middleOwn as unknown as Vec3;
+  const EYE_L = table.eyesOwn.left as unknown as Vec3, EYE_R = table.eyesOwn.right as unknown as Vec3;
+  const EYE_HALF_M = Math.hypot(EYE_L[0] - EYE_R[0], EYE_L[1] - EYE_R[1], EYE_L[2] - EYE_R[2]) / 2;
+  const half: Vec3 = [table.halfM[0]!, table.halfM[1]!, table.halfM[2]!];
+  const size = { halfM: half, radiusM: Math.min(half[0], half[1], half[2]) };
+
+  // 1. THE POSE. The spine's own turns of a performance's step, four numbers a bone (the step kept inside the clip, as his `pose` keeps it).
+  const ownOf = (name: string, step: number): readonly number[] | null => {
+    const steps = book.stepsOf(name);
+    const row = book.armsOf?.(name, steps === null ? step : Math.min(Math.max(step, 0), steps - 1));
+    if (!row) return null;
+    const out = new Array<number>(spine.length * 4);
+    for (let i = 0; i < spine.length; i++) for (let c = 0; c < 4; c++) out[i * 4 + c] = row[spine[i]! * 4 + c]!;
+    return out;
+  };
+  const at4 = (row: readonly number[], i: number): Q => [row[i * 4]!, row[i * 4 + 1]!, row[i * 4 + 2]!, row[i * 4 + 3]!];
+  /** The spine's own turns of what is drawn: mix.ts's rule (the new step's, with what is left of the gap from `over` to `from` laid on). No bone of the spine is an arm's. */
+  const turnsOf = (d: Readonly<Drawn>): readonly number[] => {
+    const own = ownOf(d.name, d.step);
+    if (!own) throw new Error(`${man}: the arms' table holds no step ${d.step} of ${d.name}`);
+    if (!d.from || d.mix === undefined || d.mix >= 1) return own;
+    const from = turnsOf(d.from);
+    const left = 1 - Math.max(0, d.mix);
+    const o = d.over ?? d;
+    const same = o.name === d.name && o.step === d.step;
+    const over = same ? null : ownOf(o.name, o.step);
+    if (!same && !over) throw new Error(`${man}: the arms' table holds no step ${o.step} of ${o.name}`);
+    const out = new Array<number>(own.length);
+    for (let i = 0; i < spine.length; i++) {
+      const q = over ? qMul(qBetween(NONE, qMul(at4(from, i), qBack(at4(over, i))), left), at4(own, i)) : qBetween(at4(own, i), at4(from, i), left);
+      for (let c = 0; c < 4; c++) out[i * 4 + c] = q[c]!;
+    }
+    return out;
+  };
+  const laidOf = (d: Readonly<Drawn>): Laid => {
+    const turns = turnsOf(d);
+    let C: Vec3 = [spineAt[0]![0], spineAt[0]![1], spineAt[0]![2]];
+    let W: Q = at4(turns, 0);
+    for (let i = 1; i < spine.length; i++) {
+      C = add(C, qTurn(W, spineAt[i]!));
+      W = qMul(W, at4(turns, i));
+    }
+    return { C, Wc: W };
+  };
+
+  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>): HeadSummed => {
+    const s = world.men[man];
+    const clock = clockNumbers(c);
+    const k = clock.tickHz / clock.puppetStepHz;
+    const stepped = o.stepped === true;
+    const share = liveOf(c).neckShare;
+    // The seat: where he sits and which way he faces, as `seat<Man>` lays the built man.
+    const fr = frameOf(man, c);
+    const seatTurn = qAbout(UP, Math.atan2(fr.f[0], fr.f[2]));
+    const toRoom = (v: Readonly<Vec3>): Vec3 => add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
+
+    /** 3. The mount's place and turn on a pose with a face's turn laid (applyBody's sum, the shoulders' yaw about `chest`) and the chest risen; the man's own axes. */
+    const stand = (l: Laid, face: Turned | null, riseM: number): { M: Vec3; Wm: Q } => {
+      const N = add(l.C, qTurn(l.Wc, NECK_AT));
+      let Wn = qMul(l.Wc, NECK_Q);
+      let Wh = qMul(Wn, HEAD_Q);
+      if (face) {
+        const turn = qOfLook(face.head.pitch, face.head.yaw, face.head.roll);
+        Wh = qMul(turn, Wh);
+        Wn = qMul(qBetween(NONE, turn, share), Wn);
+      }
+      const H = add(N, qTurn(Wn, HEAD_AT));
+      let M = add(H, qTurn(Wh, MOUNT_AT));
+      let Wm = qMul(Wh, MOUNT_Q);
+      if (face && face.shoulders.yaw !== 0) {
+        const yaw = qAbout(UP, face.shoulders.yaw);
+        M = add(l.C, qTurn(yaw, sub(M, l.C)));
+        Wm = qMul(yaw, Wm);
+      }
+      return { M: [M[0], M[1] + riseM, M[2]], Wm };
+    };
+    const eyesOf = (a: { M: Vec3; Wm: Q }): Vec3 => {
+      const l = add(a.M, qTurn(a.Wm, EYE_L)), r = add(a.M, qTurn(a.Wm, EYE_R));
+      return toRoom([(l[0] + r[0]) / 2, (l[1] + r[1]) / 2, (l[2] + r[2]) / 2]);
+    };
+
+    // 2. THE FACE PLAYER, as his man.ts asks it (`faceOf` there).
+    const rowWorld = faceRowWorld(world, man);
+    const told = faceBodyOf(s, tick, world.seed, spec.character, c, stepped);
+    const body = { puff: told.puff, smile: told.smile, brow: told.brow, ...(s.action === "laugh" ? { laugh: { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } } : {}) };
+    const keptIn = (f: Face, held: Bound | null): Face => {
+      if (!held) return f;
+      const total = f.head.yaw + f.shoulders.yaw;
+      if (total >= held.lo && total <= held.hi) return f;
+      const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
+      return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
+    };
+    const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
+      !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+    const faceOn = (l: Laid, tickAt: number, offNow: number | LookOff, held: Bound | null = null, pace: Pace | null = null): Face => {
+      const ask = (w: Readonly<FaceWorld>, seat: Seat): Face =>
+        faceAt({
+          man,
+          world: w,
+          tick: tickAt,
+          config: c,
+          performance: o.lines?.get(w.men[man].lineId) ?? null,
+          lastPerformance: o.lines?.get(w.men[man].lastLineId) ?? null,
+          seat,
+          body,
+          stepped,
+          head: table.numbers,
+        });
+      const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
+      const first = stand(l, null, 0);
+      const firstTurn = qMul(seatTurn, first.Wm);
+      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), offNow, pace);
+      // Asked a second time from where his eyes stand once the neck, the head and the shoulders have taken their turns.
+      const second = stand(l, face, 0);
+      const frame = qMul(qMul(seatTurn, second.Wm), qBack(qOfLook(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0)));
+      face = eased(keptIn(read({ eyes: eyesOf(second), forward: qTurn(frame, [0, 0, 1]), up: qTurn(frame, [0, 1, 0]), eyeHalfM: EYE_HALF_M }), held), offNow, pace);
+      return face;
+    };
+    /** The bound the face player gives on the pose of a sip's first step (Vince; his man.ts, `boundOn`). */
+    const boundOn = (name: string): Bound | null => {
+      if (!spec.kept) return null;
+      const a = stand(laidOf({ name, step: 0, as: "PLAYS" }), null, 0);
+      const turn = qMul(seatTurn, a.Wm);
+      return seatHeadYawBounds({ eyes: eyesOf(a), forward: qTurn(turn, [0, 0, 1]), up: qTurn(turn, [0, 1, 0]) });
+    };
+    const isSip = (d: Readonly<Drawn>): boolean => d.as === "PLAYS" && sips.has(d.name);
+    const enteredOf = (st: Readonly<ManState>): Entered | null => enteredAt(book, st, k, names);
+
+    // THE PACE OF THE SHOULDERS' TURN AFTER A CHANGE OF ACTION: his man.ts's three, line for line; where they pose a
+    // step and read the face on it, the pose is laid here (`laidOf`) and the face asked on it (`faceOn`).
+    const paceBeforeOf = (st: Readonly<ManState>, entered: Entered, sip: boolean, heldNow: Bound | null, deep = 1): number => {
+      const was = entered.from;
+      const cameIn = enteredBeforeAt(book, st, k, names);
+      let paceWas: Pace | null = null;
+      const wasSip = isSip(was);
+      const heldWas = wasSip && was.step > 0 ? boundOn(was.name) : null;
+      if (cameIn) {
+        let exact = false;
+        const prev = st.before;
+        if (deep > 0 && prev && cameIn.known) {
+          const long = st.beforesLong && st.beforesLong.length > 0 && st.beforesLong[0]!.since === prev.since && st.beforesLong[0]!.action === prev.action ? st.beforesLong : null;
+          const under = long ? long.slice(1) : st.befores ? st.befores.slice(1) : [];
+          if (under.length > 0) {
+            const stPrev = { ...st, action: prev.action, variant: prev.variant, actionSince: prev.since, lineAtStart: prev.line, lineSinceAtStart: prev.lineSince, before: under[0]!, befores: under, beforesLong: long ? long.slice(1) : st.beforesLong } as Readonly<ManState>;
+            const enteredPrev = enteredOf(stPrev);
+            if (enteredPrev) {
+              const out = walkOutPaceOf(stPrev, enteredPrev, was);
+              const stepsPrev = Math.floor((st.actionSince - 1 - prev.since) / k) + 1;
+              paceWas = out !== undefined ? out : (joinedPaceOf(stPrev, enteredPrev, stepsPrev, wasSip, deep - 1) ?? { before: paceBeforeOf(stPrev, enteredPrev, wasSip, heldWas, deep - 1), band: cameIn.band, sip: wasSip });
+              exact = true;
+            }
+          }
+        }
+        if (!exact) {
+          const tickAt = Math.min(lookTickBeforeOf(st), lookTickBeforeOf({ actionSince: cameIn.since, lookSince: st.lookSince }));
+          paceWas = { before: faceOn(laidOf(cameIn.before), tickAt, wasSip ? 0 : offsOf(cameIn.before), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        }
+      }
+      return faceOn(laidOf(was), lookTickBeforeOf(st), sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+    };
+    const walkOutPaceOf = (st: Readonly<ManState>, entered: Entered, d: Readonly<Drawn>): Pace | null | undefined => {
+      const was = entered.from;
+      const row = d.as === "PLAYS" ? sips.get(d.name) : undefined;
+      if (!row || entered.step <= 0 || was.as !== "PLAYS" || was.name !== d.name || !(d.step < was.step) || !(d.step < row.grab)) return undefined;
+      let sipAt = -1;
+      for (let j = 0; st.befores && j < st.befores.length && sipAt < 0; j++) {
+        const b = st.befores[j]!;
+        if (b.action !== "sip") continue;
+        const late = lateOfStartAt(book, st, b.since, k, names);
+        if (late !== null && b.since + late < (j === 0 ? st.actionSince : st.befores[j - 1]!.since)) sipAt = j;
+      }
+      const first = sipAt > 0 ? st.befores![sipAt - 1]! : null;
+      const stSip: Readonly<ManState> = first
+        ? ({ ...st, action: first.action, variant: first.variant, actionSince: first.since, lineAtStart: first.line, lineSinceAtStart: first.lineSince, before: st.befores![sipAt]!, befores: st.befores!.slice(sipAt), beforesLong: st.beforesLong ? st.beforesLong.filter((b) => b.since < first.since) : st.beforesLong } as Readonly<ManState>)
+        : st;
+      const cameIn = enteredBeforeAt(book, stSip, k, names);
+      if (!cameIn) return null;
+      const heldWas = was.step > 0 ? boundOn(was.name) : null;
+      const tickAt = Math.min(lookTickBeforeOf(st), lookTickBeforeOf({ actionSince: cameIn.since, lookSince: st.lookSince }));
+      const before = faceOn(laidOf(cameIn.before), tickAt, 0, heldWas).shoulders.yaw;
+      const band = shouldersBandAt(d.step + 1);
+      return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
+    };
+    const joinedPaceOf = (st: Readonly<ManState>, entered: Entered, steps: number, sip: boolean, deep = 1): Pace | undefined => {
+      if (!(entered.step > 0) || !(steps > entered.step)) return undefined;
+      const d = entered.before;
+      const sipWas = isSip(d);
+      const heldWalk = sipWas && d.step > 0 ? boundOn(d.name) : null;
+      const bandWalk = shouldersBandAt(entered.step);
+      const out = walkOutPaceOf(st, entered, d);
+      const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
+      const before = faceOn(laidOf(d), lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+      return { before, band: shouldersBandAt(steps - entered.step), sip };
+    };
+
+    const now = drawnAt(book, s, tick, k, names);
+    const laid = laidOf(posed ?? o.drawn ?? now);
+    const off = offOf(now);
+    const offs = offsOf(now);
+    const held = sips.has(now.name) && now.step > 0 ? boundOn(now.name) : null;
+    let pace: Pace | null = null;
+    const steps = Math.floor((tick - s.actionSince) / k) + 1;
+    const band = shouldersBandAt(steps);
+    const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s) : null;
+    if (entered) {
+      const sip = isSip(now);
+      const out = walkOutPaceOf(s, entered, now);
+      pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip, held), band, sip });
+    }
+    let face = faceOn(laid, tick, offs, held, pace);
+    // His body reads his face at its own whole step (the lead's B2864): between two steps of his body the shoulders' yaw (and Donnie's breath) is his face's of his body's last step.
+    const gone = sinceBodyStep(tick, s.actionSince, k);
+    if (gone > 0 && (!stepped || (spec.cardHold && cardOnWay(world, man)))) {
+      const then = faceOn(laid, tick - gone, offs, held, pace);
+      face = withShouldersHeld(face, then.shoulders.yaw, table.numbers, c);
+      if (!stepped && spec.breath === "face") face = withBodyBreath(face, then);
+    }
+    const idle = spec.character.idle;
+    const breath =
+      spec.breath === "own"
+        ? Math.sin((2 * Math.PI * ((Math.floor(tick / k) * k) / clock.tickHz)) / idle.breathSeconds)
+        : Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth));
+    const end = stand(laid, face, idle.breathM * breath * (1 - Math.min(1, off)));
+    const q = qMul(seatTurn, end.Wm);
+    const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+    return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
+  };
+
+  return {
+    at: (world, tick, c, o) => at(world, tick, c, o),
+    // Where the state says his action is over on the tick after, his step starts another there (at the least his
+    // rest) and the drawer goes over to it from the pose he is in: the state of `tick` alone would say the new pose
+    // at once. So there the pose of `tick` is held, with the face of the tick after (as Sal's `headDrawnNextAt`).
+    next: (world, tick, c, o) => {
+      const s = world.men[man];
+      const clock = clockNumbers(c);
+      const over = s.action !== "idle" && tick + 1 >= s.actionUntil;
+      return at(world, tick + 1, c, o, over ? drawnAt(book, s, tick, clock.tickHz / clock.puppetStepHz, names) : undefined);
+    },
+    size,
+  };
+};

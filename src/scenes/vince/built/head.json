@@ -1,0 +1,114 @@
+{
+ "about": "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn (src/scenes/men/headsum.ts; the lead's B2943 (2), B2948, B3338 (1)). `spine`: the bones from the first to `chest`, whose turns on every step are the arms' table's (arms.json). `neck`, `head`, `mount`: where each hangs under the one before (`at`, metres) and its own turn (`q`: x, y, z, w); no performance of the file moves them. `middleOwn`, `halfM`: the middle and the half sizes of the box of the head's drawn points (the meshes head and hair, a marked neck's skirt left out; `boxOf` says what was counted) in the head root's own axes, from the film head; in z the half depth of the skin at and above the eyes. `eyesOwn`: his eyeballs there. `numbers`: what the face player is told of his head. `sips`: his sips' rows as his drawer reads them from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and half sizes stand off, metres. tests/men.headdrawn.test.ts holds it equal to the files.",
+ "from": {
+  "body.film": "public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530",
+  "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
+  "head.film": "public/assets/men/vince-head.film.glb blob 94558afbf774f928ff3dd7c8580fb84fd8870e75",
+  "head.rough": "public/assets/men/vince-head.rough.glb blob f12b7c71fd5d14497e5e1860820c6b5556cd1e00"
+ },
+ "spine": [
+  "hips",
+  "spine_1",
+  "spine_2",
+  "chest"
+ ],
+ "neck": {
+  "at": [
+   0,
+   0.207639,
+   0
+  ],
+  "q": [
+   -0.079718,
+   0,
+   0,
+   0.996817
+  ]
+ },
+ "head": {
+  "at": [
+   0,
+   0.18,
+   0
+  ],
+  "q": [
+   0.018173,
+   0,
+   0,
+   0.999835
+  ]
+ },
+ "mount": {
+  "at": [
+   0,
+   0.080311,
+   0.007086
+  ],
+  "q": [
+   -0.018173,
+   0,
+   0,
+   0.999835
+  ]
+ },
+ "middleOwn": [
+  -0.00002,
+  -0.00486,
+  0.03354
+ ],
+ "halfM": [
+  0.13697,
+  0.19032,
+  0.15642
+ ],
+ "boxOf": [
+  "head 28273 of 28273 points"
+ ],
+ "eyesOwn": {
+  "left": [
+   0.04781,
+   -0.00133,
+   0.112
+  ],
+  "right": [
+   -0.05284,
+   -0.00272,
+   0.10904
+  ]
+ },
+ "numbers": {
+  "eyeTurnDegrees": {
+   "in": 30,
+   "out": 32,
+   "up": 22,
+   "down": 26
+  },
+  "blinkShutAt": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ "sips": {
+  "vince.action.sip.1": {
+   "grab": 12,
+   "back": 39,
+   "steps": 51,
+   "top": 23,
+   "lowers": 28
+  },
+  "vince.action.sip.2": {
+   "grab": 12,
+   "back": 39,
+   "steps": 54,
+   "top": 23,
+   "lowers": 28
+  }
+ },
+ "roughApart": {
+  "middleM": 0.00114,
+  "halfM": 0.00114,
+  "boxOf": [
+   "head 7439 of 7439 points"
+  ]
+ }
+}
