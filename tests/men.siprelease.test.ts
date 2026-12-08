@@ -59,6 +59,20 @@
 // step is still read and printed: one over 0.20 rad is printed by name with its tick and does not fail this row
 // (the 0.24 row above still fails on a whole step). MEASURED lines say how far the mount drawn with the drawn face
 // handed in stands from the mount as drawn (the reader's own check; it holds no bar).
+//
+// THE SUM ON THE SAME STEPS (the lead's B4078 (1), (3), Dec 8, 2026: "the row first, red on 806bc55c (the sum
+// against the drawn head root on every drawn step of Donnie's sip releases, three nights; bar at most 0.0001 rad
+// ...)"; "If the row shows the same on Vince's ... sips ... take them into the same row"). world.men.<man>.headDrawn
+// (src/scenes/men/headsum.ts) says where his head is drawn; its header's own words are that the face is "asked
+// twice as the drawer asks it". Since 5b25f055 Donnie's drawer eases the first of its two reads by the shoulders'
+// share for the head too, and the sum still eased its first read by the head's own, so the eyes the second read is
+// asked from stood up to 9 mm apart in the two (a print of the reads, film, seed 1987, sip.2 steps 29 to 32). The
+// row: on every drawn step on which a sip's share comes off (the steps of the rows above, the same walk), right
+// after the step's own drawing, the angle between the sum's `q` of that tick and the head root's turn in the room
+// as drawn is at most 0.0001 rad, for Vince and for Donnie; a step with no sum fails it too. The angle is read by
+// `angleOf` (not by an acos, which reads up to 0.0003 rad where there is next to none). MEASURED lines say the
+// same angle, with no bar, on the other drawn steps a share is partly on and on the drawn steps left (the men are
+// drawn here alone, with no table and no sound's list read; tests/men.headdrawn.test.ts holds the bars of a night).
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -78,6 +92,8 @@ const MEN: readonly Man[] = ["Vince", "Donnie"];
 const UNDER_RAD = 0.24;
 /** Donnie's own bar (the lead's B3804 (2), B3856 (2)): the share's part of his head's turn in one drawn step while a sip gives the look back is at most this. */
 const DONNIE_AT_MOST_RAD = 0.2;
+/** The lead's B4078 (1): on a drawn step on which a sip's share comes off, the head's sum's turn stands at most this from the head root as drawn, radians. */
+const SUM_AT_MOST_RAD = 0.0001;
 /** The tick the ruling names. */
 const NAMED = { seed: 1987, tick: 111320 } as const;
 
@@ -86,7 +102,7 @@ const file = (man: string, part: string): string => repoPath("public", "assets",
 
 interface Turned { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }
 interface Shown { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: Turned; sipOff: number }
-interface Drawer { drawAt(world: World, tick: number, options?: { face: Turned }): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+interface Drawer { drawAt(world: World, tick: number, options?: { face: Turned }): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D }; head: { root: THREE.Object3D } }
 /** Donnie's sips as the made file of his body's clips has them (src/scenes/donnie/built/seconds.json). */
 const DONNIE_SIPS = new Map(Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips));
 /** The share of the look's turn taken off Donnie's head and neck on a drawn step: his head's own where he has one, the shoulders' where not. */
@@ -95,7 +111,17 @@ const headShareOf = (shown: Shown): number => {
   if (offs.off !== shown.sipOff) throw new Error(`the made file's sips give ${offs.off} where the drawer took off ${shown.sipOff} (${shown.now.name} step ${shown.now.step})`);
   return offs.head ?? offs.off;
 };
-const _drawnFace = new THREE.Quaternion(), _held = new THREE.Quaternion();
+const _drawnFace = new THREE.Quaternion(), _held = new THREE.Quaternion(), _between = new THREE.Quaternion();
+/**
+ * The angle between two turns, radians, from the vector and the scalar part of the turn between them. (The acos of
+ * their dot, three's `angleTo`, cannot tell an angle under about 0.0003 rad from the last digits of the numbers.
+ * MEASURED on the sum's row: 0.000273 rad read by it on a step where the yaw, the pitch and the roll between the
+ * two were each under 0.00003 rad.)
+ */
+const angleOf = (a: THREE.Quaternion, b: THREE.Quaternion): number => {
+  _between.copy(a).invert().multiply(b);
+  return 2 * Math.atan2(Math.hypot(_between.x, _between.y, _between.z), Math.abs(_between.w));
+};
 /**
  * The share's part of the step being drawn (B3856 (2)): the angle between the mount drawn with the face as drawn
  * and the mount drawn with that face scaled back to the shares of the drawn step before, radians; and how far
@@ -126,13 +152,16 @@ const men = async (): Promise<Record<Man, Drawer>> => {
   return { Vince: vince as unknown as Drawer, Donnie: donnie as unknown as Drawer };
 };
 
-interface Read { steps: number; most: number; at: string; notUnder: string[]; over: string[]; named: string | null; part: number; partAt: string; partOver: string[]; apart: number }
+/** How far the head's sum stands from the head root as drawn over some steps: the count, the steps with no sum, the farthest, the steps over the bar. */
+interface SumRead { steps: number; none: number; far: number; at: string; over: string[] }
+const noSum = (): SumRead => ({ steps: 0, none: 0, far: 0, at: "none", over: [] });
+interface Read { steps: number; most: number; at: string; notUnder: string[]; over: string[]; named: string | null; part: number; partAt: string; partOver: string[]; apart: number; sum: SumRead; sumPartly: SumRead; sumRest: SumRead }
 const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
   const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
-  const q = new THREE.Quaternion();
+  const q = new THREE.Quaternion(), drawnHead = new THREE.Quaternion(), summed = new THREE.Quaternion();
   const was = {} as Record<Man, { q: THREE.Quaternion; off: number; head: number } | null>;
   const read = {} as Record<Man, Read>;
-  for (const m of MEN) { was[m] = null; read[m] = { steps: 0, most: 0, at: "none", notUnder: [], over: [], named: null, part: 0, partAt: "none", partOver: [], apart: 0 }; }
+  for (const m of MEN) { was[m] = null; read[m] = { steps: 0, most: 0, at: "none", notUnder: [], over: [], named: null, part: 0, partAt: "none", partOver: [], apart: 0, sum: noSum(), sumPartly: noSum(), sumRest: noSum() }; }
   for (;;) {
     const w = played.engine.world as World;
     if (w.game.over || w.tick >= 200000) break;
@@ -143,6 +172,10 @@ const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
       const shown = man.drawAt(w, w.tick);
       man.root.updateMatrixWorld(true);
       man.body.mount.getWorldQuaternion(q);
+      // The head's sum of this tick (world.men.<man>.headDrawn) against the head root as this step's own drawing left it.
+      man.head.root.getWorldQuaternion(drawnHead);
+      const sumQ = w.men[m].headDrawn?.q;
+      const sumApart = sumQ ? angleOf(drawnHead, summed.set(sumQ[0], sumQ[1], sumQ[2], sumQ[3])) : null;
       const head = m === "Donnie" ? headShareOf(shown) : shown.sipOff;
       const before = was[m];
       if (before === null) { was[m] = { q: q.clone(), off: shown.sipOff, head }; continue; }
@@ -153,8 +186,17 @@ const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
       before.q.copy(q);
       before.off = shown.sipOff;
       before.head = head;
-      if (!gaveBack) continue;
       const r = read[m];
+      // The sum on this step: with the steps a share comes off (the row's), with the others a share is partly on, or with the rest.
+      const s = gaveBack ? r.sum : shown.sipOff > 0 && shown.sipOff < 1 ? r.sumPartly : r.sumRest;
+      s.steps++;
+      if (sumApart === null) s.none++;
+      else {
+        const sumWhere = `seed ${seed} ${m} tick ${w.tick} (${shown.drawn.name} step ${shown.drawn.step}): the sum ${sumApart.toFixed(6)} rad from the head root as drawn; the share taken off ${shares.off.toFixed(3)} to ${shown.sipOff.toFixed(3)}`;
+        if (sumApart > s.far) { s.far = sumApart; s.at = sumWhere; }
+        if (gaveBack && !(sumApart <= SUM_AT_MOST_RAD)) s.over.push(sumWhere);
+      }
+      if (!gaveBack) continue;
       r.steps++;
       if (rad > r.most) { r.most = rad; r.at = where; }
       if (!(rad < UNDER_RAD)) r.notUnder.push(where);
@@ -328,6 +370,26 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     }
     console.log(`MEASURED Donnie over the three nights, in a sip's release and its walk home: the largest share's part ${most.toFixed(4)} rad against ${DONNIE_AT_MOST_RAD.toFixed(2)}; the largest whole step ${whole.toFixed(4)} rad`);
     console.log(`MEASURED the reader's own check: the mount drawn with the drawn face handed in stands at most ${apart.toFixed(6)} rad from the mount as drawn`);
+    expect(over).toEqual([]);
+  }, 900_000);
+
+  it("the head's sum (world.men.<man>.headDrawn's q) stands at most 0.0001 rad from the head root as drawn on every drawn step on which a sip's share comes off, Vince's and Donnie's, over the three nights (the lead's B4078 (1), (3))", async () => {
+    const all = await nights();
+    const over: string[] = [];
+    let none = 0;
+    for (const seed of SEEDS) {
+      for (const m of MEN) {
+        const r = all[seed]![m];
+        console.log(`MEASURED seed ${seed} ${m}: the sum against the head root as drawn on the ${r.sum.steps} drawn steps on which a sip gives the look back: over ${SUM_AT_MOST_RAD.toFixed(4)} rad on ${r.sum.over.length}, no sum on ${r.sum.none}; farthest: ${r.sum.at}`);
+        console.log(`MEASURED seed ${seed} ${m}, no bar: on the ${r.sumPartly.steps} other drawn steps a sip's share is partly on, farthest: ${r.sumPartly.at}; on the ${r.sumRest.steps} drawn steps left, farthest: ${r.sumRest.at}`);
+        for (const o of r.sum.over.slice(0, 12)) console.log(`THE SUM OVER ${o}`);
+        if (r.sum.over.length > 12) console.log(`THE SUM OVER on ${r.sum.over.length - 12} more steps of seed ${seed} ${m}`);
+        expect(r.sum.steps).toBeGreaterThan(0);
+        none += r.sum.none;
+        over.push(...r.sum.over);
+      }
+    }
+    expect(none).toBe(0);
     expect(over).toEqual([]);
   }, 900_000);
 });
