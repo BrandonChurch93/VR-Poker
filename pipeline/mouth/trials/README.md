@@ -1502,3 +1502,38 @@ to /tmp/aptree/references: a copy of references/approved taken from git's object
 against the manifest, set read-only), not from the clone's working files. Still walked through links to the clone:
 node_modules and .tools (vitest, tsc, the page's server), audio, pipeline/look. Not read-only: vitest writes its results file under
 the clone's node_modules/.vite through the link (MEASURED Dec 8: written that day); an ignored cache, nothing tracked.
+
+## Sal's fit over 5429ff370; whose the rough's long edge is (Dec 8, 2:30 to 2:40 AM)
+
+`pieceedge.py` now names an edge over the bar whose two ends both stand on skin points (within 0.05 mm at rest): the band's and the
+hollow's rims carry the skin's own moves, so such an edge's parting is the skin's edge's. `ptmoves.py <head.glb> <points>` prints a
+point's part, place, jawOpen move and the nearest skin point with its move. MEASURED on the fit of 5b5c4448c's rough (the same
+bytes as the fit of 5429ff370's rough, blob 76069b3c): the one edge over, 6.50 mm, is the hollow's rim edge 6503 to 6504; the two
+points stand on skin points 2877 and 3398 (0.0 mm) and move with them at jawOpen, 17.3 and 23.3 mm; on the fit of 093b2f614's
+rough the same two moved 15.8 and 16.3 mm. So the parting is the head's skin's (its builder's lip-rim print on 5b5c4448c's rough:
+8.19 mm, 27 over), not the piece's making. The film's edges over (two gum edges, 3.29 mm) have no end on a skin point: the piece's.
+
+The fit of 5429ff370's pair (salfit2.sh, /tmp/salP): film blob 4f19af02, 5,348,960 B; rough blob 76069b3c, 3,352,736 B; 0 points
+through the flesh over 16 faces on both tiers; piece 4,231 and 875 triangles. Its commit is made by plumbing on git's own merge of
+the join's tip b9d9ce1dd with 5429ff370 (only the two head files did not merge): 01f118464 (tree e03be9600), with
+agent/mouth-inside-fit-73f2's tip as a parent so that the branch moves forward without a forced push.
+
+The join's bytes row (tests/pipeline.mouth.bytes.test.ts) builds Sal again with the tool his recipe names (`tool`:
+fit_mouth_first.py) from the pair his record in pipeline/mouth/built/bytes.json names, with the piece as committed, and holds the
+sha256 to the record and to the landed file. So a fit of Sal's for the join carries, beside the pair: this branch's fit_mouth.py
+laid as fit_mouth_first.py, the record's from, readAt, in and out, and `tool` with its note in fit/sal.json. 4672595cd (tree
+eec5b7a4c) is 01f118464's tree with those three files; MEASURED on it laid in /tmp/wt231: the bytes row 4 passed (Donnie's two
+unchanged, Sal's two on 5429ff370's pair). A piece option (`pieceOptions`, as `--lowerGumMid 2`) is NOT built by that row (it
+does not run make_piece.py and the join's make_piece.py does not know the option), so the two-split is not in 4672595cd:
+`salfit3.sh` (salfit2.sh with build.sh's handling of pieceOptions) fitted it as a trial in /tmp/salQ (film blob 8e14cc1b,
+5,366,456 B, pieceedge 2.83 mm GREEN, piece 4,339 triangles, 0 points through the flesh over 16 faces; rough's bytes unchanged).
+
+`salrowsz.py <head.glb>`: each row of teeth's place behind the lips at D2.10's frame 9 (the head's builder's weights) and at the
+recipe's laugh face. MEASURED on the fit of 5429ff370: film, frame 9: opening 16.5 mm, upper row 15.0 mm behind the lips' front
+with 4.4 of its 17.2 mm of height inside the opening, lower row 22.6 mm behind with 0.0 mm inside (its top 5.1 mm below the lower
+lip's top); rough: 15.4 mm, upper 16.0 behind with 4.8 of 16.9 inside, lower 23.8 behind, 0.0 inside.
+
+`bytes_record.py <man> <commit> [folder]` (a copy; its place is pipeline/mouth/ on the join, new in the fit's commit): makes a
+man's entry of pipeline/mouth/built/bytes.json by command, as the bytes row builds him (B3464 (2): never by hand). MEASURED in
+/tmp/wt231 on the join's own bytes.json: its output for Sal from 5429ff370 is, byte for byte, the file in 4672595cd. The fit's
+commit with the command in it: 1a12dbfd5 (tree e34b089be; twenty files differ from the join's tip b9d9ce1dd).

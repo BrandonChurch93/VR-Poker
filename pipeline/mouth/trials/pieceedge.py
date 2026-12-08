@@ -7,7 +7,7 @@ after it as a number and is no row: the hollow is a bag hung between the two jaw
 its tip goes with the jaw, so their edges part by the jaw's whole move by their making (Sal's film: 355 edges over 3.0 mm, the greatest 21.4 mm).
 Printed red first: the count over 3.0 mm by the parts of the two ends, the greatest, the five greatest with the edge's length at rest and the turn it tells
 (parting over length, degrees), and what splitting costs: an edge that parts d mm needs ceil(d / 3.0) - 1 new points, each adding as many triangles as the
-edge has faces (2, or 1 on a rim). Exit 1 when RED."""
+edge has faces (2, or 1 on a rim). An edge over the bar whose two ends both stand on skin points (within 0.05 mm at rest: the band's and the hollow's rims, which\ncarry the skin's own moves) is counted in the row and named: its parting is the skin's edge's. Exit 1 when RED."""
 import sys, json, struct, math, numpy as np
 bad = 0
 for src in sys.argv[1:]:
@@ -38,9 +38,11 @@ for src in sys.argv[1:]:
             by = {}
             for k in np.nonzero(over)[0]: key = tuple(sorted((part[E[k, 0]], part[E[k, 1]]))); by[key] = by.get(key, 0) + 1
             ok = not over.any(); bad += not ok
+            skin = np.nonzero(part == 0)[0]; onskin = lambda i: float(np.linalg.norm(P[skin] - P[i], axis=1).min()) * 1000 < 0.05  # the point stands on a skin point (the band's or the hollow's rim)
+            rim = int(sum(onskin(E[k, 0]) and onskin(E[k, 1]) for k in np.nonzero(over)[0]))
             print(f"PIECEEDGE {src}: {'GREEN' if ok else 'RED'}: the piece's edges in the lip's box {len(E)}, greatest parting at jawOpen {d.max():.2f} mm (bar 3.0), over 3.0 mm {int(over.sum())}"
-                  + (f", by the two ends' parts {dict((f'{a}-{b}', c) for (a, b), c in sorted(by.items()))}; to split them: {int(pts.sum())} new points, {tris} more triangles ({npiece} to {npiece + tris})" if over.any() else ""))
+                  + (f", by the two ends' parts {dict((f'{a}-{b}', c) for (a, b), c in sorted(by.items()))}; to split them: {int(pts.sum())} new points, {tris} more triangles ({npiece} to {npiece + tris}); of the edges over, {rim} have both ends standing on skin points (a rim edge of the piece carries the skin's own moves: its parting is the skin's edge's)" if over.any() else ""))
             print(f"   the whole piece (no row): {len(dW)} edges, {nW} triangles, over 3.0 mm {int(oW.sum())} by parts {dict((f'{a}-{b}', c) for (a, b), c in sorted(byW.items()))}, greatest {dW.max():.2f} mm; to split them all {cW} more triangles ({nW} to {nW + cW})")
             for k in np.argsort(-d)[:3]:
-                a, b = E[k]; print(f"   {d[k]:.2f} mm: points {a} (part {part[a]}) and {b} (part {part[b]}), the edge {ln[k]:.1f} mm long at rest, a turn of {math.degrees(d[k] / max(ln[k], 1e-6)):.1f} degrees; jawOpen moves them {np.linalg.norm(D[a]) * 1000:.1f} and {np.linalg.norm(D[b]) * 1000:.1f} mm")
+                a, b = E[k]; print(f"   {d[k]:.2f} mm: points {a} (part {part[a]}) and {b} (part {part[b]}), the edge {ln[k]:.1f} mm long at rest, a turn of {math.degrees(d[k] / max(ln[k], 1e-6)):.1f} degrees; jawOpen moves them {np.linalg.norm(D[a]) * 1000:.1f} and {np.linalg.norm(D[b]) * 1000:.1f} mm{'; both ends stand on skin points' if onskin(a) and onskin(b) else ''}")
 sys.exit(1 if bad else 0)
