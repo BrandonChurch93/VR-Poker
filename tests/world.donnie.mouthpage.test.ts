@@ -234,6 +234,11 @@ interface Read {
   rowPaint: number;
   rowMedian: number;
   darkOverTops: number;
+  darkBy: number[];
+  darkPaintBy: number[];
+  darkLitBy: number[];
+  darkUnderBy: number[];
+  darkInOutline: number;
   darkColumns: number;
   darkTallest: number;
   darkAboveOutline: number;
@@ -434,7 +439,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 }, leftOut };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkBy: [], darkPaintBy: [], darkLitBy: [], darkUnderBy: [], darkInOutline: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 }, leftOut };
         // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
         const stray = { px: 0, columns: 0, first: 0, last: 0 };
         for (const c of cols) {
@@ -450,10 +455,20 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
         const inside = cols.filter((c) => c.x > first + a.ends && c.x < last - a.ends);
         let darkOverTops = 0, darkColumns = 0, darkTallest = 0, darkAboveOutline = 0;
+        const darkBy = new Array<number>(8).fill(0), darkPaintBy = new Array<number>(8).fill(0), darkLitBy = new Array<number>(8).fill(0), darkUnderBy = new Array<number>(8).fill(0); let darkInOutline = 0;
         for (const c of cols) {
           let from = c.end + 1;
           for (let y = c.top; y <= c.end; y++) if (lum(lamps, c.x, y) >= a.lit) { from = y; break; }
-          let n = 0; for (let y = from - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) n++;
+          let n = 0;
+          for (let y = from - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) {
+            n++;
+            // (2), no bar (B3627 (4): "cause by parts before any mend"): which draw stands at each counted px on the parts' picture, whether the px
+            // lies inside the outline's own column run, and what the px is with the paint alone
+            const i = (y * WW + c.x) * 4, q = (partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0);
+            darkBy[q]!++; darkPaintBy[q]! += lum(paint, c.x, y); darkLitBy[q]! += lum(lamps, c.x, y); if (y >= c.top) darkInOutline++;
+          }
+          // what stands right above the dark run (the first px that is not dark), by the parts' picture
+          if (n) { const i = ((from - 1 - n) * WW + c.x) * 4; darkUnderBy[(partsPic[i]! > 127 ? 4 : 0) + (partsPic[i + 1]! > 127 ? 2 : 0) + (partsPic[i + 2]! > 127 ? 1 : 0)]!++; }
           darkOverTops += n; if (n) darkColumns++; darkTallest = Math.max(darkTallest, n);
           for (let y = c.top - 1; y > 0 && lum(lamps, c.x, y) < a.dark; y--) darkAboveOutline++;
         }
@@ -561,6 +576,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1), outerColumns: outer, leftOuterTall: +leftOuter.tall.toFixed(1), rightOuterTall: +rightOuter.tall.toFixed(1) },
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
+          darkBy, darkPaintBy: darkPaintBy.map((v, k) => +(v / Math.max(1, darkBy[k]!)).toFixed(1)), darkLitBy: darkLitBy.map((v, k) => +(v / Math.max(1, darkBy[k]!)).toFixed(1)), darkUnderBy, darkInOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
           eye: eyeSaid, turnDegrees: turnSaid, stray, leftOut,
         };
@@ -627,6 +643,7 @@ describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       const { read: r, seat, head } = await of(tier);
       console.log(`[mouthpage] ${tier} eye: ${EYE === "front" ? `his face's front, ${r.eye.join(", ")}: the seat's eye turned ${r.turnDegrees} degrees about the aim onto his head's forward line, his look left on the seat's eye` : `the seat's eye, ${r.eye.join(", ")} (DONNIE_MOUTHPAGE_EYE=seat, a run by hand)`}; the seat's numbers beside: ${seat ? "printed with each row, no bar" : EYE === "front" ? "not drawn in this run (film draws for 274 to 359 s of a row's 480 s; DONNIE_MOUTHPAGE_EYE=seat reads the file from the seat, by hand)" : "these are the seat's"}`);
       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwapped} meshes drawn with paint alone, ${r.shapesSet} shapes set); the dark over the tooth tops ${r.darkOverTops} px in ${r.darkColumns} columns, the tallest run ${r.darkTallest} px (px under lum ${DARK} right above the first px of the tooth at lum ${LIT} or more; bar ${DARK_OVER_TOPS_BAR}); above the outline's own top ${r.darkAboveOutline} px. Beside it, reader ka7 on sheet m110: rough 510, 416, 398; film 275, 199, 212; the copy 0`);
+      console.log(`[mouthpage] ${tier} the dark over the tooth tops by parts, no bar (B3627 (4)): of the ${r.darkOverTops} px, by the parts' picture: ${partsSaid(r.darkBy)}; ${r.darkInOutline} of them inside the outline's own column run; as lit and with the paint alone (mean Lum): ${r.darkBy.map((n, k) => (n ? `${PART_NAMES[k]} ${r.darkLitBy[k]} and ${r.darkPaintBy[k]}` : "")).filter(Boolean).join(", ") || "none"}; right above each dark run stands: ${partsSaid(r.darkUnderBy)}`);
       beside(tier, seat, (s) => `the dark over the tooth tops ${s.darkOverTops} px in ${s.darkColumns} of ${s.columns} columns, the tallest run ${s.darkTallest} px`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.shapesSet, "the laugh's shapes were set on his head").toBeGreaterThan(0);
