@@ -49,8 +49,15 @@
 //     of the three nights, the least room 2.89, 0.10 and 1.46 mm. The 0.10 mm (seed 1987, tick 104,199,
 //     stack.Sal.52) is the mixed clear's guard: where numbers between two clear answers stand in a standing box,
 //     the mix is taken toward the answer with every stack on a way read whole until no point is in a box.
-//     NOT in these rows: the stacks he has won, which stand in his place under another man's id and which the clear
-//     does not read (printed below with no bar; a row and a mend of their own, the lead's B3077 (2)).
+//     NOT in these rows: the stacks he has won, which stand in his place under another man's id (a row and a mend
+//     of their own, the lead's B3077 (2)). THEIR MEND (the lead's B3169 (3), B3288 (3); Dec 8, 2026): the clear
+//     reads a stack standing in his stacks' place whatever its id, and a stack on a way to or from his place, at
+//     the WORLD's place (sip.ts, man.ts). MEASURED with it on seeds 2, 1987 and 3: a point inside a won stack as
+//     the table DRAWS it on 0, 0 and 1 tick, the deepest 0.99 mm (seed 3, stack.You.13, tick 23,243), none over
+//     the 2 mm bar (before: 4, 120 and 182 ticks, 0, 52 and 132 over 2 mm, 2.99 mm at the most), so the two
+//     marks of seeds 1987 and 3 are struck; his own stacks' least room 5.93, 2.77 and 3.43 mm. A mend that read
+//     the DRAWN place (two scratch builds) read 0 ticks inside but moved his hold and elbow over 5 mm on off-step
+//     ticks, and is not taken.
 // (A2) HIS RIGHT ELBOW (the lead's B3098 (5), Dec 7, 2026: "the elbow's 11.03 mm a tick gets a row of its own: a
 //     reading, NOT MET by name, no bar made up"). The joint his right forearm turns about (`forearm_R`), in the
 //     room, against the tick before, on the off-step ticks. On the money's ticks (told as his hold's are) the mend
@@ -111,8 +118,8 @@ const K = config.clock.tickHz / config.clock.puppetStepHz;
 /** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET, the won stacks' row is NOT MET. */
 const NIGHTS = [
   [2, 40_000, 300_000, false, false],
-  [1987, 70_000, 480_000, true, true],
-  [3, 60_000, 480_000, false, true],
+  [1987, 70_000, 480_000, true, false],
+  [3, 60_000, 480_000, false, false],
 ] as const;
 
 interface HoldRead { over: number; over5: number; mid: number; most: number; where: string; first: string[] }
@@ -295,10 +302,11 @@ const readNight = async (seed: number): Promise<NightRead> => {
     if (r.first.length < 8) r.first.push(said);
   };
   // What the clear reads of the table (sip.ts, clearRightStandingProps): his roll and his stacks standing on it.
+  const clearReads = (t: { id: string; kind: string; p: readonly number[] }): boolean => t.id === "roll.Sal.0" || t.id.startsWith("stack.Sal.") || (t.kind === "stack" && inHisPlace({ id: t.id, p: t.p, q: [] }));
   const standing = (): Map<string, Standing> => {
     const m = new Map<string, Standing>();
     for (const t of world.things.list) {
-      if (!t || t.where !== "table" || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
+      if (!t || t.where !== "table" || !clearReads(t)) continue;
       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] });
     }
     return m;
@@ -322,7 +330,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const all = (): Map<string, Standing> => {
     const m = new Map<string, Standing>();
     for (const t of world.things.list) {
-      if (!t || (t.id !== "roll.Sal.0" && !t.id.startsWith("stack.Sal."))) continue;
+      if (!t || (!clearReads(t) && !wasAll.has(t.id))) continue;
       m.set(t.id, { id: t.id, where: t.where, p: [t.p[0], t.p[1], t.p[2]], q: [] });
     }
     return m;
@@ -343,7 +351,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
     const top = moneyTopWithWay(moneyTopInSalsPlace(world), way, config.seat.tableHeightM);
     const topMm = (top - topWas) * 1000;
     // The clear's part of the way: a stack of his or his roll on it, on this tick or the one before.
-    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal.")).length;
+    const clearWay = way.filter((m) => m.id === "roll.Sal.0" || m.kind === "stack").length;
     const set = standing();
     const allNow = all();
     man.drawAt(world, world.tick);
@@ -561,7 +569,7 @@ const readNight = async (seed: number): Promise<NightRead> => {
   console.log(`BODY WHOLESTEP seed ${seed}, his right hold on the ticks the clear's set of his standing things changes with the top unchanged (the money rows'): ${out.bySet.length}${out.bySet.length ? `: ${out.bySet.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, his left hold on the ticks it stands with the talk of the tick before (the talk rows'): ${out.byTalk.length}${out.byTalk.length ? `: ${out.byTalk.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the points of his right forearm, cuff and hand inside a standing stack's box of his: ${out.inBox.points} points, ${out.inBox.ticks} ticks read; the least room between a point and a box ${out.inBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inBox.over0}; deeper than ${BOX_MOST_MM} mm on ${out.inBox.overBar}; the deepest ${out.inBox.deepest.toFixed(2)} mm${out.inBox.where ? ` (${out.inBox.where})` : ""}${out.inBox.overBar ? `; by his action: ${[...out.inBox.byAction].map(([a, v]) => `"${a}" ${v.ticks} ticks, the deepest ${v.where}`).join(" | ")}; the first: ${out.inBox.first.join(" | ")}` : ""}`);
-  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack standing in his stacks' place under another man's id (the clear reads stack.Sal.* alone): ${out.inPlaceBox.stacks} such stacks at the most at once; the least room ${out.inPlaceBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inPlaceBox.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.inPlaceBox.overBar}; the deepest ${out.inPlaceBox.deepest.toFixed(2)} mm${out.inPlaceBox.where ? ` (${out.inPlaceBox.where})` : ""}${out.inPlaceBox.first.length ? `; the first: ${out.inPlaceBox.first.join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack standing in his stacks' place under another man's id (the clear reads them where the world has them, B3169 (3)): ${out.inPlaceBox.stacks} such stacks at the most at once; the least room ${out.inPlaceBox.closestWhere || "none within 30 mm"}; a point inside on ${out.inPlaceBox.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.inPlaceBox.overBar}; the deepest ${out.inPlaceBox.deepest.toFixed(2)} mm${out.inPlaceBox.where ? ` (${out.inPlaceBox.where})` : ""}${out.inPlaceBox.first.length ? `; the first: ${out.inPlaceBox.first.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack under another man's id DRAWN standing in his stacks' place (the table's drawnOnMove, his hand's steps registered): ${out.drawnWon.stacks} such stacks at the most at once; the least room ${out.drawnWon.closestWhere || "none within 30 mm"}; a point inside on ${out.drawnWon.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.drawnWon.overBar}${out.drawnWon.overBar ? ` (by his action: ${[...out.drawnWon.byAction].map(([a, n]) => `"${a}" ${n}`).join(", ")})` : ""}; the deepest ${out.drawnWon.deepest.toFixed(2)} mm${out.drawnWon.where ? ` (${out.drawnWon.where})` : ""}${out.drawnWon.first.length ? `; the first: ${out.drawnWon.first.join(" | ")}` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his DRAWN standing where the world does not have it standing (a reading; no row): ${out.drawnOwn.ticks} ticks with such a stack; a point inside on ${out.drawnOwn.over0}; deeper than ${BOX_MOST_MM} mm on ${out.drawnOwn.overBar}; the deepest ${out.drawnOwn.deepest.toFixed(2)} mm${out.drawnOwn.where ? ` (${out.drawnOwn.where})` : ""}`);
   console.log(`BODY WHOLESTEP seed ${seed}, the same points inside the box of a stack of his on the last tick of its way, at the place it will stand: ${out.landing.stacks} such stacks; a point inside on ${out.landing.over0} ticks; deeper than ${BOX_MOST_MM} mm on ${out.landing.overBar}; the deepest ${out.landing.deepest.toFixed(2)} mm${out.landing.where ? ` (${out.landing.where})` : ""}`);
