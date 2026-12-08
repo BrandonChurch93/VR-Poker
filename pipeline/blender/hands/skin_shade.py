@@ -3,7 +3,7 @@
 The skin's occlusion picture: how much of the light round it each point of the hand's skin is open to, drawn into a
 grey picture through the skin's own UVs and set as the skin's occlusion picture in hand files, in place.
 
-  python3 pipeline/blender/hands/skin_shade.py public/models/hands/left-hand.film.glb ...   (writes; --read only prints)
+  python3 pipeline/blender/hands/skin_shade.py public/models/hands/*-hand.*.glb   (writes; --read only prints)
 
 Why (rulings B2840 (1) and B2858 (6) D: "a shade picture of the hand's own is allowed for the skin as an occlusion
 picture alone, not in the colour"). MEASURED Dec 7, 2026 with the watch brought up, from the seat: the skin's box
@@ -14,10 +14,16 @@ light, and only that light, off a point (three: aoMap, the picture's red).
 
 What it holds, for each point of the skin as the hand lies in the file (the bind pose):
   1. the share of the half sky over the point, weighed by the cosine, that is hidden by the hand itself, the cuff,
-     the button, the nails and (left) the watch and its strap, within LIMIT_M, fading to nothing at that distance
+     the button, the nails and (left) the watch and its strap, within LIMIT_M (60 mm), fading to nothing at that
+     distance
      (depth pictures of all those meshes from DIRS directions, STEP_M to a pixel);
   2. how far the point lies under the mean of its neighbours, over three widths (the creases, which are finer than
      the depth pictures).
+The film tier's skin takes a picture of its own (clay_shade, 1024 by 1024, grey). The rough tier's hand is one
+material on one sheet that both hands share byte for byte (tests/hands.sheets.test.ts), and the two hands' skin lies at
+different places on it (MEASURED: 204,091 of 228,251 of the skin's pixels differ), so the shade cannot ride the shared
+rough-and-metal sheet: each rough file takes a picture of its own (<side>_skin_shade, 320 by 192, grey, white in every
+other part's place), named by its side so the page does not share it (src/hands/built.ts, shareHandSheets).
 Nothing is taken from the colour sheet and nothing is written into it. Points, normals, UVs, weights and every other
 picture stay byte for byte. A second run gives the same bytes.
 """
@@ -148,9 +154,10 @@ def cavity(P, N, I, rounds=(0, 2, 6)):
     return [o[inv] for o in out], edge, inv
 
 def to_picture(UV, I, val, size, pad=6):
-    """val a vertex, drawn through the UVs into a size x size picture (row 0 at v = 0, as glTF), each island grown by `pad`."""
-    img = np.zeros((size, size)); wsum = np.zeros((size, size))
-    uv = UV * size - 0.5
+    """val a vertex, drawn through the UVs into a picture `size` = (wide, high) (row 0 at v = 0, as glTF), each island grown by `pad`."""
+    wide, high = size
+    img = np.zeros((high, wide)); wsum = np.zeros((high, wide))
+    uv = UV * np.array([wide, high]) - 0.5
     a, b, c = uv[I[:, 0]], uv[I[:, 1]], uv[I[:, 2]]
     mn = np.floor(np.minimum(np.minimum(a, b), c)).astype(np.int64) - 1
     mx = np.ceil(np.maximum(np.maximum(a, b), c)).astype(np.int64) + 1
@@ -169,7 +176,7 @@ def to_picture(UV, I, val, size, pad=6):
             w1 = ((C_[..., 1] - A_[..., 1]) * (X - C_[..., 0]) + (A_[..., 0] - C_[..., 0]) * (Y - C_[..., 1])) / D_
             w2 = 1 - w0 - w1
             e = 0.5 / max(K, 1) + 0.02
-            inside = (w0 >= -e) & (w1 >= -e) & (w2 >= -e) & (X >= 0) & (X < size) & (Y >= 0) & (Y < size)
+            inside = (w0 >= -e) & (w1 >= -e) & (w2 >= -e) & (X >= 0) & (X < wide) & (Y >= 0) & (Y < high)
             v = (np.clip(w0, 0, 1) * val[I[part, 0]][:, None, None] + np.clip(w1, 0, 1) * val[I[part, 1]][:, None, None] + np.clip(w2, 0, 1) * val[I[part, 2]][:, None, None]) / np.maximum(np.clip(w0, 0, 1) + np.clip(w1, 0, 1) + np.clip(w2, 0, 1), 1e-9)
             np.add.at(img, (Y[inside], X[inside]), v[inside]); np.add.at(wsum, (Y[inside], X[inside]), 1)
     have = wsum > 0
@@ -179,40 +186,48 @@ def to_picture(UV, I, val, size, pad=6):
     dist, (iy, ix) = idx[0], idx[1]
     grown = img[iy, ix]
     out = np.where(have | (dist <= pad), grown, 1.0)
-    return out, have
+    return out, have, dist
 
 
 # ---- the picture ----
 DIRS = 160
 STEP_M = 0.0005
-LIMIT_M = 0.02
+LIMIT_M = 0.06
 SIZE = 1024
-NAME = "clay_shade"
-SKIN = "hand_clay"
+HIDDEN = 1.0          # the hidden share is taken as it is read, not told over
+CREASE = 2.2          # a point one mean edge under its neighbours' mean loses this share of its light
+FLOOR = 0.1           # no point is darker than this
+PAD = 6               # each island is grown by this many pixels
+NAME = "clay_shade"   # the film tier's picture
+SKIN = "hand_clay"    # the film tier's skin
+ROUGH = "hand_rough"  # the rough tier's one material; its skin is the points whose _PART says 0
+ROUGH_SIZE = (320, 192)   # the rough tier's picture: a quarter of the one sheet's 1280 by 768 each way
+ROUGH_PAD = 2
+PART_SKIN = 0
 
 
-def shade_of(j, b):
+def shade_of(ms, skin):
+    """The shade at each point of `skin` (1 open, FLOOR the darkest), every mesh of the file but the watch's glass and the shadow's twin in the way."""
+    rng = np.random.default_rng(1987)
+    occ = np.vstack([samples(m["P"], m["I"], STEP_M, rng) for m in ms if "dial" not in m["name"] and "shadow" not in m["name"]])
+    hidden = visibility(skin["P"], skin["N"], occ, dirs=DIRS, s=STEP_M, limit=LIMIT_M)
+    cav, _, _ = cavity(skin["P"], skin["N"], skin["I"])
+    crease = np.clip(cav[1] * CREASE, -0.15, 0.6)
+    return np.clip((1 - np.clip(hidden * HIDDEN, 0, 0.85)) * (1 - crease), FLOOR, 1)
+
+
+def said(path, shade, n, total):
+    q = np.percentile(shade, [1, 10, 50, 90, 99]).round(3).tolist()
+    print(f"{path}: {len(shade)} points of skin, shade at 1, 10, 50, 90, 99 in 100: {q}, picture {n} bytes, file {total} bytes")
+
+
+def put_film(path, write_it=True):
+    j, b = read(path)
     ms = meshes_of(j, b)
     clay = [m for m in ms if m["mat"] == SKIN][0]
-    rng = np.random.default_rng(1987)
-    occ = np.vstack([samples(m["P"], m["I"], STEP_M, rng) for m in ms if "dial" not in m["name"]])
-    hidden = visibility(clay["P"], clay["N"], occ, dirs=DIRS, s=STEP_M, limit=LIMIT_M)
-    cav, _, _ = cavity(clay["P"], clay["N"], clay["I"])
-    crease = np.clip(cav[1] * CREASE, -0.15, 0.6)
-    shade = np.clip((1 - np.clip(hidden * HIDDEN, 0, 0.85)) * (1 - crease), FLOOR, 1)
-    img, have = to_picture(clay["UV"], clay["I"], shade, SIZE)
-    return shade, (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
-
-
-HIDDEN = 1.6
-CREASE = 2.2
-FLOOR = 0.1
-
-
-def put(path, write_it=True):
-    j, b = read(path)
-    shade, pic = shade_of(j, b)
-    data = png(pic)
+    shade = shade_of(ms, clay)
+    img, _, _ = to_picture(clay["UV"], clay["I"], shade, (SIZE, SIZE), PAD)
+    data = png((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
     views = [bytes(view_bytes(j, b, i)) for i in range(len(j["bufferViews"]))]
     at = next((i for i, im in enumerate(j["images"]) if im.get("name") == NAME), None)
     if at is None:
@@ -224,15 +239,48 @@ def put(path, write_it=True):
     else:
         views[j["images"][at]["bufferView"]] = data
         tex = next(i for i, t in enumerate(j["textures"]) if t["source"] == at)
-    mat = next(m for m in j["materials"] if m["name"] == SKIN)
-    mat["occlusionTexture"] = {"index": tex}
+    next(m for m in j["materials"] if m["name"] == SKIN)["occlusionTexture"] = {"index": tex}
     total = write(path, j, views) if write_it else None
-    q = np.percentile(shade, [1, 10, 50, 90, 99]).round(3).tolist()
-    print(f"{path}: {len(shade)} points, shade at 1, 10, 50, 90, 99 in 100: {q}, picture {len(data)} bytes, file {total} bytes")
-    return total
+    said(path, shade, len(data), total)
+
+
+def put_rough(path, write_it=True):
+    """The rough tier: the shade of the hand's own skin in a picture of its own, read through the one sheet's UVs; every other part's place is white."""
+    j, b = read(path)
+    ms = [m for m in meshes_of(j, b) if m["mat"] == ROUGH and "shadow" not in m["name"]]
+    hand = ms[0]
+    side = hand["name"].split("_")[0]
+    tri_part = hand["PART"][hand["I"][:, 0]].round().astype(int)
+    skin_tris = hand["I"][tri_part == PART_SKIN]
+    used = np.unique(skin_tris)
+    back = np.full(len(hand["P"]), -1); back[used] = np.arange(len(used))
+    skin = {"name": "skin", "P": hand["P"][used], "N": hand["N"][used], "UV": hand["UV"][used], "I": back[skin_tris]}
+    shade = shade_of(ms, skin)
+    img, have, dist = to_picture(skin["UV"], skin["I"], shade, ROUGH_SIZE, ROUGH_PAD)
+    # the other parts' places stay white: nothing is grown into them
+    _, others, _ = to_picture(hand["UV"], hand["I"][tri_part != PART_SKIN], np.ones(len(hand["P"])), ROUGH_SIZE, 0)
+    pic = np.full((ROUGH_SIZE[1], ROUGH_SIZE[0]), 255, np.uint8)
+    mine = (have | (dist <= ROUGH_PAD)) & ~others
+    pic[mine] = (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)[mine]
+    data = png(pic)
+    name = f"{side}_skin_shade"
+    views = [bytes(view_bytes(j, b, i)) for i in range(len(j["bufferViews"]))]
+    at = next((i for i, im in enumerate(j["images"]) if im.get("name") == name), None)
+    if at is None:
+        j["bufferViews"].append({"buffer": 0, "byteLength": len(data)})
+        views.append(data)
+        j["images"].append({"bufferView": len(views) - 1, "mimeType": "image/png", "name": name})
+        j["textures"].append({"sampler": 0, "source": len(j["images"]) - 1})
+        tex = len(j["textures"]) - 1
+    else:
+        views[j["images"][at]["bufferView"]] = data
+        tex = next(i for i, t in enumerate(j["textures"]) if t["source"] == at)
+    next(m for m in j["materials"] if m["name"] == ROUGH)["occlusionTexture"] = {"index": tex}
+    total = write(path, j, views) if write_it else None
+    said(path, shade, len(data), total)
 
 
 if __name__ == "__main__":
     paths = [a for a in sys.argv[1:] if not a.startswith("--")]
     for p in paths:
-        put(p, "--read" not in sys.argv)
+        (put_rough if ".rough." in p else put_film)(p, "--read" not in sys.argv)
