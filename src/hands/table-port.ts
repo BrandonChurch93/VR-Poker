@@ -17,7 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
-import { HEAD_BALL_MEN, HEAD_BALL_R, headDrawnKind, headDrawnOf } from "./head-ball";
+import { HEAD_BALL_MEN, HEAD_BALL_R, headDrawnKind, headDrawnMiddle, headDrawnOf, headDrawnTurn } from "./head-ball";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -421,12 +421,13 @@ export const realTablePort = (): TablePort => {
       for (let i = 0; i < MEN_NAMES.length; i++) {
         const ball = solid[2 * i]!;
         const drawn = headDrawnOf(world?.men?.[MEN_NAMES[i]!]);
-        const at = drawn?.p ?? world?.men?.[MEN_NAMES[i]!]?.head ?? eyesOf(MEN_NAMES[i]!);
+        // headDrawn.next (B2972, 2), where it is written: the head as drawn one tick on, which the hands' step meets
+        const at = (drawn ? headDrawnMiddle(drawn) : undefined) ?? world?.men?.[MEN_NAMES[i]!]?.head ?? eyesOf(MEN_NAMES[i]!);
         if (ball.kind !== "ball" || !Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) continue;
         if (drawn && headDrawnKind(drawn) === "egg") {
           const q = (ball.q ??= [0, 0, 0, 1]);
           const half = (ball.half ??= [0, 0, 0]);
-          const dq = drawn.q!;
+          const dq = headDrawnTurn(drawn)!;
           const dh = drawn.halfM!;
           // a unit turn, whatever length it was written with
           const ql = Math.hypot(dq[0], dq[1], dq[2], dq[3]);

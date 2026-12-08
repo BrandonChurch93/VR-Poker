@@ -136,7 +136,7 @@ describe("a man's head as an ellipsoid", () => {
     }
   });
 
-  it("the port gives the ellipsoid for a row with p, q, halfM; a ball for p and radiusM alone; the old ball with neither", async () => {
+  it("the port gives the ellipsoid for a row with p, q, halfM (at headDrawn.next where that is written); a ball for p and radiusM alone; the old ball with neither", async () => {
     await readTheList();
     const night = startNight({ preset: "night.later", seed: 1987 });
     night.engine.step(5);
@@ -164,6 +164,24 @@ describe("a man's head as an ellipsoid", () => {
     const same = head();
     expect(same).toBe(egg);
     expect(same.q).toBe(egg.q);
+    // headDrawn.next (B2972, 2): the head one tick on is the one the hands' step reads; its half sizes are the row's
+    const C2: Vec3 = [C[0] + 0.03, C[1] - 0.01, C[2] + 0.02];
+    const Q2: [number, number, number, number] = [Q[3], Q[2], -Q[1], -Q[0]];
+    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2, q: Q2 } };
+    expect(head().c).toEqual(C2);
+    for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q2[i]!, 12);
+    expect(head().half).toEqual(HALF);
+    // next with a middle alone: its middle, the row's turn
+    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2 } };
+    expect(head().c).toEqual(C2);
+    for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q[i]!, 12);
+    // next that is not a number: the row's own p and q
+    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: [NaN, 0, 0], q: Q2 } };
+    expect(head().c).toEqual(C);
+    for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q[i]!, 12);
+    // a ball with next: the ball at next's middle
+    row.headDrawn = { p: C, radiusM: 0.164, next: { p: C2 } };
+    expect([head().c, head().r, head().q, head().half]).toEqual([C2, 0.164, undefined, undefined]);
     // a half size of 0, a turn that is not a number: not an ellipsoid
     row.headDrawn = { p: C, q: Q, halfM: [0.164, 0, 0.197], radiusM: 0.164 };
     expect(headDrawnKind(row.headDrawn as never)).toBe("ball");

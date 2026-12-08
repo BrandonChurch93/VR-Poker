@@ -161,16 +161,20 @@ const was = {
       const e = eyesOf(name);
       // (B2942, B2948: world.men.<man>.headDrawn { p, q, halfM } by that name when the man's row carries it, an
       // ellipsoid, radiusM beside them as the least half size; p and radiusM alone, a ball.)
-      type Made = { p: [number, number, number]; q?: [number, number, number, number]; halfM?: [number, number, number]; radiusM: number };
+      // (B2972, 2: headDrawn.next { p, q }, where it is written and finite, is the head one tick on and is read in
+      // their place.)
+      type Made = { p: [number, number, number]; q?: [number, number, number, number]; halfM?: [number, number, number]; radiusM: number; next?: { p: [number, number, number]; q?: [number, number, number, number] } };
       const made = (world.men[name] as unknown as { headDrawn?: Made } | undefined)?.headDrawn;
       const at = made && made.p.every((v) => Number.isFinite(v)) ? made : undefined;
       const egg = at && at.q && at.halfM && at.q.every((v) => Number.isFinite(v)) && at.halfM.every((v) => Number.isFinite(v) && v > 0) ? at : undefined;
       const drawn = egg ?? (at && Number.isFinite(at.radiusM) && at.radiusM > 0 ? at : undefined);
-      const h = drawn?.p ?? world.men[name]?.head ?? e;
+      const next = drawn?.next && drawn.next.p.every((v) => Number.isFinite(v)) ? drawn.next : undefined;
+      const h = next?.p ?? drawn?.p ?? world.men[name]?.head ?? e;
       const r = egg ? Math.min(...egg.halfM!) : (drawn?.radiusM ?? (name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head));
-      const ql = egg ? Math.hypot(...egg.q!) : 1;
+      const eq = egg ? (next?.q && next.q.every((v) => Number.isFinite(v)) ? next.q : egg.q!) : undefined;
+      const ql = eq ? Math.hypot(...eq) : 1;
       const turned: { q?: [number, number, number, number]; half?: [number, number, number] } = egg
-        ? { q: ql > 1e-9 ? [egg.q![0] / ql, egg.q![1] / ql, egg.q![2] / ql, egg.q![3] / ql] : [0, 0, 0, 1], half: [egg.halfM![0], egg.halfM![1], egg.halfM![2]] }
+        ? { q: ql > 1e-9 ? [eq![0] / ql, eq![1] / ql, eq![2] / ql, eq![3] / ql] : [0, 0, 0, 1], half: [egg.halfM![0], egg.halfM![1], egg.halfM![2]] }
         : {};
       return [
         { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r, ...turned },
