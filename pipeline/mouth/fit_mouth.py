@@ -1166,6 +1166,26 @@ def main():
             Qc[sel, 2] -= float(w_["mm"]) * 0.001
             said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + n_new + r) for r in sel]})
         report["edgeBack"] = said
+    # edgeBackIn (Dec 8, 2026, the lead's B4148 (3); off unless a fit names it, and a fit without it is left byte for byte
+    # as it was). edgeBack moves the piece's copies of the loop's points at rest, so the band begins behind the lip's edge in
+    # every face: at his widest spoken mouths, his head down, the line of sight then passes between the lip's edge and the
+    # band and reaches his neck (tests/scene.donnie.mouth-neck, MEASURED on trial pairs with 2 to 12 mm at the corners).
+    # `edgeBackIn` [{turnFrom, turnTo, shapes: {"<shape>": mm}}] leaves the copies at rest where the lip's edge is and
+    # adds `mm` straight back (the head's -z) to their step in each named shape, at the shape's weight 1: the band
+    # begins behind the lip's edge only as far as that shape is laid. The head's own points are not touched.
+    ebi = fit.get("edgeBackIn")
+    ebi = (ebi.get(a.tier, []) if isinstance(ebi, dict) else ebi) if ebi else None
+    if ebi:
+        said = []
+        for w_ in ebi:
+            sel = np.nonzero((np.asarray(turn) >= float(w_["turnFrom"]) - 1e-6) & (np.asarray(turn) <= float(w_["turnTo"]) + 1e-6))[0]
+            for nm_, mm_ in w_["shapes"].items():
+                i_ = list(names).index(nm_)
+                new_shapes[i_] = np.array(new_shapes[i_], dtype=float)
+                new_shapes[i_][n_old + n_new + sel, 2] -= float(mm_) * 0.001
+            said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "shapes": w_["shapes"], "points": [int(n_old + n_new + r) for r in sel],
+                         "xMm": [round(float(v) * 1000, 1) for v in newP[n_old + n_new + sel, 0]]})
+        report["edgeBackIn"] = said
     # roofDown (B1960 (2); off unless a fit names it, and a fit without it is left byte for byte as it was). Where a
     # part of the hollow's roof lies behind a triangle of the head's own skin that stands on edge to the seat (Sal's
     # rough: skin row 1337 at his right nostril's wing, hollow rows 11605 and 11574 behind it), `roofDown`
