@@ -42,14 +42,16 @@ const lightsNow = (lamp: number): LightsNow => ({
 
 const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
 
-// V1 Vince sclera targets (from VR Poker - R4 V1 - 2720x1530.png, B1570 (3); printed for reference without a bar per B2893):
+// V1 & F2 Vince sclera reference values (from /tmp copies of V1 and F2, B1570 (3) / B3890 (2)):
 const V1_VIEWER_L = [225.8, 151.2, 120.1] as const;
 const V1_VIEWER_R = [221.8, 141.8, 109.2] as const;
+const F2_VIEWER_L = [190.5, 170.1, 157.9] as const;
+const F2_LEFT_MAX_DIFF = 12.0;
 
-// B2893 (2): carried w72/w72c neutral sclera targets (chosen 4/4 twice by lot with V1 on the sheet; e71657892):
+// B2893 (2) / B3890 (2): carried w72/w72c neutral sclera targets (film retaken at f46038e3 pose; bar of 6 unchanged):
 const W72C_TARGETS: Readonly<Record<"rough" | "film", { L: readonly [number, number, number]; R: readonly [number, number, number] }>> = {
   rough: { L: [204.9, 160.8, 151.9], R: [192.1, 160.9, 157.0] },
-  film: { L: [191.4, 158.6, 151.6], R: [190.7, 160.5, 156.8] },
+  film: { L: [198.6, 158.3, 150.3], R: [191.1, 161.3, 157.5] },
 };
 
 type ScleraRead = { rgb: [number, number, number]; n: number; bn: number; px255: number; px235?: number };
@@ -127,6 +129,12 @@ export const assertVinceEyewhite = (
   );
   expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs w72c_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(6);
   expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs w72c_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(6);
+  if (tier === "film") {
+    const dF2L = maxChDiff(res.L.rgb, F2_VIEWER_L);
+    expect(dF2L, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs F2_L (d=${dF2L.toFixed(1)})`).toBeLessThanOrEqual(
+      F2_LEFT_MAX_DIFF,
+    );
+  }
   expect(dLR, `${label} |L-R|=${dLR.toFixed(1)}`).toBeLessThanOrEqual(17);
   expect(res.L.px255, `${label} L px255`).toBe(0);
   expect(res.R.px255, `${label} R px255`).toBe(0);
