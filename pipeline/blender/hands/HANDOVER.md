@@ -223,3 +223,10 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
   4.0, 5.0, 5.0 (guard 6.9). The standing files by the same tool on pass 58 and 59's stills: fall 2.8, 6.4, 4.8, 5.9;
   width 8.0, 5.5, 7.0, 4.5. The trial's patch: /tmp/wp/h60/trial.patch (not in the tree).
 
+
+## 8:15 PM MT, Dec 7: after the gate
+
+- The gate was mailed to the lead and named to the joiner (215f6f6a on agent/blender-hands-inhand-i; the chain's tree 6bef9d2c, pushed as agent/hands-on-inhand-gate2).
+- MEASURED on 53e7065e (the gate + Sal's second's 80f8c892): with a serve (night.later, seed 1987, Buy for the clippers on tick 30) the drawn head's skin stands up to 0.596 m from Sal's eyes of the layout; an open hand reaches 0.155 m from its wrist; sum 0.751 m against the gate's 0.6. Said to the lead; the bar is his.
+- Red on a tree with Sal's second's tip and not by the gate: tests/hands.head-ball rows 1 and 2 (they hold world.men.Sal.head), tests/hands.head-egg's port row (it assigns row.headDrawn, which is a getter there). Next to mend.
+- The lead's B3133: a reader says the hand reads as a mitt with the watch up and short beside H5's at rest. Asked for: finger length over the palm's width, folds and nails seen, built against the copy, at rest and with the watch up; what is the mesh's and what the shade's.
