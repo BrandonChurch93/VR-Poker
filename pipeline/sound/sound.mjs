@@ -39,6 +39,7 @@ import { checkSound, cutPerf, clipRuns, peak, rms, db, NOT_SILENT_MIN_DB, marksL
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
 import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } from "./lib/remake.mjs";
+import { THIRD_ON_THE_LEADS_WORD, thirdBuyGuard } from "./lib/thirdword.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller, JOIN_KEEPS_RELEASE } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
@@ -346,9 +347,20 @@ const cmdBuy = () => {
   }
   const remake = managerEntry ? `the manager's written answer ${managerEntry.call} (kit/addenda/009, section 6; Decision B38): the row's own words with his added, ${managerPrompt.length} characters` : flag("remake");
   const retry = flag("retry");
+  // The third buy of a row of kind `one` on the lead's word (B3601 (2), B3616 (3), Dec 8, 2026; lib/thirdword.mjs):
+  // --third "<what is asked otherwise>". It stands alone beside --id; its words are the lead's row of that file.
+  const thirdWhy = flag("third");
+  if (thirdWhy !== null && (thirdWhy === true || pieceN || noteOn || managerCall || remake || retry || flag("take") !== null || flag("prompt") !== null)) fail('--third "<what is asked otherwise>" stands alone beside --id <row>: it is one whole take with the words of pipeline/sound/lib/thirdword.mjs, never a remake, a retry, a piece or words given by hand. Nothing was bought.', 7);
+  let thirdEntry = null;
   let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
   let why = `${label} ${take} of ${row.takes}`;
-  if (noteAsk) {
+  if (thirdWhy !== null) {
+    const g = thirdBuyGuard(rows, baseRow, Math.ceil(row.seconds * soundPrice(rows)), thirdWhy);
+    if (!g.ok) fail(`${g.why} Nothing was bought.`, 7);
+    thirdEntry = g.entry;
+    take = g.take;
+    why = g.note;
+  } else if (noteAsk) {
     // Its own guard, from the ledger's rows of the note alone: one new take, one remake after a failed check or mark, one retry after a failed call.
     take = pieceN;
     const g = noteGuard(rows, { id, unit: unitOf(pieceN), remake, retry, paidRetries: E.paidRetries });
@@ -369,7 +381,9 @@ const cmdBuy = () => {
   if (managerEntry) {
     // Not a remake after a failed machine check, so the order's guard does not know it: the first take must be there, and (above) no remake of it yet.
     if (!good.some((r) => new RegExp(`^take ${take} of\\b`).test(r.note))) fail(`"${id}" has no first take ${take} in the ledger: the manager's remake is of a take that is there. Nothing was bought.`);
-  } else if (!noteAsk) orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  } else if (!noteAsk && !thirdEntry) orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
+  // The name of the kept file after the take's number: a remake's, a third take's, or none.
+  const takeTag = thirdEntry ? ".third" : remake ? ".remake" : "";
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -385,7 +399,7 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const ownWords = managerPrompt ?? (!pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null);
+    const ownWords = managerPrompt ?? thirdEntry?.prompt ?? (!pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null);
     const promptSent = ownWords ?? row.prompt;
     const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
@@ -405,7 +419,7 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}` };
+    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${noteTag}${takeTag}` };
     // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
     let after = readAccountAfter(before, headerCost === null ? 5 : 1);
     for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
@@ -423,7 +437,7 @@ const cmdBuy = () => {
       console.log(`The call failed: HTTP ${res.status}, ${message}. Charged ${charged}; the account has ${after.left}.`);
       const formatRefused = res.status >= 400 && res.status < 500 && /output.?format|pcm|subscription|tier|upgrade/i.test(message);
       const next = E.soundFormats[E.soundFormats.indexOf(format) + 1];
-      if (attempt === 1 && formatRefused && charged === 0 && next && !retry && !noteAsk) {
+      if (attempt === 1 && formatRefused && charged === 0 && next && !retry && !noteAsk && !thirdEntry) {
         fs.mkdirSync(path.dirname(P.format), { recursive: true });
         fs.writeFileSync(P.format, JSON.stringify({ soundFormat: next, measured: true, when: mtNow(), note: `The account (tier ${after.tier}) refused ${format}: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format}; nothing was charged. Asking once more with ${next} (the one retry).`);
@@ -445,10 +459,10 @@ const cmdBuy = () => {
       const channels = Math.abs(monoSeconds - 2 * row.seconds) < Math.abs(monoSeconds - row.seconds) ? 2 : 1;
       const ratio = channelRatio(bytes);
       shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""} (${f(monoSeconds / channels, 3)} s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): ${ratioSays(ratio)}`;
-      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.wav`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${takeTag}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
-      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${remake ? ".remake" : ""}.${ext}`);
+      kept = path.join(P.source, `${id}.${label}${take}${noteTag}${takeTag}.${ext}`);
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
@@ -507,11 +521,11 @@ const cmdBuy = () => {
       : [`# ${id}`, "", `- Row: \`sound/sounds.json\`, \`${id}\` (group ${row.group}, order ${row.order}, kind ${row.kind}, ${row.seconds} s, takes ${row.takes}${row.keep ? `, keep ${row.keep}` : ""})`, `- Source: ${row.source}. When: ${row.when}`, `- Sounds like (the spec, not edited in the build): ${row.sounds_like}`, `- Must not: ${row.must_not}`, ""].join("\n");
     const section = [
       "",
-      `## ${pieceN ? "Piece" : "Take"} ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
+      `## ${pieceN ? "Piece" : "Take"} ${take}${thirdEntry ? ", the third take" : remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
-      `- Prompt as sent: "${promptSent}"${ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
+      `- Prompt as sent: "${promptSent}"${thirdEntry ? ` (the third take's own words, of pipeline/sound/lib/thirdword.mjs; the row's prompt in \`sound/sounds.json\` is unchanged. What differs from the buys before: ${thirdEntry.differs}. The terms: ${thirdEntry.terms})` : ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
       ...(ownWords ? [`- Length of the prompt sent: ${promptSent.length} characters`] : []),
       `- Settings: duration_seconds ${row.seconds}, prompt_influence ${row.prompt_influence}, loop ${row.loop === true}, output_format ${format}`,
       `- Credits: planned ${planned}, charged ${charged} by ${how}; running total ${runningTotal(rows)} of ${E.cap}. The account read ${before.left} before and ${after.left} after (a drop of ${drop}). That is ${f(perAsked, 2)} credits a second asked for, ${f(perSecond, 2)} a second as measured; the stated price is ${E.statedPrices.soundCreditsPerSecond}`,
@@ -536,7 +550,7 @@ const cmdBuy = () => {
     for (const l of markLines) console.log(`  MARK ${l.pass ? "PASS" : "MISS"}: ${l.name}: ${l.detail}`);
     if (noteAsk) console.log(`  Addendum 012: ${noteCharged(rows)} credits charged so far of its ceiling of ${NOTE.ceiling}.`);
     console.log(`  record ${rel(recordFile)}; ledger ${rel(P.ledger)}: running total ${runningTotal(rows)} of ${E.cap}`);
-    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : noteAsk && flag("remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
+    console.log(passed ? "Every machine check passed. Commit and push the ledger and the kept file before the next call." : thirdEntry ? `A machine check failed on the third take: nothing ships, the row stays not met by name, and nothing more is bought for it (${thirdEntry.rule}: no fourth buy). Commit and push the ledger and the kept file.` : noteAsk && flag("remake") ? "A check or a mark was missed by the remake too: both takes go to the lead with their numbers, and nothing more is bought for this piece. Commit and push." : 'A machine check failed: remake at once, once: --remake "<the check that failed>" (kit/12-SOUND.md, section 4). Commit and push first.');
     process.exit(passed ? 0 : 3);
   }
 };
