@@ -46,11 +46,13 @@ const eyesTo = a.flag("eyes", "page");
 const reachOn = a.flag("reach", "off") === "on";
 // --views seat: the still from the seat alone (the two close stills left out). Left out: all three.
 const seatOnly = a.flag("views", "all") === "seat";
-// --arm off: after the still from the seat, one still more of each place with no player's right arm in it (the
-// lead's B3882 (3): "the same still drawn with no player arm"). The page has no way to leave a hand out of its
-// drawing, so the right wrist is asked, by one scripted input, to a place under and behind the seat's eyes and the
-// night goes ONE tick on; the still is named <place>_seat_noarm.png and its record says where the wrist went and
-// how far his head's solid moved and turned in that one tick. The left hand stays where it was.
+// --arm off: after the still from the seat, one still more of each place with the player's right arm out of the
+// way of his head (the lead's B3882 (3): "the same still drawn with no player arm"). The page has no way to leave a
+// hand out of its drawing and a wrist goes no faster than the hands let it, so the right wrist is led by scripted
+// inputs, step by step, to a place low by the table's edge on the player's right (0.3, 0.8, 0.62), for at most 80
+// steps or until it stands within 5 mm of it; the still is named <place>_seat_noarm.png and its record says where
+// the wrist went, how many steps it took and how far his head's solid moved and turned over them. The left hand
+// stays where it was.
 const armOff = a.flag("arm", "on") === "off";
 if (armOff && !seatOnly) { console.error("--arm off goes with --views seat: the close stills are drawn before the arm is led away"); process.exit(2); }
 const seatOf = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat;
@@ -238,19 +240,26 @@ try {
     if (armOff) {
       const gone = await page.evaluate(({ man }) => {
         const v = window.vrPoker;
+        const AWAY = [0.3, 0.8, 0.62];
         const was = v.state().men[man].headDrawn;
         const q = v.state().hands.right.wrist.q;
-        v.hands([{ tick: 0, right: { wrist: { p: [0.3, 0.25, 1.7], q } } }]);
-        const w = v.step(1);
+        let w = null, steps = 0, off = Infinity;
+        while (steps < 80 && off > 0.005) {
+          v.hands([{ tick: 0, right: { wrist: { p: AWAY, q } } }]);
+          w = v.step(1);
+          steps += 1;
+          const at = w.hands.right.wrist.p;
+          off = Math.hypot(at[0] - AWAY[0], at[1] - AWAY[1], at[2] - AWAY[2]);
+        }
         const now = v.state().men[man].headDrawn;
         const turn = 2 * Math.acos(Math.min(1, Math.abs(was.q[0] * now.q[0] + was.q[1] * now.q[1] + was.q[2] * now.q[2] + was.q[3] * now.q[3])));
-        return { tick: w.tick, rightWrist: w.hands.right.wrist.p, headMovedM: Math.hypot(now.p[0] - was.p[0], now.p[1] - was.p[1], now.p[2] - was.p[2]), headTurnedDeg: (turn * 180) / Math.PI, headDrawn: { p: now.p, q: now.q, halfM: now.halfM } };
+        return { tick: w.tick, steps, asked: AWAY, rightWrist: w.hands.right.wrist.p, wristFromAskedM: off, headMovedM: Math.hypot(now.p[0] - was.p[0], now.p[1] - was.p[1], now.p[2] - was.p[2]), headTurnedDeg: (turn * 180) / Math.PI, headDrawn: { p: now.p, q: now.q, halfM: now.halfM } };
       }, { man });
       const noArmPng = await page.evaluate(() => window.vrPoker.still("eyes"));
       writeFileSync(`${out}/${name}_seat_noarm.png`, pngOf(noArmPng));
-      writeFileSync(`${out}/${name}_seat_noarm.png.record.json`, JSON.stringify({ ...made, what: `${what}; then the right wrist asked by one scripted input to (0.3, 0.25, 1.7), under and behind the seat's eyes, the night one tick on, and one still from the eyes in the seat: the same view with no right arm of the player's in it`, tier, preset, seed, man, format: "1360x765", pressed: got, oneTickOn: gone }, null, 1));
+      writeFileSync(`${out}/${name}_seat_noarm.png.record.json`, JSON.stringify({ ...made, what: `${what}; then the right wrist led by scripted inputs to (0.3, 0.8, 0.62), low by the table's edge on the player's right, the night ${gone.steps} steps on, and one still from the eyes in the seat: the same view with the player's right arm out of the way of his head`, tier, preset, seed, man, format: "1360x765", pressed: got, ledAway: gone }, null, 1));
       n += 1;
-      console.log(`${tier} ${man} ${place}: with the arm away: tick ${gone.tick}, the right wrist at (${gone.rightWrist.map((x) => x.toFixed(3)).join(", ")}), his head's solid moved ${(gone.headMovedM * 1000).toFixed(2)} mm and turned ${gone.headTurnedDeg.toFixed(3)} degrees in that tick`);
+      console.log(`${tier} ${man} ${place}: with the arm led away: tick ${gone.tick} (${gone.steps} steps on), the right wrist at (${gone.rightWrist.map((x) => x.toFixed(3)).join(", ")}), ${(gone.wristFromAskedM * 1000).toFixed(1)} mm from where it was asked, his head's solid moved ${(gone.headMovedM * 1000).toFixed(2)} mm and turned ${gone.headTurnedDeg.toFixed(3)} degrees over them`);
     }
     if (!seatOnly) {
       const closePng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, c.fieldOfViewDegrees); const png = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return png; }, got.closeCamera);
