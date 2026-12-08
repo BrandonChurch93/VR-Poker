@@ -4,7 +4,7 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/doubled_rows_cover.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "viewer": {
     "kind": "the camera of a still, put into the head's frame",
     "cameraPlaceM": [
@@ -66,7 +66,7 @@
       "by": "pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there",
       "still": {
        "file": "film.laugh.png",
-       "sha256": "9ec7f9238f61c7fc38d028d91988ca688a8e866de437227b9fd314326ebee9f8"
+       "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61"
       },
       "camera": {
        "placeM": [
