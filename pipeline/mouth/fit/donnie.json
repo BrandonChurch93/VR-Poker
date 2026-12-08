@@ -274,7 +274,7 @@
     "across": {
      "fromMm": 5,
      "toMm": 15,
-     "upMm": 3.0
+     "upMm": 1.5
     }
    },
    "rough": {
@@ -290,7 +290,7 @@
  },
  "upperRowWideIn": {
   "film": {
-   "mouthSmileLeft": 1.17,
+   "mouthSmileLeft": 1.19,
    "mouthSmileRight": 1.19
   },
   "rough": {
