@@ -1,5 +1,5 @@
 {
- "made": "the faces of the heads' merge 22, bf79c0dd (agent/tripo-heads-in-game), Dec 6, 2026; made again by the tool on the men's f81fe18e, Dec 8, 2026, with D2.r04 (the lead's B4018 (1)): the 22 rows read the same there",
+ "made": "the faces of the heads' merge 22, bf79c0dd (agent/tripo-heads-in-game), Dec 6, 2026",
  "rows": {
   "F1.01": {
    "sound": null,
@@ -176,14 +176,6 @@
    "beats": [5, 21, 37],
    "end": 117,
    "letters": 100
-  },
-  "D2.r04": {
-   "sound": "3f61af79382f5427",
-   "silent": false,
-   "kind": "sound",
-   "beats": [11],
-   "end": 44,
-   "letters": null
   }
  }
 }

@@ -145,9 +145,10 @@ describe("the body's laugh by the row's beats", () => {
     console.log(`MEASURED in the puppet: ${said.length} rows said (${said.join("; ")}), ${bad.length} off their bar; ${passedOver.length} passed over, this tree has no sound of theirs: ${passedOver.join(", ")}`);
     expect(bad).toEqual([]);
     expect(said.length).toBeGreaterThanOrEqual(3);
-    // D2.r04 (Vince's one breath out through the nose) was out of the list by the lead's B1556; the lead's B4018 (1),
-    // Dec 8, 2026, took that back: it is the table's 23rd row, one beat (tick 11), begun from tick 8, over at 44.
-    expect(laughSpanOf("D2.r04"), "D2.r04 is in the list (B4018 (1)): one beat, from tick 8, over at 44").toEqual({ one: true, startAt: 8, lastBeat: 11, stopAt: 44 });
+    // D2.r04 (Vince's one breath out through the nose) is out of the list: a breath, not a laugh (the lead's B1556,
+    // B1549; his B4063, Dec 8, 2026, on the sound's owner's measure of the take as it ships: one level pulse, 0 voiced
+    // frames of 61). Nothing of it is led by beats, and no laugh is laid under it (tests/men.breathrow).
+    expect(laughSpanOf("D2.r04"), "D2.r04 is out of the list (B1556, B4063): a breath; nothing of it is led by beats").toBeNull();
     // F1.17 has no file of its own in the list (it sounds as its cue D2.r04) and is no row of the table.
     expect(laughSpanOf("F1.17"), "F1.17 is no row of the table").toBeNull();
   });
