@@ -10,12 +10,13 @@ import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose,
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
 import { REACH } from "./reach";
-import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose } from "./sleeve";
+import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose, type SleeveHead } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
   /** Poses both hands from the world; the frame, if given, names the wrists of the ticks before (the sleeve's ease). */
-  draw(world: Readonly<World>, frame?: Partial<Pick<FrameInfo, "wristsBefore" | "shutter" | "tier">>): void;
+  /** `heads`: the men's heads as drawn on this tick (the port's headsDrawn), which the sleeves go round (./sleeve.ts, clearOfHeads). */
+  draw(world: Readonly<World>, frame?: Partial<Pick<FrameInfo, "wristsBefore" | "shutter" | "tier">>, heads?: readonly SleeveHead[]): void;
   dispose(): void;
 }
 
@@ -116,8 +117,9 @@ export const loadBuiltHands = async (
   stage.root.add(rigs.left.root, rigs.right.root);
   let disposed = false;
   return {
-    draw(world, frame) {
+    draw(world, frame, heads) {
       if (disposed) return;
+      const round = heads && heads.length > 0 ? heads : undefined;
       const lean = headLean(world);
       // the sleeve's end thins by the samples' coverage: each sample of the frame's tier moves the pattern on by its
       // own share (sleeve.ts, sleeveSampleShare; ruling B866). 0 with one sample, and where no frame is named.
@@ -127,8 +129,10 @@ export const loadBuiltHands = async (
         // no forearm is given: the poser aims the sleeve at the elbow (./sleeve.ts), on the mean line of this tick
         // and the ticks before it that the frame names (SLEEVE.easeTicks)
         // on the reach's flag (./reach.ts) the wrist carries the head's lean, and the shoulders go with the head
-        const wrist: ArmPose = lean && g.wrist ? { ...g.wrist, lean } : g.wrist;
-        poseClayHand(rigs[side], side, wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at): ArmPose => (lean ? { ...at[side], lean } : at[side])));
+        // and the men's heads as drawn, which the sleeve goes round: this tick's heads for the wrists before too
+        const carried = (at: Pose): ArmPose => (lean || round ? { ...at, ...(lean ? { lean } : {}), ...(round ? { heads: round } : {}) } : at);
+        const wrist: ArmPose = g.wrist ? carried(g.wrist) : g.wrist;
+        poseClayHand(rigs[side], side, wrist, g.pinch, g.curl, g.around, undefined, frame?.wristsBefore?.map((at): ArmPose => carried(at[side])));
       }
       // one watch only (ruling B561, 3): the hand's own case and face are not drawn while the page draws its watch
       showClayWatch(rigs.left, !pageWatchDrawn(world));

@@ -107,8 +107,11 @@ const inside = (b: Ball, at: Readonly<Vec3>): number => {
 };
 
 /** The drawn forearm's middle line on this tick against the solid: the deepest share inside, and whether a point of it is within `near` metres of the skin. */
-const forearmIn = (b: Ball, wrist: ArmPose, before: readonly ArmPose[], near: number): { deep: number; close: boolean } => {
+const forearmIn = (b: Ball, wrist: ArmPose, before: readonly ArmPose[], near: number): { deep: number; close: boolean; elbow: Vec3 } => {
   const arm = armAimDrawn("right", wrist, before).forearm;
+  const far = rot(arm.q, [0, 0, SLEEVE.forearmM]);
+  const end = rot(wrist.q, [arm.p[0] + far[0], arm.p[1] + far[1], arm.p[2] + far[2]]);
+  const elbow: Vec3 = [wrist.p[0] + end[0], wrist.p[1] + end[1], wrist.p[2] + end[2]];
   const fat: Ball = b.q && b.half ? { ...b, half: [b.half[0] + near, b.half[1] + near, b.half[2] + near] } : { ...b, r: b.r + near };
   let deep = 0;
   let close = false;
@@ -119,7 +122,54 @@ const forearmIn = (b: Ball, wrist: ArmPose, before: readonly ArmPose[], near: nu
     deep = Math.max(deep, inside(b, at));
     if (inside(fat, at) > 0) close = true;
   }
-  return { deep, close };
+  return { deep, close, elbow };
+};
+/**
+ * THE DRAWN ELBOW'S STEP (the lead's B3194, 2): the sleeve's line is turned about the wrist clear of the men's heads
+ * the wrist carries (src/hands/sleeve.ts, clearOfHeads; the heads from the port's headsDrawn, as src/hands/built.ts
+ * hands them). Kept over this file's two nights, tick by tick: the drawn elbow (the forearm's far end) with the
+ * heads carried, and the same with none carried, which is the sleeve as it was drawn before; the largest step of
+ * each from one tick to the next, and the wrist's largest bend (the drawn line against the hand's own).
+ */
+const steps = { mend: 0, mendAt: "", plain: 0, plainAt: "", turned: 0, ticks: 0, bendMend: 0, bendPlain: 0, night: "", lastMend: null as Vec3 | null, lastPlain: null as Vec3 | null };
+const bendOf = (wrist: ArmPose, elbow: Vec3): number => {
+  const d: Vec3 = [elbow[0] - wrist.p[0], elbow[1] - wrist.p[1], elbow[2] - wrist.p[2]];
+  const own = rot(wrist.q, [0, 0, 1]);
+  const n = Math.hypot(d[0], d[1], d[2]) || 1;
+  return (Math.acos(Math.max(-1, Math.min(1, (d[0] * own[0] + d[1] * own[1] + d[2] * own[2]) / n))) * 180) / Math.PI;
+};
+/** Both drawings of one tick: `got` with the heads carried (what is drawn), and the step book kept. */
+const drawnBoth = (night: string, tick: number, world: Readonly<World>, b: Ball, before: readonly ArmPose[]): { deep: number; close: boolean; elbow: Vec3 } => {
+  const at = world.hands.right.wrist;
+  const heads = tablePort.headsDrawn?.(world) ?? [];
+  const bare: ArmPose = { p: [at.p[0], at.p[1], at.p[2]], q: [at.q[0], at.q[1], at.q[2], at.q[3]] };
+  const got = forearmIn(b, { ...bare, heads }, before.map((x) => ({ ...x, heads })), NEAR_M);
+  const plain = forearmIn(b, bare, before, NEAR_M);
+  if (steps.night !== night) {
+    steps.night = night;
+    steps.lastMend = null;
+    steps.lastPlain = null;
+  }
+  const far = (a: Vec3, c: Vec3): number => Math.hypot(a[0] - c[0], a[1] - c[1], a[2] - c[2]);
+  if (steps.lastMend && steps.lastPlain) {
+    const m = far(got.elbow, steps.lastMend);
+    const p = far(plain.elbow, steps.lastPlain);
+    if (m > steps.mend) {
+      steps.mend = m;
+      steps.mendAt = `${night}, tick ${tick}`;
+    }
+    if (p > steps.plain) {
+      steps.plain = p;
+      steps.plainAt = `${night}, tick ${tick}`;
+    }
+  }
+  steps.ticks++;
+  if (far(got.elbow, plain.elbow) > 1e-6) steps.turned++;
+  steps.bendMend = Math.max(steps.bendMend, bendOf(bare, got.elbow));
+  steps.bendPlain = Math.max(steps.bendPlain, bendOf(bare, plain.elbow));
+  steps.lastMend = got.elbow;
+  steps.lastPlain = plain.elbow;
+  return got;
 };
 /** A stand-in for the sleeve's half thickness, metres (not measured on the cloth): printed beside the row, not held. */
 const NEAR_M = 0.04;
@@ -148,7 +198,7 @@ describe("the player's forearm stays out of a man's head (the lead's B3173 (3))"
       const wrist = world.hands.right.wrist;
       if (world.hands.right.holds === BOTTLE) held++;
       if (inside(b, wrist.p) > 0) wristIn++;
-      const got = forearmIn(b, wrist, before, NEAR_M);
+      const got = drawnBoth("the bottle's night", world.tick - start, world, b, before);
       before.unshift({ p: [wrist.p[0], wrist.p[1], wrist.p[2]], q: [wrist.q[0], wrist.q[1], wrist.q[2], wrist.q[3]] });
       before.length = Math.min(before.length, SLEEVE.easeTicks - 1);
       const worst = got.deep;
@@ -220,7 +270,7 @@ describe("the player's forearm stays out of a man's head (the lead's B3173 (3))"
       const b = headOf(world);
       form = b.q && b.half ? "an ellipsoid" : "a ball";
       const wrist = world.hands.right.wrist;
-      const got = forearmIn(b, wrist, before, NEAR_M);
+      const got = drawnBoth("the crown's night", t, world, b, before);
       before.unshift({ p: [wrist.p[0], wrist.p[1], wrist.p[2]], q: [wrist.q[0], wrist.q[1], wrist.q[2], wrist.q[3]] });
       before.length = Math.min(before.length, SLEEVE.easeTicks - 1);
       if (got.deep > 0) ticksIn++;
@@ -236,5 +286,14 @@ describe("the player's forearm stays out of a man's head (the lead's B3173 (3))"
     );
     expect(form, "the solid the hands hold for Sal's head on this tree (the row reads the drawn head: NOT MET until world.men.Sal.headDrawn is written with q and halfM)").toBe("an ellipsoid");
     expect(ticksIn, "ticks with a point of the drawn forearm's middle line inside Sal's head's solid (NOT MET until the forearm is kept out)").toBe(0);
+  });
+  it("the drawn elbow moves no further in one tick with the sleeve turned clear of the heads than its largest step in one tick with no head carried, over the two nights above (the lead's B3194 (2))", () => {
+    console.log(
+      `[head-forearm] the drawn elbow over ${steps.ticks} ticks of the two nights: the largest step in one tick with the heads carried ${(steps.mend * 1000).toFixed(1)} mm (${steps.mendAt}); ` +
+        `with none carried, the sleeve as it was drawn, ${(steps.plain * 1000).toFixed(1)} mm (${steps.plainAt}), which is the bar; the line turned on ${steps.turned} ticks; ` +
+        `the wrist's largest bend ${steps.bendMend.toFixed(1)} degrees with the heads carried, ${steps.bendPlain.toFixed(1)} with none`,
+    );
+    expect(steps.ticks, "ticks read by the two rows above (this row reads their book)").toBeGreaterThan(900);
+    expect(steps.mend, "the drawn elbow's largest step in one tick with the heads carried, metres, against the largest with none carried").toBeLessThanOrEqual(steps.plain);
   });
 });
