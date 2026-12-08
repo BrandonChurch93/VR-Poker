@@ -405,7 +405,8 @@ export const applyItemUseAction = (
         recovery.room.boomboxPlaying = true;
         recovery.room.radioDucked = true;
         sounds.push({ id: "tape.buttons", tick, source: "boombox" });
-        sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss" });
+        // A loop (sound/sounds.json), so it carries loop: without it the hiss played its file once and ended under a tape that ran on (B3517 (5)).
+        sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss", loop: true });
         sounds.push({
           id: c.music.tape.id,
           tick,
@@ -545,7 +546,8 @@ export const applyItemUseAction = (
       }
       recovery.room.extinguisherBlasting = true;
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
-      sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play" });
+      // A loop (sound/sounds.json), so it carries loop: a squeeze held longer than its file went on in silence (B3517 (5)).
+      sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play", loop: true });
       // Puts out flare, lighter, cigar, and any soot fire (kit/13-SHOP.md §5).
       recovery.room.flareLitUntilTick = null;
       recovery.room.lighterLit = false;
