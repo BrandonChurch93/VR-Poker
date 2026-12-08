@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/second_builder/fitted_record.py",
  "tier": "film",
  "raw": {
-  "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1"
+  "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e"
  },
  "fitted": {
-  "sha256": "0b429b75365f88bd3f056ee9e87b61c473cd07506a4e615420cee641cf47bbb2",
-  "bytes": 7732428
+  "sha256": "14635c818f83f7a342cf65f29144791102c44796226e567ce2786b9df33cc808",
+  "bytes": 7732896
  },
  "joinTreeTip": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
  "by": [
@@ -14,11 +14,11 @@
   "pipeline/mouth/teeth_nodes.py --material donnie_clay_teeth"
  ],
  "fitReportSays": {
-  "inSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+  "inSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
   "after": {
    "triangles": 25237,
    "points": 14107,
-   "bytes": 7760680,
+   "bytes": 7761144,
    "pieceTriangles": 4241,
    "piecePoints": 2376,
    "bandTriangles": 129,
