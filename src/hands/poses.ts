@@ -262,7 +262,10 @@ export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
   return { p, q: qFacing(right, [-faceNormal[0], -faceNormal[1], -faceNormal[2]]), pinch: 0, curl: CURLS.rest };
 };
 /** The finger that presses the watch: its line is this much of the way from a point `fromBelowM` under the right shoulder to the spot, and this much of the way into the back of the left wrist. `ready`: where the hand is drawn back to before and after, from its place on the spot: down and to the right, under the left hand, which is raised across the seat's middle line. */
-export const PRESS = { reach: 1, into: 0.9, fromBelowM: 0.15, ready: [0.12, -0.18, 0] as Vec3 };
+// (`ready` was [0.12, -0.18, 0] while the left hand read the watch with its fingers curled under. With the fingers as at
+// rest the way from one item's ready place to the next ran through the left index and middle fingers' ends, 12.9 mm
+// deep; from this place, lower and nearer the player, no left finger's end comes within 20 mm of the right hand.)
+export const PRESS = { reach: 1, into: 0.9, fromBelowM: 0.15, ready: [0.12, -0.24, 0.05] as Vec3 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {
   const spot = watchSpots(c, leftWrist)[item].at;
