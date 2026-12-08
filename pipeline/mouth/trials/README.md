@@ -1992,3 +1992,17 @@ from sample 1's place, 21.9 mm behind the skin at its nearest point, its depth r
 grid points in the px, 14.9 to 16.9 mm behind the skin; vedgeon.py names it not thin within half a px of a sample's place in my pose). 9808 beside
 9809 (0.068 px thin, 0.037 px from the same sample's place) is not the cause: emptied alone it changes nothing. emptytri.py's heads are for the
 draw alone, never a mend; the nomask still is VT58's for all three (the piece is all empty there).
+
+## VT58's dots at three more ticks of the same night (8:52 AM MT, Dec 8)
+The same far frame and flat pair as above with the tick alone changed (FARTICK; the eye aimed so that the mouth's point falls on 768,461 at each),
+one page at a time, read after the last page ended. MEASURED (fardots_any.py; picture by fardots_ticks_paint.py):
+| tick | the opening | the piece shows | dots | where (the mask's colour) |
+|---|---|---|---|---|
+| 3,990 | 6,256 px | 5,344 px in 3 | 2 | 644,607 (lower row's green, one sample of four); 557,619 (220,176,201) |
+| 3,998 | 5,676 | 4,803 in 3 | 2 | 388,529 (lining); 645,604 (lower row) |
+| 4,010 | 83 | 36 in 9 | 21 | 541,516 (upper row's red, one of four); 20 px of the lining's white in one slanted column from 394,536 to 400,588 |
+| 4,030 | 1,057 | 535 in 3 | 2 | 541,515 (upper row); 669,571 (220,176,201) |
+NOT MET at all four ticks. The dots move with the frame: no px is a dot at two of the ticks but 541,515/516; with the mouth nearly shut (tick
+4,010) there are most. So leaving out the triangle behind a dot (E2's kind; Fb and Fc above) clears that frame's dot and not the next frame's:
+STATED, from four frames. What the piece's make can change is how many of its triangles stand edge-on behind skin at a sample's place; what lets
+one sample through (the drawer's rule) is still UNKNOWN.
