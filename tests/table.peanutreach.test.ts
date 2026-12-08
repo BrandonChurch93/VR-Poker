@@ -12,14 +12,17 @@
 //   - level, 160 mm a tick: the same at the fastest hand speed the table's night rows use (the carries in a
 //     night of tests/table.throwman.test.ts: 20, 40, 80 and 160 mm a tick);
 //   - straight from its rest in 50 ticks: the way of the print that found it (tools/table-scratch/shop-three).
+// The mend is the bowl's seat (things.ts, BOWL_SEAT); the second describe holds the seat's own rows: in its seat
+// or not by 5 mm, and the cigar box sent sliding into the seated bowl.
 // MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
-import { config } from "../src/core/config";
-import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Inputs, type InputSource, type Thing, type Vec3, type World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
-import { gripPointOf } from "../src/scenes/table";
+import { BOWL_SEAT, HAND, gripPointOf, inItsSeat, radiusOf, system, wake } from "../src/scenes/table";
 import { peanutsOf } from "../src/scenes/table/peanut";
 
 /** The bowl ends this near its place, metres (the lead's B3818 (2)). */
@@ -114,4 +117,107 @@ describe("a hand reaches level into the bowl of peanuts (B3818, 2)", () => {
       expect(g.made, `${way.name}: the peanuts in the room`).toContain("peanut.0");
     }
   }, 60000);
+});
+
+// THE SEAT (things.ts, BOWL_SEAT): the rows of the bowl in its seat and out of it. The table's own step in
+// Node, no hands unit stepped; the hand and the things are set as a test sets them.
+const clock = clockNumbers();
+const table = () => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const rows: World["things"]["happened"] = [];
+  const step = (ticks = 1) => {
+    for (let i = 0; i < ticks; i++, tick++) {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+      rows.push(...world.things.happened);
+    }
+  };
+  const by = (kind: string): Thing => {
+    const t = world.things.list.find((x) => x.kind === kind);
+    if (!t) throw new Error(`no ${kind}`);
+    return t;
+  };
+  /** The open right hand's grip point is put at `at`. */
+  const handAt = (at: Vec3): void => {
+    const o = HAND.gripOffset;
+    world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+  };
+  /** The open right hand led level along +x to 20 mm over the bowl's middle from 0.3 m short of it, 60 mm a tick, held there 10 ticks, lifted away. */
+  const reachLevel = (bowl: Thing): void => {
+    const to: Vec3 = [bowl.p[0], bowl.p[1] + OVER_MIDDLE_M, bowl.p[2]];
+    handAt([to[0] - 0.3, to[1] + 0.3, to[2]]);
+    step(2);
+    handAt([to[0] - 0.3, to[1], to[2]]);
+    step(2);
+    for (let i = 1; i <= 5; i++) {
+      handAt([to[0] - 0.3 + 0.06 * i, to[1], to[2]]);
+      step(1);
+    }
+    step(10);
+    handAt([to[0], to[1] + 0.3, to[2]]);
+    step(60);
+  };
+  return { world, rows, step, by, reachLevel };
+};
+const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
+
+describe("the bowl's seat on the side table (B3818, 2)", () => {
+  it(`in its seat or not: the bowl set ${BOWL_SEAT.nearM * 1000 - 2} mm from its place takes no push from a hand led level into it; set ${BOWL_SEAT.nearM * 1000 + 3} mm and 50 mm from its place it is pushed more than ${BOWL_STAYS_M * 1000} mm, as any thing`, () => {
+    const got = [BOWL_SEAT.nearM - 0.002, BOWL_SEAT.nearM + 0.003, 0.05].map((off) => {
+      const n = table();
+      n.step(5);
+      const bowl = n.by("peanut_bowl");
+      // West of its place: the hand comes from the west and the bowl has the side table's width to go.
+      bowl.p = [bowl.p[0] - off, bowl.p[1], bowl.p[2]];
+      wake(bowl);
+      n.step(40);
+      const set: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      const seated = inItsSeat(bowl);
+      n.reachLevel(bowl);
+      return { off, seated, moved: flat(bowl.p, set), where: bowl.where };
+    });
+    console.log(`MEASURED the table's own step, the open right hand led level along +x at 60 mm a tick to ${OVER_MIDDLE_M * 1000} mm over the bowl's middle, the bowl set west of its place by: ${got.map((g) => `${(g.off * 1000).toFixed(0)} mm: in its seat ${String(g.seated)}, moved ${(g.moved * 1000).toFixed(1)} mm, ends where "${g.where}"`).join("; ")}. Headset: UNKNOWN.`);
+    expect(got[0]!.seated, "3 mm from its place: in its seat").toBe(true);
+    expect(got[0]!.moved, "3 mm from its place: moved by the hand").toBeLessThanOrEqual(0.0005);
+    for (const g of got.slice(1)) {
+      expect(g.seated, `${(g.off * 1000).toFixed(0)} mm from its place: in its seat`).toBe(false);
+      expect(g.moved, `${(g.off * 1000).toFixed(0)} mm from its place: moved by the hand`).toBeGreaterThan(BOWL_STAYS_M);
+    }
+  });
+
+  it("the cigar box sent sliding into the seated bowl at 0.5, 1.5 and 3 m/s: the bowl does not move, the box comes back off it and ends no nearer the bowl than their radii's sum less 1 mm, and a hit row names the two", () => {
+    const got = [0.5, 1.5, 3].map((speed) => {
+      const n = table();
+      n.step(5);
+      const bowl = n.by("peanut_bowl");
+      const box = n.by("cigar_box");
+      const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      const sum = radiusOf(bowl) + radiusOf(box);
+      box.p = [bowl.p[0] - sum - 0.005, box.p[1], bowl.p[2]];
+      box.v = [speed, 0, 0];
+      wake(box);
+      let least = Infinity;
+      let farthest = 0;
+      let back = 0;
+      for (let i = 0; i < 120; i++) {
+        n.step(1);
+        least = Math.min(least, flat(box.p, bowl.p));
+        farthest = Math.max(farthest, flat(bowl.p, home));
+        back = Math.min(back, box.v[0]);
+      }
+      const hit = n.rows.filter((r) => r.what === "hit" && ((r.id === "cigar_box" && r.on === "peanut_bowl") || (r.id === "peanut_bowl" && r.on === "cigar_box"))).length;
+      return { speed, sum, least, farthest, back, hit, end: flat(box.p, bowl.p), seated: inItsSeat(bowl), where: box.where };
+    });
+    console.log(`MEASURED the table's own step, the cigar box set 5 mm short of touching the bowl and sent at it along +x (the radii's sum ${(got[0]!.sum * 1000).toFixed(0)} mm): ${got.map((g) => `${g.speed} m/s: the bowl's farthest from its place ${(g.farthest * 1000).toFixed(2)} mm, in its seat after ${String(g.seated)}; the box's middle nearest the bowl's ${(g.least * 1000).toFixed(1)} mm, its fastest way back ${(-g.back).toFixed(2)} m/s, it ends ${(g.end * 1000).toFixed(0)} mm from the bowl where "${g.where}"; hit rows of the two ${g.hit}`).join("; ")}. Headset: UNKNOWN.`);
+    for (const g of got) {
+      expect(g.farthest, `${g.speed} m/s: the bowl's farthest from its place`).toBeLessThanOrEqual(0.0005);
+      expect(g.seated, `${g.speed} m/s: the bowl is in its seat after`).toBe(true);
+      expect(g.back, `${g.speed} m/s: the box comes back off the bowl`).toBeLessThan(0);
+      expect(g.end, `${g.speed} m/s: the box ends this far from the bowl`).toBeGreaterThanOrEqual(g.sum - 0.001);
+      expect(g.hit, `${g.speed} m/s: hit rows naming the two`).toBeGreaterThanOrEqual(1);
+    }
+  });
 });
