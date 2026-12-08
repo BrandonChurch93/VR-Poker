@@ -35,7 +35,7 @@ MEASURED, the tile itself (public/models/hands/sleeve-tile.rough.png, cut by pip
   96.4, darkest 80.9. It comes round every 143.9 mm along the arm and once round the arm; 7.2 times along the piece in
   view in this still (1.03 m of the piece is in view, by a tube fitted to the still's own depths: radius 38.7 mm,
   points 1.2 mm off it).
-  SET RIGHT at 1:58 PM: this line first said "4.1 times". That count stood on my reader's place up the arm, which is
+  SET RIGHT at 1:55 PM: this line first said "4.1 times". That count stood on my reader's place up the arm, which is
   one number a triangle (its middle), not a place a px; the piece above the elbow is two rings of long triangles, so
   the count was wrong. The four lines of likeness above do not use that place; they stand.
 UNKNOWN: whether the broad part's coming round is seen in the still. My fold of the still by the tile's place (0.298
