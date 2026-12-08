@@ -9,7 +9,7 @@
 // table's own step. Every measure here is made on both sets, each against cards placed at its own step, whatever
 // this tree's table draws; and the set the game's own table gets is the one reckoned for the step it draws.
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYER_FAN_STEP, cardsAt, fanCardPoseAt, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
+import { PLAYER_FAN_STEP, cardsAt, fanCardPoseAt, fitFingers, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Vec3 } from "../src/core/world";
@@ -216,3 +216,33 @@ for (const SET of SETS) describe(`the card fan held up, the rows for ${SET.step}
   });
 });
 
+
+// THE MIDDLE FINGER'S DEPTH ON THE TWO TIERS, AT THE PLAYER'S PLATE AND BESIDE IT (the lead's B3313 (4), Dec 8, 2026).
+// WHY: the left hand's rows for the player's fan (FAN_HOLD_WIDE.left) stand where the middle finger meets the back
+// cards near a card's edge, and how deep it lies there differs between the two tiers' clay from plate to plate: a
+// scan of 49 plates 1 mm apart in the fan's own plane read the two tiers 0.00 to 1.5 mm apart on it (MEASURED, 12:18
+// AM MT). A card is thinner than that, so a finger fitted to lie 0.25 mm in the backs as the mean of the tiers stands
+// before the faces on one of them (tests/hands.fan-spots.test.ts read 3 points 0.1 mm before a face on film at the
+// plate 31.14 across, 5.69 down).
+// HELD: the plate of five as src/hands/grips.ts has it, and the two plates beside it named to the lead (1 mm less
+// across; 1 mm less across and 1 mm further down), each with the fingers fitted there as hold_fit.ts fits them: the
+// middle finger's depth in the backs on rough and on film within 0.3 mm of each other.
+// PRINTED, no bar: the same at the four plates 1 mm from it across and along the cards.
+describe("the left hand's rows for the player's fan: the middle finger's depth on the two tiers at the plate and beside it (B3313 (4))", () => {
+  it("at the plate of five and at the two plates beside it named to the lead, the middle finger lies within 0.3 mm of the same depth in the backs on rough and film", async () => {
+    const clays = [await loadClay("left", "rough"), await loadClay("left", "film")];
+    const row = FAN_HOLD_WIDE.left[4]!;
+    const across = rot(row.q, [1, 0, 0]), down = rot(row.q, [0, 0, 1]);
+    const apart = (a: number, d: number, fitted: boolean): { apart: number; said: string } => {
+      const plate: Pose = { p: [0, 1, 2].map((k) => row.p[k]! + (across[k]! * a + down[k]! * d) / 1000) as Vec3, q: row.q };
+      const cards = cardsAt(plate, 5, FAN_HOLD_WIDE_STEP);
+      const curl = fitted ? fitFingers(clays, row.curl[0], 0, cards, [0.6, 0.7, 0.75, 0.8]) : row.curl;
+      const [r, f] = clays.map((c) => measure(c, curl, 0, 0, cards).back.middle);
+      return { apart: Math.abs(r! - f!), said: `${a} mm across, ${d} mm down: rough ${(r! * 1000).toFixed(2)}, film ${(f! * 1000).toFixed(2)} mm in the backs, ${(Math.abs(r! - f!) * 1000).toFixed(2)} mm apart (middle's curl ${curl[2].toFixed(3)})` };
+    };
+    const held = [apart(0, 0, false), apart(1, 0, true), apart(1, 1, true)];
+    const beside = [apart(-1, 0, true), apart(0, -1, true), apart(0, 1, true)];
+    console.log(`[fan-hold] the left plate of five for the player's fan, the middle finger on the two tiers. HELD: ${held.map((h) => h.said).join("; ")}. PRINTED, no bar: ${beside.map((h) => h.said).join("; ")}`);
+    for (const h of held) expect(h.apart, h.said).toBeLessThanOrEqual(0.0003);
+  }, 120_000);
+});
