@@ -56,8 +56,8 @@ import {
   type SipLipsRow,
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
-import { MAX_SERVE_LEAN_RAD, servePlanAt } from "./serve";
-import { takeOffLeanAt, type ShopTakeOff } from "./takeoff";
+import { MAX_SERVE_LEAN_RAD, serveLeanAt, type ServingMan } from "./serve";
+import { TAKE_OFF_TICKS, takeOffLeanAt, type ShopTakeOff } from "./takeoff";
 
 type Q = [number, number, number, number];
 const STEP = 13;
@@ -253,7 +253,12 @@ const shouldersOf = (p: Now): number[] => {
     out.push(all[lo * 6 + i]! + (all[hi * 6 + i]! - all[lo * 6 + i]!) * u);
   return out;
 };
-/** Radians the serve leans him on this tick; 0 where the drawer does not lean him. */
+/**
+ * Radians the serve or the take-off leans him on this tick; 0 where the drawer does not lean him. The serve's is
+ * ./serve.ts `serveLeanAt`, the function the drawer asks (B3114): the lean in from the start of his "serve", out
+ * under an action that cuts it, and on after the shop's serve has ended until his hand is home. Where that gives
+ * no plan for his arm the drawer asks his take-off, whose lean is its own (./takeoff.ts `takeOffLeanAt`).
+ */
 export const serveLeanOf = (
   world: HeadDrawnWorld,
   tick: number,
@@ -261,31 +266,55 @@ export const serveLeanOf = (
   plan: Plan,
   toRoom: (v: Vec3) => Vec3,
 ): number => {
-  const serve =
-    world.men.Sal.action === "serve" ? (world.shop?.serve ?? null) : null;
-  const takeOff = serve ? null : (world.shop?.takeOff ?? null);
-  if (!serve && !takeOff) return 0;
-  let arms = shouldersOf(plan.now);
-  if (plan.base && plan.chain.length > 0) {
-    arms = shouldersOf(plan.base);
-    for (let bi = plan.chain.length - 1; bi >= 0; bi--) {
-      const seg = plan.chain[bi]!;
-      const to = shouldersOf(seg.pose);
-      arms = arms.map((v, i) => v + (to[i]! - v) * seg.weight);
-    }
-  }
+  const man: ServingMan = world.men.Sal;
+  const takeOff = world.shop?.takeOff ?? null;
+  if (man.action !== "serve" && man.cutOf?.action !== "serve" && !takeOff)
+    return 0;
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
   const things = world.things?.list as readonly Thing[] | undefined;
-  const shoulders = {
-    L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
-    R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+  let made: { L: Vec3; R: Vec3 } | undefined;
+  const shoulders = (): { L: Vec3; R: Vec3 } => {
+    if (made) return made;
+    let arms = shouldersOf(plan.now);
+    if (plan.base && plan.chain.length > 0) {
+      arms = shouldersOf(plan.base);
+      for (let bi = plan.chain.length - 1; bi >= 0; bi--) {
+        const seg = plan.chain[bi]!;
+        const to = shouldersOf(seg.pose);
+        arms = arms.map((v, i) => v + (to[i]! - v) * seg.weight);
+      }
+    }
+    made = {
+      L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
+      R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+    };
+    return made;
   };
-  const leanRad = serve
-    ? (servePlanAt(serve, things, safeTick, c, shoulders, headSteps.palmReachM)
-        ?.leanRad ?? 0)
-    : takeOffLeanAt(takeOff, things, safeTick, shoulders, headSteps.palmReachM);
+  const served = serveLeanAt(
+    man,
+    world.shop?.serve ?? null,
+    things,
+    safeTick,
+    c,
+    shoulders,
+    headSteps.palmReachM,
+  );
+  let leanRad = served ? served.leanRad : 0;
+  if (!served?.plan && takeOff && Number.isFinite(takeOff.since)) {
+    // As the drawer: a take-off's lean is its own while its plan runs (its 228 ticks); else the lean of a serve
+    // another action has cut, on its way out.
+    const age = safeTick - takeOff.since;
+    if (age >= 0 && age < TAKE_OFF_TICKS.rest)
+      leanRad = takeOffLeanAt(
+        takeOff,
+        things,
+        safeTick,
+        shoulders(),
+        headSteps.palmReachM,
+      );
+  }
   return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, leanRad));
 };
 
