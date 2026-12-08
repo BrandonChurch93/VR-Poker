@@ -279,8 +279,12 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // (c). Rows first, seen red.")
   // A THING THAT COMES DOWN ON HIM. Over his head's underside a man is his head alone, so a thing can come
   // down on his crown or on his shoulders (the post's top) from above. It is not put out sideways in one
-  // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops there, it is said hit on him
-  // with the speed it came down at, and it goes off him sideways at SIM.offManSpeed, then falls beside him.
+  // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops where it meets him, it is said
+  // hit on him with the speed it came with, and it goes off him, then falls beside him.
+  // DESIGN CHOICES OF THE TABLE'S BUILDER in src/scenes/table/things.ts (the lead's B3006 (1): each stands for now):
+  //   Dec 7, 2026: no bounce on a man: what of its speed goes into him is taken away. NOT MET against a real throw; on the list for the whole hand's look (Phase 7).
+  //   Dec 7, 2026: it goes off him at SIM.railSlipSpeed (0.3 m/s) at the least, seen from above.
+  //   Dec 7, 2026: while it lies on him, what it meets of him sideways is not said hit again (the key t.data.cameTick on the thing).
   /** Over this height nothing but him is there: the table's rail is at 0.752 m. */
   const OVER_TABLE = 1.0;
   const fallen = (kind: string, d: Drawn) => {
@@ -349,13 +353,20 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       if (off) { clear++; if (hit > 0) clearSaid++; }
       if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
     }
-    return { falls, up, inHead, over, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+    return { falls, up, inHead, over, low, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+  };
+  /** Each grid of falls is read once and kept for the rows that read it. */
+  const kept = new Map<string, ReturnType<typeof fallen>>();
+  const fallenOnce = (kind: string, name: string, d: Drawn) => {
+    const key = `${kind} ${name}`;
+    if (!kept.has(key)) kept.set(key, fallen(kind, d));
+    return kept.get(key)!;
   };
   const comesDown = (name: string, d: Drawn) => {
     const lines: string[] = [];
     const bars: (() => void)[] = [];
     for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
-      const got = fallen(kind, d);
+      const got = fallenOnce(kind, name, d);
       lines.push(got.line);
       bars.push(() => {
         expect(got.onHim, `${kind}: falls that come down on him`).toBeGreaterThan(10);
@@ -380,6 +391,31 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
 
   it("a thing that comes down on him, leaning and bowed: the same", () => {
     comesDown("leaning", LEANING);
+  }, 60000);
+
+  // THE BAR AS IT STOOD (the lead's B3006 (2), Dec 7, 2026: "put the bar as it was back as a second row beside
+  // the new one, with a NOT MET mark if it is red, and say in one line what it reads on your tip. No bar goes
+  // or narrows without a mail first."). In 49806e38 the sideways bar read every tick of the fall; 103dbb80
+  // narrowed it to the ticks with the underside over 1.0 m without a mail. Under that height the thing also
+  // meets the table's side, the rail and the floor (one step traced: a boombox, 81.4 mm, "hit on table" at
+  // 0.87 m; the cause of the others is UNKNOWN).
+  const atEveryHeight = (name: string, d: Drawn) => {
+    const lines: string[] = [];
+    let worst = 0;
+    for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
+      const got = fallenOnce(kind, name, d);
+      const most = Math.max(got.over, got.low);
+      worst = Math.max(worst, most);
+      lines.push(`${kind} ${(most * 1000).toFixed(1)} mm (over 1.0 m ${(got.over * 1000).toFixed(1)} mm, lower ${(got.low * 1000).toFixed(1)} mm)`);
+    }
+    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; NOT MET (B3006 (2)), the bar 50 mm: ${lines.join("; ")}`);
+    expect(worst, "the largest sideways step in a tick at any height").toBeLessThanOrEqual(0.05);
+  };
+  it.fails("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+    atEveryHeight("upright", UPRIGHT);
+  }, 60000);
+  it.fails("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood): NOT MET (B3006 (2))", () => {
+    atEveryHeight("leaning", LEANING);
   }, 60000);
 
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
