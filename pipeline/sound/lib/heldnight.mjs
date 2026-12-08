@@ -8,8 +8,9 @@
 // and the page's own two wants each frame (the radio's piece, and a line of world.talk.coming that is fetched and
 // not decoded: src/sound/index.ts, draw), copied here.
 // WHAT IS MADE UP: the clock (one read of the sound's rows a tick, 60 a second; a headset draws 72 to 120 frames a
-// second); the audio (FakeAudio: no sample is made, and its clock stands still: what is read is the place in the
-// file a voice was started at, which the player counts in ticks); every fetch answers at once (every file is
+// second); the audio (FakeAudio: no sample is made; its clock is set to the night's own time at each read, tick /
+// tickHz, so a voice that has played to its end is let go by the player as on the page, and the time a voice is
+// told to stop at is read; until B3771 the clock stood still and no voice ended by itself); every fetch answers at once (every file is
 // fetched before the night, and the loader has decoded all it decodes by itself before tick 0: the best case for a
 // line); a decode takes the ms MEASURED for that file on the build machine (decode-ms.json beside this file) times
 // a factor. Factor 1 is the build machine; 4 and 10 are made up, for a slower device. A headset's decode: UNKNOWN.
@@ -64,7 +65,7 @@ export const heldNight = async (parts, seed, factors) => {
   const rigs = [];
   for (const factor of factors) {
     const audio = new FakeAudio();
-    const rig = { factor, audio, vnow: 0, pending: [], fileOfBuffer: new WeakMap(), decodes: 0, unknownFiles: new Set(), rows: [], starts: [], seenStarts: 0 };
+    const rig = { factor, audio, vnow: 0, pending: [], fileOfBuffer: new WeakMap(), decodes: 0, unknownFiles: new Set(), rows: [], starts: [], seenStarts: 0, mostMb: 0 };
     const fetchBytes = async (url) => {
       if (url.endsWith("manifest.json")) return listBytes.buffer.slice(listBytes.byteOffset, listBytes.byteOffset + listBytes.byteLength);
       const file = url.replace(/^.*audio\/(opus|mp3)\//, "").replace(/\.(ogg|mp3)$/, "");
@@ -91,6 +92,8 @@ export const heldNight = async (parts, seed, factors) => {
         rig.vnow = ev.due;
         ev.run();
         await settle(30);
+        // The most decoded line bytes alive, read after every decode that lands (the loader lets lines go there).
+        rig.mostMb = Math.max(rig.mostMb, rig.loader.stats().decodedLineMegabytes);
       }
       rig.vnow = to;
     };
@@ -105,6 +108,8 @@ export const heldNight = async (parts, seed, factors) => {
     }
     rig.loadMs = rig.vnow;
     rig.before = rig.loader.stats();
+    rig.mostMbBefore = rig.mostMb;
+    rig.mostMb = rig.before.decodedLineMegabytes;
     rig.player = createPlayer({ audio, loader: rig.loader, config, clock, guard: false });
     await rig.player.resume();
     rig.t0 = rig.vnow;
@@ -117,7 +122,8 @@ export const heldNight = async (parts, seed, factors) => {
   let seen = 0;
   let endedAt = null;
   let after = 0;
-  const lineRows = [];
+  // The tick a line was first seen in world.talk.coming (the talk has answered with it; it starts on a later tick).
+  const comingSeen = new Map();
   while (t < LIMIT && after < 120) {
     night.engine.step(1);
     t++;
@@ -137,7 +143,8 @@ export const heldNight = async (parts, seed, factors) => {
     }
     // The talk's own word on the lines that started this tick: the row (moment) each belongs to.
     const moments = new Map();
-    for (const line of w.talk.started ?? []) moments.set(line.lineId, { momentId: line.momentId, endTick: line.endTick, what: line.what });
+    for (const line of w.talk.coming ?? []) if (!comingSeen.has(`${line.lineId}@${line.startTick}`)) comingSeen.set(`${line.lineId}@${line.startTick}`, w.tick);
+    for (const line of w.talk.started ?? []) moments.set(line.lineId, { momentId: line.momentId, endTick: line.endTick, what: line.what, noticeTicks: comingSeen.has(`${line.lineId}@${line.startTick}`) ? line.startTick - comingSeen.get(`${line.lineId}@${line.startTick}`) : 0 });
     for (const rig of rigs) {
       // The page's draw (src/sound/index.ts), its two wants, copied.
       const wanted = [now, soon].filter((id) => id !== null && rig.loader.fileState(id) === "waiting");
@@ -150,13 +157,14 @@ export const heldNight = async (parts, seed, factors) => {
         }
         const d = times.of(`voice/${e.id}`);
         const m = moments.get(e.id) ?? null;
-        rig.rows.push({ tick: e.tick, readAt: w.tick, id: e.id, key: e.key, offsetTicks: e.offsetTicks, state: rig.loader.fileState(e.id), seconds: d ? d.length / d.rate : null, decodeMs: d ? d.ms * rig.factor : null, momentId: m ? m.momentId : null, endTick: m ? m.endTick : null });
+        rig.rows.push({ tick: e.tick, readAt: w.tick, id: e.id, key: e.key, offsetTicks: e.offsetTicks, state: rig.loader.fileState(e.id), seconds: d ? d.length / d.rate : null, decodeMs: d ? d.ms * rig.factor : null, momentId: m ? m.momentId : null, endTick: m ? m.endTick : null, noticeTicks: m ? m.noticeTicks : null });
       }
+      rig.audio.currentTime = t / clock.tickHz;
       rig.player.sync(w);
       for (; rig.seenStarts < rig.audio.starts.length; rig.seenStarts++) {
         const s = rig.audio.starts[rig.seenStarts];
         const file = rig.fileOfBuffer.get(s.buffer);
-        if (file && file.startsWith("voice/")) rig.starts.push({ id: file.slice(6), atTick: w.tick, offset: s.started.offset, used: false });
+        if (file && file.startsWith("voice/")) rig.starts.push({ id: file.slice(6), atTick: w.tick, offset: s.started.offset, when: s.started.when, source: s, used: false });
       }
       await rig.pass(rig.t0 + t * TICK_MS);
     }
@@ -173,9 +181,12 @@ export const heldNight = async (parts, seed, factors) => {
         // Seconds of the file not played, counted from the row's own start in it.
         r.intoSeconds = s.offset - r.offsetTicks / clock.tickHz;
         r.lagMs = r.heldTicks * TICK_MS;
+        // The audio's time it started at, and the time the player told it to stop at (null: it played to its end).
+        r.when = s.when;
+        r.stopAt = s.source.stopped;
       } else r.startedAt = null;
     }
-    return { seed, factor: rig.factor, ticks: t, endedAt, loadMs: rig.loadMs, before: rig.before, after: rig.loader.stats(), stats: rig.player.stats(), decodes: rig.decodes, unknownFiles: [...rig.unknownFiles], notMeasured: [...times.notMeasured], rows: rig.rows, lines, held: lines.filter((r) => r.startedAt !== null && r.heldTicks > 0), never: lines.filter((r) => r.startedAt === null), startsNotMatched: rig.starts.filter((s) => !s.used).length };
+    return { seed, factor: rig.factor, mostMb: rig.mostMb, mostMbBeforeTheNight: rig.mostMbBefore, ticks: t, endedAt, loadMs: rig.loadMs, before: rig.before, after: rig.loader.stats(), stats: rig.player.stats(), decodes: rig.decodes, unknownFiles: [...rig.unknownFiles], notMeasured: [...times.notMeasured], rows: rig.rows, lines, held: lines.filter((r) => r.startedAt !== null && r.heldTicks > 0), never: lines.filter((r) => r.startedAt === null), startsNotMatched: rig.starts.filter((s) => !s.used).length };
   });
 };
 
