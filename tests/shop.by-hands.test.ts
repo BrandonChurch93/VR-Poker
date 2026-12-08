@@ -627,6 +627,55 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(plays[0]!.tick, `${told}; the one play row is to be written at the switch-on, before the lead to his face`).toBeLessThan(0);
     expect(asked.filter((x) => x.action !== "play"), told).toEqual([]);
   });
+  // THE VOICE ENDS (the lead's B3517 (5)): "a stop row under that key when they are switched off, dropped or cleared";
+  // "after switch-off, drop and clear a stop row is written and no clip.buzz play row is left open". The clippers
+  // are bought, served, taken by the left hand and switched on once over the lap, as in the rows above; then they
+  // are ended one way. "Cleared" is read two ways: the night begins anew (the engine's onNewNight, as the shop's
+  // system calls it on night_started), and the shop's own loose clippers are gone (taken off, given, confiscated).
+  const ENDS = [
+    ["switched off: the index finger closes on them once more", "off"],
+    ["dropped: the hand puts them down on the table where they were served", "put"],
+    ["cleared: the night begins anew (the engine's onNewNight)", "night"],
+    ["cleared: the shop's loose clippers are gone (buying.looseItems holds none)", "gone"],
+  ] as const;
+  it.each(ENDS)("running clippers %s: a stop row is written under the key clip.buzz and no clip.buzz play row is left open (B3517 (5))", (_name, way) => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    const served = world.things.list.find((x) => x.id === id)!.p;
+    const servedAt: [number, number] = [served[0], served[2]];
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const head = world.hands.head.p;
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    play(n, 2 * 30 + 30 + 10, id, "left");
+    const engine = night.set.shop.engine();
+    if (way === "off") n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    else if (way === "put") hands.add([{ do: "put", hand: "left", at: servedAt }, { do: "rest", hand: "left" }]);
+    else if (way === "night") engine.onNewNight();
+    else engine.buying.looseItems.length = 0;
+    const ended = play(n, 300, id, "left");
+    const rows = world.sound.events.slice(logBefore).filter((e) => e.id === "clip.buzz" || e.key === "clip.buzz").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    let open = 0;
+    for (const r of rows) open = r.action === "play" ? open + 1 : r.action === "stop" ? 0 : open;
+    const told = `in the sound's log since before the switch-on: ${rows.map((r) => `clip.buzz ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.buzz row"}; play rows left open at the end: ${open}; after the end was asked the left hand held the clippers on ${ended.held} of 300 ticks`;
+    console.log(`MEASURED (${way}) ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1], told).toMatchObject({ key: "clip.buzz" });
+    expect(rows[1]!.tick, told).toBeGreaterThan(rows[0]!.tick);
+    expect(open, told).toBe(0);
+    if (way === "put") expect(ended.held, `${told}; the hand is to have let go of them`).toBeLessThan(300);
+  });
   // NO CUT BEFORE THE BLADE IS AT THE HAIR (the lead's B3301 (4), Dec 8, 2026: "a cut that sounds before the blade is
   // at the hair is a thing he did not do"). The clippers are switched on once over the player's own lap, then led,
   // no finger moved, to a place `pastTop` metres past the top of the man's head AS DRAWN, along the head's own up,

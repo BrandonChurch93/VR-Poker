@@ -67,6 +67,7 @@ import {
 import {
   applyHandOnManAction,
   applyItemUseAction,
+  stopClippersBuzz,
   type ActionEffect,
   type HandOnManAction,
   type ItemUseAction,
@@ -465,6 +466,9 @@ export class ShopEngine {
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
     this.stepTheTakeOff(gate);
+    // Running clippers the shop holds no more (taken off, given away, confiscated, the night's things cleared) are
+    // cleared: their voice ends (the lead's B3517 (5)).
+    if (this.recovery.room.clippersRunning && !this.buying.looseItems.some((l) => l.itemId === "clippers" && l.confiscatedByVince !== true)) stopClippersBuzz(this.recovery, this.tick, this.sounds);
     const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
@@ -685,6 +689,7 @@ export class ShopEngine {
         key: "ext.blast",
       });
     }
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
     this.menu.category = this.config.shop.categories[0] as ShopCategory;

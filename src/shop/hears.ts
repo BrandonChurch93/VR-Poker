@@ -221,6 +221,8 @@ export interface WorkMemory {
   squeezing: Record<HandSide, string | null>;
   /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
   on: Set<string>;
+  /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
+  buzzing: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
   at: Map<string, ManName | null>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
@@ -241,6 +243,7 @@ export const newWorkMemory = (): WorkMemory => ({
   armed: { left: null, right: null },
   squeezing: { left: null, right: null },
   on: new Set(),
+  buzzing: new Set(),
   at: new Map(),
   zoneAt: new Map(),
   poured: new Set(),
@@ -346,6 +349,17 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const id = world.hands?.[side]?.holds;
     return typeof id === "string" ? (world.things?.list?.find((t) => t.id === id) ?? null) : null;
   };
+  // RUNNING CLIPPERS NO HAND HOLDS ARE OFF (the lead's B3517 (5): "a stop row under that key when they are switched
+  // off, dropped or cleared"). Dropped, put down, thrown or gone from the room, they stop; taken up again they are
+  // off, and the next closing of the index finger switches them on. Without this a pair let go of while running
+  // stayed "on" in this memory with no voice, and the next closing switched them "off".
+  for (const id of [...mem.buzzing]) {
+    if (SIDES.some((side) => world.hands?.[side]?.holds === id)) continue;
+    mem.buzzing.delete(id);
+    mem.on.delete(id);
+    mem.zoneAt.delete(id);
+    out.push({ item: "clippers", kind: "let_go" });
+  }
   for (const side of SIDES) {
     const thing = heldBy(side);
     const raw = Number(inputs?.hands?.[side]?.pinch);
@@ -417,6 +431,8 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (worked) {
           if (mem.on.has(id)) mem.on.delete(id);
           else mem.on.add(id);
+          if (mem.on.has(id)) mem.buzzing.add(id);
+          else mem.buzzing.delete(id);
           out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
         }
         {

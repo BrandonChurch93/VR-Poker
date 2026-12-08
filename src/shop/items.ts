@@ -87,6 +87,8 @@ export type ItemUseAction =
   | { readonly item: "extinguisher"; readonly kind: "release" }
   | { readonly item: "clippers"; readonly kind: "switch_on" }
   | { readonly item: "clippers"; readonly kind: "switch_off" }
+  /** The hand let go of running clippers (dropped, put down, thrown): they stop, with no click of the switch. */
+  | { readonly item: "clippers"; readonly kind: "let_go" }
   | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
@@ -570,11 +572,17 @@ export const applyItemUseAction = (
         // loop (sound/sounds.json: "while the clippers run"), asked for here alone, under one key, and no cut asks
         // for it again. Before, every cut that found no hair left asked for it anew with no key and no loop: five
         // voices in 20 ticks, each played once and ended.
-        sounds.push({ id: "clip.buzz", tick, source: "clippers", key: CLIPPERS_BUZZ_KEY, loop: true });
+        // Nothing asks for it again while it runs: a second switch-on of clippers that run writes no second row.
+        if (!recovery.room.clippersRunning) {
+          recovery.room.clippersRunning = true;
+          sounds.push({ id: "clip.buzz", tick, source: "clippers", key: CLIPPERS_BUZZ_KEY, loop: true });
+        }
         return { events: [], sounds, notes };
       }
-      if (action.kind === "switch_off") {
-        sounds.push({ id: "clip.off", tick, source: "clippers" });
+      if (action.kind === "switch_off" || action.kind === "let_go") {
+        // Switched off: the click, and the voice ends. Let go of: the voice ends, no click (nobody threw the switch).
+        if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: "clippers" });
+        stopClippersBuzz(recovery, tick, sounds);
         return { events: [], sounds, notes };
       }
       return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem);
@@ -593,6 +601,17 @@ export const applyItemUseAction = (
 
 /** The key of the clippers' one running voice: one for the clippers, not one a man (the lead's B3517 (5)). */
 export const CLIPPERS_BUZZ_KEY = "clip.buzz";
+
+/**
+ * The clippers' voice ends: a stop row under its key, once, if it runs (the lead's B3517 (5): "a stop row under that
+ * key when they are switched off, dropped or cleared"). Asked by the switch-off and the let-go here, and by the
+ * engine when the night begins anew or the shop holds no loose clippers any more (src/shop/engine.ts).
+ */
+export const stopClippersBuzz = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.clippersRunning) return;
+  recovery.room.clippersRunning = false;
+  sounds.push({ id: "clip.buzz", tick, source: "clippers", action: "stop", key: CLIPPERS_BUZZ_KEY });
+};
 
 const resolveClippersCut = (
   recovery: RecoveryState,
