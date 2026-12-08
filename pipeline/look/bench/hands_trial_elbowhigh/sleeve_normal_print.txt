@@ -1,0 +1,65 @@
+THE DARK ISLAND IN THE PALE PATCH AT THE FAR PRESS: THE WAY THE PAGE DRAWS THE SLEEVE'S FACING (the lead's B3944 (1) and B4001 (1)). Dec 8, 2026. A print; nothing built.
+Place 30,30,-60,20; stills of f21c901e (the lamp alone with no shape casting: head_press --lights cast) and the reader at the page's wrist (a scratch copy of press_read.ts that also carries each vertex's normal, moved by the bones as three's program moves it).
+
+WHAT IT IS. Not a cast shade: the lamp alone reads the same over the island with every shape casting and with none (rough 22.8 / 22.8, film 26.4 / 26.4). Not the normal picture alone: the file's own normals, moved with the bones, already turn from the bulb there (film: cosine -0.33 / -0.16 / 0.13, turned away on 0.80 of the island's px) while the posed faces turn toward it (0.61 / 0.72 / 0.82). It is the moved normals: past the arm's reach the bone "upper-arm" is drawn longer along the arm's line by its scale (src/hands/clay-pose.ts, stretchUpTheArm; 7.533 here), and three's program moves a normal by the bones' own matrices, so the normal's part along the arm is made 7.533 times longer where a surface made longer wants it that much shorter. The sleeve runs from his head back toward the seat, so such a normal points along the sleeve at the eyes (film island: the drawn normal toward the eye 0.91 / 0.97 / 1.00) and away from the bulb above.
+WHAT WOULD MEND IT (reckoned by the reader, not built): the upper bone's share of the normal's part along the arm divided by the stretch squared before the bones. Film, the lengthened piece: 47.9 to 49.4 degrees off the posed surface (median) becomes 3.3 to 4.5, against 3.2 to 5.3 for the file at rest; the island's facing toward the bulb -0.16 becomes 0.75 (posed faces 0.72). Rough: island -0.04 becomes 0.30.
+WHAT FOLLOWS FROM IT, said beforehand: with the facing mended the island's px are lit by the lamp as the patch round it is. The dark piece goes; the pale patch (the lamp's cone on the lifted sleeve, the light's list by B4001 (1)) grows by it.
+NOT READ: how much of the remaining difference is the normal picture (film: scale 0.95) on a cloth whose picture places are laid again.
+
+rough: the facing toward the bulb (cosine; 1 square on, 0 edge on, under 0 turned away) by the flat face of the picture's own steps and by the normals the file holds, moved with the bones as the page moves them (side 2: turned over where the back of a triangle is seen). Lum from the lamp alone with no shape casting.
+  patch: 3746 px | flat face 5th / median / 95th 0.57 / 0.79 / 0.97 | file's normal 0.66 / 0.90 / 1.00 | share with the file's normal turned away from the bulb 0.00 | the file's normal toward the eye -0.40 / -0.28 / 0.12 | back of a triangle seen 0.00 | in the cone 1.00 | rest place 0.36 / 0.36 / 0.44 m | Lum 175.7
+  island: 1093 px | flat face 5th / median / 95th nan / nan / nan | file's normal -0.32 / -0.04 / 0.49 | share with the file's normal turned away from the bulb 0.59 | the file's normal toward the eye 0.38 / 0.66 / 0.76 | back of a triangle seen 0.00 | in the cone 1.00 | rest place 0.36 / 0.36 / 0.44 m | Lum 22.8
+  cap: 1382 px | flat face 5th / median / 95th nan / nan / nan | file's normal 0.17 / 0.67 / 0.91 | share with the file's normal turned away from the bulb 0.02 | the file's normal toward the eye -0.27 / 0.24 / 0.48 | back of a triangle seen 0.00 | in the cone 0.08 | rest place 0.04 / 0.24 / 0.28 m | Lum 17.0
+  cloth px inside the cone, file's normal toward the bulb -1 to -0.2: 543 px, Lum mean 16.2, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb -0.2 to 0: 823 px, Lum mean 19.9, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0 to 0.2: 587 px, Lum mean 39.4, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0.2 to 0.5: 635 px, Lum mean 77.8, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0.5 to 1.01: 6232 px, Lum mean 154.2, flat face median 0.70
+film: the facing toward the bulb (cosine; 1 square on, 0 edge on, under 0 turned away) by the flat face of the picture's own steps and by the normals the file holds, moved with the bones as the page moves them (side 2: turned over where the back of a triangle is seen). Lum from the lamp alone with no shape casting.
+  patch: 2457 px | flat face 5th / median / 95th nan / nan / nan | file's normal 0.40 / 0.73 / 0.95 | share with the file's normal turned away from the bulb 0.00 | the file's normal toward the eye -0.68 / 0.03 / 0.77 | back of a triangle seen 0.00 | in the cone 1.00 | rest place 0.29 / 0.30 / 0.33 m | Lum 197.8
+  island: 2019 px | flat face 5th / median / 95th 0.61 / 0.72 / 0.82 | file's normal -0.33 / -0.16 / 0.13 | share with the file's normal turned away from the bulb 0.80 | the file's normal toward the eye 0.91 / 0.97 / 1.00 | back of a triangle seen 0.00 | in the cone 1.00 | rest place 0.31 / 0.32 / 0.34 m | Lum 26.4
+  cap: 1300 px | flat face 5th / median / 95th nan / nan / nan | file's normal 0.23 / 0.66 / 0.94 | share with the file's normal turned away from the bulb 0.02 | the file's normal toward the eye -0.60 / 0.33 / 0.74 | back of a triangle seen 0.00 | in the cone 0.03 | rest place 0.04 / 0.23 / 0.28 m | Lum 19.0
+  cloth px inside the cone, file's normal toward the bulb -1 to -0.2: 935 px, Lum mean 18.5, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb -0.2 to 0: 1101 px, Lum mean 22.4, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0 to 0.2: 1241 px, Lum mean 80.0, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0.2 to 0.5: 1954 px, Lum mean 133.8, flat face median nan
+  cloth px inside the cone, file's normal toward the bulb 0.5 to 1.01: 4560 px, Lum mean 178.9, flat face median nan
+
+film, mesh right_denim_cuff: the normal the page draws with (the file's, moved with the bones) against the posed surface's own (each vertex: the mean of its posed triangles' faces by area, turned the file's way at rest). Degrees between them, median / 95th / largest, by the place at rest along the arm.
+  near (stretch 1.000):
+    rest 0.00 to 0.26 m:  2610 vertices | at rest, the file against its own triangles   1.7 /   8.3 /  23.1 | posed   2.2 /  15.3 /  73.6 | posed length along the line 0.271 m for 0.255 m at rest
+    rest 0.26 to 0.30 m:   285 vertices | at rest, the file against its own triangles   3.2 /   7.2 /   9.4 | posed   9.0 /  47.8 /  65.1 | posed length along the line 0.088 m for 0.038 m at rest
+    rest 0.30 to 0.36 m:   228 vertices | at rest, the file against its own triangles   3.8 /   8.6 /  10.8 | posed   4.1 /   9.1 /  12.6 | posed length along the line 0.111 m for 0.044 m at rest
+    rest 0.36 to 0.44 m:   285 vertices | at rest, the file against its own triangles   3.9 /   7.9 /  15.1 | posed   3.9 /   7.9 /  15.1 | posed length along the line 0.116 m for 0.059 m at rest
+    rest 0.44 to 0.53 m:   398 vertices | at rest, the file against its own triangles   5.3 /  53.5 /  60.6 | posed   5.3 /  53.5 /  60.7 | posed length along the line 0.123 m for 0.073 m at rest
+  far (stretch 7.533):
+    rest 0.00 to 0.26 m:  2610 vertices | at rest, the file against its own triangles   1.7 /   8.3 /  23.1 | posed   1.7 /   8.3 /  23.1 | with the part along the line cut to 1 / 7.533:   7.0 /  25.0 /  63.5 | posed length along the line 0.255 m for 0.255 m at rest
+    rest 0.26 to 0.30 m:   285 vertices | at rest, the file against its own triangles   3.2 /   7.2 /   9.4 | posed  23.3 /  63.2 /  70.5 | with the part along the line cut to 1 / 7.533:   5.2 /  17.2 /  23.4 | posed length along the line 0.268 m for 0.038 m at rest
+    rest 0.30 to 0.36 m:   228 vertices | at rest, the file against its own triangles   3.8 /   8.6 /  10.8 | posed  47.9 /  69.2 /  72.0 | with the part along the line cut to 1 / 7.533:   8.8 /  20.1 /  24.9 | posed length along the line 0.332 m for 0.044 m at rest
+    rest 0.36 to 0.44 m:   285 vertices | at rest, the file against its own triangles   3.9 /   7.9 /  15.1 | posed  49.3 /  70.1 /  72.1 | with the part along the line cut to 1 / 7.533:   9.0 /  21.4 /  24.8 | posed length along the line 0.443 m for 0.059 m at rest
+    rest 0.44 to 0.53 m:   398 vertices | at rest, the file against its own triangles   5.3 /  53.5 /  60.6 | posed  49.4 /  82.0 /  83.0 | with the part along the line cut to 1 / 7.533:  12.8 /  53.1 /  60.7 | posed length along the line 0.553 m for 0.073 m at rest
+rough, mesh right_hand: the normal the page draws with (the file's, moved with the bones) against the posed surface's own (each vertex: the mean of its posed triangles' faces by area, turned the file's way at rest). Degrees between them, median / 95th / largest, by the place at rest along the arm.
+  near (stretch 1.000):
+    rest 0.00 to 0.26 m:   910 vertices | at rest, the file against its own triangles   3.8 /  13.3 /  46.7 | posed   4.3 /  17.9 /  60.4 | posed length along the line 0.267 m for 0.252 m at rest
+    rest 0.26 to 0.30 m:    58 vertices | at rest, the file against its own triangles   5.9 /  10.7 /  11.9 | posed  11.5 /  23.3 /  29.0 | posed length along the line 0.066 m for 0.016 m at rest
+    rest 0.44 to 0.53 m:    57 vertices | at rest, the file against its own triangles  45.0 /  47.3 /  47.5 | posed  46.2 /  47.3 /  47.5 | posed length along the line 0.084 m for 0.000 m at rest
+  far (stretch 7.533):
+    rest 0.00 to 0.26 m:   910 vertices | at rest, the file against its own triangles   3.8 /  13.3 /  46.7 | posed   3.9 /  13.3 /  46.7 | with the part along the line cut to 1 / 7.533:   7.0 /  26.0 /  65.2 | posed length along the line 0.252 m for 0.252 m at rest
+    rest 0.26 to 0.30 m:    58 vertices | at rest, the file against its own triangles   5.9 /  10.7 /  11.9 | posed  18.5 /  39.2 /  43.4 | with the part along the line cut to 1 / 7.533:   4.8 /   9.0 /  10.3 | posed length along the line 0.093 m for 0.016 m at rest
+    rest 0.44 to 0.53 m:    57 vertices | at rest, the file against its own triangles  45.0 /  47.3 /  47.5 | posed  81.7 /  82.1 /  82.2 | with the part along the line cut to 1 / 7.533:  44.3 /  47.4 /  47.5 | posed length along the line 0.000 m for 0.000 m at rest
+
+THE NORMAL THE PAGE DRAWS WITH ON THE LENGTHENED PIECE, AND THE SAME WITH THE UPPER BONE'S SHARE OF ITS PART ALONG THE ARM DIVIDED BY THE STRETCH SQUARED BEFORE THE BONES (reckoned by the reader; nothing built). Place 30,30,-60,20, stretch 7.533.
+film, mesh right_denim_cuff: degrees off the posed surface, median / 95th / largest, as the page draws -> mended
+  rest 0.00 to 0.26 m:   1.7 /   8.3 /  23.1 ->   1.7 /   8.3 /  23.1
+  rest 0.26 to 0.30 m:  23.3 /  63.2 /  70.5 ->   2.7 /   6.4 /   8.8
+  rest 0.30 to 0.36 m:  47.9 /  69.2 /  72.0 ->   3.3 /   8.5 /  10.1
+  rest 0.36 to 0.44 m:  49.3 /  70.1 /  72.1 ->   3.3 /   7.1 /  15.0
+  rest 0.44 to 0.53 m:  49.4 /  82.0 /  83.0 ->   4.5 /  83.6 /  85.7
+  facing the bulb (cosine), 5th / median / 95th, as the page draws: patch 0.40 / 0.73 / 0.95, turned away on 0.00 | island -0.33 / -0.16 / 0.13, turned away on 0.80 | cap 0.23 / 0.66 / 0.94, turned away on 0.02
+  facing the bulb (cosine), 5th / median / 95th, mended: patch 0.43 / 0.74 / 0.98, turned away on 0.00 | island 0.64 / 0.75 / 0.84, turned away on 0.00 | cap 0.21 / 0.76 / 0.94, turned away on 0.02
+rough, mesh right_hand: degrees off the posed surface, median / 95th / largest, as the page draws -> mended
+  rest 0.00 to 0.26 m:   3.9 /  13.3 /  46.7 ->   3.9 /  13.3 /  46.7
+  rest 0.26 to 0.30 m:  18.5 /  39.2 /  43.4 ->   3.6 /   8.1 /  10.3
+  rest 0.44 to 0.53 m:  81.7 /  82.1 /  82.2 ->  11.5 /  83.0 /  83.1
+  facing the bulb (cosine), 5th / median / 95th, as the page draws: patch 0.66 / 0.90 / 1.00, turned away on 0.00 | island -0.32 / -0.04 / 0.49, turned away on 0.59 | cap 0.17 / 0.67 / 0.91, turned away on 0.02
+  facing the bulb (cosine), 5th / median / 95th, mended: patch 0.65 / 0.82 / 0.98, turned away on 0.00 | island -0.12 / 0.30 / 0.46, turned away on 0.10 | cap 0.15 / 0.72 / 0.93, turned away on 0.02
