@@ -11,7 +11,8 @@ MEASURED, the cost on the software drawer of this machine (the seat's still draw
   the tile (38813741, 1 lookup more a px): 9666, 4999, 4766, 4744, 4903 ms, middle 4903
   the tile (eb62abcc, 2 lookups more a px): 10660, 5154, 4911, 5024, 4712 ms, middle 5024; 80 draws, 179,609 triangles, 1 sample
   so 0 draws more, 0 triangles more, 1 picture more (267,054 bytes, 512 x 256); the middle of five is 160 ms (3.3 in 100)
-  more with the spread inside one run 170 to 312 ms: the difference is inside the run's own spread.
+  more, and draws 2 to 5 of one run lie 170 ms apart (no tile), 255 ms (38813741) and 442 ms (eb62abcc): the
+  difference is inside one run's own spread.
   The first draw of each run holds the programs' build (9518 against 10660 ms): one run each, not a measure.
 
 MEASURED, the picture (the piece above the elbow in view, 57,458 px, 2 px in from its edge):
