@@ -3,7 +3,7 @@
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
-import { getFacesPack } from "../core/packs";
+import { getFacesLaterPack, getFacesPack } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
@@ -215,10 +215,16 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
  */
 export const loadPerformance = async (url: string, id: string, options?: LoadPerformanceOptions): Promise<Performance | null> => {
   try {
-    const pack = await getFacesPack(baseOf(url));
+    const base = baseOf(url);
+    const pack = await getFacesPack(base);
+    let laterPack: Awaited<ReturnType<typeof getFacesLaterPack>> = null;
     let raw: unknown = null;
     if (pack) {
       raw = pack.rows[id] ?? null;
+      if (raw === null) {
+        laterPack = await getFacesLaterPack(base);
+        raw = laterPack?.rows[id] ?? null;
+      }
     } else {
       const answer = await fetch(join(url, `${id}.json`));
       if (!answer.ok) return null;
@@ -238,7 +244,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
           if (pack) {
             const idx = sidecarUrl.indexOf("audio/");
             const key = idx >= 0 ? sidecarUrl.slice(idx) : sidecarUrl;
-            rawSidecar = pack.sidecars[key] ?? null;
+            rawSidecar = pack.sidecars[key] ?? laterPack?.sidecars[key] ?? null;
           } else {
             const sa = await fetch(sidecarUrl);
             if (sa.ok) rawSidecar = await sa.json();

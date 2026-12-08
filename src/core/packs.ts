@@ -9,6 +9,7 @@ export interface PackManifest {
   v: 1;
   commit: string;
   faces: string | null;
+  facesLater?: string | null;
   audioIndex: string | null;
   audioPacks: string[];
   sizes?: Record<string, number>;
@@ -28,6 +29,12 @@ export interface FacesPack {
   sidecars: Record<string, unknown>;
 }
 
+export interface FacesLaterPack {
+  v: 1;
+  rows: Record<string, unknown>;
+  sidecars: Record<string, unknown>;
+}
+
 interface AudioPackIndex {
   v: 1;
   packs: string[];
@@ -39,6 +46,7 @@ const normBase = (base: string): string => (base.endsWith("/") ? base : `${base}
 const manifestCache = new Map<string, Promise<PackManifest | null>>();
 const facesRawCache = new Map<string, Promise<Uint8Array | null>>();
 const facesPackCache = new Map<string, Promise<FacesPack | null>>();
+const facesLaterPackCache = new Map<string, Promise<FacesLaterPack | null>>();
 const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
 // B2939 (i): Track how many entries belong to each pack and which keys have been handed out,
@@ -227,6 +235,15 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
   return p;
 };
 
+export const getFacesLaterPack = (base = "./"): Promise<FacesLaterPack | null> => {
+  const b = normBase(base);
+  const hit = facesLaterPackCache.get(b);
+  if (hit) return hit;
+  const p = getPackManifest(b).then((m) => (m?.facesLater ? fetchJsonSafe<FacesLaterPack>(`${b}${m.facesLater}`) : null));
+  facesLaterPackCache.set(b, p);
+  return p;
+};
+
 const isValidAudioIndex = (idx: unknown): idx is AudioPackIndex =>
   Boolean(
     idx &&
@@ -353,6 +370,7 @@ export const resetPackCaches = (): void => {
   manifestCache.clear();
   facesRawCache.clear();
   facesPackCache.clear();
+  facesLaterPackCache.clear();
   audioIndexCache.clear();
   audioPackBufCache.clear();
   audioPackTotalEntries.clear();

@@ -39,7 +39,7 @@ interface ReqRec {
 }
 
 const isDeferredPack = (urlPath: string): boolean =>
-  /\/packs\/faces\./i.test(urlPath) || /\/packs\/audio-[1-9]\d*\./i.test(urlPath);
+  /\/packs\/faces(?:-later)?\./i.test(urlPath) || /\/packs\/audio-[1-9]\d*\./i.test(urlPath);
 
 const isButtonDeferredPack = (urlPath: string): boolean =>
   /\/packs\/faces\./i.test(urlPath) || /\/packs\/audio-[123]\./i.test(urlPath);
