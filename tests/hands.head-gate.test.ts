@@ -23,12 +23,39 @@
 //      layout's eyes);
 //   5. on a plain night (night.later, seed 1987, 600 ticks) the port's solids are asked twice a tick and no man's row
 //      is read by them on any tick.
+//
+// THE GATE'S REACH (the lead's B3142 (1), Dec 7, 2026). The gate must be open on every call on which a hand can
+// touch the head's solid: its reach is at least the farthest point of that solid from the man's eyes of the layout
+// plus the open hand's reach from its wrist (the farthest fingertip's ball, 0.155 m).
+//   6. THE SERVE (night.later, seed 1987, Buy for the clippers pressed on tick 30, 600 ticks): Sal leans to the
+//      felt, and the solid the hands hold for his head goes with him where his row carries headDrawn. The solid is
+//      taken the long way from his row on every tick (the ellipsoid at headDrawn.next, else at headDrawn; the ball for
+//      p and radiusM alone; the ball at his head with neither). MEASURED on a tree with Sal's second's 80f8c892:
+//      0.596 m on tick 248, with the hand 0.751 m. On a tree where no man writes headDrawn the solid is the ball at
+//      his head and the row says so in its print.
+//   7. THE LEAN AT THE TAKE-OFF (world.shop.takeOff named for the clippers on the tick after those 600, 260 ticks):
+//      Sal is drawn from the files on disk on every tick, and the ellipsoid of his head's box (places.json, hair and
+//      all) is taken at the drawn head. headDrawn does not carry this lean (Sal's second: his take-off's plan keeps a
+//      state of its own from draw to draw), so the row holds the reach against the head as it is drawn.
+//      MEASURED: 0.598 m on tick 703, with the hand 0.753 m; headDrawn's middle stands up to 261 mm from the drawn
+//      head's on those ticks (80f8c892). The row runs where Sal's take-off is on the tree (src/scenes/sal/built/
+//      takeoff.ts: the join; the hands' own branch stands before it) and is skipped where it is not.
+import { existsSync } from "node:fs";
+import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
-import type { Quat, Vec3, World } from "../src/core/world";
-import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M } from "../src/hands/head-ball";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, Quat, Vec3, World } from "../src/core/world";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, headDrawnKind, headDrawnMiddle, headDrawnOf, headDrawnTurn } from "../src/hands/head-ball";
+import { rot } from "../src/hands/math";
 import type { Solid } from "../src/hands/port";
+import { HAND, handPoints } from "../src/hands/skeleton";
+import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
+import { seatSal } from "../src/scenes/sal/built/man";
+import salPlaces from "../src/scenes/sal/built/places.json";
+import { placesOf } from "../src/scenes/sal/built/places.tool";
+import { builtOnDisk, joinFromDisk, repoPath } from "../src/scenes/sal/built/testing";
 import { eyesOf } from "../src/scenes/table/layout";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -298,4 +325,136 @@ describe("the hands read a man's head only where a hand can reach it (the lead's
     expect(nearest, "the nearest a wrist came to a man's eyes, metres").toBeGreaterThan(HEAD_GATE_M);
     expect(readInCalls, "reads of a man's headDrawn or head by the port's solids").toBe(0);
   });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// THE GATE'S REACH (rows 6 and 7 of the list above).
+
+/** 2,000 directions spread over the ball. */
+const DIRS: Vec3[] = [];
+for (let i = 0; i < 2000; i++) {
+  const y = 1 - (2 * (i + 0.5)) / 2000;
+  const r = Math.sqrt(1 - y * y);
+  DIRS.push([r * Math.cos(i * 2.399963), y, r * Math.sin(i * 2.399963)]);
+}
+/** The farthest point of an ellipsoid's skin from a place, metres. */
+const farOf = (from: Readonly<Vec3>, c: Readonly<Vec3>, q: Readonly<Quat>, half: Readonly<Vec3>): number => {
+  let far = 0;
+  for (const u of DIRS) {
+    const s = rot(q as Quat, [u[0] * half[0], u[1] * half[1], u[2] * half[2]]);
+    far = Math.max(far, Math.hypot(c[0] + s[0] - from[0], c[1] + s[1] - from[1], c[2] + s[2] - from[2]));
+  }
+  return far;
+};
+/** The open hand's reach from its wrist: the farthest fingertip's ball. */
+const handReach = (): number =>
+  Math.max(...handPoints("right", { p: [0, 0, 0], q: [0, 0, 0, 1] }, 0, [0, 0, 0, 0, 0]).tips.map((t: Readonly<Vec3>) => Math.hypot(t[0], t[1], t[2]) + HAND.tipRadius));
+/** night.later, seed 1987, the made-up player, Buy for the clippers pressed on the 31st call. */
+const serveNight = async () => {
+  await readTheList();
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+  let n = 0;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = hands.at(tick, w);
+      if (n === 30) inputs.presses.push("shop.buy:clippers");
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  return night;
+};
+const SERVE_TICKS = 600;
+const TAKE_OFF_TICKS = 260;
+/** Sal's take-off is on the tree (the join has it; the hands' own branch stands before it). */
+const TAKE_OFF_ON_TREE = existsSync(repoPath("src", "scenes", "sal", "built", "takeoff.ts"));
+
+describe("the gate reaches as far as a hand can touch Sal's head (the lead's B3142 (1))", () => {
+  it("the serve: on every tick the farthest point of the solid the hands hold for his head, with the open hand's reach, lies inside the gate", async () => {
+    const night = await serveNight();
+    const world = night.engine.world as World;
+    const eyes = eyesOf("Sal");
+    const reach = handReach();
+    let far = 0;
+    let farTick = -1;
+    const forms = new Set<string>();
+    for (let t = 0; t < SERVE_TICKS; t++) {
+      night.engine.step(1);
+      const row = world.men.Sal as unknown as Row;
+      const drawn = headDrawnOf(row);
+      const kind = headDrawnKind(drawn);
+      let f: number;
+      if (drawn && kind === "egg") f = farOf(eyes, headDrawnMiddle(drawn), headDrawnTurn(drawn)!, drawn.halfM!);
+      else if (drawn && kind === "ball") f = dist(headDrawnMiddle(drawn), eyes) + drawn.radiusM!;
+      else f = dist(row.head ?? eyes, eyes) + HEAD_BALL_R.Sal;
+      forms.add(kind ?? "the ball at his head (no headDrawn on this tree)");
+      if (f > far) {
+        far = f;
+        farTick = world.tick;
+      }
+    }
+    expect(world.shop.bought.map((b) => b.item), "the clippers were served").toEqual(["clippers"]);
+    console.log(
+      `[head-gate] the serve, ${SERVE_TICKS} ticks: the solid is ${[...forms].join(", ")}; its farthest point from Sal's eyes of the layout ${far.toFixed(4)} m on tick ${farTick}; ` +
+        `the open hand's reach ${reach.toFixed(4)} m; together ${(far + reach).toFixed(4)} m against the gate's ${HEAD_GATE_M} m`,
+    );
+    expect(far + reach, "the solid's farthest point from his eyes plus the open hand's reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
+  });
+
+  it.skipIf(!builtOnDisk("rough") || !TAKE_OFF_ON_TREE)("the lean at the take-off: on every tick the farthest point of his head as it is drawn, with the open hand's reach, lies inside the gate", async () => {
+    const sal = await joinFromDisk("rough");
+    placesOf(sal, { body: "", head: "" });
+    sal.root.updateMatrixWorld(true);
+    const own = sal.head.root.worldToLocal(new THREE.Vector3(salPlaces.head.centre[0], salPlaces.head.centre[1], salPlaces.head.centre[2]));
+    const ownQ = new THREE.Quaternion();
+    sal.head.root.matrixWorld.decompose(new THREE.Vector3(), ownQ, new THREE.Vector3());
+    ownQ.invert();
+    const half: Vec3 = [salPlaces.head.halfSize[0]!, salPlaces.head.halfSize[1]!, salPlaces.head.halfSize[2]!];
+    seatSal(sal, config);
+    const night = await serveNight();
+    const world = night.engine.world as World;
+    const eyes = eyesOf("Sal");
+    const reach = handReach();
+    const c = new THREE.Vector3();
+    const q = new THREE.Quaternion();
+    const scratch = new THREE.Vector3();
+    const drawnFar = (): number => {
+      sal.drawAt(world as never, world.tick);
+      sal.root.updateMatrixWorld(true);
+      c.copy(own).applyMatrix4(sal.head.root.matrixWorld);
+      sal.head.root.matrixWorld.decompose(scratch, q, scratch);
+      q.multiply(ownQ);
+      return farOf(eyes, [c.x, c.y, c.z], [q.x, q.y, q.z, q.w], half);
+    };
+    let rest = 0;
+    for (let t = 0; t < SERVE_TICKS; t++) {
+      night.engine.step(1);
+      const f = drawnFar();
+      if (t >= SERVE_TICKS - 60) rest = Math.max(rest, f);
+    }
+    const thing = world.shop.bought[0]?.uid;
+    expect(thing, "the clippers were served and stand on the table").toBeDefined();
+    const since = world.tick + 1;
+    let far = 0;
+    let farTick = -1;
+    for (let t = 0; t < TAKE_OFF_TICKS; t++) {
+      night.engine.step(1);
+      // the shop's field, named here: the shop's own step clears it where no order waits, so it is put before each draw
+      (world.shop as unknown as { takeOff: { thing: string; since: number } | null }).takeOff = { thing: thing!, since };
+      const f = drawnFar();
+      if (f > far) {
+        far = f;
+        farTick = world.tick;
+      }
+    }
+    console.log(
+      `[head-gate] the take-off of ${thing}, ${TAKE_OFF_TICKS} ticks: the drawn head's farthest point from Sal's eyes of the layout ${far.toFixed(4)} m on tick ${farTick} ` +
+        `(${rest.toFixed(4)} m on the 60 ticks before it); the open hand's reach ${reach.toFixed(4)} m; together ${(far + reach).toFixed(4)} m against the gate's ${HEAD_GATE_M} m`,
+    );
+    expect(far, "he leans at the take-off: the drawn head goes farther from his eyes of the layout than at rest, metres").toBeGreaterThan(rest + 0.05);
+    expect(far + reach, "the drawn head's farthest point from his eyes plus the open hand's reach, metres").toBeLessThanOrEqual(HEAD_GATE_M);
+  }, 120000);
 });
