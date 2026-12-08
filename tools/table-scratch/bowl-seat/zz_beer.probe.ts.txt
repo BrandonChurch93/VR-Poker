@@ -1,0 +1,61 @@
+// Scratch probe: the last row of tests/table.struck.test.ts (the roll of quarters taken by the hands' unit and
+// struck on the rail) asked of a bought beer.
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { TABLE, gripPointOf, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const hz = clock.tickHz;
+const railTop = TABLE.feltY + TABLE.railRise;
+const RAIL_Z = (TABLE.feltRadius + TABLE.radius) / 2;
+const NO_TURN: Quat = [0, 0, 0, 1];
+
+describe("zz beer", () => {
+  it("prints", () => {
+    for (const kind of ["quarters", "beer_bottle"]) for (const mode of ["pinch", "fist"] as const) for (const speed of [0.6, 1, 2, 4]) {
+      const half = kindOf(kind).size[1] / 2;
+      const lay: Vec3 = [0.1, TABLE.feltY + half, 0.3];
+      const over: Vec3 = [0.1, railTop + half + 0.25, RAIL_Z];
+      const down: Vec3 = [0.1, railTop + half - 0.02, RAIL_Z];
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      const hands = handsSystem(tablePort);
+      hands.init?.(world, ctx);
+      system.init?.(world, ctx);
+      let wrist: Vec3 = [0.3, 1.1, 0.75];
+      let thing: Thing | null = null;
+      let heldFrom = -1;
+      let leastOver = Infinity;
+      let heldTicks = 0;
+      const rows: { tick: number; on: string; speed: number; id: string; what: string }[] = [];
+      for (let tick = 0; tick < 400; tick++) {
+        world.tick = tick;
+        if (tick === 3) thing = makeThing(world.things, kind, lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind === "beer_bottle" ? "beer" : kind } });
+        const inputs = stillInputs(tick, config);
+        const gp = gripPointOf({ p: wrist, q: NO_TURN });
+        let want: Vec3 = gp;
+        let pace = 0.6;
+        if (tick >= 10 && tick < 100) want = [lay[0], lay[1] + 0.01, lay[2]];
+        else if (tick >= 130 && tick < 260) want = over;
+        else if (tick >= 260) { want = down; pace = speed; }
+        const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+        const k = Math.min(1, pace / hz / Math.max(Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2), 1e-9));
+        wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+        const closed = tick >= 100;
+        inputs.hands.right = { tracked: true, wrist: { p: wrist, q: NO_TURN }, pinch: closed && mode === "pinch" ? 1 : 0, curl: closed && mode === "fist" ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+        hands.step(world, inputs, tick, ctx);
+        system.step(world, inputs, tick, ctx);
+        if (heldFrom < 0 && world.hands.right.holds === "bought.1") heldFrom = tick;
+        if (world.hands.right.holds === "bought.1") heldTicks++;
+        if (thing && tick >= 260) leastOver = Math.min(leastOver, lowPointOf(kindOf(kind), thing.p, thing.q)[1] - railTop);
+        for (const h of world.things.happened) if (h.id === "bought.1" || (h.what as string) === "struck") rows.push({ tick, on: h.on, speed: h.speed, id: h.id, what: h.what as string });
+      }
+      const t = thing!;
+      console.log(`ZZ18 ${kind} (size ${kindOf(kind).size.join(" x ")}), ${mode}, ${speed} m/s: held from tick ${heldFrom}, ${heldTicks} ticks; rows: ${rows.map((r) => `${r.what} ${r.id} on ${r.on} ${r.speed.toFixed(2)} m/s at tick ${r.tick}`).join("; ") || "none"}; its low point came to ${(leastOver * 1000).toFixed(1)} mm over the rail's top; in the hand at the end: ${String(world.hands.right.holds)}; it ends at (${t.p.map((v) => v.toFixed(3)).join(", ")}) where "${t.where}", fill ${String(t.data.fill)}, upright ${(1 - 2 * (t.q[0] ** 2 + t.q[2] ** 2)).toFixed(3)}`);
+    }
+  }, 300000);
+});
