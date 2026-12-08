@@ -4391,3 +4391,18 @@ NOT LAID: Sal's head's 360c225c (named 1:14 PM with B446's line: tsc 0 on a merg
 NOT TAKEN by B446: Vince's head's 8d789e90 (pair o placed; gate on f4a01da7, no merge with the top, no three times).
 TAKEN, to be laid: the page's c4a4e053 (titles and head of tests/page.b3635-reload; tsc 0 and 83.00 / 93.66 / 70.66 s on his merge with 184bca6e, STATED). His reads of the row file, STATED: software drawing on dfd75a58 film 68.92 s, rough 5.17 s; Tesla T4 twelve runs, film 0.08 to 0.45 s, rough 0.03 to 0.37 s.
 The back reader's unit whole on 6189dcc7 (STATED, 1:21 PM, 577 files ended): 23 failed rows = 16 by name + 7 not (the six and ui.portraits); 3 files skipped whole.
+
+### Heartbeat, clock read 1:40:30 PM MT, Dec 8
+
+PUSHED 1:40 PM: agent/whole-game-upper = e1e12ac95d675e331ee554364978671716f33277 (tree f46148db…) = the light's 4d9b2f47, a WORK TIP. MEASURED on it: tsc 0; tests/world.hand.skin.seat 3 of 3; browser 4 files 14 passed, 1 failed by name (tests/world.vince.eyewhite film, d 7.2 against 6; bodymask 4 of 4; sleeve.near 2 of 2; fan-skin 2 of 2), 444.89 s; unit 3 files 14 of 14.
+
+RED BY NAME, added (the lead's B4020, STATED by the back reader): tests/ui.portraits 1 and tests/join.portraits 1 (mover 6c540572, the join's own miss; mended local by 9e9f16b2); the six marked rows of tests/scene.vince.body-wholestep and tests/scene.donnie.body-wholestep (mover bcd866e9; the wrist's builder's to mend).
+
+LAID LOCAL over e1e12ac9: 14 first-parent commits (git log --first-parent --format=%h e1e12ac9..wg-n5 | wc -l). New since the 1:22 PM heartbeat:
+- 05d0007d3208645c099a2a3a82497c9046138cc4 = the page's c4a4e053 (the reload row's titles and head).
+- 9e9f16b25c7814c315268f58575f5ab4166e2443 = the join's own made files, made on 05d0007d alone 1:28:47 to 1:37:26 PM, every command rc 0. Moved: portraits.json (Sal's head's sha256 dd4b91b2 to ff0b2991, three render times); places.json (the head's sha256 alone); src/scenes/men/siplooks.rows.json (the list's sha256; Vince least -25.05 to -25.69 over all and night 4, -14.95 to -14.98 night 1, -14.93 to -14.96 night 3; Donnie most 7.83 to 7.84 in nights 1, 2, 4 to 10). Which lay moved the 13: UNKNOWN.
+- baecaeabacce878ada4b1b22b8427a89727487e3 = the light's 6db866b3 (six commits over 4d9b2f47; nine files; seven his blobs byte for byte; no conflict; reccheck 0 differ; marks 43). Taken by B446 (STATED: tsc 0 on his merge with 184bca6e; 88.06 / 96.18 / 73.79 s). His record tool runs on it alone next.
+
+The back reader's unit whole on 6189dcc7, END (STATED, 1:25 PM): 675 files (657 passed, 15 with a failed row, 3 skipped whole), 5,984 rows: 5,874 passed, 24 failed, 54 expected, 32 skipped, 4,943 s; no row fell on time. The 24: 16 on the list, the six marked rows, tests/ui.portraits 1, tests/join.portraits 1. He reads the unit whole on 184bca6e since 1:31 PM.
+Vince's head's 8d789e90: B446's line came 1:32 PM (tsc 0 on his merge with 184bca6e, 8 conflicts all in his own files, his side; 83.16 / 91.96 / 70.16 s, STATED). NOT LAID until the lead's word on B3769 (2) / B3814 (235429c4, babaf161).
+MEASURED on d2843fb4 so far: tsc 0; build 0 (277 MB, 3,881 files); tests/page.b3663-opusfiles 2 of 2; tests/page.b2821 3 of 3, 116.57 s.
