@@ -250,6 +250,8 @@ export const EYE_SPEC_KNEE = 3.60;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.18, 0.31, 0.28];
+/** B4021 (2)(a): rough-only sclera fill step (+0.02 R, -0.01 G) keeping rough <= 6 of w72c with 0 film change. */
+export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.20, 0.30, 0.28];
 /** B2808 / B2846 (1): Vince uses neutral ivory lamp-scaled sclera fill + sphere/local-up upper-lid shade + diffuse ceiling with no flat-orange target. */
 export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 /** B2765 (3) / B2808 / B2846 (1) w72_cap (4/4): upper-lid overhang shade on Vince's eyeball sphere via smooth sphere vector `wBall` and eyeball-local `+Y`. */
@@ -540,6 +542,7 @@ export const tagBuiltEyes = (
   uniforms: EyePointUniforms,
   cfg: EyesPointConfig | null,
   seen: WeakSet<THREE.Material>,
+  tier: "rough" | "film" | "preview" = "film",
 ): number => {
   if (!cfg) return 0;
   let added = 0;
@@ -564,7 +567,9 @@ export const tagBuiltEyes = (
     if (mat.defines && EYE_OWN_POINT in mat.defines) return;
     const scleraFill =
       underVince && mat.name === "clay_eye"
-        ? VINCE_EYE_SCLERA_FILL
+        ? tier === "rough"
+          ? VINCE_EYE_SCLERA_FILL_ROUGH
+          : VINCE_EYE_SCLERA_FILL
         : underSal && mat.name === "clay_eye_atlas"
           ? SAL_EYE_SCLERA_FILL_ROUGH
           : underSal && mat.name === "clay_eye.001"
@@ -1045,7 +1050,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     if (eyeCfg) {
       // Tag built eyeballs even at lamp=0 so neon never leaves a hard specular point on the inner eye (B588 (3)).
       if (eyeTaggedCount < 12 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
-        eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen);
+        eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen, frame.tier);
       }
       eyeScanCalls++;
     }
