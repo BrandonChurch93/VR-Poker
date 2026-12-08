@@ -49,11 +49,12 @@ const bucket = () => caches.open(later || CACHE_NAME);
 let askedForOwnScript = false;
 const ownScript = async () => {
   try {
+    if (!isCurrent()) return;
     const url = new URL("./" + ENTRY, self.location.href).href;
     const cache = await caches.open(CACHE_NAME);
     if (await cache.match(url)) return;
     const res = await fetch(url);
-    if (res && res.ok) await cache.put(url, res);
+    if (res && res.ok && isCurrent()) await cache.put(url, res);
   } catch (e) {
     // as it was before: the second visit asks the server for the script
   }
@@ -75,9 +76,11 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    self.clients.claim().then(() =>
+      caches.keys().then((keys) =>
+        Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+    )
   );
 });
 
@@ -91,6 +94,8 @@ const isNetworkFirst = (url) => {
     p.endsWith("/lobby-still.png")
   );
 };
+
+const isCurrent = () => !self.serviceWorker || self.serviceWorker.state !== "redundant";
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
@@ -107,7 +112,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then(async (res) => {
-          if (res && res.ok) {
+          if (res && res.ok && isCurrent()) {
             if (ENTRY && isDocument(url)) {
               if ((await res.clone().text()).includes(ENTRY)) {
                 later = "";
@@ -118,7 +123,9 @@ self.addEventListener("fetch", (event) => {
               }
             }
             const copy = res.clone();
-            event.waitUntil(bucket().then((c) => c.put(req, copy)));
+            event.waitUntil(
+              isCurrent() ? bucket().then((c) => (isCurrent() ? c.put(req, copy) : undefined)) : Promise.resolve()
+            );
           }
           return res;
         })
@@ -128,15 +135,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    bucket().then(async (cache) => {
+    (async () => {
+      if (!isCurrent()) return fetch(req);
+      const cache = await bucket();
       const hit = await cache.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res && res.ok) {
+      if (res && res.ok && isCurrent()) {
         event.waitUntil(cache.put(req, res.clone()));
       }
       return res;
-    })
+    })()
   );
 });
 `;

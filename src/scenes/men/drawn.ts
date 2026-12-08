@@ -218,11 +218,37 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
   // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
   const list = (long ? longOf(s) : null) ?? s.befores;
   const history: readonly Readonly<StartOf>[] = list && list.length > 0 ? list : s.before ? [s.before] : [];
+  /** TRIAL 3: how many ticks late the clip of `prev` (history[j - 1]) is drawn, where a start on tick `since` falls on its clock's end; 0 where it is not late or `since` cut it. */
+  const lateAtEnd = (prev: Readonly<StartOf>, j: number, since: number): number => {
+    if (prev.action === "idle") return 0;
+    const name = book.nameOf(prev, k, names);
+    const steps = name === null ? null : book.stepsOf(name);
+    if (steps === null || since - prev.since !== steps * k) return 0;
+    return lateOf(prev, j);
+  };
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
-    const plain = plainAt(book, start, t, k, names, until);
     const elapsed = Math.floor((t - start.since) / k);
     const prev = history[i];
-    if (!prev || !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= (book.armsOf && book.arms ? OVER_MOST_STEPS : BLEND_STEPS) + MOST_HOME(book, names)) return plain;
+    // TRIAL 3: on a tick before this start began (asked for where the start before it ran under one drawn step,
+    // a rest of no length between an action's end and the next start), what was drawn is the start before's.
+    if (prev && Number.isFinite(elapsed) && elapsed < 0) return at(prev, i + 1, t);
+    if (!prev || !Number.isFinite(elapsed) || elapsed < 0) return plainAt(book, start, t, k, names, until);
+    // TRIAL 3 (the holds' builder's road (iii), the lead's B2756 (A), Dec 7, 2026; /tmp only): his rest begun at
+    // the end of the clock of an action whose clip was joined late (after a sip's steps home) finds the clip short
+    // of its end, or not begun. What was being drawn goes on as it was, to the clip's last step, and the rest
+    // begins there: its going-over home starts from the clip's last step. No tick of the night moves.
+    // ANY START on the clock's end of an action whose clip is drawn late, not his rest alone (the lead's B2906 and
+    // B2920 (2), Dec 7, 2026; tests/men.moneyhand): the puppet's next business begins on that same tick as his
+    // rest does, and cut the late clip steps into it: a push's clip before its touch, so its stack left with no
+    // hand at it (MEASURED: Vince, seed 1987, "raise" since 35,168 joined 22 steps late, "lean back" on 35,280 at
+    // the clip's step 5, the stack away 18 ticks, 477.9 mm from his hand), and where the hand was at the money the
+    // reach was dropped in one step (his right wrist 93.0 mm, Donnie's 214.3 mm). The clip goes on to its last
+    // step and the start's own clip is joined there at its first step, as late as the clip before it was; a start
+    // on ITS clock's end is as late again (`lateOf`), until his rest takes the lateness up or a start cuts in.
+    {
+      const left = lateAtEnd(prev, i + 1, start.since);
+      if (left > 0) return t < start.since + left ? at(prev, i + 1, t) : at({ ...start, since: start.since + left }, i, t, start.action === "idle" ? undefined : until);
+    }
     let from = at(prev, i + 1, start.since - k);
     let mixed = elapsed;
     // A sip, whole or still going over itself (B1487 (3): a sip cut on its first steps went straight to rest,
@@ -230,10 +256,18 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     // its own gap is carried as it stood).
     const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
     const home = row ? homeOf(row, from.step, start) : null;
+    // THE CUTTER JOINED AT ITS OWN FIRST STEP (the lead's B2620 (1), laid by his B2679 (2) and B2708, Dec 7,
+    // 2026; written by the holds' builder, laid on this file by the men's builder): a performance that cut a
+    // sip is joined at its own first step when the sip's steps home are drawn, not at the step its clock has
+    // run to: every step of it is drawn `late` drawn steps after its tick, to its end.
+    const late = home ? home.length * k : 0;
+    const till = until === undefined ? undefined : until - late;
+    const plain = plainAt(book, start, t - late, k, names, till);
+    if (elapsed >= (book.armsOf && book.arms ? OVER_MOST_STEPS : BLEND_STEPS) + MOST_HOME(book, names)) return plain;
     let side: "L" | "R" | undefined;
     let lag = 0;
     if (home && home.length > 0) {
-      const way = homeward(book, from, home, (e) => (e === elapsed ? plain : plainAt(book, start, t - (elapsed - e) * k, k, names, until)));
+      const way = homeward(book, from, home, (e) => (e === elapsed ? plain : plainAt(book, start, t - late - (elapsed - e) * k, k, names, till)));
       if (elapsed < home.length) return way.at(elapsed);
       from = way.at(home.length - 1);
       side = way.side;
@@ -245,7 +279,7 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     if (!from.from && from.name === plain.name && from.step === plain.step) return plain;
     // The performance's step `c` drawn steps after the going-over began.
     // (`lag`: the arm that left the sip at the cut stands that many of the performance's steps behind; the going-over begins there.)
-    const plainOf = (c: number): Plain => (c - lag === mixed ? plain : plainAt(book, start, t - (mixed - (c - lag)) * k, k, names, until));
+    const plainOf = (c: number): Plain => (c - lag === mixed ? plain : plainAt(book, start, t - late - (mixed - (c - lag)) * k, k, names, till));
     const first = plainOf(0);
     const lay = pacedLay(book, from, first, plainOf, side, lag);
     const mix = lay.mix[mixed]!;
@@ -253,7 +287,23 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     if (mix >= 1) return now;
     return { ...now, from, mix, over: { name: first.name, step: first.step, as: first.as }, ...(lay.ahead ? { ahead: lay.ahead } : {}) };
   };
-  return { history, at };
+  /**
+   * How many ticks late the clip of a start is drawn (`i`: how many starts back, as `at`): the cut sip's own steps
+   * home that are drawn before it, 0 where none are. The same count `at` joins the clip by.
+   */
+  const lateOf = (start: Readonly<StartOf>, i: number): number => {
+    const prev = history[i];
+    if (!prev) return 0;
+    // begun on the clock's end of a clip drawn late: as late as that clip
+    const left = lateAtEnd(prev, i + 1, start.since);
+    if (left > 0) return left;
+    if (start.action === "idle") return 0;
+    const from = at(prev, i + 1, start.since - k);
+    const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+    const home = row ? homeOf(row, from.step, start) : null;
+    return home ? home.length * k : 0;
+  };
+  return { history, at, lateOf };
 };
 
 /**
@@ -642,9 +692,11 @@ const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (rea
 
 /**
  * How he came into the performance of the action he is doing: the pose he was in on the puppet step before it
- * was first drawn, and the step of it that was drawn first (0; later where a sip's own steps home were drawn
- * first, as `drawnAt` has it). Null with no start before this one. A function of his slice alone, the same on
- * every tick of the action: what paces a hand's way in from where it was reads it (src/scenes/men/reach.ts).
+ * was first drawn, and `step`, the drawn step of the ACTION on which it was first drawn (0; later where a sip's
+ * own steps home were drawn first, as `drawnAt` has it: there the performance is joined at its own first step,
+ * so `step` is the length of that way and not a step of the performance). Null with no start before this one.
+ * A function of his slice alone, the same on every tick of the action: what paces a hand's way in from where it
+ * was reads it (src/scenes/men/reach.ts).
  *
  * `from` is the pose he was drawn in on the puppet step before the ACTION's first tick. It is `before` but where
  * a sip's own steps home stand between: there `before` is the last step of that way, some steps after the
@@ -654,15 +706,30 @@ const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (rea
  * degrees in one step and a wrist step of 64.8 mm, Vince).
  */
 export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => {
-  const { history, at } = goingOver(book, s, k, names);
+  const { history, at, lateOf } = goingOver(book, s, k, names);
   const prev = history[0];
   if (!prev) return null;
   const from = at(prev, 1, s.actionSince - k);
+  // An action begun on the clock's end of a clip drawn late (`at`: any start there, B2920 (2)): its own clip is
+  // joined at its first step after that clip's last, `step` drawn steps on; `before` is that last step as drawn.
+  // (His rest so begun is read as it was: from the step the clock's end found him on.)
+  if (s.action !== "idle") {
+    const left = lateOf(startOf(s), 0);
+    const row0 = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+    if (left > 0 && !(row0 && homeOf(row0, from.step, startOf(s)))) return { step: left / k, before: at(prev, 1, s.actionSince + left - k), from };
+  }
   const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
   const home = row ? homeOf(row, from.step, startOf(s)) : null;
   if (home && home.length > 0) {
     const start = startOf(s);
-    const way = homeward(book, from, home, (e) => plainAt(book, start, s.actionSince + e * k, k, names));
+    // (B2620 (1), B2623 (2)(b), B2679 (2), B2708: the holds' builder's hunk, laid on this file by the men's builder.)
+    // the way home as `at` draws it. The performance is joined at its own first step after the steps home, so
+    // under them it is not yet begun (the same late clock as `at`'s): `before` is the pose drawn on the walk's
+    // last step. `step` stays the step of the action's own clock on which the performance is first drawn (what
+    // src/scenes/men/reach.ts compares with its `now.step`); the step of the performance drawn there is now its
+    // first, not that one.
+    const late = home.length * k;
+    const way = homeward(book, from, home, (e) => plainAt(book, start, s.actionSince + e * k - late, k, names));
     return { step: home.length, before: way.at(home.length - 1), from };
   }
   return { step: 0, before: from, from };
@@ -709,6 +776,48 @@ const MOST_HOME = (book: Book, names: ReadonlySet<string>): number => {
     mostHome.set(book, most);
   }
   return most;
+};
+
+/**
+ * THE TICKS A START'S CLIP IS DRAWN LATE (the lead's B2813 (2) and B2820 (3), Dec 7, 2026: "the touch wins over the
+ * drawn stack"): for his start that began on `since` (the one he is in, or one of `befores`), how many ticks after
+ * its own tick each step of its clip is drawn, because the steps home of the sip it cut are drawn first; 0 where
+ * it cut no sip. Null where the slice no longer holds that start. Read by the reach, which names the table the
+ * tick his drawn hand is at a stack (src/scenes/men/reach.ts, `namer`).
+ */
+export const lateOfStartAt = (book: Book, s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null => {
+  const { history, lateOf } = goingOver(book, s, k, names);
+  if (s.actionSince === since) return lateOf(startOf(s), 0);
+  for (let j = 0; j < history.length; j++) if (history[j]!.since === since) return lateOf(history[j]!, j + 1);
+  return null;
+};
+
+/**
+ * THE TICK THE DRAWN CLIP OF A START IS CUT (the table's reader, `NamedTouch.cutAt`, src/scenes/table/handsteps.ts,
+ * Dec 7, 2026): for his start that began on `since`, the tick of the first later start that takes what is drawn of
+ * him away from its clip before the clip's last step is drawn; null where it is drawn to its end, or is the start
+ * he is in. His rest begun on the tick the clip's clock ends does not cut a clip drawn late: the clip goes on to
+ * its last step and the rest begins there (`lateAtEnd` above). A start that comes before that last step is drawn
+ * does. Undefined where the slice no longer holds the start.
+ */
+export const drawnCutOfStartAt = (book: Book, s: Readonly<ManState>, since: number, k: number, names: ReadonlySet<string>): number | null | undefined => {
+  if (s.actionSince === since) return null;
+  const { history, lateOf } = goingOver(book, s, k, names);
+  const j = history.findIndex((h) => h.since === since);
+  if (j < 0) return undefined;
+  const name = book.nameOf(history[j]!, k, names);
+  const steps = name === null ? null : book.stepsOf(name);
+  if (steps === null) return (history[j - 1] ?? startOf(s)).since;
+  const clockEnd = since + steps * k;
+  const drawnEnd = clockEnd + lateOf(history[j]!, j + 1);
+  // (the starts after it, the oldest first)
+  for (let i = j - 1; i >= -1; i--) {
+    const next = i >= 0 ? history[i]! : startOf(s);
+    if (next.since >= drawnEnd) return null;
+    if (i === j - 1 && next.since === clockEnd) continue;
+    return next.since;
+  }
+  return null;
 };
 
 /** The puppet steps of the performance drawn for the action that has just been written on his slice; null where none is drawn (the puppet's `clipSteps`). */

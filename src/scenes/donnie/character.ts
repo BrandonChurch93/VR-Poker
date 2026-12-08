@@ -7,6 +7,11 @@ import type { Character } from "../sal/puppet/character";
 export const DONNIE: Character = {
   name: "Donnie",
   unit: "donnie",
+  // How many puppet steps a start is kept in `befores` behind the one over it (the lead's B2708 and B2709 (1),
+  // Dec 7, 2026; the field is Sal's wrist's builder's, src/scenes/sal/puppet/character.ts; the number is the
+  // holds' builder's): the built Donnie draws a cut sip's own steps home before what cut it and joins that at its
+  // own first step (src/scenes/men/drawn.ts), so the start after the cutter must still find the sip in the list.
+  beforesKeepSteps: 46,
   // Read by eye off picture L: top of head 88, eyes 180, shoulders 262, crotch 530, soles 875 of 1241x927.
   build: { legs: 0.439, trunk: 0.34, neck: 0.104, headTop: 0.117, shoulderHalf: 0.14, upperArm: 0.17, forearm: 0.2, chestDepth: 0.08 },
   gesture: 1.1,

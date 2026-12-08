@@ -12,6 +12,7 @@ import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
 import type { Clip } from "./man";
+import { SALS_PLACE } from "./moneyway";
 
 export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
 
@@ -138,13 +139,17 @@ export interface SipRig {
    * 265 mm) instead of ending at 115 mm. Without it: as before.
    */
   clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
-  /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+  /**
+   * B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the
+   * felt, and of a stack he has won (it keeps the other man's id) standing in his stacks' place (B3169 (3)).
+   * Returns true if moved.
+   */
   /**
    * `onWay` (the lead's B2905 (A); moneyway.ts): stacks of his and his roll that do not stand on the table on this
    * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
    * it was, to the last bit.
    */
-  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
   /**
    * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
    * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
@@ -1268,7 +1273,7 @@ export const makeSipRig = (
       handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
       upperR.updateMatrixWorld(true);
     },
-    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
       if (did) {
         did.pl = -1;
         did.lift = 0;
@@ -1317,7 +1322,9 @@ export const makeSipRig = (
           if (py + rollHY > maxY) maxY = py + rollHY;
           if (pz - rollR < minZ) minZ = pz - rollR;
           if (pz + rollR > maxZ) maxZ = pz + rollR;
-        } else if (t.id.startsWith("stack.Sal.")) {
+        } else if (t.id.startsWith("stack.Sal.") || (t.kind === "stack" && t.p[0] >= SALS_PLACE.x0 && t.p[0] <= SALS_PLACE.x1 && t.p[2] >= SALS_PLACE.z0 && t.p[2] <= SALS_PLACE.z1)) {
+          // A stack of his wherever it stands, and a stack he has won (it keeps the other man's id) standing in
+          // his stacks' place (the lead's B3077 (2), B3169 (3)).
           const px = t.p[0], py = t.p[1], pz = t.p[2];
           if (
             aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||

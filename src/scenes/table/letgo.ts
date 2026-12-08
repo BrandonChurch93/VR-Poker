@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -113,13 +113,19 @@ export const LET_GO = {
  * tried), `rests` by restOfLetGo (ahead.ts), which is asked from outside. A count for whoever measures; the
  * table reads neither.
  *
- * `ticks`: the ticks those falls played ahead (stepAlone, one a tick). `walks` and `things`: how often the
+ * `ticks`: the ticks those falls played ahead (stepAlone or stepAloneInAir, one a tick). `walks` and `things`: how often the
  * pile's rule walked a list inside those ticks, and how many things the lists walked held (things.ts,
  * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026). `edgeWalks` and `edgeThings`: the same of the walk a falling
  * piece makes for a standing thing's edge to come down on. `sameAsks` and `sameLooks`: how often the pile's
  * rule was asked at the very place it was last asked at, and how often of those it looked through the things again.
+ * `talls` and `gaps`: in the fall's own rule, read before every tick played ahead (whyNoFall, `clear`), how often
+ * the height of the thing as it is turned was worked out, and how often a standing thing's outline was asked
+ * for its gap to the thing's middle (the lead's B3211 (3)). `reaches`: in that rule, how often the thing's reach
+ * (the farthest of its outline's corners from its middle) was worked out (the lead's B3282 (1)).
+ * `engine`: how many of `ticks` the engine stepped (things.ts, stepAlone; the lead's B3331 (2), Dec 8, 2026);
+ * the others are the thing's own sums in the air (stepAloneInAir).
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, engine: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, talls: 0, gaps: 0, reaches: 0 };
 /**
  * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
  * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
@@ -128,6 +134,14 @@ export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, 
  * refused and it goes home. At the most LET_GO.shares.length - 1 ticks more. Off, the night is as it was.
  */
 export const LET_GO_TRIAL = { spread: false };
+/**
+ * THE IN-AIR STRETCH OF A FALL PLAYED AHEAD (the lead's B3331 (2), Dec 8, 2026: "(no engine tick until the first
+ * touch) and the refusal checks run on those points"). A tick played ahead on which the thing can meet nothing
+ * is stepped by its own sums alone (things.ts, stepAloneInAir: the engine's sums in the engine's order, so the
+ * same to the last bit); the fall's own rule (`clear`) is asked before every tick as before. ON in the game; a
+ * row turns it off to read the same falls by the engine's tick.
+ */
+export const AHEAD_IN_AIR = { on: true };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
@@ -176,6 +190,8 @@ const standingOf = (list: readonly Thing[], t: Thing, piles = false): Standing[]
   }
   return out;
 };
+/** Counted for the rows: the times a standing thing's outline was asked for its gap to a point (clearanceAt, clearOfOne). */
+let outlineGaps = 0;
 /** The least gap, seen from above, from a circle of radius `r` at (x, z) to the outlines of the standing things whose tops are over `under`. */
 const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, under = -Infinity): number => {
   let least = Infinity;
@@ -183,6 +199,7 @@ const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, u
     if (under >= g.top - 1e-6) continue;
     // Never nearer than its circle says: the outline is asked only where the circle could tell.
     if (hyp2(x - g.x, z - g.z) - g.r - r >= least) continue;
+    outlineGaps++;
     const d = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
     if (d < least) least = d;
   }
@@ -245,6 +262,7 @@ const clearOfOne = (g: Standing, x: number, z: number, r: number, need: number, 
   const d = pointGap(g.poly, x, z) - r;
   if (d >= need + POINT_GAP_SLACK_M) return true;
   if (d < need - POINT_GAP_SLACK_M) return false;
+  outlineGaps++;
   return !(gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r < need);
 };
 
@@ -379,15 +397,46 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
   const mm = `${LET_GO.standClearM * 1000} mm`;
+  const tallQ: [number, number, number, number] = [NaN, NaN, NaN, NaN];
+  let tallOnSide = false;
+  let tall = 0;
+  let reach = 0;
   const clear = (atRest = false): string | null => {
-    const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
-    const under = copy.p[1] - halfTallOf(copy);
+    // How tall it is as it is turned: halfTallOf reads its kind, its turn and whether it lies on its side, and
+    // nothing else. Worked out when one of those is new; else the number of the tick before, which is the same.
+    // Its reach with it (the lead's B3282 (1)): the farthest of its outline's corners from its middle, and for
+    // a flat thing the wider of that and the same as it will lie. The outline of a thing that has not turned
+    // is the same outline at another place, so the reach kept is the reach worked out again but for the last
+    // bit of the sum (each corner is the middle and a part added, and the middle is taken off again). MEASURED
+    // on the 24 let-goes of the keys of tests/table.letgo.test.ts's row, read twice: of 3,806 askings 468 differ
+    // from the reach worked out again, by 3.5e-17 m at the most; the 24 ends are the same.
+    const cq = copy.q;
+    const onSide = copy.data?.tip === true;
+    if (!(cq[0] === tallQ[0] && cq[1] === tallQ[1] && cq[2] === tallQ[2] && cq[3] === tallQ[3] && onSide === tallOnSide)) {
+      tallQ[0] = cq[0];
+      tallQ[1] = cq[1];
+      tallQ[2] = cq[2];
+      tallQ[3] = cq[3];
+      tallOnSide = onSide;
+      AHEAD_TALLY.talls++;
+      tall = halfTallOf(copy);
+      AHEAD_TALLY.reaches++;
+      reach = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
+    }
+    const r = reach;
+    const under = copy.p[1] - tall;
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => hyp2(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
     if (atRest ? !whole() : hyp2(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
-      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) {
+      // clearBy says whether clearanceAt's least gap is under the margin, the same answer on every asking, and
+      // asks an outline only where the thing's circle cannot tell (clearanceAt asked the first standing thing's
+      // outline on every tick, whatever its circle said).
+      const gaps = outlineGaps;
+      const near = !clearBy(st, copy.p[0], copy.p[2], r, LET_GO.standClearM, under);
+      AHEAD_TALLY.gaps += outlineGaps - gaps;
+      if (near) {
         // Which one: read only now that the fall is refused.
         let which = "";
         let least = Infinity;
@@ -415,6 +464,7 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
   };
   // Nothing but the copy moves from here to the end of the fall: the pile's rule reads the things near it (things.ts, aheadBegins).
   aheadBegins(list, copy);
+  topsBegin(list, copy);
   try {
     for (let n = 0; n < LET_GO.mostTicks; n++) {
       const why = clear();
@@ -425,6 +475,12 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
       const edgeRead = PILE_TALLY.edgeThings;
       const sameAsks = PILE_TALLY.sameAsks;
       const sameLooks = PILE_TALLY.sameLooks;
+      // In the air and clear of every top, wall and man for the whole tick: its own sums, the engine's to the bit.
+      if (AHEAD_IN_AIR.on && stepAloneInAir(copy, clock)) {
+        AHEAD_TALLY.ticks++;
+        continue;
+      }
+      AHEAD_TALLY.engine++;
       const lies = stepAlone(list, copy, clock);
       AHEAD_TALLY.sameAsks += PILE_TALLY.sameAsks - sameAsks;
       AHEAD_TALLY.sameLooks += PILE_TALLY.sameLooks - sameLooks;

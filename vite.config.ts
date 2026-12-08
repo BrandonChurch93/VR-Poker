@@ -121,6 +121,8 @@ const BROWSER_TESTS = [
   "tests/faces.downward-head-cap.test.ts",
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
+  "tests/faces.sal-laugh-eye-arch.test.ts",
+  "tests/faces.sal-smile-teeth-band.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
@@ -129,6 +131,7 @@ const BROWSER_TESTS = [
   "tests/livesound.browser.test.ts",
   "tests/page.b2821.test.ts",
   "tests/page.b3131-idlewire.test.ts",
+  "tests/page.b3198-portraits.test.ts",
   "tests/page.b3531-worker.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
@@ -177,6 +180,7 @@ const BROWSER_TESTS = [
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",
+  "tests/world.vince.mouth-inside.browser.test.ts",
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",

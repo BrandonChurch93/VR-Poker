@@ -109,12 +109,13 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
 };
 
 /**
- * B2869 (1): Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from each
- * man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
- * of the horizontal lid opening at their widest glances. Vertical bounds (up/down) are untouched.
+ * B2869 (1) / B3309: Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from
+ * each man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
+ * of the horizontal lid opening at their widest glances. Sal keeps HEAD_NUMBERS_STATED (30/32) so
+ * rough whole-blink occlusion holds at 0 px (B2123 (2) / B3309). Vertical bounds (up/down) untouched.
  */
 export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
-  Sal: { in: 25, out: 29 },
+  Sal: { in: 30, out: 32 },
   Vince: { in: 21, out: 25 },
   Donnie: { in: 20, out: 22 },
 };
@@ -422,6 +423,24 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
 };
 
+/**
+ * B3271 (2)(a): m134 (0.80 headShare, 10 deg eyeComfortDegrees.yaw) was Donnie's sheet looking at You;
+ * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) for non-You looks.
+ */
+export const HEAD_SHARE_BY_MAN: Partial<Record<ManName, { headShare: number; eyeComfortYawDeg: number }>> = {
+  Donnie: { headShare: 0.8, eyeComfortYawDeg: 10 },
+};
+
+/**
+ * B3234 (3) & B3278 (1): When a seated man holds his look directly on the player ("You"),
+ * turning the head the full remaining yaw (headShare = 1.0, eyeComfortYaw = 0 deg) eliminates
+ * the 8-15 deg sidelong eye turn that shifts both discs asymmetrically inside their openings
+ * (Donnie picture-right drift, Vince far-eye inward drift). Non-You looks (e.g. Cards, Table)
+ * are untouched.
+ */
+export const YOU_LOOK_HEAD_SHARE = 0.96;
+export const YOU_LOOK_EYE_COMFORT_YAW_DEG = 2;
+
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
   /** Each eyeball's own angle the aim takes off (radians); only when a look is laid and the head carries them. */
@@ -453,7 +472,7 @@ const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, 
  * B2177 (1): Turns up to this many degrees keep `faces.live.headSeconds` (0.5 s); wider turns lengthen the
  * head's ease proportionally so no 4-tick drawn step stands over the 0.24 rad pin.
  */
-const HEAD_TURN_EASE_REF_DEG = 50;
+const HEAD_TURN_EASE_REF_DEG = 49.5;
 
 /** Nominal seated eye position for a man from config.seat (same geometry as plainSeatedHead). */
 const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
@@ -596,11 +615,27 @@ export const lookAtTick = (
   };
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
-  const headOf = (g: Turn) => {
+  const manShare = HEAD_SHARE_BY_MAN[man];
+  const baseHeadShare = manShare ? manShare.headShare : L.headShare;
+  const baseComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
+  const headPitchShare = baseHeadShare;
+  // B3234 (3) & B3278 (1): Smooth spatial blend in [0, 1] around the player's eye point
+  // ([0, eyeHeightM, tableR + 0.30]). Continuous in BOTH directions (looking to AND away
+  // from "You") so no tick ever has a step discontinuity on a look change.
+  const youBlendAt = (p: Vec3): number => {
+    const youZ = c.seat.tableDiameterM * 0.5 + 0.3;
+    const d = Math.hypot(p[0], p[1] - c.seat.eyeHeightM, p[2] - youZ);
+    const t = clamp((0.85 - d) / 0.5, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const headOf = (g: Turn, aimPoint: Vec3) => {
+    const yb = youBlendAt(aimPoint);
+    const headShare = lerp(baseHeadShare, YOU_LOOK_HEAD_SHARE, yb);
+    const eyeComfortYaw = lerp(baseComfortYaw, YOU_LOOK_EYE_COMFORT_YAW_DEG * RAD, yb);
     const s = shouldersOf(g.yaw);
     return {
-      yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
+      yaw: headShareOf(g.yaw - s, eyeComfortYaw, L.headMaxDegrees.yaw * RAD, headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, headPitchShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
@@ -614,13 +649,13 @@ export const lookAtTick = (
     const aims = lookFromNow(world, man, tick, c);
     const gE = turnTo(seat, aims.eyes);
     shoulders = { yaw: shouldersOf(turnTo(seat, aims.shoulders).yaw) };
-    head = headOf(turnTo(seat, aims.head));
+    head = headOf(turnTo(seat, aims.head), aims.head);
     gy = gE.yaw;
     gp = gE.pitch;
   } else {
     // A slice of the old kind, with one from-point: the three parts all start from it.
-    const h0 = headOf(g0);
-    const h1 = headOf(g1);
+    const h0 = headOf(g0, m.lookFromPoint ?? m.lookPoint);
+    const h1 = headOf(g1, m.lookPoint);
     shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
     head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
     gy = lerp(g0.yaw, g1.yaw, ke);
@@ -802,10 +837,13 @@ export const laughEnvelope = (tick: number, since: number, until: number, easeTi
 export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
   Vince: {
     hold: {
-      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
+      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown.
       mouthSmileLeft: 1.00,
       mouthSmileRight: 1.00,
-      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse) with jawOpen 0.324.
+      // B3234 (1) / m141: V1 working laugh widens corners via mouthStretch 0.45 (mouthDimple kept off shapesLeftOut).
+      mouthStretchLeft: 0.45,
+      mouthStretchRight: 0.45,
+      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse).
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.37,
@@ -823,13 +861,12 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1633 (3): Vince laugh peak jawOpen 0.50 (raised from 0.324 per B1633 blind read) with eyeSquint 0.57.
-      jawOpen: 0.50,
-      // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
-      mouthLowerDownLeft: 0.50,
-      mouthLowerDownRight: 0.50,
-      mouthUpperUpLeft: 0.16,
-      mouthUpperUpRight: 0.16,
+      // B3234 (1) / m141: V1 working laugh (jawOpen 0.50 -> 0.28, mouthLowerDown 0.50 -> 0.20, mouthUpperUp 0.16 -> 0.14).
+      jawOpen: 0.28,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.14,
+      mouthUpperUpRight: 0.14,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.20,
@@ -942,14 +979,19 @@ export interface LaughLineContext {
 
 /** B718 (d): Per-man closed-mouth smile mixes tuned on the built film heads against F1, F2, and F3. */
 const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
+  // B3212 (3) / m126 ruling: Kind A (mouthSmile 0.90, jaw 0.24, upperUp 0.20; working smile, Phase 3 stays open).
   Sal: {
-    mouthSmileLeft: 0.70,
-    mouthSmileRight: 0.70,
-    jawOpen: 0.43,
-    cheekSquintLeft: 0.35,
-    cheekSquintRight: 0.35,
+    mouthSmileLeft: 0.90,
+    mouthSmileRight: 0.90,
+    jawOpen: 0.24,
+    mouthUpperUpLeft: 0.20,
+    mouthUpperUpRight: 0.20,
+    cheekSquintLeft: 0.65,
+    cheekSquintRight: 0.65,
     eyeSquintLeft: 0.10,
     eyeSquintRight: 0.10,
+    eyeWideLeft: 0.35,
+    eyeWideRight: 0.30,
     // B1388 (8): uneven smile brows (R low, L arched high; passes smile-scowl & opening-shape on both tiers).
     browOuterUpLeft: 0.40,
     browOuterUpRight: 0.14,

@@ -406,6 +406,30 @@ export interface ManState {
   mouth?: Vec3;
   handL?: Vec3;
   handR?: Vec3;
+  /**
+   * Where his head is DRAWN (the lead's B2923 (3) and B2948, Dec 7, 2026), room space, metres. `p`: the middle of
+   * the box of the skin of the head the built man is drawn with on this tick (the neck's skirt left out). `q`: that
+   * head's turn (x, y, z, w), laying its own axes (+z his forward, +y up, +x his left). `halfM`: the three half
+   * sizes, along those axes, of the ellipsoid about `p` that stands within 20 mm of the drawn skin at the crown,
+   * the temples, the brow and the nape (the skin's box's across and up; in z the skull's, the nose's tip left
+   * outside), read once from the head's file. `radiusM`: the least of the three, for
+   * a reader that wants a ball. `next` (the lead's B2972 (2)): `p` and `q` of the same sum asked for the tick
+   * after, from this tick's state: a system that steps before the men (the hands, the table) reads on its step
+   * to tick t the slice of tick t - 1, and `next` there is his head as it is drawn on tick t (but for a tick on
+   * which a new action of his starts, which this tick's state cannot know); a system that steps after the men
+   * (the shop) and a draw read `p` and `q`. NOT WRITTEN: summed the first time it is read after his step and kept
+   * until his next (the lead's B3088 (2); src/scenes/sal/puppet/drawnhead.ts), by the system of a man who has such
+   * a sum (Sal: src/scenes/sal/built/headdrawn.ts; tests/scene.sal.head-slice.test.ts says how near the drawn head
+   * it stands). It is not among the row's listed fields, so the state's bytes and a take do not hold it; of a world
+   * made from a take, Sal's is `headDrawnOf(world, config)` of that file.
+   * `head` above stays the stand-in puppet's head, which is not where the built man's head is (a mean 185.7 mm off
+   * over that row's ticks): what must touch, clear or hit his head reads this one. Left out by a man whose system
+   * has no such sum. `mouth` (the lead's B3051), and `next.mouth` for the
+   * tick after: his mouth as it is drawn, the place in his lips where the near end of his own thing (Sal's
+   * cigar) sits, carried by the drawn head as a fixed point of it (the lips' ride as he speaks is not in it;
+   * tests/scene.sal.mouth-drawn.test.ts). `mouth` above stays the stand-in's. Left out by a sum that gives none.
+   */
+  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; mouth?: Vec3; next?: { p: Vec3; q: [number, number, number, number]; mouth?: Vec3 } };
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */

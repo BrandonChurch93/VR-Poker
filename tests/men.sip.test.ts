@@ -21,7 +21,7 @@ import { config } from "../src/core/config";
 import type { Pose, World } from "../src/core/world";
 import { headOf, type Head } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
-import { lookEased, lookOffsAt, longestWayHome, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_EASE_STEPS, sipShareAt, sipSharePlusAt, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
+import { lookEased, lookOffsAt, longestWayHome, OUT_MOST_STEPS, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_EASE_STEPS, sipShareAt, sipSharePlusAt, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { salSipGlassPose } from "../src/scenes/table/glass";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -131,17 +131,39 @@ interface Read {
 
 describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.ts)", () => {
   const row: SipRow = { grab: 6, back: 23, steps: 33, top: 14, lowers: 17 };
-  it("the glass goes home by the clip's own steps, one a drawn step, and never from outside the carry", () => {
-    expect(wayHomeOf(row, 6)).toBeNull();
-    expect(wayHomeOf(row, 23)).toBeNull();
-    expect(wayHomeOf(row, 7)).toEqual([6]);
-    expect(wayHomeOf(row, 10)).toEqual([9, 8, 7, 6]);
-    expect(wayHomeOf(row, 14)).toEqual([18, 19, 20, 21, 22, 23]);
-    expect(wayHomeOf(row, 20)).toEqual([21, 22, 23]);
-    for (let s = row.grab + 1; s < row.back; s++) {
+  // THE RULE CHANGED BY RULING (the lead's B2623 (1), laid by his B2679 (2) and B2708, Dec 7, 2026): a cut sip is
+  // walked out. Until then this row said "never from outside the carry": no way from the grab's step or before,
+  // none from the back's step or after, and every way ended on the grab or the back. MEASURED on the trial tree
+  // 073e34c7 (the sip hunk without this change), Dec 7, 12:16 PM MT: that row failed, "expected [ 5, 4, 3, 2, 1,
+  // +0 ] to be null". Now: the hand goes on along the clip's own steps past the glass's place, OUT_MOST_STEPS at
+  // the most or to the clip's end, from a cut before the grab too; inside the carry the way still passes the
+  // step the glass stands on (the grab going back, the back going on).
+  it("the glass goes home by the clip's own steps, one a drawn step, and the hand walks on out past the glass's place (B2623 (1))", () => {
+    expect(OUT_MOST_STEPS).toBe(11);
+    const lo = Math.max(0, row.grab - OUT_MOST_STEPS), hi = Math.min(row.steps - 1, row.back + OUT_MOST_STEPS);
+    expect([lo, hi]).toEqual([0, 32]);
+    expect(wayHomeOf(row, 0)).toBeNull();
+    expect(wayHomeOf(row, 32)).toBeNull();
+    expect(wayHomeOf(row, 1)).toEqual([0]);
+    expect(wayHomeOf(row, 6)).toEqual([5, 4, 3, 2, 1, 0]);
+    expect(wayHomeOf(row, 7)).toEqual([6, 5, 4, 3, 2, 1, 0]);
+    expect(wayHomeOf(row, 10)).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1, 0]);
+    expect(wayHomeOf(row, 14)).toEqual([18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]);
+    expect(wayHomeOf(row, 20)).toEqual([21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]);
+    expect(wayHomeOf(row, 23)).toEqual([24, 25, 26, 27, 28, 29, 30, 31, 32]);
+    // A clip longer on both sides than the walk: 11 steps out and no more.
+    const longRow: SipRow = { grab: 14, back: 30, steps: 60, top: 20, lowers: 24 };
+    expect(wayHomeOf(longRow, 15)).toEqual([14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
+    expect(wayHomeOf(longRow, 3)).toBeNull();
+    expect(wayHomeOf(longRow, 29)).toEqual([30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]);
+    expect(wayHomeOf(longRow, 41)).toBeNull();
+    for (let s = lo + 1; s < hi; s++) {
       const home = wayHomeOf(row, s)!;
+      expect(home.length).toBeGreaterThan(0);
       expect(home.length).toBeLessThanOrEqual(longestWayHome(row));
-      expect([row.grab, row.back]).toContain(home.at(-1));
+      expect([lo, hi]).toContain(home.at(-1));
+      // from inside the carry the way passes the step the glass stands on
+      if (s > row.grab && s < row.back) expect(home).toContain(s < row.top ? row.grab : row.back);
       // every step is beside the one before it in the clip, or the step after the hand's stand at the lips
       let at = s;
       for (const next of home) {
