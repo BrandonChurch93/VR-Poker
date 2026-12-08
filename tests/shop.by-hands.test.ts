@@ -1024,9 +1024,9 @@ describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, sect
   const rows: readonly [string, Man, (w: World) => Vec3, number, number, boolean, string][] = [
     ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", (w) => onDrawnHead(w, "Vince", CHEEK, "face", BEFORE_FACE_M), 8, 2, false, "hands.slap.vince"],
     ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", (w) => onDrawnHead(w, "Vince", CHEEK, "face", BEFORE_FACE_M), 8, 2, true, "hands.fist.vince"],
-    ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", (w) => shoulderOf(w, "Donnie"), 40, 30, false, "hands.pat.donnie"],
+    ["a pat on Donnie's shoulder: the hand comes slowly and rests (heard by the hands' witness, blockedBy: it stays heard with the shop's HEAD_MARGIN_M at 0)", "Donnie", (w) => shoulderOf(w, "Donnie"), 40, 30, false, "hands.pat.donnie"],
     ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", (w) => onDrawnHead(w, "Sal", [0, 0, 0], "top", OVER_TOP_M), 50, 40, false, "hands.head.sal"],
-    ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", (w) => onDrawnHead(w, "Donnie", [0, 0, 0], "top", OVER_TOP_M), 40, 60, false, "hands.hair.donnie"],
+    ["Donnie's hair messed up: the hand rests on the crown of his head (heard by the hands' witness, blockedBy: it stays heard with the shop's HEAD_MARGIN_M at 0)", "Donnie", (w) => onDrawnHead(w, "Donnie", [0, 0, 0], "top", OVER_TOP_M), 40, 60, false, "hands.hair.donnie"],
   ];
   it.each(rows)("%s", (_name, man, at, ticks, hold, fist, event) => {
     const n = nightByHands(null);
