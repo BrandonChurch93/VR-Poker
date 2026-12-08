@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_LONG, SLEEVE_LONG_GLSL, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -230,6 +230,8 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
 
 type Program = { vertexShader: string; fragmentShader: string; uniforms?: Record<string, { value: unknown }> };
 type Compiled = { onBeforeCompile: (shader: Program, renderer: unknown) => void; customProgramCacheKey: () => string; userData: Record<string, unknown>; needsUpdate: boolean };
+/** Which hand's sleeve is drawn longer than it is built on the frame being posed (poseClayHand writes it). */
+const LONG: Record<HandSide, boolean> = { left: false, right: false };
 const MAIN = "void main() {";
 const CLIP = "#include <clipping_planes_fragment>";
 
@@ -260,9 +262,17 @@ function thinSleeveEnd(root: THREE.Object3D): void {
         // the sample's place in the shutter: one number for every material that carries the rule (sleeve.ts, SLEEVE_SHUTTER)
         (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.shutterUniform] = SLEEVE_SHUTTER;
         shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+        // TRIAL (the lead's B3258, 2): a piece drawn longer keeps its cloth's way out (sleeve.ts, SLEEVE_LONG_GLSL);
+        // a program that does not turn its normals by the bones has no place for it and is left as it is
+        if (shader.vertexShader.includes(SLEEVE_LONG_GLSL.after)) {
+          shader.uniforms[SLEEVE_LONG_GLSL.uniform] = SLEEVE_LONG;
+          shader.vertexShader = shader.vertexShader
+            .replace(MAIN, `${SLEEVE_LONG_GLSL.vertexHead}\n${MAIN}`)
+            .replace(SLEEVE_LONG_GLSL.after, `${SLEEVE_LONG_GLSL.after}\n${SLEEVE_LONG_GLSL.vertexBody}`);
+        }
         shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.fragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.fragmentBody}`);
       };
-      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}`;
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|${SLEEVE_THIN_GLSL.key}|${SLEEVE_LONG_GLSL.key}`;
       m.userData = m.userData ?? {};
       m.userData.sleeveThin = SLEEVE_THIN_GLSL.key;
       m.needsUpdate = true;
@@ -740,6 +750,9 @@ export function poseClayHand(
     put(sleeve, forearm);
     put(rig.elbow, arm ? arm.elbow : forearm);
     put(rig.upperArm, arm ? arm.upper : forearm, arm?.stretch);
+    // one number for both hands' cloth: is either sleeve's piece drawn longer on this frame (sleeve.ts, SLEEVE_LONG)
+    LONG[side] = !!arm?.stretch && arm.stretch > 1;
+    SLEEVE_LONG.value = LONG.left || LONG.right ? 1 : 0;
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;

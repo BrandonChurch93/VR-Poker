@@ -653,6 +653,32 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number, share = 0): 
  * sleeve's end (clay-pose.ts, thinSleeveEnd). A vertex's place at rest is its place up the arm, so nothing is added
  * to the files or to the shapes.
  */
+/**
+ * TRIAL (the lead's B3258, 2): 1 on a frame in which a sleeve's upper piece is drawn longer than it is built
+ * (ArmAim.stretch), 0 on every other. One number for every material that draws a sleeve (clay-pose.ts sets it).
+ */
+export const SLEEVE_LONG = { value: 0 };
+/**
+ * TRIAL (the lead's B3258, 2): the cloth's way out on a piece drawn longer. The bones' sums turn a vertex's way out
+ * (its normal) as they turn a point, which is right while a bone only turns and moves. A piece drawn 9 times longer
+ * along its line has every way out leaned 9 times further along that line, and the cloth is lit as if it faced up
+ * the arm (MEASURED on the trial's stills, the brow, from the seat: the drawn-out piece's mean luma 44 rough and 42
+ * film beside 61 and 68 on the forearm of the same sleeve). With SLEEVE_LONG at 1 the way out is put right: for a
+ * turn M of the points it is the inverse of M's transpose, so the way out as the bones left it, M n, is multiplied
+ * by the inverse of M M-transpose. With SLEEVE_LONG at 0 nothing is done and no number of a frame changes.
+ */
+export const SLEEVE_LONG_GLSL = {
+  key: "hands.sleeve-long.1",
+  uniform: "uSleeveLong",
+  vertexHead: "uniform float uSleeveLong;",
+  after: "#include <skinnormal_vertex>",
+  vertexBody: [
+    "#ifdef USE_SKINNING",
+    "\tif ( uSleeveLong > 0.5 ) { mat3 sleeveTurn = mat3( skinMatrix ); objectNormal = inverse( sleeveTurn * transpose( sleeveTurn ) ) * objectNormal; }",
+    "#endif",
+  ].join("\n"),
+} as const;
+
 export const SLEEVE_THIN_GLSL = {
   key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
