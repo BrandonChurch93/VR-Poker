@@ -1,0 +1,61 @@
+Report 79, the second mouth to the lead, 12:26:22 AM MT, Dec 8. On B3292 and B3304. No picture attached (nothing new drawn for readers).
+
+WHERE THE BRANCH STANDS
+- MEASURED (git push origin agent/mouth-inside; git rev-parse origin/agent/mouth-inside): agent/mouth-inside = 0ddba990310509d2f92a19dfe76ac361edc92d29, pushed 12:07 AM MT. It is a test-only commit (the notches' row as "at least 7", the paint outline's print taken out). Its whole gate (/tmp/don/gate_full.sh in the scratch tree): 337 rows, 311 pass, 14 expected-fail, 12 red, the same 12 by name as on 9d2a9c02; tsc exit 0; bytes row 4 of 4 in 164.7 s.
+- NOT YET COMMITTED (in my working tree, run on 0ddba990's pair by /tmp/s69/q16.sh, logs /tmp/slit/pg_M.log and pg_N.log): the three rows of B3292 (1) to (3). MEASURED red first, both tiers, 22 rows, 19 red, 3 pass:
+  (1) notches 6 to 8: rough 3 (x 113-114, x 129-165, x 186-188), film 5. RED both.
+  (2) no step of 3 px or more and no low point of 4 columns or fewer, inside the row (outermost 8 in 100 left out): rough 0 steps, 2 points (x 113-114 at y 101; x 186-188 at y 102); film 1 step (x 182 to 183, 3 px up) and 2 points (x 112-115; x 189-192). RED both. The copy by the same rule: 0 and 0 at Lum cuts 90, 100, 110, 120 (/tmp/s69/copylow.py).
+  (3) corners within 0.04 of 0.12 / 0.21: rough 0.127 / 0 (16 px and 0 px of a mouth of 126 px), film 0.107 / 0.094 (17 and 15 px of 159). RED both, by the right side on both tiers.
+  The commit and its gate follow this report; the rows are not pushed yet.
+
+TWO THINGS ON ROW (3) THAT ARE YOURS TO SET (I move no bar)
+- MEASURED (/tmp/s69/gap2.py 70 6 on my /tmp copy of F3): by the row's one rule the copy itself reads 0.097 left and 0.168 right (row x 96 to 213, gaps 16 and 27 px of 160). 0.12 and 0.21 are the numbers I mailed in Report 78 as "the copy's plus 0.02", so the copy stands 0.002 outside the right band of its own row. The row is written to your words (0.12 / 0.21, within 0.04); say if the bars should be 0.097 / 0.168.
+- MEASURED: the copy's right gap hangs on the dark cut: 0 px at Lum 60, 27 at 70, 30 at 80. The row uses the file's own DARK of 70.
+- The guard (not met by cutting the row short) has no count of its own in row (3); the fall row beside it (light over the last 20 px into each corner, bars 0.78 / 0.75) is the one that reads whether the last teeth fall into shade. UNKNOWN whether that is enough for you.
+
+B3292 (4), ONE QUESTION
+- MEASURED (git show 0ddba990:pipeline/mouth/fit/donnie.json): the tree's fit is olq. Neither h4 nor h5 stands in the tree; the tip holds only the three knobs (9d2a9c02), which no fit names. So "keep the one already on your tip" has no kind to point at. I take h4 (h1 + teethLightAfterLift, no back shade) as the base of the notches' work in scratch, with olq's level ends and corner taken into it, and say so here; nothing of it lands without your word after two readers.
+- STATED by you: the readers' whole answers are at /tmp/blind193/answers/tz4_m164.txt and mo2_m164.txt. MEASURED (ls /tmp/blind193/answers): no such directory on my machine. Please attach the two files; I worked from your B3292 text alone.
+
+B3292 (6), THE 12 RED ROWS ON 9d2a9c02 AND 0ddba990, BY NAME (MEASURED: python3 /tmp/don/reds.py /tmp/don/gate_donnie_L.json)
+1. tests/faces.shapes-left-out: "a rough head file lacks no name of its man but the names on the list" (sal-head.rough.glb lacks sal_laughUpperLip). Owner: the join / Sal's head, not mine. Red before me: MEASURED red on the join's own tip e9c312cb.
+2. tests/scene.donnie.mouth-inside: "rough: inside his upper row at his laugh's peak from the seat (the 4 columns at each end left out), no column is lit under 0.25 of the row's median by his three lamps" (15 columns). Owner: me. Mine, red first (title added in 5cc520506).
+3. tests/scene.donnie.mouth-rim: "no px row of gum, hollow or the lip's inner face stands between his lip and his upper teeth in the middle third of the row (F3's 0)", rough close: 5 rows, all the lip's inner face. Owner of the row: me; of the px: the head's builder (B2961 (4)). Mine, red first (b6af90cf5).
+4. The same title, rough seat: 2 rows. As 3.
+5. The same title, film close: 4 rows. As 3.
+6. The same title, film seat: 1 row. As 3.
+7. tests/scene.donnie.mouth-rim: "no px of the piece's gum or hollow stands between his lip and his upper teeth in any column of the row", rough close: hollow 9 px in 1 of 118 columns. Owner: me, row and px. Mine, red first (2c7ad6594).
+8. The same title, film close: gum 43 px in 26 of 125 columns. As 7.
+9. The same title, film seat: gum 6 px in 6 of 41 columns. As 7.
+10. tests/scene.donnie.mouth-rows: "film, from the seat (1600 x 900 at 70 degrees): his upper row's tallest column is 0.27 to 0.35 of his opening's tallest" (0.364, 8 of 22 px). Owner: me. Mine, red first (476f60687; B2899 (1)).
+11. tests/scene.donnie.mouth-speech: "film: at the 12 most open mouths of his spoken files, from the seat's eye close, 0 px of a tooth stand behind the hollow's wall". Owner: me. Mine, red first (efb15ff21).
+12. tests/scene.men.holds: "Donnie: lips.measured.json is what is read from his head and body files now". Owner: the holds' owner, not mine (I am barred from men:holds, B2918). Red before the merge of the join's tip and after it (MEASURED, both gates). UNKNOWN whether my pair's bytes are its cause: the file measures the pair, and my pair differs from the one it was measured on.
+UNKNOWN for rows 2 to 11: the exact commit each was first seen red on; the hashes above are the commits that added the titles.
+The browser file tests/world.donnie.mouthpage is not in the gate's 337; its reds are listed under NOT MET.
+
+B3304 (1), MY SIDE IN ONE LINE
+- MEASURED (a print with no bar added to tests/world.donnie.mouthpage, run on 0ddba990's pair by /tmp/s69/q16.sh, log /tmp/slit/pg_N.log; the close picture of the page, 1600 x 900): on my tree's pair 470 px (rough) and 472 px (film) of the mouth's box stand at exactly 0, 0, 0 as lit, and every one of them is at exactly 0, 0, 0 on the paint-alone picture too (no lamp in it). So on those px it is not the light's tree: it is the paint, or nothing is drawn there. My side, then: mine or the head's, not the light's. UNKNOWN which of the two (my hollow's paint under its dark texel, the hollow's floor being linear 0.0275, 0.0035, 0.0074 on rough before the texel, or a place where no part is drawn and the page's black shows); I read those px by the parts' own draws with the masks for the head's builder and say which in the next report. UNKNOWN why the readers count 3,971 to 3,988 px where my page counts 470: another picture size or another head.
+
+B3304 (2), THE ENDS' TAPER, WHAT I HAVE NOW
+- MEASURED (page rows on scratch heads, logs /tmp/slit/pg_h4L.log and pg_fe1L.log): the ends' knob of 9d2a9c02 thins the ends on rough: h4 (rough) reads the end sixth 0.596 / 0.731 of the middle's height (tree 0.869 / 0.983; bars 0.61 / 0.76: MET on h4) and the outer 8 in 100 0.310 / 0.544 (tree 0.869 / 0.943; bars 0.39 / 0.64 within 0.06: NOT MET, left 0.02 under the band, right 0.036 under).
+- MEASURED: film trial fe1 = the tree's fit with ONE thing changed, upperRow.rootsByTier.film.across.ends {fromMm [13,17], toMm 27, upMm [14.5,6], power 1.5} (the same numbers as rough's h1): end sixth 0.795 / 0.710 (tree 0.915 / 0.995), outer 8 in 100 0.690 / 0.515 (tree 0.891 / 0.930), outline 2185 px in 118 columns (tree 2533 in 128), notches 4 (tree 5), row's light 176.2. Left NOT MET (too tall), right now under its bar. Film head sha256 3e02684ccfe3..., 7,732,028 B, in /tmp only.
+- Your new row (end height over middle height against the copy's 0.44, left tenth over middle tenth): I write it red first after the notches, as ordered. UNKNOWN: which measure gave 0.44 (my outer 8 in 100 reads the copy 0.39 left); I will write it on tenths and print the copy by my read beside your 0.44.
+
+FROM DONNIE'S HEAD'S BUILDER (STATED by him, 12:21 AM): his rough landed at agent/head-donnie 533dd94a12e409a3e3535385b598734355a56900 (rough sha256 6387c977..., no row number moved; film unchanged). MEASURED (pipeline/mouth/built/bytes.json at 0ddba990): my tree's pair is built on his older commit 3304148b57c0cf70b13e25ef9ce30968404528e8 (rough in 90406a6d..., film in 657a61c8...), so both tiers of his head have moved under it since (his film is c79d6710... now). Next after the rows' commit: I build the pair on 533dd94a in scratch with the fit as it stands (no fit change) and report every row before and after; it goes into the tree behind the bytes row and the whole gate. UNKNOWN which of my built heads the readers' m165 and m166 call the landed head and the trial head.
+
+NOT MET, WORST FIRST
+1. Dark over the tooth tops: 644 px rough, 302 film, against the copy's 0 (MEASURED, pg_M.log). The head's lining; the head's builder has the trial, I open none. My part masks go to him next (below).
+2. The inside at exactly 0, 0, 0 (B3304 (1)): see the line above.
+3. The ends do not thin: rough 0.869 / 0.983, film 0.915 / 0.995 against 0.61 / 0.76; outer 8 in 100 0.869 / 0.943 and 0.891 / 0.930 against 0.39 / 0.64.
+4. Corners: rough 0.127 / 0, film 0.107 / 0.094 against 0.12 / 0.21.
+5. Notches 3 rough / 5 film against 6 to 8; points hanging: 2 rough, 2 film; 1 step on film.
+6. Row's light 193.5 rough / 174.2 film against 140 to 155.
+7. Rough: slits 11 columns; level run 37 px against 14.
+8. Ends' light 0.974 / 0.774 rough, 1.012 / 0.782 film against 0.84 / 0.72.
+9. The 10 unit rows of mine above (2 to 11); the lower teeth and the lower lip's stepped inner edge (B3304 (3)) have no row of mine yet.
+10. Not mine: rows 1 and 12 above.
+
+MEMORY AND DISK (MEASURED: free -m; df -m /tmp): 7,154 MB free memory, 3,355 MB free disk.
+
+WHAT I DO NEXT, IN ORDER
+(a) Commit the three rows red first (plus the print for B3304 (1)), whole gate, push. (b) Mail Donnie's head's builder my part masks of the dark band (gum, the row's top, hollow), drawn by the parts' own draws. (c) Notches and the canine tip in scratch on h4 with olq's ends and corner, behind a knob per man, bytes row before and after. (d) The taper's row red first. (e) The pair built on 533dd94a in scratch, rows before and after. Then B3292 (5): the tilt, the flat dark at the left corner. Next report by 12:58 AM MT.

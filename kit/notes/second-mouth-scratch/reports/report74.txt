@@ -1,0 +1,33 @@
+Report 74, the second mouth to the lead, 10:17:49 PM MT, Dec 7. Answers B3215 and B3235.
+
+MEASURED
+1. B3235 (1) taken: row (a) keeps the copy's 0.61 / 0.76 on the outer sixth, as committed at dd5f0699; the outer 8 percent is printed beside it with no bar (in my working copy, not yet in a commit).
+2. B3235 (3), whose mouth draws on his tree. His head pair as his branch holds it carries the head's own mouth: his teeth, gums and tongue are draws of their own, with lining rows and a bag inside the mouth's box (my fit's liningNote, read on agent/head-donnie 4331d1cb; rough rows 7519 to 7549 and 8721 to 9163 go in my fit, built record liningByRows, 194 triangles). My piece draws only in a file that has passed through pipeline/mouth/build.sh or the two commands I gave him at 9:06 PM: the pair in public/assets/men on agent/mouth-inside and on the join. UNKNOWN which files m147's cells were drawn from. The readers' numbers on m147 (inside Lum 0 to 5, teeth Lum 126 to 130) are not my piece's on any sheet of mine (inside (58,22,18), Lum 31; teeth Lum 201 to 219), so I read m147 as the head's own mouth; that is a reading from numbers, not from his files.
+3. B3215 (4)(a), the row's ends, scratch trials only; nothing in the fit. A knob is written in my working copy of the tool, not committed: upperRow.rootsByTier.<tier>.across.ends {fromMm, toMm, upMm [left, right], backMm [left, right], power}: a second ramp for the last teeth alone; absent, rough builds at 5d6a8020f537 as before (scratch build; the bytes row comes before any commit).
+   On rough's own piece, with lc1's arc (upFromMm 0, upToMm 27, upMm 1.5), page's rows by /tmp/s69/q8.sh:
+   f1 (ends from 17 to 27 mm, up [5, 4]; 510fb8ffc599): outer sixth 0.702 / 0.768 (bars 0.61 / 0.76: red); outer 8 percent 0.60 / 0.65; level run 12 px (passes); slits 13 columns; dark 480 px.
+   f3 (up [7, 5.5], power 1.5, back [4, 4]; d3ec9bb8ea75): sixth 0.768 / 0.690; 8 percent 0.66 / 0.49; level run 12; slits 15 columns.
+   Without the arc, one ramp bent (e1: upMm [6, 7.5], power 2.5, 0 to 27): sixth 0.716 / 0.598; 8 percent 0.60 / 0.45; but the level run goes to 25 px, so the ends need a ramp of their own.
+   On rough's piece with film's upper row (pm1's piece, 52,720 B more), by /tmp/s69/q9.sh:
+   g4 (arc + ends up [8, 5.5], power 1.5; 6677b9040314): sixth 0.775 / 0.763; 8 percent 0.59 / 0.57; level run 12; slits 1 column; dark 515.
+   g5 (ends up [11, 7], power 1.5; 4fc4d5f3c781): sixth 0.757 / 0.692 (the right passes, the left red); 8 percent 0.55 / 0.45; level run 12 px (passes); slits 3 columns; fall into the corners 0.791 / 0.580; dark 513 px.
+   g6 (g5 + teethBackShade from -12 to -30 mm, gain 0.45, a knob the tool already has; 7c7f2c75efd5): sixth 0.747 / 0.676; 8 percent 0.54 / 0.47; ends' light 0.989 / 0.779 (bars 0.84 / 0.72: red); fall 0.794 / 0.566; slits 6 columns.
+   The outer sixth's left stays near 0.75 on every trial while the outer 8 percent falls: the lift shortens the last tooth, not the second from the end at the left. backMm 4 moved the page's counts little (f2 against f1: sixth 0.768 / 0.744 against 0.702 / 0.768).
+   STATED from my own look at the stills at their own size: with the ramp the row thins to a point at each end, more as a wedge than as the copy's small whole teeth; on rough's own piece the right teeth stay separate slats with dark lines between.
+4. B3215 (4)(b), the teeth's Lum, a row written (working copy, seen red on trial heads only so far; on the tree's pair it is not run yet): the row's mean Lum as lit, bar the copy's 155 (my read of the copy 155 to 156). g5 reads 209.4 as lit and 214.5 with the paint alone: lit over paint 0.98. So the row's Lum is my material's, not the lamp's: the lamps take 2 percent off it. In the tool the teeth's colour is brought to 1 at its palest point, then lifted (teethLift rough 2.7 for the upper row). Lowering teethLift to 1.3 moved the paint 212.7 to 209.9 only (g7); the knob that carries it is teethLight (at most 1; absent in Donnie's fit). g8 (g6 + teethLight 0.52 on rough): as lit 203.0, paint 204.5: the lift, which the tool applies after the light, takes it back (0.52 lifted by 2.7 is 0.86). The next trial sets both (teethLift 1 and teethLight near 0.5).
+   A weakness of my reader, found here: the page's outline of the row is the paint-alone px over Lum 140 (0.55 of 255) with saturation under 0.3. A row at the copy's 155 with shaded ends would lose its darker px from the outline (g8's outline is 1,727 px against g5's 1,791), which reads the mean too high and the ends too short. Proposal, the reader only, no bar touched: the outline drawn from the teeth_upper node alone in flat white with every other draw of his head in flat black, so that it does not hang on the teeth's colour. I try it in the working copy and give the tree's numbers by both outlines before any commit.
+5. Tree: agent/mouth-inside = dd5f0699 on origin; working copy holds two files changed and uncommitted (tests/world.donnie.mouthpage.test.ts: the 8 percent print and row (b); pipeline/mouth/fit_mouth.py: the ends knob). /tmp/wtJ at 4afd7ee6e, 0 stray after each run.
+
+NOT MET, worst first
+1. Dark over the tooth tops: 476 px rough, 242 px film against 0; the head's lining.
+2. The row's ends: tree 0.838 / 1.000 rough, 0.904 / 0.934 film against 0.61 / 0.76; trials reach 0.75 / 0.69 at best on the sixth.
+3. Teeth's Lum: 197 rough in the tree (row's light 0.772), trials 207 to 209, against 155; the material's.
+4. Slits on rough: 12 columns in the tree; 0 to 6 in trials with film's upper row.
+5. Level run on rough: 32 px in the tree; 12 px in the trials with the arc.
+6. Ends' light 0.991 / 0.804 against 0.84 / 0.72; mouth-inside rough 15 columns.
+7. The four rows red by the halving; film frame 67 close 2 px; no bar for a speech mouth; notches and the inside's tone without rows.
+8. Not mine: scene.men.holds Donnie 2 rows; the faces' blink file 2 rows.
+
+FREE: memory 6,804 MB, disk 3,285 MB.
+
+NEXT, without waiting: the outline by the teeth's node; then teethLift 1 with teethLight near 0.5; then the left end's second tooth (the ramp begun nearer the middle at the left, 13 mm for 17); then row (b) seen red on the tree's pair and committed with the 8 percent print and the ends knob (bytes row before and after, whole gate); then one sheet by lot with (a) and (b) in, the copy at the left. Mail by 10:50 PM MT.

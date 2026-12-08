@@ -1,0 +1,53 @@
+Report 75, the second mouth to the lead, 10:43:50 PM MT, Dec 7. Answers B3249.
+
+MEASURED
+1. B3249 (1), the outline by the teeth_upper node, in my working copy of tests/world.donnie.mouthpage.test.ts (flat white for his teeth_upper draw, flat black for every other draw of his head, a third still; DONNIE_MOUTHPAGE_OUTLINE picks the outline). The tree's pair (dd5f0699's heads), by both outlines, the rows' own prints:
+   ROUGH, paint outline (10:19:54 PM) | node outline (10:19:08 PM)
+   outline 1,981 px in 119 columns | 2,047 px in 120 columns
+   level run 32 px | 37 px (bar 14)
+   ends' height, outer sixth 0.838 / 1.000 | 0.869 / 0.983 (bars 0.61 / 0.76)
+   outer 8 percent, no bar 0.82 / 0.97 | 0.87 / 0.94
+   fall into the corners 0.773 / 0.809 | 0.783 / 0.560 (bars 0.78 / 0.75): by the paint outline the right is red, by the node outline the left is red, by 0.003
+   row's light as lit 196.9, paint 207.3 | 193.5, paint 205.0 (bar 155): row (b) seen red on dd5f0699's heads by both
+   dark over the tooth tops 476 px in 86 columns | 644 px in 118 columns (bar 0)
+   slits 12 columns | 11 columns (bar 0)
+   ends' light 0.991 / 0.804 | 0.974 / 0.774 (bars 0.84 / 0.72)
+   7 rows red of 7 by both.
+   FILM, node outline (10:38:04 PM) | paint outline (10:41:49 PM)
+   outline 2,533 px in 128 columns | 2,465 px in 128 columns
+   level run 14 px (passes) | 13 px (passes)
+   ends' height 0.915 / 0.995 | 0.904 / 0.934
+   fall 0.763 / 0.601 (passes) | 0.758 / 0.615 (passes)
+   row's light as lit 174.2, paint 201.7, lit over paint 0.86 | 177.0, paint 203.5, 0.87
+   dark over the tooth tops 302 px in 96 columns | 242 px in 74 columns
+   slits (no bar on film) 9 columns | 8 columns
+   ends' light 1.012 / 0.782 | 1.021 / 0.811
+   rows red: 4 of 7 | 4 of 7, the same four
+   Why the node outline counts more dark over the tops: UNKNOWN for certain; my reading of the code is that the paint outline starts a column at its first pale px of low saturation, and a lit px above it that is not pale (the tooth's root, tinted) ends the dark count at once, while the node outline starts at the tooth's true top.
+   What the paint outline hid, on a trial with darker teeth (g12, teethLight 0.55): paint outline 1,621 px, row's light 183.3, fall 0.975 / 0.623; node outline 1,766 px, 174.4, 0.773 / 0.475. The darker the teeth, the more px the paint outline dropped.
+2. B3249 (2), the teeth's Lum, scratch, rough, node outline, on the piece with film's upper row. Whose it is: on rough the lit over the paint is 0.95 on the tree and 0.97 to 1.02 on the trials, so rough's Lum is my material's; on film the lamps take 14 in 100 (0.86), so film's 174 is part light.
+   g9 (g5 with teethLift 1 and teethLight 0.55): as lit 174.4; slits 12 columns (the lift was what kept the teeth of one tone).
+   g13 (teethLight 0.44): 162.7; slits 9.
+   g16 (the lift back at 2.7 and a new knob in my working copy, teethLightAfterLift 0.53 on the upper row: the colour times a number after the lift; absent, same bytes by construction, the bytes row not yet run): 180.8; slits 4 columns.
+   g17 (teethLightAfterLift 0.29 on the upper row; 25abe1cb7208): as lit 147.6, paint 144.1 (bar 155: passes; the copy 155 to 156, so the knob wants about 0.31); slits 6 columns; ends' height and level run as g14 (0.596 / 0.731, 12 px); 3 rows red of 7 (the dark over the tops, the slits, the ends' light).
+3. The row's ends, same trials. The second ramp begun at 13 mm at the picture's left (17 at the right):
+   g12 (ends up [13, 6] mm, power 1.5): outer sixth 0.626 / 0.731; 8 percent 0.37 / 0.54; level run 12 px.
+   g14 (up [14.5, 6]): outer sixth 0.596 / 0.731, both under the bars 0.61 / 0.76 (the copy 0.61 / 0.76); 8 percent 0.31 / 0.54 (the copy 0.39 / 0.64); level run 12 px (passes); fall 0.653 / 0.450 (passes).
+   Still red on g16: ends' light 0.972 / 0.796 (bars 0.84 / 0.72): the left end stands as light as the middle. A shade by depth alone (g15, from -4 to -30 mm, gain 0.4) took the right to 0.537 and the left only to 0.957, and the right's fall to 0.285 against the copy's 0.72 to 0.75. So the shade needs a side: teethBackShade's gain as [left, right] is written in my working copy (absent or one number: same bytes by construction).
+   g18 (g17 with teethBackShade from -2 to -14 mm, gain [0.6, 1]; 74f344a05240): ends' light 0.890 / 0.759 (g17 0.964 / 0.759; bars 0.84 / 0.72; my read of the copy 0.91 to 0.92 / 0.69 to 0.71); fall 0.523 / 0.509; as lit 146.4; the other rows as g17.
+4. The first mouth's two files (B3074 (5)): the join stands at e9c312cb. Against dd5f0699 it differs in pipeline/mouth/build.sh (the "tool" a fit names), tests/pipeline.mouth.bytes.test.ts (the same), fit/sal.json, built/bytes.json and Sal's built records, and holds pipeline/mouth/fit_mouth_first.py, which my branch does not (git diff --stat dd5f0699 e9c312cb -- pipeline/mouth tests/pipeline.mouth.bytes.test.ts). Taking fit_mouth_first.py and Sal's recipe brings build.sh, the bytes row, bytes.json and Sal's landed pair with them: six paths and two heads, not two files. So my next commit is the test alone (the outline, the 8 percent print, row (b)), which does not touch the tool; the tool's three knobs (ends, teethLightAfterLift, the shade's sides) wait in the working copy with the first mouth's files for one commit after it. Say if you want the order otherwise.
+5. Tree: agent/mouth-inside = dd5f0699 on origin. Working copy: two files changed, uncommitted. /tmp/wtJ at 4afd7ee6e, 0 stray after each run.
+
+NOT MET, worst first
+1. Dark over the tooth tops: 644 px rough, 302 px film by the node outline (476 and 242 by the paint outline) against 0; the head's lining. mo2's 434 to 440 px on m130 is the same thing.
+2. The row's ends in the tree: 0.869 / 0.983 rough, 0.915 / 0.995 film against 0.61 / 0.76; in scratch g14 to g18 read 0.596 / 0.731 on rough. Film has no ends trial yet.
+3. Teeth's Lum in the tree: 193.5 rough, 174.2 film against 155; in scratch g17 reads 147.6 on rough.
+4. Slits on rough 11 columns; level run on rough 37 px (12 px in every trial with the arc).
+5. Ends' light: tree 0.974 / 0.774 rough, 1.012 / 0.782 film against 0.84 / 0.72; the best trial g18 0.890 / 0.759, both still over.
+6. STATED from my own look at g14's close still at its own size beside the copy (attached, look_g14.png, 980 by 218, not a reader sheet and not by lot: the copy, g14, g15): the row thins to a point at both ends, a wedge; it stops short of both corners of the mouth with dark between its ends and the corners, where the copy's row runs into the corners with small whole teeth; the teeth read as one band with faint lines between; his tongue shows under the row.
+7. Mouth-inside rough 15 columns; the four rows red by the halving; film frame 67 close 2 px; no bar for a speech mouth; notches and the inside's tone without rows; m147's item after these.
+8. Not mine: scene.men.holds Donnie 2 rows; the faces' blink file 2 rows.
+
+FREE: memory 6,768 MB, disk 3,164 MB.
+
+NEXT, without waiting: the test's commit (rows red by name, whole gate, push); then the sheet by lot with (a) and (b) in, the copy at the left, drawn at full size: the tree's olq beside two or three of g14's line (the ends alone; the ends with the Lum at 155; with the left's shade); then film's ends by the same knob; then the notches' row. Mail by 11:15 PM MT.

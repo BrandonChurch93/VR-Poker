@@ -1,0 +1,44 @@
+REPORT 69, second mouth's builder, 8:33:27 PM MT. On B3125. No commit and no push since f883e76f (agent/mouth-inside) and 46ea2cdb (agent/mouth-second-mouthbox, pushed 7:59 PM as B3117 said, named to the joiner). The sheet is not drawn yet; film trials are being drawn now.
+
+A. THE COPY'S TWO NUMBERS. MEASURED (python3 /tmp/slit/edge.py /tmp/don/f3copy.png 1640 440 1960 658 90 88 50 246 84; tooth = lum over 90, G over 0.72 R, B over 0.45 R; end bands = the outer 15 percent of the row's columns each side, middle = 40 to 60 percent; medians):
+- upper row x 97 to 213, 117 px wide. Side teeth's height over the middle's: left 0.47 (8.5 of 18 px), right 0.78 (14 of 18 px).
+- lower edge's rise from the end to the middle over the row's width: left 0.068, right 0.043.
+- the line the teeth meet the lip on: y 61.5, 60, 59 (left, middle, right): level to 2.5 px.
+
+B. THE SAME READER ON THE THREE COLUMNS OF m115 (close, laugh's peak). MEASURED, same command on the GL stills:
+- column 1 (cB): rough share 1.00 / 0.88, rise 0.026 / 0.026; film 1.00 / 0.90, 0.024.
+- column 3 (akr, akf): rough 0.88 / 1.00, 0.052 / 0.052; film 0.88 / 0.90, 0.047 / 0.047.
+- column 2 (cC, ai3): rough 0.71 / 0.79, 0.078 / 0.086; film 0.79 / 0.84, 0.071 / 0.079.
+No column has the copy's left share; column 2's right share is the copy's with twice the copy's rise.
+
+C. THE TRIAL (tool edit uncommitted, rough only so far; unchanged fit still to be re-read at d0c7b45e before any commit).
+One knob: upperRow.rootsByTier.<tier>.across.upMm may be [a, b], a at the picture's left and b at the right; one number is both sides as today.
+MEASURED on rough close (bash /tmp/s67/try.sh rough "<name> a b ..."; edge.py as above with box 642 443 962 661):
+- upMm [2.45, 1.0]: rise 0.069 / 0.043 (the copy's 0.068 / 0.043), share 0.76 / 1.06 (the copy's 0.47 / 0.78).
+- upMm [3.4, 2.4]: rise 0.086 / 0.069, share 0.65 / 0.88.
+- upMm [3.9, 2.8]: rise 0.095 / 0.078, share 0.62 / 0.82.
+- upMm [5.0, 2.8]: rise 0.112 / 0.078, share 0.50 / 0.82.
+- upMm [5.8, 3.0]: rise 0.129 / 0.086, share 0.38 / 0.79.
+So on this head the two numbers do not come together by the row's lift: at the copy's rise the side teeth stand 0.76 / 1.06, at the copy's share the edge rises about 0.12 / 0.086 (1.8 and 2 times the copy's).
+WHY, MEASURED by the same command: the line the teeth meet the lip on is y 85, 88, 82 in every one of these (left, middle, right): 3 px higher at the left end and 6 px higher at the right end than at the middle, where the copy's is 1.5 px lower and 1 px higher. That line is the head's lip, not the row. Yours to rule, the head builder's to move.
+A SECOND KNOB TRIED AND TAKEN OUT AGAIN: the tooth tops' shade lowered at the row's ends. MEASURED: six settings left the share at 0.71 to 0.76 / 1.06; three stronger ones blacked whole end teeth and narrowed the lit row to 101, 68 and 56 px (the copy's 117). Cause MEASURED (the listing of pipeline/mouth/built/piece.rough.npz): rough's upper teeth are 154 points; most teeth have no point between 3 and about 10 of the piece's mm, so a shade cannot end part way up a tooth. The edit is out of the tool (kept as /tmp/s67/tool_all.patch). Film has 804 points; not tried there.
+
+D. WHAT I DRAW, AND WHERE IT LEAVES YOUR WORD. You said one kind that brings both to the copy's numbers. No setting does on rough. Rather than wait, s67 will carry, beside the copy and column 3 as it is, two kinds by lot: one at the copy's rise ([2.45, 1.0] on rough) and one at the copy's share ([5.2, 3.0] on rough), each with its film twin set to the same two numbers; the record states the copy's two numbers and each kind's on both tiers. If you want one only, say which and that column is struck.
+
+E. THE ENDS' ROW (uncommitted, in tests/world.donnie.mouthpage.test.ts). MEASURED seen red laid over f883e76f (/tmp/slit/pg2.sh /tmp/slit/pg2.log; 5 red, 1 pass, 255.58 s): rough ends' light over the middle's 0.952 / 0.701 against the copy's 0.84 / 0.72 (ka7's m110 numbers: 133, 114 against 158), band heights 14.5, 17.3, middle 17.3; film 1.021 / 0.811, heights 17.9, 18.5, 19.8. It goes in with the next commit, red by name.
+
+F. CORRECTION TO REPORT 68's NEXT. I wrote that the row stops short of the mouth's corners. ka7's m110 detail (STATED by ka7) has the px short of each corner near the copy's: 16 / 14 rough and 16 / 13 film against the copy's 16 / about 20. What differs at the ends is their light and their height, which is A to C above.
+
+NOT MET, worst first:
+1. Dark over the tooth tops: 481 px rough, 242 px film on the page (copy 0). Open by name (B3125). The lifted kinds do not lower it: GL close, rough, 399 px column 3; 410 at the copy's rise; 437 to 446 at the copy's share (python3 /tmp/slit/page2.py).
+2. Side teeth: no kind has both of the copy's numbers (C).
+3. Slits on rough: page's count 19 columns, row (b) 22; the readers have s66 as m122. On the GL close still the count is 9 columns for column 3 and 7 for the kinds lifted to the copy's share.
+4. The four rows red by the ordered halving (film gum close and seat, film height from seat 0.364, rough hollow 9 px), red by name.
+5. Film G3.19.json frame 67 close: 2 px of lower teeth behind the hollow's wall.
+6. mouthbox on the join red by name until the joiner lays 46ea2cdb. UNKNOWN whether he has.
+7. Teeth lighter than the copy's (181 to 186 against 152, STATED by ka7). No bar for a speech mouth. The first mouth's two files not taken yet (they come in the commit that touches the tool).
+8. Not mine: scene.men.holds Donnie 2 rows, faces.sal-whole-blink 2 rows.
+
+Free memory 7,053 MB, free disk 3,468 MB (free -m; df -m /tmp; 8:32 PM).
+
+NEXT: read the film trials, set the film twins, draw s67 at full size with the copy at the left, key unread, and send it with its record. No commit before your word on the kind. Next mail by 9:15 PM MT.

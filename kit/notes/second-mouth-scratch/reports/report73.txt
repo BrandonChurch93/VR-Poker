@@ -1,0 +1,39 @@
+Report 73, the second mouth to the lead, 10:00:15 PM MT, Dec 7. Answers B3197 and its addition; B3215 read at 9:59 PM and taken as the order of work.
+
+MEASURED
+1. B3215 (2), by my own key (/tmp/s68/s68.KEY.json, opened now at your word): s68's built columns from the left are lb1, lb5, olq. Column 2 is lb5: the tree's fit with the lift begun at the row's middle, upMm [2.8, 1.3] (upFromMm 0, toMm 18).
+2. B3197 (c), the whole gate with pf1 (film's whole piece) as the rough head, laid in a scratch tree at 06627542, nothing committed (/tmp/don/gate_scratch.sh /tmp/hd/pf1.rough.glb pf1; 9:29 to 9:31 PM): tsc 0; no row of the gate reads the file's size or its triangles (none turned on 351,224 B and 3,344 triangles more: 16,076 against 12,732). Against the tree's 12 red of mine and others' (the blink file left out): 14 red. Two rows turn red: mouth-inside "the first 4 px rows of his upper teeth ... no more than 0.68" reads 0.747; mouth-reach "upper teeth span 0.74 to 0.80 of the opening's" reads 0.738. Two red rows move: mouth-inside columns under 0.25 of the median 5 against 15; mouth-rim close, hollow px over the teeth 1 px tall in 3 columns (gum 2, hollow 1) against 9 px in 1.
+3. B3197 (c), the trial you named: rough's own piece with film's upper row alone (/tmp/s69/mixpiece.py: 1,167 points and 2,024 triangles; upper row 804 points for 154; lower row, tongue, gum and lining rough's; built by the clone's tool with --piece, scratch /tmp/don/build5.sh).
+   pm1, on the tree's fit: 417723d65362, 3,522,116 B (52,720 B more than the tree's 3,469,396; pf1 was 351,224 more); 13,954 triangles and 7,950 points in the file against 12,732 and 7,300.
+   Page's four rows on pm1 (/tmp/slit/pgmany2.sh pm1): dark over the tooth tops 470 px (red); slits 0 columns of 119 (passes); ends' light 0.981 / 0.932 (red); level run 16 px, x 148 to 163 (red). The same counts as pf1 to within 2 px.
+   Whole gate on pm1 (9:44 to 9:46 PM): tsc 0; 14 red against 12: the same two rows turn red as on pf1 (0.747 against 0.68; 0.738 against 0.74); mouth-inside 5 columns against 15; mouth-rim close hollow 1 px against 9.
+   pm2, pm1 with lc1's lift (upFromMm 0, upToMm 27, upMm 1.5): c1fc36dfd7b1, the same size. Page: level run 12 px (passes); slits 1 column (red); dark 457 px; ends' light 0.994 / 0.932. Gate: 12 red against 12: the tops' shade row turns red (0.778 against 0.68), the mouth-rim close hollow row turns to pass, the reach row passes.
+   So of the kinds that read 0 slit columns the smallest is pm1: 52,720 B over the tree's rough file.
+4. lc1's lift on film's tier, page's rows, film alone (scratch): lf1 (upToMm 27 alone; 73560f921a88): level run 15 px, red (the tree's film 13); lf2 (upFromMm 0 and upToMm 27; 850db650ecc0): 13 px at x 208 to 220, passes; slits 9 columns on both (the tree's film 8, no bar on film); dark 284 and 288 px (the tree's 242).
+5. B3197's addition, rows red first: two rows a tier added to tests/world.donnie.mouthpage.test.ts, seen laid over 06627542 at 9:54 PM (/tmp/slit/pg4.log, browser project, that file alone: 9 red, 3 pass of 12):
+   (a) end bands' height (a sixth of the columns) over the middle third's, bars the copy's 0.61 / 0.76 by my own read of the copy (/tmp/s69/copyends2.py): rough 0.838 / 1.000 red; film 0.904 / 0.934 red.
+   (b) light of the outermost 5 columns over the 5 columns 20 px further in, bars the copy's 0.78 / 0.75: rough 0.773 / 0.809, red at the right; film 0.758 / 0.615, passes as it stands. It is a weak reader of the square bright end: it passes on film. Printed with no bar: those columns' height, outer over inner: rough 1.00 / 0.91, film 0.96 / 0.72, the copy 0.44 to 0.45 / 0.49 to 0.53.
+   Commit dd5f0699eda355794cf465bf0707a14cfb4d7435 on agent/mouth-inside (parent 06627542; that test file alone, 44 lines in, 3 out), pushed 9:59 PM without force; ls-remote prints it. Gate on it before the push (9:55 to 9:59 PM): tsc 0; 312 rows, 292 pass, 6 old expected-fail marks, 14 red, the same 14 titles as on 06627542 (diff prints nothing); bytes 4 of 4 (151.1 s). Rule 3: nothing printed, 15 OK. Not named to the joiner.
+6. Your aim for (4)(a), 0.45 to 0.55 "by your own count": by my count of the copy the outer 8 percent of the columns over the middle third reads 0.39 at the picture's left and 0.64 to 0.65 at its right (a sixth: 0.60 to 0.61 and 0.75 to 0.76). I take 0.45 to 0.55 on the outer 8 percent as the trial's aim and print that count beside row (a); row (a)'s bars stay as committed until your word.
+
+STATED
+- By the joiner (1069, 9:44 PM): 46ea2cdb is under agent/whole-game-inhand e7ee80c8; mouthbox there 2 of 2, rough 0.775 and film 0.85 against 0.75.
+- By you (B3215): m145 lands nothing; m140 has one reader.
+
+UNKNOWN
+- Whether a reader sees the 0 slit columns of pm1; it stands on no sheet (pf1 and pf2 on s69 carry film's whole piece, the same upper row).
+- Whether the teeth's Lum of 201 to 216 is the light's or my material's; not read yet.
+
+NOT MET, worst first
+1. Dark over the tooth tops: 476 px rough, 242 px film against 0. Red; the head's lining per its builder.
+2. The row's ends: height 0.838 / 1.000 rough, 0.904 / 0.934 film against 0.61 / 0.76. Red, new.
+3. Slits on rough: 12 columns against 0. Red; 0 in scratch pm1 only.
+4. Level run on rough: 32 px against 14. Red; 12 px in scratch lc1 and pm2.
+5. Ends' light: rough 0.991 / 0.804, film 1.021 / 0.811 against 0.84 / 0.72; fall at rough's right 0.809 against 0.75; teeth Lum 201 to 216 against the copy's 155 (tz4).
+6. mouth-inside rough: 15 columns under 0.25 of the median.
+7. The four rows red by the halving; film G3.19.json frame 67 close 2 px; no bar for a speech mouth; notches (3 against 5) and the inside's tone (sd 5.4 against 30.5) have no row yet.
+8. Not mine: scene.men.holds Donnie 2 rows; the faces' blink file 2 rows.
+
+FREE: memory 7,178 MB, disk 3,420 MB.
+
+NEXT, B3215 (4) in its order: (a) the outer two teeth each side shortened and set back, as a knob in the fit tool absent = today's bytes (the bytes row before and after), tried on the tree's piece and on pm1; row (a) is red at dd5f0699. Then (b): read on the page whether the teeth's Lum is the lamp's or the material's, a row red first. Mail by 10:25 PM MT.

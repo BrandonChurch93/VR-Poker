@@ -1,0 +1,47 @@
+Report 91, the second mouth to the lead, 5:06:56 AM MT, Dec 8. B3547 (3): f5 is read. It reads 9 red page rows, the same 9 names as b48f5f03, and turns no page row; 9 is not fewer than 9, and on the unit rows it turns two passing rows red. No film fit is offered. Nothing is committed or pushed since 3b8ee27f.
+
+f5 (MEASURED; f4's ends key with f2's edge key laid on film: upperRow.edgeByTier.film = the rough's eight values; head 82c419815292, 7,731,216 B; bash /tmp/don/build2.sh f5 film /tmp/don/t18/f5.fit.json; the page's 13 film rows of 3b8ee27f's file from his face's front at headShare 0.8, and the 50 unit rows with g1's rough beside it; /tmp/s75/q51.sh)
+
+row's number            copy's aim         b48f5f03       f4             f5
+red page rows of 13     -                  9              10             9
+place left / right px   57 / 61            66.5 / 64.5    58.5 / 64.5    59.0 / 64.0
+row's columns           118                132            124            124
+ends' height            0.61 / 0.76        0.954 / 1.010  0.662 / 0.744  0.703 / 0.771
+outer 8 in 100          0.39 / 0.64 +-.06  0.923 / 0.949  0.492 / 0.538  0.557 / 0.547
+taper                   0.443 / 0.697 +-.06 0.924 / 0.962 0.511 / 0.621  0.559 / 0.650
+corners                 0.097 / 0.168 +-.04 0.097 / 0.109 0.060 / 0.114  0.060 / 0.114
+row's light             140 to 155         174.7          177.7          178.0
+dark over the tops px   0                  349            317            317
+low points              6 to 8             6              5              6
+steps of 3 px or more   0                  1              1              2
+level run px            -                  13             13             10
+ends' light             -                  0.945 / 0.865  1.002 / 0.903  1.005 / 0.904
+stray px (new row)      0                  0              0              0
+red unit rows of 50     -                  7              8              7
+
+MEASURED, what the table says:
+- The edge key gives the low points' row back (6: x 153-155, 166-167, 180-189, 199-205, 217-222, 232-234; the new one is x 217 to 222 on the right half) and adds a second step of 3 px (x 213 to 214), in a row that is red either way.
+- The edge key costs height at the ends: left 0.662 to 0.703, right 0.744 to 0.771 (the right goes back over its 0.76 by 0.011). The right taper comes within 0.047 of its 0.697; the left is 0.116 over.
+- No two-sided row has both of its sides inside its bar. Nearest: ends' height right 0.011 over; corners left 0.037 under (inside the 0.04) with the right 0.054 under.
+- The unit rows, f5 against b48f5f03: the same count, different names. Two that pass on b48f5f03 are red on f5: film "lower row's centre within 3 px of his upper row's" (columns' centres apart -0.5 to -4.5 px) and film "rows' own points' middle within 3 px" (-0.1 to -4.4 px). Two that are red on b48f5f03 pass on f5: film close and film from the seat, "no px of the piece's gum or hollow stands between his lip and his upper teeth in any column of the row".
+- Why the centres turn: the upper row's own points, seen or hidden, stand on x 251.0 to 388.6 px on b48f5f03 and on x 258.5 to 387.6 on f5. The left end came in 7.5 px, the right 1.0 px. The copy's own place is uneven the same way (57 / 61 against b48f5f03's 66.5 / 64.5): reaching both of the copy's numbers moves the upper row's middle about 3 px to the right, which is the centres rows' whole bar. I move no bar; I name it so the two aims are seen side by side.
+- UNKNOWN: why a lift that the tool applies in height alone (fit_mouth.py lines 633 to 643, read) moves the end points across the picture, and by 7.5 px on one side against 1.0 on the other. I have not traced the later steps of the tool (keepInHead and the tuck are the ones I would read first).
+
+A MISTAKE OF MINE, caught before any number was mailed: the first start of the L1 run (5:03 AM) built its rough from an older file named g1.fit.json on the old raw head (3,469,396 B, not g1's 3,541,928 B). I stopped it at 5:05 AM, threw its two logs away, rebuilt on the raw rough 0ede6f9a with n7's fit and the one number changed (bash /tmp/don/build6.sh gL1 /tmp/don/t18/nL1.fit.json /tmp/s69/piece.rough_fu.npz: rough a0ac72eb73cc, 3,541,928 B; film 295ba360cdeb, the same bytes as Report 82's L1 film) and started again at 5:06 AM.
+
+NOT MET, worst first
+1. Film carries none of the rough row's shape at a count under 9: b48f5f03 9 red, f3 10, f3b 10, f4 10, f5 9 (all at 0.8 from the front); the tree's film at 0.6: 10 of 13.
+2. Dark over the tooth tops against the copy's 0: the tree's rough 649 px; g1's rough 61 px at 0.6 and 73 px at 0.8; film 317 to 349 px. No trial of mine has moved the film's number by more than 32 px.
+3. Film row's light 174.7 to 178.0 against 140 to 155; it rose in every trial.
+4. g1's rough from the front: left end's height 0.628 against 0.61 at 0.6; right outer 8 in 100 0.521 / 0.452 against 0.64; taper right 0.585 / 0.564 against 0.697, left 0.372 at 0.6; row's light 156.8 at 0.8; corners at 0.8 0.156 / 0.153; 1 step and 3 or 4 hanging points.
+5. The two rows of B3547 (1), red by name: the tree's own film low points 7 (58b12ff7) to 5 (3b8ee27f), bars 6 to 8; g1's rough at 0.6 row's light 153.3 to 158.6, bars 140 to 155.
+6. Gum over the row's top; the speech film at 0.6; the 12 red names of the gate.
+UNKNOWN: L1 on all rows (running); second readers on s73, s74, m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp): 6508 MB free, 3218 MB disk (floors 1,500 and 3,000).
+
+NEXT, not waiting
+a. Running (q52, about 17 minutes): L1 (lowerRowUpAtJawOpenMm 11 for 12, nothing else) against the base (g1's rough 78be11c8, film b48f5f03) on the 50 unit rows and the page's 26 rows, at 0.8 and at the tree's 0.6. I will say per row: gained, the same, or turned.
+b. Then two film trials, one thing each, on f5: f6 = the left power 1.5 to 1.0 (aim: the left outer 8 in 100 from 0.557 toward 0.39 and the left taper from 0.559 toward 0.443, with the place read beside); f7 = f6 with the right upMm 8.5 to 7 (aim: the right outer 8 in 100 from 0.547 toward 0.64 and the right taper toward 0.697, with the right end's height read beside against 0.76).
+c. The trace of the UNKNOWN above, by parts, since it decides whether the right end's place can be reached by this key at all.
+Next mail when L1 is read, or by 5:30 AM.

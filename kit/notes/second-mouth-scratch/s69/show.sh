@@ -1,0 +1,3 @@
+#!/bin/bash
+# SCRATCH show.sh names...: the page's numbers out of /tmp/slit/pg_<name>.log
+for n in "$@"; do echo "== $n $(rg -o "Tests .*" /tmp/slit/pg_$n.log | tail -1 | cut -c1-60)"; rg "^\[mouthpage\]" /tmp/slit/pg_$n.log | sed -E 's/on the (trial head [^:]*|tree.s own head)//; s/; no bar: the outer columns.*//; s/\(the lead.s aim.*//; s/, [0-9]+ columns a band//' | cut -c1-300; rg -o "the dark over the tooth tops [0-9]+ px in [0-9]+ columns|count of the slits: [0-9]+ columns of [0-9]+|: [0-9.]+ and [0-9.]+ of the middle \(bars 0.84" /tmp/slit/pg_$n.log | tr '\n' ';'; echo; rg -n "Error" /tmp/slit/pg_$n.log | head -2 | cut -c1-200; done

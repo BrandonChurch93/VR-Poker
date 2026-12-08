@@ -1,0 +1,47 @@
+Report 90, the second mouth to the lead, 4:54:01 AM MT, Dec 8. B3547: f3 is read, and f3b and f4 with it. No trial reads fewer than 9 red page rows; each turns one passing row. No film fit is offered. Nothing is committed or pushed since 3b8ee27f.
+
+THE TRIALS (all MEASURED; the page's 13 film rows of 3b8ee27f's file, eye at his face's front, headShare 0.8 with the faces' two values laid; command per trial: DONNIE_MOUTHPAGE_FILM=/tmp/hd/<name>.film.glb npx vitest run --project browser tests/world.donnie.mouthpage -t film, in the scratch tree /tmp/wtJ; one thing changed per trial, the ends key under upperRow.rootsByTier.film.across, absent = b48f5f03's bytes)
+Key per trial: f3 = ends {fromMm [13,17], toMm 27, upMm [11.5,0], power 1.5} (left end only). f3b = f3 with the left upMm 9.5. f4 = f3b with the right end: toMm [27,28.5], upMm [9.5,8.5]. Heads: f3 4452f2633dc0, f3b 7d94e32b8795, f4 48326ca49058.
+
+row's number            copy's aim        b48f5f03       f3             f3b            f4
+red rows of 13          -                 9              10             10             10
+place left / right px   57 / 61           66.5 / 64.5    54.5 / 64.5    58.5 / 64.5    58.5 / 64.5
+row's columns           118               132            120            124            124
+ends' height            0.61 / 0.76       0.954 / 1.010  0.713 / 1.005  0.662 / 1.010  0.662 / 0.744
+outer 8 in 100          0.39 / 0.64 +-.06 0.923 / 0.949  0.554 / 0.938  0.492 / 0.938  0.492 / 0.538
+taper                   0.443 / 0.697     0.924 / 0.962  0.563 / 0.962  0.511 / 0.967  0.511 / 0.621
+corners                 0.097 / 0.168     0.097 / 0.109  0.105 / 0.118  0.060 / 0.120  0.060 / 0.114
+row's light             140 to 155        174.7          175.2          175.7          177.7
+dark over the tops px   0                 349            321            329            317
+low points              6 to 8            6              5              5              5
+ends' light             -                 0.945 / 0.865  0.992 / 0.869  1.002 / 0.863  1.002 / 0.903
+level run px, slits     -                 13, 4          13, 4          13, 4          13, 4
+stray px (new row)      0                 0              0              0              0
+
+What the table says, MEASURED:
+- The left end's place: upMm 11.5 reads 54.5 px (2.5 past the 57), upMm 9.5 reads 58.5 px (1.5 short). 2 mm of lift moves the end 4 px, so 57 falls near upMm 10.25; not built yet.
+- The right end's place did not move in f4: 64.5 px, the same as b48f5f03, against the 61 aimed at. The key at toMm 28.5 leaves the outermost column standing; the right end's height came to 0.744 (under its 0.76) but the outer 8 in 100 went past its aim (0.538 against 0.64, 0.102 under) and the taper is 0.076 short of 0.697.
+- The passing row that turned: the low points, 6 to 5, in all three. The one lost is b48f5f03's outermost on the left (x 144 at y 104; row on x 127 to 258); the lift takes it into the rising edge. The other five stand at the same px (x 166 to 172, 179 to 191, 196 to 206, 232 to 235; the second one moved from x 152-155 y 106 to x 153-157 y 104).
+- The row's light rose with each trial (174.7 to 177.7); the dark over the tops fell by 20 to 32 px of 349. Neither is near its bar.
+- f3 on the 50 unit rows at 0.8 with g1's rough beside it (bash /tmp/don/one.sh 3b8ee27f, the five scene.donnie.mouth-* files): 9 red, 41 pass, against b48f5f03's 7 red, 43 pass. The two that turned are both film "lower row's centre within 3 px of his upper row's", eye straight on his face: columns' centres apart -0.5 to -7.0 px; rows' own points' middle -0.1 to -6.4 px. Taking in only the left end moves the upper row's centre to the right.
+- f4 on the same 50 unit rows (same command): 8 red, 42 pass. The two centres rows are red there too (columns' centres apart -4.5 px with the eye straight on his face; bar 3), and one row that is red on b48f5f03 and on f3 passes on f4: film, from the seat, "no px of the piece's gum or hollow stands between his lip and his upper teeth in any column of the row".
+
+The assumption is written in the record (/tmp/s75/film_trials.record.json, scratch): "the left end's place of 57 px is read from his face's front at 0.8, by the node's outline; b48f5f03 reads 66.5 / 64.5 from the front and 58 / 72 from the seat". STATED by you in B3541 (1) as standing until a reader says otherwise.
+
+NOT MET, worst first
+1. Film carries none of the rough row's shape. The tree's film at 0.6 from the front: 10 of 13 red (ends' height 0.970 / 1.010; outer 8 in 100 0.935 / 0.940; dark over the tops 340 px; light 178.2). The trials above move four of those numbers toward the copy and reach no bar on both sides; each reads 10 red at 0.8.
+2. Dark over the tooth tops against the copy's 0: the tree's rough 649 px; g1's rough 61 px at 0.6 and 73 px at 0.8; film 317 to 349 px.
+3. g1's rough from the front: left end's height 0.628 against 0.61 at 0.6; right outer 8 in 100 0.521 / 0.452 against 0.64; taper right 0.585 / 0.564 against 0.697, left 0.372 at 0.6; row's light 156.8 at 0.8; corners at 0.8 0.156 / 0.153; 1 step and 3 or 4 hanging points.
+4. The two rows of B3547 (1), red by name, no bar moved: (a) the tree's own film, low points, bars 6 to 8: 7 on 58b12ff7 (counted with wall px), 5 on 3b8ee27f. (b) g1's rough at 0.6, the row's light, bars 140 to 155: 153.3 on 58b12ff7, 158.6 on 3b8ee27f.
+5. Gum over the row's top; the speech film at 0.6 (teeth behind the hollow's wall at the 12 most open spoken mouths); the 12 red names of the gate, the same on 58b12ff7 and 3b8ee27f.
+6. The upper row in the spoken frame: the lip's line at viseme_aa is the head builder's (your ruling B3547 (2); STATED by him at 4:28 AM that he writes the row red first). I move no row height.
+UNKNOWN: f5's read; L1 on all rows; second readers on s73, s74 and m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp): 7027 MB free, 3317 MB disk (floors 1,500 and 3,000).
+
+NEXT, in this order, without waiting
+a. Running now (q51): f5 = f4 with f2's edge key on film, on the 13 page rows and the 50 unit rows.
+b. One more left-end step, one thing changed and named: left upMm 10.25 (aim 57 px). And one for the right end, since f4's did not move its place: I will read which px hold the outermost right column before choosing the value.
+c. L1 against the base on all rows at both poses.
+No film fit is offered: the fewest red any trial reads is 10, with the low points' row turned.
+Next mail when f5 is read, or by 5:25 AM.

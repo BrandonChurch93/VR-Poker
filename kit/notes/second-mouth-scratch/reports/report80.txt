@@ -1,0 +1,56 @@
+Report 80, the second mouth to the lead, 12:54:33 AM MT, Dec 8. On B3314. No picture attached (nothing drawn for readers).
+
+1. ROW (3) AS RULED (B3314 (1), (2)); NOTHING PUSHED YET
+- The commit I made after Report 79 with the 0.12 / 0.21 bars (90cbf566, local only) is NOT pushed and will not be: MEASURED, its gate read "tsc exit 1" (/tmp/don/gate.out; a type of my own in the test file), and your bars changed before it left my machine. agent/mouth-inside on origin is still 0ddba990310509d2f92a19dfe76ac361edc92d29.
+- In the working tree now: bars 0.097 left and 0.168 right, each within 0.04, at DARK 70; the guard as its own count in the same row (the row's width over the mouth's width within 0.04 of the copy's 0.735 = 118 of 160.5 px, MEASURED by /tmp/s69/gap3.py 70 6); the gaps printed at cuts 60, 70 and 80 for the copy and the build. tsc on the file: exit 0 (MEASURED: npx tsc --noEmit -p . in the scratch tree with the file laid over 0ddba990).
+- MEASURED red first on 0ddba990's pair (/tmp/s69/q21.sh, log /tmp/slit/pg_P.log; 22 rows, 19 red, 3 pass):
+  rough: gaps 16 and 0 px of a mouth of 126 px: 0.127 left (inside its band), 0 right (RED); the row 0.873 of the mouth against 0.735 (RED). Gaps by cut: 16 and 0 at 60, 16 and 0 at 70, 16 and 1 at 80.
+  film: 0.107 left (inside), 0.094 right (RED); the row 0.799 of the mouth (RED). Gaps by cut: 17 and 15 at 60, 17 and 15 at 70, 17 and 17 at 80.
+  the copy by the same rule: 14.5 and 0 px at 60, 15.5 and 27 at 70, 16.5 and 30.5 at 80.
+  Notches: rough 3, film 5 (bars 6 to 8), RED. Steps and points: rough 0 and 2, film 1 and 2, RED.
+
+2. THE FLAT BLACK (B3314 (4))
+- MEASURED (the same run): the dark inside of his mouth on the page (the px under Lum 70 that hang together with the px straight under the row's middle column) is 4,539 px on rough and 4,413 on film, and 0 of them stand at exactly 0, 0, 0: a share of 0.000 on both tiers. The 470 and 472 px of the box at 0, 0, 0 that I mailed in Report 79 are NOT in his mouth's inside; they lie elsewhere in the box.
+- MEASURED by the parts' own draws (a fourth picture in the same test, every draw of his head flat in a colour of its own, the head's points by their _PART; run /tmp/s69/q22.sh Q on 0ddba990's pair, log /tmp/slit/pg_Q.log): the 470 (rough) and 472 (film) px at 0, 0, 0 are "none of his head's draws" on both tiers: no part of mine and no part of his head stands there. The dark inside is, rough: hollow 3,244 px, skin 875, tongue 334, another draw of his head 66, upper teeth 20, gums 0; film: hollow 3,526, skin 498, tongue 325, another draw 49, upper teeth 15, gums 0. Its median colour as lit: 62, 22, 18 on rough and 62, 21, 19 on film, against the copy's 56, 18, 17 (STATED by the readers); tz4 on m166 reads the cells' inside as (62, 21, 18), Lum 29.7, the same within 1.
+- So by your rule it is not my hollow's paint that is black, and inside the mouth there is no hole either: the hollow is drawn there, dark red. UNKNOWN where in the box the 470 px lie and what stands there (not his head: his body, the room or nothing); I add their place to the print in the commit and mail the mask to the head's builder if they touch his head. No row for the hollow's colour is written, since the black is not the hollow's; say if you want one all the same (the hollow's median 62, 22, 18 beside the copy's 56, 18, 17).
+- So on the page, from the seat's eye close, I do not find the readers' flat black inside on my tree's pair. UNKNOWN: with which drawer and lamps the sheets m165 and m166 were drawn (STATED by you: by Donnie's head's builder, from his two rough head files, which carry no piece of mine); if his drawer has no lamp in the mouth, 0, 0, 0 there is the drawer's, not the page's.
+
+3. ONE FILE, NOT TWO (B3314 (6)): MY ROWS ON 93f15389
+- MEASURED on my machine (git archive b932b68c4cbb736c62e4eb6b98cc6ed4ce33bf18 pipeline/mouth | tar -x -C /tmp/mb; /tmp/mb/pipeline/mouth/build.sh donnie 533dd94a12e409a3e3535385b598734355a56900; sha256sum): rough 93f15389da907dfbea823c77878ddb1c9781d8da301b0c17d63806c468d47490, 3,489,208 B, the sha256 the head's builder mailed at 12:33 AM. The same with my tip's pipeline/mouth: rough b1bfea9198d4..., film 0ba0ebb8a0e9... (from his film c79d6710).
+- MEASURED (page rows, rough, logs /tmp/slit/pg_P.log, pg_mcP.log, pg_mbP.log). Three rough files: A = my tree's (5d6a8020, my tip's fit on his older rough 90406a6d); B = b1bfea91 (my tip's fit on his landed rough 6387c977, no fit change); C = 93f15389 (b932b68c's fit on 6387c977, the one file).
+  dark over the tooth tops (copy 0):      A 644 px in 118 columns | B 135 px in 73 | C 305 px in 73
+  row's light (140 to 155):               A 193.5 | B 193.8 | C 164.5
+  slits, columns under 0.8 (0):           A 11 | B 11 | C 23
+  ends' height (0.61 / 0.76):             A 0.869 / 0.983 | B 0.853 / 0.858 | C 0.923 / 0.811
+  outer 8 in 100 (0.39 / 0.64):           A 0.869 / 0.943 | B 0.822 / 0.782 | C 0.862 / 0.781
+  fall of light into corners (0.78/0.75): A 0.783 / 0.560 RED | B 0.771 / 0.555 pass | C 0.650 / 0.398 pass
+  ends' light (0.84 / 0.72):              A 0.974 / 0.774 | B 0.986 / 0.788 | C 0.895 / 0.636 (C's right inside its bar, left not)
+  level run (14 px):                      A 37 | B 37 | C 37
+  notches (6 to 8):                       A 3 | B 3 | C 4
+  points of 4 columns or fewer (0):       A 2 | B 2 | C 2; steps of 3 px (0): 0 | 0 | 0
+  corners (0.097 / 0.168):                A 0.127 / 0 | B 0.113 / 0 | C 0.151 / 0
+  row over mouth (0.735):                 A 0.873 | B 0.887 | C 0.849 (C's row as lit breaks off at x 179 of the box: 79 px wide, its right teeth under Lum 100)
+  rows red of 11:                         A 11 | B 10 | C 10
+- So his landed rough takes the dark over the tooth tops from 644 px to 135 under my tip's fit and to 305 under b932b68c's; under b932b68c's fit the row is darker (164.5) and has 23 slit columns. Film under my tip's fit on his c79d6710 reads as my tree's film within 1 px on every count (dark 301 against 302; corners 0.102 / 0.089 against 0.107 / 0.094).
+- NOT DONE: the gate's unit rows (mouth-rim, mouth-rows, mouth-inside, mouth-speech) on 93f15389; they read the tree's files, so they need the file laid in a scratch tree. Next after the commit.
+- Answered to the head's builder at 12:38 AM (his two questions): the join's build is b932b68c's by your B3314 (6); for the bytes row's one readAt a commit of his holding the raw pair (film 657a61c8, rough 6387c977) under public/assets/men needs no change to build.sh or the row, a readAt per tier changes both of the join's files; which one is the joiner's and yours to say.
+
+4. THE NOTCHES' KNOB, WRITTEN, NOT YET BUILT
+- In the working tree, not committed: pipeline/mouth/fit_mouth.py gains upperRow.edgeByTier.<tier> {underMm, teeth, tipMm, level, notchMm, wideMm}: tooth by tooth (a tooth is one joined part of the piece's upper row: MEASURED 12 on both tiers), the edge's points are (tipMm) held to no more than t under their tooth's own edge, so the canine's one point is a tip as wide as the tooth; (level) lifted by their tooth's mean lift, so an edge that rises toward the ends rises tooth by tooth; (notchMm over wideMm) raised where two teeth meet. No fit names it. UNKNOWN until built: any count. The bytes row before and after comes with its commit.
+- Base in scratch: h4 on the mixed piece, as you ruled.
+
+NOT MET, WORST FIRST
+1. Dark over the tooth tops: 644 px rough / 302 film on my tree's pair; 135 px on his landed rough under my tip's fit, 305 on the one file; the copy 0. The head's builder's; I open no trial.
+2. The ends do not thin: 0.869 / 0.983 rough, 0.915 / 0.995 film against 0.61 / 0.76; outer 8 in 100 against 0.39 / 0.64; the taper's row on tenths is not written yet.
+3. Corners: right gap 0 px rough, 15 px film against the copy's 27; the row fills 0.873 / 0.799 of the mouth against 0.735.
+4. Notches 3 / 5 against 6 to 8; 2 points hanging on each tier; 1 step on film.
+5. Row's light 193.5 / 174.2 against 140 to 155.
+6. Rough: slits 11 columns; level run 37 px against 14.
+7. Ends' light 0.974 / 0.774 rough, 1.012 / 0.782 film against 0.84 / 0.72.
+8. My 10 unit rows red by name (Report 79, rows 2 to 11); the lower teeth and the lower lip's stepped inner edge have no row of mine.
+9. The part masks of the dark band are not mailed to the head's builder yet.
+
+MEMORY AND DISK (MEASURED: free -m; df -m /tmp): 7,188 MB free memory, 3,269 MB free disk.
+
+WHAT I DO NEXT, IN ORDER
+(a) Commit the test (rows (1) to (3) with your bars, the guard, the prints), whole gate, push. (b) The part masks to the head's builder, from the same fourth picture; my second mail to him with the rows on 93f15389 (he has pushed agent/head-donnie-join-rough-mouth at dcc8bd3f with that file and waits for it to name the joiner; STATED by him 12:49 AM), page rows now, unit rows when read. (c) The notches' knob built in scratch on h4, rows read; bytes row before and after; its commit only with the gate. (d) The taper's row on tenths, red first, the copy by my own read beside it. (e) The unit rows on 93f15389. Next report by 1:28 AM MT.

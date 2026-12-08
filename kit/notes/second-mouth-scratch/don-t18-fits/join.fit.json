@@ -1,0 +1,290 @@
+{
+ "man": "Donnie",
+ "scale": 1.25,
+ "origin": [
+  0.0,
+  -0.0908,
+  0.0255
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  -2,
+  -4
+ ],
+ "lowerFollowsLip": 0.0,
+ "seat": {
+  "yawDegrees": 46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Donnie's mouth [0.859,1.23,0]; he faces -x, so the eye is 46 degrees to his left"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "jawOpen": 0.5,
+   "browOuterUpLeft": 0.4,
+   "browOuterUpRight": 0.4,
+   "browInnerUp": 0.4
+  },
+  "smile": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  }
+ },
+ "mouthBoxMm": [
+  -48,
+  -116,
+  -5,
+  48,
+  -66,
+  45
+ ],
+ "film": {
+  "liningRows": [
+   [
+    18675,
+    18945
+   ],
+   [
+    19251,
+    26531
+   ]
+  ],
+  "dropNodes": [
+   "gums",
+   "teeth_lower",
+   "teeth_upper"
+  ]
+ },
+ "rough": {
+  "liningRows": [
+   [
+    7519,
+    7549
+   ],
+   [
+    8721,
+    9163
+   ]
+  ],
+  "liningRowsNote": "rough: the rows 7632 to 8721 (his 'lining') stay. Inside the mouth's box they are 46 triangles along the lip line (y -90.6 to -88.2 mm, z 21.5 to 31.4), none of them reaching from the upper lip to the lower (jawOpen's step differs by under 8 mm across each), in the skin's own colour; they close two slits in the lips' skin (a ring of 20 points in the upper lip, a chain of 16 in the lower). With them out (865d2b251) the lower lip had a slit about 1 mm wide between the points 486-6478-487 and 2800-2788-2781, and the line of sight went through it at 30 degrees down (tests/scene.donnie.mouth-neck.test.ts, 1 to 4 px on cb55ff3e2). Only the bag's rows go.",
+  "dropNodes": [
+   "mouth"
+  ],
+  "neckByHeight": {
+   "read": "npx tsx pipeline/mouth/seat_parts.tool.ts --tier rough --faces laugh --neck, and the same with --down 30, on the faces' tip ed73ee2a4 with the bodies of that tree (rough body sha256 914fca24...): the neck's front in the head's frame at the frame's own 24.56 degrees down and at 30; the forward one of the two at each place",
+   "xMm": [0, 10, 20, 30, 40, 50],
+   "yMm": [-140, -130, -120, -110, -100, -90, -80, -70, -60],
+   "zMm": [[2.6, 0.6, -1.4, -9.4, -13.1, -26.5], [-2.3, -9.3, -11.4, -14.4, -18.2, -31.5], [-12.3, -14.3, -16.4, -24.4, -28.2, -38.9], [-18.9, -21.1, -24.2, -26.5, -30.5, -43.8], [-20.7, -23.5, -26.6, -28.6, -34.2, -46.0], [-23.5, -25.5, -28.7, -31.9, -38.9, -48.6], [-25.5, -28.2, -31.6, -33.7, -41.8, -51.7], [-27.9, -30.0, -33.4, -35.6, -44.1, -53.6], [-29.7, -33.7, -37.0, -39.2, -46.3, -55.4]],
+   "marginMm": 3.0,
+   "jawReach": 0.65,
+   "jawBeside": 0.11,
+   "dropShare": 0.35
+  },
+  "steepRays": true,
+  "origin": [
+   0.0,
+   -0.0903,
+   0.0255
+  ],
+  "makeRoom": false
+ },
+ "liningNote": "Donnie's head marks no parts on its skin; its builder's rows by kind (pipeline/heads/donnie/tripo/donnie-head.<tier>.json, marks) are: film own 0, lining0 18675, laid 18945, lining 19251 to the end; rough own 0, lining0 7519, laid 7549, lining 7632, bag 8721, hair 9163. lining0, lining and bag go, inside the mouth's box; the laid rows (the lips' own skin) stay. His teeth, gums and tongue are draws of their own and go whole. Read on the pair of agent/head-donnie 4331d1cb0c770b43b005d264ec2e3d753bfcba96 (rough sha256 62dd2623..., film 1c5b7af0...).",
+ "keepInHead": true,
+ "oneSheet": true,
+ "neck": {
+  "read": "pipeline/mouth/neck_front.py on donnie-body.rough.glb (draw donnie_body, sha256 cb459396...) and donnie-body.film.glb (draw donnie_skin, sha256 d99db701...), mount donnie_head_mount; the forward one of the two at each step; the neck's top stands at y -75.1 mm",
+  "frontMm": [
+   [
+    0,
+    -22.3
+   ],
+   [
+    10,
+    -23.5
+   ],
+   [
+    20,
+    -25.2
+   ],
+   [
+    30,
+    -29.1
+   ],
+   [
+    40,
+    -34.1
+   ],
+   [
+    50,
+    -42.8
+   ]
+  ],
+  "marginMm": 3.0,
+  "bandMm": 4.0,
+  "archFrom": -10.0,
+  "archScale": 0.72,
+  "tongueScale": 0.42
+ },
+ "tuckSeenOutside": false,
+ "tuckTries": 6,
+ "upperShiftMm": [
+  0,
+  -0.5,
+  0
+ ],
+ "giveBackClosingAtJawOpen": 0.5,
+ "rings": {
+  "cornerTurns": 0.1,
+  "backMm": 2.0,
+  "inMm": 0.5,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "widen": true,
+  "cornerLining": {
+   "points": 8,
+   "share": 0.8
+  }
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5
+  }
+ },
+ "hollowFloor": {
+  "film": [0.062, 0.018, 0.025],
+  "rough": [0.0275, 0.0035, 0.0074]
+ },
+ "hollowGain": 0.3,
+ "lowerRowUpAtJawOpenMm": 12.0,
+ "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 px (bar 3). The row drops 12 mm less than the jaw at jawOpen 1 (7.2 mm at the peak's 0.60). Trials of 6 mm read -3.0 and -3.5.",
+ "teethNodes": "donnie_clay_teeth",
+ "normalsUp": {
+  "rough": {
+   "1": 35,
+   "2": 14.5
+  },
+  "film": {
+   "1": 40,
+   "2": 20
+  }
+ },
+ "teethLift": {
+  "film": {
+   "1": 2.5,
+   "2": 4
+  },
+  "rough": {
+   "1": 2.7,
+   "2": 4
+  }
+ },
+ "teethTopShade": {
+  "film": {
+   "from": 3.93,
+   "to": 6.43,
+   "gain": 0.3
+  },
+  "rough": {
+   "from": 5.0,
+   "to": 11.0,
+   "gain": 0.05
+  }
+ },
+ "lowerRowBowsWithLipIn": {
+  "mouthLowerDownLeft": 1.45,
+  "mouthLowerDownRight": 1.45
+ },
+ "lowerRowBowLessTheEnds": true,
+ "tongueStepIn": {
+  "mouthLowerDownLeft": [
+   0,
+   1.8,
+   0.5
+  ],
+  "mouthLowerDownRight": [
+   0,
+   1.8,
+   0.5
+  ]
+ },
+ "lowerRowBowEase": 1,
+ "lowerRowBowFlatSide": {
+  "x": 0,
+  "share": 0.85
+ },
+ "kindNote": "B2847 (3), B2872 (1) and (4), lead, Dec 7, 2026: the kind uw5 of 2fd851bbc with five changes, each for a row that is red on that commit. On rough alone: oldInsideColourOff (the 5 skin points of near black at his left corner, B2823 (3)); upperRowWideIn 1.06 at his left and 1.15 at his right (rough's skin closes the corner at his left 8 columns farther in than film's; 1.19 at both sides left 0.05 of the opening dark at that side against the bar's 0.09, and 1.07 with 1.19 set the upper row's middle 3.3 px from the lower row's against the bar's 3); upperRow.rootsByTier (rough's row has no points between 6 and 9 mm above the biting edge, so the shade under the lip is the straight fall from the last pale point to the roots, and with the row 1.4 times as tall the lip's edge stood 0.78 of the row's middle at any value of teethTopShade; with the roots growing 0.8 times it reads 0.61). On film alone: teethTopShade's two heights divided by upperRow's 1.4 (the heights are the piece's own, read before the scale; 0.866 became 0.515). No reader has seen this kind.",
+ "tongueWide": {
+  "x": 1.5
+ },
+ "tongueShade": {
+  "from": -20,
+  "to": -42,
+  "gain": 0.4
+ },
+ "tongueTint": {
+  "film": [1.0, 1.85, 2.1],
+  "rough": [0.56, 0.97, 1.17]
+ },
+ "tongueEdge": {
+  "from": 0.55,
+  "pow": 2.0,
+  "gain": 1.0
+ },
+ "upperRow": {
+  "y": 1.4,
+  "rootsByTier": {
+   "rough": {
+    "fromMm": 3.0,
+    "k": 0.8
+   }
+  }
+ },
+ "upperRowWideIn": {
+  "film": {
+   "mouthSmileLeft": 1.19,
+   "mouthSmileRight": 1.19
+  },
+  "rough": {
+   "mouthSmileLeft": 1.06,
+   "mouthSmileRight": 1.15
+  }
+ },
+ "oldInsideColourOff": {
+  "under": 0.05
+ }
+}

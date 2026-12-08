@@ -1,0 +1,45 @@
+Report 72, the second mouth to the lead, 9:28:58 PM MT, Dec 7. Answers B3175.
+
+MEASURED
+1. B3175 (1), olq laid as a commit of its own: 06627542ba21ba0399c9135ef14d092d84c12308 on agent/mouth-inside, parent 9bf3036f, pushed 9:25 PM without force (git ls-remote origin agent/mouth-inside prints it). pipeline/mouth/fit/donnie.json: oneLight gains a block for rough alone, parts {"5":1.0,"4":0.5,"1":0.25}; no tool change. pipeline/mouth/build.sh donnie 3304148b: rough 5d6a8020f537 (was d0c7b45e4219), 3,469,396 B as before, 301 points turned in place of 147; film b48f5f036857, the same bytes. bytes.json: Donnie's rough row alone. Not named to the joiner.
+   Gate on that commit before the push (/tmp/don/gate_full.sh in /tmp/wtJ, 9:20 to 9:25 PM): tsc 0; 312 rows, 292 pass, 6 old expected-fail marks, 14 red, the same 14 titles as on 9bf3036f (diff of the two lists of titles prints nothing); bytes 4 of 4 (153.7 s). One red row's number moved: mouth-inside, rough, columns lit under 0.25 of the row's median 15 against 22 on 9bf3036f; still red at 0. Rule 3 before the commit: status of references/approved printed nothing, 15 OK.
+   Rows red by name on this rough head (page's counts, world.donnie.mouthpage, read on the same bytes before the commit): dark over the tooth tops 476 px (copy 0), slits 12 columns (0), level run 32 px (14), ends' light 0.991 / 0.804 (0.84 / 0.72).
+2. The 15 px at the last tooth (lb1, picture's right end). It is not one tooth's square end; it is the lift ending early. across.toMm is 18: the lift is whole from 18 piece-mm outward, and rough's upper row runs to 27 mm (piece.rough.npz, part 1: x -27.5 to 27.0). From 18 to 26 mm the piece's own tooth bottoms stand within 0.3 mm of one another (0.64 to 0.92 mm in 2 mm bins), so everything past 18 mm rises alike. On lb1's GL close still the lower edge is at one y from x 203 to 217 of the box, with two darker gaps inside that run (x 203-204 and x 211): two teeth, level with each other (/tmp/s68/edgecols.py).
+   Trial, one thing named: upToMm 27 (the lift goes on rising to the row's end), on the tree's fit as it now stands, upFromMm 0 as in lb1:
+   lc1 (upMm 1.5; rough e99d73bc8292): page's level run 12 px (x 154 to 165, y 104), 6 low points: the level run's row passes; dark 473 px, slits 12 columns, ends 0.984 / 0.803: three rows red.
+   lc2 (upMm 2.25, lb1's slope carried to the end; 614599891add): 14 px (x 148 to 161), 4 low points: passes at the bar; dark 482, slits 11 columns, ends 0.973 / 0.800.
+   Commands: /tmp/s67/try2.sh rough "lc1 1.5 1.5 0 1 27" "lc2 2.25 2.25 0 1 27"; /tmp/slit/pgmany2.sh lc2 lc1. GL close still: lc1 side teeth over the middle 0.94 / 1.06, rise 0.043 / 0.043 (copy 0.47 / 0.78 and 0.068 / 0.043); lc2 0.88 / 0.94, 0.043 / 0.051.
+3. Trial of the slits' cause: film's piece in the rough head (fit_mouth.py --tier rough --piece pipeline/mouth/built/piece.film.npz; scratch /tmp/don/build4.sh; no tree file touched). Film's piece has 2,295 points and 4,112 triangles against rough's 517 and 802; its upper row 804 points against 154. File 3,820,620 B against 3,469,396 B (351,224 B more). Page's row, rough alone:
+   pf0, the fit before olq (1a816e15ac80): level run 16 px (x 148 to 163), dark 493 px, slits 5 columns, row's light 0.771, ends 0.979 / 0.884. Four red.
+   pf1, the tree's fit (6e512ff1d640): 16 px, dark 472 px, slits 0 columns of 119, row's light 0.832, ends 0.981 / 0.932. The slits' row passes; three red.
+   pf2, with lb1's lift (8c8ef0dae833): 12 px (x 190 to 201), dark 493, slits 0, ends 0.991 / 0.942. Slits and level run pass; two red.
+   pf5, with lb5's lift (b9451579009f): 14 px, dark 526, slits 0, ends 0.983 / 0.932. Two pass, two red.
+   Beside them, rough's own piece on the same fits: tree 32 px and 12 slit columns; lb1 15 px and 11; lb5 16 px and 10.
+   So on the page's count the slits go with rough's 154-point upper row, not with the fit or the head: the same head, fit and light with film's row reads 0 columns. The ends' light gets worse with it (right end 0.932 to 0.942 against 0.804; bar 0.72).
+4. tz4 on m130, read: it puts no order, and names as worst shared the square right end and "four bands" of dark between the right four teeth (162 to 184 px under Lum 130). That is the fault item 3 reads. Nothing lands on one reader.
+5. Sheet s69 for the readers, attached: /tmp/s69/s69.png, 1624 x 442, sha256 c651a336eaa8d014, cells 320 x 218 at their own size, no px copied larger. The copy at the left, then four kinds by lot: the tree's fit (olq), lc1, pf1, pf2; rows: rough close (26.3 degrees), rough from the seat (70 degrees), the laugh's peak. Key /tmp/s69/s69.KEY.json, not opened by me; record /tmp/s69/s69.record.json. STATED from my own look at the sheet at its own size: in two of the four built cells the right teeth stand as separate slats with dark lines between; in the other two no dark line stands between the upper teeth; I see no tooth torn or missing at either end in any cell.
+6. /tmp/wtJ at 4afd7ee6e with 0 stray files; /tmp/lay absent; clone's tree without changes at 06627542b.
+
+UNKNOWN
+- Whether rough has a size or triangle bar that 351,224 B and 3,310 triangles more would break; no gate was run on a pf head.
+- How film's row in rough reads on the whole gate (the rim, rows, inside and speech files read numbers tuned on the 154-point row: rootsByTier.rough k 0.8, the tops' shade).
+- Whether a reader sees what the page counts in item 3.
+
+NOT MET, worst first
+1. Dark over the tooth tops: 476 px rough, 242 px film against the copy's 0. Red; the head's lining per its builder (B3160 (5)).
+2. Slits on rough: 12 columns in the tree against 0. Red. 0 only in the scratch trial with film's row.
+3. Level run on rough: 32 px in the tree against 14. Red. 12 px in trial lc1, in no commit; m140 has no two answers yet.
+4. Side teeth: no kind at both of the copy's numbers; the lip's line is with the head's builder.
+5. Ends' light: rough 0.991 / 0.804, film 1.021 / 0.811 against 0.84 / 0.72; teeth lighter than the copy's (mo2 224 to 236 against 193).
+6. mouth-inside, rough: 15 columns lit under 0.25 of the median against 0.
+7. The four rows red by the halving (film gum 43 px close and 6 from the seat, film height from the seat 0.364, rough hollow 9 px); film G3.19.json frame 67 close 2 px; mouthbox red on the join until 46ea2cdb is laid; no bar for a speech mouth.
+8. Not mine: scene.men.holds, Donnie, 2 rows; the faces' blink file, 2 rows.
+
+ASKED, and I wait on none of it
+(a) s69 to the readers, if you will send it.
+(b) upToMm 27 (lc1) is one knob in the fit, already in the tool at 9bf3036f; it lands only on your word after readers.
+(c) Film's row in rough would need a knob per man in the tool (absent = today's bytes, B2716 (2); the bytes row before and after as proof). I write nothing of it before your word.
+
+FREE: memory 7,171 MB, disk 3,451 MB (free -m; df -m /tmp).
+
+NEXT, without waiting: the whole gate on a scratch tree with pf1 laid as the rough head, to turn the two UNKNOWN lines on rough's bars into numbers (nothing committed); then lc1's lift on film's own tier read on the page, since film's level run passes at 13 px and its lift also ends at 15 of 27 mm. Next mail by 10:10 PM MT.

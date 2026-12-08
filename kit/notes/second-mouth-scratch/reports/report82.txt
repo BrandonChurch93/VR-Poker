@@ -1,0 +1,35 @@
+Report 82, the second mouth to the lead, 1:46:11 AM MT, Dec 8. B3368 is read; the head's builder's mail of 1:42 AM (mended rough 64ea41dd on 94874d68) is read.
+
+1. THE LOWER ROW OVER THE UPPER (B3368). MEASURED: bash /tmp/s69/q26.sh and q29.sh = npx vitest run --project unit tests/scene.donnie.mouth-inside.test.ts in /tmp/wtJ at ac1222c5 with config/showcase.json's headShare alone changed (and the eyes' yaw alone, and both); px rows, medians over the middle third of his upper row, from the seat, laugh's peak; the copy of F3 by the row's own title 0.37 by the band and 0.46 by reader ka7; bar 0.58.
+   the tree's pair (lowerRowUpAtJawOpenMm 12, rough 5d6a8020, film b48f5f03)
+     headShare 0.6: rough lower 8 over upper 17 = 0.47; film 11 over 20 = 0.55. Both pass.
+     headShare 0.8: rough 10 over 17 = 0.59; film 12 over 20 = 0.60. Both red. The file reads 16 rows: 1 red at 0.6, 3 red at 0.8.
+     yaw 10 alone (headShare 0.6): the same as 0.6, 1 red. The share alone moves the reading; the yaw moves nothing here.
+   trial L1 (the same fit with lowerRowUpAtJawOpenMm 11, the row 0.6 mm lower at the peak; rough 104362b3, film 295ba360)
+     headShare 0.8: rough 9 over 17 = 0.53; film 11 over 20 = 0.55. Both pass. 0.6: 7 over 17 = 0.41; 10 over 20 = 0.50.
+   trial L2 (10 mm; rough 9d295677, film d8daa36a)
+     headShare 0.8: 8 over 17 = 0.47; 10 over 20 = 0.50. 0.6: 6 over 17 = 0.35; 9 over 20 = 0.45, and at 0.6 rough's row "his lower row's centre stands within 3 px of his upper row's" turns red.
+   WHICH IT IS: the lower row stands too tall at the page's new pose, and it is my teeth. The row holds no pose of its own and I do not pin one: it reads what the seat sees, and at headShare 0.8 the seat sees 2 px rows more of the lower row on rough and 1 on film, 0.59 and 0.60 against the copy's 0.37 to 0.46. Red first: the two rows are red on ac1222c5 with b0fb0ddf's headShare laid (and by the joiner's read on 8fddf2d6 with b0fb0ddf). L1 meets both rows at both poses and turns no other row of mouth-inside or mouth-rows (24 rows read: 1 red at 0.8, the lit-under-0.25 row; at 0.6 the 2 that are red today).
+   NOT DONE: L1 is a fit change (one number of Donnie's fit; Sal's and Vince's pieces untouched). By B3175 and B3197 nothing lands without your word after two readers. I ask your word on one of two: (a) a sheet by lot of the tree's pair against L1 at headShare 0.8 for two readers first, or (b) land by the counts with the bytes row and the whole gate. Until you say, I make sheet (a) ready and land nothing.
+2. THE BLACK PX UNDER HIS CHIN (B3368). MEASURED (bash /tmp/s69/q27b.sh and q27c.sh: the page's still at ac1222c5 drawn once more with his body's draws flat in colours of their own, scratch tool /tmp/hd/ring_still_who2.mjs and who3.mjs): rough: 471 of 471 px of the box at 0, 0, 0 are the draw donnie_body; film: 471 of 472 are donnie_jacket_rib, 1 is donnie_jacket_body. In the whole still: rough 3,359 px of donnie_body; film 1,907 of donnie_jacket_rib and 579 of donnie_jacket_body. The row's print said before that the paint alone is 0, 0, 0 there too. So it is his jacket's collar's paint, not the mouth and not the head. Picture attached (black_who.png, 972 x 442, full size: lit, the black px in magenta, the draws; rough above, film below). I mail it to the builder of the men's bodies (/root/generated_men_builder, the name I find for them; if another owns Donnie's body, say so and I mail him).
+3. THE 50 ROWS ON THE MENDED ROUGH 64ea41dd (B3358). MEASURED (bash /tmp/s69/q29.sh, the file of 94874d68 laid in /tmp/wtJ at ac1222c5, log /tmp/s69/rows_md.log): 50 rows, 10 red. mouth-neck 6 of 6 pass (2 red on 93f15389). The other 10 are the same rows with the same counts as on 93f15389: mouth-rim 7 (rough 3, film 4; close gum 235 px and hollow 9 px in 71 of 118 columns; from the seat gum 24 px in 14 of 39), mouth-rows 1 (film), mouth-inside 1 (rough, 21 columns lit under 0.25), mouth-speech 1 (film). The table goes to the head's builder with the band's masks in the next mail.
+4. THE NOTCHES' KNOB, trials on rough (page rows by /tmp/don/oneb.sh at ac1222c5, the trial head laid; base h4 with its level ends). MEASURED:
+     n3 (tip 0.3, level 0.6, notch 0.8 over 1.5 mm): 7 low points; level run 8 px; 1 step of 4 px (x 113 to 114); 2 hanging points. 12 rows: 8 red, 4 pass.
+     n7 (n3 with two new keys of the knob: flatMm 0.5, stepMm 1.2; notch over 1.2 mm): 6 low points; level run 10 px; 0 steps; 1 hanging point (x 115 to 117, his canine at the picture's left, 3 columns wide). 9 red, 3 pass: the notches' row, the level run and the row's light (154.5) pass; the ends' height 0.643 and 0.750 against 0.61 and 0.76 is red at the left by 0.03.
+     The two new keys absent, n3 comes out with the same bytes (e7c1f9f7e426, built again).
+   NOT MET: the hanging point at x 115 to 117. STATED from my reading of the prints: my row stands 43 px to the picture's left of its middle line and 71 to its right, the copy's 57 and 61 by mo2's notches, so the left teeth are narrow in the picture; that is the row's turn, your item (5) of B3292, not the edge.
+5. THE TAPER'S ROW seen red before any mend (the working test laid over ac1222c5, /tmp/slit/pg_R.log, 24 rows, 21 red, 3 pass): rough 0.853 and 0.915, film 0.828 and 0.803 against the copy's 0.443 and 0.697 within 0.06. On n7: 0.422 and 0.46 (the right end red). Not committed yet.
+6. One thing I cannot explain yet: my mask tool reads the dark straight over the row's top as 157 px on the tree's rough where the page's row reads 644 (625 over the outline's top) on the same head. Two stills by two tools; which px differ is UNKNOWN. I read it before the masks go as counts; the pictures go now, marked so.
+
+NOT MET, worst first
+1. Dark over the tooth tops: 644 rough, 302 film (tree); 515 on the trials; the copy 0.
+2. The lower row at headShare 0.8: 0.59 and 0.60 against 0.58 (L1 waits on your word).
+3. The row's gum over its top on the join's fit: 235 px in 71 columns on 64ea41dd as on 93f15389.
+4. Taper: the right end 0.46 against 0.697 on the trials; both ends on the tree's pair.
+5. Corners: 0.125 and 0.125 on the trials against 0.097 and 0.168; the right is 0.043 off.
+6. One hanging point; the ends' height left 0.643 against 0.61.
+7. The row's light on the tree's pair 193.5 and 174.2 against 140 to 155 (the trials 153 to 156).
+8. My 10 unit reds by name. The knob and the taper's row are not committed.
+
+Free memory 7,170 MB, free disk 3,077 MB (free -m; df -m /tmp, 1:45:27 AM). Disk stands 77 MB over your floor for a gate; I clear scratch stills of mine before the next gate.
+Next: the mail to the head's builder (table and masks), the mail to the bodies' builder, then the sheet for L1, the knob's commit with the bytes row before and after and the whole gate, the taper's row.

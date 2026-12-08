@@ -1,0 +1,40 @@
+Report 92, the second mouth to the lead, 5:21:53 AM MT, Dec 8. B3588: L1 is read on all rows, and the trace is read. L1 gains two rows at 0.8 and one at 0.6 and turns none red. The trace: the across move is the tool's room step, on the left end only; the ends key cannot move the right end across at all. f6 is dropped by the trace. Nothing is committed or pushed since 3b8ee27f.
+
+1. L1 ON ALL ROWS (MEASURED; bash /tmp/s75/q52.sh, 5:06 to 5:20 AM; L1 = n7's fit with lowerRowUpAtJawOpenMm 11 for 12 and nothing else: rough a0ac72eb73cc on the raw rough 0ede6f9a, film 295ba360cdeb; the base = g1's rough 78be11c8 and film b48f5f03; rows of 3b8ee27f)
+                                   base red     L1 red      rows that turned
+   50 unit rows, headShare 0.8     7 of 50      5 of 50     2 to pass, 0 to red
+   50 unit rows, the tree's 0.6    10 of 50     9 of 50     1 to pass, 0 to red
+   page rough 13 rows, 0.8         9            9           none; every printed number the same
+   page rough 13 rows, 0.6         8            8           none; every printed number the same
+   page film 13 rows, 0.8          9            9           none; every printed number the same
+   page film 13 rows, 0.6          10           10          none; every printed number the same
+   The rows that turn to pass: (a) film, "his lower row is no more than 0.58 as tall as his upper row": 0.60 to 0.55 at 0.8 (at 0.6: 0.55 to 0.50, passing both times; rough 0.50 to 0.44 at 0.8 and 0.42 to 0.37 at 0.6). (b) rough, "lower row's centre within 3 px of his upper row's", at both poses: -3.5 to -3.0 px. That pass stands on the bar itself (3.0 against 3), by a half px: the lower row shows on x 290 to 350 in place of x 288 to 351.
+   The page's rows read the upper row alone, so they could not move; they did not.
+   By B3495 (1) (own rows gain, none turns red) I carry L1 in the trial stack from here. It lands nowhere without your word; I make no second sheet.
+
+2. THE TRACE (B3588 (2); MEASURED)
+   - Command: python3 /tmp/s75/tu.py /tmp/hd/g1.film.glb /tmp/hd/f4.film.glb (the teeth_upper node's rest points of two heads, 804 each, in the head's frame). Left end (x under -24 mm, 113 points): moved across 0.00 to 3.46 mm toward the middle (mean 2.07), up 0.60 to 8.79 mm. Right end (x over 24 mm, 111 points): moved across 0.00 mm, every point; up 0.89 to 8.14 mm. The row at rest stands on x -33.65 to 33.29 mm on b48f5f03 and on x -30.19 to 33.29 mm on f4.
+   - Which step: not keepInHead (read: it moves the hollow's points only) and not the tuck. It is the room step (make_room; the tool's own report, key roomMade, /tmp/don/t15/<name>.film.json). At rest on b48f5f03: 38 points moved, all gum, farthest 5.35 mm, no tooth. On f3b (the left key alone): 59 points, two upper teeth at x -24.7 and -24.3 mm moved 2.6 and 4.6 mm, a gum point 16.1 mm. On f4 and f5: 68 points, the same two teeth, the same 16.1 mm; the right key added 9 gum points and no tooth.
+   - So the left end's place came in because the lifted left end runs into the head's flesh and the room step moves it out, not because the lip hides it. The film trials f3 to f5 all stand on a gum point moved 16.1 mm at rest; what that point looks like is UNKNOWN (not drawn yet).
+   - Can this key reach the right end's place: it moves no right point across, and the place read 64.5, 64.5, 64.5, 64.0 px on f3, f3b, f4, f5 against b48f5f03's 64.5. By this key, no, at the values tried.
+   - What does set how far out the row stands at the laugh (read, fit_mouth.py lines 800 to 812): upperRowWideIn, per tier and per side. Film holds 1.19 at both sides; rough holds 1.06 at the picture's right (mouthSmileLeft) and 1.15 at the picture's left. g1's rough stands at 55.5 / 56.5 px (MEASURED, /tmp/slit/pg_B_g1R08.log) and its rest row is not moved across (x -33.65 to 33.29 mm, the same as b48f5f03's film).
+   - What the trace leaves of the trials: f6 (the left key from 9 mm) is dropped: it would push more of the left end into the flesh. f7 (the right key from 13 mm in place of 17) keeps its reason: the right end's heights answer to the lift alone (f4: ends' height 1.010 to 0.744, no point across, no tooth in the room step). One trial is added before it, named f8: f5 with upperRowWideIn.film.mouthSmileLeft 1.19 to 1.13, nothing else (aim: the right end's place 64.0 toward 61, the right corner's dark 0.114 toward 0.168). Both run now, f8 first.
+
+3. THE TWO AIMS IN NUMBERS (B3588 (3))
+   MEASURED, one point: f5 stands at 59.0 / 64.0 (b48f5f03 66.5 / 64.5), which moves the upper row's middle 3.5 px to the picture's right on the page; the unit rows read columns' centres apart -0.5 to -4.5 px and the points' middle -0.1 to -4.4 px, so 1 page px of the middle costs 1.15 to 1.23 px on the centres rows.
+   RECKONED from that one point, not measured: both of the copy's numbers (57 / 61) move the middle 3.0 px, which puts the centres rows near -3.9 px (columns) and -3.8 px (points) against the bar's 3: red by 0.8 to 0.9 px. With the left left at f5's 59.0 and the right at 61: 2.0 px, near -2.8 and -2.6, inside the bar. The left end alone at 57 with the right at 64.5: 4.75 px, near -6.0.
+   f8 will give a second measured point.
+
+NOT MET, worst first
+1. Film at a count under 9: b48f5f03 9, f3 10, f3b 10, f4 10, f5 9 (0.8, the front); the tree's film at 0.6: 10 of 13. f3 to f5 rest on the room step moving two teeth and a gum point 16.1 mm.
+2. Dark over the tooth tops against 0: the tree's rough 649 px; g1's rough 61 and 73 px; film 317 to 349 px.
+3. Film row's light 174.7 to 178.0 against 140 to 155.
+4. g1's rough from the front: left end's height 0.628 against 0.61 at 0.6; right outer 8 in 100 0.521 / 0.452 against 0.64; taper right 0.585 / 0.564 against 0.697; row's light 158.6 / 156.8; corners at 0.8 0.156 / 0.153; 1 step.
+5. The two rows of B3547 (1), red by name: the tree's own film low points 7 to 5 (bars 6 to 8); g1's rough at 0.6 row's light 153.3 to 158.6 (bars 140 to 155).
+6. With L1 the unit rows still read 5 red at 0.8 and 9 at 0.6; gum over the row's top; the speech film at 0.6; the gate's 12 red names.
+UNKNOWN: f8 and f7; the look of the moved gum point; second readers on s73, s74, m207.
+
+MEMORY AND DISK (MEASURED, free -m and df -m /tmp): 7052 MB free, 3309 MB disk (floors 1,500 and 3,000).
+
+NEXT, not waiting: read f8 (about 5:29 AM) and f7 (about 5:35 AM) on the 13 page film rows; f8 on the 50 unit rows for the second point of item 3; then find the gum point of 16.1 mm by parts (which point, where it stands before and after).
+Next mail when f8 and f7 are read, or by 5:50 AM.

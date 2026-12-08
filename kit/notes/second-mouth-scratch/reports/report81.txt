@@ -1,0 +1,29 @@
+Report 81, the second mouth to the lead, 1:24:51 AM MT, Dec 8. B3349 and B3358 are read; no trial is opened on the neck.
+
+MEASURED
+1. The sheet by lot s71 (attached, 972 x 890, sha 37597db7e171; its record /tmp/s71/s71.record.json; the key /tmp/r71/s71.KEY.json attached for you alone, sha df505d934bf8, I have not opened it). Command: bash /tmp/s71/draw.sh (8 stills by the page's own draw, ring_still_j.mjs, 1600 x 900, 0 page errors in 8 of 8, in /tmp/wtJ at the head's builder's tip dcc8bd3f with 0 stray files, each rough head laid by the page's route), then python3 /tmp/hd/lot_sheet.py --rows /tmp/s71/rows71.json --heads 2. Heads: 93f15389 (the join's fit on rough 6387c977) and b1bfea91 (my tip's fit on the same rough). Rows top to bottom: the laugh's peak close (26.3 degrees), the laugh's peak from the seat (70 degrees), the widest speech shape (viseme_aa 1, jawOpen 0.749, the shape of sheet s56) close, the same from the seat. Left of each row: the copy of F3's laughing mouth at its own px. Every cell 320 x 218 at full size, no px copied.
+   STATED from my own look at the sheet: at the laugh the two lot columns differ in the upper row (one shows dark lines between the teeth and a dark strip over the row's top, the other a lighter row with few lines); at the widest speech shape neither column shows an upper row, each shows one light speck at the opening's left. MEASURED beside it (the unit rows of my third mail, logs /tmp/s69/rows_lay.log and rows_mc.log): at that shape the upper row's tallest column is 0 px in all 5 views on both files; its lower edge stands 1.80 mm (93f15389) and 2.40 mm (b1bfea91) above the lip's lower edge.
+2. The gate on ac1222c5 (bash /tmp/don/gate_full.sh in /tmp/wtJ, 1:13:40 to 1:21:45 AM): tsc exit 0; 337 rows, 12 red, the 12 names of Report 80 unchanged (python3 /tmp/don/reds.py /tmp/don/gate_donnie_N.json: faces.shapes-left-out 1, mouth-inside 1, mouth-rim 7, mouth-rows 1, mouth-speech 1, scene.men.holds lips.measured 1); the bytes row 4 of 4 (/tmp/don/gate.bytes_N.log). One thing to say: the neck's print (one niced unit file) ran beside the gate for about a minute; no row read otherwise than in the gate before it.
+3. Pushed at 1:23:45 AM: agent/mouth-inside 0ddba9903..ac1222c57, no force (git ls-remote origin agent/mouth-inside reads ac1222c5748d2cf1084e1977d3fd47c7f3989143). It is the test file alone (tests/world.donnie.mouthpage.test.ts, 177 lines in, 18 out): three rows a tier (notches 6 to 8; no step of 3 px and no hanging point; the corners with their guard). Before the push: git status --short references/approved printed nothing; sha256sum -c printed 15 OK; author Brandon Church; the trailer once.
+4. Row first: the page's rows at ac1222c5 on the tree's pair (/tmp/don/oneb.sh, log /tmp/slit/pg_treeN.log): 22 rows, 19 red, 3 pass. The six new rows are red on ac1222c5 itself, both tiers (notches 3 rough and 5 film against 6 to 8; step and point; corners 0.127 and 0 rough, 0.107 and 0.094 film against 0.097 and 0.168). The 3 that pass are film's: the slits' reading with no bar, the level run, the light's fall into the corners.
+5. The place of the flat black px (B3334 (1)), from the same log: rough 470 px on x 46 to 319, y 193 to 217 of the box (320 x 218; the row stands on x 100 to 219); film 472 px on x 44 to 76, y 190 to 217. They stand in the box's lowest 28 px rows, under his chin, and the row's print says they are none of his head's draws. STATED from my own look at the still's cut: the dark of his jacket's collar at the box's lower corners. So 0 of them stand in the opening. Whose draw by name is UNKNOWN until the parts' picture is drawn (running now).
+6. The neck: B3358 taken, no trial of mine; his builder has the scratch print's place (/tmp/s69/neck).
+7. tsc exit 0 on the working test with the taper's row laid over ac1222c5 (/tmp/s69/q24.tsc, 1:23:48 AM); the row is not yet seen red.
+
+NOT MET, worst first
+1. The two neck rows on rough with rough 6387c977 under either fit (41 and 33 px): the head's builder's by your rule; red.
+2. Dark over the tooth tops against the copy's 0: 644 px rough and 302 film on the tree's pair; 305 on 93f15389 (gum 235 px over the row's top in 71 of 118 columns, the join's fit's); 135 on b1bfea91.
+3. The upper row does not thin toward its ends: 0.869 and 0.983 rough, 0.915 and 0.995 film against 0.61 and 0.76. The taper's row is written and not committed.
+4. Corners: the right gap 0 px on rough and 15 on film against the copy's 27; the row's share 0.873 and 0.799 against 0.735.
+5. Notches 3 and 5 against 6 to 8; 2 hanging points a tier; 1 step on film. The knob's trials n1 to n3 are built and not read.
+6. The row's light 193.5 rough and 174.2 film against 140 to 155.
+7. Rough: 11 slits; the level run 37 px against 14.
+8. The ends' light against the middle, both tiers.
+9. My 10 unit reds by name, as in the third mail's table.
+10. The masks of the band are not mailed; the black px have no named owner yet.
+
+UNKNOWN: which column of s71 is which file (the key is yours); whose draw the black px are; why the faces' b0fb0ddf (headShare 0.6 to 0.8, yaw 22 to 10) moves my lower-row reading, as the joiner tells me in (1152): my rows read at the page's head pose, so a changed pose changes what the seat sees of the lower row; I have not run it.
+
+Free memory 5,540 MB, free disk 3,144 MB (free -m; df -m /tmp), read at 1:24:22 AM with the page's rows running.
+
+Next, in your order: the masks (parts' pictures now being drawn, then /tmp/s69/band.py and the mail to the head's builder, the black px's mask to you until an owner is named), the notches' knob (page rows on n1 to n3, then the bytes row before and after), the taper's row (red first), then the 50 rows on his mended rough when it comes.

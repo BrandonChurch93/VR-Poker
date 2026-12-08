@@ -1,0 +1,318 @@
+{
+ "what": "SCRATCH record of the film trials under B3527 (2), kept in /tmp, not in the tree",
+ "assumption": "The left end's place of 57 px (and the right's 61 px) is read from his face's front at headShare 0.8, by the node's outline, from the middle line of the row's two lowest points. ASSUMPTION of the second mouth's builder, taken by the lead in B3541 (1) until a reader says otherwise. Numbers behind it: b48f5f03 reads 66.5 / 64.5 from his face's front and 58 / 72 from the seat; the copy reads 57 / 61.",
+ "rows": "tests/world.donnie.mouthpage.test.ts of 3b8ee27f, -t film, 13 rows, eye front, headShare 0.8 with the faces' two values laid",
+ "trials": {
+  "b48f5f03": {
+   "head": "b48f5f036857",
+   "ends": null,
+   "red": 9,
+   "place": [
+    66.5,
+    64.5
+   ],
+   "columns": 132,
+   "endsHeight": [
+    0.954,
+    1.01
+   ],
+   "outer8": [
+    0.923,
+    0.949
+   ],
+   "taper": [
+    0.924,
+    0.962
+   ],
+   "corners": [
+    0.097,
+    0.109
+   ],
+   "light": 174.7,
+   "darkOverTops": 349,
+   "lowPoints": 6,
+   "log": "/tmp/slit/pg_C_b48F08.log",
+   "roomRow": "passes: 38 points, all gum, 5.35 mm, no tooth (the bar's own base)"
+  },
+  "f3": {
+   "head": "4452f2633dc0",
+   "ends": {
+    "fromMm": [
+     13,
+     17
+    ],
+    "toMm": 27,
+    "upMm": [
+     11.5,
+     0
+    ],
+    "power": 1.5
+   },
+   "red": 10,
+   "turned": "low points 6 to 5",
+   "place": [
+    54.5,
+    64.5
+   ],
+   "columns": 120,
+   "endsHeight": [
+    0.713,
+    1.005
+   ],
+   "outer8": [
+    0.554,
+    0.938
+   ],
+   "taper": [
+    0.563,
+    0.962
+   ],
+   "corners": [
+    0.105,
+    0.118
+   ],
+   "light": 175.2,
+   "darkOverTops": 321,
+   "lowPoints": 5,
+   "unitRed": 9,
+   "log": "/tmp/slit/pg_C_f3F08.log",
+   "roomRow": "red: f3 3 teeth (1.35, 4.6, 7.1 mm), gum 16.1 mm"
+  },
+  "f3b": {
+   "head": "7d94e32b8795",
+   "ends": {
+    "fromMm": [
+     13,
+     17
+    ],
+    "toMm": 27,
+    "upMm": [
+     9.5,
+     0
+    ],
+    "power": 1.5
+   },
+   "red": 10,
+   "turned": "low points 6 to 5",
+   "place": [
+    58.5,
+    64.5
+   ],
+   "columns": 124,
+   "endsHeight": [
+    0.662,
+    1.01
+   ],
+   "outer8": [
+    0.492,
+    0.938
+   ],
+   "taper": [
+    0.511,
+    0.967
+   ],
+   "corners": [
+    0.06,
+    0.12
+   ],
+   "light": 175.7,
+   "darkOverTops": 329,
+   "lowPoints": 5,
+   "log": "/tmp/slit/pg_C_f3bF08.log",
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm"
+  },
+  "f4": {
+   "head": "48326ca49058",
+   "ends": {
+    "fromMm": [
+     13,
+     17
+    ],
+    "toMm": [
+     27,
+     28.5
+    ],
+    "upMm": [
+     9.5,
+     8.5
+    ],
+    "power": 1.5
+   },
+   "red": 10,
+   "turned": "low points 6 to 5",
+   "place": [
+    58.5,
+    64.5
+   ],
+   "columns": 124,
+   "endsHeight": [
+    0.662,
+    0.744
+   ],
+   "outer8": [
+    0.492,
+    0.538
+   ],
+   "taper": [
+    0.511,
+    0.621
+   ],
+   "corners": [
+    0.06,
+    0.114
+   ],
+   "light": 177.7,
+   "darkOverTops": 317,
+   "lowPoints": 5,
+   "log": "/tmp/slit/pg_C_f4F08.log",
+   "unitRed": 8,
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm"
+  },
+  "f5": {
+   "head": "82c419815292",
+   "ends": {
+    "fromMm": [
+     13,
+     17
+    ],
+    "toMm": [
+     27,
+     28.5
+    ],
+    "upMm": [
+     9.5,
+     8.5
+    ],
+    "power": 1.5
+   },
+   "edgeByTier.film": "rough's values (f2's key)",
+   "red": 9,
+   "turned": "none on the page; on the unit rows the two centres rows turn red (-4.5 and -4.4 px, bar 3) and the two gum-or-hollow-in-any-column rows turn to pass",
+   "place": [
+    59.0,
+    64.0
+   ],
+   "columns": 124,
+   "endsHeight": [
+    0.703,
+    0.771
+   ],
+   "outer8": [
+    0.557,
+    0.547
+   ],
+   "taper": [
+    0.559,
+    0.65
+   ],
+   "corners": [
+    0.06,
+    0.114
+   ],
+   "light": 178.0,
+   "darkOverTops": 317,
+   "lowPoints": 6,
+   "unitRed": 7,
+   "log": "/tmp/slit/pg_C_f5F08.log",
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm"
+  },
+  "f7": {
+   "head": "63018a42bf7f",
+   "on": "f5",
+   "change": "ends key: the right end's fromMm 17 -> 13",
+   "red": 9,
+   "turned": "none on the page",
+   "place": [
+    59.0,
+    62.0
+   ],
+   "columns": 122,
+   "endsHeight": [
+    0.689,
+    0.705
+   ],
+   "outer8": [
+    0.554,
+    0.565
+   ],
+   "taper": [
+    0.559,
+    0.638
+   ],
+   "fall": [
+    0.8,
+    0.708
+   ],
+   "cornersRowShare": 0.809,
+   "light": 178.5,
+   "darkOverTops": 309,
+   "slits": 3,
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm",
+   "log": "/tmp/slit/pg_C_f7F08.log"
+  },
+  "f8": {
+   "head": "27601dfa2fcd",
+   "on": "f5",
+   "change": "upperRowWideIn.film.mouthSmileLeft 1.19 -> 1.13 (acts on +x, the picture's right)",
+   "ends": {
+    "fromMm": [
+     13,
+     17
+    ],
+    "toMm": [
+     27,
+     28.5
+    ],
+    "upMm": [
+     9.5,
+     8.5
+    ],
+    "power": 1.5
+   },
+   "red": 9,
+   "turned": "none on the page; none on the unit rows against b48 (5 red of 50; both centres rows pass at -3.0 columns and -2.7 points, bar 3)",
+   "place": [
+    59.0,
+    60.0
+   ],
+   "columns": 120,
+   "endsHeight": [
+    0.693,
+    0.776
+   ],
+   "outer8": [
+    0.557,
+    0.609
+   ],
+   "taper": [
+    0.559,
+    0.644
+   ],
+   "corners": [
+    0.061,
+    0.131
+   ],
+   "cornersRowShare": 0.808,
+   "fall": [
+    0.8,
+    0.804
+   ],
+   "light": 178.2,
+   "darkOverTops": 308,
+   "slits": 1,
+   "lowPoints": 6,
+   "steps": 2,
+   "unitRed": 5,
+   "roomRow": "red: 2 teeth 2.6 and 4.6 mm, gum 16.1 mm",
+   "log": "/tmp/slit/pg_C_f8F08.log"
+  }
+ },
+ "whyTheLeftEndComesIn": "MEASURED (python3 /tmp/s75/tu.py /tmp/hd/g1.film.glb /tmp/hd/f4.film.glb; the tool's report /tmp/don/t15/f5.film.json against g1.film.json, key roomMade): the ends key lifts in height alone; the tool's later step that makes room in the flesh then moves the lifted left end at rest: 68 points against 38, the farthest 16.1 mm (a gum) against 5.35, two upper teeth at x -24.7 and -24.3 mm by 2.6 and 4.6 mm. In the head's frame the left end's points (x under -24 mm, 113 points) stand 0 to 3.46 mm farther in (mean 2.07); the right end's 111 points moved 0.00 mm across.",
+ "roomRow": {
+  "file": "tests/pipeline.donnie.room.test.ts",
+  "commit": "2ac84c7cd",
+  "ruling": "B3603 (2)",
+  "bar": "at rest no tooth point moved; no gum point farther than 5.35 mm",
+  "stands": "no trial that is red by it is offered for landing"
+ }
+}

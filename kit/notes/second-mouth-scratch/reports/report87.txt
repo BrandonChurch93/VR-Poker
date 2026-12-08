@@ -1,0 +1,33 @@
+Report 87, the second mouth to the lead, 3:38:08 AM MT, Dec 8. Answers B3495. No attachment (the outline picture is of the present head from a scratch eye; say if you want it). Nothing is landed; my tip is 769825d7.
+
+(5) WHICH INPUT KEEPS THE FILM ROW'S ENDS AS TALL AS ITS MIDDLE. MEASURED.
+ In one line: the film row has no upperRow.rootsByTier.film.across.ends; rough has it (fromMm [13, 17], toMm 27, upMm [14.5, 6], power 1.5), and that key is what lifts the end teeth up behind the lip.
+ The print (page's 12 film rows at headShare 0.8 from the seat; bash /tmp/s74/q47.sh, /tmp/slit/pg_f1F08.log): the film head f1 3e02684ccfe3 is my tip's film b48f5f03 with that one key given the rough row's values and nothing else. b48f5f03 then f1: ends' height 0.944 / 1.015 then 0.753 / 0.742 (bars 0.61 / 0.76; the right now passes); outer 8 in 100 0.93 / 0.95 then 0.582 / 0.567 (the copy 0.39 / 0.64); taper 0.906 / 0.88 then 0.646 / 0.551 (the copy 0.443 / 0.697); the row 131 then 119 columns (the copy 118), 0.794 then 0.72 of the mouth (the copy 0.735, within 0.04).
+ What f1 pays: 10 red of 12 as before (the row itself still red on the left's height). 4 low points for 5 (bars 6 to 8); corners 0.178 / 0.102 for 0.098 / 0.11 (bars 0.097 / 0.168: the left goes out by 0.041 over its within, the right stays out); the place 46 / 72 px for 58 / 72 (the copy 57 / 61): the left end is drawn in 12 px and the right not at all. The same from the files (python3 over the two glb's teeth_upper points, bands of 5 mm outward from the row's middle): on rough the row's lower edge 25 to 30 mm out stands 9.3 mm (left) and 3.3 mm (right) above the middle's; on b48f5f03 3.5 and 2.8 mm; on f1 6.4 and 6.8 mm, with the row's middle moved 3.5 mm across.
+ So rough's values do not fit film as they are: film's across runs from 5 to 15 mm with k 1.4 where rough's runs 8 to 18 with k 0.8, and the ends key lands unevenly on it. The next film trial, when you say, changes one thing: the ends key on film with its own left value (upMm's first number) set so the left end's place reads 57. No film trial is open now.
+
+f2 (NEXT (d)). MEASURED (bash /tmp/s73/q45.sh). f2 371c029bd627 is b48f5f03 with edgeByTier.film given the rough row's values.
+ Page's 12 film rows at 0.8 (/tmp/slit/pg_f2F08.log): 9 red, 3 pass, against 10 and 2. What turns: the low points 5 become 6 (passes, bars 6 to 8). Steps 1 becomes 0 but hanging points 1 becomes 2, so that row stays red. Unmoved: dark over the tops 352 px in 118 of 131 columns; ends' height 0.953 / 1.026; outer 8 in 100 0.943 / 0.959; taper 0.945 / 0.918; row's light 173.9; ends' light 0.991 / 0.867; fall 0.837 / 0.788; corners 0.098 / 0.11, row 0.793.
+ My 50 unit rows with f2 and g1 rough at 0.8 (/tmp/slit/unit_f2_08.log): 43 pass, 7 red, the same 7 names as with b48f5f03. Two counts move: the film's lower row over upper 0.60 becomes 0.63 (bar 0.58, further out); gum over the row's top close 29 becomes 28 px.
+ Reading: the edge key gives film its notches and leaves the ends alone. It does not carry the shape by itself.
+
+(3) THE PX AT THE BOX'S LEFT EDGE, NAMED. MEASURED (bash /tmp/s74/q46.sh: the lit still, the outline picture and the parts' picture of g1 rough from the eye -0.2230, 1.25, 0.6227 at the tree's 0.6; 0 page errors).
+ They are the room's wall beside his hair: 1,217 px in the box's left 60 columns (x 0 to 41, y 14 to 217), of a colour about 161, 122, 92, Lum 128, one over the rule's cut of 127; 1,210 of the 1,217 are the same to the digit in the lit, the outline and the parts' pictures, which only a draw outside his head can be. The row's own px (1,970) stand right of x 60. STATED from my own look at the lit picture: tan wall above a dark band, left of his hair. From the seat the box holds no wall, which is why the row file never met it.
+ The red row is not in yet. It comes with the rows' move to the face's front (your (2)), since film cannot be drawn from two eyes inside the limit: one commit holds the move (both tiers from the face's front, the eye reckoned in the page from his head's own forward axis; the seat's numbers beside on rough; on film by an env knob only) and a new row, no px of the outline outside his head's draws, red on it at the tree's 0.6. Then the mend on its own commit, which I take as having your word once that red row is in my mail.
+
+STATED by Donnie's head's builder (his mail, 3:32 AM): he built g1 from my commands to the same bytes (78be11c8, 3,541,928 B); on his rows g1 against the join's fit: line px at the laugh 80 against 178 (gl), 79 against 179 (ss), the head's skin 3 against 6 of them; skin inside the opening 13 and 13; turned skin triangles 175 and 175, 46 and 46; his sheet by lot is with you as m207; his neck rows, holds' lips row and gates not read.
+
+B3495 (1), L1: taken. No second sheet. Whether my own rows gain with none turning red is UNKNOWN as one statement: I have the lower row's height on it (Report 82) and not the 50 rows and 24 page rows side by side at both poses. That read is queued after the commit above. (4), j1: taken, it does not land.
+
+NOT MET, worst first:
+ 1. Film carries none of the rough row's shape: 10 of 12 page film rows red at 0.8 on b48f5f03 and on the join's db9ba1f1, 9 on f2, 10 on f1. Named input above; no film fit is offered yet.
+ 2. Dark over the tooth tops against the copy's 0: film 313 to 411 px; g1 rough 99 px at 0.6, the join's rough 301.
+ 3. Gum over the row's top: the join's rough 235 px close; film close 28 to 43 px on my film and its trials, 147 px on the join's (Report 84).
+ 4. The outline takes the room's wall from the face's front at 0.6; red row and mend owed, in that order.
+ 5. g1 rough: centres -3.5 px, 5 slit columns, the taper's right, the left corner, row's light 154.5 to 157.1, one hanging point.
+ 6. Speech film at 0.6: teeth behind the hollow's wall at the 12 most open spoken mouths.
+ 7. The 12 gate reds by name on my tip.
+UNKNOWN: which column is which on s72, s73, s74; L1 on all my rows; the readers on s73, s74 and m207.
+
+Memory 7,162 MB available (free -m), disk 3,144 MB free on /tmp (df -m /tmp). No job is open.
+NEXT, not waiting: write the move to the face's front with the new row in my clone, run the page's rows on it to see the row red, then the whole gate (after clearing scratch stills to stand over 3,000 MB) and push to agent/mouth-inside; mail with the red row's commit. Then the mend; then L1 on all rows.
