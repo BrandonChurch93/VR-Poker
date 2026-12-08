@@ -1,0 +1,294 @@
+{
+ "what": "band_over_the_tooth_tops.py (B3213 (3)) on this branch's own stills of the scratch page b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 at the laugh's peak, 26.3 handed to setCamera, gl, 1600x900, box 700,515,885,615, and on a copy of F3 (box 1691,470,1891,560). NOT the second mouth's browser row (his rule is Lum under 70 on his counting copies). Trials n3 and w4mB are under /tmp, not landed, named to no one.",
+ "readings": {
+  "landed.film": {
+   "still": {
+    "file": "film.laugh.png",
+    "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 0,
+   "columnsWithATeethsTop": 134,
+   "columnsWithABand": 17,
+   "bandPx": 59,
+   "bandsGreatestHeightPx": 5,
+   "bandsMedianHeightPx": 4.0,
+   "bandsMeanLum": 32.8,
+   "lumOfThe3PxAboveTheToothsTop": 82.9,
+   "teethTopFifthLum": 172.7,
+   "teethBottomFifthLum": 121.6,
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "timesAsked": 1
+   },
+   "columnsWithABandAtX": [
+    746,
+    747,
+    748,
+    752,
+    753,
+    754,
+    755,
+    758,
+    761,
+    768,
+    770,
+    771,
+    772,
+    773,
+    799,
+    800,
+    851
+   ]
+  },
+  "n3.film": {
+   "still": {
+    "file": "n3.film.laugh.png",
+    "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 0,
+   "columnsWithATeethsTop": 134,
+   "columnsWithABand": 0,
+   "bandPx": 0,
+   "bandsGreatestHeightPx": 0,
+   "bandsMedianHeightPx": 0.0,
+   "bandsMeanLum": null,
+   "lumOfThe3PxAboveTheToothsTop": 97.4,
+   "teethTopFifthLum": 173.2,
+   "teethBottomFifthLum": 121.6,
+   "head": {
+    "file": "/tmp/n3/n3.film.glb",
+    "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+    "timesAsked": 1
+   },
+   "columnsWithABandAtX": []
+  },
+  "landed.rough": {
+   "still": {
+    "file": "rough.laugh.png",
+    "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 12,
+   "columnsWithATeethsTop": 108,
+   "columnsWithABand": 40,
+   "bandPx": 271,
+   "bandsGreatestHeightPx": 23,
+   "bandsMedianHeightPx": 5.0,
+   "bandsMeanLum": 13.4,
+   "lumOfThe3PxAboveTheToothsTop": 73.7,
+   "teethTopFifthLum": 180.2,
+   "teethBottomFifthLum": 123.0,
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "timesAsked": 1
+   },
+   "columnsWithABandAtX": [
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    748,
+    751,
+    752,
+    753,
+    755,
+    756,
+    757,
+    759,
+    760,
+    761,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    771,
+    774,
+    776,
+    786,
+    798,
+    799,
+    800,
+    845,
+    846,
+    847,
+    854,
+    858,
+    861,
+    870
+   ]
+  },
+  "n3.rough": {
+   "still": {
+    "file": "n3.rough.laugh.png",
+    "sha256": "889520032edda94125b4b4d15736578fc35de28f7bb80039eee258e6f2183582"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 11,
+   "columnsWithATeethsTop": 109,
+   "columnsWithABand": 18,
+   "bandPx": 186,
+   "bandsGreatestHeightPx": 25,
+   "bandsMedianHeightPx": 9.0,
+   "bandsMeanLum": 2.8,
+   "lumOfThe3PxAboveTheToothsTop": 96.1,
+   "teethTopFifthLum": 181.4,
+   "teethBottomFifthLum": 123.8,
+   "head": {
+    "file": "/tmp/n3/n3.rough.glb",
+    "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+    "timesAsked": 1
+   },
+   "columnsWithABandAtX": [
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    737,
+    845,
+    846,
+    847,
+    854,
+    858,
+    861,
+    870
+   ]
+  },
+  "w4mB.rough": {
+   "still": {
+    "file": "w4m.laugh.gl1.png",
+    "sha256": "1e9f85013a4bc8502ab2d6febc995b9893b63196720c026c1875efa104af7573"
+   },
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 11,
+   "columnsWithATeethsTop": 109,
+   "columnsWithABand": 34,
+   "bandPx": 194,
+   "bandsGreatestHeightPx": 25,
+   "bandsMedianHeightPx": 4.5,
+   "bandsMeanLum": 18.7,
+   "lumOfThe3PxAboveTheToothsTop": 79.4,
+   "teethTopFifthLum": 180.9,
+   "teethBottomFifthLum": 123.3,
+   "head": {
+    "file": "/tmp/w4md/tripo/donnie-head.rough.glb",
+    "sha256": "2c7b8a6ed2de5c2f1e996b52396a7112116d170f9526cd10d552e923f04b9716",
+    "timesAsked": 1
+   },
+   "columnsWithABandAtX": [
+    729,
+    731,
+    732,
+    748,
+    751,
+    752,
+    753,
+    755,
+    756,
+    757,
+    759,
+    760,
+    761,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    774,
+    776,
+    786,
+    798,
+    799,
+    800,
+    845,
+    846,
+    847,
+    854,
+    858,
+    861,
+    870
+   ]
+  },
+  "F3copy": {
+   "still": {
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+   },
+   "box": [
+    1691,
+    470,
+    1891,
+    560
+   ],
+   "darkIsLumUnder": 40.0,
+   "reachPx": 25,
+   "columnsLeftOutForARunOverTheReach": 0,
+   "columnsWithATeethsTop": 116,
+   "columnsWithABand": 0,
+   "bandPx": 0,
+   "bandsGreatestHeightPx": 0,
+   "bandsMedianHeightPx": 0.0,
+   "bandsMeanLum": null,
+   "lumOfThe3PxAboveTheToothsTop": 92.4,
+   "teethTopFifthLum": 120.3,
+   "teethBottomFifthLum": 132.7,
+   "head": null,
+   "columnsWithABandAtX": []
+  }
+ }
+}
