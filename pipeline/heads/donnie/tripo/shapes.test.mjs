@@ -2287,7 +2287,8 @@ describe("Donnie's laugh on the page: no band under Lum 40 stands right above th
     expect(t.ss.columnsWithABand, "drawer ss").toBe(0);
   });
   // B3247 (1): the same row on rough, the row first (the landed rough reads 40 columns gl, 36 ss).
-  it("rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a band under Lum 40 right above a tooth's top, read on this head file", () => {
+  // B3263 (1): NOT MET by name while it reads over 0 (n3.rough, sha256 3fd6ca0c: 18 columns gl, 12 ss). The bar stays 0.
+  it("NOT MET (B3263), the bar stays 0: rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a band under Lum 40 right above a tooth's top, read on this head file", () => {
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
     const t = doc.tiers.rough;
     expect(t && t.headSha256 === own, `no reading of this rough head file (sha256 ${own.slice(0, 8)}) in band_over_the_tooth_tops_on_the_page.json`).toBeTruthy();
@@ -2295,6 +2296,30 @@ describe("Donnie's laugh on the page: no band under Lum 40 stands right above th
     expect(t.gl.columnsWithABand, "drawer gl").toBe(0);
     expect(t.ss.columnsWithABand, "drawer ss").toBe(0);
   });
+});
+
+/*
+ * B3227 (2), the row first: the dark line that stands 1 to 4 px above the tooth tops at his laugh's peak. line_above_the_tooth_tops.py
+ * (the reader) on the page's still from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a
+ * tooth's top (the first run of 6 tooth-like px under a lip's px; the lip's lit rim of 1 to 3 px is not a tooth's top), the 4 px right
+ * above it. Counted: the columns where one of those 4 px is under Lum 40. The copy of F3 holds 0 of 166 by the same reader (its least
+ * Lum there 41.1, median 82.4). Bar on both tiers: 0 columns on both drawers, read on this very head file
+ * (line_above_the_tooth_tops_row.py writes line_above_the_tooth_tops_on_the_page.json and stops on a still of another head file).
+ * The row does not say how the mouth looks.
+ */
+describe("Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2))", () => {
+  const file = `${DIR}/line_above_the_tooth_tops_on_the_page.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { tiers: {} };
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const t = doc.tiers[tier];
+      expect(t && t.headSha256 === own, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) in line_above_the_tooth_tops_on_the_page.json`).toBeTruthy();
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, the laugh's peak, 26.3 from the seat: columns with a px under Lum 40 in the 4 px above a tooth's top gl ${t.gl.columnsWithALine} of ${t.gl.columnsWithATeethsTop} (${t.gl.linesDarkPx} px), ss ${t.ss.columnsWithALine} of ${t.ss.columnsWithATeethsTop} (${t.ss.linesDarkPx} px); bar 0 on both; the copy of F3 ${doc.copyOfF3?.columnsWithALine} of ${doc.copyOfF3?.columnsWithATeethsTop}`);
+      expect(t.gl.columnsWithALine, "drawer gl").toBe(0);
+      expect(t.ss.columnsWithALine, "drawer ss").toBe(0);
+    });
+  }
 });
 
 /**
