@@ -2851,3 +2851,46 @@ describe("Donnie's upper lip's edge does not hang under the line between the mou
     });
   }
 });
+
+/**
+ * B4151 (2), rows first: the lead asks, before any sheet of the trials for B4096 (1), for a row on the hold's mm under the corner
+ * line (5.67 mm on the film ecafd11e) and for a row that PINS the laugh's peak edge where it stands, so that a trial which meets the
+ * hold by lifting the lip in mouthSmile alone (x1: the peak's foot 6.90 mm higher) is red on it by name.
+ * second_builder/lip_foot_by_points.py reads both on the head file's own points (its header gives the rule: the upper side's lowest
+ * front point within 2.5 mm of a face x, against the line through the two corner points, the shapes at the hold's and at the peak's
+ * weights). THE BARS ARE THE SECOND BUILDER'S OFFER, written before any trial is carried, for the lead to take or to set otherwise:
+ *   the hold: at face x 0 the foot at most 0.9 mm under the corner line. 0.9 mm is the bow row's 0.01 W at that still's size:
+ *     MEASURED there W 151.6 px and 8.8 px for 5.175 mm of point 4349's rise (1.70 px a mm), so 0.01 W = 1.5 px = 0.9 mm.
+ *   the peak: at face x -30, -15, 0, 15, 30 the foot within 0.5 mm of where it stands on the pair of 3:05 PM MT, Dec 8
+ *     (film ecafd11e, rough 0ede6f9a), the numbers below. The pin does not say the peak's edge is where it should be; it says a
+ *     mend for the hold may not move it unseen. Whoever moves it on purpose says so and sets the pin anew with the lead's word.
+ * The reading must be of this very head file. The rows read points, not px, and say nothing of how the lip looks.
+ */
+describe("Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2))", () => {
+  const file = `${DIR}/lip_foot_at_the_hold_and_the_peak_by_points.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  const PIN = { film: [-81.32, -81.05, -81.31, -81.19, -81.21], rough: [-77.41, -77.41, -80.25, -77.75, -76.83] };
+  const XS = [-30, -15, 0, 15, 30];
+  for (const tier of ["film", "rough"]) {
+    const head = () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const h = doc.heads?.[tier];
+      expect(h && h.sha256 === own && h.tier === tier, `no reading of this folder's ${tier} head ${own.slice(0, 8)} in ${file}`).toBeTruthy();
+      expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.faceXMm).toEqual(XS);
+      return h;
+    };
+    it(`${tier}, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points`, () => {
+      const h = head();
+      console.log(`donnie tripo head, ${tier} ${h.sha256.slice(0, 8)}, the laugh's hold by points: the foot under the corner line at face x -30, -15, 0, 15, 30: ${XS.map((x) => h.hold[String(x)].mmUnderTheCornerLine).join(", ")} mm (bar: at most 0.9 mm at x 0)`);
+      expect(h.hold["0"].mmUnderTheCornerLine).toBeLessThanOrEqual(0.9);
+    });
+    it(`${tier}, the laugh's peak: the upper lip's foot at face x -30, -15, 0, 15, 30 stands within 0.5 mm of ${PIN[tier].join(", ")} mm (where it stood on film ecafd11e, rough 0ede6f9a)`, () => {
+      const h = head();
+      const off = XS.map((x, i) => Math.round((h.peak[String(x)].footYMm - PIN[tier][i]) * 100) / 100);
+      console.log(`donnie tripo head, ${tier} ${h.sha256.slice(0, 8)}, the laugh's peak by points: the foot's y ${XS.map((x) => h.peak[String(x)].footYMm).join(", ")} mm; from the pin ${off.join(", ")} mm (bar: within 0.5 mm each)`);
+      expect(Math.max(...off.map(Math.abs))).toBeLessThanOrEqual(0.5);
+    });
+  }
+});
