@@ -2,6 +2,7 @@
 // Bars from our centre-lip column (mustache centre x +/- 2 px):
 //   - at rest: <= 6 dark rows (lum < 75) directly under the upper lip's lit band (as it stands 13, trial_a 3-4)
 //   - at the laugh (F1.31 peak): lower lip lum >= 0.75 of the chin skin under it (as it stands 0.61-0.66, trial_a 0.80-0.83)
+// B3074 (1): the laugh's reader finds the lip below the lower teeth where the mouth holds a lower row; the bar 0.75 is as it was.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
@@ -21,6 +22,7 @@ interface ColRead {
   upLit: number;
   upDark: number;
   llRows: number;
+  toothRows: number;
   llLum: number;
   skinLum: number;
   llRatio: number;
@@ -187,6 +189,7 @@ describe("B2338 (6) Donnie mouthBox keeps lips and mustache outside the mouth ca
 
             let llStart = y;
             let llEnd = llStart;
+            let toothRows = 0;
             if (ex === "rest") {
               while (llEnd < llStart + 35 && (colR(llEnd) - colG(llEnd) > 42 || colLum(llEnd) < 165)) llEnd++;
             } else {
@@ -195,6 +198,20 @@ describe("B2338 (6) Donnie mouthBox keeps lips and mustache outside the mouth ca
                 if (colLum(yy) < 35) lastBlack = yy;
               }
               llStart = lastBlack >= 0 ? lastBlack + 1 : y;
+              // B3074 (1): since his mouth holds a tongue and a lower row (3022cca1), the red run right under the last black
+              // row is the tongue and the pale rows under it are the lower teeth; the lower lip is the red run below those
+              // teeth, and the skin rows are those under that run. A lower tooth's row is pale and not red (lum >= 150,
+              // R-G < 36; the skin under the lip stands at R-G 41 and more): the first run of two or more such rows in the
+              // 45 rows under the black. Where there is none, the reader is the one it was.
+              for (let yy = llStart; yy < llStart + 45 && toothRows === 0; yy++) {
+                let n = 0;
+                while (n < 40 && colLum(yy + n) >= 150 && colR(yy + n) - colG(yy + n) < 36) n++;
+                if (n >= 2) {
+                  toothRows = n;
+                  llStart = yy + n;
+                  while (llStart < yy + n + 6 && colR(llStart) - colG(llStart) <= 42) llStart++;
+                }
+              }
               llEnd = llStart;
               while (llEnd < llStart + 35 && colR(llEnd) - colG(llEnd) > 42) llEnd++;
             }
@@ -211,6 +228,7 @@ describe("B2338 (6) Donnie mouthBox keeps lips and mustache outside the mouth ca
               upLit,
               upDark,
               llRows,
+              toothRows,
               llLum: Number(llLum.toFixed(1)),
               skinLum: Number(skinLum.toFixed(1)),
               llRatio: Number((llLum / Math.max(1, skinLum)).toFixed(3)),
@@ -220,7 +238,7 @@ describe("B2338 (6) Donnie mouthBox keeps lips and mustache outside the mouth ca
         const rest = await measureExpr("rest");
         const laugh = await measureExpr("laugh");
         console.log(
-          `[B2338 ${tier}] rest: upLit=${rest.upLit} upDark=${rest.upDark} (bar<=6) | laugh: llLum=${laugh.llLum} skin=${laugh.skinLum} ratio=${laugh.llRatio} (bar>=0.75)`,
+          `[B2338 ${tier}] rest: upLit=${rest.upLit} upDark=${rest.upDark} (bar<=6) | laugh: lower teeth rows above the lip=${laugh.toothRows} lip rows=${laugh.llRows} llLum=${laugh.llLum} skin=${laugh.skinLum} ratio=${laugh.llRatio} (bar>=0.75)`,
         );
         expect(rest.upDark, `${tier} rest upper-lip dark rows=${rest.upDark} (bar <= 6)`).toBeLessThanOrEqual(6);
         expect(laugh.llRatio, `${tier} laugh lower-lip/skin ratio=${laugh.llRatio} (bar >= 0.75)`).toBeGreaterThanOrEqual(0.75);
