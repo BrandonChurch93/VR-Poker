@@ -435,7 +435,7 @@ const OWN_STEP_MORE_MM = 1.0;
 const AFTER_STEPS = 2;
 const NIGHT_T0 = 4000;
 interface Second { read: number; over: number; mostMm: number; mostAt: string; underMm: number; underAt: string; alone: number; aloneMm: number; aloneAt: string; gaps: Record<number, number> }
-const secondCuts = async (who: Man, second: string): Promise<Second> => {
+const secondCuts = async (who: Man, second: string, only: string): Promise<Second> => {
   const { man, world } = await stageOf(who);
   const P = who.played;
   const s = world.men[who.who] as ManState;
@@ -466,6 +466,8 @@ const secondCuts = async (who: Man, second: string): Promise<Second> => {
     }
   }
   for (const sip of sipsOf(P)) {
+    // one row a sip (below, the lead's B2996 (b)): the cuts of the sip named, and of no other
+    if (sip.name !== only) continue;
     const row = rowOf(P, sip.name);
     const sipStart = startOf("sip", sip.variant, NIGHT_T0);
     // the glass's place by the hold's point: the whole sip on its step `grab`
@@ -545,25 +547,58 @@ const secondCuts = async (who: Man, second: string): Promise<Second> => {
   return out;
 };
 
+// ONE ROW A SIP (the lead's B2996 (b), Dec 7, 2026: "split the long rows by the sip cut (Vince 2 sips, Donnie 3):
+// the same second starts, the same bars, the NOT MET counts summing to today's; each row prints its seconds, its
+// second starts and the ms a start, so a slower draw still shows"; B2990 (5): "No timeout is lengthened"). Until
+// then there was one row a man and second cutter, six rows, each reading every second start over every cut of
+// every sip of the man (Vince 3,492, Donnie 3,242). MEASURED, the file run alone on the men's trial 7fcdf94a: by
+// the men's builder 27.9, 27.8, 27.2, 31.1, 30.2 and 30.4 s (two timed out at the suite's 30 s); by the holds'
+// builder, 5:45 PM MT, 28.1, 27.5, 27.1, 28.6, 27.8 and 27.7 s (none timed out); every one within 5 s of the limit.
+// The men's builder's profile of one row (Donnie, "call" then "laugh", 31.9 s): 29.6 s in `drawAt`, 19.6 s of it
+// in his built/man.ts `faceOf` (the pace's read of the face of the steps before). Now each of the six is one row a
+// sip of the man: 15 rows. Together they read the same cuts and the same second starts under the same bars (a
+// second start belongs to one sip); a NOT MET number is its sip's own, and the counts of a man and second cutter
+// sum to the row's as it was (`WAS`, read by the last row here). A sip whose second starts are all under the bars
+// is a plain row and holds them. MEASURED on the trial 7fcdf94a with this split, the file run alone: the 15 rows
+// take 9.0 to 13.8 s each (Vince's six 13.3 to 13.8 s, 1,746 second starts a row, 7.6 to 7.9 ms a start; Donnie's
+// nine 9.0 to 10.5 s, 1,082, 1,002 and 1,158 second starts by sip, 8.8 to 9.1 ms a start); 2 x 1,746 = 3,492 and
+// 1,082 + 1,002 + 1,158 = 3,242, the second starts read before.
+const WAS: Record<string, number> = { "Vince|laugh": 52, "Vince|raise": 256, "Vince|look at his cards": 52, "Donnie|raise": 31 };
 const NOT_MET: Record<string, string> = {
-  "Vince|laugh": "52 second starts over 60 mm, the longest 75.8 mm",
-  "Vince|raise": "256 second starts over 60 mm, the longest 90.7 mm",
-  "Vince|look at his cards": "52 second starts over 60 mm, the longest 75.8 mm",
-  "Donnie|raise": "31 second starts over 60 mm, the longest 70.2 mm",
+  "Vince|laugh|sip.1": "26 second starts over 60 mm, the longest 75.8 mm",
+  "Vince|laugh|sip.2": "26 second starts over 60 mm, the longest 75.8 mm",
+  "Vince|raise|sip.1": "128 second starts over 60 mm, the longest 90.3 mm",
+  "Vince|raise|sip.2": "128 second starts over 60 mm, the longest 90.7 mm",
+  "Vince|look at his cards|sip.1": "26 second starts over 60 mm, the longest 75.8 mm",
+  "Vince|look at his cards|sip.2": "26 second starts over 60 mm, the longest 75.8 mm",
+  "Donnie|raise|sip.1": "10 second starts over 60 mm, the longest 70.2 mm",
+  "Donnie|raise|sip.2": "11 second starts over 60 mm, the longest 70.2 mm",
+  "Donnie|raise|sip.3": "10 second starts over 60 mm, the longest 70.2 mm",
 };
 describe("a sip cut by an action and that action cut by another (the man as the page draws him, rough)", () => {
-  for (const who of MEN) for (const second of SECOND_CUTTERS) {
+  for (const who of MEN) for (const second of SECOND_CUTTERS) for (const sip of sipsOf(who.played)) {
     // The lead's B2820 (4), Dec 7, 2026: "the four second-cut rows may ride as expected failures titled NOT MET
     // (B2820), each with its number, and no other mark". The numbers are of road B as it is committed, rough.
-    const notMet = NOT_MET[`${who.who}|${second}`];
-    (notMet ? it.fails : it)(`${notMet ? `NOT MET (B2820), ${notMet}: ` : ""}${who.who}, "${FIRST_CUTTER}" then "${second}": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over ${BAR_MM} mm or leaves the glass on its place with no hand at it`, async () => {
-      const r = await secondCuts(who, second);
-      console.log(`MEASURED ${who.who}, "${FIRST_CUTTER}" then "${second}", befores keeps ${BEFORES_STEPS}: ${r.read} second starts read; with a wrist step over ${BAR_MM} mm ${r.over} (the longest ${r.mostMm.toFixed(1)} mm: ${r.mostAt}), the longest under the kept steps ${r.underMm.toFixed(1)} mm (${r.underAt}), by drawn steps after the first cut ${Object.entries(r.gaps).map(([e, n]) => `${e}:${n}`).join(" ") || "none"}; the glass on its place again with no hand at it ${r.alone} (from ${r.aloneMm.toFixed(1)} mm off it: ${r.aloneAt}).`);
+    const notMet = NOT_MET[`${who.who}|${second}|${short(sip.name)}`];
+    (notMet ? it.fails : it)(`${notMet ? `NOT MET (B2820), ${notMet}: ` : ""}${who.who}, ${short(sip.name)} cut by "${FIRST_CUTTER}" then "${second}": no second start on the way home or while the first cutter's clip is drawn after it draws a wrist step over ${BAR_MM} mm or leaves the glass on its place with no hand at it`, async () => {
+      const t0 = performance.now();
+      const r = await secondCuts(who, second, sip.name);
+      const ms = performance.now() - t0;
+      console.log(`MEASURED ${who.who}, ${short(sip.name)} cut by "${FIRST_CUTTER}" then "${second}", befores keeps ${BEFORES_STEPS}: ${(ms / 1000).toFixed(1)} s, ${r.read} second starts read, ${(ms / Math.max(1, r.read)).toFixed(1)} ms a start; with a wrist step over ${BAR_MM} mm ${r.over} (the longest ${r.mostMm.toFixed(1)} mm: ${r.mostAt}), the longest under the kept steps ${r.underMm.toFixed(1)} mm (${r.underAt}), by drawn steps after the first cut ${Object.entries(r.gaps).map(([e, n]) => `${e}:${n}`).join(" ") || "none"}; the glass on its place again with no hand at it ${r.alone} (from ${r.aloneMm.toFixed(1)} mm off it: ${r.aloneAt}).`);
       expect(r.read).toBeGreaterThan(500);
       expect(`${r.over} second starts with a wrist step over ${BAR_MM} mm, the longest ${r.mostMm.toFixed(1)} mm`).toBe(`0 second starts with a wrist step over ${BAR_MM} mm, the longest 0.0 mm`);
       expect(`${r.alone} second starts that leave the glass with no hand at it, ${r.aloneMm.toFixed(1)} mm off its place`).toBe("0 second starts that leave the glass with no hand at it, 0.0 mm off its place");
     });
   }
+  it("the NOT MET counts of a man's sips sum to the row's as it was before it was one row a sip (52, 256, 52 and 31), and every one names a sip of his", () => {
+    const sums: Record<string, number> = {};
+    for (const [key, said] of Object.entries(NOT_MET)) {
+      const [man, second, sip] = key.split("|");
+      expect(MEN.some((m) => m.who === man && sipsOf(m.played).some((x) => short(x.name) === sip)), key).toBe(true);
+      sums[`${man}|${second}`] = (sums[`${man}|${second}`] ?? 0) + Number(/^(\d+) second starts over/.exec(said)![1]);
+    }
+    expect(sums).toEqual(WAS);
+  });
 });
 
 // ONE MORE (the lead's B2778, Dec 7, 2026: "the money is never drawn moved on a step where the pushing hand is
