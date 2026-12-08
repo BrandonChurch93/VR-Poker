@@ -1324,3 +1324,18 @@ upright: strip 564 px, 89 columns, tallest 10, median 7 px (LT3 at 5.0: 921 px, 
 LT2 at 2.0: 151 px, tallest 4; the reader's count on the approved sheet's copy: 160 wide, median 7). 26.3 degrees
 upright: 198 px, 49 columns, median 4. NOT MET: the strip's width (89 against 160) and its seat in the lip's dip.
 Sheet by lot: b3159_strip_sheet.png sha256 3e9437fd...; key with the lead alone.
+
+VT52, VT53 = VT51 + one number (B3261 (1), the teeth's level after VT51's lit back teeth): teethLight 0.74 -> 0.71
+(VT52: rough 1e15d7c0, film 957f174d) and -> 0.66 (VT53: rough 8749c006, film 24d1bc12), both tiers, nothing else.
+MEASURED on the light's tree f214057cc, his switch off, 13.3 degrees upright (teethrow.py, stagerow.py, slatrow.py);
+upper row's median Lum, copy 168, bar within 10: VT51 182 / 181, VT52 180 / 179, VT53 176 / 175 (rough / film; VT53
+inside the bar on both tiers). VT53: last tooth's mean Lum 92 / 109 (bar at least 75); slots at the left end 1 / 0;
+dark at the corner by my own cut 78 / 62. 0 points through the flesh over 11 faces; 10,302 / 43,171 triangles. Px over
+8 apart from VT51: 742 rough, 649 film. Sheet by lot: b3261_level_sheet.png; key with the lead alone.
+cornerparts.py (B3269 (2)): whose px make the dark between the upper row's end and the lip's corner, by the part mask,
+on the lines stagerow.py reads. VT51 rough: 980 px = hollow 772 (79 %, mean Lum 14), upper row 167 (17 %, mean Lum
+84), the head's skin 41 (4 %). Film: 653 px = hollow 608 (93 %, mean Lum 23), upper row 16, the head's skin 29. The
+dark there is the piece's hollow seen past the row's last tooth: the row ends short of the lip's corner.
+hn.sh: Vince's head's builder's upper lip trial n (film, blob c0b679e0, outside git) with VT34's fit, read as his
+base c was: fitted blob b645f2f6, 0 points through the flesh over 11 faces, redpatch.py 102 px = skin 9 + hollow 93
+on n as on c.
