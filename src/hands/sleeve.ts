@@ -64,6 +64,14 @@ export const SLEEVE = {
   farShortM: 0.04,
   farBlendM: 0.2,
   /**
+   * A TRIAL (the lead's B3882, 1): where the piece above the elbow is drawn longer, the cloth's picture is laid again
+   * along it at the rate it is built with, in place of one picture pulled long. Only for a material named here: its
+   * pictures tile (the film tier's denim, 1024 px square, the sleeve laid over it from edge to edge). The rough
+   * tier's one sheet holds the sleeve as an island beside the hand's skin and is not named: a place moved along it
+   * leaves the island.
+   */
+  weaveAgain: /denim/i,
+  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -680,6 +688,22 @@ export const sleeveThinDrawn = (thin: number, x: number, y: number, share = 0): 
  * sleeve's end (clay-pose.ts, thinSleeveEnd). A vertex's place at rest is its place up the arm, so nothing is added
  * to the files or to the shapes.
  */
+/**
+ * The cloth's picture laid again along the piece above the elbow where it is drawn longer (SLEEVE.weaveAgain): what
+ * a material's program is given. `uSleeveStretch` is the piece's stretch (armAim's `stretch`; 1 inside the reach,
+ * where nothing is added to any place). `perM` is the picture's own rate along the built arm, read from the mesh.
+ */
+const SLEEVE_WEAVE_MAPS = [["USE_MAP", "vMapUv", "mapTransform"], ["USE_NORMALMAP", "vNormalMapUv", "normalMapTransform"], ["USE_ROUGHNESSMAP", "vRoughnessMapUv", "roughnessMapTransform"], ["USE_METALNESSMAP", "vMetalnessMapUv", "metalnessMapTransform"], ["USE_AOMAP", "vAoMapUv", "aoMapTransform"]] as const;
+export const SLEEVE_WEAVE_GLSL = {
+  uniform: "uSleeveStretch",
+  after: "#include <uv_vertex>",
+  vertexHead: "uniform float uSleeveStretch;",
+  vertexBody: (perM: number): string =>
+    [
+      `float sleeveAgain = ( uSleeveStretch - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} ) * ( ${perM.toFixed(5)} );`,
+      ...SLEEVE_WEAVE_MAPS.map(([use, place, turn]) => `#ifdef ${use}\n\t${place} += ( ${turn} * vec3( 0.0, sleeveAgain, 0.0 ) ).xy;\n#endif`),
+    ].join("\n"),
+} as const;
 export const SLEEVE_THIN_GLSL = {
   key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */
