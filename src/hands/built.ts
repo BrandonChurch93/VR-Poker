@@ -4,13 +4,14 @@
 // on the whole-game join (Dec 4, 2026; kit/notes/whole_game_join.md) beside the stand-in balls of ./draw.ts, which
 // it hid; those balls are no longer built in a browser (B441): where a file does not load the build FAILS, by name,
 // and nothing is drawn in the hands' place. With no browser (a test) there is nothing to load and null comes back.
+import { LinearFilter, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace, TextureLoader, type Texture } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { config, type ShowcaseConfig } from "../core/config";
 import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
 import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
 import { clamp01 } from "./math";
 import { REACH } from "./reach";
-import { SLEEVE_SHUTTER, sleeveSampleShare, type ArmPose, type SleeveHead } from "./sleeve";
+import { SLEEVE_SHUTTER, SLEEVE_TILE, sleeveSampleShare, type ArmPose, type SleeveHead } from "./sleeve";
 import { pageWatchDrawn } from "./watch-seat";
 
 export interface BuiltHands {
@@ -89,6 +90,30 @@ export const shareHandSheets = (from: ClayHandRig["root"], to: ClayHandRig["root
 };
 
 /**
+ * A trial (sleeve.ts, SLEEVE_TILE): the rough tier's tile of plain denim, set up to tile both ways and to be read as
+ * the sheet's colour picture is (rows from the top, sRGB, smaller copies made). A tile that does not load is an error
+ * thrown by name, as a hand's file is.
+ */
+const loadSleeveTile = async (base: string, load: (url: string) => Promise<Texture>): Promise<Texture> => {
+  const url = `${base}${SLEEVE_TILE.file}`;
+  let tile: Texture;
+  try {
+    tile = await load(url);
+  } catch (cause) {
+    throw new Error(`hands: the rough sleeve's tile did not load (${url}): ${cause instanceof Error ? cause.message : String(cause)}. No stand-in is drawn for it.`);
+  }
+  tile.name = "hands.sleeve-tile.rough";
+  tile.flipY = false;
+  tile.wrapS = tile.wrapT = RepeatWrapping;
+  tile.colorSpace = SRGBColorSpace;
+  tile.generateMipmaps = true;
+  tile.minFilter = LinearMipmapLinearFilter;
+  tile.magFilter = LinearFilter;
+  tile.needsUpdate = true;
+  return tile;
+};
+
+/**
  * Loads both built hands under the stage's root. With no browser (a test) there is nothing to load: null. In a
  * browser a file that does not load is an error thrown by name: no stand-in is drawn in the hands' place.
  * `load` is the loader's own call, named so that a test can stand in for the network.
@@ -96,6 +121,7 @@ export const shareHandSheets = (from: ClayHandRig["root"], to: ClayHandRig["root
 export const loadBuiltHands = async (
   stage: Stage,
   load: (url: string) => Promise<{ scene: ClayHandRig["root"] }> = (url) => new GLTFLoader().loadAsync(url),
+  loadTile?: (url: string) => Promise<Texture>,
 ): Promise<BuiltHands | null> => {
   if (typeof window === "undefined") return null;
   const base = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/").replace(/\/?$/, "/");
@@ -113,7 +139,12 @@ export const loadBuiltHands = async (
   );
   // the rough tier: one set of sheets on the card for both hands (ruling B1043, 3), before the first draw
   if (stage.tier !== "film") shareHandSheets(scenes[HAND_SIDES.indexOf("left")]!, scenes[HAND_SIDES.indexOf("right")]!);
-  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!)])) as Record<HandSide, ClayHandRig>;
+  // a trial (sleeve.ts, SLEEVE_TILE): the rough tier's one tile of plain denim, one picture on the card for both hands
+  // (a picture is decoded by the page: where a test stands in for the network with `load` alone and there is no page
+  // to decode one, no tile is asked for and the sleeve is the sheet's; a test of the tile hands in `loadTile`)
+  const tileLoader = loadTile ?? (typeof document !== "undefined" ? (url: string) => new TextureLoader().loadAsync(url) : undefined);
+  const sleeveTile = stage.tier !== "film" && tileLoader ? await loadSleeveTile(base, tileLoader) : undefined;
+  const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!, sleeveTile ? { sleeveTile } : {})])) as Record<HandSide, ClayHandRig>;
   stage.root.add(rigs.left.root, rigs.right.root);
   let disposed = false;
   return {
@@ -142,6 +173,7 @@ export const loadBuiltHands = async (
       disposed = true;
       disposeClayHandRig(rigs.left);
       disposeClayHandRig(rigs.right);
+      sleeveTile?.dispose();
     },
   };
 };

@@ -704,6 +704,57 @@ export const SLEEVE_WEAVE_GLSL = {
       ...SLEEVE_WEAVE_MAPS.map(([use, place, turn]) => `#ifdef ${use}\n\t${place} += ( ${turn} * vec3( 0.0, sleeveAgain, 0.0 ) ).xy;\n#endif`),
     ].join("\n"),
 } as const;
+/**
+ * A TRIAL (the lead's B3977 (4), B4001 (5)): the rough tier's sleeve above the elbow drawn from a tile of plain denim
+ * in place of the one sheet's island pulled long. The rough hand is one mesh of one material on one sheet, and a
+ * place moved along the sheet leaves the sleeve's island (SLEEVE.weaveAgain), so the hand's own material is given
+ * one picture more, which tiles, and a rule in its own program: 0 draws more, 1 picture more, 1 lookup more a px.
+ *
+ * The tile (public/models/hands/sleeve-tile.rough.png, 512 x 256, cut by pipeline/blender/hands/cut_sleeve_tile.py)
+ * is 256 rows of the island's own plain cloth over the island's whole width: 67 ribs of the weave up and 120 round,
+ * so it tiles in the weave both ways, and it holds none of the cuff band's rows or thread rows. It is laid by the
+ * sheet's own rate along the forearm, read from the mesh and carried on up the arm, so the weave runs on from the
+ * forearm's in step; where the piece above the elbow is drawn longer (armAim's `stretch`) the tile is laid again
+ * at that rate in place of being pulled long. The sheet's normal and its roughness are not tiled: they stay the
+ * sheet's, pulled long with the piece.
+ *
+ * `fromM` to `toM` up the arm the tile takes over from the sheet: below the elbow the forearm, the cuff's band, its
+ * button and its thread rows are the sheet's as before.
+ */
+export const SLEEVE_TILE = {
+  file: "models/hands/sleeve-tile.rough.png",
+  /** The tile's size and where it was cut from the sheet (cut_sleeve_tile.py holds the same numbers). */
+  px: [512, 256] as const,
+  sheetPx: [1280, 768] as const,
+  firstColumn: 736,
+  firstRow: 300,
+  fromM: 0.24,
+  toM: 0.27,
+  /** `_part` of the cuff's and the sleeve's vertices (clay-pose.ts, HAND_PART.cuff). */
+  part: 1,
+} as const;
+/**
+ * What the rough hand's program is given for the tile. `v0` and `perM` are the sheet's place along the arm as the
+ * mesh's forearm lays it: v = v0 + perM * (metres up the arm).
+ */
+export const SLEEVE_TILE_GLSL = {
+  stretchUniform: "uSleeveTileStretch",
+  tileUniform: "uSleeveTile",
+  after: "#include <uv_vertex>",
+  fragmentAfter: "#include <map_fragment>",
+  vertexHead: ["attribute float _part;", "uniform float uSleeveTileStretch;", "varying vec3 vSleeveTile;"].join("\n"),
+  vertexBody: (v0: number, perM: number): string =>
+    [
+      `float sleeveTileUp = position.z + ( uSleeveTileStretch - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} );`,
+      `vSleeveTile = vec3( ( uv.x * ${SLEEVE_TILE.sheetPx[0].toFixed(1)} - ${SLEEVE_TILE.firstColumn.toFixed(1)} ) / ${SLEEVE_TILE.px[0].toFixed(1)}, ` +
+        `( ( ${v0.toFixed(6)} + ( ${perM.toFixed(6)} ) * sleeveTileUp ) * ${SLEEVE_TILE.sheetPx[1].toFixed(1)} - ${SLEEVE_TILE.firstRow.toFixed(1)} ) / ${SLEEVE_TILE.px[1].toFixed(1)}, ` +
+        `( abs( _part - ${SLEEVE_TILE.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * smoothstep( ${SLEEVE_TILE.fromM.toFixed(4)}, ${SLEEVE_TILE.toM.toFixed(4)}, position.z ) );`,
+    ].join("\n\t"),
+  fragmentHead: ["uniform sampler2D uSleeveTile;", "varying vec3 vSleeveTile;"].join("\n"),
+  // one lookup on every px of the material, outside any branch (a lookup inside a branch on a varying has no sure
+  // rate of change for its smaller copies); the mix leaves a px of the hand, the cuff or the forearm as it was
+  fragmentBody: "diffuseColor.rgb = mix( diffuseColor.rgb, diffuse * texture2D( uSleeveTile, vSleeveTile.xy ).rgb, vSleeveTile.z );",
+} as const;
 export const SLEEVE_THIN_GLSL = {
   key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
   /** The uniform that carries the sample's share (SLEEVE_SHUTTER). */

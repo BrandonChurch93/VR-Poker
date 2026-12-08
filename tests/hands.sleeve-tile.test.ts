@@ -1,0 +1,249 @@
+// THE ROUGH SLEEVE ABOVE THE ELBOW DRAWN FROM A TILE OF PLAIN DENIM. A TRIAL (the lead's B3977 (4) and B4001 (5),
+// Dec 8, 2026: "the way with 0 draws more and 1 picture more in the hand's own program").
+//
+// WHY: at a far press the rough sleeve's piece above the elbow is drawn 3.4 to 7.5 times its built length and the one
+// sheet's island of cloth is pulled long with it. The film tier lays its own tiling pictures again (SLEEVE.weaveAgain);
+// the rough hand is one mesh of one material on one sheet and a place moved along the sheet leaves the island.
+//
+// WHAT IS HELD HERE (src/hands/sleeve.ts, SLEEVE_TILE; src/hands/clay-pose.ts, tileAgain; src/hands/built.ts):
+//   (a) the tile's file is the sheet's own plain cloth: 512 x 256, every px within 1 of 255 of what the sheet's rows
+//       give by the cut's rule (pipeline/blender/hands/cut_sleeve_tile.py), and its rows lie wholly inside the
+//       island's plain rows (240 to 650: none of the cuff band's rows or thread rows);
+//   (b) the tile tiles: its last row meets its first, and its last column its first, as neighbours inside it do (the
+//       mean step of Lum across the join is at most the largest mean step between two neighbouring rows, or columns,
+//       inside the tile);
+//   (c) the rough right hand given the tile names the rule (sleeveTile); the sheet's place along the forearm that
+//       it carries is the mesh's own (the line's row at every vertex of the forearm's sleeve from 0.06 m up the arm
+//       to the island's top is within 1 row of the vertex's own; one tile is 256 rows); the hand's program has the tile's lookup after the sheet's and both
+//       uniforms are the rig's; at a far press the stretch handed to the program is the arm's own;
+//   (d) with no tile handed in the rough hand names no such rule and its program is not touched; the film hand
+//       names none with a tile handed in (it is not the one-mesh hand);
+//   (e) built.ts asks for the tile once for the rough tier, by its name, and not at all for the film tier; a tile
+//       that does not load is an error thrown by name.
+// The stills of the trial are in pipeline/look/bench/hands_trial_roughtile/. No bar of another test is moved.
+import fs from "node:fs";
+import path from "node:path";
+import { inflateSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { config } from "../src/core/config";
+import type { Quat, Stage, Vec3 } from "../src/core/world";
+import { loadBuiltHands } from "../src/hands/built";
+import { captureClayHandRest, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+import { SLEEVE, SLEEVE_TILE, SLEEVE_TILE_GLSL, armAim, type ArmPose } from "../src/hands/sleeve";
+
+type Picture = { width: number; height: number; rgb: Uint8Array };
+const decodePng = (buf: Buffer): Picture => {
+  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error("not a PNG");
+  let off = 8, width = 0, height = 0, colourType = 6, depth = 8;
+  const idat: Buffer[] = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.subarray(off + 4, off + 8).toString("ascii");
+    const data = buf.subarray(off + 8, off + 8 + len);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0); height = data.readUInt32BE(4); depth = data[8]!; colourType = data[9]!;
+      if (data[12] !== 0) throw new Error("an interlaced PNG is not read");
+    } else if (type === "IDAT") idat.push(data);
+    else if (type === "IEND") break;
+    off += 12 + len;
+  }
+  const bpp = colourType === 6 ? 4 : colourType === 2 ? 3 : 0;
+  if (bpp === 0 || depth !== 8) throw new Error(`PNG colour type ${colourType}, depth ${depth} is not read`);
+  const raw = inflateSync(Buffer.concat(idat));
+  const stride = width * bpp;
+  const rows = new Uint8Array(height * stride);
+  const paeth = (a: number, b: number, c: number) => { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); return pa <= pb && pa <= pc ? a : pb <= pc ? b : c; };
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)], at = y * stride, from = y * (stride + 1) + 1;
+    for (let x = 0; x < stride; x++) {
+      const v = raw[from + x]!;
+      const a = x >= bpp ? rows[at + x - bpp]! : 0, b = y > 0 ? rows[at - stride + x]! : 0, c = x >= bpp && y > 0 ? rows[at - stride + x - bpp]! : 0;
+      rows[at + x] = filter === 1 ? (v + a) & 255 : filter === 2 ? (v + b) & 255 : filter === 3 ? (v + ((a + b) >> 1)) & 255 : filter === 4 ? (v + paeth(a, b, c)) & 255 : v;
+    }
+  }
+  const rgb = new Uint8Array(width * height * 3);
+  for (let i = 0; i < width * height; i++) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = rows[i * bpp + k]!;
+  return { width, height, rgb };
+};
+const HANDS = path.resolve(process.cwd(), "public/models/hands");
+const sheetOf = (file: string, name: string): Picture => {
+  const glb = fs.readFileSync(path.join(HANDS, file));
+  const jsonLength = glb.readUInt32LE(12);
+  const json = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8"));
+  const bin = glb.subarray(20 + jsonLength + 8);
+  const image = (json.images as { name: string; bufferView: number }[]).find((i) => i.name === name);
+  if (!image) throw new Error(`${file} holds no picture named ${name}`);
+  const view = json.bufferViews[image.bufferView];
+  return decodePng(Buffer.from(bin.subarray(view.byteOffset ?? 0, (view.byteOffset ?? 0) + view.byteLength)));
+};
+const lum = (p: Picture, x: number, y: number): number => { const i = (y * p.width + x) * 3; return 0.2126 * p.rgb[i]! + 0.7152 * p.rgb[i + 1]! + 0.0722 * p.rgb[i + 2]!; };
+
+/** The cut's rule, as pipeline/blender/hands/cut_sleeve_tile.py holds it. */
+const FADE = 48;
+const PLAIN_ROWS = [240, 650] as const;
+const ROWS_OFF_MOST = 1;
+
+const fromDisk = async (tier: "film" | "rough") => {
+  const buf = fs.readFileSync(path.join(HANDS, `right-hand.${tier}.glb`));
+  return (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene;
+};
+const withWindow = async <T>(run: () => Promise<T>): Promise<T> => {
+  const g = globalThis as Record<string, unknown>;
+  const had = { window: g.window, self: g.self, createImageBitmap: g.createImageBitmap };
+  g.window = globalThis;
+  g.self = globalThis;
+  g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+  try {
+    return await run();
+  } finally {
+    g.window = had.window;
+    g.self = had.self;
+    g.createImageBitmap = had.createImageBitmap;
+  }
+};
+const aTile = (): THREE.Texture => new THREE.DataTexture(new Uint8Array([60, 90, 130, 255]), 1, 1);
+type Program = { vertexShader: string; fragmentShader: string; uniforms: Record<string, { value: unknown }> };
+const blank = (): Program => ({ vertexShader: "#include <uv_pars_vertex>\nvoid main() {\n\t#include <uv_vertex>\n}", fragmentShader: "void main() {\n\t#include <clipping_planes_fragment>\n\t#include <map_fragment>\n}", uniforms: {} });
+const materialOf = (root: THREE.Object3D): THREE.Material => {
+  let found: THREE.Material | undefined;
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || /_shadow/i.test(mesh.name) || !mesh.geometry.getAttribute("_part")) return;
+    found = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+  });
+  if (!found) throw new Error("no one-mesh hand in the file");
+  return found;
+};
+
+describe("the rough sleeve above the elbow drawn from a tile of plain denim (a trial, B3977 (4), B4001 (5))", () => {
+  it("(a) the tile's file is the sheet's own plain cloth, cut inside the island's plain rows", () => {
+    const tile = decodePng(fs.readFileSync(path.resolve(process.cwd(), "public", SLEEVE_TILE.file)));
+    const sheet = sheetOf("right-hand.rough.glb", "rough_sheet_colour");
+    const [w, h] = SLEEVE_TILE.px;
+    const first = SLEEVE_TILE.firstRow, x0 = SLEEVE_TILE.firstColumn;
+    let worst = 0;
+    for (let y = 0; y < h; y++) {
+      const k = y - (h - FADE);
+      const mix = k >= 0 ? (k + 1) / (FADE + 1) : 0;
+      for (let x = 0; x < w; x++) {
+        for (let c = 0; c < 3; c++) {
+          const own = sheet.rgb[((first + y) * sheet.width + x0 + x) * 3 + c]!;
+          const up = k >= 0 ? sheet.rgb[((first - FADE + k) * sheet.width + x0 + x) * 3 + c]! : own;
+          worst = Math.max(worst, Math.abs(tile.rgb[(y * w + x) * 3 + c]! - (own * (1 - mix) + up * mix)));
+        }
+      }
+    }
+    console.log(`[sleeve-tile] (a) the tile ${tile.width} x ${tile.height}, ${fs.statSync(path.resolve(process.cwd(), "public", SLEEVE_TILE.file)).size} bytes; the sheet ${sheet.width} x ${sheet.height}; rows ${first - FADE} to ${first + h - 1} of the sheet are read, the island's plain rows are ${PLAIN_ROWS[0]} to ${PLAIN_ROWS[1]}; the worst px off what the sheet gives: ${worst.toFixed(2)} of 255`);
+    expect([tile.width, tile.height], "the tile's size").toEqual([w, h]);
+    expect([sheet.width, sheet.height], "the sheet's size").toEqual([...SLEEVE_TILE.sheetPx]);
+    expect(first - FADE, "the first row of the sheet that the tile reads").toBeGreaterThanOrEqual(PLAIN_ROWS[0]);
+    expect(first + h - 1, "the last row of the sheet that the tile reads").toBeLessThanOrEqual(PLAIN_ROWS[1]);
+    expect(worst, "the worst px off what the sheet's rows give, of 255").toBeLessThanOrEqual(1);
+  });
+
+  it("(b) the tile tiles: its last row meets its first and its last column its first as neighbours inside it do", () => {
+    const tile = decodePng(fs.readFileSync(path.resolve(process.cwd(), "public", SLEEVE_TILE.file)));
+    const { width: w, height: h } = tile;
+    const rowStep = (a: number, b: number): number => { let sum = 0; for (let x = 0; x < w; x++) sum += Math.abs(lum(tile, x, a) - lum(tile, x, b)); return sum / w; };
+    const colStep = (a: number, b: number): number => { let sum = 0; for (let y = 0; y < h; y++) sum += Math.abs(lum(tile, a, y) - lum(tile, b, y)); return sum / h; };
+    let rowsMost = 0, rowsMean = 0, colsMost = 0, colsMean = 0;
+    for (let y = 0; y + 1 < h; y++) { const d = rowStep(y, y + 1); rowsMost = Math.max(rowsMost, d); rowsMean += d / (h - 1); }
+    for (let x = 0; x + 1 < w; x++) { const d = colStep(x, x + 1); colsMost = Math.max(colsMost, d); colsMean += d / (w - 1); }
+    const rowJoin = rowStep(h - 1, 0), colJoin = colStep(w - 1, 0);
+    console.log(`[sleeve-tile] (b) the mean step of Lum: last row to first ${rowJoin.toFixed(1)}, between neighbouring rows inside ${rowsMean.toFixed(1)} in the mean and ${rowsMost.toFixed(1)} at the most; last column to first ${colJoin.toFixed(1)}, between neighbouring columns inside ${colsMean.toFixed(1)} in the mean and ${colsMost.toFixed(1)} at the most`);
+    expect(rowJoin, "the step across the join of the rows, against the largest step between neighbouring rows inside").toBeLessThanOrEqual(rowsMost);
+    expect(colJoin, "the step across the join of the columns, against the largest step between neighbouring columns inside").toBeLessThanOrEqual(colsMost);
+  });
+
+  it("(c) the rough right hand given the tile names the rule, at the mesh's own place along the arm, and hands the arm's stretch to its program at a far press", async () => {
+    await withWindow(async () => {
+      const head = { c: [-0.0035074443784477148, 1.2105418060019493, -0.7082110095426059] as Vec3, q: [0.05516778324864847, 0.0007889337836834757, -4.359012508216824e-5, 0.9984767855963483] as Quat, half: [0.1643, 0.2429, 0.1845] as Vec3 };
+      const wrist: ArmPose = {
+        p: [0.1512825, 1.2602507, -0.5907068],
+        q: [0.5757828, 0.2624901, -0.4344159, 0.6409804],
+        heads: [{ c: head.c, r: Math.max(...head.half), q: head.q, half: head.half }],
+      };
+      const root = await fromDisk("rough");
+      const tile = aTile();
+      const rig: ClayHandRig = captureClayHandRest(root, { sleeveTile: tile });
+      const named = rig.sleeveTile;
+      expect(named, "the rough hand's rig names the rule (sleeveTile)").toBeDefined();
+      const material = materialOf(root);
+      const program = blank();
+      (material.onBeforeCompile as unknown as (s: Program, r: unknown) => void)(program, null);
+      // the mesh's own rows: every vertex of the forearm's sleeve from 0.06 m up the arm to the island's top
+      let rowsOff = 0, read = 0, topM = 0;
+      root.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        const part = mesh.isMesh && !/_shadow/i.test(mesh.name) ? mesh.geometry.getAttribute("_part") : undefined;
+        if (!part) return;
+        const at = mesh.geometry.getAttribute("position"), uv = mesh.geometry.getAttribute("uv");
+        for (let i = 0; i < at.count; i++) {
+          const z = at.getZ(i);
+          if (Math.round(part.getX(i)) !== SLEEVE_TILE.part || z < 0.06 || z > SLEEVE.forearmM + SLEEVE.elbowBlendM) continue;
+          read++;
+          topM = Math.max(topM, z);
+          rowsOff = Math.max(rowsOff, Math.abs(named!.v0 + named!.perM * z - uv.getY(i)) * SLEEVE_TILE.sheetPx[1]);
+        }
+      });
+      const rowAtTop = (named!.v0 + named!.perM * topM) * SLEEVE_TILE.sheetPx[1];
+      const tilesAMetre = Math.abs(named!.perM) * SLEEVE_TILE.sheetPx[1] / SLEEVE_TILE.px[1];
+      poseClayHand(rig, "right", wrist, 0, [0, 0, 0, 0, 0]);
+      const stretch = armAim("right", wrist, config).stretch;
+      const lookupAt = program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`);
+      console.log(
+        `[sleeve-tile] (c) the sheet's place along the forearm by the mesh: v = ${named!.v0.toFixed(4)} + (${named!.perM.toFixed(4)}) a metre; at the island's top, ${topM.toFixed(4)} m up the arm: row ${rowAtTop.toFixed(1)} (the island's top row ${PLAIN_ROWS[0]}); over ${read} vertices of the forearm's sleeve the line is at most ${rowsOff.toFixed(2)} rows off the vertex's own; ` +
+          `the tile comes round ${tilesAMetre.toFixed(3)} times a metre (every ${(1000 / tilesAMetre).toFixed(1)} mm); the arm's stretch at the press ${stretch.toFixed(3)}, handed to the program ${named!.stretch.value.toFixed(3)}; the tile's lookup ${lookupAt >= 0 ? "stands after" : "is not after"} the sheet's`,
+      );
+      expect(read, "vertices of the forearm's sleeve read").toBeGreaterThan(500);
+      expect(rowsOff, "the line's row off a vertex's own, rows of the sheet").toBeLessThanOrEqual(ROWS_OFF_MOST);
+      expect(Math.abs(rowAtTop - PLAIN_ROWS[0]), "the line's row at the island's top, off the top row").toBeLessThanOrEqual(ROWS_OFF_MOST);
+      expect(named!.perM, "the sheet's rows run up the sheet as the arm goes up").toBeLessThan(0);
+      expect(program.vertexShader.includes("attribute float _part;") && program.vertexShader.includes(`uniform float ${SLEEVE_TILE_GLSL.stretchUniform};`) && program.vertexShader.includes("vSleeveTile = vec3("), "the vertex program has the part, the stretch and the tile's place").toBe(true);
+      expect(program.vertexShader.includes(`( ${SLEEVE_TILE_GLSL.stretchUniform} - 1.0 ) * max( 0.0, position.z - ${SLEEVE.forearmM.toFixed(4)} )`), "the tile's place goes on up the piece above the elbow by the stretch").toBe(true);
+      expect(lookupAt, "the tile's lookup in the fragment program").toBeGreaterThan(program.fragmentShader.indexOf("#include <map_fragment>"));
+      expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
+      expect(program.uniforms[SLEEVE_TILE_GLSL.stretchUniform], "the program's stretch is the rig's").toBe(named!.stretch);
+      expect(stretch, "the arm's stretch at the press").toBeGreaterThan(1);
+      expect(named!.stretch.value, "the stretch handed to the program").toBeCloseTo(stretch, 9);
+    });
+  });
+
+  it("(d) with no tile handed in the rough hand names no rule and its program is not touched; the film hand names none with one", async () => {
+    await withWindow(async () => {
+      const rough = await fromDisk("rough");
+      const plain = captureClayHandRest(rough);
+      const program = blank();
+      (materialOf(rough).onBeforeCompile as unknown as (s: Program, r: unknown) => void)(program, null);
+      const film = captureClayHandRest(await fromDisk("film"), { sleeveTile: aTile() });
+      console.log(`[sleeve-tile] (d) no tile handed in: the rough rig ${plain.sleeveTile ? "names" : "does not name"} the rule, its program ${/SleeveTile/.test(program.vertexShader + program.fragmentShader) ? "has" : "has not"} the tile's words; the film rig with a tile ${film.sleeveTile ? "names" : "does not name"} it`);
+      expect(plain.sleeveTile, "the rough hand's rig with no tile").toBeUndefined();
+      expect(/SleeveTile/.test(program.vertexShader + program.fragmentShader), "the rough program with no tile has the tile's words").toBe(false);
+      expect(film.sleeveTile, "the film hand's rig with a tile").toBeUndefined();
+    });
+  });
+
+  it("(e) built.ts asks for the tile once for the rough tier, by its name, and not for the film tier; a tile that does not load is an error by name", async () => {
+    await withWindow(async () => {
+      const stageOf = (tier: "film" | "rough") => ({ root: new THREE.Group(), scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: () => {} }) as unknown as Stage;
+      const hand = async (url: string) => {
+        const buf = fs.readFileSync(path.resolve(process.cwd(), "public", url.replace(/^\//, "")));
+        return { scene: (await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, "")).scene as never };
+      };
+      const asked: string[] = [];
+      const tile = aTile();
+      const rough = await loadBuiltHands(stageOf("rough"), hand, async (url) => (asked.push(url), tile));
+      const askedRough = asked.slice();
+      const film = await loadBuiltHands(stageOf("film"), hand, async (url) => (asked.push(url), aTile()));
+      console.log(`[sleeve-tile] (e) asked for on the rough tier: ${askedRough.join(", ") || "nothing"}; more on the film tier: ${asked.length - askedRough.length}; the tile as set up: wrap ${tile.wrapS === THREE.RepeatWrapping && tile.wrapT === THREE.RepeatWrapping ? "round both ways" : "not round"}, rows from the ${tile.flipY ? "bottom" : "top"}, ${tile.colorSpace}`);
+      expect(askedRough, "what built.ts asked for on the rough tier").toEqual([`/${SLEEVE_TILE.file}`]);
+      expect(asked.length, "what built.ts asked for on both tiers").toBe(1);
+      expect(tile.wrapS === THREE.RepeatWrapping && tile.wrapT === THREE.RepeatWrapping && tile.flipY === false && tile.colorSpace === THREE.SRGBColorSpace, "the tile goes round both ways, rows from the top, sRGB").toBe(true);
+      rough?.dispose();
+      film?.dispose();
+      await expect(loadBuiltHands(stageOf("rough"), hand, async () => { throw new Error("404"); })).rejects.toThrow(/the rough sleeve's tile did not load \(\/models\/hands\/sleeve-tile\.rough\.png\): 404/);
+    });
+  });
+});
