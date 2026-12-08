@@ -57,7 +57,7 @@ import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
 import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyllables, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
 import { hearing } from "./lib/words.mjs";
-import { REST9, REST_TAKES, B3885_TAKES, b3885Guard, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
+import { REST9, REST_TAKES, B3885_TAKES, b3885Guard, b4173Guard, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
 import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
@@ -758,12 +758,22 @@ const sentBefore = (key, ledger) => {
 };
 // The guard of B3885 (3) for a call asked with `--b3885 --change "<the one thing changed>"` (lib/rest.mjs).
 const b3885Now = (ledger, unit, planned, inputs) => b3885Guard(ledger, unit, planned, { change: typeof flag("change") === "string" ? flag("change") : null, sent: inputs.length === 1 ? inputs[0].text : null, before: sentBefore(unit.key, ledger) });
+// B4173: the rows bought alone by the rule, their order and their two strings (pipeline/sound/rest/first.json).
+const aloneList = () => {
+  const file = JSON.parse(fs.readFileSync(path.join(root, NOWORD9.file), "utf8"));
+  const ids = file.aloneRule?.rows ?? [];
+  return { rows: ids, byId: Object.fromEntries(ids.map((id) => [id, file.rows.find((r) => r.id === id)]).filter(([, r]) => r)) };
+};
+// The guard of B4173 for a call asked with `--b4173`, its take again with `--miss "<the check missed>"` (lib/rest.mjs).
+const b4173Now = (ledger, unit, planned, inputs) => b4173Guard(ledger, unit, planned, { list: aloneList(), sent: inputs.length === 1 ? inputs[0].text : null, miss: typeof flag("miss") === "string" ? flag("miss") : null });
+const guardNow = (ledger, unit, planned, inputs, rest) => (flag("b3885") === true ? b3885Now(ledger, unit, planned, inputs) : flag("b4173") === true ? b4173Now(ledger, unit, planned, inputs) : rest());
 const stemToCut = (key, ledger = readLedger(P.ledger)) => {
   const has = (x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`));
   // The takes a unit may have, the first first (lib/rest.mjs, REST_TAKES): the take, its remake, the one third take
   // of a row the lead names (REST9.thirdOnTheLeadsWord), and since B2638 a third, fourth and fifth of a unit.
   // B3885 (3): the one row of that ruling may have a sixth, seventh and eighth.
-  return keptTake([...REST_TAKES, ...(key === REST9.b3885.unit ? B3885_TAKES : [])].map((t) => t.stem(key)).filter(has), ledger);
+  // B4173: a row of that ruling's list that held four takes before may have a fifth and a sixth.
+  return keptTake([...REST_TAKES, ...(key === REST9.b3885.unit || aloneList().rows.includes(key) ? B3885_TAKES : [])].map((t) => t.stem(key)).filter(has), ledger);
 };
 
 /** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
@@ -1464,6 +1474,18 @@ const cmdScene = () => {
       if (!words) fail(`${restAsk} is not a row the lead gave a third take (${REST9.thirdOnTheLeadsWord.keys.join(", ")}; ${REST9.thirdOnTheLeadsWord.rule}). Nothing was bought.`, 7);
       all = all.map((l) => (l.id === restAsk ? { ...l, sentAs: words } : l));
     }
+    // The lead's mail B4173 (2): "Your seven first strings stand as the strings to send, the second strings as the
+    // takes again." With --b4173 the row is read with its first string; with --miss "<the check missed>" beside it,
+    // with its second; at the measuring, with the string its kept take not yet measured was sent as.
+    if (flag("b4173") !== null) {
+      const A = aloneList();
+      const row = A.byId[restAsk];
+      if (flag("b4173") !== true || !row) fail(`${restAsk} is not a row bought alone by the rule (${A.rows.join(", ")}; ${REST9.b4173.rule}). Nothing was bought.`, 7);
+      if (flag("miss") === true) fail('A take again of B4173 needs its reason: --miss "<the check missed>". Nothing was bought.', 7);
+      const open = flag("measure") ? sentBefore(restAsk, readLedger(P.ledger)) : null;
+      const words = flag("measure") ? ([row.sentAs, row.again].includes(open) ? open : row.sentAs) : typeof flag("miss") === "string" ? row.again : row.sentAs;
+      all = all.map((l) => (l.id === restAsk ? { ...l, sentAs: words } : l));
+    }
     restUnit = restUnits_.find((u) => u.key === restAsk);
     if (!restUnit) fail(`No unit "${restAsk}" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.`, 7);
     key = restUnit.key;
@@ -1542,7 +1564,7 @@ const cmdScene = () => {
     const ledger = readLedger(P.ledger);
     const price = voicePrice(ledger);
     const planned = Math.ceil(characters * price);
-    const g = flag("b3885") === true ? b3885Now(ledger, restUnit, planned, inputs) : rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = guardNow(ledger, restUnit, planned, inputs, () => rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
     const may = mayBuy(ledger, planned, E.cap);
     console.log(`The lines without a voice, one unit on paper (${REST9.reason}). No call is made by this command.`);
     console.log(`  the unit ${key}: ${restUnit.how === "line" ? "one line alone" : `one scene of ${sceneRows.length} rows (the exchange ${restUnit.moment})`}; kept from it: ${restUnit.keep.join(" ")}${restUnit.keep.length < restUnit.ids.length ? `; sent so that the men answer each other, and not kept (each has its voice): ${restUnit.ids.filter((id) => !restUnit.keep.includes(id)).join(" ")}` : ""}`);
@@ -1627,7 +1649,7 @@ const cmdScene = () => {
     // (elevenlabs.order ends at "Review stop 2"; the brief opens the rest of the script by plays in a night).
     if (flag("second") === true || retry === true) fail('A second take and a retry need their reason: --second "<the check missed>", --retry "<what failed>". Nothing was bought.', 7);
     if (flag("more") === true) fail('A take again of B2638 needs its reason: --more "<the check missed>". Nothing was bought.', 7);
-    const g = flag("b3885") === true ? b3885Now(rows, restUnit, Math.ceil(characters * voicePrice(rows)), inputs) : rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = guardNow(rows, restUnit, Math.ceil(characters * voicePrice(rows)), inputs, () => rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
     if (!g.ok) fail(`Not bought: ${g.why} Nothing was bought.`, 7);
     why = g.note;
     restStem = g.stem ?? null;
@@ -1693,9 +1715,9 @@ const cmdScene = () => {
     }
     if (noteSum && !noteSum.ok) fail(`Not bought: ${noteSum.why}.`, 4);
     if (restUnit) {
-      const g = flag("b3885") === true ? b3885Now(rows, restUnit, planned, inputs) : rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+      const g = guardNow(rows, restUnit, planned, inputs, () => rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) }));
       if (!g.ok) fail(`Not bought: ${g.why}`, 4);
-      console.log(flag("b3885") === true ? `  ${REST9.b3885.unit} on ${REST9.b3885.tag}: call ${g.call} of at most ${REST9.b3885.calls}; the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b3885.budget}.` : flag("b2728") === true ? `  The rows left without a voice, on ${REST9.b2728.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; no call over ${REST9.b2728.meter}, the job's ceiling is ${REST9.b2728.ceiling}, the hard stop is ${REST9.b2728.budget}.` : flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
+      console.log(flag("b4173") === true ? `  ${key} on ${REST9.b4173.tag}: call ${g.call} of at most ${REST9.b4173.calls} of the row; the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the cap is ${REST9.b4173.budget}.` : flag("b3885") === true ? `  ${REST9.b3885.unit} on ${REST9.b3885.tag}: call ${g.call} of at most ${REST9.b3885.calls}; the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b3885.budget}.` : flag("b2728") === true ? `  The rows left without a voice, on ${REST9.b2728.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; no call over ${REST9.b2728.meter}, the job's ceiling is ${REST9.b2728.ceiling}, the hard stop is ${REST9.b2728.budget}.` : flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
     }
     const before = readAccount();
     const last = rows.filter((r) => num(r.account_remaining) !== null).pop();

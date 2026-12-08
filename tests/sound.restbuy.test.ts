@@ -95,4 +95,29 @@ describe("scene --rest: the lines without a voice, before any call", () => {
     for (const u of walk.buy) expect(u.characters).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
     expect(now.config.elevenlabs.voiceModel).toBe("eleven_v4");
   });
+
+  // The lead's mail B4173 (2), (3), Dec 8, 2026: "Your seven first strings stand as the strings to send, the second
+  // strings as the takes again." "With it read, buy in your order, one take each, the hums last."
+  it("--b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written", () => {
+    const before = ledgerBytes();
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { aloneRule: { rows: string[] }; rows: { id: string; sentAs: string; again: string }[] };
+    expect(file.aloneRule.rows.length).toBeGreaterThan(0);
+    for (const id of file.aloneRule.rows) {
+      const row = file.rows.find((r) => r.id === id)!;
+      const r = run("--rest", id, "--b4173", "--plan");
+      expect(r.out, id).toContain(`characters): "${row.sentAs}"`);
+      expect(r.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on B4173 \(3\) and \(4\), under the cap at 25999|closed: [^\n]*B41(73|55|17))/);
+      expect([0, 7], id).toContain(r.code);
+      const again = run("--rest", id, "--b4173", "--miss", "the wordless check named it stop-start", "--plan");
+      expect(again.out, id).toContain(`characters): "${row.again}"`);
+      expect(run("--rest", id, "--b4173", "--miss", "--plan").out, id).toContain("needs its reason");
+    }
+    const off = run("--rest", "F1.26", "--b4173", "--plan");
+    expect(off.code).toBe(7);
+    expect(off.out).toContain("is not a row bought alone by the rule");
+    const call = run("--rest", file.aloneRule.rows[0], "--b4173");
+    expect(call.code).not.toBe(0);
+    expect(call.out).toContain("Run it through the saved credential");
+    expect(ledgerBytes()).toBe(before);
+  });
 });
