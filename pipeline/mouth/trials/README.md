@@ -1339,3 +1339,23 @@ dark there is the piece's hollow seen past the row's last tooth: the row ends sh
 hn.sh: Vince's head's builder's upper lip trial n (film, blob c0b679e0, outside git) with VT34's fit, read as his
 base c was: fitted blob b645f2f6, 0 points through the flesh over 11 faces, redpatch.py 102 px = skin 9 + hollow 93
 on n as on c.
+
+VT54, VT55, VT56 (B3269 (2), B3299 (4)): the upper row's end and the dark past it; each is VT53 + one change, drawn
+on the light's tree f214057cc, his switch off, 13.3 degrees upright; 0 points through the flesh over 11 faces on all.
+VT54: a second molar a side (make_piece.py --upperSecondMolar, edge 6.6 mm): rough 97893e99, film c56b4c76; 10,334 /
+  43,431 triangles (piece with its band 880 / 4,494; rough's cap 900). Row's left end 486 -> 478 px; dark at the
+  corner by my cut 78 / 66 (VT53 78 / 62); rough's last tooth's Lum 74 (bar 75); farthest tooth pushed back: rough
+  jawOpen 3.6 mm (VT53 3.35), jawOpen1 4.7 (4.95); film jawOpen1 3.6 (4.1). The dark does not move: dropped.
+VT55: archBackNarrow.by 0.16 -> 0.0: rough 511d87eb, film d8f78902. Row 235 -> 261 px wide on rough, 249 on film; dark
+  at the corner 48 / 42. Farthest tooth pushed back: film 8.7 mm at the laugh, 5.6 laughGame, 5.35 jawOpen; rough 4.1
+  jawOpen, 3.6 viseme_O and viseme_U (bar 3.0): dropped.
+VT56: the last three teeth a side shorter toward the corner: edges 2.0, 3.4, 5.0 -> 2.6, 4.8, 7.2 mm, crowns 8.4, 7.8,
+  7.4 -> 7.8, 6.4, 5.2 mm, the necks held (make_piece.py --upperCrown): rough f2f570f7, film 7fdcdd7c; 10,302 / 43,171
+  triangles; the room-making's numbers as VT53's. Left end's height over the middle's 0.77 -> 0.47 rough, 0.58 -> 0.27
+  film (bar at most 0.60); last tooth's Lum 83 / 111; step 10 / 18 px (bar 8); right rise 0.026 / 0.024 (bar 0.06);
+  middle 0.132 / 0.137 (bar 0.12); dark at the corner 88 / 72 (bar 10); upper row's median Lum 177 / 176.
+Both make_piece.py options leave the option-less piece as built (sha256 of piece.rough.npz and piece.film.npz the same).
+topstrip.py (B3299 (6)): the orange-red strip over the upper row's top on film: 237 px (VT53), all the head's skin
+seen from its front in the part mask, x 487-561, y 445-464, median 181, 64, 46; none of the piece's gums or hollow;
+rough 0 px. On the head builder's file c none of those px is in his paint of extras.skinBehindTheLips.
+Sheet by lot: b3299_end_sheet.png; key with the lead alone.

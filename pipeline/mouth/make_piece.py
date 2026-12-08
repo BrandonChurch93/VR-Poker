@@ -504,6 +504,17 @@ def main():
     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
     # follows. Without the option the piece is built point for point as it was.
+    # `--upperSecondMolar` (B3269 (2), Vince's trial VT54): the upper row is one tooth longer a side, a second molar behind the first, so that the row's end
+    # stands nearer the lip's corner from the seat's eye; `--upperEdgeY` then wants seven numbers. Without the option the piece is built as it was.
+    if "--upperSecondMolar" in argv:
+        argv = [x for x in argv if x != "--upperSecondMolar"]; UP_TEETH = UP_TEETH + [("molar2", 9.5, 7.0, 10.4, "molar", 1.2)]
+    # `--upperCrown 10.6,9.2,10.2,7.8,6.4,5.2` (B3299 (4), Vince's trial VT56): the crown's height of each upper tooth of a side, the central first, in place
+    # of UP_TEETH's own (10.6, 9.2, 10.2, 8.4, 7.8, 7.4). With `--upperEdgeY` raised by what a crown lost, a tooth is shorter from its edge and its neck (and
+    # the gum over it) stays where it was. Without the option the piece is built as it was.
+    if "--upperCrown" in argv:
+        i = argv.index("--upperCrown"); hs = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
+        assert len(hs) == len(UP_TEETH), "--upperCrown wants one height a tooth of a side"
+        UP_TEETH = [t[:2] + (h,) + t[3:] for t, h in zip(UP_TEETH, hs)]
     if "--upperCanineBlunt" in argv:
         argv = [x for x in argv if x != "--upperCanineBlunt"]; UPPER_CANINE_BLUNT = True
     if "--upperBackSquare" in argv:
