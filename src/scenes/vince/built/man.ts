@@ -14,9 +14,10 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+import { ACT_OF_LINE, BOOK, enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
@@ -62,11 +63,15 @@ export interface DrawOptions {
   play?: { name: string; step: number };
   /** For a bench or test: this face, whatever the reader would give. */
   face?: Face;
+  /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
+  laughOver?: false;
   /** False: the look's turn of the shoulders is not paced after a change of action: the reader's own turn on this pose, for the tests (tests/men.secondturn). */
   paced?: false;
 }
 
 export interface Shown {
+  /** The size of the laugh laid over the action on this tick (the lead's B1581 (2), (3); his since B4018 (1)); absent: none. */
+  laughOver?: number;
   now: Now;
   /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
   drawn: Now;
@@ -256,6 +261,15 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // The clips a laugh of his plays: the puppet's laugh and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
+  const LAUGH_CLIPS = "vince.action.laugh.";
+  const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `vince.act.${line}.1`));
+  const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
+  // The laugh's overlay, made here at his making as Donnie's is (the lead's B3772 (1)): its home pose is read outside
+  // any draw (src/scenes/men/laughover.ts). His since the lead's B4018 (1), Dec 8, 2026: the row D2.r04 (his one breath
+  // out through the nose) is in the table of beats (src/scenes/men/laughbeats.json), so where the game holds him at
+  // something under it the trunk takes the laugh's turns over what he does, as on Sal and on Donnie.
+  const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
@@ -657,13 +671,30 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         : null;
     if (reached) order.push("reach");
 
+    // The laugh laid over the action he is in (the lead's B1581 (2), (3), B4018 (1); src/scenes/men/laughover.ts): the
+    // trunk takes the laugh's turns and both arms are solved back to where this drawing has the hands.
+    let laughOver = 0;
+    if (!o.play && o.laughOver !== false) {
+      // The clip: the one the laugh he was in played (the line's act where it began with its line: played.ts, BOOK.nameOf), else the puppet's laugh.
+      const whole = laidOverOf(s, tick, k, (v, was) => (was && was.line !== undefined && was.lineSince !== undefined ? BOOK.nameOf({ action: was.action, variant: was.variant, since: was.since, line: was.line, lineSince: was.lineSince }, k, names) : null) ?? playedFor("laugh", v, names).name);
+      // Through a sip the trunk is the clip's, as the head is (src/scenes/men/sip.ts): the glass is at his mouth where the clip has both.
+      const laid = whole && off < 1 ? { ...whole, size: whole.size * (1 - Math.max(0, off)) } : null;
+      if (laid) {
+        // The laugh pose the drawn pose still holds a share of (a going-over out of the laugh: src/scenes/men/drawn.ts).
+        const was = (drawn as { from?: { name: string; step: number }; mix?: number });
+        const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
+        laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+      }
+    }
+    noteLaid(root, laughOver);
+
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
     props.update(drawn.name, drawn.step, holdingCards);
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, drawn, face, order, breathM, sipOff: off, reached };
+    return { ...(laughOver > 0 ? { laughOver } : {}), now, drawn, face, order, breathM, sipOff: off, reached };
   };
 
   const dispose = (): void => {

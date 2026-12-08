@@ -11,7 +11,15 @@
 // head from the disk. The three line rows of the nights (D2.10 at seed 7 under a shuffle; D2.38 at seed 3 under
 // a shuffle and at seed 4 under a deal) are made here by writing the game's action on Sal's slice for the whole
 // row and saying the row to him; Donnie's row with words (D2.78) the same way under his look at his cards.
-// Vince has no row with beats in the table (src/scenes/men/laughbeats.json): nothing is laid on him.
+// Vince's one row with beats in the table (src/scenes/men/laughbeats.json) is D2.r04, his one breath out through
+// the nose, in it since the lead's B4018 (1), Dec 8, 2026; his drawer lays the laugh over his action since the same
+// ruling. It is made here the same way under his look at his cards. The row has ONE beat (tick 11 of 44): by
+// src/scenes/men/laughs.ts its overlay is whole on the one step it begins on and falls evenly to the row's end.
+// Held on it: the two bars that were the lead's for a row laid over (read on the beats, the hands within 2 mm).
+// His head's travel from the action alone has a STATED floor of 10 mm, like Sal's (the lead's B4027 (4), Dec 8,
+// 2026: "floor 10 mm, a STATED floor like Sal's (your measured travel: 26.0 mm over the look at his cards, 74.1 mm
+// at rest), written as STATED in the row"). How it reads is UNKNOWN until the lead has looked (B4018 (5): "whether
+// a breath wants a smaller strength than a laugh is my word after that look").
 //
 // The bars held:
 //   on the beats      `laughWholeAt` (his action is the laugh, or the laugh is laid over his action whole) is
@@ -21,7 +29,7 @@
 //                     `laughOver: false` (the action alone) has it, on every tick of the row;
 //   the trunk laughs  the bone `head` stands 10 mm or more (Donnie: 5 mm) from where the action alone has it on
 //                     some tick of the row (STATED floors: Sal's laugh clips carry the head up to 100 mm,
-//                     Donnie's up to 45 mm, MEASURED on the rough bodies);
+//                     Donnie's up to 45 mm, MEASURED on the rough bodies; Vince: 10 mm, STATED by B4027 (4), see above);
 //   the end           on F1.03 and F1.04 said to Sal at rest: the rule's size falls by one even step a puppet
 //                     step from the step the laugh stops on to 0 at the row's last sounding tick, a laugh is
 //                     drawn laid over on every step between them once the going-over out of the laugh has
@@ -71,17 +79,17 @@ const night = () => {
   return { engine, w, rest };
 };
 
-type Laugher = "Sal" | "Donnie";
+type Laugher = "Sal" | "Donnie" | "Vince";
 let sal: BuiltSal;
 let men: Seated;
-const handBonesOf: Record<string, THREE.Object3D[]> = { Sal: [], Donnie: [] };
+const handBonesOf: Record<string, THREE.Object3D[]> = { Sal: [], Donnie: [], Vince: [] };
 const headBoneOf: Record<string, THREE.Object3D> = {};
-const rootOf = (man: Laugher): THREE.Object3D => (man === "Sal" ? sal.root : men.men.Donnie.root);
+const rootOf = (man: Laugher): THREE.Object3D => (man === "Sal" ? sal.root : men.men[man].root);
 // The size laid by the drawing (src/scenes/men/laughover.ts, `laidSizeOf`); undefined: none.
 const draw = (man: Laugher, w: Parameters<BuiltSal["drawAt"]>[0], tick: number, alone: boolean): { laughOver?: number } => {
   // (Read through a plain shape: the test stands before the drawers know the option.)
   if (man === "Sal") (sal as unknown as { drawAt: (w: unknown, t: number, o: object) => unknown }).drawAt(w, tick, alone ? { laughOver: false } : {});
-  else (men.men.Donnie as unknown as { drawAt: (w: unknown, t: number, o: object) => unknown }).drawAt(w, tick, alone ? { laughOver: false } : {});
+  else (men.men[man] as unknown as { drawAt: (w: unknown, t: number, o: object) => unknown }).drawAt(w, tick, alone ? { laughOver: false } : {});
   const size = laidSizeOf(rootOf(man));
   return size > 0 ? { laughOver: size } : {};
 };
@@ -92,18 +100,19 @@ beforeAll(async () => {
   seatSal(sal, config);
   men = await seatMen("rough");
   men.leave();
-  for (const man of ["Sal", "Donnie"] as const) {
+  for (const man of ["Sal", "Donnie", "Vince"] as const) {
     for (const side of ["L", "R"]) rootOf(man).getObjectByName(`hand_${side}`)!.traverse((o) => void ((o as THREE.Bone).isBone && handBonesOf[man]!.push(o)));
     headBoneOf[man] = rootOf(man).getObjectByName("head")!;
   }
 }, 120_000);
 
 describe("the laugh laid over an action (B1581 (2))", () => {
-  for (const [id, man, action] of [["D2.10", "Sal", "shuffle"], ["D2.38", "Sal", "shuffle"], ["D2.38", "Sal", "deal"], ["D2.78", "Donnie", "look at his cards"]] as const) {
-    it(`${id} said while ${man}'s action is ${action}: read on the beats, the hands within ${HANDS_MM} mm of the action alone, the head carried`, () => {
+  for (const [id, man, action] of [["D2.10", "Sal", "shuffle"], ["D2.38", "Sal", "shuffle"], ["D2.38", "Sal", "deal"], ["D2.78", "Donnie", "look at his cards"], ["D2.r04", "Vince", "look at his cards"]] as const) {
+    it(`${id} said while ${man}'s action is ${action}: read on the beats, the hands within ${HANDS_MM} mm of the action alone, ${man === "Vince" ? "the head carried 10 mm or more (a STATED floor, B4027 (4))" : "the head carried"}`, () => {
       const row = TABLE.rows[id]!;
       const handBones = handBonesOf[man]!, headBone = headBoneOf[man]!;
-      const HEAD_LEAST = man === "Sal" ? HEAD_LEAST_MM : HEAD_LEAST_DONNIE_MM;
+      // Vince: 10 mm, STATED (the lead's B4027 (4); the head of this file).
+      const HEAD_LEAST = man === "Donnie" ? HEAD_LEAST_DONNIE_MM : HEAD_LEAST_MM;
       expect(handBones.length, "the bones from the wrists out").toBeGreaterThanOrEqual(30);
       const { engine, w, rest } = night();
       rest();
