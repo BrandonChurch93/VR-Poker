@@ -1,0 +1,107 @@
+// Scratch probe (never a row): what the page's own inputs do with the cigar box toward the seated bowl.
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
+import { config } from "../src/core/config";
+import { type InputSource, type Vec3 } from "../src/core/world";
+import { mouseHands } from "../src/hands/sources/mouse";
+import { scriptedHands, type HandStep } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { inItsSeat } from "../src/scenes/table";
+
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const f3 = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+
+const watch = (night: ReturnType<typeof startNight>) => {
+  const world = night.engine.world;
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  const box = world.things.list.find((t) => t.kind === "cigar_box")!;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const boxHome: Vec3 = [box.p[0], box.p[1], box.p[2]];
+  let k = 0;
+  let bowlMost = 0;
+  let bowlFirst = -1;
+  let boxFast = 0;
+  let boxHeld = 0;
+  let boxHeldFrom = -1;
+  let boxLetGo = -1;
+  let nearest = 9;
+  const step = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      night.engine.step(1);
+      k++;
+      const held = world.hands.left.holds === box.id || world.hands.right.holds === box.id;
+      if (held) { boxHeld++; if (boxHeldFrom < 0) boxHeldFrom = k; }
+      else if (boxHeldFrom >= 0 && boxLetGo < 0) boxLetGo = k;
+      const m = far3(bowl.p, home);
+      if (m > 0.0005 && bowlFirst < 0) bowlFirst = k;
+      bowlMost = Math.max(bowlMost, m);
+      nearest = Math.min(nearest, flat(box.p, bowl.p));
+      if (!held) boxFast = Math.max(boxFast, Math.sqrt(box.v[0] ** 2 + box.v[1] ** 2 + box.v[2] ** 2));
+    }
+  };
+  const say = () => `the box in a hand ${boxHeld} ticks (from tick ${boxHeldFrom}, let go by tick ${boxLetGo}), its fastest out of a hand ${boxFast.toFixed(3)} m/s, its middle nearest the bowl's ${(nearest * 1000).toFixed(0)} mm flat (the bowl's radius 64, the box's half sides 109 and 71), ends ${(far3(box.p, boxHome) * 1000).toFixed(1)} mm from where it stood at ${f3(box.p)} where "${box.where}"; THE BOWL: farthest ${(bowlMost * 1000).toFixed(1)} mm from its place, first moved on tick ${bowlFirst}, ends ${(flat(bowl.p, home) * 1000).toFixed(1)} mm flat from it where "${bowl.where}", in its seat ${String(inItsSeat(bowl))}; ${k} ticks`;
+  return { world, bowl, box, home, boxHome, step, say, tick: () => k };
+};
+
+describe("zz boxbowl", () => {
+  it("the hands' unit's own take, put, toss and drop", () => {
+    const plays: [string, (home: Vec3, boxHome: Vec3, id: string) => HandStep[]][] = [
+      ["take the box, put it at the bowl's place", (h, _b, id) => [{ do: "take", hand: "right", thing: id }, { do: "put", hand: "right", at: [h[0], h[2]] }, { do: "rest", hand: "right" }]],
+      ["take the box, put it 100 mm west of the bowl's place", (h, _b, id) => [{ do: "take", hand: "right", thing: id }, { do: "put", hand: "right", at: [h[0] - 0.1, h[2]] }, { do: "rest", hand: "right" }]],
+      ["take the box, toss it toward the bowl's place", (h, _b, id) => [{ do: "take", hand: "right", thing: id }, { do: "toss", hand: "right", toward: [h[0], h[2]] }, { do: "rest", hand: "right" }]],
+      ["take the box, put it back where it stood", (_h, b, id) => [{ do: "take", hand: "right", thing: id }, { do: "put", hand: "right", at: [b[0], b[2]] }, { do: "rest", hand: "right" }]],
+      ["take the box, drop it", (_h, _b, id) => [{ do: "take", hand: "right", thing: id }, { do: "drop", hand: "right" }, { do: "rest", hand: "right" }]],
+    ];
+    for (const [name, play] of plays) {
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+      night.setSource(hands as unknown as InputSource);
+      const w = watch(night);
+      w.step(30);
+      try {
+        (hands as unknown as { add(steps: HandStep[]): void }).add(play(w.home, w.boxHome, w.box.id));
+        w.step(900);
+        console.log(`ZZ17 the hands' unit, right hand: ${name}: ${w.say()}`);
+      } catch (e) {
+        console.log(`ZZ17 the hands' unit, right hand: ${name}: THREW ${(e as Error).message.slice(0, 200)}`);
+      }
+    }
+  }, 600000);
+  it("the mouse hand, the page as it is", () => {
+    for (const upAfter of [30, 0, -1]) for (const ticks of [1, 9, 18, 48]) {
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const v1 = gameViews["room.v1"];
+      const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+      const aspect = 1280 / 720;
+      const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, aspect), aspect, ahead });
+      night.setSource(mouse as unknown as InputSource);
+      const w = watch(night);
+      const world = w.world;
+      w.step(60);
+      // the eyes turned by the drag that brings the bowl into the picture (tools/table-scratch/bowl-seat/print-mouse.txt)
+      mouse.push(world.tick, { type: "move", x: -0.9, y: 0.95 }); w.step(5);
+      mouse.push(world.tick, { type: "down" }); w.step(2);
+      for (let i = 1; i <= 30; i++) { mouse.push(world.tick, { type: "move", x: -0.9 + 1.35 * (i / 30), y: 0.95 - 0.45 * (i / 30) }); w.step(1); }
+      mouse.push(world.tick, { type: "up" }); w.step(60);
+      const sBowl = mouse.screenOf(w.home)!;
+      const sBox = mouse.screenOf(w.boxHome)!;
+      mouse.push(world.tick, { type: "move", x: sBox[0], y: sBox[1] }); w.step(60);
+      mouse.push(world.tick, { type: "down" });
+      let waited = 0;
+      for (; waited < 300 && world.hands.right.holds !== w.box.id && world.hands.left.holds !== w.box.id; waited++) w.step(1);
+      const got = world.hands.right.holds === w.box.id || world.hands.left.holds === w.box.id;
+      w.step(40);
+      // the pointer led to the bowl's place in the picture; the button up `upAfter` ticks after it is there, or (-1) half way
+      for (let i = 1; i <= ticks; i++) {
+        mouse.push(world.tick, { type: "move", x: sBox[0] + (sBowl[0] - sBox[0]) * (i / ticks), y: sBox[1] + (sBowl[1] - sBox[1]) * (i / ticks) });
+        if (upAfter < 0 && i === Math.max(1, Math.ceil(ticks / 2))) mouse.push(world.tick, { type: "up" });
+        w.step(1);
+      }
+      if (upAfter >= 0) { w.step(upAfter); mouse.push(world.tick, { type: "up" }); }
+      w.step(600);
+      console.log(`ZZ17 the mouse hand: a press on the cigar box at (${sBox[0].toFixed(3)}, ${sBox[1].toFixed(3)}) (in a hand ${got ? `${waited} ticks after the button` : "NEVER"}), 40 ticks, the pointer led to the bowl's place (${sBowl[0].toFixed(3)}, ${sBowl[1].toFixed(3)}) in ${ticks} ticks, the button up ${upAfter < 0 ? "half way" : `${upAfter} ticks after`}, 600 ticks: ${w.say()}`);
+    }
+  }, 900000);
+});
