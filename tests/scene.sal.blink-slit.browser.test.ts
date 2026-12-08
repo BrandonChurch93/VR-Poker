@@ -1,6 +1,15 @@
-// B2242 (5): Sal blink slit opening height & black bar check from s9's camera (480x480, fov=26.3 deg, dart=0).
+// B2242 (5) / B3078 (1): Sal blink slit opening height & black bar check from s9's camera (480x480, fov=26.3 deg, dart=0).
 // Each eye (R = pic-left, L = pic-right), each tier (film, rough), at w=0.50, 0.75, 1.00.
-// Bar: opening height and count <= b2e0d531e (the pair s9 was cut against), and no black bar > 2 px.
+// Bar: eyeball-mask opening height and count <= b2e0d531e (the pair s9 was cut against), and no black bar > 2 px on the lit frame.
+// Old lit-rule (lum < 55 || (r - b < 45 && lum > 110)) is retained as a read with no bar; it missed sclera lit between lum 55 and 110.
+//
+// Old lit-rule baseline measured on b2e0d531e (for reference, no bar):
+//   film:  0.50 R(h=1, n=6)  L(h=0, n=0) | 0.75 R(h=0, n=0)  L(h=0, n=0) | 1.00 R(h=0, n=0) L(h=0, n=0)
+//   rough: 0.50 R(h=2, n=25) L(h=2, n=7) | 0.75 R(h=2, n=10) L(h=1, n=1) | 1.00 R(h=2, n=6) L(h=0, n=0)
+//
+// Eyeball-mask baseline measured on b2e0d531e (eyeball_L/R = 0x00ff00, head/lids = 0x000000, g >= 96 && r < 64 && b < 64):
+//   film:  0.50 R(h=2, n=11) L(h=2, n=11) | 0.75 R(h=0, n=0) L(h=0, n=0) | 1.00 R(h=0, n=0) L(h=0, n=0)
+//   rough: 0.50 R(h=2, n=25) L(h=2, n=7)  | 0.75 R(h=0, n=0) L(h=1, n=2) | 1.00 R(h=0, n=0) L(h=0, n=0)
 import { describe, expect, it } from "vitest";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -15,9 +24,11 @@ type EyeName = "R" | "L";
 
 interface SlitMetrics {
   hOpen: number;
+  nOpen: number;
+  hLitOpen: number;
+  nLitOpen: number;
   hDark30: number;
   wDark30: number;
-  nOpen: number;
 }
 
 interface SlitRow {
@@ -27,17 +38,17 @@ interface SlitRow {
   L: SlitMetrics;
 }
 
-// Baseline measured on b2e0d531e (the pair sheet s9 was cut against), same camera & boxes.
+// Eyeball-mask baseline measured on b2e0d531e (the pair sheet s9 was cut against), same camera & boxes.
 const BASELINE: Record<TierName, Record<string, Record<EyeName, { hOpen: number; nOpen: number }>>> = {
   film: {
-    "0.50": { R: { hOpen: 1, nOpen: 6 }, L: { hOpen: 0, nOpen: 0 } },
+    "0.50": { R: { hOpen: 2, nOpen: 11 }, L: { hOpen: 2, nOpen: 11 } },
     "0.75": { R: { hOpen: 0, nOpen: 0 }, L: { hOpen: 0, nOpen: 0 } },
     "1.00": { R: { hOpen: 0, nOpen: 0 }, L: { hOpen: 0, nOpen: 0 } },
   },
   rough: {
     "0.50": { R: { hOpen: 2, nOpen: 25 }, L: { hOpen: 2, nOpen: 7 } },
-    "0.75": { R: { hOpen: 2, nOpen: 10 }, L: { hOpen: 1, nOpen: 1 } },
-    "1.00": { R: { hOpen: 2, nOpen: 6 }, L: { hOpen: 0, nOpen: 0 } },
+    "0.75": { R: { hOpen: 0, nOpen: 0 }, L: { hOpen: 1, nOpen: 2 } },
+    "1.00": { R: { hOpen: 0, nOpen: 0 }, L: { hOpen: 0, nOpen: 0 } },
   },
 };
 
@@ -125,6 +136,7 @@ async function measureSlits(): Promise<SlitRow[]> {
         for (const bw of [0.5, 0.75, 1.0]) {
           const res = await page.evaluate(
             ({ place, look, bw }: { place: number[]; look: number[]; bw: number }) => {
+              const T = (window as any).__THREE_REF;
               const root = (window as any).__WORLD_ROOT;
               const mount = root.getObjectByName("sal_head_mount");
               mount.traverse((o: any) => {
@@ -140,43 +152,81 @@ async function measureSlits(): Promise<SlitRow[]> {
               (window as any).vrPoker.still("room.v1", 0);
 
               const gl = document.querySelector("canvas") as HTMLCanvasElement;
-              const tmp = document.createElement("canvas");
-              tmp.width = gl.width;
-              tmp.height = gl.height;
-              const c2 = tmp.getContext("2d")!;
-              c2.drawImage(gl, 0, 0);
-              const data = c2.getImageData(0, 0, gl.width, gl.height).data;
+              const grab = () => {
+                const tmp = document.createElement("canvas");
+                tmp.width = gl.width;
+                tmp.height = gl.height;
+                const c2 = tmp.getContext("2d")!;
+                c2.drawImage(gl, 0, 0);
+                return c2.getImageData(0, 0, gl.width, gl.height).data;
+              };
+              const litData = grab();
+
+              // Flat-colour lid-vs-eyeball mask pass (independent of light & sclera colour).
+              const saved: Array<[any, any]> = [];
+              const eyeMat = new T.MeshBasicMaterial({ color: 0x00ff00, toneMapped: false });
+              const lidMat = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
+              const isEyeObj = (obj: any) => {
+                let p = obj;
+                while (p) {
+                  if (p.name === "eyeball_L" || p.name === "eyeball_R") return true;
+                  p = p.parent;
+                }
+                return false;
+              };
+              mount.traverse((o: any) => {
+                if (o.isMesh) {
+                  saved.push([o, o.material]);
+                  o.material = isEyeObj(o) ? eyeMat : lidMat;
+                }
+              });
+              (window as any).vrPoker.still("room.v1", 0);
+              const maskData = grab();
+              for (const [o, m] of saved) o.material = m;
+              eyeMat.dispose();
+              lidMat.dispose();
 
               const measureBox = (x0: number, x1: number, y0: number, y1: number) => {
                 let hOpen = 0;
+                let nOpen = 0;
+                let hLitOpen = 0;
+                let nLitOpen = 0;
                 let hDark30 = 0;
                 let wDark30 = 0;
-                let nOpen = 0;
                 for (let x = x0; x < x1; x++) {
                   let colOpen = 0;
+                  let colLitOpen = 0;
                   let colDark30 = 0;
                   for (let y = y0; y < y1; y++) {
                     const idx = (y * gl.width + x) * 4;
-                    const r = data[idx];
-                    const g = data[idx + 1];
-                    const b = data[idx + 2];
+                    const r = litData[idx];
+                    const g = litData[idx + 1];
+                    const b = litData[idx + 2];
                     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
                     const isDark55 = lum < 55;
                     const isDark30 = lum < 30;
                     const isSclera = r - b < 45 && lum > 110;
                     if (isDark55 || isSclera) {
-                      colOpen++;
-                      nOpen++;
+                      colLitOpen++;
+                      nLitOpen++;
                     }
                     if (isDark30) {
                       colDark30++;
                     }
+                    const mr = maskData[idx];
+                    const mg = maskData[idx + 1];
+                    const mb = maskData[idx + 2];
+                    if (mg >= 96 && mr < 64 && mb < 64) {
+                      colOpen++;
+                      nOpen++;
+                    }
                   }
                   if (colOpen > hOpen) hOpen = colOpen;
+                  if (colLitOpen > hLitOpen) hLitOpen = colLitOpen;
                   if (colDark30 > hDark30) hDark30 = colDark30;
                   if (colDark30 > 0) wDark30++;
                 }
-                return { hOpen, hDark30, wDark30, nOpen };
+                return { hOpen, nOpen, hLitOpen, nLitOpen, hDark30, wDark30 };
               };
 
               return {
@@ -200,13 +250,18 @@ async function measureSlits(): Promise<SlitRow[]> {
   return rows;
 }
 
-describe("Sal blink slit opening and black bar (B2242 (5))", () => {
-  it("keeps slit opening <= b2e0d531e baseline and no black bar > 2 px on both tiers", async () => {
+describe("Sal blink slit opening and black bar (B2242 (5) / B3078 (1))", () => {
+  it("keeps eyeball-mask slit opening <= b2e0d531e baseline and no black bar > 2 px on both tiers", async () => {
     const rows = await measureSlits();
     const failures: string[] = [];
     for (const row of rows) {
       const wk = row.w.toFixed(2);
       const base = BASELINE[row.tier][wk];
+      console.log(
+        `MEASURED B3078(1) blink-slit ${row.tier} w=${wk}: ` +
+          `R mask(${row.R.hOpen},${row.R.nOpen}) lit(${row.R.hLitOpen},${row.R.nLitOpen}) d30(${row.R.hDark30},${row.R.wDark30}) | ` +
+          `L mask(${row.L.hOpen},${row.L.nOpen}) lit(${row.L.hLitOpen},${row.L.nLitOpen}) d30(${row.L.hDark30},${row.L.wDark30})`,
+      );
       for (const eye of ["R", "L"] as EyeName[]) {
         const m = row[eye];
         const b = base[eye];
