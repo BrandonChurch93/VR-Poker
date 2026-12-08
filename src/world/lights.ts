@@ -775,6 +775,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
         ? Math.max(0, Math.min(1, Number(donnieHairParam)))
         : DONNIE_HAIR_DEFAULT_GAIN;
   const DONNIE_HAIR_OFF = DONNIE_HAIR_SCALE <= 0;
+  const VINCE_MOUTH_OFF = trialQuery?.get("vincemouth") === "0";
+  const uVinceMouthTrial = { value: 0 };
   const MEN_HANDS_OFF = trialQuery?.get("menhands") === "0";
   const MEN_HAND_SPECS: Record<string, { scale: string; mask: string | null }> = {
     "vince.built.clay": { scale: "vec3(0.720, 0.525, 0.325)", mask: null },
@@ -1168,6 +1170,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+          const vinceMouthTrialOn = !VINCE_MOUTH_OFF && manKey === "vince";
           const skinGradeOn = !MEN_GRADE_OFF;
           const headFeltStrength =
             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
@@ -1176,7 +1179,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}${vinceMouthTrialOn ? "|vm1" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1184,6 +1187,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             if (manKey === "sal") shader.uniforms.uSalBrowBandStrength = uSalBrowBandStrength;
             if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
             if (donnieHairMaskOn) shader.uniforms.uDonnieHairGain = uDonnieHairGain;
+            if (vinceMouthTrialOn) shader.uniforms.uVinceMouthTrial = uVinceMouthTrial;
             const headVDecls = [
               "varying vec3 vHeadFeltWorldPos;",
               "varying vec3 vHeadFeltWorldNormal;",
@@ -1231,6 +1235,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               ...(manKey === "sal" ? ["uniform float uSalBrowBandStrength;"] : []),
               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
               ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
+              ...(vinceMouthTrialOn ? ["uniform float uVinceMouthTrial;"] : []),
               "varying vec3 vHeadFeltWorldPos;",
               "varying vec3 vHeadFeltWorldNormal;",
               "varying float vHeadFeltBackPitch;",
@@ -1249,6 +1254,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                   "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
                   `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
                   "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+                  ...(vinceMouthTrialOn
+                    ? [
+                        "  if (uVinceMouthTrial > 0.0001) {",
+                        "    vec3 sgTD = (vHeadRestPos - vec3(0.0, -0.072, 0.056)) / vec3(0.060, 0.032, 0.058);",
+                        "    float sgTeeth = (1.0 - smoothstep(0.75, 1.15, length(sgTD))) * smoothstep(0.18, 0.28, diffuseColor.b) * (1.0 - smoothstep(0.08, 0.14, diffuseColor.r - diffuseColor.g));",
+                        "    sgMouthKeep = max(sgMouthKeep, sgTeeth * uVinceMouthTrial);",
+                        "  }",
+                      ]
+                    : []),
                   "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
                   "}",
@@ -1265,11 +1279,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               manKey === "vince"
                 ? `mix(0.310, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
                 : headFeltStrength.toFixed(3);
+            const vinceMouthSnippet = vinceMouthTrialOn
+              ? `\n  if (uVinceMouthTrial > 0.0001) {\n    vec3 vmD = (vHeadRestPos - vec3(0.0, -0.095, 0.048)) / vec3(0.052, 0.028, 0.056);\n    float vmBox = 1.0 - smoothstep(0.75, 1.15, length(vmD));\n    float vmUp = smoothstep(0.25, 0.60, vHeadFeltObjNormalY);\n    float vmPink = smoothstep(0.10, 0.20, diffuseColor.r - diffuseColor.g);\n    float vmScale = mix(1.0, 0.10, vmBox * vmUp * vmPink * uVinceMouthTrial);\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n  }`
+              : "";
             fs = injectBlockOnce(
               fs,
               "#include <lights_fragment_end>",
               "world.lights:headSkinLight",
-              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
+              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${vinceMouthSnippet}${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
             );
             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
               fs = fs.replace(
@@ -1294,9 +1311,11 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       const fs = Math.min(1, now.lamp);
       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+      uVinceMouthTrial.value = !VINCE_MOUTH_OFF ? fs : 0;
     } else {
       uHeadFeltLamp.value.set(0, 0, 0);
       uHeadWrapScale.value = 0;
+      uVinceMouthTrial.value = 0;
     }
     if (frame.tier === "rough" && now.neon > 0) {
       const ns = Math.min(1, now.neon);
