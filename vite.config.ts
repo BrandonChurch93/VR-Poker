@@ -37,6 +37,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   slug: ["slug"],
   kind: ["kind"],
   plan: ["plan"],
+  seedNote: ["seedNote"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
