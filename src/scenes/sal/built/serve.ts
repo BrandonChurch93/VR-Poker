@@ -241,12 +241,13 @@ export interface ServePlan {
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
   /**
-   * Where the hold's target stands while the grip is whole (B3714 (2b), (2c)): given while the hand closes on a
-   * thing it does not yet carry, or lets go of one under the table, so the fingers go between the clip's curl
-   * and the hold solved there by the grip's weight, and not toward the family's curls or a hold solved anew
-   * at whole strength on each tick.
+   * The one hold of a take-off (B3714 (2b), (2c)): a place and turn of the thing, the hold's target for it and a
+   * lean, the same on every tick. Given on every tick with a grip, the hold is solved once there, in the pose
+   * the rig was built in, and kept: the fingers go between the clip's curl and that hold by the grip's
+   * weight, and through the carry the hand keeps that hold's place against the thing. Without it (a serve) the
+   * hold is solved on each tick as before.
    */
-  gripAt?: Vec3;
+  heldAs?: { target: Vec3; thingCenter: Vec3; thingQuat: Quat; leanRad: number };
 }
 
 /** Finds the active served thing in `world.things.list` for `serve.uid`, if spawned. */
@@ -1139,7 +1140,7 @@ interface FingerChain {
   bones: (THREE.Object3D | null)[];
   restQ: THREE.Quaternion[];
   savedQ: THREE.Quaternion[];
-  /** The fingers of the hold solved at `plan.gripAt` (B3714 (2b)); read only while `gripEndSide` names this hand. */
+  /** The fingers of the kept hold (`plan.heldAs`, B3714 (2b)); read only while `gripEndSide` names this hand. */
   endQ: THREE.Quaternion[];
   /** Real skinned-mesh extremal vertex samples for each phalanx bone (true 4-bone LBS evaluation). */
   samples: (BoneSkinSamples | null)[];
@@ -1736,8 +1737,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       const toSolvedHold = gripEndSide === side;
       for (const chain of chains) {
         if (toSolvedHold) {
-          // B3714 (2b): the blend's end is the hold solved at the touch's pose (`plan.gripAt`), the pose the
-          // fingers take at the tick he first carries, so that tick is no step.
+          // B3714 (2b): the blend's end is the take-off's one kept hold (`plan.heldAs`), the pose the fingers
+          // have through the whole carry, so the tick he first carries is no step.
           for (let j = 0; j < 3; j++) chain.bones[j]?.quaternion.copy(chain.endQ[j]!);
         } else {
           const [c0, c1, c2] = base[chain.name];
@@ -2096,32 +2097,98 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refresh();
   };
 
-  // B3714 (2b): the bones a solve may turn (this arm, and whatever the wrist guard touches), kept to be put back.
+  // B3714 (2b), (2c): a take-off's one hold. Every bone as the rig was built, to solve it in a pose that does
+  // not hang on the tick drawn; every bone as the call found it, to put back after.
   const allBones: THREE.Object3D[] = [];
   root.traverse((o) => {
     if ((o as THREE.Bone).isBone) allBones.push(o);
   });
-  const keptBoneQ: THREE.Quaternion[] = allBones.map(() => new THREE.Quaternion());
-  /** The hand whose chains' `endQ` hold this call's solved hold; null outside a closing blend. */
+  const builtBone = allBones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  const foundBone = allBones.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }));
+  interface KeptHold {
+    /** Each chain's three joints, in the order of `arms[side].chains`. */
+    fingers: THREE.Quaternion[][];
+    /** The way the solve moved the hold's target from the plan's (its palm clearance, dip guard and search). */
+    moved: THREE.Vector3;
+  }
+  // A memo of a pure solve: its key holds all the solve reads but the rig, so whichever tick asks first, the
+  // same hold comes back and a tick drawn alone is the tick drawn in a run.
+  const keptHolds = new Map<string, KeptHold>();
+  const _rootP = new THREE.Vector3();
+  const _rootQ = new THREE.Quaternion();
+  const keptHoldOf = (plan: Readonly<ServePlan>, g: Readonly<ServeGrip>, held: NonNullable<ServePlan["heldAs"]>, afterWristGuard?: () => void): KeptHold => {
+    root.updateMatrixWorld(true);
+    root.getWorldPosition(_rootP);
+    root.getWorldQuaternion(_rootQ);
+    // Each number whole, as JavaScript writes it: two plans share a hold only if they are the same to the last bit.
+    const n = (v: number): string => String(v);
+    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
+    const hit = keptHolds.get(key);
+    if (hit) return hit;
+    for (let i = 0; i < allBones.length; i++) {
+      const o = allBones[i]!;
+      const f = foundBone[i]!;
+      const b = builtBone[i]!;
+      f.p.copy(o.position);
+      f.q.copy(o.quaternion);
+      f.s.copy(o.scale);
+      o.position.copy(b.p);
+      o.quaternion.copy(b.q);
+      o.scale.copy(b.s);
+    }
+    // The finger solve's own memo may hold poses of a serve earlier in the night; emptied, this solve reads none.
+    poseMemo.clear();
+    applyLean(held.leanRad);
+    solveArm(
+      {
+        phase: plan.phase,
+        side: plan.side,
+        target: held.target,
+        armWeight: 1,
+        leanRad: held.leanRad,
+        carrying: true,
+        underTable: false,
+        grip: {
+          ...g,
+          thingCenter: held.thingCenter,
+          thingQuat: held.thingQuat,
+          palm: [held.target[0] - held.thingCenter[0], held.target[1] - held.thingCenter[1], held.target[2] - held.thingCenter[2]],
+          weight: 1,
+        },
+      },
+      afterWristGuard,
+    );
+    const kept: KeptHold = {
+      fingers: arms[plan.side].chains.map((chain) => chain.bones.map((b) => (b ? b.quaternion.clone() : new THREE.Quaternion()))),
+      moved: new THREE.Vector3(_tgt.x - held.target[0], _tgt.y - held.target[1], _tgt.z - held.target[2]),
+    };
+    for (let i = 0; i < allBones.length; i++) {
+      const o = allBones[i]!;
+      const f = foundBone[i]!;
+      o.position.copy(f.p);
+      o.quaternion.copy(f.q);
+      o.scale.copy(f.s);
+    }
+    root.updateMatrixWorld(true);
+    if (keptHolds.size > 64) keptHolds.clear();
+    keptHolds.set(key, kept);
+    return kept;
+  };
+  /** The hand whose chains' `endQ` hold the kept hold in this call; null when the plan gives none. */
   let gripEndSide: ServeSide | null = null;
+  /** The kept hold's `moved` for this call, by the grip's weight. */
+  const _keptMoved = new THREE.Vector3();
 
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
     gripEndSide = null;
     const g = plan.grip;
-    const closing = g && plan.gripAt ? clamp(g.weight, 0, 1) : 0;
-    if (g && plan.gripAt && closing > 1e-4 && closing < 1 - 1e-4 && clamp(plan.armWeight, 0, 1) > 1e-4 && allBones.length > 0) {
-      // Solve the whole hold where the grip will be whole, keep its fingers, and put every bone back: nothing
-      // is carried from one call to the next, so a draw of any tick alone gives what the run gives.
-      for (let i = 0; i < allBones.length; i++) keptBoneQ[i]!.copy(allBones[i]!.quaternion);
-      solveArm({ ...plan, target: plan.gripAt, armWeight: 1, carrying: true, grip: { ...g, weight: 1 } }, afterWristGuard);
-      for (const chain of arms[plan.side].chains) {
-        for (let j = 0; j < 3; j++) {
-          const b = chain.bones[j];
-          if (b) chain.endQ[j]!.copy(b.quaternion);
-        }
+    if (g && plan.heldAs && clamp(g.weight, 0, 1) > 1e-4 && clamp(plan.armWeight, 0, 1) > 1e-4 && allBones.length > 0) {
+      const kept = keptHoldOf(plan, g, plan.heldAs, afterWristGuard);
+      const chains = arms[plan.side].chains;
+      for (let c = 0; c < chains.length; c++) {
+        for (let j = 0; j < 3; j++) chains[c]!.endQ[j]!.copy(kept.fingers[c]![j]!);
       }
-      for (let i = 0; i < allBones.length; i++) allBones[i]!.quaternion.copy(keptBoneQ[i]!);
-      root.updateMatrixWorld(true);
+      _keptMoved.copy(kept.moved).multiplyScalar(clamp(g.weight, 0, 1));
       gripEndSide = plan.side;
     }
     solveArm(plan, afterWristGuard);
@@ -2153,6 +2220,10 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     arm.hold.getWorldPosition(_savedHold);
 
     _tgt.set(plan.target[0], plan.target[1], plan.target[2]);
+    // B3714 (2c): with a kept hold the hand stands against the thing as that hold was solved; nothing below
+    // moves the target again (no palm clearance, no dip guard, no search), and no finger is solved.
+    const kept = gripEndSide === plan.side;
+    if (kept) _tgt.add(_keptMoved);
     const gw = plan.grip ? clamp(plan.grip.weight, 0, 1) : 0;
 
     if (w < 1 - 1e-4) {
@@ -2262,7 +2333,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
         // Stage 3b: check ALL skinned palm (`hand_L/R`) and `thumb_1` vertices plus MCP knuckles against the solid surface
         // (2 passes so palm/thenar/thumb-base skin clears completely).
-        if (plan.carrying) {
+        if (plan.carrying && !kept) {
           const checkSamps = [boneSamples.get(`hand_${plan.side}`), boneSamples.get(`thumb_1_${plan.side}`)];
           for (let pass = 0; pass < 2; pass++) {
             refresh();
@@ -2335,7 +2406,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
       // Pose fingers for the real opposing-pad hold, and if any finger bone dips below felt during carry,
       // lift `_tgt.y` slightly (keeping palm horizontal on vessels and rim free).
-      if (arm.fingers.length > 0 && plan.carrying && !plan.underTable) {
+      if (arm.fingers.length > 0 && plan.carrying && !plan.underTable && !kept) {
         if (plan.grip && plan.grip.weight > 1e-4) {
           applyGripFingers(arm.chains, plan.grip, plan.side, true);
         }
@@ -2370,9 +2441,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           }
         }
       } else if (plan.grip && plan.grip.weight > 1e-4) {
-        // B3714 (2c): a hold solved for this call (`gripEndSide`) is blended with the clip's curl by the grip's
-        // weight whether or not he carries, so a hand letting go under the table opens over its ticks.
-        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying && gripEndSide !== plan.side);
+        // B3714 (2c): the kept hold is laid on by the grip's weight whether or not he carries.
+        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying && !kept);
       }
     };
 
@@ -2491,7 +2561,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
     // Stateless, deterministic micro-shift fallback: ONLY triggers on full-weight carry frames where the initial
     // hold offset didn't satisfy the B474 #4 1.0 mm opposing-pad bar (0 ms cost on items that already pass on try #0).
-    if (arm.fingers.length > 0 && w >= 0.99 && plan.carrying && !plan.underTable && plan.grip && plan.grip.weight >= 0.99) {
+    if (arm.fingers.length > 0 && w >= 0.99 && plan.carrying && !plan.underTable && !kept && plan.grip && plan.grip.weight >= 0.99) {
       let bestEval = evaluateHold();
       if (!bestEval.ok) {
         let bestX = baseTx;

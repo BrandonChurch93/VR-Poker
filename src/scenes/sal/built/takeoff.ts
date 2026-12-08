@@ -161,6 +161,19 @@ export const takeOffPlanAtAge = (
     };
   };
 
+  // B3714 (2b), (2c): the take-off's one hold; the same on every tick. It is solved with the thing where he
+  // has it at the start of the way back over the rail, turned as it lay: a place his arm reaches whole. At the
+  // touch the arm may fall short of the hold's target (the clippers at z +0.16: 24 to 26 mm), and a hold solved
+  // there is a hold for a hand that is not where it carries.
+  const heldCenter: Vec3 = [pRailStart[0] - (pTouch[0] - snap.restP[0]), pRailStart[1], pRailStart[2] - (pTouch[2] - snap.restP[2])];
+  const heldTarget = holdTargetFor(heldCenter, snap.kindName, side);
+  const heldAs: NonNullable<ServePlan["heldAs"]> = {
+    target: heldTarget,
+    thingCenter: heldCenter,
+    thingQuat: snap.restQ,
+    leanRad: leanForTarget(heldTarget, (6 * Math.PI) / 180),
+  };
+
   // 1. Reach from rest to touch (0 <= age < 48).
   if (age < TAKE_OFF_TICKS.touch) {
     const u = smoothstep01(age / TAKE_OFF_TICKS.touch);
@@ -183,7 +196,7 @@ export const takeOffPlanAtAge = (
       leanRad: reachLeanRad * u,
       carrying: false,
       underTable: false,
-      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW), gripAt: pTouch } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW), heldAs } : {}),
     };
   }
 
@@ -199,7 +212,7 @@ export const takeOffPlanAtAge = (
       carrying: false,
       underTable: false,
       grip: makeGrip(snap.restP, snap.restQ, 0.5 + 0.5 * u),
-      gripAt: pTouch,
+      heldAs,
     };
   }
 
@@ -242,6 +255,7 @@ export const takeOffPlanAtAge = (
       carrying: true,
       underTable: false,
       grip: makeGrip(thingCenter, thingQuat, 1),
+      heldAs,
     };
   }
 
@@ -286,7 +300,7 @@ export const takeOffPlanAtAge = (
       leanRad,
       carrying: true,
       underTable: age >= 162,
-      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW), ...(gripW < 1 ? { gripAt: target } : {}) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW), heldAs } : {}),
     };
   }
 
