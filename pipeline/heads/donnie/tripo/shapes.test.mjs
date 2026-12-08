@@ -1174,15 +1174,16 @@ describe("Donnie's chin at the spoken frame with the jaw open widest: at line A6
  * B3542 (3): reader mo2 on sheet m207: in the spoken frame (line A6.79's frame 171) neither fit of the rough mouth shows the upper row of
  * teeth. By parts (upper_row_under_the_lip.py): the row does not move between rest, the frame and the laugh; the upper lip's lower edge
  * does, and at viseme_aa 1 it goes 0.5 mm DOWN, so 0.6 to 0.7 mm of the row is left under it on the join's fitted rough (10.6 mm at the
- * laugh). The lip's line in viseme_aa is the head file's. The row, on the head file alone: at the frame the upper lip's lower edge,
- * within 10 mm of the middle, stands at least 2 mm above its place at rest. The bar of 2 mm is the builder's offer until the lead sets
- * one. The reading must be of this very head file.
+ * laugh). The lip's line in the spoken frame is the head file's shapes. The row, on the head file alone: at the frame the upper lip's
+ * lower edge, within 10 mm of the middle, stands no lower than its place at rest. THE BAR IS THE LEAD'S (B3551 (1)): 0.0 mm or more
+ * above rest. The builder's offer of 2 mm (commit 15acddb3) was not taken: no approved picture shows a spoken frame, so nothing gives
+ * 2. The reading must be of this very head file.
  */
-describe("Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands at least 2 mm above its place at rest (B3542 (3))", () => {
+describe("Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1))", () => {
   const file = `${DIR}/upper_row_under_the_lip.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   for (const tier of ["film", "rough"]) {
-    it(`${tier}: the upper lip's lower edge within 10 mm of the middle, line A6.79 frame 171, is 2 mm or more above its place at rest, read on this head file`, () => {
+    it(`${tier}: the upper lip's lower edge within 10 mm of the middle, line A6.79 frame 171, is 0.0 mm or more above its place at rest, read on this head file`, () => {
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
       const e = doc?.files?.[tier];
       expect(e && e.sha256 === own, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) in upper_row_under_the_lip.json`).toBeTruthy();
@@ -1192,8 +1193,8 @@ describe("Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the 
       const at = (k) => (typeof line.curves[k] === "string" ? Buffer.from(line.curves[k], "base64")[171] : line.curves[k]) / 255;
       for (const [k, w] of Object.entries(f.weights)) expect(Math.abs(at(k) - w), `${k} at frame 171`).toBeLessThan(0.0001);
       expect(Object.keys(line.curves).filter((k) => at(k) > 0).length).toBe(Object.keys(f.weights).length);
-      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, line A6.79 frame 171: the upper lip's edge y ${f.lipsEdgeYmm} mm, moved ${f.lipsEdgeMovedFromRestMm} mm from rest (bar: 2 or more); ${e.pointsOfTheLipsFront} points of the lip's front; at the laugh's peak it moves ${e.faces.laughPeakA62f.lipsEdgeMovedFromRestMm} mm`);
-      expect(f.lipsEdgeMovedFromRestMm).toBeGreaterThanOrEqual(2);
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, line A6.79 frame 171: the upper lip's edge y ${f.lipsEdgeYmm} mm, moved ${f.lipsEdgeMovedFromRestMm} mm from rest (bar: 0.0 or more); ${e.pointsOfTheLipsFront} points of the lip's front; at the laugh's peak it moves ${e.faces.laughPeakA62f.lipsEdgeMovedFromRestMm} mm`);
+      expect(f.lipsEdgeMovedFromRestMm).toBeGreaterThanOrEqual(0);
     });
   }
 });
