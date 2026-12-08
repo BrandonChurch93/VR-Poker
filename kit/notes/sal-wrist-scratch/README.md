@@ -78,6 +78,29 @@ lead is drawn from a committed tree with nothing changed and nothing untracked i
   before stage 2 returns the first measure's two numbers again (read: it does on every call of the three
   nights, 21,128 / 36,542 / 30,900 calls on seeds 2 / 1987 / 3, none differing). `mend_left1.py` and
   `mend_left2.py` are the edits that became d0896015 and 92cc00cd.
+- `twice_hook.py` with `zz.twice.test.ts` (the lead's B3811 (3)): in mixPoses, every pose after its guards is
+  compared with the first posing of the same name|step|as in the same draw, every object under Sal's root.
+  Read on 48e18ea0, film, the whole nights: 31,432 / 53,992 / 44,512 second posings on seeds 2 / 1987 / 3,
+  every one the first's number for number, 0 other. `trial_copyback.py` is the trial (local tmp/copyback
+  e11070e1, never pushed); `mend_copyback.py` is the edit that became 50294ae1 (`DROP_STEP=1` lays the scratch
+  that leaves the step out of the key, on which the self-checking row of tests/scene.sal.draw-cost was seen
+  red: 1,068 of 32,608 copies not the pose made again).
+
+## The night row (tests/scene.sal.draw-cost-night): no longer red by name
+
+Pushed red by name on 054df1fe (film 3.110, rough 2.546 ms a tick over the worst 1,000 ticks of seed 2's
+night, run alone; bars 2.0 and 1.6). After the five mends (aebab15f, cf5d986b, d0896015, 92cc00cd, 50294ae1)
+it reads met by the lead's rule, under its bar alone and beside the Sal set (B3986, Dec 8, 2026, 12:30 PM MT).
+The six reads, film / rough:
+
+- the trial e11070e1, alone: 1.916 / 1.394; 1.802 / 1.470; 1.959 / 1.356.
+- the trial e11070e1, beside the Sal set: 1.899 / 1.425.
+- the mend 58209dd5, alone: 1.890 / 1.417.
+- the mend 58209dd5, beside the Sal set: 1.880 / 1.445.
+
+Film's smallest margin is 0.041 (1.959 against 2.0, the trial's third read alone), within a tenth of its bar;
+rough's is 0.130. No bar, limit, pose or step of a search was changed: every object under Sal's root after
+every draw of the three nights is the same number for number on film and on rough as before the first mend.
 - The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
   reachbegin, starts, still, tick, unseen, vince, donnie, ...).
 - `importers.txt`, `warp.fn.txt`: notes.
