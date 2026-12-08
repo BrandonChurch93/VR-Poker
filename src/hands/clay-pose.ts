@@ -192,7 +192,11 @@ export function isRoughHand(root: THREE.Object3D): boolean {
   return rough;
 }
 
-export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean } = {}): ClayHandRig {
+export function captureClayHandRest(
+  root: THREE.Object3D,
+  /** shadowMaterial: makes three.js's own depth material (this file brings no three.js to run); given, the lamp's shadow pass leaves out the cloth the far reach's cut has taken (thinSleeveEnd). */
+  opts: { smallShadows?: boolean; shadowMaterial?: () => THREE.Material } = {},
+): ClayHandRig {
   const rough = isRoughHand(root);
   foldShadowHand(root);
   const smallShadows = opts.smallShadows ?? !rough;
@@ -224,7 +228,7 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
-  rig.sleeveCut = thinSleeveEnd(root);
+  rig.sleeveCut = thinSleeveEnd(root, opts.shadowMaterial);
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
@@ -241,7 +245,7 @@ const CLIP = "#include <clipping_planes_fragment>";
  * and is not thinned. No shape, no file and no draw is added. A program without the two places the rule goes into
  * is an error thrown by name, not a sleeve drawn whole.
  */
-function thinSleeveEnd(root: THREE.Object3D): { value: number } {
+function thinSleeveEnd(root: THREE.Object3D, shadowMaterial?: () => THREE.Material): { value: number } {
   // this hand's own number (the two hands are two files and share no material; a material met again keeps its first hand's)
   const cut = { value: 0 };
   root.traverse((o) => {
@@ -251,6 +255,21 @@ function thinSleeveEnd(root: THREE.Object3D): { value: number } {
     let far = false;
     for (let i = 0; i < place.count && !far; i++) far = place.getZ(i) > ARM.endM - ARM.thinM;
     if (!far) return;
+    // the lamp's shadow pass: this mesh's own depth material, three.js's own less the cloth the cut has taken (B3741, 2)
+    if (shadowMaterial && !mesh.customDepthMaterial) {
+      const depth = shadowMaterial() as THREE.Material & Compiled;
+      depth.name = "the sleeve's shadow, cut";
+      depth.onBeforeCompile = (shader: Program) => {
+        if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
+          throw new Error(`hands: the sleeve's shadow cannot be cut: the shadow program of ${mesh.name || "a hand's mesh"} has no place for the rule.`);
+        }
+        (shader.uniforms ??= {})[SLEEVE_THIN_GLSL.cutUniform] = cut;
+        shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+        shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${SLEEVE_THIN_GLSL.shadowFragmentHead}\n${MAIN}`).replace(CLIP, `${CLIP}\n\t${SLEEVE_THIN_GLSL.shadowFragmentBody}`);
+      };
+      depth.customProgramCacheKey = () => SLEEVE_THIN_GLSL.shadowKey;
+      mesh.customDepthMaterial = depth;
+    }
     for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
       const m = one as unknown as Compiled | undefined;
       if (!m || m.userData?.sleeveThin === SLEEVE_THIN_GLSL.key) continue;
@@ -823,7 +842,8 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
       geometries.add(mesh.geometry);
     }
     const mat = mesh.material;
-    const list = Array.isArray(mat) ? mat : mat ? [mat] : [];
+    const list = Array.isArray(mat) ? [...mat] : mat ? [mat] : [];
+    if (mesh.customDepthMaterial) list.push(mesh.customDepthMaterial);
     for (const m of list) {
       if (!m || typeof m.dispose !== "function") continue;
       const rec = m as unknown as Record<string, unknown> & { dispose(): void };
