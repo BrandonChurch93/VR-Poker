@@ -7,7 +7,7 @@
 // The rows read the sound's log itself (world.sound.events), in a night: the use is given to the shop's engine as
 // its system gives it (useItem), and the log is read after the tick has run.
 import { describe, expect, it } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+import { makeWorldTake, startNight } from "../src/capture/worldtake";
 import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { ItemUseAction } from "../src/shop/items";
 import { TUNING } from "../src/sound/tuning";
@@ -358,23 +358,28 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
   // THE SEAM AT A GAG'S LENGTH: NOT MET, by name (the lead's B3605 (2), Dec 8, 2026: "one row, an expected fail by
   // name, that a take stepped past its gag writes no stop and play pair under one key at the gag's length"). The
   // shop cannot meet it alone: it is not told how long a take is, so it stops its loops on the gag's last tick and
-  // asks for them again on the next (the row above). The cure is the take telling the shop its last tick
-  // (src/capture/worldtake.ts, not the shop's); owed before Phase 7's takes. When that lands this row passes, the
-  // mark comes off, and the row above is written anew.
-  it.fails("the gag use.boombox.play in a take stepped 300 ticks past the gag: NOT MET (B3605 (2)): no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length", () => {
+  // asks for them again on the next (the rows of B3586 (1) above). The row goes through makeWorldTake, the one place
+  // a take's length is known (the lead's B3633), so it is red on the exact seam. The cure is the engine's owner's:
+  // makeWorldTake tells the shop the take's last stepped tick, set.shop.takeEndsAt(night.startTick + ticks - 1)
+  // (src/capture/worldtake.ts, not the shop's); owed before Phase 7's takes. When that call lands this row passes
+  // and the mark comes off. Its second bar keeps a false cure out (a shop that never stops its loops would write no
+  // pair either): the hiss's last row is its stop on the take's last stepped tick.
+  it.fails("the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: NOT MET (B3605 (2)): no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1", () => {
     const name = "use.boombox.play";
-    const ticks = SHOP_GAGS[name]!.seconds * 60;
-    const night = startNight({ preset: presetOfGag(name) });
-    const world = night.engine.world;
-    const tickBefore = world.tick;
-    for (let t = 0; t < ticks + PAST_THE_GAG_TICKS; t++) night.engine.step(1);
-    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - tickBefore, key: e.key }));
+    const gagTicks = SHOP_GAGS[name]!.seconds * 60;
+    const ticks = gagTicks + PAST_THE_GAG_TICKS;
+    const take = makeWorldTake({ preset: presetOfGag(name), ticks });
+    const rows = take.sound.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - take.startTick, key: e.key }));
     const pairs = rows.filter((r, i) => r.action === "stop" && rows[i + 1]?.action === "play" && rows[i + 1]!.key === r.key && rows[i + 1]!.tick - r.tick <= 1);
-    const told = `the gag's own length is ${ticks} ticks, the take ${ticks + PAST_THE_GAG_TICKS}; in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ")}; world.shop.boomboxPlaying at the end: ${world.shop.boomboxPlaying}`;
+    const shopAtTheEnd = take.slices.shop[take.slices.shop.length - 1]![1] as { boomboxPlaying: boolean };
+    const told = `the gag's own length is ${gagTicks} ticks, the take ${take.ticks}, its last stepped tick ${take.ticks - 1} (counted from the take's startTick ${take.startTick}); in the take's sound: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ") || "no tape.hiss row"}; shop.boomboxPlaying in the take's last state: ${shopAtTheEnd.boomboxPlaying}`;
     console.log(`MEASURED ${told}`);
     // The tape is to play on, and its hiss with it.
-    expect(world.shop.boomboxPlaying, told).toBe(true);
+    expect(take.ticks, told).toBe(ticks);
+    expect(shopAtTheEnd.boomboxPlaying, told).toBe(true);
     expect(rows[0]?.action, told).toBe("play");
     expect(pairs, told).toEqual([]);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.tick, told).toBe(take.ticks - 1);
   });
 });
