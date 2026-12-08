@@ -131,15 +131,7 @@
 - Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. This is the row's one remake: there is no second remake (kit/12-SOUND.md, section 4). No call was made and no credits were spent
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
-<!-- shipped: written by `npm run sound -- ship`; made again each time -->
-## What ships
 
-- When: Dec 2, 2026, 3:32:53 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
-- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- Take 1: NOTHING SHIPS: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Take 2: NOTHING SHIPS: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Listening: UNKNOWN (nobody in the build can hear)
-<!-- end of shipped -->
 
 ## Take 1, the third take (Dec 8, 2026, 5:53:49 AM MT)
 
@@ -159,3 +151,13 @@
   - PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s)
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 8, 2026, 6:02:50 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- Take 1: NOTHING SHIPS: take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check "one sound, no hole" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39 dB under the take's peak and 1 dB over the line of silence; without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in
+- Take 2: NOTHING SHIPS: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->

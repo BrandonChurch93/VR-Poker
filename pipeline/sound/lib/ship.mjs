@@ -20,6 +20,7 @@ import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEV
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop, describedOf } from "./wordcuts.mjs";
 import { checkLoopEven, loopEvenness, crossfadeLevel } from "../../../tools/lib/audiochecks.mjs";
+import { thirdHold, thirdHoldWords } from "./thirdhold.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -725,6 +726,17 @@ export const shipSound = (row, ctx) => {
         restored = `${FIRST_TAKE_SHIPS}: \`${path.basename(firstFile)}\` passed its measured checks and ships; its remake \`${path.basename(src)}\`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)`;
         lines.push(`- Take ${take}: ${restored}`);
         src = firstFile;
+      }
+    }
+    // A third take the kit's checks passed and the lead holds (lib/thirdhold.mjs; B3628, Dec 8, 2026) ships nothing,
+    // whatever the ledger says of it: the hold is read ahead of the take's state.
+    {
+      const hold = thirdHold(row.id, take, src);
+      if (hold) {
+        const why = thirdHoldWords(take, hold);
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+        continue;
       }
     }
     // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
