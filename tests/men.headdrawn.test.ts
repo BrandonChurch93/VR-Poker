@@ -56,6 +56,8 @@ const MOVE_OVER_400_M = 0.005;
 const CROWN_WITHIN_M = 0.02;
 const WITHIN_NIGHT_M = 0.015;
 const mm = (m: number): string => (m * 1000).toFixed(1);
+/** A move, to the hundredth of a millimetre: the two largest moves are held against each other. */
+const mm2 = (m: number): string => (m * 1000).toFixed(2);
 
 type Read = { p: number[]; q: number[]; halfM: number[]; radiusM: number; next?: { p: number[]; q: number[] } };
 type BuiltHead = { root: THREE.Object3D; stepped: boolean; head: { root: THREE.Object3D }; drawAt(world: World, tick: number): unknown };
@@ -226,7 +228,7 @@ const saidOf = (who: Man, tier: Tier, s: Sum, within: number): string =>
   `MEASURED ${who}, ${tier} (${fileOf(who, "head", tier)}; ${fileOf(who, "body", tier)}), ${s.ticks} ticks: world.men.${who}.headDrawn ` +
   (s.none === s.ticks
     ? `IS NOT THERE on ${s.none} of ${s.ticks} ticks`
-    : `p a mean ${mm(s.mean)} mm from the drawn head's middle, ${mm(s.far)} mm at the most (tick ${s.farAt}), over ${mm(within)} mm on ${s.over} ticks${s.none > 0 ? `, not there on ${s.none}` : ""}; its largest move in a tick ${mm(s.moveSlice)} mm (tick ${s.moveSliceAt}), the drawn head's ${mm(s.moveDrawn)} mm (tick ${s.moveDrawnAt}); ` +
+    : `p a mean ${mm(s.mean)} mm from the drawn head's middle, ${mm(s.far)} mm at the most (tick ${s.farAt}), over ${mm(within)} mm on ${s.over} ticks${s.none > 0 ? `, not there on ${s.none}` : ""}; its largest move in a tick ${mm2(s.moveSlice)} mm (tick ${s.moveSliceAt}), the drawn head's ${mm2(s.moveDrawn)} mm (tick ${s.moveDrawnAt}); ` +
       `q carries the crown ${mm(s.crown)} mm off the drawn head's at the most (tick ${s.crownAt}); next, read the tick before: ${mm(s.nextFar)} mm at the most (tick ${s.nextFarAt}), over ${mm(within)} mm on ${s.nextOver} of ${s.nextTicks} ticks no action of his starts on; on the ${s.startTicks} ticks one starts ${mm(s.startFar)} mm at the most (tick ${s.startFarAt}), over on ${s.startOver}`) +
   `. The old slice (head, the stand-in's): a mean ${mm(s.oldMean)} mm from it, ${mm(s.oldFar)} mm at the most.`;
 
@@ -247,8 +249,11 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
     }, 240_000);
   }
 
-  // NOT MET (the lead's B3413, Dec 8, 2026: "the whole-night row carried as a NOT MET mark that names B3413, both
-  // causes and their numbers ... strike the mark in a later commit, red first"). MEASURED Dec 8, 2026, 1:46 to 1:59 AM
+  // THE 15 mm ROW IS RED IN THIS COMMIT (the lead's B3413, Dec 8, 2026: "the whole-night row carried as a NOT MET mark
+  // that names B3413, both causes and their numbers ... strike the mark in a later commit, red first"; B3435: "From
+  // one read of each night (seeds 2, 1987, 3) two rows ... the move row is carried alone as NOT MET by name with its
+  // number ... Red first: the red row's commit, then the mends each in a commit of its own"). The mark is off the
+  // 15 mm row here and the sum is as it was: the row fails on all three seeds. MEASURED Dec 8, 2026, 1:46 to 1:59 AM
   // MT, the three nights read whole (night.first, rough, list read; vince-head.rough.glb blob f12b7c71, vince-body.rough.glb
   // blob 7f999dd3, donnie-head.rough.glb blob 87ba5dbd, donnie-body.rough.glb blob 1d932e15), p from the drawn head's middle:
   //   seed 2 (71,632 ticks):     Vince a mean 1.3 mm, 32.8 mm at the most (tick 32180), over 15 mm on 206 ticks;
@@ -263,22 +268,41 @@ describe("world.men.{Vince, Donnie}.headDrawn stands where each man's head is dr
   //      and 1.1 mm off with the drawn step given to it.
   //   2. Donnie: his laugh laid over the action he is in (src/scenes/men/laughover.ts). MEASURED seed 2, ticks 4331 to
   //      4359: a laugh laid whole under the line D1.r02, the sum 41.4 to 53.0 mm off; on tick 4360, the laugh over, 1.4 mm.
-  // ALSO READ, cause UNKNOWN: the slice's largest move in a tick prints 50.8 mm against the drawn head's own 50.7 mm
-  // for Vince on seeds 1987 (tick 35200) and 3 (tick 50784); on seed 2 the two print the same (29.7 mm). Donnie's is
-  // under his drawn head's own on all three (24.3 / 41.9, 25.0 / 31.7, 24.5 / 27.4 mm).
+  // THE MOVE ROW, NOT MET BY NAME (B3413, B3435): the slice's largest move in a tick prints 50.8 mm against the drawn
+  // head's own 50.7 mm for Vince on seeds 1987 (tick 35200) and 3 (tick 50784); on seed 2 the two print the same
+  // (29.7 mm). Donnie's is under his drawn head's own on all three (24.3 / 41.9, 25.0 / 31.7, 24.5 / 27.4 mm).
   // The bars are the lead's (B2948) and stand: 15 mm on every tick, and no larger move than the drawn head's own.
-  for (const seed of [2, 1987, 3]) {
-    it.fails(`NOT MET (B3413): every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, the largest move in a tick no more than the drawn head's own`, async () => {
+  // ONE READ OF EACH NIGHT, TWO ROWS: the second row reads what the first read (run alone it reads the night itself).
+  const nights = new Map<number, ReturnType<typeof readNight>>();
+  const nightOf = (seed: number): ReturnType<typeof readNight> => {
+    let read = nights.get(seed);
+    if (!read) {
       const t0 = performance.now();
-      const night = await readNight("rough", "night.first", seed, undefined, WITHIN_NIGHT_M);
-      console.log(`MEASURED night.first seed ${seed}, rough, list read: ${night.over ? "over" : "NOT over"} at tick ${night.endTick}, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
-      for (const who of MEN) console.log(saidOf(who, "rough", night.of[who], WITHIN_NIGHT_M));
+      read = readNight("rough", "night.first", seed, undefined, WITHIN_NIGHT_M).then((night) => {
+        console.log(`MEASURED night.first seed ${seed}, rough, list read: ${night.over ? "over" : "NOT over"} at tick ${night.endTick}, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+        for (const who of MEN) console.log(saidOf(who, "rough", night.of[who], WITHIN_NIGHT_M));
+        return night;
+      });
+      nights.set(seed, read);
+    }
+    return read;
+  };
+  for (const seed of [2, 1987, 3]) {
+    it(`every tick of the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle`, async () => {
+      const night = await nightOf(seed);
       expect(night.over, "the night is over").toBe(true);
       for (const who of MEN) {
         const s = night.of[who];
         expect(s.none, `${who}: ticks on which world.men.${who}.headDrawn is not there`).toBe(0);
         expect(s.over, `${who}: ticks p stands over 15 mm from the drawn head's middle (the most ${mm(s.far)} mm, tick ${s.farAt})`).toBe(0);
-        expect(s.moveSlice, `${who}: the slice's largest move in a tick (tick ${s.moveSliceAt}) against the drawn head's own ${mm(s.moveDrawn)} mm (tick ${s.moveDrawnAt})`).toBeLessThanOrEqual(s.moveDrawn);
+      }
+    }, 900_000);
+
+    it.fails(`NOT MET (B3413, B3435): the whole night of seed ${seed} (night.first, rough, list read), drawn smooth: the slice's largest move in a tick no more than the drawn head's own`, async () => {
+      const night = await nightOf(seed);
+      for (const who of MEN) {
+        const s = night.of[who];
+        expect(s.moveSlice, `${who}: the slice's largest move in a tick, ${mm2(s.moveSlice)} mm (tick ${s.moveSliceAt}), against the drawn head's own ${mm2(s.moveDrawn)} mm (tick ${s.moveDrawnAt})`).toBeLessThanOrEqual(s.moveDrawn);
       }
     }, 900_000);
   }
