@@ -37,7 +37,7 @@ export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> =
     "F1.05",
   ],
   Vince: [
-    "F1.17", // shipped via D2.r04
+    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no row of the table of beats
   ],
   Donnie: [
     "F1.31",
