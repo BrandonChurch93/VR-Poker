@@ -171,13 +171,13 @@ describe("blinks", () => {
 
 describe("the eyes, the head and the shoulders", () => {
   it("the eyes lead, the head follows, the shoulders last", () => {
-    const world = worldWith(2, "Vince", null);
-    const m = world.men.Vince;
+    const world = worldWith(2, "Sal", null);
+    const m = world.men.Sal;
     m.lookFromPoint = [0, 1.2, 2];
-    m.lookPoint = [2.5, 1.2, 0.6];
+    m.lookPoint = [1.6, 1.2, 1.0];
     m.lookSince = 600;
     const goal = turnTo(SEAT, m.lookPoint).yaw;
-    const at = (tick: number) => faceAt({ man: "Vince", world, tick, config, seat: SEAT, stepped: false });
+    const at = (tick: number) => faceAt({ man: "Sal", world, tick, config, seat: SEAT, stepped: false });
     const early = at(600 + Math.round(config.faces.live.eyeSeconds * TICK_HZ));
     const done = at(600 + 5 * TICK_HZ);
     expect(goal).toBeGreaterThan(1);
@@ -191,12 +191,14 @@ describe("the eyes, the head and the shoulders", () => {
     expect(done.shoulders.yaw).toBeGreaterThan(0);
     expect(done.gaze.held).toBe(true);
     // Settled, the three add up to the look (apart from a dart of the eyes).
-    const dart = dartAt(2, "Vince", 600 + 5 * TICK_HZ, config).yaw;
+    const dart = dartAt(2, "Sal", 600 + 5 * TICK_HZ, config).yaw;
     expect((done.eyes.left.yaw + done.eyes.right.yaw) / 2 - dart + done.head.yaw + done.shoulders.yaw).toBeCloseTo(goal, 2);
     // A look down turns both eyes down, and the lids follow through the eyeLookDown shapes.
-    m.lookPoint = [0, 0.2, 0.8];
-    m.lookSince = 2000;
-    const down = at(2000 + 5 * TICK_HZ);
+    const downWorld = worldWith(2, "Vince", null);
+    downWorld.men.Vince.lookFromPoint = [0, 1.2, 2];
+    downWorld.men.Vince.lookPoint = [0, 0.2, 0.8];
+    downWorld.men.Vince.lookSince = 2000;
+    const down = faceAt({ man: "Vince", world: downWorld, tick: 2000 + 5 * TICK_HZ, config, seat: SEAT, stepped: false });
     expect(down.eyes.left.pitch).toBeGreaterThan(0.1);
     expect(down.shapes.eyeLookDownLeft).toBeGreaterThan(0.2);
     expect(down.shapes.eyeLookDownRight).toBeGreaterThan(0.2);
