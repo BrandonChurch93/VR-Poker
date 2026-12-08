@@ -1,0 +1,98 @@
+{
+ "made": "Dec 7, 2026, 5:20 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "d8bdc9cadd70b3b811e69dd6071d52b8c3edfbd7",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the right wrist led by scripted inputs to 30 mm inside the skin of world.men.Sal.headDrawn's ellipsoid at the temple and held there; one still from a camera 0.45 m from the skin on the place's line, a quarter turn round the line from the close still's",
+ "tier": "rough",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "temple",
+  "tick": 61,
+  "ticksLed": 20,
+  "ticksHeld": 40,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.0035,
+    1.2237,
+    -0.7082
+   ],
+   "q": [
+    0.0552,
+    0.0008,
+    0,
+    0.9985
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1995
+   ]
+  },
+  "askedWrist": [
+   0.13080653369499998,
+   1.223611861376,
+   -0.7084145576800001
+  ],
+  "rightWrist": [
+   0.2138233,
+   1.2172118,
+   -0.7672465
+  ],
+  "wristFromAskedM": 0.10195068273679858,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "head",
+   "speed": 0.006,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.16080799319499997,
+   1.223714510976,
+   -0.70846248568
+  ],
+  "closeCamera": {
+   "place": [
+    0.1615287461126173,
+    1.2450404094074299,
+    -0.25896867418608854
+   ],
+   "aim": [
+    0.16080799319499997,
+    1.223714510976,
+    -0.70846248568
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    0.16106938898371256,
+    1.6336899945395014,
+    -0.5229361141068065
+   ],
+   "aim": [
+    0.16080799319499997,
+    1.223714510976,
+    -0.70846248568
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ },
+ "commitFull": "d8bdc9cadd70b3b811e69dd6071d52b8c3edfbd7",
+ "changes": 0,
+ "savedAs": "the still, saved again as JPEG quality 90"
+}
