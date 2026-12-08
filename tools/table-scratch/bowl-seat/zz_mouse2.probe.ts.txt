@@ -1,0 +1,40 @@
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
+import { config } from "../src/core/config";
+import { type InputSource, type Vec3 } from "../src/core/world";
+import { mouseHands } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+
+describe("zz mouse2", () => {
+  it("prints", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    const v1 = gameViews["room.v1"];
+    const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+    const aspect = 1280 / 720;
+    const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, aspect), aspect, ahead });
+    night.setSource(mouse as unknown as InputSource);
+    const all = tablePort.all(world);
+    console.log(`ZZ14 the hands' port lists ${all.length} things; the bowl in it ${String(all.some((s) => s.id === "peanut_bowl"))}; the cigar box in it ${String(all.some((s) => s.id === "cigar_box"))}; kinds: ${[...new Set(all.map((s) => s.kind))].join(", ")}`);
+    const bowl = all.find((s) => s.id === "peanut_bowl");
+    if (bowl) console.log(`ZZ14 the bowl's shape: ${JSON.stringify(bowl)}`);
+    const st = () => { const s = (mouse.save() as { s: never }).s as { yaw: number; pitch: number; looking: boolean; x: number; y: number; active: "left" | "right"; right: { mode: string; line: unknown[]; holds: string | null } }; return `yaw ${s.yaw.toFixed(3)} pitch ${s.pitch.toFixed(3)} looking ${String(s.looking)} pointer (${s.x.toFixed(3)}, ${s.y.toFixed(3)}) active ${s.active} right hand mode ${s.right.mode} line ${s.right.line.length} holds ${String(s.right.holds)}`; };
+    const step = (n: number) => night.engine.step(n);
+    step(60);
+    console.log(`ZZ14 before the drag: ${st()}`);
+    mouse.push(world.tick, { type: "move", x: -0.9, y: 0.95 }); step(5);
+    mouse.push(world.tick, { type: "down" }); step(2);
+    console.log(`ZZ14 button down at (-0.9, 0.95): ${st()}`);
+    for (let i = 1; i <= 30; i++) { mouse.push(world.tick, { type: "move", x: -0.9 + 1.35 * (i / 30), y: 0.95 - 0.45 * (i / 30) }); step(1); }
+    mouse.push(world.tick, { type: "up" }); step(60);
+    console.log(`ZZ14 after the drag: ${st()}`);
+    const s = mouse.screenOf(world.things.list.find((t) => t.kind === "peanut_bowl")!.p)!;
+    mouse.push(world.tick, { type: "move", x: s[0], y: s[1] }); step(60);
+    console.log(`ZZ14 pointer on the bowl (${s[0].toFixed(3)}, ${s[1].toFixed(3)}), 60 ticks: ${st()}; wrist (${world.hands.right.wrist.p.map((v) => v.toFixed(3)).join(", ")})`);
+    mouse.push(world.tick, { type: "down" });
+    for (const n of [1, 5, 20, 60, 120]) { step(n); console.log(`ZZ14 button down, +${n} ticks: ${st()}; wrist (${world.hands.right.wrist.p.map((v) => v.toFixed(3)).join(", ")}); world's right hand holds ${String(world.hands.right.holds)}`); }
+    mouse.push(world.tick, { type: "up" }); step(60);
+    console.log(`ZZ14 button up, 60 ticks: ${st()}`);
+  });
+});

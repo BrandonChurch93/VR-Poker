@@ -1,0 +1,159 @@
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
+import { config } from "../src/core/config";
+import { type InputSource, type Vec3 } from "../src/core/world";
+import { mouseHands } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+import { gripPointOf, inItsSeat } from "../src/scenes/table";
+
+const f3 = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2);
+
+type Drag = { x0: number; y0: number; x1: number; y1: number };
+const run = (moveSeconds: number, press: boolean, drag: Drag | null = null, sweep = false) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const v1 = gameViews["room.v1"];
+  const ahead: Vec3 = [v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]];
+  const aspect = 1280 / 720;
+  const mouse = mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, aspect), aspect, ahead });
+  night.setSource(mouse as unknown as InputSource);
+  const G = globalThis as { ZZPUSH?: string[]; ZZTICK?: number };
+  G.ZZPUSH = [];
+  let k = 0;
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  const box = world.things.list.find((t) => t.kind === "cigar_box")!;
+  let boxMost = 0;
+  let bowlMost = 0;
+  let boxHome: Vec3 = [0, 0, 0];
+  let home: Vec3 = [0, 0, 0];
+  let most = 0;
+  let nearest = 9;
+  let nearestAt = -1;
+  let nearestY = 0;
+  let was: Vec3 | null = null;
+  let firstBoxMove = -1;
+  const step = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      G.ZZTICK = k;
+      night.engine.step(1);
+      const side = mouse.active();
+      const w = world.hands[side].wrist;
+      if (was) most = Math.max(most, far3(w.p, was));
+      was = [w.p[0], w.p[1], w.p[2]];
+      if (k >= 30) {
+        const gp = gripPointOf(w);
+        const d = flat(gp, box.p);
+        if (d < nearest) { nearest = d; nearestAt = k; nearestY = gp[1]; }
+        const moved = far3(box.p, boxHome);
+        if (moved > 0.0005 && firstBoxMove < 0) firstBoxMove = k;
+        boxMost = Math.max(boxMost, moved);
+        bowlMost = Math.max(bowlMost, far3(bowl.p, home));
+      }
+      k++;
+    }
+  };
+  step(30);
+  boxHome = [box.p[0], box.p[1], box.p[2]];
+  home = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const side0 = mouse.active();
+  const rest: Vec3 = [...world.hands[side0].wrist.p] as Vec3;
+  let x = 0;
+  let y = -0.2;
+  mouse.push(world.tick, { type: "move", x, y });
+  step(30);
+  if (drag) {
+    // the eyes turned by a drag on empty space
+    x = drag.x0; y = drag.y0;
+    mouse.push(world.tick, { type: "move", x, y });
+    step(5);
+    mouse.push(world.tick, { type: "down" });
+    step(2);
+    for (let i = 1; i <= 30; i++) {
+      x = drag.x0 + (drag.x1 - drag.x0) * (i / 30);
+      y = drag.y0 + (drag.y1 - drag.y0) * (i / 30);
+      mouse.push(world.tick, { type: "move", x, y });
+      step(1);
+    }
+    mouse.push(world.tick, { type: "up" });
+    step(60);
+  }
+  const s = mouse.screenOf(home);
+  const sBox = mouse.screenOf(boxHome);
+  if (drag && moveSeconds < 0) return { s, sBox } as never;
+  const hover0: Vec3 = [...world.hands[mouse.active()].wrist.p] as Vec3;
+  const from = k;
+  let heldAt = -1;
+  let letGoAt = -1;
+  if (s) {
+    const steps = Math.max(1, Math.round(moveSeconds * 60));
+    const x0 = x;
+    const y0 = y;
+    if (sweep && sBox) {
+      // hover only: the pointer over the box's place and on past it to the bowl's, and back, three times
+      for (let r = 0; r < 3; r++) for (const [tx, ty] of [[s[0], s[1]], [x0, y0]] as const) {
+        const fx = x; const fy = y;
+        for (let i = 1; i <= steps; i++) {
+          x = fx + (tx - fx) * (i / steps);
+          y = fy + (ty - fy) * (i / steps);
+          mouse.push(world.tick, { type: "move", x, y });
+          step(1);
+        }
+        step(40);
+      }
+    }
+    for (let i = 1; i <= steps; i++) {
+      x = x0 + (s[0] - x0) * (i / steps);
+      y = y0 + (s[1] - y0) * (i / steps);
+      mouse.push(world.tick, { type: "move", x, y });
+      step(1);
+    }
+    step(60);
+    if (press) {
+      mouse.push(world.tick, { type: "down" });
+      for (let i = 0; i < 300 && world.hands.left.holds !== bowl.id && world.hands.right.holds !== bowl.id; i++) step(1);
+      if (world.hands.left.holds === bowl.id || world.hands.right.holds === bowl.id) heldAt = k;
+      step(40);
+      mouse.push(world.tick, { type: "up" });
+      for (let i = 0; i < 300 && (world.hands.left.holds === bowl.id || world.hands.right.holds === bowl.id); i++) step(1);
+      letGoAt = k;
+      step(120);
+    }
+    // the pointer back to where it was, the same way
+    for (let i = 1; i <= steps; i++) {
+      x = s[0] + (x0 - s[0]) * (i / steps);
+      y = s[1] + (y0 - s[1]) * (i / steps);
+      mouse.push(world.tick, { type: "move", x, y });
+      step(1);
+    }
+    step(180);
+  }
+  const inside = G.ZZPUSH;
+  G.ZZPUSH = undefined;
+  return { side0, side: mouse.active(), rest, hover0, s, sBox, from, heldAt, letGoAt, most, nearest, nearestAt, nearestY, boxMost, firstBoxMove, boxEnd: far3(box.p, boxHome), boxWhere: box.where, bowlMost, bowlEnd: flat(bowl.p, home), bowlWhere: bowl.where, seated: inItsSeat(bowl), inside, ticks: k, wristEnd: [...world.hands[mouse.active()].wrist.p] };
+};
+
+describe("zz mouse", () => {
+  it("prints", () => {
+    // which drag of the eyes brings the bowl into the picture
+    let best: { d: Drag; s: [number, number]; sBox: [number, number] | null } | null = null;
+    for (const x0 of [-0.9, 0, 0.9]) for (const x1 of [-0.9, -0.45, 0, 0.45, 0.9]) for (const y1 of [-0.9, -0.2, 0.5, 0.95]) {
+      if (x0 === x1) continue;
+      const d = { x0, y0: 0.95, x1, y1 };
+      const g = run(-1, false, d) as unknown as { s: [number, number] | null; sBox: [number, number] | null };
+      if (!g.s) continue;
+      const m = Math.max(Math.abs(g.s[0]), Math.abs(g.s[1]));
+      if (!best || m < Math.max(Math.abs(best.s[0]), Math.abs(best.s[1]))) best = { d, s: g.s, sBox: g.sBox };
+    }
+    console.log(`ZZ12 the drag of the eyes (button down on empty space at (x0, 0.95), led to (x1, y1) in 30 ticks, button up) that brings the bowl's place nearest the middle of the picture: ${JSON.stringify(best)}`);
+    if (!best) return;
+    for (const mode of ["press", "hover", "sweep"] as const) for (const seconds of [1 / 60, 0.15, 0.3, 0.8]) {
+      const g = run(seconds, mode === "press", best.d, mode === "sweep");
+      const pushed = g.inside.filter((l) => l.includes("PUSHED"));
+      console.log(`ZZ12 == ${mode}, the pointer led to the bowl's place in the picture ${g.s ? `(${g.s[0].toFixed(3)}, ${g.s[1].toFixed(3)})` : "null"} in ${Math.max(1, Math.round(seconds * 60))} ticks: the active hand ${g.side0} then ${g.side}; its wrist before ${f3(g.hover0)}, at the end ${f3(g.wristEnd)}; the box's place in the picture ${g.sBox ? `(${g.sBox[0].toFixed(3)}, ${g.sBox[1].toFixed(3)})` : "null"}; the pointer begins on tick ${g.from}; the bowl in a hand from tick ${g.heldAt}, let go by tick ${g.letGoAt}; the wrist's largest step ${(g.most * 1000).toFixed(1)} mm a tick; the grip point nearest the box's middle ${(g.nearest * 1000).toFixed(0)} mm flat on tick ${g.nearestAt} at height ${g.nearestY.toFixed(4)} (the box's top 0.790); THE BOX: farthest ${(g.boxMost * 1000).toFixed(1)} mm from where it stood, first moved on tick ${g.firstBoxMove}, ends ${(g.boxEnd * 1000).toFixed(1)} mm from it where "${g.boxWhere}"; the bowl: farthest ${(g.bowlMost * 1000).toFixed(1)} mm, ends ${(g.bowlEnd * 1000).toFixed(1)} mm from its place where "${g.bowlWhere}", in its seat ${String(g.seated)}; lines from inside pushWith within 200 mm of the box ${g.inside.length}, of them PUSHED ${pushed.length}; ${g.ticks} ticks in all`);
+      for (const t of pushed.slice(0, 12)) console.log(`ZZ12 ${mode} ${Math.max(1, Math.round(seconds * 60))}: ${t}`);
+    }
+  }, 600000);
+});
