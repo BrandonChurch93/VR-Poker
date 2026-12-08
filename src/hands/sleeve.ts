@@ -708,7 +708,7 @@ export const SLEEVE_WEAVE_GLSL = {
  * A TRIAL (the lead's B3977 (4), B4001 (5)): the rough tier's sleeve above the elbow drawn from a tile of plain denim
  * in place of the one sheet's island pulled long. The rough hand is one mesh of one material on one sheet, and a
  * place moved along the sheet leaves the sleeve's island (SLEEVE.weaveAgain), so the hand's own material is given
- * one picture more, which tiles, and a rule in its own program: 0 draws more, 1 picture more, 1 lookup more a px.
+ * one picture more, which tiles, and a rule in its own program: 0 draws more, 1 picture more, 2 lookups more a px.
  *
  * The tile (public/models/hands/sleeve-tile.rough.png, 512 x 256, cut by pipeline/blender/hands/cut_sleeve_tile.py)
  * is 256 rows of the island's own plain cloth over the island's whole width: 67 ribs of the weave up and 120 round,
@@ -741,7 +741,14 @@ export const SLEEVE_TILE_GLSL = {
   stretchUniform: "uSleeveTileStretch",
   tileUniform: "uSleeveTile",
   after: "#include <uv_vertex>",
-  fragmentAfter: "#include <map_fragment>",
+  /**
+   * The tile's colour goes in BEFORE the sheet's own lookup, as a share of the sheet's colour at the px (the sheet's
+   * lookup then multiplies it back), so that whatever a later hand does to the sheet's colour after that lookup is
+   * done to the tile's as well: the light's grade of the cuff (src/world/lights.ts) is put in right after the
+   * lookup, and a tile mixed in after it would go without the grade (MEASURED on the first build of this trial: the
+   * piece's Lum 48.5 with the sheet, 62.3 with the tile). The cost is the sheet read once more: 2 lookups more a px.
+   */
+  fragmentBefore: "#include <map_fragment>",
   vertexHead: ["attribute float _part;", "uniform float uSleeveTileStretch;", "varying vec3 vSleeveTile;"].join("\n"),
   vertexBody: (v0: number, perM: number): string =>
     [
@@ -751,9 +758,14 @@ export const SLEEVE_TILE_GLSL = {
         `( abs( _part - ${SLEEVE_TILE.part.toFixed(1)} ) < 0.5 ? 1.0 : 0.0 ) * smoothstep( ${SLEEVE_TILE.fromM.toFixed(4)}, ${SLEEVE_TILE.toM.toFixed(4)}, position.z ) );`,
     ].join("\n\t"),
   fragmentHead: ["uniform sampler2D uSleeveTile;", "varying vec3 vSleeveTile;"].join("\n"),
-  // one lookup on every px of the material, outside any branch (a lookup inside a branch on a varying has no sure
+  // the lookups stand on every px of the material, outside any branch on a varying (a lookup inside one has no sure
   // rate of change for its smaller copies); the mix leaves a px of the hand, the cuff or the forearm as it was
-  fragmentBody: "diffuseColor.rgb = mix( diffuseColor.rgb, diffuse * texture2D( uSleeveTile, vSleeveTile.xy ).rgb, vSleeveTile.z );",
+  fragmentBody: [
+    "#ifdef USE_MAP",
+    "\tvec3 sleeveSheetColour = max( texture2D( map, vMapUv ).rgb, vec3( 0.0005 ) );",
+    "\tdiffuseColor.rgb *= mix( vec3( 1.0 ), texture2D( uSleeveTile, vSleeveTile.xy ).rgb / sleeveSheetColour, vSleeveTile.z );",
+    "#endif",
+  ].join("\n"),
 } as const;
 export const SLEEVE_THIN_GLSL = {
   key: `hands.sleeve-end.${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)}.${SLEEVE.thinM.toFixed(4)}.by-samples`,
