@@ -151,10 +151,11 @@ describe("a card out of the fan the other hand holds is taken by a pinch alone (
     const said = (r: ReturnType<typeof played>) => (r.tookAt < 0 ? "took none in 66 ticks" : `took the card on tick ${r.tookAt}`);
     console.log(`[fan-pinch] the index tip's distance from the palm's middle, shut, mm: the whole fist ${mm(one.fist.out)} (pinch read ${one.fist.pinch.toFixed(2)}), the pinch with the rest loose ${mm(one.loose.out)}, the pinch with the rest curled in ${mm(one.curled.out)}; the fist is ${mm(Math.min(one.loose.out, one.curled.out) - one.fist.out)} nearer than the nearer pinch`);
     console.log(`[fan-pinch] shut in one tick at the card: the whole fist ${said(one.fist)}; the pinch with the rest loose ${said(one.loose)}; the pinch with the rest curled in ${said(one.curled)}`);
-    // printed, no bar: a fist that closes over 6 ticks passes through a half-closed hand, which is a loose pinch
+    // printed, no bar (the lead's B3494, 1): a fist that closes over 6 ticks passes through a half-closed hand, which is a
+    // loose pinch (3.5 mm apart at that tick, under the 8 mm); how a real headset hand closes is UNKNOWN
     const slow = { fist: played(fist, 6), loose: played(loose, 6), curled: played(curled, 6) };
     const then = (r: ReturnType<typeof played>) => (r.atTake ? `${said(r)}, the hand then at pinch ${r.atTake.pinch.toFixed(2)}, its index tip ${mm(indexOut(r.atTake))} mm from the palm's middle` : said(r));
-    console.log(`[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist): the whole fist ${then(slow.fist)}; the pinch with the rest loose ${then(slow.loose)}; the pinch with the rest curled in ${then(slow.curled)}`);
+    console.log(`[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist; on a real headset hand UNKNOWN): the whole fist ${then(slow.fist)}; the pinch with the rest loose ${then(slow.loose)}; the pinch with the rest curled in ${then(slow.curled)}`);
     expect(Math.min(one.loose.out, one.curled.out) - one.fist.out, "the fist's index tip is nearer the palm's middle than the nearer pinch's by, m").toBeGreaterThanOrEqual(0.008);
     expect(one.fist.pinch, "the source reads a pinch on the whole fist").toBeGreaterThanOrEqual(handsTuning.grabPinch);
     expect(one.fist.tookAt, "the whole fist, shut in one tick, took the card on tick").toBe(-1);
