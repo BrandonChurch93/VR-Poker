@@ -46,6 +46,12 @@
 //     5.34 s, over the bar; it did not come again in seven later rough reloads (0.08 to 0.18 s); its
 //     cause is UNKNOWN.
 //   Any other card, a headed browser, a headset: UNKNOWN (none was read).
+//
+// THE ROUGH CASE IS RED BY NAME HERE (B3881 (2), Dec 8, 2026, 11:17 AM MT). Its title used to carry no clause,
+// and the head above gave rough 1.11 to 3.28 s before the bar. In this file on this machine (software
+// drawing) it read 4.46 s (the file's read ended 8:56 AM), 5.17 s (ended 10:08 AM), and alone three times at 10:36 to 10:38 AM MT with
+// the machine's load 0.93 to 0.99 before each: 4.60 s (passed), 5.05 s and 5.14 s (failed). The bar of 5 s
+// is not moved and no time-out is lengthened; the title now says so.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -136,7 +142,7 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 
-  it("rough: the reload of a seated page is committed within 5 s", async () => {
+  it("rough: the reload of a seated page is committed within 5 s (red by name here on software drawing: 4.60, 5.05 and 5.14 s against 5 s in three reads alone; on a Tesla T4 card 0.09 to 0.18 s in three reloads outside this file; other cards UNKNOWN)", async () => {
     expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 });
