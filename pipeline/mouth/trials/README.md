@@ -2079,3 +2079,49 @@ dark lines along the row's middle height reads the copy as 2 teeth where the rea
 its own flat colour, and the count of colours seen.
 Rows 1 and 5 are Sal's head's builder's to mend (the same wedge as B3011 (3) / B3126 (4) on D2.10; the lip's corner by the stick); rows 3 and 4 are the piece's.
 No mend made. No head file touched.
+
+## Sal, row 4's whose and a count of the upper teeth by colour (9:31 AM MT, Dec 8; no mend, no head file touched)
+Five rough pages and one film page on the game's take F1.03 frame 124 (tree b09bcdfe5, bench browser, proof.mjs, views front and seat), one at a time:
+the part mask of kind UC (maskhead.py), toothhead.py's head of the base, of UC and of UB, the part mask of UB, the part mask of the base on film.
+ROW 4 (the lower strip's upper edge; the readers' find (5): a bump 3 to 6 px high with a notch left of it), on kind UC, rough, the front cell
+(crop 225,452,825,722 of the 1,080 px still), MEASURED: the strip's top by column runs y 204 at x 363 to 379, 206 at 386, 204 at 390, 203 at 394, 202 at 398,
+203 at 402, 205 at 406, 207 from 410 to 450, 208 to 462. Under every column read (17, each 6 px) the mask's 4 px above the top are the lining; at the top itself
+the mask holds the lower row's green at x 399, 423, 429, 459 and at x 369, 375 (1 and 2 px of it, the skin under), a mixed px and then the skin at x 363, and
+the skin's grey for the first 1 px with the lower row under it at the other columns from 387 on; at x 381 the mask holds the skin for all 4 px (the notch: the lip covers the row there). So the bump at x 390 to 406 is the piece's
+lower row standing 4 to 5 px over the row's line to its right, and the notch at x 381 is the lip's skin over the row: the bump is the piece's, the notch the
+place where the row sinks under the lip. Picture m228_hump_parts.png (the lit cell beside the mask, 5 times).
+THE COUNT (the readers' find (h) 8: 7 to 8 upper teeth counted against the copy's 5). In the rough head the upper row (_PART 1, 230 triangles) is 12 joined
+pieces (points at one place taken as one), triangles 10, 18, 18, 23, 23, 23, 23, 23, 23, 18, 18, 10, middles x -30.1 to 31.3 mm; film 12 pieces of 110 or 132
+(the lower row the same counts). toothhead.py gives each piece a flat colour; toothcount.py reads the px where the mask's still holds the upper row's red.
+| head | view | upper row px | teeth with 20 px or more | px by tooth, 1 to 9 | at 5 % of the widest | at 10 % | at 20 % |
+|---|---|---|---|---|---|---|---|
+| base | front cell | 8,508 | 9 (teeth 1 to 9; 10 to 12 not seen) | 173, 276, 591, 343, 1,041, 1,981, 2,027, 1,094, 824 | 9 | 8 | 6 |
+| base | seat (whole still) | 1,845 | 9 | 23, 54, 122, 51, 229, 417, 446, 234, 175 | 9 | 8 | 6 |
+| UC | front / seat | 8,508 / 1,845 | 9 / 9 | the same px, tooth for tooth | 9 / 9 | 8 / 8 | 6 / 6 |
+| UB | front / seat | 8,508 / 1,845 | 9 / 9 | the same px, tooth for tooth | 9 / 9 | 8 / 8 | 6 / 6 |
+One more colour on the front cell, 28 px of 251,70,163 between teeth 6 and 7, is no stored colour's: STATED a mix at an edge. 130 (front) and 94 (seat) px
+are colours under 20 px each. The colours the bench shows are not the stored ones through a plain 2.2 curve (stored 255,110,0 shows 246,185,54): the first
+form of toothcount.py named teeth by the nearest stored colour and named them out of order (its own check printed it); it now names by the nine shown colours
+MEASURED here, and the named teeth run 1 to 9 along x in every still.
+What it says and does not: 9 upper teeth are drawn with 20 px or more, 8 with a tenth of the widest tooth's px, 6 with a fifth; the readers count 7 to 8.
+The three kinds do not differ (UC and UB change the lower row only). The copy cannot be counted this way (no colours in it; it is handed to no tool beyond
+its /tmp copy's crop): its count is the readers' 5. NO ROW yet: which share of the widest tooth makes a tooth "seen" as a reader sees it is a choice
+(10 % gives the readers' 8; 20 % gives 6, inside 5 plus a fifth), and one sheet's count is one reading. A mend of the count would be the piece's recipe
+(fewer, wider teeth, or the corners' teeth kept under the lip), which goes to the three men by lot on one sheet (B3532 (1)); not made.
+
+## B3787 (0): Sal's head's pair of 7649f817d fitted (9:45 AM MT, Dec 8)
+His commit 7649f817d (agent/sal-b3775-join-pair) is 8739fea96 with the film file alone changed (in: film sha256 78a3d3d2, 9,374,464 B; rough 0388439a, the
+same bytes as 8739fea96's). The fit, in a tree of e07e39699 (/tmp/wtfit, pipeline/mouth and public/assets/men alone checked out), nothing of the fit, its
+tool or its recipe changed: `bash pipeline/mouth/build.sh sal 7649f817d48a383de5c8d375863e1e8e5d64c7d4 public/assets/men` (112 s) then
+`python3 pipeline/mouth/bytes_record.py sal 7649f817d48a383de5c8d375863e1e8e5d64c7d4 public/assets/men` (landed true). MEASURED: film out sha256
+ff0b29915ba58eac6210257069ec234d83e31656a7a04000d8d229a9af2d049f (blob 6d8f5bd2), 5,344,788 B; rough out 4147d553f5b0... (blob 83ab2495), 3,350,508 B, the
+same bytes as e07e39699's; 0 points of the piece through the flesh on 16 faces on both tiers (the fit's own count).
+Fit commit 127892bc21c859b358215d82acb839526749c050 on agent/mouth-inside-fit-73f2 (parents e07e39699, 7649f817d; four files: the film head, the two fit
+reports, bytes.json). The join's tip read: e568d02a5 (agent/whole-game-upper), which holds e07e39699. Scratch merge of the two, never pushed (B3599):
+b8d3e54cf (the join's tree with the same four files), laid in /tmp/wt231 by files (laytree.sh: 11,947 files on disk, 0 differing by blob), fit76rows.sh:
+- tsc --noEmit: exit 0, 0 errors.
+- tests/table.dealjoin.test.ts 5 passed of 5, 82.17 s by vitest's line (82.7 s wall), exit 0.
+- tests/shop.economy-stress.test.ts 12 passed of 12, 90.38 s (91.0 s), exit 0.
+- tests/hands.playthrough.test.ts 6 passed of 6, 69.64 s (70.3 s), exit 0.
+No time limit lengthened, no test skipped, no mark changed. Each ran alone; nothing drew beside them (a git push of the fit's commit ran beside the first
+seconds of the faces' group, after the three).
