@@ -1,0 +1,26 @@
+THE HAND'S AND THE CARD'S SIZES, THE MODEL AGAINST H5'S COPY (the lead's B3658 (2a)). Dec 8.
+
+THE MODEL (MEASURED). Tool: pipeline/look/bench/hands_tools/hand_size_print.test.ts.txt, copied to tests/zz_size.test.ts and run as
+npx vitest run --project unit tests/zz_size.test.ts. The left hand's film model in the pose it is bound in; the rough model reads within 0.5 mm of it but for the thumb's last bone (17.1 to 20.7).
+a card: 63.5 mm wide, 89.0 mm high (the table's kind "card")
+the hand's length: the middle finger's bones from the wrist bone laid end to end 24.6 + 48.1 + 34.0 + 21.0 + 18.0 = 145.7 mm, the clay ends 7.1 mm past the tip bone: 152.8 mm from the wrist bone to the middle finger's end
+   (the clay runs on 57.4 mm behind the wrist bone, under the cuff)
+the palm's width across the knuckles' line, the thumb left out: 91.8 mm on the line, 87.7, 87.1 and 85.3 mm at 10, 20 and 30 mm toward the wrist (the index knuckle bone to the little one 72.5 mm)
+the thumb: 21.4 to 22.0 mm across at its last joint, 20.0 to 20.8 midway of its last bone; its bones 30.0 + 24.0 + 25.5 mm; wrist bone to the thumb's tip bone 109.1 mm
+the index finger: 21.7 to 22.0 mm across at its last joint, 20.8 to 21.2 midway of its last bone; the middle finger 22.1 to 22.5 and 21.3 to 21.7
+
+as shares of a card's width (63.5 mm): the hand's length 2.41; the palm's width 1.34 to 1.45; the thumb 0.34 to 0.35; a fingertip 0.33 to 0.35; wrist bone to the thumb's tip 1.72
+
+H5'S COPY (a copy in /tmp, 2720 x 1530, read by eye on a 10 px grid at two and three times its size; each end of a line about 5 px).
+the front card: its upper short edge 171 to 186 px as it shows, its lower long edge 286 to 293 px; long over short 1.54 to 1.71 (a card 1.402). So the card's width is not seen square on. Two scales for a card's width: 186 px (the short edge as it shows) and 207 px (the long edge over 1.402).
+the thumb across, at its last joint: 85 to 100 px = 0.46 to 0.54 of a card's width by the first scale, 0.41 to 0.48 by the second (reader ty8 of sheet m216: 0.42)
+the fingertip that shows under the front card: 74 to 76 px across = 0.40 to 0.41, or 0.36 to 0.37
+the thumb's nail: 58 px long = 0.31, or 0.28
+from the sleeve's edge to the thumb's end: about 350 px = 1.88, or 1.69
+NOT TO BE READ in the copy: the palm's width at the knuckles and the length from the wrist to the middle finger's end. The knuckles lie behind the cards, the fingers are curled round the cards' feet and the wrist is in the sleeve.
+
+WHAT IT SAYS
+- The card is not small and the hand is not long: the model's reach from the wrist bone to the thumb's end is 1.72 of a card's width (1.83 with the clay past the tip bone), the copy's from the sleeve's edge 1.69 to 1.88.
+- The copy's thumb and fingertip are thicker against a card than the model's: the thumb 0.41 to 0.54 against 0.34 to 0.35 (1.2 to 1.6 times), the fingertip 0.36 to 0.41 against 0.33 to 0.35 (1.0 to 1.2 times).
+- So the hand's 1.47 to 2.3 of a card's area in the build against the copy's 1.08 is not the hand's scale. It is how much of the hand shows: on the fan trial's tip the palm and wrist under the fan are 1.04 to 1.06 of the 1.47, the thumb's root 0.28, its pad 0.13. In the copy the fingers are closed round the feet behind the cards and the sleeve stands over the wrist (reader ty8: the sleeve's px 1.13 of the hand's against 0.08 and 0.50 in the build).
+- The lean adds to it: on the same plate the hand reads 1.47 / 1.50 of a card at lean 40 and turn away 15, and 1.60 / 1.63 at lean 20 and turn away 5.
