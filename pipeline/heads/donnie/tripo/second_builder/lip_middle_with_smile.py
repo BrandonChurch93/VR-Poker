@@ -3,7 +3,8 @@
 lip's lower edge at the laugh's hold stands under the line between the mouth's corners). It lands nothing and it writes no
 file of the repo.
 
-What it does, on the film head's draw 'head' alone: to the y moves of mouthSmileLeft/Right it adds a rise of the upper lip
+What it does, on the draw 'head' alone of a film or a rough head file (rough: --corner-points 524,475; its hair's points in the
+field rise with the skin under them): to the y moves of mouthSmileLeft/Right it adds a rise of the upper lip
 that is A mm (per unit of the shape) at the mouth's middle and falls to nothing at the corners,
     rise(x, y) = A * cos(pi/2 * |x| / XC) ** POW * (1 - smoothstep((y - YFULL) / (YZERO - YFULL))),   x, y the point's REST place, mm,
 on every point of the upper side (jawOpen's y move above --jaw mm, rest y from --y-low up, |x| under XC). With --down D the
@@ -15,7 +16,7 @@ x 0, 4.7 at rest x 12, 3.2 at 20, 1.5 at 30, 0.4 at 34; XC 37 and POW 1.3 follow
 import argparse, hashlib, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import glbedit
+import glbedit, glbio
 HOLD = {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4}
 PEAK = {"jawOpen": 0.6, "mouthSmileLeft": 1, "mouthSmileRight": 1, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75, "mouthLowerDownLeft": 1, "mouthLowerDownRight": 1, "mouthUpperUpLeft": 0.25, "mouthUpperUpRight": 0.25}
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--report', default='')
@@ -30,7 +31,28 @@ field = np.where(side, np.cos(np.pi / 2 * np.clip(np.abs(P[:, 0]) / a.x_corner, 
 wl = ss((P[:, 0] + 6.0) / 12.0); k = {n: names.index(n) for n in ('mouthSmileLeft', 'mouthSmileRight', 'mouthLowerDownLeft', 'mouthLowerDownRight')}
 S[k['mouthSmileLeft']][:, 1] += a.smile * field * wl / u; S[k['mouthSmileRight']][:, 1] += a.smile * field * (1 - wl) / u
 S[k['mouthLowerDownLeft']][:, 1] -= a.down * field * wl / u; S[k['mouthLowerDownRight']][:, 1] -= a.down * field * (1 - wl) / u
-m2 = dict(m); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2)
+mi_, pr_ = glbio.mesh(J, B, 'head')
+if set(pr_['attributes']) <= {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}:
+    m2 = dict(m); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2); by = 'glbedit.replace: the draw made anew from its arrays'
+else:                                                          # a draw with rows glbedit does not write (rough's _FLOW): the four shapes' sparse lists alone are written again, every other byte range carried (lip_edge_level.py's way)
+    Jw = json.loads(json.dumps(J)); Bw = bytes(B); mi_, prw = glbio.mesh(Jw, Bw, 'head'); vw = lambda i: (lambda v: Bw[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])(Jw['bufferViews'][i])
+    blobs = [vw(i) for i in range(len(Jw['bufferViews']))]; used = {}
+    for i, ac in enumerate(Jw['accessors']):
+        for bv in ([ac['bufferView']] if 'bufferView' in ac else []) + ([ac['sparse']['indices']['bufferView'], ac['sparse']['values']['bufferView']] if 'sparse' in ac else []): used.setdefault(bv, []).append(i)
+    for kk in k.values():
+        ti = prw['targets'][kk]['POSITION']; ac = Jw['accessors'][ti]
+        if 'sparse' not in ac or 'bufferView' in ac: raise SystemExit(names[kk] + ' is not a sparse list')
+        for which in ('indices', 'values'):
+            sp = ac['sparse'][which]
+            if sp.get('byteOffset', 0) or used[sp['bufferView']] != [ti]: raise SystemExit(names[kk] + ' shares its bytes')
+        d = S[kk].astype(np.float32); idx = np.nonzero(np.abs(d).max(1) > 1e-9)[0]; ct = 5123 if len(P) < 65536 else 5125
+        blobs[ac['sparse']['indices']['bufferView']] = idx.astype('<u2' if ct == 5123 else '<u4').tobytes(); ac['sparse']['indices']['componentType'] = ct
+        blobs[ac['sparse']['values']['bufferView']] = d[idx].astype('<f4').tobytes(); ac['sparse']['count'] = int(len(idx)); ac['min'] = d.min(0).tolist(); ac['max'] = d.max(0).tolist()
+    ob = bytearray()
+    for i, v in enumerate(Jw['bufferViews']):
+        while len(ob) % 4: ob.append(0)
+        v['byteOffset'] = len(ob); v['byteLength'] = len(blobs[i]); ob += blobs[i]
+    Jw['buffers'][0]['byteLength'] = len(ob); glbio.save(a.out, Jw, bytes(ob)); by = "the four shapes' sparse lists alone written again, every other byte range carried"
 J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); S3 = np.asarray(m3['S'], np.float64); ca, cb = [int(x) for x in a.corner_points.split(',')]
 def foot(Sx, face):                                   # the lowest point of the upper side's front within 2.5 mm of each x of the face, against the line between the two corner points
     F = P + sum(v * Sx[names.index(n)] * u for n, v in face.items()); iu = np.nonzero((jo > a.jaw) & (P[:, 1] >= a.y_low) & (P[:, 1] <= -66.0) & (P[:, 2] > 0))[0]
@@ -41,7 +63,7 @@ def foot(Sx, face):                                   # the lowest point of the 
 ch = np.zeros(len(P), bool)
 for n in k.values(): ch |= np.abs(S3[n] - S0[n]).max(1) > 0
 others = [i for i in range(len(names)) if i not in k.values()]
-rep = dict(tool='pipeline/heads/donnie/tripo/second_builder/lip_middle_with_smile.py', says='a trial; it lands nothing', args=dict(smile=a.smile, down=a.down, xCorner=a.x_corner, pow=a.pow, yFull=a.y_full, yZero=a.y_zero, yLow=a.y_low, jaw=a.jaw, cornerPoints=[ca, cb]),
+rep = dict(tool='pipeline/heads/donnie/tripo/second_builder/lip_middle_with_smile.py', says='a trial; it lands nothing', writtenBy=by, args=dict(smile=a.smile, down=a.down, xCorner=a.x_corner, pow=a.pow, yFull=a.y_full, yZero=a.y_zero, yLow=a.y_low, jaw=a.jaw, cornerPoints=[ca, cb]),
            **{'in': os.path.basename(a.glb)}, inSha256=sha(a.glb), inBytes=os.path.getsize(a.glb), out=a.out, outSha256=sha(a.out), outBytes=os.path.getsize(a.out), pointsOfTheHeadDraw=int(len(P)), pointsChanged=int(ch.sum()),
            smileYMoveAddedMostMm=round(float((S3[k['mouthSmileLeft']] + S3[k['mouthSmileRight']] - S0[k['mouthSmileLeft']] - S0[k['mouthSmileRight']])[:, 1].max() * u), 3),
            lowerDownYMoveTakenOffMostMm=round(float(-(S3[k['mouthLowerDownLeft']] + S3[k['mouthLowerDownRight']] - S0[k['mouthLowerDownLeft']] - S0[k['mouthLowerDownRight']])[:, 1].min() * u), 3),
