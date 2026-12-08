@@ -20,6 +20,11 @@ rimUpAtJawOpenM[tier] x c(t) x a(x) along +y at jawOpen 1, c being 1 to "rimFull
 lip gap at the laugh's peak over the eyes' distance, 0.25 at most, and tests/faces.b3670-vince-opening 0.235 at least;
 scratch/faces_gap.py prints the same reading, written here before and after.)
 
+THE LINE'S ENVELOPE, by tier ("lineEnvelope"): "window" is the reading above (the lowest, or highest, line point within
+"lineWindowM" of the point's x, the nearest line point where the window holds none: on a tier with few line points the
+reading jumps from point to point and the slide with it); "knots" lays the line's x into bins of "lineKnotM", takes each
+bin's lowest (for the slide) or highest (for the rim) line point and reads between those straight from knot to knot.
+
 No list grows: a point that is not already in a list it would be written into is left, counted under "left", and the
 tool ends with 1. No rest place, no colour, no facing, no other shape changes; the file's bytes stay as they are.
 Writes "zero +changes" only when git status is empty.
@@ -30,7 +35,8 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "scratch"))
 import at_still as A, lip_teeth_row as LT, faces_gap as FG
 C = {"into": ["mouthSmileLeft", "mouthSmileRight"], "slideDownM": {"film": 0.004, "rough": 0.004}, "riseM": 0.0075, "holdM": 0.0085, "endM": 0.024, "xFullM": 0.014, "xEndM": 0.028, "lineWindowM": 0.003,
-     "rimUpAtJawOpenM": {"film": 0.0, "rough": 0.0}, "rimFullToM": 0.004, "rimEndM": 0.010, "withTheJawUnderM": -0.008, "frontOverZM": 0.03}
+     "rimUpAtJawOpenM": {"film": 0.0, "rough": 0.0}, "rimFullToM": 0.004, "rimEndM": 0.010, "withTheJawUnderM": -0.008, "frontOverZM": 0.03,
+     "lineEnvelope": {"film": "window", "rough": "window"}, "lineKnotM": 0.006}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 LAUGH = json.load(open(os.path.join(HERE, "scratch", "dark_line.onf4a01da7.json")))["shapes"]
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}
@@ -39,7 +45,13 @@ ss = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
 
 def fields(g, tier):
     P, part = g["P"], g["part"]; pt = A.parts(g); num = g["extras"]["partNumbers"]; skin = part == num["skin"]; lo = np.nonzero(pt["loLine"])[0]; n = len(P)
+    knots = {}
+    if C["lineEnvelope"][tier] == "knots":
+        b = np.floor(P[lo, 0] / C["lineKnotM"]).astype(int)
+        for fn, pick in ((np.min, np.argmin), (np.max, np.argmax)):
+            k = np.array(sorted((P[j, 0], P[j, 1]) for j in (lo[b == v][pick(P[lo[b == v], 1])] for v in np.unique(b)))); knots[fn] = k
     def env(i, fn):
+        if knots: return float(np.interp(P[i, 0], knots[fn][:, 0], knots[fn][:, 1]))
         m = np.abs(P[lo, 0] - P[i, 0]) < C["lineWindowM"]
         return fn(P[lo[m], 1]) if m.any() else P[lo[np.abs(P[lo, 0] - P[i, 0]).argmin()], 1]
     a = 1 - ss((np.abs(P[:, 0]) - C["xFullM"]) / (C["xEndM"] - C["xFullM"])); slide = np.zeros(n); rim = np.zeros(n)
