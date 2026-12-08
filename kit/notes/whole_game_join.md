@@ -4425,3 +4425,20 @@ TAKEN, not yet laid: the light's 7f6b4f3ce5bc3e18e2e68e1c03343c47de623b56 (B446 
 NOT LAID: the faces' 5a335239 (the lead's B4040, B4047: its owner puts one commit over it setting Sal's two pulse weights back to 0.08 and names that tip; its two Vince head files 962f9717 / c8eaaa7a are the built pair of Vince's a9b06209, the 67 mm stick).
 
 The third reader's browser whole on 6189dcc7, END 1:55 PM (STATED): 61 files, 250 rows: 225 passed, 11 failed (all on the list), 14 expected, 7,466.67 s. He reads the browser whole on efd8ddfc since 2:05 PM.
+
+### Heartbeat, clock read 2:31:18 PM MT, Dec 8
+
+No push since efd8ddfc (2:03 PM). The local line over efd8ddfc: 19 first-parent commits (git log --first-parent --format=%h efd8ddfc..wg-n5 | wc -l), top 3a9ad6fc. In my (1511) I wrote "19 before the two made commits and three lays": wrong, 19 is the count with them; mended in the next mail.
+
+LAID LOCAL since the 2:09 PM heartbeat, each its own link, trailer once, marks 44 (the lead's B4053: the mark of tests/faces.head.vince.test.ts line 861 comes in as his file carries it, on the expected-failure list by name, NOT MET, owner Vince's head):
+- 8183420602745cfdb9a31e978290d1efd0fc3443 = the faces' 37b5f63768f4de58878501a7f79511116da070d5 (three commits over 791aad6e; B446 on his merge with efd8ddfc, STATED: tsc 0; 84.78 / 93.43 / 70.88 s). Vince's two head files become the faces' (film 962f9717, rough c8eaaa7a: the 67 mm stick, by the lead's B4024 (2)); Sal's two stay the line's (6d8f5bd2, 83ab2495).
+- e490688497b46770e7e8c4ef2706ed4da81e9bbb = src/scenes/men/lips.measured.json read again by npm run men:holds (B4007): Vince's two head sha256 alone moved (rough b4e389f5 to c37e9e38, film 4aeed55d to 6c5d8573), no measured number.
+- ee6cb97979fafde07526708a0fcfd5392bf06b7d = the join's own made files (made on 81834206 alone 2:19:24 to 2:28:05 PM, every command rc 0): holds.measured.json (the same two sha256), portraits.json, portrait-vince.png (383,367 B to 383,815 B).
+- 457fc3c1d051755e5aea4a4673d3946791ca4fa8 = the light's 7f6b4f3c (e1c80d77 + the rough-only fill; three files).
+- 96e400012e9f189339cbb45f6fef2289b4f3fcd2 = the holds' 806bc55c (eight commits; four files).
+- 3a9ad6fc79a0b4a917c80106c72c6ed96b3452ea = Sal's second's 7af840f5 (four commits; 45 files, 40 of them notes; man.ts merged by git; the record's 15 files 1 differ: the record is queued to be made again as the join's own commit).
+
+MEASURED on a53da6b5 (the men's dee28196 + record): tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; unit 4 files (men.actlaugh, men.headdrawn, men.laughbuild, men.laughover) 52 passed, 3 expected, 0 failed, 969.24 s. tests/men.headturn is being read.
+
+RED-BY-NAME LIST, by the lead's B4058: tests/faces.laugh-squeeze line 433 comes off at 81834206 if it reads green there (not yet read here); tests/faces.vince-pick-teeth-slit.browser film close row stays on by name, NOT MET, owner the faces.
+The back reader (2:26 PM, STATED): unit whole on 184bca6e, 59 files ended, failed rows 22, all by name.
