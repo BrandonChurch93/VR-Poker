@@ -1,0 +1,42 @@
+{
+ "lipShade": {
+  "factor": 0.08,
+  "keepLowerMiddleWithinM": 0.026,
+  "goesWithTheJawUnderM": -0.004,
+  "keepsWhatGoesWithTheJawUnderM": {
+   "rough": -0.025
+  }
+ },
+ "film": {
+  "skinBehindTheLips": 946,
+  "keptAtTheLowerMiddle": 197,
+  "theLinesOwnPointsKept": 327,
+  "pointsWhoseColourChanged": 422,
+  "pointsWhoseColourChangedOutsideTheSkinBehind": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "748a6d7b5416d1c442e75c65ef794410f46c4ab5",
+   "7063e0064db648435805ee206170cbf12f371c1e"
+  ],
+  "sha256After": "79f4b3562f8281e92cc57248290d307f70165689f74f440146ef44dfca3ead1a"
+ },
+ "rough": {
+  "skinBehindTheLips": 144,
+  "keptAtTheLowerMiddle": 51,
+  "theLinesOwnPointsKept": 48,
+  "pointsWhoseColourChanged": 45,
+  "pointsWhoseColourChangedOutsideTheSkinBehind": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a856b4c2133d6835663cffb46c92ff2514d7aea3",
+   "97c9317e0d5235f107e2b8bc2fedad13a6089368"
+  ],
+  "sha256After": "c20f6dfabd281e36dea79cf534022d171495f6a9022aafc81264829b880fa7d8"
+ }
+}
