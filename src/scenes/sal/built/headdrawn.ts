@@ -23,7 +23,7 @@ import {
 } from "../../../core/config";
 import type { ManState, ShopServe, Thing, Vec3 } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
-import { liveOf } from "../../../faces/live";
+import { breathAt, liveOf } from "../../../faces/live";
 import type {
   Accent,
   Face,
@@ -707,6 +707,40 @@ const lineFileOf = (
   lineFiles.set(id, file);
   return file;
 };
+/** The face player's breath on a tick, with no face asked: `breathAt` of the tick and the file of the line he says. */
+const breathOfStep = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+): { chest: number; depth: number } => {
+  const s = world.men.Sal;
+  return breathAt(
+    world,
+    "Sal",
+    tick,
+    c,
+    lineFileOf(s.lineId, c) ?? lineFileOf(s.lastLineId, c),
+  );
+};
+/**
+ * B2864: the breath the sum lifts his chest by where it is not the face player's of the tick: with his face drawn
+ * smooth, on a tick between two steps of his body, his face's breath of his body's last step. Null on a tick his
+ * body steps and where his face is drawn in steps (the breath is then the turn's own, `HeadTurn` 4 and 5).
+ */
+export const stepBreathAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): { chest: number; depth: number } | null => {
+  if (o.stepped !== false) return null;
+  const k = clockNumbers(c).tickHz / clockNumbers(c).puppetStepHz;
+  const gone = sinceBodyStep(tick, world.men.Sal.actionSince, k);
+  const at = Math.max(0, tick);
+  if (!(gone > 0 && at >= gone)) return null;
+  const then = breathOfStep(world, at - gone, c);
+  return { chest: then.chest, depth: then.depth };
+};
 /** 2. The face player asked: the dear part of the sum (the face, and the stand-in's pose for its body words). */
 const turnOf = (
   world: HeadDrawnWorld,
@@ -866,6 +900,27 @@ export const headDrawnAt = (
           headSteps.numbers,
           c,
         );
+    }
+    // HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864; the wrist's 9fd54abbe in man.ts): with his
+    // face drawn smooth, on a tick between two steps of his body the yaw his shoulders are turned by and the
+    // breath his chest is lifted by are those of his face as it stood on his body's last step, on the row his
+    // body plays. Under the sip's own hold the yaw stands already. The face player is not asked a second time:
+    // the shoulders' yaw is its look's alone (src/faces/face.ts, `shoulders: look.shoulders`) and its breath is
+    // `breathAt` of the tick and the line's file.
+    if (o.stepped === false) {
+      const gone = sinceBodyStep(tick, s.actionSince, k);
+      const at = Math.max(0, tick);
+      if (gone > 0 && at >= gone) {
+        if (!heldForSip)
+          live = withShouldersHeld(
+            live,
+            shouldersYawAt(world, "Sal", at - gone, c, seat, headSteps.numbers),
+            headSteps.numbers,
+            c,
+          );
+        const then = breathOfStep(world, at - gone, c);
+        live = { ...live, breath: { chest: then.chest, depth: then.depth } };
+      }
     }
     face = live;
   }

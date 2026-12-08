@@ -23,6 +23,13 @@
 // MEASURED with the line's made numbers in the sum (11:54 PM MT): 6 of 6; the turn at the most 0.33 degrees
 // (seed 1987, tick 323), 0.05 (seed 2), 0.02 (seed 3); p at the most 7.2 mm (seed 1987, tick 323), 4.0 mm, 1.2
 // mm; the breath's chest and depth 0.0000 off on every tick.
+//
+// SEEN RED AGAIN on the merge with the join's b932b68c (52ab43ac, 12:38 AM MT, Dec 8, 2026), 0 of 6, with no
+// nod in it: 3.09 degrees (seed 1987, tick 2699, no line said), 3.09 (seed 2), 1.85 (seed 3), over the bar on 34,
+// 31 and 25 ticks; p 7.4 mm. The wrist's 9fd54abbe (the lead's B2864) has the drawer take the shoulders' turn
+// and the breath of his face as it stood on his body's last step, and the sum still turned his shoulders on
+// every tick. The sum now does as the drawer (headdrawn.ts, "HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP");
+// the breath read beside the row is the one the sum lifts his chest by (`stepBreathAt` between two steps).
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
@@ -30,7 +37,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { readTheList } from "../src/sound/testing/listread";
-import { headTurnAt } from "../src/scenes/sal/built/headdrawn";
+import { headTurnAt, stepBreathAt } from "../src/scenes/sal/built/headdrawn";
 import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
 import { seatSal } from "../src/scenes/sal/built/man";
 import {
@@ -118,8 +125,20 @@ describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
               const turn = headTurnAt(world as never, t, config, {
                 stepped: false,
               });
-              take(chest, Math.abs(turn[4] - shown.face.breath.chest), t);
-              take(depth, Math.abs(turn[5] - shown.face.breath.depth), t);
+              // The breath the sum lifts his chest by: his body's last step's between two of its steps (B2864).
+              const held = stepBreathAt(world as never, t, config, {
+                stepped: false,
+              });
+              take(
+                chest,
+                Math.abs((held?.chest ?? turn[4]) - shown.face.breath.chest),
+                t,
+              );
+              take(
+                depth,
+                Math.abs((held?.depth ?? turn[5]) - shown.face.breath.depth),
+                t,
+              );
               const s = world.men.Sal;
               if (s.lineId) {
                 saying++;
