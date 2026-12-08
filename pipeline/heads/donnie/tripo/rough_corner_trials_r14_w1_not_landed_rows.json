@@ -1,0 +1,201 @@
+{
+ "what": "B3105 / B3083 (3) / B2966: trials r14 and w1 of rough under /tmp, NOT landed, named to no one. r14 = r13 with vertex 6647's move in mouthSmileLeft filled from the vertices around it (points_moves_filled_from_around.py). w1 = r14 with vertices 2814, 6604, 6538, 6540 riding with vertex 6637 at the widest, written into viseme_aa alone (points_ride_with_points.py --into viseme_aa, mix viseme_aa 1 + jawOpen 0.749). Read by box_px_what.py at 26.3, 1600x900 (boxes laugh 700,515,885,615, widest 700,560,885,695, jaw1 700,555,885,725) on both drawers, and doubled_rows_cover.py with the seat's camera. Row B2686 (3) bar: 0 px.",
+ "r14": {
+  "sha256": "e2738401d236ea7b1cd2df7235bda2b4417bfa2359e2d52ef9823fb065ecddbd",
+  "bytes": 3543184,
+  "skinDrawnInsideTheOpening": {
+   "gl": {
+    "laugh": {
+     "px": 0,
+     "groups": [],
+     "pxInSmallerGroupsNotCounted": 5
+    },
+    "widest": {
+     "px": 51,
+     "groups": [
+      {
+       "px": 23,
+       "box": [
+        750,
+        578,
+        758,
+        588
+       ]
+      },
+      {
+       "px": 12,
+       "box": [
+        755,
+        619,
+        761,
+        623
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        758,
+        589,
+        759,
+        597
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        754,
+        613,
+        758,
+        617
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 3
+    },
+    "jaw1": {
+     "px": 5,
+     "groups": [
+      {
+       "px": 5,
+       "box": [
+        798,
+        607,
+        803,
+        610
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 3
+    }
+   },
+   "ss": {
+    "laugh": {
+     "px": 0,
+     "groups": [],
+     "pxInSmallerGroupsNotCounted": 5
+    },
+    "widest": {
+     "px": 51,
+     "groups": [
+      {
+       "px": 23,
+       "box": [
+        750,
+        578,
+        758,
+        588
+       ]
+      },
+      {
+       "px": 12,
+       "box": [
+        755,
+        619,
+        761,
+        623
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        758,
+        589,
+        759,
+        597
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        754,
+        613,
+        758,
+        617
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 3
+    },
+    "jaw1": {
+     "px": 5,
+     "groups": [
+      {
+       "px": 5,
+       "box": [
+        798,
+        607,
+        803,
+        610
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 3
+    }
+   }
+  },
+  "glStillsOfWidestAndJaw1": "same bytes as r13's stills (sha256 88a285db\u2026 and c8787e4b\u2026), so r13's readings stand for them",
+  "doubledPairsJustInFrontOfTheSkin": {
+   "widestSpeech": 0,
+   "jawOpen1": 7,
+   "laughPeak": 0
+  }
+ },
+ "w1": {
+  "sha256": "3f790f112be5ef67b162ca5ad63161ed56541cd0dcc18dae8cb1d0f3fef81ddd",
+  "bytes": 3543184,
+  "pairs": "2814:6637;6604:6637;6538:6637;6540:6637",
+  "into": "viseme_aa",
+  "skinDrawnInsideTheOpening": {
+   "gl": {
+    "widest": {
+     "px": 38,
+     "groups": [
+      {
+       "px": 12,
+       "box": [
+        755,
+        619,
+        761,
+        623
+       ]
+      },
+      {
+       "px": 10,
+       "box": [
+        757,
+        564,
+        759,
+        572
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        758,
+        589,
+        759,
+        597
+       ]
+      },
+      {
+       "px": 8,
+       "box": [
+        754,
+        613,
+        758,
+        617
+       ]
+      }
+     ],
+     "pxInSmallerGroupsNotCounted": 1
+    }
+   }
+  },
+  "note": "laugh and jaw1 not drawn for w1: only viseme_aa's moves differ from r14",
+  "doubledPairsJustInFrontOfTheSkin": {
+   "widestSpeech": 0,
+   "jawOpen1": 7,
+   "laughPeak": 0
+  }
+ }
+}

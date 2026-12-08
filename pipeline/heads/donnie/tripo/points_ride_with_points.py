@@ -7,6 +7,8 @@ sheet, so the lining rows 7938 and 7638 that hang from the loop are drawn betwee
 For each pair V:W, in every shape named (or all of them), the move of V and of every point of the head's draw at V's place at rest
 is set to W's move in that shape, so V stands from W at every mix as it stands at rest. With --part p (0 to 1) V's move goes only
 that part of the way from its own move to W's.
+With --into SHAPE (and --mix) no other shape is touched: SHAPE alone takes the whole added move, divided by its weight in the mix,
+so that AT THAT MIX V's move is W's (B3083 (3): the widest speech is viseme_aa 1 + jawOpen 0.749; jawOpen is the laugh's too).
 
     python3 points_ride_with_points.py --glb IN.glb --json TIER.json --pairs "V:W;V:W" [--shapes all|a,b,c] --out /tmp/OUT.glb [--report r.json]
 
@@ -16,7 +18,7 @@ import argparse, hashlib, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import glbio
-ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--pairs', required=True); ap.add_argument('--shapes', default='all'); ap.add_argument('--part', type=float, default=1.0)
+ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--pairs', required=True); ap.add_argument('--shapes', default='all'); ap.add_argument('--part', type=float, default=1.0); ap.add_argument('--into')
 ap.add_argument('--mix', default='{}'); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if '/references/' in os.path.abspath(a.out) or '/references/' in os.path.abspath(a.glb): sys.exit('never under references/')
@@ -27,8 +29,11 @@ mv = sum(float(x) * S0[names.index(k)] for k, x in mix.items() if k in names) if
 for v, w in pairs:
     same = [int(q) for q in np.nonzero(np.abs(P - P[v]).max(1) < 1e-6)[0]]
     if led & set(same): sys.exit('point %d leads and follows' % v)
-    for i in which:
-        for q in same: S[i][q] = S0[i][v] + a.part * (S0[i][w] - S0[i][v])
+    if a.into:
+        for q in same: S[names.index(a.into)][q] = S0[names.index(a.into)][v] + a.part * (mv[w] - mv[v]) / float(mix[a.into])
+    else:
+        for i in which:
+            for q in same: S[i][q] = S0[i][v] + a.part * (S0[i][w] - S0[i][v])
     said.append(dict(point=v, pointsAtItsPlace=same, ridesWith=w, standsFromItAtRestMm=round(float(np.linalg.norm(P[v] - P[w])) * 1000, 2), itsMoveAtTheMixStoodFromTheOthersMm=[round(float(c) * 1000, 2) for c in mv[v] - mv[w]]))
 new = S.astype(np.float32).astype(np.float64); mi, pr = glbio.mesh(J, B, 'head')
 blobs = [B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in J['bufferViews']]; used = {}
@@ -55,7 +60,7 @@ J2, B2 = glbio.load(a.out); r2 = glbio.read_mesh(J2, B2, 'head')
 if not np.array_equal(r2['P'], m['P']) or not np.array_equal(r2['T'], m['T']) or np.abs(np.asarray(r2['S']) - new).max() > 1e-9: sys.exit('read back: the file is not the one asked for')
 for k in ('N', 'UV', 'C', 'part'):
     if k in m and not np.array_equal(r2[k], m[k]): sys.exit('read back: ' + k + ' changed')
-rep = dict(tool='pipeline/heads/donnie/tripo/points_ride_with_points.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), shapes=a.shapes, part=a.part, mix=mix,
+rep = dict(tool='pipeline/heads/donnie/tripo/points_ride_with_points.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), shapes=a.shapes, into=a.into, part=a.part, mix=mix,
            named=said, shapesWhoseBytesChanged=changed, pointsAtRestMoved=0, wrote=dict(file=os.path.basename(a.out), sha256=sha(a.out), bytes=os.path.getsize(a.out)))
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps(dict(wrote=rep['wrote'], changed=len(changed), points=[(s['point'], s['pointsAtItsPlace'], s['ridesWith'], s['standsFromItAtRestMm'], s['itsMoveAtTheMixStoodFromTheOthersMm']) for s in said])))
