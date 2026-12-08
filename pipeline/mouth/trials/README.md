@@ -1106,3 +1106,38 @@ byte) and `ltread.py` reads the lower row's px in the part mask:
 Not read by the readers yet: the sheet by lot fitB beside LT3 is with the lead. Not drawn: film, the laugh's still, the
 other lines. The head's builder is drawing an edit of the lower lip's edge (B3127 (4)); the number is to be set again
 on the head he names.
+
+## Vince's inside against the copy's own inside (B3126 (6), B3145 (4)), 8:55 PM MT, Dec 7
+
+Tools: `f2open.py` (the opening of a /tmp copy of F2's laughing mouth, by a hand-laid outline: the inside less the rows
+and the pick, its tongue by red over 90, its dark), `openread.py <name> <plain still> <mask still>` (the same read of
+ours through maskhead.py's mask), `paintread.py <label> <head.glb>` (the paint of each part as the file holds it:
+COLOR_0 times the factor times the texel, linear and sRGB, no light), `v34.sh` (fit, still, read), `base85.sh` (the
+pair of 85191cf93 as it stands, plain and mask). All stills: the light's b29 view (hand.before-draw, seed 1987, C6.21
+tick 60, the seat's eye 0, 1.25, 0.898 on -0.827, 1.26, 0, 13.3 degrees upright, 1280 x 720) over merge 31 b09bcdfe5.
+
+MEASURED, the copy (STATED flaw: the outline cuts the upper teeth's top third; the inside's numbers hold): inside
+3,429 px, median 50, 18, 16, Lum 28, 65 % under Lum 40; tongue 891 px, 26 % of the inside, 126, 71, 60, Lum 87; dark
+2,538 px, 38, 13, 12, Lum 20.
+
+MEASURED, the paint in the files (sRGB of the linear median; rough / film where they differ):
+- the pair the game draws (join tip be27df5d1: rough f12b7c71, film 94558afb; merge 31: 9d975468, b695b9d3; the mouth
+  as Vince's head's builder's pipeline lays it, not a fit of this folder): upper row 240, 230, 202; tongue 198, 112, 106;
+  gums 179, 95, 95; hollow 56, 22, 22 through its whole height.
+- VT28 (= VT33 in these parts): upper row 156, 159, 166 / 183, 184, 185; tongue 90, 61, 59 / 106, 73, 80; gums
+  143, 75, 73 / 145, 77, 73; hollow 129, 59, 56 / 157, 69, 64, its lowest third (hollowShade's lift) 231, 104, 98 /
+  255, 169, 161.
+- VT34 (`vince.VT34.json`; one change against VT28: tongueTint rough 0.818, 1.717, 1.639, film 1.094, 2.389, 2.709;
+  rough blob 744b81bb, film 745f168a; 0 points through the flesh over 11 faces; 10,302 triangles, 848 the piece's, on
+  rough; 43,171 and 4,234 on film): tongue 66, 46, 46 / 85, 61, 65.
+
+MEASURED, lit, at the still (rough / film):
+- the game's pair: inside 7,131 / 9,172 px, median 245, 138, 120 (Lum 169) / 226, 111, 88 (Lum 143), 31 / 30 % under
+  Lum 40; gums 58 / 65 % of the inside at Lum 180 / 144; tongue 10 / 11 % at Lum 182 / 156; hollow 32 / 23 %.
+- VT28: inside 12,151 / 11,235 px, 61, 11, 9 (Lum 26) / 62, 9, 6 (Lum 24), 65 / 64 % under Lum 40; tongue 27 % at
+  166, 89, 76 (Lum 111) / 156, 83, 72 (Lum 104); gums 94 / 122 px; hollow 73 / 72 % at Lum 18.
+- VT34: inside Lum 25 / 24, 68 / 65 % under Lum 40; tongue 118, 61, 51 (Lum 77) / 122, 65, 54 (Lum 81); by the
+  copy's own rule (red over 90) 142, 76, 65 (Lum 95) / 134, 72, 60 (Lum 89) against the copy's 126, 71, 60 (Lum 87).
+Left as it stood: 1,411 / 989 px of the hollow read red over 90 (112, 21, 19 / 104, 23, 17) at the sides.
+The sheet by lot (the copy, then the game's pair, VT28 and VT34 in an order drawn by lot; rough and film, 13.3 and
+26.3 degrees upright) and its key are with the lead. Not read by the readers yet. Nothing named.
