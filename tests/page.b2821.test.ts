@@ -43,6 +43,8 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
   let baseUrl = "";
   let browser: Browser;
   let serverHits: Hit[] = [];
+  // B3850 (2): how often the main script was asked for at the server, kept by the first row for the row after it.
+  let mainScriptAsks: { cold: number; upgrade: number } | null = null;
 
   beforeAll(async () => {
     if (!existsSync(resolve(distDir, "packs/manifest.json")) || !existsSync(resolve(distDir, "lobby-still.json"))) {
@@ -109,6 +111,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     const coldHits = [...serverHits];
     const coldFailed = coldHits.filter((h) => h.status >= 400);
     const coldTotalBytes = coldHits.reduce((n, h) => n + h.bytes, 0);
+    const coldScriptAsks = coldHits.filter((h) => /^\/assets\/index-[^/]+\.js$/.test(h.path)).length;
 
     // (1) Lobby still image + commit match check
     const lobby = await page.evaluate(async () => {
@@ -266,6 +269,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
 
       const upgradeHits = [...serverHits];
       const upgradeFailed = upgradeHits.filter((h) => h.status >= 400);
+      mainScriptAsks = { cold: coldScriptAsks, upgrade: upgradeHits.filter((h) => h.path === `/${newJsRel}`).length };
       const hitPaths = upgradeHits.map((h) => h.path);
       const after = await page.evaluate(async () => {
         const metaRes = await fetch("./lobby-still.json");
@@ -295,6 +299,19 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     expect(errors).toEqual([]);
     await context.close();
   }, 240_000);
+
+  // B3850 (2), the bar written before any mend: the host answers every file with Cache-Control: no-store, so each
+  // ask for the main script brings all of its bytes over the wire (MEASURED on the live host, Dec 8, 2026, 10:35 AM
+  // MT, a cold load without a worker and two plain asks after it: 679,540, 679,657 and 680,239 bytes, gzip, for a
+  // script of 2,722,874 bytes; no ask answered from the browser's cache). So the main script is asked for at the
+  // server ONCE in a cold load and ONCE in an upgrade. The counts are the first row's own (this row reads nothing
+  // itself and is red by "not read" when the first row did not reach its upgrade).
+  it("B3850 (2): the main script's bytes cross the wire once on a cold load and once on an upgrade", () => {
+    expect(mainScriptAsks, "the first row's cold load and upgrade were not read").not.toBeNull();
+    console.log(`B3850 (2) asks for the main script at the server: cold load ${mainScriptAsks!.cold}, upgrade ${mainScriptAsks!.upgrade} (bar 1 and 1)`);
+    expect.soft(mainScriptAsks!.cold, "asks for the main script in a cold load").toBe(1);
+    expect.soft(mainScriptAsks!.upgrade, "asks for the later folder's main script in an upgrade").toBe(1);
+  });
 
   it("B2881 (2) + B2907 (2a-c): loading label & brass bar cover whole wait without >1s stall, show on >0.5s warm loads, dim disabled Sit down, hide when ready, honour reduced-motion", async () => {
     const installObserver = async (page: import("playwright").Page) => {
