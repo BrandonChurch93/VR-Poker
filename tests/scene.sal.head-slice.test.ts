@@ -393,33 +393,75 @@ describe.skipIf(!builtOnDisk("rough"))(
       );
     }
 
-    it("the world's slice is headDrawnAt of the world and the tick: a sum of the state alone, the same asked twice", async () => {
+    // Until Dec 7, 2026 6 PM this row said the held slice IS headDrawnAt of its world (within 1 mm). The system
+    // no longer asks the face player whole on every tick (tests/scene.sal.head-cost.test.ts), so what holds now
+    // is said here in its place: the sum itself is the same asked twice; on a tick his state's words change (and
+    // on tick 0) the held p is that sum; on every other tick the held p is the `next` the tick before wrote.
+    // How far the held p stands from the whole sum is printed as a reading (the bars against the DRAWN head, in
+    // the rows above and below, are the ones that rule).
+    it("the world's slice: headDrawnAt the same asked twice; the whole sum where his state changes, the tick before's next elsewhere", async () => {
       await readTheList();
       const take = makeWorldTake({
         preset: "night.later",
         seed: 1987,
         ticks: TICKS + 2,
       });
-      let off = 0;
+      const words = (w: ReturnType<typeof worldAt>): string =>
+        JSON.stringify({
+          ...w.men.Sal,
+          head: 0,
+          mouth: 0,
+          handL: 0,
+          handR: 0,
+          headDrawn: 0,
+        });
+      let twice = 0;
+      let fresh = 0;
+      let freshOff = 0;
+      let carriedOff = 0;
+      let most = 0;
+      let mostTick = -1;
+      let over1 = 0;
+      let before: ReturnType<typeof worldAt> | null = null;
       for (let t = 0; t <= TICKS; t++) {
         const world = worldAt(take, t);
         const a = headDrawnAt(world, t, config, { stepped: false });
         const b = headDrawnAt(world, t, config, { stepped: false });
-        const held = world.men.Sal.headDrawn;
+        const held = world.men.Sal.headDrawn!;
+        if (a.p.some((v, i) => v !== b.p[i])) twice++;
+        const d = Math.hypot(
+          a.p[0] - held.p[0],
+          a.p[1] - held.p[1],
+          a.p[2] - held.p[2],
+        );
+        if (d > most) {
+          most = d;
+          mostTick = t;
+        }
+        if (d > 1e-3) over1++;
+        const was = before?.men.Sal.headDrawn;
         if (
-          !held ||
-          a.p.some((v, i) => v !== b.p[i]) ||
-          Math.hypot(
-            a.p[0] - held.p[0],
-            a.p[1] - held.p[1],
-            a.p[2] - held.p[2],
-          ) > 1e-3
-        )
-          off++;
+          !before ||
+          !was?.next ||
+          !was.carry ||
+          words(before) !== words(world)
+        ) {
+          fresh++;
+          if (d > 2e-4) freshOff++; // p is written to 0.1 mm
+        } else if (held.p.some((v, i) => v !== was.next!.p[i])) carriedOff++;
+        before = world;
       }
+      console.log(
+        `MEASURED night.later seed 1987, ticks 0..${TICKS}: the held p against the whole sum of its own world: most ${(most * 1000).toFixed(1)} mm (tick ${mostTick}), over 1 mm on ${over1} ticks; summed whole on ${fresh} ticks`,
+      );
+      expect(twice, "ticks the sum differs asked twice").toBe(0);
       expect(
-        off,
-        "ticks on which the held slice is over 1 mm from the sum asked of the same world, or the sum differs asked twice",
+        freshOff,
+        "ticks his state changed on which the held p is not the whole sum",
+      ).toBe(0);
+      expect(
+        carriedOff,
+        "other ticks on which the held p is not the next of the tick before",
       ).toBe(0);
     });
   },

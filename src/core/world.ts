@@ -421,9 +421,10 @@ export interface ManState {
    * src/scenes/sal/built/headdrawn.ts; tests/scene.sal.head-slice.test.ts says how near the drawn head it stands).
    * `head` above stays the stand-in puppet's head, which is not where the built man's head is (a mean 185.7 mm off
    * over that row's ticks): what must touch, clear or hit his head reads this one. Left out by a man whose system
-   * has no such sum.
+   * has no such sum. `carry` is the sum's own (numbers it keeps from tick to tick so that it is not done whole on
+   * every tick; src/scenes/sal/puppet/drawnhead.ts): no reader reads it.
    */
-  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; next?: { p: Vec3; q: [number, number, number, number] } };
+  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number; next?: { p: Vec3; q: [number, number, number, number] }; carry?: readonly number[] };
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */
