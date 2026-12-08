@@ -1,0 +1,12 @@
+tip 1d3037516bb08d66a4b0da63ac72b52bab1319bc, differ 0, skip-worktree 5331, start 6:17:25 AM MT, free 6377 MB
+laid: 
+tsc exit 0 4 s
+pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs exit 0 2 s rows 1 passed 1 failed 0 skipped 0
+tests/scene.donnie.mouth-neck.test.ts exit 0 18 s rows 6 passed 6 failed 0 skipped 0
+tests/scene.men.holds.test.ts exit 0 10 s rows 15 passed 15 failed 0 skipped 0
+tests/pipeline.mouth.bytes.test.ts exit 0 169 s rows 4 passed 4 failed 0 skipped 0
+tests/table.dealjoin.test.ts exit 0 64 s rows 5 passed 5 failed 0 skipped 0
+tests/shop.economy-stress.test.ts exit 0 77 s rows 12 passed 12 failed 0 skipped 0
+tests/hands.playthrough.test.ts exit 0 50 s rows 6 passed 6 failed 0 skipped 0
+tests/faces.smile-scowl.test.ts exit 0 4 s rows 6 passed 6 failed 0 skipped 0
+gate done 6:24:04 AM MT free 6376 MB, differ after 0, skip-worktree 5331
