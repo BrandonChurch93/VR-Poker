@@ -3881,3 +3881,19 @@ Readers (STATED): back reader's unit whole on 4170468e began 11:57:31 PM; third 
 - REFUSED by B446 (no three long files): page_dist_builder's agent/page-brand 8b12ccf8 (three commits over 6eaf8e27). Told.
 - Told Sal's second: the collar's mend must come on a base that does not hold a12e5c7c.
 - Readers (STATED): back reader's nights whole on 6eaf8e27 since 12:56:24 AM; third reader's browser whole on 6eaf8e27 since 12:52:15 AM.
+
+### 1:28 AM MT Dec 8: the faces' ten read over 8fddf2d6; two reds named; the parked line grows by three lays
+
+Clock read in its own step: 1:28:06 AM MT.
+
+- STATED by the lead (B3342, B3355): the tip for main is the pushed tip plus the whole blink's mend plus the collar's mend, the three wholes called on that one tree, up when all three read 0 failed. Nothing rides as red.
+- MEASURED: pushed tip of `agent/whole-game-inhand` is 8fddf2d6c58bd2103f27d310301300086180a3e7 (unchanged since 1:14 AM).
+- MEASURED: the faces' ten laid over it on a local line (not pushed): ea6b0b70 (b0fb0ddf), 44be6abb (85958ff0), 30f361c5 (4867c1f2), 4020e7f8 (c1c16b69), 225f9260 (ee57c552), 1b883390 (4c5e89b9), efedf3ae (910c0372), e3393c6d (d5741569), 3ba999a4 (2bad8517), 0e393966 (712e1c03). `npx tsc --noEmit` exit 0 on each of the first nine (the tenth is queued).
+- MEASURED, RED: `tests/scene.donnie.mouth-inside` (`npx vitest run --project unit tests/scene.donnie.mouth-inside`, 1 file, 10 rows): 10 passed on 8fddf2d6; 2 failed on ea6b0b70 and on every tree above it: rough 10 px against 17 (0.588 against 0.58), film 12 against 19 (0.632 against 0.58). The first tree it fails on carries the faces' b0fb0ddf (config/showcase.json headShare 0.6 to 0.8, comfort yaw 22 to 10). Mailed to the lead as (1150), to the faces' owner (1151), to the second mouth's builder (1152).
+- MEASURED on 225f9260 (the importers of the files the first five lays touch): unit 63 files, 289 rows, 281 passed, 6 expected, 2 failed (the two above), 153.33 s; nights 2 files, 6 rows, 5 passed, 1 failed (`tests/men.headturn` pins), 191.14 s.
+- MEASURED on efedf3ae: unit 65 files, 291 rows, 283 passed, 6 expected, 2 failed (the same two), 153.48 s; nights 2 files, 6 rows, 5 passed, 1 failed, 192.54 s.
+- MEASURED on 3ba999a4 (the faces' 2bad8517): unit 62 files, 268 rows, 259 passed, 6 expected, 3 failed, 87.15 s: the two above and a NEW one, `tests/faces.look-ease-turn` "wide look turns keep every 4-tick head+shoulders step under 0.24 rad": Vince 0.24003846753588026 against 0.24. The read on 0e393966 (712e1c03 moves HEAD_TURN_EASE_REF_DEG 50 to 49.5) is queued and says whether it stands.
+- MEASURED: the parked upper line (local, over 8fddf2d6, to be laid again over the tip for main; its hashes die) took three more lays, each named with its B446 line: the wrist's 62f97980 (1 test file, +29), page_dist_builder's 8b12ccf8 (3 files, +75 -1; `vite.config.ts` lists untouched), the men's 68b8ae2a (4 test files, +511 -1; 14 marked rows on 3 new mark lines by the lead's B3332 (2)).
+- MEASURED, marks on the parked top (`git grep -n -E '\b(it|test)\.fails' HEAD -- tests`, comment lines dropped): 48 lines in 24 files; before the men's lay 45 lines in 21 files. The men's lines before: tests/men.cutclock.test.ts:137, tests/men.sipcuts.test.ts:247, tests/men.sipcuts.test.ts:605. After: those three and tests/men.facereads.test.ts:208, tests/men.pacestep.test.ts:244, tests/men.reach.test.ts:185.
+- STATED by the back reader (1:25:59 AM): nights whole on 6eaf8e27, 26 of 30 files ended, no failed row so far; `tests/ui.placer-budget` 2 of 2 in the project this time (seed 2 least 1.159 ms).
+- UNKNOWN: the lead's ruling on (1150); whether the look-ease-turn row stands on 0e393966.
