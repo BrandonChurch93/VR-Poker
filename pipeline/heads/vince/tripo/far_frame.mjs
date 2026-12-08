@@ -11,6 +11,15 @@
 // the hook three.js gives its tools) and its shadow pass is turned off before the stills, so no light lays a shadow; nothing in
 // the tree is touched, every light keeps its place, colour and strength. <tier>.back.json says "shadows": "off" and how many
 // drawers were turned; the run stops if there was none or if a drawer's shadow pass stands on after a still.
+// --cut flat | oneSided | twoSided (lead's B3575 (4), the cause cut by parts, one draw each): after the page stands at the
+// tick the materials of the mesh "head" under "vince_head" (the skin and the mouth's pieces; not the eyeballs, not the toothpick) are changed in the page alone, no file of the tree is touched.
+//   flat: after the page's own patch of the material, the light that leaves each px is set to the px's own paint (the file's
+//     colour times its picture): no lamp, no shadow, no fill and no facing has a say on the head's mesh; the page's tone and
+//     grade after that stay. The run stops if the shader's place for it was not found.
+//   oneSided / twoSided: the material's side is set to three.js's front side or both sides (the shadow the mesh casts
+//     follows by three.js's own rule for that side). <tier>.back.json says the side each material had before.
+// The light's mouth box (mouthBox in src/world/lights.ts) is not a thing this tool turns: the back.json says how many lines
+// of the tree's src/world/lights.ts name it (0 on the heads' commit b09bcdfe: that tree has none).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { openPage, pngOf } from "../../tools/lib/page.mjs";
@@ -19,7 +28,7 @@ const argv = process.argv.slice(2);
 const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const nums = (t) => t.split(",").map(Number);
 const tier = flag("tier", "film"); const HEAD = flag("head"); const seed = Number(flag("seed")); const tick = Number(flag("tick")); const OUT = resolve(flag("out"));
-const shadows = flag("shadows", "on"); const W = Number(flag("w", "1280")); const H = Number(flag("h", "720")); const from = nums(flag("from")); const at = nums(flag("at")); const fovs = nums(flag("fovs"));
+const shadows = flag("shadows", "on"); const cut = flag("cut", "none"); const W = Number(flag("w", "1280")); const H = Number(flag("h", "720")); const from = nums(flag("from")); const at = nums(flag("at")); const fovs = nums(flag("fovs"));
 const sub = (a, b) => a.map((v, i) => v - b[i]); const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0); const norm = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /** Where a point falls in the picture of an eye at `from` aimed at `aim`, upright lens `fov` degrees. */
@@ -29,9 +38,11 @@ const aimFor = (p, want, fov) => { let aim = p.slice(); for (let i = 0; i < 40; 
 mkdirSync(OUT, { recursive: true });
 const { page, close } = await openPage({ width: W, height: H, tier, seed, query: { preset: flag("preset", "night.open") } });
 try {
-  if (shadows === "off") await page.addInitScript(() => {
-    const seen = []; window.__farFrameRenderers = seen; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t;
-    t.addEventListener("observe", (e) => { if (e.detail && e.detail.isWebGLRenderer) seen.push(e.detail); });
+  if (!["none", "flat", "oneSided", "twoSided"].includes(cut)) throw new Error("--cut is flat, oneSided or twoSided");
+  if (shadows === "off" || cut !== "none") await page.addInitScript(() => {
+    const seen = []; window.__farFrameRenderers = seen; window.__farFrameLast = null; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t;
+    t.addEventListener("observe", (e) => { const o = e.detail; if (!o || !o.isWebGLRenderer) return; seen.push(o); const draw = o.render;
+      o.render = function (s, c) { if (s && s.isScene && s.getObjectByName("vince_head")) window.__farFrameLast = s; return draw.call(this, s, c); }; });
   });
   const body = readFileSync(resolve(HEAD));
   await page.route(`**/vince-head.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
@@ -49,12 +60,32 @@ try {
     back.drawersWithTheShadowPassTurnedOff = await page.evaluate(() => { const r = window.__farFrameRenderers || []; for (const x of r) { x.shadowMap.enabled = false; x.shadowMap.needsUpdate = true; } return r.length; });
     if (!back.drawersWithTheShadowPassTurnedOff) throw new Error("the page gave no drawer to turn the shadow pass off on");
   }
+  back.cut = cut; back.linesOfTheTreesLightsThatNameAMouthBox = readFileSync("src/world/lights.ts", "utf8").split("\n").filter((l) => /mouthBox/i.test(l)).length;
+  if (cut !== "none") {
+    await page.evaluate((c) => { window.vrPoker.setCamera(c.from, c.aim, c.fov); window.vrPoker.still("eyes"); }, { from, aim, fov: fovs[0] });
+    back.cutLaid = await page.evaluate((cut) => {
+      const scene = window.__farFrameLast; if (!scene) throw new Error("no draw held the node vince_head");
+      const hn = scene.getObjectByName("vince_head").getObjectByName("head"); const meshes = []; hn.traverse((o) => { if (o.isMesh && o.name === "head") meshes.push(o); }); if (!meshes.length && hn.isMesh) meshes.push(hn);
+      window.__farFrameCut = { hits: 0, miss: 0 }; const done = new Set(); const rows = [];
+      for (const me of meshes) for (const m of [].concat(me.material)) {
+        if (done.has(m)) continue; done.add(m); const row = { mesh: me.name, material: m.name, type: m.type, sideBefore: m.side, patchedByThePage: typeof m.onBeforeCompile === "function" && m.onBeforeCompile.toString().length > 40 };
+        if (cut === "oneSided") m.side = 0; else if (cut === "twoSided") m.side = 2;
+        else { const was = m.onBeforeCompile; const key = m.customProgramCacheKey;
+          m.onBeforeCompile = function (shader, r) { if (was) was.call(this, shader, r); const A = "#include <opaque_fragment>";
+            if (shader.fragmentShader.includes(A)) { shader.fragmentShader = shader.fragmentShader.replace(A, "outgoingLight = diffuseColor.rgb;\n" + A); window.__farFrameCut.hits++; } else window.__farFrameCut.miss++; };
+          m.customProgramCacheKey = function () { return (key ? key.call(this) : "") + "|farFrameFlat"; }; }
+        row.sideAfter = m.side; m.needsUpdate = true; rows.push(row); }
+      return { meshes: meshes.length, materials: rows, sides: "three.js: 0 front, 1 back, 2 both" };
+    }, cut);
+    if (!back.cutLaid.materials.length) throw new Error("the node head holds no material");
+  }
   writeFileSync(`${OUT}/${tier}.back.json`, JSON.stringify(back, null, 1));
   for (const fov of fovs) {
     const url = await page.evaluate((c) => { window.vrPoker.setCamera(c.from, c.aim, c.fov); return window.vrPoker.still("eyes"); }, { from, aim, fov });
     const file = `${OUT}/vince_${tier}_cam${fov}.png`; writeFileSync(file, pngOf(url)); console.log(file);
     if (shadows === "off" && await page.evaluate(() => window.__farFrameRenderers.some((x) => x.shadowMap.enabled))) throw new Error("a drawer's shadow pass stands on after the still");
   }
+  if (cut === "flat") { back.flatShaders = await page.evaluate(() => window.__farFrameCut); writeFileSync(`${OUT}/${tier}.back.json`, JSON.stringify(back, null, 1)); if (!back.flatShaders.hits || back.flatShaders.miss) throw new Error("the flat light was not laid in every shader of the head: " + JSON.stringify(back.flatShaders)); }
   console.log(JSON.stringify(back));
 } finally {
   await close();

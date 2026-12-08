@@ -3,6 +3,8 @@
 #   bash pipeline/heads/vince/tripo/far_frame.sh <scratch worktree of the game> <folder with the pair> <seed> <tick> <out json> <out cut jpg> [<px the mouth's point is laid on, 625,520>]
 # Commit the code first. Two render processes at a time. The stills stay under out/work.
 # FAR_FRAME_SHADOWS=off draws the frame with the lamps' shadows off (lead's B3447 (4) d); each tier's back.json says so.
+# FAR_FRAME_CUT=flat|oneSided|twoSided draws it with that cut of far_frame.mjs (lead's B3575 (4)); the paint keeps the
+# page's own light under flat (its colours are read by part) and takes the side with the lit still under the two others.
 set -uo pipefail
 cd "$(dirname "$0")/../../../.."
 GAME="${1:?the scratch worktree}"; PAIR="$(readlink -f "${2:?the pair}")"; SEED="${3:?seed}"; TICK="${4:?tick}"; OUT="${5:?the out json}"; CUT="${6:?the cut}"; AT="${7:-625,520}"
@@ -14,7 +16,7 @@ for t in film rough; do
   python3 -B $T/lip_crest_paint.py "$PAIR/vince-head.$t.glb" "$WORK/$t.paint.glb" > "$WORK/$t.paint.log" 2>&1 || { echo "the paint of $t did not write"; exit 2; }
   for k in lit paint; do
     if [ $k = lit ]; then G="$PAIR/vince-head.$t.glb"; else G="$WORK/$t.paint.glb"; fi
-    (cd "$GAME" && node pipeline/mouth/far_frame.mjs --tier $t --head "$G" --seed "$SEED" --tick "$TICK" --preset night.open --w 1280 --h 720 --from 0,1.25,0.898 --at "$AT" --fovs 13.3,70 --shadows "${FAR_FRAME_SHADOWS:-on}" --out "$WORK/$k" > "$WORK/$t.$k.log" 2>&1) &
+    (cd "$GAME" && node pipeline/mouth/far_frame.mjs --tier $t --head "$G" --seed "$SEED" --tick "$TICK" --preset night.open --w 1280 --h 720 --from 0,1.25,0.898 --at "$AT" --fovs 13.3,70 --shadows "${FAR_FRAME_SHADOWS:-on}" --cut "$( [ $k = paint ] && [ "${FAR_FRAME_CUT:-none}" = flat ] && echo none || echo "${FAR_FRAME_CUT:-none}" )" --out "$WORK/$k" > "$WORK/$t.$k.log" 2>&1) &
   done
   wait
   for k in lit paint; do cp "$WORK/$k/vince_${t}_cam13.3.png" "$WORK/c13/$k/vince_${t}_cam_laugh.png" || exit 2; done

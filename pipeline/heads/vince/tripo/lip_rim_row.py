@@ -69,6 +69,10 @@ def main():
     for t in ("film", "rough"):
         f = os.path.join(work, "lit", "%s.back.json" % t); sh[t] = json.load(open(f)).get("shadows", "on") if os.path.exists(f) else "on"
     rec["theLampsShadowsInTheStills"] = sh
+    ct = {}
+    for t in ("film", "rough"):
+        f = os.path.join(work, "lit", "%s.back.json" % t); ct[t] = json.load(open(f)).get("cut", "none") if os.path.exists(f) else "none"
+    if set(ct.values()) != {"none"}: rec["theCutInTheStills"] = ct; rec["says"] = "drawn with far_frame.mjs's cut of the head's material in the page alone (lead's B3575 (4): flat, the light that leaves each px of the head's mesh is its own paint; oneSided, twoSided, the material's side): a print beside the row as the page draws it, and no pair is met by it"
     if "off" in sh.values(): rec["says"] = "drawn with the lamps' shadows off (far_frame.mjs turns the shadow pass of the page's own drawer off before the stills; every light keeps its place, colour and strength, no file of the tree is touched): a print beside the row with the shadows on, and no pair is met by it"
     bad = []; cuts = []
     for t in ("film", "rough"):
@@ -81,7 +85,7 @@ def main():
         w = max(c.width for c in cuts); S = Image.new("RGB", (w, sum(c.height for c in cuts) + 8 * (len(cuts) - 1)), (128, 128, 128)); y = 0
         for c in cuts: S.paste(c, (0, y)); y += c.height + 8
         S.save(pic, quality=90); rec["picture"] = {"file": os.path.basename(pic), "px": list(S.size), "jpegQuality": 90, "rows": "film as drawn, film with the strip's px marked, rough as drawn, rough with the strip's px marked; the still's own px, five times"}
-    rec["bar"] = "0 px on each tier"; rec["met"] = (not bad) and "off" not in sh.values(); rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
+    rec["bar"] = "0 px on each tier"; rec["met"] = (not bad) and "off" not in sh.values() and set(ct.values()) == {"none"}; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
     for t in ("film", "rough"): print("lip_rim_row", t, json.dumps(rec[t]))
     print("lip_rim_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)))
 
