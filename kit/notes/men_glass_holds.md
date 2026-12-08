@@ -1,0 +1,72 @@
+# The glass holds' notes (Vince and Donnie)
+
+Kept by the holds' builder (`/root/men_glass_holds_builder`). Every number is marked MEASURED (run and read),
+STATED (read in code or said by someone) or UNKNOWN. Times are Mountain Time.
+
+## Dec 7, 2026: the money-stand trial by count of walk-out steps (the lead's B3136 (3), ended by B3155 (1))
+
+The question: a money move that cuts a sip with the glass in the hand takes the hand on the step the glass
+stands, with no walk-out for that cutter alone, or with 3, 5, 7 or 9 of the walk-out's steps; every other cutter
+keeps its walk-out. The answer, read 8:31 PM to 8:56 PM MT: red for Vince at 0, 3, 5, 7 and 9, and for Donnie
+under his whole walk. The trial ended there. Nothing of it is pushed or named to the joiner; its commits are
+local to the builder's machine and stay local (the lead's B3155 (1), (2): "A row on code that lands nowhere
+guards nothing").
+
+### What the table is, and is not
+
+- MEASURED on the men's builder's `ef31785a310fa3caa36a111618e9797aaf739125` with the trial's hunk over it.
+- **A count, not a proof.** Read by a scratch copy of `src/scenes/men/sipyaw.tool.ts --cuts` kept in `/tmp`, on
+  no commit; no test row stood behind these numbers.
+- **Money cutters only**: ante, push a bet, call, raise, match the keys, every variant, cutting every sip after
+  each of its steps; 24 drawn steps read after each cut.
+- **Two looks a man**: the look nearest a shoulders' yaw of 0 at rest, and the far look (Vince -20, Donnie 20).
+  No yaw between the two was read.
+- **Rough tier** for every count; **film** for 7, 9 and 11 only.
+- "Glass": cuts with a point of the hand more than 2 mm inside the standing glass (B1161), of all the man's money
+  cuts (Vince 1,339; Donnie 1,365).
+- "Wrist": cuts with the glass in the hand (cut after the grab and before `back`: Vince 676, Donnie 884) in
+  which a right-wrist step is over 60 mm and over the clip's own from-rest step plus 1.0 mm (B2756 (C)).
+- The row of 0 steps was read by the tree's own tool over every action of the game and every reaction at the
+  look nearest yaw 0 (Vince 6,592 cuts, Donnie 6,720), not by the scratch copy: its counts are not of the same
+  cuts as the rows under it.
+
+### The table (MEASURED)
+
+| Walk-out steps kept | Tier | Vince glass, yaw 0 | Vince glass, yaw -20 | Vince wrist, yaw 0 / -20 (of 676) | Donnie glass, yaw 0 | Donnie glass, yaw 20 | Donnie wrist, yaw 0 / 20 (of 884) |
+|---|---|---|---|---|---|---|---|
+| 0 (the tree's tool, all game and react cuts) | rough | 524 of 6,592, deepest 31.7 mm | not read | not read | 884 of 6,720, deepest 34.8 mm | not read | not read |
+| 0 (the tree's tool, all game and react cuts) | film | 524 of 6,592, deepest 31.2 mm | not read | not read | not read | not read | not read |
+| 3 | rough | 622 of 1,339, deepest 28.0 mm | 0 | 312 / 676 | 664 of 1,365, deepest 34.8 mm | 598, deepest 34.1 mm | 88 / 861 |
+| 5 | rough | 624 of 1,339, deepest 21.2 mm | 0 | 260 / 102 | 138 of 1,365, deepest 7.1 mm | 0 | 0 / 276 |
+| 7 | rough | 624 of 1,339, deepest 34.1 mm | 0 | 260 / 66 | 0 | 0 | 0 / 0 |
+| 7 | film | 624 of 1,339, deepest 34.1 mm | 0 | 260 / 66 | 0 | 0 | 0 / 0 |
+| 9 | rough | 396 of 1,339, deepest 25.0 mm | 0 | 0 / 0 | 0 | 0 | 0 / 0 |
+| 9 | film | 572 of 1,339, deepest 28.4 mm | 0 | 0 / 0 | 0 | 0 | 0 / 0 |
+| 11 (the whole walk-out, no change from `ef31785a`) | rough | 0 | 0 | 0 / 0 | 0 | 0 | 0 / 0 |
+| 11 (the whole walk-out, no change from `ef31785a`) | film | 0 | 0 | 0 / 0 | 0 | 0 | 0 / 0 |
+
+### What it says
+
+- Vince: no count of 0, 3, 5, 7, 9 passes on the glass at yaw 0; only 11, which is today's whole walk-out.
+- Donnie: 3 and 5 fail; 7, 9 and 11 read 0 and 0. His whole walk away is 5 or 6 steps (STATED, from the way-home
+  split: 36 + 24, 36 + 20, 36 + 24 ticks), so 7 is his whole walk-out and no saving. 6 was not read alone.
+- Donnie's room of 0.5 mm was not spent at 7, 9 or 11: the way's longest right-wrist step stayed 59.5 mm at
+  yaw 20 (sip.1 cut after step 4, drawn step 3), on both tiers.
+- Cause of the inside counts: not named.
+- NOT READ: film at 3 and 5; any yaw between the two looks; Donnie at 6; Vince at 10 (the lead's B3155 (4): not
+  asked for).
+
+### The local commits (not pushed, on the builder's machine only)
+
+Row `bed5415e702ebcd5b593856aeabb785f0d36c5fd` (seen red: 2 failed, 5 passed of 7), mend at 0 steps
+`4139029e2c9e90fa5066ee2ed167913db56c87f5`, 3 steps `dc069032a7e207be6a5f1c075e3ec80bd39fc65e`, 5 steps
+`cad6e1311d90ec56708f7beda3cbc4ea265b9c8e`, 7 steps `5efed5d79a33d2ee9dc1dfb756012a6e9768c4ac`, 9 steps
+`695ffdb9d0a8508e6e7a8f5934b76af69592037a`, 11 steps `0800d4fddef95c92f098067722b20b55c2a90f18`.
+
+### Read beside it: today's state, which has a row (the lead's B3155 (3))
+
+At every count, and so on `ef31785a` itself: Vince's money cuts with the glass NOT in his hand (cut up to the
+grab, or at or after `back`) draw a right-wrist step over the bar in 365 of 663 cuts at yaw 0 and 11 of 663 at
+-20 (the longest in the going-over 91.1 mm against 83.0 mm from rest; in the clip itself 12 steps at yaw 0, the
+longest 67.4 mm against 60.2 mm from rest). Donnie: 0 of 481 at both looks. These were the scratch tool's
+counts; the row of record is `tests/men.moneyfar.test.ts`, which reads them again on its own commit.
