@@ -2080,19 +2080,17 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   };
 
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
-    // Always clear per-tick warm cache and restore clavicles/finger chains to rest so `applyArm`
-    // is 100% pure and stateless across frames (Test #4 take-cut determinism).
+    // Always clear per-tick warm cache and restore the clavicles to rest so `applyArm` is 100% pure and
+    // stateless across frames (Test #4 take-cut determinism).
+    // The finger chains are NOT set to their bind pose here (B3714 (2)): the drawer (./man.ts) writes the clip's
+    // pose to every bone before each call, so they come in as the clip curls them, and they stay so until a
+    // grip is given. Set to the bind pose, both hands' fingers sprang open in the first tick of a serve or a
+    // take-off (61.7 mm at a fingertip in the hand's frame) and shut again in its last.
     warmCache.clear();
     refreshFrom = root;
     for (const s of ["L", "R"] as const) {
       const a = arms[s];
       if (a.clavicle && a.clavicleRest) a.clavicle.quaternion.copy(a.clavicleRest);
-      for (const ch of a.chains) {
-        for (let bi = 0; bi < ch.bones.length; bi++) {
-          const b = ch.bones[bi];
-          if (b) b.quaternion.copy(ch.restQ[bi]!);
-        }
-      }
     }
     const w = clamp(plan.armWeight, 0, 1);
     if (w <= 1e-4) return;
