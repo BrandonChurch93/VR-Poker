@@ -806,7 +806,10 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
     if (before) return no(`${unit.key}: ${before} goes first, the list's order (${R.rule}).`);
     if (sent !== row.sentAs) return no(`${unit.key}: a first take sends the row's first string (${row.sentAs}), not ${sent} (${R.rule}).`);
   } else {
-    const unbought = ids.find((id) => !mineOf(id).length);
+    // The lead's mail B4192 (a): "The two hums (F1.15, F1.40) wait for (5)'s rule in the check." A hum that may not
+    // be bought yet does not hold the other rows' takes again.
+    const waits = (id) => list.byId?.[id]?.sound === "a hum" && !R.humCheck;
+    const unbought = ids.find((id) => !mineOf(id).length && !waits(id));
     if (unbought) return no(`${unit.key}: every row is bought once before any take again, and ${unbought} has no take of ${R.tag} yet (${R.rule}).`);
     const before = ids.slice(0, at).find((id) => { const m = mineOf(id); return m.length === 1 && says(m[0]) === "not passed"; });
     if (before) return no(`${unit.key}: ${before} goes first, the list's order: its take missed and it is neither cut to one sound nor bought again (${R.rule}).`);

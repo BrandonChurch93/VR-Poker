@@ -1004,6 +1004,41 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     const cut = c.map((r) => (r.row_id === "F1.06" ? { ...r, note: `${r.note}; cut again with no call: checks passed` } : r));
     expect(b4173Guard(cut, unit("F1.06"), 6, { list, sent: "[sour] Ugh.", miss: "stop-start", rule: hum }).why).toContain("passed");
   });
+  // The lead's mail B4192 (a), (c), Dec 8, 2026: "The two hums (F1.15, F1.40) wait for (5)'s rule in the check."
+  // "A take again only with the second string, and only after a measured miss the cut cannot mend."
+  it("a hum that may not be bought yet does not hold the other rows' takes again (B4192)", () => {
+    const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuckles] Hmhm." });
+    const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", false), g1.note);
+    const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(a, unit("F1.06"), 6, { list, sent: "[pained] Ugh." }).note);
+    expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm." }).why).toContain("B4173 (5)");
+    const g2 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)" });
+    expect(g2.ok, g2.why).toBe(true);
+    expect(g2.stem).toBe("F1.05.take1.sixth");
+    // with the kind's check named, the hum is a row as any other and is bought once first
+    expect(b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)", rule: hum }).why).toContain("every row is bought once");
+  });
+  it("a row's sixth take is read as its other later takes are: by the plan's state, by the take that is cut, and by the name of its file", () => {
+    const rows = [
+      ["F1.05.take1", `${REST9.reason}: take 1 of 1`],
+      ["F1.05.take1.remake", `remake of take 1 of 1: x; ${REST9.reason}`],
+      ["F1.05.take1.third", `third take of the row: x; ${REST9.reason}`],
+      ["F1.05.take1.fourth", `fourth take of the row: x; ${REST9.reason}`],
+    ].reduce((r, [stem, why]) => bought(r, "F1.05", 19, 18, tail(stem, false), why), [] as L[]);
+    const g5 = b4173Guard(rows, unit("F1.05"), 8, { list, sent: "[chuckles] Hmhm." });
+    expect(g5.note).toMatch(/^fifth take of the row: /);
+    const five = bought(rows, "F1.05", 8, 7, tail("F1.05.take1.fifth", false), g5.note);
+    const b = bought(five, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(five, unit("F1.06"), 6, { list, sent: "[pained] Ugh." }).note);
+    const g6 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)" });
+    expect(g6.note).toMatch(/^sixth take of the row: /);
+    const stems = ["F1.05.take1", "F1.05.take1.remake", "F1.05.take1.third", "F1.05.take1.fourth", "F1.05.take1.fifth", "F1.05.take1.sixth"];
+    const missed = bought(b, "F1.05", 6, 6, tail("F1.05.take1.sixth", false), g6.note);
+    const passed = bought(b, "F1.05", 6, 6, tail("F1.05.take1.sixth", true), g6.note);
+    expect(unitState(b, "F1.05", "voice", 1).state).toBe("failed");
+    expect(unitState(missed, "F1.05", "voice", 1).state).toBe("failed");
+    expect(unitState(passed, "F1.05", "voice", 1).state).toBe("bought");
+    expect(keptTake(stems, passed)).toBe("F1.05.take1.sixth");
+    for (const x of ["third", "fourth", "fifth", "sixth", "seventh", "eighth"]) expect(keptFileId(`F1.05.take1.${x}.wav`), x).toBe("F1.05");
+  });
   it("the cap of 25,999 on the whole ledger, and a charge more than 10 in 100 over its plan stops the buying", () => {
     const meter = (n: number) => bought(old, "A1.01", n, n);
     const spent = old.reduce((t, r) => t + Number(r.credits_charged), 0);

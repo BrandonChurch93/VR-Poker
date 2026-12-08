@@ -1398,7 +1398,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
   const r = take.rest ?? {};
   const section = [
     "",
-    `## ${stem.endsWith(".fifth") ? "Take 1, the fifth take" : stem.endsWith(".fourth") ? "Take 1, the fourth take" : stem.endsWith(".third") ? "Take 1, the third take" : stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
+    `## ${stem.endsWith(".eighth") ? "Take 1, the eighth take" : stem.endsWith(".seventh") ? "Take 1, the seventh take" : stem.endsWith(".sixth") ? "Take 1, the sixth take" : stem.endsWith(".fifth") ? "Take 1, the fifth take" : stem.endsWith(".fourth") ? "Take 1, the fourth take" : stem.endsWith(".third") ? "Take 1, the third take" : stem.endsWith(".remake") ? "Take 1, the second take" : "Take 1"} (bought ${row.time_mt}; measured ${mtNow()})`,
     "",
     `- Why this call: ${row.note.split(";")[0]}`,
     `- Its place in the order when it was bought: ${Number.isFinite(r.place) ? f(r.place, 4) : "not recorded"} plays in a night for each credit, by its most played row ${r.mostPlayed ?? "not recorded"} (\`pipeline/sound/rest/voice-plays-by-line.json\`, the mean of the three kinds of night)`,
