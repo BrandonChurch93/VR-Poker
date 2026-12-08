@@ -1,0 +1,136 @@
+// Scratch probe (never a row): the bowl put back by the LEFT hand, by a hand that TREMBLES before it opens, and
+// what putAtSeat costs a call. The harness is putBackByHand of tests/table.peanutreach.test.ts with a side and
+// a tremble added.
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { type Inputs, type InputSource, type Vec3, type World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { gripPointOf, inItsSeat } from "../src/scenes/table";
+import { putAtSeat } from "../src/scenes/table/queries";
+
+const OVER_MIDDLE_M = 0.02;
+type Tremble = { mm: number; axis: 0 | 1 | 2; ticks: number } | null;
+const put = (side: "left" | "right", off: number, levelMmATick: number | null, tremble: Tremble, after = 241) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  type Leg = { ticks: number; closed: boolean; to?: Vec3; bowlTo?: Vec3; westM?: number; tremble?: boolean };
+  let legs: Leg[] = [];
+  let bowlId = "";
+  let n = 0;
+  let from = -1;
+  let wrist: Vec3 = [0, 0, 0];
+  let sign = 1;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      let k = n - from;
+      n++;
+      if (from < 0 || k < 0) return inputs;
+      const hand = inputs.hands[side];
+      let leg: Leg | null = null;
+      for (const l of legs) {
+        if (k < l.ticks) { leg = l; break; }
+        k -= l.ticks;
+      }
+      if (!leg) {
+        hand.wrist = { p: wrist, q: hand.wrist.q };
+        delete hand.holds;
+        return inputs;
+      }
+      const left = leg.ticks - k;
+      if (leg.to) wrist = [wrist[0] + (leg.to[0] - wrist[0]) / left, wrist[1] + (leg.to[1] - wrist[1]) / left, wrist[2] + (leg.to[2] - wrist[2]) / left];
+      else if (leg.bowlTo) {
+        const b = w.things.list.find((t) => t.id === bowlId)!;
+        wrist = [wrist[0] + (leg.bowlTo[0] - b.p[0]) / left, wrist[1] + (leg.bowlTo[1] - b.p[1]) / left, wrist[2] + (leg.bowlTo[2] - b.p[2]) / left];
+      } else if (leg.westM !== undefined) wrist = [wrist[0] - leg.westM, wrist[1], wrist[2]];
+      else if (leg.tremble && tremble) {
+        // one step out, one step back, and so on: the hand ends the leg where it began it when its ticks are even
+        const d = (tremble.mm / 1000) * sign;
+        sign = -sign;
+        wrist = [wrist[0] + (tremble.axis === 0 ? d : 0), wrist[1] + (tremble.axis === 1 ? d : 0), wrist[2] + (tremble.axis === 2 ? d : 0)];
+      }
+      hand.wrist = { p: wrist, q: hand.wrist.q };
+      if (leg.closed) {
+        hand.pinch = 1;
+        hand.curl = [1, 1, 1, 1, 1];
+        hand.holds = bowlId;
+      } else delete hand.holds;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  bowlId = bowl.id;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const now = world.hands[side].wrist;
+  wrist = [now.p[0], now.p[1], now.p[2]];
+  const grip = gripPointOf(now);
+  const g: Vec3 = [grip[0] - wrist[0], grip[1] - wrist[1], grip[2] - wrist[2]];
+  const at = (x: number, y: number, z: number): Vec3 => [x - g[0], y - g[1], z - g[2]];
+  const tr = tremble ? tremble.ticks : 0;
+  legs = [
+    { ticks: 20, closed: false, to: [wrist[0], home[1] + 0.25 - g[1], wrist[2]] },
+    { ticks: side === "left" ? 40 : 20, closed: false, to: at(home[0], home[1] + 0.25, home[2]) },
+    { ticks: 20, closed: false, to: at(home[0], home[1] + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, to: at(home[0] - 0.2, home[1] + 0.2 + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, bowlTo: [home[0] - off, home[1] + 0.05, home[2]] },
+    { ticks: 5, closed: true, bowlTo: [home[0] - off, home[1] + 0.05, home[2]] },
+    ...(tr > 0 ? [{ ticks: tr, closed: true, tremble: true }] : []),
+    levelMmATick === null ? { ticks: 20, closed: false, to: at(home[0] - off, home[1] + 0.35, home[2]) } : { ticks: Math.round(400 / levelMmATick), closed: false, westM: levelMmATick / 1000 },
+  ];
+  from = n;
+  const letGoAt = 20 + (side === "left" ? 40 : 20) + 20 + 10 + 20 + 10 + 20 + 5 + tr;
+  let heldTicks = 0;
+  let atLetGo: Vec3 = [0, 0, 0];
+  let speedAfter = 0;
+  let seatedAfter = -1;
+  let farthest = 0;
+  const flatOff = () => Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2);
+  for (let k = 0; k < letGoAt + after; k++) {
+    if (k === letGoAt) atLetGo = [bowl.p[0], bowl.p[1], bowl.p[2]];
+    night.engine.step(1);
+    if (k === letGoAt) speedAfter = Math.sqrt(bowl.v[0] ** 2 + bowl.v[2] ** 2);
+    if (world.hands[side].holds === bowl.id) heldTicks++;
+    if (k >= letGoAt) farthest = Math.max(farthest, flatOff());
+    if (k >= letGoAt && seatedAfter < 0 && inItsSeat(bowl)) seatedAfter = k - letGoAt + 1;
+  }
+  return { heldTicks, offAtLetGo: Math.sqrt((atLetGo[0] - home[0]) ** 2 + (atLetGo[2] - home[2]) ** 2), upAtLetGo: atLetGo[1] - home[1], speedAfter, seatedAfter, farthest, after: flatOff(), seated: inItsSeat(bowl), where: bowl.where, holds: world.hands[side].holds };
+};
+const say = (name: string, g: ReturnType<typeof put>) =>
+  `ZZ15 ${name}: in the hand ${g.heldTicks} ticks; at the opening ${(g.offAtLetGo * 1000).toFixed(1)} mm from its place and ${(g.upAtLetGo * 1000).toFixed(1)} mm over it; flat speed on the tick after ${g.speedAfter.toFixed(3)} m/s; farthest from its place after ${(g.farthest * 1000).toFixed(1)} mm; first in its seat ${g.seatedAfter} ticks after the opening; after 241 ticks ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}; the hand holds ${String(g.holds)}`;
+
+describe("zz put", () => {
+  it("the left hand", () => {
+    for (const off of [0, 0.03]) for (const level of [null, 5, 20, 60]) console.log(say(`LEFT hand, asked ${off * 1000} mm from its place, ${level === null ? "lifted away" : `led level west at ${level} mm a tick`}`, put("left", off, level, null)));
+  }, 600000);
+  it("a hand that trembles", () => {
+    for (const axis of [0, 1, 2] as const) for (const mm of [1, 2, 5, 10, 20]) for (const ticks of [6, 7]) for (const level of [null, 20]) console.log(say(`RIGHT hand, asked 0 mm from its place, trembles ${mm} mm a tick along ${"xyz"[axis]} for ${ticks} ticks closed before it opens, then ${level === null ? "lifted away" : `led level west at ${level} mm a tick`}`, put("right", 0, level, { mm, axis, ticks })));
+  }, 900000);
+  it("what putAtSeat costs", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    night.engine.step(30);
+    const things = night.engine.world.things;
+    const bowl = things.list.find((t) => t.kind === "peanut_bowl")!;
+    const glass = things.list.find((t) => t.kind === "glass")!;
+    const v: Vec3 = [0.3, 0, 0];
+    const record: Vec3[] = [[0.01, 0, 0], [0.01, 0, 0], [0.01, 0, 0], [1.2, 0, 0]];
+    for (const [name, id] of [["the bowl in reach of its seat", bowl.id], ["a glass", glass.id]] as const) {
+      const reads: number[] = [];
+      let sink = 0;
+      for (let r = 0; r < 7; r++) {
+        const t0 = performance.now();
+        for (let i = 0; i < 100000; i++) sink += putAtSeat(things, id, v, record)[0];
+        reads.push((performance.now() - t0) / 100000);
+      }
+      reads.sort((a, b) => a - b);
+      console.log(`ZZ15 putAtSeat for ${name}, 7 reads of 100,000 calls each, ms a call: least ${reads[0]!.toFixed(6)}, middle ${reads[3]!.toFixed(6)}, most ${reads[6]!.toFixed(6)} (sink ${sink.toFixed(1)}); things on the list ${things.list.length}; the let-go asks it once in a tick; Node; Headset: UNKNOWN`);
+    }
+  }, 120000);
+});
