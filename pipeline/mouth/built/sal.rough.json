@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "0388439a2d868e758b7623bfad61a8bfaeba13949fe1492a7826848300ee9189",
- "inFromCommit": "62b89bc604caf3f4426cc8611caf92c26fb27304",
+ "inSha256": "0d8e560cf83e978177e8f25ef4e2d68a005fae40905413786ef4aeb358a70cda",
+ "inFromCommit": "f223ba58db830b1d8e22de66552bb383c78083f1",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -206,7 +206,7 @@
    "skinEdgesOverTheBarLeft": 0,
    "skinEdgesOverTheBarOfAnotherLengthThanHis": 101,
    "skinEdges": 16713,
-   "hisEdgesOverTheBar": 435
+   "hisEdgesOverTheBar": 425
   },
   "givenBackAtJawOpen": 0.43,
   "jawOpenDeltaRowsTouched": 206,
@@ -945,7 +945,7 @@
  "after": {
   "triangles": 11709,
   "points": 6525,
-  "bytes": 3350508,
+  "bytes": 3350536,
   "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
