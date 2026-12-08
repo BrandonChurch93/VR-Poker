@@ -2440,3 +2440,83 @@ farpo.py's Donnie 246 to 16 (the 230 px of the right corner; 16 is what farpo_li
 reader sees it is not read here: the rule says so by its size alone. fardots.py's flat pair on v, s227, d71: dots 9, 0, 9 old and new; its opening
 grows (5,463 to 5,663; 3,836 to 3,959; 7,161 to 7,387 px) with the 8 ways and the square growth, and its second print by the lit stills on d71 goes
 86 to 69. farpo_lit.py's print on why/dj is byte for byte the same before and after.
+
+## B3916: the fault in the table above, prints (1) to (3), m260's five prints, and the trial raise for Sal alone (11:43 AM MT, Dec 8; no draw; nothing landed)
+FAULT in the B3893 (2) table above (lowstrip.py of 874eb4ea6): its lip rule took the lips by the jaw's share and shut the mouth at x under -21 mm on
+Sal's right, so the upper row read 58.0 mm wide (x -21.2 to +36.2) and the film's least raises read 1.05 / 2.75 / 3.35 mm for 0.25 / 0.50 / 0.75.
+The rule is now the skin's own free gap in each column around the point half way between the rows (the file's head text says how). With it, same
+pose (jaw 0.24), level: upper row 70.0 mm (x -33.2 to +36.2); film 0.25 at 1.45, 0.50 at 3.10, 0.75 at 3.50 mm. The numbers of the table above are
+not to be used. New options: `--step`, `--cut x` (a thing of the room hides the mouth beyond x), `--lines file`.
+
+(1) MEASURED, the laugh as dafddb6ae gives it (jaw 0.30, mouthLowerDown 0.08; `b3916/laugh_dafddb6ae.wts`), f7bf99f0d's pair, level, columns 0.5 mm,
+seen from 0.2 mm; share of the upper row's seen width (film 70.0 mm, rough 68.0 mm) by a straight raise of the whole lower row:
+
+| raise mm | 0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 | 3.25 | 3.5 | 3.75 | 4.0 | 4.25 | 4.5 | 4.75 | 5.0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| film | 0.014 | 0.150 | 0.236 | 0.300 | 0.336 | 0.371 | 0.436 | 0.529 | 0.721 | 0.807 | 0.857 | 0.886 | 0.900 | 0.900 | 0.907 |
+| film, the cigar hiding beyond x +26 mm (upper row 59.5 mm) | 0.017 | 0.076 | 0.160 | 0.235 | 0.277 | 0.319 | 0.395 | 0.504 | 0.731 | 0.832 | 0.891 | 0.924 | 0.941 | 0.941 | 0.950 |
+| rough | 0 | 0 | 0 | 0 | 0.029 | 0.176 | 0.287 | 0.324 | 0.338 | 0.360 | 0.507 | 0.588 | 0.618 | 0.713 | 0.787 |
+| rough, cut at +26 (57.0 mm) | 0 | 0 | 0 | 0 | 0.035 | 0.123 | 0.237 | 0.272 | 0.281 | 0.307 | 0.482 | 0.579 | 0.614 | 0.728 | 0.816 |
+
+Lower tops against the crest as it stands, film: least -5.68, median -2.87, greatest +0.33 mm. The +26 mm of the cut is read off a picture, not a file.
+
+(2) MEASURED (`headpitch.mts`, the drawn man's matrix at tick 160 of F1.03 in a tree laid at 1d81c7dae): head pitch -2.00 degrees (chin up 2), yaw
+0.12, roll 0; the head's mesh stands 1.55 times its file's mm in the room; the seat's eye (0, 1.25, 0.898) sees the mouth from +0.44 degree over the
+head's own level, proof.mjs's front camera (0, 1.20, 0.898) from -1.38. The pitch is over 0.5 degree, so the table again at those angles, least raise
+for 0.25 / 0.50 / 0.75: film +0.44: 0.90 / 3.00 / 3.40 (3.0 -> 0.507, 3.5 -> 0.807; as it stands 0.107); film -1.38: 1.70 / 3.70 / 4.05; rough
++0.44: 2.60 / 3.85 / 4.80 (4.0 -> 0.559, 4.5 -> 0.706); rough -1.38: 3.40 / 4.45 / 5.25.
+
+(3) MEASURED on a /tmp copy of F1 (`copysliver.py`; never the file under references/approved), the laughing mouth's box 1620,460,1910,610 of the
+sheet: the lower teeth's pale sliver, x 1784 to 1852: 69 columns (Lum over 150, saturation under 0.30; 65 and 60 by the two tighter rules, 78 by a
+looser one), height median 3 px (2 by the tightest), greatest 5, rows 547 to 553. The upper row: its lit part alone is 83 columns (x 1781 to 1869),
+which is what an earlier 0.75 to 0.83 was read against, and that read undercounted the row: teeth in the upper lip's shade run on to the left (Lum 55
+to 120, saturation 0.33 to 0.40 against the lip skin's 0.42 to 0.54) and the row ends at the cigar at about x 1872. Rows 497 to 523, columns of 3 px
+or more: 133 (Lum over 45, saturation under 0.40; x 1731 to 1873), 120 (60, 0.38), 114 (45 or 80, 0.36), 100 (100, 0.33); height median 13 to 14.5
+px, greatest 16 to 18. Shares: width 69/133 = 0.52 to 69/114 = 0.61, middle 0.57 (65/114); height 3/14 = 0.21 (2/14.5 = 0.14 to 3/13 = 0.23). How
+sure: the sliver's width to about 5 px either way; the upper row's left end is the unsure part (a shaded tooth against a shaded lip, 100 to 133
+columns by rule), so the width share stands between 0.52 and 0.61 and is not known closer; the height share is 2 to 3 px over 13 to 14.5 and a px
+either way moves it by a third. A rule of saturation under 0.44 joins lip skin to the sliver and is not used.
+
+THE TRIAL'S RAISE by B3916's rule (smallest step of 0.25 mm whose share on (1)'s level table reaches the copy's): film 3.5 mm (0.721; 3.25 gives
+0.529, which reaches 0.52 and not 0.57; 3.5 is the table's end), rough 4.25 mm (0.588; 4.0 gives 0.507). The recipe carries a figure per tier
+(`film.lowerRowUpAtJawOpenMm`, `rough.lowerRowUpAtJawOpenMm`: mm at jawOpen 1, so a raise at the laugh's jaw 0.30 is the key's change times 0.30).
+The key moves the row wherever jawOpen is weighted (the laugh 0.30, the smile 0.43, jawOpen alone), not at rest and not in the widest speech shape
+(viseme_aa 0.992, no jawOpen).
+Trial RU (`b3916/sal.RU.json`: film -10.0 -> 1.67, rough -9.5 -> 4.67, the nominal 3.5 and 4.25 over 0.30) did NOT carry the raise: the lower tops
+rose by a median 2.28 mm film and 2.24 mm rough (least 1.45 / 0.85, greatest 7.75 / 9.65 by column), and the same reader on its pair gave film 0.357,
+rough 0.145 level. As it stands the fit's room-making step had already pushed the lowered row's teeth at jawOpen (285 points, a tooth by 2.6 mm film;
+108 points, 7.85 mm rough); raised, it pushes 7 and 8 points and no tooth, so part of the key's change is taken up there.
+Trial RU2 (`b3916/sal.RU2.json`: film 5.74, rough 11.37; one key a tier, the same key as RU) carries it: lower tops up by a median 3.50 mm film, 4.25
+mm rough (least 2.67 / 2.86, greatest 8.97 / 11.66). MEASURED on RU2's pair (in: 156c8682's pair; film 26f4be0ca912, 5,375,420 B; rough 8bc7866dbc3f,
+3,350,544 B; /tmp only):
+
+| | film | rough |
+|---|---|---|
+| lower strip's share at the laugh, level (as it stands 0.014 / 0) | 0.707 | 0.449 |
+| the same from the seat's +0.44 degree (as it stands 0.107 / 0) | 0.800 | 0.529 |
+| the same level, the cigar hiding beyond +26 mm | 0.697 | 0.388 |
+| lower tops against the crest, median (as it stands -2.87 film) | +0.62 mm | +0.12 mm |
+| points through the flesh on the 16 faces (bar 0) | 0 | 0 |
+| the piece's triangles (6,000 / 900) | 4,231 | 875 |
+| rows' nearest approach at rest (`rowsnear.py`; as it stands the same) | 8.72 mm | 9.92 mm |
+| at the widest speech shape (as it stands the same) | 27.86 mm | 29.64 mm |
+| at the laugh (as it stands 15.55 / 15.74) | 11.82 mm | 11.83 mm |
+| at the smile (as it stands 18.57 / 18.16) | 13.20 mm | 12.67 mm |
+
+The rough's 0.449 level is under the copy's 0.52 (the table said 0.588 for a straight raise: the row does not rise evenly in the file); from the
+seat's angle it reads 0.529. The film's 0.707 is over the copy's 0.52 to 0.61. Not read: any px (no draw yet); the sheet by lot follows.
+
+M260'S FIVE PRINTS (the faces' owner's eight frames, 640 by 480, cell px times 640/489 and 480/367; seen on the frames at 4x, no id draw, so what
+each is in the mesh is UNKNOWN):
+1. No lower teeth px in any close cell, film or rough, v3 or h6 (the reader of (1) says the same: 0.014 film, 0 rough as it stands).
+2. A thin lip-coloured spike before the cigar's band at frame x 389 to 393, y 357 to 377, in film and rough, v3 and h6. The head pair of m260 is
+   dd4b91b2 / 4147d553 (the fit of 8739fea96); 8988bf209 ("mend m228 Row 5 lower-lip right-corner spike") came after it, so whether it stands on
+   f7bf99f0d's pair is not read.
+3. A pointed last upper tooth beside the cigar at x 352 to 366, y 327 to 346: by the row's order the canine on Sal's left, cut by the lip and the
+   cigar; its tip hangs about 1 mm lower than its neighbours' in the file.
+4. Ragged red bits at the left corner, x 216 to 233, y 327 to 337, film.
+5. A dark V notch between two upper teeth at x 256 to 268, y 333 to 341 in rough, and a 1 px white dot near (255, 340).
+
+THE GAP ON dafddb6ae (scratch merge 1d81c7dae = c868f4684 + dafddb6ae, unpushed; lipgap.mts): laugh lip gap film 0.2092 IOD (17.29 mm), rough 0.1978
+(16.81 mm) against at least 0.19; opening 0.1812 (14.97 mm), 0.1795 (15.26 mm) against at least 0.176. Without it: 0.1858 / 0.1756 and 0.1672 /
+0.1646. The faces' group was not run again on that merge.
