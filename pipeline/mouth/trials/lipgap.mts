@@ -3,9 +3,10 @@
 // pose tests/faces.laugh-squeeze.test.ts reads (F1.03, tick 160, its PEAK_SOUND). The sets are built here by the reader's own lines (copied, not changed:
 // the middle column |x| < 8 mm, skin only where the head carries _PART, the jaw's share by jawOpen's y), the reader's own numbers are printed beside for a
 // check that the copy reads the same, and the deciding points are printed with their place at rest and at the pose. For every head after the first, each
+// LIPGAP_JSON=<path stem> writes each head's two front sets (x, rest y, pose y, point) for a plot (lipgap_plot.py). For every head after the first, each
 // deciding point is also looked up in the first head by its place at rest (nearest point), and that point's y at the pose there is printed: a point that
 // is in one head and not the other, or that moves differently, shows in that line. Reads files only; changes nothing.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 const T = process.cwd();
 const { config } = await import(resolve(T, "src/core/config.ts"));
@@ -53,6 +54,7 @@ for (const a of process.argv.slice(2)) {
   console.log(P("upper lip's lowest at the pose (decides the gap)", uP) + near(uP)); console.log(P("lower lip's highest at the pose (decides the gap)", lP) + near(lP));
   console.log(P("upper lip's lowest at rest", uR) + near(uR)); console.log(P("lower lip's highest at rest", lR) + near(lR));
   console.log(`  outer sets' mean y: upper rest ${f(avg(base, uOuter))} pose ${f(avg(pos, uOuter))}; lower rest ${f(avg(base, lOuter))} pose ${f(avg(pos, lOuter))} mm`);
+  if (process.env.LIPGAP_JSON) writeFileSync(`${process.env.LIPGAP_JSON}.${label}.json`, JSON.stringify({ iod, u: uFront.map((i) => [base[i], base[i + 1], pos[i + 1], i / 3]), l: lFront.map((i) => [base[i], base[i + 1], pos[i + 1], i / 3]) }));
   if (first) { // the first head's deciding points, looked up here
     const back = (n: string, i: number, set: number[]) => { let b = -1, bd = Infinity; for (let k = 0; k < base.length; k += 3) { const d = (base[k] - first.base[i]) ** 2 + (base[k + 1] - first.base[i + 1]) ** 2 + (base[k + 2] - first.base[i + 2]) ** 2; if (d < bd) { bd = d; b = k; } }
       console.log(`  ${first.label}'s ${n} (point ${i / 3}, pose y ${f(first.pos[i + 1])}): nearest here point ${b / 3} at ${(Math.sqrt(bd) * 1000).toFixed(3)} mm, _PART ${head.part ? head.part[b / 3] : "none"}, pose y ${f(pos[b + 1])} mm, in this head's set ${set.includes(b)}`); };
