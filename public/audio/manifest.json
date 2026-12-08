@@ -39017,7 +39017,7 @@
   {
    "row": "rocket.launch",
    "take": 1,
-   "why": "take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39 dB under the take's peak and 1 dB over the line of silence; without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in"
+   "why": "take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in"
   },
   {
    "row": "rocket.launch",
@@ -129417,7 +129417,7 @@
    {
     "row": "rocket.launch",
     "take": 1,
-    "why": "take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39 dB under the take's peak and 1 dB over the line of silence; without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in"
+    "why": "take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in"
    },
    {
     "row": "rocket.launch",

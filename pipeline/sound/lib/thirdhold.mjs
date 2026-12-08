@@ -16,8 +16,9 @@ export const THIRD_HELD = Object.freeze({
     file: "rocket.launch.take1.third.wav",
     rule: "the lead's ruling B3628, Dec 8, 2026",
     // MEASURED on the take, Dec 8, 2026 (audio/records/rocket.launch.md; pipeline/sound/scratch): the check's own
-    // line, and where the sounding parts lie.
-    why: "the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39 dB under the take's peak and 1 dB over the line of silence; without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole",
+    // line, and where the sounding parts lie, by the check's own reading (soundingParts of tools/lib/audiochecks.mjs
+    // on the two channels mixed to one: the part's loudest sample is 39.49 dB under the take's).
+    why: "the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole",
   }),
 });
 
