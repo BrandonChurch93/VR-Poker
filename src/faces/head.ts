@@ -8,7 +8,7 @@ import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
 import { applyStrandTile } from "./strand-tile";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
+import { OWN_POSE, OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 import headsOwn from "./heads.own.json";
 
@@ -82,6 +82,21 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+  const pose = OWN_POSE[man];
+  let ownData: Head["own"] = null;
+  if (thing) {
+    const rest: [number, number, number] = pose
+      ? [thing.position.x + pose.offsetM[0], thing.position.y + pose.offsetM[1], thing.position.z + pose.offsetM[2]]
+      : [thing.position.x, thing.position.y, thing.position.z];
+    const restTurn = thing.quaternion.clone();
+    if (pose) {
+      const zTurn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), pose.turnZRad);
+      restTurn.premultiply(zTurn);
+    }
+    thing.position.set(rest[0], rest[1], rest[2]);
+    thing.quaternion.copy(restTurn);
+    ownData = { node: thing, rest, rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn, restSize: thing.scale.clone(), heldBy: null };
+  }
   return {
     man,
     set,
@@ -93,7 +108,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     eyeRest,
     numbers: eyeOwn ? { ...(own ?? HEAD_NUMBERS_STATED), eyeOwnDegrees: eyeOwn } : own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
-    own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
+    own: ownData,
   };
 };
 
@@ -121,6 +136,7 @@ export const applyFace = (head: Head, face: Face): void => {
   if (head.own?.rideM && head.own.heldBy === null) {
     const at = rideOf(head.own.rest, head.own.rideM, face.shapes);
     head.own.node.position.set(at[0], at[1], at[2]);
+    head.own.node.quaternion.copy(head.own.restTurn);
   }
   // The head looks down its own +z; +x is his left. Yaw to his left is a turn about +y; pitch down is a turn about +x.
   for (const side of ["left", "right"] as const) {
