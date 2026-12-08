@@ -1657,4 +1657,48 @@ default front). Copy of F2: 0.405 (a floor; the stick covers the row's right end
 - Joined pieces of the lower row by colour: copy 1; base 0 / 1 / 1, 0 / 1 / 1; VT58 1 / 1 / 1, 2 / 1 / 1. No row is held for a count of 4 blocks: the copy
   reads 1 by its own thresholds.
 
-`bigtris.py`, `fardots.sh`, `fardots.py` (B3571 (5), the sliver) are written and not yet run; their numbers follow when they are.
+`bigtris.py` (B3571 (5), the sliver) is written and not yet run.
+
+## B3645, B3660, B3571 (5): the lower-lip-only bake, the dots' row, Vince's colour row, the lower-lip-step row (6:50 AM MT, Dec 8)
+
+One job at a time; nothing was counted while a draw ran. Stills on tree b09bcdfe5 unless named.
+
+Lower-lip-only (B3645 (1)): `bakeshape.py ... --hold=mouthUpperUpLeft,mouthUpperUpRight` gives the points those shapes move no step from the baked shapes
+(film 964 points held, 337 and 419 of mouthLowerDownLeft's and Right's 1,298 and 1,282; rough 574, 267 and 274 of 849 and 800); with no `--hold` it gives the
+whole bake's bytes again (cmp). On the faces' owner's Sal head of 4f4bf4082 (film ede9e074, rough 8a93a493). MEASURED:
+- `look.py`, the laugh (bar 0.224 to 0.336), film seat / film front / rough seat / rough front, whole then lower-lip-only: 0.30: 0.238 / 0.243 / 0.254 / 0.272;
+  0.219 / 0.243 / 0.270 / 0.271. 0.40: 0.211 / 0.234 / 0.239 / 0.259; 0.232 / 0.236 / 0.242 / 0.263. 0.54: 0.205 / 0.2235 / 0.229 / 0.242; 0.203 / 0.2241 /
+  0.231 / 0.248. Lower teeth px on film seat 16 / 49 / 100 whole, 21 / 42 / 102 held. Film seat's two parts: 0.00: 9.7 px over 34.5; 0.54 whole 8.0 over 39.0;
+  0.54 held 7.9 over 39.0.
+- `up3count.py` on F1.03 f124 (`saltake.sh fol F1.03 124 L30=... L40=... L54=...`), rough front / rough seat / film front / film seat: 0.30 held: ratio none /
+  0.067 / none / none, bar 3 0.294 / 0.270 / 0.270 / 0.254. 0.40 held: ratio 0.057 / 0.125 / 0.057 / 0.125, place +0.148 / +0.110 / -0.013 / +0.043, bar 3
+  0.280 / 0.262 / 0.256 / 0.239. 0.54 held: ratio 0.212 / 0.333 / 0.156 / 0.267 (4 of 4 in), place +0.111 / +0.110 / +0.074 / +0.074, bar 3 0.263 / 0.242 /
+  0.241 / 0.224 (film seat outside, as the whole bake's). Upper row px 6 to 8 percent more with the points held, off the middle.
+- Bar 3 at 0.54 is NOT MET on film seat in either form. The cause named in the section above (the upper lip's edge coming down) is NOT borne out: within
+  12 mm of the middle the two shapes move the upper lip's skin 0.41 mm down on average at weight 1 (78 points, the most 1.08 mm). The opening grows 13 percent
+  taller; why the teeth's height at the middle falls 1.7 to 1.8 px with the points held is UNKNOWN.
+
+The dots' row (B3571 (5)): `fardots.sh <name> <Man> <rough head> [x,y]` (three stills: plain, mask, nopiece), `fardots2.sh` (a fourth: the mask's head with the
+piece left out), `fardots.py <paint> +v=Vince s=Sal d=Donnie`. Far frame: seed 2, tick 3,998, night.open, eye 0,1.25,0.898, 13.3 degrees, 1,280 by 720, rough.
+MEASURED: by the lit pair (plain against nopiece) Vince 26 (17 of them a 1 to 2 px lit column inside the mouth's far corner: the lit count over-counts);
+by the flat pair (mask against nomask; what `fardots.py` now holds where the fourth still is there) the piece shows at 4,757 px, 4,748 in the opening, 9 DOTS
+OVER 0: the sliver's 5 (579,447; 580,458; 581,469; 581,470; 582,480) and 4 single px (671,443; 383,497; 654,594; 627,635; cause UNKNOWN). Red on Vince by
+name (head /tmp/vsl/b09.rough.glb 9d975468, --at 768,461, line D5.08). Sal's and Donnie's mouths are shut at that tick (the piece shows at 0 px): those two
+cells say nothing; an open-mouth tick for them is still to pick.
+
+Vince's colour row (B3645 (2)): `vwidth.py` prints each row's median saturation on the lit still under the part mask and holds the upper row's against the
+copy's rule of 0.30 by name (beside the width's row; exit 1 on either). MEASURED, front / seat 13.3 / seat 26.3: base upper row rough 0.339 / 0.368 / 0.367,
+film 0.441 / 0.472 / 0.469 (6 of 6 over, red by name); its lower row 0.325 / 0.317 / 0.316 and 0.461 / 0.436 / 0.429. VT58 upper row 0.170 / 0.173 / 0.172
+and 0.242 / 0.246 / 0.246; lower row 0.155 / 0.157 / 0.158 and 0.264 / 0.260 / 0.258 (all under).
+
+The lower-lip-step row (B3660 (1); tests/scene.sal.lower-lip-step.browser.test.ts, Sal's head's builder's, came in with 5429ff370): read alone, one run each,
+`npx vitest run --project unit <file>` on e07e39699 (its vite.config.ts does not list the file in BROWSER_TESTS, so `--project browser` finds no file) and
+`--project browser` on fbc3cc5d. MEASURED, steepest 8-column fall / RMS off the curve / greatest 1-column step / steps of 3 px or more, bars about 7.9 and 1.19:
+- e07e39699, its fitted pair (film 9347f9cd, rough 83ab2495): film F1.03 f124 12 / 3.31 / 5 / 2; film D2.10 f9 14 / 2.35 / 16 / 5; rough F1.03 11 / 2.87 / 5 /
+  2; rough D2.10 13 / 2.31 / 11 / 2. 1 failed of 1, 150.67 s.
+- e07e39699's tree with the UNFITTED pair of 8739fea96 (film 915682a6, rough 25b4b53f) in place: 10 / 3.17 / 5 / 1; 10 / 2.35 / 10 / 6; 12 / 2.56 / 7 / 1;
+  13 / 2.74 / 15 / 1. 1 failed of 1, 149.02 s. The pair was put back after (blobs read).
+- fbc3cc5d (the joiner's lay; same pair blobs): 10 / 3.25 / 3 / 1; 14 / 2.36 / 16 / 5; 11 / 2.88 / 5 / 2; 13 / 2.32 / 11 / 2. 1 failed of 1, 148.04 s.
+The row is red without the fit (every shot outside both bars in all three reads). The fit moves it: film F1.03 10 to 12 and film D2.10 10 to 14 px on
+e07e39699's own files, rough 12 to 11 and 13 to 13. Between e07e39699 and fbc3cc5d, with the same pair, only film F1.03 moves (12 to 10; its 1-column step 5
+to 3). The lay's message of e07e39699 did not name this row: it had not been read there (a fault of that message).

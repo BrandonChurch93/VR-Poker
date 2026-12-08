@@ -60,23 +60,29 @@ def cell(f, fp):
         if not len(dy): dy = np.nonzero(op[:, xx.min():xx.max() + 1])[0]
         if yy.mean() > dy.mean(): cl |= m
         else: cu |= m
-    return stats(op, up & op, lo), painted(a, op, up & op, lo, box), (int(op.sum()), box), stats(op, cu, cl), painted(pl, np.zeros_like(op), cu, cl, box), int(tooth.sum())
+    # B3645 (2), the teeth's colour told apart from the width: each row's median saturation and Lum on the lit still under the part mask's own px (rule: the copy's, under 0.30)
+    col = dict(su=float(np.median(satp[up & op])) if (up & op).any() else None, sl=float(np.median(satp[lo])) if lo.any() else None, lu=float(np.median(lump[up & op])) if (up & op).any() else None, ll=float(np.median(lump[lo])) if lo.any() else None,
+               fu=float((satp[up & op] < 0.30).mean()) if (up & op).any() else None, fl=float(((satp[lo] < 0.30) & (lump[lo] > 110)).mean()) if lo.any() else None)
+    return stats(op, up & op, lo), painted(a, op, up & op, lo, box), (int(op.sum()), box), stats(op, cu, cl), painted(pl, np.zeros_like(op), cu, cl, box), int(tooth.sum()), col
 SKIN = np.array([float(v) for v in __import__('os').environ.get('VWSKIN', '207,193,193').split(',')]); SKINR = float(__import__('os').environ.get('VWSKINR', '12'))
 def line(name, s): return f"{name}: the mouth {s['W']} px wide; the lower row {s['w']} px wide ({s['cols']} columns hold it, {s['pieces']} joined pieces, tallest column {s['tall']} px, {s['lo']} px; upper row {s['up']} px); its middle at {'none' if s['mid'] is None else '%.3f' % s['mid']} of the mouth's width; LOWER ROW'S WIDTH OVER THE MOUTH'S {s['r']:.3f}"
-c, refp = copy(); print(line('copy of F2', c)); lo_b, hi_b = 0.8 * c['r'], 1.2 * c['r']; print(f"bar: {lo_b:.3f} to {hi_b:.3f} (the copy's {c['r']:.3f} within 20 percent)"); bad = 0; rows = []
+c, refp = copy(); print(line('copy of F2', c)); lo_b, hi_b = 0.8 * c['r'], 1.2 * c['r']; print(f"bar: {lo_b:.3f} to {hi_b:.3f} (the copy's {c['r']:.3f} within 20 percent)"); bad = 0; badc = 0; rows = []
 VIEWS = __import__('os').environ.get('VWVIEWS', 'front').split(',')
 for t in ('rough', 'film'):
   for v in VIEWS:
     row = []
     for k in kinds:
-        name, d = k.split('='); s, p, (n, box), sc, pc, nt = cell(f"{d}/vince_{t}_{v}_mask.png", f"{d}/vince_{t}_{v}_plain.png"); ok = lo_b <= sc['r'] <= hi_b; row.append(pc); row.append(p)
+        name, d = k.split('='); s, p, (n, box), sc, pc, nt, col = cell(f"{d}/vince_{t}_{v}_mask.png", f"{d}/vince_{t}_{v}_plain.png"); ok = lo_b <= sc['r'] <= hi_b; row.append(pc); row.append(p)
         print(line(f"{t} {v} {name.lstrip('+')} BY COLOUR", sc) + f"; tooth-coloured px in the opening {nt}" + ('' if not name.startswith('+') else ('  in the bar' if ok else '  OUTSIDE the bar')))
         print(line(f"{t} {v} {name.lstrip('+')} by part (holds no row)", s) + f"; the opening {n} px, box {tuple(int(q) for q in box)}")
         if name.startswith('+') and not ok: bad += 1
+        f3 = lambda v: 'none' if v is None else '%.3f' % v; okc = col['sl'] is not None and col['sl'] < 0.30; oku = col['su'] is not None and col['su'] < 0.30
+        print(f"{t} {v} {name.lstrip('+')} TEETH'S COLOUR under the part mask (rule: saturation under 0.30): upper row median saturation {f3(col['su'])} (Lum {f3(col['lu'])}; {f3(col['fu'])} of its px under 0.30){'' if oku else ' OVER'}; lower row median saturation {f3(col['sl'])} (Lum {f3(col['ll'])}; {f3(col['fl'])} of its px pass the copy's tooth rule){'' if okc else ' OVER'}" + ('' if not name.startswith('+') else ('  UPPER ROW in the rule' if oku else '  UPPER ROW OUTSIDE the rule')))
+        if name.startswith('+') and not oku: badc += 1  # the row is held on the upper row's median (B3645 (2)); the lower row's is printed beside it
     rows.append(row)
 CW, CH = 420, 240; Wd = Image.new('RGB', (CW * (2 * len(kinds) + 1), CH * len(rows)), (0, 0, 0))
 def fit(p): p = p.copy(); p.thumbnail((CW - 8, CH - 8), Image.LANCZOS); return p
 for r, row in enumerate(rows):
     Wd.paste(fit(refp.resize((refp.width * 2, refp.height * 2), Image.LANCZOS)), (4, r * CH + 4))
     for i, p in enumerate(row): Wd.paste(fit(p.resize((p.width * 2, p.height * 2), Image.LANCZOS)), (CW * (i + 1) + 4, r * CH + 4))
-Wd.save(paint); print(paint, Wd.size); sys.exit(1 if bad else 0)
+Wd.save(paint); print(paint, Wd.size); print(f'ROWS: width by colour {bad} held cells outside; teeth\'s colour {badc} held cells outside'); sys.exit(1 if (bad or badc) else 0)
