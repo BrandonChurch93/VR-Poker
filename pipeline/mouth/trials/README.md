@@ -1805,6 +1805,54 @@ bottom edge (x 348 to 382, y 707 to 719). SEEN: that second piece is the knit of
 Donnie, tick 71, rough head 51bc21b5 at the film tier: at all 9 px of his rough pair's dots the two stills are the same, greatest difference in each
 3 by 3: 0. The pair differs in 1 joined piece, the opening (6,249 px).
 So the dots stand in the rough tier's 4-sample drawing and not in the film tier's 16 jittered passes of the same heads at the same eyes and ticks
-(one hit in 16 would move the skin's green from 191 to about 186; none is there). With the skin whole at those px by vseams.py, the dots are not
-found in the heads' files; they are made where the bench's drawer lays its 4 samples on triangles of the piece. Why it does is UNKNOWN, and whether
+(one hit in 16 would move the skin's green from 191 to about 186; none is there). With the skin whole at those px by vseams.py ON VINCE (mended 8:17 AM MT: Donnie's 9 px were never read by
+vseams.py, no pose of his is in my tools; Donnie's skin there is UNKNOWN), the dots are not found in Vince's head's file; they are made where the bench's drawer lays its 4 samples on triangles of the piece. Why it does is UNKNOWN, and whether
 a headset's drawer does the same is UNKNOWN (no headset on this machine). The row as written (rough, the far frame) stays NOT MET: Vince 9, Donnie 9.
+
+### B3742 (2), B3746 (3): what lets the dots through; Vince's far frame, rough, the flat pair (8:22 AM MT, Dec 8)
+All on the page itself (/tmp/wt26, b09bcdfe5; rough; seed 2, tick 3,998, night.open, eye 0,1.25,0.898, mouth at 768,461, 13.3 degrees upright, 1,280 by
+720), head f12b7c71, the flat pair (the part mask's head against the part mask's head with the piece emptied), one page at a time. All MEASURED unless
+labelled.
+The samples (far_samples.mjs, farsamp.sh, farsamp.py; made before B3746 took B3742 (2)'s print back, kept as a print): GL's SAMPLE_COVERAGE set on the
+page's own context before the still, so that the scene's draws write only some of the tier's 4 samples. Kept 1 sample (value 0.25): 0 dots; the other
+end's 1 sample (0.75 inverted): 0 dots; 2 samples (0.5): 6 dots (579,447; 580,458; 581,469; 581,470; 582,480; 383,497); the other 2 (0.5 inverted): 3
+dots (671,443; 654,594; 627,635); 3 samples either way: 9. So each dot is ONE sample of the four, and always one of the two middle ones of the
+drawer's order: six in the sample that 0.5 adds to 0.25, three in the sample that 0.5 inverted adds to 0.75 inverted. Which sample a value keeps is
+STATED of the drawer (the first round(value x 4) of them), not measured; where those two samples sit in the px is UNKNOWN to me by measure.
+The switches (far_why.mjs: three's own 'observe' events caught before the page's scripts, the program's text read from GL):
+- the game's own head (plain f12b7c71): MeshStandardMaterial "clay_head": alphaToCoverage false, alphaTest 0, alphaHash false, transparent false,
+  opacity 1, depthWrite true, depthTest true (less or equal), side 0 (front faces only), a map of 1,024 by 1,024 with an alpha channel, vertex
+  colours; compiled: OPAQUE defined, ALPHA_TO_COVERAGE, USE_ALPHAHASH, USE_ALPHATEST and USE_ALPHAMAP not defined, no logarithmic depth. The material
+  has an onBeforeCompile of its own (not read).
+- the part mask's head (the flat pair's): MeshBasicMaterial "mask_head_front", the same switches, no map; its second draw "mask_head_behind" likewise.
+- the tier's target is asked of GL with 4 samples (colour and depth, 1,280 by 720).
+NOT PRINTED: the skin map's alpha at the texels under the px (owed; with OPAQUE compiled three writes alpha 1, STATED of three's source; and the flat
+pair's head has no map at all and shows the same 9).
+The three draws, one change each, the dots counted in each (farwhy.sh, farwhy.py; paint dots_why.png):
+| draw | dots | the still against the unchanged one |
+|---|---|---|
+| as is | 9 | |
+| alpha 1 written in the last line of every such material's program (compiled last line read back: gl_FragColor.a = 1.0) | 9, the same px | 0 px differ |
+| the tier's samples at 0 (the page asks GL for 4, GL is given 0) | 0; 0 difference in each 3 by 3 at the nine px | 12,610 px differ (every edge) |
+| the piece after the skin (pieceafter.py: the 6,795 all-skin triangles first, the other 5,851 after, each in its own order; before, the others stood from triangle 411 to the last, 6,384 skin triangles among them) | 9, the same px | 1 px differs |
+So it is not the skin's alpha, not its coverage switch and not the order of the draw: it is the tier's 4 samples, one sample a dot. What in the
+4-sample drawing leaves that one sample of a whole skin open is still UNKNOWN (no seam, no T-join and no crack found at the 4 single px by
+vseams.py; the five in a line stand 11 rows apart, 1 px over each time, as where a nearly upright edge passes one sample's place: a guess, not a
+print).
+
+### VT58's two film seat cells (B3645 (2)): where the width by colour goes (prints of 8:05 AM MT, Dec 8)
+vlowwhy.py and vlowpieces.py on /tmp/mouth-proof/vrow/VT58 (no new draw). Under the part mask the lower row's px mostly pass the copy's colour rule
+on film (seat13: 1,042 px in 103 columns, 957 pass both tests, 59 Lum only, 26 neither; under half pass in 7 columns in 3 runs, x 604-606, 630-631,
+654-655, median saturation 0.31 to 0.32 against the rule's 0.30). The shortfall is vwidth.py's "touches the grown dark" test, piece by piece: film
+seat13 has three tooth-coloured pieces, 658 px at x 630-689 (touches the dark, counted), 253 px at x 605-629 and 87 px at x 586-604 (do not touch:
+given to no row): 43 of 103 columns lost. Film seat26: 156 px kept, 78 px (x 614-634) not: 21 of 51 columns lost. Film front: pieces of 253 and 221
+px kept, 263 and 209 px not: 62 of 112 columns lost. Rough seat13: one piece of 993 px, 0 columns lost. No piece holds px of both rows. So on film
+the row parts between teeth (the between-teeth px are 0.01 to 0.02 over the saturation rule) and the end pieces stand 18 px (seat13) and 9 px
+(seat26) from the grown dark. The cell stays NOT MET (0.211 / 0.210 against 0.324 to 0.486). No trial drawn yet; the rule is the readers' and the
+lead's, I change no row.
+
+### Donnie's skin by vseams.py, no px (8:04 AM MT, Dec 8)
+/tmp/vdots/donnie.51bc21b5.rough.glb (this branch's fitted rough, not the head the join carries), with Vince's frame's shape weights (not Donnie's
+own frame): 4,917 points at 4,079 places; 468 places with doubled points, 27 of them come apart (0.019 to 0.870 mm, median 0.240); 157 open edges;
+115 edges shared by 3 or more triangles; 42 T-joins of 12,130 edges. His 9 dot px are not read (no pose of his in my tools). By B3742 (3) his dots
+are the second mouth's to read on the join's head; far_ticks.mjs, far_frame_man.mjs, fardots.sh, fardots2.sh and fardots.py were mailed to him.
