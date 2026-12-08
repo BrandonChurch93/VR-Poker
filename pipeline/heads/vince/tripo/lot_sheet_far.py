@@ -5,7 +5,9 @@ frame, one cell a pair: the laugh's still (lip_crest_lit.sh's lit still) and the
 degrees), film and rough. The rows' order and each row's sides are by lot. Each cell is the still's own px, 480 by 360: the
 laugh's still x 400 to 880, y 330 to 690; the far frame x 400 to 880, y 360 to 720.
 Cell names 1a, 1b, ... stand under each cell and nothing else is written on the picture. The key goes to its own file.
-No still is drawn here: each was drawn by its own tool from a commit with nothing changed, as its own record says."""
+No still is drawn here: each was drawn by its own tool from a commit with nothing changed, as its own record says.
+Where LOT_SHEET_SAYS names a JSON file, what it holds is written into the record under "says" and nowhere on the
+picture (lead's B3504 (2): what the page lays in a still that the page's own source does not lay)."""
 import sys, os, json, hashlib, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -33,6 +35,6 @@ rec = {"what": __doc__.split("\n", 2)[2].strip().replace("\n", " "), "commit": g
                   "theFarFrame": "the page's night.open, seed 2, tick 3,998, line D5.08, the seat's eye, 13.3 degrees upright, 1280 by 720; blink UNKNOWN"},
        "cells": {"names": sorted(key), "theLaughsStill": "the still's own px, x 400 to 880, y 330 to 690", "theFarFrame": "the still's own px, x 400 to 880, y 360 to 720"},
        "stills": {n: {t: {k: hashlib.sha256(open(still(i, t, k), "rb").read()).hexdigest() for k in ("laugh", "far")} for t in ("film", "rough")} for i, n in enumerate(names)},
-       "pairs": pairs, "copyOfF2": {"sha256": hashlib.sha256(open(f2, "rb").read()).hexdigest(), "px": list(Image.open(f2).size)}, "picture": {"file": os.path.basename(out), "bytes": os.path.getsize(out), "px": list(S.size), **({"png": "written without loss"} if out.lower().endswith(".png") else {"jpegQuality": 90})}}
+       **({"says": json.load(open(os.environ["LOT_SHEET_SAYS"]))} if os.environ.get("LOT_SHEET_SAYS") else {}), "pairs": pairs, "copyOfF2": {"sha256": hashlib.sha256(open(f2, "rb").read()).hexdigest(), "px": list(Image.open(f2).size)}, "picture": {"file": os.path.basename(out), "bytes": os.path.getsize(out), "px": list(S.size), **({"png": "written without loss"} if out.lower().endswith(".png") else {"jpegQuality": 90})}}
 json.dump(rec, open(recp, "w"), indent=1); json.dump({"picture": os.path.basename(out), "pairs": dict(zip(names, folders)), "cells": key}, open(keyp, "w"), indent=1)
 print("lot_sheet_far:", os.path.basename(out), S.size)

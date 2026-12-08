@@ -27,17 +27,25 @@ come up onto that edge (plus leaveM and backRise for every unit behind the crest
 lip's edge as the eye sees it is the crest's at every jawOpen from atJawOpen up, and what faces down lies behind it;
 the crest and every point that faces forward stay. The line's own points move in jawOpen's list alone: their rest
 places, facings and colours stay (they are not shaded).
+collarShare (one number, or one for each tier by name; lead's B3504 (1): where the collar's own rise shifts a tier's
+outline at the laugh's still by more than 2.0 px, the collar's rise is cut on that tier before the line's own points
+get any) multiplies the collar's rise. theLinesOwnRiseShare (the same form; lead's B3476: a variant in which the line's
+own points rise only as far as rough's outline stays within 2.0 px), where over 0 and tuckUnderTheCrest is false: the
+collar's rise is read from the line as above, the tuck's rise is read from the crest as above and multiplied by this
+share, and each point takes the greater of the two; so the line's own points and the lip's points that face down move
+by that share of the way to the crest's edge and no further.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"atJawOpen": 0.28, "jawShareUnder": 0.5, "leaveM": 0.0003, "backRise": 0.2, "backPerUp": 0.0, "acrossM": 0.004, "cornerFadeM": 0.006, "riseMostM": 0.012, "tuckUnderTheCrest": False, "facingYOver": -0.2, "crestMostM": 0.012, "binM": 0.003, "frontZOverM": 0.02, "hangMostM": 0.006}
+C = {"atJawOpen": 0.28, "jawShareUnder": 0.5, "leaveM": 0.0003, "backRise": 0.2, "backPerUp": 0.0, "acrossM": 0.004, "cornerFadeM": 0.006, "riseMostM": 0.012, "tuckUnderTheCrest": False, "facingYOver": -0.2, "crestMostM": 0.012, "binM": 0.003, "frontZOverM": 0.02, "hangMostM": 0.006, "collarShare": 1.0, "theLinesOwnRiseShare": 0.0}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
 
 
-def one(src, dst):
+def one(src, dst, tier):
+    CS, LS = [float(v[tier]) if isinstance(v, dict) else float(v) for v in (C["collarShare"], C["theLinesOwnRiseShare"])]; TUCK = bool(C["tuckUnderTheCrest"]); BOTH = (not TUCK) and LS > 0
     raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; g = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
     head = [n for n in g["nodes"] if n.get("name") == "head"][0]; mesh = g["meshes"][head["mesh"]]; pr = mesh["primitives"][0]; ex = {**head.get("extras", {}), **mesh.get("extras", {})}
     def dense(i):
@@ -60,8 +68,8 @@ def one(src, dst):
     # the bound: the greatest height of the upper line's own points within acrossM, and the line's depth at the place across
     xs = Q[:, 0]; top = np.array([Q[U, 1][np.abs(Q[U, 0] - x) <= C["acrossM"]].max() if (np.abs(Q[U, 0] - x) <= C["acrossM"]).any() else np.interp(x, Q[U, 0], Q[U, 1]) for x in xs[col]])
     zl = np.interp(xs[col], Q[U, 0], Q[U, 2]); bound = top + C["leaveM"] + C["backRise"] * np.maximum(zl - Q[col, 2], 0.0)
-    crest = {}
-    if C["tuckUnderTheCrest"]:
+    crest = {}; colW, boundW, topW = col, bound, top
+    if TUCK or BOTH:
         hl = Q[:, 1] - np.interp(xs, Q[U, 0], Q[U, 1]); lip = (part == 0) & ~sbg[grp] & (share[grp] < C["jawShareUnder"]) & (xs > x0) & (xs < x1) & (P[:, 2] > C["frontZOverM"]) & (hl > -C["hangMostM"]) & (hl < C["crestMostM"])
         fwd = lip & (N[:, 1] >= C["facingYOver"]); down = lip & ~fwd; tuck = down | col | upper[grp] & (part == 0)
         tg = np.zeros(n, bool); np.logical_or.at(tg, grp, tuck); fg = np.zeros(n, bool); np.logical_or.at(fg, grp, fwd); fg &= ~tg
@@ -73,14 +81,16 @@ def one(src, dst):
         col = tg[grp] & (part == 0); top = np.interp(xs[col], bx, by); zl = np.interp(xs[col], bx, bz); bound = top + C["leaveM"] + C["backRise"] * np.maximum(zl - Q[col, 2], 0.0)
         crest = {"theCrestsPlaces": int(len(F)), "theCrestsLowerEdgeOverTheLineM": {"least": float((by - np.interp(bx, Q[U, 0], Q[U, 1])).min()), "middle": float(np.median(by - np.interp(bx, Q[U, 0], Q[U, 1]))), "greatest": float((by - np.interp(bx, Q[U, 0], Q[U, 1])).max())},
                  "pointsOfTheLipThatFaceDown": int(down.sum()), "theLinesOwnPointsRead": int((upper[grp] & (part == 0)).sum())}
-    fade = np.clip(np.minimum(xs[col] - x0, x1 - xs[col]) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
-    rise = np.zeros(n); rise[col] = np.clip(bound - Q[col, 1], 0.0, C["riseMostM"]) * fade
-    rg = np.zeros(n); np.maximum.at(rg, grp, rise); rise = rg[grp] * (part == 0) * ((sbg[grp] & ~line[grp]) | (col if C["tuckUnderTheCrest"] else False))       # copies go with their place
+    def risen(c_, b_, k_):
+        fade = np.clip(np.minimum(xs[c_] - x0, x1 - xs[c_]) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
+        r_ = np.zeros(n); r_[c_] = np.clip(b_ - Q[c_, 1], 0.0, C["riseMostM"]) * fade * k_; rg = np.zeros(n); np.maximum.at(rg, grp, r_); return rg[grp] * (part == 0)       # copies go with their place
+    if BOTH: rise = np.maximum(risen(colW, boundW, CS) * (sbg[grp] & ~line[grp]), risen(col, bound, LS) * ((sbg[grp] & ~line[grp]) | col)); col = colW
+    else: rise = risen(col, bound, 1.0 if TUCK else CS) * ((sbg[grp] & ~line[grp]) | (col if TUCK else False))
     want = rise > 1e-9; mv = want & (slot >= 0)
     val[slot[mv], 1] += (rise[mv] / C["atJawOpen"]).astype("<f4"); val[slot[mv], 2] -= (C["backPerUp"] * rise[mv] / C["atJawOpen"]).astype("<f4")
     raw[o:o + val.nbytes] = val.astype("<f4").tobytes(); open(dst, "wb").write(bytes(raw))
-    under = np.zeros(n); under[col] = np.maximum(top - Q[col, 1], 0.0)
-    return {**crest, "theUpperLinesOwnPlaces": int(len(U)), "pointsOfTheCollarRead": int(col.sum()), "ofThemUnderTheLineAtAtJawOpen": int((under > 0).sum()), "greatestHangUnderTheLineM": float(under.max()),
+    uc, ut = (col, top) if TUCK else (colW, topW); under = np.zeros(n); under[uc] = np.maximum(ut - Q[uc, 1], 0.0)
+    return {**crest, "theUpperLinesOwnPlaces": int(len(U)), "collarShare": CS, "theLinesOwnRiseShare": LS, "pointsOfTheCollarRead": int(col.sum()), "ofThemUnderTheLineAtAtJawOpen": int((under > 0).sum()), "greatestHangUnderTheLineM": float(under.max()),
             "pointsMoved": int(mv.sum()), "pointsNotInJawOpensListThatStay": int((want & (slot < 0)).sum()), "greatestRiseWithTheStepWholeM": float(rise[mv].max()) if mv.any() else 0.0, "meanRiseM": float(rise[mv].mean()) if mv.any() else 0.0,
             "theLinesOwnPointsMoved": int((mv & line).sum()), "pointsOfTheSkinBeforeTheLineMoved": int((mv & ~sbg[grp]).sum()), "ofThemThatFaceForward": int((mv & ~sbg[grp] & (N[:, 1] >= C["facingYOver"])).sum()), "coloursChanged": 0, "restPlacesMoved": 0,
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip() for p in (src, dst)], "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
@@ -89,6 +99,6 @@ def one(src, dst):
 if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]; os.makedirs(dst, exist_ok=True); git = lambda *a: subprocess.run(["git", "-C", HERE, *a], capture_output=True, text=True).stdout.strip()
     out = {"what": __doc__.split("\n", 2)[2].strip().replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "step": dict(C)}
-    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t))
+    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t), t)
     if len(sys.argv) > 3: json.dump(out, open(sys.argv[3], "w"), indent=1)
     print(json.dumps({k: v for k, v in out.items() if k != "what"}))
