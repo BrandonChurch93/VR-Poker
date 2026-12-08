@@ -1690,6 +1690,8 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
   }
   return { pts, turnOn };
 };
+/** A place under a man's head, for the glass's way down: read every `stepM` from the felt up to `topM` (over any seated head). */
+const UNDER_HEAD = { topM: 1.8, stepM: 0.02 } as const;
 /** The places aside a way is tried from when it would go through a head: `ways` round, every `stepM` out to `rings` of them. */
 const WAY_ASIDE = { ways: 8, stepM: 0.04, rings: 8 } as const;
 /** True when a way from `from` through `pts` would carry the thing (`r` wide, `half` tall from its middle) through a drawn head. */
@@ -1726,39 +1728,68 @@ const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Qu
 };
 
 /** The glass let go: upright on that tick, down to the felt under the hand, and on from there, on the felt, to the nearest free place if that one is not free. */
-const glassDown = (things: ThingsSlice, t: Thing): void => {
+const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
   t.data.tip = false;
   const up = qLying(yawOf(t.q));
   t.q = up;
   const list = things.list;
   const st = standingOf(list, t);
   const r = reachOf(t);
+  // A place under a man's drawn head (the lead's B3132, (c), Dec 7, 2026): the leg down onto it would carry the
+  // glass through his head, so the glass does not go down there but on the nearest place that is not under one.
+  // Read from the felt to the head's own top, as wide and as tall as the glass stands.
+  const tall = halfOf(ghostAt(t, [t.p[0], t.p[2]], up));
+  const underAHead = (x: number, z: number): boolean => {
+    if (heads === undefined) return false;
+    // First by the head's middle alone: farther from it, flat, than its longest half size and the glass's reach, no part of it is over the place.
+    let near = false;
+    for (let i = 0; i < heads.length && !near; i++) {
+      const h = heads[i];
+      if (!h || !h.p || !h.halfM) continue;
+      near = hyp2(x - h.p[0], z - h.p[2]) < Math.max(h.halfM[0], h.halfM[1], h.halfM[2]) + r + LET_GO.manClearM;
+    }
+    return near && headTopOnLeg(heads, x, TABLE.feltY + tall, z, x, UNDER_HEAD.topM, z, tall, r, UNDER_HEAD.stepM) !== -Infinity;
+  };
   // Under the hand, on the felt.
   let down: Flat = [t.p[0], t.p[2]];
   const far = hyp2(down[0], down[1]);
   const most = TABLE.feltRadius - r - LET_GO.edgeM - 1e-6;
   if (far > most) down = [(down[0] * most) / far, (down[1] * most) / far];
-  // Not onto a standing thing: the nearest place beside it.
-  if (clearanceAt(st, down[0], down[1], r) < LET_GO.standClearM) {
+  // Not onto a standing thing, and not under a man's head: the nearest place beside it.
+  if (clearanceAt(st, down[0], down[1], r) < LET_GO.standClearM || underAHead(down[0], down[1])) {
+    // The grid's cells in square rings out from the place, so that a near free cell ends the search: the cell it
+    // gives is the one the whole grid read in rows gave (the nearest; of equally near ones the first in x, then z).
     const g = LET_GO.gridM;
-    let best: Flat | null = null;
+    let bx = 0;
+    let bz = 0;
     let least = Infinity;
     const n = Math.ceil(TABLE.feltRadius / g);
-    for (let ix = -n; ix <= n; ix++) for (let iz = -n; iz <= n; iz++) {
-      const x = ix * g;
-      const z = iz * g;
-      const d = hyp2(x - down[0], z - down[1]);
-      if (d >= least || !onFelt(x, z, r) || clearanceAt(st, x, z, r) < LET_GO.routeClearM) continue;
-      least = d;
-      best = [x, z];
+    const cx = Math.round(down[0] / g);
+    const cz = Math.round(down[1] / g);
+    for (let k = 0; k <= 2 * n + 1 && (k - 1) * g <= least; k++) {
+      for (let ix = cx - k; ix <= cx + k; ix++) {
+        if (ix < -n || ix > n) continue;
+        const edge = ix === cx - k || ix === cx + k;
+        for (let iz = cz - k; iz <= cz + k; iz += edge || k === 0 ? 1 : 2 * k) {
+          if (iz < -n || iz > n) continue;
+          const x = ix * g;
+          const z = iz * g;
+          const d = hyp2(x - down[0], z - down[1]);
+          if (d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
+          if (!onFelt(x, z, r) || clearanceAt(st, x, z, r) < LET_GO.routeClearM || underAHead(x, z)) continue;
+          least = d;
+          bx = ix;
+          bz = iz;
+        }
+      }
     }
-    if (best) down = best;
+    if (least < Infinity) down = [bx * g, bz * g];
   }
-  const pts: Pt[] = liftedWay(list, t, st, down, up).pts;
+  const pts: Pt[] = liftedWay(list, t, st, down, up, heads).pts;
   const there = ghostAt(t, down, up);
   there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
   if (!liesFree(list, there)) {
-    const free = freeGridPlaceNear(list, t, up, down);
+    const free = freeGridPlaceNear(list, t, up, down, Infinity, heads ? (x, z) => !underAHead(x, z) : undefined);
     if (free) {
       const way = slideWay(standingOf(list, there, true), down, free, r);
       if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);
@@ -1766,7 +1797,7 @@ const glassDown = (things: ThingsSlice, t: Thing): void => {
         // No way on the felt: over what stands between, from where it is.
         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
         pts.length = 0;
-        pts.push(...liftedWay(list, t, st, free, up).pts);
+        pts.push(...liftedWay(list, t, st, free, up, heads).pts);
       }
     }
   }
@@ -1783,7 +1814,7 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;
   if (t.kind === "glass") {
-    glassDown(things, t);
+    glassDown(things, t, heads);
     return true;
   }
   const st = standingOf(things.list, t);
