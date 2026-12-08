@@ -1,0 +1,63 @@
+{
+ "id": "F1.06",
+ "speaker": "Sal",
+ "kind": "sound",
+ "piece": "F1.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "F1.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[pained] Ugh.",
+ "scene": {
+  "file": "audio/voice/source/F1.06.take1.wav",
+  "start": 0.06,
+  "end": 0.96
+ },
+ "seconds": 0.9,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.127,
+   "end": 0.18
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B582 (1) and B591, Dec 5, 2026",
+  "stopStart": "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds",
+  "bursts": {
+   "count": 1,
+   "lengths": [
+    0.51
+   ],
+   "gaps": [],
+   "widest": 0,
+   "stopStart": {
+    "named": false,
+    "by": [],
+    "why": []
+   },
+   "apart": false
+  },
+  "seconds": 0.9,
+  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.90 s long; 1 burst of 0.51 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "pulses": [
+  {
+   "start": 0.07,
+   "peak": 0.29,
+   "end": 0.59,
+   "level": -13.1,
+   "underLoudest": 0
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ }
+}
