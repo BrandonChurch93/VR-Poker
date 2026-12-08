@@ -33,7 +33,12 @@ import type { HandSide, Quat, Vec3 } from "../src/core/world";
 import { SLEEVE, elbowFor, type ArmPose } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
-/** The height over which the floor is set aside: the eyes' height less this, metres (the lead's B3801 (1)). */
+/**
+ * The height over which row (a) asks only that the elbow is not above the wrist: the eyes' height less this, metres
+ * (the lead's B3801 (1)). NARROWED SINCE by B3845 (1): the code keeps the floor as written up to a wrist at 1.10 m and
+ * sets it aside wholly from 1.24 m, a smooth blend between (sleeve.ts, elbowTop; the bar is row (ii) of
+ * tests/hands.arm.test.ts). Row (a) here holds under that rule as it did before it and is left as written.
+ */
 const HIGH_M = 0.2;
 const BEND_MOST_DEG = 75;
 const EYE_Y = config.seat.eyeHeightM;
