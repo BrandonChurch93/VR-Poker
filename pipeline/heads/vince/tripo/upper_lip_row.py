@@ -14,6 +14,12 @@ is the copy's own share, read by the same steps, less nothing: a pair's tier is 
 Beside it, with no bar: the px between the teeth's top and the first px of upper lip showing above it (mean and greatest
 over the columns), and the columns with a px under Lum 25 in the band.
 
+A second row (lead's B3262 (2), from a reader's count on m154: "a black seam between the upper lip and the teeth in every
+teeth column", the copy 0 of 79 with its darkest Lum above the teeth 73): a column of the upper row HOLDS A SEAM when a
+px of its band has Lum under seamUnderLum. The bar is the copy's own count of such columns by the same steps (0): a
+tier is met when it holds no more columns with a seam than the copy. The seam's px and its mean height over the columns
+that hold it stand beside it with no bar.
+
 In the copy there is no paint: the upper row's px are the px of low colour (red less blue under teethRedLessBlueUnder,
 least of the three over teethLeastOver) inside the box copyUpperRowBox of the copy's own px; every other px of the band
 is taken as skin. Writes "zero +changes" only when git status is empty.
@@ -21,7 +27,7 @@ is taken as skin. Writes "zero +changes" only when git status is empty.
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
-K = {"bandShareOfTheRowsWidth": 0.06, "litShare": 0.6, "darkUnderLum": 25, "teethRedLessBlueUnder": 45, "teethLeastOver": 95, "copyUpperRowBox": [540, 535, 690, 582], "cut": [400, 330, 880, 690], "paintSkin": [208, 191, 191]}
+K = {"bandShareOfTheRowsWidth": 0.06, "litShare": 0.6, "darkUnderLum": 25, "seamUnderLum": 40, "teethRedLessBlueUnder": 45, "teethLeastOver": 95, "copyUpperRowBox": [540, 535, 690, 582], "cut": [400, 330, 880, 690], "paintSkin": [208, 191, 191]}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -41,14 +47,14 @@ def read(row, skin, L):
     tops = {int(x): int(np.nonzero(row[:, x])[0].min()) for x in cols}
     far = [L[y, x] for x, t in tops.items() for y in range(max(t - 4 * H, 0), max(t - 2 * H, 0)) if skin[y, x]]
     lit = float(np.median(far)) if far else 0.0; level = K["litShare"] * lit
-    band = show = 0; gaps = []; darkCols = 0
+    band = show = 0; gaps = []; darkCols = 0; seamCols = seamPx = 0
     for x, t in tops.items():
         ys = np.arange(max(t - H, 0), t); band += len(ys); ok = skin[ys, x] & (L[ys, x] >= level); show += int(ok.sum())
         up = np.arange(t - 1, max(t - 4 * H, 0) - 1, -1); first = np.nonzero(skin[up, x] & (L[up, x] >= level))[0]
-        gaps.append(int(first[0]) if len(first) else len(up)); darkCols += int((L[ys, x] < K["darkUnderLum"]).any())
+        gaps.append(int(first[0]) if len(first) else len(up)); darkCols += int((L[ys, x] < K["darkUnderLum"]).any()); sm = int((L[ys, x] < K["seamUnderLum"]).sum()); seamCols += int(sm > 0); seamPx += sm
     return {"columnsWithTheUpperRow": len(cols), "theUpperRowsWidthPx": width, "bandTallPx": H, "litLevelLum": round(lit, 1), "bandPx": band, "upperLipShowingPx": show, "share": round(show / band, 3),
             "pxFromTheTeethsTopToTheFirstUpperLipShowing": {"mean": round(float(np.mean(gaps)), 2), "greatest": int(max(gaps)), "meanAsAShareOfTheRowsWidth": round(float(np.mean(gaps)) / width, 4)},
-            "columnsWithAPxUnderLum25InTheBand": darkCols, "leastLumInTheBand": round(float(min(L[max(t - H, 0):t, x].min() for x, t in tops.items())), 1)}
+            "columnsWithASeam": seamCols, "seamPx": seamPx, "seamPxMeanOverTheColumnsThatHoldIt": round(seamPx / seamCols, 2) if seamCols else 0.0, "columnsWithAPxUnderLum25InTheBand": darkCols, "leastLumInTheBand": round(float(min(L[max(t - H, 0):t, x].min() for x, t in tops.items())), 1)}
 
 
 def pair(work, tier):
@@ -70,11 +76,12 @@ if __name__ == "__main__":
     work, png, outp = sys.argv[1:4]
     C = copy(png); rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False,
                           "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
-                          "reads": K, "work": os.path.relpath(os.path.abspath(work), git("rev-parse", "--show-toplevel")), "theCopy": C, "barShare": C["share"], "tiers": {}}
+                          "reads": K, "work": os.path.relpath(os.path.abspath(work), git("rev-parse", "--show-toplevel")), "theCopy": C, "barShare": C["share"], "barColumnsWithASeam": C["columnsWithASeam"], "tiers": {}}
     bad = []
     for tier in ("film", "rough"):
         R = pair(work, tier); rec["tiers"][tier] = R
         if R is None or R["share"] < C["share"]: bad.append("%s: %s of the band is upper lip showing against the copy's %.3f" % (tier, "none" if R is None else "%.3f" % R["share"], C["share"]))
+        if R is None or R["columnsWithASeam"] > C["columnsWithASeam"]: bad.append("%s: %s of %s columns of the upper row hold a seam (a px under Lum %d in the band over the teeth) against the copy's %d of %d" % (tier, "no read" if R is None else R["columnsWithASeam"], "none" if R is None else R["columnsWithTheUpperRow"], K["seamUnderLum"], C["columnsWithASeam"], C["columnsWithTheUpperRow"]))
         print("upper_lip_row", tier, json.dumps(R))
     print("upper_lip_row the copy", json.dumps(C))
     rec["met"] = not bad; rec["notMet"] = bad
