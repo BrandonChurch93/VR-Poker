@@ -48,11 +48,14 @@ among them by the size of each one's own move at that point (a point in one list
 each part is divided by that shape's weight in face, so the step is whole where those shapes stand at face's weights,
 at any jawOpen, and nothing of it is laid where they are 0. share and laughJawOpen are not read then. jawOpen's list
 stays as it is. A point that is in none of the lists stays and is counted.
+ofTheStep (lead's B3730 (3): rough's opening fell with the whole step, so a smaller share comes first): the part of
+every point's come-down that is written, 1.0 the whole step as before, less than 1 the lip stops that far short of its
+own lowest edge.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None, "face": None, "into": None}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None, "face": None, "into": None, "ofTheStep": 1.0}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -129,7 +132,7 @@ def one(src, dst):
         fg2 = np.full(n, -np.inf); np.maximum.at(fg2, grp, floor); v1g = v1s[grp]                   # at jawOpen 1 the point stands at v1 + share * dy * uy: no lower than the teeth's edge + the leave
         cap = np.where(np.isfinite(fg2[grp]), np.minimum((fg2[grp] + C["notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM"] - v1g) / (C["share"] * uy), 0.0), -np.inf)
         capped = (dy < cap) & (np.arange(n) == grp); dy = np.maximum(dy, cap)
-    dy = dy[grp] * (part == 0)                                                                      # copies go with their place
+    dy = dy[grp] * (part == 0) * C["ofTheStep"]                                                     # copies go with their place; ofTheStep: the part of the whole come-down that is written
     want = np.abs(dy) > 1e-9
     if INTO:
         ls = [moves(k) for k in INTO]; assert all(l[0] is not None for l in ls), "a list in into is not sparse: not this tool's to change"
