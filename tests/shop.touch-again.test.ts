@@ -66,6 +66,8 @@ const nightLed = () => {
     const head = world.men.Donnie.head!;
     const said: { event: string; at: number }[] = [];
     const heardBefore = night.set.shop.heardByHands().length;
+    const soundsBefore = night.set.shop.engine().sounds.length;
+    const tickBefore = world.tick;
     /** For each tick played: whether the real wrist stood inside the shop's ball of his head, and the hands' speed of it. */
     const on: boolean[] = [];
     const speeds: number[] = [];
@@ -79,11 +81,18 @@ const nightLed = () => {
       for (const e of night.set.shop.dispatchedEvents().slice(before)) if (e.event.startsWith("hands.")) said.push({ event: e.event, at: i });
     }
     // What the shop itself HEARD of a bare hand on a man (ShopSystem.heardByHands, "touch"): what touchesHeard gave,
-    // before the shop's engine answers it. The engine raises no second event for hair that is still messed up
-    // (MEASURED Dec 7, 2026, 6:22 PM MT: with TOUCH_AGAIN_SECONDS at 0.001 the second landing, 21 ticks after
-    // the first, raised no second hands.hair.donnie), so the events alone do not show what the shop heard.
+    // before the shop's engine answers it. And what the shop then asked to SOUND for it: the engine's own sound
+    // rows of id hair.ruffle from Donnie (ShopEngine.sounds), one for each act it was given.
+    // The events alone do not show a second act that comes soon: the shop's temper takes two acts of one event less
+    // than talk.betweenCausesSeconds apart as one act and raises no second event (src/shop/temper.ts,
+    // resolveTemperEvent, `debounced`; STATED by reading it), while the sound is asked for each time
+    // (src/shop/engine.ts, handOnMan). MEASURED Dec 7, 2026, 6:46 PM MT: with TOUCH_AGAIN_SECONDS at 0.001 the
+    // hand was off him 21 ticks, the shop heard a second ruffle 64 ticks after the first (ticks 40 and 104 of the
+    // row) and asked for the sound twice, and raised hands.hair.donnie once. 64 ticks is under the 90 of
+    // talk.betweenCausesSeconds (1.5 s).
     const heard = night.set.shop.heardByHands().slice(heardBefore).filter((h) => h.by === "touch").map((h) => h.what);
-    return { said, heard, on, speeds };
+    const rang = night.set.shop.engine().sounds.slice(soundsBefore).filter((s) => s.id === "hair.ruffle" && s.source === "Donnie").map((s) => s.tick - tickBefore);
+    return { said, heard, rang, on, speeds };
   };
   return { night, world, play };
 };
@@ -108,8 +117,8 @@ describe("a hand on a man: one landing is one act, and a hand at rest is heard w
     const head = world.men.Donnie.head!;
     return { crown: [head[0] - 0.02, head[1] + 0.1, head[2]] as Vec3, clear: [head[0] - 0.02, head[1] + 0.3, head[2]] as Vec3 };
   };
-  const told = (got: { said: { event: string; at: number }[]; heard: string[]; on: boolean[] }) =>
-    `the real wrist stood in the ball of his head on ${got.on.filter(Boolean).length} ticks, off it between on ${gapsOff(got.on).join(", ") || "no"} ticks; the shop heard of a bare hand: ${got.heard.join(", ") || "nothing"}; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.at}`).join("; ") || "nothing"}`;
+  const told = (got: { said: { event: string; at: number }[]; heard: string[]; rang: number[]; on: boolean[] }) =>
+    `the real wrist stood in the ball of his head on ${got.on.filter(Boolean).length} ticks, off it between on ${gapsOff(got.on).join(", ") || "no"} ticks; the shop heard of a bare hand: ${got.heard.join(", ") || "nothing"}; it asked for the sound hair.ruffle from Donnie ${got.rang.length} times${got.rang.length ? ` (ticks ${got.rang.join(", ")})` : ""}; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.at}`).join("; ") || "nothing"}`;
 
   it("a hand that rests on Donnie's crown, comes off him and is on him again inside half a second is ONE act: the shop hears one ruffle and raises hands.hair.donnie once", () => {
     const n = nightLed();
@@ -124,6 +133,7 @@ describe("a hand on a man: one landing is one act, and a hand at rest is heard w
     expect(gaps.length, told(got)).toBe(1);
     expect(gaps[0]!, told(got)).toBeGreaterThanOrEqual(5);
     expect(gaps[0]!, told(got)).toBeLessThan(0.5 * hz);
+    expect(got.rang.length, told(got)).toBe(1);
     expect(got.heard, told(got)).toEqual(["hair_ruffle.Donnie"]);
     expect(got.said.map((s) => s.event), told(got)).toEqual(["hands.hair.donnie"]);
   });
@@ -137,6 +147,7 @@ describe("a hand on a man: one landing is one act, and a hand at rest is heard w
     const gaps = gapsOff(got.on);
     expect(gaps.length, told(got)).toBe(1);
     expect(gaps[0]!, told(got)).toBeGreaterThanOrEqual(2 * hz);
+    expect(got.rang.length, told(got)).toBe(2);
     expect(got.heard, told(got)).toEqual(["hair_ruffle.Donnie", "hair_ruffle.Donnie"]);
     expect(got.said.map((s) => s.event), told(got)).toEqual(["hands.hair.donnie", "hands.hair.donnie"]);
   });
