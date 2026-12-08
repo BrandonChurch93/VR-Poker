@@ -10,7 +10,7 @@ import { makeHeadSum, type HeadSummed, type HeadSumOptions, type HeadTable } fro
 import { VINCE } from "../character";
 import arms from "./arms.json";
 import table from "./head.json";
-import { BOOK, CLIP_NAMES } from "./played";
+import { BOOK, CLIP_NAMES, playedFor } from "./played";
 
 export const HEAD_SUM = makeHeadSum({
   man: "Vince",
@@ -19,6 +19,7 @@ export const HEAD_SUM = makeHeadSum({
   names: CLIP_NAMES,
   chain: arms.chain,
   table: table as HeadTable,
+  clipOf: (action, variant) => playedFor(action, variant, CLIP_NAMES).name,
   sides: true,
   kept: true,
   breath: "own",
@@ -29,5 +30,7 @@ export const HEAD_SUM = makeHeadSum({
 export const HEAD_DRAWN_SIZE = HEAD_SUM.size;
 /** His head as drawn on `tick`. The face smooth, as the game's page draws it, unless `stepped` is given true. */
 export const headDrawnAt = (world: Readonly<World>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}): HeadSummed => HEAD_SUM.at(world, tick, c, o);
+/** For a row: the pose the sum lays on `tick` and how much of a laugh it lays over it. */
+export const headLaidAt = (world: Readonly<World>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}): { name: string; step: number; laugh: number } => HEAD_SUM.laidAt(world, tick, c, o);
 /** His head as drawn on the tick after `tick`, from the state of `tick` (a system that steps before the men reads it on its step to that tick). */
 export const headDrawnNextAt = (world: Readonly<World>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}): HeadSummed => HEAD_SUM.next(world, tick, c, o);

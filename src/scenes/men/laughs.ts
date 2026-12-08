@@ -178,3 +178,46 @@ export const laughOverOf = (s: Readonly<LaughSlice>, tick: number, k: number): L
 /** True on a tick the body laughs at its whole size: his action is the laugh, or the laugh is laid over his action whole. (What a reader of "the body's laugh" counts; the falling end is not counted.) */
 export const laughWholeAt = (s: Readonly<LaughSlice>, tick: number, k: number): boolean =>
   (s.action === "laugh" && tick < s.actionUntil) || laughOverOf(s, tick, k)?.size === 1;
+
+// WHAT A DRAWER LAYS OVER THE ACTION HE IS IN (src/scenes/men/laughover.ts lays it on the bones; kept here, where no
+// three.js is loaded, so that a man's system can sum his drawn head with it: src/scenes/men/headsum.ts).
+/** What a drawer reads of a man's slice for the overlay. */
+export interface OverBefore {
+  action: string;
+  variant: number;
+  since: number;
+  line?: string | null;
+  lineSince?: number;
+}
+export interface OverSlice extends LaughSlice {
+  before: OverBefore | null;
+}
+
+export interface LaidOver {
+  name: string;
+  step: number;
+  size: number;
+  /** True: past the clip's last step its last step is held (the laugh he was in goes on and ends); else the clip goes round. */
+  held?: boolean;
+}
+
+/**
+ * What a drawer lays on a tick; null: nothing. The clip and its step go on from the laugh he was in where the
+ * action before this one was this row's laugh (the laugh's end, B1581 (3); a laugh the game's action cut); where
+ * it was not (an action of the game held him from before the row's first beat, B1581 (2)) the clip is picked by
+ * the row's first tick and its steps are counted from the step the laugh would have begun on.
+ */
+export const laidOverOf = (s: Readonly<OverSlice>, tick: number, k: number, clipOf: (variant: number, was: Readonly<OverBefore> | null) => string | null): LaidOver | null => {
+  const over = laughOverOf(s, tick, k);
+  if (!over) return null;
+  // The laugh he was in under this line: begun on the row's own beat, or sooner by the game's own reaction to
+  // the line (MEASURED seed 1987 tick 51684, D2.38 begun 51680: taken for another clip before this, Sal's head
+  // went 0.39 rad in one step at the laugh's end).
+  const was = s.before && s.before.action === "laugh" && s.before.since >= s.lineSince ? s.before : null;
+  // `clipOf` is given the laugh he was in: the drawer answers the clip that laugh played (a line's own act where
+  // the laugh began with its line: MEASURED the same night, Sal under D2.38 plays `sal.act.D2.38.1`; with the
+  // puppet's laugh clip laid in its place his head went 0.3897 rad in the step the game cut the laugh).
+  const name = clipOf(was ? was.variant : Math.floor(s.lineSince / k), was);
+  if (name === null) return null;
+  return was ? { name, step: Math.floor((Math.floor(tick / k) * k - was.since) / k), size: over.size, held: true } : { name, step: over.step, size: over.size };
+};
