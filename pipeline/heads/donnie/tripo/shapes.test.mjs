@@ -678,7 +678,11 @@ describe("Donnie's eyes at rest: the dark part of each eye is one whole piece (B
  * times) the lower and the upper lid's edge step under 1.3 px in every column and 0 px of an edge cross the ball, on both tiers at both
  * looks (held on the player; at his cards as the page shows it at frame 33), the page's own eye shapes. And B1824 (1): the shut eye stays
  * shut, 0 px of the whole-ball marked copy's ball showing at eyeBlink 1 from the same seat. lid_page_rows.py writes
- * lid_edge_on_the_page_26_3.json from the stills (lid_edge.py --step 1.3; pupil_mark.py --whole-ball's counting copy). The row at 17
+ * lid_edge_on_the_page_26_3.json from the stills (lid_edge.py --step 1.3; pupil_mark.py --whole-ball's counting copy). B3884 (5): at the
+ * look held on the player the reader is lid_edge_lamp_left_out.py, lid_edge.py's copy that leaves the lamp highlight's px out of the
+ * edge find (MEASURED on rough 0ede6f9a and film 96e49972: lid_edge.py read the highlight's rim as the upper lid's edge, 3.0 and 2.0 px,
+ * where the trace and the copy read 1.0; at the rough head's laugh the copy finds the lower lid's step lid_edge.py finds, same column,
+ * same crossed px; second_builder/held_look_readers_side_by_side_lamp_left_out.json). The bar is the same. The row at 17
  * degrees above stands as it was read; these are the rows a change of the lids is held to. Every reading must be of this very head file.
  * The rows do not say how the eye looks.
  * B3884 (4), two cases for the rows that count px the software drawer alone draws (MEASURED on rough 0ede6f9a: at the look at his cards

@@ -1,13 +1,15 @@
-"""lid_page_rows.py: the lids' rows at 26.3 degrees upright from the seat, put together for the head's test (runs lid_edge.py; numpy, PIL).
+"""lid_page_rows.py: the lids' rows at 26.3 degrees upright from the seat, put together for the head's test (runs lid_edge.py and lid_edge_lamp_left_out.py; numpy, PIL).
 
     python3 lid_page_rows.py --tier film --mark-report wb.film.json [--held NAMED.png,MARKED.png] [--cards NAMED.png,MARKED.png]
                              [--blink NAMED.png,MARKED.png] --out lid_edge_on_the_page_26_3.json
 
 One tier a call; the json keeps the other tier and the parts not given again only while they are of the same head file. Every still
 carries its record and must have been drawn with the number 26.3 handed to the page's camera (the lead's 3x, B1814 (2)) and 0 changed files.
-  held    the look held on the player (ring_still.mjs, the page's own eye shapes): lid_edge.py --step 1.3 on the head file's still and
-          its whole-ball marked copy's still.
-  cards   the look at his cards as the page shows it (seat_pair.mjs --page-eye-look, frame 33): the same reading.
+  held    the look held on the player (ring_still.mjs, the page's own eye shapes): lid_edge_lamp_left_out.py --step 1.3 on the head
+          file's still and its whole-ball marked copy's still (B3884 (5): lid_edge.py's copy that leaves the lamp highlight's px out
+          of the edge find; lid_edge.py read the highlight's rim as the upper lid's edge at this look, 3.0 and 2.0 px where the trace
+          reads 1.0; second_builder/held_look_readers_side_by_side_lamp_left_out.json).
+  cards   the look at his cards as the page shows it (seat_pair.mjs --page-eye-look, frame 33): lid_edge.py --step 1.3, the same way.
   blink   the head file and its whole-ball marked copy at eyeBlinkLeft 1 and eyeBlinkRight 1 alone, the balls at rest (seat_pair.mjs
           --eyes-at-rest, frame 33, no other eye shape), one call so both stand in one pose: the pixels where the marked copy's still
           stands over 40 from the head file's still in a channel, inside the two eyes' boxes of the cards reading grown by 12 px on
@@ -30,9 +32,9 @@ a = ap.parse_args(); here = os.path.dirname(os.path.abspath(__file__)); sha = la
 doc = json.load(open(a.out)) if os.path.exists(a.out) else dict(tool='pipeline/heads/donnie/tripo/lid_page_rows.py', what='the lids at 26.3 degrees upright from the seat (the number 26.3 handed to setCamera, 3.0 times): the look held on the player, the look at his cards at frame 33, and eyeBlink 1; the page\'s own eye shapes at the two looks', tiers={})
 row = doc['tiers'].get(a.tier, {})
 if row.get('headSha256') != M['readSha256']: row = dict(headSha256=M['readSha256'], markedCopySha256=M['sha256'])
-def edge(pair):
+def edge(pair, reader='lid_edge.py'):
     named, marked = pair.split(','); tmp = '/tmp/lid_page_rows.%d.json' % os.getpid()
-    p = subprocess.run([sys.executable, os.path.join(here, 'lid_edge.py'), named, marked, '--mark-report', a.mark_report, '--step', '1.3', '--report', tmp], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, os.path.join(here, reader), named, marked, '--mark-report', a.mark_report, '--step', '1.3', '--report', tmp], capture_output=True, text=True)
     assert p.returncode == 0, p.stderr[-600:]; r = json.load(open(tmp)); os.remove(tmp)
     assert abs(r['camera']['fovDeg'] - 26.3) < 1e-6, 'the still was not drawn at 26.3'
     from scipy import ndimage
@@ -43,7 +45,7 @@ def edge(pair):
     sp = (np.abs(K - N).max(2) > 40) & (red(K) > red(N) + 40) & ~ndimage.binary_dilation(ball, structure=np.ones((3, 3))); m = np.zeros_like(sp); m[box[1]:box[3] + 1, box[0]:box[2] + 1] = True; sp &= m
     ys, xs = np.nonzero(sp); r['ballSeenAwayFromTheOpening'] = dict(boxPx=box, px=int(sp.sum()), at=[dict(px=[int(x), int(y)], lumaInTheHeadFilesStill=int(round(float(N[y, x] @ np.array([0.2126, 0.7152, 0.0722]))))) for x, y in zip(xs, ys)][:40])
     return r
-if a.held: row['held'] = edge(a.held)
+if a.held: row['held'] = edge(a.held, 'lid_edge_lamp_left_out.py')
 if a.cards: row['cards'] = edge(a.cards)
 if a.blink:
     assert 'cards' in row, 'the cards reading comes first'; named, marked = a.blink.split(','); rn, rec = json.load(open(named + '.record.json')), json.load(open(marked + '.record.json')); c = row['cards']
