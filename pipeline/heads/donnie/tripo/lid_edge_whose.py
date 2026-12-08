@@ -17,7 +17,7 @@ def beside(x, y):
     d = p['drawnByThatRule']; b = [h['mmBehindTheNearest'] for h in p['behindIt'] if h['draw'] == a.ball]
     return dict(row=y, drawn=None if d is None else d['draw'], triangleRow=None if d is None else d['triangleRow'], ballOnTheRayBehindIt=bool(b), ballMmBehindIt=min(b) if b else None)
 for x in xs:
-    rows = [y for y in ys if px[(x, y)]['drawnByThatRule'] and px[(x, y)]['drawnByThatRule']['draw'] == a.ball]
+    rows = [y for y in ys if (x, y) in px and px[(x, y)]['drawnByThatRule'] and px[(x, y)]['drawnByThatRule']['draw'] == a.ball]
     if len(rows) < 3: continue
     cols.append(dict(column=x, highestBallRow=min(rows), lowestBallRow=max(rows), justOver=beside(x, min(rows) - 1), justUnder=beside(x, max(rows) + 1)))
 own = lambda k: [c['column'] for c in cols if not c[k].get('outsideTheTracedBox') and not c[k]['ballOnTheRayBehindIt']]
