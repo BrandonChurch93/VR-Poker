@@ -28,6 +28,17 @@
 // had them on that tick: DRAWN below, copied from the record beside the still of
 // pipeline/look/bench/hands_tools/head_press.mjs (rough, 1360x765, the heads' tree, held tick 399).
 //
+// THE BAND'S TURN AT THE ELBOW (the lead's B3313 (2), Dec 8, 2026). With the sleeve drawn on to the player's shoulder
+// (trial 37bc5bda) the forearm still ran to the solved elbow, which is kept under the player's eyes: below a wrist at
+// a man's brow it stood upright before his face, and the piece to the shoulder bent away from it at the elbow
+// (MEASURED on sheet m152's stills, 12:21 AM MT). HELD HERE, red by name until the far reach is straight:
+//   (c) on that tick the upper piece's line stands no more than 1 degree off the forearm's (armAimDrawn).
+// PRINTED, no bar yet: the band's share of the seat's picture, read as the rings above joined pair by pair (each
+// ring SLEEVE.endHalfWideM by SLEEVE.endHalfDeepM, the cloth's width at its end, wider than the cloth nearer the
+// wrist: the share reads high for that; a pair with a point less than 0.05 m ahead of the eyes is left out: the
+// share reads low for that), on a grid of 272 by 153, beside the approved pictures' sleeves, 2.9% and 1.4% (STATED
+// by the lead, B3313).
+//
 // What this file does not read: the hand's skin that shows from the seat (the lead's (b): a count of pixels, printed
 // by pipeline/look/bench/hands_tools on a drawn still), and whether a man's head hides the sleeve.
 import { describe, expect, it } from "vitest";
@@ -36,7 +47,7 @@ import { config } from "../src/core/config";
 import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { qConj, rot } from "../src/hands/math";
 import type { Solid } from "../src/hands/port";
-import { SLEEVE, armEnd, type ArmPose } from "../src/hands/sleeve";
+import { SLEEVE, armAimDrawn, armEnd, type ArmPose } from "../src/hands/sleeve";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
@@ -91,7 +102,7 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
   it.each([
     ["no head drawn (the night as node has it)", false],
     ["his head and the wrist as the browser drew them", true],
-  ] as const)("the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399, %s: no point of the sleeve's thinned stretch is in the seat's picture, in the box of his head or anywhere", async (_name, drawn) => {
+  ] as const)("the open hand pressed 30 mm into Sal's crown and held, seed 1987, held tick 399, %s: no point of the sleeve's thinned stretch is in the seat's picture, in the box of his head or anywhere, and the band turns 1 degree or less at the elbow", async (_name, drawn) => {
     await readTheList();
     const night = startNight({ preset: "night.later", seed: 1987 });
     const world = night.engine.world as World;
@@ -158,6 +169,42 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
       if (armEnd("right", wrist, config, 24, z, was).rim.every((p) => !shows(inFrame(world, p)))) leaves = z;
     }
     const cap = armEnd("right", wrist, config, 24, SLEEVE.endM, was);
+    // (c) the band's turn at the elbow, and the band's share of the picture
+    const aim = armAimDrawn("right", wrist, was);
+    const l1 = rot(aim.forearm.q, [0, 0, 1]), l2 = rot(aim.upper.q, [0, 0, 1]);
+    const turnDeg = (Math.acos(Math.max(-1, Math.min(1, l1[0] * l2[0] + l1[1] * l2[1] + l1[2] * l2[2]))) * 180) / Math.PI;
+    const GW = 272, GH = 153;
+    const cells = new Uint8Array(GW * GH);
+    let ringBefore: { x: number; y: number }[] | null = null;
+    for (let z = 0; z <= SLEEVE.endM + 1e-9; z += 0.005) {
+      const fs = armEnd("right", wrist, config, 24, z, was).rim.map((p) => inFrame(world, p));
+      const ring = fs.every((f) => f.ahead >= 0.05) ? fs.map((f) => ({ x: ((f.x + 1) / 2) * GW, y: ((1 - f.y) / 2) * GH })) : null;
+      if (ring && ringBefore) {
+        // the hull of the two rings, and the cells whose middle lies in it
+        const pts = [...ring, ...ringBefore].sort((u, v) => u.x - v.x || u.y - v.y);
+        const turnOf = (o: { x: number; y: number }, u: { x: number; y: number }, v: { x: number; y: number }) => (u.x - o.x) * (v.y - o.y) - (u.y - o.y) * (v.x - o.x);
+        const half = (list: { x: number; y: number }[]) => {
+          const h: { x: number; y: number }[] = [];
+          for (const q of list) {
+            while (h.length >= 2 && turnOf(h[h.length - 2]!, h[h.length - 1]!, q) <= 0) h.pop();
+            h.push(q);
+          }
+          h.pop();
+          return h;
+        };
+        const hull = [...half(pts), ...half([...pts].reverse())];
+        const x0 = Math.max(0, Math.floor(Math.min(...hull.map((q) => q.x)))), x1 = Math.min(GW - 1, Math.ceil(Math.max(...hull.map((q) => q.x))));
+        const y0 = Math.max(0, Math.floor(Math.min(...hull.map((q) => q.y)))), y1 = Math.min(GH - 1, Math.ceil(Math.max(...hull.map((q) => q.y))));
+        for (let gy = y0; gy <= y1; gy++) {
+          for (let gx = x0; gx <= x1; gx++) {
+            const c = { x: gx + 0.5, y: gy + 0.5 };
+            if (hull.every((q, i) => turnOf(q, hull[(i + 1) % hull.length]!, c) >= 0)) cells[gy * GW + gx] = 1;
+          }
+        }
+      }
+      ringBefore = ring;
+    }
+    const sharePct = (cells.reduce((sum, v) => sum + v, 0) / (GW * GH)) * 100;
     const capAt = inFrame(world, cap.middle);
     console.log(
       `[sleeve-reach] the crown, seed 1987, held tick 399 (${drawn ? "his head and the wrist as drawn in the browser" : `no head drawn, the solid ${b.q && b.half ? "an ellipsoid" : "a ball"}`}): the wrist ${far(at.p, eye).toFixed(3)} m from the eyes, the sleeve ${SLEEVE.endM} m long; ` +
@@ -165,7 +212,9 @@ describe("the sleeve's end on a far reach, from the seat (the lead's B3258 (2))"
         `the end cap's middle at x ${capAt.x.toFixed(3)}, y ${capAt.y.toFixed(3)}, ${capAt.ahead.toFixed(3)} m ahead of the eyes, ${far(cap.middle, eye).toFixed(3)} m from them; ` +
         `the first ring from the cuff with no point in the picture: ${Number.isNaN(leaves) ? "none (the band ends inside the picture)" : `${leaves.toFixed(2)} m up the built sleeve`}`,
     );
+    console.log(`[sleeve-reach] the same tick (${drawn ? "as drawn in the browser" : "no head drawn"}): the upper piece's line ${turnDeg.toFixed(2)} degrees off the forearm's at the elbow (drawn ${(aim.stretch ?? 1).toFixed(2)} times its built length); the band's share of the seat's picture ${sharePct.toFixed(1)}% (approved sleeves 2.9% and 1.4%; no bar)`);
     expect(inBox, "points of the sleeve's thinned stretch in the seat's picture inside the box of his head (NOT MET until the sleeve reaches the picture's edge)").toBe(0);
     expect(inPicture, "points of the sleeve's thinned stretch in the seat's picture (NOT MET until the band runs unbroken from the cuff to the picture's edge)").toBe(0);
+    expect(turnDeg, "the upper piece's line off the forearm's at the elbow on this far reach, degrees (NOT MET until the far reach is straight)").toBeLessThanOrEqual(1);
   });
 });
