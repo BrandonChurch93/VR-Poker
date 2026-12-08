@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "film",
  "in": "sal-head.film.glb",
- "inSha256": "6bd114dee70c2b4e6221578b8999409e53ed3db55fb051725b18c5d6b0cbbbb7",
- "inFromCommit": "8988bf209ff1ade74d45a9a0a41d8da4b3f612e0",
+ "inSha256": "2477a821c91e08f7a87d22dae6f06784f0b764ee9fe303338953e4e4371b2857",
+ "inFromCommit": "156c8682fb8e909fe679d732ea5d68415578bf25",
  "before": {
   "triangles": 51778,
   "points": 37534,
@@ -819,14 +819,14 @@
   "share": 1.0,
   "points": 71,
   "meanLinear": [
-   0.5029,
-   0.1955,
-   0.161
+   0.5043,
+   0.1951,
+   0.1616
   ],
   "darkestLinear": [
-   0.3712,
-   0.1195,
-   0.0953
+   0.3813,
+   0.1221,
+   0.0976
   ],
   "palestLinear": [
    0.624,
@@ -915,7 +915,7 @@
  "after": {
   "triangles": 49288,
   "points": 26221,
-  "bytes": 5344872,
+  "bytes": 5375420,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,
