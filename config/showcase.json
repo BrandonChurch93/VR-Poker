@@ -764,7 +764,8 @@
       ],
       "extras": {
         "Sal": [
-          "sal_cigarClench"
+          "sal_cigarClench",
+          "sal_laughUpperLip"
         ],
         "Vince": [
           "vince_toothpickBite"
