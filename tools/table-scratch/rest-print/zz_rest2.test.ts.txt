@@ -1,0 +1,132 @@
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { qAxis, qMul } from "../src/scenes/table/kinds";
+import { startNight } from "../src/capture/worldtake";
+
+const clock = clockNumbers();
+type Drawn = { p: Vec3; q: Quat; halfM: Vec3; radiusM: number };
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const ix = w * v[0] + y * v[2] - z * v[1], iy = w * v[1] + z * v[0] - x * v[2], iz = w * v[2] + x * v[1] - y * v[0], iw = -x * v[0] - y * v[1] - z * v[2];
+  return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x];
+};
+const skinOf = (d: Drawn): Vec3[] => {
+  const skin: Vec3[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+    for (let j = 0; j < 120; j++) {
+      const lon = (2 * Math.PI * j) / 120;
+      const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+    }
+  }
+  return skin;
+};
+const lowestOver = (skin: Vec3[], r: number): number => { let low = Infinity; for (const s of skin) if (s[0] * s[0] + s[2] * s[2] <= r * r && s[1] < low) low = s[1]; return low; };
+const MEN3 = ["Sal", "Vince", "Donnie"] as const;
+const FELT_R = TABLE.radius - 0.083;
+const HALF: Vec3 = [0.137, 0.1892, 0.1687];
+const SEAT = SEATS.Vince.at;
+const ACROSS = qAxis([0, 1, 0], Math.PI / 2) as Quat;
+const LEANING: Drawn = { p: [SEAT[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEAT[1] + 0.296 * SEATS.Vince.facing[1]], q: qMul(qAxis([0, 0, 1], (-25 * Math.PI) / 180), ACROSS) as Quat, halfM: HALF, radiusM: HALF[0] };
+const turnTo = (man: (typeof MEN3)[number]) => Math.atan2(-SEATS[man].facing[1], SEATS[man].facing[0]);
+const flatTurned = (a: number, x: number, z: number): [number, number] => [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
+const leaningOf = (man: (typeof MEN3)[number]): Drawn => { const a = turnTo(man); const at = flatTurned(a, LEANING.p[0], LEANING.p[2]); return { p: [at[0], LEANING.p[1], at[1]], q: qMul(qAxis([0, 1, 0], a), LEANING.q) as Quat, halfM: HALF, radiusM: HALF[0] }; };
+
+const one = (heads: Drawn[], skins: Vec3[][], kind: string, at: [number, number], ext: boolean) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  MEN3.forEach((name, k) => ((world.men[name] as unknown as { headDrawn?: Drawn }).headDrawn = heads[k]));
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  step(3);
+  const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+  if (!t) return null;
+  const home: [number, number] = [t.p[0], t.p[2]];
+  if (ext) makeThing(world.things, "extinguisher", [(at[0] + home[0]) / 2, TABLE.feltY + kindOf("extinguisher").size[1] / 2, (at[1] + home[1]) / 2], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "extinguisher" } });
+  step(5);
+  const o = HAND.gripOffset;
+  const from: Vec3 = [at[0], TABLE.feltY + kindOf(kind).size[1] / 2 + 0.03, at[1]];
+  world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  step(20);
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  let inHead = 0, meets = 0, onRest = 0, top = 0, went = 0;
+  for (let i = 0; i < 500; i++) {
+    step(1);
+    const tries = Number(t.data.letGoTries ?? 0);
+    if (tries > went) went = tries;
+    if (!(t.data.path && tries >= 1)) { if (i > 150 && t.asleep && !t.data.letGo) break; continue; }
+    onRest++;
+    const half = halfOf(t), r = radiusOf(t);
+    if (t.p[1] + half > top) top = t.p[1] + half;
+    let mid1 = false, skin1 = false;
+    for (let k = 0; k < heads.length; k++) {
+      const d = heads[k]!;
+      const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const a = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+      if (a < 1) mid1 = true;
+      else if (!skin1 && a < 4 && skins[k]!.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) skin1 = true;
+    }
+    if (mid1) inHead++;
+    if (mid1 || skin1) meets++;
+  }
+  return { inHead, meets, onRest, top, went, endHome: Math.hypot(t.p[0] - home[0], t.p[2] - home[1]) };
+};
+
+describe("zz", () => {
+  it("rest2", () => {
+    const out: string[] = [];
+    // The night's own heads: each man's at the tick his skin was lowest over the table.
+    const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: true });
+    const lowest: (Drawn | null)[] = [null, null, null];
+    const lowY = [Infinity, Infinity, Infinity];
+    const under = [0, 0, 0];
+    for (let i = 0; i < 7200; i++) {
+      n.engine.step(1);
+      MEN3.forEach((man, k) => {
+        const d = (n.engine.world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+        if (!d) return;
+        // A cheap floor first: its middle less its tallest half.
+        if (d.p[1] - Math.max(...d.halfM) > lowY[k]! && d.p[1] - Math.max(...d.halfM) > 1.17) return;
+        const y = lowestOver(skinOf(d), TABLE.radius);
+        if (y < 1.17) under[k]!++;
+        if (y < lowY[k]!) { lowY[k] = y; lowest[k] = { p: [d.p[0], d.p[1], d.p[2]], q: [d.q[0], d.q[1], d.q[2], d.q[3]], halfM: [d.halfM[0], d.halfM[1], d.halfM[2]], radiusM: d.halfM[0] }; }
+      });
+    }
+    out.push(`the night's heads at their lowest over the table (7200 ticks, seed ${config.seed}): ${MEN3.map((m, k) => `${m} ${lowY[k]!.toFixed(3)} m, middle (${lowest[k]!.p.map((v) => v.toFixed(3)).join(", ")}), half (${lowest[k]!.halfM.map((v) => v.toFixed(3)).join(", ")}), ticks with skin over the table under 1.17 m: ${under[k]}`).join("; ")}`);
+    const sets: [string, Drawn[]][] = [["the rows' leaning heads", MEN3.map((m) => leaningOf(m))], ["the night's heads at their lowest", lowest as Drawn[]]];
+    for (const [name, heads] of sets) {
+      const skins = heads.map(skinOf);
+      out.push(name);
+      for (const ext of [false, true]) for (const kind of ["glass", "house_card", "ranking_card", "keys", "roll"]) {
+        let worlds = 0, wentOn = 0, withHead = 0, worstIn = 0, worstMeets = 0, top = 0, notHome = 0;
+        const lines: string[] = [];
+        for (const man of MEN3) {
+          const b = Math.atan2(SEATS[man].at[1], SEATS[man].at[0]);
+          for (const da of [-30, -20, -10, 0, 10, 20, 30]) for (const r of [0.44, 0.5]) {
+            const a = b + (da * Math.PI) / 180;
+            const g = one(heads, skins, kind, [Math.cos(a) * r, Math.sin(a) * r], ext);
+            if (!g) continue;
+            worlds++;
+            if (g.onRest > 0) wentOn++;
+            if (g.top > top) top = g.top;
+            if (g.onRest > 0 && g.endHome > 0.01) notHome++;
+            if (g.meets > 0) { withHead++; lines.push(`${man} ${da} deg ${r} m: ${g.inHead} in / ${g.meets} skin / top ${g.top.toFixed(3)}`); }
+            worstIn = Math.max(worstIn, g.inHead);
+            worstMeets = Math.max(worstMeets, g.meets);
+          }
+        }
+        out.push(`  ${kind}${ext ? ", an extinguisher standing half way home" : ""}: ${worlds} places, ${wentOn} went on by the rest step, highest top on such a way ${top.toFixed(3)} m, not at home after ${notHome}; places that met a head ${withHead}, most ticks middle in a head ${worstIn}, skin in outline ${worstMeets}${lines.length ? "\n      " + lines.slice(0, 8).join("\n      ") : ""}`);
+      }
+    }
+    console.log("ZZREST2\n" + out.join("\n"));
+  }, 900000);
+});

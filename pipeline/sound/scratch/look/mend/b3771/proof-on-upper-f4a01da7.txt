@@ -1,0 +1,6 @@
+tsc exit 0 in 4 s
+table.dealjoin: vitest exit 0, 8:46:49 AM to 8:48:15 AM MT, 86 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 84.78s (transform 1.89s, setup 0ms, import 2.40s, tests 82.22s, environment 0ms); unhandled: 0 | free 5342 MiB
+shop.economy-stress: vitest exit 0, 8:48:15 AM to 8:49:47 AM MT, 92 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 91.25s (transform 2.05s, setup 0ms, import 2.70s, tests 88.36s, environment 0ms); unhandled: 0 | free 5342 MiB
+hands.playthrough: vitest exit 0, 8:49:47 AM to 8:50:58 AM MT, 71 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 69.89s (transform 1.79s, setup 0ms, import 2.25s, tests 67.46s, environment 0ms); unhandled: 0 | free 5342 MiB
+my nine: vitest exit 0, 8:50:58 AM to 8:53:49 AM MT, 171 s |  Test Files 9 passed (9); Tests 123 passed (123); Duration 169.14s (transform 3.72s, setup 0ms, import 32.90s, tests 177.81s, environment 1ms); unhandled: 0
+played.mjs --check exit 0

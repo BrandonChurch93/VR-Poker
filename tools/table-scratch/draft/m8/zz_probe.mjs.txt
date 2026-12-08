@@ -1,0 +1,31 @@
+import { chromium } from "playwright";
+import { readFileSync, writeFileSync } from "node:fs";
+const d = JSON.parse(readFileSync("/tmp/draft/m8/hid_points.json", "utf8"));
+const seen = new Map();
+for (const r of d) seen.set(`${r.iu},${r.iv}`, [r.u, r.v]);
+const points = [];
+for (let iu = 0; iu <= 38; iu++) for (let iv = 0; iv <= 25; iv++) points.push([iu / 38, 1 - iv / 25]);
+const b = await chromium.launch();
+const page = await b.newPage();
+page.on("console", (m) => console.log("PAGE", m.text()));
+page.on("pageerror", (e) => console.log("ERR", e.message));
+await page.goto("http://127.0.0.1:5179/zz_probe.html");
+await page.waitForFunction("window.ready === true", null, { timeout: 60000 });
+const out = await page.evaluate((pts) => window.probe(pts), points);
+for (const [k, v] of Object.entries(out.pngs)) writeFileSync(`/tmp/draft/m8/face_${k.replace(/\W+/g, "_")}.png`, Buffer.from(v.split(",")[1], "base64"));
+delete out.pngs;
+
+const g = [196, 178, 141];
+const mask = {};
+let k = 0;
+for (let iu = 0; iu <= 38; iu++) for (let iv = 0; iv <= 25; iv++) {
+  const cols = new Set();
+  let not = 0, far = 0;
+  for (const f of out.faces) { const r = f.read[k]; if (!r.ground) { not++; cols.add(r.rgba.slice(0, 3).join(",")); if (Math.max(...r.rgba.slice(0, 3).map((c, i) => Math.abs(c - g[i]))) > 12) far++; } }
+  mask[`${iu},${iv}`] = { not, far, cols: [...cols].slice(0, 4) };
+  k++;
+}
+writeFileSync("/tmp/draft/m8/print_mask.json", JSON.stringify(mask));
+const all = Object.values(mask);
+console.log("points", all.length, "not ground on some face", all.filter((m) => m.not > 0).length, "on all 30", all.filter((m) => m.not === 30).length, "far from ground on some", all.filter((m) => m.far > 0).length);
+await b.close();

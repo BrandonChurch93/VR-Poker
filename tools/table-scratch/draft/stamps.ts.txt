@@ -1,0 +1,39 @@
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+const want: Record<string, string> = { gather: "gather the cards", pot: "pull in the pot" };
+const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+const world = night.engine.world as any;
+// groups: seat|kind|first -> info
+const groups = new Map<string, any>();
+const hist: Record<string, { tick: number; action: string; since: number }[]> = { Sal: [], Vince: [], Donnie: [] };
+while (!world.game.over && world.tick < 400000) {
+  night.engine.step(1);
+  for (const m of ["Sal", "Vince", "Donnie"]) {
+    const s = world.men[m];
+    const h = hist[m];
+    if (!h.length || h[h.length - 1].since !== s.actionSince || h[h.length - 1].action !== s.action) h.push({ tick: world.tick, action: s.action, since: s.actionSince });
+  }
+  for (const t of world.things.list) {
+    const d = t.data;
+    if (typeof d.mvSeat !== "string") continue;
+    const key = `${d.mvSeat}|${d.mvKind}|${d.mvFirst}`;
+    let g = groups.get(key);
+    if (!g) groups.set(key, (g = { seat: d.mvSeat, kind: d.mvKind, first: d.mvFirst, n: 0, ids: new Set(), action: null, since: null, known: null }));
+    g.ids.add(t.id);
+    if (typeof d.mvSince === "number" && g.action === null) { g.action = d.mvAction; g.since = d.mvSince; g.known = d.mvKnown; }
+  }
+}
+for (const g of groups.values()) {
+  if (g.seat !== "Sal" || (g.kind !== "gather" && g.kind !== "pot")) continue;
+  const h = hist.Sal.filter((x) => x.since >= g.first - 400 && x.since <= g.first + 200);
+  console.log(`Sal ${g.kind} first ${g.first} things ${g.ids.size} stamped "${g.action}" since ${g.since} known ${g.known}: ` + h.map((x) => `${x.action}@${x.since - g.first}`).join(", "));
+}
+const sum = new Map<string, number>();
+for (const g of groups.values()) {
+  const w = want[g.kind];
+  const h = hist[g.seat];
+  // when does he begin the wanted action near first (from first-60 to first+240)
+  const b = w ? h.find((x) => x.action === w && x.since >= g.first - 120 && x.since <= g.first + 240) : null;
+  const k = `${g.seat} ${g.kind}: stamped as "${g.action}"${w ? `; he begins "${w}" ${b ? (b.since - g.first < -8 ? "over 8 ticks before" : b.since - g.first <= 8 ? `within 8 ticks (${b.since - g.first})` : `${Math.round((b.since - g.first) / 10) * 10} ticks after`) : "never near"}` : ""}`;
+  sum.set(k, (sum.get(k) ?? 0) + 1);
+}
+for (const [k, v] of [...sum].sort()) console.log(v, k);

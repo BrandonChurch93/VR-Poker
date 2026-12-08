@@ -686,7 +686,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (gate.nightOver) engine.onNightEnd();
       // A take that has told its last stepped tick (takeEndsAt; the lead's B3633) ends the loops there instead, and
       // the gag's own length writes nothing: no stop and play pair in a take longer than its gag.
-      else if (takeLast !== null ? safeTick === takeLast : gag !== null && safeTick === gag.endsAt) engine.onGagEnd();
+      // At a gag's own length the boombox's hiss is stopped its fade sooner, so that its voice has ended on the
+      // gag's last tick (the lead's B3774 (4)): the engine is asked from that many ticks before the last tick on.
+      else if (takeLast !== null) {
+        if (safeTick === takeLast) engine.onGagEnd();
+      } else if (gag !== null && gag.endsAt !== null && safeTick <= gag.endsAt && gag.endsAt - safeTick <= engine.gagEndLeadTicks()) engine.onGagEnd(gag.endsAt - safeTick);
 
       // Take up the events raised before or during this tick. The game is given them on the next tick.
       dispatchNewEvents(safeTick);

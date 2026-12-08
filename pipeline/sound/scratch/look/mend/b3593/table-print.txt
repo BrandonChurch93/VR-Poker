@@ -1,0 +1,269 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../../../../tmp/look/mend/b3593/takes/use.boombox.play.whole.take.json
+Preset gag.use.boombox.play, seed 1987, 1560 ticks, 7,301,801 characters, made in 7.7 s with the page load.
+sha256 1388f4fc8b47506b6f4261eee0778949a4107528faee584370a783e73a38f39e
+use.boombox.play.loops: 2 rows of 44: tape.hiss, tape.hiss:stop
+use.boombox.play.loops+beds: 6 rows of 44: bed.room_tone, bed.fan_motor, bed.neon, bed.street, tape.hiss, tape.hiss:stop
+  the loop's row: {"tick":350,"action":"play","id":"tape.hiss","kind":"sound","at":[0.352,0.149,0.86],"source":"boombox","gain":1,"take":0,"rate":1,"loop":true,"key":"boombox.hiss","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":1559,"action":"stop","id":"tape.hiss","kind":"sound","at":[0.352,0.149,0.86],"source":"boombox","gain":1,"take":0,"rate":1,"loop":false,"key":"boombox.hiss","offsetTicks":0,"fadeTicks":3}
+=== use.boombox.play.loops page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.boombox.play.loops, seed 1987, 1560 ticks, 2 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -41.51 dB, right -35.95 dB of full scale, in tick 628 of the take, while these sounded: boombox.hiss.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -35.95 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 34.95 dB. Loudness of the whole render -48.1 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 35.85 dB. No sample over -1 dB (point 4): highest sample -35.951371 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.boombox.play.loops.s1987.json. 4.9 s.
+exit 0
+=== use.boombox.play.loops+beds page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.boombox.play.loops+beds, seed 1987, 1560 ticks, 6 sound rows, 5 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 5 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -24.63 dB, right -24.70 dB of full scale, in tick 1226 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, boombox.hiss.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -24.61 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 23.61 dB. Loudness of the whole render -36.7 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 24.51 dB. No sample over -1 dB (point 4): highest sample -24.630044 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.boombox.play.loops+beds.s1987.json. 5.3 s.
+exit 0
+=== use.boombox.play.whole page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.boombox.play, seed 1987, 1560 ticks, 44 sound rows, 24 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 42 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -1.78 dB, right -2.05 dB of full scale, in tick 1270 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, boombox.hiss, boombox.tape, line:Vince.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.73 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.73 dB. Loudness of the whole render -17.4 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 1.63 dB. No sample over -1 dB (point 4): highest sample -1.784360 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.boombox.play.s1987.json. 6.6 s.
+exit 0
+=== use.boombox.play.whole --no-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.boombox.play, seed 1987, 1560 ticks, 44 sound rows, 24 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 42 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -1.78 dB, right -2.05 dB of full scale, in tick 1269 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, boombox.hiss, boombox.tape, line:Vince.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.73 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.73 dB. Loudness of the whole render -17.4 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.boombox.play.s1987.noguard.json. 6.4 s.
+exit 0
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../../../../tmp/look/mend/b3593/takes/use.flare.strike.whole.take.json
+Preset gag.use.flare.strike, seed 1987, 2400 ticks, 8,977,502 characters, made in 8.0 s with the page load.
+sha256 d4af8674ac12eb1be30ac088fc1f76ce9ba7bf9127df0f4cd5bd31289e067ee9
+use.flare.strike.loops: 2 rows of 53: flare.burn, flare.burn:stop
+use.flare.strike.loops+beds: 6 rows of 53: bed.room_tone, bed.fan_motor, bed.neon, bed.street, flare.burn, flare.burn:stop
+  the loop's row: {"tick":350,"action":"play","id":"flare.burn","kind":"sound","at":[0.2,0.759,0.16],"source":"flare","gain":1,"take":0,"rate":1,"loop":true,"key":"flare.burn","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":1549,"action":"stop","id":"flare.burn","kind":"sound","at":[0.2,0.759,0.16],"source":"flare","gain":1,"take":0,"rate":1,"loop":false,"key":"flare.burn","offsetTicks":0,"fadeTicks":3}
+=== use.flare.strike.loops page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.flare.strike.loops, seed 1987, 2400 ticks, 2 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -26.83 dB, right -22.28 dB of full scale, in tick 1124 of the take, while these sounded: flare.burn.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -22.19 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 21.19 dB. Loudness of the whole render -38.6 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 22.09 dB. No sample over -1 dB (point 4): highest sample -22.278172 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.flare.strike.loops.s1987.json. 6.1 s.
+exit 0
+=== use.flare.strike.loops+beds page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.flare.strike.loops+beds, seed 1987, 2400 ticks, 6 sound rows, 5 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 5 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -24.51 dB, right -20.09 dB of full scale, in tick 1124 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, flare.burn.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -20.06 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 19.06 dB. Loudness of the whole render -35.7 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 19.96 dB. No sample over -1 dB (point 4): highest sample -20.089489 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.flare.strike.loops+beds.s1987.json. 6.1 s.
+exit 0
+=== use.flare.strike.whole page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.flare.strike, seed 1987, 2400 ticks, 53 sound rows, 23 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 52 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -1.36 dB, right -2.75 dB of full scale, in tick 1381 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, flare.burn, line:Vince, radio.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.29 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.29 dB. Loudness of the whole render -18 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 1.19 dB. No sample over -1 dB (point 4): highest sample -1.355734 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.flare.strike.s1987.json. 7.5 s.
+exit 0
+=== use.flare.strike.whole --no-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.flare.strike, seed 1987, 2400 ticks, 53 sound rows, 23 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 52 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -1.36 dB, right -2.75 dB of full scale, in tick 1380 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, flare.burn, line:Vince, radio.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.29 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.29 dB. Loudness of the whole render -18.1 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.flare.strike.s1987.noguard.json. 6.5 s.
+exit 0
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../../../../tmp/look/mend/b3593/takes/use.extinguisher.blast.sal.whole.take.json
+Preset gag.use.extinguisher.blast.sal, seed 1987, 1380 ticks, 7,320,726 characters, made in 6.6 s with the page load.
+sha256 6a38e0b7cda8bcf619acd8668d6802b2fb60e2484d6015dd3a2a13457d3cf8f6
+use.extinguisher.blast.sal.loops: 2 rows of 40: ext.blast, ext.blast:stop
+use.extinguisher.blast.sal.loops+beds: 6 rows of 40: bed.room_tone, bed.fan_motor, bed.neon, bed.street, ext.blast, ext.blast:stop
+  the loop's row: {"tick":411,"action":"play","id":"ext.blast","kind":"sound","at":[0.22,0.9299999999999999,0.13],"source":"extinguisher","gain":1,"take":0,"rate":1,"loop":true,"key":"ext.blast","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":532,"action":"stop","id":"ext.blast","kind":"sound","at":[0.22,0.9299999999999999,0.13],"source":"extinguisher","gain":1,"take":0,"rate":1,"loop":false,"key":"ext.blast","offsetTicks":0,"fadeTicks":3}
+=== use.extinguisher.blast.sal.loops page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.extinguisher.blast.sal.loops, seed 1987, 1380 ticks, 2 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.25 dB, right -1.53 dB of full scale, in tick 474 of the take, while these sounded: ext.blast.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.42 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.42 dB. Loudness of the whole render -12.2 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 1.32 dB. No sample over -1 dB (point 4): highest sample -1.528244 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.extinguisher.blast.sal.loops.s1987.json. 4.5 s.
+exit 0
+=== use.extinguisher.blast.sal.loops+beds page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.extinguisher.blast.sal.loops+beds, seed 1987, 1380 ticks, 6 sound rows, 5 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 5 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.48 dB, right -1.42 dB of full scale, in tick 474 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, ext.blast.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -1.31 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.31 dB. Loudness of the whole render -12.5 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 1.21 dB. No sample over -1 dB (point 4): highest sample -1.421243 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.extinguisher.blast.sal.loops+beds.s1987.json. 4.6 s.
+exit 0
+=== use.extinguisher.blast.sal.whole page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.extinguisher.blast.sal, seed 1987, 1380 ticks, 40 sound rows, 23 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 39 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.82 dB, right -2.75 dB of full scale, in tick 22 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -2.75 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 1.75 dB. Loudness of the whole render -17.3 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 2.65 dB. No sample over -1 dB (point 4): highest sample -2.752871 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.extinguisher.blast.sal.s1987.json. 6.0 s.
+exit 0
+=== use.extinguisher.blast.sal.whole --no-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.extinguisher.blast.sal, seed 1987, 1380 ticks, 40 sound rows, 23 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 39 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.82 dB, right -2.75 dB of full scale, in tick 21 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -2.75 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 1.75 dB. Loudness of the whole render -17.3 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.extinguisher.blast.sal.s1987.noguard.json. 5.4 s.
+exit 0
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../../../../tmp/look/mend/b3593/takes/use.clippers.mullet.donnie.whole.take.json
+Preset gag.use.clippers.mullet.donnie, seed 1987, 1680 ticks, 7,819,707 characters, made in 6.9 s with the page load.
+sha256 aada133504321f469e78cb8cbeec8b594954461dc21486add25ea3a42601ff3b
+use.clippers.mullet.donnie.loops: 4 rows of 47: clip.buzz, clip.cut, clip.cut:stop, clip.buzz:stop
+use.clippers.mullet.donnie.loops+beds: 8 rows of 47: bed.room_tone, bed.fan_motor, bed.neon, bed.street, clip.buzz, clip.cut, clip.cut:stop, clip.buzz:stop
+  the loop's row: {"tick":350,"action":"play","id":"clip.buzz","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":411,"action":"play","id":"clip.cut","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.cut","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":532,"action":"stop","id":"clip.cut","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.cut","offsetTicks":0,"fadeTicks":3}
+  the loop's row: {"tick":532,"action":"stop","id":"clip.buzz","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3}
+=== use.clippers.mullet.donnie.loops page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.clippers.mullet.donnie.loops, seed 1987, 1680 ticks, 4 sound rows, 2 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 2 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -30.22 dB, right -26.38 dB of full scale, in tick 458 of the take, while these sounded: clip.buzz, clip.cut.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -26.38 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 25.38 dB. Loudness of the whole render -37.3 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 26.28 dB. No sample over -1 dB (point 4): highest sample -26.384822 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.clippers.mullet.donnie.loops.s1987.json. 5.0 s.
+exit 0
+=== use.clippers.mullet.donnie.loops+beds page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.clippers.mullet.donnie.loops+beds, seed 1987, 1680 ticks, 8 sound rows, 6 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 6 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -24.99 dB, right -23.66 dB of full scale, in tick 458 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, clip.buzz, clip.cut.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -23.63 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 22.63 dB. Loudness of the whole render -36.6 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 23.53 dB. No sample over -1 dB (point 4): highest sample -23.657013 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.clippers.mullet.donnie.loops+beds.s1987.json. 5.0 s.
+exit 0
+=== use.clippers.mullet.donnie.whole page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.clippers.mullet.donnie, seed 1987, 1680 ticks, 47 sound rows, 25 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 45 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.35 dB, right -1.00 dB of full scale, in tick 892 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 1 holds, 0 ms, deepest -0.07 dB.
+True peak -1 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0 dB. Loudness of the whole render -17.2 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 0.90 dB. No sample over -1 dB (point 4): highest sample -1.000001 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.clippers.mullet.donnie.s1987.json. 6.4 s.
+exit 0
+=== use.clippers.mullet.donnie.whole --no-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.clippers.mullet.donnie, seed 1987, 1680 ticks, 47 sound rows, 25 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 45 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.35 dB, right -0.80 dB of full scale, in tick 892 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -0.8 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): over by 0.20 dB. Loudness of the whole render -17.2 LUFS (integrated, gated (BS.1770)).
+FAULT (a measure of one guard: the true peak against mix.truePeakMaxDb): true peak -0.798 dB is over mix.truePeakMaxDb (-1 dB) by 0.202 dB.
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.clippers.mullet.donnie.s1987.noguard.json. 5.9 s.
+exit 0
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Take: ../../../../tmp/look/mend/b3593/takes/use.tonic.grow.donnie.whole.take.json
+Preset gag.use.tonic.grow.donnie, seed 1987, 2820 ticks, 12,839,528 characters, made in 8.7 s with the page load.
+sha256 4d14125807a1f493bc6c16670d8b9147f0a4172746b1219813c2ccb01fb6a4c8
+use.tonic.grow.donnie.loops: 4 rows of 69: clip.buzz, clip.cut, clip.cut:stop, clip.buzz:stop
+use.tonic.grow.donnie.loops+beds: 8 rows of 69: bed.room_tone, bed.fan_motor, bed.neon, bed.street, clip.buzz, clip.cut, clip.cut:stop, clip.buzz:stop
+  the loop's row: {"tick":610,"action":"play","id":"clip.buzz","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.buzz","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":671,"action":"play","id":"clip.cut","kind":"sound","at":[0.39999999999999997,0.74,0],"source":"Donnie","gain":1,"take":0,"rate":1,"loop":true,"key":"clip.cut","offsetTicks":0,"fadeTicks":0}
+  the loop's row: {"tick":792,"action":"stop","id":"clip.cut","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.cut","offsetTicks":0,"fadeTicks":3}
+  the loop's row: {"tick":792,"action":"stop","id":"clip.buzz","kind":"sound","at":[0.22,0.7565,0.16],"source":"clippers","gain":1,"take":0,"rate":1,"loop":false,"key":"clip.buzz","offsetTicks":0,"fadeTicks":3}
+=== use.tonic.grow.donnie.loops page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.tonic.grow.donnie.loops, seed 1987, 2820 ticks, 4 sound rows, 2 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 2 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -30.22 dB, right -26.38 dB of full scale, in tick 718 of the take, while these sounded: clip.buzz, clip.cut.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -26.38 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 25.38 dB. Loudness of the whole render -37.4 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 26.28 dB. No sample over -1 dB (point 4): highest sample -26.384822 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.tonic.grow.donnie.loops.s1987.json. 6.3 s.
+exit 0
+=== use.tonic.grow.donnie.loops+beds page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take use.tonic.grow.donnie.loops+beds, seed 1987, 2820 ticks, 8 sound rows, 6 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 6 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -24.99 dB, right -24.20 dB of full scale, in tick 674 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, clip.buzz, clip.cut.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -24.1 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 23.1 dB. Loudness of the whole render -36.8 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 24.00 dB. No sample over -1 dB (point 4): highest sample -24.199880 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.use.tonic.grow.donnie.loops+beds.s1987.json. 6.3 s.
+exit 0
+=== use.tonic.grow.donnie.whole page-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.tonic.grow.donnie, seed 1987, 2820 ticks, 69 sound rows, 29 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 67 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.44 dB, right -1.00 dB of full scale, in tick 892 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 1 holds, 0 ms, deepest -0.07 dB.
+True peak -1 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0 dB. Loudness of the whole render -17.9 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 0.90 dB. No sample over -1 dB (point 4): highest sample -1.000001 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.tonic.grow.donnie.s1987.json. 8.3 s.
+exit 0
+=== use.tonic.grow.donnie.whole --no-guard
+THE TAKE'S LINES: THE LIST READ, STATED and not read from the take: the take holds no word on it, and a take of npm run take is made by the page in a capture, where the page reads the sound's list (src/main.ts). (ending: no standUp (sound left standing through the tail))
+Take gag.use.tonic.grow.donnie, seed 1987, 2820 ticks, 69 sound rows, 29 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 67 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -2.44 dB, right -0.80 dB of full scale, in tick 892 of the take, while these sounded: bed.fan_motor, bed.neon, bed.room_tone, bed.street, line:Donnie, radio.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -0.8 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): over by 0.20 dB. Loudness of the whole render -17.9 LUFS (integrated, gated (BS.1770)).
+FAULT (a measure of one guard: the true peak against mix.truePeakMaxDb): true peak -0.798 dB is over mix.truePeakMaxDb (-1 dB) by 0.202 dB.
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.gag.use.tonic.grow.donnie.s1987.noguard.json. 7.4 s.
+exit 0
