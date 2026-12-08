@@ -1,0 +1,11 @@
+A thing thrown at the bowl of peanuts in a night: a print, no bar. Dec 8, 2026, 10:32 AM MT.
+The hands' unit's script takes a thing and tosses it toward the bowl (night.later, seed 1987), each hand.
+Read on agent/blender-table b4036210 (NO SEAT), beside nothing else; no time read. Headset: UNKNOWN.
+The bar of tests/table.peanutreach.test.ts's hard-throw row (the lead's B3861 (1)) is from the ashtray's lines.
+
+ZZTB T1 ashtray (ashtray) by the right hand: held 113 ticks; its fastest flat speed in the air 1.16 m/s; rows 175:hit ashtray on peanut_bowl 1.16; 177:landed ashtray on side table 1.56; the bowl's farthest 89.8 mm, ends (0.898, 0.765, 0.933) where table; the thing ends (0.754, 0.755, 0.869) where table
+ZZTB T1 ashtray (ashtray) by the left hand: held 115 ticks; its fastest flat speed in the air 1.16 m/s; rows 168:hit ashtray on peanut_bowl 1.16; 170:landed ashtray on side table 1.56; the bowl's farthest 89.8 mm, ends (0.898, 0.765, 0.932) where table; the thing ends (0.754, 0.755, 0.869) where table
+ZZTB T1 lighter (lighter) by the right hand: held 91 ticks; its fastest flat speed in the air 1.16 m/s; rows 149:landed lighter on side table 1.40; 149:hit lighter on peanut_bowl 0.93; the bowl's farthest 2.8 mm, ends (0.818, 0.765, 0.898) where table; the thing ends (0.757, 0.775, 0.856) where table
+ZZTB T1 lighter (lighter) by the left hand: held 93 ticks; its fastest flat speed in the air 1.16 m/s; rows 168:landed lighter on side table 1.40; 168:hit lighter on peanut_bowl 0.93; the bowl's farthest 2.8 mm, ends (0.818, 0.765, 0.898) where table; the thing ends (0.757, 0.775, 0.857) where table
+ZZTB T1 dice.0 (die) by the right hand: held 104 ticks; its fastest flat speed in the air 1.09 m/s; rows 142:hit dice.0 on peanut_bowl 1.09; 143:landed dice.0 on side table 1.54; 151:landed dice.0 on side table 0.61; the bowl's farthest 0.1 mm, ends (0.816, 0.765, 0.896) where table; the thing ends (0.707, 0.748, 0.837) where table
+ZZTB T1 dice.0 (die) by the left hand: held 106 ticks; its fastest flat speed in the air 1.09 m/s; rows 149:hit dice.0 on peanut_bowl 1.09; 150:landed dice.0 on side table 1.54; 158:landed dice.0 on side table 0.61; the bowl's farthest 0.1 mm, ends (0.816, 0.765, 0.896) where table; the thing ends (0.705, 0.748, 0.841) where table

@@ -1,0 +1,45 @@
+// scratch probe, not a test of the repo
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { isFlat, kindOf, radiusOf } from "../src/scenes/table";
+
+const f3 = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;
+const start = () => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  night.setSource({ name: "scripted", gripBlend: 1, at: (tick: number, w: Readonly<World>): Inputs => (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w) } as unknown as InputSource);
+  night.engine.step(30);
+  return { night, world, hands };
+};
+describe("zz a thing thrown at the bowl in a night", () => {
+  it("T0 the things", () => {
+    const { world } = start();
+    console.log(`ZZTB T0 ${world.things.list.filter((t) => t && t.where === "table" && !isFlat(t) && t.kind !== "card").map((t) => `${t.id}:${t.kind}:${kindOf(t.kind).mass}kg:r${radiusOf(t).toFixed(3)}:${f3(t.p)}`).join(" | ")}`);
+  });
+  it("T1 thrown by the script's toss", () => {
+    const ids = (process.env.ZZIDS ?? "glass.You").split(",");
+    for (const id of ids) for (const side of ["right", "left"] as const) {
+      const { night, world, hands } = start();
+      const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+      const home = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      const t = world.things.list.find((x) => x && x.id === id);
+      if (!t) { console.log(`ZZTB T1 no ${id}`); continue; }
+      (hands as unknown as { add(steps: unknown[]): void }).add([{ do: "take", hand: side, thing: id }, { do: "toss", hand: side, toward: [bowl.p[0], bowl.p[2]] }, { do: "rest", hand: side }]);
+      let held = 0, farthest = 0, fastest = 0;
+      const rows: string[] = [];
+      for (let i = 0; i < 420; i++) {
+        night.engine.step(1);
+        if (world.hands[side].holds === id) held++;
+        if (t.where === "air") fastest = Math.max(fastest, Math.sqrt(t.v[0] ** 2 + t.v[2] ** 2));
+        farthest = Math.max(farthest, Math.sqrt((bowl.p[0] - home[0]!) ** 2 + (bowl.p[2] - home[2]!) ** 2));
+        for (const h of world.things.happened) if (h.id === id || h.id === bowl.id || h.on === bowl.id) rows.push(`${i}:${h.what} ${h.id} on ${String(h.on)} ${(h.speed ?? 0).toFixed(2)}`);
+      }
+      console.log(`ZZTB T1 ${id} (${t.kind}) by the ${side} hand: held ${held} ticks; its fastest flat speed in the air ${fastest.toFixed(2)} m/s; rows ${rows.slice(0, 8).join("; ") || "none"}; the bowl's farthest ${(farthest * 1000).toFixed(1)} mm, ends ${f3(bowl.p)} where ${bowl.where}; the thing ends ${f3(t.p)} where ${t.where}`);
+    }
+  }, 120000);
+});
