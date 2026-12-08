@@ -20,6 +20,11 @@
 //   5. An ask of the seated page from outside, made as the reload is about to be asked, is answered within 1 s.
 //   6. With the worker in charge: the reload of the seated page takes at least 90% of the first load's bytes
 //      from the worker's cache (the warm bar of tests/page.b2821.test.ts), none failed.
+//      By the lead's B4073 (Dec 8, 2:35 PM MT) bar 6 is in the list on rough only; film with the worker was
+//      read once (THE READS, below), printed and not barred.
+//      SECOND PART, added Dec 8 by the lead's B4084 after the made-red read "e" below (2:44 PM MT) showed that
+//      the 90% alone does not see one kept file asked again: the reloaded page asks the server for no file
+//      the worker keeps (only the names the worker's own rule asks the network for first, and sw.js).
 // How each is read: the server in this file keeps every ask with its time and bytes; the browser's own order
 // of events says which asks came before the commit; a few lines put into each document before its script
 // count the page's picture decodes (createImageBitmap, HTMLImageElement.decode) and programs (linkProgram).
@@ -77,10 +82,50 @@
 //       of the first load's bytes not asked of the server again; 138 decodes, 99 programs each. (63.41 s.)
 //     rough, the worker: first load 55 asks, 73.09 MB; reloaded page 4 asks, 1.56 MB, 97.86%; 130 decodes,
 //       58 programs each. (Commit 3.98 s.)
-//   NOT SHOWN by that read: that a case of this file goes red when a part of the page's own goes over (no
-//   read of it against a page made to ask, decode or compile again has been made). On a card: not read.
 //   Bar 6 is read as the bytes the server was not asked for again; the server sends Cache-Control: no-store,
-//   so the browser's own cache holds none of them.
+//   so the browser's own cache holds none of them. On a card: this file has not been read.
+//   Dec 8, 2026, ended 2:59:59 PM MT, the same machine and drawing, this file with bar 6's second part and
+//   without the film worker case (its code lines as committed; this head written after), the same folder:
+//   3 passed (3), 311.29 s.
+//     film, no worker: 54 asks, 125.58 MB, 138 decodes, 99 programs, first load and reloaded page alike;
+//       seated 0 asks, 0 decodes, answered in 0.01 s; the document after 0.02 s, 0 other asks. (62.95 s.)
+//     rough, no worker: 54 asks, 73.08 MB, 130 decodes, 58 programs, alike; seated 0 asks, 0 decodes,
+//       answered in 0.01 s; the document after 0.02 s, 0 other asks. (Commit 4.86 s.)
+//     rough, the worker: first load 55 asks, 73.09 MB; the reloaded page's asks at the server: / (5,969 B),
+//       /lobby-still.png (1,629,353 B), /lobby-still.json (248 B), /packs/manifest.json (996 B); 97.86%.
+//       (Commit 4.50 s.)
+//
+// THE MADE-RED READS (B4084 (2); Dec 8, 2026, 2:41 to 2:52 PM MT, the builder's machine, software drawing).
+// One throwaway change a read, made in a copy of the built folder only (a few lines put at the top of its
+// index.html, or one line in its sw.js), never in the repo; rough alone; each read once, but for d and e.
+//   a. The page asks the server for a file 0.5 s after the seat is taken: RED by bar 3 (in the 2 s seated the
+//      page asks the server for nothing: ['/packs/manifest.json']).
+//   b. The reloaded page decodes one picture more: RED by bar 3 (131 against 130).
+//   c. The reloaded page makes one program more: RED by bar 4 (59 against 58).
+//   d. The page asks the server for a file as it is left: RED by bar 1 (nothing else is asked before the
+//      commit: ['ask /packs/manifest.json']). d's first read ended after 4.8 s on the first load with "Target
+//      page, context or browser has been closed", before any bar; cause UNKNOWN; this is its second read.
+//   e. The worker lets the page's script (3,963,861 B) through to the server. With bar 6 as first written:
+//      NOT RED (5 asks, 5.34 MB, 92.69%, passed). Bar 6 was mended with its second part; read again on the
+//      same throwaway: RED by bar 6's second part (/assets/index-Db5AyPM-.js (3963861 B)).
+//   f. The seated page's thread is busy for 4 s: RED by bar 5 (answered in 3.43 s).
+//   g. The page holds its leaving for 1.5 s: RED by bar 1 (the document asked for after 1.67 s).
+//   h. The reloaded page asks for one file more: RED by bar 2 (55 requests against 54).
+//   i. The seated page decodes a picture: RED by bar 3 (1 against 0).
+//   j. The worker lets every pack file through to the server: RED by bar 6 (57.56% against 90).
+//   NEVER SEEN RED: bar 2's bytes alone (h went red on its requests first); "none failed" in bars 2 and 6.
+//   One more read was made by the builder's mistake with the worker's case on d's folder (passed); it reads
+//   no cause of bar 6 and is counted nowhere.
+//
+// TWO THINGS SEEN ON THE WAY (MEASURED Dec 8, 2026).
+//   Film makes 99 programs on agent/page-brand's tree and 101 on a folder built from the upper line's
+//   dfd75a58, both by this file's own count (film alone on that folder, ended 2:54:46 PM MT: 101 programs,
+//   126.38 MB, first load and reloaded page alike). So the two more are that tree's, not the counting's; which
+//   of the 78 source files that differ between the two trees makes them is UNKNOWN.
+//   That read of film alone ended with the file failed though its case passed: the hook that closes the
+//   browser has the runner's own 10 s, and after a film case under software drawing the close ran over
+//   ("Hook timed out in 10000ms"). In the list's order the last case is rough and the hook has passed in
+//   both whole reads of this file. Not mended here: no time-out is lengthened without a word.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -94,6 +139,16 @@ const SEATED_FOR_MS = 2000;
 const DOCUMENT_ASK_BAR_S = 1;
 const PAGE_ANSWER_BAR_S = 1;
 const FROM_CACHE_BAR_PCT = 90;
+// Bar 6, second part: the names the reloaded page may ask the server for with the worker in charge. They are the
+// worker's own rule in sw.js (isNetworkFirst: asked of the network first, the kept copy only when that fails)
+// and the worker's own file. Any other name on the reload is a file the worker keeps, asked for again.
+const WORKER_ASKS_FIRST = (p: string) =>
+  p.endsWith("/") || p.endsWith("/index.html") || p.endsWith("/packs/manifest.json") || p.endsWith("/lobby-still.json") || p.endsWith("/lobby-still.png") || p.endsWith("/sw.js");
+// Not read by this file: the standing row's quantity (the reload's ask to the commit) as read outside it, for
+// the reader of a run's print. See THE PRINT above.
+const CONTEXT =
+  "B4045 context, NOT read by this run (Dec 8, 2026, a script outside the repo, ?sw=0): the reload's ask to the commit read on a Tesla T4 card " +
+  "(a cloud machine, two runs a tier): film 0.31 and 0.24 s, rough 0.07 and 0.09 s; under software drawing (SwiftShader, one run a tier): film 66.86 s, rough 5.69 s.";
 const distDir = resolve(process.cwd(), "dist");
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -173,6 +228,7 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
   }, 240_000);
 
   afterAll(async () => {
+    console.info(CONTEXT);
     await browser?.close();
     if (server) await new Promise<void>((r) => server.close(() => r()));
   });
@@ -260,13 +316,15 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
       const firstBytes = sum(firstHits);
       const reloadBytes = sum(reloadHits);
       const fromCachePct = firstBytes > 0 ? (Math.max(0, firstBytes - reloadBytes) / firstBytes) * 100 : 0;
+      const keptAskedAgain = worker ? reloadHits.filter((h) => !WORKER_ASKS_FIRST(h.path)).map((h) => `${h.path} (${h.bytes} B)`) : [];
+      if (worker) console.info(`B4045 ${tier}, the worker in charge: the reloaded page's asks at the server: ${reloadHits.map((h) => `${h.path} (${h.bytes} B)`).join(", ")}`);
       console.info(
         `B4045 ${tier}${worker ? ", the worker in charge" : ""}: first load ${firstHits.length} asks, ${mb(firstBytes)} MB, ${first.decodes} picture decodes, ${first.programs} programs; ` +
           `seated 2 s: ${seatedHits.length} asks, ${seated.decodes - first.decodes} picture decodes, the page answered in ${pageAnswerS.toFixed(2)} s; ` +
           `reload: the document asked for after ${documentAskS.toFixed(2)} s, ${beforeCommit.length} other asks before the commit, commit after ${commitS.toFixed(2)} s (the neighbour's bar; not judged here); ` +
           `reloaded page ${reloadHits.length} asks, ${mb(reloadBytes)} MB (${fromCachePct.toFixed(2)}% of the first load's bytes not asked for again), ${reloaded.decodes} picture decodes, ${reloaded.programs} programs; drawn by: ${machine}`,
       );
-      return { first, seated, reloaded, firstHits, seatedHits, reloadHits, firstBytes, reloadBytes, fromCachePct, pageAnswerS, documentAskS, beforeCommit };
+      return { first, seated, reloaded, firstHits, seatedHits, reloadHits, firstBytes, reloadBytes, fromCachePct, keptAskedAgain, pageAnswerS, documentAskS, beforeCommit };
     } finally {
       await context.close();
     }
@@ -302,6 +360,7 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
     expect(r.reloadHits.filter((h) => h.status >= 400).map((h) => `${h.status} ${h.path}`), "bar 6: no ask of the reloaded page failed").toEqual([]);
     expect(r.firstBytes, "the first load's bytes were counted").toBeGreaterThan(0);
     expect(r.fromCachePct, "bar 6: at least 90% of the first load's bytes come from the worker's cache on the reload").toBeGreaterThanOrEqual(FROM_CACHE_BAR_PCT);
+    expect(r.keptAskedAgain, "bar 6, second part (B4084): the reloaded page asks the server for no file the worker keeps").toEqual([]);
   };
 
   it("film, no worker: the document is asked for at once and alone, no more requests, bytes, picture decodes or programs than the first load, the page answers (bars 1 to 5)", async () => {
@@ -312,11 +371,9 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
     await noWorker("rough");
   }, 600_000);
 
-  it("film, the worker in charge: the reload takes at least 90% of the first load's bytes from the worker's cache, none failed (bar 6)", async () => {
-    await withWorker("film");
-  }, 600_000);
-
-  it("rough, the worker in charge: the reload takes at least 90% of the first load's bytes from the worker's cache, none failed (bar 6)", async () => {
+  // B4073 (2): bar 6 is in the list on rough only. Film with the worker was read once, in this file's first read
+  // (the head: 98.76%), printed and not barred; its case is not in the list.
+  it("rough, the worker in charge: the reload takes at least 90% of the first load's bytes from the worker's cache and asks the server for no file the worker keeps, none failed (bar 6)", async () => {
     await withWorker("rough");
   }, 600_000);
 });
