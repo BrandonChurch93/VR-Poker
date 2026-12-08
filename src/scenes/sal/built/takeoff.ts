@@ -89,7 +89,7 @@ interface AbortRewind {
  * Keeps vessels side-held below the rim and all holds cleanly above the felt while over the table;
  * once the thing drops outside/under the rail (`p[1] < TABLE.feltY - 0.01`), follows `p[1]` directly.
  */
-const holdTargetFor = (p: readonly [number, number, number], kindName: string, side: ServeSide): Vec3 => {
+const holdTargetFor = (p: readonly [number, number, number], kindName: string, side: ServeSide, liftM = 0): Vec3 => {
   const sgn = side === "L" ? 1 : -1;
   const k = kindOf(kindName);
   const rHalf = k.size[0] * 0.5;
@@ -104,8 +104,10 @@ const holdTargetFor = (p: readonly [number, number, number], kindName: string, s
     const freeY = Math.min(rimY - 0.02, y);
     y = freeY + (clampedY - freeY) * overFeltW;
   } else {
-    const clampedY = Math.max(y, TABLE.feltY + 0.022);
-    y = y + (clampedY - y) * overFeltW;
+    // `liftM` (B3765 (i)): how far over the thing's middle the hold stands for the whole of one take-off.
+    const freeY = y + liftM;
+    const clampedY = Math.max(freeY, TABLE.feltY + 0.022);
+    y = freeY + (clampedY - freeY) * overFeltW;
   }
   return [p[0] + sgn * rOff * 0.85, y, p[2] - rOff * 0.5];
 };
@@ -147,8 +149,18 @@ export const takeOffPlanAtAge = (
     Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_LEAN_RAD,
   );
 
+  // B3765 (i): the hold stands as far over the thing's middle while he carries it as it stood at the touch.
+  // The hold is kept 22 mm over the felt, so over a thing that lies lower (the clippers' middle: 16.5 mm) it
+  // stood 5.5 mm over the middle at the touch and level with it once the thing was lifted: the thing rose that
+  // far into a hand whose fingers are one hold's (B3714 (2c)). Two bounds, both from B1428 (3)'s row of
+  // tests/scene.sal.takeoff.test.ts: at most 9 mm, since that row keeps the hold within 10 mm of the thing's
+  // own height (the dice stand 14 mm under the hold at the touch, and so 5 mm of the old rise stay); and none
+  // where the touch stands 2.5 mm or less over the middle, since that row holds the bottle rocket's hold on the
+  // thing's own height to 0.01 mm at age 156 (its 2.0 mm of rise stay).
+  const touchOverM = pTouch[1] - snap.restP[1];
+  const liftM = VESSEL_KINDS.has(snap.kindName) || touchOverM <= 0.0025 ? 0 : Math.min(0.009, touchOverM);
   const makeGrip = (center: Vec3, quat: Quat, weight: number): ServePlan["grip"] => {
-    const hold = holdTargetFor(center, snap.kindName, side);
+    const hold = holdTargetFor(center, snap.kindName, side, liftM);
     return {
       family: gripFamily,
       thingKind: snap.kindName,
@@ -165,8 +177,8 @@ export const takeOffPlanAtAge = (
   // has it at the start of the way back over the rail, turned as it lay: a place his arm reaches whole. At the
   // touch the arm may fall short of the hold's target (the clippers at z +0.16: 24 to 26 mm), and a hold solved
   // there is a hold for a hand that is not where it carries.
-  const heldCenter: Vec3 = [pRailStart[0] - (pTouch[0] - snap.restP[0]), pRailStart[1], pRailStart[2] - (pTouch[2] - snap.restP[2])];
-  const heldTarget = holdTargetFor(heldCenter, snap.kindName, side);
+  const heldCenter: Vec3 = [pRailStart[0] - (pTouch[0] - snap.restP[0]), pRailStart[1] - liftM, pRailStart[2] - (pTouch[2] - snap.restP[2])];
+  const heldTarget = holdTargetFor(heldCenter, snap.kindName, side, liftM);
   const heldAs: NonNullable<ServePlan["heldAs"]> = {
     target: heldTarget,
     thingCenter: heldCenter,
@@ -229,7 +241,7 @@ export const takeOffPlanAtAge = (
     if (tableMoved && liveThing) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
-      target = holdTargetFor(thingCenter, snap.kindName, side);
+      target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
     } else if (age < 76) {
       const u = smoothstep01((age - 60) / 16);
       target = lerp3(pTouch, pLift, u);
@@ -283,7 +295,7 @@ export const takeOffPlanAtAge = (
     if (tableMoved && liveThing) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
-      target = holdTargetFor(thingCenter, snap.kindName, side);
+      target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
     } else {
       thingCenter = target;
     }
