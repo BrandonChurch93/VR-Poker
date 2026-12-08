@@ -120,6 +120,14 @@ PROFILE = {  # v from the neck (0) to the biting edge (1): share of width, share
 CANINE_BLUNT = dict(v=[-0.14, 0.12, 0.45, 0.72, 0.90, 1.0], w=[0.72, 0.84, 1.00, 0.97, 0.88, 0.66], d=[0.80, 0.96, 0.94, 0.72, 0.46, 0.20], e=2.8)
 UPPER_CANINE_BLUNT = False
 UPPER_BACK_SQUARE = False
+# `--upperBackEdge 0.9` (B3261 (2), the greatest step of the upper row's edge; Vince's trial VT57): the upper premolars' and molar's width at the biting edge
+# as a share of the crown's, on both tiers, in place of 0.62 and 0.70 (film) and 0.80 of those (rough): with `--upperEdgeLean` the leant edges of two
+# neighbours then nearly meet and the row's lower line has no stair at each gap. Without the option the piece is point for point as it was.
+UPPER_BACK_EDGE = None
+# `--upperBackEdgeDepth 0.22` (Vince's trial VT58): the same teeth's thickness at the biting edge as a share of the crown's, in place of 0.58 and 0.64 (a
+# canine's is 0.20). MEASURED on VT56's film piece from 46 degrees to the side: a back tooth's edge ring is 5 to 6 mm deep, its lowest corner draws the
+# tooth's whole lower line level (within 1 mm) and the lean of `--upperEdgeLean` shows only as a stair of 1.3 to 2.3 mm at each gap.
+UPPER_BACK_EDGE_DEPTH = None
 # `--lowerEdgeY -0.1,0.7,1.3,1.0,1.1,1.2` (B3003 (2), Vince's lower row: "the lower row's top line evened and bowed with the lip"): the biting edge's y of
 # the lower row's six teeth a side, the central first, in place of LO_TEETH's own (1.6, 1.5, 1.7, 1.0, 1.1, 1.2: a level line), and each lower crown leant
 # along the line through its neighbours' edges (y more by the slope times the place along the row), so that the tops make one line and not a stair. The gum
@@ -156,6 +164,11 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
     p0, tan, nor = arch.at(s)
     up = 1.0 if upper else -1.0  # the neck is above the edge on the upper row
     prof = CANINE_BLUNT if (upper and kind == "canine" and UPPER_CANINE_BLUNT) else PROFILE[kind]
+    wide = upper and kind in ("premolar", "molar") and UPPER_BACK_EDGE is not None
+    if wide:
+        prof = dict(prof, w=prof["w"][:4] + [0.5 * (prof["w"][3] + UPPER_BACK_EDGE), UPPER_BACK_EDGE])
+    if upper and kind in ("premolar", "molar") and UPPER_BACK_EDGE_DEPTH is not None:
+        prof = dict(prof, d=prof["d"][:4] + [0.5 * (prof["d"][3] + UPPER_BACK_EDGE_DEPTH), UPPER_BACK_EDGE_DEPTH])
     square = tier == "rough" and upper and not front and UPPER_BACK_SQUARE
     rows = list(range(6)) if tier == "film" else ROUGH_ROWS[kind]
     if tier == "rough" and not front:
@@ -171,7 +184,7 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
             fw = ((0.97 if kind == "incisor" else 0.94) if r == rows[-1] else 1.0) * w * 0.5
         elif square:  # `--upperBackSquare`: no taper to the neck or to the edge, as a rough front tooth above
             fw = (0.94 if r == rows[-1] else 1.0) * w * 0.5
-        elif tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar"):
+        elif tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar") and not wide:
             fw *= 0.80  # with few rows the crown's corners are cut harder, so that each edge reads rounded
         pts, cols = [], []
         for k in range(n):
@@ -499,7 +512,7 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE
+    global TONGUE_RING, TONGUE_BELL, UP_TEETH, LO_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE, LOWER_EDGE_LINE, UPPER_EDGE_LINE, UPPER_BACK_EDGE, UPPER_BACK_EDGE_DEPTH
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
     # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
@@ -515,6 +528,10 @@ def main():
         i = argv.index("--upperCrown"); hs = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
         assert len(hs) == len(UP_TEETH), "--upperCrown wants one height a tooth of a side"
         UP_TEETH = [t[:2] + (h,) + t[3:] for t, h in zip(UP_TEETH, hs)]
+    if "--upperBackEdgeDepth" in argv:
+        i = argv.index("--upperBackEdgeDepth"); UPPER_BACK_EDGE_DEPTH = float(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
+    if "--upperBackEdge" in argv:
+        i = argv.index("--upperBackEdge"); UPPER_BACK_EDGE = float(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
     if "--upperCanineBlunt" in argv:
         argv = [x for x in argv if x != "--upperCanineBlunt"]; UPPER_CANINE_BLUNT = True
     if "--upperBackSquare" in argv:

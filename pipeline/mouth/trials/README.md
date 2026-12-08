@@ -1359,3 +1359,20 @@ topstrip.py (B3299 (6)): the orange-red strip over the upper row's top on film: 
 seen from its front in the part mask, x 487-561, y 445-464, median 181, 64, 46; none of the piece's gums or hollow;
 rough 0 px. On the head builder's file c none of those px is in his paint of extras.skinBehindTheLips.
 Sheet by lot: b3299_end_sheet.png; key with the lead alone.
+
+VT57, VT58 (B3261 (2), the greatest step of the upper row's edge; on VT56, one change each), drawn on the light's tree
+f214057cc, his switch off, 13.3 degrees upright; 0 points through the flesh over 11 faces; 10,302 / 43,171 triangles.
+VT57: the upper premolars' and molar's width at the edge 0.9 of the crown's (make_piece.py --upperBackEdge 0.9): rough
+  b8d03742, film d40afabd. Step 10 -> 14 rough, 18 -> 18 film; rough's last tooth's Lum 83 -> 72.
+VT58 = VT57 + their thickness at the edge 0.22 of the crown's (--upperBackEdgeDepth 0.22): rough 9a849a58, film
+  a5d7ec9a. Step 14 rough, 16 film (bar 8); last tooth's Lum 106 / 112; left end over middle 0.40 / 0.23; slots 1 / 0;
+  dark at the corner 66 / 73; upper row's median Lum 178 / 176; right rise 0.021 / 0.023; middle 0.131 / 0.136.
+  The row's lower line by the mask, film: one run from x 486 to 516 (y 451 to 474, 1 px or less a column) where VT56
+  had a stair of 7 px at x 504; one stair is left at x 516 (474 to 482; rough 472 to 478), between the second and
+  the first premolar. Why the edge leant along the row still drew stairs (MEASURED on VT56's film piece, seen 46
+  degrees to the side): a back tooth's edge ring is 5 to 6 mm deep and its lowest corner draws the tooth's whole
+  lower line level within 1 mm, so the lean showed only as stairs of 1.3 to 2.3 mm at the gaps.
+hx.sh <name> <film file> (in place of hn.sh): a film head file of Vince's head's builder with VT34's fit, read as his
+base c. His p (blob a453dce3): fitted blob e90d5403, 0 points through the flesh over 11 faces, redpatch 102 px = skin 9
++ hollow 93 as on c and n; topstrip.py 0 px on p against 178 on c.
+Sheet by lot: b3261_step_sheet.png; key with the lead alone.
