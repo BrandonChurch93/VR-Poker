@@ -27,6 +27,7 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
+import { AHEAD_TALLY } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -330,4 +331,68 @@ describe("a let-go thing whose home is taken rests near its home, or no farther 
       expect(JSON.stringify([s.p[0], s.p[2]]), `${c.shoved} is where it stood`).toBe(stood);
     });
   }
+});
+
+// THE FALLS PLAYED AHEAD IN THE TICK THE HAND LETS GO (the lead's B3150 (4), Dec 7, 2026). A let-go tries the
+// hand's speed in shares (LET_GO.shares), each by a fall played ahead (AHEAD_TALLY.falls counts them). The
+// places are six of the 576 round Vince's leaning head where that tick read slowest (tests/table.throwman).
+const SLOW_AT: readonly Vec3[] = [566, 563, 0, 397, 564, 146].map((n): Vec3 => {
+  const rad = [0.05, 0.1, 0.2, 0.3][Math.floor((n % 48) / 12)]!;
+  const turn12 = ((n % 12) * Math.PI) / 6;
+  return [-0.859 + 0.296 + rad * Math.cos(turn12), 1.0 + 0.05 * Math.floor(n / 48), rad * Math.sin(turn12)];
+});
+/** The keys carried 20 ticks to `from` by a hand going `by` a tick, let go there, and 400 ticks more. */
+const keysLetGo = (from: Vec3, by: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = () => {
+    world.tick = tick;
+    system.step(world, stillInputs(tick, config), tick, ctx);
+    tick++;
+  };
+  for (let i = 0; i < 3; i++) go();
+  const keys = world.things.list.find((t) => t.kind === "keys") as Thing;
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = keys.id;
+  for (let i = 19; i >= 0; i--) {
+    world.hands.right.wrist = { p: [from[0] - HAND.gripOffset[0] - i * by[0], from[1] - HAND.gripOffset[1] - i * by[1], from[2] - HAND.gripOffset[2] - i * by[2]], q: [0, 0, 0, 1] };
+    go();
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const before = AHEAD_TALLY.falls;
+  go();
+  const atOnce = AHEAD_TALLY.falls - before;
+  let mostLater = 0;
+  let owedTicks = 0;
+  let movedOwedMm = 0;
+  for (let i = 0; i < 400; i++) {
+    const owed = keys.data.letGoOwed !== undefined;
+    const was: Vec3 = [keys.p[0], keys.p[1], keys.p[2]];
+    const f = AHEAD_TALLY.falls;
+    go();
+    mostLater = Math.max(mostLater, AHEAD_TALLY.falls - f);
+    if (owed) {
+      owedTicks++;
+      if (keys.data.letGoOwed !== undefined) movedOwedMm = Math.max(movedOwedMm, 1000 * Math.hypot(keys.p[0] - was[0], keys.p[1] - was[1], keys.p[2] - was[2]));
+    }
+  }
+  return { atOnce, mostLater, owedTicks, movedOwedMm, end: [keys.p[0], keys.p[1], keys.p[2]] as Vec3, asleep: keys.asleep, where: keys.where, rule: String(keys.data.letGoRule ?? "") };
+};
+
+describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () => {
+  it("the keys let go from a still hand at six places round Vince's head: one fall is played ahead in that tick, not the same fall six times", () => {
+    const lines: string[] = [];
+    let most = 0;
+    for (const at of SLOW_AT) {
+      const r = keysLetGo(at, [0, 0, 0]);
+      most = Math.max(most, r.atOnce);
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${r.atOnce} in the let-go tick, at rest ${r.asleep} on the ${r.where}`);
+      expect(r.asleep && r.where === "table", `at rest on the table after (${at.join(", ")})`).toBe(true);
+    }
+    console.log(`MEASURED falls played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(most, "the most falls played ahead in one let-go tick").toBe(1);
+  });
 });
