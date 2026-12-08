@@ -919,6 +919,27 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     }
   }, 120000);
 
+  // DONNIE, WITH VINCE'S BAR (the lead's B3500 (1), B3538 (2), Dec 8, 2026: "a row for Donnie with Vince's bar of
+  // 50 mm, red first"). The same night, the same script, through the middle of Donnie's head as the world says it.
+  it("on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanInNight> }[] = [];
+    for (const speed of [0.02, 0.04]) {
+      const g = fanInNight(speed, 0.35, "Donnie");
+      const said = `${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past`;
+      got.push({ said, speed, g });
+      lines.push(`${said}: his head said ${g.said}; the fan in the hand ${g.held}, ${g.n} cards; ${g.ticks} ticks; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script); a card's middle in his head on ${g.inHead} ticks, the nearest ${g.least.toFixed(3)} of the way from his head's middle to its skin`);
+    }
+    console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of Donnie's head as the world says it:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.said, `${said}: the world says Donnie's drawn head`).toBe(true);
+      expect(g.held, `${said}: the fan is in the hand`).toBe(true);
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 120000);
+
   // A PRINT, NO BAR (the lead's B3483 (1), Dec 8, 2026: "print the same at 80 and 160 mm a tick and on Donnie's
   // head, no bar"). What is held here is only that the read was made: the world says the head and the fan is in
   // the hand. The numbers are printed.
