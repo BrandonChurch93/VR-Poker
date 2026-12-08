@@ -383,7 +383,15 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
         rewind = null;
         const liveThing = findThing(things, takeOff.thing);
         if (!active || active.thingId !== takeOff.thing || active.since !== takeOff.since) {
-          const restP: Vec3 = liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32];
+          // B3753 (3): a tracker that first sees the take-off after the touch (a man joined anew, a take cut, a
+          // replay from a tick) reads where the thing stood from what the table keeps on it from the touch on
+          // (data.takeX, takeY, takeZ; as `takeOffLeanAt` below), not from where the hand has carried it to.
+          const d = liveThing?.data;
+          const kept: Vec3 | null =
+            d && d.takeSince === takeOff.since && [d.takeX, d.takeY, d.takeZ].every((v) => typeof v === "number" && Number.isFinite(v))
+              ? [Number(d.takeX), Number(d.takeY), Number(d.takeZ)]
+              : null;
+          const restP: Vec3 = kept ?? (liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32]);
           const restQ: Quat = liveThing ? [liveThing.q[0], liveThing.q[1], liveThing.q[2], liveThing.q[3]] : [0, 0, 0, 1];
           const kindName = liveThing ? liveThing.kind : "glass";
           const side: ServeSide = restP[0] < 0 ? "R" : "L";
