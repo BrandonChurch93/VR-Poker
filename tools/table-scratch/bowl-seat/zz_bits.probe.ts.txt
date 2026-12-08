@@ -1,0 +1,106 @@
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { type Inputs, type InputSource, type Vec3, type World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { gripPointOf, inItsSeat } from "../src/scenes/table";
+const OVER_MIDDLE_M = 0.02;
+const putBackByHand = (seed: number, off: number, levelMmATick: number | null = null, after = 181, runUpTicks = 0) => {
+  const night = startNight({ preset: "night.later", seed });
+  const path: string[] = [];
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  type Leg = { ticks: number; closed: boolean; to?: Vec3; bowlTo?: Vec3; westM?: number };
+  let legs: Leg[] = [];
+  let bowlId = "";
+  let n = 0;
+  let from = -1;
+  let wrist: Vec3 = [0, 0, 0];
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      let k = n - from;
+      n++;
+      if (from < 0 || k < 0) return inputs;
+      const hand = inputs.hands.right;
+      let leg: Leg | null = null;
+      for (const l of legs) {
+        if (k < l.ticks) { leg = l; break; }
+        k -= l.ticks;
+      }
+      if (!leg) {
+        hand.wrist = { p: wrist, q: hand.wrist.q };
+        delete hand.holds;
+        return inputs;
+      }
+      const left = leg.ticks - k;
+      if (leg.to) wrist = [wrist[0] + (leg.to[0] - wrist[0]) / left, wrist[1] + (leg.to[1] - wrist[1]) / left, wrist[2] + (leg.to[2] - wrist[2]) / left];
+      else if (leg.bowlTo) {
+        const b = w.things.list.find((t) => t.id === bowlId)!;
+        wrist = [wrist[0] + (leg.bowlTo[0] - b.p[0]) / left, wrist[1] + (leg.bowlTo[1] - b.p[1]) / left, wrist[2] + (leg.bowlTo[2] - b.p[2]) / left];
+      } else if (leg.westM !== undefined) wrist = [wrist[0] - leg.westM, wrist[1], wrist[2]];
+      hand.wrist = { p: wrist, q: hand.wrist.q };
+      if (leg.closed) {
+        hand.pinch = 1;
+        hand.curl = [1, 1, 1, 1, 1];
+        hand.holds = bowlId;
+      } else delete hand.holds;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  night.engine.step(30);
+  const bowl = world.things.list.find((t) => t.kind === "peanut_bowl")!;
+  bowlId = bowl.id;
+  const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+  const now = world.hands.right.wrist;
+  wrist = [now.p[0], now.p[1], now.p[2]];
+  const grip = gripPointOf(now);
+  const g: Vec3 = [grip[0] - wrist[0], grip[1] - wrist[1], grip[2] - wrist[2]];
+  const at = (x: number, y: number, z: number): Vec3 => [x - g[0], y - g[1], z - g[2]];
+  const runUp = runUpTicks > 0 ? (runUpTicks * levelMmATick!) / 1000 : 0;
+  legs = [
+    { ticks: 20, closed: false, to: [wrist[0], home[1] + 0.25 - g[1], wrist[2]] },
+    { ticks: 20, closed: false, to: at(home[0], home[1] + 0.25, home[2]) },
+    { ticks: 20, closed: false, to: at(home[0], home[1] + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, to: at(home[0] - 0.2, home[1] + 0.2 + OVER_MIDDLE_M, home[2]) },
+    { ticks: 10, closed: true },
+    { ticks: 20, closed: true, bowlTo: [home[0] - off + runUp, home[1] + 0.05, home[2]] },
+    { ticks: 5, closed: true, bowlTo: [home[0] - off + runUp, home[1] + 0.05, home[2]] },
+    ...(runUpTicks > 0 ? [{ ticks: runUpTicks, closed: true, westM: levelMmATick! / 1000 }] : []),
+    levelMmATick === null ? { ticks: 20, closed: false, to: at(home[0] - off, home[1] + 0.35, home[2]) } : { ticks: Math.round(400 / levelMmATick), closed: false, westM: levelMmATick / 1000 },
+  ];
+  from = n;
+  const letGoAt = 20 + 20 + 20 + 10 + 20 + 10 + 20 + 5 + runUpTicks;
+  let heldTicks = 0;
+  let atLetGo: Vec3 = [0, 0, 0];
+  let speedAfter = 0;
+  let seatedAfter = -1;
+  const flatOff = () => Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2);
+  for (let k = 0; k < letGoAt + after; k++) {
+    if (k === letGoAt) atLetGo = [bowl.p[0], bowl.p[1], bowl.p[2]];
+    night.engine.step(1);
+    if (k === letGoAt) speedAfter = Math.sqrt(bowl.v[0] ** 2 + bowl.v[2] ** 2);
+    if (k >= letGoAt - 8) path.push(JSON.stringify([k - letGoAt, bowl.p, bowl.q, bowl.v, bowl.where]));
+    if (world.hands.right.holds === bowl.id) heldTicks++;
+    if (k >= letGoAt && seatedAfter < 0 && inItsSeat(bowl)) seatedAfter = k - letGoAt + 1;
+  }
+  return { path, home, off, levelMmATick, speedAfter, heldTicks, atLetGo, offAtLetGo: Math.sqrt((atLetGo[0] - home[0]) ** 2 + (atLetGo[2] - home[2]) ** 2), upAtLetGo: atLetGo[1] - home[1], seatedAfter, after: flatOff(), seated: inItsSeat(bowl), where: bowl.where, holds: world.hands.right.holds };
+};
+
+describe("zz bits", () => {
+  it("prints", () => {
+    for (const seed of [2, 3, 1987]) {
+      const g = putBackByHand(seed, 0.03, 20, 240, 4);
+      const text = g.path.join("\n");
+      writeFileSync(`${process.env.ZZOUT}/path.${seed}.txt`, text);
+      console.log(`ZZ8 seed ${seed}: the closed right hand going level west at 20 mm a tick for 4 ticks opens with the bowl ${(g.offAtLetGo * 1000).toFixed(1)} mm from its place (${f(g.home)}); in the hand ${g.heldTicks} ticks; after that tick ${g.speedAfter.toFixed(2)} m/s flat; ends ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}; the path's ${g.path.length} ticks (from 8 before the opening to 240 after: place, turn, speed, where, every number whole): sha256 ${createHash("sha256").update(text).digest("hex")}`);
+    }
+  }, 240000);
+});
+const f = (v: readonly number[]) => `(${v.map((x) => x.toFixed(3)).join(", ")})`;

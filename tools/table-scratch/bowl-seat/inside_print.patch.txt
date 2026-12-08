@@ -1,0 +1,32 @@
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index e7a5387e3..232566ed5 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -797,6 +797,27 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
+   const uz = mz / moved;
+   const pushed: string[] = [];
+   for (const t of things.list) {
++    {
++      const zz = (globalThis as { ZZPUSH?: string[]; ZZTICK?: number });
++      if (zz.ZZPUSH && t.kind === "cigar_box") {
++        const dx = t.p[0] - now[0];
++        const dz = t.p[2] - now[2];
++        const reach = HAND.pushRadiusM + Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2;
++        const far = hyp2(dx, dz);
++        if (far < 0.2) {
++          const inBand = !(t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM);
++          const dot = (dx * mx + dz * mz) / moved;
++          const wx = t.p[0] - t.v[0] / tickHz - was[0];
++          const wz = t.p[2] - t.v[2] / tickHz - was[2];
++          const wasFar = hyp2(wx, wz);
++          const wasAtIt = wasFar <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
++          const takes = isFree(t) && t.where !== "air" && inBand && far <= reach && dot > 0;
++          const speed = !takes ? 0 : wasAtIt ? handSpeed : Math.min(handSpeed, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
++          const along = t.v[0] * ux + t.v[2] * uz;
++          zz.ZZPUSH.push(`tick ${zz.ZZTICK}: hand ${(moved * 1000).toFixed(1)} mm this tick (${handSpeed.toFixed(2)} m/s); far ${(far * 1000).toFixed(1)} mm against reach ${(reach * 1000).toFixed(1)}; a tick ago ${(wasFar * 1000).toFixed(1)} mm (at it then: ${String(wasAtIt)}); the box lies ${(dot * 1000).toFixed(1)} mm ahead along the hand's way (ahead: ${String(dot > 0)}); palm ${palm.toFixed(4)} against the box's top ${(t.p[1] + halfOf(t)).toFixed(4)} (in the band: ${String(inBand)}); free ${String(isFree(t))}, where "${t.where}"; ${takes ? `PUSHED: speed given ${speed.toFixed(3)} m/s (${wasAtIt ? "the hand's own" : "eased"}), the box had ${along.toFixed(3)} m/s along the way` : "not pushed"}`);
++        }
++      }
++    }
+     // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
+     if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
+     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;

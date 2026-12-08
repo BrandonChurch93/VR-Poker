@@ -1,0 +1,27 @@
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { type World } from "../src/core/world";
+
+describe("zz hand whole", () => {
+  it("prints", () => {
+    for (const preset of ["hand.whole", "keys.hand"]) for (const seed of [2, 3, 1987]) {
+      const G = globalThis as { ZZPUT?: { calls: number; bowl: number; near: number; changed: number } };
+      G.ZZPUT = { calls: 0, bowl: 0, near: 0, changed: 0 };
+      const night = startNight({ preset, seed, mode: "capture", autoplay: true });
+      const w = night.engine.world as World;
+      const bowl = w.things.list.find((t) => t.kind === "peanut_bowl")!;
+      const home = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      const from = w.tick;
+      let held = 0;
+      let anyHeld = 0;
+      let moved = 0;
+      for (let k = 0; k < 9000 && !w.game.over; k++) {
+        night.engine.step(1);
+        if (w.hands.left.holds === bowl.id || w.hands.right.holds === bowl.id) held++;
+        if (w.hands.left.holds !== null || w.hands.right.holds !== null) anyHeld++;
+        moved = Math.max(moved, Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[1] - home[1]) ** 2 + (bowl.p[2] - home[2]) ** 2));
+      }
+      console.log(`ZZ10 ${preset}, seed ${seed}: reached on tick ${from}, stepped to tick ${w.tick}: the let-go asked putAtSeat ${G.ZZPUT.calls} times, ${G.ZZPUT.bowl} of them for the bowl, ${G.ZZPUT.near} with the thing near its seat, ${G.ZZPUT.changed} with a speed other than the let-go's; a hand held a thing on ${anyHeld} ticks after the preset was reached, the bowl on ${held}; the bowl's farthest from where it stood ${(moved * 1000).toFixed(1)} mm`);
+    }
+  }, 600000);
+});

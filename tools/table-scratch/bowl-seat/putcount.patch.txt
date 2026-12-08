@@ -1,0 +1,21 @@
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index e7a5387e3..fd1e0f614 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -661,6 +661,8 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
+ export const putAtSeat = (things: ThingsSlice, id: string, v: Vec3, record: readonly Vec3[]): Vec3 => {
+   const last = record[record.length - 1];
+   const t = thingById(things, id);
++  const zz = (globalThis as { ZZPUT?: { calls: number; bowl: number; near: number; changed: number } }).ZZPUT;
++  if (zz) { zz.calls++; if (t?.kind === "peanut_bowl") zz.bowl++; if (t && nearItsSeat(t)) zz.near++; }
+   if (!last || !t || !nearItsSeat(t)) return v;
+   let x = 0;
+   let y = 0;
+@@ -671,6 +673,7 @@ export const putAtSeat = (things: ThingsSlice, id: string, v: Vec3, record: read
+     z += record[i]![2] / HAND.throwTicks;
+   }
+   if (hyp2(x, z) > BOWL_SEAT.slideSpeed) return v;
++  if (zz) zz.changed++;
+   return [x, y, z];
+ };
+ 

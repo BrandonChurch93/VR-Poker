@@ -1,0 +1,30 @@
+import { createHash } from "node:crypto";
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { type World } from "../src/core/world";
+
+describe("zz night", () => {
+  it("prints", () => {
+    const seed = 2;
+    const G = globalThis as { ZZPUT?: { calls: number; bowl: number; near: number; changed: number } };
+    G.ZZPUT = { calls: 0, bowl: 0, near: 0, changed: 0 };
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = night.engine.world as World;
+    const bowl = w.things.list.find((t) => t.kind === "peanut_bowl")!;
+    const home = [bowl.p[0], bowl.p[1], bowl.p[2]];
+    let held = 0;
+    let moved = 0;
+    const h = createHash("sha256");
+    const buf = new Float64Array(7);
+    while (!w.game.over && w.tick < 400_000) {
+      night.engine.step(1);
+      if (w.hands.left.holds === bowl.id || w.hands.right.holds === bowl.id) held++;
+      moved = Math.max(moved, Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[1] - home[1]) ** 2 + (bowl.p[2] - home[2]) ** 2));
+      for (const t of w.things.list) {
+        buf[0] = t.p[0]; buf[1] = t.p[1]; buf[2] = t.p[2]; buf[3] = t.q[0]; buf[4] = t.q[1]; buf[5] = t.q[2]; buf[6] = t.q[3];
+        h.update(new Uint8Array(buf.buffer));
+      }
+    }
+    console.log(`ZZ9 seed ${seed}: a whole night (night.first, capture, autoplay), ${w.tick} ticks, over ${String(w.game.over)}: the let-go asked putAtSeat ${G.ZZPUT.calls} times, ${G.ZZPUT.bowl} of them for the bowl, ${G.ZZPUT.near} with the thing near its seat, ${G.ZZPUT.changed} with a speed other than the let-go's; the bowl in a hand ${held} ticks; the bowl's farthest from where it stood ${(moved * 1000).toFixed(1)} mm; things at the end ${w.things.list.length}; sha256 of every thing's place and turn on every tick ${h.digest("hex")}`);
+  }, 1200000);
+});
