@@ -57,6 +57,7 @@ import {
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { MAX_SERVE_LEAN_RAD, servePlanAt } from "./serve";
+import { takeOffLeanAt, type ShopTakeOff } from "./takeoff";
 
 type Q = [number, number, number, number];
 const STEP = 13;
@@ -174,7 +175,10 @@ export type HeadDrawnWorld = Readonly<FaceWorld> & {
       data?: Readonly<Record<string, unknown>>;
     }[];
   };
-  shop?: { serve?: Readonly<ShopServe> | null };
+  shop?: {
+    serve?: Readonly<ShopServe> | null;
+    takeOff?: Readonly<ShopTakeOff> | null;
+  };
 };
 /** Radians the sip tips the head back at this pose; 0 where the drawer's rig does nothing. */
 export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now): number => {
@@ -225,8 +229,14 @@ const mixRows = (from: number[], to: number[], w: number): number[] => {
 // The plan is ./serve.ts `servePlanAt` itself, asked with what the drawer gives it: the serve of the world, the
 // world's things, the tick, and his two shoulders as his pose leaves them with his collar bones at rest
 // (headsteps.json `shoulders`, 6 numbers a step, mixed as the pose is mixed) and his palm's reach (`palmReachM`).
-// The lean of the drawer's take-off (./takeoff.ts, a thing taken back off the table) is NOT summed: its plan keeps
-// a state of its own from draw to draw, which no sum of the world alone can have.
+//
+// THE TAKE-OFF'S LEAN (the lead's B3174 (3)). With no serve of his own under way the drawer asks his take-off
+// (./takeoff.ts, a thing taken back off the table by hand: world.shop.takeOff) and leans him the same way, up to
+// 25 degrees. MEASURED before it was summed here (tests/scene.sal.head-takeoff.test.ts, night.later seed 1987,
+// the clippers named after 600 ticks): p stood up to 267.5 mm from the drawn skin's middle. The drawer's tracker
+// keeps a state from draw to draw; `takeOffLeanAt` finds it again in the world (where the thing stood, the last
+// carry), but for the reach run backward after a take-off called off before the touch, which the world does not
+// say: NOT summed.
 const SHOULDERS = headSteps.shoulders as Readonly<
   Record<string, readonly number[]>
 >;
@@ -253,7 +263,8 @@ export const serveLeanOf = (
 ): number => {
   const serve =
     world.men.Sal.action === "serve" ? (world.shop?.serve ?? null) : null;
-  if (!serve) return 0;
+  const takeOff = serve ? null : (world.shop?.takeOff ?? null);
+  if (!serve && !takeOff) return 0;
   let arms = shouldersOf(plan.now);
   if (plan.base && plan.chain.length > 0) {
     arms = shouldersOf(plan.base);
@@ -266,19 +277,16 @@ export const serveLeanOf = (
   const safeTick = Number.isFinite(tick)
     ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
     : 0;
-  const served = servePlanAt(
-    serve,
-    world.things?.list as readonly Thing[] | undefined,
-    safeTick,
-    c,
-    {
-      L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
-      R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
-    },
-    headSteps.palmReachM,
-  );
-  if (!served) return 0;
-  return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, served.leanRad));
+  const things = world.things?.list as readonly Thing[] | undefined;
+  const shoulders = {
+    L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
+    R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+  };
+  const leanRad = serve
+    ? (servePlanAt(serve, things, safeTick, c, shoulders, headSteps.palmReachM)
+        ?.leanRad ?? 0)
+    : takeOffLeanAt(takeOff, things, safeTick, shoulders, headSteps.palmReachM);
+  return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, leanRad));
 };
 
 const FIRST = headSteps.poses.first as Readonly<Record<string, number>>;
