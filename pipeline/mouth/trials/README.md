@@ -1218,3 +1218,25 @@ film blob 50218905. The film's right end (24) is NOT MET.
 VT41: VT34 with VT33's right corner (hollowSides caps; two readers of m129) and VT36's film lift: the working kind as
 the lead's B3205 (1), B3214 (1) and (3) set it. Not named to the joiner.
 All: 0 points through flesh over 11 faces; 10,302 / 43,171 triangles, the piece 848 / 4,234. Trials, never shipped.
+
+## VT42: the upper row's left end (B3214 (5)(a)); `fit_mouth.py`'s `rowNormals`; VT41's rows; the red patch traced
+
+`rowNormals {part: share | {share, from, to}}` (fit_mouth.py): the named row's outward-facing points are lit by the row's
+own outward direction at their place, not by each crown's corners'; no point moves, no stored colour changes. A fit
+without the knob is as it was (MEASURED: VT34 fitted again after the change carries its blobs 744b81bb / 745f168a).
+`vince.VT42.json` = the working kind VT34 with rowNormals {1: share 1.0, from z -6 to -14} (behind the canine), one
+change, both tiers; rough blob 6052906a (50 points turned), film blob e8dc8e88 (290). `slatrow.py`, the row (the left
+third of the upper row, the dips of 40 Lum or more along its middle line = slots; under the light's tree f214057cc, his
+switch off, 13.3 degrees): VT34 rough 3 slots, darkest 8, 36 % of the third's px under Lum 90; film 2, 35, 19 %: RED.
+VT42 rough 1 slot, darkest 18, 30 %; film 0 slots, 41, 21 %: still RED (the copy F2: 0 slots, darkest 100; its share
+under Lum 90 is 0 by its own reading, its px being those over Lum 90). Px over 8 apart from VT34: 2,248 / 1,389, of them
+on the upper row 2,148 / 1,299. NOT MET: the last tooth stands near black on both tiers.
+VT41 (the working kind laid together), `endshare.py`'s ENDROW (the opening's last fifth: red at most 8 %, dark's Lum
+within 10 of the copy's 26): VT34 rough red 48 %, film 67 %: RED; VT41 rough red 2 %, dark Lum 21: GREEN; film red 12 %,
+dark Lum 28: RED. hollowrow.py on VT41: rough Lum 20, 73 %: RED (darker than the copy's 28 by over 8); film 27, 70 %:
+GREEN. Rough blob 8e51b0dc (VT35's), film blob 76bfbde2.
+`redpatch.py` (B3248 (3)): the bright red px under the lower row counted by the mask's part. Film, VT34: 290 px in the
+box, 191 of them the head's SKIN (x 621-659, y 569-576, lit 177, 68, 49; the head's own paint there, by the unlit
+still, 202, 90, 82 where the lip 10 px under is 231, 147, 133) and 99 the hollow at the row's right end; rough 2 px.
+The same 191 to 192 skin px stand in VT31, VT37 (necks 8 px lower) and VT39; with the light's switch on 151.
+`heightrow.py` (B3214 (5)(b)): VT34's upper strip over the opening's width 0.107 rough, 0.102 film; the copy 0.082: RED.

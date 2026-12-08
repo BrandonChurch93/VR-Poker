@@ -1038,6 +1038,36 @@ def main():
         q_v = (1 - q_s) * pn[np.array(spread_rows)] + q_s * q_to
         pn[np.array(spread_rows)] = q_v / np.maximum(np.linalg.norm(q_v, axis=1), 1e-12)[:, None]
         report["tongueSpread"]["normalsToTop"] = {"share": q_s, "toward": [round(float(x), 3) for x in q_to], "pointsTurned": len(spread_rows)}
+    # rowNormals {part: share} (B3214 (5)(a): "three or four narrow grey slats with black slots" at the upper row's left end): each crown of
+    # a row is lit by its own corners' normals, so a back tooth seen from the side runs from black at its far corner to pale at its near one,
+    # tooth after tooth. With `rowNormals` the named row's points that face outward take, by `share`, the row's own outward direction at
+    # their place (the arch read as half an ellipse through the row's points: across (x - middle) / A^2, front to back (z - back) / B^2),
+    # keeping their own up-and-down share; points that face the tongue keep their own. A turn of the light, laid before normalsUp: no point
+    # moves and no stored colour changes. A dict by tier gives each tier its own; a part's value may be {"share", "from", "to"}: the share
+    # grows from none at z `from` to whole at `to` and behind. A fit without the knob is left as it was.
+    rn = fit.get("rowNormals")
+    if rn:
+        rn = rn.get(a.tier, rn) if isinstance(rn.get(a.tier), dict) else rn
+        said_rn = {}
+        for prt, shr in rn.items():
+            if prt in ("film", "rough"):
+                continue
+            ramp = shr if isinstance(shr, dict) else None; shr = float(ramp["share"]) if ramp else float(shr)
+            if not shr:
+                continue
+            sel = np.nonzero(pp == int(prt))[0]; Xs = np.concatenate([X, Qc])[sel].astype(float)
+            cx = 0.5 * (Xs[:, 0].min() + Xs[:, 0].max()); Ah = max(0.5 * (Xs[:, 0].max() - Xs[:, 0].min()), 1e-9); zb = Xs[:, 2].min(); Bd = max(Xs[:, 2].max() - zb, 1e-9)
+            out = np.stack([(Xs[:, 0] - cx) / Ah ** 2, np.zeros(len(sel)), (Xs[:, 2] - zb) / Bd ** 2], 1); out /= np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
+            own = pn[sel]; faces_out = (own * out).sum(1) > 0.0; hor = np.linalg.norm(own[:, [0, 2]], axis=1)
+            v = out * hor[:, None]; v[:, 1] = own[:, 1]
+            sh = np.full(len(sel), shr)
+            if ramp and "from" in ramp:  # {"share": s, "from": z, "to": z}: none at `from`, the whole share at `to` and behind it (the piece's own mm, 0 at the front teeth, as teethBackShade)
+                zt = np.clip((float(ramp["from"]) - piece["v"].astype(float)[sel, 2]) / (float(ramp["from"]) - float(ramp["to"])), 0, 1); sh = shr * zt * zt * (3 - 2 * zt)
+            v = (1 - sh)[:, None] * own + sh[:, None] * v; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+            faces_out &= sh > 0
+            pn[sel[faces_out]] = v[faces_out]
+            said_rn[str(prt)] = {"share": float(shr), **({"from": float(ramp["from"]), "to": float(ramp["to"])} if ramp and "from" in ramp else {}), "points": int(len(sel)), "turned": int(faces_out.sum())}
+        report["rowNormals"] = said_rn
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
     # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about

@@ -10,10 +10,12 @@ def say(n, op, teeth, red, dark, L, A):
     tx = np.nonzero(teeth.any(0))[0]; d = e & dark
     print(f"END {n}: opening {int(op.sum())} px, width {W}; its last fifth {int(e.sum())} px ({100*e.sum()/op.sum():.0f} % of the opening): teeth {100*(e&teeth).sum()/max(e.sum(),1):.0f} %, red {100*(e&red).sum()/max(e.sum(),1):.0f} %, dark {100*d.sum()/max(e.sum(),1):.0f} %"
           + (f" (median {', '.join(str(int(v)) for v in np.median(A[d],0))}, Lum {np.median(L[d]):.0f})" if d.any() else "") + f"; teeth end {100*(x1-tx[-1])/W:.0f} % of the width short of the corner")
+    if n != 'copy F2' and d.any():  # B3214 (3)'s row: the end's red share no more than 8 % (the copy 3 %) and its dark's median Lum within 10 of the copy's 26; the widths are this builder's own
+        r_, l_ = 100 * (e & red).sum() / max(e.sum(), 1), float(np.median(L[d])); print(f"ENDROW {n}: red {r_:.0f} % (copy 3 %, at most 8), dark Lum {l_:.0f} (copy 26, within 10): {'GREEN' if r_ <= 8 and abs(l_ - 26) <= 10 else 'RED'}")
 say('copy F2', op & ~pick, teeth, tongue, dark, L, A)
 import os
 KN = os.environ.get('ENDKINDS', 'base85,VT28,VT33,VT34').split(',')
-for n, mk in [(k, 'base85mask' if k == 'base85' else 'VT28mask') for k in KN]:
+for n, mk in [(k, 'base85mask' if k == 'base85' else os.environ.get('ENDMASK', 'VT28mask')) for k in KN]:  # ENDMASK: the mask's folder for kinds of another shape; a kind's folder may be a link to vl4.sh's stills
     for t in ('rough', 'film'):
         A2 = np.asarray(Image.open(f'/tmp/mouth-proof/vb29/{n}/vince_{t}_cam_laugh.png').convert('RGB'), float); M = np.asarray(Image.open(f'/tmp/mouth-proof/vb29/{mk}/vince_{t}_cam_laugh.png').convert('RGB'), int)
         def is_(c): return np.abs(M - np.array(c)).sum(-1) < 40
