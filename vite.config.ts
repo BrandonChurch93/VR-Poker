@@ -39,6 +39,7 @@ const BROWSER_TESTS = [
   "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.b2821.test.ts",
+  "tests/page.b3131-idlewire.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
@@ -52,6 +53,7 @@ const BROWSER_TESTS = [
   "tests/scene.sal.collar.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
   "tests/scene.sal.eye-glint.browser.test.ts",
+  "tests/scene.sal.eyewhite-film.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
   // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
@@ -81,6 +83,7 @@ const BROWSER_TESTS = [
   "tests/world.donnie.mouthbox.test.ts",
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
+  "tests/world.hand.fan-skin.browser.test.ts",
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",

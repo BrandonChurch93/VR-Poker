@@ -27,6 +27,8 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
+import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceByRows, freeGridPlaceNear } from "../src/scenes/table/letgo";
+import { PILE_TALLY, aheadBegins, aheadEnds, pileAt, pileUnder, stepAlone } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -330,4 +332,410 @@ describe("a let-go thing whose home is taken rests near its home, or no farther 
       expect(JSON.stringify([s.p[0], s.p[2]]), `${c.shoved} is where it stood`).toBe(stood);
     });
   }
+});
+
+// THE FALLS PLAYED AHEAD IN THE TICK THE HAND LETS GO (the lead's B3150 (4), Dec 7, 2026). A let-go tries the
+// hand's speed in shares (LET_GO.shares), each by a fall played ahead (AHEAD_TALLY.falls counts them). The
+// places are six of the 576 round Vince's leaning head where that tick read slowest (tests/table.throwman).
+const SLOW_AT: readonly Vec3[] = [566, 563, 0, 397, 564, 146].map((n): Vec3 => {
+  const rad = [0.05, 0.1, 0.2, 0.3][Math.floor((n % 48) / 12)]!;
+  const turn12 = ((n % 12) * Math.PI) / 6;
+  return [-0.859 + 0.296 + rad * Math.cos(turn12), 1.0 + 0.05 * Math.floor(n / 48), rad * Math.sin(turn12)];
+});
+/** The keys carried 20 ticks to `from` by a hand going `by` a tick, let go there, and 400 ticks more. */
+const keysLetGo = (from: Vec3, by: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = () => {
+    world.tick = tick;
+    system.step(world, stillInputs(tick, config), tick, ctx);
+    tick++;
+  };
+  for (let i = 0; i < 3; i++) go();
+  const keys = world.things.list.find((t) => t.kind === "keys") as Thing;
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = keys.id;
+  for (let i = 19; i >= 0; i--) {
+    world.hands.right.wrist = { p: [from[0] - HAND.gripOffset[0] - i * by[0], from[1] - HAND.gripOffset[1] - i * by[1], from[2] - HAND.gripOffset[2] - i * by[2]], q: [0, 0, 0, 1] };
+    go();
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const listLong = world.things.list.length;
+  const before = AHEAD_TALLY.falls;
+  const tally = { ...AHEAD_TALLY };
+  go();
+  const atOnce = AHEAD_TALLY.falls - before;
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, sameAsks: AHEAD_TALLY.sameAsks - tally.sameAsks, sameLooks: AHEAD_TALLY.sameLooks - tally.sameLooks, listLong };
+  let mostLater = 0;
+  let owedTicks = 0;
+  let movedOwedMm = 0;
+  for (let i = 0; i < 400; i++) {
+    const owed = keys.data.letGoOwed !== undefined;
+    const was: Vec3 = [keys.p[0], keys.p[1], keys.p[2]];
+    const f = AHEAD_TALLY.falls;
+    go();
+    mostLater = Math.max(mostLater, AHEAD_TALLY.falls - f);
+    if (owed) {
+      owedTicks++;
+      if (keys.data.letGoOwed !== undefined) movedOwedMm = Math.max(movedOwedMm, 1000 * Math.hypot(keys.p[0] - was[0], keys.p[1] - was[1], keys.p[2] - was[2]));
+    }
+  }
+  return { atOnce, ahead, mostLater, owedTicks, movedOwedMm, end: [keys.p[0], keys.p[1], keys.p[2]] as Vec3, asleep: keys.asleep, where: keys.where, rule: String(keys.data.letGoRule ?? "") };
+};
+
+describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () => {
+  it("the keys let go from a still hand at six places round Vince's head: one fall is played ahead in that tick, not the same fall six times", () => {
+    const lines: string[] = [];
+    let most = 0;
+    for (const at of SLOW_AT) {
+      const r = keysLetGo(at, [0, 0, 0]);
+      most = Math.max(most, r.atOnce);
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${r.atOnce} in the let-go tick, at rest ${r.asleep} on the ${r.where}`);
+      expect(r.asleep && r.where === "table", `at rest on the table after (${at.join(", ")})`).toBe(true);
+    }
+    console.log(`MEASURED falls played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(most, "the most falls played ahead in one let-go tick").toBe(1);
+  });
+  // THE TICK PLAYED AHEAD (the lead's B3211 (3), Dec 7, 2026: "a row red first that counts list reads per tick
+  // played ahead (a count, not a time)"). Nothing but the thing itself moves while its fall is played ahead, and
+  // what can hold it up lies near it (things.ts, pileUnderAt: within FAR of the place asked of). AHEAD_TALLY
+  // counts the walks the pile's rule makes in those ticks and the things the lists it walked held.
+  it("a tick played ahead does not walk the whole list: the keys let go from a still hand at those six places, the pile's rule reads fewer things in a tick played ahead than the list holds", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let long = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      most = Math.max(most, a.things / a.ticks);
+      long = a.listLong;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.walks} walks (${(a.walks / a.ticks).toFixed(2)} a tick) of ${a.things} things in all: ${(a.things / a.ticks).toFixed(1)} a tick, ${(a.things / a.walks).toFixed(1)} a walk; the list is ${a.listLong} long`);
+      expect(a.ticks, `ticks played ahead after (${at.join(", ")})`).toBeGreaterThan(0);
+      expect(a.walks, `walks of the pile's rule after (${at.join(", ")})`).toBeGreaterThanOrEqual(a.ticks);
+    }
+    console.log(`MEASURED the things read by the pile's rule in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
+  });
+  // The other walk of a tick played ahead: a falling piece looks through the list for a standing thing's edge
+  // to come down on (things.ts, movePiece; B3091). MEASURED by a probe (not in the repo, lone, load 0.47, 1,845
+  // ticks played ahead): of 42.9 us a tick, 18.9 us in that walk.
+  it("a tick played ahead does not walk the whole list for an edge to come down on: the keys let go from a still hand at those six places, a falling piece's walk reads fewer things in a tick played ahead than the list holds", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let long = 0;
+    let walks = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      most = Math.max(most, a.edgeThings / a.ticks);
+      long = a.listLong;
+      walks += a.edgeWalks;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.edgeWalks} walks (${(a.edgeWalks / a.ticks).toFixed(2)} a tick) of ${a.edgeThings} things in all: ${(a.edgeThings / a.ticks).toFixed(1)} a tick; the list is ${a.listLong} long`);
+    }
+    console.log(`MEASURED the things read for an edge to come down on in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(walks, "walks for an edge in all").toBeGreaterThan(SLOW_AT.length);
+    expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
+  });
+  // The pile's rule asked twice at one place (the lead's B3241 (3), Dec 7, 2026). In a tick played ahead it is
+  // asked at each step's start, after each piece, and at the tick's end; a thing that falls straight down is
+  // asked of at one place (x, z) through its whole fall, at other heights. What covers a place does not change
+  // with the height asked at, nor while the fall is played.
+  it("the pile's rule, asked again at the place it was last asked at, does not look through the things again: the keys let go from a still hand at those six places", () => {
+    const lines: string[] = [];
+    let asks = 0;
+    let looks = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      asks += a.sameAsks;
+      looks += a.sameLooks;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.walks} walks, ${a.sameAsks} of them asked at the place last asked at, ${a.sameLooks} of those looked through the things again; ${(a.things / a.ticks).toFixed(1)} things a tick`);
+    }
+    console.log(`MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(asks, "times asked at the place last asked at").toBeGreaterThan(100);
+    expect(looks, "times of those the rule looked through the things again").toBe(0);
+  });
+  it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place", () => {
+    const { world } = night();
+    let asked = 0;
+    let held = 0;
+    let differ = 0;
+    let wholeRead = 0;
+    let nearRead = 0;
+    const lines: string[] = [];
+    for (const kind of ["keys", "glass", "card", "house_card", "ranking_card"]) {
+      const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+      const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [0, 0, 0], w: [0, 0, 0], data: { ...t.data }, heldBy: null };
+      const list = world.things.list.map((g) => (g === t ? copy : g));
+      // A way over the felt: from one side to the other through the rows of cards in steps of 7 mm, then leaps.
+      const way: [number, number][] = [];
+      for (let k = 0; k <= 160; k++) way.push([-0.56 + k * 0.007, 0.3 * Math.sin(k / 9)]);
+      for (let k = 0; k < 40; k++) way.push([0.5 * Math.cos(k * 2.4), 0.5 * Math.sin(k * 2.4)]);
+      way.push([t.p[0], t.p[2]], [NaN, 0], [t.p[0] + 0.001, t.p[2]]);
+      const read = (near: boolean): number[] => {
+        const out: number[] = [];
+        const before = PILE_TALLY.things;
+        if (near) aheadBegins(list, copy);
+        try {
+          for (const [x, z] of way) {
+            // Six heights at one place, one after the other (asked again at the place last asked at), then a place beside it, twice.
+            for (const y of [t.p[1], t.p[1] + 0.0005, t.p[1] + 0.02, 1.4, t.p[1] - 0.0003, TABLE.feltY + 0.0004]) {
+              copy.p[0] = x;
+              copy.p[1] = y;
+              copy.p[2] = z;
+              out.push(pileUnder(list, copy));
+            }
+            out.push(pileAt(list, copy, x + 0.003, z - 0.002), pileAt(list, copy, x + 0.003, z - 0.002));
+          }
+        } finally {
+          aheadEnds();
+        }
+        if (near) nearRead += PILE_TALLY.things - before;
+        else wholeRead += PILE_TALLY.things - before;
+        return out;
+      };
+      const whole = read(false);
+      const near = read(true);
+      let d = 0;
+      let h = 0;
+      for (let i = 0; i < whole.length; i++) {
+        if (!Object.is(whole[i], near[i])) d++;
+        if (whole[i]! > 0) h++;
+      }
+      asked += whole.length;
+      held += h;
+      differ += d;
+      lines.push(`${kind}: ${whole.length} asked, ${h} with something under, ${d} differ`);
+    }
+    console.log(`MEASURED the pile's rule, the things near against the whole list:\n  ${lines.join("\n  ")}\n  things read: ${wholeRead} from the whole list, ${nearRead} from the things near`);
+    expect(asked, "numbers asked").toBeGreaterThan(8000);
+    expect(held, "numbers with something under the place").toBeGreaterThan(200);
+    expect(differ, "numbers that differ").toBe(0);
+    expect(nearRead, "things read from the things near").toBeLessThan(wholeRead / 2);
+  });
+  it("a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying", () => {
+    const { world } = night();
+    const standing = world.things.list.filter((g) => !isFlat(g) && g.heldBy === null && g.where === "table" && !g.data?.path);
+    let falls = 0;
+    let ticks = 0;
+    let differ = 0;
+    let onEdge = 0;
+    let onPile = 0;
+    let whole = 0;
+    let near = 0;
+    const lines: string[] = [];
+    for (const kind of ["keys", "die", "glass", "card", "house_card"]) {
+      const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+      let d = 0;
+      let n = 0;
+      let e = 0;
+      for (let k = 0; k < standing.length + 12; k++) for (let a = 0; a < 4; a++) {
+        // Over a standing thing's rim, a little inside it; or over the felt, going sideways.
+        const g = standing[k];
+        const turn4 = (a * Math.PI) / 2 + 0.3;
+        const from: Vec3 = g && g !== t
+          ? [g.p[0] + 0.8 * radiusOf(g) * Math.cos(turn4), g.p[1] + halfOf(g) + 0.25, g.p[2] + 0.8 * radiusOf(g) * Math.sin(turn4)]
+          : [0.45 * Math.cos(k * 1.7 + a), TABLE.feltY + 0.3, 0.45 * Math.sin(k * 1.7 + a)];
+        const v: Vec3 = g && g !== t ? [0, 0, 0] : [0.9 * Math.cos(turn4), 0, 0.9 * Math.sin(turn4)];
+        const read = (isNear: boolean): string[] => {
+          const copy: Thing = { ...t, p: [from[0], from[1], from[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [v[0], v[1], v[2]], w: [0, 0, 0], data: { ...t.data, path: false }, heldBy: null, asleep: false, where: "air" };
+          const list = world.things.list.map((h) => (h === t ? copy : h));
+          const out: string[] = [];
+          const before = PILE_TALLY.things + PILE_TALLY.edgeThings;
+          if (isNear) aheadBegins(list, copy);
+          try {
+            for (let i = 0; i < 150; i++) {
+              const lies = stepAlone(list, copy, clock);
+              out.push(JSON.stringify([copy.p, copy.q, copy.v, copy.w, copy.where, copy.asleep, copy.data, lies].map((x) => (Object.is(x, -0) ? "-0" : x))));
+              if (!isNear && typeof copy.data.edge === "string" && copy.data.edge !== "" && copy.data.edge !== "rail") e++;
+              if (lies) break;
+            }
+          } finally {
+            aheadEnds();
+          }
+          if (isNear) near += PILE_TALLY.things + PILE_TALLY.edgeThings - before;
+          else {
+            whole += PILE_TALLY.things + PILE_TALLY.edgeThings - before;
+            if (pileUnder(list, copy) > 0) onPile++;
+          }
+          return out;
+        };
+        const one = read(false);
+        const two = read(true);
+        n += one.length;
+        falls++;
+        if (one.length !== two.length) d++;
+        else for (let i = 0; i < one.length; i++) if (one[i] !== two[i]) { d++; break; }
+      }
+      ticks += n;
+      differ += d;
+      onEdge += e;
+      lines.push(`${kind}: ${n} ticks, ${e} of them stopped on a standing thing's edge, ${d} falls differ`);
+    }
+    console.log(`MEASURED falls stepped alone, the things near against the whole list (${standing.length} things stand):\n  ${lines.join("\n  ")}\n  ${falls} falls, ${onPile} end with something flat under them; things read: ${whole} from the whole list, ${near} from the things near`);
+    expect(falls, "falls").toBeGreaterThan(200);
+    expect(onEdge, "ticks stopped on a standing thing's edge").toBeGreaterThan(20);
+    expect(onPile, "falls that end with something flat under them").toBeGreaterThan(5);
+    expect(differ, "falls that differ").toBe(0);
+    expect(near, "things read from the things near").toBeLessThan(whole / 2);
+  });
+  it("THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let longest = 0;
+    let moved = 0;
+    let apart = 0;
+    try {
+      for (const at of SLOW_AT) {
+        LET_GO_TRIAL.spread = false;
+        const off = keysLetGo(at, [0, -0.005, 0]);
+        LET_GO_TRIAL.spread = true;
+        const on = keysLetGo(at, [0, -0.005, 0]);
+        const d = 1000 * Math.hypot(on.end[0] - off.end[0], on.end[1] - off.end[1], on.end[2] - off.end[2]);
+        most = Math.max(most, on.atOnce, on.mostLater);
+        longest = Math.max(longest, on.owedTicks);
+        moved = Math.max(moved, on.movedOwedMm);
+        apart = Math.max(apart, d);
+        lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): off ${off.atOnce} in the let-go tick; on ${on.atOnce} in it and at most ${on.mostLater} in a tick after, a fall owed over ${on.owedTicks} ticks, moved ${on.movedOwedMm.toFixed(3)} mm in them; ends ${d.toFixed(3)} mm apart`);
+        expect(on.asleep && on.where === "table", `at rest on the table after (${at.join(", ")})`).toBe(true);
+        expect(on.rule, `the rule named after (${at.join(", ")})`).toBe(off.rule);
+      }
+    } finally {
+      LET_GO_TRIAL.spread = false;
+    }
+    console.log(`MEASURED the six falls spread over the ticks that follow (a trial, off in the night), the keys:\n  ${lines.join("\n  ")}`);
+    expect(most, "the most falls played ahead in one tick").toBe(1);
+    expect(longest, "ticks with a fall owed").toBeLessThanOrEqual(LET_GO.shares.length - 1);
+    expect(moved, "mm moved while a fall is owed").toBe(0);
+    expect(apart, "mm between the two ends").toBeLessThan(1e-6);
+  });
+});
+
+// THE SEARCH FOR A FREE PLACE (the lead's B3172 (3), Dec 7, 2026): asked of the glass, the keys, the roll and the
+// house card on a night with every seat's five cards lying, at 69 places over the felt, three ways: any distance;
+// no farther than LET_GO.nearHomeM; any distance but not within 0.12 m of (-0.45, 0). SEARCH_TALLY.cells counts
+// the grid's cells whose distance from the asked place a search works out.
+describe("the search for a free place on the felt (B3172, 3)", () => {
+  const ASKED: [number, number][] = [];
+  for (let ix = -4; ix <= 4; ix++) for (let iz = -4; iz <= 4; iz++) if (Math.hypot(ix, iz) <= 4.5) ASKED.push([ix * 0.113 + 0.003, iz * 0.113 - 0.002]);
+  const notThere = (x: number, z: number): boolean => Math.hypot(x + 0.45, z) >= 0.12;
+  const WAYS: { name: string; most: number; may?: (x: number, z: number) => boolean }[] = [
+    { name: "any distance", most: Infinity },
+    { name: "no farther than nearHomeM", most: LET_GO.nearHomeM },
+    { name: "not within 0.12 m of (-0.45, 0)", most: Infinity, may: notThere },
+  ];
+  const asked = () => {
+    const { world } = night();
+    const list = world.things.list;
+    const out: { what: string; near: [number, number]; got: [number, number] | null; cells: number; asked: number; gaps: number }[] = [];
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      for (const way of WAYS) for (const near of ASKED) {
+        const before = SEARCH_TALLY.cells;
+        const asked0 = SEARCH_TALLY.asked;
+        const gaps0 = SEARCH_TALLY.gaps;
+        const got = freeGridPlaceNear(list, t, t.q, near, way.most, way.may);
+        out.push({ what: `${kind}, ${way.name}, asked (${near[0].toFixed(3)}, ${near[1].toFixed(3)})`, near, got: got ? [got[0], got[1]] : null, cells: SEARCH_TALLY.cells - before, asked: SEARCH_TALLY.asked - asked0, gaps: SEARCH_TALLY.gaps - gaps0 });
+      }
+    }
+    return out;
+  };
+  it("a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side", () => {
+    const got = asked();
+    const g = LET_GO.gridM;
+    let over = 0;
+    let most = 0;
+    let sum = 0;
+    let given = 0;
+    let worst = "";
+    for (const r of got) {
+      if (!r.got) continue;
+      given++;
+      sum += r.cells;
+      const d = Math.hypot(r.got[0] - r.near[0], r.got[1] - r.near[1]);
+      const bar = (2 * (d / g) + 3) ** 2;
+      if (r.cells > most) most = r.cells;
+      if (r.cells > bar) {
+        over++;
+        if (!worst) worst = `${r.what}: ${r.cells} cells, the place given ${(d * 1000).toFixed(1)} mm away, the square ${Math.floor(bar)} cells`;
+      }
+    }
+    console.log(`MEASURED the search for a free place, ${got.length} searches (${given} gave a place): ${Math.round(sum / Math.max(1, given))} cells a search that gave a place, the most ${most}; over the square: ${over}${worst ? `, the first: ${worst}` : ""}`);
+    expect(got.length, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
+    expect(given, "searches that gave a place").toBeGreaterThan(got.length / 2);
+    expect(over, "searches that worked out more cells than the square").toBe(0);
+  });
+  // THE SEARCH'S WALK (the lead's B3211 (5), Dec 7, 2026: "Then the search's walk (1.56 ms a search for the
+  // glass), its row first."). A cell is taken when a thing is nearer it than the room wanted. The search worked
+  // out the gap between the two outlines corner by corner for every cell it asked (and for some, of two things):
+  // a count, which does not move with the load. A cell that lies well in a thing is known taken by less.
+  it("a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked", () => {
+    const got = asked();
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const mine = got.filter((r) => r.what.startsWith(`${kind},`));
+      const cells = mine.reduce((n, r) => n + r.asked, 0);
+      const gaps = mine.reduce((n, r) => n + r.gaps, 0);
+      lines.push(`${kind}: ${mine.length} searches, ${cells} cells asked (${(cells / Math.max(1, mine.length)).toFixed(1)} a search), ${gaps} gaps worked out (${(gaps / Math.max(1, mine.length)).toFixed(1)} a search, ${((100 * gaps) / Math.max(1, cells)).toFixed(0)} to 100 cells)`);
+      bars.push(() => {
+        expect(cells, `${kind}: cells asked`).toBeGreaterThan(1000);
+        expect(gaps, `${kind}: gaps worked out, against half the cells asked`).toBeLessThan(cells / 2);
+      });
+    }
+    console.log(`MEASURED the search's walk, the gaps between two outlines worked out:\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
+  });
+  it("every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none", () => {
+    const { world } = night();
+    const list = world.things.list;
+    let read = 0;
+    let none = 0;
+    let differ = 0;
+    let first = "";
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      // Asked from on the felt, and from beyond it (a thing on the floor, 1.3 m and 2.5 m out).
+      for (const way of WAYS) for (const near of [...ASKED, [1.3, 0.2], [-0.4, -2.5], [0.6, 0.6]] as [number, number][]) {
+        const a = freeGridPlaceNear(list, t, t.q, near, way.most, way.may);
+        const b = freeGridPlaceByRows(list, t, t.q, near, way.most, way.may);
+        read++;
+        if (!b) none++;
+        if ((a === null) !== (b === null) || (a && b && (a[0] !== b[0] || a[1] !== b[1]))) {
+          differ++;
+          if (!first) first = `${kind}, ${way.name}, asked (${near.join(", ")}): ${a ? a.join(", ") : "none"} against ${b ? b.join(", ") : "none"}`;
+        }
+      }
+    }
+    console.log(`MEASURED the search in rings against the whole grid in order: ${read} searches, ${none} with no place by either, ${differ} differ${first ? `, the first: ${first}` : ""}`);
+    expect(read, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
+    expect(differ, "searches whose place differs").toBe(0);
+  });
+  it("a search asks its caller's rule (`may`) of no cell that is not free: the rule can be dear (a man's head read down a whole leg), the gap to the things is not", () => {
+    const { world } = night();
+    const list = world.things.list;
+    let searches = 0;
+    let asked = 0;
+    let notFree = 0;
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      for (const near of ASKED) {
+        const cells: [number, number][] = [];
+        freeGridPlaceNear(list, t, t.q, near, Infinity, (x, z) => {
+          cells.push([x, z]);
+          return notThere(x, z);
+        });
+        searches++;
+        asked += cells.length;
+        // Free or not: a search with no rule, asked of that cell alone (no farther than a millionth of a mm).
+        for (const c of cells) if (freeGridPlaceNear(list, t, t.q, c, 1e-9) === null) notFree++;
+      }
+    }
+    console.log(`MEASURED the cells a search asks its caller's rule of: ${searches} searches, ${asked} cells asked, ${notFree} of them not free`);
+    expect(searches, "searches").toBeGreaterThanOrEqual(4 * 50);
+    expect(notFree, "cells asked that are not free").toBe(0);
+  });
 });

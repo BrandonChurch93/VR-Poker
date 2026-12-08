@@ -65,6 +65,16 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect((v.hold.eyeSquintRight ?? 0) + (v.pulse.eyeSquintRight ?? 0)).toBeCloseTo(0.57, 3);
   });
 
+  // B3163 (3) (m125 J24, mo2 & tz4 both nearer copy in all 4 rows):
+  // Sal laugh pulse lowered jawOpen 0.45 -> 0.24 and mouthLowerDownLeft/Right 0.16 -> 0.04.
+  it("B3163 (3): Sal laugh mix holds J24 peak (jawOpen 0.24, mouthLowerDown 0.04, sal_laughUpperLip sum 1.0)", () => {
+    const s = LAUGH_MIX_BY_MAN.Sal;
+    expect(s.pulse.jawOpen).toBeCloseTo(0.24, 3);
+    expect(s.pulse.mouthLowerDownLeft).toBeCloseTo(0.04, 3);
+    expect(s.pulse.mouthLowerDownRight).toBeCloseTo(0.04, 3);
+    expect((s.hold.sal_laughUpperLip ?? 0) + (s.pulse.sal_laughUpperLip ?? 0)).toBeCloseTo(1.0, 3);
+  });
+
   // B1667 (2): Sal's D2.10 laugh brows land in the high-arc band (browInnerUp 0.90, browOuterUp L/R 0.65)
   // on both tiers at ticks 18 and 70, with both brows' middles level within 0.015 IOD.
   it("B1667 (2): Sal D2.10 ticks 18 and 70 high-arc brows rise in band and stay level on both tiers", () => {

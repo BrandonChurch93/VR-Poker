@@ -332,7 +332,9 @@ export const system: System = {
           // B1908 (2) and B1909 (5), (7)): the thing is brought there. With no place named, or none that can be
           // taken, it is let go with the hand's motion as ever.
           const sent = sentPlaceOf(more, was.holds, safeTick);
-          if (!sent || !releaseTo(things, was.holds, sent)) release(things, was.holds, v, w);
+          // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
+          const heads = headsOf(world.men);
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
@@ -367,7 +369,7 @@ export const system: System = {
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
-    stepLetGoRest(things, homeOf);
+    stepLetGoRest(things, homeOf, headsOf(world.men));
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
 

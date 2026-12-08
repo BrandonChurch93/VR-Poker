@@ -1,0 +1,117 @@
+// SAL'S MONEY ON ITS WAY (the lead's B2905 (A), B2926 (1); Dec 7, 2026).
+//
+// His right hand is kept out of his money by two rules: the lift over the money's top in his stacks' place
+// (man.ts, `liftBlendClearance`, by `moneyTopInSalsPlace`) and the clear of his forearm, cuff and hand out of each
+// standing stack's box (sip.ts, `clearRightStandingProps`, B1344 (3)). Both read the world's things on the tick
+// drawn, and a thing of the world stands or it does not: on the tick a stack landed the clear met it whole
+// (MEASURED 17.61, 8.50 and 68.55 mm of his right hold in one tick: seed 2 tick 28,701, seed 1987 ticks 104,195
+// and 104,207), and on the tick money left his place the lift let go whole (42.29 mm at seed 3 tick 57,555,
+// 33.69 mm at seed 1987 tick 80,255; and 4 to 6 mm for one stack's height on 4, 37 and 23 ticks of seeds 2,
+// 1987 and 3).
+//
+// The rule: a stack or roll of his is read FROM THE TICK ITS PATH BEGINS, AT THE PLACE IT WILL STAND, by a share
+// that goes evenly from 0 to 1 over the path's ticks, so his hand has given way before the stack lands; and money
+// that leaves his place is read where it stood by a share that goes evenly from 1 to 0 over its path's ticks, so
+// the hold comes down over those ticks and not on the first.
+//
+// A closed form of the world's things and the tick: nothing is kept between two drawings. The place a thing will
+// stand is the table's own (`pathAt` at the path's end), with the things that land before it laid first, as the
+// table lays them (a stack lands on the stacks under its place).
+import type { Quat, Thing, Vec3 } from "../../../core/world";
+import { pathAt, pathEnd } from "../../table/cards";
+
+/** His stacks' place on the table, in the room (man.ts, `moneyTopInSalsPlace` and `liftBlendClearance` read the same box). */
+export const SALS_PLACE = { x0: -0.45, x1: -0.04, z0: -0.46, z1: -0.12 } as const;
+const inPlace = (x: number, z: number): boolean => x >= SALS_PLACE.x0 && x <= SALS_PLACE.x1 && z >= SALS_PLACE.z0 && z <= SALS_PLACE.z1;
+const isMoney = (kind: string): boolean => kind === "stack" || kind === "roll" || kind === "bill";
+/** What `moneyTopInSalsPlace` keeps over a thing's middle, metres. */
+export const moneyTopOver = (kind: string): number => (kind === "roll" ? 0.052 : 0.032);
+
+/** A thing of his money on a way to or from his place, as it is read on a tick. */
+export interface MoneyOnWay {
+  id: string;
+  kind: string;
+  /** Where it will stand (coming) or where it stood (leaving), and how it is turned there. */
+  p: Vec3;
+  q: Quat;
+  /** How much of it is read, 0 to 1: coming 0 at the tick its path begins and 1 at its end; leaving 1 and 0. */
+  share: number;
+  coming: boolean;
+}
+
+const num = (v: unknown): number => (typeof v === "number" ? v : Number.NaN);
+const NONE: readonly MoneyOnWay[] = [];
+
+/**
+ * The money on a way to or from his place at `tick`. Empty (the same array) with none: the caller then draws as
+ * the code stood, to the last bit. A leaving thing is read from the tick the world takes it off the table
+ * (`where` no longer "table"; until then it stands and is read as standing).
+ */
+export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): readonly MoneyOnWay[] => {
+  if (!list) return NONE;
+  let coming: Thing[] | null = null;
+  let out: MoneyOnWay[] | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || !t.data || t.data.path !== true || t.heldBy !== null || !isMoney(t.kind)) continue;
+    const t0 = num(t.data.pathT0);
+    const end = pathEnd(t);
+    if (!(end > t0) || tick < t0 || tick > end) continue;
+    if (inPlace(num(t.data.toX), num(t.data.toZ)) && t.data.pathThen !== "away") (coming ??= []).push(t);
+    else if (t.where !== "table" && inPlace(num(t.data.fromX), num(t.data.fromZ)) && Number.isFinite(num(t.data.fromY))) {
+      const yaw = t.kind === "roll" ? 0 : Number.isFinite(num(t.data.fromYaw)) ? num(t.data.fromYaw) : 0;
+      (out ??= []).push({
+        id: t.id,
+        kind: t.kind,
+        p: [num(t.data.fromX), num(t.data.fromY), num(t.data.fromZ)],
+        q: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)],
+        share: 1 - (tick - t0) / (end - t0),
+        coming: false,
+      });
+    }
+  }
+  if (coming) {
+    // Laid in the order they land: each lands on what lies under its place then.
+    coming.sort((a, b) => pathEnd(a) - pathEnd(b));
+    const laid = list.slice();
+    for (const t of coming) {
+      const end = pathEnd(t);
+      const at = pathAt(laid, t, end);
+      if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[1]) || !Number.isFinite(at.p[2])) continue;
+      const t0 = num(t.data.pathT0);
+      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true });
+      const k = laid.indexOf(t);
+      if (k >= 0) laid[k] = { ...t, p: at.p, q: at.q, where: "table", data: { ...t.data, path: false } };
+    }
+  }
+  return out ?? NONE;
+};
+
+/**
+ * The top the lift reads: the standing money's top (`standing`, `moneyTopInSalsPlace`; 0 with none), or higher the
+ * top of a thing on its way, laid by its share over what stands (over the felt, `feltY`, with nothing standing):
+ * one stack coming onto a pile raises the top by its own height over its path's ticks, and one that left lets it
+ * down by as much.
+ */
+export const moneyTopWithWay = (standing: number, onWay: readonly MoneyOnWay[], feltY: number): number => {
+  const base = standing > feltY ? standing : feltY;
+  let top = standing;
+  for (const m of onWay) {
+    const y = base + (m.p[1] + moneyTopOver(m.kind) - base) * m.share;
+    if (y > base && y > top) top = y;
+  }
+  return top;
+};
+
+/**
+ * How much of the lift over his money there is, 0 to 1: 1 with money standing in his place (`standing` over the
+ * felt), and with none standing the largest share of a thing on a way, so that the room the lift keeps over his
+ * money (30 mm more than over the bare felt) comes and goes over a path's ticks with the last stack to leave and
+ * the first to come, and not in one tick. With nothing standing and nothing on a way it is 1 and the top is 0.
+ */
+export const moneyLiftShare = (standing: number, onWay: readonly MoneyOnWay[], feltY: number): number => {
+  if (standing > feltY || onWay.length === 0) return 1;
+  let share = 0;
+  for (const m of onWay) if (m.share > share) share = m.share;
+  return share;
+};
