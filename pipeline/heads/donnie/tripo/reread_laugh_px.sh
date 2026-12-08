@@ -18,4 +18,8 @@ if [ -f lip_inner_face_band_${T}_laugh_gl.json ]; then
   python3 -B trace_box.py --still $S/$T.laugh.png --glb $G --box 700,515,885,615 --out $W/tr.$T.laugh.json > $W/tr.$T.laugh.log 2>&1; say trace $?
   python3 -B lip_inner_face_band.py --trace $W/tr.$T.laugh.json --record $S/$T.laugh.png.record.json --out lip_inner_face_band_${T}_laugh_gl.json > $W/band.$T.log 2>&1; say lip_inner_face_band $?
 fi
+if [ "$BAND_SS" = 1 ]; then   # BAND_SS=1: the band's reading on ss too (the row asks for both drawers), from the first ss draw
+  python3 -B trace_box.py --still $S/$T.laugh.ss.png --glb $G --box 700,515,885,615 --out $W/tr.$T.laugh.ss.json > $W/tr.$T.laugh.ss.log 2>&1; say "trace ss" $?
+  python3 -B lip_inner_face_band.py --trace $W/tr.$T.laugh.ss.json --record $S/$T.laugh.ss.png.record.json --out lip_inner_face_band_${T}_laugh_ss.json > $W/band.$T.ss.log 2>&1; say "lip_inner_face_band ss" $?
+fi
 rm -rf __pycache__; echo "laugh px $T done $(date -u +%T)" >> $W/done.txt
