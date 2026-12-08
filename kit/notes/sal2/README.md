@@ -16,3 +16,17 @@ Notes and scratch tools of Sal's scene's second builder, put here on the lead's 
     tick 124 (B3657 (2)): flat colour by mesh, one light at a time, normals, rays.
   - `zz.befores.test.ts.txt`: a probe of a man's `befores` at a tick of a night (written, not run: the men's
     builder's cut answered it).
+  - `salset.sh`, `salset.be543c54.perfile.txt`, `pair.print.txt`, `six.sh`, `eight.sh`, `brow3.sh`, `rows.py`,
+    `pick.sh`, `b446.c.sh`, `b446.d.sh`, `b446.e.sh`, `hs.mend.py`: the whole Sal set on be543c54, the pair that
+    moved its red rows, the brow mark's three reads, B446's three on a named tree (Dec 8, 9:39 AM to 11:39 AM MT).
+  - `draw7.mjs`: tick 600 from the seat, lit and with the sal_* meshes unlit, against a /tmp copy of V1 (B3872 (4)).
+  - `collar.py`, `tips.py`, `idmap.py`, `isl.js`, `draw8.mjs`, `draw9.mjs`, `sheet.sh`, `sheet.py`: the collar's
+    points (B3902, B3936 (1), B3975): outline steps, tips, the cream mesh by islands, the paint trial, the opening
+    widened in the draw alone, the sheet by lot (its key is not here).
+  - `apply.py`, `zz.scan.test.ts.txt`: C of the take-off (B3795 (3)) as a script, and the scan of its turn.
+  - `draw6.mjs`, `three.sh`, `three.py`: film stills of a take-off by age from the seat, and the strip of three trees.
+  - `arm3.py`, `arm3.sh`, `zz.arm3.test.ts.txt`, `zz.arm4.test.ts.txt`, `zz.chest.test.ts.txt`,
+    `zz.chest2.test.ts.txt`, `zz.open.test.ts.txt`, `zz.open.base.ts.txt`, `zz.pitch.test.ts.txt`,
+    `zz.shop350.test.ts.txt`, `zz.sip.test.ts.txt`, `zz.turn.test.ts.txt`: probes of the take-off (the arm by
+    tick, the chest's skin under the rail, the hand's opening, the head's pitch, the shop's 350 mm ask, the sip,
+    the hand's turn; zz.turn is written and not run).
