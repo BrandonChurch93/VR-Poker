@@ -95,6 +95,39 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
   let from: HandPose | null = null;
   let to: HandPose | null = null;
   let lastTick = -1;
+  // THE SCRIPT BEGINS WHERE THE WORLD HAS THE WRISTS (the lead's B3642 (2)). A take draws its frame 0 from the world
+  // before the first step, and the live page stands on that state before Sit down. Begun at its own rest whatever
+  // the world held, the script stepped both wrists 120.9 mm on its first tick. So on its first tick each hand is
+  // taken from the world as it stands, and goes from there to its rest, eased over the script's own rest time
+  // (T.rest), unless a line of the play takes that hand first. No line of a play is lengthened or moved.
+  let begun = false;
+  const settle: Record<HandSide, { from: HandPose; tick: number } | null> = { left: null, right: null };
+  const settleTicks = ticks(T.rest);
+  const begin = (world: Readonly<World>): void => {
+    begun = true;
+    for (const side of ["left", "right"] as const) {
+      const h = world.hands?.[side];
+      if (!h || !h.tracked) continue;
+      const pose: HandPose = { p: [h.wrist.p[0], h.wrist.p[1], h.wrist.p[2]], q: [h.wrist.q[0], h.wrist.q[1], h.wrist.q[2], h.wrist.q[3]], pinch: h.pinch, curl: [...h.curl] as FiveFingers };
+      now[side] = { ...pose, holds: null };
+      settle[side] = { from: pose, tick: 0 };
+    }
+  };
+  const settleOn = (): void => {
+    for (const side of ["left", "right"] as const) {
+      const s = settle[side];
+      if (!s) continue;
+      s.tick += 1;
+      const k = smooth(clamp01(s.tick / settleTicks));
+      const rest = restPose(side, c);
+      const hand = now[side];
+      hand.p = lerp3(s.from.p, rest.p, k);
+      hand.q = qSlerp(s.from.q, rest.q, k);
+      hand.pinch = lerp(s.from.pinch, rest.pinch, k);
+      hand.curl = s.from.curl.map((v, i) => lerp(v, rest.curl[i], k)) as FiveFingers;
+      if (s.tick >= settleTicks) settle[side] = null;
+    }
+  };
   // where the card lay when it was taken, for `put`
   let lay: { p: Vec3; q: Quat } | null = null;
   // The eyes go to the card while it is open (in the hand, or on the felt), and back to the table when it is shut.
@@ -194,6 +227,8 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
         }
         phase = queue.shift()!;
         phaseTick = 0;
+        // a line of the play has this hand from here on: it goes from where it stands
+        settle[phase.hand] = null;
         from = { p: now[phase.hand].p, q: now[phase.hand].q, pinch: now[phase.hand].pinch, curl: now[phase.hand].curl };
         to = phase.to(world);
         if (!to) {
@@ -232,7 +267,9 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
       // stepped once a tick, in order, from the start tick on
       if (tick >= startTick && tick > lastTick) {
         lastTick = tick;
+        if (!begun) begin(world);
         advance(world);
+        settleOn();
         look(world);
       }
       inputs.head = { p: eyes, q: qFacing(norm(sub(gaze, eyes)), [0, -1, 0]) };
