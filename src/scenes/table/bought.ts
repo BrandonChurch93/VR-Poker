@@ -10,6 +10,9 @@
 //   world.shop.gone   what the shop sends away this tick, each an order's `uid` or a `made` row's `id`:
 //                     every thing of each is set `away`.
 //   world.shop.made   what a use of a bought thing made this tick: the things are made (`makeMade`).
+//   world.shop.usedUp the ids of the things used up this tick with nothing made of them (a launched rocket):
+//                     one of them that `gone` sends away leaves the hand that holds it too. Absent or empty
+//                     on every tick but that one (the shop's word of Dec 8, 2026).
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -143,7 +146,11 @@ interface ShopFeed {
   serve: { uid: string; item: string; phase: string; since: number } | null;
   gone: readonly string[];
   made?: readonly MadeRow[];
+  /** The ids of the things used up on this tick (the shop's word of Dec 8, 2026; see `stepBought`). */
+  usedUp?: readonly string[];
 }
+/** No thing: what a list of the shop's that is absent reads as, made once. */
+const NONE: readonly string[] = [];
 
 /**
  * WHAT A USE MAKES (rulings B367, 4 and B380, 7; the names settled with the shop's builder): the shop names
@@ -426,15 +433,17 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   // What a use made, and whether what it came out of is used up on this same tick.
   const made = Array.isArray(feed.made) ? feed.made : [];
   const gone: readonly string[] = Array.isArray(feed.gone) ? feed.gone : [];
+  const usedUp: readonly string[] = Array.isArray(feed.usedUp) ? feed.usedUp : NONE;
   for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
   for (const uid of gone) {
     for (const t of things.list) {
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
       if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
-      // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked).
+      // But what a use was made out of on this tick is used up, in a hand or not (a roll of quarters cracked),
+      // and so is a thing the shop names in `usedUp` on this tick (a launched rocket: nothing is made of it).
       if (t.heldBy !== null) {
-        if (!made.some((row) => row && row.from === t.id)) continue;
+        if (!made.some((row) => row && row.from === t.id) && !usedUp.includes(t.id)) continue;
         t.heldBy = null;
       }
       t.where = "away";
