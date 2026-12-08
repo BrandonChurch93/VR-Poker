@@ -861,8 +861,8 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B3234 (1) / m141: V1 working laugh (jawOpen 0.50 -> 0.28, mouthLowerDown 0.50 -> 0.20, mouthUpperUp 0.16 -> 0.14).
-      jawOpen: 0.28,
+      // B3234 (1) / m141 V1 working laugh + B3653 (1) / B3670 (2) (jawOpen 0.28 -> 0.36; mouthLowerDown 0.20, mouthUpperUp 0.14, mouthStretch 0.45).
+      jawOpen: 0.36,
       mouthLowerDownLeft: 0.20,
       mouthLowerDownRight: 0.20,
       mouthUpperUpLeft: 0.14,
