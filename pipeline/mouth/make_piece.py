@@ -113,6 +113,13 @@ PROFILE = {  # v from the neck (0) to the biting edge (1): share of width, share
     "premolar": dict(v=[-0.14, 0.12, 0.45, 0.78, 0.93, 1.0], w=[0.78, 0.88, 1.00, 0.98, 0.86, 0.62], d=[0.78, 0.92, 1.00, 0.96, 0.82, 0.58], e=2.6),
     "molar": dict(v=[-0.14, 0.12, 0.45, 0.78, 0.93, 1.0], w=[0.84, 0.92, 1.00, 0.99, 0.90, 0.70], d=[0.82, 0.94, 1.00, 0.97, 0.86, 0.64], e=3.0),
 }
+# `--upperCanineBlunt` (B3003 (2), Vince's trial VT31): the upper canine without its point: its width at the biting edge 0.66 of the crown's in place of
+# 0.22 (between an incisor's 0.80 and a premolar's 0.62), and on rough its corners level with its middle. `--upperBackSquare` (trial VT32): rough's upper
+# premolars and molar keep their width to the edge and stand a gap's width apart on their front face, as rough's front teeth do, in place of a front face
+# 0.92 of the width that narrows to 0.46 at the edge (the dark upright slits of m85 and m93). Without the options the piece is point for point as it was.
+CANINE_BLUNT = dict(v=[-0.14, 0.12, 0.45, 0.72, 0.90, 1.0], w=[0.72, 0.84, 1.00, 0.97, 0.88, 0.66], d=[0.80, 0.96, 0.94, 0.72, 0.46, 0.20], e=2.8)
+UPPER_CANINE_BLUNT = False
+UPPER_BACK_SQUARE = False
 ROUGH_ROWS = {"incisor": [0, 3, 5], "canine": [0, 2, 5], "premolar": [0, 3, 5], "molar": [0, 3, 5]}
 
 
@@ -124,7 +131,8 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
     tint = 1 + rng.uniform(-0.04, 0.03)
     p0, tan, nor = arch.at(s)
     up = 1.0 if upper else -1.0  # the neck is above the edge on the upper row
-    prof = PROFILE[kind]
+    prof = CANINE_BLUNT if (upper and kind == "canine" and UPPER_CANINE_BLUNT) else PROFILE[kind]
+    square = tier == "rough" and upper and not front and UPPER_BACK_SQUARE
     rows = list(range(6)) if tier == "film" else ROUGH_ROWS[kind]
     if tier == "rough" and not front:
         rows = [0, 3, 5] if kind != "molar" else [0, 5]
@@ -137,6 +145,8 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
         v = prof["v"][r]; fw = prof["w"][r] * w * 0.5; fd = prof["d"][r] * d
         if five:  # no taper to the neck (rough's gum has too few points to fill it); neighbours stay within a pixel of each other at the biting edge
             fw = ((0.97 if kind == "incisor" else 0.94) if r == rows[-1] else 1.0) * w * 0.5
+        elif square:  # `--upperBackSquare`: no taper to the neck or to the edge, as a rough front tooth above
+            fw = (0.94 if r == rows[-1] else 1.0) * w * 0.5
         elif tier == "rough" and r == rows[-1] and kind in ("incisor", "premolar", "molar"):
             fw *= 0.80  # with few rows the crown's corners are cut harder, so that each edge reads rounded
         pts, cols = [], []
@@ -152,7 +162,7 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
                 a = (fw + (0.5 * GAP + 0.05 if r != rows[-1] and k != 3 and k != 4 else 0.0)) * ca * (1.0 if k < 3 else 0.80)
                 b = 0.5 * fd * sa + (0.3 if k == 1 else 0.0)
             else:
-                a = fw * (1, -1, -1, 1)[k] * (0.92 if k in (0, 1) else 0.80)
+                a = (fw + (0.5 * GAP if square and r != rows[-1] else 0.0)) * (1, -1, -1, 1)[k] * ((1.0 if square else 0.92) if k in (0, 1) else 0.80)
                 b = 0.5 * fd * (1, 1, -1, -1)[k]
                 ca, sa = (1, -1, -1, 1)[k], (1, 1, -1, -1)[k]
             # the front face stays near the row's line; the edge of a front tooth sits toward the front
@@ -160,7 +170,7 @@ def tooth(mesh, arch, s, spec, upper, tier, rng, front):
             b_centre = -0.5 * fd + bulge - (1 - prof["d"][r]) * d * (0.18 if kind in ("incisor", "canine") else 0.0) + push
             la, lb = a * cy - (b + b_centre) * sy, a * sy + (b + b_centre) * cy
             y = edge_y + up * (1 - v) * h
-            if five and r == rows[-1] and kind == "canine" and k != 1:
+            if five and r == rows[-1] and kind == "canine" and k != 1 and not (upper and UPPER_CANINE_BLUNT):
                 y += up * 0.9  # the canine keeps its point: its corners sit higher than its middle
             lb += (1 - v) * h * math.tan(lean) * 0.5
             pts.append(p0 + tan * la + nor * lb + np.array([0, y, 0]))
@@ -461,8 +471,19 @@ def counts(p):
 
 
 def main():
-    global TONGUE_RING, TONGUE_BELL
+    global TONGUE_RING, TONGUE_BELL, UP_TEETH, UPPER_CANINE_BLUNT, UPPER_BACK_SQUARE
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    # `--upperEdgeY 0,0.5,1.3,2.4,3.4,4.5` (B2964 (i), Vince's trial VT30): the biting edge's y of the upper row's six teeth a side, the central first, in
+    # place of UP_TEETH's own (0, 0.8, -0.2, 0.9, 1.1, 1.2: a level row with the canine 1.0 mm under its neighbours). The gum reads the same list, so it
+    # follows. Without the option the piece is built point for point as it was.
+    if "--upperCanineBlunt" in argv:
+        argv = [x for x in argv if x != "--upperCanineBlunt"]; UPPER_CANINE_BLUNT = True
+    if "--upperBackSquare" in argv:
+        argv = [x for x in argv if x != "--upperBackSquare"]; UPPER_BACK_SQUARE = True
+    if "--upperEdgeY" in argv:
+        i = argv.index("--upperEdgeY"); ys = [float(x) for x in argv[i + 1].split(",")]; argv = argv[:i] + argv[i + 2:]
+        assert len(ys) == len(UP_TEETH), "--upperEdgeY wants one y a tooth of a side"
+        UP_TEETH = [t[:5] + (y,) for t, y in zip(UP_TEETH, ys)]
     if "--tongueRound" in argv:
         argv = [x for x in argv if x != "--tongueRound"]; TONGUE_RING = TONGUE_ROUND
     if "--tongueGroove" in argv:

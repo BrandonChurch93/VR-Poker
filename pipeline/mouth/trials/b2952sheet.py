@@ -14,7 +14,7 @@ for a in sys.argv[6:]:
     k, v = a.split('='); CROP[k] = tuple(int(x) for x in v.split(','))
 FACES = (('smile', 'smile', 'the smile'), ('F1.03_f124', 'laugh', "the laugh's peak (F1.03 frame 124)"), ('D2.10_f9', 'laugh', 'D2.10 frame 9'))
 REF = {'smile': (1655, 1328, 1925, 1458), 'laugh': (1630, 470, 1900, 600)}
-rows = [(f, r, w, t, v) for f, r, w in FACES for t in os.environ.get('SHTIERS', 'rough,film').split(',') for v in ('front13.3', 'seat26.3')]
+rows = [(f, r, w, t, v) for f, r, w in FACES if f in os.environ.get('SHFACES', 'smile,F1.03_f124,D2.10_f9').split(',') for t in os.environ.get('SHTIERS', 'rough,film').split(',') for v in ('front13.3', 'seat26.3')]
 CW, CH, M, G, TOP = 600, 270, 16, 12, 44
 FOOT = os.environ.get('SHFOOT', '')
 W = Image.new('RGB', (M + 3 * (CW + G) - G + M, TOP + len(rows) * (CH + G + 22) + (34 if FOOT else 6)), (24, 24, 28)); dr = ImageDraw.Draw(W)
