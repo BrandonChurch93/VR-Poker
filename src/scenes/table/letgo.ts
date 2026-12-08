@@ -115,9 +115,10 @@ export const LET_GO = {
  *
  * `ticks`: the ticks those falls played ahead (stepAlone, one a tick). `walks` and `things`: how often the
  * pile's rule walked a list inside those ticks, and how many things the lists walked held (things.ts,
- * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026).
+ * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026). `edgeWalks` and `edgeThings`: the same of the walk a falling
+ * piece makes for a standing thing's edge to come down on.
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0 };
 /**
  * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
  * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
@@ -419,10 +420,14 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
       if (why !== null) return why;
       const walks = PILE_TALLY.walks;
       const read = PILE_TALLY.things;
+      const edgeWalks = PILE_TALLY.edgeWalks;
+      const edgeRead = PILE_TALLY.edgeThings;
       const lies = stepAlone(list, copy, clock);
       AHEAD_TALLY.ticks++;
       AHEAD_TALLY.walks += PILE_TALLY.walks - walks;
       AHEAD_TALLY.things += PILE_TALLY.things - read;
+      AHEAD_TALLY.edgeWalks += PILE_TALLY.edgeWalks - edgeWalks;
+      AHEAD_TALLY.edgeThings += PILE_TALLY.edgeThings - edgeRead;
       if (lies) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
     }
     return `it would not lie within ${LET_GO.mostTicks} ticks`;

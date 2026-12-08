@@ -368,7 +368,7 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   const tally = { ...AHEAD_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
-  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, listLong };
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, edgeWalks: AHEAD_TALLY.edgeWalks - tally.edgeWalks, edgeThings: AHEAD_TALLY.edgeThings - tally.edgeThings, listLong };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -416,6 +416,25 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
       expect(a.walks, `walks of the pile's rule after (${at.join(", ")})`).toBeGreaterThanOrEqual(a.ticks);
     }
     console.log(`MEASURED the things read by the pile's rule in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
+  });
+  // The other walk of a tick played ahead: a falling piece looks through the list for a standing thing's edge
+  // to come down on (things.ts, movePiece; B3091). MEASURED by a probe (not in the repo, lone, load 0.47, 1,845
+  // ticks played ahead): of 42.9 us a tick, 18.9 us in that walk.
+  it("a tick played ahead does not walk the whole list for an edge to come down on: the keys let go from a still hand at those six places, a falling piece's walk reads fewer things in a tick played ahead than the list holds", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let long = 0;
+    let walks = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      most = Math.max(most, a.edgeThings / a.ticks);
+      long = a.listLong;
+      walks += a.edgeWalks;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.edgeWalks} walks (${(a.edgeWalks / a.ticks).toFixed(2)} a tick) of ${a.edgeThings} things in all: ${(a.edgeThings / a.ticks).toFixed(1)} a tick; the list is ${a.listLong} long`);
+    }
+    console.log(`MEASURED the things read for an edge to come down on in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(walks, "walks for an edge in all").toBeGreaterThan(SLOW_AT.length);
     expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
   });
   it("the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at four heights", () => {

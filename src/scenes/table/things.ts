@@ -365,9 +365,10 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUn
 /**
  * How often the pile's rule walked a list, and how many things those lists held (the lead's B3211 (3), Dec 7,
  * 2026: "a row red first that counts list reads per tick played ahead (a count, not a time)"). A count for
- * whoever measures; the table reads neither.
+ * whoever measures; the table reads neither. `edgeWalks` and `edgeThings`: the same count of the walk a falling
+ * piece makes for a standing thing's edge to come down on (movePiece).
  */
-export const PILE_TALLY = { walks: 0, things: 0 };
+export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0 };
 /** No place: `pileAt` asks of a place the thing is not at yet. */
 const NOT_THERE_YET = 1e9;
 /** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
@@ -1125,6 +1126,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       onWhat = name;
     }
     const list = things.list;
+    PILE_TALLY.edgeWalks++;
+    PILE_TALLY.edgeThings += list.length;
     for (let i = 0; i < list.length; i++) {
       const g = list[i];
       if (!g || g === t || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p)) continue;
