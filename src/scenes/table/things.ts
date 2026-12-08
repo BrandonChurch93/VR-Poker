@@ -50,6 +50,11 @@ export const SIM = {
    * the house card "lies on the player's side of the table".
    */
   railSlipSpeed: 0.3,
+  /**
+   * A thing that has come down on a man's head or shoulders goes off him sideways at this speed, m/s (20 mm
+   * a tick at 60 Hz), and does not fall while it is on him (movePiece, "it came down on him").
+   */
+  offManSpeed: 1.2,
   /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
   impactCooldownTicks: 3,
   /**
@@ -602,10 +607,61 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
 
   // The men: upright solids, floor to ceiling; a man whose head is said for the tick (HeadSolid) is the post
   // to a thing whose underside is under his head's, and his head to a thing that reaches into its heights.
+  //
+  // IT CAME DOWN ON HIM: over his head's underside such a man is his head alone, so a thing can come down on
+  // his crown, or beside his head on his shoulders (the post's top), and stand in his solid at the start of
+  // a piece (so can one his head has moved into). It is not put out of him in one piece: its fall stops, it
+  // is said hit on him with the speed it had, and it goes off him sideways at SIM.offManSpeed.
+  let onMan = -1;
+  let fellOn = 0;
   for (let i = 0; i < MEN_SOLIDS.length; i++) {
     const m = MEN_SOLIDS[i];
     const hd = i < heads.length && heads[i].on ? heads[i] : null;
-    if (!hd || under < hd.y - hd.up) {
+    const post = !hd || under < hd.y - hd.up;
+    if (hd) {
+      let on = false;
+      let ox = 0;
+      let oz = 1;
+      if (post) {
+        const sx = px - m.x;
+        const sz = pz - m.z;
+        const sd = hyp2(sx, sz);
+        if (sd < m.r + r - 1e-9) {
+          on = true;
+          if (sd > 1e-9) {
+            ox = sx / sd;
+            oz = sz / sd;
+          }
+        }
+      }
+      if (!on && headMeets(hd, px, pz, under, under + 2 * half, r, HEAD_SLACK)) {
+        on = true;
+        ox = HEAD_OUT[2];
+        oz = HEAD_OUT[3];
+      }
+      if (on) {
+        // Of this piece's own way, what goes into him is left out; from here it goes out of him.
+        const into = (x - px) * ox + (z - pz) * oz;
+        if (into < 0) {
+          x -= into * ox;
+          z -= into * oz;
+        }
+        const out = t.v[0] * ox + t.v[2] * oz;
+        if (out < SIM.offManSpeed) {
+          t.v[0] += (SIM.offManSpeed - out) * ox;
+          t.v[2] += (SIM.offManSpeed - out) * oz;
+        }
+        if (t.v[1] < 0) {
+          fellOn = -t.v[1];
+          t.v[1] = 0;
+        }
+        onMan = i;
+        touched = m.name;
+        touchedMan = m.name;
+        continue;
+      }
+    }
+    if (post) {
       const ex = x - m.x;
       const ez = z - m.z;
       const d = hyp2(ex, ez);
@@ -672,6 +728,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   // then it stays where it was, seen from above.
   for (let i = 0; i < MEN_SOLIDS.length; i++) {
     const m = MEN_SOLIDS[i];
+    // (Not the man it came down on: it is on its way off him.)
+    if (i === onMan) continue;
     const hd = i < heads.length && heads[i].on ? heads[i] : null;
     const inPost = (!hd || under < hd.y - hd.up) && hyp2(x - m.x, z - m.z) < m.r + r - 1e-9;
     if (inPost || (hd && headMeets(hd, x, z, under, under + 2 * half, r, HEAD_SLACK))) {
@@ -698,7 +756,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   t.p[0] = x;
   t.p[2] = z;
   top += pileUnder(things.list, t);
-  let y = t.p[1] + dy;
+  // On a man it does not fall (it may still go up).
+  let y = t.p[1] + (onMan >= 0 && dy < 0 ? 0 : dy);
   if (y - half <= top) {
     y = top + half;
     const fall = -t.v[1];
@@ -719,7 +778,10 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
+  // On a man it is said hit when it comes down on him, with the speed it came with, and not again while it goes off him.
+  if (onMan >= 0) {
+    if (fellOn > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), hyp2(speed, fellOn), MEN_SOLIDS[onMan].name, tick);
+  } else if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
   return touched;
 };
 

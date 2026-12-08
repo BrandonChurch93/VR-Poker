@@ -277,9 +277,19 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // down on his crown or on his shoulders (the post's top) from above. It is not put out sideways in one
   // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops there, it is said hit on him
   // with the speed it came down at, and it goes off him sideways at SIM.offManSpeed, then falls beside him.
+  /** Over this height nothing but him is there: the table's rail is at 0.752 m. */
+  const OVER_TABLE = 1.0;
   const fallen = (kind: string, d: Drawn) => {
     const lowest = gapTo(d, [0, 9, 0], 0, 0).low;
-    let falls = 0, worst = 0, worstAt = "", met = 0, said = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0;
+    // The head seen from above, in 7,381 points of its skin: a fall line nearer one of them than the thing's radius comes down on it.
+    const shadow: [number, number][] = [];
+    for (let i = 0; i <= 60; i++) for (let j = 0; j < 121; j++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      const lon = (2 * Math.PI * j) / 121;
+      const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      shadow.push([d.p[0] + q[0], d.p[2] + q[2]]);
+    }
+    let falls = 0, over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
     for (let ix = -4; ix <= 8; ix++) for (let iz = -4; iz <= 4; iz++) {
       const world: World = emptyWorld(config, config.seed);
       const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -296,23 +306,31 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       falls++;
       const r = radiusOf(t);
       const half = halfOf(t);
-      let px = t.p[0], pz = t.p[2], hit = 0, touched = false;
+      // Does its line come down on him: by 5 mm or more inside his head's shadow or his post's, or by 5 mm or more clear of both.
+      const toHead = Math.min(...shadow.map(([sx, sz]) => Math.sqrt((sx - x0) ** 2 + (sz - z0) ** 2))) - r;
+      const toPost = Math.sqrt((x0 - SEAT[0]) ** 2 + (z0 - SEAT[1]) ** 2) - SEATS.Vince.solidRadius - r;
+      const on = Math.min(toHead, toPost) < -0.005;
+      const off = Math.min(toHead, toPost) > 0.005;
+      let px = t.p[0], pz = t.p[2], hit = 0, hits = 0;
       for (let i = 0; i < 240; i++) {
+        const wasUnder = t.p[1] - half;
         step();
-        for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { if (hit === 0) hit = h.speed; }
+        for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { hits++; if (hit === 0) hit = h.speed; }
         const side = Math.sqrt((t.p[0] - px) ** 2 + (t.p[2] - pz) ** 2);
-        if (side > 1e-6) touched = true;
-        if (side > worst) { worst = side; worstAt = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`; }
+        const at = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`;
+        if (wasUnder > OVER_TABLE) { if (side > over) { over = side; overAt = at; } } else if (side > low) { low = side; lowAt = at; }
         px = t.p[0];
         pz = t.p[2];
         const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
         const sunk = lowest - (t.p[1] - half);
         if (seat < SEATS.Vince.solidRadius + r - 0.001 && sunk > deepest) { deepest = sunk; deepestAt = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), tick +${i}`; }
       }
-      if (touched) { met++; if (hit > 0) { said++; least = Math.min(least, hit); } }
+      rows = Math.max(rows, hits);
+      if (on) { onHim++; if (hit > 0) { said++; least = Math.min(least, hit); } }
+      if (off) { clear++; if (hit > 0) clearSaid++; }
       if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
     }
-    return { falls, worst, met, said, least, deepest, inPost, line: `${kind}: ${falls} falls from 2.0 m, ${met} moved sideways (they met him); of those said hit on Vince ${said}${said ? `, the least speed ${least.toFixed(2)} m/s` : ""}; the largest sideways step in a tick ${(worst * 1000).toFixed(1)} mm${worst > 0 ? ` (${worstAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+    return { falls, over, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
   };
   const comesDown = (name: string, d: Drawn) => {
     const lines: string[] = [];
@@ -321,10 +339,12 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       const got = fallen(kind, d);
       lines.push(got.line);
       bars.push(() => {
-        expect(got.met, `${kind}: falls that met him`).toBeGreaterThan(10);
-        expect(got.worst, `${kind}: the largest sideways step in a tick`).toBeLessThanOrEqual(0.05);
-        expect(got.said, `${kind}: every fall that met him is said hit on Vince`).toBe(got.met);
+        expect(got.onHim, `${kind}: falls that come down on him`).toBeGreaterThan(10);
+        expect(got.over, `${kind}: the largest sideways step in a tick over the table's height`).toBeLessThanOrEqual(0.05);
+        expect(got.said, `${kind}: every fall that comes down on him is said hit on Vince`).toBe(got.onHim);
         expect(got.least, `${kind}: the least speed of those hit rows`).toBeGreaterThan(2);
+        expect(got.rows, `${kind}: hit rows on him in one fall`).toBeLessThanOrEqual(2);
+        expect(got.clearSaid, `${kind}: falls clear of him said hit on Vince`).toBe(0);
         expect(got.deepest, `${kind}: under his head's underside while over his post`).toBeLessThanOrEqual(0.03);
         expect(got.inPost, `${kind}: at rest within his post`).toBe(0);
       });
@@ -333,7 +353,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     for (const bar of bars) bar();
   };
 
-  it("a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick, are said hit on Vince, do not sink through his shoulders and come to rest outside his post", () => {
+  it("a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post", () => {
     comesDown("upright", UPRIGHT);
   }, 60000);
 
