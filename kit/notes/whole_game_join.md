@@ -4347,3 +4347,18 @@ Local over 9d21e287 (the men's dee28196), MEASURED, trailer once each:
 Local over 6189dcc7: 13 first-parent commits (git log --first-parent --format=%h 6189dcc7..HEAD | wc -l).
 On 8a51cdfb, MEASURED: tests/table.dealjoin 5 of 5, 79.40 s.
 Coming, STATED by the lead (B3970 (5)): the men's f81fe18e (about 1:15 PM), the holds' 5b25f055, the table's let-go mend, the wrist's three, the faces' commit for Vince's toothpick. The sound's b45517e2: not laid until his second read's mail; the join's own values by his first read on 6189dcc7 (STATED): seed 2 e2a102439332e890 at 67,059; seed 3 8c4ef5b5d9933ec2 at 96,413; seed 1987 ce02366e72ee7eff at 113,921.
+
+### Heartbeat, clock read 12:45:52 PM MT, Dec 8
+
+PUSHED, agent/whole-game-upper (WORK TIPS, no base for main), each read back by git ls-remote:
+- 12:37 PM: 0d14b3684e5458e3802c3f6252ff640ca5a29b17 (tree a33feb41…): 8a51cdfb = the sound's 113a7c84; 0d14b368 = the page's d56e55e3. MEASURED on 8a51cdfb: tsc 0; the sound's set (unit, 92 files) 1,299 of 1,299, 391.03 s; tests/table.dealjoin 5 of 5 79.40 s; tests/shop.economy-stress 12 of 12 89.44 s; tests/hands.playthrough 6 of 6 69.99 s. On 0d14b368: tsc 0; build 0 (277 MB); tests/page.b3663-opusfiles 2 of 2; tests/page.b2821 2 of 2, 115.41 s (cold 56 requests, upgrade 57): OFF the red-by-name list; tests/page.b3635-reload film red by name 62.82 s against 5 s, rough passed 4.84 s.
+- 12:45 PM: 512554467cfcc274b56011542495264eeb27418f (tree 797c40d8…) = Sal's wrist's a1ac4604 (one file, src/scenes/sal/built/sip.ts). MEASURED: tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; 6 unit files 59 passed, 4 expected, 0 failed, 451.06 s; tests/scene.sal.sip-glass 5 of 5.
+
+RED BY NAME, added by the lead's B3983 (1): tests/world.vince.mouthbox film 1 (8,949 against 3,500 on 6189dcc7; mover 48650140, the lay of the light's 596962f5; the faces' 6138ab57 beside it, 6,587 to 8,949; one lay between not hunted). Owner: the light.
+tests/scene.donnie.mouth-inside film 1 is a UNIT row (my (1437) called it a browser row: my error).
+
+LAID LOCAL, not pushed: c003eb87a8a8c45f5f1128511128cc44d9a5f9e3 = the table's ded45341 (three commits over 8d21e79f, which stays laid as efd8ddfc; four files; no conflict; trailer once; reccheck 0 differ; marks 43). Taken by B446 (STATED by its builder: tsc 0 on a merge with 0d14b368; the three 76.71 / 91.50 / 70.16 s).
+Local over 51255446: 12 first-parent commits to c003eb87 (git log --first-parent --format=%h 51255446..wg-n5 | wc -l).
+
+The sound's values for the join (STATED by its owner, read on 6189dcc7, written by me only in the link that lays his tip, and seed 1987 only after his read with the men's f81fe18e, B3983 (3)): street off, with the row's file: seed 2 e2a102439332e890 at 67,059 (unmoved); seed 3 8c4ef5b5d9933ec2 at 96,413; seed 1987 ce02366e72ee7eff at 113,921. GAME_ALONE on the join: seed 3 a2783a54a580149d (seeds 2 and 1987 ea2edb93d2ecbb64, d1abd424e7e25f96). Street on (on a scratch merge of c4161835a): seed 2 fd4397abb6f27e6c at 67,079 unmoved; seed 3 1fe516d58ca5864c at 96,453; seed 1987 bd7c4194c24e419f at 113,921. His row needs the street switched off before its first tick once the street lies on the join (that line is mine to write then).
+main on origin read b6e9ca31d08f018ae2d34bf3e65dd188a3a98194 at 12:37 PM by ls-remote (the lead's).
