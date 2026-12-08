@@ -17,9 +17,10 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
-import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, headDrawnKind, readHeadDrawn, type HeadDrawn, type HeadRead } from "./head-ball";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
+import type { SleeveHead } from "./sleeve";
 import { moreOf } from "./system";
 
 /** The hands' fan thing lies this far below the middles of its cards (as in the hands' own fake table). */
@@ -411,6 +412,27 @@ export const realTablePort = (): TablePort => {
         if (Math.hypot(off[0], off[2]) <= OPENING.inM && off[1] >= -half && off[1] <= half + OPENING.overM) return b.id;
       }
       return null;
+    },
+    // THE HEADS FOR THE SLEEVE (the lead's B3194, 2): each man's head as it is drawn on the world's own tick,
+    // headDrawn's own p, q and halfM (not its next, which is the head one tick on that the hands' step meets), a
+    // ball of radiusM where the half sizes are not written, the old ball at his row's head where headDrawn is not.
+    // Read under the same gate as the solids (a wrist within HEAD_GATE_M of his eyes of the layout), so a sum is
+    // made only where a sleeve can be near him. Nothing is kept from one call to the next.
+    headsDrawn: (world): SleeveHead[] => {
+      const out: SleeveHead[] = [];
+      const left = world?.hands?.left?.wrist?.p;
+      const right = world?.hands?.right?.wrist?.p;
+      for (const name of MEN_NAMES) {
+        const e = eyesOf(name);
+        if (!near(left, e) && !near(right, e)) continue;
+        const row = world?.men?.[name] as { head?: Vec3; headDrawn?: HeadDrawn } | undefined;
+        const made = row?.headDrawn;
+        const kind = headDrawnKind(made);
+        if (made && kind === "egg") out.push({ c: made.p, r: Math.min(made.halfM![0], made.halfM![1], made.halfM![2]), q: made.q, half: made.halfM });
+        else if (made && kind === "ball") out.push({ c: made.p, r: made.radiusM! });
+        else if (row?.head && row.head.every(Number.isFinite)) out.push({ c: row.head, r: HEAD_R[name] });
+      }
+      return out;
     },
     solids: (world): Solid[] => {
       // THE HEAD'S SOLID STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942, B2948): it reads

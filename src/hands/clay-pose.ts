@@ -711,8 +711,10 @@ export function poseClayHand(
     // a forearm given is the whole sleeve's line, straight to its end, as a study asks for it; left out, the sleeve is
     // aimed at the solved elbow and the upper-arm piece is turned there toward the shoulder (ruling B732, 3)
     // (the head's lean, when the wrist carries one: ./reach.ts, on its flag)
+    // (and the men's heads as drawn, when the wrist carries them: the sleeve goes round them, ./sleeve.ts, clearOfHeads)
     const lean = (wrist as ArmPose | undefined)?.lean;
-    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean }, before);
+    const heads = (wrist as ArmPose | undefined)?.heads;
+    const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean, heads }, before);
     if (arm) forearm = arm.forearm;
     const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
       if (!part) return;

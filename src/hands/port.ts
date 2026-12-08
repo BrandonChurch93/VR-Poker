@@ -4,6 +4,7 @@
 // things goes through this one interface, so the table's own functions can be fitted in one place.
 // Until src/scenes/table is merged, src/hands/fake-table.ts stands behind it.
 import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
+import type { SleeveHead } from "./sleeve";
 
 /** A thing as a hand meets it. */
 export interface ThingShape {
@@ -96,6 +97,12 @@ export interface TablePort {
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   solids(world: Readonly<World>): Solid[];
+  /**
+   * The men's heads as they are DRAWN on the world's own tick, for the sleeve to go round (./sleeve.ts,
+   * clearOfHeads; the lead's B3194, 2): a plain reading of the world, nothing kept. Left out: the sleeve is drawn
+   * as it was.
+   */
+  headsDrawn?(world: Readonly<World>): readonly SleeveHead[];
   /**
    * THE OPENING A HAND CLOSES IN (the lead's B2858, 4): the id of the bowl of peanuts that stands free with this
    * wrist's grip point, as the TABLE reads it (its own stand-in point before the wrist), inside its opening; null

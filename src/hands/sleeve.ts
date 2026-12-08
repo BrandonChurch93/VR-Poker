@@ -115,11 +115,20 @@ export const elbowOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [
 export const shoulderOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => [(side === "left" ? -1 : 1) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
 
 /** The sleeve running straight on from the hand (a studio picture of a hand alone asks for it by name). */
+/** A man's head as it is drawn, for the sleeve to go round: a ball, or an ellipsoid where it carries `q` and `half` (as ./port.ts has a head's solid). */
+export interface SleeveHead {
+  c: Readonly<Vec3>;
+  r: number;
+  q?: Readonly<Quat> | undefined;
+  half?: Readonly<Vec3> | undefined;
+}
 /**
  * A wrist as the arm is reckoned for it. `lean`: how far the player's head stands from its place over the seat on
- * that tick (src/hands/built.ts gives it; read on the flag of ./reach.ts only; left out, none).
+ * that tick (src/hands/built.ts gives it; read on the flag of ./reach.ts only; left out, none). `heads`: the men's
+ * heads as they are drawn on that tick (src/hands/built.ts gives them; left out, none): the sleeve's line is turned
+ * clear of them (clearOfHeads).
  */
-export type ArmPose = Pose & { lean?: Vec3 };
+export type ArmPose = Pose & { lean?: Vec3; heads?: readonly SleeveHead[] | undefined };
 const NO_LEAN: Vec3 = [0, 0, 0];
 const leanOf = (wrist: ArmPose): Vec3 => (REACH.on && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
 
@@ -303,14 +312,85 @@ const add3 = (p: Vec3, line: Vec3, by: number): Vec3 => [p[0] + line[0] * by, p[
  */
 export const sleeveAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config): Pose => {
   if (!wrist.p.every(Number.isFinite) || !wrist.q.every(Number.isFinite)) return SLEEVE_STRAIGHT;
-  return aimAlong(wrist, sub(elbowFor(side, wrist, c).elbow, wrist.p));
+  const toElbow = sub(elbowFor(side, wrist, c).elbow, wrist.p);
+  return aimAlong(wrist, wrist.heads && wrist.heads.length > 0 && toElbow.every(Number.isFinite) && len(toElbow) >= 1e-6 ? clearOfHeads(wrist, norm(toElbow), shoulderFor(side, wrist, c)) : toElbow);
 };
 
-/** The solved sleeve's line in the room for one wrist: from the wrist toward the elbow, one long; null where there is none. */
+/** The solved sleeve's line in the room for one wrist: from the wrist toward the elbow, one long, turned clear of the men's heads the wrist carries; null where there is none. */
 const sleeveLine = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig): Vec3 | null => {
   if (!wrist?.p?.every?.(Number.isFinite) || !wrist?.q?.every?.(Number.isFinite)) return null;
   const toElbow = sub(elbowFor(side, wrist, c).elbow, wrist.p);
-  return toElbow.every(Number.isFinite) && len(toElbow) >= 1e-6 ? norm(toElbow) : null;
+  return toElbow.every(Number.isFinite) && len(toElbow) >= 1e-6 ? clearOfHeads(wrist, norm(toElbow), shoulderFor(side, wrist, c)) : null;
+};
+
+/**
+ * THE SLEEVE GOES ROUND A MAN'S HEAD (the lead's B3173, 3 and B3194, 2). The elbow is reckoned from the wrist and the
+ * player's seat alone (elbowFor), so with the hand past a man's head the sleeve was drawn through it: straight down
+ * through his crown where the elbow is kept below the player's eyes, through his face on the plain line to the seat.
+ * Where the wrist carries the men's heads as drawn (ArmPose.heads), the line is turned about the wrist by the least
+ * angle that clears them: first toward the line's own side of the head (with a quarter's share of the way to the
+ * player's shoulder, which alone decides where the sleeve points at the head's middle), then on to straight away from the head's
+ * middle. The line is asked from CLEAR.fromM up the arm to the sleeve's end cap (SLEEVE.endM: past the arm's reach
+ * the upper piece runs straight on, armAim), a point each CLEAR.stepM, with a margin that grows from nothing at the
+ * wrist to the end cap's half width (SLEEVE.endHalfWideM) a forearm up: a hand that lies on a head keeps its cuff
+ * on it. Nothing of the world is read or moved: the hand stays where the hands' step put it. With no heads given the
+ * line is returned as it came.
+ */
+export const CLEAR = { fromM: 0.04, stepM: 0.02 } as const;
+const inHead = (h: SleeveHead, at: Vec3, margin: number): boolean => {
+  const d = sub(at, h.c as Vec3);
+  if (h.q && h.half) {
+    const l = rot(qConj(h.q as Quat), d);
+    return Math.hypot(l[0] / (h.half[0] + margin), l[1] / (h.half[1] + margin), l[2] / (h.half[2] + margin)) < 1;
+  }
+  return Math.hypot(d[0], d[1], d[2]) < h.r + margin;
+};
+export const clearOfHeads = (wrist: ArmPose, line: Vec3, shoulder?: Vec3): Vec3 => {
+  const heads = wrist.heads;
+  if (!heads || heads.length === 0 || !line.every(Number.isFinite)) return line;
+  /** The first head the sleeve along `d` goes into, or -1. */
+  const hit = (d: Vec3): number => {
+    for (let t = CLEAR.fromM; t <= SLEEVE.endM + 1e-9; t += CLEAR.stepM) {
+      const margin = SLEEVE.endHalfWideM * Math.min(1, t / SLEEVE.forearmM);
+      const at = add3(wrist.p, d, t);
+      for (let i = 0; i < heads.length; i++) if (inHead(heads[i]!, at, margin)) return i;
+    }
+    return -1;
+  };
+  const first = hit(line);
+  if (first < 0) return line;
+  const toHead = sub(heads[first]!.c as Vec3, wrist.p);
+  if (len(toHead) < 1e-6) return line;
+  const m = norm(toHead);
+  const square = (v: Vec3): Vec3 => {
+    const along = dot(v, m);
+    return [v[0] - m[0] * along, v[1] - m[1] * along, v[2] - m[2] * along];
+  };
+  const own = square(line);
+  const home = square(shoulder ? norm(sub(shoulder, wrist.p)) : rot(wrist.q, [0, 0, 1]));
+  let side: Vec3 = [own[0] + home[0] * 0.25, own[1] + home[1] * 0.25, own[2] + home[2] * 0.25];
+  if (len(side) < 1e-6) side = square([0, 1, 0]);
+  if (len(side) < 1e-6) side = square([1, 0, 0]);
+  side = norm(side);
+  const away: Vec3 = [-m[0], -m[1], -m[2]];
+  const arcTo = (a: Vec3, b: Vec3, t: number): Vec3 => {
+    const arc = Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+    if (arc < 1e-6) return b;
+    const x = Math.sin((1 - t) * arc);
+    const y = Math.sin(t * arc);
+    return norm([a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y]);
+  };
+  // the way round: from the line to the side (0 to 1), then from the side to straight away (1 to 2)
+  const at = (u: number): Vec3 => (u <= 1 ? arcTo(line, side, u) : arcTo(side, away, u - 1));
+  if (hit(at(2)) >= 0) return at(2); // the wrist itself is in a head: straight out of it
+  let inside = 0;
+  let clear = 2;
+  for (let i = 0; i < 30; i++) {
+    const u = (inside + clear) / 2;
+    if (hit(at(u)) >= 0) inside = u;
+    else clear = u;
+  }
+  return at(clear);
 };
 
 /**
@@ -350,7 +430,8 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
   const most = (c.seat.eyeHeightM + leanOf(wrist)[1] - SLEEVE.elbowBelowEyesM - wrist.p[1]) / SLEEVE.forearmM;
   const flat = Math.hypot(line[0], line[2]);
   const along = Math.sqrt(Math.max(0, 1 - most * most)) / Math.max(flat, 1e-9);
-  const eased: Vec3 = line[1] > most && most > -1 && flat > 1e-9 ? [line[0] * along, most, line[2] * along] : line;
+  // (and clear of the men's heads this tick's wrist carries: the mean of lines that each go round a head can pass through it)
+  const eased: Vec3 = clearOfHeads(wrist, line[1] > most && most > -1 && flat > 1e-9 ? [line[0] * along, most, line[2] * along] : line, shoulderFor(side, wrist, c));
   // the wrist's bend as drawn (ruling B904, 1): a line that trails the solved one can stand further off the hand's own
   // than a wrist bends. Where it would, the drawn line is brought toward this tick's solved line along the arc between
   // them by the least amount that holds SLEEVE.wristBendMostDeg; the sleeve's turn that tick may then pass its bar.
@@ -373,7 +454,9 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
     if (bendOf(between(t)) > bar) over = t;
     else held = t;
   }
-  return { line: between(held), brought: held };
+  // (a line brought back along that arc can pass through a head that both its ends go round: it is turned clear again,
+  // and a head goes before the wrist's bend)
+  return { line: clearOfHeads(wrist, between(held), shoulderFor(side, wrist, c)), brought: held };
 };
 
 /** The forearm in the hand's own frame that points the sleeve from the wrist along `toElbow`, a line in the room. */
