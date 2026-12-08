@@ -125,22 +125,62 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) rmSync(file);
   }
 
-  // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs.
+  // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
+  //    Tier 0: decode-test.ogg + ambience beds (sfx/bed.*) -> small fast Pack 0 (~1.6 MB)
+  //    Tier 1: opening voice lines (A1.*, E1.*, E2.*) -> small fast Pack 1 (~1 MB)
+  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D5, E9)
+  //    Tier 3: remaining game sfx (sfx/*)
+  //    Tier 4: later-night voice lines
+  //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load
   const opusDir = join(distDir, "audio", "opus");
   const oggFiles = walkFiles(opusDir, (p) => p.endsWith(".ogg"));
   let audioIndexRel = null;
   const audioPacks = [];
+  const firstLoadAudioPacks = new Set();
   if (oggFiles.length) {
-    // Put non-voice (ambience/sfx/table) and opening voice lines first so pack 0 covers the opening load.
+    const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
+    const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+    const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2"]);
+    // Also respect firstLoad: false from audio/manifest.json if present.
+    const deferredFiles = new Set();
+    const audioManifestPath = join(distDir, "audio", "manifest.json");
+    if (existsSync(audioManifestPath)) {
+      try {
+        const am = JSON.parse(readFileSync(audioManifestPath, "utf8"));
+        for (const item of Object.values(am.items || {})) {
+          if (item && item.firstLoad === false && Array.isArray(item.pieces)) {
+            for (const p of item.pieces) {
+              if (p && typeof p.file === "string") deferredFiles.add(`${p.file}.ogg`);
+            }
+          }
+        }
+      } catch {
+        // ignore malformed manifest
+      }
+    }
+    const tierOf = (rel) => {
+      if (rel === "decode-test.ogg" || rel.startsWith("sfx/bed.")) return 0;
+      if (rel.startsWith("music/") || deferredFiles.has(rel)) return 5;
+      if (rel.startsWith("voice/")) {
+        const name = rel.slice("voice/".length);
+        const block = name.split(".")[0];
+        const part = block[0];
+        if (OPENING_VOICE_BLOCKS.has(block)) return 1;
+        if (FIRST_NIGHT_PARTS.has(part) || FIRST_NIGHT_BLOCKS.has(block)) return 2;
+        return 4;
+      }
+      if (rel.startsWith("sfx/")) return 3;
+      return 4;
+    };
     oggFiles.sort((a, b) => {
       const ra = posix(relative(opusDir, a));
       const rb = posix(relative(opusDir, b));
-      const score = (r) => (r.startsWith("voice/") ? 1 : 0);
-      return score(ra) - score(rb) || ra.localeCompare(rb);
+      return tierOf(ra) - tierOf(rb) || ra.localeCompare(rb);
     });
     const entries = {};
     let curChunks = [];
     let curBytes = 0;
+    let curTier = null;
     const flush = () => {
       if (!curChunks.length) return;
       const buf = Buffer.concat(curChunks);
@@ -148,12 +188,19 @@ export const packDistAssets = ({ distDir, commitSha }) => {
       const rel = `packs/audio-${audioPacks.length}.${hash}.bin`;
       writeFileSync(join(distDir, rel), buf);
       audioPacks.push(rel);
+      if (curTier !== null && curTier <= 3) firstLoadAudioPacks.add(rel);
       curChunks = [];
       curBytes = 0;
     };
     for (const file of oggFiles) {
+      const relInOpus = posix(relative(opusDir, file));
+      const tier = tierOf(relInOpus);
       const data = readFileSync(file);
-      if (curBytes > 0 && curBytes + data.length > MAX_AUDIO_PACK_BYTES) flush();
+      // Flush at tier boundaries so fast opening packs (0: beds, 1: opening voice) and music (5) stay isolated.
+      if (curChunks.length > 0 && (tier !== curTier || curBytes + data.length > MAX_AUDIO_PACK_BYTES)) {
+        flush();
+      }
+      curTier = tier;
       const packIdx = audioPacks.length;
       const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/C1.01.ogg"
       entries[key] = [packIdx, curBytes, data.length];
@@ -168,12 +215,24 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     for (const file of oggFiles) rmSync(file);
   }
 
+  const sizes = {};
+  if (facesRel) sizes[facesRel] = statSync(join(distDir, facesRel)).size;
+  if (audioIndexRel) sizes[audioIndexRel] = statSync(join(distDir, audioIndexRel)).size;
+  for (const rel of audioPacks) sizes[rel] = statSync(join(distDir, rel)).size;
+  // Expected cold-load bytes for the loading bar: faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
+  const totalBytes =
+    (facesRel ? sizes[facesRel] : 0) +
+    (audioIndexRel ? sizes[audioIndexRel] : 0) +
+    [...firstLoadAudioPacks].reduce((sum, rel) => sum + (sizes[rel] || 0), 0);
+
   const manifest = {
     v: 1,
     commit: commitSha,
     faces: facesRel,
     audioIndex: audioIndexRel,
     audioPacks,
+    sizes,
+    totalBytes,
   };
   writeFileSync(join(packsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 

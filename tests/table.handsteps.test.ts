@@ -105,6 +105,28 @@ describe("the names a scene registers against (handsteps.ts)", () => {
       expect(longest).toBeLessThanOrEqual(STEPS.stepMostM);
     }
   });
+
+  // The men's builder, Dec 7, 2026, 5:17 PM MT (tests/men.moneyhand on his road B, seed 3, Vince's "call" since
+  // tick 45,632): his namer names the let go and the drawn clip's cut on ONE tick (45,772); the reader took
+  // that for a cut before the let go and gave the slide the least of a thing that goes alone (12 ticks for a
+  // slide of 9 of its own), so stack.Vince.31 came to rest 3 ticks later than the hand was late. The lead's
+  // B2981 asked the reading. A cut on the let-go tick is no cut before it: the hand had the thing to its let go.
+  it("an action cut on the let-go tick itself is no cut before the let go: its slide is its own, and after a late let go it goes by the late road; a tick sooner the least stands", () => {
+    const least = Math.ceil(STEPS.aloneLeastSeconds * clock.tickHz);
+    const uncut = aMove();
+    const steps = madeUp(uncut)!;
+    const own = landingTickOf(uncut, steps, clock.tickHz) - steps.letGo;
+    expect(own).toBeLessThan(least);
+    const move = aMove({ cutAt: steps.letGo });
+    expect(landingTickOf(move, steps, clock.tickHz) - steps.letGo, "the slide after a cut on the let-go tick, in ticks").toBe(own);
+    for (let tick = move.first; tick <= steps.letGo + least; tick++) expect(placeOnMove(move, steps, tick, clock.tickHz), `tick ${tick}`).toEqual(placeOnMove(uncut, steps, tick, clock.tickHz));
+    const late: HandSteps = { ...steps, arriveBy: steps.letGo - 40 };
+    expect(landingTickOf(uncut, late, clock.tickHz) - steps.letGo).toBe(Math.ceil(own * STEPS.lateLeastShare));
+    expect(landingTickOf(move, late, clock.tickHz), "after a late let go").toBe(landingTickOf(uncut, late, clock.tickHz));
+    const sooner = aMove({ cutAt: steps.letGo - 1 });
+    expect(landingTickOf(sooner, steps, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+    expect(landingTickOf(sooner, late, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+  });
 });
 
 interface Read {

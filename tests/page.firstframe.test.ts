@@ -542,3 +542,102 @@ describe("B2523 (2) & (3): live first-frame shader compile and 1 px read", () =>
     }
   }, 180_000);
 });
+
+describe("B2931: headset teardown closes inside 10,000 ms at 1280x720", () => {
+  it("browser.close() and server.close() finish inside 10,000 ms after headset.end() with 50 pump ticks at 1280x720", async () => {
+    const port = await freePort();
+    const srv = await createServer({
+      server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null },
+      logLevel: "silent",
+      clearScreen: false,
+      optimizeDeps: { include: ["iwer"] },
+    });
+    await srv.listen();
+    const opened = await launch({ width: 1280, height: 720 });
+    const br = opened.browser as Browser;
+    const page = opened.page;
+    let closed = false;
+    try {
+      await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=2&tier=rough&w=1280&h=720`, {
+        waitUntil: "load",
+      });
+      await page.waitForFunction(
+        () =>
+          Boolean(
+            (window as unknown as { vrPoker?: { ready?: Promise<unknown> }; vrPokerEmulator?: unknown }).vrPoker?.ready &&
+              (window as unknown as { vrPokerEmulator?: unknown }).vrPokerEmulator,
+          ),
+        { timeout: 120_000 },
+      );
+      await page.evaluate(async () => {
+        const w = window as unknown as {
+          vrPoker: { ready: Promise<unknown> };
+          vrPokerEmulator: { pump: (n: number) => void };
+        };
+        await w.vrPoker.ready;
+        for (let i = 0; i < 400 && document.body.dataset.picture !== "game"; i++) {
+          await new Promise<void>((r) => queueMicrotask(r));
+          w.vrPokerEmulator.pump(1);
+        }
+      });
+      await page.evaluate(() => {
+        const e = (window as unknown as {
+          vrPokerEmulator: {
+            input: (m: string) => void;
+            setHead: (h: { p: number[]; q: number[] }) => void;
+            pump: (n: number) => void;
+          };
+        }).vrPokerEmulator;
+        e.input("hand");
+        e.setHead({ p: [0.2, 1.55, -0.3], q: [0, Math.sin((30 * Math.PI) / 360), 0, Math.cos((30 * Math.PI) / 360)] });
+        e.pump(2);
+      });
+      await page.click("#sit");
+      for (let i = 0; i < 400; i++) {
+        const ok = await page.evaluate(async () => {
+          await new Promise<void>((r) => queueMicrotask(r));
+          const w = window as unknown as {
+            vrPokerEmulator: { pump: (n: number) => void };
+            vrPoker: { seated: () => boolean; headset: { state: () => { seat: unknown; head: unknown; presenting: boolean } } };
+          };
+          w.vrPokerEmulator.pump(1);
+          const st = w.vrPoker.headset.state();
+          return Boolean(st.seat && st.head && st.presenting && w.vrPoker.seated());
+        });
+        if (ok) break;
+      }
+      await page.evaluate(() => {
+        (window as unknown as { vrPokerEmulator: { play: (n: number) => unknown } }).vrPokerEmulator.play(20);
+      });
+      await page.evaluate(async () => {
+        const w = window as unknown as {
+          vrPoker: { headset: { end: () => Promise<unknown> } };
+          vrPokerEmulator: { pump: (n: number) => void };
+        };
+        const p = w.vrPoker.headset.end();
+        for (let i = 0; i < 50; i++) {
+          w.vrPokerEmulator.pump(1);
+          await new Promise<void>((r) => queueMicrotask(r));
+        }
+        await p;
+      });
+      const t0 = performance.now();
+      await br.close();
+      const browserCloseMs = performance.now() - t0;
+      const t1 = performance.now();
+      await srv.close();
+      const serverCloseMs = performance.now() - t1;
+      closed = true;
+      const totalMs = browserCloseMs + serverCloseMs;
+      console.log(
+        `B2931 1280x720 close MEASURED: browserCloseMs=${browserCloseMs.toFixed(0)} serverCloseMs=${serverCloseMs.toFixed(0)} totalMs=${totalMs.toFixed(0)}`,
+      );
+      expect(totalMs).toBeLessThan(10_000);
+    } finally {
+      if (!closed) {
+        await br.close().catch(() => {});
+        await srv.close().catch(() => {});
+      }
+    }
+  }, 240_000);
+});

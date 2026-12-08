@@ -418,7 +418,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // point is still in the opening, and on the closing tick itself it is given no thing at all: the table
         // makes a peanut at the grip point for a hand that holds nothing, and this hand's close window takes it a
         // tick later. A closing over the wall or rim from outside takes the bowl as any closing does.
-        const opening = wants === "" ? (port.openingAt?.(world, clay, side) ?? null) : null;
+        // (THE ONE-TICK LAG, the lead's B2910 (2): `clay` is the wrist as it stood at the end of the tick before;
+        // the table reads this tick's. The opening is asked for both, the wrist of the tick before and the source's
+        // wrist of this tick, and holds if either is in: MEASURED before this, a hand coming down the bowl's axis
+        // took the bowl on the first tick the table read its grip point in the opening, 20 of 56 closings.)
+        const opening = wants === "" ? (port.openingAt?.(world, clay, side) ?? port.openingAt?.(world, nextReal, side) ?? null) : null;
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;

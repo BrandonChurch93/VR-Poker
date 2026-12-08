@@ -11,6 +11,14 @@ export interface PackManifest {
   faces: string | null;
   audioIndex: string | null;
   audioPacks: string[];
+  sizes?: Record<string, number>;
+  totalBytes?: number;
+}
+
+export interface PackProgress {
+  received: number;
+  expected: number;
+  pct: number;
 }
 
 export interface FacesPack {
@@ -32,6 +40,106 @@ const manifestCache = new Map<string, Promise<PackManifest | null>>();
 const facesPackCache = new Map<string, Promise<FacesPack | null>>();
 const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
+// B2939 (i): Track how many entries belong to each pack and which keys have been handed out,
+// so a pack's ArrayBuffer is released once all of its files have been handed out.
+const audioPackTotalEntries = new Map<string, number>();
+const audioPackServedKeys = new Map<string, Set<string>>();
+let releaseCompletedPacks = true;
+
+// B2881 (2) + B2907 (2a): Monotonic whole-wait progress (0..50 bytes/models, 50..100 clips decoded).
+let progressReceived = 0;
+let progressExpected = 0;
+let progressRoomFrac = 0;
+let progressDecodeFrac = 0;
+let progressMaxPct = 0;
+const progressListeners = new Set<(p: PackProgress) => void>();
+
+const emitProgress = (): void => {
+  const expected = Math.max(progressExpected, progressReceived);
+  const packFrac = expected > 0 ? Math.min(1, progressReceived / expected) : 0;
+  // 0..50 from room models + pack bytes; 50..100 from audio clip decode.
+  const bytesPart = progressRoomFrac * 25 + packFrac * 25;
+  const decodePart = progressDecodeFrac * 50;
+  const rawPct = Math.min(100, Math.floor(bytesPart + decodePart));
+  progressMaxPct = Math.max(progressMaxPct, rawPct);
+  const snap: PackProgress = { received: progressReceived, expected, pct: progressMaxPct };
+  for (const cb of progressListeners) cb(snap);
+};
+
+export const noteRoomProgress = (fraction: number): void => {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  if (clamped > progressRoomFrac) {
+    progressRoomFrac = clamped;
+    emitProgress();
+  }
+};
+
+export const noteDecodeProgress = (fraction: number): void => {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  if (clamped > progressDecodeFrac) {
+    progressDecodeFrac = clamped;
+    emitProgress();
+  }
+};
+
+const noteExpectedTotal = (m: PackManifest | null): void => {
+  if (!m) return;
+  const total =
+    typeof m.totalBytes === "number" && m.totalBytes > 0
+      ? m.totalBytes
+      : m.sizes
+        ? Object.values(m.sizes).reduce((s, n) => s + (typeof n === "number" ? n : 0), 0)
+        : 0;
+  if (total > progressExpected) {
+    progressExpected = total;
+    emitProgress();
+  }
+};
+
+export const getPackProgress = (): PackProgress => ({
+  received: progressReceived,
+  expected: Math.max(progressExpected, progressReceived),
+  pct: progressMaxPct,
+});
+
+export const onPackProgress = (listener: (p: PackProgress) => void): (() => void) => {
+  progressListeners.add(listener);
+  listener(getPackProgress());
+  return () => {
+    progressListeners.delete(listener);
+  };
+};
+
+const readResponseBytes = async (res: Response): Promise<Uint8Array> => {
+  if (!res.body || typeof res.body.getReader !== "function") {
+    const ab = await res.arrayBuffer();
+    if (ab.byteLength > 0) {
+      progressReceived += ab.byteLength;
+      emitProgress();
+    }
+    return new Uint8Array(ab);
+  }
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value && value.byteLength > 0) {
+      chunks.push(value);
+      total += value.byteLength;
+      progressReceived += value.byteLength;
+      emitProgress();
+    }
+  }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    out.set(c, off);
+    off += c.byteLength;
+  }
+  return out;
+};
 
 const baseFromUrl = (url: string): string => {
   if (typeof window === "undefined") return "./";
@@ -49,12 +157,14 @@ const baseFromUrl = (url: string): string => {
   return "./";
 };
 
-const fetchJsonSafe = async <T>(url: string): Promise<T | null> => {
+const fetchJsonSafe = async <T>(url: string, trackBytes = false): Promise<T | null> => {
   try {
     const res = await fetch(url);
     if (!res.ok) return null;
     if ((res.headers.get("content-type") ?? "").startsWith("text/html")) return null;
-    return (await res.json()) as T;
+    if (!trackBytes) return (await res.json()) as T;
+    const bytes = await readResponseBytes(res);
+    return JSON.parse(new TextDecoder().decode(bytes)) as T;
   } catch {
     return null;
   }
@@ -68,7 +178,11 @@ export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
   const b = normBase(base);
   const hit = manifestCache.get(b);
   if (hit) return hit;
-  const p = fetchJsonSafe<PackManifest>(`${b}packs/manifest.json`).then((m) => (m && m.v === 1 ? m : null));
+  const p = fetchJsonSafe<PackManifest>(`${b}packs/manifest.json`).then((m) => {
+    if (!m || m.v !== 1) return null;
+    noteExpectedTotal(m);
+    return m;
+  });
   manifestCache.set(b, p);
   return p;
 };
@@ -77,16 +191,44 @@ export const getFacesPack = (base = "./"): Promise<FacesPack | null> => {
   const b = normBase(base);
   const hit = facesPackCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then((m) => (m?.faces ? fetchJsonSafe<FacesPack>(`${b}${m.faces}`) : null));
+  const p = getPackManifest(b).then((m) => (m?.faces ? fetchJsonSafe<FacesPack>(`${b}${m.faces}`, true) : null));
   facesPackCache.set(b, p);
   return p;
 };
+
+const isValidAudioIndex = (idx: unknown): idx is AudioPackIndex =>
+  Boolean(
+    idx &&
+      typeof idx === "object" &&
+      (idx as AudioPackIndex).v === 1 &&
+      Array.isArray((idx as AudioPackIndex).packs) &&
+      (idx as AudioPackIndex).entries &&
+      typeof (idx as AudioPackIndex).entries === "object" &&
+      !Array.isArray((idx as AudioPackIndex).entries),
+  );
 
 const getAudioIndex = (base: string): Promise<AudioPackIndex | null> => {
   const b = normBase(base);
   const hit = audioIndexCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then((m) => (m?.audioIndex ? fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`) : null));
+  const p = getPackManifest(b).then(async (m) => {
+    if (!m?.audioIndex) return null;
+    const raw = await fetchJsonSafe<AudioPackIndex>(`${b}${m.audioIndex}`, true);
+    if (!isValidAudioIndex(raw)) return null;
+    // Count how many distinct entries belong to each pack URL so completed packs can be released (B2939 (i)).
+    const counts = new Map<number, number>();
+    for (const entry of Object.values(raw.entries)) {
+      if (Array.isArray(entry) && entry.length >= 3) {
+        const idx = entry[0];
+        counts.set(idx, (counts.get(idx) ?? 0) + 1);
+      }
+    }
+    for (const [idx, count] of counts) {
+      const packRel = raw.packs[idx];
+      if (packRel) audioPackTotalEntries.set(`${b}${packRel}`, count);
+    }
+    return raw;
+  });
   audioIndexCache.set(b, p);
   return p;
 };
@@ -95,7 +237,13 @@ const getAudioPackBuf = (packUrl: string): Promise<ArrayBuffer | null> => {
   const hit = audioPackBufCache.get(packUrl);
   if (hit) return hit;
   const p = fetch(packUrl)
-    .then((res) => (res.ok && !(res.headers.get("content-type") ?? "").startsWith("text/html") ? res.arrayBuffer() : null))
+    .then(async (res) => {
+      if (!res.ok || (res.headers.get("content-type") ?? "").startsWith("text/html")) return null;
+      const bytes = await readResponseBytes(res);
+      return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
+        ? (bytes.buffer as ArrayBuffer)
+        : (bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
+    })
     .catch(() => null);
   audioPackBufCache.set(packUrl, p);
   return p;
@@ -114,15 +262,40 @@ export const fetchPackedAudio = async (url: string): Promise<ArrayBuffer | null>
   if (!key) return null;
   const base = baseFromUrl(url);
   const index = await getAudioIndex(base);
-  if (!index) return null;
+  if (!isValidAudioIndex(index)) return null;
   const entry = index.entries[key];
-  if (!entry) return null;
+  if (!Array.isArray(entry) || entry.length < 3) return null;
   const [packIdx, offset, length] = entry;
   const packRel = index.packs[packIdx];
   if (!packRel) return null;
-  const buf = await getAudioPackBuf(`${base}${packRel}`);
+  const packUrl = `${base}${packRel}`;
+  const buf = await getAudioPackBuf(packUrl);
   if (!buf || offset + length > buf.byteLength) return null;
-  return buf.slice(offset, offset + length);
+  const slice = buf.slice(offset, offset + length);
+  if (releaseCompletedPacks) {
+    const total = audioPackTotalEntries.get(packUrl) ?? 0;
+    if (total > 0) {
+      let served = audioPackServedKeys.get(packUrl);
+      if (!served) {
+        served = new Set<string>();
+        audioPackServedKeys.set(packUrl, served);
+      }
+      served.add(key);
+      if (served.size >= total) {
+        audioPackBufCache.delete(packUrl);
+        audioPackServedKeys.delete(packUrl);
+      }
+    }
+  }
+  return slice;
+};
+
+/** Number of audio pack ArrayBuffers currently retained in memory (for tests / B2939 (i)). */
+export const getRetainedAudioPackCount = (): number => audioPackBufCache.size;
+
+/** Enables or disables releasing completed audio pack buffers (for tests / A/B measurement). */
+export const setReleaseCompletedPacks = (enabled: boolean): void => {
+  releaseCompletedPacks = enabled;
 };
 
 /** Clears in-memory pack caches (for tests). */
@@ -131,4 +304,12 @@ export const resetPackCaches = (): void => {
   facesPackCache.clear();
   audioIndexCache.clear();
   audioPackBufCache.clear();
+  audioPackTotalEntries.clear();
+  audioPackServedKeys.clear();
+  releaseCompletedPacks = true;
+  progressReceived = 0;
+  progressExpected = 0;
+  progressRoomFrac = 0;
+  progressDecodeFrac = 0;
+  progressMaxPct = 0;
 };

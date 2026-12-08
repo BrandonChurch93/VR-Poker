@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_ROUND, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -260,16 +260,37 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
 };
 
 /** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
-  if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side);
+  if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
   const t = thingById(things, id);
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
   const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
-  t.p = keepOut(pose.p, half, radiusOf(t));
+  // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
+  const out = keepOut(pose.p, half, radiusOf(t), heads);
+  // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
+  // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
+  // where the hand had it then. They hold only while it is still there.)
+  const d = t.data;
+  const lagging = d.roundX === t.p[0] && d.roundZ === t.p[2];
+  const ran = lagging ? HELD_ROUND.gain * hyp3(pose.p[0] - Number(d.roundHx), pose.p[1] - Number(d.roundHy), pose.p[2] - Number(d.roundHz)) : 0;
+  if (heads && heldRound(heads, t.p, out, half, radiusOf(t), lagging, ran > HELD_ROUND.stepM ? ran : HELD_ROUND.stepM)) {
+    d.roundX = out[0];
+    d.roundZ = out[2];
+    d.roundHx = pose.p[0];
+    d.roundHy = pose.p[1];
+    d.roundHz = pose.p[2];
+  } else if ("roundX" in d) {
+    delete d.roundX;
+    delete d.roundZ;
+    delete d.roundHx;
+    delete d.roundHy;
+    delete d.roundHz;
+  }
+  t.p = out;
   t.q = qUnit(pose.q);
 };
 
@@ -555,17 +576,17 @@ export const LET_GO_TAKES_PLACE = true;
  * in the hand (the fan's rule of release). False, with nothing written, for the fan, for a thing in no hand,
  * for a place that is no number or has no free place near: the caller lets it go as ever (release).
  */
-export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number]): boolean => {
+export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number], heads?: HeadsSaid): boolean => {
   if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return false;
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
-  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp));
+  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp), heads);
 };
 
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -604,7 +625,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
-  if (letGo(things, t, sv, sw, homeOf(things, t))) return;
+  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
   dropFree(t, sv, sw);
 };
 

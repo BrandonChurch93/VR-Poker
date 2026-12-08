@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { ManName } from "../src/game/events";
 import { faceAt, isMouthShape, laughEnvelope, liveOf, readPerformance, valuesAt } from "../src/faces";
+import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
 import type { Performance } from "../src/faces";
 import { SAL } from "../src/scenes/sal/character";
 import { VINCE } from "../src/scenes/vince/character";
@@ -143,8 +144,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // B1493 (4) / B2266 (1): Vince's jaw stays smaller than Sal and Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
-    expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
+    // B1493 (4) / B2266 (1) / B3163 (3): Donnie's laugh jaw stays largest; Sal's lowered to 0.24 (m125 J24).
+    expect(peakJaw.Sal).toBeLessThan(peakJaw.Donnie);
+    expect(peakJaw.Sal).toBeGreaterThanOrEqual(0.18);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
     expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);
   });
@@ -187,10 +189,11 @@ describe("body laugh on the face (B534 / B538)", () => {
         stepped: false,
         body: { smile: 1, laugh: { since, until: until + 30, open: 0.9 } },
       });
-      // Sound's face file owns the mouth
+      // Sound's face file owns the mouth (Sal & Donnie spoken jawOpen scaled by 0.62 per B2443 (1) / B2152 (4)).
       expect(beatFace.layers.mouth).toBe("line");
       const fileVals = valuesAt(perf, beatFrame);
-      expect(beatFace.shapes.jawOpen).toBeCloseTo(fileVals.jawOpen ?? 0, 4);
+      const jawScale = man === "Sal" ? SAL_SPEECH_JAW_SCALE : man === "Donnie" ? 0.62 : 1;
+      expect(beatFace.shapes.jawOpen).toBeCloseTo((fileVals.jawOpen ?? 0) * jawScale, 4);
       // B1580 (1): Sal lifts lower lids (eyeSquintLeft 0.425, eyeSquintRight 0.350) at laugh beats; Vince & Donnie squeeze on beats.
       if (man === "Sal") {
         expect(beatFace.shapes.eyeSquintLeft ?? 0).toBeGreaterThanOrEqual(0.35);
@@ -383,7 +386,8 @@ describe("body laugh on the face (B534 / B538)", () => {
         stepped: false,
         body: { laugh: { since, until: since + 120, open: 0.5 } },
       });
-      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.15);
+      // B3163 (3) (m125 J24): Sal at open=0.5 reaches 0.12 (was 0.225 at 0.45); threshold 0.15 -> 0.10.
+      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.10);
       expect(afterSound.shapes.jawOpen ?? 0).toBe(0);
     }
   });

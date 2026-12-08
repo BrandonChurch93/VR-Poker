@@ -1,0 +1,20 @@
+{
+ "what": "Donnie's pair of e2b1af35 on the game's own stills (proof.mjs in a scratch tree of the heads' tip 07542430, the head file given by --head). MEASURED.",
+ "files": {"film": "b1f8d6b606e7e5a8669730e4944fc31b17a554f960749bd6f3a638f2a74bc3d7", "rough": "9ade5f0ee538088f8ab767a5192002f7d56e8eaf7d5734ca59a64fdd9bc95290"},
+ "probeGreenPx": {
+  "rough": {"views": ["seat", "frontNear", "left34", "right34Near"], "rest": [2, 0, 1, 0], "smile": [2, 0, 0, 0], "laugh": [4, 3, 2, 0], "aaWidest": [2, 144, 6, 40], "all": 206, "before6cb1097a": {"laugh": [4, 0, 4, 0], "aaWidest": [0, 17, 0, 1], "all": 26}},
+  "film": {"views": ["seat", "frontNear", "left34"], "laugh": [105, 440, 365], "aaWidest": [372, 1421, 915], "before6cb1097a": {"laugh": [835, 3004, 2704], "aaWidest": [230, 1338, 439]}}
+ },
+ "foldedEdgesOfTheHollow": {
+  "film": {"rest": 6, "smile": 9, "laugh": 9, "aaWidest": 21, "before6cb1097a": {"rest": 25, "laugh": 37, "aaWidest": 30}},
+  "rough": {"rest": 0, "smile": 2, "laugh": 1, "aaWidest": 3, "before6cb1097a": {"rest": 0, "laugh": 3, "aaWidest": 3}}
+ },
+ "slitPxDarkerThan20AtTheLaugh": {
+  "how": "slit.py: px right above the upper row of teeth with Y under 20 of 255, summed over the row's columns",
+  "film": {"seat": 60, "frontNear": 0, "left34": 46, "before6cb1097a": {"seat": 192, "left34": 415}},
+  "rough": {"seat": 0, "frontNear": 0, "left34": 3, "right34Near": 0, "before6cb1097a": {"seat": 8, "frontNear": 51, "left34": 39, "right34Near": 48}}
+ },
+ "laughFromTheSeatRough": {"upperStripOverOpeningWidth": 0.646, "lowerStripOverOpeningWidth": 0.558, "shareDarkerThan20": 0.006, "restMedianSrgb": [75, 39, 28], "before6cb1097a": {"upper": 0.650, "lower": 0.556, "shareDarkerThan20": 0.376, "restMedianSrgb": [37, 5, 3]}, "F3CopyByMyReader": {"upper": 0.742, "lower": 0.556, "shareDarkerThan20": 0.108, "restMedianSrgb": [84, 33, 29]}},
+ "bodyInsideTheMouthsBoxPx": {"rough": {"stills": 16, "all": 0}},
+ "piecePxAtRestRough": {"seat": 0, "frontNear": 0, "left34": 0, "right34Near": 1}
+}

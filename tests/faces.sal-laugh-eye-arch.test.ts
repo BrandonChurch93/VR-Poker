@@ -25,9 +25,16 @@ type EyeArchRead = {
   brightCorePx: number;
 };
 
+type UpperTeethRead = {
+  meanHeightPx: number;
+  faceWidthPx: number;
+  heightOverFaceWidth: number;
+};
+
 type TierArchResult = {
   eyeR: EyeArchRead; // Sal's right eye (viewer-left)
   eyeL: EyeArchRead; // Sal's left eye (viewer-right)
+  upperTeeth: UpperTeethRead;
 };
 
 describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg)", () => {
@@ -231,9 +238,76 @@ describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and
                 };
               };
 
+              const measureUpperTeeth = (): UpperTeethRead => {
+                // B3059 (1): Upper teeth height at the middle (x=290..350, y=305..370) over face width
+                // (projected headMesh width in 640x480 pixels, using Sal's cheek-to-cheek span).
+                let headMesh: any = null;
+                mount.traverse((o: any) => {
+                  if (o.isMesh && o.morphTargetDictionary && Object.keys(o.morphTargetDictionary).length > 20) headMesh = o;
+                });
+                let faceWidthPx = 410;
+                const cam = (window as any).vrPokerWorld?.camera;
+                if (headMesh?.geometry && cam) {
+                  headMesh.geometry.computeBoundingBox();
+                  const bb = headMesh.geometry.boundingBox;
+                  headMesh.updateMatrixWorld(true);
+                  cam.updateMatrixWorld(true);
+                  const mvp = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse).multiply(headMesh.matrixWorld);
+                  let minX = Infinity;
+                  let maxX = -Infinity;
+                  for (const bx of [bb.min.x, bb.max.x]) {
+                    for (const by of [bb.min.y, bb.max.y]) {
+                      for (const bz of [bb.min.z, bb.max.z]) {
+                        const v3 = bb.min.clone().set(bx, by, bz).applyMatrix4(mvp);
+                        const sx = (v3.x * 0.5 + 0.5) * w;
+                        if (sx < minX) minX = sx;
+                        if (sx > maxX) maxX = sx;
+                      }
+                    }
+                  }
+                  if (maxX > minX) faceWidthPx = maxX - minX;
+                }
+                const x0 = 290;
+                const x1 = 350;
+                const y0 = 305;
+                const y1 = 370;
+                let sumH = 0;
+                const nCols = x1 - x0;
+                for (let x = x0; x < x1; x++) {
+                  let firstY = -1;
+                  let endY = -1;
+                  for (let y = y0; y < y1; y++) {
+                    const idx = (y * w + x) * 4;
+                    const r = data[idx]!;
+                    const g = data[idx + 1]!;
+                    const b = data[idx + 2]!;
+                    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    const br = b / Math.max(r, 1);
+                    if (lum > 110 && br > 0.58) {
+                      if (firstY < 0) {
+                        firstY = y;
+                        endY = y;
+                      } else if (y <= endY + 2) {
+                        endY = y;
+                      } else {
+                        break;
+                      }
+                    }
+                  }
+                  if (firstY >= 0) sumH += endY - firstY + 1;
+                }
+                const meanHeightPx = sumH / nCols;
+                return {
+                  meanHeightPx,
+                  faceWidthPx,
+                  heightOverFaceWidth: meanHeightPx / Math.max(faceWidthPx, 1),
+                };
+              };
+
               return {
                 eyeR: measureBox(190, 285, 155, 210),
                 eyeL: measureBox(355, 455, 155, 210),
+                upperTeeth: measureUpperTeeth(),
               };
             },
             { seatEye: SEAT_EYE, fov: FOV_DEG, w: W, h: H },
@@ -241,7 +315,8 @@ describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and
           console.log(
             `faces: Sal ${tier} laugh peak (F1.03 f124): ` +
               `eyeR(share=${read.eyeR.archShare.toFixed(3)}, arch=${read.eyeR.arch.toFixed(1)}, sag=${read.eyeR.sag.toFixed(1)}, sag/w=${read.eyeR.sagOverWidth.toFixed(3)}, core=${read.eyeR.brightCorePx}px) ` +
-              `eyeL(share=${read.eyeL.archShare.toFixed(3)}, arch=${read.eyeL.arch.toFixed(1)}, sag=${read.eyeL.sag.toFixed(1)}, sag/w=${read.eyeL.sagOverWidth.toFixed(3)}, core=${read.eyeL.brightCorePx}px)`,
+              `eyeL(share=${read.eyeL.archShare.toFixed(3)}, arch=${read.eyeL.arch.toFixed(1)}, sag=${read.eyeL.sag.toFixed(1)}, sag/w=${read.eyeL.sagOverWidth.toFixed(3)}, core=${read.eyeL.brightCorePx}px) ` +
+              `upperTeeth(h=${read.upperTeeth.meanHeightPx.toFixed(2)}px, faceW=${read.upperTeeth.faceWidthPx.toFixed(1)}px, h/w=${read.upperTeeth.heightOverFaceWidth.toFixed(4)})`,
           );
         } finally {
           await browser.close();
@@ -249,9 +324,9 @@ describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and
         }
       }, 180000);
 
-      // B2554: Unmet bar on shipped B (film 0.372 / 0.479, sag/w 0.086 / 0.092; rough 0.311 / 0.298, sag/w 0.058 / 0.059).
-      // Weights alone cannot reach >= 0.65; owed by Sal's head builder (B2555) for the lower-lid shapes.
-      it.fails("arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes", () => {
+      // B2554 / B2898 (2): Arch share >= 0.65 and lower-lid sag/width <= 0.05 met on Sal's fitted head pair
+      // (9795b812 on 5e7c5e7b2, in whole-game-inhand 7a4f9e5cf / d520db2f0); it.fails struck per B2898 (2).
+      it("arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes", () => {
         expect(read.eyeR.archShare, `${tier} eyeR archShare`).toBeGreaterThanOrEqual(0.65);
         expect(read.eyeL.archShare, `${tier} eyeL archShare`).toBeGreaterThanOrEqual(0.65);
         expect(read.eyeR.sagOverWidth, `${tier} eyeR sag/w`).toBeLessThanOrEqual(0.05);
@@ -262,6 +337,15 @@ describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and
         const minCore = tier === "film" ? 18 : 12;
         expect(read.eyeR.brightCorePx, `${tier} eyeR brightCorePx`).toBeGreaterThanOrEqual(minCore);
         expect(read.eyeL.brightCorePx, `${tier} eyeL brightCorePx`).toBeGreaterThanOrEqual(minCore);
+      });
+
+      // B3059 (1): Carried from m103 (trial 3db1d2c1, sal_laughUpperLip): upper teeth height at the middle
+      // over face width at Sal's laugh peak (close, both tiers). Bar 0.040 set between pre-carry
+      // (film 0.0351 / rough 0.0367) and post-carry on the sal_laughUpperLip pair (film 0.0431 / rough 0.0441).
+      // NOT MET on public/assets/men/sal-head.{film,rough}.glb until Sal's head/mouth pair carrying the
+      // sal_laughUpperLip morph target lands on whole-game-inhand (first mouth's builder / Sal's head's builder).
+      it.fails("upper teeth height at the middle over face width meets the B3059 (1) bar", () => {
+        expect(read.upperTeeth.heightOverFaceWidth, `${tier} upperTeeth h/faceW`).toBeGreaterThanOrEqual(0.04);
       });
     });
   }

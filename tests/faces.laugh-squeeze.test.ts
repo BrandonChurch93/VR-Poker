@@ -99,7 +99,8 @@ const CLIPS: ReadonlyArray<{
 }> = [
   // B1230 (1) / B1231 (6): Sal laugh peak F1 bars — ratio in [0.536, 0.736], lower lid >= 0.21 each eye,
   // upper drop <= 0.15 each eye, right corner rise >= 0.101 IOD, mouth opening delta >= 0.176 IOD, lip gap >= 0.19 IOD.
-  { man: "Sal", lineId: "F1.03", minRatio: 0.536, maxRatio: 0.736, minLowerLidFrac: 0.21, minCheekLiftIod: 0.0139, minJawOpen: 0.40 },
+  // B3163 (3) (m125 J24): Sal laugh jawOpen 0.45 -> 0.24 (minJawOpen 0.40 -> 0.22; F1 opening bars stay untouched).
+  { man: "Sal", lineId: "F1.03", minRatio: 0.536, maxRatio: 0.736, minLowerLidFrac: 0.21, minCheekLiftIod: 0.0139, minJawOpen: 0.22 },
   // B1231 (1): Vince laugh peak F2 bars — ratio in [0.382, 0.582] (replaces [0.48, 0.72]),
   // lower lid >= 0.39 each eye (replaces 0.2291), cheek lift >= 0.053 IOD (replaces 0.0738).
   { man: "Vince", lineId: "C6.21", minRatio: 0.382, maxRatio: 0.582, minLowerLidFrac: 0.39, minCheekLiftIod: 0.053 },

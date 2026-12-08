@@ -83,11 +83,18 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
     const letGo = ownLetGo ? Math.max(answer.letGo!, touch) : on.steps.letGo;
     const holdAt = typeof answer.holdAt === "function" ? answer.holdAt : on.steps.holdAt;
     if ((cutAt !== null && cutAt < touch) || letGo < touch || !isPlace(holdAt(touch)) || !isPlace(holdAt(Math.min(letGo, cutAt === null ? letGo : cutAt)))) return aloneFrom(move, touch);
+    // A let go later than the giver's: the slide after it is shortened toward the tick the stack comes to rest
+    // on the push's own clock (handsteps.ts, `arriveBy`; the lead's B2813 (2)(c), B2901 (3), B2921 (1)). Said
+    // from the let go on only: before it the stack stands or rides, and nothing reads it.
+    if (ownLetGo && letGo > on.steps.letGo && tick > letGo) {
+      const arriveBy = landingTickOf(move.cutAt === null ? move : { ...move, cutAt: null }, on.steps, config.clock.tickHz);
+      return { move: cutAt === move.cutAt ? move : { ...move, cutAt }, steps: { touch, letGo, holdAt, arriveBy } };
+    }
     return { move: cutAt === move.cutAt ? move : { ...move, cutAt }, steps: { touch, letGo, holdAt } };
   }
   if (!on) return named <= move.first ? on : aloneFrom(move, named);
   const { steps } = on;
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const movesFirst = cut !== null && cut < steps.touch ? cut : steps.touch;
   if (named <= movesFirst) return on;
   const ridesUntil = cut === null ? steps.letGo : cut;
@@ -161,7 +168,7 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
   else {
     // It turns as it goes, the turns of its way with it, and a card shows the face it lands on.
-    const leaves = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : steps.letGo;
+    const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
     const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
     const e = 1 - (1 - u) * (1 - u);
     q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);

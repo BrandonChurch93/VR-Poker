@@ -34,6 +34,7 @@ import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, show
 import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 import { prefetchGlbs } from "./core/prefetch";
+import { noteDecodeProgress } from "./core/packs";
 import { preloadBakedPictures } from "./world/baked";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
@@ -375,11 +376,29 @@ const page: Page = {
   ready: started,
   buttonReady:
     mode === "live" && SOUND_IS_SHIPPED
-      ? started.then(async (api) => {
-          await Promise.all([sound.buttonReady(), facesButtonReady()]);
-          const w = api.state() as World | null;
-          if (w) await waitForButtonLines(w, sound);
-        })
+      ? (() => {
+          const poll = setInterval(() => {
+            const l = sound.stats().loader;
+            if (!l || l.files <= 0) return;
+            if (l.buttonDone) {
+              noteDecodeProgress(1);
+              return;
+            }
+            const done = l.loaded;
+            const estButton = Math.max(1, Math.round((l.files - l.onShelf) * 0.56));
+            noteDecodeProgress(Math.min(0.98, done / estButton));
+          }, 100);
+          return started.then(async (api) => {
+            try {
+              await Promise.all([sound.buttonReady(), facesButtonReady()]);
+              const w = api.state() as World | null;
+              if (w) await waitForButtonLines(w, sound);
+              noteDecodeProgress(1);
+            } finally {
+              clearInterval(poll);
+            }
+          });
+        })()
       : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {

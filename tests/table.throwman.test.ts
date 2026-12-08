@@ -9,13 +9,17 @@
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, SEATS, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
-import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { FAN_ID, HAND, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
+import type { Card, SeatName } from "../src/game/events";
+import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
+import { qAxis, qMul } from "../src/scenes/table/kinds";
+import { startNight } from "../src/capture/worldtake";
 
 const clock = clockNumbers();
 const hz = clock.tickHz;
-const HEAD: Vec3 = [SEATS.Vince.at[0], config.seat.eyeHeightM, SEATS.Vince.at[1]];
+const SEAT_HEAD: Vec3 = [SEATS.Vince.at[0], config.seat.eyeHeightM, SEATS.Vince.at[1]];
+const HEAD = SEAT_HEAD;
 /** Before the chest, outside the table's edge: where a seated player's hand lets a thing go. */
 const CHEST: Vec3 = [0.15, 1.0, 0.75];
 /**
@@ -23,9 +27,11 @@ const CHEST: Vec3 = [0.15, 1.0, 0.75];
  * the line to Vince's head ("head") or level toward his seat ("level"), and let go there while the hand
  * still moves; then 300 ticks.
  */
-const thrown = (kind: string, from: Vec3, speed: number, aim: "level" | "head") => {
+const thrown = (kind: string, from: Vec3, speed: number, aim: "level" | "head", HEAD: Vec3 = SEAT_HEAD, drawnHead: Vec3 | null = null, drawn: { p: Vec3; q: Quat; halfM: Vec3; radiusM: number } | null = null) => {
   const world: World = emptyWorld(config, config.seed);
   const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  if (drawnHead) world.men.Vince.head = [drawnHead[0], drawnHead[1], drawnHead[2]];
+  if (drawn) (world.men.Vince as unknown as { headDrawn?: typeof drawn }).headDrawn = drawn;
   system.init(world, ctx);
   let tick = 0;
   const rows: { tick: number; h: World["things"]["happened"][number] }[] = [];
@@ -70,7 +76,7 @@ const thrown = (kind: string, from: Vec3, speed: number, aim: "level" | "head") 
   const mine = rows.slice(first).filter((r) => r.h.id === t.id);
   const hit = mine.find((r) => r.h.what === "hit" && r.h.on === "Vince");
   const said = mine.slice(0, 4).map((r) => `${r.h.what} on ${r.h.on} ${r.h.speed.toFixed(2)} m/s at +${r.tick - tick0}`).join("; ");
-  return { t, v0, nearFlat, mine, hit, said, rest: `${t.where} (${t.p.map((v) => v.toFixed(2)).join(", ")})`, post: SEATS.Vince.solidRadius + radiusOf(t) };
+  return { t, v0, u, nearFlat, mine, hit, said, rest: `${t.where} (${t.p.map((v) => v.toFixed(2)).join(", ")})`, post: SEATS.Vince.solidRadius + radiusOf(t) };
 };
 
 describe("a heavy thing thrown at a man (B2817, 6)", () => {
@@ -103,5 +109,686 @@ describe("a heavy thing thrown at a man (B2817, 6)", () => {
       }
     }
     console.log(`MEASURED a boombox and an extinguisher thrown at Vince (his seat (${SEATS.Vince.at.join(", ")}), his post ${SEATS.Vince.solidRadius} m; "his head" (${HEAD.map((v) => v.toFixed(2)).join(", ")})):\n${lines.join("\n")}`);
+  });
+});
+
+// A MAN'S HEAD IS A BALL (the lead's B2921 (2), Dec 7, 2026: "at head height each man's solid is a ball at
+// world.men.<man>.head, rows first (a thing thrown at the ball's middle stops at its radius within 10 mm,
+// with the man upright and leaning). ... The post below head height stays."; and B2925: "do not aim the
+// throw rows or the solid at that slice as it is. ... write the rows now against the place the slice will
+// have (a thing thrown at the drawn head's middle stops at its radius within 10 mm), left red with the mark
+// NOT MET (B2925)").
+// The drawn head is given to these rows as a place: no men's unit is stepped, and the slice that will say
+// it (Sal's second mails its name) is not read yet. Until then the place is written to world.men.Vince.head,
+// the one word the world has for it. The two places are the ends of what that slice read in night.first,
+// seed 2, the first 30,000 ticks (MEASURED: 1.283 to 1.350 m high, 0.001 to 0.296 m flat from his seat's
+// axis). The radius is the hands' stand-in for Vince's head ball (STATED by the hands' builder, 3:59 PM MT:
+// sizesOf(VINCE).head, 0.2142 m), to be read from the hands' own export (src/hands/head-ball.ts,
+// `headBallRadiusOf`) once that lies on the side branch, so the two are one ball.
+describe("a man's head is a ball (B2921 (2), B2925)", () => {
+  const HEAD_BALL_R = 0.2142;
+  const UPRIGHT: Vec3 = [SEATS.Vince.at[0], 1.346, SEATS.Vince.at[1]];
+  const LEANING: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+  /** Thrown level at the head's own height at 9 m/s, from over the chest: how far its middle is from the ball's, flat, at the hit row on Vince. */
+  const atHead = (kind: string, head: Vec3) => {
+    const r = thrown(kind, [CHEST[0], head[1], CHEST[2]], 9, "level", head, head);
+    const reach = HEAD_BALL_R + radiusOf(r.t);
+    if (!r.hit) return { r, reach, flat: NaN, before: false, line: `${kind}: no hit row on Vince; ${r.said}` };
+    const d: Vec3 = [r.hit.h.at[0] - head[0], 0, r.hit.h.at[2] - head[2]];
+    const flat = Math.sqrt(d[0] ** 2 + d[2] ** 2);
+    const before = d[0] * r.u[0] + d[2] * r.u[2] < 0;
+    return { r, reach, flat, before, line: `${kind}: hit on Vince ${r.hit.h.speed.toFixed(2)} m/s with its middle at (${r.hit.h.at.map((v) => v.toFixed(3)).join(", ")}), ${(flat * 1000).toFixed(0)} mm flat from the ball's middle ${before ? "on the thrower's side" : "PAST the ball's middle"} (the ball's radius and its own: ${(reach * 1000).toFixed(0)} mm)` };
+  };
+
+  it("upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their own, within 10 mm, on the thrower's side", () => {
+    const lines: string[] = [];
+    for (const kind of ["extinguisher", "boombox"]) {
+      const got = atHead(kind, UPRIGHT);
+      lines.push(got.line);
+      expect(got.r.hit, `${kind}: a hit row on Vince`).toBeTruthy();
+      expect(got.before, `${kind}: stopped before the ball's middle`).toBe(true);
+      expect(Math.abs(got.flat - got.reach), `${kind}: from the ball's radius and its own`).toBeLessThanOrEqual(0.01);
+    }
+    console.log(`MEASURED thrown at Vince's head upright (${UPRIGHT.map((v) => v.toFixed(3)).join(", ")}), a ball of ${HEAD_BALL_R} m:\n  ${lines.join("\n  ")}`);
+  });
+
+  it.fails("leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925)", () => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of ["extinguisher", "boombox"]) {
+      const got = atHead(kind, LEANING);
+      lines.push(got.line);
+      bars.push(() => {
+        expect(got.r.hit, `${kind}: a hit row on Vince`).toBeTruthy();
+        expect(got.before, `${kind}: stopped before the ball's middle`).toBe(true);
+        expect(Math.abs(got.flat - got.reach), `${kind}: from the ball's radius and its own`).toBeLessThanOrEqual(0.01);
+      });
+    }
+    console.log(`MEASURED thrown at Vince's head leaning (${LEANING.map((v) => v.toFixed(3)).join(", ")}), a ball of ${HEAD_BALL_R} m; NOT MET (B2925), his solid is the post alone:\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
+  });
+});
+
+// A MAN'S HEAD IS HIS DRAWN HEAD (the lead's B2948 and B2950 (2), Dec 7, 2026: "world.men.<man>.headDrawn =
+// { p, q, halfM }, with radiusM beside them as the least half size; p the middle of the drawn skin on the
+// tick, q the drawn head's turn, halfM the half sizes in the head's own axes. Not a ball ... Write the solid
+// and the throw rows against the ellipsoid, red until the slices land; the leaning row stays marked till
+// then. The upright row that is green by 5.8 mm gets a second reading at a temple, where a ball and the head
+// differ most.").
+// No men's unit is stepped in the first four rows: the slice is written by the row, with the half sizes the
+// hands' builder read off Vince's drawn head (STATED, 4:10 PM MT: 0.1370, 0.1892, 0.1687 m) and a turn of
+// the row's own making (which of the head's axes is ear to ear is UNKNOWN here: the rows turn the least half
+// size across his facing). The last row reads the slice off a night's own world and is red till it is there.
+// The bar is read against the head itself, not against the solid's own sum: the ellipsoid's skin is laid out
+// in 720,000 points and the nearest of them to the thing (an upright round thing of its radius and half
+// height, at the place the hit row says) is the gap; in the head, the gap is under nothing.
+describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+  const HALF: Vec3 = [0.137, 0.1892, 0.1687];
+  type Drawn = { p: Vec3; q: Quat; halfM: Vec3; radiusM: number };
+  const turned = (q: Quat, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const tx = 2 * (y * v[2] - z * v[1]);
+    const ty = 2 * (z * v[0] - x * v[2]);
+    const tz = 2 * (x * v[1] - y * v[0]);
+    return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+  };
+  /** The nearest the thing (its middle at `at`) is to the head's skin, m; under nothing when it is in it. Also the head's lowest and highest. */
+  const gapTo = (d: Drawn, at: readonly number[], r: number, half: number) => {
+    let out = Infinity;
+    let deep = -Infinity;
+    let low = Infinity;
+    let high = -Infinity;
+    for (let i = 0; i <= 600; i++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 600;
+      for (let j = 0; j < 1200; j++) {
+        const lon = (2 * Math.PI * j) / 1200;
+        const p = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+        const y = d.p[1] + p[1];
+        low = Math.min(low, y);
+        high = Math.max(high, y);
+        const flat = Math.sqrt((d.p[0] + p[0] - at[0]) ** 2 + (d.p[2] + p[2] - at[2]) ** 2) - r;
+        const up = Math.abs(y - at[1]) - half;
+        if (flat <= 0 && up <= 0) deep = Math.max(deep, Math.min(-flat, -up));
+        else out = Math.min(out, Math.sqrt(Math.max(flat, 0) ** 2 + Math.max(up, 0) ** 2));
+      }
+    }
+    return { gap: deep > -Infinity ? -deep : out, low, high };
+  };
+  /**
+   * Thrown level toward the head's middle from `from` seen from above, let go `RISE` over the middle's height
+   * (it falls about that far on its way: the hit row's own height is printed); what the hit row on Vince says
+   * and the gap there.
+   */
+  const RISE = 0.06;
+  const atDrawn = (kind: string, d: Drawn, from: readonly [number, number], speed: number, rise = RISE) => {
+    const r = thrown(kind, [from[0], d.p[1] + rise, from[1]], speed, "level", d.p, null, d);
+    if (!r.hit) return { r, gap: NaN, before: false, seat: NaN, line: `${kind}: no hit row on Vince; ${r.said}; nearest to the head's middle seen from above ${(r.nearFlat * 1000).toFixed(0)} mm` };
+    const at = r.hit.h.at;
+    const g = gapTo(d, at, radiusOf(r.t), halfOf(r.t));
+    const flat = Math.sqrt((at[0] - d.p[0]) ** 2 + (at[2] - d.p[2]) ** 2);
+    const before = (at[0] - d.p[0]) * r.u[0] + (at[2] - d.p[2]) * r.u[2] < 0;
+    const seat = Math.sqrt((at[0] - SEATS.Vince.at[0]) ** 2 + (at[2] - SEATS.Vince.at[1]) ** 2);
+    return { r, gap: g.gap, before, seat, line: `${kind} (radius ${radiusOf(r.t).toFixed(3)}, half height ${halfOf(r.t).toFixed(3)} m): hit on Vince ${r.hit.h.speed.toFixed(2)} m/s with its middle at (${at.map((v) => v.toFixed(3)).join(", ")}), ${(flat * 1000).toFixed(0)} mm from the head's middle seen from above ${before ? "on the thrower's side" : "PAST it"}, ${(seat * 1000).toFixed(0)} mm from his seat's axis; its gap to the head's skin ${(g.gap * 1000).toFixed(1)} mm (the head from ${g.low.toFixed(3)} to ${g.high.toFixed(3)} m high)` };
+  };
+  const SEAT = SEATS.Vince.at;
+  // The least half size ear to ear (across his facing, the room's z), the third along his facing.
+  const ACROSS: Quat = qAxis([0, 1, 0], Math.PI / 2);
+  const UPRIGHT: Drawn = { p: [SEAT[0], 1.346, SEAT[1]], q: ACROSS, halfM: HALF, radiusM: HALF[0] };
+  // Bowed 25 degrees toward the table about his ear-to-ear line, 0.296 m before his seat's axis at 1.283 m.
+  const LEANING: Drawn = { p: [SEAT[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEAT[1] + 0.296 * SEATS.Vince.facing[1]], q: qMul(qAxis([0, 0, 1], (-25 * Math.PI) / 180), ACROSS), halfM: HALF, radiusM: HALF[0] };
+  const held = (name: string, d: Drawn, from: readonly [number, number], kinds: readonly (readonly [string, number])[], said: string) => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const [kind, speed] of kinds) {
+      const got = atDrawn(kind, d, from, speed);
+      lines.push(got.line);
+      bars.push(() => {
+        expect(got.r.hit, `${kind}: a hit row on Vince`).toBeTruthy();
+        expect(got.before, `${kind}: stopped before the head's middle`).toBe(true);
+        expect(Math.abs(got.gap), `${kind}: its gap to the head's skin at the hit`).toBeLessThanOrEqual(0.01);
+      });
+    }
+    console.log(`MEASURED thrown at Vince's drawn head ${name} (middle (${d.p.map((v) => v.toFixed(3)).join(", ")}), half sizes ${d.halfM.join(", ")} m), ${said}:\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
+  };
+  const THINGS = [["boombox", 9], ["camera", 9], ["quarters", 9]] as const;
+
+  it("upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the head's skin, within 10 mm, on the thrower's side", () => {
+    held("upright", UPRIGHT, [CHEST[0], CHEST[2]], THINGS, "from over the chest");
+  });
+
+  it("upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-in 77 mm wider than his head there", () => {
+    held("upright", UPRIGHT, [SEAT[0], SEAT[1] + 0.9], THINGS, "at a temple, from 0.9 m to his side");
+  });
+
+  it("leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his side, are stopped at the head's skin, within 10 mm", () => {
+    const kinds = [["extinguisher", 9], ["boombox", 9], ["quarters", 9]] as const;
+    held("leaning", LEANING, [CHEST[0], CHEST[2]], kinds, "from over the chest");
+    held("leaning", LEANING, [LEANING.p[0], LEANING.p[2] + 0.9], kinds, "at a temple, from 0.9 m to his side");
+  });
+
+  it("the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before", () => {
+    const got = atDrawn("extinguisher", UPRIGHT, [CHEST[0], CHEST[2]], 9, 0);
+    console.log(`MEASURED thrown at Vince's drawn head upright, a thing taller than the head: ${got.line}`);
+    expect(got.r.hit, "a hit row on Vince").toBeTruthy();
+    expect(Math.abs(got.seat - got.r.post), "from his post and its own radius").toBeLessThanOrEqual(0.01);
+  });
+
+  // (The lead's B2970 (2), 5:11 PM MT: "it is put out along the ellipsoid's own normal at the place where it
+  // would enter, so from above it stops on the head. By this it never moves more than 50 mm in a tick, and it
+  // is never drawn more than 10 mm inside the solid. If the solver cannot hold all three at once, take your
+  // (c). Rows first, seen red.")
+  // A THING THAT COMES DOWN ON HIM. Over his head's underside a man is his head alone, so a thing can come
+  // down on his crown or on his shoulders (the post's top) from above. It is not put out sideways in one
+  // piece (MEASURED before the mend: up to 509 mm in a tick): its fall stops where it meets him, it is said
+  // hit on him with the speed it came with, and it goes off him, then falls beside him.
+  // DESIGN CHOICES OF THE TABLE'S BUILDER in src/scenes/table/things.ts (the lead's B3006 (1): each stands for now):
+  //   Dec 7, 2026: no bounce on a man: what of its speed goes into him is taken away. NOT MET against a real throw; on the list for the whole hand's look (Phase 7).
+  //   Dec 7, 2026: it goes off him at SIM.railSlipSpeed (0.3 m/s) at the least, seen from above.
+  //   Dec 7, 2026: while it lies on him, what it meets of him sideways is not said hit again (the key t.data.cameTick on the thing).
+  /** Over this height nothing but him is there: the table's rail is at 0.752 m. */
+  const OVER_TABLE = 1.0;
+  const fallen = (kind: string, d: Drawn) => {
+    const lowest = gapTo(d, [0, 9, 0], 0, 0).low;
+    // The head seen from above, in 7,381 points of its skin: a fall line nearer one of them than the thing's radius comes down on it.
+    const shadow: [number, number][] = [];
+    const skin: Vec3[] = [];
+    for (let i = 0; i <= 60; i++) for (let j = 0; j < 121; j++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      const lon = (2 * Math.PI * j) / 121;
+      const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      shadow.push([d.p[0] + q[0], d.p[2] + q[2]]);
+      skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+    }
+    let falls = 0, up = 0, upAt = "", inHead = 0, inHeadAt = "", over = 0, overAt = "", low = 0, lowAt = "", onHim = 0, said = 0, clear = 0, clearSaid = 0, least = Infinity, deepest = 0, deepestAt = "", inPost = 0, rows = 0;
+    for (let ix = -4; ix <= 8; ix++) for (let iz = -4; iz <= 4; iz++) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+      system.init(world, ctx);
+      let tick = 0;
+      const step = () => { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+      step();
+      step();
+      const x0 = SEAT[0] + ix * 0.07;
+      const z0 = SEAT[1] + iz * 0.07;
+      const t = makeThing(world.things, kind, [x0, 2.0, z0], { id: "fall.1", owner: "You" });
+      letFly(t, [0, 0, 0]);
+      falls++;
+      const r = radiusOf(t);
+      const half = halfOf(t);
+      // Does its line come down on him: by 5 mm or more inside his head's shadow or his post's, or by 5 mm or more clear of both.
+      const toHead = Math.min(...shadow.map(([sx, sz]) => Math.sqrt((sx - x0) ** 2 + (sz - z0) ** 2))) - r;
+      const toPost = Math.sqrt((x0 - SEAT[0]) ** 2 + (z0 - SEAT[1]) ** 2) - SEATS.Vince.solidRadius - r;
+      const on = Math.min(toHead, toPost) < -0.005;
+      const off = Math.min(toHead, toPost) > 0.005;
+      let px = t.p[0], pz = t.p[2], hit = 0, hits = 0;
+      for (let i = 0; i < 240; i++) {
+        const wasUnder = t.p[1] - half;
+        const wasY = t.p[1];
+        step();
+        for (const h of world.things.happened) if (h.id === t.id && h.what === "hit" && h.on === "Vince") { hits++; if (hit === 0) hit = h.speed; }
+        const side = Math.sqrt((t.p[0] - px) ** 2 + (t.p[2] - pz) ** 2);
+        const at = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), at height ${t.p[1].toFixed(3)} m, tick +${i}`;
+        if (wasUnder > OVER_TABLE) { if (side > over) { over = side; overAt = at; } } else if (side > low) { low = side; lowAt = at; }
+        if (t.p[1] - wasY > up) { up = t.p[1] - wasY; upAt = at; }
+        // How deep the head's skin stands in the thing at the end of the tick (7,381 points of it).
+        if (Math.abs(t.p[1] - d.p[1]) < 0.5 && Math.abs(t.p[0] - d.p[0]) < 0.5 && Math.abs(t.p[2] - d.p[2]) < 0.5) {
+          for (const q of skin) {
+            const dy = half - Math.abs(q[1] - t.p[1]);
+            if (dy <= inHead) continue;
+            const flat = r - Math.sqrt((q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2);
+            if (flat <= inHead) continue;
+            inHead = Math.min(dy, flat);
+            inHeadAt = at;
+          }
+        }
+        px = t.p[0];
+        pz = t.p[2];
+        const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+        const sunk = lowest - (t.p[1] - half);
+        if (seat < SEATS.Vince.solidRadius + r - 0.001 && sunk > deepest) { deepest = sunk; deepestAt = `let fall over (${x0.toFixed(2)}, ${z0.toFixed(2)}), tick +${i}`; }
+      }
+      rows = Math.max(rows, hits);
+      if (on) { onHim++; if (hit > 0) { said++; least = Math.min(least, hit); } }
+      if (off) { clear++; if (hit > 0) clearSaid++; }
+      if (Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2) < SEATS.Vince.solidRadius + r - 1e-6) inPost++;
+    }
+    return { falls, up, inHead, over, low, onHim, said, clear, clearSaid, least, deepest, inPost, rows, line: `${kind}: ${falls} falls from 2.0 m; ${onHim} come down on him, said hit on Vince ${said}${said ? ` (the least speed ${least.toFixed(2)} m/s; the most hit rows on him in one fall ${rows})` : ""}; ${clear} pass clear of him, said hit on Vince ${clearSaid}; the largest sideways step in a tick with its underside over ${OVER_TABLE.toFixed(1)} m ${(over * 1000).toFixed(1)} mm${over > 0 ? ` (${overAt})` : ""}, lower (no bar here) ${(low * 1000).toFixed(1)} mm${low > 0 ? ` (${lowAt})` : ""}; the largest step up in a tick ${(up * 1000).toFixed(1)} mm${up > 0 ? ` (${upAt})` : ""}; the deepest his head's skin stands in it at a tick's end ${(inHead * 1000).toFixed(1)} mm${inHead > 0 ? ` (${inHeadAt})` : ""}; the deepest under his head's underside while over his post ${(deepest * 1000).toFixed(1)} mm${deepest > 0 ? ` (${deepestAt})` : ""}; at rest within his post ${inPost}` };
+  };
+  /** Each grid of falls is read once and kept for the rows that read it. */
+  const kept = new Map<string, ReturnType<typeof fallen>>();
+  const fallenOnce = (kind: string, name: string, d: Drawn) => {
+    const key = `${kind} ${name}`;
+    if (!kept.has(key)) kept.set(key, fallen(kind, d));
+    return kept.get(key)!;
+  };
+  const comesDown = (name: string, d: Drawn) => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
+      const got = fallenOnce(kind, name, d);
+      lines.push(got.line);
+      bars.push(() => {
+        expect(got.onHim, `${kind}: falls that come down on him`).toBeGreaterThan(10);
+        expect(got.over, `${kind}: the largest sideways step in a tick over the table's height`).toBeLessThanOrEqual(0.05);
+        expect(got.said, `${kind}: every fall that comes down on him is said hit on Vince`).toBe(got.onHim);
+        expect(got.least, `${kind}: the least speed of those hit rows`).toBeGreaterThan(2);
+        expect(got.rows, `${kind}: hit rows on him in one fall`).toBeLessThanOrEqual(2);
+        expect(got.clearSaid, `${kind}: falls clear of him said hit on Vince`).toBe(0);
+        expect(got.up, `${kind}: the largest step up in a tick`).toBeLessThanOrEqual(0.05);
+        expect(got.inHead, `${kind}: his head's skin in the thing at a tick's end (B2970 (2): never more than 10 mm inside the solid)`).toBeLessThanOrEqual(0.01);
+        expect(got.deepest, `${kind}: under his head's underside while over his post (B2970 (2))`).toBeLessThanOrEqual(0.01);
+        expect(got.inPost, `${kind}: at rest within his post`).toBe(0);
+      });
+    }
+    console.log(`MEASURED let fall from 2.0 m over a grid of 0.07 m about Vince's seat, his drawn head ${name} (middle (${d.p.map((v) => v.toFixed(3)).join(", ")})):\n  ${lines.join("\n  ")}`);
+    for (const bar of bars) bar();
+  };
+
+  it("a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post", () => {
+    comesDown("upright", UPRIGHT);
+  }, 60000);
+
+  it("a thing that comes down on him, leaning and bowed: the same", () => {
+    comesDown("leaning", LEANING);
+  }, 60000);
+
+  // THE BAR AS IT STOOD (the lead's B3006 (2), Dec 7, 2026: "put the bar as it was back as a second row beside
+  // the new one, with a NOT MET mark if it is red, and say in one line what it reads on your tip. No bar goes
+  // or narrows without a mail first."). In 49806e38 the sideways bar read every tick of the fall; 103dbb80
+  // narrowed it to the ticks with the underside over 1.0 m without a mail. Under that height the thing also
+  // meets the table's side, the rail and the floor (one step traced: a boombox, 81.4 mm, "hit on table" at
+  // 0.87 m; the cause of the others is UNKNOWN).
+  const atEveryHeight = (name: string, d: Drawn) => {
+    const lines: string[] = [];
+    let worst = 0;
+    for (const kind of ["extinguisher", "boombox", "camera", "quarters"]) {
+      const got = fallenOnce(kind, name, d);
+      const most = Math.max(got.over, got.low);
+      worst = Math.max(worst, most);
+      lines.push(`${kind} ${(most * 1000).toFixed(1)} mm (over 1.0 m ${(got.over * 1000).toFixed(1)} mm, lower ${(got.low * 1000).toFixed(1)} mm)`);
+    }
+    console.log(`MEASURED the largest sideways step in a tick at any height, let fall from 2.0 m, his drawn head ${name}; the bar 50 mm (the bar as it stood, B3006 (2)): ${lines.join("; ")}`);
+    expect(worst, "the largest sideways step in a tick at any height").toBeLessThanOrEqual(0.05);
+  };
+  // TRIAL (B3042 (3), Dec 7, 2026): with a thing stopped on an edge it comes down on (things.ts, movePiece) the
+  // two rows read met (upright 25.8 mm, leaning 27.9 mm), so their marks "NOT MET (B3006 (2))" are struck here.
+  it("a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
+    atEveryHeight("upright", UPRIGHT);
+  }, 60000);
+  it("a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))", () => {
+    atEveryHeight("leaning", LEANING);
+  }, 60000);
+
+  // DIFFERENCE 1 (the lead's B2950 (1), B2970 (4)): A THING HELD IN THE PLAYER'S HAND AGAINST HIS DRAWN HEAD.
+  // What the hand holds is kept out of every solid (things.ts, keepOut). To a held thing a man was his post at
+  // every height: it could stand in a leaning head, and was kept out of the air over and beside an upright one.
+  // With his head said, over his shoulders he is his head alone, to a held thing as to a free one.
+  const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
+  /** The thing is taken in the right hand at `from`, the hand goes to `to` 20 mm a tick and stays 10 ticks: where the thing is then. */
+  const carried = (kind: string, d: Drawn, from: Vec3, to: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t: Thing = makeThing(world.things, kind, [0.2, TABLE.feltY + kindOf(kind).size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+    step(5);
+    const o = HAND.gripOffset;
+    const hand = (at: readonly number[]) => {
+      world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    hand(from);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const n = Math.max(1, Math.ceil(far3(from, to) / 0.02));
+    let most = 0;
+    let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    for (let i = 1; i <= n; i++) {
+      hand([from[0] + ((to[0] - from[0]) * i) / n, from[1] + ((to[1] - from[1]) * i) / n, from[2] + ((to[2] - from[2]) * i) / n]);
+      step(1);
+      most = Math.max(most, far3(t.p, was));
+      was = [t.p[0], t.p[1], t.p[2]];
+    }
+    step(10);
+    const r = radiusOf(t);
+    const half = halfOf(t);
+    const off = far3(t.p, to);
+    const flatOff = Math.sqrt((t.p[0] - to[0]) ** 2 + (t.p[2] - to[2]) ** 2);
+    const gap = gapTo(d, t.p, r, half).gap;
+    const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+    // Is its middle in his head: in the head's own axes.
+    const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+    const inHead = (own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2 < 1;
+    return { off, flatOff, gap, inHead, seat, r, most, line: `${kind} (radius ${r.toFixed(3)}, half height ${half.toFixed(3)} m): the hand at (${to.map((v) => v.toFixed(3)).join(", ")}), the thing at (${t.p.map((v) => v.toFixed(3)).join(", ")}), ${(off * 1000).toFixed(1)} mm from the hand (${(flatOff * 1000).toFixed(1)} mm seen from above); its middle ${inHead ? "IN his head" : "outside his head"}, the head's skin ${(Math.abs(gap) * 1000).toFixed(1)} mm ${gap < 0 ? "into it" : "from it"}; ${(seat * 1000).toFixed(1)} mm from his seat's axis; its largest step in a tick on the way ${(most * 1000).toFixed(1)} mm` };
+  };
+  const HELD = ["camera", "quarters"] as const;
+  const OVER_FELT: Vec3 = [-0.2, 1.3, 0.25];
+  const heldRow = (said: string, d: Drawn, to: (r: number, half: number) => Vec3, bar: (got: ReturnType<typeof carried>, kind: string) => void) => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of HELD) {
+      const got = carried(kind, d, OVER_FELT, to(kindOf(kind).size[0] / 2, kindOf(kind).size[1] / 2));
+      lines.push(got.line);
+      bars.push(() => bar(got, kind));
+    }
+    console.log(`MEASURED held in the right hand and carried from over the felt, ${said}:\n  ${lines.join("\n  ")}`);
+    for (const b of bars) b();
+  };
+  it("held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm", () => {
+    for (const [name, d] of [["leaning", LEANING], ["upright", UPRIGHT]] as const) {
+      heldRow(`to the middle of Vince's drawn head ${name}`, d, () => [d.p[0], d.p[1], d.p[2]], (got, kind) => {
+        expect(got.inHead, `${name}, ${kind}: its middle in his head`).toBe(false);
+        expect(Math.abs(got.gap), `${name}, ${kind}: its gap to the head's skin`).toBeLessThanOrEqual(0.01);
+      });
+    }
+  }, 60000);
+  it("held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm", () => {
+    heldRow("to 1.9 m over Vince's seat's axis, his drawn head upright", UPRIGHT, () => [SEAT[0], 1.9, SEAT[1]], (got, kind) => {
+      expect(got.off, `over his head, ${kind}: from the hand`).toBeLessThanOrEqual(0.001);
+    });
+    heldRow("to beside his temple, 20 mm clear of the skin, his drawn head upright", UPRIGHT, (r) => [SEAT[0], UPRIGHT.p[1], SEAT[1] + HALF[0] + r + 0.02], (got, kind) => {
+      expect(got.off, `beside his temple, ${kind}: from the hand`).toBeLessThanOrEqual(0.001);
+    });
+  }, 60000);
+  it("pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side", () => {
+    const top = gapTo(UPRIGHT, [0, 9, 0], 0, 0).high;
+    heldRow("down to 30 mm into the crown of Vince's drawn head, upright", UPRIGHT, (_r, half) => [SEAT[0], top + half - 0.03, SEAT[1]], (got, kind) => {
+      expect(got.flatOff, `${kind}: from the hand, seen from above`).toBeLessThanOrEqual(0.001);
+      expect(got.inHead, `${kind}: its middle in his head`).toBe(false);
+      expect(Math.abs(got.gap), `${kind}: its gap to the head's skin`).toBeLessThanOrEqual(0.01);
+    });
+  }, 60000);
+  it("under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm", () => {
+    heldRow("to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright", UPRIGHT, () => [SEAT[0] + 0.1, 0.9, SEAT[1]], (got, kind) => {
+      expect(Math.abs(got.seat - SEATS.Vince.solidRadius - got.r), `${kind}: from his post and its own radius`).toBeLessThanOrEqual(0.001);
+    });
+  }, 60000);
+
+  // DIFFERENCE 2 (the lead's B3112, Dec 7, 2026): THE HAND GOES THROUGH HIS HEAD'S MIDDLE AND OUT AT THE FAR SIDE.
+  // A held thing is put out at the nearest side of where the hand is (things.ts, keepOut): as the hand passes
+  // the head's middle the nearest side changes. The bar: 50 mm in a tick, the hand going 20 mm a tick (the bar a
+  // thing that comes down on him is held to, above); and in the hand again once the hand is clear, within 1 mm.
+  it("carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm", () => {
+    const lines: string[] = [];
+    const got: { said: string; most: number; off: number; gap: number }[] = [];
+    for (const [name, d] of [["upright", UPRIGHT], ["leaning", LEANING]] as const) {
+      const far = far3(OVER_FELT, d.p);
+      const to: Vec3 = [d.p[0] + ((d.p[0] - OVER_FELT[0]) * 0.35) / far, d.p[1] + ((d.p[1] - OVER_FELT[1]) * 0.35) / far, d.p[2] + ((d.p[2] - OVER_FELT[2]) * 0.35) / far];
+      for (const kind of HELD) {
+        const c = carried(kind, d, OVER_FELT, to);
+        got.push({ said: `${name}, ${kind}`, most: c.most, off: c.off, gap: c.gap });
+        lines.push(`${name}, ${kind}: the largest step in a tick ${(c.most * 1000).toFixed(1)} mm; at the far side (${to.map((v) => v.toFixed(3)).join(", ")}) ${(c.off * 1000).toFixed(1)} mm from the hand, ${(c.gap * 1000).toFixed(1)} mm clear of the head's skin`);
+      }
+    }
+    console.log(`MEASURED held in the right hand and carried from over the felt through the middle of Vince's drawn head, 0.35 m on past it, 20 mm a tick, then 10 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const g of got) {
+      expect(g.most, `${g.said}: its largest step in a tick`).toBeLessThanOrEqual(0.05);
+      expect(g.off, `${g.said}: from the hand at the far side`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // WHAT THE EYE SEES WHILE IT GOES ROUND (the lead's B3132, Dec 7, 2026): the thing is behind the hand for some
+  // ticks. Read at a slow and at a fast hand, and with the hand going on 1.0 m past his head without a stop.
+  // "Behind": not where `keepOut` alone puts it for the hand's place on that tick (where it was put before the
+  // going round). "Clear": the hand's own place is in no solid on that tick.
+  /** The camera is taken over the felt and carried through the middle of the drawn head and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const carriedPast = (d: Drawn, speed: number, past: number) => {
+    const kind = "camera";
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t: Thing = makeThing(world.things, kind, [0.2, TABLE.feltY + kindOf(kind).size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+    step(5);
+    const o = HAND.gripOffset;
+    let at: Vec3 = OVER_FELT;
+    const hand = (p: Vec3) => {
+      at = p;
+      world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    const from = OVER_FELT;
+    const len = far3(from, d.p);
+    const to: Vec3 = [d.p[0] + ((d.p[0] - from[0]) * past) / len, d.p[1] + ((d.p[1] - from[1]) * past) / len, d.p[2] + ((d.p[2] - from[2]) * past) / len];
+    hand(from);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const n = Math.max(1, Math.ceil(far3(from, to) / speed));
+    const half = Math.max(kindOf(kind).size[0], kindOf(kind).size[1]) / 2;
+    let most = 0;
+    let behind = 0;
+    let clearTicks = 0;
+    let clearMost = 0;
+    let offMost = 0;
+    let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    for (let i = 1; i <= n + 60; i++) {
+      const u = Math.min(1, i / n);
+      hand([from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, from[2] + (to[2] - from[2]) * u]);
+      step(1);
+      most = Math.max(most, far3(t.p, was));
+      was = [t.p[0], t.p[1], t.p[2]];
+      const alone = keepOut(at, half, radiusOf(t), headsOf(world.men));
+      const off = far3(t.p, at);
+      offMost = Math.max(offMost, off);
+      if (far3(t.p, alone) > 0.001) behind++;
+      if (far3(alone, at) <= 1e-9 && off > 0.001) {
+        clearTicks++;
+        clearMost = Math.max(clearMost, off);
+      }
+    }
+    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at) };
+  };
+  it("carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof carriedPast> }[] = [];
+    for (const past of [0.35, 1.0]) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        for (const [name, d] of [["upright", UPRIGHT], ["leaning", LEANING]] as const) {
+          const g = carriedPast(d, speed, past);
+          const said = `${name}, ${(speed * 1000).toFixed(0)} mm a tick, ${past.toFixed(2)} m past`;
+          got.push({ said, speed, g });
+          lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks; away from a hand clear of his head on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand`);
+        }
+      }
+    }
+    console.log(`MEASURED a camera held in the right hand and carried from over the felt through the middle of Vince's drawn head and on past it, then 60 ticks at rest (a tick is ${(1000 / hz).toFixed(2)} ms):\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.most, `${said}: its largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+      expect(g.offMost, `${said}: from the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of his head`).toBeLessThanOrEqual(8);
+      expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // THE FAN IN THE PLAYER'S HAND against a man's drawn head: each card of it is kept out as a held thing is.
+  /** The five cards are dealt, the right hand takes the fan over the felt and carries it to `to`, 20 mm a tick: how far each card is from where it sat by the hand over the felt. */
+  const fanCarried = (d: Drawn, to: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    const deck = deckCards(world.things).reverse().map(cardOfThing);
+    const hands = Object.fromEntries(SEAT_NAMES.map((seat, k) => [seat, [0, 1, 2, 3, 4].map((n) => deck[n * SEAT_NAMES.length + k])])) as Record<SeatName, Card[]>;
+    step(dealHands(world.things, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz) + 2);
+    const o = HAND.gripOffset;
+    const hand = (at: readonly number[]) => {
+      world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    hand(OVER_FELT);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = FAN_ID;
+    step(40);
+    const cards = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    const sat = cards.map((t) => [t.p[0] - OVER_FELT[0], t.p[1] - OVER_FELT[1], t.p[2] - OVER_FELT[2]]);
+    const n = Math.max(1, Math.ceil(far3(OVER_FELT, to) / 0.02));
+    for (let i = 1; i <= n; i++) {
+      hand([OVER_FELT[0] + ((to[0] - OVER_FELT[0]) * i) / n, OVER_FELT[1] + ((to[1] - OVER_FELT[1]) * i) / n, OVER_FELT[2] + ((to[2] - OVER_FELT[2]) * i) / n]);
+      step(1);
+    }
+    step(10);
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    const rows = cards.map((t, i) => {
+      const off = far3(t.p, [to[0] + sat[i][0], to[1] + sat[i][1], to[2] + sat[i][2]]);
+      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const inHead = (own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2 < 1;
+      const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+      return { off, inHead, seat };
+    });
+    // How far the fan has parted: each card against the middle card, beside how they sat by the hand.
+    const mid = Math.floor(cards.length / 2);
+    const parted = cards.map((t, i) => far3([t.p[0] - cards[mid].p[0], t.p[1] - cards[mid].p[1], t.p[2] - cards[mid].p[2]], [sat[i][0] - sat[mid][0], sat[i][1] - sat[mid][1], sat[i][2] - sat[mid][2]]));
+    return { rows, parted, line: `parted from the middle card by ${parted.map((v) => (v * 1000).toFixed(1)).join(", ")} mm; ${cards.length} cards, the hand at (${to.map((v) => v.toFixed(3)).join(", ")}): from where each sat by the hand ${rows.map((r) => (r.off * 1000).toFixed(1)).join(", ")} mm; middles in his head ${rows.filter((r) => r.inHead).length}; from his seat's axis ${rows.map((r) => (r.seat * 1000).toFixed(0)).join(", ")} mm` };
+  };
+  it("the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm", () => {
+    const got = fanCarried(UPRIGHT, [SEAT[0], 1.9, SEAT[1]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to 1.9 m over Vince's seat's axis, his drawn head upright: ${got.line}`);
+    expect(got.rows.length).toBe(5);
+    for (const r of got.rows) expect(r.off, "a card, from where it sits by the hand").toBeLessThanOrEqual(0.001);
+  }, 60000);
+  it("the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card", () => {
+    const got = fanCarried(LEANING, [LEANING.p[0], LEANING.p[1], LEANING.p[2]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to the middle of Vince's drawn head, leaning: ${got.line}`);
+    expect(got.rows.length).toBe(5);
+    for (const r of got.rows) expect(r.inHead, "a card's middle in his head").toBe(false);
+    const low = fanCarried(UPRIGHT, [SEAT[0] + 0.1, 0.9, SEAT[1]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright: ${low.line}`);
+    const cardLong = kindOf("card").size[2];
+    for (const r of low.rows) expect(r.seat, "a card, from his seat's axis").toBeGreaterThanOrEqual(SEATS.Vince.solidRadius + cardLong / 2 - 0.001);
+  }, 60000);
+
+  // The fan is moved whole (cards.ts, poseFan; the lead's B3087 (1), Dec 7, 2026). Each card kept out alone
+  // parted them: 381.5 mm leaning, 255.5 mm upright, 46.0 mm at his post. The cost of the path that runs only
+  // while the fan is put into a man is judged alone: +17 in 100 on that step (0.0389 against 0.0329 ms).
+  it("the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm", () => {
+    const places: [string, Drawn, Vec3][] = [
+      ["the middle of his drawn head, leaning", LEANING, [LEANING.p[0], LEANING.p[1], LEANING.p[2]]],
+      ["the middle of his drawn head, upright", UPRIGHT, [UPRIGHT.p[0], UPRIGHT.p[1], UPRIGHT.p[2]]],
+      ["0.1 m from his seat's axis at 0.9 m, his drawn head upright", UPRIGHT, [SEAT[0] + 0.1, 0.9, SEAT[1]]],
+    ];
+    const got = places.map(([said, d, to]) => ({ said, got: fanCarried(d, to) }));
+    console.log(`MEASURED the fan in the right hand carried from over the felt:\n  ${got.map((g) => `to ${g.said}: ${g.got.line}`).join("\n  ")}`);
+    for (const g of got) {
+      for (const r of g.got.rows) expect(r.inHead, `${g.said}: a card's middle in his head`).toBe(false);
+      for (const v of g.got.parted) expect(v, `${g.said}: a card, parted from the middle card`).toBeLessThanOrEqual(0.005);
+    }
+  }, 60000);
+
+  // LETGO'S WAYS AGAINST HIS HEAD (the lead's B3042 (4), B3065 (4)). A thing one of the five lets go where no
+  // fall is let goes to its home on a computed way (letgo.ts, liftedWay): straight, or up, level and down, round
+  // a man's post (roundMen). The way is not read against his drawn head. Here the keys are held beside Vince's
+  // leaning head, on a ring 0.32 m from its middle at three heights, and let go with no speed; on every tick of
+  // the way: is the keys' middle in his head, and does his head's skin come inside the keys' round outline.
+  const wayHome = (d: Drawn, from: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+    const home: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    const o = HAND.gripOffset;
+    world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const held: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    world.hands.right.pinch = 0;
+    world.hands.right.holds = null;
+    const r = radiusOf(t);
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    // His head's skin, 61 by 120 points, once.
+    const skin: Vec3[] = [];
+    for (let i = 0; i <= 60; i++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      for (let j = 0; j < 120; j++) {
+        const lon = (2 * Math.PI * j) / 120;
+        const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+        skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+      }
+    }
+    let inHead = 0;
+    let meets = 0;
+    let onWay = 0;
+    let deepest = Infinity;
+    for (let i = 0; i < 400; i++) {
+      step(1);
+      if (t.data.path) onWay++;
+      const half = halfOf(t);
+      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+      deepest = Math.min(deepest, at);
+      const mid = at < 1;
+      if (mid) inHead++;
+      if (mid || skin.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) meets++;
+    }
+    const end = far3(t.p, home);
+    return { inHead, meets, onWay, deepest, end, held, rule: String(t.data.letGoRule ?? "") };
+  };
+  it("the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline", () => {
+    const lines: string[] = [];
+    let worstIn = 0;
+    let worstMeets = 0;
+    let ways = 0;
+    for (const h of [1.15, 1.3, 1.45]) {
+      for (let k = 0; k < 12; k++) {
+        const a = (2 * Math.PI * k) / 12;
+        const from: Vec3 = [LEANING.p[0] + 0.32 * Math.cos(a), h, LEANING.p[2] + 0.32 * Math.sin(a)];
+        const got = wayHome(LEANING, from);
+        if (got.onWay > 0) ways++;
+        worstIn = Math.max(worstIn, got.inHead);
+        worstMeets = Math.max(worstMeets, got.meets);
+        if (got.meets > 0 || got.end > 0.005) lines.push(`from (${got.held.map((v) => v.toFixed(3)).join(", ")}) [${k * 30} degrees, ${h} m]: ${got.onWay} ticks on a way, ${got.inHead} with the middle in his head, ${got.meets} with his skin in the outline, the deepest ${got.deepest.toFixed(2)} of the way from his head's middle to its skin; ends ${(got.end * 1000).toFixed(0)} mm from home${got.rule ? `; "${got.rule.slice(0, 60)}"` : ""}`);
+      }
+    }
+    console.log(`MEASURED the keys let go with no speed at 36 places round Vince's leaning head (0.32 m from its middle), ${ways} went on a way; the most ticks with the middle in his head ${worstIn}, with his skin in the outline ${worstMeets}; the places that met him or did not end at home:\n  ${lines.join("\n  ")}`);
+    expect(ways, "places from which the keys went on a way").toBeGreaterThan(0);
+    expect(worstIn, "ticks with the keys' middle in his head").toBe(0);
+    expect(worstMeets, "ticks with his skin inside the keys' outline").toBe(0);
+  }, 60000);
+
+  it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
+    const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    for (let i = 0; i < 200; i++) n.engine.step(1);
+    const men = n.engine.world.men as unknown as Record<string, { headDrawn?: Drawn } | undefined>;
+    const said = ["Sal", "Vince", "Donnie"].map((name) => `${name}: ${men[name]?.headDrawn ? `middle (${men[name]!.headDrawn!.p.map((v) => v.toFixed(3)).join(", ")}), half sizes ${men[name]!.headDrawn!.halfM.join(", ")}` : "none"}`);
+    console.log(`MEASURED night.first seed 2 at tick 200, the men's drawn heads as the world says them: ${said.join("; ")}`);
+    for (const name of ["Sal", "Vince", "Donnie"]) {
+      const d = men[name]?.headDrawn;
+      expect(d, `${name}: a drawn head`).toBeTruthy();
+      expect(d!.p.every(Number.isFinite) && d!.q.every(Number.isFinite) && d!.halfM.every((v) => v > 0), `${name}: its numbers`).toBe(true);
+    }
   });
 });
