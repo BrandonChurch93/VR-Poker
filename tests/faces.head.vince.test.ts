@@ -192,7 +192,7 @@ const rayMeets = (o: readonly number[], d: readonly number[], P: Float32Array, a
 /**
  * The toothpick where the page lays a man's own thing: the node's rest place plus the sum of weight times the file's own
  * move a shape (src/faces/names.ts rideOf: a move only, no turn), with the stick's own shapes on it if its mesh carries any.
- * Gives its two ends (the inner one is the nearer to the middle of the face), its thickest radius and places along its
+ * Gives its two ends (the inner one is the nearer to the middle of the face), its thickest radius, its inner end's own radius and places along its
  * middle line every 0.5 mm, all in metres in the head's space.
  * pose, where given, is the faces' own pose for the thing, laid as src/faces/head.ts lays it: the node's rest place moved
  * by offsetM and the node turned by turnZRad about z before its own turn (the file's stick node carries no turn of its own).
@@ -242,14 +242,23 @@ const stickOf = (glb: ReturnType<typeof readGlb>, face: Readonly<Record<string, 
   }
   let inner = [mid[0]! + lo * dir[0]!, mid[1]! + lo * dir[1]!, mid[2]! + lo * dir[2]!];
   let outer = [mid[0]! + hi * dir[0]!, mid[1]! + hi * dir[1]!, mid[2]! + hi * dir[2]!];
-  if (Math.abs(inner[0]!) > Math.abs(outer[0]!)) {
+  const innerIsLow = Math.abs(inner[0]!) <= Math.abs(outer[0]!);
+  // the inner end's own radius: the furthest from the middle line of the points within 0.5 mm of that end along it
+  let innerRadius = 0;
+  for (let i = 0; i < n; i++) {
+    const v = [Q[i * 3]! - mid[0]!, Q[i * 3 + 1]! - mid[1]!, Q[i * 3 + 2]! - mid[2]!];
+    const t = v[0]! * dir[0]! + v[1]! * dir[1]! + v[2]! * dir[2]!;
+    if ((innerIsLow ? t - lo : hi - t) > 0.0005) continue;
+    innerRadius = Math.max(innerRadius, Math.hypot(v[0]! - t * dir[0]!, v[1]! - t * dir[1]!, v[2]! - t * dir[2]!));
+  }
+  if (!innerIsLow) {
     [inner, outer] = [outer, inner];
     dir = [-dir[0]!, -dir[1]!, -dir[2]!];
   }
   const far = hi - lo;
   const along: number[][] = [];
   for (let t = 0; t <= far; t += 0.0005) along.push([inner[0]! + t * dir[0]!, inner[1]! + t * dir[1]!, inner[2]! + t * dir[2]!]);
-  return { inner, outer, dir, length: far, radius, along };
+  return { inner, outer, dir, length: far, radius, innerRadius, along };
 };
 
 /** The nearest that any place of a list comes to triangles of P (three corners a triangle), and how far along the list. */
@@ -650,29 +659,58 @@ for (const tier of ["film", "rough"] as const) {
       expect(through).toEqual(Object.fromEntries(Array.from({ length: 11 }, (_, k) => [(k / 10).toFixed(1), { upperTeeth: 0, lowerTeeth: 0 }])));
     });
 
-    it.skipIf(!there)("the toothpick's inner end stands in front of the teeth with the laugh's rise at 0 and under the upper row at the laugh's peak (lead's B1737 (2))", () => {
-      // This row takes the place of the one that asked the inner end BEHIND the upper row at the peak (B1653 (2)(d)): the
-      // lead's B1737 (2) rules by F2, where the stick comes out over the lower lip at the corner with its inner end in
-      // the dark under the upper teeth. In front of the teeth, at rise 0 (every weight 0, the stick at its rest place):
-      // from the inner end towards the seat's eye and towards the front no triangle of either row of teeth is met.
-      // Under the upper row, at the peak (the laugh's fixed weights with jawOpen at 0.50): the line from the inner end
-      // straight up, (0, 1, 0) in the head's space, meets a triangle of the upper teeth.
+    it.skipIf(!there)("at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))", () => {
+      // This row takes the place of the one that asked the inner end in front of the teeth at rise 0 and under the upper
+      // row at the peak (B1737 (2)). The lead's B3855 (2): those two halves cannot be met by any end long enough to be
+      // hidden at the seat, so they are no longer asked; asked is what the seat sees: nothing of the end, at every tenth
+      // of the rise. (That the middle line passes through no tooth at a place that shows is the row above.) On the page
+      // the same bar is the faces' owner's row in px, close and far; this is the file's row.
+      // The rise: the faces' own laugh (FACES_OWN_LAUGH), each weight times k / 10, the stick where the page lays it
+      // at the faces' own pose. The end's places: its middle and 12 places evenly round its rim (the inner end's own
+      // radius, square to the middle line). A place is OPEN to the seat when the line from it to the seat camera's
+      // place, as the page poses the head at the laugh (FACES_SEAT_EYE, from the faces' file), meets no triangle of the
+      // head's own draw (skin, teeth, gums, tongue, lining) as the face poses it.
       const seat = seatOfTheStick();
       if (!seat) return;
-      const meets = (o: readonly number[], d: readonly number[], P: Float32Array, tris: readonly number[]) => {
-        for (let t = 0; t < tris.length; t += 3) if (rayMeets(o, d, P, tris[t]!, tris[t + 1]!, tris[t + 2]!)) return true;
-        return false;
-      };
-      const rest = stickOf(seat.glb, {});
-      const P0 = posed(seat.prim, {});
-      const teeth = [...seat.kinds.upperTeeth!, ...seat.kinds.lowerTeeth!];
-      const aToothBeforeItFromTheSeat = meets(rest.inner, [-0.3222, -0.0354, 0.946], P0, teeth);
-      const aToothBeforeItFromTheFront = meets(rest.inner, [0, 0, 1], P0, teeth);
-      const peak = stickOf(seat.glb, LAUGH_AT_JAW_050);
-      const P1 = posed(seat.prim, LAUGH_AT_JAW_050);
-      const underTheUpperRowAtThePeak = meets(peak.inner, [0, 1, 0], P1, seat.kinds.upperTeeth!);
-      console.log(`faces: Vince's ${tier} head, the toothpick's inner end: at rise 0 at (${rest.inner.map(mm).join(", ")}) mm, ${mm(nearestTo([rest.inner], P0, teeth).m)} mm from the nearest tooth, a tooth before it from the seat ${aToothBeforeItFromTheSeat}, from the front ${aToothBeforeItFromTheFront}; at the peak at (${peak.inner.map(mm).join(", ")}) mm, ${mm(nearestTo([peak.inner], P1, seat.kinds.upperTeeth!).m)} mm from the upper teeth, under the upper row ${underTheUpperRowAtThePeak}`);
-      expect({ aToothBeforeItFromTheSeat, aToothBeforeItFromTheFront, underTheUpperRowAtThePeak }).toEqual({ aToothBeforeItFromTheSeat: false, aToothBeforeItFromTheFront: false, underTheUpperRowAtThePeak: true });
+      const eye = FACES_SEAT_EYE?.("Vince", "laugh") ?? null;
+      if (!eye || !FACES_OWN_LAUGH) console.log(`faces: Vince's ${tier} head, the toothpick's inner end by tenths of the rise: ${!eye ? NO_SEAT_EYE : NO_OWN_LAUGH}; the row is not read`);
+      expect(eye, NO_SEAT_EYE).not.toBeNull();
+      expect(FACES_OWN_LAUGH, NO_OWN_LAUGH).not.toBeNull();
+      if (!eye || !FACES_OWN_LAUGH) return;
+      const toTheSeat = seatPicture(eye, [0, 0, 0]).toEye;
+      const tris = seat.prim.indices;
+      const open: Record<string, number> = {};
+      const said: string[] = [];
+      let length = 0;
+      let innerRadius = 0;
+      for (let k = 0; k <= 10; k++) {
+        const face = Object.fromEntries(Object.entries(FACES_OWN_LAUGH).map(([n, w]) => [n, (w * k) / 10]));
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
+        length = stick.length;
+        innerRadius = stick.innerRadius;
+        const P = posed(seat.prim, face);
+        const d = stick.dir;
+        const size = Math.hypot(d[2]!, d[0]!);
+        const u = [-d[2]! / size, 0, d[0]! / size];
+        const v = [d[1]! * u[2]! - d[2]! * u[1]!, d[2]! * u[0]! - d[0]! * u[2]!, d[0]! * u[1]! - d[1]! * u[0]!];
+        const places: number[][] = [stick.inner];
+        for (let a = 0; a < 12; a++) {
+          const c = Math.cos((a * Math.PI) / 6) * stick.innerRadius;
+          const sn = Math.sin((a * Math.PI) / 6) * stick.innerRadius;
+          places.push([stick.inner[0]! + c * u[0]! + sn * v[0]!, stick.inner[1]! + c * u[1]! + sn * v[1]!, stick.inner[2]! + c * u[2]! + sn * v[2]!]);
+        }
+        let count = 0;
+        for (const o of places) {
+          const towards = toTheSeat(o);
+          let hidden = false;
+          for (let t = 0; t < tris.length && !hidden; t += 3) hidden = rayMeets(o, towards, P, tris[t]!, tris[t + 1]!, tris[t + 2]!);
+          if (!hidden) count++;
+        }
+        open[(k / 10).toFixed(1)] = count;
+        said.push(`${(k / 10).toFixed(1)}: ${count} of 13 (the end at (${stick.inner.map(mm).join(", ")}) mm)`);
+      }
+      console.log(`faces: Vince's ${tier} head, the toothpick (${mm(length)} mm long, its inner end's radius ${mm(innerRadius)} mm) ${poseSaid}, the faces' own laugh's rise by tenths (jawOpen ${(FACES_OWN_LAUGH.jawOpen ?? 0).toFixed(2)} at 1.0): places of its inner end open to the seat's eye: ${said.join("; ")}`);
+      expect(open).toEqual(Object.fromEntries(Array.from({ length: 11 }, (_, k) => [(k / 10).toFixed(1), 0])));
     });
 
     it.skipIf(!there)("in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin", () => {
