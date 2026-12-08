@@ -419,13 +419,6 @@
  "tongueWide": {
   "x": 1.5
  },
- "upperRowRoots": {
-  "tier": "film",
-  "fromMm": 3.0,
-  "k": 0.8,
-  "pointsOver": 558,
-  "ofTheRowAndItsGum": 966
- },
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
@@ -437,10 +430,6 @@
      "toMm": 18,
      "upMm": 3.0
     }
-   },
-   "film": {
-    "fromMm": 3.0,
-    "k": 0.8
    }
   }
  },
@@ -749,6 +738,83 @@
  },
  "roomRounds": 2,
  "roomMade": {
+  "rest": {
+   "into": "the piece's place at rest",
+   "points": 35,
+   "farthestMm": 3.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 3.85,
+   "gumPoints": 35
+  },
+  "jawOpen": {
+   "into": "jawOpen",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthPucker": {
+   "into": "mouthPucker",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthSmileLeft": {
+   "into": "mouthSmileLeft",
+   "points": 5,
+   "farthestMm": 1.6,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 1.6,
+   "gumPoints": 5
+  },
+  "mouthSmileRight": {
+   "into": "mouthSmileRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthFrownLeft": {
+   "into": "mouthFrownLeft",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthFrownRight": {
+   "into": "mouthFrownRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
   "mouthShrugLower": {
    "into": "mouthShrugLower",
    "points": 9,
@@ -806,14 +872,14 @@
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 3,
+   "points": 2,
    "farthestMm": 0.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 0.85,
-   "gumPoints": 3
+   "gumPoints": 2
   },
   "mouthSmile both": {
    "into": "mouthSmileLeft",
@@ -824,6 +890,28 @@
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 1.1,
+   "gumPoints": 1
+  },
+  "mouthFrown both": {
+   "into": "mouthFrownLeft",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthPress both": {
+   "into": "mouthPressRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
    "gumPoints": 1
   },
   "mouthLowerDown both": {
@@ -850,14 +938,36 @@
   },
   "face laugh": {
    "into": "mouthSmileLeft",
-   "points": 1,
+   "points": 3,
+   "farthestMm": 1.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 1.35,
+   "gumPoints": 3
+  },
+  "face jawOpen1": {
+   "into": "jawOpen",
+   "points": 4,
    "farthestMm": 0.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 0.85,
-   "gumPoints": 1
+   "gumPoints": 4
+  },
+  "face aaWidest": {
+   "into": "jawOpen",
+   "points": 2,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 2
   }
  },
  "ringsInOrder": {
@@ -1111,7 +1221,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7759348,
+  "bytes": 7759556,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,
