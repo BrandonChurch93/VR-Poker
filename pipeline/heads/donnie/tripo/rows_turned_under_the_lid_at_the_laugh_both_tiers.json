@@ -1,0 +1,229 @@
+{
+ "what": "B3037: skin rows under each ball turned from their rest standing at his laugh's peak. Readings, no bar.",
+ "tool": "rows_turned_under_the_lid_at_a_mix.py",
+ "readings": {
+  "landed_film": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 280,
+     "rowsTurnedMoreThanThat": 58,
+     "theirAreaAtTheMixMm2": 198.85,
+     "rowsTurnedOver": 27,
+     "mostTurnedDeg": 163.7,
+     "theRows": [
+      6277,
+      6266,
+      6300,
+      5583,
+      5457,
+      5582,
+      6276,
+      5455,
+      5456,
+      6289,
+      6046,
+      5454,
+      5587,
+      5595,
+      5586,
+      6047,
+      6278,
+      6507,
+      6680,
+      6345,
+      8080,
+      6719,
+      6340,
+      6290,
+      5463,
+      6301,
+      5465,
+      6285,
+      8073,
+      6264,
+      6367,
+      6256,
+      6269,
+      6275,
+      5468,
+      6337,
+      8076,
+      8074,
+      6287,
+      6365
+     ],
+     "bandsHeightMm": {
+      "atRest": 28.17,
+      "atTheMix": 25.02
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 257,
+     "rowsTurnedMoreThanThat": 37,
+     "theirAreaAtTheMixMm2": 99.9,
+     "rowsTurnedOver": 15,
+     "mostTurnedDeg": 168.9,
+     "theRows": [
+      1464,
+      1463,
+      1456,
+      2213,
+      3939,
+      2214,
+      2209,
+      2210,
+      3937,
+      3936,
+      2129,
+      2172,
+      2235,
+      3935,
+      3938,
+      3940,
+      2116,
+      2233,
+      2140,
+      2125,
+      3945,
+      2215,
+      2145,
+      2216,
+      2212,
+      3943,
+      2158,
+      2231,
+      2160,
+      1455,
+      2153,
+      2541,
+      2128,
+      2230,
+      2232,
+      3942,
+      2229
+     ],
+     "bandsHeightMm": {
+      "atRest": 27.95,
+      "atTheMix": 24.04
+     }
+    }
+   }
+  },
+  "landed_rough": {
+   "tool": "pipeline/heads/donnie/tripo/rows_turned_under_the_lid_at_a_mix.py",
+   "bar": null,
+   "head": {
+    "file": "donnie-head.rough.glb",
+    "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "bytes": 3542804
+   },
+   "mix": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "turnedMoreThanDeg": 60.0,
+   "boxUnderEachBallsMiddleMm": {
+    "from": 8.0,
+    "to": 32.0,
+    "halfWidth": 20.0
+   },
+   "eyes": {
+    "eyeball_L": {
+     "rowsInTheBox": 103,
+     "rowsTurnedMoreThanThat": 22,
+     "theirAreaAtTheMixMm2": 123.78,
+     "rowsTurnedOver": 3,
+     "mostTurnedDeg": 159.0,
+     "theRows": [
+      3001,
+      4075,
+      6078,
+      3025,
+      785,
+      3274,
+      3013,
+      784,
+      6084,
+      3276,
+      600,
+      6086,
+      3002,
+      6051,
+      597,
+      2993,
+      2985,
+      6172,
+      2999,
+      3008,
+      432,
+      606
+     ],
+     "bandsHeightMm": {
+      "atRest": 29.47,
+      "atTheMix": 22.26
+     }
+    },
+    "eyeball_R": {
+     "rowsInTheBox": 80,
+     "rowsTurnedMoreThanThat": 10,
+     "theirAreaAtTheMixMm2": 51.6,
+     "rowsTurnedOver": 2,
+     "mostTurnedDeg": 101.8,
+     "theRows": [
+      5881,
+      2632,
+      2630,
+      2626,
+      193,
+      5879,
+      370,
+      5887,
+      5882,
+      190
+     ],
+     "bandsHeightMm": {
+      "atRest": 29.01,
+      "atTheMix": 26.19
+     }
+    }
+   }
+  }
+ }
+}
