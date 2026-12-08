@@ -3981,3 +3981,26 @@ Clock read in its own step: 2:15:01 AM MT.
   - 51cf0a486aa6ca370d48d6f997066cc28aa11f35: the sound's b2d30d88 (42 files; one conflict, `src/sound/PLAYED.md`, made again by `node src/sound/testing/played.mjs`, `--check` exit 0, 88 rows, 322 files read). NOT MET by its owner's word: the whole gate.
   - 746dcffb6685cd604d429a05a24ed1d17a5bffe4: the first mouth's e07e3969 (Sal's head's pair 8739fea96 fitted; 20 files; `tests/scene.sal.lower-lip-step.browser.test.ts` listed in BROWSER_TESTS, 59 entries; eight red rows by his reading, by name in the commit's message). The film record on it is stale by one line (sal-head.film.glb): made again next, with the made files, running since 4:06 AM.
 - NOT READ yet on any of these links: tsc and the owners' rows; queued behind the unit group of 5dd2e808, whose part 4 (the men's files, 50 names) runs since 3:45:53 AM beside my record and made-file runs.
+
+## 4:25 AM MT, Dec 8 (clock read 4:25:41 AM, before this was written)
+
+Labels: MEASURED by the joiner unless marked STATED or UNKNOWN.
+
+- The gate line (`agent/whole-game-inhand`) stands at 4f4bf4082cdbd095961c05fb63fbc69fa5bc8120. The three wholes on it are the readers' (STATED: browser whole began 3:46:02 AM, nights 3:46:12 AM). Nothing goes to main before the three read 0 failed (the lead's B3516, B3536).
+- `agent/whole-game-upper` is still ffd6fda31babbcf0a8b4dc30528f0655a8494396 on the remote. The local top under it is 5dd2e808457b46f0fed9fcc86d1f0c42e4e253ce (43 first-parent links; `npx tsc --noEmit` exit 0 on each of the 43).
+- Unit group on 5dd2e808 (`npx vitest run --project unit <50 names>`, 8 parts): parts 1 to 3: 145 files passed, 0 failed. Part 4: 50 files: 47 passed, 3 failed; 338 rows: 320 passed, 8 failed, 10 expected; 1,422.43 s. Part 5: 50 files: 48 passed, 2 failed; 282 rows: 268 passed, 3 failed, 11 expected; 638.78 s. Parts 6 to 8: not read yet.
+- The 11 failed rows on 5dd2e808 by file:
+  - tests/men.pacestep.test.ts, 6 rows ("the read is made, and its count is the one the row below says": Vince cutting sip.1 and sip.2; Donnie from his rest, cutting sip.1, sip.2, sip.3).
+  - tests/men.siprelease.test.ts, 1 row ("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off", 12 entries).
+  - tests/page.b3389-unreadstrings.test.ts, 1 row ("every string value the page's code reads is there, equal to the one on disk", 18 entries: elevenlabs.checks.sameWords.same.N.said, .heard, .added for N = 0 to 5).
+  - tests/scene.donnie.mouth-inside.test.ts, 1 row ("film: his lower row is no more than 0.58 as tall as his upper row…": 12 px against 19, 0.63).
+  - tests/scene.sal.head-takeoff.test.ts, 2 rows (rough: 14 ticks over 10 mm, most 11.8 mm; film: 8 ticks, most 10.9 mm).
+- Movers by halves over the 43 links (one file alone on each link, `npx vitest run --project unit <file>`, 1 file):
+  - tests/men.pacestep: 6 of 14 failed on 038301453d53b523b4e133819835a2ea0ca81ef7, the lay of the men's 68b8ae2a, the first link that holds the file. No later lay turned it.
+  - tests/page.b3389-unreadstrings: 1 of 5 failed on cbae12938ad1d7efd46b5377be72c648ed9aa5d4, the lay of the page's 4adc4ede, the first link that holds the file. No later lay turned it.
+  - tests/men.siprelease: 1 of 5 failed on 038301453 (150.46 s); the link before is being read.
+  - tests/scene.donnie.mouth-inside: mover UNKNOWN, halves queued.
+- The joiner's miss: at those two lays the owner's file was not read alone on the upper line, so the rows have stood red there since. Rule from here (B3436): each file whose row turns is read alone at the lay where it turns.
+- Laid locally over 5dd2e808, none pushed: 4f450bad (hands' ae2e1021), f1006d62 (page's 10cd408b), 1db07b80 (4f4bf408 merged under the top), d7cd6d03 (record), 2ac85fdf (Sal's second's 1c1636fb), 5944db96 (faces' 713cbe29), be55fc0bcfcd2a04026481039d47e52fb6da1de8 (the sound's b2d30d88, made again on the lead's B3536 (2): kit/CLOCK.json and kit/PROGRESS.md kept as the line's own, 40 files), c70989236a5b4ec4378df2211b2017188307f71c (first mouth's e07e3969), 93453a1840557a9856dae6a7add5249a80a2309b (made files), fbc3cc5d4f8665d14fc70ba468e4941b8058bd89 (record made again: `bash /tmp/reccheck.sh HEAD`: 15 named, 0 differ). Marks on the local top (`git grep -n -E '\b(it|test)\.fails' HEAD -- tests`, comment lines taken out): 44 lines.
+- NOT READ yet on the links over 5dd2e808: every owner's rows; the two record rows on fbc3cc5d.
+- Disk on the joiner's machine: 3.2 GB free (`df -h /home/user`). No whole test is run there.
