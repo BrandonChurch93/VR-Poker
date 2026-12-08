@@ -43,9 +43,26 @@
 // black (each with its own picture kept, for what it cuts away). As first written the outline was the paint-alone px
 // over Lum 0.55 of 255 with saturation under 0.3, which hangs on the teeth's own colour: a row as dark as the copy's
 // (Lum 155) with shaded ends loses px from it (a trial at teethLight 0.55: 1,621 px for 1,766, the row's light 183.3
-// for 174.4, the left's fall 0.975 for 0.773). In this commit every row stands on the node's outline and the same
-// counts by the paint outline are printed once a tier, with no bar ("[mouthpage] <tier> by the paint outline, no
-// bar: ..."); the next commit of this file takes that print out.
+// for 174.4, the left's fall 0.975 for 0.773). Since 91929f4d every row stands on the node's outline. For one commit
+// (087864df) the same counts by the paint outline were printed beside them with no bar; that print is taken out
+// here, as ruled, and the paint-alone px outline with it.
+//
+// (6) THE NOTCHES (B3270 (5), lead: "the copy's row runs corner to corner in whole rounded teeth ... one tooth right of
+//     the middle hangs lower than its neighbours as a point ... Say what the hanging point is ... when you write the
+//     notches' row"). A low point of the lower edge is a column, or a level run of columns, with a higher edge at both
+//     sides: a tooth's tip between two notches. The copy of F3 by the same rule (their builder's read of its outline
+//     at Lum over 90, 100, 110 and 120, each time): 7 low points, at y 69, 73, 75, 77, 77, 75 and 73 of its box from
+//     the picture's left to its right, so its tips rise to the middle and fall again and none stands under both of
+//     its neighbours. The row: at least the copy's 7 low points (their builder's proposal, the lead's to set).
+//     Printed with it, no bar: each low point's place and y, and the count of low points no wider than
+//     POINT_COLUMNS columns inside the row (the outermost 8 in 100 of its columns at each end left out): a tip drawn
+//     as a point. The copy: 0 at each of the four Lum cuts (its low points inside the row are 5 to 15 columns
+//     wide; the one of 1 to 4 columns stands in its left end's 8 in 100). What the points are (their builder's scratch read on rough, Dec 7, 11:51 PM
+//     MT): the tips of the piece's own canines, each authored as ONE point 0.9 mm under the points beside it (rough's
+//     piece: x 17.0, y 0.08 and x -16.8, y 0.07 between points at y 0.98). With that one point at x 17.0 raised to
+//     0.98 and nothing else changed, the low point right of the middle (x 186 to 188 of the box) is gone and the one
+//     at the left stays; the tree's fit on the piece as authored writes the tree's own bytes (5d6a8020f537). So the
+//     point is neither the arc's seam nor a notch trial nor the lining.
 //
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
@@ -96,6 +113,10 @@ const ROW_LUM_FLOOR = 140;
 const OUTER_TALL_LEFT_COPY = 0.39;
 const OUTER_TALL_RIGHT_COPY = 0.64;
 const OUTER_TALL_WITHIN = 0.06;
+/** (6): the copy's count of low points along its upper row's lower edge, by this file's own rule. */
+const LOW_POINTS_COPY = 7;
+/** (6), printed with no bar: a low point no wider than this many columns, inside the row, is a tip drawn as a point. */
+const POINT_COLUMNS = 4;
 
 interface Read {
   columns: number;
@@ -112,10 +133,8 @@ interface Read {
   slits: number[];
   slitsUnder07: number;
   ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number; outerColumns: number; leftOuterTall: number; rightOuterTall: number };
-  edge: { levelRun: number; fromX: number; y: number; lowPoints: number };
+  edge: { levelRun: number; fromX: number; y: number; lowPoints: number; lows: { from: number; to: number; y: number }[] };
   fall: { leftOuterLight: number; leftInnerLight: number; rightOuterLight: number; rightInnerLight: number; leftOuterTall: number; leftInnerTall: number; rightOuterTall: number; rightInnerTall: number };
-  /** the same counts by the first outline (the paint-alone px), printed with no bar for one commit (B3270 (1)) */
-  paint?: Read;
   meshesSwapped: number;
   shapesSet: number;
 }
@@ -219,13 +238,8 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         }
         const WW = 1600;
         const lum = (d: Uint8ClampedArray, x: number, y: number): number => { const i = (y * WW + x) * 4; return 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!; };
-        const readBy = (byNode: boolean): any => {
-        const tooth = (x: number, y: number): boolean => {
-          if (byNode) return lum(mask, x, y) > 127;
-          const i = (y * WW + x) * 4; const r = paint[i]!, g = paint[i + 1]!, b = paint[i + 2]!;
-          const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
-          return lum(paint, x, y) > 0.55 * 255 && (hi - lo) / (hi + 1e-6) < 0.3;
-        };
+        const readBy = (): any => {
+        const tooth = (x: number, y: number): boolean => lum(mask, x, y) > 127;
         const { x0, y0, x1, y1 } = a.box;
         let yMin = 1e9, yMax = -1;
         for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (tooth(x, y)) { yMin = Math.min(yMin, y); yMax = Math.max(yMax, y); }
@@ -240,7 +254,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -266,11 +280,11 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         const leftOuter = band(0, outer), rightOuter = band(cols.length - outer, cols.length);
         // the lower edge: the longest run of neighbouring columns whose last tooth px stands on one y, and the count of its low points
         // (a column, or a level run of them, with a higher edge at both sides)
-        let levelRun = 0, runFromX = 0, runY = 0, lowPoints = 0;
+        let levelRun = 0, runFromX = 0, runY = 0, lowPoints = 0; const lows: { from: number; to: number; y: number }[] = [];
         for (let i = 0; i < cols.length;) {
           let j = i; while (j + 1 < cols.length && cols[j + 1]!.x === cols[j]!.x + 1 && cols[j + 1]!.end === cols[i]!.end) j++;
           if (j - i + 1 > levelRun) { levelRun = j - i + 1; runFromX = cols[i]!.x; runY = cols[i]!.end; }
-          if (i > 0 && j + 1 < cols.length && cols[i - 1]!.end < cols[i]!.end && cols[j + 1]!.end < cols[i]!.end) lowPoints++;
+          if (i > 0 && j + 1 < cols.length && cols[i - 1]!.end < cols[i]!.end && cols[j + 1]!.end < cols[i]!.end) { lowPoints++; lows.push({ from: cols[i]!.x, to: cols[j]!.x, y: cols[i]!.end }); }
           i = j + 1;
         }
         // into the corners: the outermost columns against the same count of columns some px further in (light as a mean of the columns' means, height in px)
@@ -281,14 +295,14 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         const lo = few(0), li = few(a.fallPx), ro = few(cols.length - a.fallColumns), ri = few(cols.length - a.fallColumns - a.fallPx);
         return {
           fall: { leftOuterLight: +lo.light.toFixed(1), leftInnerLight: +li.light.toFixed(1), rightOuterLight: +ro.light.toFixed(1), rightInnerLight: +ri.light.toFixed(1), leftOuterTall: +lo.tall.toFixed(1), leftInnerTall: +li.tall.toFixed(1), rightOuterTall: +ro.tall.toFixed(1), rightInnerTall: +ri.tall.toFixed(1) },
-          edge: { levelRun, fromX: runFromX, y: runY, lowPoints },
+          edge: { levelRun, fromX: runFromX, y: runY, lowPoints, lows },
           ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1), outerColumns: outer, leftOuterTall: +leftOuter.tall.toFixed(1), rightOuterTall: +rightOuter.tall.toFixed(1) },
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
         };
         };
-        return { ...readBy(true), paint: readBy(false) };
+        return readBy();
         /* eslint-enable @typescript-eslint/no-explicit-any */
       }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX });
       return { read, head: trial ? `the trial head ${trial}` : "the tree's own head" };
@@ -301,7 +315,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
   }
 }
 
-/** One read as a line: the counts every row of this file stands on, for the two outlines side by side (B3270 (1)). */
+/** One read as a line: the counts every row of this file stands on. */
 function said(r: Read): string {
   const e = r.ends, f = r.fall, of = (p: number, q: number): string => (p / Math.max(1, q)).toFixed(3);
   return `outline ${r.outlinePx} px in ${r.columns} columns; level run ${r.edge.levelRun} px; ends' height ${of(e.leftTall, e.middleTall)} and ${of(e.rightTall, e.middleTall)}; outer 8 in 100 ${of(e.leftOuterTall, e.middleTall)} and ${of(e.rightOuterTall, e.middleTall)}; fall ${of(f.leftOuterLight, f.leftInnerLight)} and ${of(f.rightOuterLight, f.rightInnerLight)}; row's light ${(r.rowLight * 255).toFixed(1)}; dark over the tops ${r.darkOverTops} px in ${r.darkColumns} columns; slits ${r.slits.length} columns; ends' light ${of(e.leftLight, e.middleLight)} and ${of(e.rightLight, e.middleLight)}`;
@@ -340,7 +354,6 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
     it(`${tier}: the lower edge of his upper row runs level for no more px than the copy's (${LEVEL_RUN_BAR} px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)`, async () => {
       const { read: r, head } = await of(tier);
       console.log(`[mouthpage] ${tier} outline: the teeth_upper draw in flat white, ${r.outlinePx} px in ${r.columns} columns`);
-      if (r.paint) console.log(`[mouthpage] ${tier} by the paint outline, no bar: ${said(r.paint)}`);
       console.log(`[mouthpage] ${tier} by the node outline, the rows' own: ${said(r)}`);
       console.log(`[mouthpage] ${tier} lower edge on ${head}: longest level run ${r.edge.levelRun} px (x ${r.edge.fromX - BOX.x0} to ${r.edge.fromX - BOX.x0 + r.edge.levelRun - 1}, y ${r.edge.y - BOX.y0}), ${r.edge.lowPoints} low points, ${r.columns} columns`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
@@ -376,6 +389,16 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       console.log(`[mouthpage] ${tier} outer 8 in 100 on ${head}: the outermost ${e.outerColumns} columns ${e.leftOuterTall} and ${e.rightOuterTall} px against the middle's ${e.middleTall} px: ${left} and ${right} (the copy ${OUTER_TALL_LEFT_COPY} and ${OUTER_TALL_RIGHT_COPY}, within ${OUTER_TALL_WITHIN})`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: Math.abs(left - OUTER_TALL_LEFT_COPY) <= OUTER_TALL_WITHIN, right: Math.abs(right - OUTER_TALL_RIGHT_COPY) <= OUTER_TALL_WITHIN }, `the outermost 8 in 100 stand ${left} (left) and ${right} (right) of the middle's height`).toEqual({ left: true, right: true });
+    }, 480_000);
+    it(`${tier}: the lower edge of his upper row has as many low points as the copy's, a tooth's tip between two notches each (${LOW_POINTS_COPY}; B3270 (5); their builder's proposal, the lead's to set)`, async () => {
+      const { read: r, head } = await of(tier);
+      const lows = r.edge.lows;
+      const outer = Math.max(1, Math.round(r.columns * 0.08));
+      const points = lows.filter((l) => l.to - l.from + 1 <= POINT_COLUMNS && l.from >= r.first + outer && l.to <= r.last - outer);
+      const where = (l: { from: number; to: number; y: number }): string => `x ${l.from - BOX.x0}${l.to > l.from ? ` to ${l.to - BOX.x0}` : ""} at y ${l.y - BOX.y0}`;
+      console.log(`[mouthpage] ${tier} notches on ${head}: ${lows.length} low points along the lower edge (${lows.map(where).join("; ")}; the row stands on x ${r.first - BOX.x0} to ${r.last - BOX.x0}; bar at least ${LOW_POINTS_COPY}); no bar: low points no wider than ${POINT_COLUMNS} columns inside the row, the outermost ${outer} columns at each end left out: ${points.length}${points.length ? ` (${points.map(where).join("; ")})` : ""}, the copy 0`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(lows.length, `the lower edge has ${lows.length} low points: ${lows.map(where).join("; ")}`).toBeGreaterThanOrEqual(LOW_POINTS_COPY);
     }, 480_000);
   }
 });
