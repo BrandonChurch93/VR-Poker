@@ -14,11 +14,11 @@ export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R"
 /** The node of each man's own thing in his head file. */
 export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar", Vince: "toothpick" };
 
-/** Trial pose adjustment on top of the file's rest + rideM for a man's own thing (B3723 (4)). */
+/** Trial pose adjustment on top of the file's rest + rideM for a man's own thing (B3723 (4), B3767 (2) pose c). */
 export const OWN_POSE: Readonly<
   Record<string, { offsetM: readonly [number, number, number]; turnZRad: number }>
 > = {
-  Vince: { offsetM: [-0.011, 0.008, -0.016], turnZRad: (16 * Math.PI) / 180 },
+  Vince: { offsetM: [-0.011, 0.001, -0.011], turnZRad: (9.5 * Math.PI) / 180 },
 };
 
 /** A man's own shapes (Sal's cigar, Vince's toothpick). */
