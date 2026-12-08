@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { BOWL_SEAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -27,8 +27,8 @@ export const HAND = {
   /** How near a thing must be to the grip point to be grabbed, metres. */
   grabRadiusM: 0.07,
   /** The flat of the hand as a pusher: a circle of this radius, this far under the grip point. */
-  pushRadiusM: 0.045,
-  palmBelowM: 0.025,
+  pushRadiusM: HAND_FLAT.radiusM,
+  palmBelowM: HAND_FLAT.belowM,
   /** A push faster than this puts a tall thing on its side. */
   tipPushSpeed: 1.2,
   /**
@@ -817,6 +817,10 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     wake(t);
     // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
     t.data.pushed = true;
+    // And where the hand stood as it pushed: a thing on its way off a card does not go back through the
+    // hand that pushed it and stands there still (things.ts, standersFor; the lead's B4055).
+    t.data.byX = now[0];
+    t.data.byZ = now[2];
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }
