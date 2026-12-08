@@ -83023,6 +83023,64 @@
    "model": "small.en",
    "when": "Dec 7, 2026, 12:19 PM MT",
    "file": "out/work/sound/rest-cuts/F1.17.take1.remake/F1.17.wav"
+  },
+  "be3533ec90041efbb2aa6a9cea56815e91d6d4a1ff95d34158f7f3d436a7a3fb:small.en": {
+   "text": "Hehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehe",
+     "start": 0,
+     "end": 1.82,
+     "p": 0.543
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 11:14 AM MT",
+   "file": "audio/voice/source/D2.r02.take1.fifth.wav"
+  },
+  "f2c0f839538ae481c21160ae1615d7043a5527756f9fb1aaa2db3067a18dd6aa:small.en": {
+   "text": "Ha ha ha ha ha ha",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.009
+    },
+    {
+     "w": "ha",
+     "start": 0.46,
+     "end": 0.72,
+     "p": 0.67
+    },
+    {
+     "w": "ha",
+     "start": 0.72,
+     "end": 1.2,
+     "p": 0.96
+    },
+    {
+     "w": "ha",
+     "start": 1.2,
+     "end": 1.5,
+     "p": 0.8
+    },
+    {
+     "w": "ha",
+     "start": 1.5,
+     "end": 1.58,
+     "p": 0.554
+    },
+    {
+     "w": "ha",
+     "start": 1.58,
+     "end": 1.64,
+     "p": 0.35
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 11:14 AM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1.fifth/D2.r02.wav"
   }
  },
  "rows": {
@@ -115075,6 +115133,47 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 7, 2026, 11:26 AM MT"
+  },
+  "D2.r02": {
+   "id": "D2.r02",
+   "piece": "rest9",
+   "take": "D2.r02.take1.fifth",
+   "kind": "cue",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/D2.r02.take1.fifth.wav",
+    "start": 0,
+    "end": 1.74
+   },
+   "sha256": "f2c0f839538ae481",
+   "first": {
+    "model": "small.en",
+    "heard": "Ha ha ha ha ha ha",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha",
+     "ha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 8, 2026, 11:14 AM MT"
   }
  }
 }

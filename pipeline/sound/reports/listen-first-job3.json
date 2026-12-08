@@ -1,6 +1,6 @@
 {
-  "rows": 311,
-  "withFile": 551,
+  "rows": 312,
+  "withFile": 552,
   "first": [
     {
       "id": "B5.02",
@@ -2573,6 +2573,19 @@
       "reasons": [
         "a voice row held by its peak (Decision B50): the file that ships measures -20.9 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 1.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 1.7 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
         "the first word starts late after the file's first sound (Decision B48): \"He\" starts at 1.044 s, the file sounds from 0.03 s, 1.014 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "D2.r02",
+      "speaker": "Sal",
+      "spoken": "",
+      "files": [
+        "public/audio/opus/voice/D2.r02.ogg",
+        "public/audio/mp3/voice/D2.r02.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -25.7 LUFS with its loudest sample at -6.2 dB. To reach mix.voiceLufs (-19) it would be turned up 6.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 5.2 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1.74 s long; 3 bursts of 0.92, 0.05, 0.04 s, gaps of 0.18, 0.21 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
       ]
     },
     {

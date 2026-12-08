@@ -1,11 +1,11 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 751,
+ "own": 752,
  "groups": {
   "sound": {
    "rows": 132,
-   "own": 130
+   "own": 131
   },
   "music": {
    "rows": 5,
@@ -1165,6 +1165,13 @@
     "public/audio/mp3/sfx/crackers.single.2.mp3",
     "public/audio/opus/sfx/crackers.single.3.ogg",
     "public/audio/mp3/sfx/crackers.single.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.rocket.launch",
+   "files": [
+    "public/audio/opus/sfx/rocket.launch.1.ogg",
+    "public/audio/mp3/sfx/rocket.launch.1.mp3"
    ]
   },
   {

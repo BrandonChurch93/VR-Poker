@@ -1,6 +1,7 @@
 // The lead's mail B2749 (2), Dec 7, 2026, 12:25 PM MT: "Add one row to your set if none stands: a pool row with no
 // sound file is never chosen by the game". The five wordless rows bought on B2728 (2) missed their check twice and
-// have no file (D2.r02, F1.01, F1.02, F1.05, F1.17); three of them are named by the men's own list of rows a man may
+// had no file (D2.r02, F1.01, F1.02, F1.05, F1.17). Four still have none; D2.r02 has one since the lead's mail
+// B3885 (3), Dec 8, 2026 (the first of his four calls passed its checks). Three of the four are named by the men's own list of rows a man may
 // say by himself (`REACTIVE_LAUGH_ROWS`, src/scenes/sal/puppet/system.ts). This file holds, in the sound's set, that a
 // row of that list without a file in the list of files (and with no cue that names it and has a file) is in no pool
 // the game chooses from, and is never started when a man is asked for one. It reads; it judges no sound (B582).
@@ -91,7 +92,12 @@ describe("a row of the men's own pool with no sound file is never chosen by the 
     // F1.01, F1.02 and F1.17 have no file of their own and are in the pool as the cues B2.r01, D1.r03 and D2.r04
     // (the first cue of the script that names the row and has a file).
     expect(leftOut).toEqual(["F1.05"]);
-    for (const id of ["F1.01", "F1.02", "F1.05", "F1.17", "D2.r02"]) expect(inTheList(id), id).toBeUndefined();
+    for (const id of ["F1.01", "F1.02", "F1.05", "F1.17"]) expect(inTheList(id), id).toBeUndefined();
+    // D2.r02 has a file since B3885 (3). It is a cue that names F1.01, and not the first such cue of the script
+    // with a file (B2.r01 is): Sal's pool stays as it was.
+    expect(inTheList("D2.r02")).toBeGreaterThan(0);
+    expect(cuesNaming("Sal", "F1.01").slice(0, 1)).toEqual(["B2.r01"]);
+    expect(cuesNaming("Sal", "F1.01")).toContain("D2.r02");
     expect(laughRowsFor(engine.world, "Sal").shipped).toEqual(["B2.r01", "D1.r03", "F1.03", "F1.04"]);
     expect(laughRowsFor(engine.world, "Vince").shipped).toEqual(["D2.r04"]);
   });
