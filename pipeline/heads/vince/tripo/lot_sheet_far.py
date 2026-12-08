@@ -1,4 +1,4 @@
-"""lot_sheet_far.py <copy of F2's laugh> <out jpg> <out record json> <out key json> then, for each pair: <folder with the pair> <work folder of lip_crest_lit.sh> <work folder of far_frame.sh>
+"""lot_sheet_far.py <copy of F2's laugh> <out jpg, or png where the lead asks one> <out record json> <out key json> then, for each pair: <folder with the pair> <work folder of lip_crest_lit.sh> <work folder of far_frame.sh>
 
 A sheet by lot for blind readers (lead's B3023): a copy of F2's laughing mouth at the left; four rows, each one tier in one
 frame, one cell a pair: the laugh's still (lip_crest_lit.sh's lit still) and the far frame (far_frame.sh's lit still at 13.3
@@ -33,6 +33,6 @@ rec = {"what": __doc__.split("\n", 2)[2].strip().replace("\n", " "), "commit": g
                   "theFarFrame": "the page's night.open, seed 2, tick 3,998, line D5.08, the seat's eye, 13.3 degrees upright, 1280 by 720; blink UNKNOWN"},
        "cells": {"names": sorted(key), "theLaughsStill": "the still's own px, x 400 to 880, y 330 to 690", "theFarFrame": "the still's own px, x 400 to 880, y 360 to 720"},
        "stills": {n: {t: {k: hashlib.sha256(open(still(i, t, k), "rb").read()).hexdigest() for k in ("laugh", "far")} for t in ("film", "rough")} for i, n in enumerate(names)},
-       "pairs": pairs, "copyOfF2": {"sha256": hashlib.sha256(open(f2, "rb").read()).hexdigest(), "px": list(Image.open(f2).size)}, "picture": {"file": os.path.basename(out), "bytes": os.path.getsize(out), "px": list(S.size), "jpegQuality": 90}}
+       "pairs": pairs, "copyOfF2": {"sha256": hashlib.sha256(open(f2, "rb").read()).hexdigest(), "px": list(Image.open(f2).size)}, "picture": {"file": os.path.basename(out), "bytes": os.path.getsize(out), "px": list(S.size), **({"png": "written without loss"} if out.lower().endswith(".png") else {"jpegQuality": 90})}}
 json.dump(rec, open(recp, "w"), indent=1); json.dump({"picture": os.path.basename(out), "pairs": dict(zip(names, folders)), "cells": key}, open(keyp, "w"), indent=1)
 print("lot_sheet_far:", os.path.basename(out), S.size)
