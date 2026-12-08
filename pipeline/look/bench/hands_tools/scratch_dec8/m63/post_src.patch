@@ -1,0 +1,191 @@
+diff --git a/src/hands/port.ts b/src/hands/port.ts
+index b37afef0c..f43c83abd 100644
+--- a/src/hands/port.ts
++++ b/src/hands/port.ts
+@@ -38,7 +38,9 @@ export interface ThingShape {
+  */
+ export type Solid =
+   | { kind: "ball"; name: string; c: Vec3; r: number; q?: Quat | undefined; half?: Vec3 | undefined }
+-  | { kind: "room"; name: string; min: Vec3; max: Vec3 };
++  | { kind: "room"; name: string; min: Vec3; max: Vec3 }
++  /** A man as the table has him under his shoulders: an upright round post about (x, z), radius r, from the floor to `top`. */
++  | { kind: "post"; name: string; x: number; z: number; r: number; top: number };
+ 
+ export interface TableLayout {
+   /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */
+diff --git a/src/hands/system.ts b/src/hands/system.ts
+index 9a6c8e3da..47d393cc3 100644
+--- a/src/hands/system.ts
++++ b/src/hands/system.ts
+@@ -40,8 +40,15 @@ const CLOSE_RISE_M = 0.004;
+  * the real hand's own step where that is more, until it stands on the real hand again.
+  */
+ export const ROUND = { stepM: 0.025, ofScript: 1.25, aheadM: 0.04, aheadSteps: 25, sideM: 0.03, sideSteps: 20, sideMinM: 0.005 };
+-/** The held fan against the men: half a card's long side (the table's round thing for a card), and what the cards' middles stand apart, metres. */
+-export const FAN_MEN = { cardM: 0.0445, spreadM: 0.02 };
++/**
++ * The held fan against the men, as the table lays it from the hands' plate (queries.ts heldPoseOf, cards.ts FAN): the
++ * cards' middles stand on an arc of pivotM about a pivot that is pivotM - belowM down the cards from the plate (the
++ * plate's own -z runs up the cards, its y is the way the faces look), the shape's own step apart (stepRad where the
++ * port does not say one). cardM is half a card's long side
++ * (the table's upright round thing for a card); slackM is what the hand keeps each card farther out than the table
++ * asks. tests/hands.keepout-step.test.ts reads cardM, pivotM, belowM and stepRad against the table's own numbers.
++ */
++export const FAN_MEN = { cardM: 0.0445, pivotM: 0.075, belowM: 0.05, stepRad: 0.2, slackM: 0.002 };
+ /** The eight ways across the real hand's line that are tried for the side to go round by: up first, down last. */
+ const ROUND_SIDES = [0, 1, 7, 2, 6, 3, 5, 4];
+ 
+@@ -53,7 +60,7 @@ const finiteEgg = (q: Quat, half: Vec3): boolean =>
+ /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
+ export const keepOut = (
+   wrist: Vec3,
+-  offsets: { d: Vec3; r: number; men?: boolean }[],
++  offsets: { d: Vec3; r: number; men?: boolean; post?: number }[],
+   feltY: number,
+   tableRadius: number,
+   solids: Solid[],
+@@ -109,6 +116,21 @@ export const keepOut = (
+             push = scale(len(away) > 1e-9 ? norm(away) : [0, 0, 1], depth);
+             pusher = { name: s.name, at: c };
+           }
++        } else if (s.kind === "post") {
++          // a man's post (the table's, under his shoulders): only a point that says how wide and tall it is against
++          // one (the held fan) is kept out of it, to its side or up over its top, whichever is the nearer
++          if (o.post === undefined || !Number.isFinite(s.x) || !Number.isFinite(s.z) || !Number.isFinite(s.r) || !Number.isFinite(s.top)) continue;
++          const up = s.top - (c[1] - o.post);
++          const dx = c[0] - s.x, dz = c[2] - s.z;
++          const flat = Math.hypot(dx, dz);
++          const side = s.r + o.post - flat;
++          if (up <= 0 || side <= 0) continue;
++          const depth = Math.min(up, side);
++          if (depth > deepest) {
++            deepest = depth;
++            push = up < side ? [0, up, 0] : flat > 1e-9 ? [(dx / flat) * side, 0, (dz / flat) * side] : [0, 0, side];
++            pusher = { name: s.name, at: c };
++          }
+         } else if (!o.men) {
+           for (let a = 0; a < 3; a++) {
+             if (!Number.isFinite(s.min[a]) || !Number.isFinite(s.max[a])) continue;
+@@ -160,7 +182,17 @@ const CHEST_FRONT = 0.5;
+ export const heldBackBy = (by: { name: string; at: Vec3 } | undefined, solids: Solid[]): { man: HeldBackBy["man"]; part: ManPart } | null => {
+   if (!by) return null;
+   const [man, which] = by.name.split(".");
+-  if ((man !== "Sal" && man !== "Vince" && man !== "Donnie") || (which !== "head" && which !== "body")) return null;
++  if ((man !== "Sal" && man !== "Vince" && man !== "Donnie") || (which !== "head" && which !== "body" && which !== "post")) return null;
++  if (which === "post") {
++    // his post (the held fan alone meets it): over its top his shoulder, else his chest or arm by his front
++    const post = solids.find((s) => s.name === by.name);
++    if (!post || post.kind !== "post") return null;
++    const fl = Math.hypot(post.x, post.z);
++    const dx = by.at[0] - post.x, dz = by.at[2] - post.z;
++    const dl = Math.hypot(dx, dz);
++    const ahead = fl > 1e-9 && dl > 1e-9 ? (-post.x * dx - post.z * dz) / (fl * dl) : 0;
++    return { man, part: by.at[1] >= post.top ? "shoulder" : ahead >= CHEST_FRONT ? "chest" : "arm" };
++  }
+   const ball = solids.find((s) => s.name === by.name);
+   if (!ball || ball.kind !== "ball") return null;
+   const out = sub(by.at, ball.c);
+@@ -209,7 +241,7 @@ const solidsSum = (solids: Solid[]): number => {
+   let sum = 0;
+   let k = 1;
+   for (const s of solids) {
+-    const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
++    const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : s.kind === "post" ? [s.x, s.z, s.r, s.top] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
+     for (const x of v) sum += x * (k += 0.61803398875);
+     // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
+     if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
+@@ -249,9 +281,9 @@ const handColliderOffsets = (
+   heldShape: ThingShape | null,
+   thingInHand: Pose | null,
+   around = 0,
+-): { d: Vec3; r: number; men?: boolean }[] => {
++): { d: Vec3; r: number; men?: boolean; post?: number }[] => {
+   const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
+-  const offsets: { d: Vec3; r: number; men?: boolean }[] = [
++  const offsets: { d: Vec3; r: number; men?: boolean; post?: number }[] = [
+     { d: [0, 0, 0], r: HAND.wristRadius },
+     { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
+     ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
+@@ -266,8 +298,19 @@ const handColliderOffsets = (
+     // of a man's head as an upright round thing, FAN_MEN.cardM wide and tall from its middle (things.ts, keepOut
+     // from cards.ts's poseFan), and puts a card that is in it on the head's top or out of its nearest side, a jump
+     // of up to 127 mm in one tick as the hand goes over him. So the hand keeps the fan that far out of the men
+-    // itself: one ball about the fan's place, against the men alone (not the felt, the rail or the walls).
+-    if (heldShape.count !== undefined) offsets.push({ d: rot(q, thingInHand.p), r: Math.hypot(FAN_MEN.cardM, FAN_MEN.cardM) + FAN_MEN.spreadM, men: true });
++    // itself: a ball about each card's middle, against the men alone (not the felt, the rail or the walls).
++    // HIS POST (B3584 (2)): under his shoulders the table has him as a round post and takes each card of the fan
++    // round it at up to 2.37 times the hand's step, so the hand keeps the fan out of his post too: the same point,
++    // the cards' middles as the table lays them from the plate, each FAN_MEN.cardM + FAN_MEN.slackM wide and tall
++    // from its middle against a post, and a ball about that against his head.
++    if (heldShape.count !== undefined) {
++      const n = Math.max(1, Math.min(13, Math.floor(heldShape.count)));
++      for (let k = 0; k < n; k++) {
++        const a = (k - (n - 1) / 2) * (heldShape.step ?? FAN_MEN.stepRad);
++        const inPlate: Vec3 = [Math.sin(a) * FAN_MEN.pivotM, 0, FAN_MEN.pivotM - FAN_MEN.belowM - Math.cos(a) * FAN_MEN.pivotM];
++        offsets.push({ d: rot(q, add(thingInHand.p, rot(thingInHand.q, inPlate))), r: Math.hypot(FAN_MEN.cardM, FAN_MEN.cardM) + FAN_MEN.slackM, men: true, post: FAN_MEN.cardM + FAN_MEN.slackM });
++      }
++    }
+   }
+   return offsets;
+ };
+@@ -661,8 +704,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
+     const most = T.catchUpMetresPerSecond / hz;
+     let toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+-    // GOING ROUND A MAN (ROUND above): from the first tick a man holds the hand back
+-    if (m.roundMan || (kept.moved && heldBackBy(kept.by, solids) !== null)) {
++    // GOING ROUND A MAN (ROUND above): from the first tick a man holds the hand back, and only while the hand holds
++    // the fan (the lead's B3602 (2)): an empty hand or a fist stays at his skin, as tests/hands.held-back-by holds.
++    const fanHeld = heldShape !== null && heldShape.count !== undefined;
++    if (!fanHeld && m.roundMan) {
++      m.roundMan = false;
++      m.roundWay = undefined;
++    }
++    if (fanHeld && (m.roundMan || (kept.moved && heldBackBy(kept.by, solids) !== null))) {
+       const out = (p: Vec3) => keepOut(p, offsets, layout.feltY, layout.tableRadius, solids, rail);
+       // (2 um under, so that the place as tidy3 writes it steps no more than the bar)
+       const stepMost = Math.max(ROUND.stepM, ROUND.ofScript * dist(m.real.p, was.real.p)) - 2e-6;
+diff --git a/src/hands/table-port.ts b/src/hands/table-port.ts
+index 085ffde18..143c007f1 100644
+--- a/src/hands/table-port.ts
++++ b/src/hands/table-port.ts
+@@ -461,6 +461,12 @@ export const realTablePort = (): TablePort => {
+           ];
+         }),
+         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
++        // his post as the table has it (things.ts, MEN_SOLIDS), up to his head's lower end; after the walls, so the
++        // balls keep their places in the list
++        ...MEN_NAMES.map((name): Solid => {
++          const e = eyesOf(name);
++          return { kind: "post", name: `${name}.post`, x: table.SEATS[name].at[0], z: table.SEATS[name].at[1], r: table.SEATS[name].solidRadius, top: e[1] - HEAD_R[name] };
++        }),
+       ];
+       eyes ??= MEN_NAMES.map((name) => eyesOf(name));
+       const tick = world?.tick ?? 0;
+@@ -477,6 +483,8 @@ export const realTablePort = (): TablePort => {
+           ball.r = HEAD_R[MEN_NAMES[i]!];
+           if (ball.q) ball.q = undefined;
+           if (ball.half) ball.half = undefined;
++          const post = solid[2 * MEN_NAMES.length + 1 + i];
++          if (post && post.kind === "post") post.top = e[1] - ball.r;
+         }
+       }
+       seenTick = tick;
+@@ -518,6 +526,17 @@ export const realTablePort = (): TablePort => {
+           ball.c[1] = at[1];
+           ball.c[2] = at[2];
+         }
++        // his post's top: his head's lower end as it is drawn (an egg reaches down by its half sizes turned by q)
++        const post = solid[2 * MEN_NAMES.length + 1 + i];
++        if (post && post.kind === "post") {
++          let down = ball.r;
++          if (ball.q && ball.half) {
++            const [x, y, z, w] = ball.q;
++            down = Math.hypot(2 * (x * y + z * w) * ball.half[0], (1 - 2 * (x * x + z * z)) * ball.half[1], 2 * (y * z - x * w) * ball.half[2]);
++          }
++          const top = ball.c[1] - down;
++          if (post.top !== top) post.top = top;
++        }
+       }
+       return solid;
+     },

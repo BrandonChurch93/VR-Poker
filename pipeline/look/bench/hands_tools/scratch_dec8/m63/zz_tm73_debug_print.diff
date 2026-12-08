@@ -1,0 +1,18 @@
+diff --git a/dev/fd/63 b/tests/zz_tm73.test.ts
+index 000000000..80f2a44d6 100644
+--- a/dev/fd/63
++++ b/tests/zz_tm73.test.ts
+@@ -962,6 +962,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+       if (world.hands.right.holds === FAN_ID) held = true;
+       if (!m || !d) { was = null; continue; }
+       cards = c.length;
++      { const G = globalThis as unknown as { zw?: Vec3; zs?: string; zm?: number; zr?: Vec3; zp?: Vec3; zq?: Quat }; const wr = world.hands.right.wrist; const w = wr.p; const mm = world.hands.more.right as unknown as { blocked: boolean; blockedBy: { part: string } | null; lag: number; roundMan?: boolean };
++        const rotq = (q: Quat, v: Vec3): Vec3 => { const [x, y, z, ww] = q; const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]); return [v[0] + ww * tx + y * tz - z * ty, v[1] + ww * ty + z * tx - x * tz, v[2] + ww * tz + x * ty - y * tx]; };
++        if (i === LEAD + 1) { G.zr = rotq([-wr.q[0], -wr.q[1], -wr.q[2], wr.q[3]], [m.p[0] - w[0], m.p[1] - w[1], m.p[2] - w[2]]); G.zm = 0; }
++        const r: Vec3 = G.zr ? rotq(wr.q, G.zr) : [0, 0, 0]; const sits: Vec3 = [w[0] + r[0], w[1] + r[1], w[2] + r[2]];
++        if (was && i > LEAD + 1) { const st = far3(m.p, was); if (st > (G.zm ?? 0)) { G.zm = st; const dot = Math.abs(wr.q[0] * G.zq![0] + wr.q[1] * G.zq![1] + wr.q[2] * G.zq![2] + wr.q[3] * G.zq![3]); G.zs = `ZZ tick ${i}: the middle card steps ${(st * 1000).toFixed(1)} mm; the world's wrist moves ${(far3(w, G.zw!) * 1000).toFixed(1)} mm and turns ${(2 * Math.acos(Math.min(1, dot)) * 180 / Math.PI).toFixed(1)} degrees; the card's place by the wrist alone steps ${(far3(sits, G.zp!) * 1000).toFixed(1)} mm; the card stands ${(far3(m.p, sits) * 1000).toFixed(1)} mm from that place after the tick, ${(far3(was, G.zp!) * 1000).toFixed(1)} mm before; held back ${mm.blocked} by ${mm.blockedBy?.part ?? "none"}; wrist ${(mm.lag * 1000).toFixed(1)} mm from the script; round ${mm.roundMan ?? false}`; } }
++        { const H = globalThis as unknown as { zd?: number; zn?: number; zf?: number }; if (i === LEAD + 1) { H.zd = 0; H.zn = 0; H.zf = 0; } const dd = d as unknown as { p: Vec3; halfM?: Vec3; radiusM?: number }; const under = sits[1] - 0.0445 < dd.p[1] - (dd.halfM ? dd.halfM[1] : dd.radiusM ?? 0.11); const deep = 0.22 + 0.0445 - Math.hypot(sits[0] - SEATS[man].at[0], sits[2] - SEATS[man].at[1]); if (under && deep > 0) { H.zn = (H.zn ?? 0) + 1; H.zd = Math.max(H.zd ?? 0, deep); } H.zf = Math.max(H.zf ?? 0, far3(m.p, sits)); if (i === LEAD + steps + 60) console.log(`ZP the middle card's place by the wrist alone stood inside his post (0.22 m and a card's 44.5 mm from his seat's axis, under his head's lower end) on ${H.zn} ticks, ${((H.zd ?? 0) * 1000).toFixed(1)} mm in at the most; the card ${((H.zf ?? 0) * 1000).toFixed(1)} mm from that place at the most`); }
++        G.zw = [w[0], w[1], w[2]]; G.zp = sits; G.zq = [wr.q[0], wr.q[1], wr.q[2], wr.q[3]]; if (i === LEAD + steps + 60) console.log(G.zs); }
+       if (was && i > LEAD + 1) {
+         const st = far3(m.p, was);
+         if (st > most) { most = st; mostAt = i; }

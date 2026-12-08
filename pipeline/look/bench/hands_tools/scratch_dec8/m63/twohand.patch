@@ -1,0 +1,18 @@
+diff --git a/src/hands/system.ts b/src/hands/system.ts
+index 32c5210bf..707aaa4ac 100644
+--- a/src/hands/system.ts
++++ b/src/hands/system.ts
+@@ -429,6 +429,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
+           if (wants !== "" && s.id !== wants) return false;
+           // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
+           if (mansOwn(s)) return false;
++          // A CARD OUT OF THE FAN THE OTHER HAND HOLDS is drawn by a pinch of thumb and index (ruling B650, 3), and by
++          // nothing else: a hand closed by its last three fingers alone (a pointing hand come to press the watch on
++          // the wrist that holds the fan, a fist carried by) takes none. MEASURED on the join's tree, whose table
++          // offers the fan's cards to the other hand: with the fan's hold of 7f9c3ea0 the top card lies 25.1 mm from
++          // the pressing hand's grip point (the reach is 42 mm) and the pointing hand took it
++          // (tests/hands.twohand.test.ts, "right did not accidentally grab a card while tapping watch").
++          if (wants === "" && s.where === "hand" && s.kind === "card" && inPinch < T.grabPinch) return false;
+           if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
+           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
+           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
