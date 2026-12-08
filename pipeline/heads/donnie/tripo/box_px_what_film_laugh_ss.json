@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
  "still": {
   "file": "film.laugh.ss.png",
-  "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7"
+  "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f"
  },
  "head": {
   "file": "donnie-head.film.glb",
-  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
   "tier": "film"
  },
  "camera": {
@@ -39,42 +39,42 @@
  },
  "kinds": {
   "the skin": {
-   "px": 10719,
-   "black": 464,
-   "dark": 1366,
-   "pale": 331,
-   "lumUnderNearBlack": 530,
-   "lumOfLitOrMore": 9721,
-   "litOrMoreOnRowsThatOwnTexels": 9721,
+   "px": 10954,
+   "black": 573,
+   "dark": 1071,
+   "pale": 373,
+   "lumUnderNearBlack": 638,
+   "lumOfLitOrMore": 10179,
+   "litOrMoreOnRowsThatOwnTexels": 10179,
    "meanColour": [
-    204.6,
-    130.1,
-    100.9
+    207.0,
+    132.1,
+    102.5
    ],
    "rowsWithTheMostPx": {
+    "9975": 48,
+    "9940": 38,
     "5184": 38,
+    "10797": 37,
+    "10503": 37,
     "4128": 37,
     "4129": 37,
-    "9975": 36,
-    "5189": 36,
-    "10063": 35,
-    "10743": 35,
-    "1760": 33
+    "9959": 36
    },
-   "meanDrawnLumOverThePaints": 0.964
+   "meanDrawnLumOverThePaints": 0.978
   },
   "the head's own lining": {
-   "px": 2863,
-   "black": 2108,
-   "dark": 2365,
+   "px": 2668,
+   "black": 2104,
+   "dark": 2262,
    "pale": 7,
-   "lumUnderNearBlack": 2135,
-   "lumOfLitOrMore": 652,
+   "lumUnderNearBlack": 2131,
+   "lumOfLitOrMore": 469,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    51.3,
-    27.7,
-    21.9
+    43.4,
+    24.2,
+    19.5
    ],
    "rowsWithTheMostPx": {
     "24062": 127,
@@ -86,7 +86,7 @@
     "24042": 83,
     "24064": 69
    },
-   "meanDrawnLumOverThePaints": 0.244
+   "meanDrawnLumOverThePaints": 0.211
   },
   "another draw: gums": {
    "px": 2184,
@@ -114,17 +114,17 @@
    "meanDrawnLumOverThePaints": null
   },
   "another draw: teeth_upper": {
-   "px": 2079,
+   "px": 2039,
    "black": 28,
    "dark": 543,
-   "pale": 2,
+   "pale": 0,
    "lumUnderNearBlack": 50,
-   "lumOfLitOrMore": 1975,
+   "lumOfLitOrMore": 1935,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    161.1,
-    116.5,
-    79.1
+    160.1,
+    115.4,
+    78.1
    ],
    "rowsWithTheMostPx": {
     "132": 44,
@@ -133,8 +133,8 @@
     "134": 41,
     "133": 39,
     "868": 37,
-    "871": 36,
-    "869": 31
+    "869": 31,
+    "871": 30
    },
    "meanDrawnLumOverThePaints": null
   },
@@ -215,15 +215,15 @@
   }
  },
  "blackPxByKind": {
-  "the head's own lining": 2108,
+  "the head's own lining": 2104,
   "another draw: gums": 1936,
-  "the skin": 464,
+  "the skin": 573,
   "another draw: teeth_upper": 28
  },
  "darkPxByKind": {
-  "the head's own lining": 2365,
+  "the head's own lining": 2262,
   "another draw: gums": 2154,
-  "the skin": 1366,
+  "the skin": 1071,
   "another draw: teeth_upper": 543,
   "another draw: teeth_lower": 49,
   "a row that lies under the skin at rest": 3,
@@ -498,24 +498,24 @@
   {
    "box": [
     718,
-    522,
+    523,
     882,
     596
    ],
-   "px": 7768,
+   "px": 7533,
    "pxByKind": {
-    "the head's own lining": 2863,
+    "the head's own lining": 2668,
     "another draw: gums": 2184,
-    "another draw: teeth_upper": 2079,
+    "another draw: teeth_upper": 2039,
     "another draw: teeth_lower": 629,
     "a row that lies under the skin at rest": 13
    },
-   "black": 4072,
-   "dark": 5114,
-   "pale": 103,
-   "lumUnderNearBlack": 4185,
+   "black": 4068,
+   "dark": 5011,
+   "pale": 101,
+   "lumUnderNearBlack": 4181,
    "lumUnderNearBlackByKind": {
-    "the head's own lining": 2135,
+    "the head's own lining": 2131,
     "another draw: gums": 2000,
     "another draw: teeth_upper": 50
    },
@@ -567,11 +567,11 @@
  "theOpening": {
   "box": [
    718,
-   522,
+   523,
    882,
    596
   ],
-  "px": 7768
+  "px": 7533
  },
  "skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest": {
   "0 to 2": {
@@ -705,7 +705,7 @@
   "pxByRunsOfAtMostPx": {
    "6": 25,
    "10": 35,
-   "14": 46
+   "14": 58
   }
  }
 }
