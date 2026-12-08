@@ -43,9 +43,9 @@
    "radiusPx": 45.3
   },
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "stillSha256": "0edeb43538c6bb172f550a961ec0a2d46ada1344a5bab9c6ee243f62da8a5bd5",
-   "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
    "camera": {
     "placeM": [
