@@ -31,7 +31,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { grabsHeard, newWorkMemory, poursHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { grabsHeard, newWorkMemory, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -63,7 +63,7 @@ export interface RefusedShopPress {
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
 export interface HeardByHands {
   readonly tick: number;
-  readonly by: "throw" | "work" | "pour" | "touch" | "grab";
+  readonly by: "throw" | "work" | "pour" | "touch" | "grab" | "strike";
   /** A use as "<item>.<kind>", a hand on a man as "<kind>.<man>". */
   readonly what: string;
 }
@@ -660,6 +660,15 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const use of worksHeard(world, inputs, workMemory)) {
           note("work", use);
           if (usableNow(engine, use.item)) giveUse(engine, use);
+        }
+        // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
+        // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.
+        for (const roll of strikesHeard(world)) {
+          const loose = engine.buying.looseItems.find((l) => l.uid === roll.uid && l.itemId === "quarters" && l.confiscatedByVince !== true);
+          if (!loose) continue;
+          const use: ItemUseAction = { item: "quarters", kind: "crack_roll" };
+          note("strike", use);
+          engine.useItem(use, { uid: loose.uid, kind: loose.itemId });
         }
         // A glass or a bottle the hand poured out at a man: the table's own row "spill".
         for (const { man, act } of poursHeard(world, workMemory)) {

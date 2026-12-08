@@ -395,17 +395,16 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     ["clippers", "switched on and run through his hair: use.clippers", did("use.clippers.")],
     ["tonic", "opened and shaken on his head: use.tonic", did("use.tonic.")],
   ];
-  // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
-  const notMet: Record<string, string> = {
-    // Until Dec 8, 2026 this said "nothing says a held thing struck the rail" and the row worked the roll at Vince.
-    // The table does say it (its builder's print of Dec 8, 9:44 AM MT: `{ what: "struck", id, at, speed, on: "rail" }`
-    // in world.things.happened), so the row brings the roll down on the rail now (the lead's B3816 (3a)) and what is
-    // not met is the shop's own. SEEN FAILING so, with this mark off, Dec 8, 2026, 11:32 AM MT: "the roll of quarters
-    // struck the rail and nothing came of it. The hand held the roll 104 of 150 ticks at the take and 122 of 122
-    // while it was brought down on the rail; the table's rows for it: struck on rail; the shop heard: nothing; loose
-    // quarters made: 0".
-    quarters: "the shop does not hear the table's row struck on rail (the lead's B3816 (3a))",
-  };
+  // NOT MET today: none. The marked rows of this list are made from it; while it is empty there is none.
+  const notMet: Record<string, string> = {};
+  // The quarters stood here. Until Dec 8, 2026 the mark said "nothing says a held thing struck the rail" and the row
+  // worked the roll at Vince. The table does say it (its builder's print of Dec 8, 9:44 AM MT: `{ what: "struck",
+  // id, at, speed, on: "rail" }` in world.things.happened), so the row brings the roll down on the rail (the lead's
+  // B3816 (3a)) and what was not met was the shop's own: "the shop does not hear the table's row struck on rail".
+  // SEEN FAILING so, with the mark off, Dec 8, 2026, 11:32 AM MT: "the roll of quarters struck the rail and nothing
+  // came of it. The hand held the roll 104 of 150 ticks at the take and 122 of 122 while it was brought down on the
+  // rail; the table's rows for it: struck on rail; the shop heard: nothing; loose quarters made: 0". The shop hears
+  // the row now (src/shop/hears.ts, strikesHeard) and the row is plain.
   // The beer stood here ("the table gives a bought beer no drink … so it says no spill") until the table's 56e9a407
   // (the bought beer made full): the row passed under its mark on the join b9939e9f (MEASURED Dec 7, 2026, 3:49 PM
   // MT) and is a plain row now, as it was.
@@ -481,6 +480,61 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     expect(taken.held, "the left hand never held the roll at the take").toBeGreaterThan(0);
     const down = downOnTheRail(n, id!);
     expect(down.tableRows, `the table's rows for the roll while it was brought down (held ${down.held} of ${down.ticks} ticks)`).toContain("struck on rail");
+  });
+  // WHAT COMES OF THE CRACK, held by itself (the hearing of Dec 8, 2026: src/shop/hears.ts, strikesHeard). The row
+  // of the list above asks only that loose quarters were made; this one asks that one blow is one crack and that the
+  // roll is spent by it.
+  it("quarters: the roll cracked on the rail is heard once (by strike), the paper roll is sent away, the hand holds nothing, coins.break is asked for once, and the loose quarters lie still on the table", () => {
+    const n = nightByHands("shop.buy:quarters");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the quarters were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const had = new Set(world.things.list.map((t) => t.id));
+    const heardBefore = night.set.shop.heardByHands().length;
+    // The rail is struck as in downOnTheRail, then the night goes on 240 ticks more.
+    const { world: w } = n;
+    const t = w.things.list.find((x) => x.id === id)!;
+    const wrist = w.hands.left.wrist.p;
+    const d = Math.hypot(t.p[0], t.p[2]);
+    const r = (TABLE.radius + TABLE.feltRadius) / 2;
+    const top = TABLE.feltY + TABLE.railRise;
+    const dx = (t.p[0] / d) * r - t.p[0];
+    const dz = (t.p[2] / d) * r - t.p[2];
+    n.leadTo("left", [wrist[0] + dx, wrist[1] + (top - 0.05 - t.p[1]), wrist[2] + dz], 16, 30, [wrist[0] + dx, wrist[1] + (top + 0.25 - t.p[1]), wrist[2] + dz]);
+    const soundsBefore = world.sound.events.length;
+    // The steps (counted from the lead's first) on which the table wrote its row, and on which the shop's list grew.
+    const struck: number[] = [];
+    const heardOn: number[] = [];
+    for (let i = 0; i < 2 * 16 + 30 + 60 + 240; i++) {
+      const heardSoFar = night.set.shop.heardByHands().length;
+      night.engine.step(1);
+      for (const h of world.things.happened) if (h.id === id && h.what === "struck" && h.on === "rail") struck.push(i);
+      if (night.set.shop.heardByHands().length > heardSoFar) heardOn.push(i);
+    }
+    const heard = night.set.shop.heardByHands().slice(heardBefore);
+    // world.sound.events is the night's whole log of sounds asked for: the rows added since the blow began.
+    const coins = world.sound.events.slice(soundsBefore).filter((ev) => ev.id.startsWith("coins.")).map((ev) => ev.id);
+    const said = `the table's rows struck on rail on steps ${struck.join(", ") || "none"}; the shop heard by hands: ${heard.map((h) => `${h.by} ${h.what}`).join(", ") || "nothing"}, on steps ${heardOn.join(", ") || "none"}`;
+    expect(struck.length, `the table wrote no row for the roll. ${said}`).toBeGreaterThan(0);
+    expect(heard.map((h) => `${h.by} ${h.what}`), said).toEqual(["strike quarters.crack_roll"]);
+    expect(heardOn, `the crack is heard on the step of the table's first row. ${said}`).toEqual([struck[0]]);
+    expect(world.things.list.find((x) => x.id === id)?.where, "the cracked paper roll").toBe("away");
+    expect(world.hands.left.holds, "the hand that held the roll").toBeNull();
+    expect(coins.filter((c) => c === "coins.break"), `the sounds of coins asked for: ${coins.join(", ") || "none"}`).toEqual(["coins.break"]);
+    const quarters = world.things.list.filter((x) => !had.has(x.id) && x.kind === "quarter");
+    const made = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
+    expect(made, "loose quarters the shop made").toBeGreaterThan(0);
+    expect(quarters.length, "the quarters among the world's things are as many as the shop made").toBe(made);
+    expect(quarters.filter((q) => q.where !== "table" || q.asleep !== true).map((q) => `${q.id} ${q.where}${q.asleep ? "" : " awake"}`), "quarters that do not lie still on the table 240 ticks on").toEqual([]);
   });
 });
 

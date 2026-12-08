@@ -86,6 +86,37 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   return out;
 };
 
+// ---- a held thing brought down on the table's rail (kit/13-SHOP.md, section 5: the quarters) ----
+
+/** A roll of quarters struck on the rail: the thing's id in world.things and the id of its order (its `data.bought`). */
+export interface HeardStrike {
+  readonly thing: string;
+  readonly uid: string;
+}
+
+/**
+ * The rolls of quarters cracked on this tick ("Crack the paper roll on the table edge"; the lead's B3816 (3a), Dec
+ * 8, 2026): every row of world.things.happened that says a thing in the player's hand met the rail, what "struck",
+ * on "rail" (src/scenes/table/queries.ts, readStruck: brought down on the rail's top, or into one of its faces,
+ * no slower than the table's own least speed), where the thing is a bought roll of quarters a hand of the player
+ * holds. The table writes one row for a blow and none again for the same thing inside its own gap; the shop adds
+ * no bar of its own. Any other thing struck on the rail is not the shop's to answer.
+ */
+export const strikesHeard = (world: Readonly<World>): HeardStrike[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardStrike[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "struck" || row.on !== "rail") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "quarters") continue;
+    if (!SIDES.some((side) => world.hands?.[side]?.holds === thing.id)) continue;
+    const uid = (thing.data as Record<string, unknown> | undefined)?.bought;
+    if (typeof uid !== "string" || uid.length === 0 || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, uid });
+  }
+  return out;
+};
+
 // ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
 //
 // The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is
