@@ -2477,6 +2477,115 @@ export const stepAlone = (list: Thing[], copy: Thing, clock: ClockNumbers): bool
   return false;
 };
 
+// ---- the tops a fall played ahead can meet (for stepAloneInAir) ----
+// Read from the list once a fall, while nothing but the copy moves: of every thing that stands or lies on the
+// table or the floor, its middle seen from above, how far it reaches from there however it is turned (half
+// its box's diagonal, or its radius as a falling piece takes it for an edge, whichever is the more), and its
+// top as it stands now (upright or on its side, whichever is the taller). Four numbers a thing in one kept
+// array; it holds nothing of the game.
+let topsOf = new Float64Array(0);
+let topsN = 0;
+/** The tops under the whole table: the rail's and the two side spots'. */
+const TOPS_FLOOR = Math.max(TABLE.feltY + TABLE.railRise, SIDE_TABLE.top, CRATE.top);
+/** Reads the tops of `list` for the fall of `copy` (see above). */
+export const topsBegin = (list: readonly Thing[], copy: Thing): void => {
+  if (topsOf.length < list.length * 4) topsOf = new Float64Array(list.length * 4);
+  topsN = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === copy || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p) || !hasKind(g.kind)) continue;
+    const kind = KINDS[g.kind]!;
+    const size = kind.size;
+    topsOf[topsN] = g.p[0];
+    topsOf[topsN + 1] = g.p[2];
+    topsOf[topsN + 2] = Math.max(hyp3(size[0], size[1], size[2]) / 2, plainRadius(kind));
+    topsOf[topsN + 3] = g.p[1] + (size[0] > size[1] ? size[0] : size[1]) / 2;
+    topsN += 4;
+  }
+};
+/** The highest top within `reach` of (x, z), seen from above, of the tops read by `topsBegin`; the rail's and the side spots' at the least. */
+const highestTopNear = (x: number, z: number, reach: number): number => {
+  let top = TOPS_FLOOR;
+  for (let i = 0; i < topsN; i += 4) {
+    const up = topsOf[i + 3];
+    if (up <= top) continue;
+    const far = reach + topsOf[i + 2];
+    const dx = x - topsOf[i];
+    if (dx > far || dx < -far) continue;
+    const dz = z - topsOf[i + 1];
+    if (dz > far || dz < -far) continue;
+    top = up;
+  }
+  return top;
+};
+/** How far over the highest top a thing's underside is at the least for a tick of it to be stepped in the air alone. */
+const IN_AIR_OVER_M = 0.001;
+/**
+ * ONE TICK OF A THING ALONE THAT CAN MEET NOTHING IN IT (the lead's B3331 (2), Dec 8, 2026: "the in-air stretch
+ * of a fall played ahead is worked out ... (no engine tick until the first touch)"). The very sums of
+ * `stepAlone` for a thing in the air, in the same order, without the reads that find what it meets: the top
+ * under it, the men, the table's side, the side spots, the pile's rule and the edges. So where it comes to is
+ * the same to the last bit. False, and nothing done, when the tick may meet something; `stepAlone` steps it then:
+ *   - its underside, less all it can fall in the tick, is not IN_AIR_OVER_M over the highest top it can reach
+ *     in the tick seen from above (topsBegin, highestTopNear), or its top, with all it can rise, would reach
+ *     the ceiling;
+ *   - seen from above it could reach a wall or a man's post in the tick;
+ *   - it carries what a step takes off or reads first: the card's lift (`up`), a way off the card (`offX`), an
+ *     edge it stood on (`edge`); or a number of it is not finite.
+ */
+export const stepAloneInAir = (copy: Thing, clock: ClockNumbers): boolean => {
+  const d = copy.data;
+  if (!d || "up" in d || typeof d.offX === "number" || (typeof d.edge === "string" && d.edge !== "")) return false;
+  if (isBadPos(copy.p) || isBadQuat(copy.q) || isBadVec3(copy.v) || isBadVec3(copy.w)) return false;
+  const kind = kindOf(copy.kind);
+  const half = halfOf(copy);
+  const r = radiusOf(copy);
+  const dt = 1 / clock.tickHz;
+  const vy = copy.v[1];
+  // All it can fall in the tick: its speed down now and what the fall adds in the tick, each over the whole tick.
+  const fall = (vy < 0 ? -vy : 0) * dt + SIM.gravity * dt * dt;
+  if (!(copy.p[1] + half + (vy > 0 ? vy : 0) * dt < ROOM.ceiling - IN_AIR_OVER_M)) return false;
+  // All it can go sideways in the tick (the air only slows it).
+  const side = hyp2(copy.v[0], copy.v[2]) * dt + IN_AIR_OVER_M;
+  const x0 = copy.p[0];
+  const z0 = copy.p[2];
+  if (!(copy.p[1] - half - fall > highestTopNear(x0, z0, r + side) + IN_AIR_OVER_M)) return false;
+  if (!(x0 - side > ROOM.x0 + r && x0 + side < ROOM.x1 - r && z0 - side > ROOM.z0 + r && z0 + side < ROOM.z1 - r)) return false;
+  for (let i = 0; i < MEN_SOLIDS.length; i++) {
+    const m = MEN_SOLIDS[i];
+    if (!(hyp2(x0 - m.x, z0 - m.z) - side > m.r + r)) return false;
+  }
+  const t = copy;
+  const h = 1 / (clock.tickHz * clock.physicsSubsteps);
+  for (let s = 0; s < clock.physicsSubsteps; s++) {
+    // stepOne, in the air.
+    t.v[1] -= SIM.gravity * h;
+    const keep = Math.max(0, 1 - kind.air * h);
+    t.v[0] *= keep;
+    t.v[2] *= keep;
+    if (kind.flat && t.v[1] < 0) t.v[1] *= Math.max(0, 1 - kind.air * 2 * h);
+    const wn = hyp3(t.w[0], t.w[1], t.w[2]);
+    if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
+    t.v = clampVelocity(t.v, t.data.letGo === true ? SIM.letGoSpeed : SIM.maxSpeed);
+    const dx = t.v[0] * h;
+    const dy = t.v[1] * h;
+    const dz = t.v[2] * h;
+    const far = hyp3(dx, dy, dz);
+    if (!Number.isFinite(far) || far === 0) continue;
+    const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
+    // movePiece, meeting nothing.
+    for (let i = 0; i < pieces; i++) {
+      t.p[0] = t.p[0] + t.v[0] * h / pieces;
+      t.p[2] = t.p[2] + t.v[2] * h / pieces;
+      t.p[1] = t.p[1] + t.v[1] * h / pieces;
+    }
+  }
+  // stepAlone's end: in the air, not slow.
+  copy.where = "air";
+  copy.data.rest = 0;
+  return true;
+};
+
 /** Throws or drops a thing: free, awake, with this speed and spin. */
 export const letFly = (t: Thing, v: Vec3, w: Vec3 = [0, 0, 0]) => {
   t.heldBy = null;
