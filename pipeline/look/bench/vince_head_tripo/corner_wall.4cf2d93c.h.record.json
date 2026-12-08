@@ -1,0 +1,46 @@
+{
+ "what": "A trial by places (lead's B3058 (3)), made on a pair that is already built: the first ring of the skin behind the lips' line (the points of extras.skinBehindTheLips, part 0, that are not the line's own and share a triangle with one of the line's own; places taken as one across a seam) falls toward the hollow in jawOpen's move, out from the middle: from fromM to each side of the middle at rest it begins, from fullM it is whole. With the step whole (jawOpen 1 / share) a ring point stands straight behind the middle of its line's points: as far behind them (to -z) as it stood from them at rest, and off their height by no more than mostM the way it already stood off it (the lower lip's wall down, the upper lip's up). The line's own points keep their places and their moves (lead's B2956 (4), B3058 (3)). No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A ring point that is not in jawOpen's list stays. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "4cf2d93c1770b70fa45c4404faea23787aef3d57",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "share": 2.0,
+  "fromM": 0.014,
+  "fullM": 0.022,
+  "mostM": 0.005
+ },
+ "film": {
+  "theLinesOwnPlaces": 198,
+  "ringPlacesBehindTheLine": 168,
+  "ringPlacesMoved": 113,
+  "ringPlacesNotInJawOpensListThatStay": 0,
+  "pointsMoved": 115,
+  "greatestMoveWithTheStepWholeM": 0.00980559325321479,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "4f0a6f01430f750389a1e7043da450ffcad90843"
+  ],
+  "sha256After": "b3d85a6224e7656d0d53d2c0faa272f9103f41f454d60874f218b2002499da80"
+ },
+ "rough": {
+  "theLinesOwnPlaces": 35,
+  "ringPlacesBehindTheLine": 35,
+  "ringPlacesMoved": 22,
+  "ringPlacesNotInJawOpensListThatStay": 0,
+  "pointsMoved": 22,
+  "greatestMoveWithTheStepWholeM": 0.013971177968160234,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "f63ca7da102762969336c171d419409872d6bd41"
+  ],
+  "sha256After": "5aee43e739b3ba6bd2d427efd1b99190825fa470c9472ce2c1e9852f4215ed9f"
+ }
+}
