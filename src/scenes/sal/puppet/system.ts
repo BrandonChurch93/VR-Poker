@@ -370,6 +370,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
   let byBeats = false;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
+    const askedNow = rawName === "laugh" ? askedRow : null;
     if (rawName === "laugh") {
       // No laugh begins before the beats of the row it belongs to: the row he asked for on this step, else the row he is saying.
       const row = askedRow ?? s.lineId;
@@ -453,8 +455,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.beforesLong = long;
     }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
-    s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
-    s.lineSinceAtStart = s.lineSince;
+    // A laugh begun with a row he asked for on this step (the game's own laugh): that row, which the talk lays
+    // from the tick before this one and his line's copy takes at his next step; without it the record held the
+    // row BEFORE it (MEASURED Dec 8, 2026, seed 1987, Vince's laugh of tick 19,696 with D2.r04: A9.32).
+    s.lineAtStart = askedNow ?? s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = askedNow !== null ? T - 1 : s.lineSince;
     let v = 0;
     if (def.variants > 1) {
       // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
