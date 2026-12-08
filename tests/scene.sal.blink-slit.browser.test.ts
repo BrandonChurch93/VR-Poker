@@ -163,6 +163,22 @@ async function measureSlits(): Promise<SlitRow[]> {
               const litData = grab();
 
               // Flat-colour lid-vs-eyeball mask pass (independent of light & sclera colour).
+              // Hide unrelated scene objects during the mask pass so SwiftShader only rasterizes Sal's head + eyeballs.
+              const keepAncestors = new Set<any>();
+              for (let p = mount; p; p = p.parent) keepAncestors.add(p);
+              const hidden: Array<[any, boolean]> = [];
+              const hideOthers = (obj: any) => {
+                if (obj === mount) return;
+                if (!keepAncestors.has(obj)) {
+                  if (obj.visible) {
+                    hidden.push([obj, true]);
+                    obj.visible = false;
+                  }
+                  return;
+                }
+                for (const c of obj.children ?? []) hideOthers(c);
+              };
+              hideOthers(root);
               const saved: Array<[any, any]> = [];
               const eyeMat = new T.MeshBasicMaterial({ color: 0x00ff00, toneMapped: false });
               const lidMat = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
@@ -183,6 +199,7 @@ async function measureSlits(): Promise<SlitRow[]> {
               (window as any).vrPoker.still("room.v1", 0);
               const maskData = grab();
               for (const [o, m] of saved) o.material = m;
+              for (const [o, v] of hidden) o.visible = v;
               eyeMat.dispose();
               lidMat.dispose();
 
