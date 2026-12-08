@@ -46,6 +46,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   music: ["music.words", "music.artist", "music.licence", "music.licenceUrl", "music.swap", "music.radio.*.isrc", "music.radio.*.sha256", "music.radio.*.what", "music.radio.*.page", "music.tape.isrc", "music.tape.sha256", "music.tape.what", "music.tape.page"],
   acting: ["acting.words", "acting.frequentActions", "acting.note"],
   settled: ["settled.*.id", "settled.*.point", "settled.*.from"],
+  mix: ["mix.trimNote", "mix.note"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
