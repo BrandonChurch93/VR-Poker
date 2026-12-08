@@ -716,15 +716,30 @@ export function poseClayHand(
     const heads = (wrist as ArmPose | undefined)?.heads;
     const arm = whole ? null : armAimDrawn(side, { p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]], lean, heads }, before);
     if (arm) forearm = arm.forearm;
-    const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined) => {
+    const put = (part: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 } | undefined, pose: Pose | undefined, stretch = 1) => {
       if (!part) return;
       const q = pose?.q ? qSafe(pose.q) : ([0, 0, 0, 1] as const);
-      part.bone.quaternion.set(q[0], q[1], q[2], q[3]).multiply(part.restQ);
-      part.bone.position.set(safeCoord(pose?.p?.[0]), safeCoord(pose?.p?.[1]), safeCoord(pose?.p?.[2])).add(part.restP);
+      const bone = part.bone;
+      bone.quaternion.set(q[0], q[1], q[2], q[3]).multiply(part.restQ);
+      bone.position.set(safeCoord(pose?.p?.[0]), safeCoord(pose?.p?.[1]), safeCoord(pose?.p?.[2])).add(part.restP);
+      if (!(stretch > 1) || !Number.isFinite(stretch)) {
+        bone.matrixAutoUpdate = true;
+        return;
+      }
+      // the piece drawn longer along the sleeve's line from the elbow (sleeve.ts, upperStretch): a point of the built
+      // sleeve at z up the arm goes to forearmM + (z - forearmM) * stretch before the pose turns it. The bone's own
+      // place, turn and size cannot say that (the line is not one of its axes), so its matrix is written here.
+      const turn = part.restQ.clone().set(q[0], q[1], q[2], q[3]);
+      const shift = part.restP.clone().set(0, 0, (1 - stretch) * ARM.forearmM).applyQuaternion(turn);
+      const longer = part.restP.clone().set(1, 1, stretch);
+      const rest = bone.matrix.clone().compose(part.restP.clone().set(0, 0, 0), part.restQ, bone.scale);
+      bone.matrixAutoUpdate = false;
+      bone.matrix.compose(shift.add(bone.position), turn, longer).multiply(rest);
+      bone.matrixWorldNeedsUpdate = true;
     };
     put(sleeve, forearm);
     put(rig.elbow, arm ? arm.elbow : forearm);
-    put(rig.upperArm, arm ? arm.upper : forearm);
+    put(rig.upperArm, arm ? arm.upper : forearm, arm?.stretch);
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;

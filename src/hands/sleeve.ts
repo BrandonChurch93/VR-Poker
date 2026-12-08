@@ -52,6 +52,12 @@ export const SLEEVE = {
    */
   thinM: 0.1,
   /**
+   * TRIAL (the lead's B3258, 2): past the arm's reach the upper-arm piece is drawn on to the player's own shoulder
+   * (upperStretch); at most this many times its built length.
+   */
+  farStretch: true,
+  farStretchMost: 16,
+  /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
    * (31.0 degrees at the most over four nights, the right sleeve at a look after a show), so the right sleeve is
    * drawn on the mean of the solved lines of this tick and the easeTicks - 1 before it (FrameInfo.wristsBefore, which
@@ -481,6 +487,12 @@ export interface ArmAim {
   elbow: Pose;
   /** The upper-arm piece: from the elbow toward the shoulder. */
   upper: Pose;
+  /**
+   * How many times its built length the upper-arm piece is drawn, along its own line from the elbow (left out: 1).
+   * TRIAL (the lead's B3258, 2): past the arm's reach the piece runs on to the player's own shoulder, so the sleeve's
+   * thinned end (SLEEVE.thinM) is not left in the picture between the hand and the seat (upperStretch).
+   */
+  stretch?: number;
 }
 const ARM_STRAIGHT: ArmAim = { forearm: SLEEVE_STRAIGHT, elbow: SLEEVE_STRAIGHT, upper: SLEEVE_STRAIGHT };
 const qTimes = (a: Quat, b: Quat): Quat => [
@@ -498,6 +510,38 @@ const qTimes = (a: Quat, b: Quat): Quat => [
 export const armAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config, given?: Pose): ArmAim => {
   if (!wrist.p.every(Number.isFinite) || !wrist.q.every(Number.isFinite)) return ARM_STRAIGHT;
   const forearm = given ?? sleeveAim(side, wrist, c);
+  const got = armTurned(side, wrist, c, forearm);
+  const stretch = upperStretch(side, wrist, c, got);
+  return stretch > 1 ? { ...got, stretch } : got;
+};
+
+/**
+ * TRIAL (the lead's B3258, 2): how many times its built length the upper-arm piece is drawn. With the wrist inside the
+ * arm's reach, 1: the sleeve as it was (its end and the thinning there are out of the seat's picture, ruling B866).
+ * Past the reach the wrist stands further from the player than the built sleeve is long, and the sleeve's thinned end
+ * hung in the picture between the hand and the seat. There the piece is drawn longer along its own line from the
+ * elbow, by so much that its whole cloth (all but the last SLEEVE.thinM, which thins to nothing) ends level with the
+ * player's own shoulder, measured along that line; over the last of the reach (SLEEVE.reachFadeM, as the elbow comes
+ * onto its circle) it comes back to 1.
+ */
+export const upperStretch = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig, aim: ArmAim): number => {
+  if (!SLEEVE.farStretch) return 1;
+  const lifted = elbowFor(side, wrist, c).lifted;
+  if (!(lifted < 1)) return 1;
+  const line = rot(aim.upper.q, [0, 0, 1]);
+  const at = rot(aim.upper.q, [0, 0, SLEEVE.forearmM]);
+  const elbow: Vec3 = [aim.upper.p[0] + at[0], aim.upper.p[1] + at[1], aim.upper.p[2] + at[2]];
+  const shoulder = rot(qConj(wrist.q), sub(shoulderFor(side, wrist, c), wrist.p));
+  const along = dot(sub(shoulder, elbow), line);
+  // (MEASURED at the crown, seed 1987, held tick 399, tests/hands.sleeve-reach.test.ts: with the whole cloth ended
+  // 0.14 m short of the shoulder's level, as it is inside the reach, 21 of 264 points of the thinned stretch were
+  // still in the seat's picture; ended level with it, 0)
+  const far = along / (SLEEVE.endM - SLEEVE.forearmM - SLEEVE.thinM);
+  if (!Number.isFinite(far) || !(far > 1)) return 1;
+  return 1 + (1 - Math.max(0, lifted)) * (Math.min(far, SLEEVE.farStretchMost) - 1);
+};
+
+const armTurned = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig, forearm: Pose): ArmAim => {
   const straight: ArmAim = { forearm, elbow: forearm, upper: forearm };
   // past the arm's reach there is no elbow for the two bones (elbowFor: the sleeve is aimed at the seat's): the
   // upper piece runs straight on from the forearm there, as the whole sleeve did, and comes round to the shoulder
@@ -531,6 +575,8 @@ export const armAimDrawn = (side: HandSide, wrist: ArmPose, before: readonly Arm
 /** The upper-arm piece's end cap in the room (the sleeve's far end as built, turned at the elbow): its middle and `n` points round its rim. With `endM`, the ring that far up the arm from the wrist instead; with the wrists `before`, the arm as drawn (armAimDrawn). */
 export const armEnd = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = config, n = 24, endM: number = SLEEVE.endM, before?: readonly ArmPose[]): { middle: Vec3; rim: Vec3[]; elbow: Vec3 } => {
   const aim = armAimDrawn(side, wrist, before, c);
+  // the upper-arm piece drawn longer (ArmAim.stretch): a ring past the elbow stands that many times further from it
+  const up = endM > SLEEVE.forearmM ? SLEEVE.forearmM + (endM - SLEEVE.forearmM) * (aim.stretch ?? 1) : endM;
   const at = (pose: Pose, local: Vec3): Vec3 => {
     const inHand = rot(pose.q, local);
     const inRoom = rot(wrist.q, [inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]]);
@@ -539,9 +585,9 @@ export const armEnd = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = confi
   const rim: Vec3[] = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * 2 * Math.PI;
-    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, endM]));
+    rim.push(at(aim.upper, [Math.cos(a) * SLEEVE.endHalfWideM, Math.sin(a) * SLEEVE.endHalfDeepM, up]));
   }
-  return { middle: at(aim.upper, [0, 0, endM]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
+  return { middle: at(aim.upper, [0, 0, up]), rim, elbow: at(aim.forearm, [0, 0, SLEEVE.forearmM]) };
 };
 
 /** The sleeve's end cap in the room: its middle and `n` points round its rim, for a wrist and the forearm it is posed with. */
