@@ -31,3 +31,22 @@ px on the opening's lower right edge (x 265-302, y 97-130); one
 upper tooth longer than its neighbours (x 250-260, y 82-109) and
 narrow crowded teeth at x 161-179; at the hold a dark pocket at the
 right corner (x 284-296, y 85-89).
+
+## Open against trial u2 (B3805 (1)); u2 stays a trial, not landed
+
+u2: lip_roll_tuck.py --foot-both-sides --face-x-in 30 --face-x-out
+38 on film c79d6710; fitted 0b429b75; column 3 of m253 by the key.
+For it, STATED by both readers (m2, ka7): nearer the copy over the
+middle teeth in every row. Against it, the laugh's peak, places in
+the cell:
+1. Two dark pockets in the lip's lower edge: x 158-171, y 80-85
+   and x 243-250, y 83-84 (ka7).
+2. The tooth tops more stepped: 14 steps of 3 px or more against
+   the pair's 10 (ka7); 12 of 2 px or more against 7 (m2); the copy
+   3 or none.
+3. Dark left at the sides: x 160-179 and x 243-286 (m2: 244 px in
+   57 of 127 columns against the pair's 447 in 127).
+4. Row a (the second mouth's page row, aim 0): MEASURED by him at
+   0.8 / 10: 168 px (upper teeth 126, skin 42); here at 0.6 / 22:
+   214 px (upper teeth 167, skin 47). Red.
+No shaping of the lip until the light's sheet is read (B3786 (2)).
