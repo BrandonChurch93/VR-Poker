@@ -1,0 +1,423 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/upper_row_under_the_lip.py",
+ "halfWidthMm": 10.0,
+ "files": {
+  "m0 rough fitted": {
+   "sha256": "d08e46149cfc48c4e03b6673d7bb7fec4c33198efa327eca73867b64a32d82af",
+   "hasTheDrawTeethUpper": true,
+   "lipsLineYmm": -90.7,
+   "pointsOfTheLipsFront": 32,
+   "pointsOfTheRow": 28,
+   "shapesOfTheRow": [
+    "mouthSmileLeft",
+    "mouthSmileRight"
+   ],
+   "faces": {
+    "rest": {
+     "weights": {},
+     "lipsEdgeYmm": -89.66,
+     "lipsEdgeMovedFromRestMm": 0.0,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 39.77,
+     "rowHangsBelowTheLipsEdgeMm": 1.13
+    },
+    "A6.79 frame 171": {
+     "weights": {
+      "eyeWideLeft": 0.251,
+      "eyeWideRight": 0.251,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.8353,
+      "browOuterUpLeft": 0.2588,
+      "browOuterUpRight": 0.2588,
+      "viseme_aa": 1.0
+     },
+     "lipsEdgeYmm": -89.64,
+     "lipsEdgeMovedFromRestMm": 0.02,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.03,
+     "rowHangsBelowTheLipsEdgeMm": 1.15
+    },
+    "A6.79 frame 99": {
+     "weights": {
+      "eyeWideLeft": 0.3412,
+      "eyeWideRight": 0.3412,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 1.0,
+      "browOuterUpLeft": 0.4,
+      "browOuterUpRight": 0.4,
+      "viseme_aa": 0.9961
+     },
+     "lipsEdgeYmm": -89.64,
+     "lipsEdgeMovedFromRestMm": 0.02,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.03,
+     "rowHangsBelowTheLipsEdgeMm": 1.15
+    },
+    "A6.79 frame 128": {
+     "weights": {
+      "eyeWideLeft": 0.3137,
+      "eyeWideRight": 0.3137,
+      "jawOpen": 0.0275,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.9569,
+      "browOuterUpLeft": 0.3569,
+      "browOuterUpRight": 0.3569,
+      "viseme_aa": 0.9098
+     },
+     "lipsEdgeYmm": -89.77,
+     "lipsEdgeMovedFromRestMm": -0.1,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.01,
+     "rowHangsBelowTheLipsEdgeMm": 1.02
+    },
+    "laughPeakA62f": {
+     "weights": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "lipsEdgeYmm": -80.16,
+     "lipsEdgeMovedFromRestMm": 9.5,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 36.53,
+     "rowHangsBelowTheLipsEdgeMm": 10.63
+    }
+   }
+  },
+  "m0 film fitted": {
+   "sha256": "c5215f0b40600664818731b851c2dfc80ee97bfc7a110ea3f769937b04704d60",
+   "hasTheDrawTeethUpper": true,
+   "lipsLineYmm": -90.2,
+   "pointsOfTheLipsFront": 51,
+   "pointsOfTheRow": 164,
+   "shapesOfTheRow": [
+    "mouthSmileLeft",
+    "mouthSmileRight"
+   ],
+   "faces": {
+    "rest": {
+     "weights": {},
+     "lipsEdgeYmm": -89.65,
+     "lipsEdgeMovedFromRestMm": 0.0,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.5,
+     "rowHangsBelowTheLipsEdgeMm": 2.03
+    },
+    "A6.79 frame 171": {
+     "weights": {
+      "eyeWideLeft": 0.251,
+      "eyeWideRight": 0.251,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.8353,
+      "browOuterUpLeft": 0.2588,
+      "browOuterUpRight": 0.2588,
+      "viseme_aa": 1.0
+     },
+     "lipsEdgeYmm": -89.61,
+     "lipsEdgeMovedFromRestMm": 0.04,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.25,
+     "rowHangsBelowTheLipsEdgeMm": 2.06
+    },
+    "A6.79 frame 99": {
+     "weights": {
+      "eyeWideLeft": 0.3412,
+      "eyeWideRight": 0.3412,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 1.0,
+      "browOuterUpLeft": 0.4,
+      "browOuterUpRight": 0.4,
+      "viseme_aa": 0.9961
+     },
+     "lipsEdgeYmm": -89.61,
+     "lipsEdgeMovedFromRestMm": 0.03,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.25,
+     "rowHangsBelowTheLipsEdgeMm": 2.06
+    },
+    "A6.79 frame 128": {
+     "weights": {
+      "eyeWideLeft": 0.3137,
+      "eyeWideRight": 0.3137,
+      "jawOpen": 0.0275,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.9569,
+      "browOuterUpLeft": 0.3569,
+      "browOuterUpRight": 0.3569,
+      "viseme_aa": 0.9098
+     },
+     "lipsEdgeYmm": -89.71,
+     "lipsEdgeMovedFromRestMm": -0.06,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.23,
+     "rowHangsBelowTheLipsEdgeMm": 1.96
+    },
+    "laughPeakA62f": {
+     "weights": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "lipsEdgeYmm": -80.05,
+     "lipsEdgeMovedFromRestMm": 9.6,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 36.48,
+     "rowHangsBelowTheLipsEdgeMm": 11.62
+    }
+   }
+  },
+  "m15 rough fitted": {
+   "sha256": "a85b8fc034d9486510acfef6f45cc021c6b2c03617a2d770237e35573243cd38",
+   "hasTheDrawTeethUpper": true,
+   "lipsLineYmm": -90.7,
+   "pointsOfTheLipsFront": 32,
+   "pointsOfTheRow": 28,
+   "shapesOfTheRow": [
+    "mouthSmileLeft",
+    "mouthSmileRight"
+   ],
+   "faces": {
+    "rest": {
+     "weights": {},
+     "lipsEdgeYmm": -89.66,
+     "lipsEdgeMovedFromRestMm": 0.0,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 39.77,
+     "rowHangsBelowTheLipsEdgeMm": 1.13
+    },
+    "A6.79 frame 171": {
+     "weights": {
+      "eyeWideLeft": 0.251,
+      "eyeWideRight": 0.251,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.8353,
+      "browOuterUpLeft": 0.2588,
+      "browOuterUpRight": 0.2588,
+      "viseme_aa": 1.0
+     },
+     "lipsEdgeYmm": -88.14,
+     "lipsEdgeMovedFromRestMm": 1.52,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.03,
+     "rowHangsBelowTheLipsEdgeMm": 2.65
+    },
+    "A6.79 frame 99": {
+     "weights": {
+      "eyeWideLeft": 0.3412,
+      "eyeWideRight": 0.3412,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 1.0,
+      "browOuterUpLeft": 0.4,
+      "browOuterUpRight": 0.4,
+      "viseme_aa": 0.9961
+     },
+     "lipsEdgeYmm": -88.15,
+     "lipsEdgeMovedFromRestMm": 1.51,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.03,
+     "rowHangsBelowTheLipsEdgeMm": 2.64
+    },
+    "A6.79 frame 128": {
+     "weights": {
+      "eyeWideLeft": 0.3137,
+      "eyeWideRight": 0.3137,
+      "jawOpen": 0.0275,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.9569,
+      "browOuterUpLeft": 0.3569,
+      "browOuterUpRight": 0.3569,
+      "viseme_aa": 0.9098
+     },
+     "lipsEdgeYmm": -88.4,
+     "lipsEdgeMovedFromRestMm": 1.26,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 40.01,
+     "rowHangsBelowTheLipsEdgeMm": 2.39
+    },
+    "laughPeakA62f": {
+     "weights": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "lipsEdgeYmm": -80.16,
+     "lipsEdgeMovedFromRestMm": 9.5,
+     "rowsTipsYmm": -90.79,
+     "rowsTopYmm": -76.07,
+     "rowsForemostZmm": 26.15,
+     "lipsForemostZmm": 36.53,
+     "rowHangsBelowTheLipsEdgeMm": 10.63
+    }
+   }
+  },
+  "m15 film fitted": {
+   "sha256": "930dfd158a7d801448faaf3438140d6b7e83aa1ffd0d3669e0fb0870ddad80e4",
+   "hasTheDrawTeethUpper": true,
+   "lipsLineYmm": -90.2,
+   "pointsOfTheLipsFront": 51,
+   "pointsOfTheRow": 164,
+   "shapesOfTheRow": [
+    "mouthSmileLeft",
+    "mouthSmileRight"
+   ],
+   "faces": {
+    "rest": {
+     "weights": {},
+     "lipsEdgeYmm": -89.65,
+     "lipsEdgeMovedFromRestMm": 0.0,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.5,
+     "rowHangsBelowTheLipsEdgeMm": 2.03
+    },
+    "A6.79 frame 171": {
+     "weights": {
+      "eyeWideLeft": 0.251,
+      "eyeWideRight": 0.251,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.8353,
+      "browOuterUpLeft": 0.2588,
+      "browOuterUpRight": 0.2588,
+      "viseme_aa": 1.0
+     },
+     "lipsEdgeYmm": -88.11,
+     "lipsEdgeMovedFromRestMm": 1.54,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.25,
+     "rowHangsBelowTheLipsEdgeMm": 3.56
+    },
+    "A6.79 frame 99": {
+     "weights": {
+      "eyeWideLeft": 0.3412,
+      "eyeWideRight": 0.3412,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 1.0,
+      "browOuterUpLeft": 0.4,
+      "browOuterUpRight": 0.4,
+      "viseme_aa": 0.9961
+     },
+     "lipsEdgeYmm": -88.12,
+     "lipsEdgeMovedFromRestMm": 1.53,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.25,
+     "rowHangsBelowTheLipsEdgeMm": 3.55
+    },
+    "A6.79 frame 128": {
+     "weights": {
+      "eyeWideLeft": 0.3137,
+      "eyeWideRight": 0.3137,
+      "jawOpen": 0.0275,
+      "mouthFrownLeft": 0.302,
+      "mouthFrownRight": 0.302,
+      "browInnerUp": 0.9569,
+      "browOuterUpLeft": 0.3569,
+      "browOuterUpRight": 0.3569,
+      "viseme_aa": 0.9098
+     },
+     "lipsEdgeYmm": -88.35,
+     "lipsEdgeMovedFromRestMm": 1.3,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 39.23,
+     "rowHangsBelowTheLipsEdgeMm": 3.33
+    },
+    "laughPeakA62f": {
+     "weights": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1.0,
+      "mouthSmileRight": 1.0,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1.0,
+      "mouthLowerDownRight": 1.0,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "lipsEdgeYmm": -80.05,
+     "lipsEdgeMovedFromRestMm": 9.6,
+     "rowsTipsYmm": -91.67,
+     "rowsTopYmm": -69.36,
+     "rowsForemostZmm": 25.75,
+     "lipsForemostZmm": 36.48,
+     "rowHangsBelowTheLipsEdgeMm": 11.62
+    }
+   }
+  }
+ },
+ "what": "B3551 (2): the lip trials m0 and m15 (lip_lift.py on viseme_aa, not landed) through the join's mouth fit in the scratch tree of 1d303751 (pipeline/mouth, --from trial), read by upper_row_under_the_lip.py: how far the upper row hangs below the upper lip's edge"
+}
