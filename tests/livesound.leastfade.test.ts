@@ -7,7 +7,7 @@
 // A play row that is no loop is as before. Each row reads what the player wrote to the voice's own level and
 // when it told the source to stop. Nobody here can hear: how a fade or a rise sounds is UNKNOWN.
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
@@ -201,4 +201,54 @@ describe("a clip's mix and the page: a loop comes in, and a stopped key goes out
     expect.soft(Math.abs(mixFall - page.fall), `the fall: a clip's mix ${mixFall.toFixed(4)} s, the page ${page.fall.toFixed(4)} s`).toBeLessThan(0.001);
     expect.soft(Math.abs(mixRise - page.rise), `the rise: a clip's mix ${mixRise.toFixed(4)} s, the page ${page.rise.toFixed(4)} s`).toBeLessThan(0.001);
   }, 120_000);
+});
+
+describe("every caller of the clip tool's mixer hands it the player's least fade (B3621 (2))", () => {
+  // The lead's B3621 (2), 8 December 2026: "A clip made by any of them is a claim about what the page plays, and
+  // Brandon listens to those clips. One row red first that walks every caller of renderMix and fails on a caller
+  // that hands no leastFadeSeconds". The walk reads the source of every program under tools/, src/ and pipeline/
+  // (the scratch folder left out: nothing there makes a clip), finds each call of renderMix by its opening
+  // "renderMix({", takes the call's own braces, and asks for `...leastFadeArgs()` inside them: leastFadeArgs of
+  // tools/mix.mjs is the one place that reads TUNING.stopFadeSeconds for the mixer.
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const walk = (dir: string): string[] =>
+    readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) => {
+      const at = `${dir}/${e.name}`;
+      if (e.isDirectory()) return e.name === "node_modules" || at === "pipeline/sound/scratch" ? [] : walk(at);
+      return /\.(mjs|js|ts)$/.test(e.name) ? [at] : [];
+    });
+  /** The calls of renderMix in one file: { file, line, args }, `args` the text from the call's "{" to its "}". */
+  const callsIn = (file: string) => {
+    const text = readFileSync(join(root, file), "utf8");
+    const out: { file: string; line: number; args: string }[] = [];
+    for (const m of text.matchAll(/\brenderMix\(\s*\{/g)) {
+      const from = m.index + m[0].length - 1;
+      let depth = 0;
+      let to = from;
+      for (; to < text.length; to++) {
+        if (text[to] === "{") depth++;
+        else if (text[to] === "}" && --depth === 0) break;
+      }
+      out.push({ file, line: text.slice(0, m.index).split("\n").length, args: text.slice(from, to + 1) });
+    }
+    return out;
+  };
+  const calls = ["tools", "src", "pipeline"].flatMap(walk).flatMap(callsIn);
+
+  it("the walk finds the callers there are: the mix of a take, the sampler, the places, the talk's review, the room's click", () => {
+    const files = [...new Set(calls.map((c) => c.file))].sort();
+    expect(files).toEqual(["tools/mix.mjs", "tools/places.mjs", "tools/sampler.mjs", "tools/talkreview.mjs"]);
+    expect(calls.length).toBe(6);
+  });
+
+  it("no caller of renderMix hands no least fade", () => {
+    const without = calls.filter((c) => !c.args.includes("...leastFadeArgs()")).map((c) => `${c.file}:${c.line}`);
+    expect(without, `callers of renderMix that hand no leastFadeSeconds: ${without.join(", ")}`).toEqual([]);
+  });
+
+  it("the radio's sampler has no call of its own: it mixes through mixTake, which hands the number", () => {
+    const text = readFileSync(join(root, "tools/radiosampler.mjs"), "utf8");
+    expect(text).not.toMatch(/\brenderMix\(/);
+    expect(text).toMatch(/\bmixTake\(/);
+  });
 });
