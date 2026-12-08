@@ -397,7 +397,8 @@ export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number; weight:
 export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
   Record<ManName, { capDeg: number; jawRef: number }>
 > = {
-  Sal: { capDeg: -2.0, jawRef: 0.45 },
+  // B3163 (3): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (m125 J24).
+  Sal: { capDeg: -2.0, jawRef: 0.24 },
 };
 /** B1959 (3): Ease Sal's laugh head-pitch cap over 16 ticks (4 drawn steps, 0.267 s) so no drawn step exceeds 0.30 rad. */
 export const LAUGH_PITCH_CAP_EASE_TICKS = 16;
@@ -897,9 +898,11 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       sal_laughUpperLip: 0.65,
     },
     pulse: {
-      jawOpen: 0.45,
-      mouthLowerDownLeft: 0.16,
-      mouthLowerDownRight: 0.16,
+      // B3163 (3) (m125 J24, mo2 & tz4 both nearer copy in all 4 rows):
+      // jawOpen 0.45 -> 0.24, mouthLowerDownLeft/Right 0.16 -> 0.04.
+      jawOpen: 0.24,
+      mouthLowerDownLeft: 0.04,
+      mouthLowerDownRight: 0.04,
       mouthUpperUpLeft: 0.12,
       mouthUpperUpRight: 0.12,
       sal_laughUpperLip: 0.35,
