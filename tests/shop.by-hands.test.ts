@@ -29,11 +29,11 @@ import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { SHOP_ITEMS } from "../src/shop/catalog";
-import { FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
+import { FLIGHT_SECONDS, MUSTACHE_REACH_M, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
-interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean }
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean; close?: boolean; once?: boolean }
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -58,7 +58,8 @@ const nightByHands = (press: string | null) => {
         if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
           const h = (k - lead.ticks) / lead.hold;
           // The index finger open, closed, open, closed in the first two thirds; the hand turned over in the last third.
-          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
+          if (lead.once) hand.pinch = h >= 1 / 6 && h < 1 / 3 ? 1 : 0;
+          else if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
           else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
         }
         if (lead.fist) hand.curl = [1, 1, 1, 1, 1];
@@ -85,6 +86,8 @@ const nightByHands = (press: string | null) => {
     leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false, close: true }),
     /** The hand that holds a thing is led to the place and works the thing there. */
     leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
+    /** The hand that holds a thing is led to the place and closes its index finger on the thing ONCE there (a switch thrown once). */
+    leadAndWorkOnce: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true, once: true }),
   };
 };
 
@@ -316,7 +319,10 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
 });
 
 describe("the clippers' zone (the lead's B2818, 2)", () => {
-  it.fails("the clippers run under Donnie's nose cut his mustache: the zone is read from where the hand runs them: NOT MET (B2818): the shop names the zone by the man alone (src/shop/hears.ts, zoneOf)", () => {
+  // The clippers are bought, served, taken by the left hand, led to a place at Donnie and switched on there. The
+  // place is given from his own mouth (world.men.Donnie.mouth, his system's; the lead's B2911, 3: from the built
+  // man, not the table's eyes): `toPlayer` metres from it toward the player's head, `up` metres over it.
+  const clippersAtDonnie = (toPlayer: number, up: number) => {
     const n = nightByHands("shop.buy:clippers");
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
@@ -330,13 +336,94 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     night.engine.step(120);
     hands.add([{ do: "take", hand: "left", thing: id! }]);
     play(n, 150, id, "left");
-    const eyes = eyesOf(world, "Donnie");
+    const mouth = world.men.Donnie.mouth;
+    expect(mouth, "world.men.Donnie.mouth").toBeDefined();
     const head = world.hands.head.p;
-    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
-    // A forearm short of his face on the line from the player's head, and under his nose: 0.07 m below his eyes.
-    n.leadAndWork("left", [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] - 0.07, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d], 40, 90);
-    const got = play(n, 300, id, "left");
-    expect(got.heard.filter((e) => e.startsWith("use.clippers.")), `the clippers under Donnie's nose; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain("use.clippers.mustache.donnie");
+    const d = Math.hypot(mouth![0] - head[0], mouth![2] - head[2]);
+    const to: Vec3 = [mouth![0] + ((head[0] - mouth![0]) * toPlayer) / d, mouth![1] + up, mouth![2] + ((head[2] - mouth![2]) * toPlayer) / d];
+    n.leadAndWork("left", to, 40, 90);
+    let seen = night.set.shop.dispatchedEvents().length;
+    const cuts: string[] = [];
+    let atCut: number | null = null;
+    let eyesAtCut: number | null = null;
+    for (let k = 0; k < 300; k++) {
+      night.engine.step(1);
+      const all = night.set.shop.dispatchedEvents();
+      for (const e of all.slice(seen)) {
+        if (!e.event.startsWith("use.clippers.")) continue;
+        cuts.push(e.event);
+        const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
+        const m = world.men.Donnie.mouth!;
+        const eyes = eyesOf(world, "Donnie");
+        if (atCut === null) {
+          atCut = Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2]);
+          eyesAtCut = Math.hypot(p[0] - eyes[0], p[1] - eyes[1], p[2] - eyes[2]);
+        }
+      }
+      seen = all.length;
+    }
+    const told = `the wrist led to (${to.map((v) => v.toFixed(3)).join(", ")}), ${toPlayer} m before Donnie's mouth (${mouth!.map((v) => v.toFixed(3)).join(", ")}) and ${up} m over it; at the cut the clippers were ${atCut === null ? "?" : (atCut * 1000).toFixed(0)} mm from his mouth and ${eyesAtCut === null ? "?" : (eyesAtCut * 1000).toFixed(0)} mm from his eyes of the layout; MUSTACHE_REACH_M ${MUSTACHE_REACH_M}; the shop heard: ${cuts.join(", ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    return { cuts, told, atCut };
+  };
+
+  // THE ROW OF B2818 (2). It stood marked NOT MET with its place given from the table's eyes of the layout, 0.07 m
+  // under them: MEASURED Dec 7, 2026, 11:03 PM MT that place is 130 mm UNDER his mouth (his eyes of the layout lie
+  // 25 mm under his mouth), under his chin and not under his nose; the shop heard use.clippers.mullet.donnie. The
+  // place is now given from his mouth: 0.05 m before it and 0.04 m over it, under his nose.
+  // SEEN FAILING there too, Dec 7, 2026, 11:05 PM MT, before zoneOf read the place: the clippers 26 mm from his
+  // mouth, "the shop heard: use.clippers.mullet.donnie". The mark is struck in the commit that reads the place.
+  it("the clippers run under Donnie's nose cut his mustache: the zone is read from where the hand runs them (his mouth a STAND-IN: world.men.Donnie.mouth, B3301 (1)(a))", () => {
+    const got = clippersAtDonnie(0.05, 0.04);
+    expect(got.cuts, got.told).toEqual(["use.clippers.mustache.donnie"]);
+  });
+  // RUNNING CLIPPERS BROUGHT IN. Switched on once over the player's own lap, at no man, then led under his nose
+  // with no finger moved. SEEN FAILING Dec 7, 2026, 11:07 PM MT with the zone read only on the tick they come to
+  // him: the mullet alone, cut 0.4 m off (HEAD_REACH_M from his eyes of the layout), and never the mustache.
+  it("clippers already running, brought under Donnie's nose, cut his mustache when they come to it (his mouth a STAND-IN: world.men.Donnie.mouth, B3301 (1)(a))", () => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const head = world.hands.head.p;
+    n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    const on = play(n, 2 * 30 + 30 + 10, id, "left");
+    const mouth = world.men.Donnie.mouth!;
+    const d = Math.hypot(mouth[0] - head[0], mouth[2] - head[2]);
+    const to: Vec3 = [mouth[0] + ((head[0] - mouth[0]) * 0.05) / d, mouth[1] + 0.04, mouth[2] + ((head[2] - mouth[2]) * 0.05) / d];
+    n.leadTo("left", to, 60, 60);
+    let seen = night.set.shop.dispatchedEvents().length;
+    const cuts: string[] = [];
+    for (let k = 0; k < 2 * 60 + 60 + 60; k++) {
+      night.engine.step(1);
+      const all = night.set.shop.dispatchedEvents();
+      for (const e of all.slice(seen)) {
+        if (!e.event.startsWith("use.clippers.")) continue;
+        const p = world.hands.more?.left?.thing?.p ?? world.things.list.find((x) => x.id === id)!.p;
+        const eyes = eyesOf(world, "Donnie");
+        cuts.push(`${e.event} on the lead's tick ${k + 1}, the clippers ${(Math.hypot(p[0] - mouth[0], p[1] - mouth[1], p[2] - mouth[2]) * 1000).toFixed(0)} mm from his mouth and ${(Math.hypot(p[0] - eyes[0], p[1] - eyes[1], p[2] - eyes[2]) * 1000).toFixed(0)} mm from his eyes of the layout`);
+      }
+      seen = all.length;
+    }
+    const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in 60 ticks to (${to.map((v) => v.toFixed(3)).join(", ")}), under his nose; the shop heard: ${cuts.join("; ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    expect(on.heard.filter(onAMan), told).toEqual([]);
+    expect(cuts.map((c) => c.split(" ")[0]), told).toContain("use.clippers.mustache.donnie");
+  });
+  // The guard of the reach: SEEN FAILING Dec 7, 2026, 11:05 PM MT with MUSTACHE_REACH_M tried at 0.25 (the clippers
+  // 168 mm from his mouth: the mustache, not the mullet).
+  it("the clippers run at the height of the top of Donnie's head (0.2 m over his mouth) cut his mullet and not his mustache (his mouth a STAND-IN: world.men.Donnie.mouth, B3301 (1)(a))", () => {
+    const got = clippersAtDonnie(0.05, 0.2);
+    expect(got.cuts, got.told).toEqual(["use.clippers.mullet.donnie"]);
   });
 });
 

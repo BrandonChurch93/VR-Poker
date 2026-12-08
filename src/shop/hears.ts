@@ -135,6 +135,8 @@ export interface WorkMemory {
   on: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
   at: Map<string, ManName | null>;
+  /** The zone of the man the running clippers were last at, by the thing: a cut is heard when they come to his mustache. */
+  zoneAt: Map<string, ClippersZone>;
   /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
   poured: Set<string>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
@@ -152,6 +154,7 @@ export const newWorkMemory = (): WorkMemory => ({
   squeezing: { left: null, right: null },
   on: new Set(),
   at: new Map(),
+  zoneAt: new Map(),
   poured: new Set(),
   touching: { left: null, right: null },
   touchEndedAt: { left: -1e9, right: -1e9 },
@@ -161,8 +164,31 @@ export const newWorkMemory = (): WorkMemory => ({
   grabbedAt: new Map(),
 });
 
-/** The part of a man's hair the clippers find first (src/shop/items.ts, resolveClippersCut): where a zone is not yet read from the hand. */
-const zoneOf = (man: ManName, world: Readonly<World>): ClippersZone => (man === "Donnie" ? "mullet" : man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides");
+/**
+ * HOW NEAR Donnie's mouth the clippers cut his mustache and not his mullet, metres (the lead's B2818 (2), B3259 (4), B3301 (1)).
+ * His mouth is world.men.Donnie.mouth, his own system's place (src/core/world.ts: exact while he acts, within 0.35 m
+ * as he turns his head while he idles; he has no head as drawn in the world today, so this is a STAND-IN until one
+ * is written: B3301 (1)(a), asked of the men's builder Dec 8, 12:28 AM MT). MEASURED Dec 7, 2026, 11:05 PM MT, night.later seed 1987 (tests/shop.by-hands.test.ts): clippers
+ * switched on under his nose were 26 mm from it; at the height of the top of his head 168 mm; under his chin (the
+ * old row's place, 0.07 m under his eyes of the layout) 152 mm. 0.1 lies between the first and the other two.
+ * A TRIAL'S BAR (the lead's B3301 (1)(b), Dec 8, 2026): the measure it is to come from is the distance from the
+ * underside of his nose to his lip on his head as built; that measure is UNKNOWN today (asked of Donnie's head's
+ * builder Dec 8, 12:18 AM MT). When it is given the number follows the head, old to new written here.
+ */
+export const MUSTACHE_REACH_M = 0.1;
+
+/**
+ * The part of a man's hair the clippers find (src/shop/items.ts, resolveClippersCut). Donnie's is read from where
+ * the clippers are when the cut is heard: within MUSTACHE_REACH_M of his mouth his mustache, else his mullet.
+ * Vince's and Sal's are not yet read from the hand.
+ */
+const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone => {
+  if (man === "Donnie") {
+    const mouth = world.men?.Donnie?.mouth;
+    return isPlace(mouth) && dist(at, mouth) <= MUSTACHE_REACH_M ? "mustache" : "mullet";
+  }
+  return man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides";
+};
 
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
@@ -254,7 +280,15 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           else mem.on.add(id);
           out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
         }
-        if (man !== null && mem.on.has(id) && (worked || came)) out.push({ item: "clippers", kind: "cut", man, zone: zoneOf(man, world) });
+        {
+          // A cut is heard when the clippers are switched on at a man, when they come to him running, and when,
+          // running, they come from another part of him to his mustache (zoneOf).
+          const zone = man !== null ? zoneOf(man, world, here) : null;
+          const toMustache = zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
+          if (man !== null && zone !== null && mem.on.has(id) && (worked || came || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
+          if (zone !== null) mem.zoneAt.set(id, zone);
+          else mem.zoneAt.delete(id);
+        }
         break;
       case "tonic":
         if (worked && !mem.on.has(id)) {
