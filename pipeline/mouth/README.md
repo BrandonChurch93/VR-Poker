@@ -289,3 +289,28 @@ STATED by Donnie's second (his mail of 2:51 PM MT): the join's fit on the same f
 is the join's fit, not this one: this one carries edgeBack at film's right corner (m4) and rough's wallsIn.
 
 Every number in this file above this paragraph was read on the pair of 3304148b and is not read again here.
+
+## Dec 8, 2026: a CANDIDATE, not read by a reader: film's upper row 2.5 mm lower (the lead's B4178 (4)(ii))
+
+On a scratch merge of this branch's 08faf816b with the joined line's c003eb87 (a88a13b1, never pushed), two rows of
+tests/scene.donnie.mouth-inside stand red on film with 265a96688's pair: the lower row 12 px over the upper row's 15
+(0.80, bar 0.58), and the paint of the first 4 px rows of the upper teeth 0.694 (bar 0.68).
+
+MEASURED (a print laid into the test's own cell for the reading, /tmp/s75/edge.sh, kept in
+kit/notes/second-mouth-scratch when pushed; medians over the 47 columns of the upper row's middle third, laugh's peak
+from the seat; the cell's camera aims at the upper row, so the px rows are counted from the row):
+
+| film pair on the merge | skin's lowest px over the row | upper row first to last | lower row first to last | upper | lower over upper | top 4 rows' paint |
+|---|---|---|---|---|---|---|
+| ac37fba3 (9fb3d6fd1's, on the head before) | 239 | 240 to 258 | 294 to 305 | 20 | 0.60 | 0.527 |
+| cfd90922 (265a96688's, on ecafd11e) | 243 | 244 to 258 | 295 to 305 | 15 | 0.80 | 0.694 |
+| upperShiftMmByTier.film y -2.0 | 239 | 240 to 258 | 290 to 301 | 20 | 0.60 | 0.526 |
+| upperShiftMmByTier.film y -2.5 (this candidate) | 237 | 238 to 258 | 289 to 300 | 21 | 0.57 | 0.488 |
+
+On ecafd11e the skin over the row ends 4 px lower against the row than on the head before; the fit sets the row at the
+same place in the head's own frame on both. The candidate names `upperShiftMmByTier: {"film": [0, -2.5, 0]}` and
+changes nothing else: film 9969eac36256..., 7,733,116 B; rough e1c79833fd57... as 265a96688's (the knob names film
+alone). teethTopShade is as it was: its trials (from/to 3.68/6.18: 0.659; 3.43/5.93 and 3.18/5.68: 0.648, the lower
+row's share 0.80 in all three) are not in this candidate.
+
+NOT read here: the whole gate, the far frames, the page's rows, any reader's word. It is not the page's pair to lay.

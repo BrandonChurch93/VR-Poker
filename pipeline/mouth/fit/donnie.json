@@ -161,6 +161,9 @@
   -0.5,
   0
  ],
+ "upperShiftMmByTier": {
+  "film": [0, -2.5, 0]
+ },
  "giveBackClosingAtJawOpen": 0.5,
  "rings": {
   "cornerTurns": 0.1,
