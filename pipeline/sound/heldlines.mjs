@@ -20,7 +20,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { heldNight, partsUnderTsx } from "./lib/heldnight.mjs";
+import { heldNight, partsUnderTsx, laterLines } from "./lib/heldnight.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const flag = (name, otherwise) => {
@@ -101,23 +101,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       console.log(`  MOST DECODED: ${r.mostMb.toFixed(2)} MB of decoded lines alive at the most over the night (${r.before.decodedLineMegabytes.toFixed(2)} MB at tick 0; ${r.after.decodedLineMegabytes.toFixed(2)} MB at its end).`);
       // ROWS UNDER WAY: a held line that is a later line of its row of the talk (the same momentId, the lines of one
       // saying of the row: each no more than 20 s of ticks after the one before it).
-      const lines = r.lines;
-      const under = [];
-      let noMoment = 0;
-      for (const h of held) {
-        if (!h.momentId) { noMoment++; continue; }
-        const i = lines.indexOf(lines.find((x) => x.readAt === h.readAt && x.id === h.id));
-        let first = null;
-        let last = h;
-        for (let k = i - 1; k >= 0; k--) {
-          const x = lines[k];
-          if (x.momentId !== h.momentId) continue;
-          if (last.tick - x.tick > 20 * tickHz) break;
-          first = x;
-          last = x;
-        }
-        if (first) under.push({ id: h.id, tick: h.tick, momentId: h.momentId, ticksAfterFirst: h.tick - first.tick, decodeMs: h.decodeMs, noticeTicks: h.noticeTicks ?? 0 });
-      }
+      const under = laterLines(r, tickHz);
+      const noMoment = held.filter((h) => !h.momentId).length;
       const firsts = held.filter((h) => h.momentId && !under.some((u) => u.id === h.id && u.tick === h.tick));
       const notice = firsts.map((h) => h.noticeTicks ?? 0);
       console.log(`  NOTICE: the ${firsts.length} held lines that are the first line of their row: ticks between the talk's answer and the line's start: least ${notice.length ? Math.min(...notice) : "none"}, median ${middle(notice) ?? "none"}, most ${notice.length ? Math.max(...notice) : "none"}; with 0 or 1 ticks ${notice.filter((n) => n <= 1).length}; with as many ms as their own decode takes or more ${firsts.filter((h) => (h.noticeTicks ?? 0) * TICK_MS >= h.decodeMs).length}. The later lines of a row (${under.length}): ${under.filter((u) => u.noticeTicks * TICK_MS >= u.decodeMs).length} with as many ms of notice as their own decode takes.`);

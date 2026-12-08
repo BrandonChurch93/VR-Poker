@@ -19,13 +19,19 @@
 // place). Before the trial the night itself cut 1.7 to 6.7 ms there, all under -85 dB. A stop row is the
 // night's own cut and is not counted.
 //
+// THE THIRD ROW (the lead's B3771 (2)): a row of the talk (a moment, momentId) says several lines, and its first
+// line tells which come after. Of the LATER lines of a row (the same momentId as a line no more than 20 s of
+// ticks before them), 0 are held, at x1, x4 and x10: a row's later lines are asked for at the row's start.
+// Before: 56, 27 and 51 of the three nights at x1. The first line of a row is not in this count (54, 24, 39
+// held at x1): the talk tells of it on the tick it starts.
+//
 // What is real and what is made up in the nights: pipeline/sound/lib/heldnight.mjs. The samples are the
 // shipped opus file of the line, decoded by ffmpeg. Nobody here can hear: this is a count of samples.
 // A whole night is long: each seed is one row with its own time limit, measured on the build machine.
 import { execFileSync } from "node:child_process";
 import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs module, no types
-import { heldNight } from "../pipeline/sound/lib/heldnight.mjs";
+import { heldNight, laterLines } from "../pipeline/sound/lib/heldnight.mjs";
 import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createLoader } from "../src/sound/loader";
@@ -105,6 +111,17 @@ describe("a held line of a night is played from its own first sample (B3745 (2))
             .filter((h: { samplesOver: number }) => h.samplesOver > 0);
           const total = lose.reduce((n: number, h: { samplesOver: number }) => n + h.samplesOver, 0);
           expect(total, `${said}: ${lose.length} of ${r.held.length} held lines lose samples over -45 dB; the first: ${JSON.stringify(lose.slice(0, 3))}`).toBe(0);
+        }
+      },
+      240_000,
+    );
+    it(
+      `seed ${seed}: at decode times x1, x4 and x10 no later line of a row of the talk is held (B3771 (2))`,
+      async () => {
+        const runs = await nightOf(seed);
+        for (const r of runs) {
+          const later = laterLines(r, clock.tickHz) as { id: string; tick: number; momentId: string; heldTicks: number; ticksAfterFirst: number }[];
+          expect(later.length, `seed ${seed}, decode x${r.factor}: ${later.length} later lines of a row are held; the first: ${JSON.stringify(later.slice(0, 3))}`).toBe(0);
         }
       },
       240_000,

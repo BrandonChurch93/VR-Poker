@@ -190,6 +190,31 @@ export const heldNight = async (parts, seed, factors) => {
   });
 };
 
+/**
+ * The held lines of one run that are a LATER LINE OF A ROW of the talk: the same momentId as a line before them,
+ * the lines of one saying of the row, each no more than 20 s of ticks after the one before it. A row of play "who"
+ * said by one man and then by another inside 20 s counts as one saying here.
+ */
+export const laterLines = (r, tickHz) => {
+  const lines = r.lines;
+  const under = [];
+  for (const h of r.held) {
+    if (!h.momentId) continue;
+    const i = lines.findIndex((x) => x.readAt === h.readAt && x.id === h.id);
+    let first = null;
+    let last = h;
+    for (let k = i - 1; k >= 0; k--) {
+      const x = lines[k];
+      if (x.momentId !== h.momentId) continue;
+      if (last.tick - x.tick > 20 * tickHz) break;
+      first = x;
+      last = x;
+    }
+    if (first) under.push({ id: h.id, tick: h.tick, momentId: h.momentId, heldTicks: h.heldTicks, ticksAfterFirst: h.tick - first.tick, decodeMs: h.decodeMs, noticeTicks: h.noticeTicks ?? 0 });
+  }
+  return under;
+};
+
 /** The game's parts for `heldNight`, under tsx (a tool). A test imports them itself. */
 export const partsUnderTsx = async () => {
   const { pathToFileURL } = await import("node:url");
