@@ -88,6 +88,16 @@ describe("one sound, no hole: a sliver does not count (the lead's B3641 (1))", (
     expect(shortLoud.detail).toBe("3 sounding parts; the longest silence between two is 0.500 s (allowed 0.75 s)");
   });
 
+  it("the trim of stray ticks falls where it fell: dice.floor.1's main sound ends at 0.56 s, the sliver at its tail kept, and its 4 ticks go", () => {
+    const entry = list.record.sfx.find((e: { id: string }) => e.id === "dice.floor.1");
+    const { d, checks } = oneOf(entry.row, entry.take_file);
+    const stray = audiochecks.strayTicks(d.mono, d.rate, checks) as { end: number; hole: number; ticks: unknown[] };
+    expect(stray.end).toBeCloseTo(0.56, 6);
+    expect(stray.hole).toBeCloseTo(1.16, 6);
+    expect(stray.ticks.length).toBe(4);
+    expect(checkOneKept(d.mono, d.rate, checks)[0].detail).toContain("the main sound ends at 0.56 s and 1.16 s of silence follow");
+  });
+
   it("no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed", () => {
     const entries: { id: string; row: string; take_file: string; kind: string }[] = list.record.sfx.filter((e: { kind: string }) => e.kind === "one");
     expect(entries.length).toBe(53);
