@@ -153,3 +153,31 @@ moved for any of these reads.
 On the men's builder's 27cde4d1 (agent/men-roadb-line), read once: the row reads the same 1,364 in 748; the
 whole-degree read -20 to 20 has no wrist step over 60 mm (Donnie 59.5 mm at yaw 20.0, Vince 57.7 mm at -18.9);
 `tests/men.moneyfar.test.ts` 248 of 663 at yaw 0 (84.6 mm against 83.0) and 11 at -20.
+
+## Dec 8, 2026: the 13 MB a running test file takes, and 12 folders left in /tmp (B3496, B3534, B3546 (3))
+
+MEASURED on the builder's machine, 3:36 to 3:42 AM MT, around `tests/men.salholdstands.test.ts` on a local scratch
+merge (never pushed), each folder its own `du -sm`:
+
+| folder | mid-file | at the file's end | 20 s into the next file |
+| --- | --- | --- | --- |
+| `VR-Poker/.git` | 9060 MB | 9060 | 9060 |
+| `VR-Poker` without `.git` | 5187 | 5187 | 5187 |
+| `/tmp` | 819 | 806 | 819 |
+| the sparse worktree | 481 | 481 | 481 |
+| `~/.cache` | 437 | 437 | 437 |
+| free disk | 2539 | 2551 | 2539 |
+
+`/tmp` is the one that grows: one folder a running file, `/tmp/<random name>/ssr`, 13 MB, there during the file
+and gone at its end; a new one stands 20 s into the next file. STATED, not shown here: it is vitest's store of
+the modules it turns for the run. So the free disk reads about 13 MB lower mid-file than between files, and the
+13 MB comes back at each file's end.
+
+Also MEASURED: 12 older folders of the same kind stood in `/tmp` (2 to 13 MB each, 109 MB by the sum of their
+`du`, dated Dec 5 to Dec 8), each holding `ssr` and nothing else. They were removed by name at 4:24 AM MT with
+no vitest and no node in the process list (the lead's B3534): free disk 2551 -> 2654 MB, `/tmp` 809 -> 705 MB.
+
+Why those 12 were left: UNKNOWN. No cause is named.
+
+If folders of that kind appear again: print the process list of that minute before anything else (B3546 (3)),
+and remove nothing while a run is on.
