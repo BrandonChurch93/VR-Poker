@@ -8,6 +8,7 @@
 // its system gives it (useItem), and the log is read after the tick has run.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
 import type { ItemUseAction } from "../src/shop/items";
 
 const RUN_TICKS = 60;
@@ -139,5 +140,66 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(typeof rows[0]!.key, told).toBe("string");
     expect(rows[1]!.key, told).toBe(rows[0]!.key);
     expect(rows[1]!.tick - rows[0]!.tick, told).toBeLessThanOrEqual(2);
+  });
+
+  // NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1), Dec 8, 2026: "At the night's last tick every loop of yours still
+  // running gets a stop row whose cause reads night ended"). The world's row of the sound's log has no place for a
+  // cause (src/core/world.ts, SoundEvent), so the cause is read on the shop's own hook of that row (engine.sounds).
+  /** The shop's hooks that stop `id` and say their cause. */
+  const causesOf = (shop: { readonly sounds: readonly object[] }, id: string): (string | undefined)[] =>
+    (shop.sounds as readonly { id: string; action?: string; cause?: string }[]).filter((h) => h.id === id && h.action === "stop").map((h) => h.cause);
+  const NIGHT_LOOPS: readonly (readonly [string, readonly ItemUseAction[]])[] = [
+    ["tape.hiss", [{ item: "boombox", kind: "play" }]],
+    ["ext.blast", [{ item: "extinguisher", kind: "pull_pin" }, { item: "extinguisher", kind: "squeeze", men: [] }]],
+    ["flare.burn", [{ item: "flare", kind: "strike" }]],
+  ];
+  // The night ends as the game ends it: the player leaves (the move `leave`). From that tick the game's view says
+  // the night is over (view.nightOver) and the shop takes no press and no use of the hands (its gate's nightOver,
+  // src/shop/system.ts), so nothing the player does can stop a loop any more: that is the tick the shop ends them.
+  // The happening night_ended is the dealer's, said later (MEASURED Dec 8, 2026, 4:35 AM MT: player_left on tick 91
+  // of a leave scripted on tick 90, the view's nightOver true, and no night_ended in the 600 ticks after).
+  it.each(NIGHT_LOOPS)("%s still running when the night is over (the player leaves; the game's view says nightOver): a stop row under its key on that tick, and the shop's hook says its cause: night ended (B3553 (1))", (id, starts) => {
+    const LEAVE_TICK = 90;
+    const night = startNight({ preset: "night.later", seed: 1987, script: [{ tick: LEAVE_TICK, moves: [{ do: "leave" }] }] });
+    const world = night.engine.world;
+    const tickBefore = world.tick;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    for (const use of starts) shop.useItem(use);
+    let endedOn: number | null = null;
+    for (let i = 0; i < 300; i++) {
+      night.engine.step(1);
+      if (endedOn === null && (world.game.over || world.game.view?.nightOver === true)) endedOn = world.tick - tickBefore;
+    }
+    const rows = world.sound.events.slice(logBefore).filter((e) => e.id === id).map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const causes = causesOf(shop, id);
+    const told = `the player's leave scripted on tick ${LEAVE_TICK}; the game's view said the night was over from tick ${endedOn}; in the sound's log: ${rows.map((r) => `${id} ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || `no ${id} row`}; the causes on the shop's stop hooks: ${causes.join(", ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(endedOn, told).not.toBeNull();
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(Math.abs(rows[1]!.tick - endedOn!), told).toBeLessThanOrEqual(1);
+    expect(causes, told).toEqual(["night ended"]);
+  });
+  // The night of a gag has no night_ended: it is the gag's own length (SHOP_GAGS[name].seconds, the preset's
+  // seconds), and it is played here as the sound's owner's row plays it (tests/livesound.looprows.test.ts).
+  it("the gag use.boombox.play played for its own length: tape.hiss, still running, gets a stop row under its key on the night's last tick, and the shop's hook says its cause: night ended (B3553 (1))", () => {
+    const name = "use.boombox.play";
+    const ticks = SHOP_GAGS[name]!.seconds * 60;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    const tickBefore = world.tick;
+    for (let t = 0; t < ticks; t++) night.engine.step(1);
+    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const causes = causesOf(night.set.shop.engine(), "tape.hiss");
+    const told = `the gag's night is ${ticks} ticks; in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no tape.hiss row"}; the causes on the shop's stop hooks: ${causes.join(", ") || "none"}; world.shop.boomboxPlaying at the end: ${world.shop.boomboxPlaying}`;
+    console.log(`MEASURED ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    // The row's own bar: on the last tick, not before it (the tape is to be heard for the whole of the gag).
+    expect(ticks - rows[1]!.tick, told).toBeGreaterThanOrEqual(0);
+    expect(ticks - rows[1]!.tick, told).toBeLessThanOrEqual(1);
+    expect(causes, told).toEqual(["night ended"]);
   });
 });

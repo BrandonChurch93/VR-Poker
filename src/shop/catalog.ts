@@ -44,6 +44,12 @@ export interface ShopSoundHook {
   readonly key?: string;
   /** True: it plays round until a "stop" row under the same key (SoundEvent.loop, src/core/world.ts). A looped row carries a key. */
   readonly loop?: boolean;
+  /**
+   * Why a stop row was written, where the shop says it: "night ended" on the stop rows of the loops that were
+   * still running when the night was over (the lead's B3553 (1)). The shop's own; the world's row of the sound's
+   * log (SoundEvent, src/core/world.ts) has no place for it and gets the stop row under the key.
+   */
+  readonly cause?: "night ended";
 }
 
 export interface RaisedShopEvent {

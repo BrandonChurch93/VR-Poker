@@ -676,6 +676,34 @@ export class ShopEngine {
     return cooled;
   }
 
+  /**
+   * NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1), Dec 8, 2026: "At the night's last tick every loop of yours still
+   * running gets a stop row whose cause reads night ended"). Every looped voice of the shop that still sounds is
+   * stopped under its key, and each of those hooks says its cause. Asked by the shop's system (src/shop/system.ts)
+   * on every tick the night is over, and on the last tick of a gag's own length. The boombox stops as a tape that
+   * has run out (the tape and its hiss together, the radio back); the extinguisher is let go of; the clippers'
+   * buzz and cut, the flare's burn and the spray's stream end. Nothing else of the night is changed.
+   */
+  onNightEnd(): void {
+    const from = this.sounds.length;
+    const room = this.recovery.room;
+    if (room.boomboxPlaying) {
+      this.sounds.push({ id: this.config.music.tape.id, tick: this.tick, source: "boombox", kind: "music", action: "stop", key: "boombox.tape" });
+      this.sounds.push({ id: "tape.hiss", tick: this.tick, source: "boombox", action: "stop", key: "boombox.hiss" });
+      room.boomboxPlaying = false;
+      room.radioDucked = false;
+    }
+    if (room.extinguisherBlasting) {
+      this.sounds.push({ id: "ext.blast", tick: this.tick, source: "extinguisher", action: "stop", key: "ext.blast" });
+      room.extinguisherBlasting = false;
+    }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
+    for (let i = from; i < this.sounds.length; i++) this.sounds[i] = { ...this.sounds[i]!, cause: "night ended" };
+  }
+
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
     if (this.recovery.room.boomboxPlaying) {

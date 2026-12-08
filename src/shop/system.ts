@@ -458,7 +458,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let heardThrows = new Set<string>();
   let workMemory = newWorkMemory();
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
-  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  // `endsAt`: the last tick of the gag's own length (SHOP_GAGS[name].seconds from its first tick), the night's last
+  // tick for the shop's loops (the lead's B3553 (1)); null until the gag's first tick.
+  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null; endsAt: number | null } | null = null;
   let touch: CardTouchReader = createCardTouchReader(baseConfig);
   const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
     const out: string[] = [];
@@ -540,7 +542,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     gives,
     playGag(name: string): boolean {
       if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
-      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
+      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null, endsAt: null };
       return true;
     },
     gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
@@ -656,6 +658,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Step serve queue and recovery aligned with engine tick.
       engine.step(gate);
+
+      // NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1)). The night is over for the shop from the tick its gate
+      // reads it over (the game's view: a leave, a bust, the keys' hand; no press and no use of the hands is taken
+      // from then on, so nothing the player does could stop a loop any more). A gag's night has no such end: it is
+      // the gag's own length, and its last tick ends the loops the gag left running.
+      if (gag !== null && gag.endsAt === null) gag.endsAt = safeTick + Math.round(SHOP_GAGS[gag.name].seconds * engine.config.clock.tickHz) - 1;
+      if (gate.nightOver || (gag !== null && safeTick === gag.endsAt)) engine.onNightEnd();
 
       // Take up the events raised before or during this tick. The game is given them on the next tick.
       dispatchNewEvents(safeTick);
