@@ -418,6 +418,99 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     atEveryHeight("leaning", LEANING);
   }, 60000);
 
+  // DIFFERENCE 1 (the lead's B2950 (1), B2970 (4)): A THING HELD IN THE PLAYER'S HAND AGAINST HIS DRAWN HEAD.
+  // What the hand holds is kept out of every solid (things.ts, keepOut). To a held thing a man was his post at
+  // every height: it could stand in a leaning head, and was kept out of the air over and beside an upright one.
+  // With his head said, over his shoulders he is his head alone, to a held thing as to a free one.
+  const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
+  /** The thing is taken in the right hand at `from`, the hand goes to `to` 20 mm a tick and stays 10 ticks: where the thing is then. */
+  const carried = (kind: string, d: Drawn, from: Vec3, to: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t: Thing = makeThing(world.things, kind, [0.2, TABLE.feltY + kindOf(kind).size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+    step(5);
+    const o = HAND.gripOffset;
+    const hand = (at: readonly number[]) => {
+      world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    hand(from);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const n = Math.max(1, Math.ceil(far3(from, to) / 0.02));
+    let most = 0;
+    let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    for (let i = 1; i <= n; i++) {
+      hand([from[0] + ((to[0] - from[0]) * i) / n, from[1] + ((to[1] - from[1]) * i) / n, from[2] + ((to[2] - from[2]) * i) / n]);
+      step(1);
+      most = Math.max(most, far3(t.p, was));
+      was = [t.p[0], t.p[1], t.p[2]];
+    }
+    step(10);
+    const r = radiusOf(t);
+    const half = halfOf(t);
+    const off = far3(t.p, to);
+    const flatOff = Math.sqrt((t.p[0] - to[0]) ** 2 + (t.p[2] - to[2]) ** 2);
+    const gap = gapTo(d, t.p, r, half).gap;
+    const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+    // Is its middle in his head: in the head's own axes.
+    const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+    const inHead = (own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2 < 1;
+    return { off, flatOff, gap, inHead, seat, r, most, line: `${kind} (radius ${r.toFixed(3)}, half height ${half.toFixed(3)} m): the hand at (${to.map((v) => v.toFixed(3)).join(", ")}), the thing at (${t.p.map((v) => v.toFixed(3)).join(", ")}), ${(off * 1000).toFixed(1)} mm from the hand (${(flatOff * 1000).toFixed(1)} mm seen from above); its middle ${inHead ? "IN his head" : "outside his head"}, the head's skin ${(Math.abs(gap) * 1000).toFixed(1)} mm ${gap < 0 ? "into it" : "from it"}; ${(seat * 1000).toFixed(1)} mm from his seat's axis; its largest step in a tick on the way ${(most * 1000).toFixed(1)} mm` };
+  };
+  const HELD = ["camera", "quarters"] as const;
+  const OVER_FELT: Vec3 = [-0.2, 1.3, 0.25];
+  const heldRow = (said: string, d: Drawn, to: (r: number, half: number) => Vec3, bar: (got: ReturnType<typeof carried>, kind: string) => void) => {
+    const lines: string[] = [];
+    const bars: (() => void)[] = [];
+    for (const kind of HELD) {
+      const got = carried(kind, d, OVER_FELT, to(kindOf(kind).size[0] / 2, kindOf(kind).size[1] / 2));
+      lines.push(got.line);
+      bars.push(() => bar(got, kind));
+    }
+    console.log(`MEASURED held in the right hand and carried from over the felt, ${said}:\n  ${lines.join("\n  ")}`);
+    for (const b of bars) b();
+  };
+  it("held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm", () => {
+    for (const [name, d] of [["leaning", LEANING], ["upright", UPRIGHT]] as const) {
+      heldRow(`to the middle of Vince's drawn head ${name}`, d, () => [d.p[0], d.p[1], d.p[2]], (got, kind) => {
+        expect(got.inHead, `${name}, ${kind}: its middle in his head`).toBe(false);
+        expect(Math.abs(got.gap), `${name}, ${kind}: its gap to the head's skin`).toBeLessThanOrEqual(0.01);
+      });
+    }
+  }, 60000);
+  it("held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm", () => {
+    heldRow("to 1.9 m over Vince's seat's axis, his drawn head upright", UPRIGHT, () => [SEAT[0], 1.9, SEAT[1]], (got, kind) => {
+      expect(got.off, `over his head, ${kind}: from the hand`).toBeLessThanOrEqual(0.001);
+    });
+    heldRow("to beside his temple, 20 mm clear of the skin, his drawn head upright", UPRIGHT, (r) => [SEAT[0], UPRIGHT.p[1], SEAT[1] + HALF[0] + r + 0.02], (got, kind) => {
+      expect(got.off, `beside his temple, ${kind}: from the hand`).toBeLessThanOrEqual(0.001);
+    });
+  }, 60000);
+  it("pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side", () => {
+    const top = gapTo(UPRIGHT, [0, 9, 0], 0, 0).high;
+    heldRow("down to 30 mm into the crown of Vince's drawn head, upright", UPRIGHT, (_r, half) => [SEAT[0], top + half - 0.03, SEAT[1]], (got, kind) => {
+      expect(got.flatOff, `${kind}: from the hand, seen from above`).toBeLessThanOrEqual(0.001);
+      expect(got.inHead, `${kind}: its middle in his head`).toBe(false);
+      expect(Math.abs(got.gap), `${kind}: its gap to the head's skin`).toBeLessThanOrEqual(0.01);
+    });
+  }, 60000);
+  it("under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm", () => {
+    heldRow("to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright", UPRIGHT, () => [SEAT[0] + 0.1, 0.9, SEAT[1]], (got, kind) => {
+      expect(Math.abs(got.seat - SEATS.Vince.solidRadius - got.r), `${kind}: from his post and its own radius`).toBeLessThanOrEqual(0.001);
+    });
+  }, 60000);
+
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     for (let i = 0; i < 200; i++) n.engine.step(1);
