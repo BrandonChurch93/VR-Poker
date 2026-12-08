@@ -27,7 +27,7 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
-import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceNear } from "../src/scenes/table/letgo";
+import { AHEAD_TALLY, LET_GO_TRIAL, SEARCH_TALLY, freeGridPlaceByRows, freeGridPlaceNear } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -479,5 +479,31 @@ describe("the search for a free place on the felt (B3172, 3)", () => {
     expect(got.length, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
     expect(given, "searches that gave a place").toBeGreaterThan(got.length / 2);
     expect(over, "searches that worked out more cells than the square").toBe(0);
+  });
+  it("every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none", () => {
+    const { world } = night();
+    const list = world.things.list;
+    let read = 0;
+    let none = 0;
+    let differ = 0;
+    let first = "";
+    for (const kind of ["glass", "keys", "roll", "house_card"]) {
+      const t = list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You"));
+      if (!t) continue;
+      // Asked from on the felt, and from beyond it (a thing on the floor, 1.3 m and 2.5 m out).
+      for (const way of WAYS) for (const near of [...ASKED, [1.3, 0.2], [-0.4, -2.5], [0.6, 0.6]] as [number, number][]) {
+        const a = freeGridPlaceNear(list, t, t.q, near, way.most, way.may);
+        const b = freeGridPlaceByRows(list, t, t.q, near, way.most, way.may);
+        read++;
+        if (!b) none++;
+        if ((a === null) !== (b === null) || (a && b && (a[0] !== b[0] || a[1] !== b[1]))) {
+          differ++;
+          if (!first) first = `${kind}, ${way.name}, asked (${near.join(", ")}): ${a ? a.join(", ") : "none"} against ${b ? b.join(", ") : "none"}`;
+        }
+      }
+    }
+    console.log(`MEASURED the search in rings against the whole grid in order: ${read} searches, ${none} with no place by either, ${differ} differ${first ? `, the first: ${first}` : ""}`);
+    expect(read, "searches").toBeGreaterThanOrEqual(4 * 3 * 50);
+    expect(differ, "searches whose place differs").toBe(0);
   });
 });

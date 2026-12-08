@@ -838,8 +838,61 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
 };
 /** Counted for the rows: the grid's cells whose distance from the asked place a search for a free place worked out. */
 export const SEARCH_TALLY = { cells: 0 };
-/** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
+/**
+ * The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM
+ * (and a little) clear of everything; of equally near cells the first in x, then z.
+ *
+ * The grid's cells are read in square rings out from the asked place, so a near free cell ends the search
+ * (the lead's B3172 (3), Dec 7, 2026). A cell of ring k is no nearer the asked place than (k - 1) cells, so no
+ * ring past the nearest free cell found (or past `mostM`) is read. The place given is the one the whole grid
+ * laid out and put in order gave (freeGridPlaceByRows).
+ */
 export const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+  const blockers = blockersOf(list, false, new Set([t.id]));
+  const base = footprintOf(ghostAt(t, [0, 0], q));
+  let r = 0;
+  for (const p of base) r = Math.max(r, hyp2(p[0], p[1]));
+  const want = LANDING.clearM + 0.0005;
+  const g = LET_GO.gridM;
+  const n = Math.ceil(TABLE.feltRadius / g);
+  const cx = Math.round(near[0] / g);
+  const cz = Math.round(near[1] / g);
+  if (!Number.isFinite(cx) || !Number.isFinite(cz)) return null;
+  let least = Infinity;
+  let bx = 0;
+  let bz = 0;
+  // The first ring that reaches the grid, and the last that has a cell of it.
+  const first = Math.max(0, Math.abs(cx) - n, Math.abs(cz) - n);
+  const last = n + Math.max(Math.abs(cx), Math.abs(cz));
+  for (let k = first; k <= last && (k - 1) * g <= least && (k - 1) * g <= mostM; k++) {
+    const x0 = Math.max(cx - k, -n);
+    const x1 = Math.min(cx + k, n);
+    for (let ix = x0; ix <= x1; ix++) {
+      const edge = ix === cx - k || ix === cx + k;
+      for (let iz = cz - k; iz <= cz + k; iz += edge || k === 0 ? 1 : 2 * k) {
+        if (iz < -n || iz > n) continue;
+        const x = ix * g;
+        const z = iz * g;
+        const d = hyp2(x - near[0], z - near[1]);
+        SEARCH_TALLY.cells++;
+        if (d > mostM || d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
+        if (!onFelt(x, z, r)) continue;
+        if (may && !may(x, z)) continue;
+        const poly = base.map((p): Flat => [p[0] + x, p[1] + z]);
+        if (leastGapTo(poly, [x, z], r, blockers, want) < want) continue;
+        least = d;
+        bx = ix;
+        bz = iz;
+      }
+    }
+  }
+  return least < Infinity ? [bx * g, bz * g] : null;
+};
+/**
+ * The search as it was, by the whole grid laid out and put in order (nearest first; of equally near cells the
+ * first in x, then z). Called by nothing in the night: the row reads freeGridPlaceNear against it.
+ */
+export const freeGridPlaceByRows = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
