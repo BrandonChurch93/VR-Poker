@@ -36,7 +36,8 @@ export interface HeadSteps {
   /**
    * In the axes of the bone `head` (he looks down +z, +y is up, +x is his left at the file's rest): the middle and
    * the three half sizes of the box of the head file's skin, the neck's skirt left out, made from the FILM head
-   * (the rough head's box is its own; the row says how far it stands off); and the point between his eyes.
+   * (the rough head's box is its own; the row says how far it stands off; the half size in z is the skull's, see
+   * HeadBox.halfM); and the point between his eyes.
    */
   middleOwn: P3;
   halfM: P3;
@@ -69,6 +70,13 @@ const r6 = (n: number): number => Math.round(n * 1e6) / 1e6;
 /** The head's skin's box, in the axes of the bone `head`: its middle and its three half sizes. */
 export interface HeadBox {
   middleOwn: P3;
+  /**
+   * Across and up: the box's half sizes. Deep (z): half the depth of the skin at and above the eyes' height, the
+   * skull's, and not the whole box's, which the nose's tip makes. The lead's B2948 holds the slice's ellipsoid
+   * within 20 mm of the drawn skin at the brow: with the whole box's depth (199.5 mm) it stood 23.5 to 26.3 mm
+   * before the brow (MEASURED Dec 7, 2026, tests/scene.sal.head-slice.test.ts, both tiers, seeds 2, 1987, 3).
+   * The middle stays the whole box's, so the nose's tip stands outside the ellipsoid.
+   */
   halfM: P3;
 }
 /**
@@ -92,6 +100,16 @@ export const headBoxOf = (man: BuiltSal): HeadBox => {
   const box = new THREE.Box3().setFromPoints(points.length > 0 ? points : all);
   const middle = box.getCenter(new THREE.Vector3());
   const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  // The depth is the skull's: the skin at and above the eyes' height, the nose left out (see HeadBox.halfM).
+  const eyesY = man.head.eyes
+    .left!.getWorldPosition(new THREE.Vector3())
+    .add(man.head.eyes.right!.getWorldPosition(new THREE.Vector3()))
+    .multiplyScalar(0.5)
+    .applyMatrix4(back).y;
+  const skull = new THREE.Box3().setFromPoints(
+    (points.length > 0 ? points : all).filter((p) => p.y >= eyesY),
+  );
+  if (!skull.isEmpty()) half.z = skull.getSize(new THREE.Vector3()).z * 0.5;
   return {
     middleOwn: [r4(middle.x), r4(middle.y), r4(middle.z)],
     halfM: [r4(half.x), r4(half.y), r4(half.z)],

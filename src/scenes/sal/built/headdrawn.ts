@@ -315,7 +315,11 @@ export interface HeadDrawn {
   p: Vec3;
   /** The drawn head's turn in the room (x, y, z, w): his head's own axes (+z his forward, +y up, +x his left) laid by it. */
   q: [number, number, number, number];
-  /** The three half sizes of the skin's box in the head's own axes, read once from the head's file (headsteps.json). */
+  /**
+   * The ellipsoid's three half sizes along the head's own axes, read once from the head's file (headsteps.json):
+   * the skin's box's across and up, and in z half the depth of the skull (the skin at and above the eyes; the
+   * nose's tip stands outside), so that it stands within 20 mm of the skin at the brow and the nape (B2948).
+   */
   halfM: Vec3;
   /** The least of the three, for a reader that wants a ball. */
   radiusM: number;

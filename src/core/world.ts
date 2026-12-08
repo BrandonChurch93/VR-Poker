@@ -410,7 +410,9 @@ export interface ManState {
    * Where his head is DRAWN (the lead's B2923 (3) and B2948, Dec 7, 2026), room space, metres. `p`: the middle of
    * the box of the skin of the head the built man is drawn with on this tick (the neck's skirt left out). `q`: that
    * head's turn (x, y, z, w), laying its own axes (+z his forward, +y up, +x his left). `halfM`: the three half
-   * sizes of the skin's box in those axes, read once from the head's file. `radiusM`: the least of the three, for
+   * sizes, along those axes, of the ellipsoid about `p` that stands within 20 mm of the drawn skin at the crown,
+   * the temples, the brow and the nape (the skin's box's across and up; in z the skull's, the nose's tip left
+   * outside), read once from the head's file. `radiusM`: the least of the three, for
    * a reader that wants a ball. `next` (the lead's B2972 (2)): `p` and `q` of the same sum asked for the tick
    * after, from this tick's state: a system that steps before the men (the hands, the table) reads on its step
    * to tick t the slice of tick t - 1, and `next` there is his head as it is drawn on tick t (but for a tick on
