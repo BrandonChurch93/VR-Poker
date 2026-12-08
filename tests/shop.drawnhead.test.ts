@@ -2,7 +2,7 @@
 // the drawn head (a touch at the drawn head's surface is said within 10 mm)").
 //
 // Why. Every touch zone the shop has on a man's head is aimed from world.men.<man>.head (src/shop/hears.ts,
-// touchesHeard: which man a bare hand is on, by HEAD_TOUCH_M of it; and the heights that part crown, cheek and
+// touchesHeard: which man a bare hand is on, by the stand-in ball of it then (HEAD_TOUCH_M, gone since B3339); and the heights that part crown, cheek and
 // pat, from its y). Sal's second measured that world.men.Sal.head does not stand on Sal's head as drawn (the
 // lead's B2932: a mean 257 mm on rough and 183 mm on film, night.later seed 1987, ticks 1 to 400; his measure,
 // not made again here). So a hand laid on the head the player sees is not on the head the shop hears.
