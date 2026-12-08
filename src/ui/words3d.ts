@@ -29,6 +29,7 @@ import { ui } from "./tuning";
 import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
 import { watchSeat } from "../hands/watch-seat";
 import { buildWatch3D } from "./watch3d";
+import { decodePngRgba, registerPortraitLoader } from "./portraits-defer";
 
 const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
   const [qx, qy, qz, qw] = q;
@@ -316,33 +317,60 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   // Load built-head portrait renders for all three men (Sal, Vince, Donnie) when running in a browser.
   // All three are rendered by one studio script (tools/render-portraits.mjs) with identical framing,
   // ground, and lighting and zero second grading (B401 item 2).
-  const portraitLoads: Promise<void>[] = [];
-  if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
-    const loadPortrait = (man: string, url: string) =>
-      new Promise<void>((resolve) => {
-        const done = () => resolve();
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          const cvs = document.createElement("canvas");
-          cvs.width = img.naturalWidth || img.width;
-          cvs.height = img.naturalHeight || img.height;
-          const g = cvs.getContext("2d");
-          if (g && cvs.width > 0 && cvs.height > 0) {
-            g.drawImage(img, 0, 0);
-            const im = g.getImageData(0, 0, cvs.width, cvs.height);
-            setFace(man, { width: cvs.width, height: cvs.height, data: im.data });
+  // B3198 (2): In live mode, defer portrait requests until after firstDrawEnd; portraitsButtonReady()
+  // still gates Sit down so all three built-head portraits are in place before any caption is drawn.
+  const startPortraits = (): Promise<void> => {
+    const portraitLoads: Promise<void>[] = [];
+    if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
+      const loadPortrait = (man: string, url: string) =>
+        new Promise<void>((resolve) => {
+          const done = () => resolve();
+          const loadFromSrc = (src: string, revoke?: string) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+              const cvs = document.createElement("canvas");
+              cvs.width = img.naturalWidth || img.width;
+              cvs.height = img.naturalHeight || img.height;
+              const g = cvs.getContext("2d", { willReadFrequently: true });
+              if (g && cvs.width > 0 && cvs.height > 0) {
+                g.drawImage(img, 0, 0);
+                const im = g.getImageData(0, 0, cvs.width, cvs.height);
+                setFace(man, { width: cvs.width, height: cvs.height, data: im.data });
+              }
+              if (revoke) URL.revokeObjectURL(revoke);
+              done();
+            };
+            img.onerror = () => {
+              if (revoke) URL.revokeObjectURL(revoke);
+              done();
+            };
+            img.src = src;
+          };
+          if (typeof fetch === "function" && typeof DecompressionStream !== "undefined") {
+            fetch(url, { priority: "high" } as RequestInit)
+              .then((res) => (res.ok ? res.arrayBuffer() : null))
+              .then((buf) => (buf ? decodePngRgba(buf) : null))
+              .then((pic) => {
+                if (pic) {
+                  setFace(man, pic);
+                  done();
+                } else {
+                  loadFromSrc(url);
+                }
+              })
+              .catch(() => loadFromSrc(url));
+          } else {
+            loadFromSrc(url);
           }
-          done();
-        };
-        img.onerror = done;
-        img.src = url;
-      });
-    portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
-    portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
-    portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
-  }
-  const ready = Promise.all(portraitLoads).then(() => undefined);
+        });
+      portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+      portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
+      portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
+    }
+    return Promise.all(portraitLoads).then(() => undefined);
+  };
+  const ready = registerPortraitLoader(startPortraits) ? Promise.resolve() : startPortraits();
 
   const watch3d = roughBatch ? null : buildWatch3D(stage, ctx);
 
