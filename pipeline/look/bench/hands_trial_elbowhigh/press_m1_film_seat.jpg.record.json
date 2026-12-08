@@ -1,0 +1,114 @@
+{
+ "made": "Dec 8, 2026, 10:20 AM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "71eb9fa6ca71d7c030c864360f7ef691eb136349",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "pageFlagReach": "handsReach=1 (the unit's reach flag: the drawn shoulder goes with the player's head)",
+ "what": "the right wrist led by scripted inputs to a pat on world.men.Sal.headDrawn's ellipsoid (pat:30:30:-30:20: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it); one still from the eyes in the seat",
+ "tier": "film",
+ "preset": "night.later",
+ "seed": 1987,
+ "man": "Sal",
+ "format": "1360x765",
+ "pressed": {
+  "place": "pat:30:30:-30:20",
+  "tick": 420,
+  "ticksLed": 20,
+  "ticksHeld": 399,
+  "pressedInsideM": 0.03,
+  "headDrawn": {
+   "p": [
+    -0.003364989763992519,
+    1.176147396332648,
+    -0.6450213140422332
+   ],
+   "q": [
+    0.19191220546393908,
+    0.000910070333826499,
+    -0.0001779616159976018,
+    0.9814116595474182
+   ],
+   "halfM": [
+    0.1643,
+    0.2429,
+    0.1821
+   ]
+  },
+  "askedWrist": [
+   0.07800439130794048,
+   1.2544922159921648,
+   -0.45064587525848954
+  ],
+  "askedWristTurn": [
+   0.6379769604268616,
+   0.15705188129224912,
+   -0.2538988665680705,
+   0.7098277749584874
+  ],
+  "rightWrist": [
+   0.0781894,
+   1.2545277,
+   -0.4503304
+  ],
+  "rightWristTurn": [
+   0.637977,
+   0.1570519,
+   -0.2538989,
+   0.7098278
+  ],
+  "pat": {
+   "fwdDeg": 30,
+   "sideDeg": 30,
+   "turnDeg": -30,
+   "heelDeg": 20
+  },
+  "wristFromAskedM": 0.0003674397497123133,
+  "heldBackBy": {
+   "man": "Sal",
+   "part": "face",
+   "speed": 0.6626354,
+   "hand": "open"
+  },
+  "skinOnTheLine": [
+   0.07038343147833868,
+   1.3197609759332043,
+   -0.4988449270346923
+  ],
+  "closeCamera": {
+   "place": [
+    -0.19432404425992245,
+    1.1371738384379553,
+    -0.18405628443529842
+   ],
+   "aim": [
+    0.07038343147833868,
+    1.3197609759332043,
+    -0.4988449270346923
+   ],
+   "fieldOfViewDegrees": 40
+  },
+  "roundCamera": {
+   "place": [
+    -0.19149902445887546,
+    1.6856208475034822,
+    -0.5068532756080811
+   ],
+   "aim": [
+    0.07038343147833868,
+    1.3197609759332043,
+    -0.4988449270346923
+   ],
+   "fieldOfViewDegrees": 40
+  }
+ }
+}
