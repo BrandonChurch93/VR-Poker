@@ -16,8 +16,12 @@
 //      from the film head's file), carried by the head's bone.
 // What it leaves out, and so how near it stands, is held by tests/scene.sal.head-slice.test.ts against the
 // drawn man on both tiers; nothing here is a claim of more than that row.
-import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
-import type { ManState, Vec3 } from "../../../core/world";
+import {
+  clockNumbers,
+  config,
+  type ShowcaseConfig,
+} from "../../../core/config";
+import type { ManState, ShopServe, Thing, Vec3 } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
 import { liveOf } from "../../../faces/live";
 import type { Face, FaceWorld, Seat } from "../../../faces/types";
@@ -33,6 +37,11 @@ import { salSipGlassRow } from "../../table/glass";
 import { kindOf as thingKindOf } from "../../table/kinds";
 import { START_FILL } from "../../table/setup";
 import { SAL } from "../character";
+import {
+  headRead,
+  type HeadDrawnRead,
+  type HeadDrawnSize,
+} from "../puppet/drawnhead";
 import { faceBodyOf, frameOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
@@ -47,6 +56,7 @@ import {
   type SipLipsRow,
 } from "./plan";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
+import { MAX_SERVE_LEAN_RAD, servePlanAt } from "./serve";
 
 type Q = [number, number, number, number];
 const STEP = 13;
@@ -164,6 +174,7 @@ export type HeadDrawnWorld = Readonly<FaceWorld> & {
       data?: Readonly<Record<string, unknown>>;
     }[];
   };
+  shop?: { serve?: Readonly<ShopServe> | null };
 };
 /** Radians the sip tips the head back at this pose; 0 where the drawer's rig does nothing. */
 export const sipHeadBackOf = (world: HeadDrawnWorld, p: Now): number => {
@@ -203,6 +214,73 @@ const mixRows = (from: number[], to: number[], w: number): number[] => {
     out.push(from[i]! + (sign * to[i]! - from[i]!) * w);
   return out;
 };
+// --- THE SERVE'S LEAN (the lead's B3096, Dec 7, 2026) ---
+//
+// While the shop's serve is under way and his action is "serve", the drawer leans his trunk forward about the bone
+// spine_1 (./serve.ts `applyLean`: about the room's +x by the serve's plan's `leanRad`, 25 degrees at the most),
+// after his action's pose and before the face player is asked, so his head goes with his trunk and his look is
+// taken from where his eyes then are. MEASURED before it was summed here (tests/scene.sal.head-serve.test.ts,
+// night.later seed 1987, Buy for the clippers): p stood up to 267.4 mm from the drawn skin's middle.
+//
+// The plan is ./serve.ts `servePlanAt` itself, asked with what the drawer gives it: the serve of the world, the
+// world's things, the tick, and his two shoulders as his pose leaves them with his collar bones at rest
+// (headsteps.json `shoulders`, 6 numbers a step, mixed as the pose is mixed) and his palm's reach (`palmReachM`).
+// The lean of the drawer's take-off (./takeoff.ts, a thing taken back off the table) is NOT summed: its plan keeps
+// a state of its own from draw to draw, which no sum of the world alone can have.
+const SHOULDERS = headSteps.shoulders as Readonly<
+  Record<string, readonly number[]>
+>;
+const SPINE_1 = headSteps.spine1Own as Vec3;
+const shouldersOf = (p: Now): number[] => {
+  const all = SHOULDERS[p.name] ?? SHOULDERS[Object.keys(SHOULDERS)[0]!]!;
+  const most = all.length / 6 - 1;
+  const at = Math.max(0, Math.min(most, Number.isFinite(p.step) ? p.step : 0));
+  const lo = Math.floor(at);
+  const hi = Math.min(most, lo + 1);
+  const u = at - lo;
+  const out: number[] = [];
+  for (let i = 0; i < 6; i++)
+    out.push(all[lo * 6 + i]! + (all[hi * 6 + i]! - all[lo * 6 + i]!) * u);
+  return out;
+};
+/** Radians the serve leans him on this tick; 0 where the drawer does not lean him. */
+export const serveLeanOf = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  plan: Plan,
+  toRoom: (v: Vec3) => Vec3,
+): number => {
+  const serve =
+    world.men.Sal.action === "serve" ? (world.shop?.serve ?? null) : null;
+  if (!serve) return 0;
+  let arms = shouldersOf(plan.now);
+  if (plan.base && plan.chain.length > 0) {
+    arms = shouldersOf(plan.base);
+    for (let bi = plan.chain.length - 1; bi >= 0; bi--) {
+      const seg = plan.chain[bi]!;
+      const to = shouldersOf(seg.pose);
+      arms = arms.map((v, i) => v + (to[i]! - v) * seg.weight);
+    }
+  }
+  const safeTick = Number.isFinite(tick)
+    ? Math.max(-1_000_000, Math.min(1_000_000_000, tick))
+    : 0;
+  const served = servePlanAt(
+    serve,
+    world.things?.list as readonly Thing[] | undefined,
+    safeTick,
+    c,
+    {
+      L: toRoom([arms[0]!, arms[1]!, arms[2]!]),
+      R: toRoom([arms[3]!, arms[4]!, arms[5]!]),
+    },
+    headSteps.palmReachM,
+  );
+  if (!served) return 0;
+  return Math.max(0, Math.min(MAX_SERVE_LEAN_RAD, served.leanRad));
+};
+
 const FIRST = headSteps.poses.first as Readonly<Record<string, number>>;
 const SAME = headSteps.poses.same as unknown as Readonly<
   Record<string, readonly (readonly [number, number])[]>
@@ -413,16 +491,27 @@ const laidAt = (
       shoulderLook += (shoulderLookOf(seg.pose) - shoulderLook) * seg.weight;
     }
   }
-  const C: Vec3 = [row[0]!, row[1]!, row[2]!];
-  const N: Vec3 = [row[3]!, row[4]!, row[5]!];
-  const H: Vec3 = [row[6]!, row[7]!, row[8]!];
+  let C: Vec3 = [row[0]!, row[1]!, row[2]!];
+  let N: Vec3 = [row[3]!, row[4]!, row[5]!];
+  let H: Vec3 = [row[6]!, row[7]!, row[8]!];
   const len = Math.hypot(row[9]!, row[10]!, row[11]!, row[12]!) || 1;
-  const Qh: Q = [row[9]! / len, row[10]! / len, row[11]! / len, row[12]! / len];
+  let Qh: Q = [row[9]! / len, row[10]! / len, row[11]! / len, row[12]! / len];
   // The seat: where he sits and which way he faces, as `seatSal` lays the built man.
   const fr = frameOf("Sal", c);
   const seatTurn = qAbout(UP, Math.atan2(fr.f[0], fr.f[2]));
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
+  // The serve's lean, before the face player is asked (see above): about spine_1, about the room's +x.
+  const lean = serveLeanOf(world, tick, c, plan, toRoom);
+  if (lean > 1e-5) {
+    const about = qAbout(qTurn(qBack(seatTurn), [1, 0, 0]), lean);
+    const leaned = (v: Vec3): Vec3 =>
+      add(SPINE_1, qTurn(about, sub(v, SPINE_1)));
+    C = leaned(C);
+    N = leaned(N);
+    H = leaned(H);
+    Qh = qMul(about, Qh);
+  }
   const bare = qMul(Qh, HEAD_REST_BACK);
   const seat: Seat = {
     eyes: toRoom(add(H, qTurn(Qh, EYES))),
@@ -674,115 +763,55 @@ export const headDrawnNextAt = (
   );
 };
 
-// ---- THE SUM AS THE SYSTEM ASKS IT: whole twice a step of his body, laid straight between ----
+// ---- THE SUM AS IT IS READ: made when asked, kept for the tick (the lead's B3088 (2), Dec 7, 2026) ----
 //
-// MEASURED Dec 7, 2026 on the commit before this (23c4796a), where the system asked `headDrawnAt` and
-// `headDrawnNextAt` whole on every tick: his slice cost 0.27 ms a tick of a night's 0.42 (startNight
-// "night.first", seed 2, by autoplay, 30,000 ticks; 0.15 with the slice not written). STATED by the shop's
-// builder: his three whole-night rows read 40.4 to 42.8 s against their 30 s limit, 16.2 to 17.6 s without it.
-//
-// What his head does (MEASURED, night.later): his body steps at config.clock.puppetStepHz, counted from his
-// action's start, and stands between; the face player's turn of his head moves on every tick while his look
-// shifts and stands otherwise, and where his eyes are steps with his body. So over one step of his body, from its
-// first tick `a` to its last `e`, his head moves by the face alone, a little and nearly straight; from `e` to the
-// next step's first tick it may jump.
-//
-// Tried first and seen red on tests/scene.sal.head-slice.test.ts (6:17 to 6:32 PM MT): the face player's turn
-// asked once a step and laid straight to the next step (p 15.4 mm from the drawn head on one tick, against 15:
-// the jump is spread over the step); the same held (21.9 to 25.4 mm on 14 to 25 ticks a night: a look's shift is
-// not followed); whole on every tick his head moves and nothing on the ticks it stands (the rows green, but it
-// stands on 13% of a night's ticks).
-//
-// So: on the last tick of a step the head is summed whole twice, for the first tick of the next step (as
-// `headDrawnNextAt` does it) and for that step's last tick (asked ahead, from the state as it stands); on the
-// ticks between, `next` is laid straight between those two and nothing is summed. The two ride in the slice
-// (`carry`: a, the tick after e, p and q at a, p and q at e), so the sum stays a function of the world alone. A
-// step ends early at an end his state names (his action's, his look's, his line's); `next` summed across such an
-// end gives no carry, so the tick after is summed whole, as is any tick his own state changes on
-// (src/scenes/sal/puppet/drawnhead.ts). tests/scene.sal.head-cost.test.ts counts the asks;
-// tests/scene.sal.head-slice.test.ts holds what is written against the drawn head, with its bars as they were.
-export type HeadCarry = readonly number[];
-/** The first end his state names after `tick` (his action's, his look's, his line's), or Infinity. */
-const endAfter = (world: HeadDrawnWorld, tick: number): number => {
-  const s = world.men.Sal as HeadDrawnWorld["men"]["Sal"] & {
-    faceLineUntil?: number;
-  };
-  let end = Infinity;
-  for (const e of [s.actionUntil, s.lookUntil, s.lineUntil, s.faceLineUntil])
-    if (typeof e === "number" && e > tick && e < end) end = e;
-  return end;
+// His system does not write this sum: src/scenes/sal/puppet/drawnhead.ts lays a read on world.men.Sal, and the
+// sum is made the first time something reads it in a tick. MEASURED on the commits before, where it was written:
+// whole on every tick it cost 0.27 ms a tick of a night's 0.42 (23c4796a); summed twice a step of his body and
+// laid straight between (c6beddd5), tests/table.dealjoin.test.ts 82.1 s against 59.6 s with no slice, and what
+// was written stood 3.6 to 5.8 mm from the whole sum of its tick.
+
+/** The sizes of his head's box: the same on every tick. */
+export const HEAD_DRAWN_SIZE: HeadDrawnSize = {
+  halfM: [HALF[0], HALF[1], HALF[2]],
+  radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
 };
-/** The tick after the last tick of the step of his body that `from` is in, or the named end if that is sooner. */
-const stepEndOf = (
+
+/**
+ * Sal's head as drawn, read of a world his system does not step (one made from a take by `worldAt`, which holds
+ * what the night wrote and so no read): `headDrawnOf(world, tick)`. The same sum, made when p, q or mouth is
+ * read; `next` when it is read. `tick` is the tick his state is summed for (left out: the world's own).
+ */
+export const headDrawnOf = (
   world: HeadDrawnWorld,
-  from: number,
-  c: ShowcaseConfig,
-): number => {
-  const clock = clockNumbers(c);
-  const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
-  const gone = sinceBodyStep(from, world.men.Sal.actionSince, k);
-  return Math.min(from + k - gone, endAfter(world, from));
-};
-/** The carry of the step that starts on `a` with the head `at`: the step's last tick summed whole, ahead. */
-const carryFrom = (
-  world: HeadDrawnWorld,
-  a: number,
-  at: Pick<HeadDrawn, "p" | "q">,
-  c: ShowcaseConfig,
-  o: HeadDrawnOptions,
-): HeadCarry => {
-  const b = stepEndOf(world, a, c);
-  const last = b - 1 > a ? headDrawnAt(world, b - 1, c, o) : at;
-  return [a, b, ...at.p, ...at.q, ...last.p, ...last.q];
-};
-/** The slice for `tick` summed whole, and the carry of the step that starts there. */
-export const headDrawnFresh = (
-  world: HeadDrawnWorld,
-  tick: number,
-  c: ShowcaseConfig,
-  o: HeadDrawnOptions = {},
-): HeadDrawn & { carry: HeadCarry } => {
-  const at = headDrawnAt(world, tick, c, o);
-  return { ...at, carry: carryFrom(world, tick, at, c, o) };
-};
-/** `headDrawnNextAt` by the carry (see above), and the carry as it stands after; none across a named end. */
-export const headDrawnNextCarried = (
-  world: HeadDrawnWorld,
-  tick: number,
-  c: ShowcaseConfig,
-  carry: HeadCarry,
-  o: HeadDrawnOptions = {},
-): HeadDrawn & { carry?: HeadCarry } => {
-  const a = carry[0]!;
-  const b = carry[1]!;
-  if (tick >= a && tick + 1 < b) {
-    const u = (tick + 1 - a) / (b - 1 - a);
-    const dot =
-      carry[5]! * carry[12]! +
-      carry[6]! * carry[13]! +
-      carry[7]! * carry[14]! +
-      carry[8]! * carry[15]!;
-    const sign = dot < 0 ? -1 : 1;
-    const q = [0, 1, 2, 3].map(
-      (i) => carry[5 + i]! + (sign * carry[12 + i]! - carry[5 + i]!) * u,
-    );
-    const len = Math.hypot(q[0]!, q[1]!, q[2]!, q[3]!) || 1;
-    const p: Vec3 = [
-      carry[2]! + (carry[9]! - carry[2]!) * u,
-      carry[3]! + (carry[10]! - carry[3]!) * u,
-      carry[4]! + (carry[11]! - carry[4]!) * u,
-    ];
-    const qn: Q = [q[0]! / len, q[1]! / len, q[2]! / len, q[3]! / len];
-    return {
-      p,
-      q: qn,
-      halfM: [HALF[0], HALF[1], HALF[2]],
-      radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
-      mouth: mouthDrawnOf(p, qn),
-      carry,
-    };
-  }
-  const at = headDrawnNextAt(world, tick, c, o);
-  if (endAfter(world, tick) <= tick + 1) return at;
-  return { ...at, carry: carryFrom(world, tick + 1, at, c, o) };
+  tick: number = (world as { tick?: number }).tick ?? 0,
+  c: ShowcaseConfig = config,
+): HeadDrawnRead =>
+  headRead(
+    () => headDrawnAt(world, tick, c, { stepped: false }),
+    () => headDrawnNextAt(world, tick, c, { stepped: false }),
+    undefined,
+    HEAD_DRAWN_SIZE,
+  );
+
+/**
+ * A world like `world` with that read laid on Sal's row as world.men.Sal.headDrawn (not among the row's listed
+ * fields, as on a live night): `withSalHeadDrawn(worldAt(take, t), t)`. The world, its men and Sal's row are made
+ * anew and nothing of `world` is touched: the worlds of a take share the slices that did not change between two
+ * ticks, so a read laid on the take's own row would be the next tick's read as well.
+ */
+export const withSalHeadDrawn = <W extends HeadDrawnWorld>(
+  world: W,
+  tick?: number,
+  c: ShowcaseConfig = config,
+): W => {
+  const sal = { ...world.men.Sal };
+  const made = { ...world, men: { ...world.men, Sal: sal } } as W;
+  let read: HeadDrawnRead | undefined;
+  Object.defineProperty(sal, "headDrawn", {
+    enumerable: false,
+    configurable: true,
+    get: (): HeadDrawnRead => (read ??= headDrawnOf(made, tick, c)),
+  });
+  return made;
 };

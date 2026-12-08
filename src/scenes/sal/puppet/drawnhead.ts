@@ -1,156 +1,160 @@
-// world.men.<man>.headDrawn: WHERE A BUILT MAN'S HEAD IS DRAWN, written on every tick (the lead's B2923 (3), B2948
-// and B2972 (2), Dec 7, 2026).
+// world.men.<man>.headDrawn: WHERE A BUILT MAN'S HEAD IS DRAWN, summed when it is read (the lead's B2923 (3),
+// B2948, B2972 (2) and B3088 (2), Dec 7, 2026).
 //
 // A man's system (system.ts) writes `head`, the stand-in puppet's head, which is not where a built man's head is
 // drawn. A man who can sum where his built head stands without his files (Sal: src/scenes/sal/built/headdrawn.ts)
-// wraps his system with this: after the system's own init and step, in its own slot, the sum is written on his
-// slice as `headDrawn` { p, q, halfM, radiusM, next }. system.ts is not touched and the game's own line still
-// names the drawer alone:
+// wraps his system with this. system.ts is not touched and the game's own line still names the drawer alone:
 //   export const system = withHeadDrawn(makeManSystem(SAL, { drawer: builtSal() }), "Sal", sum, next);
 //
-// `next` (B2972 (2)): p and q of the same sum asked for the tick after, from the state this step leaves. The
-// hands and the table step before the men (src/core/world.ts, SYSTEM_ORDER), so on their step to tick t they read
-// the slice of tick t - 1: `next` there is his head as it is drawn on tick t, but for a tick on which his state
-// changes (a new action starts), which the state of the tick before cannot know. A system that steps after the
-// men (the shop) and a draw read `p` and `q`.
+// THE MEMO BY TICK (B3088 (2)). Nothing is written on a tick. After the system's own init and step a READ is
+// laid on the man's row of the world: `headDrawn` is a property that is asked, not held. The first time something
+// reads its p, q or mouth after his step the sum is made and kept; every later read until his next step gets the
+// same object. `next` is made the same way, the first time it is read, and alone: a reader of `next`, halfM and
+// radiusM makes one sum. A night nobody reads his head in makes no sum.
+//   - The read is not listed among his row's fields (not enumerable), so the state's bytes (JSON, a copy, a
+//     take) do not hold it and are the same whether it was read or not. A world made from a take has no read:
+//     Sal's is `headDrawnOf(world, config)` of src/scenes/sal/built/headdrawn.ts.
+//   - The sum takes nothing from the night's random streams and writes nothing: asking changes nothing.
+//   - It is made of the world AS IT STANDS when first read. A system that steps before the men reads between
+//     his steps, where the slices of the systems before it are already a tick on; the sum reads his own state,
+//     the talk, the shop's serve (all stepped after the hands and the things) and his glass's fill.
+//
+// `next` (B2972 (2)): p and q of the same sum asked for the tick after, from the state as it stands. The hands and
+// the table step before the men (src/core/world.ts, SYSTEM_ORDER), so on their step to tick t they read the state
+// of tick t - 1: `next` there is his head as it is drawn on tick t, but for a tick on which his state changes (a
+// new action starts), which the state of the tick before cannot know. A system that steps after the men (the
+// shop) and a draw read `p` and `q`.
 import type { Ctx, ManState, System, World } from "../../../core/world";
-import { tidy, tidy3 } from "./vec";
 
-/**
- * The sum for a tick: a function of the world and the tick alone. `next` is written here, not by the sum.
- * `carry`: numbers of the sum's own that ride in the slice from tick to tick (Sal's: his head at the two
- * ends of a step of his body, so that the face player is not asked on the ticks between). A sum that gives none is asked whole on
- * every tick, twice (once for the tick, once for the tick after), as before; a tick after one whose `next` gave
- * none is summed whole.
- */
+/** What a read gives: world.men.<man>.headDrawn. */
+export type HeadDrawnRead = NonNullable<ManState["headDrawn"]>;
+/** What a sum gives for a tick: his head as drawn there. */
+export type HeadDrawnSummed = Omit<HeadDrawnRead, "next">;
+/** The sum for a tick: a function of the world and the tick alone; it takes no random number and writes nothing. */
 export type HeadDrawnSum = (
   world: Readonly<World>,
   tick: number,
   ctx: Ctx,
-  carry?: readonly number[],
-) => Omit<NonNullable<ManState["headDrawn"]>, "next" | "carry"> & {
-  carry?: readonly number[];
-};
+) => HeadDrawnSummed;
 
-const turn = (q: readonly number[]): [number, number, number, number] => [
-  tidy(q[0]!),
-  tidy(q[1]!),
-  tidy(q[2]!),
-  tidy(q[3]!),
-];
+/** The sizes of his head's box, where they are the same on every tick: read with no sum made. */
+export interface HeadDrawnSize {
+  halfM: HeadDrawnRead["halfM"];
+  radiusM: number;
+}
 
-/** What is drawn of the stand-in (it steps with no change of state) and the slice itself: not his words. */
-const NOT_WORDS: ReadonlySet<string> = new Set([
-  "head",
-  "mouth",
-  "handL",
-  "handR",
-  "headDrawn",
-]);
 /**
- * His state's first level but for NOT_WORDS, as a list (the keys in the state's own order), taken before the step
- * and asked after it: every field the same number, word or object (an object made anew by the step: the same
- * by its JSON), and the same fields. MEASURED Dec 7, 2026:
- * said by JSON of the whole state this question cost 0.06 ms a tick of a night, by a copy of the state 0.02. A
- * list changed in place (his inbox, his lastVariant) is not seen here; the rows of
- * tests/scene.sal.head-slice.test.ts judge what is written.
+ * The read of one tick: p, q and mouth from `at`, made the first time one of them is read and kept; `next` from
+ * `after`, made the first time it is read and kept (a reader of `next` alone makes one sum, not two); halfM and
+ * radiusM from `size` with no sum where it is given, else from `at`. `live` (left out: always) says whether the
+ * world still stands as the read was laid for: a part first read after that is not summed of another tick's
+ * world (`next` is left out; p is summed, as it was owed).
  */
-const wordsOf = (s: Readonly<Record<string, unknown>>): unknown[] => {
-  const out: unknown[] = [];
-  for (const k in s) if (!NOT_WORDS.has(k)) out.push(k, s[k]);
-  return out;
-};
-const sameWords = (
-  was: readonly unknown[],
-  s: Readonly<Record<string, unknown>>,
-): boolean => {
-  let i = 0;
-  for (const k in s) {
-    if (NOT_WORDS.has(k)) continue;
-    if (was[i] !== k) return false;
-    const a = was[i + 1];
-    const b = s[k];
-    if (!Object.is(a, b)) {
-      // A list or record made anew by the step with the same content is the same word.
-      if (typeof a !== "object" || typeof b !== "object" || !a || !b)
-        return false;
-      if (JSON.stringify(a) !== JSON.stringify(b)) return false;
-    }
-    i += 2;
+export const headRead = (
+  at: () => HeadDrawnSummed,
+  after: () => HeadDrawnSummed,
+  live: () => boolean = () => true,
+  size?: HeadDrawnSize,
+): HeadDrawnRead => {
+  let own: HeadDrawnSummed | undefined;
+  let next: HeadDrawnRead["next"];
+  const mine = (): HeadDrawnSummed => (own ??= at());
+  const read = {} as HeadDrawnRead;
+  const lay = (name: string, get: () => unknown): void => {
+    Object.defineProperty(read, name, { enumerable: true, get });
+  };
+  lay("p", () => mine().p);
+  lay("q", () => mine().q);
+  if (size) {
+    const halfM: HeadDrawnRead["halfM"] = [
+      size.halfM[0],
+      size.halfM[1],
+      size.halfM[2],
+    ];
+    lay("halfM", () => halfM);
+    lay("radiusM", () => size.radiusM);
+  } else {
+    lay("halfM", () => mine().halfM);
+    lay("radiusM", () => mine().radiusM);
   }
-  return i === was.length;
+  lay("mouth", () => mine().mouth);
+  lay("next", () => {
+    if (!next && live()) {
+      const n = after();
+      next = { p: n.p, q: n.q, ...(n.mouth ? { mouth: n.mouth } : {}) };
+    }
+    return next;
+  });
+  return read;
 };
 
 /**
  * `sum`: his head on the tick asked. `next`: his head on the tick after `tick`, from the state of `tick` (left out:
  * `sum` asked for the tick after, which is short where the state says his action ends there; see Sal's).
- *
- * With a carry (see HeadDrawnSum): on a tick his own state did not change on, p and q are the `next` written on
- * the tick before, and `next` alone is summed, with the carry; on a tick it changed on, and at the start, `sum`
- * is asked afresh. So what moves his head from outside his own state inside one tick (his glass's fill in a sip,
- * a card setting off) reaches p one tick late; the rows of tests/scene.sal.head-slice.test.ts judge it.
  */
 export const withHeadDrawn = (
   system: System,
   man: keyof World["men"],
   sum: HeadDrawnSum,
   next?: HeadDrawnSum,
+  size?: HeadDrawnSize,
 ): System => {
-  const write = (
-    world: World,
-    T: number,
-    ctx: Ctx,
-    was?: { words: readonly unknown[]; slice: ManState["headDrawn"] },
-  ): void => {
+  // What is kept, by world (a night's own; nothing of it is in the world's state): the row the read is laid on,
+  // the tick his state stands on, and the read once it has been asked for, with the world's tick it was asked on.
+  // The world's tick goes on after ALL the systems of a step: a read made by a system that steps after the men
+  // (his state a tick on, the systems after him not yet) is kept for that step alone, so that a read after the
+  // step is the sum of the whole world of that tick whoever read before.
+  interface Kept {
+    row: object | null;
+    tick: number;
+    ctx: Ctx;
+    read: HeadDrawnRead | undefined;
+    readOn: number;
+  }
+  const keptOf = new WeakMap<object, Kept>();
+  const lay = (world: World, T: number, ctx: Ctx): void => {
     const s = world.men[man];
     if (!s) return;
-    const before = was?.slice;
-    const same =
-      before !== undefined &&
-      before.carry !== undefined &&
-      before.next !== undefined &&
-      sameWords(was!.words, s as unknown as Record<string, unknown>);
-    const at = same
-      ? {
-          ...before,
-          p: before.next!.p,
-          q: before.next!.q,
-          mouth: before.next!.mouth,
+    let kept = keptOf.get(world);
+    if (!kept) {
+      kept = { row: null, tick: T, ctx, read: undefined, readOn: -1 };
+      keptOf.set(world, kept);
+    }
+    const k = kept;
+    k.tick = T;
+    k.ctx = ctx;
+    k.read = undefined;
+    // The read is laid once on his row, and again if his system has made the row anew.
+    if (k.row === s) return;
+    k.row = s;
+    Object.defineProperty(s, "headDrawn", {
+      enumerable: false,
+      configurable: true,
+      get: (): HeadDrawnRead => {
+        if (!k.read || k.readOn !== world.tick) {
+          const T0 = k.tick;
+          const on = world.tick;
+          k.readOn = on;
+          k.read = headRead(
+            () => sum(world, T0, k.ctx),
+            () => (next ? next(world, T0, k.ctx) : sum(world, T0 + 1, k.ctx)),
+            () => k.tick === T0 && world.tick === on,
+            size,
+          );
         }
-      : sum(world, T, ctx);
-    const after = next
-      ? next(world, T, ctx, at.carry)
-      : sum(world, T + 1, ctx, at.carry);
-    s.headDrawn = {
-      p: same ? at.p : tidy3(at.p),
-      q: same ? at.q : turn(at.q),
-      halfM: at.halfM,
-      radiusM: at.radiusM,
-      ...(at.mouth ? { mouth: same ? at.mouth : tidy3(at.mouth) } : {}),
-      next: {
-        p: tidy3(after.p),
-        q: turn(after.q),
-        ...(after.mouth ? { mouth: tidy3(after.mouth) } : {}),
+        return k.read;
       },
-      ...(after.carry ? { carry: after.carry } : {}),
-    };
+    });
   };
   return {
     ...system,
     init(world, ctx) {
       system.init(world, ctx);
-      write(world, 0, ctx);
+      lay(world, world.tick, ctx);
     },
     step(world, inputs, tick, ctx) {
-      const his = world.men[man];
-      const was = his?.headDrawn?.carry
-        ? {
-            words: wordsOf(his as unknown as Record<string, unknown>),
-            slice: his.headDrawn,
-          }
-        : undefined;
       system.step(world, inputs, tick, ctx);
-      write(world, tick + 1, ctx, was);
+      lay(world, tick + 1, ctx);
     },
   };
 };

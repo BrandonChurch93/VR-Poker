@@ -24,6 +24,7 @@ import type { BuiltSal } from "./man";
 import { cigarRootOf, cigarTipNow } from "./measure";
 import type { Now } from "./played";
 import { headSkirtBelowY, placesOf } from "./places.tool";
+import { makeServeRig } from "./serve";
 import { builtPaths, joinFromDisk, repoPath, type FileSet } from "./testing";
 
 type P3 = [number, number, number];
@@ -52,6 +53,13 @@ export interface HeadSteps {
   cigarRootOwn: P3;
   /** The head file's numbers the face player reads. */
   numbers: HeadNumbers;
+  /**
+   * What the shop's serve leans him about and by (./serve.ts; the lead's B3096): the place of the bone `spine_1`
+   * in the man's own axes (the same on every step of every performance: the tool stops if it is not), and the
+   * reach of his palm from his shoulder that the serve's plan reads (`ServeRig.palmReachM`).
+   */
+  spine1Own: P3;
+  palmReachM: number;
   /** How far the head's middle, laid from the bone `head`, stood from the middle carried by the mount, at the most over every step (metres). */
   mountRidesHeadM: number;
   /**
@@ -66,11 +74,18 @@ export interface HeadSteps {
   };
   /** For each performance, 13 numbers a step: the chest's place, the neck's, the head's (3 each) and the head's turn (x, y, z, w). */
   clips: Record<string, number[]>;
+  /**
+   * For each performance, 6 numbers a step: where his two upper arms' bones start (left, then right; the man's own
+   * axes, to the millimetre) with his collar bones at their rest, as the serve's plan measures his shoulders
+   * before it leans him (`ServeRig.measureRestShoulders`).
+   */
+  shoulders: Record<string, number[]>;
 }
 export const HEAD_STEPS_FILE = join(
   dirname(fileURLToPath(import.meta.url)),
   "headsteps.json",
 );
+const r3 = (n: number): number => Math.round(n * 1e3) / 1e3;
 const r4 = (n: number): number => Math.round(n * 1e4) / 1e4;
 const r6 = (n: number): number => Math.round(n * 1e6) / 1e6;
 
@@ -176,10 +191,17 @@ export const headStepsOf = (
   still.shoulders = { yaw: 0 };
   still.breath = { ...still.breath, chest: 0 };
   const clips: Record<string, number[]> = {};
+  const shoulders: Record<string, number[]> = {};
+  // A serve's rig of its own, as the man's own is made (./man.ts): its measure of the shoulders and of the reach.
+  const rig = makeServeRig(root, man.body);
+  const spine1 = root.getObjectByName("spine_1");
+  if (!spine1) throw new Error("sal:headsteps: the body holds no bone spine_1");
+  let spine1Own: THREE.Vector3 | null = null;
   let rides = 0;
   const back = new THREE.Quaternion();
   for (const [name, clip] of man.clips) {
     const row: number[] = [];
+    const arms: number[] = [];
     for (let step = 0; step < clip.steps; step++) {
       man.drawAt(world, 0, { play: { name, step }, face: still });
       root.updateMatrixWorld(true);
@@ -201,8 +223,21 @@ export const headStepsOf = (
           ownOfMount.clone().applyMatrix4(man.body.mount.matrixWorld),
         ),
       );
+      const s1 = root.worldToLocal(placeOf(spine1));
+      if (!spine1Own) spine1Own = s1;
+      else if (s1.distanceTo(spine1Own) > 0.0001)
+        throw new Error(
+          `sal:headsteps: spine_1 stands ${(s1.distanceTo(spine1Own) * 1000).toFixed(1)} mm from its place on the first step at ${name} step ${step}: the serve's lean needs its place a step`,
+        );
+      // Last in the step: the measure lays his collar bones at their rest.
+      const sh = rig.measureRestShoulders();
+      for (const side of ["L", "R"] as const) {
+        const p = root.worldToLocal(new THREE.Vector3(...sh[side]));
+        arms.push(r3(p.x), r3(p.y), r3(p.z));
+      }
     }
     clips[name] = row;
+    shoulders[name] = arms;
   }
   // The kinds of pose: the first steps sorted into kinds, then every later step asked against one of each kind.
   const kinds: Now[] = [];
@@ -235,9 +270,12 @@ export const headStepsOf = (
     eyeHalfM: r4(eL.distanceTo(eR) / 2),
     cigarRootOwn: [r4(cigarRootOwn.x), r4(cigarRootOwn.y), r4(cigarRootOwn.z)],
     numbers: man.head.numbers,
+    spine1Own: [r4(spine1Own!.x), r4(spine1Own!.y), r4(spine1Own!.z)],
+    palmReachM: r4(rig.palmReachM),
     mountRidesHeadM: r4(rides),
     poses: { kinds: kinds.length, first, same },
     clips,
+    shoulders,
   };
 };
 const sha256 = (file: string): string =>
@@ -258,12 +296,15 @@ export const headStepsOnDisk = async (
 };
 /** The file's text: one performance a line. */
 export const headStepsText = (h: HeadSteps): string => {
-  const { clips, ...rest } = h;
+  const { clips, shoulders, ...rest } = h;
   const head = JSON.stringify(rest, null, 1).replace(/\n\}$/, "");
   const rows = Object.entries(clips).map(
     ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
   );
-  return `${head},\n "clips": {\n${rows.join(",\n")}\n }\n}\n`;
+  const arms = Object.entries(shoulders).map(
+    ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
+  );
+  return `${head},\n "clips": {\n${rows.join(",\n")}\n },\n "shoulders": {\n${arms.join(",\n")}\n }\n}\n`;
 };
 
 const main = async (): Promise<void> => {

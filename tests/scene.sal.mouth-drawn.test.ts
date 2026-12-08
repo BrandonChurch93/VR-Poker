@@ -28,12 +28,21 @@ import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
-import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import {
+  makeWorldTake,
+  worldAt as takeWorldAt,
+  type WorldTake,
+} from "../src/capture/worldtake";
+import { withSalHeadDrawn } from "../src/scenes/sal/built/headdrawn";
 import { readTheList } from "../src/sound/testing/listread";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { cigarRootOf, cigarTipNow } from "../src/scenes/sal/built/measure";
 import { placesOf } from "../src/scenes/sal/built/places.tool";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+
+/** A take's world with Sal's read laid on it: a take holds what the night wrote, and the read is not written. */
+const worldAt = (take: WorldTake, t: number) =>
+  withSalHeadDrawn(takeWorldAt(take, t), t);
 
 const TICKS = 3000;
 const SEEDS = [1987, 2] as const;
