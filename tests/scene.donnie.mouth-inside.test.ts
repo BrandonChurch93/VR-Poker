@@ -84,6 +84,12 @@ const peak = (): Record<string, number> => {
   return out;
 };
 
+// The reading of the slits (B3002 (1), B3030; no bar). ACROSS: at each px of the cell last drawn, how far the nearest face's own
+// normal lies across the picture (0 a face turned to the eye or up or down, 1 a wall seen edge-on between two teeth).
+// SLIT_PAINT and SLIT_ACROSS only name what the reading counts; they are no bars.
+const ACROSS = new Float32Array(W * H);
+const SLIT_PAINT = 0.9;
+const SLIT_ACROSS = 0.7;
 type Row = { px: number; columns: number; first: number; last: number; centre: number; tallest: number };
 const rowOf = (part: Uint8Array, which: number): Row => {
   const perColumn = new Int32Array(W);
@@ -175,12 +181,13 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
     const n = mesh.geometry.attributes.position.count;
     const colour = mesh.geometry.attributes.color;
     const lumOf = (i: number): number => (colour ? 0.2126 * colour.getX(i) + 0.7152 * colour.getY(i) + 0.0722 * colour.getZ(i) : 1);
+    const wpos = new Float64Array(n * 3);
     const sx = new Float64Array(n);
     const sy = new Float64Array(n);
     const sz = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       mesh.getVertexPosition(i, v);
-      v.applyMatrix4(mesh.matrixWorld).project(camera);
+      v.applyMatrix4(mesh.matrixWorld); wpos[i * 3] = v.x; wpos[i * 3 + 1] = v.y; wpos[i * 3 + 2] = v.z; v.project(camera);
       sx[i] = ((v.x + 1) / 2) * W;
       sy[i] = ((1 - v.y) / 2) * H;
       sz[i] = v.z;
@@ -207,6 +214,11 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
       const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
       const what = underHead ? Math.min(partOf(a), partOf(b), partOf(c)) : 9;
       const la = lumOf(a), lb = lumOf(b), lc = lumOf(c);
+      const ux = wpos[b * 3]! - wpos[a * 3]!, uy = wpos[b * 3 + 1]! - wpos[a * 3 + 1]!, uz = wpos[b * 3 + 2]! - wpos[a * 3 + 2]!;
+      const qx = wpos[c * 3]! - wpos[a * 3]!, qy = wpos[c * 3 + 1]! - wpos[a * 3 + 1]!, qz = wpos[c * 3 + 2]! - wpos[a * 3 + 2]!;
+      let nx = uy * qz - uz * qy, ny = uz * qx - ux * qz, nz = ux * qy - uy * qx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+      // the face's own left-right lean: the share of its normal that lies across the picture (camera's right)
+      const ce = camera.matrixWorld.elements; const acrossShare = Math.abs(nx * ce[0]! + ny * ce[1]! + nz * ce[2]!);
       for (let y = y0; y <= y1; y++) {
         for (let x = x0; x <= x1; x++) {
           const px = x + 0.5, py = y + 0.5;
@@ -220,6 +232,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
             depth[i] = z;
             part[i] = what;
             paint[i] = w0 * la + w1 * lb + w2 * lc;
+            ACROSS[i] = acrossShare;
           }
         }
       }
@@ -310,6 +323,30 @@ describe("what fills Donnie's open mouth at his laugh's peak, from the seat in t
   for (const set of ["rough", "film"] as const) {
     let read: Promise<{ inside: Inside; tops: Tops; jawOpen: number }> | undefined;
     const reading = (): Promise<{ inside: Inside; tops: Tops; jawOpen: number }> => (read ??= cell(set, "seat, his head upright").then(({ part, paint, mouth }) => ({ inside: insideOf(part, paint), tops: topsOf(part), jawOpen: mouth.jawOpen ?? 0 })));
+    it(`${set}: the reading with no bar of the slits and the dark ends of his upper row (B3002 (1), B3030): at his laugh's peak from the seat as the picture stands, it prints the runs of columns that are painted darker than the row, the runs where the faces in view lie across the picture, and the notches of the row's lower edge`, async () => {
+      const { part, paint } = await cell(set, "seat");
+      let x0 = -1, x1 = -1;
+      for (let x = 0; x < W; x++) { let n = 0; for (let y = 0; y < H; y++) if (part[y * W + x] === 1) n++; if (n >= 1) { if (x0 < 0) x0 = x; x1 = x; } }
+      const med = (a: number[]): number => { const b = [...a].sort((p, q) => p - q); return b.length ? b[b.length >> 1]! : 0; };
+      const colPaint: number[] = [], colAcross: number[] = [], bottom: number[] = [], all: number[] = [];
+      for (let x = x0; x <= x1; x++) {
+        const own: number[] = []; let side = 0, last = -1;
+        for (let y = 0; y < H; y++) if (part[y * W + x] === 1) { own.push(paint[y * W + x]!); all.push(paint[y * W + x]!); if (ACROSS[y * W + x]! > SLIT_ACROSS) side++; last = y; }
+        colPaint.push(med(own)); colAcross.push(own.length ? side / own.length : 0); bottom.push(last);
+      }
+      const rowPaint = med(all);
+      const runs = (is: (k: number) => boolean): { from: number; to: number }[] => { const out: { from: number; to: number }[] = []; for (let k = 0; k < colPaint.length; k++) if (is(k)) { if (out.length && out[out.length - 1]!.to === k - 1) out[out.length - 1]!.to = k; else out.push({ from: k, to: k }); } return out; };
+      const n = colPaint.length;
+      const dark = runs((k) => colPaint[k]! <= SLIT_PAINT * rowPaint);
+      const across = runs((k) => colAcross[k]! > 0.5);
+      const inner = (r: { from: number; to: number }): boolean => r.from > 0 && r.to < n - 1;
+      const say = (r: { from: number; to: number }): string => `${x0 + r.from}${r.to > r.from ? ` to ${x0 + r.to}` : ""} (${r.to - r.from + 1} px, paint ${(Math.min(...colPaint.slice(r.from, r.to + 1)) / rowPaint).toFixed(2)} of the row's)`;
+      const notches: string[] = [];
+      for (let k = 3; k < n - 3; k++) { const around = Math.min(...bottom.slice(k - 3, k), ...bottom.slice(k + 1, k + 4)); if (around - bottom[k]! >= 2) notches.push(`${x0 + k} (${around - bottom[k]!} px)`); }
+      const endLeft = dark.find((r) => r.from === 0), endRight = dark.find((r) => r.to === n - 1);
+      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, laugh's peak, the reading of the slits (no bar): upper row columns ${x0} to ${x1} (${n}); the row's paint as light ${rowPaint.toFixed(3)} (median of its px). Painted no more than ${SLIT_PAINT} of that, inside the row: ${dark.filter(inner).length} runs, ${dark.filter(inner).reduce((t, r) => t + r.to - r.from + 1, 0)} columns: ${dark.filter(inner).map(say).join("; ") || "none"}. At the row's ends: the picture's left ${endLeft ? say(endLeft) : "none"}; the picture's right ${endRight ? say(endRight) : "none"}. Faces lying more than ${SLIT_ACROSS} across the picture in over half of a column's px: ${across.filter(inner).length} runs inside the row, widths ${across.filter(inner).map((r) => r.to - r.from + 1).join(",") || "none"} at ${across.filter(inner).map((r) => x0 + r.from).join(",") || "none"}; at the ends ${across.filter((r) => !inner(r)).map((r) => r.to - r.from + 1).join(" and ") || "none"} columns. Notches of 2 px or more in the lower edge against the 3 columns at each side: ${notches.length}${notches.length ? `: ${notches.join(", ")}` : ""}`);
+      expect(n).toBeGreaterThan(12);
+    }, 120_000);
     it(`${set}: his tongue holds no less than ${TONGUE_SHARE_BAR} of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)`, async () => {
       const { inside: n, jawOpen } = await reading();
       const share = n.tongue / Math.max(1, n.opening);
