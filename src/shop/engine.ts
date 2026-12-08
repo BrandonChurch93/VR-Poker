@@ -637,6 +637,14 @@ export class ShopEngine {
   }
 
   /**
+   * True from the step the shop says a launched rocket (world.shop.rocket): its thing is gone from the table and
+   * the rocket lies spent where its flight ends, by the shop's word alone (the lead's B4028 (2)).
+   */
+  get rocketLaunchedTonight(): boolean {
+    return this.rocketShown !== null;
+  }
+
+  /**
    * What a use makes, told to the table in world.shop.made (the lead's ruling B367, point 5): the loose quarters
    * of a cracked roll, a print out of the camera, one cracker pulled off the string. Only a use of a bought
    * thing that is loose in the room makes anything: `from` is that thing's id in world.things, which for these

@@ -187,12 +187,15 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
 
 /**
  * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
- * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose,
+ * or (the bottle rocket) one was launched tonight: its thing is gone from the table at the launch (B4028 (2)) and
+ * the spent rocket lies where its flight ended by the shop's word, so the use of a spent rocket is still taken.
  */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   IN_THE_ROOM_FROM_THE_START.includes(item) ||
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
-  (item === "quarters" && engine.looseQuartersMade > 0);
+  (item === "quarters" && engine.looseQuartersMade > 0) ||
+  (item === "bottle_rocket" && engine.rocketLaunchedTonight);
 
 /** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
 const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
