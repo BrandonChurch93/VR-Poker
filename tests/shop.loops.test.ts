@@ -355,16 +355,12 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(causes, told).toEqual(["night ended"]);
   });
 
-  // THE SEAM AT A GAG'S LENGTH: NOT MET, by name (the lead's B3605 (2), Dec 8, 2026: "one row, an expected fail by
-  // name, that a take stepped past its gag writes no stop and play pair under one key at the gag's length"). The
-  // shop cannot meet it alone: it is not told how long a take is, so it stops its loops on the gag's last tick and
-  // asks for them again on the next (the rows of B3586 (1) above). The row goes through makeWorldTake, the one place
-  // a take's length is known (the lead's B3633), so it is red on the exact seam. The cure is the engine's owner's:
-  // makeWorldTake tells the shop the take's last stepped tick, set.shop.takeEndsAt(night.startTick + ticks - 1)
-  // (src/capture/worldtake.ts, not the shop's); owed before Phase 7's takes. When that call lands this row passes
-  // and the mark comes off. Its second bar keeps a false cure out (a shop that never stops its loops would write no
-  // pair either): the hiss's last row is its stop on the take's last stepped tick.
-  it.fails("the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: NOT MET (B3605 (2)): no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1", () => {
+  // THE SEAM AT A GAG'S LENGTH (the lead's B3605 (2) and B3633, Dec 8, 2026): makeWorldTake tells the shop the
+  // take's last stepped tick, set.shop.takeEndsAt(night.startTick + ticks - 1) (src/capture/worldtake.ts), so a take
+  // stepped past its gag writes no stop and play pair under one key at the gag's length and stops its running loops
+  // once on the take's last stepped tick. Its second bar keeps a false cure out (a shop that never stops its loops
+  // would write no pair either): the hiss's last row is its stop on the take's last stepped tick.
+  it("the gag use.boombox.play in a take made by makeWorldTake 300 ticks longer than the gag: no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length, and its one stop row is on the take's last stepped tick, startTick + ticks - 1", () => {
     const name = "use.boombox.play";
     const gagTicks = SHOP_GAGS[name]!.seconds * 60;
     const ticks = gagTicks + PAST_THE_GAG_TICKS;
