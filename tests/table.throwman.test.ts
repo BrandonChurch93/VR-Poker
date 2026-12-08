@@ -706,8 +706,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // put there in one tick: what a held thing did before it went round (carriedPast, above). The bars are that
   // row's own: no step in a tick over 50 mm or 2.5 times the hand's; never over 0.4 m from where it sits by
   // the hand; no more than 8 ticks away from a hand that is clear of him; at the hand at the end.
-  /** The fan is taken over the felt and carried through the middle of the drawn head and `past` on, `speed` a tick, then 60 ticks at rest. */
-  const fanCarriedPast = (d: Drawn, speed: number, past: number) => {
+  /** The fan is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const fanCarriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
     (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
@@ -736,8 +736,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const cards = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     const sat = cards.map((t): Vec3 => [t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]]);
     const mid = Math.floor(cards.length / 2);
-    const len = far3(from, d.p);
-    const to: Vec3 = [d.p[0] + ((d.p[0] - from[0]) * past) / len, d.p[1] + ((d.p[1] - from[1]) * past) / len, d.p[2] + ((d.p[2] - from[2]) * past) / len];
+    const len = far3(from, via);
+    const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
     const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
     const cardLong = kindOf("card").size[2];
@@ -769,7 +769,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       offMost = Math.max(offMost, off);
       if (clear && off > 0.001) clearTicks++;
     }
-    return { n: cards.length, most, inHead, parted, clearTicks, offMost, off: far3(cards[mid].p, [at[0] + sat[mid][0], at[1] + sat[mid][1], at[2] + sat[mid][2]]) };
+    // At the end: is the place where the fan sits by the hand clear of every solid, for every card.
+    let endClear = true;
+    for (let k = 0; k < cards.length; k++) {
+      const sits: Vec3 = [at[0] + sat[k][0], at[1] + sat[k][1], at[2] + sat[k][2]];
+      if (far3(keepOut(sits, cardLong / 2, cardLong / 2, headsOf(world.men)), sits) > 1e-9) endClear = false;
+    }
+    return { n: cards.length, most, inHead, parted, clearTicks, offMost, endClear, off: far3(cards[mid].p, [at[0] + sat[mid][0], at[1] + sat[mid][1], at[2] + sat[mid][2]]) };
   };
   it("the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end", () => {
     const lines: string[] = [];
@@ -792,6 +798,33 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.offMost, `${said}: from where it sits by the hand at the most`).toBeLessThanOrEqual(0.4);
       expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
       expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 60000);
+
+  // THE FAN CARRIED THROUGH HIS POST UNDER HIS SHOULDERS (the worst difference left on the table's list, Dec 8,
+  // 2026). Under his shoulders a man is his post (things.ts, keepOut), and the fan's way round (heldRound) went
+  // round heads only: carried through his seat's axis the fan was put at the post's far side in one tick, as it
+  // was at his head before the fan's mend. The bars are the fan's own, of the row above.
+  it("the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanCarriedPast> }[] = [];
+    for (const h of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = fanCarriedPast(UPRIGHT, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: the middle card's largest step ${(g.most * 1000).toFixed(1)} mm; from where it sits by the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; a card's middle in his head on ${g.inHead} ticks; parted from the middle card by ${(g.parted * 1000).toFixed(1)} mm at the most; away from a hand clear of him on ${g.clearTicks} ticks; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED the fan held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.parted, `${said}: a card, parted from the middle card`).toBeLessThanOrEqual(0.005);
+      expect(g.offMost, `${said}: from where it sits by the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
       expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
     }
   }, 60000);
