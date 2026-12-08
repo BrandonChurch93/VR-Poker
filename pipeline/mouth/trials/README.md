@@ -1158,3 +1158,14 @@ my paint 29 / 50; both 29 / 50 (every median as my paint's; 2,021 / 5,000 px ove
 lower lip's skin); the copy 28. On this tree the film's hollow reads 91, 20, 14 (Lum 41) where over merge 31 it read
 46, 6, 4: the film's lift (hollowShade bottom 10.0) is too high for this light. NOT MET, film. The sheet by lot and its
 key are with the lead.
+
+## VT36: the film's lift lowered (B3183 (4)), read under the light's tree
+
+`vince.VT36.json` is VT34 with one change, film alone: hollowShade bottom 10.0 -> 3.6 (rough's own number). `hollowrow.py`
+is the row, seen RED first: on VT34's film, read under the light's tree f214057cc with his switch off, the inside's median
+Lum 50 and 35 % under Lum 40 (the copy F2: 28 and 65 %; the row is GREEN within 8 Lum and 10 points, widths this builder's
+own). On VT36's film under the same tree and switch: Lum 27, 66 %: GREEN. MEASURED (openread.py, box x 420-800, y 400-620):
+tongue 125, 70, 58 (Lum 85; the copy 87), hollow 51, 8, 5 (Lum 21; the copy's dark 38, 13, 12, Lum 20), the hollow's px
+with red over 90: 1,044 (9 % of the inside). Film blob 468db337; 0 points through flesh over 11 faces; 43,171 triangles,
+the piece 4,234. `v36.sh` fits, draws on the light's tree and reads. `openread.py` takes OPENBOX (x0,y0,x1,y1): the mask's
+colours strayed 5 px outside the mouth without it. A trial, never shipped; no sheet has been read on it.

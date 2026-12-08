@@ -9,6 +9,10 @@ def near(c): return np.linalg.norm(M - np.array(c, float), axis=2) < 14
 def core(a):
     q = a.copy(); q[1:] &= a[:-1]; q[:-1] &= a[1:]; q[:, 1:] &= a[:, :-1]; q[:, :-1] &= a[:, 1:]; return q
 P = {'upper row': core(near([255, 15, 19])), 'lower row': core(near([156, 221, 86])), 'tongue (part 3)': core(near([242, 219, 102])), 'gums (part 4)': core(near([246, 31, 228]) | near([255, 0, 255])), 'hollow (part 5)': core(near([239, 219, 219]))}
+import os
+if os.environ.get('OPENBOX'):  # x0,y0,x1,y1: only px inside the box count (the mask's colours stray a few px outside the mouth); v36.sh sets 420,400,800,620 at 13.3 degrees
+    x0, y0, x1, y1 = [int(v) for v in os.environ['OPENBOX'].split(',')]; B = np.zeros(L.shape, bool); B[y0:y1, x0:x1] = True
+    for n in P: P[n] &= B
 ins = P['tongue (part 3)'] | P['gums (part 4)'] | P['hollow (part 5)']; R = A[..., 0]
 def row(n, a, of=None):
     s = f"OPENREAD {name} {n}: {int(a.sum())} px"
