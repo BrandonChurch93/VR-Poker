@@ -343,7 +343,9 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
 
   for (const tier of ["rough", "film"] as const) {
     it(
-      `keeps both Vince eye whites > 20 sclera px, within 6/ch of w72c, <= 17/ch apart, 0 px > 235, and 0 px at 255 on ${tier} in named rest state`,
+      tier === "film"
+        ? "keeps both Vince eye whites > 20 sclera px, within 6/ch of retaken w72c (bar of 6 stays red by name), left <= 12.0 from F2 (pins where it stands, no claim against F2), <= 17/ch apart, 0 px > 235, and 0 px at 255 on film in named rest state"
+        : "keeps both Vince eye whites > 20 sclera px, within 6/ch of w72c, <= 17/ch apart, 0 px > 235, and 0 px at 255 on rough in named rest state",
       async () => {
         const site = await frozenSite();
         const served = await serveDirs([site.dir, site.publicDir]);
