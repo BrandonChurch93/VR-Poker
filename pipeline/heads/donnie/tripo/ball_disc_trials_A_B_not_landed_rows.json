@@ -1,0 +1,720 @@
+{
+ "what": "B3147 (3): two trials of the balls' disc paint on copies of the landed pair under /tmp (ball_disc_paint.py), NOT landed, named to no one, for a readers' sheet by lot. Base colour linear. A: the one point at 0 degrees keeps its colour (0.004,0.003,0.003: the readers that find the pupil by luminance under 0.006 still find it), the disc to 20.5 degrees 0.245,0.17,0.24 (film's ring at 4.6 degrees on the line between the two). B: the point at 0 degrees 0.135,0.094,0.132, the same disc (film's ring at 4.6 degrees on the line between the two): no point under luminance 0.006 is left. No point of a ball moved, no material value changed, bytes as landed.",
+ "trials": {
+  "A": {
+   "film": {
+    "sha256": "52b54c19f12240f073f95ae42a964f85e7c06fa186e9f1f388af70aae886af01",
+    "bytes": 9884168,
+    "pointsWhoseColourChanged": {
+     "eyeball_L": 120,
+     "eyeball_R": 144
+    },
+    "pointsUnderLuminance0006After": {
+     "eyeball_L": 1,
+     "eyeball_R": 1
+    }
+   },
+   "rough": {
+    "sha256": "0ebe52caa296b6a7ee1627a51a297560fb731ebd95ae951c698ac7ab094300b4",
+    "bytes": 3542804,
+    "pointsWhoseColourChanged": {
+     "eyeball_L": 36,
+     "eyeball_R": 48
+    },
+    "pointsUnderLuminance0006After": {
+     "eyeball_L": 1,
+     "eyeball_R": 1
+    }
+   }
+  },
+  "B": {
+   "film": {
+    "sha256": "4fb2acfb7e8e06f08c2d0228d7d14ad7888a9ad4165de3d28b70412dab6d314c",
+    "bytes": 9884168,
+    "pointsWhoseColourChanged": {
+     "eyeball_L": 121,
+     "eyeball_R": 145
+    },
+    "pointsUnderLuminance0006After": {
+     "eyeball_L": 0,
+     "eyeball_R": 0
+    }
+   },
+   "rough": {
+    "sha256": "5783fc4b637bf183db6f8a0856e5c544230c6810f2a0d1ad9fa7ef010661f967",
+    "bytes": 3542804,
+    "pointsWhoseColourChanged": {
+     "eyeball_L": 37,
+     "eyeball_R": 49
+    },
+    "pointsUnderLuminance0006After": {
+     "eyeball_L": 0,
+     "eyeball_R": 0
+    }
+   }
+  }
+ },
+ "readAtTheLaugh13_3Gl1280x720": {
+  "reader": "disc_px_by_lum.py",
+  "boxes": "right=740,225,805,290;left=488,225,560,290",
+  "under110": {
+   "landed film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1652,
+     "meanColour": [
+      100.8,
+      50.4,
+      34.6
+     ],
+     "hueDeg": 14.3,
+     "saturation": 0.66,
+     "meanLum": 63.6,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 369,
+     "pxUnderLum35": 511,
+     "pxLum35To60": 204,
+     "pxLum60ToUnder": 937
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 2071,
+     "meanColour": [
+      121.6,
+      60.3,
+      41.4
+     ],
+     "hueDeg": 14.1,
+     "saturation": 0.66,
+     "meanLum": 76.5,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 219,
+     "pxUnderLum35": 259,
+     "pxLum35To60": 251,
+     "pxLum60ToUnder": 1561
+    }
+   },
+   "landed rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1440,
+     "meanColour": [
+      90.6,
+      44.3,
+      30.5
+     ],
+     "hueDeg": 13.8,
+     "saturation": 0.66,
+     "meanLum": 56.6,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 372,
+     "pxUnderLum35": 514,
+     "pxLum35To60": 222,
+     "pxLum60ToUnder": 704
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 1828,
+     "meanColour": [
+      114.9,
+      56.2,
+      38.6
+     ],
+     "hueDeg": 13.9,
+     "saturation": 0.66,
+     "meanLum": 71.8,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 224,
+     "pxUnderLum35": 267,
+     "pxLum35To60": 315,
+     "pxLum60ToUnder": 1246
+    }
+   },
+   "A film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1649,
+     "meanColour": [
+      107.2,
+      56.2,
+      41.5
+     ],
+     "hueDeg": 13.5,
+     "saturation": 0.61,
+     "meanLum": 69.8,
+     "leastLumOfTheBox": 1.5,
+     "pxUnderLum20": 125,
+     "pxUnderLum35": 428,
+     "pxLum35To60": 257,
+     "pxLum60ToUnder": 964
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 2061,
+     "meanColour": [
+      125.0,
+      64.0,
+      46.2
+     ],
+     "hueDeg": 13.6,
+     "saturation": 0.63,
+     "meanLum": 80.2,
+     "leastLumOfTheBox": 0.9,
+     "pxUnderLum20": 7,
+     "pxUnderLum35": 103,
+     "pxLum35To60": 378,
+     "pxLum60ToUnder": 1580
+    }
+   },
+   "A rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1439,
+     "meanColour": [
+      96.8,
+      50.4,
+      38.0
+     ],
+     "hueDeg": 12.7,
+     "saturation": 0.61,
+     "meanLum": 62.9,
+     "leastLumOfTheBox": 0.3,
+     "pxUnderLum20": 124,
+     "pxUnderLum35": 498,
+     "pxLum35To60": 227,
+     "pxLum60ToUnder": 714
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 1831,
+     "meanColour": [
+      116.3,
+      59.3,
+      43.2
+     ],
+     "hueDeg": 13.3,
+     "saturation": 0.63,
+     "meanLum": 74.5,
+     "leastLumOfTheBox": 7.0,
+     "pxUnderLum20": 40,
+     "pxUnderLum35": 252,
+     "pxLum35To60": 324,
+     "pxLum60ToUnder": 1255
+    }
+   },
+   "B film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1649,
+     "meanColour": [
+      109.6,
+      57.8,
+      42.9
+     ],
+     "hueDeg": 13.3,
+     "saturation": 0.61,
+     "meanLum": 71.6,
+     "leastLumOfTheBox": 21.7,
+     "pxUnderLum20": 0,
+     "pxUnderLum35": 391,
+     "pxLum35To60": 287,
+     "pxLum60ToUnder": 971
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 2061,
+     "meanColour": [
+      125.4,
+      64.3,
+      46.4
+     ],
+     "hueDeg": 13.5,
+     "saturation": 0.63,
+     "meanLum": 80.5,
+     "leastLumOfTheBox": 0.9,
+     "pxUnderLum20": 5,
+     "pxUnderLum35": 72,
+     "pxLum35To60": 405,
+     "pxLum60ToUnder": 1584
+    }
+   },
+   "B rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 1439,
+     "meanColour": [
+      99.5,
+      52.1,
+      39.6
+     ],
+     "hueDeg": 12.5,
+     "saturation": 0.6,
+     "meanLum": 64.9,
+     "leastLumOfTheBox": 21.6,
+     "pxUnderLum20": 0,
+     "pxUnderLum35": 465,
+     "pxLum35To60": 255,
+     "pxLum60ToUnder": 719
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 1829,
+     "meanColour": [
+      117.8,
+      60.3,
+      44.1
+     ],
+     "hueDeg": 13.2,
+     "saturation": 0.63,
+     "meanLum": 75.6,
+     "leastLumOfTheBox": 7.0,
+     "pxUnderLum20": 1,
+     "pxUnderLum35": 201,
+     "pxLum35To60": 364,
+     "pxLum60ToUnder": 1264
+    }
+   }
+  },
+  "under60": {
+   "landed film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 715,
+     "meanColour": [
+      34.8,
+      14.0,
+      9.5
+     ],
+     "hueDeg": 10.8,
+     "saturation": 0.73,
+     "meanLum": 19.7,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 369,
+     "pxUnderLum35": 511,
+     "pxLum35To60": 204,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 510,
+     "meanColour": [
+      46.1,
+      20.6,
+      14.1
+     ],
+     "hueDeg": 12.2,
+     "saturation": 0.69,
+     "meanLum": 27.5,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 219,
+     "pxUnderLum35": 259,
+     "pxLum35To60": 251,
+     "pxLum60ToUnder": 0
+    }
+   },
+   "landed rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 736,
+     "meanColour": [
+      35.3,
+      14.0,
+      9.4
+     ],
+     "hueDeg": 10.5,
+     "saturation": 0.73,
+     "meanLum": 19.9,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 372,
+     "pxUnderLum35": 514,
+     "pxLum35To60": 222,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 582,
+     "meanColour": [
+      49.2,
+      21.4,
+      14.5
+     ],
+     "hueDeg": 12.0,
+     "saturation": 0.71,
+     "meanLum": 28.9,
+     "leastLumOfTheBox": 0.0,
+     "pxUnderLum20": 224,
+     "pxUnderLum35": 267,
+     "pxLum35To60": 315,
+     "pxLum60ToUnder": 0
+    }
+   },
+   "A film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 685,
+     "meanColour": [
+      48.0,
+      25.7,
+      23.3
+     ],
+     "hueDeg": 5.7,
+     "saturation": 0.51,
+     "meanLum": 32.1,
+     "leastLumOfTheBox": 1.5,
+     "pxUnderLum20": 125,
+     "pxUnderLum35": 428,
+     "pxLum35To60": 257,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 481,
+     "meanColour": [
+      61.0,
+      32.9,
+      28.9
+     ],
+     "hueDeg": 7.4,
+     "saturation": 0.53,
+     "meanLum": 40.8,
+     "leastLumOfTheBox": 0.9,
+     "pxUnderLum20": 7,
+     "pxUnderLum35": 103,
+     "pxLum35To60": 378,
+     "pxLum60ToUnder": 0
+    }
+   },
+   "A rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 725,
+     "meanColour": [
+      46.9,
+      24.9,
+      22.7
+     ],
+     "hueDeg": 5.5,
+     "saturation": 0.52,
+     "meanLum": 31.2,
+     "leastLumOfTheBox": 0.3,
+     "pxUnderLum20": 124,
+     "pxUnderLum35": 498,
+     "pxLum35To60": 227,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 576,
+     "meanColour": [
+      56.9,
+      29.9,
+      25.6
+     ],
+     "hueDeg": 8.2,
+     "saturation": 0.55,
+     "meanLum": 37.5,
+     "leastLumOfTheBox": 7.0,
+     "pxUnderLum20": 40,
+     "pxUnderLum35": 252,
+     "pxLum35To60": 324,
+     "pxLum60ToUnder": 0
+    }
+   },
+   "B film": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 678,
+     "meanColour": [
+      53.4,
+      29.0,
+      26.6
+     ],
+     "hueDeg": 5.3,
+     "saturation": 0.5,
+     "meanLum": 36.0,
+     "leastLumOfTheBox": 21.7,
+     "pxUnderLum20": 0,
+     "pxUnderLum35": 391,
+     "pxLum35To60": 287,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 477,
+     "meanColour": [
+      62.4,
+      33.7,
+      29.8
+     ],
+     "hueDeg": 7.2,
+     "saturation": 0.52,
+     "meanLum": 41.8,
+     "leastLumOfTheBox": 0.9,
+     "pxUnderLum20": 5,
+     "pxUnderLum35": 72,
+     "pxLum35To60": 405,
+     "pxLum60ToUnder": 0
+    }
+   },
+   "B rough": {
+    "right": {
+     "box": [
+      740,
+      225,
+      805,
+      290
+     ],
+     "px": 720,
+     "meanColour": [
+      52.0,
+      28.1,
+      25.8
+     ],
+     "hueDeg": 5.1,
+     "saturation": 0.5,
+     "meanLum": 35.0,
+     "leastLumOfTheBox": 21.6,
+     "pxUnderLum20": 0,
+     "pxUnderLum35": 465,
+     "pxLum35To60": 255,
+     "pxLum60ToUnder": 0
+    },
+    "left": {
+     "box": [
+      488,
+      225,
+      560,
+      290
+     ],
+     "px": 565,
+     "meanColour": [
+      60.8,
+      32.1,
+      27.9
+     ],
+     "hueDeg": 7.6,
+     "saturation": 0.54,
+     "meanLum": 40.2,
+     "leastLumOfTheBox": 7.0,
+     "pxUnderLum20": 1,
+     "pxUnderLum35": 201,
+     "pxLum35To60": 364,
+     "pxLum60ToUnder": 0
+    }
+   }
+  },
+  "stills": {
+   "landed film": {
+    "file": "L.film.laugh.13.png",
+    "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c",
+    "px": [
+     1280,
+     720
+    ]
+   },
+   "landed rough": {
+    "file": "L.rough.laugh.13.png",
+    "sha256": "64f2ec7059b5f3ae63455f0afbe8b1cbcd2f53ede16bf14b706b7b1fd55ec5c6",
+    "px": [
+     1280,
+     720
+    ]
+   },
+   "A film": {
+    "file": "A.film.laugh.13.png",
+    "sha256": "361091bb0a18cae3695a9986dc234fefa0d49afece6d87be668dcef098680f8e",
+    "px": [
+     1280,
+     720
+    ]
+   },
+   "A rough": {
+    "file": "A.rough.laugh.13.png",
+    "sha256": "0c97c98d3903494b33c2dd7e29849c0c21ed6b99c79a14888cddb2de4b33640f",
+    "px": [
+     1280,
+     720
+    ]
+   },
+   "B film": {
+    "file": "B.film.laugh.13.png",
+    "sha256": "0f728826c747bfab09d6013c79fb98d1303655521ba7a968c4a631226a227043",
+    "px": [
+     1280,
+     720
+    ]
+   },
+   "B rough": {
+    "file": "B.rough.laugh.13.png",
+    "sha256": "5965ed527793f2a383394dfca53aa0f0ba8fc8571917c66fa57ed65ebc4b82c2",
+    "px": [
+     1280,
+     720
+    ]
+   }
+  }
+ },
+ "copyOfF3Under60": {
+  "right": {
+   "box": [
+    1800,
+    345,
+    1920,
+    415
+   ],
+   "px": 474,
+   "meanColour": [
+    58.3,
+    33.1,
+    30.2
+   ],
+   "hueDeg": 6.3,
+   "saturation": 0.48,
+   "meanLum": 40.3,
+   "leastLumOfTheBox": 18.4,
+   "pxUnderLum20": 1,
+   "pxUnderLum35": 170,
+   "pxLum35To60": 304,
+   "pxLum60ToUnder": 0
+  },
+  "left": {
+   "box": [
+    1680,
+    345,
+    1800,
+    415
+   ],
+   "px": 401,
+   "meanColour": [
+    63.6,
+    35.3,
+    31.8
+   ],
+   "hueDeg": 6.5,
+   "saturation": 0.5,
+   "meanLum": 43.4,
+   "leastLumOfTheBox": 27.1,
+   "pxUnderLum20": 0,
+   "pxUnderLum35": 75,
+   "pxLum35To60": 326,
+   "pxLum60ToUnder": 0
+  }
+ },
+ "sheet": {
+  "file": "donnie_eyes_at_the_laugh_from_the_seat_copy_of_F3_left_then_three_by_lot_film_then_rough_each_at_13.3_and_26.3_gl_full_size_m48.png",
+  "sha256": "3958e13f20d0036791ff365f96fc52ffac4c7cdfc4577e42812536c42599835f",
+  "keySha256": "5746a944337c6de9b9b81eb2d61294d0a777df6a571a54edeb83af234be59d55",
+  "cellsAfterTheCopy": "three head pairs by lot: the landed pair, A, B (the key says which)"
+ },
+ "whatTheTrialsWouldCross": "STATED, not read: B needs the readers that find the pupil by luminance under 0.006 (pupil_mark.py, eye_axis.py, ball_rings.py, disc_against_his.py, ball_disc_paint.py itself) to find it another way; the rows that hold the ring's lum 25 or more over the pupil's (B1844 (3)), the ring's L and its step from the pupil (B1721) and the round black middle (B1787 (3), B1803 (4)) are not read on A or B: UNKNOWN."
+}

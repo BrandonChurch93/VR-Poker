@@ -1,0 +1,280 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/rows_by_parts.py",
+ "bar": null,
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5"
+ },
+ "rows": [
+  7957,
+  7955,
+  7651,
+  7652,
+  7956,
+  7944,
+  7635,
+  7950
+ ],
+ "points": [
+  844,
+  860,
+  979,
+  3158,
+  3160,
+  3161,
+  3171,
+  6475,
+  6489,
+  6647
+ ],
+ "atRestMm": {
+  "x": [
+   -17.0,
+   18.5
+  ],
+  "y": [
+   -89.2,
+   -87.9
+  ],
+  "z": [
+   27.6,
+   31.7
+  ]
+ },
+ "material": {
+  "name": "donnie_clay_face",
+  "carries": [
+   "normalTexture",
+   "pbrMetallicRoughness"
+  ],
+  "extensions": [],
+  "lit": true
+ },
+ "paint": {
+  "color0Mean": [
+   0.97,
+   0.97,
+   0.97
+  ],
+  "color0Least": [
+   0.78,
+   0.78,
+   0.78
+  ],
+  "texelAtThePointsMean": [
+   202.9,
+   108.8,
+   109.0
+  ],
+  "texelLeast": [
+   188.0,
+   98.0,
+   100.0
+  ],
+  "texelMost": [
+   212.0,
+   118.0,
+   118.0
+  ]
+ },
+ "pointsNormals": {
+  "mean": [
+   0.01,
+   -0.96,
+   0.18
+  ],
+  "yOfEach": [
+   -0.92,
+   -0.92,
+   -0.93,
+   -0.99,
+   -0.98,
+   -1.0,
+   -1.0,
+   -0.93,
+   -0.93,
+   -0.95
+  ]
+ },
+ "mix": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25
+ },
+ "movesByShapeMm": {
+  "jawOpen": {
+   "weight": 0.6,
+   "meanMove": [
+    0.12,
+    -2.79,
+    -0.93
+   ],
+   "mostRise": -2.15
+  },
+  "mouthSmileLeft": {
+   "weight": 1,
+   "meanMove": [
+    1.66,
+    4.69,
+    -1.11
+   ],
+   "mostRise": 8.62
+  },
+  "mouthSmileRight": {
+   "weight": 1,
+   "meanMove": [
+    -1.23,
+    3.9,
+    -0.92
+   ],
+   "mostRise": 8.23
+  },
+  "cheekSquintLeft": {
+   "weight": 0.75,
+   "meanMove": [
+    0.2,
+    0.23,
+    -0.47
+   ],
+   "mostRise": 0.53
+  },
+  "cheekSquintRight": {
+   "weight": 0.75,
+   "meanMove": [
+    -0.14,
+    0.19,
+    -0.41
+   ],
+   "mostRise": 0.46
+  },
+  "mouthLowerDownLeft": {
+   "weight": 1,
+   "meanMove": [
+    -0.01,
+    -0.02,
+    -0.0
+   ],
+   "mostRise": 0.0
+  },
+  "mouthLowerDownRight": {
+   "weight": 1,
+   "meanMove": [
+    0.0,
+    -0.01,
+    -0.0
+   ],
+   "mostRise": 0.0
+  },
+  "mouthUpperUpLeft": {
+   "weight": 0.25,
+   "meanMove": [
+    0.12,
+    2.01,
+    0.32
+   ],
+   "mostRise": 3.04
+  },
+  "mouthUpperUpRight": {
+   "weight": 0.25,
+   "meanMove": [
+    -0.26,
+    1.76,
+    0.29
+   ],
+   "mostRise": 2.91
+  }
+ },
+ "rowsFaces": [
+  {
+   "row": 7957,
+   "faceNormalAtRest": [
+    0.15,
+    -0.74,
+    0.66
+   ],
+   "towardTheCamera": 0.65,
+   "areaMm2": 6.4
+  },
+  {
+   "row": 7955,
+   "faceNormalAtRest": [
+    0.14,
+    -0.51,
+    0.85
+   ],
+   "towardTheCamera": 0.83,
+   "areaMm2": 2.9
+  },
+  {
+   "row": 7651,
+   "faceNormalAtRest": [
+    -0.12,
+    -0.75,
+    0.65
+   ],
+   "towardTheCamera": 0.56,
+   "areaMm2": 2.3
+  },
+  {
+   "row": 7652,
+   "faceNormalAtRest": [
+    -0.12,
+    -0.75,
+    0.65
+   ],
+   "towardTheCamera": 0.56,
+   "areaMm2": 2.3
+  },
+  {
+   "row": 7956,
+   "faceNormalAtRest": [
+    0.14,
+    -0.51,
+    0.85
+   ],
+   "towardTheCamera": 0.83,
+   "areaMm2": 2.9
+  },
+  {
+   "row": 7944,
+   "faceNormalAtRest": [
+    -0.15,
+    -0.86,
+    0.48
+   ],
+   "towardTheCamera": 0.38,
+   "areaMm2": 6.4
+  },
+  {
+   "row": 7635,
+   "faceNormalAtRest": [
+    -0.07,
+    -0.91,
+    0.42
+   ],
+   "towardTheCamera": 0.34,
+   "areaMm2": 4.7
+  },
+  {
+   "row": 7950,
+   "faceNormalAtRest": [
+    0.23,
+    -0.74,
+    0.63
+   ],
+   "towardTheCamera": 0.64,
+   "areaMm2": 1.1
+  }
+ ],
+ "allShapesOfTheMixMeanMoveMm": [
+  0.46,
+  9.97,
+  -3.25
+ ]
+}
