@@ -757,15 +757,22 @@ export type SleeveTileOf = { readonly file: string; readonly px: readonly [numbe
 /**
  * How the tile is laid along the piece above the elbow where it is drawn longer (armAim's `stretch`): the piece is
  * `stretch` times its built length, and the tile is pulled along by stretch ^ SLEEVE_TILE_PULL and laid again by the
- * rest, stretch ^ (1 - SLEEVE_TILE_PULL). With 0 the tile is laid again at the rate the sheet is built with and at
- * the far press the weave's lines stand nearly across the sleeve in the seat's picture, because the piece runs away
- * from the eye (RECKONED from the still's own depths at the trial press place, stretch 7.548: film's 94 ribs round and
- * 468 a drawn metre, 78, 77, 74, 68, 58 degrees off the length band by band from the far end, 63 over the whole piece;
- * H5's copy reads 39 to 43, lines 0.017 to 0.021 of the sleeve's width apart). With 0.5 the ribs are 170 a drawn metre
- * there: film reckons 40 degrees over the whole piece and 0.019 to 0.024 of the width, rough (120 ribs round) 33
- * degrees (48, 46, 43, 40, 28 by band) and 0.017 to 0.021. Inside the reach the stretch is 1 and nothing is pulled.
+ * rest, stretch ^ (1 - SLEEVE_TILE_PULL). Inside the reach the stretch is 1 and nothing is pulled.
+ *
+ * READ IN THE STILLS at the trial press place (pat:40:60:-60:20, the seat's eye, stretch 7.548), by the strongest
+ * wave of the cloth's fine part in bands from the near end of the piece to the far (the farthest fifth is not read:
+ * no weave is found there). H5's copy: lines 39 to 43 degrees off the sleeve's length, 0.017 to 0.021 of its width
+ * apart.
+ *   pull 0 (the sheet laid again, film as it stood): 64, 70, 50 degrees in the three near bands, 376 to 432 lines a
+ *     drawn metre;
+ *   pull 0.5: film 19, 25, 25, 34 degrees, 140 to 165 lines a drawn metre, 22 to 28 lines across the face, 0.034 to
+ *     0.040 of the width apart; rough 18, 20, 24, 29 degrees, 0.036 to 0.037.
+ * The tangent of the angle goes as the lines a drawn metre, so 0.2 is set from the 0.5 reading for 40 degrees in the
+ * two middle bands (32 near, 51 far). The lines stand closer or farther with the angle only: once round the sleeve
+ * the tile's lines stay about 0.030 of the width apart at 40 degrees, wider than the copy's.
+ * (A reckoning from a tube fitted to the still's depths stood here before and did not hold against the stills.)
  */
-export const SLEEVE_TILE_PULL = 0.5;
+export const SLEEVE_TILE_PULL = 0.2;
 /** What the hand's program is handed for a piece drawn `stretch` times its built length (1 inside the reach). */
 export const sleeveTileStretch = (stretch: number): number => (stretch > 1 && Number.isFinite(stretch) ? Math.pow(stretch, 1 - SLEEVE_TILE_PULL) : 1);
 /**
