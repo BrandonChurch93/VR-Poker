@@ -74,7 +74,12 @@ def main():
         if r["columnsRead"] == 0: bad.append("%s: the reader read 0 of %d columns of the upper row: the row is not read" % (t, r["columnsWithTheUpperRow"]))
         if r["columnsThatHoldPxOfTheHeadsOwn"] > K["barColumns"]:
             bad.append("%s: %d of %d columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (%.2f px tall on the mean, %d at the most, against teeth %.2f px tall) against 0" % (t, r["columnsThatHoldPxOfTheHeadsOwn"], r["columnsRead"], r["tallMeanPx"], r["tallGreatestPx"], r["theTeethsOwnHeightInThoseColumnsMeanPx"]))
-    rec["bar"] = "0 columns on each tier"; rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
+    sh = {}
+    for t in ("film", "rough"):
+        f = os.path.join(work, "lit", "%s.back.json" % t); sh[t] = json.load(open(f)).get("shadows", "on") if os.path.exists(f) else "on"
+    rec["theLampsShadowsInTheStills"] = sh
+    if "off" in sh.values(): rec["says"] = "drawn with the lamps' shadows off (far_frame.mjs turns the shadow pass of the page's own drawer off before the stills; every light keeps its place, colour and strength, no file of the tree is touched): a print beside the row with the shadows on, and no pair is met by it"
+    rec["bar"] = "0 columns on each tier"; rec["met"] = (not bad) and "off" not in sh.values(); rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
     if stills:
         for n, v in rec["stills"].items():
             for t in ("film", "rough"): print("far_band_row", n, t, json.dumps(v[t]))

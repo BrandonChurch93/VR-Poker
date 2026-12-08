@@ -18,7 +18,9 @@ between lip and teeth: STATED by the lead's reading of the sheet, not read here)
 that hold it, from which x to which, the px by part (the gums' lit px over the row are the first mouth's and stand in
 no bar), and the columns left out for a tall run.
 The optional jpg is the still's own px around the row, five times, twice: as drawn, and with the strip's px marked;
-nothing is written on it. Writes "zero +changes" only when git status is empty."""
+nothing is written on it. Writes "zero +changes" only when git status is empty.
+Where far_frame.sh drew the work with FAR_FRAME_SHADOWS=off (lead's B3447 (4) d), the record says so from each tier's
+back.json and the row is a print beside the one with the shadows on: it names no pair as met."""
 import json, os, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -63,6 +65,11 @@ def main():
     rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False,
            "theGamesCommitTheStillsWereDrawnOn": game, "pair": {t: {"blob": blob(t), "bytes": os.path.getsize("%s/vince-head.%s.glb" % (pair, t))} for t in ("film", "rough")}, "reads": K,
            "theCopy": "0 px: STATED (the lead's reading of the sheet, B3486), not read here"}
+    sh = {}
+    for t in ("film", "rough"):
+        f = os.path.join(work, "lit", "%s.back.json" % t); sh[t] = json.load(open(f)).get("shadows", "on") if os.path.exists(f) else "on"
+    rec["theLampsShadowsInTheStills"] = sh
+    if "off" in sh.values(): rec["says"] = "drawn with the lamps' shadows off (far_frame.mjs turns the shadow pass of the page's own drawer off before the stills; every light keeps its place, colour and strength, no file of the tree is touched): a print beside the row with the shadows on, and no pair is met by it"
     bad = []; cuts = []
     for t in ("film", "rough"):
         r, A, M, box = tier(work, t); rec[t] = r
@@ -74,7 +81,7 @@ def main():
         w = max(c.width for c in cuts); S = Image.new("RGB", (w, sum(c.height for c in cuts) + 8 * (len(cuts) - 1)), (128, 128, 128)); y = 0
         for c in cuts: S.paste(c, (0, y)); y += c.height + 8
         S.save(pic, quality=90); rec["picture"] = {"file": os.path.basename(pic), "px": list(S.size), "jpegQuality": 90, "rows": "film as drawn, film with the strip's px marked, rough as drawn, rough with the strip's px marked; the still's own px, five times"}
-    rec["bar"] = "0 px on each tier"; rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
+    rec["bar"] = "0 px on each tier"; rec["met"] = (not bad) and "off" not in sh.values(); rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
     for t in ("film", "rough"): print("lip_rim_row", t, json.dumps(rec[t]))
     print("lip_rim_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)))
 
