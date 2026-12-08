@@ -1,0 +1,38 @@
+import { describe, it } from "vitest";
+import * as THREE from "three";
+import { fromEyes, heldUpToLook, partNamed, H, W } from "../pipeline/look/bench/hands_tools/fan_eyes";
+import { loadClay } from "../pipeline/look/bench/hands_tools/hold_fit";
+
+describe("zz", () => {
+  it("feet", async () => {
+    const held = heldUpToLook();
+    for (const tier of ["rough", "film"] as const) {
+      const e = fromEyes(await loadClay("left", tier), held);
+      const n = e.quads.length;
+      const mid = (q: THREE.Vector3[], end: 0 | 1) => (end ? q[2]!.clone().add(q[3]!) : q[0]!.clone().add(q[1]!)).multiplyScalar(0.5);
+      const spread = (end: 0 | 1) => mid(e.quads[0]!, end).distanceTo(mid(e.quads[n - 1]!, end));
+      const foot: 0 | 1 = spread(0) < spread(1) ? 0 : 1, top: 0 | 1 = foot ? 0 : 1;
+      const F = e.quads.map((q) => e.toPicture(mid(q, foot))), T = e.quads.map((q) => e.toPicture(mid(q, top)));
+      const d2 = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
+      const wide = e.quads.map((q) => { const p = q.map(e.toPicture); return (d2(p[0]!, p[1]!) + d2(p[2]!, p[3]!)) / 2; });
+      const long = F.map((f, i) => d2(f, T[i]!));
+      const lean = F.map((a, i) => (Math.atan2(T[i]![0] - a[0], -(T[i]![1] - a[1])) * 180) / Math.PI);
+      const rows: string[] = [];
+      for (let c = 1; c <= n; c++) {
+        const f = F[c - 1]!, t = T[c - 1]!;
+        const ax = [t[0] - f[0], t[1] - f[1]], l2 = ax[0]! * ax[0]! + ax[1]! * ax[1]!;
+        let lo = Infinity, hi = -Infinity, sum = 0, cnt = 0;
+        for (let k = 0; k < W * H; k++) {
+          if (e.card[k] !== c || !e.part[k] || e.partDepth[k]! >= e.cardDepth[k]!) continue;
+          const name = partNamed(e.part[k]!);
+          if (name !== "thumb pad" && name !== "thumb root") continue;
+          const x = (k % W) + 0.5, y = Math.floor(k / W) + 0.5;
+          const u = ((x - f[0]) * ax[0]! + (y - f[1]) * ax[1]!) / l2;
+          lo = Math.min(lo, u); hi = Math.max(hi, u); sum += u; cnt++;
+        }
+        rows.push(`card ${c}: ${cnt} points, ${cnt ? `${lo.toFixed(2)} to ${hi.toFixed(2)}, mean ${(sum / cnt).toFixed(2)}` : "none"}`);
+      }
+      console.log(`ZF ${tier}: leans ${lean.map((l) => l.toFixed(1)).join(", ")}; a card ${long.map((l) => l.toFixed(1)).join(", ")} points long, ${wide.map((l) => l.toFixed(1)).join(", ")} wide; feet's middles ${F.map((f) => `(${f[0].toFixed(1)}, ${f[1].toFixed(1)})`).join(" ")}; first foot to last ${d2(F[0]!, F[n - 1]!).toFixed(1)} points = ${(d2(F[0]!, F[n - 1]!) / wide[n - 1]!).toFixed(2)} of the front card's width; neighbours ${F.slice(1).map((f, i) => (d2(f, F[i]!) / wide[n - 1]!).toFixed(2)).join(", ")}; where up each card the thumb stands before it (0 the foot, 1 the top): ${rows.join("; ")}`);
+    }
+  }, 120_000);
+});
