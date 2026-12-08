@@ -21,11 +21,14 @@ cornerFadeM. The move is written into jawOpen's list times its share, so it is w
 own points stay. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel
 changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text
 are left as they were). A point that is not in jawOpen's list stays and is counted.
+jawsMoveNotUnderM, where it is not 0: the step takes the y of jawOpen's move at no point under minus that (the faces'
+lips' gap reader takes a point for the lower lip when jawOpen moves it down by more than 0.008 a unit, and for the
+upper lip only when by less than 0.004).
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -77,7 +80,9 @@ def one(src, dst):
     top = hc + C["spanM"]; shelf = C["leaveM"] * np.minimum(h / hc, 1.0)
     new = np.where(dg[grp] | (h <= hc), shelf, C["leaveM"] + (h - hc) * (top - C["leaveM"]) / (top - hc))
     fade = np.clip(np.minimum(sx - x0, x1 - sx) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
-    dy = np.where(lip & (h < top), (new - h) * fade / uy, 0.0); dy = dy[grp] * (part == 0)           # copies go with their place
+    dy = np.where(lip & (h < top), (new - h) * fade / uy, 0.0)
+    if C["jawsMoveNotUnderM"]: dy = np.maximum(dy, np.minimum((-C["jawsMoveNotUnderM"] - J[:, 1]) / C["share"], 0.0))   # jawOpen's own y at a point does not go under this by the step
+    dy = dy[grp] * (part == 0)                                                                      # copies go with their place
     want = np.abs(dy) > 1e-9; mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
     open(dst, "wb").write(bytes(raw))
     under = mv & (dg[grp] | (h <= hc))
