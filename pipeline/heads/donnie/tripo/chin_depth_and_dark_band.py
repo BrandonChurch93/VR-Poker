@@ -11,7 +11,8 @@ Lum = mean of R, G, B. Everything is read inside the box (the cell), origin at i
 
 The reader's rules, as this tool does them (the same in every cell):
   W      the mouth's width: the x extent of the joined piece inside the mouth. Cell: px with Lum < 25, the
-         largest joined piece that touches neither side nor the foot of the cell. Copy: px with Lum < 80 and
+         largest joined piece that touches neither side nor the foot of the cell and whose middle lies in
+         the cell's upper half (the rough tier's glossy black collar is a larger piece, lower down). Copy: px with Lum < 80 and
          G < 0.5 R, the largest joined piece.
   xm     the middle of W; a band 7 px wide round it is averaged row by row for all up-down readings.
   lip    the lower lip's upper edge: cell: the first row under the black with R >= 245; copy: the first
@@ -50,7 +51,7 @@ def piece(mask, free_sides):
     h, w = mask.shape
     for i in range(1, n + 1):
         ys, xs = np.nonzero(lab == i)
-        if free_sides and (xs.min() == 0 or xs.max() == w - 1 or ys.max() == h - 1):
+        if free_sides and (xs.min() == 0 or xs.max() == w - 1 or ys.max() == h - 1 or ys.mean() >= h / 2):
             continue
         if best is None or len(xs) > best[0]:
             best = (len(xs), int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max()))
