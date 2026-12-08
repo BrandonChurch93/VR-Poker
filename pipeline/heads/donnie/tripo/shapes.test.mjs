@@ -266,6 +266,10 @@ describe("Donnie's rough head's shapes (B1605 (4), B1646 (2))", () => {
 // RESTATED by the lead's ruling B1748 (1): F3 is a lit picture, and under the room's light F3's L leaves the ring on the page at 6.1 (rough)
 // and 4.4 (film) by the shared reader, under the band 14.2 to 24.7 that stands first. So the file's disc keeps F3's HUE (the angle of a and b,
 // atan2(b, a), within 5 degrees of F3's) and its pupil; its L is free and the size of a and b with it. The row still prints L, a and b.
+// RE-SET by the lead's ruling B3247 (3): the pupil's bar (luma under 0.006 on the axis) asked for a black disc that the copy of F3 does not
+// show at the table's size. The dark middle is read on the page against the copy's own reading (the rows of B3247 (3) further down); this
+// row keeps the hue, read on the disc's points 6 degrees or more from the axis (on a file with a black pupil they are the same points as
+// before), and prints the axis point's luma against no bar.
 const F3_IRIS_LAB = [(24.58 + 24.11) / 2, (14.09 + 11.15) / 2, (7.96 + 5.17) / 2];
 const hueDeg = (lab) => (Math.atan2(lab[2], lab[1]) * 180) / Math.PI;
 const labOf = (rgb) => {
@@ -297,7 +301,7 @@ const discOf = (points) => {
   const disc = points.filter((q) => deg(q) < 18);
   const pupil = disc.filter((q) => deg(q) < 6);
   const lightest = most(disc.map(luma));
-  const iris = disc.filter((q) => luma(q) > lightest / 2);
+  const iris = disc.filter((q) => deg(q) >= 6 && luma(q) > lightest / 2);
   const mean = [0, 1, 2].map((k) => iris.reduce((s, q) => s + q.rgb[k], 0) / iris.length);
   return { pupil: pupil.length, pupilsMostLuma: most(pupil.map(luma)), iris: iris.length, irisLab: labOf(mean), irisNearestDeg: Math.min(...iris.map(deg)) };
 };
@@ -305,11 +309,10 @@ const discOf = (points) => {
 describe("Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1))", () => {
   for (const tier of ["film", "rough"]) {
     for (const ball of ["eyeball_L", "eyeball_R"]) {
-      it(`${tier} ${ball}: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's`, () => {
+      it(`${tier} ${ball}: an iris of 12 points or more, 6 degrees or more from the axis, whose hue is within 5 degrees of F3's`, () => {
         const d = discOf(ballOf(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)), ball));
         console.log(`donnie tripo head, ${tier} ${ball}: pupil ${d.pupil} points, most luma ${d.pupilsMostLuma.toFixed(4)}; iris ${d.iris} points from ${d.irisNearestDeg.toFixed(1)} degrees, Lab ${d.irisLab.map((v) => v.toFixed(2)).join(", ")} against F3's ${F3_IRIS_LAB.map((v) => v.toFixed(2)).join(", ")}; hue ${hueDeg(d.irisLab).toFixed(2)} degrees against F3's ${hueDeg(F3_IRIS_LAB).toFixed(2)}, ${Math.abs(hueDeg(d.irisLab) - hueDeg(F3_IRIS_LAB)).toFixed(2)} apart`);
         expect(d.pupil).toBeGreaterThanOrEqual(1);
-        expect(d.pupilsMostLuma).toBeLessThan(0.006);
         expect(d.iris).toBeGreaterThanOrEqual(12);
         expect(d.irisNearestDeg).toBeGreaterThan(6);
         expect(Math.hypot(d.irisLab[1], d.irisLab[2]), "the size of a and b: a grey has no hue").toBeGreaterThan(5);
@@ -497,18 +500,20 @@ describe("Donnie's fold under the lower lip does not turn over at the page's wid
  * eye_ring_on_the_page.json. The lead's bars for Donnie, each tier: the ring's L inside the band between V1's 16.7 and F3's 22.2 widened by
  * 2.5 each way (14.2 to 24.7); the step from pupil to ring no smaller than the smaller of V1's +9.5 and F3's +12.3, less 1.0 (8.5). The
  * reading must be of this very head file (its sha256), so a head file that changes without a new still fails here.
+ * RE-SET by B3247 (3): the step's bar (8.5 on this closeup) asked for a black disc the copy of F3 does not show at the table's size; the
+ * step is read at the copy's size against the copy's own reading (the rows of B3247 (3) further down). This row keeps the ring's L and
+ * prints the closeup's step against no bar.
  */
 describe("Donnie's iris ring on the page, by the light's reader (B1721)", () => {
   const page = JSON.parse(readFileSync(`${DIR}/eye_ring_on_the_page.json`, "utf8"));
   for (const tier of ["film", "rough"]) {
-    it(`${tier}: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file`, () => {
+    it(`${tier}: the ring's L is within 14.2 to 24.7 on the light's closeup, read on this head file`, () => {
       const r = page.tiers[tier];
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
       console.log(`donnie tripo head, ${tier}: the ring's L ${r.ringL}, the pupil's ${r.pupilL}, the step ${r.step}, ${r.ringPx} ring pixels counted; read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
       expect(r.headSha256).toBe(own);
       expect(r.ringL).toBeGreaterThanOrEqual(14.2);
       expect(r.ringL).toBeLessThanOrEqual(24.7);
-      expect(r.step).toBeGreaterThanOrEqual(8.5);
     });
   }
 });
@@ -865,20 +870,22 @@ describe("Donnie's lids on the page: no counted px that touches no px whose midd
  * head file's still and its whole-ball marked copy's still. The reading must be of this very head file. The factor itself lives in the
  * head files, in the two eyeballs' points' colours (eye_ring.py --times 6.0; donnie-head.<tier>.json, eyeRingTimes6). The rows do not say
  * how the eye looks, nor how the ring reads at the table's own size (B1844 (4)).
+ * RE-SET by B3247 (3): the bar of 25 lum over the pupil asked for a black disc the copy of F3 does not show at this size; the ring over
+ * the dark middle is read against the copy's own reading (the rows of B3247 (3) further down). This row keeps that the ring is read in
+ * both eyes and prints ring over pupil against no bar.
  */
 describe("Donnie's iris ring parted from the pupil and from the nose corner's shade at 26.3 degrees from the seat (B1844 (3))", () => {
   const file = JSON.parse(readFileSync(`${DIR}/ring_parted_on_the_page_26_3.json`, "utf8"));
   for (const tier of ["film", "rough"]) {
-    it(`${tier}: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file`, () => {
+    it(`${tier}: the ring is read in both eyes at 26.3 (6 px or more each), read on this head file`, () => {
       const r = file.tiers[tier];
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
-      console.log(`donnie tripo head, ${tier}: ring over pupil, the picture's left eye ${r.eyesFromThePicturesLeft[0].ringLum} over ${r.eyesFromThePicturesLeft[0].pupilLum}, right eye ${r.eyesFromThePicturesLeft[1].ringLum} over ${r.eyesFromThePicturesLeft[1].pupilLum} (bar 25 or more apart)`);
+      console.log(`donnie tripo head, ${tier}: ring over pupil, the picture's left eye ${r.eyesFromThePicturesLeft[0].ringLum} over ${r.eyesFromThePicturesLeft[0].pupilLum}, right eye ${r.eyesFromThePicturesLeft[1].ringLum} over ${r.eyesFromThePicturesLeft[1].pupilLum} (no bar here: B3247 (3))`);
       expect(r.headSha256).toBe(own);
       expect(r.camera.fovDeg).toBe(26.3);
       expect(r.eyesFromThePicturesLeft.length).toBe(2);
       for (const e of r.eyesFromThePicturesLeft) {
         expect(e.ringPxRead).toBeGreaterThanOrEqual(6);
-        expect(e.ringOverPupil).toBeGreaterThanOrEqual(25);
       }
     });
   }
@@ -2288,4 +2295,40 @@ describe("Donnie's laugh on the page: no band under Lum 40 stands right above th
     expect(t.gl.columnsWithABand, "drawer gl").toBe(0);
     expect(t.ss.columnsWithABand, "drawer ss").toBe(0);
   });
+});
+
+/**
+ * B3247 (3), rows first: the eyes' three bars that asked for a black disc (the pupil's luma under 0.006 on the file, the light's reader's
+ * step of 8.5 on the closeup, the ring 25 lum over the pupil at 26.3) are set on the copy of F3's own reading, by the same reader at the
+ * same crop and size. ring_and_middle_at_the_copys_size.py runs the light's builder's read_eye_ring.py once on each eye, inside a box
+ * drawn by hand round that eye's dark disc, on the copy of F3 and on the page's still of the laugh's peak from the seat (26.3 handed to
+ * setCamera, 1600 x 900, the look held on the player; one px of the still is one px of the copy), both drawers, and writes
+ * eye_ring_and_middle_at_the_copys_size.json. The bands are this builder's, named to the lead: 8 Lum each way for the dark middle and for
+ * the ring over it (the two blind readers' own counts of the copy's dark middle stand 3.1 to 6.4 Lum from this reader's), and 3.5 of L
+ * each way for the step (8 Lum is about 3.5 of L at this depth). Each eye is held against the copy's same eye. The reading must be of
+ * this very head file. The rows do not say how the eye looks.
+ */
+describe("Donnie's eyes at the copy's size: the dark middle and the ring stand as the copy of F3's, by the light's reader (B3247 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/eye_ring_and_middle_at_the_copys_size.json`, "utf8"));
+  const copy = doc.copyOfF3.eyes;
+  const bars = [
+    ["darkMiddleLum", 8, "each eye's dark middle is within 8 Lum of the copy of F3's"],
+    ["ringOverDarkMiddleLum", 8, "each eye's ring stands over its dark middle within 8 Lum of the copy of F3's"],
+    ["stepL", 3.5, "each eye's step of L from the dark middle to the ring is within 3.5 of the copy of F3's"],
+  ];
+  for (const tier of ["film", "rough"]) {
+    for (const [key, band, says] of bars) {
+      it(`${tier}, his laugh's peak, 26.3 from the seat, both drawers: ${says}, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier];
+        expect(t && t.headSha256 === own && t.gl && t.ss, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) on both drawers in eye_ring_and_middle_at_the_copys_size.json`).toBeTruthy();
+        console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, ${key}, the picture's left / right eye: gl ${t.gl.eyes.left[key]} / ${t.gl.eyes.right[key]}, ss ${t.ss.eyes.left[key]} / ${t.ss.eyes.right[key]}; the copy of F3 ${copy.left[key]} / ${copy.right[key]}; band ${band} each way`);
+        for (const drawer of ["gl", "ss"]) {
+          for (const eye of ["left", "right"]) {
+            expect(Math.abs(t[drawer].eyes[eye][key] - copy[eye][key]), `drawer ${drawer}, the picture's ${eye} eye: ${t[drawer].eyes[eye][key]} against the copy's ${copy[eye][key]}`).toBeLessThanOrEqual(band);
+          }
+        }
+      });
+    }
+  }
 });

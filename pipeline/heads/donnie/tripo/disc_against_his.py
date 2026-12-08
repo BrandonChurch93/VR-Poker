@@ -4,7 +4,8 @@
 
     python3 disc_against_his.py --heads NAME=a.glb[,NAME=b.glb] [--his-from donnie-head.film.json] --out r.json
 
-A ball's disc's middle is the middle of its pupil's points (luma under 0.006: pupil_mark.py's and eye_axis.py's rule) plus the ball's
+A ball's disc's middle is the middle of its pupil's points (luma under 0.006: pupil_mark.py's and eye_axis.py's rule; where a ball
+holds no point under 0.006, a disc painted with no black middle, B3247 (3), its darkest point stands for them) plus the ball's
 node's place: where the disc stands in the head with no aim laid. His painted disc's middle is the one eyes_from_his.py read on his
 picture by its edge, seen from the front (x, y in the head's frame, mm); it is taken from --his-from's eyesFromHis block (STATED from
 that reading; his file is not opened here). Apart = the distance of the two middles seen from the front (x, y). The bar is the lead's:
@@ -25,7 +26,7 @@ for item in a.heads.split(','):
     name, f = item.split('=', 1); J, B = glbio.load(f); row = dict(sha256=sha(f), file=os.path.basename(f), eyes={}); fw = {}
     for ball in ('eyeball_L', 'eyeball_R'):
         nd = next(n for n in J['nodes'] if n.get('name') == ball); pr = J['meshes'][nd['mesh']]['primitives'][0]; assert 'rotation' not in nd and 'matrix' not in nd and 'scale' not in nd, 'the ball carries a node turn or scale'
-        P = np.asarray(glbio.acc(J, B, pr['attributes']['POSITION']), float) * 1000; C = glbio.acc(J, B, pr['attributes']['COLOR_0']).astype(float) / 65535.0; pup = (C[:, :3] @ LUM) < 0.006; c = np.array(nd.get('translation') or [0, 0, 0], float) * 1000
+        P = np.asarray(glbio.acc(J, B, pr['attributes']['POSITION']), float) * 1000; C = glbio.acc(J, B, pr['attributes']['COLOR_0']).astype(float) / 65535.0; lm_ = C[:, :3] @ LUM; pup = lm_ < 0.006; pup = pup if pup.any() else (lm_ <= lm_.min() + 1e-9); c = np.array(nd.get('translation') or [0, 0, 0], float) * 1000
         d = c + P[pup].mean(0); h = np.array(his[ball]['hisDiscsMiddleByItsEdgeMm'], float); f_ = unit(P[pup].mean(0)); fw[ball] = f_; r = np.linalg.norm(P, axis=1)
         row['eyes'][ball] = dict(ballsMiddleMm=[r2(v) for v in c], discsMiddleMm=[r2(v) for v in d], hisPaintedDiscsMiddleMm=[r2(v) for v in h], apartFromHisMm=r2(np.linalg.norm(d[:2] - h)), towardTheNoseOfHisMm=r2((h[0] - d[0]) * (1 if c[0] > 0 else -1)), upOfHisMm=r2(d[1] - h[1]),
                                  forwardFromTheHeadsForwardDeg=r2(np.degrees(np.arccos(np.clip(f_[2], -1, 1)))), forwardToHisLeftDeg=r2(np.degrees(np.arctan2(f_[0], f_[2]))), forwardDownDeg=r2(np.degrees(np.arcsin(-f_[1]))), ballsRadiusLeastMiddleMostMm=[round(float(v), 3) for v in (r.min(), np.median(r), r.max())])
