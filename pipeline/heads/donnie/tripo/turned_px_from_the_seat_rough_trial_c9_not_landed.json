@@ -1,0 +1,624 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/turned_px_from_the_seat.py",
+ "tier": "rough",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "trial": {
+  "file": "c9.rough.glb",
+  "sha256": "296b06e73557c93315485ed79f471a5e036da89d62bc3253991d5e7a7b3bb0f2"
+ },
+ "checkout": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "rowsBoxMm": [
+  -60,
+  60,
+  -180,
+  -75,
+  -40,
+  null
+ ],
+ "rowsFaces": {
+  "jawOpen 0.678": {
+   "turnedInHand": 44,
+   "turnedInTheTrial": 45,
+   "turnedInTheTrialAndNotInHand": 1,
+   "turnedInHandAndNotInTheTrial": 0
+  },
+  "viseme_aa 1 with jawOpen 0.749": {
+   "turnedInHand": 146,
+   "turnedInTheTrial": 154,
+   "turnedInTheTrialAndNotInHand": 8,
+   "turnedInHandAndNotInTheTrial": 0
+  }
+ },
+ "theSet": {
+  "triangles": 8,
+  "boxOfTheirMiddlesAtRestMm": [
+   [
+    -57.4,
+    -147.7,
+    -8.8
+   ],
+   [
+    59.5,
+    -136.4,
+    0.1
+   ]
+  ],
+  "xUnder0": 3,
+  "x0OrOver": 5,
+  "areaAtRestMm2": 198.9
+ },
+ "poses": [
+  {
+   "pose": "widestSpeech",
+   "fovDeg": 26.3,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 10,
+   "pxOfTheSetTurnedInThisFace": 10,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 5,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "widestSpeech",
+   "fovDeg": 26.3,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 67,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 147,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "widestSpeech",
+   "fovDeg": 70.0,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 2,
+   "pxOfTheSetTurnedInThisFace": 2,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 2,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "widestSpeech",
+   "fovDeg": 70.0,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 9,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 16,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "laughPeak",
+   "fovDeg": 26.3,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 113,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 192,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "laughPeak",
+   "fovDeg": 70.0,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 9,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 22,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 10,
+   "pxOfTheSetTurnedInThisFace": 10,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 7,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 70,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 149,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 1,
+   "pxOfTheSetTurnedInThisFace": 1,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 2,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 8,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 16,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+laughPeak",
+   "fovDeg": 26.3,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 110,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 197,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "cards+laughPeak",
+   "fovDeg": 70.0,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 10,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 22,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 64,
+   "pxOfTheSetTurnedInThisFace": 64,
+   "trianglesOfTheSetThePageDraws": 5,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 72,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 97,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 185,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 7,
+   "pxOfTheSetTurnedInThisFace": 7,
+   "trianglesOfTheSetThePageDraws": 5,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 9,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 9,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 21,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+laughPeak",
+   "fovDeg": 26.3,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 158,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 232,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "you+laughPeak",
+   "fovDeg": 70.0,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 19,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 25,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 0,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 0,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+widestSpeech",
+   "fovDeg": 26.3,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 58,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 125,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "the widest speech (the dump's own face)",
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 0,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 4,
+   "trianglesOfTheSetTurnedInThisFace": 8,
+   "inHand": {
+    "pxOfTheSet": 0,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+widestSpeech",
+   "fovDeg": 70.0,
+   "face": "line A6.79 frame 171",
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1.0
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 6,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 6,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 14,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+laughPeak",
+   "fovDeg": 26.3,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 64,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 140,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  },
+  {
+   "pose": "down+laughPeak",
+   "fovDeg": 70.0,
+   "face": "the laugh's peak (the dump's own face)",
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "theLayOfTheFileInHandMissesTheDumpMm": 0.0,
+   "pxOfTheSet": 7,
+   "pxOfTheSetTurnedInThisFace": 0,
+   "trianglesOfTheSetThePageDraws": 8,
+   "trianglesOfTheSetTurnedInThisFace": 0,
+   "inHand": {
+    "pxOfTheSet": 16,
+    "pxOfTheSetTurnedInThisFace": 0
+   }
+  }
+ ],
+ "line": {
+  "file": "A6.79.json",
+  "sha256": "d61e1f9cd6134a4e883e7bf2e201b8cd4f93297ecac680cd3caafdcf36617836",
+  "id": "A6.79",
+  "weights": "each curve's byte at the frame over 255"
+ }
+}
