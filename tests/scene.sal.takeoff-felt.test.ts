@@ -211,21 +211,17 @@ const readTakeOff = async (tier: "rough" | "film"): Promise<Read> => {
   }
 };
 
-describe(
-  "B3729 (2): the hand that takes a thing off the table stays over the felt",
-  () => {
-    for (const tier of ["rough", "film"] as const) {
-      it(`${tier}: on ages 0 to ${LAST_AGE_READ} of a take-off no finger or palm point lies more than ${UNDER_FELT_M * 1000} mm under the felt inside the table's radius`, async () => {
-        const r = await readTakeOff(tier);
-        const line = (nm: string, p: Part): string =>
-          `${nm} (${p.points} points): lowest ${mm(p.lowestM)} mm over the felt (age ${p.lowestAge}, ${p.lowestBone}); ages over ${UNDER_FELT_M * 1000} mm under: ${runsOf(p.agesUnder)} (${p.agesUnder.length})`;
-        const print = `${tier} hand_${r.side}: ${line("fingers", r.fingers)}; ${line("palm", r.palm)}`;
-        console.log(`MEASURED B3729 (2) ${print}`);
-        expect(
-          r.fingers.agesUnder.length + r.palm.agesUnder.length,
-          print,
-        ).toBe(0);
-      }, 120_000);
-    }
-  },
-);
+describe("B3729 (2): the hand that takes a thing off the table stays over the felt", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`${tier}: on ages 0 to ${LAST_AGE_READ} of a take-off no finger or palm point lies more than ${UNDER_FELT_M * 1000} mm under the felt inside the table's radius`, async () => {
+      const r = await readTakeOff(tier);
+      const line = (nm: string, p: Part): string =>
+        `${nm} (${p.points} points): lowest ${mm(p.lowestM)} mm over the felt (age ${p.lowestAge}, ${p.lowestBone}); ages over ${UNDER_FELT_M * 1000} mm under: ${runsOf(p.agesUnder)} (${p.agesUnder.length})`;
+      const print = `${tier} hand_${r.side}: ${line("fingers", r.fingers)}; ${line("palm", r.palm)}`;
+      console.log(`MEASURED B3729 (2) ${print}`);
+      expect(r.fingers.agesUnder.length + r.palm.agesUnder.length, print).toBe(
+        0,
+      );
+    }, 120_000);
+  }
+});
