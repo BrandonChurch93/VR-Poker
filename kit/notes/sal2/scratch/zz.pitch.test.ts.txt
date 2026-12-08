@@ -1,0 +1,138 @@
+// A PRINT, not a row (B3208 (2)): each part's share of the drawn head's pitch against the sum's, night.later seed
+// 1987, the clippers bought on tick 30, no take-off named. Run under --project unit; removed after.
+import { describe, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { faceAt } from "../src/faces/face";
+import { lineAt } from "../src/faces/line";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import {
+  headDrawnAt,
+  headPlanAt,
+  headTurnAt,
+} from "../src/scenes/sal/built/headdrawn";
+import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const deg = (r: number): string => ((r * 180) / Math.PI).toFixed(2);
+const mm = (m: number): string => (m * 1000).toFixed(1);
+const FROM = Number(process.env.PITCH_FROM ?? 612);
+const TO = Number(process.env.PITCH_TO ?? 634);
+const MORE = (process.env.PITCH_MORE ?? "700,701,702,703,747,748,749,750,815,816,817,818")
+  .split(",")
+  .map(Number);
+
+describe("print: the parts of the drawn head's pitch", () => {
+  it("prints", async () => {
+    await readTheList();
+    const man = await joinFromDisk("film");
+    try {
+      man.stepped = false;
+      const box = headBoxOf(man);
+      man.root.updateMatrixWorld(true);
+      const own = man.head.root.worldToLocal(
+        new THREE.Vector3(...box.middleOwn).applyMatrix4(
+          man.body.head.matrixWorld,
+        ),
+      );
+      seatSal(man, config);
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const world = night.engine.world as World;
+      const hands = scriptedHands(
+        config,
+        tablePort,
+        night.engine.ctx.random,
+        [],
+      ) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+      let n = 0;
+      night.setSource({
+        name: "scripted",
+        gripBlend: 1,
+        at(tick: number, w: Readonly<World>): Inputs {
+          const inputs = hands.at(tick, w);
+          if (n === 30) inputs.presses.push("shop.buy:clippers");
+          n++;
+          return inputs;
+        },
+      } as unknown as InputSource);
+      const last = Math.max(TO, ...MORE);
+      const drawn = new THREE.Vector3();
+      const fwd = new THREE.Vector3();
+      const pitchOfQ = (q: readonly number[]): number => {
+        fwd
+          .set(0, 0, 1)
+          .applyQuaternion(new THREE.Quaternion(q[0], q[1], q[2], q[3]));
+        return Math.asin(Math.max(-1, Math.min(1, -fwd.y)));
+      };
+      const far = (p: readonly number[]): number =>
+        Math.hypot(p[0]! - drawn.x, p[1]! - drawn.y, p[2]! - drawn.z);
+      while (world.tick < last) {
+        night.engine.step(1);
+        const t = world.tick;
+        const shown = man.drawAt(world as never, t);
+        if (!((t >= FROM && t <= TO) || MORE.includes(t))) continue;
+        man.root.updateMatrixWorld(true);
+        drawn.copy(own).applyMatrix4(man.head.root.matrixWorld);
+        const S = world.men.Sal as unknown as Record<string, unknown> & {
+          action: string;
+          actionSince: number;
+          actionUntil: number;
+          lineId: string | null;
+          lineSince: number;
+          lineUntil: number;
+          lastLineId?: string | null;
+        };
+        const boneQ = man.body.head.getWorldQuaternion(new THREE.Quaternion());
+        const sum = headDrawnAt(world as never, t, config, { stepped: false });
+        const turn = headTurnAt(world as never, t, config, { stepped: false });
+        const withFace = headDrawnAt(world as never, t, config, {
+          stepped: false,
+          face: shown.face,
+        });
+        const withFaceLaid = headDrawnAt(world as never, t, config, {
+          stepped: false,
+          face: shown.face,
+          lookLaid: true,
+        });
+        const plan = headPlanAt(world.men.Sal, t, config);
+        const line = lineAt(
+          {
+            man: "Sal",
+            world: world as never,
+            tick: t,
+            performance: null,
+            lastPerformance: null,
+            stepped: false,
+          },
+          config,
+        );
+        const bare = faceAt({
+          man: "Sal",
+          world: world as never,
+          tick: t,
+          config,
+          performance: null,
+          lastPerformance: null,
+          stepped: false,
+        });
+        console.log(
+          `PITCH tick ${t}: action "${S.action}" since ${S.actionSince} until ${S.actionUntil}; line ${S.lineId} since ${S.lineSince} until ${S.lineUntil}, last ${S.lastLineId}; lineAt with no file: ${line.state}; ` +
+            `shown.now ${shown.now.name}@${shown.now.step} (${shown.now.as}), look ${shown.look.toFixed(3)}, mix ${shown.mix ? `${shown.mix.base.name}@${shown.mix.base.step} + ${shown.mix.chain.map((c) => `${c.pose.name}@${c.pose.step}*${c.weight.toFixed(3)}`).join(",")}` : "none"}; ` +
+            `plan.now ${plan.now.name}@${plan.now.step}, chain ${plan.chain.length}; ` +
+            `DRAWER's face head yaw/pitch/roll ${deg(shown.face.head.yaw)}/${deg(shown.face.head.pitch)}/${deg(shown.face.head.roll)} deg, shoulders ${deg(shown.face.shoulders.yaw)}; ` +
+            `SUM's turn (before the drawer's three) ${deg(turn[0])}/${deg(turn[1])}/${deg(turn[2])}, shoulders ${deg(turn[3])}; ` +
+            `faceAt bare (no file, no seat, no body) ${deg(bare.head.yaw)}/${deg(bare.head.pitch)}/${deg(bare.head.roll)}; ` +
+            `the drawn bone's turn from the sum's q ${((boneQ.angleTo(new THREE.Quaternion(...sum.q)) * 180) / Math.PI).toFixed(2)} deg; pitch of the sum's q ${deg(pitchOfQ(sum.q))}, of the sum with the drawer's face ${deg(pitchOfQ(withFace.q))}; ` +
+            `p from the drawn middle: the sum ${mm(far(sum.p))} mm, the sum with the drawer's face ${mm(far(withFace.p))} mm, and its look taken as laid ${mm(far(withFaceLaid.p))} mm`,
+        );
+      }
+    } finally {
+      man.dispose();
+    }
+  }, 300_000);
+});
