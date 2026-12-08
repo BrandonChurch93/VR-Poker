@@ -297,6 +297,64 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     for (const r of stops) expect(r.fadeTicks, told).toBe(want);
   });
 
+  // THE TAKE TELLS THE SHOP ITS LAST TICK (the lead's B3633, Dec 8, 2026; agreed with the engine's owner):
+  // set.shop.takeEndsAt(lastTick). THE CONVENTION: lastTick is the LAST STEPPED tick of the take, inclusive, as the
+  // world's tick: night.startTick + ticks - 1 for a take of `ticks` ticks (src/core/engine.ts: a step is given
+  // tick = world.tick and world.tick is raised after it, so a take of 1,860 ticks from tick 0 steps ticks 0 to
+  // 1859). night.startTick + ticks is one tick late: no step is ever given it. Told its take's last tick, the shop
+  // writes its loops' stop rows there (cause night ended) and nothing at the gag's own length. A night that is told
+  // nothing (live play, the headset) stays as the rows above have it.
+  it.each([
+    ["300 ticks longer than the gag", 300],
+    ["as long as the gag", 0],
+    ["660 ticks shorter than the gag", -660],
+  ] as const)("the gag use.boombox.play in a night told its take's last tick, set.shop.takeEndsAt(night.startTick + ticks - 1), the take %s: tape.hiss gets one stop row, on that last stepped tick and under its key, cause night ended, and no row at the gag's length (B3633)", (_name, past) => {
+    const name = "use.boombox.play";
+    const gagTicks = SHOP_GAGS[name]!.seconds * 60;
+    const ticks = gagTicks + past;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    expect(world.tick, "the world stands on the night's start tick before the first step").toBe(night.startTick);
+    night.set.shop.takeEndsAt(night.startTick + ticks - 1);
+    for (let t = 0; t < ticks; t++) night.engine.step(1);
+    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - night.startTick, loop: e.loop, key: e.key, fadeTicks: e.fadeTicks }));
+    const causes = causesOf(night.set.shop.engine(), "tape.hiss");
+    const told = `the gag's own length is ${gagTicks} ticks, the take ${ticks}, its last stepped tick ${ticks - 1} (counted from night.startTick); in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}, fadeTicks ${r.fadeTicks}`).join("; ") || "no tape.hiss row"}; the causes on the shop's stop hooks: ${causes.join(", ") || "none"}; world.shop.boomboxPlaying at the end: ${world.shop.boomboxPlaying}`;
+    console.log(`MEASURED ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(rows[1]!.tick, told).toBe(ticks - 1);
+    expect(causes, told).toEqual(["night ended"]);
+    // Nothing that sounds is changed: the tape is drawn playing on the take's last frame.
+    expect(world.shop.boomboxPlaying, told).toBe(true);
+  });
+
+  it("a night with no gag told its take's last tick (set.shop.takeEndsAt): tape.hiss, still running, gets its stop row on that tick, cause night ended, and a tick told that is already past changes nothing (B3633)", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    const rowsNow = () => world.sound.events.slice(logBefore).filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - tickBefore, key: e.key }));
+    // A tick already stepped: no step is given it again, so nothing is written for it.
+    night.set.shop.takeEndsAt(tickBefore - 1);
+    shop.useItem({ item: "boombox", kind: "play" });
+    night.engine.step(40);
+    const before = rowsNow();
+    night.set.shop.takeEndsAt(tickBefore + 59);
+    night.engine.step(20);
+    const rows = rowsNow();
+    const causes = causesOf(shop, "tape.hiss");
+    const told = `40 ticks with a past tick told: ${before.map((r) => `tape.hiss ${r.action} on tick ${r.tick}`).join("; ") || "no tape.hiss row"}; told tick ${59} and stepped to 60: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ") || "no tape.hiss row"}; causes: ${causes.join(", ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(before.map((r) => r.action), told).toEqual(["play"]);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[1]!.tick, told).toBe(59);
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(causes, told).toEqual(["night ended"]);
+  });
+
   // THE SEAM AT A GAG'S LENGTH: NOT MET, by name (the lead's B3605 (2), Dec 8, 2026: "one row, an expected fail by
   // name, that a take stepped past its gag writes no stop and play pair under one key at the gag's length"). The
   // shop cannot meet it alone: it is not told how long a take is, so it stops its loops on the gag's last tick and

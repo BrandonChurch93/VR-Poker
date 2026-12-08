@@ -737,6 +737,8 @@ export class ShopEngine {
    * onNightEnd nothing that makes them sound is changed (the tape plays on, the flare burns on, the clippers run):
    * a take may be named longer than its gag, and if a further tick is stepped the same voices are asked for again
    * under the same keys (step, `heldOver`). The tape itself is music, no loop of the list, and is not touched.
+   * A take that has told the shop its last stepped tick (the system's takeEndsAt, B3633) is ended here on that
+   * tick instead, and the gag's own length then writes nothing.
    */
   onGagEnd(): void {
     const voices: readonly (readonly [string, string, string])[] = [
