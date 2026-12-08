@@ -200,8 +200,39 @@ const table = () => {
     handAt([to[0], to[1] + 0.3, to[2]]);
     step(60);
   };
-  return { world, rows, step, by, reachLevel };
+  /**
+   * The right hand takes the bowl where it stands, carries it 0.2 m up and 0.2 m west in 20 ticks, brings it
+   * back in 20 to `off` west of its place and 50 mm over where it stood, lets it go and is lifted away; 180
+   * ticks more.
+   */
+  const takeAndPutBack = (bowl: Thing, off: number): void => {
+    const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+    const line = (a: Vec3, b: Vec3, ticks: number): void => {
+      for (let i = 1; i <= ticks; i++) {
+        handAt([a[0] + ((b[0] - a[0]) * i) / ticks, a[1] + ((b[1] - a[1]) * i) / ticks, a[2] + ((b[2] - a[2]) * i) / ticks]);
+        step(1);
+      }
+    };
+    const away: Vec3 = [home[0] - 0.2, home[1] + 0.2, home[2]];
+    const over: Vec3 = [home[0] - off, home[1] + 0.05, home[2]];
+    handAt(home);
+    step(2);
+    world.hands.right.holds = bowl.id;
+    step(2);
+    line(home, away, 20);
+    step(10);
+    line(away, over, 20);
+    step(5);
+    world.hands.right.holds = null;
+    step(1);
+    handAt([over[0], over[1] + 0.3, over[2]]);
+    step(180);
+  };
+  return { world, rows, step, by, reachLevel, takeAndPutBack };
 };
+/** Put back by hand this far from its place it comes into its seat, metres; and the ticks it is given (the row's own step count after the let-go). */
+const PUT_BACK_M = 0.03;
+const PUT_BACK_TICKS = 181;
 const flat = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0]! - b[0]!) ** 2 + (a[2]! - b[2]!) ** 2);
 
 describe("the bowl's seat on the side table (B3818, 2)", () => {
@@ -226,6 +257,29 @@ describe("the bowl's seat on the side table (B3818, 2)", () => {
       expect(g.seated, `${(g.off * 1000).toFixed(0)} mm from its place: in its seat`).toBe(false);
       expect(g.moved, `${(g.off * 1000).toFixed(0)} mm from its place: moved by the hand`).toBeGreaterThan(BOWL_STAYS_M);
     }
+  });
+
+  it(`put back by hand (the lead's B3861 (1)): the bowl taken out of its seat by the right hand, carried off and let go 0, 10 and ${PUT_BACK_M * 1000} mm from its place is in its seat ${PUT_BACK_TICKS} ticks after, no farther than ${BOWL_SEAT.nearM * 1000} mm from its place, and a hand led level into it then does not move it; let go 60 mm from its place it stays where it was put, in no seat`, () => {
+    const got = [0, 0.01, PUT_BACK_M, 0.06].map((off) => {
+      const n = table();
+      n.step(5);
+      const bowl = n.by("peanut_bowl");
+      const home: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      n.takeAndPutBack(bowl, off);
+      const after = flat(bowl.p, home);
+      const seated = inItsSeat(bowl);
+      const at: Vec3 = [bowl.p[0], bowl.p[1], bowl.p[2]];
+      n.reachLevel(bowl);
+      return { off, after, seated, where: bowl.where, moved: flat(bowl.p, at) };
+    });
+    console.log(`MEASURED the table's own step, the hand set as a test sets it: the bowl taken, carried 0.2 m up and west, brought back and let go 50 mm over the side table, west of its place by: ${got.map((g) => `${(g.off * 1000).toFixed(0)} mm: ${PUT_BACK_TICKS} ticks after it is ${(g.after * 1000).toFixed(1)} mm from its place, in its seat ${String(g.seated)}; then a hand led level into it at 60 mm a tick moves it ${(g.moved * 1000).toFixed(1)} mm, where "${g.where}"`).join("; ")}. Headset: UNKNOWN.`);
+    for (const g of got.slice(0, 3)) {
+      expect(g.seated, `let go ${(g.off * 1000).toFixed(0)} mm from its place: in its seat`).toBe(true);
+      expect(g.after, `let go ${(g.off * 1000).toFixed(0)} mm from its place: this far from its place after`).toBeLessThanOrEqual(BOWL_SEAT.nearM);
+      expect(g.moved, `let go ${(g.off * 1000).toFixed(0)} mm from its place: moved by the hand led level into it`).toBeLessThanOrEqual(0.0005);
+    }
+    expect(got[3]!.seated, "let go 60 mm from its place: in its seat").toBe(false);
+    expect(got[3]!.after, "let go 60 mm from its place: this far from its place after").toBeGreaterThan(0.059);
   });
 
   it(`the cigar box sent sliding into the seated bowl: at 0.3 and 0.5 m/s (no faster than ${BOWL_SEAT.holdsUnder}) the bowl does not move and the box ends no nearer the bowl than their radii's sum less 1 mm; at 1.5 and 3 m/s (a hard shove; the lead's B3861 (1): no wall) the bowl is knocked more than ${BOWL_STAYS_M * 1000} mm out of its seat; a hit row names the two at 0.5 m/s and over`, () => {
