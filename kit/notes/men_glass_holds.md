@@ -70,3 +70,39 @@ grab, or at or after `back`) draw a right-wrist step over the bar in 365 of 663 
 -20 (the longest in the going-over 91.1 mm against 83.0 mm from rest; in the clip itself 12 steps at yaw 0, the
 longest 67.4 mm against 60.2 mm from rest). Donnie: 0 of 481 at both looks. These were the scratch tool's
 counts; the row of record is `tests/men.moneyfar.test.ts`, which reads them again on its own commit.
+
+## Dec 7, 2026: where Vince's 91.1 mm step comes from (the lead's B3196), and a trial by count that is red
+
+Every number here was read on `12531a93bb980d5379a38e4f7b73976b0850a642` (this file's row over the men's
+builder's `ef31785a`), with scratch that sat on no commit and was put back. Counts, not proofs. Money cutters,
+cuts with the glass not in the hand, the two looks of `tests/men.moneyfar.test.ts`.
+
+MEASURED, Vince rough, yaw 0, sip.2 cut after step 40 by an ante (a scratch dump of the row's own stage):
+
+- The shoulders' yaw of the look on drawn steps 5 to 13 after the cut: -7.01, -6.76, -6.51, -6.26, -4.76,
+  -3.26, -1.76, -0.26, 0.00 degrees: 0.25 degrees a step to drawn step 8, then 1.5 degrees a step.
+- Drawn step 12 is push-a-bet.1 step 1, mix 0.20: 91.1 mm against 83.0 mm from rest, the turn moving 1.5
+  degrees on it. Drawn step 13 is step 2, mix 0.20: 77.6 mm against 76.0 mm, the turn moving 0.26 degrees.
+- The same sip cut after step 51, where the turn stands at 0.00 on those steps and the mix is 0.20 alike:
+  83.3 mm against 83.0 mm.
+
+So on that cut the step over the bar is the look's turn of the shoulders moving on the clip's own long step;
+the lay-out's mix stands held over those steps.
+
+| scratch (src/scenes/men/drawn.ts, uncommitted) | Vince yaw 0 | Vince yaw -20 | Donnie yaw 0 | Donnie yaw 20 |
+|---|---|---|---|---|
+| none: today | 365 of 663, 91.1 mm against 83.0 | 11 of 663, 83.1 against 82.1 | 0 of 481 | 0 of 481 |
+| `SHOULDERS_FREE_RAD` 0 (dump, Vince rough only) | 134 of 663, 84.6 against 83.0 | not read | not read | not read |
+| both paces 0: the band 0 (the row file, 86 s) | 0 of 663 | 0 of 663 | 0 of 481 | 0 of 481, 59.5 mm on the sip's own steps as today |
+| the band not growing on a step whose own step from rest is over 50 mm (85 s) | 105 of 663, 85.3 against 83.0 | 11 of 663, 83.1 against 82.1 | 0 of 481 | 54 of 481, 75.5 against 73.9 |
+
+Rough and film read alike in the two rows read on both tiers (the last two).
+
+What the rows are not:
+
+- The band 0 is no mend: the shoulders then never follow a look after an action's start.
+- The last row reached only the band of the action's own pace (the call in `src/scenes/vince/built/man.ts`
+  and `src/scenes/donnie/built/man.ts`), through a switch in `shouldersBandAt` set by a scratch copy of the
+  row; no line of the men's files was moved. It is red: Vince is not at 0 and Donnie loses his 0.
+- UNKNOWN: why yaw 0 reads 365 and -20 reads 11, and whether the 11 at -20 are the turn too (with the band 0
+  the from-rest number is read with the band 0 as well, so that pair shows nothing).
