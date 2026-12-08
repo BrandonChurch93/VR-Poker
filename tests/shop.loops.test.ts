@@ -296,4 +296,27 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(stops.map((r) => r.id), told).toEqual(["flare.burn", "tape.hiss"]);
     for (const r of stops) expect(r.fadeTicks, told).toBe(want);
   });
+
+  // THE SEAM AT A GAG'S LENGTH: NOT MET, by name (the lead's B3605 (2), Dec 8, 2026: "one row, an expected fail by
+  // name, that a take stepped past its gag writes no stop and play pair under one key at the gag's length"). The
+  // shop cannot meet it alone: it is not told how long a take is, so it stops its loops on the gag's last tick and
+  // asks for them again on the next (the row above). The cure is the take telling the shop its last tick
+  // (src/capture/worldtake.ts, not the shop's); owed before Phase 7's takes. When that lands this row passes, the
+  // mark comes off, and the row above is written anew.
+  it.fails("the gag use.boombox.play in a take stepped 300 ticks past the gag: NOT MET (B3605 (2)): no stop row and play row of tape.hiss stand one tick apart under one key at the gag's length", () => {
+    const name = "use.boombox.play";
+    const ticks = SHOP_GAGS[name]!.seconds * 60;
+    const night = startNight({ preset: presetOfGag(name) });
+    const world = night.engine.world;
+    const tickBefore = world.tick;
+    for (let t = 0; t < ticks + PAST_THE_GAG_TICKS; t++) night.engine.step(1);
+    const rows = world.sound.events.filter((e) => e.id === "tape.hiss").map((e) => ({ action: e.action, tick: e.tick - tickBefore, key: e.key }));
+    const pairs = rows.filter((r, i) => r.action === "stop" && rows[i + 1]?.action === "play" && rows[i + 1]!.key === r.key && rows[i + 1]!.tick - r.tick <= 1);
+    const told = `the gag's own length is ${ticks} ticks, the take ${ticks + PAST_THE_GAG_TICKS}; in the sound's log: ${rows.map((r) => `tape.hiss ${r.action} on tick ${r.tick}, key ${r.key}`).join("; ")}; world.shop.boomboxPlaying at the end: ${world.shop.boomboxPlaying}`;
+    console.log(`MEASURED ${told}`);
+    // The tape is to play on, and its hiss with it.
+    expect(world.shop.boomboxPlaying, told).toBe(true);
+    expect(rows[0]?.action, told).toBe("play");
+    expect(pairs, told).toEqual([]);
+  });
 });
