@@ -918,6 +918,49 @@
    "greatestMm": 19.206
   }
  },
+ "laughLowerRow": {
+  "name": "sal_laughLowerRow",
+  "atPose": {
+   "eyeLookDownLeft": 0.038,
+   "eyeLookInLeft": 0.034,
+   "eyeLookDownRight": 0.038,
+   "eyeLookOutRight": 0.032,
+   "jawOpen": 0.3,
+   "mouthSmileLeft": 0.78,
+   "mouthSmileRight": 0.78,
+   "mouthFrownLeft": 0.4,
+   "mouthFrownRight": 0.4,
+   "mouthShrugLower": 0.6,
+   "mouthLowerDownLeft": 0.08,
+   "mouthLowerDownRight": 0.08,
+   "mouthUpperUpLeft": 0.12,
+   "mouthUpperUpRight": 0.12,
+   "browInnerUp": 0.12,
+   "browOuterUpLeft": 0.52,
+   "browOuterUpRight": 0.11,
+   "cheekSquintLeft": 0.6,
+   "cheekSquintRight": 0.6,
+   "noseSneerLeft": 0.14,
+   "noseSneerRight": 0.14,
+   "sal_cigarClench": 1.0
+  },
+  "pitchDeg": 9.0,
+  "axisBehindFrontMm": 35.0,
+  "rollDeg": 0.0,
+  "rollAtXMm": 0.0,
+  "pointsWithAStep": 206,
+  "byPart": {
+   "0": 0,
+   "1": 0,
+   "2": 154,
+   "3": 0,
+   "4": 52,
+   "5": 0
+  },
+  "greatestStepMm": 6.05,
+  "frontTopsUpMm": 5.656,
+  "shapesAfter": 70
+ },
  "mouthNode": {
   "atMm": [
    -3.09,
@@ -936,7 +979,7 @@
  "after": {
   "triangles": 11709,
   "points": 6525,
-  "bytes": 3350544,
+  "bytes": 3353832,
   "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
