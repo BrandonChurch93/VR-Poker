@@ -362,6 +362,12 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
  * thing is laid somewhere else in the pile.)
  */
 export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUnderAt(list, self, self.p[0], baseY(self), self.p[2]);
+/**
+ * How often the pile's rule walked a list, and how many things those lists held (the lead's B3211 (3), Dec 7,
+ * 2026: "a row red first that counts list reads per tick played ahead (a count, not a time)"). A count for
+ * whoever measures; the table reads neither.
+ */
+export const PILE_TALLY = { walks: 0, things: 0 };
 /** No place: `pileAt` asks of a place the thing is not at yet. */
 const NOT_THERE_YET = 1e9;
 /** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
@@ -379,6 +385,8 @@ let pileThing: Thing | undefined;
  */
 export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, NOT_THERE_YET, z);
 const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
+  PILE_TALLY.walks++;
+  PILE_TALLY.things += list.length;
   let top = -Infinity;
   let selfAt = -1;
   const here = y !== NOT_THERE_YET;

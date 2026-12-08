@@ -362,9 +362,12 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
   }
   world.hands.right.pinch = 0;
   world.hands.right.holds = null;
+  const listLong = world.things.list.length;
   const before = AHEAD_TALLY.falls;
+  const tally = { ...AHEAD_TALLY };
   go();
   const atOnce = AHEAD_TALLY.falls - before;
+  const ahead = { ticks: AHEAD_TALLY.ticks - tally.ticks, walks: AHEAD_TALLY.walks - tally.walks, things: AHEAD_TALLY.things - tally.things, listLong };
   let mostLater = 0;
   let owedTicks = 0;
   let movedOwedMm = 0;
@@ -379,7 +382,7 @@ const keysLetGo = (from: Vec3, by: Vec3) => {
       if (keys.data.letGoOwed !== undefined) movedOwedMm = Math.max(movedOwedMm, 1000 * Math.hypot(keys.p[0] - was[0], keys.p[1] - was[1], keys.p[2] - was[2]));
     }
   }
-  return { atOnce, mostLater, owedTicks, movedOwedMm, end: [keys.p[0], keys.p[1], keys.p[2]] as Vec3, asleep: keys.asleep, where: keys.where, rule: String(keys.data.letGoRule ?? "") };
+  return { atOnce, ahead, mostLater, owedTicks, movedOwedMm, end: [keys.p[0], keys.p[1], keys.p[2]] as Vec3, asleep: keys.asleep, where: keys.where, rule: String(keys.data.letGoRule ?? "") };
 };
 
 describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () => {
@@ -394,6 +397,25 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     }
     console.log(`MEASURED falls played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
     expect(most, "the most falls played ahead in one let-go tick").toBe(1);
+  });
+  // THE TICK PLAYED AHEAD (the lead's B3211 (3), Dec 7, 2026: "a row red first that counts list reads per tick
+  // played ahead (a count, not a time)"). Nothing but the thing itself moves while its fall is played ahead, and
+  // what can hold it up lies near it (things.ts, pileUnderAt: within FAR of the place asked of). AHEAD_TALLY
+  // counts the walks the pile's rule makes in those ticks and the things the lists it walked held.
+  it("a tick played ahead does not walk the whole list: the keys let go from a still hand at those six places, the pile's rule reads fewer things in a tick played ahead than the list holds", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let long = 0;
+    for (const at of SLOW_AT) {
+      const a = keysLetGo(at, [0, 0, 0]).ahead;
+      most = Math.max(most, a.things / a.ticks);
+      long = a.listLong;
+      lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): ${a.ticks} ticks played ahead, ${a.walks} walks (${(a.walks / a.ticks).toFixed(2)} a tick) of ${a.things} things in all: ${(a.things / a.ticks).toFixed(1)} a tick, ${(a.things / a.walks).toFixed(1)} a walk; the list is ${a.listLong} long`);
+      expect(a.ticks, `ticks played ahead after (${at.join(", ")})`).toBeGreaterThan(0);
+      expect(a.walks, `walks of the pile's rule after (${at.join(", ")})`).toBeGreaterThanOrEqual(a.ticks);
+    }
+    console.log(`MEASURED the things read by the pile's rule in the ticks played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
+    expect(most, `the most things read in a tick played ahead, of a list ${long} long`).toBeLessThan(long);
   });
   it("THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off", () => {
     const lines: string[] = [];

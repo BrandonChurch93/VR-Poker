@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -112,8 +112,12 @@ export const LET_GO = {
  * tick"): `falls` by the let-go's own rule inside a tick (whyNoFall, one for each share of the hand's speed
  * tried), `rests` by restOfLetGo (ahead.ts), which is asked from outside. A count for whoever measures; the
  * table reads neither.
+ *
+ * `ticks`: the ticks those falls played ahead (stepAlone, one a tick). `walks` and `things`: how often the
+ * pile's rule walked a list inside those ticks, and how many things the lists walked held (things.ts,
+ * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026).
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, walks: 0, things: 0 };
 /**
  * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
  * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
@@ -410,7 +414,13 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
   for (let n = 0; n < LET_GO.mostTicks; n++) {
     const why = clear();
     if (why !== null) return why;
-    if (stepAlone(list, copy, clock)) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
+    const walks = PILE_TALLY.walks;
+    const read = PILE_TALLY.things;
+    const lies = stepAlone(list, copy, clock);
+    AHEAD_TALLY.ticks++;
+    AHEAD_TALLY.walks += PILE_TALLY.walks - walks;
+    AHEAD_TALLY.things += PILE_TALLY.things - read;
+    if (lies) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
   }
   return `it would not lie within ${LET_GO.mostTicks} ticks`;
 };
