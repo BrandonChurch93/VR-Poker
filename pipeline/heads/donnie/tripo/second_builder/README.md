@@ -55,3 +55,6 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   that no row holds yet (B3786 (4)).
 - gates_on_trial_u2.log.txt: the gate on fitted trial u2 (film; the
   rough is the pair's own), by gate_on_trial_named.sh.
+- fitted_record.py: writes which fitted file the join's fit made of
+  which raw head file (../fitted_by_the_joins_fit_film.json), for
+  rows that read a fitted file.

@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fitted_record.py",
+ "tier": "film",
+ "raw": {
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b"
+ },
+ "fitted": {
+  "sha256": "2bce70721747be1d1fdecfeb6596f27ed541d273ee29d80a6007c258805a701e",
+  "bytes": 7731284
+ },
+ "joinTreeTip": "1d3037516bb08d66a4b0da63ac72b52bab1319bc",
+ "by": [
+  "pipeline/mouth/fit_mouth.py --man donnie --tier film --from trial",
+  "pipeline/mouth/teeth_nodes.py --material donnie_clay_teeth"
+ ],
+ "fitReportSays": {
+  "inSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "after": {
+   "triangles": 25237,
+   "points": 14107,
+   "bytes": 7759532,
+   "pieceTriangles": 4241,
+   "piecePoints": 2376,
+   "bandTriangles": 129,
+   "byPart": {
+    "1": 1452,
+    "2": 1452,
+    "3": 240,
+    "4": 536,
+    "5": 561
+   }
+  }
+ }
+}
