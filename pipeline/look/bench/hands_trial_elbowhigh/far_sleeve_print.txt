@@ -1,0 +1,124 @@
+THE FAR PRESS'S SLEEVE: THE PALE PATCH, THE DARK ISLAND, THE DARK CAP, AND THE COLOUR THERE. A print, no build (the lead's B3944 (1) and (2)), Dec 8, 2026.
+The pressed tick of pat fwd 30, side 30, turn -60, heel 20 on Sal's head, from the seat, 1360 x 765. Stills: the read tree a2289820 (as the readers of m264 saw the kind laid again) for the px; 608d202f (--lights one, rough) and f21c901e (--lights cast) for the lights. The film's --lights one run was stopped after 2 of 12 stills to free the tree; rough's is whole.
+Px are told by the reader (press_read whereOf) at the page's wrist: cuff or sleeve, mesh (counted from 1 in the file's order), triangle, place along the sleeve at rest (0 at the wrist, 0.26 the elbow, 0.52 the end), u and v of the file, depth from the eye. Lum = 0.2126 R + 0.7152 G + 0.0722 B of the still's 0 to 255.
+
+1. WHICH PX, WHICH MESH, WHICH TEXELS
+rough: cloth px in front 65959; hand px 1024
+along the sleeve at rest, 2 cm steps: px | cuff share | still Lum mean | pale (Lum>160) | dark (Lum<60) | texel Lum mean
+   0.02-0.04 m:     55 | 1.00 |   48.1 | 0.00 | 0.80 |   98.6
+   0.04-0.06 m:     53 | 1.00 |   38.8 | 0.00 | 0.98 |   73.4
+   0.06-0.08 m:     53 | 0.00 |   37.3 | 0.00 | 0.96 |   82.6
+   0.08-0.10 m:     36 | 0.00 |   35.6 | 0.00 | 1.00 |   76.8
+   0.10-0.12 m:     58 | 0.00 |   32.5 | 0.00 | 1.00 |   80.2
+   0.12-0.14 m:     43 | 0.00 |   34.3 | 0.00 | 1.00 |   89.7
+   0.14-0.16 m:     74 | 0.00 |   44.3 | 0.00 | 1.00 |   86.2
+   0.16-0.18 m:     30 | 0.00 |   35.2 | 0.00 | 1.00 |   84.3
+   0.18-0.20 m:    123 | 0.00 |   35.2 | 0.00 | 1.00 |   92.0
+   0.20-0.22 m:     86 | 0.00 |   45.1 | 0.00 | 1.00 |   93.5
+   0.22-0.24 m:     54 | 0.00 |   42.4 | 0.00 | 0.98 |   85.6
+   0.24-0.26 m:    155 | 0.00 |   42.4 | 0.00 | 1.00 |   86.7
+   0.26-0.28 m:    623 | 0.00 |   48.4 | 0.00 | 0.82 |   88.3
+   0.36-0.38 m:  38072 | 0.00 |   59.2 | 0.08 | 0.71 |   87.5
+   0.44-0.46 m:  26431 | 0.00 |   48.4 | 0.02 | 0.78 |   87.8
+THE PALE PATCH (cloth px over Lum 160, the largest joined piece): 3746 px, box x 732-829 y 250-363 | kind (2 cuff, 3 sleeve) {3: 3746} | inside seen 0 px | mesh [1] | triangles 15 | along the sleeve at rest 0.363 to 0.442 m (median 0.363) | from the eye 0.67-1.05 m | u 0.792-0.875 v 0.313-0.315 | the still: mean RGB [180.0, 180.0, 194.0] Lum 181.1 | the texels there: mean RGB [59.0, 92.0, 136.0] Lum 88.3 (2 to 98 in 100: 66-150)
+THE DARK ISLAND (cloth px under Lum 80 in the box x 770-839 y 285-394, where the readers put it; the largest piece): 1093 px, box x 770-832 y 319-394 | kind (2 cuff, 3 sleeve) {3: 1093} | inside seen 0 px | mesh [1] | triangles 8 | along the sleeve at rest 0.363 to 0.442 m (median 0.363) | from the eye 0.61-0.82 m | u 0.873-0.918 v 0.313-0.316 | the still: mean RGB [25.0, 38.0, 66.0] Lum 37.1 | the texels there: mean RGB [58.0, 92.0, 136.0] Lum 87.8 (2 to 98 in 100: 68-149)
+  the ring of 4 px round the island: 493 px, box x 766-836 y 315-398 | kind (2 cuff, 3 sleeve) {3: 493} | inside seen 0 px | mesh [1] | triangles 9 | along the sleeve at rest 0.363 to 0.442 m (median 0.363) | from the eye 0.60-0.84 m | u 0.861-0.915 v 0.313-0.316 | the still: mean RGB [76.0, 88.0, 113.0] Lum 87.1 | the texels there: mean RGB [53.0, 86.0, 130.0] Lum 82.5 (2 to 98 in 100: 68-150)
+THE DARK CAP (cloth px under Lum 80 nearer the hand than the patch): 1382 px, box x 707-771 y 216-272 | kind (2 cuff, 3 sleeve) {2: 119, 3: 1263} | inside seen 0 px | mesh [1] | triangles 283 | along the sleeve at rest 0.028 to 0.280 m (median 0.241) | from the eye 1.10-1.38 m | u 0.748-0.913 v 0.316-0.904 | the still: mean RGB [31.0, 41.0, 65.0] Lum 40.4 | the texels there: mean RGB [61.0, 91.0, 132.0] Lum 87.6 (2 to 98 in 100: 57-160)
+THE FOREARM'S CLOTH PAST THE PATCH, to the elbow 0 px
+film: cloth px in front 68114; hand px 1027
+along the sleeve at rest, 2 cm steps: px | cuff share | still Lum mean | pale (Lum>160) | dark (Lum<60) | texel Lum mean
+   0.02-0.04 m:     54 | 1.00 |   48.0 | 0.00 | 0.80 |   79.5
+   0.04-0.06 m:     62 | 0.95 |   35.3 | 0.00 | 1.00 |   76.9
+   0.06-0.08 m:     33 | 0.00 |   34.7 | 0.00 | 0.94 |   83.4
+   0.08-0.10 m:     72 | 0.00 |   32.6 | 0.00 | 0.99 |   78.7
+   0.10-0.12 m:     36 | 0.00 |   29.3 | 0.00 | 1.00 |   77.6
+   0.12-0.14 m:     47 | 0.00 |   34.0 | 0.00 | 0.98 |   80.8
+   0.14-0.16 m:     58 | 0.00 |   41.8 | 0.00 | 1.00 |   88.2
+   0.18-0.20 m:    136 | 0.00 |   33.1 | 0.00 | 1.00 |   87.1
+   0.20-0.22 m:     96 | 0.00 |   41.8 | 0.00 | 1.00 |   91.7
+   0.22-0.24 m:     69 | 0.00 |   38.1 | 0.00 | 1.00 |   88.7
+   0.24-0.26 m:    154 | 0.00 |   38.8 | 0.00 | 1.00 |   88.4
+   0.26-0.28 m:    459 | 0.00 |   48.7 | 0.01 | 0.83 |   85.8
+   0.28-0.30 m:   1456 | 0.00 |  168.7 | 0.66 | 0.12 |   87.2
+   0.30-0.32 m:   2838 | 0.00 |  132.5 | 0.44 | 0.27 |   86.9
+   0.32-0.34 m:   4904 | 0.00 |  122.2 | 0.35 | 0.25 |   88.9
+   0.34-0.36 m:   5938 | 0.00 |   69.3 | 0.05 | 0.55 |   89.6
+   0.36-0.38 m:  17380 | 0.00 |   31.7 | 0.00 | 0.99 |   91.1
+   0.38-0.40 m:  34290 | 0.00 |   34.9 | 0.00 | 0.94 |   90.1
+THE PALE PATCH (cloth px over Lum 160, the largest joined piece): 2457 px, box x 729-868 y 247-347 | kind (2 cuff, 3 sleeve) {3: 2457} | inside seen 0 px | mesh [2] | triangles 94 | along the sleeve at rest 0.290 to 0.334 m (median 0.305) | from the eye 0.70-1.07 m | u 0.465-0.752 v 0.003-0.165 | the still: mean RGB [207.0, 198.0, 205.0] Lum 200.4 | the texels there: mean RGB [59.0, 91.0, 135.0] Lum 87.4 (2 to 98 in 100: 64-170)
+THE DARK ISLAND (cloth px under Lum 80 in the box x 770-839 y 285-394, where the readers put it; the largest piece): 2019 px, box x 775-836 y 290-394 | kind (2 cuff, 3 sleeve) {3: 2019} | inside seen 0 px | mesh [2] | triangles 57 | along the sleeve at rest 0.309 to 0.349 m (median 0.324) | from the eye 0.62-0.83 m | u 0.580-0.731 v 0.094-0.208 | the still: mean RGB [28.0, 41.0, 69.0] Lum 40.7 | the texels there: mean RGB [58.0, 92.0, 136.0] Lum 88.0 (2 to 98 in 100: 68-161)
+  the ring of 4 px round the island: 912 px, box x 771-840 y 286-398 | kind (2 cuff, 3 sleeve) {3: 912} | inside seen 0 px | mesh [2] | triangles 56 | along the sleeve at rest 0.305 to 0.349 m (median 0.334) | from the eye 0.60-0.85 m | u 0.549-0.746 v 0.084-0.216 | the still: mean RGB [108.0, 115.0, 136.0] Lum 115.3 | the texels there: mean RGB [59.0, 92.0, 137.0] Lum 88.5 (2 to 98 in 100: 69-160)
+THE DARK CAP (cloth px under Lum 80 nearer the hand than the patch): 1300 px, box x 707-770 y 216-274 | kind (2 cuff, 3 sleeve) {2: 121, 3: 1179} | inside seen 0 px | mesh [1, 2] | triangles 698 | along the sleeve at rest 0.028 to 0.282 m (median 0.229) | from the eye 1.10-1.38 m | u 0.420-0.843 v 0.008-0.888 | the still: mean RGB [29.0, 39.0, 63.0] Lum 38.6 | the texels there: mean RGB [58.0, 89.0, 130.0] Lum 85.3 (2 to 98 in 100: 57-172)
+THE FOREARM'S CLOTH PAST THE PATCH, to the elbow 0 px
+
+The cuff as seen: rough 121 px (box x 707-733, y 216-232), film 124 px, the button 9 px (film), 1.37 m from the eye, where 1 cm is 3.98 px; Lum 45.2 / 42.2. The hand 1024 / 1027 px, Lum 113.6.
+
+2. WHERE EACH PIECE STANDS AGAINST THE BULB (room places from the reader's depth; facing from the picture's own steps)
+rough: where each piece stands in the room against the bulb (0, 1.61, 0; the shade's rim at 1.53 m, 0.42 m across; the lamp a spot of 4.107 cd, 38 degrees, softness 0.22, falling with the square of the distance). Reckoned = 4.107 x cos x spot / d2, the table's cloth under the bulb (0.83 m) being 5.96
+  patch: 3746 px | room x 0.12 to 0.18 y 1.13 to 1.25 z -0.15 to 0.22 | below the bulb 0.36 to 0.48 m | from the bulb 0.41 to 0.55 m | off the lamp's plumb line 17.91 to 30.50 deg (cone 38, full inside 29.6) | inside the cone 1.00, full 0.91 | facing the bulb (cos > 0) 1.00, cos 0.57 to 0.97 | normal up (y) 0.37 to 0.95 | reckoned lamp light median 14.6, 95th 23.1 | still Lum 181
+  island: 1033 px | room x 0.14 to 0.16 y 1.08 to 1.13 z 0.09 to 0.29 | below the bulb 0.48 to 0.53 m | from the bulb 0.50 to 0.62 m | off the lamp's plumb line 19.26 to 32.23 deg (cone 38, full inside 29.6) | inside the cone 1.00, full 0.78 | facing the bulb (cos > 0) 0.99, cos 0.03 to 0.42 | normal up (y) -0.24 to 0.21 | reckoned lamp light median 3.0, 95th 6.3 | still Lum 37
+  cap: 1267 px | room x 0.08 to 0.16 y 1.26 to 1.36 z -0.51 to -0.23 | below the bulb 0.25 to 0.35 m | from the bulb 0.43 to 0.58 m | off the lamp's plumb line 37.14 to 63.97 deg (cone 38, full inside 29.6) | inside the cone 0.08, full 0.00 | facing the bulb (cos > 0) 0.99, cos 0.22 to 0.94 | normal up (y) -0.04 to 0.97 | reckoned lamp light median 0.0, 95th 0.3 | still Lum 40
+  sleeve past the patch (0.36 m on): 58727 px | room x 0.17 to 0.26 y 0.96 to 1.11 z 0.27 to 0.67 | below the bulb 0.50 to 0.65 m | from the bulb 0.60 to 0.95 m | off the lamp's plumb line 32.93 to 48.38 deg (cone 38, full inside 29.6) | inside the cone 0.13, full 0.02 | facing the bulb (cos > 0) 0.98, cos 0.11 to 0.59 | normal up (y) -0.04 to 0.95 | reckoned lamp light median 0.0, 95th 3.6 | still Lum 47
+  cloth px over Lum 160: 3784 px | inside the cone 1.00 | facing the bulb 1.00 | both 1.00 | reckoned median 14.5
+  cloth px under Lum 60: 47841 px | inside the cone 0.09 | facing the bulb 0.98 | both 0.09 | reckoned median 0.0
+  cloth px inside the cone and facing the bulb (cos > 0.2): 11242 px, of them Lum over 160: 0.34, under 60: 0.27
+film: where each piece stands in the room against the bulb (0, 1.61, 0; the shade's rim at 1.53 m, 0.42 m across; the lamp a spot of 4.107 cd, 38 degrees, softness 0.22, falling with the square of the distance). Reckoned = 4.107 x cos x spot / d2, the table's cloth under the bulb (0.83 m) being 5.96
+  patch: 2360 px | room x 0.11 to 0.22 y 1.14 to 1.26 z -0.19 to 0.19 | below the bulb 0.35 to 0.47 m | from the bulb 0.41 to 0.55 m | off the lamp's plumb line 18.68 to 32.92 deg (cone 38, full inside 29.6) | inside the cone 1.00, full 0.74 | facing the bulb (cos > 0) 1.00, cos 0.45 to 0.98 | normal up (y) 0.27 to 0.96 | reckoned lamp light median 15.5, 95th 24.0 | still Lum 200
+  island: 2019 px | room x 0.15 to 0.18 y 1.09 to 1.18 z 0.07 to 0.28 | below the bulb 0.43 to 0.52 m | from the bulb 0.46 to 0.61 m | off the lamp's plumb line 21.37 to 32.13 deg (cone 38, full inside 29.6) | inside the cone 1.00, full 0.85 | facing the bulb (cos > 0) 1.00, cos 0.61 to 0.82 | normal up (y) 0.52 to 0.93 | reckoned lamp light median 10.8, 95th 15.7 | still Lum 41
+  cap: 1183 px | room x 0.08 to 0.16 y 1.27 to 1.36 z -0.51 to -0.25 | below the bulb 0.25 to 0.34 m | from the bulb 0.43 to 0.58 m | off the lamp's plumb line 38.78 to 64.14 deg (cone 38, full inside 29.6) | inside the cone 0.02, full 0.00 | facing the bulb (cos > 0) 0.99, cos 0.23 to 0.95 | normal up (y) -0.04 to 0.97 | reckoned lamp light median 0.0, 95th 0.0 | still Lum 38
+  sleeve past the patch (0.36 m on): 51044 px | room x 0.19 to 0.27 y 0.97 to 1.05 z 0.42 to 0.67 | below the bulb 0.56 to 0.64 m | from the bulb 0.73 to 0.95 m | off the lamp's plumb line 39.66 to 48.43 deg (cone 38, full inside 29.6) | inside the cone 0.02, full 0.00 | facing the bulb (cos > 0) 0.96, cos 0.04 to 0.55 | normal up (y) -0.16 to 0.95 | reckoned lamp light median 0.0, 95th 0.0 | still Lum 34
+  cloth px over Lum 160: 4102 px | inside the cone 1.00 | facing the bulb 0.98 | both 0.98 | reckoned median 8.5
+  cloth px under Lum 60: 55393 px | inside the cone 0.09 | facing the bulb 0.96 | both 0.08 | reckoned median 0.0
+  cloth px inside the cone and facing the bulb (cos > 0.2): 12803 px, of them Lum over 160: 0.29, under 60: 0.31
+
+3. ONE LIGHT AT A TIME, rough (the others set not to be seen for that one drawing; the six men's lights, the lamp, the neon, the fill, the lamp's bounce; the scene has no environment)
+rough: mean Lum (and mean RGB) of each piece, the pressed tick drawn with one light alone
+  light                             patch                | island               | cap                  | sleeve past the patch (0.36  | hand                
+  ALL LIGHTS                         181.1 180/180/194   |   37.1 25/38/66      |   40.4 31/41/65      |   47.2 34/48/76      |  113.6 158/104/78   
+  none                                11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  00_world-light-man-top-sal          11.3 2/12/34       |   18.4 5/20/48       |   15.5 6/16/40       |   18.4 5/20/48       |   90.3 127/82/60    
+  01_world-light-man-fill-sal         11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  02_world-light-man-top-vince        11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  03_world-light-man-fill-vince       11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  04_world-light-man-top-donnie       11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  05_world-light-man-fill-donnie      19.2 10/20/42      |   18.4 4/20/48       |   15.5 6/16/40       |   18.6 5/20/48       |   81.8 116/74/54    
+  06_world-light-lamp                175.7 173/175/190   |   22.8 9/24/52       |   17.0 7/17/41       |   24.9 11/26/55      |   81.8 116/74/54    
+  07_world-light-neon                 11.3 2/12/34       |   17.9 4/19/47       |   15.5 6/16/40       |   18.4 5/19/48       |   81.8 116/74/54    
+  08_world-light-fill                 15.8 6/16/39       |   20.1 6/21/50       |   19.3 9/20/43       |   22.2 9/23/52       |   87.0 124/79/57    
+  09_world-light-lamp-bounce          35.7 24/37/60      |   30.0 17/31/59      |   36.0 26/37/60      |   38.5 25/40/68      |  106.9 150/98/72    
+
+4. THE LAMP ALONE, BY WHO CASTS ITS SHADE, rough (139 shapes, 19 casting as the page has it; the player's: left_hand, right_hand)
+rough: the lamp alone, by who casts its shade; mean Lum of each piece, and the share of its px over Lum 160
+  casting                     patch              | island             | cap                | cloth in the cone  | hand              
+  every shape, as the page     175.7  0.87       |   22.8  0.00       |   17.0  0.00       |   92.1  0.25       |   81.8  0.03      
+  no shape                     175.7  0.87       |   22.8  0.00       |   17.0  0.00       |   92.4  0.25       |   81.8  0.03      
+  only the player's shapes     175.7  0.87       |   22.8  0.00       |   17.0  0.00       |   92.1  0.25       |   81.8  0.03      
+  all but the player's         175.7  0.87       |   22.8  0.00       |   17.0  0.00       |   92.4  0.25       |   81.8  0.03      
+  cloth px the lamp's shade darkens by more than 30 Lum (no shape casting against as the page has it): 534; of them darkened as much with only the player's shapes casting: 534; with all but the player's: 0
+  the island's px darkened by more than 30: 0.00 of 1093; with no shape casting the island reads Lum 22.8, 0.00 of it over 160
+
+5. THE COLOUR AT THIS REACH, rough
+rough: the colour at this reach. Green cloth = 55899 px of the table's cloth in the same still (x 340-936, y 3-761), picked by green over red 1.25 and over blue 1.15
+  the cloth's own texels under the sleeve px out of the cone: mean RGB [59.0, 91.0, 135.0], blue over red 2.29; after the light's grade for the cuff and sleeve (desat 0.28, scale 0.68 0.73 0.77; reckoned in linear, shown as sRGB) [58.0, 79.0, 110.0], blue over red 1.90; the same under the lamp's own colour ffe6c2 (reckoned): blue over red 1.44 in sRGB counts
+  light                           green cloth of the table           | sleeve out of the lamp's cone      | sleeve in the cone, not white      | the pale patch                    
+  ALL LIGHTS                      101.3 83/110/66 b/r 0.79           |  42.1 29/43/72 b/r 2.49            | 111.7 102/112/135 b/r 1.32         | 181.1 180/180/194 b/r 1.08        
+  none                              1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  00_world-light-man-top-sal        1.6 1/2/1 b/r 0.79               |  18.8 5/20/49 b/r 10.09            |  15.1 4/16/41 b/r 9.97             |  11.3 2/12/34 b/r 16.45           
+  01_world-light-man-fill-sal       1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  02_world-light-man-top-vince      2.0 2/2/1 b/r 0.78               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  03_world-light-man-fill-vince     1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  04_world-light-man-top-donnie     1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  05_world-light-man-fill-donnie    1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  16.9 6/18/43 b/r 7.46             |  19.2 10/20/42 b/r 4.40           
+  06_world-light-lamp              84.7 69/93/53 b/r 0.78            |  18.8 5/20/49 b/r 10.10            |  97.5 88/98/121 b/r 1.39           | 175.7 173/175/190 b/r 1.09        
+  07_world-light-neon               1.5 1/2/1 b/r 0.80               |  18.8 5/20/49 b/r 10.12            |  14.7 3/15/41 b/r 11.68            |  11.3 2/12/34 b/r 16.45           
+  08_world-light-fill               3.2 2/4/1 b/r 0.48               |  22.6 9/24/53 b/r 5.79             |  18.7 7/19/45 b/r 6.09             |  15.8 6/16/39 b/r 6.49            
+  09_world-light-lamp-bounce       26.3 17/30/13 b/r 0.75            |  39.1 25/40/69 b/r 2.71            |  36.4 24/37/63 b/r 2.59            |  35.7 24/37/60 b/r 2.45           
+  sleeve out of the lamp's cone: 52828 px, Lum 42.1 = 0.42 of the green cloth's 101.3 (the copy: 0.66 to 0.84, STATED by the readers), blue over red 2.49 (the copy 1.35)
+  sleeve in the cone, not white (Lum 60-160): 4536 px, Lum 111.7 = 1.10 of the green cloth's 101.3 (the copy: 0.66 to 0.84, STATED by the readers), blue over red 1.32 (the copy 1.35)
+  the pale patch: 3746 px, Lum 181.1 = 1.79 of the green cloth's 101.3 (the copy: 0.66 to 0.84, STATED by the readers), blue over red 1.08 (the copy 1.35)
+
+READ (the hands' builder):
+- The pale patch is world.light.lamp alone (175.7 of 181.1 Lum on rough) on the sleeve's upper side where it crosses the lamp's 38 degree cone 0.41 to 0.55 m from the bulb: reckoned 2.4 to 3.9 times the light on the table's cloth under the bulb. The texels there are the cloth's plain blue (59/91/135), not pale.
+- The dark cap is the cuff and the sleeve's first 0.28 m, 37 to 64 degrees off the lamp's plumb line: outside the cone; the lamp alone adds 1.5 Lum. The cuff is 121 px at 3.98 px a cm; its stitch rows and button (9 px) are under what the format shows.
+- The dark island on rough is the sleeve's side turned from the bulb (facing 0.03 to 0.42) inside the cone: no shape's shade (the same 22.8 Lum with no shape casting). On film it is a round dark piece on the lit upper side (facing 0.61 to 0.82): the film's --lights cast stills say who casts it; they were not drawn when this was written.
+- The colour: out of the cone the sleeve reads 0.42 of the green cloth at blue over red 2.49; its light there is the lamp's bounce (b/r 2.71 alone) and a term in no light (world.lights handFillLight / handCuffLight cuffFill 0.19, 0.27, 0.38; b/r 10.1 alone). In the cone, not white, it reads 1.10 of the green cloth at 1.32 (the copy 1.35). The cloth's own texels are 2.29. So at this reach the level and the blue are the light there on a cloth of 2.29: the light's builder's row (mailed 12:28 PM MT).
