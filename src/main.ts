@@ -34,7 +34,7 @@ import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, show
 import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 import { prefetchGlbs } from "./core/prefetch";
-import { noteDecodeProgress } from "./core/packs";
+import { noteDecodeProgress, prefetchDeferredPacks } from "./core/packs";
 import { preloadBakedPictures } from "./world/baked";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
@@ -323,6 +323,12 @@ const start = async (): Promise<Api> => {
     throw e;
   }
   await api.ready;
+  // B3131 (1): First-frame asset requests have ended; start fetching deferred packs (faces + audio-1..3)
+  // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
+  // wait until after firstDrawEnd in onDrawn.
+  if (mode === "live" && SOUND_IS_SHIPPED && isGamePreset(preset)) {
+    prefetchDeferredPacks(import.meta.env.BASE_URL);
+  }
   return api;
 };
 
