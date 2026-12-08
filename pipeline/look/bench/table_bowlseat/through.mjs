@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The drawn hand in the opening of the drawn bowl of peanuts, from the seat (the lead's B3937 (3), Dec 8, 2026:
 // "the drawn hand through the drawn bowl in px from the seat at the worst tick, both tiers").
-//   node pipeline/look/bench/table_bowlseat/through.mjs --tier rough|film --out DIR [--fov 30]
+//   node pipeline/look/bench/table_bowlseat/through.mjs --tier rough|film --out DIR [--fov 30] [--leave MM --after N --tag T]
 // The worst tick of the level leave, read from the stand-ins (tools/table-scratch/bowl-seat/print-b3918.txt): the
 // tick before the leave begins, the open right hand at rest in the opening of the seated bowl, its grip point
 // 20 mm over the bowl's middle; a stand-in ball of the skin is then 32.5 mm under the rim inside the stand-in
@@ -19,6 +19,12 @@
 // aimed at the bowl's place. Writes DIR/<tier>_<name>.png, each with a .record.json (the full commit, "+changes"
 // after it if the tree was not clean), and DIR/<tier>.through.json with what the world says on that tick. The
 // pixels are counted by through.py.
+// THE LEAVE (the lead's B3994 (3): "with the draw of the bowl's leave"). With --leave MM --after N the hand of `both`
+// and of `hand` is led on from its rest in the opening level to the west (toward -x, the way of the row "let go
+// within 40 mm of its seat" in tests/table.peanutreach.test.ts), MM mm a tick for N ticks, and `bowl` and `none`
+// are stepped N ticks more, so the four stills are again of one tick: tick 240 + N. The hand here did not hold the
+// bowl before it leaves (in the row it opens and leaves on one tick). --tag T is put after the tier in every file's
+// name (<tier><T>_<name>.png, <tier><T>.through.json), so several ticks of the leave lie in one folder.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -29,6 +35,9 @@ const a = args();
 const tier = a.flag("tier", "rough");
 const outDir = resolve(a.flag("out", join(root, "out", "work", "table_bowlthrough")));
 const fov = Number(a.flag("fov", "30"));
+const leaveMm = Number(a.flag("leave", "0"));
+const after = Math.round(Number(a.flag("after", "0")));
+const tag = a.flag("tag", "");
 const format = { width: 1280, height: 720, name: "1280x720" };
 const PRESET = "night.later";
 const SEED = 1987;
@@ -48,7 +57,7 @@ try {
   const info = await page.evaluate(() => window.vrPoker.info());
   const scenes = [];
   for (const name of ["both", "bowl", "hand", "none"]) {
-    const read = await page.evaluate(async ({ preset, seed, GRIP, name, CARRY_TICKS, IN_TICKS }) => {
+    const read = await page.evaluate(async ({ preset, seed, GRIP, name, CARRY_TICKS, IN_TICKS, leaveMm, after }) => {
       window.vrPoker.reset(seed, preset);
       await window.vrPoker.ready;
       window.vrPoker.setCaptions(false);
@@ -109,20 +118,22 @@ try {
         lead(carry);
         lead([{ ticks: 20, to: rest }, { ticks: IN_TICKS - 20 }]);
       }
+      // the leave: level to the west from where the wrist is, or as many ticks held
+      if (after > 0) lead(name === "both" || name === "hand" ? [{ ticks: after, to: [wrist[0] - (leaveMm / 1000) * after, wrist[1], wrist[2]] }] : [{ ticks: after }]);
       const b = bowlOf();
       const hand = s().hands.right;
       return { name, tick: s().tick, home, head: s().hands.head.p, heldTicks, handHolds: hand.holds, wrist: hand.wrist.p, wristLed: wrist, bowlAt: b.p, bowlWhere: b.where, bowlOffMm: Math.sqrt((b.p[0] - home[0]) ** 2 + (b.p[2] - home[2]) ** 2) * 1000, bowlFlatSpeed: Math.sqrt(b.v[0] ** 2 + b.v[2] ** 2) };
-    }, { preset: PRESET, seed: SEED, GRIP, name, CARRY_TICKS, IN_TICKS });
+    }, { preset: PRESET, seed: SEED, GRIP, name, CARRY_TICKS, IN_TICKS, leaveMm, after });
     const camera = { place: read.head, aim: read.home, fov };
     await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), camera);
     const dataUrl = await page.evaluate(() => window.vrPoker.still("room.v1"));
-    const out = join(outDir, `${tier}_${name}.png`);
+    const out = join(outDir, `${tier}${tag}_${name}.png`);
     writeFileSync(out, pngOf(dataUrl));
-    writeRecord(out, { commit: fullCommit(), what: `the hand in the opening of the bowl of peanuts, one of four stills of one tick: ${name}`, madeBy: "pipeline/look/bench/table_bowlseat/through.mjs", tier, samples: info.samples, format, preset: PRESET, seed: SEED, view: "free camera at the player's head, aimed at the bowl's place", camera, captions: "off", world: read });
-    scenes.push({ file: `${tier}_${name}.png`, camera, ...read });
+    writeRecord(out, { commit: fullCommit(), what: `the hand in the opening of the bowl of peanuts, one of four stills of one tick: ${name}`, madeBy: "pipeline/look/bench/table_bowlseat/through.mjs", tier, samples: info.samples, format, preset: PRESET, seed: SEED, view: "free camera at the player's head, aimed at the bowl's place", camera, captions: "off", leaveMmATick: leaveMm, leaveTicks: after, world: read });
+    scenes.push({ file: `${tier}${tag}_${name}.png`, camera, ...read });
     console.log(`Through (${tier}) ${name}: tick ${read.tick}; the bowl ${read.bowlOffMm.toFixed(1)} mm from its place where "${read.bowlWhere}"; the hand holds ${String(read.handHolds)}; in the hand ${read.heldTicks} ticks; wrist (${read.wrist.map((v) => v.toFixed(3)).join(", ")})`);
   }
-  writeFileSync(join(outDir, `${tier}.through.json`), JSON.stringify({ commit: fullCommit(), tier, samples: info.samples, preset: PRESET, seed: SEED, format, scenes }, null, 1) + "\n");
+  writeFileSync(join(outDir, `${tier}${tag}.through.json`), JSON.stringify({ commit: fullCommit(), leaveMmATick: leaveMm, leaveTicks: after, tier, samples: info.samples, preset: PRESET, seed: SEED, format, scenes }, null, 1) + "\n");
   for (const l of consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-8)) console.log("  page " + l);
 } catch (e) {
   code = 1;

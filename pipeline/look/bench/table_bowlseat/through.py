@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The pixels of the drawn hand over and behind the drawn bowl of peanuts, from the seat (the lead's B3937 (3)).
 
-  python3 pipeline/look/bench/table_bowlseat/through.py --from DIR --out pipeline/look/bench/table_bowlseat
+  python3 pipeline/look/bench/table_bowlseat/through.py --from DIR --out pipeline/look/bench/table_bowlseat [--tag T]
 
 DIR is the folder through.mjs wrote for both tiers: four stills of one tick, <tier>_both.png (the open hand at
 rest in the opening of the seated bowl), <tier>_bowl.png (the bowl alone), <tier>_hand.png (the hand alone, the
@@ -19,7 +19,10 @@ bowl carried away first) and <tier>_none.png (neither). Read inside the box BOX 
 
 Writes for each tier through_<tier>.jpg: the four boxes at their own size, both and bowl above, hand and none
 below, no word on it (JPEG, quality 90, B909), with through_<tier>.jpg.record.json holding the counts, and prints
-the counts. No number is read from the JPEG.
+the counts. No number is read from the JPEG. With --tag T (through.mjs --tag T: a tick of the hand's level leave)
+the stills read are <tier><T>_<name>.png and the sheet is through_<tier><T>.jpg.
+--tiers rough,film names the tiers read. --trial reads stills of a tree with changes (their records say
+"+changes"): for a trial only, never for a proof.
 """
 import argparse, hashlib, json, os, subprocess
 import numpy as np
@@ -28,6 +31,9 @@ from PIL import Image
 p = argparse.ArgumentParser()
 p.add_argument("--from", dest="src", required=True)
 p.add_argument("--out", required=True)
+p.add_argument("--tag", default="")
+p.add_argument("--tiers", default="rough,film")
+p.add_argument("--trial", action="store_true", help="read stills of a tree with changes; for a trial only, never for a proof")
 a = p.parse_args()
 BOX = (400, 160, 880, 560)
 THR = 32
@@ -38,13 +44,13 @@ NAMES = ("both", "bowl", "hand", "none")
 def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
-for tier in ("rough", "film"):
-    files = {n: os.path.join(a.src, f"{tier}_{n}.png") for n in NAMES}
+for tier in a.tiers.split(","):
+    files = {n: os.path.join(a.src, f"{tier}{a.tag}_{n}.png") for n in NAMES}
     recs = {n: json.load(open(f + ".record.json")) for n, f in files.items()}
     commits = {r["commit"] for r in recs.values()}
     assert len(commits) == 1, commits
     commit = commits.pop()
-    assert "+changes" not in commit and len(commit) == 40, commit
+    assert a.trial or ("+changes" not in commit and len(commit) == 40), commit
     ticks = {r["world"]["tick"] for r in recs.values()}
     assert len(ticks) == 1, ticks
     crops = {n: Image.open(f).convert("RGB").crop(BOX) for n, f in files.items()}
@@ -69,14 +75,14 @@ for tier in ("rough", "film"):
     sheet = Image.new("RGB", (2 * w + 3 * GAP, 2 * h + 3 * GAP), GROUND)
     for i, n in enumerate(NAMES):
         sheet.paste(crops[n], (GAP + (i % 2) * (w + GAP), GAP + (i // 2) * (h + GAP)))
-    out = os.path.join(a.out, f"through_{tier}.jpg")
+    out = os.path.join(a.out, f"through_{tier}{a.tag}.jpg")
     sheet.save(out, quality=90)
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     json.dump({
         "commit": commit, "sheetMadeAt": head, "what": "the hand in the opening of the bowl of peanuts: four stills of one tick, boxes at their own size; both and bowl above, hand and none below",
         "madeBy": ["pipeline/look/bench/table_bowlseat/through.mjs", "pipeline/look/bench/table_bowlseat/through.py"],
         "tier": tier, "samples": recs["both"]["samples"], "preset": recs["both"]["preset"], "seed": recs["both"]["seed"], "tick": ticks.pop(),
-        "camera": recs["both"]["camera"], "captions": "off", "box": BOX, "thresholdOf255": THR, "counts": counts,
+        "camera": recs["both"]["camera"], "captions": "off", "leaveMmATick": recs["both"].get("leaveMmATick", 0), "leaveTicks": recs["both"].get("leaveTicks", 0), "box": BOX, "thresholdOf255": THR, "counts": counts,
         "world": {n: {k: recs[n]["world"][k] for k in ("bowlOffMm", "bowlWhere", "handHolds", "heldTicks", "wrist")} for n in NAMES},
         "stills": {n: {"sha256": sha(f), "bytes": os.path.getsize(f)} for n, f in files.items()},
         "jpegQuality": 90, "headset": "UNKNOWN",
