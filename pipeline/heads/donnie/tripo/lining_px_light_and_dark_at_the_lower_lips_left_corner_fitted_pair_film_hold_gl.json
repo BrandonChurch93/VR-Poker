@@ -52,7 +52,7 @@
  "darkIsLumUnder": 100.0,
  "pxByKind": {
   "the skin's front": 640,
-  "the head's own lining": 33,
+  "the mouth's piece laid by the join's fit, part 5": 33,
   "the upper teeth": 27
  },
  "skinsFrontPxWithALiningWithinMmBehind": {
@@ -61,6 +61,7 @@
  },
  "liningTriangleRows": {
   "22013": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 25,
    "underDarkAsLit": 21,
    "notUnderDarkAsLit": 4,
@@ -94,6 +95,7 @@
    ]
   },
   "22012": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 4,
    "underDarkAsLit": 1,
    "notUnderDarkAsLit": 3,
@@ -115,6 +117,7 @@
    ]
   },
   "22268": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 2,
    "underDarkAsLit": 2,
    "notUnderDarkAsLit": 0,
@@ -131,6 +134,7 @@
    ]
   },
   "22010": {
+   "kind": "the mouth's piece laid by the join's fit, part 5",
    "px": 2,
    "underDarkAsLit": 2,
    "notUnderDarkAsLit": 0,

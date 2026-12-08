@@ -80,36 +80,66 @@
  "bandPx": 229,
  "darkPxAboveTheBand": 92,
  "theBand": {
-  "the head's own lining": {
-   "px": 229,
+  "the mouth's piece laid by the join's fit, part 4": {
+   "px": 219,
    "draws": {
-    "head": 229
+    "head": 219
    },
    "litMeanColour": [
-    75.7,
-    24.1,
-    16.6
+    75.4,
+    22.9,
+    15.7
    ],
    "litLum": {
     "least": 10.7,
-    "middle": 28.18,
+    "middle": 27.94,
+    "most": 101.3
+   },
+   "pxWithUnlitPaint": 219,
+   "unlitMeanColour": [
+    152.1,
+    80.8,
+    77.5
+   ],
+   "unlitLumMiddle": 98.46,
+   "litLumOverUnlitLumMiddle": 0.29,
+   "facesTheCameraMiddle": 0.61,
+   "leansUpDegMiddle": -22.7,
+   "nextBehindOnTheRay": {
+    "teeth_upper front": 111,
+    "head back": 108
+   },
+   "mmToTheNextBehindMiddle": 2.82
+  },
+  "the mouth's piece laid by the join's fit, part 5": {
+   "px": 10,
+   "draws": {
+    "head": 10
+   },
+   "litMeanColour": [
+    81.1,
+    49.0,
+    36.2
+   ],
+   "litLum": {
+    "least": 27.2,
+    "middle": 46.76,
     "most": 104.0
    },
-   "pxWithUnlitPaint": 229,
+   "pxWithUnlitPaint": 10,
    "unlitMeanColour": [
-    148.5,
-    78.9,
-    76.0
+    70.4,
+    36.4,
+    43.8
    ],
-   "unlitLumMiddle": 97.71,
-   "litLumOverUnlitLumMiddle": 0.3,
-   "facesTheCameraMiddle": 0.62,
-   "leansUpDegMiddle": -22.5,
+   "unlitLumMiddle": 44.19,
+   "litLumOverUnlitLumMiddle": 1.06,
+   "facesTheCameraMiddle": 0.91,
+   "leansUpDegMiddle": -10.5,
    "nextBehindOnTheRay": {
-    "head back": 118,
-    "teeth_upper front": 111
+    "head back": 10
    },
-   "mmToTheNextBehindMiddle": 2.88
+   "mmToTheNextBehindMiddle": 145.48
   }
  },
  "theDarkRunAboveTheBand": {
@@ -145,36 +175,36 @@
   }
  },
  "bothTogether": {
-  "the head's own lining": {
-   "px": 229,
+  "the mouth's piece laid by the join's fit, part 4": {
+   "px": 219,
    "draws": {
-    "head": 229
+    "head": 219
    },
    "litMeanColour": [
-    75.7,
-    24.1,
-    16.6
+    75.4,
+    22.9,
+    15.7
    ],
    "litLum": {
     "least": 10.7,
-    "middle": 28.18,
-    "most": 104.0
+    "middle": 27.94,
+    "most": 101.3
    },
-   "pxWithUnlitPaint": 229,
+   "pxWithUnlitPaint": 219,
    "unlitMeanColour": [
-    148.5,
-    78.9,
-    76.0
+    152.1,
+    80.8,
+    77.5
    ],
-   "unlitLumMiddle": 97.71,
-   "litLumOverUnlitLumMiddle": 0.3,
-   "facesTheCameraMiddle": 0.62,
-   "leansUpDegMiddle": -22.5,
+   "unlitLumMiddle": 98.46,
+   "litLumOverUnlitLumMiddle": 0.29,
+   "facesTheCameraMiddle": 0.61,
+   "leansUpDegMiddle": -22.7,
    "nextBehindOnTheRay": {
-    "head back": 118,
-    "teeth_upper front": 111
+    "teeth_upper front": 111,
+    "head back": 108
    },
-   "mmToTheNextBehindMiddle": 2.88
+   "mmToTheNextBehindMiddle": 2.82
   },
   "the skin": {
    "px": 92,
@@ -205,6 +235,36 @@
     "head back": 92
    },
    "mmToTheNextBehindMiddle": 1.59
+  },
+  "the mouth's piece laid by the join's fit, part 5": {
+   "px": 10,
+   "draws": {
+    "head": 10
+   },
+   "litMeanColour": [
+    81.1,
+    49.0,
+    36.2
+   ],
+   "litLum": {
+    "least": 27.2,
+    "middle": 46.76,
+    "most": 104.0
+   },
+   "pxWithUnlitPaint": 10,
+   "unlitMeanColour": [
+    70.4,
+    36.4,
+    43.8
+   ],
+   "unlitLumMiddle": 44.19,
+   "litLumOverUnlitLumMiddle": 1.06,
+   "facesTheCameraMiddle": 0.91,
+   "leansUpDegMiddle": -10.5,
+   "nextBehindOnTheRay": {
+    "head back": 10
+   },
+   "mmToTheNextBehindMiddle": 145.48
   }
  },
  "theBoxsOtherPxOfTheSkinForMeasure": {
