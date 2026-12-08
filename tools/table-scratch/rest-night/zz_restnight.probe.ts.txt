@@ -1,0 +1,83 @@
+// scratch probe, not a test of the repo: the rest step's lying time and ways in a night
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Quat, Thing, Vec3 } from "../src/core/world";
+import { TABLE, kindOf, makeThing } from "../src/scenes/table";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
+import { sendRefusedHome } from "../src/scenes/table/letgo";
+
+type Drawn = { p: Vec3; q: Quat; halfM: Vec3 };
+const turned = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+// a unit ball's points, to lay on a head each tick
+const BALL: Vec3[] = [];
+for (let i = 0; i <= 30; i++) { const lat = -Math.PI / 2 + (Math.PI * i) / 30; for (let j = 0; j < 60; j++) { const lon = (2 * Math.PI * j) / 60; BALL.push([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]); } }
+type RestKind = "keys" | "house_card" | "ranking_card" | "glass" | "roll";
+const SEED = Number(process.env.ZZSEED ?? 1987);
+const PRESET = process.env.ZZPRESET ?? "hand.before-draw";
+const WARM = Number(process.env.ZZWARM ?? 300);
+
+const restInNight = (kind: RestKind, at: readonly [number, number], bought: string) => {
+  const night = startNight({ preset: PRESET, seed: SEED });
+  const world = night.engine.world;
+  night.engine.step(WARM);
+  const t = world.things.list.find((g) => g && g.kind === kind && ((kind !== "glass" && kind !== "roll") || g.owner === "You")) as Thing;
+  const home: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  const state = `${t.where}${t.heldBy ? ` held by ${t.heldBy}` : ""}${t.data.path ? " on a way" : ""}`;
+  makeThing(world.things, bought, [at[0] + (home[0] - at[0]) * 0.25, TABLE.feltY + kindOf(bought).size[1] / 2, at[1] + (home[2] - at[1]) * 0.25], { id: "bought.zz", owner: "You", data: { bought: "bought.zz", item: bought } });
+  night.engine.step(5);
+  t.p = [at[0], TABLE.feltY + halfOf(t), at[1]];
+  t.v = [0, 0, 0];
+  t.where = "table";
+  t.heldBy = null;
+  t.asleep = true;
+  t.data.letGo = true;
+  let inHead = 0, meets = 0, onWay = 0, top = 0, began = -1, said = 0, lowest = Infinity, sent = false, rest = -1;
+  for (let i = 0; i < 500; i++) {
+    night.engine.step(1);
+    if (kind === "keys" && !sent && i === 21) { sent = true; sendRefusedHome(world.things, "keys"); }
+    const d = (world.men.Sal as unknown as { headDrawn?: Drawn }).headDrawn;
+    if (d) { said++; lowest = Math.min(lowest, d.p[1] - d.halfM[1]); }
+    if (!t.data.path) { if (began >= 0 && rest < 0 && t.asleep) rest = i; continue; }
+    onWay++;
+    if (began < 0) began = i;
+    const half = halfOf(t), r = radiusOf(t);
+    top = Math.max(top, t.p[1] + half);
+    if (!d) continue;
+    const own = turned([-d.q[0], -d.q[1], -d.q[2], d.q[3]], [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+    const mid = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2) < 1;
+    if (mid) inHead++;
+    if (mid || BALL.some((b) => { const q = turned(d.q, [b[0] * d.halfM[0], b[1] * d.halfM[1], b[2] * d.halfM[2]]); return Math.abs(d.p[1] + q[1] - t.p[1]) <= half && (d.p[0] + q[0] - t.p[0]) ** 2 + (d.p[2] + q[2] - t.p[2]) ** 2 <= r * r; })) meets++;
+  }
+  return { inHead, meets, onWay, top, began, rest, said, lowest, state, end: Math.sqrt((t.p[0] - home[0]) ** 2 + (t.p[2] - home[2]) ** 2), tries: Number(t.data.letGoTries ?? 0) };
+};
+
+describe("zz the rest step in a night", () => {
+  it("R1", () => {
+    const lines: string[] = [];
+    for (const bought of ["whiskey_bottle", "extinguisher"]) {
+      for (const kind of (process.env.ZZKINDS ?? "keys,house_card,ranking_card,glass").split(",") as RestKind[]) {
+        const zs = kind === "keys" ? [-0.35, -0.44] : [-0.44, -0.5];
+        let went = 0, n = 0, lay = 0, layLeast = Infinity, top = 0, inHead = 0, meets = 0, met = 0, notHome = 0, longest = 0, state = "", said = 0, lowest = Infinity;
+        for (let k = 0; k < 9; k++) for (const z of zs) {
+          const g = restInNight(kind, [-0.2 + 0.05 * k, z], bought);
+          n++;
+          state = g.state; said = g.said; lowest = Math.min(lowest, g.lowest);
+          if (g.onWay === 0) continue;
+          went++;
+          lay = Math.max(lay, g.began); layLeast = Math.min(layLeast, g.began);
+          longest = Math.max(longest, g.onWay);
+          top = Math.max(top, g.top);
+          inHead = Math.max(inHead, g.inHead); meets = Math.max(meets, g.meets);
+          if (g.meets > 0) met++;
+          if (g.end > 0.005) notHome++;
+        }
+        lines.push(`${kind === "glass" ? "your glass" : kind}, ${bought} between (it was "${state}" when moved): ${n} places, ${went} went on a way; it lay ${Number.isFinite(layLeast) ? layLeast : "-"} to ${lay} ticks before its way began; longest on a way ${longest} ticks; highest top ${top.toFixed(3)} m; most ticks with its middle in Sal's head ${inHead}, with his skin inside its outline ${meets} (${met} places met his head); ${notHome} did not end at home; Sal's head said on ${said} of 500 ticks, its underside at the lowest ${lowest.toFixed(3)} m`);
+      }
+    }
+    console.log(`ZZREST ${PRESET} seed ${SEED}, ${WARM} ticks played first, then the thing set on the felt by Sal's edge and marked let go (the keys sent home 22 ticks after), 500 ticks read, his head as the world says it on each tick:\n${lines.join("\n")}`);
+  }, 600000);
+});
