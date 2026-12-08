@@ -1,0 +1,207 @@
+
+// B3714 (4) & B4138: the Lum of the collar's upper side against the wing's standing cloth, from this file's camera.
+//   THE COPIES (measured on /tmp copies of P1 and V1, never the approved files): the collar's cream beside the jaw (the
+//   top fifth of each wing's rows) over the wing's front (rows 40 to 80 percent of its height) reads a Lum ratio of
+//   0.954 as the two copies' mean; the row's band is that mean less and more a fifth: 0.763 to 1.144.
+//   WHAT THE COPIES SHOW THERE (point 6 of the print of 3:15 PM MT, Dec 8, 2026): the wing's standing cloth beside the
+//   jaw, not a level face lighter than the front. The game has a level face there (the collar's upper side: the
+//   cloth's cream faces whose normal in the file is within 45 degrees of straight up or down, from 1.05 m of the file
+//   up), so the row asks that this face is no lighter against the wing's standing cloth than the band allows.
+//   THE READ: Lum = 0.299 r + 0.587 g + 0.114 b of the page's still (1024 x 768, this file's EYE, AIM and FOV), over px
+//   classes made in Node from the built files of the tree at the same tick (a depth raster of the man's meshes as
+//   drawn, each material's side kept): "upper side" as above; "standing" = the cloth's cream faces that are not level
+//   and whose middle lies in the wing's box of the file (0.94 to 1.078 m high, 0.078 m or more to the front, within
+//   0.115 m of the middle). A px counts when its four neighbours are of its class (the page's edge px are mixed).
+//   Ticks 0 and 124 (at tick 58 the upper side shows 2 px on rough at this size: not read). The page's Sal and Node's
+//   are compared at each tick read.
+const UPPER_LUM_SIZE = { w: 1024, h: 768 } as const;
+const UPPER_LUM_TICKS = [0, 124] as const;
+const UPPER_OVER_STANDING = [0.763, 1.144] as const;
+const UPPER_LUM_PX_LEAST = 50;
+const WING_BOX_M = { low: 0.94, high: 1.078, frontFrom: 0.078, within: 0.115 } as const;
+
+interface UpperSidePx {
+  /** Sal's posing words at the tick, as Node's take has them. */
+  sal: string;
+  /** Px (y * w + x) whose first surface is the collar's upper side / the wing's standing cloth, four neighbours alike. */
+  upper: number[];
+  standing: number[];
+  /** The same before the neighbours' rule (a print). */
+  upperAll: number;
+  standingAll: number;
+}
+
+async function upperSidePxOf(tier: "rough" | "film"): Promise<Record<number, UpperSidePx>> {
+  const W: number = UPPER_LUM_SIZE.w;
+  const H: number = UPPER_LUM_SIZE.h;
+  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+  const man = await joinFromDisk(tier);
+  try {
+    seatSal(man, config);
+    const cam = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 30);
+    cam.position.set(EYE[0]!, EYE[1]!, EYE[2]!);
+    cam.lookAt(AIM[0]!, AIM[1]!, AIM[2]!);
+    cam.updateMatrixWorld(true);
+    cam.updateProjectionMatrix();
+    const shown = (o: THREE.Object3D): boolean => {
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false;
+      return true;
+    };
+    const v = new THREE.Vector3();
+    const eyeSpace = new THREE.Vector3();
+    const A = new THREE.Vector3();
+    const B = new THREE.Vector3();
+    const C = new THREE.Vector3();
+    const out: Record<number, UpperSidePx> = {};
+    for (const tick of UPPER_LUM_TICKS) {
+      const world = worldAt(take, tick);
+      man.drawAt(world, tick);
+      man.root.updateMatrixWorld(true);
+      const sal = poseWordsOf((world as unknown as { men: { Sal: Record<string, unknown> } }).men.Sal);
+      const meshes: THREE.Mesh[] = [];
+      man.root.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || !shown(m)) return;
+        const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+        if (mat.transparent && mat.opacity < 0.5) return;
+        meshes.push(m);
+      });
+      const cloth = meshes.find((m) => m.name === CLOTH_MESH[tier]);
+      if (!cloth) throw new Error(`${tier}: no mesh named "${CLOTH_MESH[tier]}" on the built man`);
+      // kind: 1 the collar's upper side, 2 the wing's standing cloth, 3 anything else of the man
+      const depth = new Float32Array(W * H).fill(Infinity);
+      const kindAt = new Uint8Array(W * H);
+      for (const m of meshes) {
+        const at = m.geometry.getAttribute("position");
+        const colour = m.geometry.getAttribute("color");
+        const idx = m.geometry.index;
+        const n = at.count;
+        const sx = new Float32Array(n);
+        const sy = new Float32Array(n);
+        const sz = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld);
+          const behind = eyeSpace.copy(v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near;
+          v.project(cam);
+          sx[i] = (v.x * 0.5 + 0.5) * W;
+          sy[i] = (1 - (v.y * 0.5 + 0.5)) * H;
+          sz[i] = behind ? NaN : v.z;
+        }
+        const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+        const flipped = m.matrixWorld.determinant() < 0;
+        const tris = (idx ? idx.count : n) / 3;
+        for (let f = 0; f < tris; f++) {
+          const a = idx ? idx.getX(f * 3) : f * 3;
+          const b = idx ? idx.getX(f * 3 + 1) : f * 3 + 1;
+          const c = idx ? idx.getX(f * 3 + 2) : f * 3 + 2;
+          const az = sz[a]!;
+          const bz = sz[b]!;
+          const cz = sz[c]!;
+          if (Number.isNaN(az) || Number.isNaN(bz) || Number.isNaN(cz)) continue;
+          const ax = sx[a]!;
+          const ay = sy[a]!;
+          const bx = sx[b]!;
+          const by = sy[b]!;
+          const cx = sx[c]!;
+          const cy = sy[c]!;
+          // twice the signed area on the screen (y down): under 0 = the face's front is to the camera
+          const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+          if (area === 0) continue;
+          const front = area < 0 !== flipped;
+          if (mat.side === THREE.FrontSide && !front) continue;
+          if (mat.side === THREE.BackSide && front) continue;
+          const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx)));
+          const x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+          const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy)));
+          const y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+          if (x0 > x1 || y0 > y1) continue;
+          let kind = 3;
+          if (m === cloth) {
+            // rough: the body is one mesh; its collar is the cream of its points' colours. film: the shirt is a mesh.
+            let cream = tier === "film";
+            if (tier === "rough" && colour) {
+              const r = (colour.getX(a) + colour.getX(b) + colour.getX(c)) / 3;
+              const g = (colour.getY(a) + colour.getY(b) + colour.getY(c)) / 3;
+              cream = r > 0.55 && g > 0.4;
+            }
+            if (cream) {
+              A.fromBufferAttribute(at, a);
+              B.fromBufferAttribute(at, b);
+              C.fromBufferAttribute(at, c);
+              const up = Math.abs(B.clone().sub(A).cross(C.clone().sub(A)).normalize().y);
+              const low = Math.min(A.y, B.y, C.y);
+              const midX = (A.x + B.x + C.x) / 3;
+              const midY = (A.y + B.y + C.y) / 3;
+              const midZ = (A.z + B.z + C.z) / 3;
+              if (up > LEVEL_NORMAL_Y) kind = low >= UPPER_SIDE_FROM_M ? 1 : 3;
+              else if (midY >= WING_BOX_M.low && midY <= WING_BOX_M.high && midZ >= WING_BOX_M.frontFrom && Math.abs(midX) <= WING_BOX_M.within) kind = 2;
+            }
+          }
+          for (let y = y0; y <= y1; y++) {
+            const py = y + 0.5;
+            for (let x = x0; x <= x1; x++) {
+              const px = x + 0.5;
+              const wa = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area;
+              const wb = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area;
+              const wc = 1 - wa - wb;
+              if (wa < 0 || wb < 0 || wc < 0) continue;
+              const z = wa * az + wb * bz + wc * cz;
+              const at2 = y * W + x;
+              if (z < depth[at2]!) {
+                depth[at2] = z;
+                kindAt[at2] = kind;
+              }
+            }
+          }
+        }
+      }
+      const upper: number[] = [];
+      const standing: number[] = [];
+      let upperAll = 0;
+      let standingAll = 0;
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1; x < W - 1; x++) {
+          const at2 = y * W + x;
+          const k = kindAt[at2]!;
+          if (k !== 1 && k !== 2) continue;
+          if (k === 1) upperAll++;
+          else standingAll++;
+          if (kindAt[at2 - 1] !== k || kindAt[at2 + 1] !== k || kindAt[at2 - W] !== k || kindAt[at2 + W] !== k) continue;
+          (k === 1 ? upper : standing).push(at2);
+        }
+      }
+      out[tick] = { sal, upper, standing, upperAll, standingAll };
+    }
+    return out;
+  } finally {
+    man.dispose();
+  }
+}
+
+/** The mean Lum (0.299 r + 0.587 g + 0.114 b) of a still over each list of px (y * width + x). */
+async function lumOver(
+  page: { evaluate: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T> },
+  dataUrl: string,
+  lists: number[][],
+): Promise<number[]> {
+  return page.evaluate(async (arg: unknown) => {
+    const [url, px] = arg as [string, number[][]];
+    const img = new Image();
+    img.src = url;
+    await new Promise<void>((res, rej) => {
+      img.onload = () => res();
+      img.onerror = () => rej(new Error("still decode failed"));
+    });
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0);
+    const { data } = ctx.getImageData(0, 0, c.width, c.height);
+    return px.map((list) => {
+      let sum = 0;
+      for (const at of list) sum += 0.299 * data[at * 4]! + 0.587 * data[at * 4 + 1]! + 0.114 * data[at * 4 + 2]!;
+      return list.length > 0 ? sum / list.length : NaN;
+    });
+  }, [dataUrl, lists]);
+}

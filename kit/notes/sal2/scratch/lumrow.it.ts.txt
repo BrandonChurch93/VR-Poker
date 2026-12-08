@@ -1,0 +1,56 @@
+  it("B3714 (4) & B4138: the collar's upper side is no lighter against the wing's standing cloth than the copies' cloth beside the jaw (Lum ratio 0.763 to 1.144, the two copies' mean 0.954) at ticks 0 and 124 on both tiers", async () => {
+    const before = { body: process.env.FACES_BODY_DIR, head: process.env.FACES_HEAD_DIR };
+    process.env.FACES_BODY_DIR = "public/assets/men";
+    process.env.FACES_HEAD_DIR = "public/assets/men";
+    const got: { tier: string; tick: number; upperPx: number; standingPx: number; ratio: number }[] = [];
+    try {
+      await readTheList();
+      for (const tier of ["rough", "film"] as const) {
+        const classes = await upperSidePxOf(tier);
+        const { page, close } = await openPage({
+          width: UPPER_LUM_SIZE.w,
+          height: UPPER_LUM_SIZE.h,
+          tier,
+          seed: 1987,
+          query: { preset: "night.later", line: "D2.10", captions: "0" },
+        });
+        try {
+          let at = 0;
+          for (const tick of UPPER_LUM_TICKS) {
+            const url = await page.evaluate(([eye, aim, fov, by]: [number[], number[], number, number]) => {
+              const w = window as unknown as { vrPoker: { setCamera: (e: number[], a: number[], f: number) => void; step: (n: number) => void; still: (s: string) => string } };
+              if (by > 0) w.vrPoker.step(by);
+              w.vrPoker.setCamera(eye, aim, fov);
+              return w.vrPoker.still("eyes");
+            }, [EYE, AIM, FOV, tick - at] as [number[], number[], number, number]);
+            at = tick;
+            const sal = await page.evaluate(() => JSON.stringify((window as unknown as { vrPoker: { state: () => { men: { Sal: Record<string, unknown> } } } }).vrPoker.state().men.Sal));
+            const c = classes[tick]!;
+            expect(poseWordsOf(JSON.parse(sal) as Record<string, unknown>), `${tier} tick ${tick}: the page's Sal against Node's`).toBe(c.sal);
+            const [upper, standing] = await lumOver(page, url, [c.upper, c.standing]);
+            console.log(
+              `MEASURED B3714(4) ${tier} tick ${tick}: upper side ${c.upper.length} px (${c.upperAll} before the neighbours' rule) Lum ${upper!.toFixed(1)}; wing standing ${c.standing.length} px (${c.standingAll}) Lum ${standing!.toFixed(1)}; ratio ${(upper! / standing!).toFixed(3)} against ${UPPER_OVER_STANDING[0]} to ${UPPER_OVER_STANDING[1]}`,
+            );
+            got.push({ tier, tick, upperPx: c.upper.length, standingPx: c.standing.length, ratio: upper! / standing! });
+          }
+        } finally {
+          await close();
+        }
+      }
+    } finally {
+      if (before.body === undefined) delete process.env.FACES_BODY_DIR;
+      else process.env.FACES_BODY_DIR = before.body;
+      if (before.head === undefined) delete process.env.FACES_HEAD_DIR;
+      else process.env.FACES_HEAD_DIR = before.head;
+    }
+    expect(got.length, "tiers times ticks read").toBe(2 * UPPER_LUM_TICKS.length);
+    for (const g of got) {
+      expect(g.upperPx, `${g.tier} tick ${g.tick}: px of the upper side read`).toBeGreaterThanOrEqual(UPPER_LUM_PX_LEAST);
+      expect(g.standingPx, `${g.tier} tick ${g.tick}: px of the wing's standing cloth read`).toBeGreaterThanOrEqual(UPPER_LUM_PX_LEAST);
+    }
+    for (const g of got) {
+      expect(g.ratio, `${g.tier} tick ${g.tick}: Lum of the upper side over the wing's standing cloth`).toBeGreaterThanOrEqual(UPPER_OVER_STANDING[0]);
+      expect(g.ratio, `${g.tier} tick ${g.tick}: Lum of the upper side over the wing's standing cloth`).toBeLessThanOrEqual(UPPER_OVER_STANDING[1]);
+    }
+  }, 240_000);
+
