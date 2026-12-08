@@ -10,7 +10,8 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, SEATS, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { FAN_ID, HAND, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
+import type { Card, SeatName } from "../src/game/events";
 import { halfOf, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
 import { startNight } from "../src/capture/worldtake";
@@ -509,6 +510,66 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     heldRow("to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright", UPRIGHT, () => [SEAT[0] + 0.1, 0.9, SEAT[1]], (got, kind) => {
       expect(Math.abs(got.seat - SEATS.Vince.solidRadius - got.r), `${kind}: from his post and its own radius`).toBeLessThanOrEqual(0.001);
     });
+  }, 60000);
+
+  // THE FAN IN THE PLAYER'S HAND against a man's drawn head: each card of it is kept out as a held thing is.
+  /** The five cards are dealt, the right hand takes the fan over the felt and carries it to `to`, 20 mm a tick: how far each card is from where it sat by the hand over the felt. */
+  const fanCarried = (d: Drawn, to: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    const deck = deckCards(world.things).reverse().map(cardOfThing);
+    const hands = Object.fromEntries(SEAT_NAMES.map((seat, k) => [seat, [0, 1, 2, 3, 4].map((n) => deck[n * SEAT_NAMES.length + k])])) as Record<SeatName, Card[]>;
+    step(dealHands(world.things, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz) + 2);
+    const o = HAND.gripOffset;
+    const hand = (at: readonly number[]) => {
+      world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+    };
+    hand(OVER_FELT);
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = FAN_ID;
+    step(40);
+    const cards = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    const sat = cards.map((t) => [t.p[0] - OVER_FELT[0], t.p[1] - OVER_FELT[1], t.p[2] - OVER_FELT[2]]);
+    const n = Math.max(1, Math.ceil(far3(OVER_FELT, to) / 0.02));
+    for (let i = 1; i <= n; i++) {
+      hand([OVER_FELT[0] + ((to[0] - OVER_FELT[0]) * i) / n, OVER_FELT[1] + ((to[1] - OVER_FELT[1]) * i) / n, OVER_FELT[2] + ((to[2] - OVER_FELT[2]) * i) / n]);
+      step(1);
+    }
+    step(10);
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    const rows = cards.map((t, i) => {
+      const off = far3(t.p, [to[0] + sat[i][0], to[1] + sat[i][1], to[2] + sat[i][2]]);
+      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const inHead = (own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2 < 1;
+      const seat = Math.sqrt((t.p[0] - SEAT[0]) ** 2 + (t.p[2] - SEAT[1]) ** 2);
+      return { off, inHead, seat };
+    });
+    return { rows, line: `${cards.length} cards, the hand at (${to.map((v) => v.toFixed(3)).join(", ")}): from where each sat by the hand ${rows.map((r) => (r.off * 1000).toFixed(1)).join(", ")} mm; middles in his head ${rows.filter((r) => r.inHead).length}; from his seat's axis ${rows.map((r) => (r.seat * 1000).toFixed(0)).join(", ")} mm` };
+  };
+  it("the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm", () => {
+    const got = fanCarried(UPRIGHT, [SEAT[0], 1.9, SEAT[1]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to 1.9 m over Vince's seat's axis, his drawn head upright: ${got.line}`);
+    expect(got.rows.length).toBe(5);
+    for (const r of got.rows) expect(r.off, "a card, from where it sits by the hand").toBeLessThanOrEqual(0.001);
+  }, 60000);
+  it("the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card", () => {
+    const got = fanCarried(LEANING, [LEANING.p[0], LEANING.p[1], LEANING.p[2]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to the middle of Vince's drawn head, leaning: ${got.line}`);
+    expect(got.rows.length).toBe(5);
+    for (const r of got.rows) expect(r.inHead, "a card's middle in his head").toBe(false);
+    const low = fanCarried(UPRIGHT, [SEAT[0] + 0.1, 0.9, SEAT[1]]);
+    console.log(`MEASURED the fan in the right hand carried from over the felt to 0.1 m from Vince's seat's axis at 0.9 m, his drawn head upright: ${low.line}`);
+    const cardLong = kindOf("card").size[2];
+    for (const r of low.rows) expect(r.seat, "a card, from his seat's axis").toBeGreaterThanOrEqual(SEATS.Vince.solidRadius + cardLong / 2 - 0.001);
   }, 60000);
 
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
