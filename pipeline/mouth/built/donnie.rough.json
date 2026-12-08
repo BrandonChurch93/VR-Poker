@@ -539,6 +539,20 @@
   "stepsChanged": 117,
   "greatestChangeOfAStepMm": 10.18
  },
+ "wallsIn": [
+  {
+   "rings": [
+    1
+   ],
+   "turnFrom": 0.7,
+   "turnTo": 0.8,
+   "mm": 2.5,
+   "points": [
+    7012,
+    7013
+   ]
+  }
+ ],
  "oneLight": {
   "toward": [
    0.0,
@@ -759,11 +773,11 @@
    "points": 0
   },
   "laugh": {
-   "points": 27,
-   "pointsBySteepRays": 27,
+   "points": 28,
+   "pointsBySteepRays": 28,
    "byPart": {
     "1": 0,
-    "2": 14,
+    "2": 15,
     "3": 13
    },
    "farthestFromASoftPointMm": 10.24,
