@@ -34,3 +34,8 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   chin_band_lit_and_unlit.py.
 - jobs/fitted_scowl_stills_jobs.txt: the scowl at 26.3 on the fitted
   files of the pair, f2, f2+m15 and f1 (stills_by_jobs.sh).
+- mouth_inside_scratch_checkout.sh, mouth_page_row_on_a_fitted_film_
+  head.sh: the second mouth's page rows (tests/world.donnie.mouthpage
+  at his c95321fa, sparse worktree /tmp/w/mi) on a fitted film head,
+  at that tree's own pose. jobs/u1_film_laugh.jobs.txt,
+  u1_film_laugh_trace.sh: the laugh's stills and trace of trial u1.
