@@ -121,7 +121,7 @@
  "says": "yaw + is to his left, pitch + is down; + mm from the ball's middle is toward the nose on eyeball_R and toward the outer corner on eyeball_L; heights in mm under the ball's middle",
  "tiers": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "looks": {
     "rest": {
      "lidsAtRest": {
@@ -4626,5 +4626,5 @@
    }
   }
  },
- "commit": "5dc71b84ff446ac2a23f3a2485f1a7601fd76a98"
+ "commit": "de55f7432a5295dbae205a5d2f11ad9d0c173811"
 }
