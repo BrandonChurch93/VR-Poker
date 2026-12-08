@@ -46,7 +46,12 @@
 // same in both: once with the face as it was drawn, once with that face's head (yaw, pitch, roll) and shoulders
 // (yaw) scaled back to the shares of the drawn step before (the head's by his head's own share where he has one,
 // `lookOffsAt`'s `head`; the shoulders' by `sipOff`). The share's part is the angle between the mount's turn in
-// the room in the two. So neither the look's own turn nor the clip's own turn of the mount is in it. The whole
+// the room in the two. So neither the look's own turn nor the clip's own turn of the mount is in it (the lead's
+// B3878: "the look's own turn and the clip's own turn of the mount are both out, and 0.20 reads the share alone").
+// MEASURED when the row was rewritten (three nights, 311 such steps of his): with the common fall for his head 33
+// steps' parts over 0.20 rad, the largest 0.2216 (sip.2 step 30); with his head's own five fifths none, the largest
+// 0.1710 (sip.2 step 29); the mount drawn with the drawn face handed in at most 0.000384 rad from the mount as
+// drawn, in both. The whole
 // step is still read and printed: one over 0.20 rad is printed by name with its tick and does not fail this row
 // (the 0.24 row above still fails on a whole step). MEASURED lines say how far the mount drawn with the drawn face
 // handed in stands from the mount as drawn (the reader's own check; it holds no bar).
@@ -302,7 +307,7 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     expect(notUnder).toEqual([]);
   }, 900_000);
 
-  it("the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share comes off, the walk home after a cut too, over the three nights; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B3804 (2), B3856 (2))", async () => {
+  it("the share's part of Donnie's head's step (the look's own turn and the clip's own turn of the mount both out of it) is at most 0.20 rad on every drawn step on which a sip's share comes off, the walk home after a cut too, over the three nights; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B3804 (2), B3856 (2), B3878)", async () => {
     const all = await nights();
     const over: string[] = [];
     let most = 0, whole = 0, apart = 0;
