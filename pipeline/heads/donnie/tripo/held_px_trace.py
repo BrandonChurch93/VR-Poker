@@ -4,6 +4,9 @@ record says they stood, and a ray through the px's middle (numpy, PIL). The lead
 
     python3 held_px_trace.py --still S.png --glb HEAD.glb --px "x,y;x,y" [--out r.json]
 
+A still of seat_pair.mjs is read the same way once its record carries eyeballsInTheRoom and pxOfTheStill (seat_pair.mjs writes them from the
+second builder's commit on): the eye shapes are then the ones the record says the still was drawn with (eyeballs.eyeShapesTheStillWasDrawnWith).
+
 How the triangles are placed: the record beside the still gives where the node donnie_head stood in the room (the head and the mouth hang
 on it with no turn of their own), each ball's own place and turn in the room, the eye shapes the page had set (the head's points are
 moved by those shapes at those weights, and by the face's shapes the record names under face.shapes when the still was drawn with --shapes, on every draw that has them), the camera's place, aim and the number handed to
@@ -27,7 +30,7 @@ import glbio
 ap = argparse.ArgumentParser(); ap.add_argument('--still', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--px', required=True); ap.add_argument('--out'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); rec = json.load(open(a.still + '.record.json')); assert rec['head']['sha256'] == sha(a.glb), 'the still was drawn with another head file'
 J, B = glbio.load(a.glb); M4 = lambda e: np.array(e, float).reshape(4, 4).T; put = lambda M, P: P @ M[:3, :3].T + M[:3, 3]
-balls = rec['eyeballsInTheRoom']; W = M4(balls['eyeball_L']['hangsOnWorld']); shapes = dict(((rec.get('face') or {}).get('shapes') or {}), **(rec.get('eyeShapesThePageHadSetAtTheStill') or {})); LUM = np.array([0.2126, 0.7152, 0.0722])
+balls = rec['eyeballsInTheRoom']; W = M4(balls['eyeball_L']['hangsOnWorld']); shapes = dict(((rec.get('face') or {}).get('shapes') or {}), **(rec.get('eyeShapesThePageHadSetAtTheStill') or (rec.get('eyeballs') or {}).get('eyeShapesTheStillWasDrawnWith') or {})); LUM = np.array([0.2126, 0.7152, 0.0722])
 draws = {}; two_sided = {}; check = {}; extra = {}; import io
 for m in J['meshes']:
     pr = m['primitives'][0]; P = glbio.acc(J, B, pr['attributes']['POSITION']).astype(float); T = glbio.acc(J, B, pr['indices']).reshape(-1, 3).astype(int); names = (m.get('extras') or {}).get('targetNames') or []
@@ -41,7 +44,7 @@ for m in J['meshes']:
         mat = J['materials'][pr['material']]; tex = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]; bv = J['bufferViews'][J['images'][tex['source']]['bufferView']]
         extra = dict(rest=glbio.acc(J, B, pr['attributes']['POSITION']).astype(float) * 1000, UV=glbio.acc(J, B, pr['attributes']['TEXCOORD_0']).astype(float), pic=np.asarray(Image.open(io.BytesIO(bytes(B[bv.get('byteOffset', 0):bv.get('byteOffset', 0) + bv['byteLength']]))).convert('RGB')))
     draws[m['name']] = (P, T, part); two_sided[m['name']] = bool(J['materials'][pr['material']].get('doubleSided'))
-cam = np.array(rec['camera']['placeM'], float); aim = np.array(rec['camera']['aimM'], float); fov = float(rec['camera']['fovDeg']); Wp, Hp = rec['px']
+cam = np.array(rec['camera']['placeM'], float); aim = np.array(rec['camera']['aimM'], float); fov = float(rec['camera']['fovDeg']); Wp, Hp = rec['px'] if isinstance(rec['px'], list) else rec['pxOfTheStill']
 f = aim - cam; f /= np.linalg.norm(f); r = np.cross(f, [0, 1.0, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = np.tan(np.radians(fov) / 2)
 def ray(x, y): return f + r * ((x / Wp) * 2 - 1) * t * Wp / Hp + u * (1 - (y / Hp) * 2) * t
 def project(p): d = p - cam; z = d @ f; return ((d @ r) / z / (t * Wp / Hp) + 1) / 2 * Wp, (1 - (d @ u) / z / t) / 2 * Hp
