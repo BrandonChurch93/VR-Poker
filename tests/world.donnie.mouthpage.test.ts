@@ -137,7 +137,14 @@
 //     same in both. (The parts' picture cannot stand in for the fifth: a px half tooth, half hollow is 128, 128, 128
 //     in the outline picture and in the parts' picture alike, one such px a column along the row's lower edge; the
 //     first draft of this row counted them, 59 px from the seat on the tree's own head, and was not committed.)
-//     Red on this commit; the mend is the next.
+//     Red on the commit that brought it (the row file's own log names it).
+//     THE MEND (the lead's word in B3495 (3), given once the px were named and the row seen red): the outline takes
+//     only the px that hang together, by their sides, with his upper row. Of the pieces of px over Lum 127 of the
+//     outline picture inside the box, the row is the piece holding the most px that an upper tooth lights (not the
+//     same in the two pictures). Every column of that piece counts; the old rule, which left out a column whose first
+//     px over the cut stood under the middle of all such px in the box, goes with it, since it stood on the same px
+//     the room could add to. No bar is moved. What the outline leaves out is printed with no bar: px, pieces, and how
+//     many of those px an upper tooth lights (a tooth standing apart from the row would show there).
 //
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
@@ -244,6 +251,8 @@ interface Read {
   turnDegrees: number;
   /** (11): px the outline takes that no draw of his head can be. */
   stray: { px: number; columns: number; first: number; last: number };
+  /** (11), no bar: the px over the outline picture's cut inside the box that the outline leaves out, how many of them an upper tooth lights, in how many pieces. */
+  leftOut: { px: number; own: number; pieces: number };
 }
 
 const runsOf = (xs: number[]): string => {
@@ -389,22 +398,43 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
         const WW = 1600;
         const lum = (d: Uint8ClampedArray, x: number, y: number): number => { const i = (y * WW + x) * 4; return 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!; };
         const readBy = (): any => {
-        const tooth = (x: number, y: number): boolean => lum(mask, x, y) > 127;
         const { x0, y0, x1, y1 } = a.box;
-        let yMin = 1e9, yMax = -1;
-        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (tooth(x, y)) { yMin = Math.min(yMin, y); yMax = Math.max(yMax, y); }
-        const yMid = (yMin + yMax) >> 1;
+        // (11) the mend (B3495 (3)): the outline takes only the px that hang together, by their sides, with his upper row. Of the pieces of px over
+        // Lum 127 of the outline picture inside the box, the row is the one holding the most px that an upper tooth lights (px not the same in the
+        // outline picture and in that picture with his upper teeth black as well). Every column of that piece counts.
+        const bw = x1 - x0;
+        const pieceOf = new Int32Array(bw * (y1 - y0));
+        const own = (x: number, y: number): boolean => { const i = (y * WW + x) * 4; return Math.abs(mask[i]! - noTeeth[i]!) > a.stray || Math.abs(mask[i + 1]! - noTeeth[i + 1]!) > a.stray || Math.abs(mask[i + 2]! - noTeeth[i + 2]!) > a.stray; };
+        let pieces = 0, rowPiece = 0, rowOwn = -1, rowPx = 0, overPx = 0, ownPx = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          if (pieceOf[(y - y0) * bw + (x - x0)] || lum(mask, x, y) <= 127) continue;
+          pieces++; pieceOf[(y - y0) * bw + (x - x0)] = pieces;
+          let nOwn = 0, nPx = 0; const stack = [x, y];
+          while (stack.length) {
+            const py = stack.pop()!, px = stack.pop()!; nPx++; if (own(px, py)) nOwn++;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+              const nx = px + dx, ny = py + dy;
+              if (nx < x0 || nx >= x1 || ny < y0 || ny >= y1 || pieceOf[(ny - y0) * bw + (nx - x0)] || lum(mask, nx, ny) <= 127) continue;
+              pieceOf[(ny - y0) * bw + (nx - x0)] = pieces; stack.push(nx, ny);
+            }
+          }
+          overPx += nPx; ownPx += nOwn;
+          if (nOwn > rowOwn) { rowOwn = nOwn; rowPiece = pieces; rowPx = nPx; }
+        }
+        const tooth = (x: number, y: number): boolean => rowPiece > 0 && pieceOf[(y - y0) * bw + (x - x0)] === rowPiece;
+        // no bar: what the outline leaves out, and how much of it an upper tooth lights (a tooth standing apart from the row would be counted here)
+        const leftOut = { px: overPx - rowPx, own: ownPx - Math.max(0, rowOwn), pieces: Math.max(0, pieces - 1) };
         const cols: { x: number; top: number; end: number; light: number }[] = [];
         let outlinePx = 0, lightSum = 0, paintSum = 0;
         for (let x = x0; x < x1; x++) {
           let top = -1;
           for (let y = y0; y < y1; y++) if (tooth(x, y)) { top = y; break; }
-          if (top < 0 || top > yMid) continue;
+          if (top < 0) continue;
           let end = top; while (end + 1 < y1 && tooth(x, end + 1)) end++;
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 } };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 }, leftOut };
         // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
         const stray = { px: 0, columns: 0, first: 0, last: 0 };
         for (const c of cols) {
@@ -532,7 +562,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
-          eye: eyeSaid, turnDegrees: turnSaid, stray,
+          eye: eyeSaid, turnDegrees: turnSaid, stray, leftOut,
         };
         };
         return readBy();
@@ -704,8 +734,8 @@ describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, clo
     }, 480_000);
     it(`${tier}: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black as well is lit by no tooth; B3495 (3))`, async () => {
       const { read: r, seat, head } = await of(tier);
-      console.log(`[mouthpage] ${tier} outline's px outside his head on ${head}: ${r.stray.px} px in ${r.stray.columns} columns${r.stray.px ? ` (x ${r.stray.first - BOX.x0} to ${r.stray.last - BOX.x0})` : ""}, of an outline of ${r.outlinePx} px in ${r.columns} columns on x ${r.first - BOX.x0} to ${r.last - BOX.x0} (bar ${STRAY_BAR}; each channel within ${STRAY_WITHIN} between the outline picture and the same picture with his upper teeth black)`);
-      beside(tier, seat, (s) => `the outline's px outside his head ${s.stray.px} px in ${s.stray.columns} columns, of ${s.outlinePx} px in ${s.columns} columns on x ${s.first - BOX.x0} to ${s.last - BOX.x0}`);
+      console.log(`[mouthpage] ${tier} outline's px outside his head on ${head}: ${r.stray.px} px in ${r.stray.columns} columns${r.stray.px ? ` (x ${r.stray.first - BOX.x0} to ${r.stray.last - BOX.x0})` : ""}, of an outline of ${r.outlinePx} px in ${r.columns} columns on x ${r.first - BOX.x0} to ${r.last - BOX.x0} (bar ${STRAY_BAR}; each channel within ${STRAY_WITHIN} between the outline picture and the same picture with his upper teeth black); no bar: the outline leaves out ${r.leftOut.px} px over the cut in ${r.leftOut.pieces} other pieces of the box, ${r.leftOut.own} of them lit by an upper tooth`);
+      beside(tier, seat, (s) => `the outline's px outside his head ${s.stray.px} px in ${s.stray.columns} columns, of ${s.outlinePx} px in ${s.columns} columns on x ${s.first - BOX.x0} to ${s.last - BOX.x0}; left out ${s.leftOut.px} px in ${s.leftOut.pieces} pieces, ${s.leftOut.own} of them lit by an upper tooth`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.stray.px, `px of the outline outside his head's draws, in ${r.stray.columns} columns${r.stray.px ? `, x ${r.stray.first - BOX.x0} to ${r.stray.last - BOX.x0}` : ""}`).toBeLessThanOrEqual(STRAY_BAR);
     }, 480_000);
