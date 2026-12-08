@@ -69,6 +69,7 @@ import {
   applyItemUseAction,
   stopClippersBuzz,
   stopFlareBurn,
+  stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
   type ItemUseAction,
@@ -504,6 +505,9 @@ export class ShopEngine {
     // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
     // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
     if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
+    const sprayAsked = this.recovery.room.sprayStreamAskedTick;
+    if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
     return { serve, returned };
   }
 
@@ -695,6 +699,7 @@ export class ShopEngine {
     }
     stopClippersBuzz(this.recovery, this.tick, this.sounds);
     stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
     this.menu.category = this.config.shop.categories[0] as ShopCategory;

@@ -85,4 +85,37 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
     if (way === "out") expect(ended[1]!.tick, `${toldEnded}; the burn's time is ${burnTicks} ticks`).toBeLessThanOrEqual(burnTicks + 2);
   });
+
+  // THE SPRAY'S STREAM (B3537 (3); sound/sounds.json, spray.stream: kind loop, "while the nozzle is held down"). The
+  // shop's use of the hairspray carries `stream` and no word for the nozzle let go, so "held down" is read as: the
+  // stream is asked for again on every tick it is held. The voice begins at the first asking and ends on the first
+  // tick with none, so it cannot outlive its source.
+  it("spray.stream: one play row with loop and a key while the stream is asked for on every tick, and a stop row under that key on the first tick it is not", () => {
+    const HELD_TICKS = 30;
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    const rowsNow = () => world.sound.events.slice(logBefore).filter((e) => e.id === "spray.stream").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const tell = (rows: ReturnType<typeof rowsNow>) => rows.map((r) => `spray.stream ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no spray.stream row";
+    for (let i = 0; i < HELD_TICKS; i++) {
+      shop.useItem({ item: "hairspray", kind: "spray", men: [], stream: true });
+      night.engine.step(1);
+    }
+    const running = rowsNow();
+    const toldRunning = `the stream asked for on each of ${HELD_TICKS} ticks, in the sound's log: ${tell(running)}`;
+    console.log(`MEASURED ${toldRunning}`);
+    expect(running.map((r) => r.action), toldRunning).toEqual(["play"]);
+    expect(running[0]!.loop, toldRunning).toBe(true);
+    expect(typeof running[0]!.key, toldRunning).toBe("string");
+    night.engine.step(RUN_TICKS);
+    const ended = rowsNow();
+    const toldEnded = `${RUN_TICKS} ticks after the last asking, in the sound's log: ${tell(ended)}`;
+    console.log(`MEASURED ${toldEnded}`);
+    expect(ended.map((r) => r.action), toldEnded).toEqual(["play", "stop"]);
+    expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
+    expect(ended[1]!.tick, toldEnded).toBeLessThanOrEqual(HELD_TICKS + 2);
+  });
 });

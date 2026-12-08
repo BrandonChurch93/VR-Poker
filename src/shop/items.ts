@@ -468,7 +468,15 @@ export const applyItemUseAction = (
 
     case "hairspray":
       if (action.kind === "spray") {
-        sounds.push({ id: action.stream ? "spray.stream" : "spray.burst", tick, source: "hairspray" });
+        // spray.stream is a loop of the list (sound/sounds.json: "while the nozzle is held down"): one voice under
+        // one key (the lead's B3537 (3)). The use has no word for the nozzle let go, so "held down" is the stream
+        // asked for again on every tick: the first asking writes the play row, and the engine's step writes the stop
+        // row on the first tick with no asking (stopSprayStream). A burst is one sound, as before.
+        if (!action.stream) sounds.push({ id: "spray.burst", tick, source: "hairspray" });
+        else {
+          if (recovery.room.sprayStreamAskedTick === null) sounds.push({ id: "spray.stream", tick, source: "hairspray", key: SPRAY_STREAM_KEY, loop: true });
+          recovery.room.sprayStreamAskedTick = tick;
+        }
         const validSprayMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
         const events = validSprayMen.map((man) => {
           applyWet(recovery, man, tick, c);
@@ -604,6 +612,15 @@ export const applyItemUseAction = (
     default:
       return { events: [], sounds, notes };
   }
+};
+
+/** The key of the hairspray's one streaming voice. */
+export const SPRAY_STREAM_KEY = "spray.stream";
+/** The spray's stream ends: a stop row under its key, once, if it sounds. Asked by the engine on the first tick the stream is not asked for, and when the night begins anew. */
+export const stopSprayStream = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (recovery.room.sprayStreamAskedTick === null) return;
+  recovery.room.sprayStreamAskedTick = null;
+  sounds.push({ id: "spray.stream", tick, source: "hairspray", action: "stop", key: SPRAY_STREAM_KEY });
 };
 
 /** The key of the flare's one burning voice. */
