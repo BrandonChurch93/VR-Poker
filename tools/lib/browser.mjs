@@ -44,6 +44,62 @@ export const FRAME_LIMIT_OFF = ["--disable-gpu-vsync", "--disable-frame-rate-lim
 /** The browser's arguments. `frameLimit: true` leaves the frame limit on (see FRAME_LIMIT_OFF). */
 export const argsFor = ({ frameLimit = false, extraArgs = [] } = {}) => [...browserArgs.filter((a) => !frameLimit || !FRAME_LIMIT_OFF.includes(a)), ...extraArgs];
 
+const browserPids = new WeakMap();
+
+/**
+ * Closes a launched browser cleanly within a bounded grace window.
+ * Headless Chromium with SwiftShader WebGL2 + WebXR can stall past 10 s in Playwright's
+ * `<gracefully close start>` even after its page has already closed; if the browser process
+ * has not exited within `graceMs`, terminate it cleanly so `browser.close()` resolves and
+ * leaves no orphan Chromium process.
+ */
+export const closeBrowser = async (browser, { graceMs = 2500 } = {}) => {
+  if (!browser) return;
+  const pid = browserPids.get(browser) ?? null;
+  let settled = false;
+  const closing = browser
+    .close()
+    .catch(() => {})
+    .finally(() => {
+      settled = true;
+    });
+  if (!pid) {
+    await closing;
+    return;
+  }
+  await new Promise((resolve) => {
+    const t = setTimeout(resolve, graceMs);
+    t.unref?.();
+    closing.then(() => {
+      clearTimeout(t);
+      resolve();
+    });
+  });
+  if (!settled) {
+    try {
+      process.kill(pid, "SIGTERM");
+    } catch {
+      // already gone
+    }
+    await new Promise((resolve) => {
+      const t = setTimeout(resolve, 500);
+      t.unref?.();
+      closing.then(() => {
+        clearTimeout(t);
+        resolve();
+      });
+    });
+    if (!settled) {
+      try {
+        process.kill(pid, "SIGKILL");
+      } catch {
+        // already gone
+      }
+      await closing;
+    }
+  }
+};
+
 /**
  * `frameLimit: true` is for a page that runs its own requestAnimationFrame loop and is to be photographed
  * with `page.screenshot` (a bench page, a signed-out page). Capture and every measure leave it false.
@@ -51,10 +107,19 @@ export const argsFor = ({ frameLimit = false, extraArgs = [] } = {}) => [...brow
 export const launch = async ({ width = 1280, height = 720, extraArgs = [], frameLimit = false } = {}) => {
   const executablePath = findBrowser();
   const browser = await chromium.launch({ executablePath, headless: true, args: argsFor({ frameLimit, extraArgs }) });
+  try {
+    const cdp = await browser.newBrowserCDPSession();
+    const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
+    const main = processInfo?.find((p) => p.type === "browser");
+    if (main?.id) browserPids.set(browser, main.id);
+    await cdp.detach().catch(() => {});
+  } catch {
+    // non-fatal; closeBrowser falls back to plain browser.close()
+  }
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const consoleLines = [];
   page.on("console", (m) => consoleLines.push(`${m.type()}: ${m.text()}`));
   page.on("pageerror", (e) => consoleLines.push(`pageerror: ${e.message}`));
-  return { browser, context, page, consoleLines, executablePath };
+  return { browser, context, page, consoleLines, executablePath, close: () => closeBrowser(browser) };
 };
