@@ -2,7 +2,7 @@
 """scratch print and trial step (lead's B4193 (2) row A, (4)): the pair of triangles under the rough's lower lip that
 folds at the laugh, which shape folds it, and three ways to mend it, each read before anything is written.
    python3 fold_pair.py <pair folder> <spec json: shapes, world, cam>                      the print, writes nothing
-   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap|side [out json]         the trial's pair, film copied as it is
+   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap|side|both [out json]         the trial's pair, film copied as it is
 The band is row A's (tests/faces.head.vince.test.ts): the showing skin within 30 mm of the middle whose rest place
 lies from 0 to 10 mm under the lower lip's line; a side is one two of the band's triangles share; its angle is the
 angle between the two triangles.
@@ -80,19 +80,28 @@ sh = plan["side"]; e = P[sh[1]] - P[sh[0]]; u = float((P[p] - P[sh[0]]) @ e / (e
 print("  mend side: point %d's move in jawOpen (%.2f, %.2f, %.2f) mm becomes the side's under it (%.2f, %.2f, %.2f)" % (p, *(T["jawOpen"][p] * 1000), *(Js[p] * 1000)))
 read(P, Tside, tri, inb, grp, "with it"); mv = (lay(P, Tside, W) - lay(P, T, W))[p] * 1000
 print("     the point stands (%.2f, %.2f, %.2f) mm from where it stood at the laugh; jawOpen alone: %s; the shapes that folded it alone at 1: %s" % (*mv, "; ".join("%.2f: %.1f" % (w, ang(P + w * Js, tri, one)[0]) for w in (0.1, 0.2, 0.36, 0.5, 1.0)), "; ".join("%s %.1f" % (k, ang(P + Tside[k], tri, one)[0]) for k in plan["alone"])))
+# side and swap together (lead's B4221 (4)): the diagonal turned over the side's mend, read before anything is written
+def bandmost(X, tr): pr = sides(tr, inb, grp); a = ang(X, tr, pr); return float(a.max()), int((a > 90).sum())
+print("  mend both (side, then the diagonal turned over it): the angle between the two triangles, then the band's greatest angle and its sides over 90")
+for nm, w in [("the laugh", W)] + [("%s alone at 1" % k, {k: 1.0}) for k in ("jawOpen", "mouthRollLower", "viseme_FF", "viseme_PP")] + [("jawOpen alone at 0.5", {"jawOpen": 0.5})]:
+    row = []
+    for tag, TT, tr in (("as it stands", T, tri), ("side", Tside, tri), ("swap", T, tri2), ("both", Tside, tri2)):
+        X = lay(P, TT, w); m, n = bandmost(X, tr); row.append("%s %.1f (band %.1f, %d over 90)" % (tag, ang(X, tr, one)[0], m, n))
+    print("     %s: %s" % (nm, "; ".join(row)))
+alone2 = {k: (float(ang(P + Tside[k], tri2, one)[0]), bandmost(P + Tside[k], tri2)[0]) for k in T}; print("     both: every shape alone at 1 that takes the band past 90 degrees: " + ("; ".join("%s %.1f" % (k, v[1]) for k, v in alone2.items() if v[1] > 90) or "none") + "; as it stands: " + ("; ".join("%s %.1f" % (k, bandmost(P + T[k], tri)[0]) for k in T if bandmost(P + T[k], tri)[0] > 90) or "none"))
 if len(sys.argv) < 5: sys.exit(0)
 # the trial's pair
 out, way = sys.argv[3:5]; os.makedirs(out, exist_ok=True); src = "%s/vince-head.rough.glb" % pair; raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; G = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
 head = [n for n in G["nodes"] if n.get("name") == "head"][0]; mesh = G["meshes"][head["mesh"]]; pr = mesh["primitives"][0]; names = list(mesh["extras"]["targetNames"])
-if way in ("jaw", "side"):
+if way in ("jaw", "side", "both"):
     Jn = Jn if way == "jaw" else Js
     ac = G["accessors"][pr["targets"][names.index("jawOpen")]["POSITION"]]; assert "sparse" in ac and "bufferView" not in ac; sp = ac["sparse"]; bi = G["bufferViews"][sp["indices"]["bufferView"]]; bv = G["bufferViews"][sp["values"]["bufferView"]]
     ix = np.frombuffer(bytes(raw), DT[sp["indices"]["componentType"]], sp["count"], b0 + bi.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0)).astype(int); slot = int(np.nonzero(ix == plan["point"])[0][0])
     o = b0 + bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0) + 12 * slot; raw[o:o + 12] = Jn[plan["point"]].astype("<f4").tobytes()
-elif way == "swap":
+if way in ("swap", "both"):
     ac = G["accessors"][pr["indices"]]; bv = G["bufferViews"][ac["bufferView"]]; dt = DT[ac["componentType"]]; w = np.dtype(dt).itemsize; o = b0 + bv.get("byteOffset", 0) + ac.get("byteOffset", 0)
     for t in (plan["thin"], plan["other"]): raw[o + 3 * t * w:o + 3 * t * w + 3 * w] = tri2[t].astype(dt).tobytes()
-else: raise SystemExit("jaw, swap or side")
+if way not in ("jaw", "swap", "side", "both"): raise SystemExit("jaw, swap, side or both")
 dst = "%s/vince-head.rough.glb" % out; open(dst, "wb").write(bytes(raw)); shutil.copyfile("%s/vince-head.film.glb" % pair, "%s/vince-head.film.glb" % out); g2 = LT.load(dst)
 blob = lambda p: subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip(); git = lambda *a: subprocess.run(["git", "-C", HERE, *a], capture_output=True, text=True).stdout.strip()
 rec = {"what": "the trial pair of fold_pair.py, mend %s: rough alone changes, film is copied as it is" % way, "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "mend": way, "plan": plan,
