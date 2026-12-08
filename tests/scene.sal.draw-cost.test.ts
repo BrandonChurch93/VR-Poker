@@ -7,7 +7,7 @@ import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import type { Ctx, FrameInfo, Stage } from "../src/core/world";
 import { builtSal } from "../src/scenes/sal/built";
-import { posedCheck } from "../src/scenes/sal/built/posedcheck";
+import { askCheck, posedCheck } from "../src/scenes/sal/built/posedcheck";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { readTheList } from "../src/sound/testing/listread";
@@ -127,5 +127,58 @@ describe("the pose kept for a draw checks itself (B3926)", () => {
     expect(posedCheck.differ, `poses whose copy is not the pose made again${posedCheck.first ? ` (the first: ${posedCheck.first})` : ""}`).toBe(0);
     // The lead's B3948 (1): the switch is off again, so no later row runs with the check on.
     expect(posedCheck.on, "the check is switched off when the row ends").toBe(false);
+  }, 300_000);
+});
+
+// The lead's B3926, B4029 (2): the askings left out of a draw. His right arm is asked clear of the standing things,
+// then of those and each thing on a way in turn, every asking from the pose as it came (man.ts, the clear of his
+// right arm). On the 108 ticks of "pull in the pot" in seed 2's dearest 1,000, film, 4.84 of the 5.80 askings a
+// draw with one more thing gave the six numbers of the asking before (Report 173). The mend has each asking made
+// watch the things not yet read (sip.ts, `RightWatch`) and leaves out the askings that would walk its poses.
+// This row has every asking left out made all the same and its six numbers compared with the six kept
+// (posedcheck.ts, `askCheck`), over the whole night. It asks that askings were left out and that none differs.
+// NOT PROVEN by this row: a stack standing tilted. The watch asks the read things of the points a measure leaves
+// out as outside their box (sip.ts, `readHolds`), so the reasoning does not lean on a stack standing upright, but
+// no row here sets a tilted stack on a way, and for one the reasoning is all there is.
+// SEEN FAILING, Dec 8, 2026:
+//   on the tree before the mend (this row's own commit): 0 askings left out, so nothing was checked; red on the
+//     count (more than 1,000 are asked), in 80.4 s of the row's 300 (the row alone, 2:04 PM MT).
+describe("the askings left out of a draw check themselves (B3926)", () => {
+  const SEED = 2;
+  const LEFT_OUT_AT_LEAST = 1_000;
+  it(`film: on night.first seed ${SEED} every asking left out, made all the same, gives the six numbers kept`, async () => {
+    const read = await readTheList();
+    expect(read.linesTimed, "the list is read: this is the page's night").toBeGreaterThan(0);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "film", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    stage.scene.add(root);
+    const noStandIn = (): never => {
+      throw new Error("stand-in asked");
+    };
+    const sal = await builtSal({ site: "/", standIn: noStandIn, load: () => joinFromDisk("film") })(SAL, stage, ctx);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    askCheck.made = 0;
+    askCheck.leftOut = 0;
+    askCheck.differ = 0;
+    askCheck.first = "";
+    askCheck.on = true;
+    let draws = 0;
+    try {
+      while (!world.game.over) {
+        n.engine.step(1);
+        const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "film", diagnostic: "none", captions: false };
+        sal.draw(world, f);
+        draws++;
+      }
+    } finally {
+      askCheck.on = false;
+    }
+    sal.dispose?.();
+    console.log(`THE ASKINGS LEFT OUT OF A DRAW, film: seed ${SEED}, ${draws} draws (${read.said.split(":")[0]}); askings with one more thing on a way: ${askCheck.made} made, ${askCheck.leftOut} left out and made all the same; ${askCheck.differ} differ${askCheck.first ? ` (the first: ${askCheck.first})` : ""}`);
+    expect(askCheck.leftOut, "askings left out and checked over the night").toBeGreaterThan(LEFT_OUT_AT_LEAST);
+    expect(askCheck.differ, `askings left out whose six numbers, made all the same, are not the six kept${askCheck.first ? ` (the first: ${askCheck.first})` : ""}`).toBe(0);
+    expect(askCheck.on, "the check is switched off when the row ends").toBe(false);
   }, 300_000);
 });
