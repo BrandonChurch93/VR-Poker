@@ -29,6 +29,13 @@
 // tick and carried to px by the camera the still is drawn with. If the page gives no such edge the row fails by name.
 // (Until B3961 (3) the line was the piece's own edges that lie on skin points; on the landed heads the two are the same
 // 35 edges on rough and 81 on film, and a trial that moves the piece's loop back at a corner loses the old line there.)
+// Or (c), THE SLIT (B3954 (4), lead, Dec 8, 12:05 PM MT: "The four dots on the lips' slit are the skin's own gap: bring
+// the slit into the opening's rule"): every px of the piece holds a GAP POINT. Of 8 x 8 points of the px, each at its
+// cell's middle, read from the head as the page poses it (pipeline/mouth/piece_before_skin.py, "slit"), a gap point is
+// one where the nearest of all triangles on the eye's line (his skin whichever way it faces, the piece and the teeth
+// where they face the eye) is the piece's or the teeth's and the first skin triangle behind it has its back to the eye:
+// the line comes in between his lips without meeting his skin. Each row's line prints what clause (c) took and, for
+// each dot left, its gap points of 64.
 // Why: with his lips all but shut (tick 125) the slit between them shows in several pieces, and the first rule counted
 // all but the largest as dots. The count by the first rule alone is printed beside each row, with no bar.
 //
@@ -111,7 +118,7 @@ const aimFor = (p: Vec): Vec => {
 interface Posed { name: string; world: string; index: string; part: string | null }
 interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
 interface Before { px: number; outside: number; inside: number; at: { x: number; y: number; triangle: number; parts: number[]; mm: number; back: boolean; skin: number }[]; teethBeside: number; read: number; slit: { x: number; y: number; gap: number; of: number }[] }
-interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; dots: { x: number; y: number; with: number[]; without: number[] }[] }
+interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; bySlit: number[]; dots: { x: number; y: number; with: number[]; without: number[]; piece: number; gap: number }[] }
 interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots; before: Before }[]> }
 
 /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
@@ -280,17 +287,23 @@ async function readTier(tier: Tier): Promise<Read> {
             const byTeeth: number[] = [], byLine: number[] = [];
             for (let id = 1; id < sizes.length; id++) { if (id === big) continue; if (holds[id]) byTeeth.push(sizes[id]!); else if (far[id]! <= u.linePx) byLine.push(sizes[id]!); else holds[id] = 2; }
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && holds[id] !== 2) op[i] = 1; }
-            let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[] }[] = [];
-            for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!] }); }
-            return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, dots };
+            let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[]; piece: number; gap: number }[] = [];
+            for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!], piece: lab[i]!, gap: 0 }); }
+            return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, bySlit: [] as number[], dots };
           }, { a: a.url, b: b.url, W, H, rim: a.rim, linePx: LINE_PX });
           // B3880 (2): the px where the piece shows, read at their middles from the head as the page poses it
           const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
           for (let k = 0; k + 1 < d.showsAt.length; k += 2) pxs.push([d.showsAt[k]!, d.showsAt[k + 1]!]);
           if (!a.meshes.some((m) => m.part)) throw new Error(`the page gave no head mesh with its parts at tick ${a.tick}`);
-          fs.writeFileSync(poseFile, JSON.stringify({ eye: EYE, aim: a.aim, fov: FOV, W, H, px: pxs, meshes: a.meshes }));
+          fs.writeFileSync(poseFile, JSON.stringify({ eye: EYE, aim: a.aim, fov: FOV, W, H, px: pxs, dots: d.dots.map((p) => [p.x, p.y]), meshes: a.meshes }));
           const before = JSON.parse(execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth/piece_before_skin.py"), poseFile], { encoding: "utf8", maxBuffer: 1 << 26 })) as Before;
           fs.rmSync(poseFile, { force: true }); d.showsAt = [];
+          // B3954 (4), clause (c): a piece of the dots left whose every px holds a gap point is the lips' slit, and counts as the opening
+          for (const p of d.dots) p.gap = before.slit.find((q) => q.x === p.x && q.y === p.y)?.gap ?? 0;
+          for (const id of Array.from(new Set(d.dots.map((p) => p.piece)))) {
+            const mine = d.dots.filter((p) => p.piece === id); if (!mine.every((p) => p.gap > 0)) continue;
+            d.bySlit.push(mine.length); d.opening += mine.length; d.dots = d.dots.filter((p) => p.piece !== id);
+          }
           read.way[way].push({ tick: a.tick, lineId: a.lineId, asked: a.asked, d, before });
         }
       }
@@ -311,8 +324,8 @@ const of = (tier: Tier): Promise<Read> => {
 };
 
 describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 1280 x 720, captions=0, his mouth's point at 640,400 at 13.3 degrees): the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2))", () => {
-  const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by clause (b), within ${LINE_PX} px of the lips' line, ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces`;
-  const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
+  const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by clause (b), within ${LINE_PX} px of the lips' line, ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces and by clause (c), the slit, ${d.bySlit.reduce((a, b) => a + b, 0)} px in ${d.bySlit.length} pieces`;
+  const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")}; gap points ${p.gap} of 64)`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
       it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; clause (b) took ${TOOK[tier][tick]} px on ${TOOK_ON[tier]}; beside it with no bar, the same with the samples off)`, async () => {
