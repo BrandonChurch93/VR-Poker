@@ -148,16 +148,19 @@ describe("a man's head as an ellipsoid", () => {
     world.hands.right.wrist = { p: [eyes[0], eyes[1], eyes[2] + 0.3], q: world.hands.right.wrist.q };
     const head = () => tablePort.solids(world).find((s) => s.name === "Sal.head") as Extract<Solid, { kind: "ball" }>;
     expect(headDrawnKind(row.headDrawn as never), "this tree's Sal writes no headDrawn of his own here, or the row below reads his").toBeDefined();
-    const was = row.headDrawn;
-    row.headDrawn = undefined;
+    // the row's headDrawn is put by defineProperty and its own form put back after: on a tree where it is a read
+    // summed when asked (Sal's second's 80f8c892: a getter and no setter) a plain write throws
+    const was = Object.getOwnPropertyDescriptor(row, "headDrawn");
+    const put = (value: unknown) => Object.defineProperty(row, "headDrawn", { value, configurable: true, enumerable: true, writable: true });
+    put(undefined);
     expect(head().q).toBeUndefined();
     expect(head().half).toBeUndefined();
     expect(head().r).toBe(HEAD_BALL_R.Sal);
     expect(head().c).toEqual([row.head![0], row.head![1], row.head![2]]);
-    row.headDrawn = { p: C, radiusM: 0.164 };
+    put({ p: C, radiusM: 0.164 });
     expect(headDrawnKind(row.headDrawn as never)).toBe("ball");
     expect([head().c, head().r, head().q, head().half]).toEqual([C, 0.164, undefined, undefined]);
-    row.headDrawn = { p: C, q: [Q[0] * 2, Q[1] * 2, Q[2] * 2, Q[3] * 2], halfM: HALF, radiusM: 0.164 };
+    put({ p: C, q: [Q[0] * 2, Q[1] * 2, Q[2] * 2, Q[3] * 2], halfM: HALF, radiusM: 0.164 });
     expect(headDrawnKind(row.headDrawn as never)).toBe("egg");
     const egg = head();
     expect(egg.c).toEqual(C);
@@ -171,28 +174,29 @@ describe("a man's head as an ellipsoid", () => {
     // headDrawn.next (B2972, 2): the head one tick on is the one the hands' step reads; its half sizes are the row's
     const C2: Vec3 = [C[0] + 0.03, C[1] - 0.01, C[2] + 0.02];
     const Q2: [number, number, number, number] = [Q[3], Q[2], -Q[1], -Q[0]];
-    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2, q: Q2 } };
+    put({ p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2, q: Q2 } });
     expect(head().c).toEqual(C2);
     for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q2[i]!, 12);
     expect(head().half).toEqual(HALF);
     // next with a middle alone: its middle, the row's turn
-    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2 } };
+    put({ p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: C2 } });
     expect(head().c).toEqual(C2);
     for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q[i]!, 12);
     // next that is not a number: the row's own p and q
-    row.headDrawn = { p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: [NaN, 0, 0], q: Q2 } };
+    put({ p: C, q: Q, halfM: HALF, radiusM: 0.164, next: { p: [NaN, 0, 0], q: Q2 } });
     expect(head().c).toEqual(C);
     for (let i = 0; i < 4; i++) expect(head().q![i]).toBeCloseTo(Q[i]!, 12);
     // a ball with next: the ball at next's middle
-    row.headDrawn = { p: C, radiusM: 0.164, next: { p: C2 } };
+    put({ p: C, radiusM: 0.164, next: { p: C2 } });
     expect([head().c, head().r, head().q, head().half]).toEqual([C2, 0.164, undefined, undefined]);
     // a half size of 0, a turn that is not a number: not an ellipsoid
-    row.headDrawn = { p: C, q: Q, halfM: [0.164, 0, 0.197], radiusM: 0.164 };
+    put({ p: C, q: Q, halfM: [0.164, 0, 0.197], radiusM: 0.164 });
     expect(headDrawnKind(row.headDrawn as never)).toBe("ball");
     expect(head().half).toBeUndefined();
-    row.headDrawn = { p: C, q: [NaN, 0, 0, 1], halfM: HALF, radiusM: NaN };
+    put({ p: C, q: [NaN, 0, 0, 1], halfM: HALF, radiusM: NaN });
     expect(headDrawnKind(row.headDrawn as never)).toBeNull();
     expect(head().c).toEqual([row.head![0], row.head![1], row.head![2]]);
-    row.headDrawn = was;
+    if (was) Object.defineProperty(row, "headDrawn", was);
+    else delete row.headDrawn;
   });
 });
