@@ -28,6 +28,9 @@ bin's lowest (for the slide) or highest (for the rim) line point and reads betwe
 THE RISE IN STAGES ("riseKnots", a list of [t in m, share] from [0, 0] to [holdM, 1], or one such list a tier, a tier
 left out or None being the one smooth rise to "riseM" above): b goes smoothly from knot to knot and stands still where two knots carry one share, so a stretch of
 skin can ride down whole, as long as it was, while the skin over it and under it takes the stretch.
+THE RISE HELD ("riseHoldM", [t0, t1] in m, or one such pair a tier; read only where the tier has no "riseKnots"): b is
+the one smooth rise to "riseM" as above up to t0, so the lip's rim next to the line goes no further down than without
+it; from t0 to t1 it stands at its share at t0; from t1 it goes smoothly to 1 at "holdM".
 
 No list grows: a point that is not already in a list it would be written into is left, counted under "left", and the
 tool ends with 1. No rest place, no colour, no facing, no other shape changes; the file's bytes stay as they are.
@@ -40,7 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import at_still as A, lip_teeth_row as LT, faces_gap as FG
 C = {"into": ["mouthSmileLeft", "mouthSmileRight"], "slideDownM": {"film": 0.004, "rough": 0.004}, "riseM": 0.0075, "holdM": 0.0085, "endM": 0.024, "xFullM": 0.014, "xEndM": 0.028, "lineWindowM": 0.003,
      "rimUpAtJawOpenM": {"film": 0.0, "rough": 0.0}, "rimFullToM": 0.004, "rimEndM": 0.010, "withTheJawUnderM": -0.008, "frontOverZM": 0.03,
-     "lineEnvelope": {"film": "window", "rough": "window"}, "lineKnotM": 0.006, "riseKnots": None}
+     "lineEnvelope": {"film": "window", "rough": "window"}, "lineKnotM": 0.006, "riseKnots": None, "riseHoldM": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 LAUGH = json.load(open(os.path.join(HERE, "scratch", "dark_line.onf4a01da7.json")))["shapes"]
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}
@@ -48,7 +51,10 @@ ss = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
 
 
 def rise(t, tier):
-    k = C["riseKnots"]; k = k.get(tier) if isinstance(k, dict) else k
+    k = C["riseKnots"]; k = k.get(tier) if isinstance(k, dict) else k; h = C.get("riseHoldM"); h = h.get(tier) if isinstance(h, dict) else h
+    if h and not k:
+        b0 = float(ss(h[0] / C["riseM"]))
+        return float(ss(t / C["riseM"])) if t <= h[0] else b0 if t <= h[1] else float(b0 + (1 - b0) * ss((t - h[1]) / (C["holdM"] - h[1])))
     if not k: return float(ss(t / C["riseM"])) if t <= C["riseM"] else 1.0
     for (t0, b0), (t1, b1) in zip(k[:-1], k[1:]):
         if t <= t1: return float(b0 + (b1 - b0) * ss((t - t0) / (t1 - t0))) if t1 > t0 else float(b1)
