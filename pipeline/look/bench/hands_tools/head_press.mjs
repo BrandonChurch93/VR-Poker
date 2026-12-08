@@ -44,6 +44,8 @@ const floorOff = a.flag("floor", "on") === "off";
 const leanM = a.flag("lean", "") === "" ? null : Number(a.flag("lean", ""));
 const eyesTo = a.flag("eyes", "page");
 const reachOn = a.flag("reach", "off") === "on";
+// --views seat: the still from the seat alone (the two close stills left out). Left out: all three.
+const seatOnly = a.flag("views", "all") === "seat";
 const seatOf = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat;
 const shoulder = [0.2, seatOf.tableHeightM + 0.3, seatOf.tableDiameterM / 2 + 0.3];
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
@@ -226,12 +228,14 @@ try {
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${name}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${name}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
-    const closePng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, c.fieldOfViewDegrees); const png = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return png; }, got.closeCamera);
-    writeFileSync(`${out}/${name}_close.png`, pngOf(closePng));
-    writeFileSync(`${out}/${name}_close.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from a camera 0.45 m from the skin on the place's line, looking across the line`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
-    const roundPng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, c.fieldOfViewDegrees); const png = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return png; }, got.roundCamera);
-    writeFileSync(`${out}/${name}_round.png`, pngOf(roundPng));
-    writeFileSync(`${out}/${name}_round.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from a camera 0.45 m from the skin on the place's line, a quarter turn round the line from the close still's`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+    if (!seatOnly) {
+      const closePng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, c.fieldOfViewDegrees); const png = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return png; }, got.closeCamera);
+      writeFileSync(`${out}/${name}_close.png`, pngOf(closePng));
+      writeFileSync(`${out}/${name}_close.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from a camera 0.45 m from the skin on the place's line, looking across the line`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+      const roundPng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, c.fieldOfViewDegrees); const png = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return png; }, got.roundCamera);
+      writeFileSync(`${out}/${name}_round.png`, pngOf(roundPng));
+      writeFileSync(`${out}/${name}_round.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from a camera 0.45 m from the skin on the place's line, a quarter turn round the line from the close still's`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+    }
     n += 1;
     console.log(`${tier} ${man} ${place}: tick ${got.tick}, wrist ${(got.wristFromAskedM * 1000).toFixed(1)} mm from where it was asked, held back by ${JSON.stringify(got.heldBackBy)}${place === "crown" ? `, same as on the fresh page ${sameAsFresh}` : ""}`);
     n += 2;
