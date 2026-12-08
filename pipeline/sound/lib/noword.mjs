@@ -269,6 +269,78 @@ export const firstFaults = (first, lines, syllables = [], cuesAlone = []) => {
   return [...new Set(faults)];
 };
 
+// The rule for a wordless row bought alone (the lead's mail B4173 (1) and (3), Dec 8, 2026): "a check over the strings
+// of first.json that names (i) to (iv) by line". MEASURED before it, on all 43 takes bought alone of 25 rows
+// (pipeline/sound/scratch/look/mend/b4057/misses.txt): a bracket and the filler passed 0 of 6; a bracket that is a
+// verb of a sound gave the sound twice in 10 of 10; a bracket of four words or more was named in 11 of 17.
+// (v), settings unchanged, is no line here: a row's string holds no setting.
+export const ALONE9 = {
+  rule: "the lead's mail B4173 (1) and (3), Dec 8, 2026",
+  // A bracket's one word that says the sound itself, in any of its forms. A manner says how; these say what.
+  verbsOfASound: ["laugh", "giggle", "chuckle", "snicker", "chortle", "cackle", "sigh", "scoff", "exhale", "inhale", "breathe", "grunt", "groan", "moan", "cough", "snort", "sniff", "wheeze", "gasp", "pant", "puff", "blow", "hum", "whistle", "yawn", "tut", "click", "growl", "mutter", "murmur", "sob", "cry", "hiccup", "burp", "swallow", "sip", "gulp", "clear"],
+  // The one exception (B4173 (1)): "[chuckles]" before m-letters with Sal's voice (2 of 3 passed, MEASURED).
+  exception: { word: "chuckles", man: "Sal", token: /^(hm+)+$/i },
+  sounds: ["one", "a run", "a hum"],
+};
+const formsOf = (stem) => [stem, `${stem}s`, `${stem}es`, `${stem}ed`, `${stem}d`, `${stem}ing`, `${stem.replace(/e$/, "")}ing`, `${stem}${stem.slice(-1)}ing`, `${stem.replace(/y$/, "ie")}s`];
+const isVerbOfASound = (w) => ALONE9.verbsOfASound.some((v) => formsOf(v).includes(w.toLowerCase()));
+/** One syllable: the token is not one piece said over (Haha, Hehehe, Hmhm). "Mm", "Ugh", "Ahh" are one. */
+const isOneSyllable = (w) => !/^(ha|he|ho|hu|hm+|mhm|a|e){2,}h?$/i.test(w) && !/^a?(ha|he|ho|hu){2,}h?$/i.test(w);
+/** Every string of a list file that is or was to be sent, wherever it stands (`sentAs`, `again`), each with its place. */
+const stringsOf = (node, place = "", out = []) => {
+  if (Array.isArray(node)) node.forEach((x, i) => stringsOf(x, `${place}[${x && typeof x === "object" && x.id ? x.id : i}]`, out));
+  else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) {
+    if ((k === "sentAs" || k === "again") && typeof v === "string") out.push({ place: `${place}.${k}`, text: v });
+    else stringsOf(v, `${place}.${k}`, out);
+  }
+  return out;
+};
+/**
+ * What is wrong with the strings of the rows the file's `aloneRule.rows` names, line by line of the rule.
+ *   file: pipeline/sound/rest/first.json, read. takes: [{ take, text }], the text each take on record was sent as
+ *   (audio/voice/source/<take>.json, `inputs`). syllables: the config's breath syllables.
+ * Returns the faults, each opening with the row, which string, and the rule's line; none means the strings may be sent.
+ */
+export const aloneFaults = (file, takes = [], syllables = []) => {
+  const faults = [];
+  const all = stringsOf(file.rows ?? []).concat(stringsOf(file.held ?? [], "held"));
+  for (const id of file.aloneRule?.rows ?? []) {
+    const row = (file.rows ?? []).find((r) => r.id === id);
+    if (!row) { faults.push(`${id}: named by the rule and no row of the list`); continue; }
+    if (!ALONE9.sounds.includes(row.sound)) faults.push(`${id}: (iii) the row does not say whether it is one sound, a run or a hum (\`sound\`)`);
+    for (const which of ["sentAs", "again"]) {
+      const s = row[which];
+      const at = `${id} (${which === "sentAs" ? "the string to send" : "the take again"}, ${JSON.stringify(s ?? null)})`;
+      if (typeof s !== "string" || !s.trim()) { faults.push(`${at}: no string`); continue; }
+      const brackets = s.match(/\[[^\]]*\]/g) ?? [];
+      const outside = s.replace(/\[[^\]]*\]/g, " ").split(/[^\p{L}]+/u).filter(Boolean);
+      // (i) never the filler.
+      if (/\.\.\.|\u2026/.test(s) || outside.length === 0) faults.push(`${at}: (i) the filler stands where the sound should be written out`);
+      // (ii) the bracket: one, at the start, one word, a manner.
+      if (brackets.length !== 1 || !s.startsWith("[")) faults.push(`${at}: (ii) ${brackets.length} brackets, or none at the start: one bracket opens the string`);
+      else {
+        const words = brackets[0].slice(1, -1).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        if (words.length !== 1) faults.push(`${at}: (ii) the bracket holds ${words.length} words, not one`);
+        else if (/\p{N}/u.test(words[0])) faults.push(`${at}: (ii) the bracket holds a count or a length`);
+        else if (isVerbOfASound(words[0]) && !(words[0].toLowerCase() === ALONE9.exception.word && row.man === ALONE9.exception.man && outside.length === 1 && ALONE9.exception.token.test(outside[0]))) faults.push(`${at}: (ii) the bracket's word "${words[0]}" is a verb of a sound, not a manner`);
+      }
+      // (iii) one unbroken token that is no word; one syllable for a row of one sound.
+      if (outside.length > 1) faults.push(`${at}: (iii) ${outside.length} tokens outside the bracket, not one unbroken token`);
+      const words = outside.filter((w) => !isNoWord(w, syllables));
+      if (words.length) faults.push(`${at}: (iii) "${words.join(" ")}" is a word to the check, not a sound`);
+      if (row.sound === "one" && outside.length === 1 && !isOneSyllable(outside[0])) faults.push(`${at}: (iii) a row of one sound and "${outside[0]}" is more than one syllable`);
+      // (iv) never sent before: once in the file, and in the record of no take but one of its own row.
+      const twins = all.filter((x) => x.text === s);
+      if (twins.length > 1) faults.push(`${at}: (iv) the string stands ${twins.length} times in the list (${twins.map((x) => x.place).join(", ")})`);
+      const sent = takes.filter((t) => t.text === s);
+      const others = sent.filter((t) => !(t.take === id || String(t.take).startsWith(`${id}.`)));
+      if (others.length) faults.push(`${at}: (iv) the string was sent before for another row (${others.map((t) => t.take).join(", ")})`);
+      if (sent.length - others.length > 1) faults.push(`${at}: (iv) the string was sent ${sent.length - others.length} times for this row (${sent.filter((t) => !others.includes(t)).map((t) => t.take).join(", ")}); a string is sent once`);
+    }
+  }
+  return [...new Set(faults)];
+};
+
 /** The script's rows with the words each first row is sent as (`sentAs`, read by `textSent`). The script's file is not touched. */
 export const withFirst = (lines, first) => {
   const by = new Map(first.map((r) => [r.id, r]));

@@ -7,13 +7,13 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
+import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, aloneFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
 // @ts-expect-error a plain module with no types
 import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { textSent, sendsNoWord } from "../pipeline/sound/lib/scene.mjs";
 // @ts-expect-error a plain module with no types
-import { restNow, firstRows } from "../pipeline/sound/restplan.mjs";
+import { restNow, firstRows, takeTexts } from "../pipeline/sound/restplan.mjs";
 // @ts-expect-error a plain module with no types
 import { decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
@@ -104,8 +104,10 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     // After them (the lead's mails B846 (2) and B827 (6), Dec 5, 2026): Vince's ten reaction rows, and the three cues
     // named stop-start inside their scenes, bought alone by name.
     const cuesAlone = ["B2.r01", "D2.r02", "C10.r01"];
-    expect(list.map((r) => r.id)).toEqual(["F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "F1.03", "F1.04", "F1.05", "F1.18", "F1.19", "F1.20", "F1.22", "F1.23", "F1.24", "F1.25", "F1.26", "F1.27", "F1.29", ...cuesAlone]);
-    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(3).fill("Sal"), ...Array(10).fill("Vince"), "Sal", "Sal", "Donnie"]);
+    // After those (the lead's mail B4173 (2), Dec 8, 2026): six rows written by the rule for a row bought alone, the two hums last.
+    const alone = ["F1.06", "F1.08", "F1.16", "F1.45", "F1.15", "F1.40"];
+    expect(list.map((r) => r.id)).toEqual(["F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "F1.03", "F1.04", "F1.05", "F1.18", "F1.19", "F1.20", "F1.22", "F1.23", "F1.24", "F1.25", "F1.26", "F1.27", "F1.29", ...cuesAlone, ...alone]);
+    expect(list.map((r) => r.man)).toEqual([...Array(5).fill("Donnie"), ...Array(3).fill("Sal"), ...Array(10).fill("Vince"), "Sal", "Sal", "Donnie", "Sal", "Sal", "Sal", "Donnie", "Sal", "Donnie"]);
     expect((JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { cuesAlone: { ids: string[]; rule: string } }).cuesAlone.ids).toEqual(cuesAlone);
     expect(firstFaults(list.filter((r) => cuesAlone.includes(r.id)), script).join(" ")).toContain("is a cue, not a wordless sound");
     for (const w of ["Hmhmhm", "Hmhmhmhm", "Hm", "Mm"]) expect(isNoWord(w, []), w).toBe(true);
@@ -142,6 +144,56 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     expect(head.map((u) => u.key)).toEqual(list.map((r) => r.id).filter((id) => !now.voiced.has(id)));
     expect((now.units as { key: string }[]).slice(0, head.length).map((u) => u.key)).toEqual(head.map((u) => u.key));
     expect(head.every((u) => u.how === "line")).toBe(true);
+  });
+
+  it("a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line", () => {
+    type Row = { id: string; man: string; sentAs: string; again?: string; sound?: string };
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { rows: Row[]; aloneRule: { rows: string[] } };
+    const syllables = (JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8")) as { elevenlabs: { checks: { sameWords: { wordless: { syllables: string[] } } } } }).elevenlabs.checks.sameWords.wordless.syllables;
+    const takes = takeTexts() as { take: string; text: string }[];
+    // The seven the lead took (B4173 (2)), each with its string to send and its take again: no line of the rule names one.
+    expect(file.aloneRule.rows).toEqual(["F1.05", "F1.06", "F1.08", "F1.16", "F1.45", "F1.15", "F1.40"]);
+    for (const id of file.aloneRule.rows) {
+      const row = file.rows.find((r) => r.id === id)!;
+      expect(typeof row.sentAs === "string" && typeof row.again === "string" && row.sentAs !== row.again, id).toBe(true);
+    }
+    expect(aloneFaults(file, takes, syllables)).toEqual([]);
+    // The ten takes that missed the wordless check, each as it stands in its record: put as its row's string, the rule names it.
+    const man: Record<string, string> = { "F1.01": "Sal", "F1.02": "Sal", "F1.05": "Sal", "F1.17": "Vince" };
+    const missed: Record<string, string[]> = {
+      "F1.01.take1": ["i", "ii", "iv"], "F1.01.take1.remake": ["i", "ii", "iv"], "F1.02.take1": ["i", "ii", "iv"], "F1.02.take1.remake": ["i", "ii", "iv"],
+      "F1.05.take1": ["ii"], "F1.05.take1.remake": ["ii", "iv"], "F1.05.take1.third": ["ii", "iv"], "F1.05.take1.fourth": ["ii", "iv"],
+      "F1.17.take1": ["i", "ii", "iv"], "F1.17.take1.remake": ["i", "ii", "iv"],
+    };
+    const linesOf = (faults: string[]) => [...new Set(faults.filter((f) => f.includes("the string to send")).map((f) => /: \((i|ii|iii|iv)\) /.exec(f)?.[1]))].sort();
+    for (const [take, lines] of Object.entries(missed)) {
+      const id = take.split(".take1")[0];
+      const text = takes.find((t) => t.take === take)?.text;
+      expect(typeof text, `${take}: the take's record names what was sent`).toBe("string");
+      const faults = aloneFaults({ rows: [{ id, man: man[id], sentAs: text, again: "[plain] Hm.", sound: "a run" }], aloneRule: { rows: [id] } }, takes, syllables) as string[];
+      expect(linesOf(faults), `${take}, sent as ${JSON.stringify(text)}: ${faults.join(" | ")}`).toEqual(lines);
+    }
+    // Each line by itself, on a row of one sound.
+    const one = (sentAs: string, more: Partial<Row> = {}, others: Row[] = []) =>
+      aloneFaults({ rows: [{ id: "F1.06", man: "Sal", sentAs, again: "[sour] Ugh.", sound: "one", ...more }, ...others], aloneRule: { rows: ["F1.06"] } }, [], syllables) as string[];
+    expect(one("[pained] Ugh.")).toEqual([]);
+    expect(linesOf(one("[pained] ..."))).toEqual(["i"]);
+    expect(one("[groans] Ugh.").join(" ")).toContain('(ii) the bracket\'s word "groans" is a verb of a sound');
+    expect(one("[low and slow] Ugh.").join(" ")).toContain("(ii) the bracket holds 3 words, not one");
+    expect(one("Ugh.").join(" ")).toContain("(ii) 0 brackets");
+    expect(one("[pained] Ugh ugh.").join(" ")).toContain("(iii) 2 tokens outside the bracket");
+    expect(one("[pained] Stop.").join(" ")).toContain('(iii) "Stop" is a word to the check');
+    expect(one("[pained] Hahaha.").join(" ")).toContain("(iii) a row of one sound");
+    expect(one("[pained] Hahaha.", { sound: "a run" })).toEqual([]);
+    expect(one("[pained] Ugh.", { sound: undefined }).join(" ")).toContain("does not say whether it is one sound, a run or a hum");
+    expect(one("[pained] Ugh.", {}, [{ id: "F1.16", man: "Sal", sentAs: "[pained] Ugh." }]).join(" ")).toContain("(iv) the string stands 2 times in the list");
+    expect((aloneFaults({ rows: [{ id: "F1.06", man: "Sal", sentAs: "[pained] Ugh.", again: "[sour] Ugh.", sound: "one" }], aloneRule: { rows: ["F1.06"] } }, [{ take: "F1.29.take1", text: "[pained] Ugh." }], syllables) as string[]).join(" ")).toContain("(iv) the string was sent before for another row (F1.29.take1)");
+    expect((aloneFaults({ rows: [{ id: "F1.06", man: "Sal", sentAs: "[pained] Ugh.", again: "[sour] Ugh.", sound: "one" }], aloneRule: { rows: ["F1.06"] } }, [{ take: "F1.06.take1", text: "[pained] Ugh." }], syllables) as string[])).toEqual([]);
+    // The one exception: "[chuckles]" before m-letters with Sal's voice, and with no other voice and no other letters.
+    const run = (man: string, sentAs: string) => aloneFaults({ rows: [{ id: "F1.05", man, sentAs, again: "[low] Hmhmhm.", sound: "a run" }], aloneRule: { rows: ["F1.05"] } }, [], syllables) as string[];
+    expect(run("Sal", "[chuckles] Hmhm.")).toEqual([]);
+    expect(run("Donnie", "[chuckles] Hmhm.").join(" ")).toContain("is a verb of a sound");
+    expect(run("Sal", "[chuckles] Hehehe.").join(" ")).toContain("is a verb of a sound");
   });
 });
 
