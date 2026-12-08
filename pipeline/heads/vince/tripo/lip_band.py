@@ -15,6 +15,11 @@ over the lip's top line, which lip_band_row.py and tests/faces.head.vince.test.t
   the band's points go to a flat shelf shelfUnderM under that line, running back from the row.
 Both fade to nothing from fullWithinM to halfWidthM to each side of the middle. The lip's top line itself stays at its
 height, so the opening between the lips is not narrowed by it.
+
+A trial, off unless the step names wallSlope (lead's B2969 (2)(b), by places): behind the front row the skin behind the
+lips falls toward the hollow. A point of it that stands b behind the shelf's front edge stands, with the step whole, no
+higher than the shelf less min(wallSlope * b, wallFallMostM); that fall is whole to wallFullM behind and fades to none at
+wallDeepM; a point already under that stays. The front row and the points at the shelf's front edge keep their places.
 """
 import numpy as np
 
@@ -44,6 +49,12 @@ def tuck(pos, tris, part, behind, tg, names, C):
     m2 = low & (P[:, 1] > YF + 1e-9) & (P[:, 2] > ZF - C["frontWithinM"])
     t = np.clip((P[m2, 1] - YF[m2]) / np.maximum(YC[m2] - YF[m2], 1e-9), 0, 1)
     d[m2, 1] = ((YC[m2] - C["shelfUnderM"]) - P[m2, 1]) * w[m2]; d[m2, 2] = ((ZF[m2] - C["shelfBackM"] - C["shelfDeepM"] * t) - P[m2, 2]) * w[m2]
+    m3 = np.zeros(n, bool); fell = np.zeros(n)
+    if C.get("wallSlope"):
+        m3 = (part == 0) & sbg[grp] & (J[:, 1] < C["goesWithTheJawUnderM"]) & (np.abs(P[:, 0]) < box) & ~m1; y1 = P[:, 1] + d[:, 1]; z1 = P[:, 2] + d[:, 2]
+        back = np.clip(ZF - C["shelfBackM"] - z1, 0, None)
+        ceil = YC - C["shelfUnderM"] - np.minimum(C["wallSlope"] * back, C["wallFallMostM"]) * np.clip((C["wallDeepM"] - back) / (C["wallDeepM"] - C["wallFullM"]), 0, 1)
+        m3 &= (y1 > ceil + 1e-9) & (w > 0); fell[m3] = (y1[m3] - ceil[m3]) * w[m3]; d[m3, 1] -= fell[m3]
     mv = np.abs(d).max(1) > 0; added = {}
     for nm, share in C["shapes"].items():
         if nm not in names:
@@ -52,7 +63,7 @@ def tuck(pos, tris, part, behind, tg, names, C):
         full += share * d; keep = had | mv; ix2 = np.nonzero(keep)[0]; tg[k] = (ix2.astype(ix.dtype), full[ix2].astype(dd.dtype)); added[nm] = int((mv & ~had).sum())
     m1v = m1 & mv; m2v = m2 & mv
     rec = {"frontRowAndUnderItRaised": int(m1v.sum()), "greatestRiseM": float(np.abs(d[m1v, 1]).max()) if m1v.any() else 0.0, "bandLaidBehind": int(m2v.sum()), "greatestBandMoveM": float(np.abs(d[m2v]).max()) if m2v.any() else 0.0,
-           "bandTallAtTheMiddleM": float(np.interp(0.0, cols, yc - yf)), "shapes": dict(C["shapes"]), "pointsNewToAShapesList": added, "restPlacesMoved": 0}
+           "bandTallAtTheMiddleM": float(np.interp(0.0, cols, yc - yf)), "shapes": dict(C["shapes"]), "pointsNewToAShapesList": added, "restPlacesMoved": 0, "wallPointsThatFell": int(m3.sum()), "greatestFallM": float(fell.max()), "wallPointsThatFellOfTheBand": int((m3 & m2).sum())}
     return tg, rec
 
 

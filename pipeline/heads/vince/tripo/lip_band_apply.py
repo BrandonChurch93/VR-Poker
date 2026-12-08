@@ -1,4 +1,4 @@
-"""lip_band_apply.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json>]
+"""lip_band_apply.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json> [<json of a trial's numbers>]]
 
 Makes lip_band.py's step (tripo.json's fit.lipBand) on a pair that is already built: the moves of the step's shapes are
 changed in place in each file, no point is added, no rest place and no texel changes, and each file keeps its count of
@@ -9,6 +9,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import lip_band
 C = json.load(open(os.path.join(HERE, "tripo.json")))["fit"]["lipBand"]
+if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}   # a trial's own numbers over the step's, written into the record's "step"
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
 
 
