@@ -275,7 +275,20 @@ describe("the cap on bought things (B813)", () => {
     expect(standingOrders(null, head)).toEqual([]);
   });
 
-  it(`${ORDERS} orders through the shop's engine and the table's serve: never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways`, () => {
+  // THE 3,000 ORDERS, BY PARTS (the lead's B2863 and B3113, Dec 7, 2026). MEASURED alone that day, 7:49 to 7:52 PM MT,
+  // as one row: 180.1 s of the file's 188.2 s, under a limit of 240,000 ms of its own. Now it is one night still: one
+  // seed's stream, one engine, one world and one set of sums, made once and carried from row to row. The loop is the
+  // row's loop as it stood; it stops on the tick the part's last order is served and the next row takes it up on the
+  // next tick, so the ticks are the same ticks. Every part holds what is held on every tick and what can be held so
+  // far; the last row holds the sums of the whole night as the one row did. Each row runs under the default limit.
+  // The parts are one night: a part asked for alone (-t) says so and fails, it does not start a night of its own.
+  // MEASURED Dec 7, 2026, 7:57 to 8:04 PM MT: in parts of 200 the three MEASURED lines of the sums are the one row's
+  // byte for byte; a part costs more the later it stands (200 orders: 2.7 s the first, 20.1 s the last; 100 orders:
+  // 1.4 s the first, 10.9 s the last), so the parts are of 100. STATED why: the shop's syncWorld goes over every order
+  // bought so far on every tick (world.shop.bought, 3,000 rows by the end); a night of the game buys a few tens.
+  const PART = 100;
+  const PARTS = ORDERS / PART;
+  const theNight = () => {
     let seed = 20261205;
     const rnd = (): number => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     const shop = createShopEngine({ wallet: { looseStacks: 4_000_000, rolls: 0, potDollars: 0 } });
@@ -313,83 +326,118 @@ describe("the cap on bought things (B813)", () => {
     let tick = 0;
     let heard = 0;
     const LIMIT = ORDERS * 2400;
-    while (bought < ORDERS && tick < LIMIT) {
-      tick += 1;
-      // what was heard and what landed a tick ago is not kept, nor a thing gone for good (its order served long since)
-      w.sound.events.length = 0;
-      w.things.happened.length = 0;
-      if (tick % 600 === 0) w.things.list = w.things.list.filter((t) => !(t && t.where === "away" && typeof t.data?.bought === "string" && t.data.bought !== w.shop.serve?.uid && !t.data.path));
-      // the table, reading what the shop wrote a tick ago
-      const lyingBefore = w.things.list.filter((t) => isBought(t) && t.where === "floor" && !namedLast.includes(t.data.bought as string));
-      // the tick the table takes a named thing off: where the head is by then
-      for (const uid of namedLast) for (const t of w.things.list) if (isBought(t) && t.data.bought === uid && degreesOff(w.hands.head, t.p) < SHOP_CAP_VIEW_DEGREES - HEAD_DEGREES_A_TICK) takenInView += 1;
-      stepBought(w, tick, clock);
-      stepPaths(w.things, tick);
-      // an order made on this tick that goes by the floor: its way from under the table's edge to its place
-      for (const t of w.things.list) {
-        if (!t || typeof t.data?.bought !== "string" || seenMade.has(t.id)) continue;
-        seenMade.add(t.id);
-        if (t.data.on !== "floor" || Number(t.data.orderN ?? 0) !== 0) continue;
-        byFloor += 1;
-        count(feltWhenByFloor, new Set(w.things.list.filter((x) => isBought(x) && x.where === "table").map((x) => x.data.bought)).size);
-        const group = orderKind(t.data.item as string)!;
-        const at: Flat = [Number(t.data.toX) - Number(t.data.stepX ?? 0), Number(t.data.toZ) - Number(t.data.stepZ ?? 0)];
-        const turn = Number(t.data.toYaw);
-        const out = comesOutAt(group, at);
-        const way = hullOf([...shapeAt(group, out[0], out[1], turn), ...shapeAt(group, at[0], at[1], turn)]);
-        const meets = [...lyingBefore.filter((l) => gapBetween(way, footprintOf(l)) <= 0).map((l) => `${l.data.item} (${l.id})`), ...Object.entries(STANDS).filter(([, p]) => gapBetween(way, p) <= 0).map(([n]) => n)];
-        if (meets.length > 0) { unclear += 1; if (unclearSome.length < 8) unclearSome.push(`tick ${tick} ${t.data.item} to ${at.map((v) => v.toFixed(2)).join(", ")}: ${meets.join("; ")}`); }
-      }
-      // the player buys when nothing waits
-      if (w.shop.serve === null && w.shop.orders.length === 0 && shop.buying.queue.length === 0) shop.buyDirect(items[Math.floor(rnd() * items.length)]);
-      turnHead(tick);
-      shop.readWorld(w);
-      const stepped = shop.step();
-      heard = shop.syncWorld(w, heard);
-      if (shop.tick !== tick) throw new Error(`the shop's tick ${shop.tick} is not the night's ${tick}`);
-      if (stepped.serve.waits) { waitNow += 1; waited += 1; longestWait = Math.max(longestWait, waitNow); } else waitNow = 0;
-      bought = w.shop.bought.length;
+    const runTo = (to: number): void => {
+      while (bought < to && tick < LIMIT) {
+        tick += 1;
+        // what was heard and what landed a tick ago is not kept, nor a thing gone for good (its order served long since)
+        w.sound.events.length = 0;
+        w.things.happened.length = 0;
+        if (tick % 600 === 0) w.things.list = w.things.list.filter((t) => !(t && t.where === "away" && typeof t.data?.bought === "string" && t.data.bought !== w.shop.serve?.uid && !t.data.path));
+        // the table, reading what the shop wrote a tick ago
+        const lyingBefore = w.things.list.filter((t) => isBought(t) && t.where === "floor" && !namedLast.includes(t.data.bought as string));
+        // the tick the table takes a named thing off: where the head is by then
+        for (const uid of namedLast) for (const t of w.things.list) if (isBought(t) && t.data.bought === uid && degreesOff(w.hands.head, t.p) < SHOP_CAP_VIEW_DEGREES - HEAD_DEGREES_A_TICK) takenInView += 1;
+        stepBought(w, tick, clock);
+        stepPaths(w.things, tick);
+        // an order made on this tick that goes by the floor: its way from under the table's edge to its place
+        for (const t of w.things.list) {
+          if (!t || typeof t.data?.bought !== "string" || seenMade.has(t.id)) continue;
+          seenMade.add(t.id);
+          if (t.data.on !== "floor" || Number(t.data.orderN ?? 0) !== 0) continue;
+          byFloor += 1;
+          count(feltWhenByFloor, new Set(w.things.list.filter((x) => isBought(x) && x.where === "table").map((x) => x.data.bought)).size);
+          const group = orderKind(t.data.item as string)!;
+          const at: Flat = [Number(t.data.toX) - Number(t.data.stepX ?? 0), Number(t.data.toZ) - Number(t.data.stepZ ?? 0)];
+          const turn = Number(t.data.toYaw);
+          const out = comesOutAt(group, at);
+          const way = hullOf([...shapeAt(group, out[0], out[1], turn), ...shapeAt(group, at[0], at[1], turn)]);
+          const meets = [...lyingBefore.filter((l) => gapBetween(way, footprintOf(l)) <= 0).map((l) => `${l.data.item} (${l.id})`), ...Object.entries(STANDS).filter(([, p]) => gapBetween(way, p) <= 0).map(([n]) => n)];
+          if (meets.length > 0) { unclear += 1; if (unclearSome.length < 8) unclearSome.push(`tick ${tick} ${t.data.item} to ${at.map((v) => v.toFixed(2)).join(", ")}: ${meets.join("; ")}`); }
+        }
+        // the player buys when nothing waits
+        if (w.shop.serve === null && w.shop.orders.length === 0 && shop.buying.queue.length === 0) shop.buyDirect(items[Math.floor(rnd() * items.length)]);
+        turnHead(tick);
+        shop.readWorld(w);
+        const stepped = shop.step();
+        heard = shop.syncWorld(w, heard);
+        if (shop.tick !== tick) throw new Error(`the shop's tick ${shop.tick} is not the night's ${tick}`);
+        if (stepped.serve.waits) { waitNow += 1; waited += 1; longestWait = Math.max(longestWait, waitNow); } else waitNow = 0;
+        bought = w.shop.bought.length;
 
-      // held on every tick
-      const standing = w.things.list.filter(isBought);
-      const floorOrders = new Set(standing.filter((t) => t.where === "floor").map((t) => t.data.bought)).size;
-      mostThings = Math.max(mostThings, standing.length);
-      mostFloor = Math.max(mostFloor, floorOrders);
-      mostFelt = Math.max(mostFelt, new Set(standing.filter((t) => t.where === "table").map((t) => t.data.bought)).size);
-      if (w.shop.gone.length > 0) count(standingWhenNamed, standing.length);
-      if (standing.length > SHOP_CAP.things) throw new Error(`tick ${tick}: ${standing.length} bought things in the room: ${standing.map((t) => t.id).join(" ")}`);
-      if (floorOrders > SHOP_CAP.floorOrders) throw new Error(`tick ${tick}: ${floorOrders} orders by the floor`);
-      // what the shop names on this tick: the head's view holds none of it
-      namedLast = [...w.shop.gone];
-      for (const uid of namedLast) {
-        named += 1;
-        for (const t of standing) {
-          if (t.data.bought !== uid) continue;
-          namedThings += 1;
-          const off = degreesOff(w.hands.head, t.p);
-          nearestNamed = Math.min(nearestNamed, off);
-          if (off < SHOP_CAP_VIEW_DEGREES) namedInView += 1;
-          expect(t.heldBy, `${t.id} named while held`).toBeNull();
+        // held on every tick
+        const standing = w.things.list.filter(isBought);
+        const floorOrders = new Set(standing.filter((t) => t.where === "floor").map((t) => t.data.bought)).size;
+        mostThings = Math.max(mostThings, standing.length);
+        mostFloor = Math.max(mostFloor, floorOrders);
+        mostFelt = Math.max(mostFelt, new Set(standing.filter((t) => t.where === "table").map((t) => t.data.bought)).size);
+        if (w.shop.gone.length > 0) count(standingWhenNamed, standing.length);
+        if (standing.length > SHOP_CAP.things) throw new Error(`tick ${tick}: ${standing.length} bought things in the room: ${standing.map((t) => t.id).join(" ")}`);
+        if (floorOrders > SHOP_CAP.floorOrders) throw new Error(`tick ${tick}: ${floorOrders} orders by the floor`);
+        // what the shop names on this tick: the head's view holds none of it
+        namedLast = [...w.shop.gone];
+        for (const uid of namedLast) {
+          named += 1;
+          for (const t of standing) {
+            if (t.data.bought !== uid) continue;
+            namedThings += 1;
+            const off = degreesOff(w.hands.head, t.p);
+            nearestNamed = Math.min(nearestNamed, off);
+            if (off < SHOP_CAP_VIEW_DEGREES) namedInView += 1;
+            expect(t.heldBy, `${t.id} named while held`).toBeNull();
+          }
         }
       }
-    }
-    console.log(`MEASURED the felt's places: most orders on the felt at once ${mostFelt}; orders on the felt when an order went by the floor (orders: times) ${said(feltWhenByFloor)}; things standing on a tick one was named to go (things: times) ${said(standingWhenNamed)}`);
-    console.log(`MEASURED the cap: ${bought} orders in ${tick} ticks; most bought things at once ${mostThings}; most orders by the floor ${mostFloor}; orders by the floor ${byFloor}, unclear ways ${unclear}; orders named to go ${named} (${namedThings} things), named in view ${namedInView}, in view a tick later ${takenInView}, the nearest a named thing was to straight ahead ${nearestNamed.toFixed(1)} degrees; ticks an order waited ${waited}, the longest wait ${longestWait} ticks (${(longestWait / config.clock.tickHz).toFixed(2)} s)`);
-    // The guard (B907, 2a): the money here is the shop's own, so an order that waits is not paid for, and one
-    // the stand-in head held past the limit leaves the queue; the player buys again. No wait reaches the limit.
-    console.log(`MEASURED the guard in the ${ORDERS}: ${shop.fullOrders.length} orders dropped not paid for at ${WAIT_LIMIT} ticks, beside the ${bought} served`);
-    expect(longestWait, "the longest wait, in ticks").toBeLessThan(WAIT_LIMIT);
-    expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
-    expect(bought).toBe(ORDERS);
-    expect(mostThings).toBeLessThanOrEqual(8);
-    expect(mostThings).toBe(8);
-    expect(mostFloor).toBeLessThanOrEqual(3);
-    expect(named).toBeGreaterThan(ORDERS / 4);
-    expect(namedInView).toBe(0);
-    expect(takenInView).toBe(0);
-    expect(unclearSome).toEqual([]);
-    expect(unclear).toBe(0);
-  }, 240_000);
+    };
+    const heldSoFar = (): void => {
+      expect(longestWait, "the longest wait, in ticks").toBeLessThan(WAIT_LIMIT);
+      expect(mostThings).toBeLessThanOrEqual(8);
+      expect(mostFloor).toBeLessThanOrEqual(3);
+      expect(namedInView).toBe(0);
+      expect(takenInView).toBe(0);
+      expect(unclearSome).toEqual([]);
+      expect(unclear).toBe(0);
+    };
+    const part = (from: number, to: number): void => {
+      if (bought !== from) throw new Error(`orders ${from + 1} to ${to}: the night stands at ${bought} orders served, not ${from}. The parts are one night; run them together (-t "${ORDERS} orders through")`);
+      const tickBefore = tick; const began = performance.now();
+      runTo(to);
+      console.log(`MEASURED the cap, orders ${from + 1} to ${to}: ticks ${tickBefore + 1} to ${tick}, ${((performance.now() - began) / 1000).toFixed(1)} s; so far most bought things at once ${mostThings}, most orders by the floor ${mostFloor}, orders named to go ${named}, named in view ${namedInView}, in view a tick later ${takenInView}, unclear ways ${unclear}, the longest wait ${longestWait} ticks`);
+      expect(bought, `orders served when the part ends, on tick ${tick} of at most ${LIMIT}`).toBe(to);
+      heldSoFar();
+    };
+    const sums = (): void => {
+      if (bought !== ORDERS) throw new Error(`the sums of the ${ORDERS}: the night stands at ${bought} orders served. The parts are one night; run them together (-t "${ORDERS} orders through")`);
+      console.log(`MEASURED the felt's places: most orders on the felt at once ${mostFelt}; orders on the felt when an order went by the floor (orders: times) ${said(feltWhenByFloor)}; things standing on a tick one was named to go (things: times) ${said(standingWhenNamed)}`);
+      console.log(`MEASURED the cap: ${bought} orders in ${tick} ticks; most bought things at once ${mostThings}; most orders by the floor ${mostFloor}; orders by the floor ${byFloor}, unclear ways ${unclear}; orders named to go ${named} (${namedThings} things), named in view ${namedInView}, in view a tick later ${takenInView}, the nearest a named thing was to straight ahead ${nearestNamed.toFixed(1)} degrees; ticks an order waited ${waited}, the longest wait ${longestWait} ticks (${(longestWait / config.clock.tickHz).toFixed(2)} s)`);
+      // The guard (B907, 2a): the money here is the shop's own, so an order that waits is not paid for, and one
+      // the stand-in head held past the limit leaves the queue; the player buys again. No wait reaches the limit.
+      console.log(`MEASURED the guard in the ${ORDERS}: ${shop.fullOrders.length} orders dropped not paid for at ${WAIT_LIMIT} ticks, beside the ${bought} served`);
+      expect(longestWait, "the longest wait, in ticks").toBeLessThan(WAIT_LIMIT);
+      expect(shop.fullOrders.length, "orders the guard dropped").toBeGreaterThan(0);
+      expect(bought).toBe(ORDERS);
+      expect(mostThings).toBeLessThanOrEqual(8);
+      expect(mostThings).toBe(8);
+      expect(mostFloor).toBeLessThanOrEqual(3);
+      expect(named).toBeGreaterThan(ORDERS / 4);
+      expect(namedInView).toBe(0);
+      expect(takenInView).toBe(0);
+      expect(unclearSome).toEqual([]);
+      expect(unclear).toBe(0);
+    };
+    return { part, sums };
+  };
+  let night: ReturnType<typeof theNight> | null = null;
+  for (let n = 0; n < PARTS; n += 1) {
+    it(`${ORDERS} orders through the shop's engine and the table's serve, orders ${n * PART + 1} to ${(n + 1) * PART} of the one night (part ${n + 1} of ${PARTS}, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of ${WAIT_LIMIT} ticks`, () => {
+      expect(Number.isInteger(PARTS), `${ORDERS} orders in parts of ${PART}`).toBe(true);
+      night ??= theNight();
+      night.part(n * PART, (n + 1) * PART);
+    });
+  }
+  it(`${ORDERS} orders through the shop's engine and the table's serve, the one night summed: ${ORDERS} served, 8 things reached and never passed, never more than 3 orders by the floor, more than ${ORDERS / 4} orders named to go and never one while the head's view holds it, 0 unclear ways, the guard dropped some and no wait reached ${WAIT_LIMIT} ticks`, () => {
+    night ??= theNight();
+    night.sums();
+  });
 
   it(`an order that must wait is "waiting" before Sal's reach (B851, 1): through a wait of ${WAIT} ticks it is unpaid and no serve, so Sal's serve has nothing to play on any tick of it; the reach begins on the tick room is made and runs its own length`, () => {
     const night = nightOfEight();
