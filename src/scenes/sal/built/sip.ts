@@ -1046,6 +1046,9 @@ export const makeSipRig = (
 
       measure();
       if (maxIn <= 1e-4) return false;
+      // The first measure's two numbers, for stage 2 (see "Restore before Stage 2"). Kept inside this call only.
+      const firstIn = maxIn;
+      const firstTopInY = maxTopInY;
 
       hand.getWorldPosition(_pHandOrig);
       hand.getWorldQuaternion(_qHandOrig);
@@ -1106,7 +1109,11 @@ export const makeSipRig = (
         fore.quaternion.copy(_qForeOrig);
         hand.quaternion.copy(_qHandLocalOrig);
         upper.updateMatrixWorld(true);
-        measure();
+        // His arm is as it came in (the three turns copied back), so its measure is the first measure's again:
+        // the two numbers are taken from it and the points are not placed a second time (the lead's B3811;
+        // on the three nights every such measure gave the first one's two numbers to the bit).
+        maxIn = firstIn;
+        maxTopInY = firstTopInY;
       }
 
       // Stage 2: smooth hand clearance when elbow swivel alone cannot clear the glass.
