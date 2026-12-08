@@ -1,0 +1,1398 @@
+{
+ "tiers": {
+  "rough": {
+   "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "gl": {
+    "still": {
+     "file": "rough.laugh.png",
+     "sha256": "972ff256764277eebd968d5be00ba702d0018a46381ecd46cdba670c437b4130",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 252,
+      "whitePx": 296,
+      "openingPx": 548,
+      "darkOverOpening": 0.46,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.373,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       726,
+       746
+      ],
+      "darksWidestRowPx": 27,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.49,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 286,
+      "whitePx": 312,
+      "openingPx": 598,
+      "darkOverOpening": 0.478,
+      "openingsWidthPx": 54,
+      "openingsTallestColumnPx": 18,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       849,
+       902
+      ],
+      "discsColumns": [
+       867,
+       894
+      ],
+      "darksWidestRowPx": 31,
+      "darksTallestColumnPx": 12,
+      "whiteLeftOfTheDiscOverWidth": 0.333,
+      "whiteRightOfTheDiscOverWidth": 0.148,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.laugh.ss.png",
+     "sha256": "e6bd7d9ab320dde76d1e89ea7a143059ba8f28a20a6d6973bef001840bc08068",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 251,
+      "whitePx": 298,
+      "openingPx": 549,
+      "darkOverOpening": 0.457,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.373,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       726,
+       746
+      ],
+      "darksWidestRowPx": 28,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.49,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 286,
+      "whitePx": 305,
+      "openingPx": 591,
+      "darkOverOpening": 0.484,
+      "openingsWidthPx": 54,
+      "openingsTallestColumnPx": 18,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       849,
+       902
+      ],
+      "discsColumns": [
+       867,
+       894
+      ],
+      "darksWidestRowPx": 31,
+      "darksTallestColumnPx": 12,
+      "whiteLeftOfTheDiscOverWidth": 0.333,
+      "whiteRightOfTheDiscOverWidth": 0.148,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  },
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 189,
+      "whitePx": 208,
+      "openingPx": 397,
+      "darkOverOpening": 0.476,
+      "openingsWidthPx": 46,
+      "openingsTallestColumnPx": 13,
+      "tallestOverWidth": 0.283,
+      "openingsColumns": [
+       702,
+       747
+      ],
+      "discsColumns": [
+       725,
+       744
+      ],
+      "darksWidestRowPx": 23,
+      "darksTallestColumnPx": 11,
+      "whiteLeftOfTheDiscOverWidth": 0.5,
+      "whiteRightOfTheDiscOverWidth": 0.065,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 281,
+      "whitePx": 208,
+      "openingPx": 489,
+      "darkOverOpening": 0.575,
+      "openingsWidthPx": 48,
+      "openingsTallestColumnPx": 17,
+      "tallestOverWidth": 0.354,
+      "openingsColumns": [
+       853,
+       900
+      ],
+      "discsColumns": [
+       867,
+       891
+      ],
+      "darksWidestRowPx": 29,
+      "darksTallestColumnPx": 14,
+      "whiteLeftOfTheDiscOverWidth": 0.292,
+      "whiteRightOfTheDiscOverWidth": 0.188,
+      "darkPxOfTheBoxNotJoined": 44,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "639e08606fe078167ed5012ce981ea3b3fc6dec42597a89cb6e405a9f468a9c7",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 189,
+      "whitePx": 209,
+      "openingPx": 398,
+      "darkOverOpening": 0.475,
+      "openingsWidthPx": 46,
+      "openingsTallestColumnPx": 13,
+      "tallestOverWidth": 0.283,
+      "openingsColumns": [
+       702,
+       747
+      ],
+      "discsColumns": [
+       725,
+       744
+      ],
+      "darksWidestRowPx": 23,
+      "darksTallestColumnPx": 11,
+      "whiteLeftOfTheDiscOverWidth": 0.5,
+      "whiteRightOfTheDiscOverWidth": 0.065,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 283,
+      "whitePx": 208,
+      "openingPx": 491,
+      "darkOverOpening": 0.576,
+      "openingsWidthPx": 48,
+      "openingsTallestColumnPx": 17,
+      "tallestOverWidth": 0.354,
+      "openingsColumns": [
+       853,
+       900
+      ],
+      "discsColumns": [
+       867,
+       891
+      ],
+      "darksWidestRowPx": 29,
+      "darksTallestColumnPx": 14,
+      "whiteLeftOfTheDiscOverWidth": 0.292,
+      "whiteRightOfTheDiscOverWidth": 0.188,
+      "darkPxOfTheBoxNotJoined": 40,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  }
+ },
+ "trials": {
+  "roughDNotLanded": {
+   "gl": {
+    "still": {
+     "file": "rough.laugh.png",
+     "sha256": "74e82395fdf3d3ebc02d80b777e7557208e1d89c356953b4b2bbdcb05a29289a",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "64543948d9c7881ff631b33af1a784eee0c5f4e0f3bf1cd9088c50ad4e8004c1",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 262,
+      "whitePx": 296,
+      "openingPx": 558,
+      "darkOverOpening": 0.47,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.373,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       725,
+       746
+      ],
+      "darksWidestRowPx": 28,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.471,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 301,
+      "whitePx": 308,
+      "openingPx": 609,
+      "darkOverOpening": 0.494,
+      "openingsWidthPx": 54,
+      "openingsTallestColumnPx": 18,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       849,
+       902
+      ],
+      "discsColumns": [
+       866,
+       894
+      ],
+      "darksWidestRowPx": 33,
+      "darksTallestColumnPx": 12,
+      "whiteLeftOfTheDiscOverWidth": 0.315,
+      "whiteRightOfTheDiscOverWidth": 0.148,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.laugh.ss.png",
+     "sha256": "bd342758ea1eda46865159f298f44a80b48a0f176633d7c18b900710ab8ee371",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "64543948d9c7881ff631b33af1a784eee0c5f4e0f3bf1cd9088c50ad4e8004c1",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 261,
+      "whitePx": 297,
+      "openingPx": 558,
+      "darkOverOpening": 0.468,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.373,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       725,
+       746
+      ],
+      "darksWidestRowPx": 29,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.471,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 302,
+      "whitePx": 300,
+      "openingPx": 602,
+      "darkOverOpening": 0.502,
+      "openingsWidthPx": 54,
+      "openingsTallestColumnPx": 18,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       849,
+       902
+      ],
+      "discsColumns": [
+       866,
+       894
+      ],
+      "darksWidestRowPx": 33,
+      "darksTallestColumnPx": 12,
+      "whiteLeftOfTheDiscOverWidth": 0.315,
+      "whiteRightOfTheDiscOverWidth": 0.148,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  },
+  "filmDNotLanded": {
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "cd511409aae36886f5d67874d4b4686e3a7f5f8770b08643854af8641bfe964c",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "072ca396d5e256ebb8553cf0a775b27a39203de4003b045ebc33256a4d1deea5",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 229,
+      "whitePx": 228,
+      "openingPx": 457,
+      "darkOverOpening": 0.501,
+      "openingsWidthPx": 47,
+      "openingsTallestColumnPx": 15,
+      "tallestOverWidth": 0.319,
+      "openingsColumns": [
+       702,
+       748
+      ],
+      "discsColumns": [
+       725,
+       744
+      ],
+      "darksWidestRowPx": 25,
+      "darksTallestColumnPx": 14,
+      "whiteLeftOfTheDiscOverWidth": 0.489,
+      "whiteRightOfTheDiscOverWidth": 0.085,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 297,
+      "whitePx": 248,
+      "openingPx": 545,
+      "darkOverOpening": 0.545,
+      "openingsWidthPx": 48,
+      "openingsTallestColumnPx": 16,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       853,
+       900
+      ],
+      "discsColumns": [
+       866,
+       891
+      ],
+      "darksWidestRowPx": 30,
+      "darksTallestColumnPx": 13,
+      "whiteLeftOfTheDiscOverWidth": 0.271,
+      "whiteRightOfTheDiscOverWidth": 0.188,
+      "darkPxOfTheBoxNotJoined": 44,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "196ef800d97decc37e9c8e46f65ebc9dc32db769dce1525c7251615b0a978061",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "072ca396d5e256ebb8553cf0a775b27a39203de4003b045ebc33256a4d1deea5",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 229,
+      "whitePx": 229,
+      "openingPx": 458,
+      "darkOverOpening": 0.5,
+      "openingsWidthPx": 47,
+      "openingsTallestColumnPx": 15,
+      "tallestOverWidth": 0.319,
+      "openingsColumns": [
+       702,
+       748
+      ],
+      "discsColumns": [
+       725,
+       744
+      ],
+      "darksWidestRowPx": 25,
+      "darksTallestColumnPx": 14,
+      "whiteLeftOfTheDiscOverWidth": 0.489,
+      "whiteRightOfTheDiscOverWidth": 0.085,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 297,
+      "whitePx": 245,
+      "openingPx": 542,
+      "darkOverOpening": 0.548,
+      "openingsWidthPx": 48,
+      "openingsTallestColumnPx": 16,
+      "tallestOverWidth": 0.333,
+      "openingsColumns": [
+       853,
+       900
+      ],
+      "discsColumns": [
+       866,
+       891
+      ],
+      "darksWidestRowPx": 30,
+      "darksTallestColumnPx": 13,
+      "whiteLeftOfTheDiscOverWidth": 0.271,
+      "whiteRightOfTheDiscOverWidth": 0.188,
+      "darkPxOfTheBoxNotJoined": 40,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  },
+  "roughENotLanded": {
+   "gl": {
+    "still": {
+     "file": "rough.laugh.png",
+     "sha256": "213c9d7eb29dd250a33e98c208421da98c126df1b09f0ad08bb4569d3b6c4b25",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "9df176bb9fecfa8db6c6a09f49526e7e8729eba7821aafda88300a2d3edd7c64",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 281,
+      "whitePx": 299,
+      "openingPx": 580,
+      "darkOverOpening": 0.484,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 20,
+      "tallestOverWidth": 0.392,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       725,
+       746
+      ],
+      "darksWidestRowPx": 28,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.471,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 341,
+      "whitePx": 300,
+      "openingPx": 641,
+      "darkOverOpening": 0.532,
+      "openingsWidthPx": 53,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.358,
+      "openingsColumns": [
+       850,
+       902
+      ],
+      "discsColumns": [
+       867,
+       894
+      ],
+      "darksWidestRowPx": 32,
+      "darksTallestColumnPx": 15,
+      "whiteLeftOfTheDiscOverWidth": 0.321,
+      "whiteRightOfTheDiscOverWidth": 0.151,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "rough.laugh.ss.png",
+     "sha256": "e72cfc5372a3272deac0d6fb0a25e91e1ec4ea64355ce86ea252a8d7fb50acca",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "9df176bb9fecfa8db6c6a09f49526e7e8729eba7821aafda88300a2d3edd7c64",
+     "tier": "rough",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 277,
+      "whitePx": 302,
+      "openingPx": 579,
+      "darkOverOpening": 0.478,
+      "openingsWidthPx": 51,
+      "openingsTallestColumnPx": 20,
+      "tallestOverWidth": 0.392,
+      "openingsColumns": [
+       701,
+       751
+      ],
+      "discsColumns": [
+       725,
+       746
+      ],
+      "darksWidestRowPx": 29,
+      "darksTallestColumnPx": 16,
+      "whiteLeftOfTheDiscOverWidth": 0.471,
+      "whiteRightOfTheDiscOverWidth": 0.098,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 337,
+      "whitePx": 297,
+      "openingPx": 634,
+      "darkOverOpening": 0.532,
+      "openingsWidthPx": 53,
+      "openingsTallestColumnPx": 19,
+      "tallestOverWidth": 0.358,
+      "openingsColumns": [
+       850,
+       902
+      ],
+      "discsColumns": [
+       866,
+       894
+      ],
+      "darksWidestRowPx": 32,
+      "darksTallestColumnPx": 14,
+      "whiteLeftOfTheDiscOverWidth": 0.302,
+      "whiteRightOfTheDiscOverWidth": 0.151,
+      "darkPxOfTheBoxNotJoined": 12,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  },
+  "filmENotLanded": {
+   "gl": {
+    "still": {
+     "file": "film.laugh.png",
+     "sha256": "2e376e5c819369c1da765b8f1f9d82f92dcd233fc6fea7bad0ea74001bad1182",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "452c198f3a1111aebd101b4169b1cba0259e70f8cbd8e092ec30ad6ae08bb567",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 249,
+      "whitePx": 257,
+      "openingPx": 506,
+      "darkOverOpening": 0.492,
+      "openingsWidthPx": 49,
+      "openingsTallestColumnPx": 15,
+      "tallestOverWidth": 0.306,
+      "openingsColumns": [
+       702,
+       750
+      ],
+      "discsColumns": [
+       725,
+       742
+      ],
+      "darksWidestRowPx": 27,
+      "darksTallestColumnPx": 15,
+      "whiteLeftOfTheDiscOverWidth": 0.469,
+      "whiteRightOfTheDiscOverWidth": 0.163,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 323,
+      "whitePx": 273,
+      "openingPx": 596,
+      "darkOverOpening": 0.542,
+      "openingsWidthPx": 49,
+      "openingsTallestColumnPx": 18,
+      "tallestOverWidth": 0.367,
+      "openingsColumns": [
+       852,
+       900
+      ],
+      "discsColumns": [
+       866,
+       892
+      ],
+      "darksWidestRowPx": 30,
+      "darksTallestColumnPx": 15,
+      "whiteLeftOfTheDiscOverWidth": 0.286,
+      "whiteRightOfTheDiscOverWidth": 0.163,
+      "darkPxOfTheBoxNotJoined": 45,
+      "boxsEdgeTouched": false
+     }
+    }
+   },
+   "ss": {
+    "still": {
+     "file": "film.laugh.ss.png",
+     "sha256": "65ce2cba2b71194fa6e2647b6c723decdf3c26b791bcebd3f8d232189b668e52",
+     "px": [
+      1600,
+      900
+     ]
+    },
+    "record": {
+     "headSha256": "452c198f3a1111aebd101b4169b1cba0259e70f8cbd8e092ec30ad6ae08bb567",
+     "tier": "film",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     }
+    },
+    "eyes": {
+     "left": {
+      "box": [
+       700,
+       378,
+       764,
+       414
+      ],
+      "darkPx": 250,
+      "whitePx": 253,
+      "openingPx": 503,
+      "darkOverOpening": 0.497,
+      "openingsWidthPx": 49,
+      "openingsTallestColumnPx": 15,
+      "tallestOverWidth": 0.306,
+      "openingsColumns": [
+       702,
+       750
+      ],
+      "discsColumns": [
+       725,
+       742
+      ],
+      "darksWidestRowPx": 27,
+      "darksTallestColumnPx": 15,
+      "whiteLeftOfTheDiscOverWidth": 0.469,
+      "whiteRightOfTheDiscOverWidth": 0.163,
+      "darkPxOfTheBoxNotJoined": 0,
+      "boxsEdgeTouched": false
+     },
+     "right": {
+      "box": [
+       834,
+       378,
+       916,
+       414
+      ],
+      "darkPx": 322,
+      "whitePx": 260,
+      "openingPx": 582,
+      "darkOverOpening": 0.553,
+      "openingsWidthPx": 49,
+      "openingsTallestColumnPx": 16,
+      "tallestOverWidth": 0.327,
+      "openingsColumns": [
+       852,
+       900
+      ],
+      "discsColumns": [
+       866,
+       892
+      ],
+      "darksWidestRowPx": 30,
+      "darksTallestColumnPx": 15,
+      "whiteLeftOfTheDiscOverWidth": 0.286,
+      "whiteRightOfTheDiscOverWidth": 0.163,
+      "darkPxOfTheBoxNotJoined": 45,
+      "boxsEdgeTouched": false
+     }
+    }
+   }
+  }
+ },
+ "tool": "pipeline/heads/donnie/tripo/dark_over_the_opening_row.py",
+ "reader": "pipeline/heads/donnie/tripo/dark_over_the_opening.py",
+ "rules": {
+  "dark": "r under 115 and g under 95",
+  "notSkin": "dark, or r less b under 60",
+  "thinned": "a px that is not skin stays only if it lies in a 3 x 3 square of px all not skin",
+  "opening": "the thinned px in one piece with the largest piece of the dark px among them, pieces within 1 px of each other taken as joined",
+  "discsColumns": "columns whose dark px are at least half of the tallest dark column's"
+ },
+ "what": "each eye at the laugh, on a picture alone: the dark px over the px of the opening between the lids, and the part of the opening's width that lies left of the disc (the white at the picture's left). The copy of F3's laugh face and the page's still of the laugh's peak from the seat (26.3 handed to setCamera, 1600 x 900, the look held on the player) are read by one rule; a ratio does not ask that they are of one scale. Boxes drawn by hand round each eye; the copy's right box is drawn inside the fold at the nose's side and inside the end of the upper lid's line.",
+ "copyOfF3": {
+  "picture": {
+   "file": "F3.png",
+   "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+   "px": [
+    2400,
+    1792
+   ]
+  },
+  "boxes": "left=1684,338,1762,374;right=1850,344,1903,372",
+  "eyes": {
+   "left": {
+    "box": [
+     1684,
+     338,
+     1762,
+     374
+    ],
+    "darkPx": 484,
+    "whitePx": 163,
+    "openingPx": 647,
+    "darkOverOpening": 0.748,
+    "openingsWidthPx": 44,
+    "openingsTallestColumnPx": 18,
+    "tallestOverWidth": 0.409,
+    "openingsColumns": [
+     1696,
+     1739
+    ],
+    "discsColumns": [
+     1707,
+     1738
+    ],
+    "darksWidestRowPx": 32,
+    "darksTallestColumnPx": 18,
+    "whiteLeftOfTheDiscOverWidth": 0.25,
+    "whiteRightOfTheDiscOverWidth": 0.023,
+    "darkPxOfTheBoxNotJoined": 0,
+    "boxsEdgeTouched": false
+   },
+   "right": {
+    "box": [
+     1850,
+     344,
+     1903,
+     372
+    ],
+    "darkPx": 539,
+    "whitePx": 187,
+    "openingPx": 726,
+    "darkOverOpening": 0.742,
+    "openingsWidthPx": 53,
+    "openingsTallestColumnPx": 18,
+    "tallestOverWidth": 0.34,
+    "openingsColumns": [
+     1850,
+     1902
+    ],
+    "discsColumns": [
+     1858,
+     1889
+    ],
+    "darksWidestRowPx": 38,
+    "darksTallestColumnPx": 18,
+    "whiteLeftOfTheDiscOverWidth": 0.151,
+    "whiteRightOfTheDiscOverWidth": 0.245,
+    "darkPxOfTheBoxNotJoined": 0,
+    "boxsEdgeTouched": true
+   }
+  }
+ },
+ "stillBoxes": "left=700,378,764,414;right=834,378,916,414"
+}

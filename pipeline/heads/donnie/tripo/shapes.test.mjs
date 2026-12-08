@@ -2386,3 +2386,40 @@ describe("Donnie's eyes at the copy's size: each eye's dark part is as large as 
     });
   }
 });
+
+/**
+ * B3297 (4), B3311 (2), rows first: the eye's dark in a RATIO the copy and the build share. The row above counts px on a picture of
+ * another scale; it stays in the tree as it is. dark_over_the_opening.py reads a picture alone, in a box drawn by hand round each eye:
+ * the dark px (r under 115 and g under 95) over the px of the opening between the lids (the px that are not skin, thinned of lines
+ * under 3 px thick, in one piece with the disc), and the part of the opening's width that lies left of the disc (the white at the
+ * picture's left). dark_over_the_opening_row.py writes eye_dark_over_the_opening_at_the_laugh.json: the copy of F3's laugh face and
+ * the page's still of the laugh's peak from the seat (26.3 handed to setCamera, 1600 x 900, the look held on the player), both
+ * drawers. Each eye is held against the copy's same eye. The bands are this builder's, proposed to the lead and not ruled yet:
+ * for the dark over the opening 0.05 each way (the copy's two eyes stand 0.006 apart by this reader; the blind readers' own readings
+ * of the copy stand 0.78 to 0.83, STATED by the lead); for the white at the left 0.10 each way (the copy's two eyes stand 0.099
+ * apart). The reading must be of this very head file. The rows do not say how the eye looks.
+ */
+describe("Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2))", () => {
+  const file = `${DIR}/eye_dark_over_the_opening_at_the_laugh.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { tiers: {}, copyOfF3: { eyes: {} } };
+  const copy = doc.copyOfF3.eyes;
+  const bars = [
+    ["darkOverOpening", 0.05, "each eye's dark px over the px of its opening are within 0.05 of the copy of F3's"],
+    ["whiteLeftOfTheDiscOverWidth", 0.1, "the part of each opening's width left of the disc is within 0.10 of the copy of F3's"],
+  ];
+  for (const tier of ["film", "rough"]) {
+    for (const [key, band, says] of bars) {
+      it(`${tier}, his laugh's peak, 26.3 from the seat, both drawers: ${says}, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier];
+        expect(t && t.headSha256 === own && t.gl && t.ss, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) on both drawers in eye_dark_over_the_opening_at_the_laugh.json`).toBeTruthy();
+        console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, ${key}, the picture's left / right eye: gl ${t.gl.eyes.left[key]} / ${t.gl.eyes.right[key]}, ss ${t.ss.eyes.left[key]} / ${t.ss.eyes.right[key]}; the copy of F3 ${copy.left[key]} / ${copy.right[key]}; band ${band} each way`);
+        for (const drawer of ["gl", "ss"]) {
+          for (const eye of ["left", "right"]) {
+            expect(Math.abs(t[drawer].eyes[eye][key] - copy[eye][key]), `drawer ${drawer}, the picture's ${eye} eye: ${t[drawer].eyes[eye][key]} against the copy's ${copy[eye][key]}`).toBeLessThanOrEqual(band);
+          }
+        }
+      });
+    }
+  }
+});
