@@ -268,6 +268,15 @@
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
+   "film": {
+    "fromMm": 3.0,
+    "k": 1.4,
+    "across": {
+     "fromMm": 5,
+     "toMm": 15,
+     "upMm": 3.0
+    }
+   },
    "rough": {
     "fromMm": 3.0,
     "k": 0.8,
@@ -281,7 +290,7 @@
  },
  "upperRowWideIn": {
   "film": {
-   "mouthSmileLeft": 1.19,
+   "mouthSmileLeft": 1.17,
    "mouthSmileRight": 1.19
   },
   "rough": {

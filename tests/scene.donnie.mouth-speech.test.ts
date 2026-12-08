@@ -38,6 +38,12 @@
 // speech mouths") and, beside them, the six of most chin drop. Two views: the seat's eye close and the seat's eye at
 // 70 degrees. It holds no bar: it fails only where a reading cannot be made (the commit not in the clone).
 //
+// B3002 (3), lead, 5:55 PM MT: "The holding row at 70 degrees (12 of 12 mouths read 0 + 0 from the seat): yes, as a
+// holding row with its bar at what it reads now. Its title says it holds; it does not say the look is met." The row
+// before the reading: the same count at the same 12 mouths from the seat's eye at 70 degrees, the seat's own angle.
+// MEASURED on bab8e9dfc (a scratch print, 5:16 PM MT): 0 + 0 at 12 of 12 on both tiers, where the close row reads
+// film's 2 px of lower teeth at G3.19.json frame 67. The close row stays as it is, red on film; no bar is moved.
+//
 // B2941 (1), lead, 4:12 PM MT: "The bar binds at the game's own mouths: the laugh's peak and the 12 most open mouths of
 // his spoken files. The s56 shape (viseme_aa 1 with jawOpen 0.749, a chin drop the game does not reach) is no bar from
 // now: its rows stay as printed numbers with the reason in the header, not red." So the first two rows below, written
@@ -372,6 +378,20 @@ describe("Donnie's teeth at his open speech mouths, by parts, from the seat", ()
       }
       expect(mouths.length).toBe(12);
       expect(behind, "px of his teeth behind the hollow's wall, by mouth").toEqual(Object.fromEntries(mouths.map((mouth) => [mouth.name, 0])));
+    }, 120_000);
+    it(`${set}: a holding row (B3002 (3)): at the 12 most open mouths of his spoken files, from the seat's eye at 70 degrees, 0 px of a tooth stand behind the hollow's wall, as read on bab8e9dfc; it holds that reading and does not say the look is met`, async () => {
+      const { count, views, head } = await standing(set);
+      const fromTheSeat = views[views.length - 1]!;
+      const mouths = theGamesOpenMouths(head);
+      const behind: Record<string, string> = {};
+      for (const mouth of mouths) {
+        const c = count(mouth.mouth, fromTheSeat);
+        behind[mouth.name] = `${c.upperBehindHollow}+${c.lowerBehindHollow}`;
+      }
+      console.log(`Donnie ${set}, the holding row of B3002 (3), ${fromTheSeat.name}: px of his teeth behind the hollow's wall at the 12 mouths, upper+lower: ${JSON.stringify(behind)}`);
+      expect(fromTheSeat.fov).toBe(70);
+      expect(mouths.length).toBe(12);
+      expect(behind, "px of his teeth behind the hollow's wall from the seat at 70 degrees, upper+lower, by mouth").toEqual(Object.fromEntries(mouths.map((mouth) => [mouth.name, "0+0"])));
     }, 120_000);
     it(`${set}: the reading with no bar (B2983 (3)): at his open speech mouths the upper row's px in view and its tallest column, on the head before the across knob (${BEFORE_THE_ACROSS_KNOB.slice(0, 9)}) and on the head as it stands, close and from the seat at 70 degrees; every reading is made`, async () => {
       const dir = mkdtempSync(join(tmpdir(), "donnie-before-"));
