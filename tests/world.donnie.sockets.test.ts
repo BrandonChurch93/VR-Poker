@@ -13,15 +13,18 @@ const UNTOUCHED_L = {
   film: { sockL: 47.26, sockR: 40.75 },
 } as const;
 
-type Anchor = "L" | "R" | "M";
+type Anchor = "L" | "R";
 type BoxOffset = readonly [Anchor, number, number, number, number];
 
-// B3623 / B3638: boxes laid from Donnie's projected eyeball centres (viewL, viewR, midpoint M)
-// at the exact offsets and sizes the fixed boxes had on 5a33567c2 (640x640, fov=14, tick=1260).
-const BOX_OFFSETS: Record<"sockL" | "sockR" | "cheek", BoxOffset> = {
+// B3623 / B3638 / B3655 (2): boxes laid from Donnie's projected eyeball centres (viewL, viewR).
+// Each socket's hue is compared against its own side's cheek (cheekL under L eye, cheekR under R eye),
+// matching V1 Donnie where each socket sits within 1 deg of its own cheek (0.95 / 0.47 deg) while
+// across lit/shaded sides sockL vs cheekR is 7.99 deg.
+const BOX_OFFSETS: Record<"sockL" | "sockR" | "cheekL" | "cheekR", BoxOffset> = {
   sockL: ["L", -72.21, -55.7, 80, 30],
   sockR: ["R", -65.96, -53.61, 80, 30],
-  cheek: ["M", -31.585, 59.345, 100, 65],
+  cheekL: ["L", -72.21, 59.345, 80, 65],
+  cheekR: ["R", -25.96, 59.345, 80, 65],
 };
 
 const HOOK_SCENE_CAMERA = () => {
@@ -46,7 +49,9 @@ const HOOK_SCENE_CAMERA = () => {
 
 type PatchLab = { L: number; sdL: number; a: number; b: number; hue: number };
 
-const measureDonnie = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab; sockR: PatchLab; cheek: PatchLab }> => {
+const measureDonnie = async (
+  tier: "rough" | "film",
+): Promise<{ sockL: PatchLab; sockR: PatchLab; cheekL: PatchLab; cheekR: PatchLab }> => {
   const site = await frozenSite();
   const served = await serveDirs([site.dir, site.publicDir]);
   const { browser, page } = await launch({ width: 640, height: 640 });
@@ -121,9 +126,8 @@ const measureDonnie = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab;
       );
       const cL = pts[0]!;
       const cR = pts[1]!;
-      const cM: [number, number] = [(cL[0] + cR[0]) * 0.5, (cL[1] + cR[1]) * 0.5];
       const boxFrom = ([side, dx, dy, bw, bh]: BoxOffset): readonly [number, number, number, number] => {
-        const a = side === "L" ? cL : side === "R" ? cR : cM;
+        const a = side === "L" ? cL : cR;
         const x0 = Math.round(a[0] + dx);
         const y0 = Math.round(a[1] + dy);
         return [x0, y0, x0 + bw, y0 + bh];
@@ -131,7 +135,8 @@ const measureDonnie = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab;
       const boxes = {
         sockL: boxFrom(offsets.sockL),
         sockR: boxFrom(offsets.sockR),
-        cheek: boxFrom(offsets.cheek),
+        cheekL: boxFrom(offsets.cheekL),
+        cheekR: boxFrom(offsets.cheekR),
       };
 
       const srgbToLin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
@@ -170,7 +175,12 @@ const measureDonnie = async (tier: "rough" | "film"): Promise<{ sockL: PatchLab;
         const hue = ((Math.atan2(meanB, meanA) * 180) / Math.PI + 360) % 360;
         return { L: meanL, sdL: Math.sqrt(varL / n), a: meanA, b: meanB, hue };
       };
-      return { sockL: sample(boxes.sockL), sockR: sample(boxes.sockR), cheek: sample(boxes.cheek) };
+      return {
+        sockL: sample(boxes.sockL),
+        sockR: sample(boxes.sockR),
+        cheekL: sample(boxes.cheekL),
+        cheekR: sample(boxes.cheekR),
+      };
     }, BOX_OFFSETS);
   } finally {
     await page.goto("about:blank").catch(() => {});
@@ -193,11 +203,11 @@ describe("B1761 (2) Donnie 0.12 brow-to-lid socket fill (both tiers)", () => {
         const base = UNTOUCHED_L[tier];
         const dL = res.sockL.L - base.sockL;
         const dR = res.sockR.L - base.sockR;
-        const dhL = Math.abs(res.sockL.hue - res.cheek.hue);
-        const dhR = Math.abs(res.sockR.hue - res.cheek.hue);
+        const dhL = Math.abs(res.sockL.hue - res.cheekL.hue);
+        const dhR = Math.abs(res.sockR.hue - res.cheekR.hue);
         if (process.env.DONNIE_SOCKETS_LOG) {
           console.log(
-            `[donnie-sockets] ${tier} sockL L=${res.sockL.L.toFixed(2)} (+${dL.toFixed(2)}) sd=${res.sockL.sdL.toFixed(2)} hue=${res.sockL.hue.toFixed(2)} (dh=${dhL.toFixed(2)}) | sockR L=${res.sockR.L.toFixed(2)} (+${dR.toFixed(2)}) sd=${res.sockR.sdL.toFixed(2)} hue=${res.sockR.hue.toFixed(2)} (dh=${dhR.toFixed(2)}) | cheek hue=${res.cheek.hue.toFixed(2)}`,
+            `[donnie-sockets] ${tier} sockL L=${res.sockL.L.toFixed(2)} (+${dL.toFixed(2)}) sd=${res.sockL.sdL.toFixed(2)} hue=${res.sockL.hue.toFixed(2)} (dhL=${dhL.toFixed(2)} vs cheekL=${res.cheekL.hue.toFixed(2)}) | sockR L=${res.sockR.L.toFixed(2)} (+${dR.toFixed(2)}) sd=${res.sockR.sdL.toFixed(2)} hue=${res.sockR.hue.toFixed(2)} (dhR=${dhR.toFixed(2)} vs cheekR=${res.cheekR.hue.toFixed(2)})`,
           );
         }
         expect(dL, `${tier} sockL dL=${dL.toFixed(2)}`).toBeGreaterThanOrEqual(8);
