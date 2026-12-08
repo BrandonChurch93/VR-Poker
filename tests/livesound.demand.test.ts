@@ -166,7 +166,9 @@ describe("a line called while its decode has not landed (the lead's B3654 A)", (
     events.push(said(next, "E1.02"));
     to(next + 1);
     // On time by the night, and decoded: it is not started, and the held line is not told to stop.
-    expect([player.stats().started, player.stats().waitingForFile, player.stats().notLoaded, player.stats().late]).toEqual([1, 1, 0, 0]);
+    // It waits for the line before it, not for a file: the two are counted apart (the lead's B3783 (2)).
+    const waits = player.stats() as ReturnType<typeof player.stats> & { waitingForLine?: number };
+    expect([waits.started, waits.waitingForFile, waits.waitingForLine, waits.notLoaded, waits.late]).toEqual([1, 0, 1, 0, 0]);
     expect(first.stopped).toBeNull();
     to(next + lag);
     expect(player.stats().started).toBe(1);
@@ -184,6 +186,67 @@ describe("a line called while its decode has not landed (the lead's B3654 A)", (
     expect(player.stats().started).toBe(3);
     expect(audio.starts[2].started?.offset).toBe(0);
     expect(second.stopped === null || (second.stopped as number) - TUNING.stopFadeSeconds >= (second.started?.when ?? NaN) + seconds - 1e-9).toBe(true);
+  });
+});
+
+describe("a line that waits for the held line before it, and gets a newer row under its key (the lead's B3783 (2))", () => {
+  it("is dropped: the newer row takes its place, the dropped line never starts, late or otherwise, and nothing is counted skipped or late", async () => {
+    const seconds = 2;
+    const site = madeUpSite({ sounds: ["bed.room_tone"], lines: ["E1.01", "E1.02", "E1.03"], music: [], lineSeconds: seconds });
+    const audio = new FakeAudio();
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const isALine = (b: ArrayBuffer) => new TextDecoder().decode(new Uint8Array(b)).split(" ")[2] === String(seconds);
+    const loader = createLoader(
+      {
+        fetchBytes: site.fetchBytes,
+        decode: async (b) => {
+          if (isALine(b)) await gate;
+          return audio.decodeAudioData(b);
+        },
+        log: () => {},
+        now: () => 0,
+      },
+      { decodedLineBytesPerSecond: audio.sampleRate * 4 },
+    );
+    loader.begin();
+    await settle();
+    const hz = config.clock.tickHz;
+    const player = createPlayer({ audio, loader, config, clock: { ...config.clock, faceStepHz: 30 }, guard: false });
+    await player.resume();
+    const events: SoundEvent[] = [];
+    const world = { tick: 1, sound: { events }, hands: { head: { p: [0, 1.15, 0.6], q: [0, 0, 0, 1] } }, things: [] } as unknown as World;
+    let now = 2;
+    const to = (tick: number) => {
+      for (; now < tick; now++) audio.advance(1 / hz);
+      (world as { tick: number }).tick = tick;
+      player.sync(world);
+    };
+    // Each row has its own rate, so that a started voice says which row it is.
+    const said = (tick: number, id: string, rate: number): SoundEvent => ({ tick, id, kind: "line", action: "play", take: 0, key: "line:Sal", source: "Sal.mouth", at: [0, 1.2, -0.6], gain: 1, rate, loop: false, offsetTicks: 0, fadeTicks: 0 });
+    // Sal's first line is held 12 ticks for its decode and runs 12 ticks behind the night.
+    const lag = 12;
+    events.push(said(1, "E1.01", 1));
+    to(1 + lag);
+    release();
+    await settle();
+    to(2 + lag);
+    expect(player.stats().started).toBe(1);
+    // His next line comes on the night's tick and waits for the held one.
+    const next = 1 + seconds * hz;
+    events.push(said(next, "E1.02", 0.99));
+    to(next + 1);
+    expect(player.stats().started).toBe(1);
+    // Three ticks on a newer row comes under his key while the second still waits.
+    events.push(said(next + 3, "E1.03", 0.98));
+    to(next + 4);
+    expect(player.stats().started).toBe(1);
+    // Long after: two voices have started in all, the first and the newest; the one between never did.
+    for (let tick = next + 5; tick <= next + 3 * seconds * hz; tick++) to(tick);
+    const stats = player.stats();
+    expect([stats.started, stats.waitingForFile, stats.notLoaded, stats.late, stats.unknown, stats.skipped.length, stats.lateRows.length]).toEqual([2, 0, 0, 0, 0, 0, 0]);
+    expect(audio.starts.map((s) => s.playbackRate.value)).toEqual([1, 0.98]);
+    expect(audio.starts[1].started?.offset).toBe(0);
   });
 });
 
