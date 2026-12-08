@@ -46,6 +46,28 @@ apart (1.23 s); `hands.hair.donnie` once; one line of the shop's parts G and H (
 ways: with `TOUCH_AGAIN_SECONDS` at 60 one sound; with the temper's lockout taken out a second `hands.hair.donnie`
 and a second line (H2.06 of H2.m05, 236 ticks after the second landing). Each file put back after.
 
+## The clippers: where a cut is heard (the lead's B2818 (2), B3301 (1) and (4))
+
+The constants stand in `src/shop/hears.ts` (`worksHeard`, `zoneOf`). Each place is a STAND-IN and each number a
+default of the shop's builder, the lead's to move.
+
+| Constant | Value | What it says | Where it comes from | Rows of tests/shop.by-hands.test.ts that hold it |
+| --- | --- | --- | --- | --- |
+| `MUSTACHE_REACH_M` | 0.1 m | Clippers no further than this from Donnie's mouth cut his mustache, else his mullet | A trial's bar (B3301 (1)(b)). Its measure, his nose's underside to his lip on the head as built, is UNKNOWN (asked of Donnie's head's builder Dec 8, 12:18 AM MT). MEASURED Dec 7, 11:05 PM MT: under his nose 26 mm from his mouth, at the top of his head 168 mm | "the clippers run under Donnie's nose cut his mustache"; "clippers already running, brought under Donnie's nose"; "at the height of the top of Donnie's head … cut his mullet" (seen failing with the reach tried at 0.25) |
+| `CLIPPERS_BLADE_M` | 0.06 m | The middle of the clippers to the far edge of the blade | MEASURED from `src/shop/props3d.ts`, `buildClippers`: 0.059 | the three below, through the sum |
+| `CLIPPERS_CUT_REACH_M` | `HEAD_TOUCH_M + CLIPPERS_BLADE_M` (0.19 m) | Running clippers cut a man's hair only within this of it (B3301 (4)) | A sum: the ball of a head plus the blade | "running clippers brought over Donnie's / Vince's / Sal's head cut nothing until they are within CLIPPERS_CUT_REACH_M of his hair, and then cut it once" (3). The rows hold a bar of their own, 0.19 m: seen failing Dec 8, 12:56 AM MT with the blade tried at 0.3 (a cut 399 to 427 mm off) and at -0.1 (no cut) |
+
+THE STAND-INS. Donnie's mouth is `world.men.Donnie.mouth`, his own system's loose place. A man's hair is the middle
+of his built head, `world.men.<man>.head` (the layout's eyes for a man with no body). Both go when a place of the
+head AS DRAWN is in the world for Vince and Donnie (`headDrawn`, ruled B2943, B2948, B3017 (4); STATED by the men's
+builder Dec 8, 12:38 AM MT: not built) and the head's builder gives the mullet's box and the mustache's place in the
+head's frame (asked Dec 8, 12:18 AM MT; UNKNOWN).
+
+MEASURED Dec 8, 2026, 12:44 AM MT, before the reach (a cut was heard when running clippers came within
+`HEAD_REACH_M`, 0.4 m, of a man's eyes of the layout): 442 mm (Donnie), 416 mm (Vince), 399 mm (Sal) from the middle
+of his built head, on the way in. After: 183, 180 and 183 mm, one cut each. `HEAD_REACH_M` still says which man a
+held thing is at; the shop has no event for clippers that only run near a man, so nothing is heard of them there.
+
 `OVER_RAIL_M` (0.1 m; one of the eight the lead accepted in B2842, 6) is gone with b9c66550: the man of a hand
 that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
 seat, and the hands give no man for a hand on the felt or the rail.
