@@ -6,7 +6,8 @@ stand as a thread through the lower lip's skin beside his right corner are rows 
 from, so their rows are drawn in front of the lip and box_px_what.py counts the skin between them and the opening.
 For each named lining point V with its loop points a,b,..: at the mix given, V's place is put --behind mm along --toward from the mean
 place of its loop points at that mix, and the whole added move is written into ONE shape (--shape), divided by that shape's weight in
-the mix. Points of the head's draw that share V's place at rest and lie on no skin row (rows under the tier json's
+the mix. With --depth-only only the part of that move along --toward is added, and none if V already stands that far behind (V keeps
+its place across the picture). Points of the head's draw that share V's place at rest and lie on no skin row (rows under the tier json's
 trianglesThatOwnTexels) follow; a skin point at that place is left as it is.
 
     python3 lining_ring_stands_behind_the_loop.py --glb IN.glb --shape jawOpen --json TIER.json --mix '{"jawOpen":0.6,..}' --ring "V:a,b;V:a" \
@@ -19,7 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import glbio
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--shape', required=True); ap.add_argument('--mix', required=True); ap.add_argument('--ring', required=True)
-ap.add_argument('--behind', type=float, default=1.5); ap.add_argument('--toward', default='0,0,-1'); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
+ap.add_argument('--behind', type=float, default=1.5); ap.add_argument('--toward', default='0,0,-1'); ap.add_argument('--depth-only', action='store_true'); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 if '/references/' in os.path.abspath(a.out) or '/references/' in os.path.abspath(a.glb): sys.exit('never under references/')
 mix = json.loads(a.mix); w = float(mix[a.shape]); to = np.array([float(x) for x in a.toward.split(',')]); to /= np.linalg.norm(to)
@@ -29,6 +30,7 @@ own = json.load(open(a.json))['fit']['linings']['trianglesThatOwnTexels']; skin 
 mv = sum(float(x) * S0[names.index(k)] for k, x in mix.items() if k in names); i = names.index(a.shape); said = []
 for v, l in ring.items():
     want = (P[l] + mv[l]).mean(0) + to * a.behind / 1000; d = (want - (P[v] + mv[v])) / w
+    if a.depth_only: d = to * max(float(d @ to), 0.0)
     same = [int(q) for q in np.nonzero(np.abs(P - P[v]).max(1) < 1e-6)[0] if int(q) not in loops and int(q) not in skin]
     if v in skin: sys.exit('point %d is a skin point' % v)
     for q in same: S[i][q] = S0[i][v] + d
