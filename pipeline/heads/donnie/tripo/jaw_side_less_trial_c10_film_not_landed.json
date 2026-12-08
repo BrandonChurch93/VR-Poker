@@ -1,0 +1,51 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/jaw_side_less.py",
+ "says": "a trial; it lands nothing",
+ "tier": "film",
+ "args": {
+  "side": "+x",
+  "shapes": [
+   "viseme_aa"
+  ],
+  "keeps": 0.3,
+  "z0": -12.0,
+  "z1": 40.0,
+  "of": "yz",
+  "x0": 30.0,
+  "x1": 59.0,
+  "y0": -100.0,
+  "y1": -143.0
+ },
+ "in": "donnie-head.film.glb",
+ "inSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+ "inBytes": 9906040,
+ "out": "/dev/shm/c1/c12.film.glb",
+ "outSha256": "cf7dd04beac5c1221cfbdeb3393881c76eb8406841b312967404875c19c4ad8f",
+ "outBytes": 9906040,
+ "pointsOfTheLiningLeftOut": 5641,
+ "shapes": {
+  "viseme_aa": {
+   "pointsOfTheShapesList": 10366,
+   "pointsChanged": 400,
+   "mostAPointsMoveChangedMm": 8.061,
+   "changedPointsAtRestMm": {
+    "y": [
+     -210.0,
+     -100.1
+    ],
+    "z": [
+     -141.2,
+     22.3
+    ]
+   }
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "theTwoShapesXMostApartMm": 0.0,
+ "byteRangesOfTheFile": 240,
+ "byteRangesThatDiffer": 1,
+ "byteRangesCountSame": true
+}

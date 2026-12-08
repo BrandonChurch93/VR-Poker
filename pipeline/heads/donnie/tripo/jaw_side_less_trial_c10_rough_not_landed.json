@@ -1,0 +1,51 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/jaw_side_less.py",
+ "says": "a trial; it lands nothing",
+ "tier": "rough",
+ "args": {
+  "side": "+x",
+  "shapes": [
+   "viseme_aa"
+  ],
+  "keeps": 0.3,
+  "z0": -12.0,
+  "z1": 40.0,
+  "of": "yz",
+  "x0": 30.0,
+  "x1": 59.0,
+  "y0": -100.0,
+  "y1": -143.0
+ },
+ "in": "donnie-head.rough.glb",
+ "inSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "inBytes": 3550244,
+ "out": "/dev/shm/c1/c12.rough.glb",
+ "outSha256": "1f46bbd93241e674e29330341507a5568ce8fc74cf716507becb2a79420cb47a",
+ "outBytes": 3550244,
+ "pointsOfTheLiningLeftOut": 2916,
+ "shapes": {
+  "viseme_aa": {
+   "pointsOfTheShapesList": 3545,
+   "pointsChanged": 163,
+   "mostAPointsMoveChangedMm": 8.235,
+   "changedPointsAtRestMm": {
+    "y": [
+     -208.2,
+     -100.3
+    ],
+    "z": [
+     -137.3,
+     20.9
+    ]
+   }
+  }
+ },
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "theTwoShapesXMostApartMm": 0.0,
+ "byteRangesOfTheFile": 168,
+ "byteRangesThatDiffer": 1,
+ "byteRangesCountSame": true
+}

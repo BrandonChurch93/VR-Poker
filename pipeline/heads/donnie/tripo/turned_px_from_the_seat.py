@@ -71,6 +71,7 @@ skin = name[td] == 'head'; ids = np.arange(len(tri)); inset = np.zeros(len(tri),
 def px_of(P, fov, tn):
     project, along, W, H, C = camera(meta, fov); px, z = project(P); A = px[tri]
     front = ((A[:, 1, 0] - A[:, 0, 0]) * (A[:, 2, 1] - A[:, 0, 1]) - (A[:, 1, 1] - A[:, 0, 1]) * (A[:, 2, 0] - A[:, 0, 0])) < 0; drawn = (side == 2) | ((side == 0) & front) | ((side == 1) & ~front)
+    if not inset.any(): return dict(pxOfTheSet=0, pxOfTheSetTurnedInThisFace=0, trianglesOfTheSetThePageDraws=0, trianglesOfTheSetTurnedInThisFace=0)   # an empty set draws no px
     c = px[np.unique(tri[inset])]; x0 = max(0, int(np.floor(c[:, 0].min())) - 2); x1 = min(W, int(np.ceil(c[:, 0].max())) + 2); y0 = max(0, int(np.floor(c[:, 1].min())) - 2); y1 = min(H, int(np.ceil(c[:, 1].max())) + 2)
     if x1 <= x0 or y1 <= y0: return dict(pxOfTheSet=0, pxOfTheSetTurnedInThisFace=0, trianglesOfTheSetThePageDraws=0)
     roi = (x0, y0, x1, y1); shp = (y1 - y0, x1 - x0); zb = np.full(shp, np.inf); ib = np.full(shp, -1); raster(px, z, tri[drawn], ids[drawn], roi, zb, ib)
