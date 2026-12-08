@@ -95,7 +95,13 @@ const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: 
 };
 /** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
 export const FAN_UP = {
-  look: { out: 0.1925, above: 0.2906, z: 0.6074 },
+  // TRIAL (the lead's B3415 (5), B3440): toward the fan's box in H5's copy. The place stood at out 0.25, above 0.24,
+  // z 0.52 (0.505 m from the seat's eyes); it is brought 0.77 of the way in along the line of sight (0.389 m; one card
+  // in H5 is about 1.3 times as large in the frame as it was in the build) and then 21.6 mm lower (at 24.5 mm lower
+  // the wrist stands 1.7 mm under the elbow and the arm's row of tests/hands.fan-hold.test.ts is red). The left
+  // hand's tip-back 30 to 15 and lean 25 to 40. lookNear 0.76 to 0.987 keeps the fan, while the other hand draws
+  // from it, as far from the eyes as it was (0.384 m).
+  look: { out: 0.1925, above: 0.269, z: 0.6074 },
   /**
    * While the other hand draws a card from it the fan is held nearer: this share of the way out from the seat's eyes
    * along the line of sight to its place at the look, so it stands at the same place in the seat's picture, and the
