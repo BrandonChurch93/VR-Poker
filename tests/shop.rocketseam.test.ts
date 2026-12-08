@@ -11,10 +11,19 @@
 //   1. No take holds the rocket's thing during the flight: the left hand's own take, timed to close on the
 //      rocket's felt place 10, 30 and 50 ticks after the launch's press.
 //   2. The drawn rocket jumps 0 mm at the flight's end: with each of those takes the rocket's model is drawn, on
-//      every tick from the launch on, 0 mm from where the same night with no hand draws it (the shop's path and
-//      its end), and from the flight's end on it does not move from one tick to the next.
+//      every tick from the launch on, on the shop's path from where the rocket lay at the launch (under 0.05 mm,
+//      as the hand's rows below read it), and from the flight's end on it does not move from one tick to the
+//      next. Where the reaching hand had not moved the rocket on the felt before the launch, it is also 0 mm
+//      from where the same night with no hand draws it. (MEASURED Dec 8, 2026: the take that closes 10 ticks
+//      after the press is given 33 ticks before it, and its reach has moved the rocket 18.3 mm on the felt by
+//      the launch; the rocket then flies from where it lies, which is not where the night with no hand has it.
+//      That move is the hands' and the table's, and the row says its size.)
 //   3. After the flight's end the felt holds no unseen rocket: a take given 240 ticks after the press holds nothing, and the
 //      drawn rocket does not move.
+//   4. The shop's words on the launch's step (B4028 (2), and the table's builder's mail of 3:46 PM): on the first
+//      step the shop says the rocket, world.shop.gone names its order and world.shop.usedUp names its thing; on
+//      every other step usedUp is absent. `gone` sends away a thing in no hand; `usedUp` beside it lets the table
+//      take it from a hand that holds it (src/scenes/table/bought.ts).
 // The drawn rocket is read from the shop's own scene (buildShopScene), the model that says the rocket's id.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -55,6 +64,14 @@ interface Seam {
   until: number;
   /** The drawn rocket's middle on each tick from the launch on, or null on a tick with no model drawn. */
   drawn: Map<number, Vec3 | null>;
+  /** Where the shop's path has the rocket on each of those ticks (rocketPoseAt of the shop's own word). */
+  path: Map<number, Vec3>;
+  /** Where the shop says the rocket left from, or null with no launch. */
+  from: Vec3 | null;
+  /** The first step on which the shop says the rocket, counted as LAUNCH is; -1 with none. */
+  first: number;
+  /** Every step on which world.shop.gone names the rocket or world.shop.usedUp is there at all. */
+  words: { k: number; gone: boolean; usedUp: unknown }[];
   end: { where: string; p: Vec3; holds: string | null };
 }
 
@@ -92,34 +109,45 @@ const play = (launch: boolean, takeGiven: number | null): Seam => {
   const drawer = buildShopScene(makeStage(), { config } as unknown as Ctx, { createCanvas: () => null });
   const held: number[] = [];
   const drawn = new Map<number, Vec3 | null>();
+  const path = new Map<number, Vec3>();
+  const words: Seam["words"] = [];
+  let from: Vec3 | null = null;
+  let first = -1;
   let since = -1;
   let until = -1;
   for (let k = 0; k < READ; k++) {
     if (k === takeGiven) hands.add([{ do: "take", hand: "left", thing: id }, { do: "rest", hand: "left" }]);
     night.engine.step(1);
     const said = shopRocketOf(world);
+    const usedUp = (world.shop as unknown as { usedUp?: unknown }).usedUp;
+    const gone = Array.isArray(world.shop.gone) && world.shop.gone.includes(id);
+    if (gone || usedUp !== undefined) words.push({ k, gone, usedUp: usedUp === undefined ? undefined : JSON.parse(JSON.stringify(usedUp)) });
     if (said && since < 0) {
       // Counted as the shop counts: the world after this step is at tick `world.tick`, the launch on `said.since`.
       since = k - (world.tick - said.since);
       until = since + (said.until - said.since);
+      from = [...said.from.p] as Vec3;
+      first = k;
     }
     if (world.hands.left.holds === id || world.hands.right.holds === id || (thing().heldBy ?? null) !== null) held.push(k);
     if (said) {
       drawer.draw(world, frame(world.tick), closed, 500);
       const model = drawer.activePropsGroup.children.find((c) => c.visible && c.userData.thingId === id);
       drawn.set(k, model ? middleOfModel(model) : null);
+      path.set(k, rocketPoseAt(said, world.tick).p);
     }
   }
-  return { id, lay, held, since, until, drawn, end: { where: thing().where, p: [...thing().p] as Vec3, holds: world.hands.left.holds ?? null } };
+  return { id, lay, held, since, until, drawn, path, from, first, words, end: { where: thing().where, p: [...thing().p] as Vec3, holds: world.hands.left.holds ?? null } };
 };
 
 /**
  * From the launch on: ticks with no model; the greatest distance from where `path` (the same night with no hand)
  * draws the rocket on the same tick; and, from the flight's end on, the greatest move from one tick to the next.
  */
-const drawnAgainst = (s: Seam, path: Seam): { undrawn: number; off: { m: number; k: number }; most: { m: number; k: number }; at: Vec3 | null } => {
+const drawnAgainst = (s: Seam, path: Seam): { undrawn: number; off: { m: number; k: number }; onPath: { m: number; k: number }; most: { m: number; k: number }; at: Vec3 | null } => {
   let undrawn = 0;
   let off = { m: 0, k: -1 };
+  let onPath = { m: 0, k: -1 };
   let most = { m: 0, k: -1 };
   let last: Vec3 | null = null;
   // The shop says the launch from the step after the launch's own tick on.
@@ -132,6 +160,8 @@ const drawnAgainst = (s: Seam, path: Seam): { undrawn: number; off: { m: number;
     }
     const m = far(at, want);
     if (m > off.m) off = { m, k };
+    const own = far(at, s.path.get(k) as Vec3);
+    if (own > onPath.m) onPath = { m: own, k };
     if (k >= s.until) {
       if (last !== null) {
         const step = far(at, last);
@@ -140,10 +170,10 @@ const drawnAgainst = (s: Seam, path: Seam): { undrawn: number; off: { m: number;
       last = at;
     }
   }
-  return { undrawn, off, most, at: s.drawn.get(s.until) ?? null };
+  return { undrawn, off, onPath, most, at: s.drawn.get(s.until) ?? null };
 };
 const drawnTold = (s: Seam, a: ReturnType<typeof drawnAgainst>): string =>
-  `the flight's end at launch + ${s.until - s.since}, the rocket drawn there at ${a.at ? xyz(a.at) : "nowhere"}; from launch + 1 to launch + ${READ - 1 - s.since}: ticks with no rocket drawn ${a.undrawn}; the farthest from where the night with no hand draws it ${(a.off.m * 1000).toFixed(1)} mm${a.off.k >= 0 ? ` (launch + ${a.off.k - s.since})` : ""}; from the flight's end on the greatest move from one tick to the next ${(a.most.m * 1000).toFixed(1)} mm${a.most.k >= 0 ? ` (launch + ${a.most.k - s.since})` : ""}`;
+  `the flight's end at launch + ${s.until - s.since}, the rocket drawn there at ${a.at ? xyz(a.at) : "nowhere"}; from launch + 1 to launch + ${READ - 1 - s.since}: ticks with no rocket drawn ${a.undrawn}; the farthest from the shop's path ${(a.onPath.m * 1000).toFixed(3)} mm${a.onPath.k >= 0 ? ` (launch + ${a.onPath.k - s.since})` : ""}; the farthest from where the night with no hand draws it ${(a.off.m * 1000).toFixed(1)} mm${a.off.k >= 0 ? ` (launch + ${a.off.k - s.since})` : ""}; from the flight's end on the greatest move from one tick to the next ${(a.most.m * 1000).toFixed(1)} mm${a.most.k >= 0 ? ` (launch + ${a.most.k - s.since})` : ""}`;
 
 describe("the seam between the launched bottle rocket and a hand (B4028 (2))", () => {
   // How long the left hand's own take needs from its step to its hold, with no launch: the takes below are given
@@ -185,17 +215,21 @@ describe("the seam between the launched bottle rocket and a hand (B4028 (2))", (
     const told = drawnTold(s, a);
     console.log(`MEASURED ${told}`);
     expect(a.undrawn, told).toBe(0);
+    expect(a.onPath.m * 1000, told).toBeLessThan(0.05);
     expect(a.most.m, told).toBe(0);
   });
 
-  it.each(CLOSES)("a take timed to close on the rocket's felt place %i ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn where the night with no hand draws it, and then lies still)", (at) => {
+  it.each(CLOSES)("a take timed to close on the rocket's felt place %i ticks after the launch's press: the drawn rocket jumps 0 mm at the flight's end (it is drawn on the shop's path from where it lay at the launch, and then lies still; where the hand had not moved it before the launch, that is where the night with no hand draws it)", (at) => {
     const s = seamAt(at);
     expect(s.since, "the launch is taken").toBeGreaterThanOrEqual(0);
     const a = drawnAgainst(s, noHand());
-    const told = drawnTold(s, a);
+    // How far the reaching hand had moved the rocket on the felt by the launch (the hands' and the table's move).
+    const moved = far(s.from as Vec3, noHand().from as Vec3);
+    const told = `${drawnTold(s, a)}; by the launch the hand's reach had moved the rocket ${(moved * 1000).toFixed(1)} mm on the felt from where the night with no hand has it`;
     console.log(`MEASURED ${told}`);
     expect(a.undrawn, told).toBe(0);
-    expect(a.off.m, told).toBe(0);
+    expect(a.onPath.m * 1000, told).toBeLessThan(0.05);
+    if (moved === 0) expect(a.off.m, told).toBe(0);
     expect(a.most.m, told).toBe(0);
   });
 
@@ -207,8 +241,20 @@ describe("the seam between the launched bottle rocket and a hand (B4028 (2))", (
     console.log(`MEASURED ${told}`);
     expect(s.held.length, told).toBe(0);
     expect(a.undrawn, told).toBe(0);
+    expect(a.onPath.m * 1000, told).toBeLessThan(0.05);
     expect(a.off.m, told).toBe(0);
     expect(a.most.m, told).toBe(0);
+  });
+
+  it("the shop's words on the launch's step: on the first step the shop says the rocket, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent", () => {
+    const s = noHand();
+    expect(s.first, "the launch is taken").toBeGreaterThanOrEqual(0);
+    const told = `the shop first says the rocket on step ${s.first} (launch + ${s.first - s.since}); steps on which world.shop.gone names ${s.id} or world.shop.usedUp is there: ${s.words.map((w) => `step ${w.k}: gone ${w.gone}, usedUp ${JSON.stringify(w.usedUp)}`).join("; ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(s.words, told).toEqual([{ k: s.first, gone: true, usedUp: [s.id] }]);
+  });
+  it("with no launch the shop says no usedUp on any step", () => {
+    expect(plain.words.filter((w) => w.usedUp !== undefined), `steps with usedUp: ${JSON.stringify(plain.words)}`).toEqual([]);
   });
 });
 
@@ -238,6 +284,9 @@ interface FromHand {
   /** From the flight's end on: the drawn rocket's greatest move from one tick to the next. */
   most: { m: number; k: number };
   heard: string[];
+  /** The world's tick on the first step the shop says the rocket, and every step on which world.shop.gone names the rocket or world.shop.usedUp is there at all. */
+  first: number;
+  words: { tick: number; gone: boolean; usedUp: unknown }[];
 }
 const playFromHand = (): FromHand => {
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -290,13 +339,17 @@ const playFromHand = (): FromHand => {
   lead = { side: "right", from: n, ticks: 40, hold: 90, to: [wrist[0] + flame[0] - lay[0], wrist[1] + flame[1] - lay[1] + 0.05, wrist[2] + flame[2] - lay[2]], work: false };
   const drawer = buildShopScene(makeStage(), { config } as unknown as Ctx, { createCanvas: () => null });
   const eventsBefore = night.set.shop.dispatchedEvents().length;
-  const got: FromHand = { id, since: -1, until: -1, from: [0, 0, 0], flight: 0, held: 0, undrawn: 0, off: { m: 0, k: -1 }, most: { m: 0, k: -1 }, heard: [] };
+  const got: FromHand = { id, since: -1, until: -1, from: [0, 0, 0], flight: 0, held: 0, undrawn: 0, off: { m: 0, k: -1 }, most: { m: 0, k: -1 }, heard: [], first: -1, words: [] };
   let last: Vec3 | null = null;
   for (let k = 0; k < 700; k++) {
     night.engine.step(1);
     const said = shopRocketOf(world);
+    const usedUp = (world.shop as unknown as { usedUp?: unknown }).usedUp;
+    const gone = Array.isArray(world.shop.gone) && world.shop.gone.includes(id);
+    if (gone || usedUp !== undefined) got.words.push({ tick: world.tick, gone, usedUp: usedUp === undefined ? undefined : JSON.parse(JSON.stringify(usedUp)) });
     if (!said) continue;
     if (got.since < 0) {
+      got.first = world.tick;
       got.since = said.since;
       got.until = said.until;
       got.from = [...said.from.p] as Vec3;
@@ -351,5 +404,12 @@ describe("the bottle rocket launched from the hand, held to the lit lighter in t
     expect(g.undrawn, told(g)).toBe(0);
     expect(g.off.m * 1000, told(g)).toBeLessThan(0.05);
     expect(g.most.m * 1000, told(g)).toBeLessThan(0.05);
+  });
+
+  it("on the first step the shop says the rocket launched from the hand, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent", () => {
+    const g = got();
+    const said = `the shop first says the rocket with the world at tick ${g.first}; steps on which world.shop.gone names ${g.id} or world.shop.usedUp is there: ${g.words.map((w) => `tick ${w.tick}: gone ${w.gone}, usedUp ${JSON.stringify(w.usedUp)}`).join("; ") || "none"}`;
+    console.log(`MEASURED ${said}`);
+    expect(g.words, said).toEqual([{ tick: g.first, gone: true, usedUp: [g.id] }]);
   });
 });
