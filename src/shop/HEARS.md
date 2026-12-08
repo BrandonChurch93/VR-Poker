@@ -57,8 +57,21 @@ default of the shop's builder, the lead's to move.
 | `CLIPPERS_BLADE_M` | 0.06 m | The middle of the clippers to the far edge of the blade | MEASURED from `src/shop/props3d.ts`, `buildClippers`: 0.059 | the three below, through the sum |
 | `CLIPPERS_CUT_REACH_M` | `HEAD_TOUCH_M + CLIPPERS_BLADE_M` (0.19 m) | Running clippers cut a man's hair only within this of it (B3301 (4)) | A sum: the ball of a head plus the blade | "running clippers brought over Donnie's / Vince's / Sal's head cut nothing until they are within CLIPPERS_CUT_REACH_M of his hair, and then cut it once" (3). The rows hold a bar of their own, 0.19 m: seen failing Dec 8, 12:56 AM MT with the blade tried at 0.3 (a cut 399 to 427 mm off) and at -0.1 (no cut) |
 
-THE STAND-INS. Donnie's mouth is `world.men.Donnie.mouth`, his own system's loose place. A man's hair is the middle
-of his built head, `world.men.<man>.head` (the layout's eyes for a man with no body). Both go when a place of the
+SAL'S HAIR IS ON HIS HEAD AS DRAWN (the lead's B3370, Dec 8, 2026). Where a man's head is given as drawn
+(`world.men.<man>.headDrawn`; Sal's today) running clippers are at his hair inside the ellipsoid of that head grown
+by `CLIPPERS_BLADE_M` (0.06 m) on every axis, asked for under the gate of `DRAWN_HEAD_ASK_M`. Not the middle of his
+head as drawn with `CLIPPERS_CUT_REACH_M`: his half sizes are 164.3, 242.9 and 182.1 mm, so 0.19 m from the middle is
+53 mm under the top of his head. MEASURED Dec 8, 1:23 to 1:42 AM MT (tests/shop.drawnhead-asks.test.ts, his staged
+serve and take-off, 888 ticks): with the stand-in, clippers 0.15 m over the middle of his head as drawn were not at
+his hair on 417 ticks and cut six times; clippers 30 mm past the top of his head as drawn were at his hair on no
+tick with the stand-in and on no tick with the middle and 0.19 m; with the ellipsoid on all 888, one cut; clippers
+150 mm past the top on none (and on all 888 with `CLIPPERS_BLADE_M` tried at 0.2). By the hands
+(tests/shop.by-hands.test.ts): led to the top of his head as drawn, one cut, the clippers 56 mm from the skin of his
+head as drawn on the way in; at the nearest they stood 72 mm INSIDE it (the hands keep the hand out of the built
+head, not out of the drawn one: not the shop's).
+
+THE STAND-INS (Vince and Donnie). Donnie's mouth is `world.men.Donnie.mouth`, his own system's loose place. A man's
+hair is the middle of his built head, `world.men.<man>.head` (the layout's eyes for a man with no body). Both go when a place of the
 head AS DRAWN is in the world for Vince and Donnie (`headDrawn`, ruled B2943, B2948, B3017 (4); STATED by the men's
 builder Dec 8, 12:38 AM MT: not built) and the head's builder gives the mullet's box and the mustache's place in the
 head's frame (asked Dec 8, 12:18 AM MT; UNKNOWN).
@@ -122,7 +135,12 @@ A HELD thing is at Sal by the same head (`manAt`): within `HEAD_REACH_M` (0.4 m)
 his head as drawn, where it was the table's stand-in eyes (`eyesOf`). MEASURED Dec 7, 2026, 6:49 to 6:50 PM MT, on
 cd110e06 + 23c4796a, the row "the clippers … worked 0.19 m in front of Sal's face as drawn" of
 tests/shop.by-hands.test.ts: the clippers stood 312 mm from the middle of his head as drawn and 457 mm from the
-stand-in eyes; before, the shop heard nothing; after, `use.clippers.sides.sal`. Sal's stand-in eyes stand 180 mm
+stand-in eyes; before, the shop heard nothing; after, `use.clippers.sides.sal`. Since Dec 8 (the cut rule, B3301 (4);
+B3370) clippers at that place cut nothing, it is not in his hair: the clippers' row is led to the top of his head as
+drawn (164 mm from its middle at the nearest, 323 mm from the stand-in eyes, MEASURED 1:42 AM MT), and the old place
+keeps its witness by the hairspray, worked 0.19 m in front of his face as drawn (326 mm from the middle, 467 mm from
+the stand-in eyes): `use.hairspray.spray.sal`; SEEN FAILING 1:43 AM MT with `manAt` tried at the stand-in eyes, where
+the clippers' row passed. Sal's stand-in eyes stand 180 mm
 from `headDrawn.p` on tick 30. STATED: the middle of the head, not his eyes as drawn (no slice gives those); for
 Vince and Donnie `eyesOf` stays, 149 and 121 mm under the middle of their built heads on that tick.
 

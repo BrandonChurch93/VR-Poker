@@ -270,10 +270,22 @@ export const newWorkMemory = (): WorkMemory => ({
  */
 export const MUSTACHE_REACH_M = 0.1;
 
-/** The place of a man's hair, a STAND-IN (CLIPPERS_CUT_REACH_M): the middle of his built head, or the layout's eyes for a man with no body. */
-const hairOf = (world: Readonly<World>, man: ManName): readonly number[] => {
+/**
+ * Whether running clippers at `at` are AT A MAN'S HAIR (the lead's B3301 (4), B3370). A man whose head is given as
+ * drawn (world.men.<man>.headDrawn: Sal's today) has his hair on the skin of that head: the clippers are at it
+ * inside the ellipsoid of his head as drawn grown by the blade (CLIPPERS_BLADE_M) on every axis, asked for under the
+ * same gate as every other ask of it (drawnHeadOf, DRAWN_HEAD_ASK_M). The middle of his head as drawn will not do
+ * with CLIPPERS_CUT_REACH_M: his half sizes are 164.3, 242.9 and 182.1 mm (MEASURED Dec 7, 2026), so 0.19 m from
+ * the middle is 53 mm UNDER the top of his head and clippers on his crown would cut nothing.
+ * For the others a STAND-IN: within CLIPPERS_CUT_REACH_M of the middle of his built head, or of the layout's eyes
+ * for a man with no body.
+ */
+const atHairOf = (world: Readonly<World>, man: ManName, at: Vec3): boolean => {
+  const drawn = drawnHeadOf(world, man, at);
+  if (drawn === FAR) return false;
+  if (drawn !== null) return outOfHead(drawn, at, CLIPPERS_BLADE_M) <= 1;
   const head = world.men?.[man]?.head;
-  return isPlace(head) ? head : eyesOf(man);
+  return dist(at, isPlace(head) ? head : eyesOf(man)) <= CLIPPERS_CUT_REACH_M;
 };
 
 /**
@@ -384,7 +396,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           // mustache) and are switched on there, come there running, or come, running, from another part of him to
           // his mustache (zoneOf). Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
           const zone = man !== null ? zoneOf(man, world, here) : null;
-          const atHair = man !== null && zone !== null && (zone === "mustache" || dist(here, hairOf(world, man)) <= CLIPPERS_CUT_REACH_M);
+          const atHair = man !== null && zone !== null && (zone === "mustache" || atHairOf(world, man, here));
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const toMustache = atHair && zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
           if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
